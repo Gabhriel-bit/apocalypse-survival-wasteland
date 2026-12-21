@@ -1,0 +1,26 @@
+#Apocalypse Survival: contador no canto superior esquerdo.
+#dayOffset = 0 para o número bater com o dia usado pelo The Hordes e pelo sidebar do KubeJS (horda nos dias 7, 14, 21...).
+#If true, the Day Count will be displayed | default: true
+dayCountEnabled = true
+#If true, the Day Count will be displayed even when the debug info (F3) is shown | default: false
+displayDayCountWhileShowingF3Info = false
+#Offset to add to the Day Count | default: 1
+dayOffset = 0
+#Horizontal size of the Day Counter | default: 2.0
+sizeX = 2.0
+#Vertical size of the Day Counter | default: 2.0
+sizeY = 2.0
+#Horizontal position of the Day Counter | default: 2.0
+locationX = 2.0
+#Vertical position of the Day Counter | default: 2.0
+locationY = 2.0
+#Color of the Day Counter as RRGGBB or AARRGGBB (with transparency, e.g. 80FFFFFF) | default: FFFFFF (for white)
+textColor = "FFFFFF"
+#DayCounter String | default: 'Day: '
+dayCounterString = "Dia: "
+#If true, the Day Count number will be formatted with locale-specific separators (e.g. 1,000) | default: false
+useLocaleFormatting = false
+#If true, the box will be displayed | default: false
+isBoxEnabled = true
+#Color of the box (with transparency) | default: 80000000
+boxColorWithTransparency = "80000000"

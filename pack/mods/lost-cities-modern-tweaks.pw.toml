@@ -1,0 +1,13 @@
+name = "Lost Cities Modern Tweaks"
+filename = "lostcities-modern-tweaks-v1.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3b697329f838c64d0c8715c6992abb7925188576"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8870064
+project-id = 1462483

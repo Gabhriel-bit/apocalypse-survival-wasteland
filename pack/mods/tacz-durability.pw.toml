@@ -1,0 +1,13 @@
+name = "TACZ: Durability (Timeless and Classics Guns)"
+filename = "gundb-2.2.3-hotfix-1.20.1-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "186ca3d04c4aa21e6ccc98ad531c4debd264e375"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10216339
+project-id = 1065328

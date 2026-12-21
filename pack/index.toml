@@ -1,0 +1,539 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/Mekanism/world.toml"
+hash = "c7473da67cfe542bcd2fb8dd79c83e392b95c2568cbf6f9f52a76f63b837aa87"
+
+[[files]]
+file = "config/almostunified/debug.json"
+hash = "3e03a291b5310a6b94a45aff63e4731baa643701c42a968ed716483ccd1d5a37"
+
+[[files]]
+file = "config/almostunified/duplicates.json"
+hash = "40639e8cb9e9ea52b8557c50d29fc06e73e2ad1e7ca27ae5ce8fe2eca2e97188"
+
+[[files]]
+file = "config/almostunified/startup.json"
+hash = "ad711622f9b8c5cc8115f52396f5d82587b809fb20cbf9d94c7744aeebcaf4d5"
+
+[[files]]
+file = "config/almostunified/unify.json"
+hash = "024a3f5c6ab6dc6b94843fd2bca41c23b9ecf62b7c08fe29144b33519b0fe4ee"
+
+[[files]]
+file = "config/daycount-client.toml"
+hash = "3307905d9c6486ebd95eb0d482f3705d34cabcb2890b85280a08a30c2312a912"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "739539b4146abfddb28d18027abc040e62af3634552c3c8092d021545f0c08fe"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/create.snbt"
+hash = "e5a818ab2f0a9c2498c57ce9cf35b8340b894fa073cbcc36a2a3c5dc8c085797"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/immersive_engineering.snbt"
+hash = "d911bfcac4667968d257cfbf2b7da424a7d75754a1ab6954b67998d0effbccf0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/manual.snbt"
+hash = "5aebefb447446a8c257bb72523c8f49dc778f2348837d1dd554e9f68c664ade0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/mekanism_ae2.snbt"
+hash = "459b99a20521d736e6ed2a631fe2252f77100d173298c80dc2594510fca47019"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tfmg.snbt"
+hash = "0fa7c2668ded120a4a52455732d2b57feaecbc2b1cd9ec0a0dec29bfc8cf5d55"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "8024947b661f42be5aa142ca85190fafa98735a1938f38345bf6b2e9d1392d7b"
+
+[[files]]
+file = "config/hordes-client.toml"
+hash = "f1cf736ed2959afa041218856fc20e690691b1089dc78456bb9839da723773b2"
+
+[[files]]
+file = "config/hordes-common.toml"
+hash = "b82db382ee6d88a8d7f7d21ff3b7bec1c38a6c6a7e3c4f0e344f7d5bdc163d5f"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/scripts/default.json"
+hash = "67ad23f913758035ab307dcf741df54835c381406c44e54abbde58a532421d7f"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/default.json"
+hash = "3931a963312114633c10811ff135d2cca4404cbd93d7f308e458227083a2e9ae"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/drowned.json"
+hash = "8a03b4c469ef6ba4b9312452c6750b48f9b169a4a0a059982b0992559648c850"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/illagers.json"
+hash = "3f0aa23a49fbb29cc5d02ffc89784a9ca9511a77cbc11ef483e7c9ea0c5953e3"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/mixed_mobs.json"
+hash = "7a11f5bd5826e77b2e30e06c4499013c1f4c993862bf209139e129bacaf7fd55"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/tables/skeletons.json"
+hash = "cf2baa687d39f6e3ac1f42be2b8c84da3fb5bca63ae7488f95614db6b6d16c6a"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/immunity_items.json"
+hash = "59ebd27b0a1ab6e783b5ec3f7a5fb427dceee37eb7f13123650bae5f92b8422e"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/infection_conversions.json"
+hash = "22eb2dbaea8f674092fba961acaeae204ee2dbb5cf663d830d0142b49f2a63f9"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/infection_entities.json"
+hash = "67a548d4577a952f860923b0e0b2c7f6a1c218db16111a53d9c007944fd9f492"
+
+[[files]]
+file = "config/hordes/data/hordes/infection/wearables_protection.json"
+hash = "840846a89a997507a4d6716ce17ecdc8ff7ff1a996d9010b806ea55a13c96580"
+
+[[files]]
+file = "config/hordes/data/hordes/tags/items/infection_cures.json"
+hash = "b66d3f532ba81123a5ff9ab3482a81dbd4813e0db42d1b7bb3fdf71170d0cb37"
+
+[[files]]
+file = "config/hordes/data/hordes/tags/worldgen/biome/husk_player_spawn_biomes.json"
+hash = "083e811b4483358d62396f6e1517ff25791b2253c72d54f81a09bab5d0beb6a2"
+
+[[files]]
+file = "config/hordes/hordes-info.json"
+hash = "06ba305673591475b31649405a0a868832a9e1dd35e1937589ec368a7aa44ee2"
+
+[[files]]
+file = "config/hordes/pack.mcmeta"
+hash = "801d74e10366d6c45c3aa6a4484b856d15aecb676abcf584a6c8609270d62996"
+
+[[files]]
+file = "config/improvedmobs/common.toml"
+hash = "cc5a0e3e0a64ae8c9ebef3ac76991b1e2f166c32d9496687889ffd23655fc48f"
+
+[[files]]
+file = "config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml"
+hash = "faf9d575735a8600e876d3c286da15d1b551603c888ccfefe04eecda0e593638"
+
+[[files]]
+file = "config/mtsconfig.json"
+hash = "649881a544ab55ea2234b40c4bf22e6493ea3cc75fd7637bacc397cee4af095c"
+
+[[files]]
+file = "defaultconfigs/immersiveengineering-server.toml"
+hash = "f7d16e62414063b17307522c13a31df7b4d22c0dd47123fd7fb8785f9999b3c2"
+
+[[files]]
+file = "defaultconfigs/lostcities-server.toml"
+hash = "e80870121369950dd35828096b0ad46b0621bc7dd428613cc9b3b5e33f511094"
+
+[[files]]
+file = "kubejs/client_scripts/jei.js"
+hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
+
+[[files]]
+file = "kubejs/server_scripts/hud_dias.js"
+hash = "fce8148495f994e11b32ef7b6b75df5398f87354203e5a3a4f09071f881ed40b"
+
+[[files]]
+file = "kubejs/server_scripts/receitas.js"
+hash = "184dc02bfe4eb6a0c45bf335c0efed67ff3a7d1458886429cbcd2cdb271f8310"
+
+[[files]]
+file = "mods/almostunified.pw.toml"
+hash = "8e9376087852491eb52037279506fefc45e174303530630e8b8afa571b1bd697"
+metafile = true
+
+[[files]]
+file = "mods/ambientsounds.pw.toml"
+hash = "0d5f27c9e5f1f62d96a8809a49492727eba303b22abab0bcecace20755c49389"
+metafile = true
+
+[[files]]
+file = "mods/apotheosis.pw.toml"
+hash = "c281ef574be46e4df3f7ed04b0a4b5f6d1b2a836b7d1d94c4a30be9c85d3adcb"
+metafile = true
+
+[[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "5f3996f32795f87086cd2e34ac1d7cc281411fe0c8799cb589706680107171ee"
+metafile = true
+
+[[files]]
+file = "mods/applied-energistics-2.pw.toml"
+hash = "837835bafefef1a9b4215bd05adb23a9f4d2d83602b432aa68f124023079c2b7"
+metafile = true
+
+[[files]]
+file = "mods/applied-mekanistics.pw.toml"
+hash = "2434c70565f9e021d168bc6952759d1de79b4eb14856c5ca9ebe5d761fcb4efd"
+metafile = true
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "5e9edd1fd2395f14a0c8a4acbdbdd61e1047be1f0033deb3140d2ce0d093e9d8"
+metafile = true
+
+[[files]]
+file = "mods/atlas-lib.pw.toml"
+hash = "e78a95a5dea14600ea73936a1209d3f6a44ece2d2122ea1b94fc6ecbb763f820"
+metafile = true
+
+[[files]]
+file = "mods/born-in-chaos.pw.toml"
+hash = "d61aee2e0abf58c9a923bfebd86b9b1e88e8001164c2ebf2ac4c96842acc7423"
+metafile = true
+
+[[files]]
+file = "mods/champions-unofficial.pw.toml"
+hash = "11a379eceabbe6a04cda2bb6859610aa2da8995ff7733e8526ee65f452fcc64c"
+metafile = true
+
+[[files]]
+file = "mods/cinchs-abandoned-houses.pw.toml"
+hash = "d0975fe69b0f311c7ad5bae73a871042825f6283397d1f2dd5ea608c3f366091"
+metafile = true
+
+[[files]]
+file = "mods/corpse.pw.toml"
+hash = "d62480bc696affd0a714d4cd74b5dc64a072b9d67d505b52df87ebcdf9650a79"
+metafile = true
+
+[[files]]
+file = "mods/create-big-cannons.pw.toml"
+hash = "fdb42bca6a22d299313dc072a7f86523140614e8dc478636c872e2310d10dfbe"
+metafile = true
+
+[[files]]
+file = "mods/create-dragons-plus.pw.toml"
+hash = "c1a6a538d47ce42185897da988194fcca1c1289e12611a33ee1396019513e91e"
+metafile = true
+
+[[files]]
+file = "mods/create-enchantment-industry.pw.toml"
+hash = "c831fbdafcbf40aeaf1cdba58f72eb8bc794e7c893bde3e9c72473a43efa1ce0"
+metafile = true
+
+[[files]]
+file = "mods/create-industry.pw.toml"
+hash = "04f84cbd5fd5408dd66d8bf48b6dffaee55baecfb84220e5dda82f43a36c3d85"
+metafile = true
+
+[[files]]
+file = "mods/create-tacz-automation.pw.toml"
+hash = "915f3ec2dc60689d3ef4ee91cec6a6a21bf7ba6a4e46a0a16a2c555b4f3777e6"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "9d7971a7af2ff4a96a0e5aede76f9cf8dc978da601e2754f79d6ec8631125bb9"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "8a5f33277995fccd2be6793c4fba1b5d657983be32f0b47e4afab4eac70b8ab8"
+metafile = true
+
+[[files]]
+file = "mods/creativecore.pw.toml"
+hash = "8b3b8a1110725b008e30b57bf46540bbaa0186324819ddba2ca7999c26f18de4"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "55d77d596c2d805f28b47ea53725ccaa220d2857177cad3909e48d8c12b2a2cb"
+metafile = true
+
+[[files]]
+file = "mods/daycount.pw.toml"
+hash = "2b34770c500bf7ba921d5380f637926b6227fcdad76798f97b459390c7927485"
+metafile = true
+
+[[files]]
+file = "mods/embeddium.pw.toml"
+hash = "a74b2d65c286896335b454f61f18be630d0f13767626ebb118584907d1d37112"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "063b40d70a0457f96aae79de7768abd88c42395e655541630b6f495bb1296794"
+metafile = true
+
+[[files]]
+file = "mods/ferritecore.pw.toml"
+hash = "5bd0506bc0be25116b234f2b5af9447f60d82ae1cb6c5be4e12d8841f6c2501c"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library-forge.pw.toml"
+hash = "efa75ee4aae90dea11316b6e61aecaf9433eeb3d0821f78b4eca41acbbd73e8f"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests-forge.pw.toml"
+hash = "7b2cc450f553b82439ae9422b8c2b4406dae1af3c48f7ce791a3576acff1d122"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams-forge.pw.toml"
+hash = "efda76423b21f9bfab4ad8d0411f0b06a199ab7e3e12ca16dc0586c1828b8f07"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "b855f143da40d3975a390e76987a55c2ad307b5014208238bded1385bef3268c"
+metafile = true
+
+[[files]]
+file = "mods/guideme.pw.toml"
+hash = "606e38058a2913795ecebcd9b407a453d8fc24cfd3409a9eb431ff56e10bcfe8"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "93d495f350c55905266fdce4d70bc1576c328d2ded2d3389e4eed53ad53d49f1"
+metafile = true
+
+[[files]]
+file = "mods/immersive-aircraft.pw.toml"
+hash = "e410d61a7906f69a6d617ec8c05b92bf0139a537a44d6664a6516c8a19ad6e77"
+metafile = true
+
+[[files]]
+file = "mods/immersive-engineering.pw.toml"
+hash = "6439c6f409308c4a89a12708b54cef41aa5382dc78e6f352b3e8005e96a21a8e"
+metafile = true
+
+[[files]]
+file = "mods/immersive-vehicles-trin-civil-pack.pw.toml"
+hash = "1afe02b2b6b9c419444165728b513d49acc9ff40f4ac002a37f83b40f5cb3377"
+metafile = true
+
+[[files]]
+file = "mods/improved-mobs.pw.toml"
+hash = "fffe0cee903750d5d8316f3c8d46f5eea2d55ea613a95bc607f83f84312fe437"
+metafile = true
+
+[[files]]
+file = "mods/in-control.pw.toml"
+hash = "3e86e55a406d5c233458ff0a7defcaad90761f51c35a79f868863dca4656232e"
+metafile = true
+
+[[files]]
+file = "mods/inventory-sorter.pw.toml"
+hash = "58170607da6517dc43eeb5a664dea9dec7d96a8ad9e99d2623c2a5a9099c91be"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "2908739ce311577da4194fd74498ed37baf1e546f716736c1b408a20a7c92b70"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "bc4fd5133b5fe416def40e66fcaf4fceaf97ebb2182481b4997689233f82d9c7"
+metafile = true
+
+[[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "9f9711d67d906fd15153085849669ea6f4ccac382eaece652a8a5f12cbcb1c6c"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "ed086cdfde6ba4bb175468a76f3df3b9517aea3fe95b09bed0f1fa70f7caeb6a"
+metafile = true
+
+[[files]]
+file = "mods/legendary-survival-overhaul.pw.toml"
+hash = "3d2ba45f2586438819ce7a876a1b671834b5df0ae07d6c04cbb0eca0c794ac02"
+metafile = true
+
+[[files]]
+file = "mods/lootr.pw.toml"
+hash = "7695faaa8b2ebb26699dcc75ff0d8e54da6c5584c44e362e3319f68265563342"
+metafile = true
+
+[[files]]
+file = "mods/lost-cities-modern-tweaks.pw.toml"
+hash = "4a8f4cd5a9b181235df99c71275a5984a4c12151b23b69a94338388312df8d2e"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-generators.pw.toml"
+hash = "a76a1f1d2139ebe5c31c628ed4bb01f3795cfae931dda4093047260507bbfd43"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-the-factory-must-grow-compatibility.pw.toml"
+hash = "c953c33b4627dc1b698a72455aee341e35a580a249d0086020ac9cad7d2b3683"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-tools.pw.toml"
+hash = "79d2c3838fee0967f3c26d84e33a4848045abfcea369b717021cb8b8becbb640"
+metafile = true
+
+[[files]]
+file = "mods/mekanism.pw.toml"
+hash = "7c411a566d022680769ddb8323984fff292ddeb35e7d8fcfe2cc41b9885d9557"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "0cd79c1824d616052f8a5d7d32388e13174ed37ddfa25d084ddcaea6fce1d995"
+metafile = true
+
+[[files]]
+file = "mods/minecraft-transport-simulator.pw.toml"
+hash = "917dfc52d0d183d05be68aac688fd3e8369b4f4023f08a2ee9342c6829584209"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "27d4762194503a7f77289a14f24a606bbdab1794efeebb3f943d02e3392e4c99"
+metafile = true
+
+[[files]]
+file = "mods/mutant-monsters.pw.toml"
+hash = "22e247ae9d30f9cbe247f370a29968684ff426c6b06f8ccffec0bf72a4f6ceaf"
+metafile = true
+
+[[files]]
+file = "mods/oculus.pw.toml"
+hash = "200f79b635a087841698c85ac7028f0a1fac2cc4ffae1d59ff3f07a94abfe70e"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "b2cb681aaf3e6085148392a06d40899239dc299aaf5ce0adf168fc225d922c97"
+metafile = true
+
+[[files]]
+file = "mods/placebo.pw.toml"
+hash = "045d582e2c534c5bb96d7336b4ae2cd12692c6de29b19ae5f1dbfd8759c03b03"
+metafile = true
+
+[[files]]
+file = "mods/platform.pw.toml"
+hash = "c61bd6fd72e836737b4f360b75ec6a87a3f36d7c6799aafd8528699cdd0d9d03"
+metafile = true
+
+[[files]]
+file = "mods/puzzles-lib.pw.toml"
+hash = "940024d6bd348d64bccb44b4af0aca29d375f4842728e8394982754edd0b68d7"
+metafile = true
+
+[[files]]
+file = "mods/rhino.pw.toml"
+hash = "ca4411ac6d8a9a892948bb63cd0ba52ae5523ca5e257632d6ae8c933b660c5ee"
+metafile = true
+
+[[files]]
+file = "mods/ritchies-projectile-library.pw.toml"
+hash = "ad017c00411e9b3cd8564d913e568636270ffd50bc822c919ce1db5ba0dbe126"
+metafile = true
+
+[[files]]
+file = "mods/rotten-creatures.pw.toml"
+hash = "afc52db9d7a39cd5af53d3b5a8e4627df8db8df5f9e05086bd65cf3f79e7d93d"
+metafile = true
+
+[[files]]
+file = "mods/security-craft.pw.toml"
+hash = "07018277086bf1bdc3f795777f0c15e50a88a0f5739863fb116679f29ce6db8c"
+metafile = true
+
+[[files]]
+file = "mods/simple-hearts.pw.toml"
+hash = "2cd9aca2fe0fa40f921746d55d1b5b5cdbbe3045fff7360f3433233f1e155755"
+metafile = true
+
+[[files]]
+file = "mods/slice-and-dice.pw.toml"
+hash = "9b59e9b08c1281a521777e9924dab6c258e42c5d1c06852b9ebe9304021aec42"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "083c82131c5d1fb03b86557ea966cef59e5639eeacfd7e0725deb4ed9db601c9"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "abd530be90a1595d5d741811bc472cf5054f0b1f034be3482c38416b40b1f750"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-storage.pw.toml"
+hash = "fea3f8e72bebaaa6b13f5293e4be4094db96dbaf34491f6b7dd5e3f53afaeb7d"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "d0e1a79dbcda8499e0f12f4adaa5503f9bbc84a6274ce07b3a3839476622e8e5"
+metafile = true
+
+[[files]]
+file = "mods/structory.pw.toml"
+hash = "17f162241760e4a26023aff789daa5455a8657e8e68d3bafe6aa19a7b46dd4f3"
+metafile = true
+
+[[files]]
+file = "mods/tacz-durability.pw.toml"
+hash = "5b2a8fc6e8859211a1cd388cfd7effa0218db4c1bb8add9cf13d6baced531922"
+metafile = true
+
+[[files]]
+file = "mods/tacz-js.pw.toml"
+hash = "c25daae4c728442a9f6135f4d064a1e644bf7fe694343e9bb08476739e9acf43"
+metafile = true
+
+[[files]]
+file = "mods/tenshilib.pw.toml"
+hash = "2f7e0fb3473566a752062894ed7b256878461de418d6bf4bb1fd02f50d5e9006"
+metafile = true
+
+[[files]]
+file = "mods/the-hordes.pw.toml"
+hash = "c59ba31b5561d62a0fb11d7ac4958c2f19a2a169a333bdbb4654d88deb223603"
+metafile = true
+
+[[files]]
+file = "mods/the-lost-cities.pw.toml"
+hash = "94abeadd893254525258f2d92311fd03781468693f7a07d3e9dcb27a22d8e9d7"
+metafile = true
+
+[[files]]
+file = "mods/timeless-and-classics-zero.pw.toml"
+hash = "9bfaf7f4d2a7440218859c5173f1b8a6e67751e3dc48eae3fc2f45bfdd756308"
+metafile = true
+
+[[files]]
+file = "mods/transport-simulator-official-vehicle-set.pw.toml"
+hash = "8883b2f7dfa32f62f9a25d1d2853d3b21b176e06f0f4458ac52f68147a60038b"
+metafile = true
+
+[[files]]
+file = "mods/trin-part-pack.pw.toml"
+hash = "a8d75d779b4b8175d58a1c5e2f5baf18c3f2e0cad0fffbac2331702844ddc4a9"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "14115d67f8c88a4eb12d6746f7b4bab5834b785582689f59766abcae8cb4a5b7"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "b03046c3457090d684ec32cf766b066f309c88e7ed558318acef4d6915e315fe"
+metafile = true

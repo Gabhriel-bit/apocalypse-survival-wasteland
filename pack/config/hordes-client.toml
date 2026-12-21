@@ -1,0 +1,3 @@
+["Horde Event"]
+	#How do players get notified of a horde event. 0: Off, 1: Chat, 2:Action Bar, 3:Title
+	eventNotifyMode = 3

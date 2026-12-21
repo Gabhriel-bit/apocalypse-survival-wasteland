@@ -1,0 +1,176 @@
+[
+  {
+    "entity": "minecraft:zombie",
+    "weight": 40,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:zombie_villager",
+    "weight": 6,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:husk",
+    "weight": 12,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:swampy",
+    "weight": 6,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:burned",
+    "weight": 5,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:frostbitten",
+    "weight": 5,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:undead_miner",
+    "weight": 6,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:mummy",
+    "weight": 4,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:zombie_lackey",
+    "weight": 4,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:decaying_zombie",
+    "weight": 8,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:barrel_zombie",
+    "weight": 5,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:zombie_bruiser",
+    "weight": 4,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:zombie_lumberjack",
+    "weight": 5,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:zombie_fisherman",
+    "weight": 4,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:zombie_clown",
+    "weight": 3,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:decrepit_skeleton",
+    "weight": 4,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:dread_hound",
+    "weight": 3,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:dead_beard",
+    "weight": 1,
+    "first_day": 28,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantmonsters:mutant_zombie",
+    "weight": 2,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantmonsters:mutant_skeleton",
+    "weight": 1,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:immortal",
+    "weight": 1,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:skeleton_thrasher",
+    "weight": 3,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantmonsters:mutant_creeper",
+    "weight": 1,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantmonsters:mutant_enderman",
+    "weight": 1,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:nightmare_stalker",
+    "weight": 2,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:lifestealer",
+    "weight": 1,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:door_knight",
+    "weight": 2,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:supreme_bonescaller",
+    "weight": 1,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "born_in_chaos_v1:fallen_chaos_knight",
+    "weight": 1,
+    "first_day": 70,
+    "last_day": 0
+  }
+]

@@ -1,0 +1,13 @@
+name = "Cinch's Abandoned Houses"
+filename = "cinchsabandonedhouses-Forge-Fabric-1.20.x-2.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7c345916b072442c85f431f4a7faac24c872203b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9694401
+project-id = 1278906

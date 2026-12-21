@@ -1,0 +1,55 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "tfmg"
+	group: ""
+	icon: "tfmg:steel_ingot"
+	id: "FB22ECD8C779A0A7"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["491E4DB2271CB8F5"]
+			description: ["Coque de carvão para o alto-forno."]
+			id: "93786A1AC289B466"
+			tasks: [{
+				count: 8L
+				id: "F700F996B9685102"
+				item: { Count: 1b, id: "tfmg:coal_coke" }
+				type: "item"
+			}]
+			title: "Coque"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["93786A1AC289B466"]
+			description: ["Aço do TFMG: necessário para munição pesada (.308, .338, .50 BMG)."]
+			id: "6E2BA5234E2D6DBC"
+			tasks: [{
+				count: 8L
+				id: "46C2D85011DCE4CB"
+				item: { Count: 1b, id: "tfmg:steel_ingot" }
+				type: "item"
+			}]
+			title: "Aço"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E2BA5234E2D6DBC"]
+			description: ["Combustível para os veículos do Immersive Vehicles."]
+			id: "9052CF11A33C115E"
+			tasks: [{
+				count: 1L
+				id: "3647EB58FD6D7803"
+				item: { Count: 1b, id: "tfmg:gasoline_bucket" }
+				type: "item"
+			}]
+			title: "Gasolina"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	title: "Fase 2 - The Factory Must Grow"
+}

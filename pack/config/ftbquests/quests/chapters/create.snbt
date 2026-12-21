@@ -1,0 +1,55 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "create"
+	group: ""
+	icon: "create:cogwheel"
+	id: "A2342087C3E31DF2"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["E6A9668C007E35BD"]
+			description: ["A base de toda a maquinaria do Create."]
+			id: "E3D2DA6DAE432619"
+			tasks: [{
+				count: 4L
+				id: "70EEA2E8F16F3D5D"
+				item: { Count: 1b, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			title: "Liga de andesito"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["E3D2DA6DAE432619"]
+			description: ["Latão libera as peças de precisão."]
+			id: "EF56425B89C02B8D"
+			tasks: [{
+				count: 4L
+				id: "008A2F9473958C36"
+				item: { Count: 1b, id: "create:brass_ingot" }
+				type: "item"
+			}]
+			title: "Latão"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["EF56425B89C02B8D"]
+			description: ["A Gun Smith Table exige latão e um mecanismo de precisão do Create."]
+			id: "491E4DB2271CB8F5"
+			tasks: [{
+				count: 1L
+				id: "6C3B86092E7DCA9A"
+				item: { Count: 1b, id: "tacz:gun_smith_table" }
+				type: "item"
+			}]
+			title: "Mesa de armeiro"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	title: "Fase 1 - Create"
+}

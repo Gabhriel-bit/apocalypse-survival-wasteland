@@ -1,0 +1,13 @@
+name = "Simple Hearts"
+filename = "simple_hearts-2.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c8042f8954bf276d88e3a18191bf6503e0eda23d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6009563
+project-id = 560419

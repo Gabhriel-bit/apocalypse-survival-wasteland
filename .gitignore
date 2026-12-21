@@ -1,0 +1,26 @@
+# Binário do packwiz, cache de jars dos mods e servidor de teste
+tools/
+test/
+
+# Zips exportados: vão como anexo das Releases do GitHub, não para o git
+dist/
+*.zip
+*.jar
+
+# Logs, saves e caches de execução
+*.log
+logs/
+crash-reports/
+saves/
+world/
+__pycache__/
+*.pyc
+.venv/
+
+# Segredos e arquivos locais
+.env
+*.local
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

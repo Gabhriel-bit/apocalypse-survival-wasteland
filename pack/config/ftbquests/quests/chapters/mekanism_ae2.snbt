@@ -1,0 +1,55 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "mekanism_ae2"
+	group: ""
+	icon: "mekanism:metallurgic_infuser"
+	id: "EFFCB68793501FE0"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["B8BE00AF44F30A95"]
+			description: ["Primeira máquina do Mekanism."]
+			id: "9598F391A72FB125"
+			tasks: [{
+				count: 1L
+				id: "9F8A965872B73281"
+				item: { Count: 1b, id: "mekanism:metallurgic_infuser" }
+				type: "item"
+			}]
+			title: "Infusor metalúrgico"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["9598F391A72FB125"]
+			description: ["Dobra o minério."]
+			id: "06E8ED7C6A32BE3A"
+			tasks: [{
+				count: 1L
+				id: "6A8D5CCB5B063D55"
+				item: { Count: 1b, id: "mekanism:enrichment_chamber" }
+				type: "item"
+			}]
+			title: "Câmara de enriquecimento"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["06E8ED7C6A32BE3A"]
+			description: ["O coração da rede do Applied Energistics 2."]
+			id: "C754345542CE528D"
+			tasks: [{
+				count: 1L
+				id: "FD2CA49D18D94302"
+				item: { Count: 1b, id: "ae2:controller" }
+				type: "item"
+			}]
+			title: "Controlador ME"
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+	title: "Fase 4 - Mekanism e AE2"
+}
