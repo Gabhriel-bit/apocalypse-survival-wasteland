@@ -130,11 +130,11 @@ hash = "649881a544ab55ea2234b40c4bf22e6493ea3cc75fd7637bacc397cee4af095c"
 
 [[files]]
 file = "config/serilum/collective.json"
-hash = "20f055374cb2d79437d3b17b6cc3ff25e54ee93acd3e051629fde74e42eafd01"
+hash = "468d3bb0099685382ac5208bef5f93507bd5c9301d53b5d7bbdbc275336fe8f5"
 
 [[files]]
 file = "config/serilum/treeharvester.json"
-hash = "7f13b84ac2acf0ba30aa12e109e534467794c85b915834bf56a46c90253980c9"
+hash = "2fe3758cec3b6f40a7d0c54bf461c180183af1990894e75b110ac67fc3ba0afd"
 
 [[files]]
 file = "defaultconfigs/ftbultimine/ftbultimine-server.snbt"
