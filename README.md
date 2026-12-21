@@ -1,6 +1,6 @@
-﻿# Apocalypse Survival
+# Apocalypse Survival
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32. Release 26.12.0.0.
+Modpack Minecraft 1.20.1 + Forge 47.4.32. Release 26.12.1.0 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), mobs que escalam com o tempo (Improved Mobs, Born in Chaos, Rotten Creatures, Mutant Monsters,
@@ -14,7 +14,7 @@ Champions), armas TaCZ dependentes da indústria (Create → TFMG → Immersive 
 | `pack/` | Projeto [packwiz](https://packwiz.infra.link/): `pack.toml`, `index.toml`, `mods/*.pw.toml` (projectID/fileID do CurseForge) |
 | `pack/config`, `pack/defaultconfigs`, `pack/kubejs` | Overrides do pack (vão para `overrides/` no zip) |
 | `scripts/` | Utilitários usados na montagem e no teste (Python) |
-| `docs/RELATORIO-26.12.0.0.md` | Relatório da release (mods, desvios, teste de servidor, licenças) |
+| `docs/CHANGELOG.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
 | `tools/`, `test/`, `dist/` | Ignorados no git: binário do packwiz, cache de jars, servidor de teste, zip exportado |
 
 ## Como gerar o zip do CurseForge
@@ -23,7 +23,7 @@ Champions), armas TaCZ dependentes da indústria (Create → TFMG → Immersive 
 # packwiz.exe em tools/ (https://nightly.link/packwiz/packwiz/workflows/go/main/Windows%2064-bit.zip)
 cd pack
 ../tools/packwiz.exe refresh
-../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.0.0.zip"
+../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.1.0.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
@@ -40,7 +40,7 @@ python -I scripts/sync_server.py pack tools/jarcache test/server   # copia mods 
 ```
 
 Mods marcados `side = "client"` (não vão para o servidor): Embeddium, Oculus, ImmediatelyFast, Entity Culling,
-Day Count, Xaero's Minimap, Xaero's World Map, AmbientSounds.
+Day Count, Xaero's Minimap, Xaero's World Map, AmbientSounds, Controlling, Searchables.
 
 ## Progressão e regras principais
 
@@ -50,6 +50,8 @@ Day Count, Xaero's Minimap, Xaero's World Map, AmbientSounds.
 - Gun Smith Table do TaCZ exige chapas de latão, engrenagens e mecanismo de precisão do Create.
 - Munição .308, .338 e .50 BMG exige aço (unificado para o aço do TFMG pelo Almost Unified).
 - Veículos rodam com gasolina, diesel e querosene do TFMG (sem lava).
+- Corte de árvore (Tree Harvester): com machado, quebrar um tronco derruba a árvore, as folhas somem e a muda é replantada; agachado corta só um tronco.
+- FTB Ultimine: até 64 blocos com custo de fome; troncos ficam fora do Ultimine (são do Tree Harvester).
 
 ## Versões
 
