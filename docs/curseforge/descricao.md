@@ -50,7 +50,7 @@ Immersive Vehicles (cars from the Official Content Pack and Trin Civil Pack) and
 - **Tree Harvester:** chopping one log with an axe fells the whole tree and replants the sapling. Sneak to cut a single log.
 - **FTB Ultimine:** up to 64 blocks, costs hunger.
 - **The Lost Cities** (wasteland profile): ruined cities everywhere, plus Structory and Cinch's Abandoned Houses.
-- **HUD:** Xaero's minimap at the top right, the current day below it, and a sidebar with the day, the next horde and the current zombie bonus.
+- **HUD:** Xaero's minimap at the top right, the current day below it, and a compact panel with the day, the next horde, the current zombie bonus and the difficulty.
 
 ## Difficulty curve
 
@@ -215,7 +215,7 @@ Apocalypse Survival - Wasteland é um modpack de sobrevivência pós-apocalípti
 - **Tecnologia:** Create → TFMG → Immersive Engineering → Mekanism e AE2, com quests do FTB Quests em cada etapa.
 - **Veículos:** Immersive Vehicles e Immersive Aircraft movidos a gasolina, diesel e querosene do TFMG.
 - **Mochilas e sobrevivência:** Sophisticated Backpacks e Storage, Lootr, Corpse, Legendary Survival Overhaul (temperatura, sede, dano por parte do corpo), Tree Harvester (corta a árvore inteira e replanta) e FTB Ultimine (até 64 blocos).
-- **HUD:** minimapa do Xaero no canto superior direito, "Dia N" logo abaixo e um placar lateral com o dia, a próxima horda e o bônus atual dos zumbis.
+- **HUD:** minimapa do Xaero no canto superior direito, "Dia N" logo abaixo e um painel compacto com o dia, a próxima horda, o bônus atual dos zumbis e a dificuldade.
 
 A tabela completa da curva de dificuldade está na seção em inglês acima.
 

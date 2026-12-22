@@ -74,7 +74,7 @@ hash = "2286d8d4811e2841c926cf6866a43f8d503b5f860c9b668eeb199d2bd3a892a2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/dia_zero.snbt"
-hash = "547ea862e191b53c87c104da65aa2c45cbee55e1e4625faf8a0551015df6d4f2"
+hash = "5ed260225e37bd0de65303fb707815d3b08b86067548529d481e1d46634932fd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engenharia_guerra.snbt"
@@ -211,6 +211,10 @@ hash = "06ba305673591475b31649405a0a868832a9e1dd35e1937589ec368a7aa44ee2"
 [[files]]
 file = "config/hordes/pack.mcmeta"
 hash = "e9273b84a8f7ee88f5b92f737e9e3b3b3394447372a52eaeff92255ad4f94a11"
+
+[[files]]
+file = "config/improvedmobs/client.toml"
+hash = "c604500349343ebdc988aa838bb3aff39bca82bbd291a6b04b620754dd3dd91d"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
@@ -702,7 +706,7 @@ hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "c59029339189b4ed819de2180fa950fe48e78fbae8776a8e316e08258fd0bd22"
+hash = "3d10eee5f12cd74e9718872b0cae0167733b0736172888a1edb2a81f078c8a33"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro.js"
@@ -771,6 +775,10 @@ hash = "d448e896eb226b662e5c38b4ffd50bc3ee32368b47a2167abe72b210514ef444"
 [[files]]
 file = "kubejs/startup_scripts/lazaro_itens.js"
 hash = "385ddfdb179276d6590ee6faac7e976a880cd8f1b65a633fcbb8bf286e9aefc7"
+
+[[files]]
+file = "kubejs/startup_scripts/mob_senses_hud.js"
+hash = "5366c004b41c48060bffb33ea1fe210c9b58876a154cbb7d858d7c45c2e27a3d"
 
 [[files]]
 file = "kubejs/startup_scripts/progressao_itens.js"
