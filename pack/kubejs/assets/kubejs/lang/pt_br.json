@@ -54,5 +54,7 @@
   "tooltip.kubejs.ammo_matrix_recipe.material.4": "Lixa azul",
   "tooltip.kubejs.ammo_matrix_recipe.produz": "Produz %s por lote",
   "tooltip.kubejs.ammo_matrix_recipe.cor": "Código de cor: %s",
-  "tooltip.kubejs.ammo_matrix_recipe.uso": "Vai no slot de receita da Ammo Matrix; é consumida a cada lote."
+  "tooltip.kubejs.ammo_matrix_recipe.uso": "Vai no slot de receita da Ammo Matrix; é consumida a cada lote.",
+  "item.kubejs.ammo_refill_card": "Ammo Refill Card",
+  "tag.item.kubejs.ammo_refill_ui": "Ammo Refill Card (interface)"
 }

@@ -1,0 +1,19 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue001": -8
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "kubejs:font/ammo_refill_gui.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue000"
+      ]
+    }
+  ]
+}

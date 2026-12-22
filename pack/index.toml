@@ -62,7 +62,7 @@ hash = "3d33b80f07381b3a49d469bc655158fc019cdcf538a167a7c785e21be5bfc558"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/a_rede.snbt"
-hash = "1105a33588a890447e458853dfbadf08bd960709bcfa3f747989b1d8cb8d598e"
+hash = "0825cb51d1412bcad5f7234f7c18977d9f4b5d7bbefa88fb298ee2c13102833f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/aco_petroleo.snbt"
@@ -82,7 +82,7 @@ hash = "bd9ee291ef3c62217ebc6c8d3f9bb7d192cfc0c0e0cae7ed3329f898fa51e7b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engrenagens.snbt"
-hash = "356a08ce6c030c2d897865d2e42c4bb00eb9d38d517fb68669a1f1090ccbc86a"
+hash = "39bc97b376a6a83eed0f9c5b86fa6094131cfc88517cd4698990df6a2335983c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/estradas_mortas.snbt"
@@ -297,12 +297,16 @@ file = "kubejs/assets/extraspecialcore/lang/pt_br.json"
 hash = "75195d26f00eb1a15e1934a069d9f4d16387b6a05c163a13d25ed8a30b4bc915"
 
 [[files]]
+file = "kubejs/assets/kubejs/font/ammo_refill.json"
+hash = "a062181c618d20430b4c179bbd37fb5389cf852c1300a4ba4bc610b412b7f9a3"
+
+[[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "da889c033a6aa7963d2a5829384467826b8d24fded2ac4e2328dc795ed66e4a5"
+hash = "09f3d764ce38b9940bc6bb950cd6fbb1f024362753b813455e7240c240b66da2"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "30b0cfebcaf9f3490b833ca50c9eef54f270da527da100feb119cc5d7a6b7805"
+hash = "93125c062fa42ab56f148e77f7ba340e50b9e9dc562731d24f89a46739a50f2d"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -311,6 +315,10 @@ hash = "8d5e8828668e9766c99a3f4a259d3a02132fae5fa32a394f2ccf95a02b56827f"
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix_on.json"
 hash = "4178fa4f723b8b968cfb146cfb492b6fdec4ad0fa929c9083c29bd5df394d140"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/ammo_refill_card.json"
+hash = "86d2220733a8d307631f0119ed8f5349518512f3d1c3c15af79cbd311e19fe24"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_bottom.png"
@@ -337,6 +345,10 @@ file = "kubejs/assets/kubejs/textures/block/ammo_matrix_top_on.png"
 hash = "37a95ee42972345e49c9f91beb75a86e204a9b20260036e4528c49f71818cef1"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/font/ammo_refill_gui.png"
+hash = "907fe0aabbd3c63f8c11062f47c40130bac652efddb34d6d8174ed9dd673d44d"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/gui/ammo_matrix.png"
 hash = "ae254316c1f43693f0a8f09650ad105698917fa12b6a9619e6bc1fa9f176bb8c"
 
@@ -359,6 +371,10 @@ hash = "3fb307f5ec806da907c60d0fac5c96b98bf19d9c57557c2c2091d3328e03b08b"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_4.png"
 hash = "278b6d50f6a5b40ded5aa9c929ad95e2d7489cf6b5eadded1007a43d453eb024"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ammo_refill_card.png"
+hash = "81abe1bb259d8a4bab60b740b002d98c7a0de9eea54f08a12f6f20bc8fcac728"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/amostra_bolhoso.png"
@@ -391,6 +407,74 @@ hash = "ff348b217fe9f1cf27dc6866633b0f65d859f8f4e4f2a20dfc518d9cd361a249"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/antigeno_lazaro.png"
 hash = "5415085fe2d6e58fdb252bef955a8c39dc1b86d0f280c9049f69b20ad57ea899"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_botao.png"
+hash = "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_desligado.png"
+hash = "3c9e70a618b19bc93aa0bc32df9d1c5bb9ef170765a44d91496b47686c988b2c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_ligado.png"
+hash = "4cbde17a435fed70e18f1fd682268e3c43d09f7c53aca95cf4961035870ba543"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_s_fora.png"
+hash = "b6906b5efc9f0522e9d47f48fcd4b68b6ea121697ba745d78dcfd267b76a6286"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_s_ok.png"
+hash = "9856e8872031ea657bbe1b8adbd063e4117a6ace9557259cd1a1fe53fd1372ca"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_s_sem.png"
+hash = "133f87da80b051b0020854611a14a6975bf1663c24a0a6b4837b4ce6c19e29b6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_f100.png"
+hash = "331695ab79fa7f808fc2946065b660d08d0b76dce6e664a1ee797a2e02df4f46"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_f50.png"
+hash = "088129b0d050473e677a7dd37cf8a0944279d9d397dcf54bebda036ea028e713"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_f75.png"
+hash = "bf341d091296a7a03a0d71eff1ea99c05a9c3e350957d962bc9b809fabff9a9d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_r0.png"
+hash = "8810f1ec31a7eb6de2e7386f217de8bc839aac5d858b10926c734e9019db127d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_r1024.png"
+hash = "cda4c2c79f2e51301e38f02c17290e68319e9e16f1043930e91335b23df86d05"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_r256.png"
+hash = "25d99960408b6f87a799ac58ac00f0e231538bdc4c7cc09952d4e6184cb1cd24"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_r64.png"
+hash = "8e270dfb3a77cf6f6b3265a1d5098da267d07e8fb0ce402d5009ea3e8ece6272"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_t10.png"
+hash = "7c8d35fcba8f00b9202d4b9341677aaf33af43091e0fd6b1cadb86fbfe9e9474"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_t25.png"
+hash = "1cdb9e58cb7841acfedcd7f1fc28ee93ebe3f0e7f3a53019e56bf578ff138f7e"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_t50.png"
+hash = "29ecc14e32f0d5001ac5d07806440ebd29f9c839dc081cccce365ce85f59e597"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_v_t75.png"
+hash = "2c052c891f737590cfa0adbf00dbf5dd812de43050919a635012ff9756fe7d36"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/cultura_viral.png"
@@ -489,6 +573,10 @@ file = "kubejs/client_scripts/ammo_matrix_jei.js"
 hash = "603093816c71ace5c16f3a7a7c90127802249d1c26efad8a1e82433c260b7530"
 
 [[files]]
+file = "kubejs/client_scripts/ammo_refill_jei.js"
+hash = "3eea10862f45ddc8a3bc6efef42254f9ff46a0308000c95ec62919e42445a2d2"
+
+[[files]]
 file = "kubejs/client_scripts/jei.js"
 hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
 
@@ -545,12 +633,20 @@ file = "kubejs/server_scripts/ambientacao.js"
 hash = "5f31cdae8e72b335d692abcb71751b7503183b6d1671fdd6a4807ec5e07c96bc"
 
 [[files]]
+file = "kubejs/server_scripts/ammo_box_receita.js"
+hash = "c8c8d51b9602cd06fe0f8ba8c4d4125726f03111f1a1f06ed920d7383a66229b"
+
+[[files]]
 file = "kubejs/server_scripts/ammo_matrix_maquina.js"
 hash = "24bd615f534a26a03ba257d8dba01adb9495f24a73b35d2c9ffa63eddeb896c4"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_receitas.js"
 hash = "bbf386c913d20fd949a0ab5c25bb37de0d4db3d8392cc24232a797cd1c1390fc"
+
+[[files]]
+file = "kubejs/server_scripts/ammo_refill.js"
+hash = "0a1bbe51e3a7c76d6016cb001ff197a870aa1ec91c45d141634fa5ffdde3f8c9"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -623,6 +719,10 @@ hash = "7d125fe71d9760e47e9a37eb42110bfc14e9c78293cdc5dd46a9e8241c27ce5d"
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
 hash = "8fe4cbe58d45fe7dc77315da8325d9044bd62d1eaced3b462ab58a7d8ed9612d"
+
+[[files]]
+file = "kubejs/startup_scripts/ammo_refill.js"
+hash = "5f463a3c31bfa15adf1921102f003f272ee6c35545fc1a0c3e203652ee732dd0"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
