@@ -139,12 +139,15 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
   pedido de autocraft (1 job por calibre, 1 box de quantidade, intervalo de 60 s). Box vazia recebe o calibre da arma
   na mão.
 - **Tela de configuração** (Shift + clique direito no terminal com o card, ou clique direito com o card na mão): menu
-  de baú do KubeJS com o fundo no estilo AE2 desenhado pelo título (fonte `kubejs:ammo_refill`, textura gerada por
-  `scripts/gen_ammo_refill_art.py`). Botão liga/desliga no padrão do AE2 (fundo de botão e ícones VALID/INVALID de
-  `ae2:textures/guis/states.png`), modo (inventário + hotbar / só hotbar / só o calibre da arma na mão), disparo
-  (10/25/50/75%), encher (50/75/100%), reserva (0/64/256/1.024), até 6 calibres (clique numa bala, box ou arma na cópia
-  do inventário), aviso e autocraft. A configuração fica na NBT do card. O inventário do jogador é devolvido na hora
-  (o `openChestGUI` do KubeJS tira os itens até a tela fechar; um crash com a tela aberta perderia tudo).
+  de baú do KubeJS com uma **HUD moderna** desenhada pelo título (fonte `kubejs:ammo_refill`, um fundo por estado da
+  rede, texturas de `scripts/gen_ammo_refill_art.py`; prévias antes x depois em `dist/preview-ammo-refill/hud-moderna/`,
+  revisadas em 3 rodadas de crítica). Tema escuro com o amarelo da Ammo Matrix só no que está escolhido; selo do estado
+  da rede (Rede OK / Fora de alcance / Sem rede / Sem terminal); botões do AE2 para liga/desliga (VALID/INVALID),
+  aviso e autocraft; Boxes em controle segmentado (inventário + hotbar / só hotbar / só o calibre da arma na mão);
+  barras com paradas clicáveis para disparo (10/25/50/75%), encher (50/75/100%) e reserva (0/64/256/1k); até 6
+  calibres em chips (clique numa bala, box ou arma na cópia do inventário). Poços semitransparentes mantêm o realce
+  do mouse. A configuração fica na NBT do card. O inventário do jogador é devolvido na hora (o `openChestGUI` do
+  KubeJS tira os itens até a tela fechar; um crash com a tela aberta perderia tudo).
 - **Receita do card** (capítulo 8): Wireless Receiver, Calculation e Engineering Processor, Advanced Card e Iron Ammo
   Storage do TaCZ.
 - **Quests**: capítulo 2 "Recarga na bancada" e "Ammo Storage" (opcional; ensina o clique com a box no bloco do TaCZ);

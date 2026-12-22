@@ -16,13 +16,12 @@ StartupEvents.registry('item', event => {
     event.create('ammo_refill_card').texture('kubejs:item/ammo_refill_card').maxStackSize(64)
   }
 
-  // Itens só de interface da tela de configuração (não aparecem no JEI nem no criativo).
+  // Itens só de interface da tela de configuração (não aparecem no JEI nem no criativo). Mesma lista de
+  // UI_ITENS em scripts/gen_ammo_refill_art.py (texturas) e AR_UI em server_scripts/ammo_refill.js.
   const ui = (id) => event.create(id).texture('kubejs:item/' + id).maxStackSize(64).tag('kubejs:ammo_refill_ui')
-  ui('ar_botao')
-  ui('ar_ligado')
-  ui('ar_desligado')
-  ;['t10', 't25', 't50', 't75', 'f50', 'f75', 'f100', 'r0', 'r64', 'r256', 'r1024'].forEach(v => ui('ar_v_' + v))
-  ;['ok', 'fora', 'sem'].forEach(v => ui('ar_s_' + v))
+  ;['vazio', 'power_on', 'power_off', 'aviso_on', 'aviso_off', 'craft_on', 'craft_off',
+    'modo_tudo', 'modo_hotbar', 'modo_arma', 'nivel', 'livre'].forEach(v => ui('ar_' + v))
+  ;['t10', 't25', 't50', 't75', 'f50', 'f75', 'f100', 'r0', 'r64', 'r256', 'r1024'].forEach(v => ui('ar_sel_' + v))
 })
 
 StartupEvents.postInit(event => {

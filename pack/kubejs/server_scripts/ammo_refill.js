@@ -381,9 +381,12 @@ ServerEvents.tick(event => {
 
 // ---------------------------------------------------------------- tela de configuração
 
-// Título = fundo da tela (glifo  da fonte kubejs:ammo_refill;  volta 8 px). Mesmo título = a tela só atualiza.
-function arTitulo() {
-  return Text.of('\uE001\uE000').font('kubejs:ammo_refill').white()
+// Título = fundo da tela (HUD escura): glifo da fonte kubejs:ammo_refill, um por estado da rede (o selo do estado faz
+// parte do fundo);  volta 8 px. Mesmo título = a tela só atualiza; outro estado = a tela reabre.
+// Fundo e itens: scripts/gen_ammo_refill_art.py (layout igual ao de arTela).
+const AR_GLIFOS = { ok: '\uE000', fora: '\uE002', sem: '\uE003', mao: '\uE004' }
+function arTitulo(estado) {
+  return Text.of('\uE001' + AR_GLIFOS[estado || 'ok']).font('kubejs:ammo_refill').white()
 }
 
 // O que a tela edita: { stack, cfg, gravar(cfg), terminal, slot } ou null se o item sumiu.
@@ -400,7 +403,7 @@ function arAlvo(player, ctx) {
   return { stack: s, cfg: arLerCfg(cfgTag), gravar: c => s.getOrCreateTag().put('AmmoRefill', arCfgTag(c)), terminal: false }
 }
 
-const AR_CORES = { white: 'white', green: 'green', gray: 'gray', red: 'red', yellow: 'yellow', dark_gray: 'darkGray', blue: 'blue', aqua: 'aqua' }
+const AR_CORES = { white: 'white', green: 'green', gray: 'gray', red: 'red', yellow: 'yellow', dark_gray: 'darkGray', blue: 'blue', aqua: 'aqua', gold: 'gold' }
 function arTxt(s, cor) {
   return Text.of(s)[AR_CORES[cor || 'white']]().italic(false)
 }
@@ -440,11 +443,19 @@ function arDevolverInventario(player) {
   player.inventoryMenu.sendAllDataToRemote()
 }
 
-function arProximo(lista, v, passo) {
-  let i = lista.indexOf(v)
-  if (i < 0) i = 0
-  return lista[Math.max(0, Math.min(lista.length - 1, i + passo))]
-}
+// Layout (slot (c, r) da parte de cima):
+//   r0: c0 liga/desliga, c1 aviso, c2 autocraft (botões do AE2); c3..c8 selo do estado da rede (no fundo)
+//   r1: Boxes (c3 tudo, c4 hotbar, c5 arma)    r2: Recarga (c3..c6)    r3: Encher (c3..c5)    r4: Reserva (c3..c6)
+//   r5: calibres (c3..c8)    embaixo: cópia do inventário (clique numa bala, box ou arma = pôr o calibre na lista)
+const AR_TELA_MODOS = ['tudo', 'hotbar', 'arma']
+const AR_TELA_BARRAS = [
+  { r: 2, lista: AR_DISPAROS, campo: 'disparo', p: 't', nome: v => 'Recarregar abaixo de ' + v + '%',
+    desc: ['A box é recarregada quando cai abaixo', 'desta porcentagem da capacidade', '(evita puxar da rede a cada tiro).'] },
+  { r: 3, lista: AR_ENCHER, campo: 'encher', p: 'f', nome: v => 'Encher até ' + v + '%',
+    desc: ['Até quanto encher a box (ferro 3, ouro 6', 'e diamante 9 pilhas do calibre).'] },
+  { r: 4, lista: AR_RESERVAS, campo: 'reserva', p: 'r', nome: v => 'Reserva: ' + v + ' balas na rede',
+    desc: ['O card nunca deixa a rede com menos que isto', 'de cada calibre (sobra para torres e', 'outros jogadores).'] }
+]
 
 function arTela(player, ctx) {
   let alvo = arAlvo(player, ctx)
@@ -460,6 +471,7 @@ function arTela(player, ctx) {
     rede = arRede(player, t)
     if (rede.estado === 'ok') estoque = arEstoque(rede.grid, AR_IActionSource.ofPlayer(player, rede.host))
   }
+  let estado = !alvo.terminal ? 'mao' : rede.estado === 'semrede' ? 'sem' : rede.estado === 'fora' ? 'fora' : 'ok'
   const mudar = fn => e => {
     let c = arAlvo(player, ctx)
     if (!c) { player.closeMenu(); return }
@@ -468,64 +480,68 @@ function arTela(player, ctx) {
     arTela(player, ctx)
   }
 
-  player.openChestGUI(arTitulo(), 6, gui => {
+  player.openChestGUI(arTitulo(estado), 6, gui => {
     gui.playerSlots = false
     const por = (x, y, stack, clique) => gui.slot(x, y, s => {
       s.item = stack
       if (clique) s.setLeftClicked(clique)
     })
+    const ui = id => 'kubejs:ar_' + id
 
-    // Estado: botão liga/desliga no padrão do AE2 (ar_ligado / ar_desligado), modo, rede
-    por(3, 0, arItemUi(cfg.on ? 'kubejs:ar_ligado' : 'kubejs:ar_desligado', arTxt(cfg.on ? 'Ligado' : 'Desligado', 'white'),
-      [arTxt('Clique: ' + (cfg.on ? 'desligar' : 'ligar'), 'dark_gray')]), mudar(c => { c.on = !c.on }))
-    let iconeModo = cfg.modo === 0 ? Item.of('minecraft:chest') : cfg.modo === 1 ? Item.of('minecraft:item_frame') :
-      (arCalibreDaArma(player.getMainHandItem()) ? player.getMainHandItem() : Item.of('minecraft:crossbow'))
-    por(4, 0, arItemUi(iconeModo, arTxt('Boxes: ' + AR_MODOS[cfg.modo], 'yellow'), [
-      arTxt('Inventário + hotbar / só a hotbar /', 'gray'), arTxt('só as boxes do calibre da arma na mão.', 'gray'),
-      arTxt('Box vazia recebe o calibre da arma na mão.', 'gray'), arTxt('Clique: trocar', 'dark_gray')]), mudar(c => { c.modo = (c.modo + 1) % 3 }))
-    let st = !alvo.terminal ? ['ar_s_sem', 'Card fora do terminal', 'red', ['Ponha o card num slot de upgrade do', 'Wireless Terminal (ou Wireless Crafting Terminal).']] :
-      rede.estado === 'semrede' ? ['ar_s_sem', 'Sem rede', 'red', ['Terminal sem link com um Wireless Access Point,', 'ou a rede está desligada.']] :
-      rede.estado === 'fora' ? ['ar_s_fora', 'Fora de alcance', 'red', ['Chegue mais perto do Wireless Access Point', '(Wireless Booster, Infinity Booster Card).']] :
-      ['ar_s_ok', 'Rede OK', 'green', ['Bateria do terminal: ' + Math.floor(Number(alvo.stack.getItem().getAECurrentPower(alvo.stack))) + ' AE']]
-    por(8, 0, arItemUi('kubejs:' + st[0], arTxt(st[1], st[2]), st[3].map(l => arTxt(l, 'gray'))), null)
+    // r0: botões do AE2 (liga/desliga, aviso, autocraft)
+    por(0, 0, arItemUi(ui(cfg.on ? 'power_on' : 'power_off'), arTxt(cfg.on ? 'Ligado' : 'Desligado', cfg.on ? 'green' : 'red'), [
+      arTxt('Recarrega as Ammo Boxes do inventário', 'gray'), arTxt('com munição da rede ME.', 'gray'),
+      arTxt('Clique: ' + (cfg.on ? 'desligar' : 'ligar'), 'dark_gray')]), mudar(c => { c.on = !c.on }))
+    por(1, 0, arItemUi(ui(cfg.aviso ? 'aviso_on' : 'aviso_off'), arTxt('Aviso sem munição: ' + (cfg.aviso ? 'ligado' : 'desligado'), cfg.aviso ? 'yellow' : 'gray'), [
+      arTxt('Sem munição na rede: aviso na barra de ação,', 'gray'), arTxt('com som, no máximo a cada 30 s.', 'gray'),
+      arTxt('Clique: ' + (cfg.aviso ? 'desligar' : 'ligar'), 'dark_gray')]), mudar(c => { c.aviso = !c.aviso }))
+    por(2, 0, arItemUi(ui(cfg.craft ? 'craft_on' : 'craft_off'), arTxt('Autocraft: ' + (cfg.craft ? 'ligado' : 'desligado'), cfg.craft ? 'aqua' : 'gray'), [
+      arTxt('Sem munição na rede: pede o craft se houver padrão', 'gray'), arTxt('(1 box de quantidade, no máximo a cada 60 s por calibre).', 'gray'),
+      arTxt('Clique: ' + (cfg.craft ? 'desligar' : 'ligar'), 'dark_gray')]), mudar(c => { c.craft = !c.craft }))
 
-    // Recarga, Encher, Reserva: [-] valor [+]
-    const linha = (r, lista, campo, idValor, nome, desc) => {
-      let v = cfg[campo]
-      por(3, r, arItemUi('kubejs:ar_botao', arTxt('−', 'white'), [arTxt(nome(arProximo(lista, v, -1)), 'gray')]), mudar(c => { c[campo] = arProximo(lista, c[campo], -1) }))
-      por(4, r, arItemUi('kubejs:ar_v_' + idValor(v), arTxt(nome(v), 'yellow'), desc.map(l => arTxt(l, 'gray'))), null)
-      por(5, r, arItemUi('kubejs:ar_botao', arTxt('+', 'white'), [arTxt(nome(arProximo(lista, v, 1)), 'gray')]), mudar(c => { c[campo] = arProximo(lista, c[campo], 1) }))
-    }
-    linha(1, AR_DISPAROS, 'disparo', v => 't' + v, v => 'Recarregar abaixo de ' + v + '%',
-      ['A box é recarregada quando cai abaixo desta', 'porcentagem da capacidade (evita puxar da rede a cada tiro).'])
-    linha(2, AR_ENCHER, 'encher', v => 'f' + v, v => 'Encher até ' + v + '%',
-      ['Até quanto encher a box (ferro 3, ouro 6 e', 'diamante 9 pilhas do calibre).'])
-    linha(3, AR_RESERVAS, 'reserva', v => 'r' + v, v => 'Reserva: ' + v + ' balas na rede',
-      ['O card nunca deixa a rede com menos que isto', 'de cada calibre (sobra para torres e outros jogadores).'])
+    // r0, c3..c8: selo do estado da rede (desenhado no fundo; aqui só o tooltip)
+    let st = estado === 'mao' ? ['Card fora do terminal', 'red', ['Ponha o card num slot de upgrade do', 'Wireless Terminal (ou Wireless Crafting Terminal).']] :
+      estado === 'sem' ? ['Sem rede', 'red', ['Terminal sem link com um Wireless Access Point,', 'ou a rede está desligada.']] :
+      estado === 'fora' ? ['Fora de alcance', 'gold', ['Chegue mais perto do Wireless Access Point', '(Wireless Booster, Infinity Booster Card).']] :
+      ['Rede OK', 'green', ['Bateria do terminal: ' + Math.floor(Number(alvo.stack.getItem().getAECurrentPower(alvo.stack))) + ' AE']]
+    let selo = arItemUi(ui('vazio'), arTxt(st[0], st[1]), st[2].map(l => arTxt(l, 'gray')))
+    for (let c = 3; c < 9; c++) por(c, 0, selo, null)
 
-    // Calibres permitidos (vazio = todos)
+    // r1: Boxes (controle segmentado)
+    AR_TELA_MODOS.forEach((m, k) => {
+      let sel = cfg.modo === k
+      por(3 + k, 1, arItemUi(ui(sel ? 'modo_' + m : 'vazio'), arTxt('Boxes: ' + AR_MODOS[k], sel ? 'yellow' : 'white'), [
+        arTxt('Quais Ammo Boxes o card recarrega.', 'gray'), arTxt('Box vazia recebe o calibre da arma na mão.', 'gray'),
+        arTxt(sel ? 'Escolhido' : 'Clique: escolher', 'dark_gray')]), sel ? null : mudar(c => { c.modo = k }))
+    })
+
+    // r2..r4: barras com as paradas (nível em amarelo até a escolhida)
+    AR_TELA_BARRAS.forEach(b => {
+      let iSel = b.lista.indexOf(cfg[b.campo])
+      b.lista.forEach((v, k) => {
+        let sel = k === iSel
+        let id = sel ? 'sel_' + b.p + v : k < iSel ? 'nivel' : 'vazio'
+        por(3 + k, b.r, arItemUi(ui(id), arTxt(b.nome(v), sel ? 'yellow' : 'white'),
+          b.desc.map(l => arTxt(l, 'gray')).concat([arTxt(sel ? 'Escolhido' : 'Clique: escolher', 'dark_gray')])),
+          sel ? null : mudar(c => { c[b.campo] = v }))
+      })
+    })
+
+    // r5: calibres permitidos (vazio = todos)
     for (let k = 0; k < AR_MAX_CALIBRES; k++) {
       let c = cfg.calibres[k]
       if (c) {
         let lore = [arTxt(arContarBoxes(player, c) + ' box(es) no inventário', 'gray')]
         if (estoque) lore.push(arTxt('Na rede ME: ' + arTotal(estoque, c), 'gray'))
         lore.push(arTxt('Clique: tirar da lista', 'blue'))
-        por(3 + k, 4, arItemUi(arBala(c), Text.of('').append(arNomeCalibre(c)), lore),
+        por(3 + k, 5, arItemUi(arBala(c), Text.of('').append(arNomeCalibre(c)), lore),
           mudar((cf) => { cf.calibres = cf.calibres.filter(x => x !== c) }))
       } else {
-        por(3 + k, 4, arItemUi('kubejs:ar_botao', arTxt('Calibre livre', 'gray'), [
+        por(3 + k, 5, arItemUi(ui('livre'), arTxt('Calibre livre', 'gray'), [
           arTxt(cfg.calibres.length === 0 ? 'Lista vazia: o card cuida de todos os calibres.' : 'Só os calibres da lista são recarregados.', 'gray'),
           arTxt('Para pôr: clique numa bala, box ou arma', 'blue'), arTxt('no inventário aqui embaixo.', 'blue')]), null)
       }
     }
-
-    // Sem bala: aviso, autocraft
-    por(3, 5, arItemUi(cfg.aviso ? 'minecraft:bell' : 'minecraft:gray_dye', arTxt('Aviso: ' + (cfg.aviso ? 'ligado' : 'desligado'), cfg.aviso ? 'yellow' : 'gray'), [
-      arTxt('Sem munição na rede: aviso na barra de ação,', 'gray'), arTxt('com som, no máximo a cada 30 s.', 'gray'), arTxt('Clique: trocar', 'dark_gray')]),
-      mudar(c => { c.aviso = !c.aviso }))
-    por(4, 5, arItemUi(cfg.craft ? 'ae2:crafting_card' : 'minecraft:gray_dye', arTxt('Autocraft: ' + (cfg.craft ? 'ligado' : 'desligado'), cfg.craft ? 'aqua' : 'gray'), [
-      arTxt('Sem munição na rede: pede o craft se houver padrão', 'gray'), arTxt('(1 box de quantidade, no máximo a cada 60 s por calibre).', 'gray'),
-      arTxt('Clique: trocar', 'dark_gray')]), mudar(c => { c.craft = !c.craft }))
 
     // Cópia do inventário: clique numa bala, box ou arma = pôr o calibre na lista
     let inv = player.getInventory()
