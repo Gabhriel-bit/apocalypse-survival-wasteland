@@ -281,6 +281,10 @@ file = "kubejs/server_scripts/drops.js"
 hash = "d78cc96f73d747684b9b800ffb94f530963f62abb4030cc1c03cd87dd26c577c"
 
 [[files]]
+file = "kubejs/server_scripts/ferro_fundido.js"
+hash = "69a27beb9e37a780a5b1d4dae0dee909b79d53ea746fcd0e6843ca230b9b49e8"
+
+[[files]]
 file = "kubejs/server_scripts/hud_dias.js"
 hash = "eff2073a26df4fb05edaabb36fdb4d1e70fcee76ffaaaf01ee6380d7de74ed11"
 

@@ -52,6 +52,16 @@
   mundos somem ao carregar.
 - `scripts/sync_server.py` também copia `pack/ldlib` para o servidor de teste.
 
+### Cast Iron do TFMG sem Blaze Burner — `kubejs/server_scripts/ferro_fundido.js`
+- A única receita do Cast Iron Ingot do TFMG era Compacting do Create **com calor** (Blaze Burner), e o blaze só existe
+  nas fortalezas do Nether. Duas receitas novas, sem calor e um pouco mais caras:
+  - **Mixing do Create sem calor**: 1 lingote de ferro + 2 carvões (ou carvão vegetal) + 1 areia → 1 Cast Iron Ingot.
+    A areia (o silício do ferro fundido) deixa a combinação diferente do aço do Create Big Cannons (Mixing aquecido,
+    2 ferros + 1 carvão).
+  - **Metallurgic Infuser do Mekanism**: 1 pó de ferro + 20 de carbono → 1 Cast Iron Ingot (lingote de ferro + carbono
+    já é o Enriched Iron).
+- Bloco e pepitas de Cast Iron do TFMG sem mudança.
+
 ### Opções padrão
 - **Tutorial de movimento desligado** (o aviso "Use W A S D para se mover" ao entrar no mundo):
   `config/defaultoptions/options.txt` com `tutorialStep:none`, aplicado pelo Default Options só quando o jogador ainda
