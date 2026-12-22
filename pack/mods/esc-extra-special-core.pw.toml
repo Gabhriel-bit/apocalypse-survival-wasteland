@@ -1,0 +1,13 @@
+name = "[ESC] Extra Special Core"
+filename = "extraspecialcore-2.1.1-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9b0c3f9677c3f88a791dface7ea72494311a187d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9702811
+project-id = 1535889

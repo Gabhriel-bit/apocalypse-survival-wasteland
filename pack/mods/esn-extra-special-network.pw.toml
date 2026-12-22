@@ -1,0 +1,13 @@
+name = "[ESN] Extra Special Network"
+filename = "esn-1.0.2+1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1006cd32a1d0846d7d23a0b30c37f1eb66af4f74"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8895575
+project-id = 1691622

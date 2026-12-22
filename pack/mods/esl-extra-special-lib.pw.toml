@@ -1,0 +1,13 @@
+name = "[ESL] Extra Special LIB"
+filename = "extraspeciallib-1.2.0+1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ff27d33aefcc1c92340745a206d63e7b097babb8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9304460
+project-id = 1655957

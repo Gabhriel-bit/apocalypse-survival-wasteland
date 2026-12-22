@@ -1,0 +1,115 @@
+
+#General settings
+[general]
+	#A list of buildings that are safe(r)
+	excludedBuildings = []
+	#List of mobs that can spawn in buildings together with their rarity
+	mobs = [".30=minecraft:zombie", ".15=minecraft:husk", ".10=minecraft:zombie_villager", ".08=rottencreatures:swampy", ".06=rottencreatures:undead_miner", ".05=rottencreatures:burned", ".05=rottencreatures:frostbitten", ".05=rottencreatures:zombie_lackey", ".04=rottencreatures:mummy", ".05=mutantszombies:crawler", ".03=mutantszombies:blister_zombie", ".02=mutantszombies:split_head_zombie", ".02=mutantszombies:spitter"]
+	#List of weapons that the mobs can have together with their rarity
+	randomWeapons = [".55=null", ".25=minecraft:iron_shovel", ".12=minecraft:iron_sword", ".08=minecraft:iron_axe"]
+	#List of helmets that the mobs can have together with their rarity
+	randomHelmets = [".70=null", ".20=minecraft:leather_helmet", ".08=minecraft:chainmail_helmet", ".02=minecraft:iron_helmet"]
+	#List of chestplates that the mobs can have together with their rarity
+	randomChestplates = [".75=null", ".17=minecraft:leather_chestplate", ".06=minecraft:chainmail_chestplate", ".02=minecraft:iron_chestplate"]
+	#List of leggings that the mobs can have together with their rarity
+	randomLeggings = [".75=null", ".17=minecraft:leather_leggings", ".06=minecraft:chainmail_leggings", ".02=minecraft:iron_leggings"]
+	#List of boots that the mobs can have together with their rarity
+	randomBoots = [".75=null", ".17=minecraft:leather_boots", ".06=minecraft:chainmail_boots", ".02=minecraft:iron_boots"]
+	#List of effects that a mob can have. Note that multiple effects are possible
+	randomEffects = []
+	#List of console commands to execute the first time a building is entered
+	commandFirstTime = []
+	#List of console commands to execute every time a building is entered
+	commandEntered = []
+	#List of console commands to execute when a building is cleared
+	commandCleared = ["scoreboard players add @s apoc_predios 1"]
+	#This message is given when the player tries to open a chest in a haunted building
+	messageUnsafeBuilding = "§eO prédio ainda não está seguro!"
+	#This message is given when the player enters a haunted building for the first time
+	messageBuildingHaunted = "§eEste prédio está infestado. Cuidado!"
+	#This message is given when the player enters a haunted building after at least 'messageInterval' ticks have passed. Use <same> to have the same message as the first time
+	messageBuildingHauntedRepeat = "<same>"
+	#This message is given when the player clears a building
+	messageBuildingCleared = "§aO prédio parece bem mais seguro agora!"
+	#This message is given when the player is halfway clearing a building
+	messageBuildingHalfway = "§eMetade do caminho! Continue!"
+	#The delay (in ticks) before a new 'haunted' message is given to the player
+	#Range: 1 ~ 1000000
+	messageInterval = 12000
+	#The amount of ticks that the server waits before checking for new spawns
+	#Range: 1 ~ 1000000
+	serverTickTimeout = 200
+	#If this is true, Lost Souls are counted across the entire building and spawnMaxInBuilding is used instead of spawnMaxNearby/spawnMaxNearbyRadius.
+	useChunkCheck = false
+	#The maximum number of Lost Souls that can be alive at once in a building or multibuilding when useChunkCheck is enabled
+	#Range: 1 ~ 10000
+	spawnMaxInBuilding = 15
+	#The maximum amount of entities that can spawn near each other (of the same type)
+	#Range: 1 ~ 200
+	spawnMaxNearby = 6
+	#The radius for checking maximum amount of entities can spawn in an area.
+	#Range: 1 ~ 128
+	spawnMaxNearbyRadius = 8
+	#The minimum distance between the player and newly spawned mobs
+	#Range: 0.0 ~ 128.0
+	minSpawnDistance = 8.0
+	#The maximum distance between the player and newly spawned mobs
+	#Range: 0.0 ~ 128.0
+	maxSpawnDistance = 16.0
+	#The minimum health bonus that the mob will get
+	#Range: 0.009999999776482582 ~ 10000.0
+	minHealthBonus = 1.0
+	#The maximum health bonus that the mob will get
+	#Range: 0.009999999776482582 ~ 10000.0
+	maxHealthBonus = 1.0
+	#The minimum damage bonus that the mob will get
+	#Range: 0.009999999776482582 ~ 10000.0
+	minDamageBonus = 1.0
+	#The maximum damage bonus that the mob will get
+	#Range: 0.009999999776482582 ~ 10000.0
+	maxDamageBonus = 1.0
+	#The chance that a building is haunted
+	#Range: 0.0 ~ 1.0
+	hauntedChance = 0.6
+	#Makes 'hauntedChance' relative to the number of chunks in a multibuilding. 0 means that it is the same. 1 means that it multiplies by the number of chunks in the building
+	#Range: 0.0 ~ 100.0
+	hauntedChanceMultiplier = 0.30000001192092896
+	#The minimum amount of mobs that are spawned by a haunted building
+	#Range: 1 ~ 10000
+	minMobs = 10
+	#Makes 'minMobs' relative to the number of chunks in a multibuilding. 0 means that it is the same. 1 means that it multiplies by the number of chunks in the building
+	#Range: 0.0 ~ 100.0
+	minMobsMultiplier = 0.30000001192092896
+	#The maximum amount of mobs that are spawned by a haunted building
+	#Range: 1 ~ 10000
+	maxMobs = 30
+	#Makes 'maxMobs' relative to the number of chunks in a multibuilding. 0 means that it is the same. 1 means that it multiplies by the number of chunks in the building
+	#Range: 0.0 ~ 100.0
+	maxMobsMultiplier = 0.30000001192092896
+	#The chance that a building is haunted. This version is used in case the building is in a Lost City sphere
+	#Range: 0.0 ~ 1.0
+	sphereHauntedChance = 0.800000011920929
+	#The minimum amount of mobs that are spawned by a haunted building. This version is used in case the building is in a Lost City sphere
+	#Range: 1 ~ 10000
+	sphereMinMobs = 10
+	#The maximum amount of mobs that are spawned by a haunted building. This version is used in case the building is in a Lost City sphere
+	#Range: 1 ~ 10000
+	sphereMaxMobs = 50
+	#Also apply the mob's own spawn obstruction check. Some mobs reject water.
+	checkValidSpawn = false
+	#Spawn Lost Souls only in water. Choose aquatic mobs in the mobs list.
+	#A building data pack can override this with spawninwater.
+	spawnInWater = false
+	#Require a block below the spawn position. Underwater, the block must have a sturdy top face.
+	spawnOnBlock = false
+	#If this is true then the player will be notified when a building is cleared
+	announceCleared = true
+	#If this is true then the player will be notified when he or she enters a haunted building
+	announceEnter = true
+	#If this is true then the player will get a message when he/she tries to open a locked chest
+	announceChestLocked = true
+	#If this is true then all chests will be locked until the building is cleared
+	lockChestsUntilCleared = true
+	#This option is only useful when 'lockChestsUntilCleared'. If true only vanilla chests will be locked. Otherwise all tile entities are locked
+	lockOnlyChests = true
+
