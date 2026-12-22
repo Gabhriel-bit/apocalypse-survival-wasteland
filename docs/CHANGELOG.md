@@ -17,6 +17,14 @@ Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai 
     já é o Enriched Iron).
 - Bloco e pepitas de Cast Iron do TFMG sem mudança.
 
+### Large Gunpowder Pile no Osmium Compressor — `kubejs/server_scripts/polvora.js`
+- Receita alternativa do Large Gunpowder Pile (Create TaCZ Auto) no Osmium Compressor do Mekanism: **6 pólvoras** (a
+  mesma quantidade do Compacting original do Create) + **Oxigênio** no lugar do Osmium.
+- O Compressing do Mekanism sempre exige um gás de entrada (não aceita receita sem gás nem com 0); o Oxigênio está no
+  mínimo que o tipo aceita (1 mB por tick, 200 mB por operação sem upgrades). Sai do Electrolytic Separator com água,
+  ou de pederneira (flint) direto no slot de gás do compressor (1 flint = 10 mB, 20 por pilha). Não fica mais barata
+  que a original: mesma pólvora, mais o gás e a energia.
+
 ### Opções padrão
 - **Tutorial de movimento desligado** (o aviso "Use W A S D para se mover" ao entrar no mundo):
   `config/defaultoptions/options.txt` com `tutorialStep:none`, aplicado pelo Default Options só quando o jogador ainda

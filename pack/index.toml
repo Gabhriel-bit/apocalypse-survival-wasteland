@@ -229,6 +229,10 @@ file = "kubejs/server_scripts/municao_ae2.js"
 hash = "54092cbf9b6151778d6261ce45ced7ae720d3827a3c5841e49a7462810447e7c"
 
 [[files]]
+file = "kubejs/server_scripts/polvora.js"
+hash = "c2ea60d0e288c6aceeabfd2a004482558f47b6c453a82195a3b32e571cc1706f"
+
+[[files]]
 file = "kubejs/server_scripts/receitas.js"
 hash = "28a7b20b2a98ed721ff942b5a0975d657c1ae6cc152975fcbc72274816d2773a"
 
