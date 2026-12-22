@@ -1,6 +1,8 @@
-# Apocalypse Survival
+# Apocalypse Survival: Wasteland
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32. Release 26.12.2.0 (histórico em `docs/CHANGELOG.md`).
+CurseForge: <https://www.curseforge.com/projects/1893414> · Releases com o zip de cada versão: <https://github.com/Gabhriel-bit/apocalypse-survival-wasteland/releases>
+
+Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.3.0 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,
@@ -14,7 +16,8 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 | `pack/` | Projeto [packwiz](https://packwiz.infra.link/): `pack.toml`, `index.toml`, `mods/*.pw.toml` (projectID/fileID do CurseForge) |
 | `pack/config`, `pack/defaultconfigs`, `pack/kubejs` | Overrides do pack (vão para `overrides/` no zip) |
 | `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas e `gen_quests.py` as quests |
-| `art/` | Capa do pack |
+| `art/` | Capa do pack (1024×1024) e logo do CurseForge (`apocalypse-survival-logo-400.png`, 400×400) |
+| `docs/curseforge/` | Kit de publicação no CurseForge: resumo, descrição, passo a passo e changelogs por versão |
 | `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
 | `tools/`, `test/`, `dist/` | Ignorados no git: binário do packwiz, cache de jars, servidor de teste, zip exportado |
 
@@ -24,11 +27,15 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 # packwiz.exe em tools/ (https://nightly.link/packwiz/packwiz/workflows/go/main/Windows%2064-bit.zip)
 cd pack
 ../tools/packwiz.exe refresh
-../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.2.0.zip"
+../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.3.0.zip"
+cd ..
+# o packwiz sempre grava "projectID": 0; o CurseForge recusa se não for o ID do projeto
+python -I scripts/cf_manifest.py --project-id 1893414 "dist/Apocalypse Survival-26.12.3.0.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
-("Create Custom Profile" → "Import").
+("Create Custom Profile" → "Import"). Para publicar no CurseForge, siga `docs/curseforge/passo-a-passo.md`;
+`scripts/cf_manifest.py` ajusta `author`/`projectID` do manifest de zips já exportados.
 
 ## Como testar um servidor local
 
@@ -45,11 +52,16 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
 
 ## Progressão e regras principais
 
-- Horda a cada 7 dias (dias 7, 14, 21…), começa à meia-noite, sem dormir durante a horda.
+- Horda a cada 7 dias (dias 7, 14, 21…), começa à meia-noite, sem dormir durante a horda. São 6 ondas de
+  `20 + 8 × (dia ÷ 7)` zumbis (100 por onda no dia 70, teto 160 por onda), no máximo 250 vivos por jogador;
+  em grupo cada onda encolhe 25% por jogador próximo.
+- Dificuldade pelo dia do mundo (tabela completa em `docs/CHANGELOG.md`, 26.12.3.0): zumbis e mutantes nascem com
+  +10% de vida, +5% de dano e +0,5 de armadura a cada 10 dias (teto no dia 150: +150% / +75% / +7,5),
+  elites do Champions de 1% (T1) a 20% (T1–T5), e spawn noturno extra do In Control a partir dos dias 30 e 60.
   - dias 0+: zumbis vanilla + Rotten Creatures; 21+: zombie player e mutações leves (Mutants and Zombies);
     42+: rotten mutant e mutant zombie; 70+: mutant brute, immortal, dead beard.
 - Só zumbis: o In Control nega qualquer outro hostil no Overworld (Nether e End vanilla); mutantes grandes só a partir do dia 21; sem phantoms nem patrulhas.
-- HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e sidebar com "Dia X" / "Próxima horda: dia Y".
+- HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e sidebar com "Dia X" / "Próxima horda: dia Y" / bônus atual dos zumbis.
 - Teclas padrão sem conflitos via Default Options (`config/defaultoptions/keybindings.txt`); shaders do Oculus em F6/F7.
 - Gun Smith Table do TaCZ exige chapas de latão, engrenagens e mecanismo de precisão do Create.
 - Armas em 4 tiers (tabela em `docs/TIERS.md`): T1 ferro + latão, T2 aço do TFMG + mecanismos, T3 peças do Immersive Engineering, T4 Mekanism + Núcleo Mutante (drop de mutantes e de noites de horda). Miras fortes e supressores também.
@@ -69,6 +81,30 @@ O pack usa o esquema `AA.MM.X.Y`:
 - `Y`: correção sem conteúdo novo (configs, hashes, empacotamento), começando em 0.
 
 Cada versão tem a tag `vAA.MM.X.Y` e uma Release no GitHub com o zip do CurseForge anexado.
+
+## Fluxo de release
+
+Cada versão nova entra em `main` por pull request:
+
+1. Criar a branch `release/<versão>` a partir de `main` (ex.: `release/26.12.4.0`).
+2. Fazer as mudanças do pack, subir `version` em `pack/pack.toml`, rodar `packwiz refresh` e escrever
+   `docs/CHANGELOG.md` e `docs/curseforge/changelogs/<versão>.md`.
+3. Gerar o zip em `dist/` (seção "Como gerar o zip do CurseForge"); ele fica fora do git.
+4. Abrir a PR para `main` com título `<versão>` e descrição do que foi feito (base: o changelog) e fazer o merge
+   com merge commit.
+5. Criar a tag `v<versão>` no merge e a Release do GitHub com título `<versão>`, o changelog da versão como texto
+   e o zip anexado. Enquanto a versão não estiver no CurseForge, marcar como pre-release.
+6. Enviar o mesmo zip ao CurseForge (`docs/curseforge/passo-a-passo.md`).
+
+```sh
+git switch -c release/26.12.4.0 origin/main
+# ... mudanças, commits ...
+git push -u origin release/26.12.4.0
+gh pr create --base main --title "26.12.4.0" --body-file descricao-da-pr.md
+gh pr merge --merge
+gh release create v26.12.4.0 --target main --title "26.12.4.0" \
+  --notes-file docs/curseforge/changelogs/26.12.4.0.md "dist/Apocalypse Survival-26.12.4.0.zip"
+```
 
 ## Licença
 

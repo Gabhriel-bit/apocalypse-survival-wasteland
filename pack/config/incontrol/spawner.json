@@ -1,0 +1,56 @@
+[
+  {
+    "phase": ["apoc_noite", "apoc_dia30"],
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:husk",
+      "minecraft:zombie_villager",
+      "mutantszombies:crawler",
+      "rottencreatures:swampy"
+    ],
+    "weights": [6, 2, 1, 1, 1],
+    "persecond": 0.25,
+    "attempts": 12,
+    "amount": {
+      "minimum": 2,
+      "maximum": 5,
+      "groupdistance": 6
+    },
+    "conditions": {
+      "dimension": ["minecraft:overworld", "lostcities:lostcity"],
+      "mindist": 24,
+      "maxdist": 64,
+      "maxthis": 50,
+      "maxlocal": 14,
+      "maxhostile": 140
+    }
+  },
+  {
+    "phase": ["apoc_noite", "apoc_dia60"],
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:husk",
+      "hordes:zombie_player",
+      "mutantszombies:crawler",
+      "mutantszombies:split_head_zombie",
+      "mutantszombies:spitter",
+      "mutantszombies:zombie_brute"
+    ],
+    "weights": [6, 2, 1, 2, 1, 1, 1],
+    "persecond": 0.3,
+    "attempts": 12,
+    "amount": {
+      "minimum": 3,
+      "maximum": 7,
+      "groupdistance": 6
+    },
+    "conditions": {
+      "dimension": ["minecraft:overworld", "lostcities:lostcity"],
+      "mindist": 24,
+      "maxdist": 64,
+      "maxthis": 70,
+      "maxlocal": 20,
+      "maxhostile": 190
+    }
+  }
+]

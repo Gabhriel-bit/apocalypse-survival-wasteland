@@ -1,0 +1,187 @@
+[
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 20,
+    "conditions": []
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 28,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 6
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 36,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 13
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 44,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 20
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 52,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 27
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 60,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 34
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 68,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 41
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 76,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 48
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 84,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 55
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 92,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 62
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 100,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 69
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 108,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 76
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 116,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 83
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 124,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 90
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 132,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 97
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 140,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 104
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 148,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 111
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 156,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 118
+      }
+    ]
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 160,
+    "conditions": [
+      {
+        "name": "hordes:day",
+        "value": 125
+      }
+    ]
+  }
+]

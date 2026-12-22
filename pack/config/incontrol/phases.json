@@ -1,0 +1,21 @@
+[
+  {
+    "name": "apoc_noite",
+    "conditions": {
+      "mintime": 13000,
+      "maxtime": 23000
+    }
+  },
+  {
+    "name": "apoc_dia30",
+    "conditions": {
+      "mindaycount": 30
+    }
+  },
+  {
+    "name": "apoc_dia60",
+    "conditions": {
+      "mindaycount": 60
+    }
+  }
+]

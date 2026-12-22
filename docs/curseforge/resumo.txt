@@ -1,0 +1,7 @@
+SUMMARY do projeto "Apocalypse Survival - Wasteland" (campo "Summary"; o CurseForge exige inglês primeiro, então cole só a versão em inglês)
+
+EN (200 caracteres):
+Post-apocalyptic zombie survival in ruined cities: hordes that grow every 7 days, zombies that get stronger each day, tiered TaCZ guns built with Create, TFMG, IE and Mekanism, plus cars and aircraft.
+
+PT (205 caracteres; para referência ou uso fora do CurseForge):
+Sobrevivência pós-apocalíptica com zumbis em cidades em ruínas: hordas que crescem a cada 7 dias, zumbis mais fortes a cada dia, armas TaCZ em tiers feitas com Create, TFMG, IE e Mekanism, carros e aviões.
