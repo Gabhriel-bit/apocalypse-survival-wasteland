@@ -3,10 +3,10 @@
 // Vale para zumbis e mutantes que nascem (spawn natural, horda, spawner do In Control, /summon, conversão).
 // Cada mob é escalado uma vez só, no dia em que nasce (marca 'apoc_dif' no persistentData).
 //
-// 1) Atributos, em degraus de 10 dias (passo = floor(dia / 10), teto de 15 passos = dia 150):
-//      vida      +10% por passo (multiply_base)  -> teto +150%
-//      dano      +5% por passo  (multiply_base)  -> teto +75%
-//      armadura  +0,5 por passo (addition)       -> teto +7,5
+// 1) Atributos, em degraus de 10 dias (26.12.5.0: curva esticada até o dia 400, tabela em docs/PROGRESSAO.md):
+//      dias 0–150 (passo = floor(dia / 10), até 15):      vida +10%, dano +5%, armadura +0,5 por passo
+//      dias 150–400 (passo extra = floor((dia-150) / 10), até 25): vida +4%, dano +2%, armadura +0,18 por passo
+//      dia 150: vida +150%, dano +75%, armadura +7,5   |   dia 400 (teto): vida +250%, dano +125%, armadura +12
 //    O Improved Mobs continua com a dificuldade dele (velocidade, resistência a knockback e a magia,
 //    equipamento, quebrar blocos), mas a escala de vida e dano dele foi zerada em
 //    config/improvedmobs/common.toml para não somar com esta.
@@ -22,6 +22,12 @@ const DIF_MAX_PASSOS = 15
 const DIF_VIDA_POR_PASSO = 0.10
 const DIF_DANO_POR_PASSO = 0.05
 const DIF_ARMADURA_POR_PASSO = 0.5
+// depois do dia 150: metade da inclinação (um pouco menos na vida), até o dia 400
+const DIF_DIA_FASE2 = 150
+const DIF_MAX_PASSOS_FASE2 = 25
+const DIF_VIDA_FASE2 = 0.04
+const DIF_DANO_FASE2 = 0.02
+const DIF_ARMADURA_FASE2 = 0.18
 
 let DIF_ZUMBIS = {}
 ;[
@@ -41,6 +47,8 @@ const DIF_SEM_ELITE = { 'minecraft:zoglin': true }
 
 // Elites: [dia mínimo, chance, pesos dos tiers 1..5]
 const DIF_ELITES = [
+  [300, 0.30, [25, 25, 24, 16, 10]],
+  [200, 0.25, [30, 27, 22, 14, 7]],
   [120, 0.20, [40, 28, 18, 10, 4]],
   [90, 0.16, [45, 30, 17, 8, 0]],
   [60, 0.12, [55, 30, 15, 0, 0]],
@@ -67,6 +75,20 @@ function difPassos(dia) {
   return Math.min(Math.floor(dia / DIF_PASSO_DIAS), DIF_MAX_PASSOS)
 }
 
+function difPassos2(dia) {
+  if (dia <= DIF_DIA_FASE2) return 0
+  return Math.min(Math.floor((dia - DIF_DIA_FASE2) / DIF_PASSO_DIAS), DIF_MAX_PASSOS_FASE2)
+}
+
+// bônus total do dia: [vida, dano, armadura] (vida e dano em fração: 1.5 = +150%). Usado também pelo hud_dias.js.
+function difBonus(dia) {
+  let p = difPassos(dia)
+  let q = difPassos2(dia)
+  return [p * DIF_VIDA_POR_PASSO + q * DIF_VIDA_FASE2,
+    p * DIF_DANO_POR_PASSO + q * DIF_DANO_FASE2,
+    p * DIF_ARMADURA_POR_PASSO + q * DIF_ARMADURA_FASE2]
+}
+
 function difElite(dia) {
   for (let i = 0; i < DIF_ELITES.length; i++) {
     if (dia >= DIF_ELITES[i][0]) return DIF_ELITES[i]
@@ -85,11 +107,12 @@ function difSorteiaTier(pesos) {
   return 1
 }
 
-function difAplicaAtributos(entity, passos) {
-  if (passos <= 0) return
-  entity.modifyAttribute($Attributes.MAX_HEALTH, 'apoc_dif_vida', passos * DIF_VIDA_POR_PASSO, $Operation.MULTIPLY_BASE)
-  entity.modifyAttribute($Attributes.ATTACK_DAMAGE, 'apoc_dif_dano', passos * DIF_DANO_POR_PASSO, $Operation.MULTIPLY_BASE)
-  entity.modifyAttribute($Attributes.ARMOR, 'apoc_dif_armadura', passos * DIF_ARMADURA_POR_PASSO, $Operation.ADDITION)
+function difAplicaAtributos(entity, dia) {
+  let b = difBonus(dia)
+  if (b[0] <= 0) return
+  entity.modifyAttribute($Attributes.MAX_HEALTH, 'apoc_dif_vida', b[0], $Operation.MULTIPLY_BASE)
+  entity.modifyAttribute($Attributes.ATTACK_DAMAGE, 'apoc_dif_dano', b[1], $Operation.MULTIPLY_BASE)
+  entity.modifyAttribute($Attributes.ARMOR, 'apoc_dif_armadura', b[2], $Operation.ADDITION)
   entity.setHealth(entity.getMaxHealth())
 }
 
@@ -144,7 +167,7 @@ EntityEvents.spawned(event => {
   pd.putBoolean('apoc_dif', true)
   let dia = difDia(entity.server)
   pd.putInt('apoc_dif_dia', dia)
-  difAplicaAtributos(entity, difPassos(dia))
+  difAplicaAtributos(entity, dia)
   if (!DIF_SEM_ELITE[id]) difTentaElite(entity, dia)
 })
 

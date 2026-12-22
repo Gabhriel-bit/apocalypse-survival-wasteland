@@ -17,5 +17,17 @@
     "conditions": {
       "mindaycount": 60
     }
+  },
+  {
+    "name": "apoc_dia120",
+    "conditions": {
+      "mindaycount": 120
+    }
+  },
+  {
+    "name": "apoc_dia200",
+    "conditions": {
+      "mindaycount": 200
+    }
   }
 ]

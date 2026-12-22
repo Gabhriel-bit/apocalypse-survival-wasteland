@@ -1,0 +1,160 @@
+# Progressão (26.12.5.0): campanha, Projetos, stages, curva até o dia 400
+
+Arquivos:
+- `scripts/gen_quests.py` gera o livro (FTB Quests) com IDs determinísticos (sha1 da chave `capítulo/quest`). Rodar: `python -I scripts/gen_quests.py pack/config/ftbquests/quests tools/ids.json`.
+- `pack/kubejs/server_scripts/progressao.js`: stages automáticos e drops de Projeto.
+- `pack/kubejs/server_scripts/projetos.js`: receitas dos Projetos e gates entre mods.
+- `pack/kubejs/startup_scripts/progressao_itens.js`: itens (Projetos e Kits de Armeiro).
+- `dificuldade.js`, `tier_mundo.js`, The Hordes e In Control: curva.
+
+Todo o texto das quests está em português. Os stages são do KubeJS (tags de entidade) e o FTB Quests lê os mesmos
+(o provedor padrão do FTB Library também usa tags de entidade), então as tarefas "gamestage" funcionam sem mod extra.
+
+## Capítulos
+
+| # | Capítulo | Quests (opcionais) | Horas estimadas | Conclusão |
+|---|---|---|---|---|
+| 0 | Dia Zero | 19 (2) | 4–6 | `cap0_ok` (sobreviver à 1ª horda) |
+| 1 | Catadores (paralelo) | 17 (3) | 8–12 | — |
+| 2 | Engrenagens (Create) | 28 (2) | 16–20 | `cap2_ok` (armas T1) |
+| 3 | Aço e Petróleo (TFMG) | 23 (4) | 16–20 | `cap3_ok` (armas T2) |
+| 4 | Estradas Mortas (paralelo) | 10 (1) | 4–6 | — |
+| 5 | Engenharia de Guerra (IE) | 23 (2) | 14–18 | `cap5_ok` (armas T3) |
+| 6 | Fortaleza (paralelo, o jogo todo) | 37 (9) | 10–14 ativas | — |
+| 7 | Laboratório (Mekanism) | 32 (7) | 22–28 | `cap7_ok` |
+| 8 | A Rede (AE2) | 24 (2) | 14–18 | `cap8_ok` |
+| — | Manual de sobrevivência (Referência) | 7 | — | — |
+| | **Total** | **220** | **108–142 h** | |
+
+As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
+só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.
+Na proposta eram ~25 quests a mais por capítulo; ficou mais enxuto (marcos, não cada máquina), e as horas
+baixaram ~10% nos capítulos 1, 2, 3, 5 e 8.
+
+Capítulos 9 (Projeto Lázaro) e 10 (Paciente Zero) ficam para `feature/boss-final`. Já existem para eles:
+- stage `lazaro_liberado` (dado quando o jogador tem `cap7_ok` e `cap8_ok`);
+- stages `torre_3` (3 painéis de rádio: "triangular o sinal"), `elite_t5`, `apoth_boss`, `dia_300`, `dia_400`;
+- grupo de capítulos "Campanha: Projeto Lázaro" (os capítulos novos entram nele).
+
+Mudar de 26.12.4 para 26.12.5 **zera o progresso das quests** (os capítulos antigos manual/create/tfmg/
+immersive_engineering/mekanism_ae2 foram trocados por estes).
+
+## Stages automáticos (`progressao.js`)
+
+Verificados ao entrar no mundo e a cada 2 s.
+
+Testados no servidor de teste (script só de teste, 108 verificações, 0 falhas): receitas com Projeto na bancada e no
+padrão do AE2 (planner + Molecular Assembler devolvem o Projeto), receitas originais removidas, kit nas armas T2–T4,
+stages KubeJS ↔ FTB Quests, prédios, dias, expedição, cidade, painéis de rádio, elite, miniboss, boss, tier.
+
+| Stage | Como |
+|---|---|
+| `predios_1/5/15/30` | placar `apoc_predios` do Lost Souls (prédios assombrados limpos). Cada prédio novo: 30% de chance de Projeto |
+| `cidade` | jogador num chunk de cidade do Lost Cities (API `LostCities.lostCitiesImp`) |
+| `expedicao_1000/2000` | distância horizontal até o spawn do mundo |
+| `dia_7/8/14/28/49/70/100/150/200/300/400` | dia do mundo |
+| `torre_1`, `torre_3` | clicar em 1 / 3 painéis de rádio (`radiotowers:radio_panel`) diferentes que vieram com a torre (painel colocado por jogador não conta) |
+| `airdrop_1` | um airdrop do Radio Towers nasce a até 160 blocos |
+| `projeto_1` | ter qualquer Projeto (`#kubejs:projetos`) no inventário (quest "Planta técnica") |
+| `veiculo`, `aviao` | montado num veículo `mts:` / `immersive_aircraft:` |
+| `elite_t1..t5` | matar elite do Champions (tier N dá todos até N) |
+| `apoth_afixado` | matar mob com item afixado do Apotheosis |
+| `apoth_miniboss` | matar miniboss do Apotheosis (35% de Projeto) |
+| `apoth_boss` | matar boss do Apotheosis (Projeto garantido; também dá os dois de cima) |
+| `cap0/2/3/5/7/8_ok` | recompensa da quest final do capítulo |
+| `lazaro_liberado` | `cap7_ok` + `cap8_ok` |
+
+### Apotheosis no Overworld
+
+A regra `onjoin` do In Control só deixa zumbis/mutantes no Overworld. Dos bosses do Apotheosis 7.4.8 no Overworld
+só zumbi e husk passavam; esqueleto, stray, vindicator e bruxa e os minibosses (craig, honeyed_archer,
+undead_knight) nasciam e eram negados. Agora (`pack/kubejs/data/apotheosis/`):
+- os não-zumbis estão na dimensão `apocalypse:desligado` (não existe, não sorteiam);
+- dois minibosses novos de zumbi: **Carniceiro** (zumbi, husk, aldeão zumbi, zombie_player; 1%, ≥16 de vida) e
+  **Alfa Mutante** (brute, spitter, split head, undead miner; 2%, ≥24 de vida).
+
+As quests de boss/miniboss/elite pedem os stages, não um tipo de mob.
+
+## Projetos (blueprints)
+
+Itens `kubejs:projeto_*` (até 16 por pilha). Na receita o Projeto é **catalisador**: volta inteiro
+(`keepIngredient`). Também em autocraft do AE2: o padrão de crafting usa o resto da própria receita
+(o planner conta o Projeto como resto e o Molecular Assembler devolve ele para a rede, como balde vazio).
+
+| Projeto | Libera | Quest que dá (garantido) | Entra no sorteio a partir de |
+|---|---|---|---|
+| Armas T2 | Kit de Armeiro T2 (×2) | Engrenagens: Armas tier 1 | início |
+| Refinaria | Controlador da Torre de Destilação (TFMG) | Aço e Petróleo: Petróleo cru | início |
+| Alto-Forno | Tijolo de Alto-Forno Reforçado (IE, ×3) | Aço e Petróleo: Armas tier 2 | `cap2_ok` |
+| Armas T3 | Kit de Armeiro T3 (×2) | Aço e Petróleo: Armas tier 2 | `cap3_ok` |
+| Mekanism | Infusor Metalúrgico | Engenharia de Guerra: Armas tier 3 | `cap3_ok` |
+| Armas T4 | Kit de Armeiro T4 | Laboratório: Liga reforçada | `cap5_ok` |
+| Rede ME | Controlador ME | Laboratório: Liga reforçada | `cap5_ok` |
+
+Rotas para ninguém travar:
+1. **Quest**: cada Projeto é recompensa garantida de uma quest anterior à que pede o item.
+2. **Redesenho**: livro e pena no centro + materiais do próprio tier (receita `apocalypse:projetos/redesenho_*`).
+3. **Cópia**: Projeto + 6 papéis + tinta + lápis → 2 Projetos.
+4. **Sorte**: prédio limpo 30%, miniboss 35%, boss 100%, airdrop (12% de pool), tabela "Projetos" das quests.
+   O sorteio pesa 3× os Projetos que o jogador ainda não ganhou.
+
+Kit de Armeiro: cada arma T2/T3/T4 da Gun Smith Table pede 1 kit do tier (108 armas; T1 não pede).
+A mesa consome todos os materiais, por isso o Projeto vai no kit e não na arma.
+
+## Gates entre mods (sem Projeto)
+
+- Carcaça de Aço do Mekanism pede componente de aço do IE.
+- Inscriber do AE2 pede liga reforçada do Mekanism.
+- Controlador ME pede circuito avançado (`#forge:circuits/advanced`).
+- Fábricas e instaladores Elite/Ultimate do Mekanism pedem 2 Núcleos Mutantes (no lugar do ouro/diamante;
+  a fábrica mantém o conteúdo, receita `mekanism:mek_data`).
+- Água purificada do LSO no misturador do Create (água + garrafa + carvão vegetal), para a quest "Água automática".
+
+Ficaram para depois (proposta C.3): peças de veículo do TFMG, custo do Mechanical Crafter, processadores para
+64k, Projeto da escavadeira do IE, piso de vida por capítulo.
+
+## Curva de dificuldade (`dificuldade.js`)
+
+Degraus de 10 dias. Até o dia 150: +10% vida, +5% dano, +0,5 armadura por degrau. Do 150 ao 400:
++4% vida, +2% dano, +0,18 armadura por degrau. Teto no dia 400.
+
+| Dia | Vida | Dano | Armadura | Elite: chance | Tiers 1/2/3/4/5 (%) |
+|---|---|---|---|---|---|
+| 0 | +0% | +0% | +0 | 1% | 100/0/0/0/0 |
+| 30 | +30% | +15% | +1,5 | 8% | 75/25/0/0/0 |
+| 60 | +60% | +30% | +3 | 12% | 55/30/15/0/0 |
+| 100 | +100% | +50% | +5 | 16% (dia 90) | 45/30/17/8/0 |
+| 150 | +150% | +75% | +7,5 | 20% (dia 120) | 40/28/18/10/4 |
+| 200 | +170% | +85% | +8,4 | 25% | 30/27/22/14/7 |
+| 300 | +210% | +105% | +10,2 | 30% | 25/25/24/16/10 |
+| 400 | +250% | +125% | +12 | 30% | 25/25/24/16/10 |
+
+Antes (até 26.12.4) o teto era o dia 150 (+150% / +75% / +7,5).
+
+### The Hordes (`tamanho_por_dia.json`, `tables/default.json`)
+
+Tamanho: 20 no dia 0, +8 a cada 7 dias até 156 (dia 118); depois +4 a cada 7 dias: 160 (125), 200 (195),
+260 (300), **300 no dia 370** (teto).
+Composição nova: a partir do dia 200 rotten_mutant, mutant_brute, mutant_zombie (Mutant Monsters) e Immortal;
+a partir do dia 300 mutant_zombie e mutant_brute do Mutants Zombies e Dead Beard.
+
+### In Control (`phases.json`, `spawner.json`)
+
+Fases novas `apoc_dia120` e `apoc_dia200`:
+- dia 120+: brute, rotten mutant, spitter, blister e zombie_player à noite (0,12/s, até 24, 8 por jogador);
+- dia 200+: mutantes grandes e Immortal (0,04/s, até 6, 2 por jogador). Teto de hostis 190.
+
+## Tier do mundo (`tier_mundo.js`)
+
+`tier = max(tier pelo dia, tier pelo progresso)`.
+
+| Tier | Nome | Sorte | Pelo dia | Pelo progresso (maior capítulo concluído no mundo) |
+|---|---|---|---|---|
+| 1 | Refúgio | +0 | 0 | — |
+| 2 | Fronteira | +2 | 30 | cap. 3 (armas T2) |
+| 3 | Ascensão | +4 | 90 | cap. 5 (armas T3) |
+| 4 | Cume | +6 | 180 | cap. 7 (Mekanism) |
+| 5 | Pináculo | +8 | 300 | cap. 8 (AE2) |
+
+O progresso do mundo fica em `apoc_cap_mundo` (persistentData do servidor) e nunca desce. Antes o tier subia a
+cada 7 dias (tier 5 no dia 28); em mundos antigos o tier pode **cair** ao atualizar até alguém concluir capítulos.

@@ -1,0 +1,16 @@
+{
+	id: "05E8B2F5F6C476D2"
+	loot_size: 1
+	order_index: 3
+	rewards: [
+		{ item: { Count: 1b, id: "tfmg:steel_ingot" }, count: 8, weight: 4.0f }
+		{ item: { Count: 1b, id: "immersiveengineering:component_steel" }, count: 4, weight: 3.0f }
+		{ item: { Count: 1b, id: "immersiveengineering:plate_steel" }, count: 6, weight: 3.0f }
+		{ item: { Count: 1b, id: "immersiveengineering:component_electronic" }, count: 2, weight: 2.0f }
+		{ item: { Count: 1b, id: "tfmg:coal_coke" }, count: 16, weight: 2.0f }
+		{ item: { Count: 1b, id: "tfmg:steel_mechanism" }, weight: 2.0f }
+		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:308" } }, count: 20 }
+		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:762x39" } }, count: 30 }
+	]
+	title: "Caixa industrial"
+}

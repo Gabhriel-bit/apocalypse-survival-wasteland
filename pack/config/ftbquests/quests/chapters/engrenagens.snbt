@@ -1,0 +1,544 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "engrenagens"
+	group: "F7AD94C5C7373E89"
+	icon: "create:cogwheel"
+	id: "15B8FB26B6133A4F"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3B704BF9A7E645FE"]
+			description: ["A base de toda a maquinaria do Create."]
+			id: "28B2F0A500FCD8C5"
+			rewards: [
+				{ id: "B8E245DB0CB376C1", type: "xp", xp: 30 }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 16L
+				id: "B47B4D69ABEFF3EE"
+				item: { Count: 1b, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			title: "Liga de andesito"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28B2F0A500FCD8C5"]
+			description: ["Transmissão de força rotacional."]
+			id: "588D8D036EA53F9C"
+			rewards: [
+				{ id: "0D3283D4FE8A6F41", type: "xp", xp: 30 }
+			]
+			tasks: [{
+				count: 8L
+				id: "92752B15E946CA24"
+				item: { Count: 1b, id: "create:shaft" }
+				type: "item"
+			},
+			{
+				count: 8L
+				id: "2AF6CD3A4FBFE410"
+				item: { Count: 1b, id: "create:cogwheel" }
+				type: "item"
+			}]
+			title: "Eixos e engrenagens"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["588D8D036EA53F9C"]
+			description: ["Sua primeira fonte de força."]
+			id: "4C7C6554BC09E4C2"
+			rewards: [
+				{ id: "C46E33724390C132", type: "xp", xp: 40 }
+			]
+			tasks: [{
+				count: 1L
+				id: "8CB843C72B2CCCB9"
+				item: { Count: 1b, id: "create:water_wheel" }
+				type: "item"
+			}]
+			title: "Roda d'água"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C7C6554BC09E4C2"]
+			description: ["O moinho mói minério e trigo."]
+			id: "0A029CE99594DF4B"
+			rewards: [
+				{ id: "E9CD64EB4C4EEC96", type: "xp", xp: 40 }
+			]
+			tasks: [{
+				count: 1L
+				id: "8A94C97E607B5CF7"
+				item: { Count: 1b, id: "create:millstone" }
+				type: "item"
+			}]
+			title: "Moinho"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0A029CE99594DF4B"]
+			description: ["Chapas de metal e compactação."]
+			id: "301D504ED2A91B40"
+			rewards: [
+				{ id: "8AACB489827DB743", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 1L
+				id: "A53CF2BFAA1B43E4"
+				item: { Count: 1b, id: "create:mechanical_press" }
+				type: "item"
+			}]
+			title: "Prensa mecânica"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["301D504ED2A91B40"]
+			description: ["Bacia + misturador mecânico: ligas e massas."]
+			id: "06625E90D84E1BAF"
+			rewards: [
+				{ id: "94B18806A570C7C3", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 1L
+				id: "4B66AC01A1E92870"
+				item: { Count: 1b, id: "create:basin" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "1DA5ED57FDD1E562"
+				item: { Count: 1b, id: "create:mechanical_mixer" }
+				type: "item"
+			}]
+			title: "Misturador"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["06625E90D84E1BAF"]
+			description: ["Cobre + zinco no misturador aquecido."]
+			id: "2480B36C1B6A5F97"
+			rewards: [
+				{ id: "DF44914C2FC5D769", type: "xp", xp: 60 }
+				{ id: "52C940B97ACFD8AB", table_id: 204245393018436448L, type: "random" }
+			]
+			tasks: [{
+				count: 16L
+				id: "9E17488A81031FDD"
+				item: { Count: 1b, id: "create:brass_ingot" }
+				type: "item"
+			}]
+			title: "Latão"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2480B36C1B6A5F97"]
+			description: ["Válvulas eletrônicas para as máquinas de latão."]
+			id: "0E0667FFAC60B6C9"
+			rewards: [
+				{ id: "6AA3F5B7F82809D9", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 4L
+				id: "24DB17A283B5059C"
+				item: { Count: 1b, id: "create:electron_tube" }
+				type: "item"
+			}]
+			title: "Válvula eletrônica"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0E0667FFAC60B6C9"]
+			description: ["Montagem em sequência (deployer + prensa + serra)."]
+			id: "3FFDFC066D000020"
+			rewards: [
+				{ id: "6FB873C5646DE9DB", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 2L
+				id: "CA30979E97654C1E"
+				item: { Count: 1b, id: "create:precision_mechanism" }
+				type: "item"
+			}]
+			title: "Mecanismo de precisão"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3FFDFC066D000020"]
+			description: ["A Gun Smith Table exige latão e um mecanismo de precisão."]
+			id: "46685E99D30386F6"
+			rewards: [
+				{ id: "AD1B8754B6BE8C80", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "E341E909D2513F67"
+				item: { Count: 1b, id: "tacz:gun_smith_table" }
+				type: "item"
+			}]
+			title: "Mesa de armeiro"
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["46685E99D30386F6"]
+			description: ["Tier 1 (pistolas, revólveres e espingardas simples): ferro + chapa de latão + liga de andesito. A tarefa aceita qualquer arma do TaCZ (o ícone é a Glock 17). Arma + poção na bancada = 12 tiros revestidos com o efeito."]
+			id: "6C2B196C54D7CF02"
+			rewards: [
+				{ id: "63EE4977CD60E12E", type: "xp", xp: 150 }
+				{ id: "A0DBD3EDB2D414AA", table_id: 258325145009736252L, type: "random" }
+				{ id: "AC86869A589A8DBC", item: { Count: 1b, id: "kubejs:projeto_armas_t2" }, type: "item" }
+				{ id: "21A595786EC68730", stage: "cap2_ok", type: "gamestage" }
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 1L
+				id: "28BEC401E24BD287"
+				item: { Count: 1b, id: "tacz:modern_kinetic_gun", tag: { GunFireMode: "SEMI", GunId: "tacz:glock_17" } }
+				match_nbt: false
+				type: "item"
+			}]
+			title: "Armas tier 1"
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["588D8D036EA53F9C"]
+			description: ["Esteiras e depósitos movem itens entre as máquinas."]
+			id: "311E0FBC79C2297D"
+			rewards: [
+				{ id: "B58F2F2E32C116AE", type: "xp", xp: 30 }
+			]
+			tasks: [{
+				count: 8L
+				id: "398A4B3FC768C414"
+				item: { Count: 1b, id: "create:belt_connector" }
+				type: "item"
+			},
+			{
+				count: 2L
+				id: "1A73949715629422"
+				item: { Count: 1b, id: "create:depot" }
+				type: "item"
+			}]
+			title: "Esteiras"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["311E0FBC79C2297D"]
+			description: ["Funis e calhas tiram e colocam itens."]
+			id: "B241F974980FCA36"
+			rewards: [
+				{ id: "EC37D1257172BB88", type: "xp", xp: 30 }
+			]
+			tasks: [{
+				count: 4L
+				id: "C7D0C4BBBAE66A6D"
+				item: { Count: 1b, id: "create:andesite_funnel" }
+				type: "item"
+			},
+			{
+				count: 2L
+				id: "1955B5EAE8C3EA3C"
+				item: { Count: 1b, id: "create:chute" }
+				type: "item"
+			}]
+			title: "Funis e calhas"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["B241F974980FCA36", "3FFDFC066D000020"]
+			description: ["O braço mecânico distribui itens sozinho."]
+			id: "99EACB32E58BCA83"
+			rewards: [
+				{ id: "0295FA2536CF2613", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "6CB2D35AFFCCBED8"
+				item: { Count: 1b, id: "create:mechanical_arm" }
+				type: "item"
+			}]
+			title: "Braço mecânico"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["99EACB32E58BCA83", "2480B36C1B6A5F97"]
+			description: ["Divide itens entre várias esteiras."]
+			id: "12A2E0593EA2C994"
+			rewards: [
+				{ id: "299B91692B657B0B", type: "xp", xp: 40 }
+			]
+			tasks: [{
+				count: 2L
+				id: "0F52A60B0B49EA76"
+				item: { Count: 1b, id: "create:brass_tunnel" }
+				type: "item"
+			}]
+			title: "Túnel de latão"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4C7C6554BC09E4C2"]
+			description: ["Colheitadeira mecânica num contraption: a base da fazenda automática."]
+			id: "82CD25443429F278"
+			rewards: [
+				{ id: "B48542B39930470C", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 2L
+				id: "69288C94EB04ADF3"
+				item: { Count: 1b, id: "create:mechanical_harvester" }
+				type: "item"
+			}]
+			title: "Colheitadeira"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["82CD25443429F278"]
+			description: ["Arado mecânico e deployer replantam sozinhos."]
+			id: "8EEFCABAAA72EDD0"
+			rewards: [
+				{ id: "F89E0654E8D32D6E", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "2355A23D5D7881D5"
+				item: { Count: 1b, id: "create:mechanical_plough" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "F64FC57D5BC1A09E"
+				item: { Count: 1b, id: "create:deployer" }
+				type: "item"
+			}]
+			title: "Arado"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["8EEFCABAAA72EDD0"]
+			description: ["Slice & Dice: o fatiador usa facas e ferramentas em máquinas do Create."]
+			id: "D1A9289F3D44A2E3"
+			optional: true
+			rewards: [
+				{ id: "3FA1E2C949F49524", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "749F730B289B4891"
+				item: { Count: 1b, id: "sliceanddice:slicer" }
+				type: "item"
+			}]
+			title: "Cozinha automática"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["D1A9289F3D44A2E3", "06625E90D84E1BAF"]
+			description: ["Misturador do Create: 250 mB de água + garrafa de vidro + carvão vegetal = água purificada (o carvão filtra). Automatize a água da base."]
+			id: "2647F1E8A7FD0210"
+			rewards: [
+				{ id: "D023096789ADD897", type: "xp", xp: 120 }
+				{ id: "9105BE98AC9DC415", table_id: 904136410080452530L, type: "random" }
+			]
+			tasks: [{
+				count: 32L
+				id: "A74E1739528D27B3"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
+				type: "item"
+			}]
+			title: "Água automática"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["301D504ED2A91B40"]
+			description: ["Ventilador encapsulado: lava minério com água, cozinha com fogo."]
+			id: "B21767B7AE9DDBAD"
+			rewards: [
+				{ id: "CE583CE6C37487B3", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 2L
+				id: "E431CC9094EA061E"
+				item: { Count: 1b, id: "create:encased_fan" }
+				type: "item"
+			}]
+			title: "Lavagem e defumação"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["B21767B7AE9DDBAD"]
+			description: ["Serra e broca mecânicas para contraptions."]
+			id: "7700927A6EDD692B"
+			rewards: [
+				{ id: "C2A2A57E77B202B5", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 1L
+				id: "8883B6A32B8FC172"
+				item: { Count: 1b, id: "create:mechanical_saw" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "D27E1A68374C5459"
+				item: { Count: 1b, id: "create:mechanical_drill" }
+				type: "item"
+			}]
+			title: "Serra e broca"
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["7700927A6EDD692B"]
+			description: ["Encher e esvaziar itens com fluido."]
+			id: "E84988C1C9B57EF2"
+			rewards: [
+				{ id: "D636EF3E06FAA318", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 1L
+				id: "2F57A7013750AC5F"
+				item: { Count: 1b, id: "create:spout" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "FDD549BDDBAD71CA"
+				item: { Count: 1b, id: "create:item_drain" }
+				type: "item"
+			}]
+			title: "Bico e dreno"
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["E84988C1C9B57EF2", "3FFDFC066D000020"]
+			description: ["Mechanical Crafters fazem receitas grandes sozinhos."]
+			id: "2BD47D072D3628D5"
+			rewards: [
+				{ id: "35C5DF60C68D6E21", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 9L
+				id: "287759CBB425A565"
+				item: { Count: 1b, id: "create:mechanical_crafter" }
+				type: "item"
+			}]
+			title: "Montador mecânico"
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2480B36C1B6A5F97"]
+			description: ["Create Crafts & Additions: o alternador transforma rotação em FE."]
+			id: "2DB0EF9B91140DC5"
+			rewards: [
+				{ id: "4DEFF575429E978D", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "694EB5CF93CCAC4B"
+				item: { Count: 1b, id: "createaddition:alternator" }
+				type: "item"
+			}]
+			title: "Eletricidade"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2DB0EF9B91140DC5"]
+			description: ["E o motor elétrico faz o caminho inverso."]
+			id: "F7C23897D09872D9"
+			rewards: [
+				{ id: "74C2B71FA6AD44BC", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "0F83C917ACDA5E92"
+				item: { Count: 1b, id: "createaddition:electric_motor" }
+				type: "item"
+			}]
+			title: "Motor elétrico"
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["F7C23897D09872D9"]
+			description: ["Acumulador modular para guardar energia."]
+			id: "33FD04B3E51A2220"
+			optional: true
+			rewards: [
+				{ id: "96F5B1FEBDB8CBD3", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 2L
+				id: "0618A6FC6F67D1C1"
+				item: { Count: 1b, id: "createaddition:modular_accumulator" }
+				type: "item"
+			}]
+			title: "Bateria"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["46685E99D30386F6"]
+			description: ["Create: TaCZ Automation faz estojos de munição nas máquinas do Create."]
+			id: "29CAD1168472C0EA"
+			rewards: [
+				{ id: "9647B97F4E29ECFD", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 32L
+				id: "5CD8A1D82E1E038E"
+				item: { Count: 1b, id: "createtaczauto:casing_9mm" }
+				type: "item"
+			}]
+			title: "Cápsulas automáticas"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["29CAD1168472C0EA"]
+			description: ["Junte 128 balas de 9mm (Gun Smith Table ou automação)."]
+			id: "C8EBAB1409F7FE3E"
+			rewards: [
+				{ id: "9CA735CEAB5F20C8", type: "xp", xp: 100 }
+				{ id: "79C40833DD60A953", table_id: 258325145009736252L, type: "random" }
+			]
+			tasks: [{
+				count: 128L
+				id: "15C931F4BDAB79B5"
+				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
+				type: "item"
+			}]
+			title: "Munição em escala"
+			x: 1.5d
+			y: 7.5d
+		}
+	]
+	subtitle: ["Create: as primeiras máquinas e as armas tier 1"]
+	title: "2 · Engrenagens"
+}

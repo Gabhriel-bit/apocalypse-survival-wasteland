@@ -1,0 +1,226 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "estradas_mortas"
+	group: "F7AD94C5C7373E89"
+	icon: "mts:mts.wrench"
+	id: "A9575715E76C09D1"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["161A725A5DEA5128"]
+			description: ["Bancadas do Immersive Vehicles: veículos, motores e rodas."]
+			id: "DB5FC6AEB4D052FD"
+			rewards: [
+				{ id: "3E2E07D7D037555D", type: "xp", xp: 80 }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 1L
+				id: "80336C82B738F4AB"
+				item: { Count: 1b, id: "mts:mts.vehiclebench" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "A31556C71B74F8BC"
+				item: { Count: 1b, id: "mts:mts.enginebench" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "7CA1110431E966D9"
+				item: { Count: 1b, id: "mts:mts.wheelbench" }
+				type: "item"
+			}]
+			title: "Oficina de veículos"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["DB5FC6AEB4D052FD"]
+			description: ["Bancada de bancos e a chave inglesa do Immersive Vehicles."]
+			id: "388B9E26BD77E322"
+			rewards: [
+				{ id: "37986BBD131097BA", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "85B119A48C9EBD55"
+				item: { Count: 1b, id: "mts:mts.seatbench" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "CF9293E3F3CE2F89"
+				item: { Count: 1b, id: "mts:mts.wrench" }
+				type: "item"
+			}]
+			title: "Bancos e chave inglesa"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["388B9E26BD77E322"]
+			description: ["Monte um veículo e dirija."]
+			id: "C5A058434ACE0064"
+			rewards: [
+				{ id: "07FEBB75E6F1DF7E", type: "xp", xp: 200 }
+				{ id: "7D92CB71F27DE814", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				id: "3CCF582CDBD9DF7D"
+				stage: "veiculo"
+				title: "Dirigir um veículo"
+				type: "gamestage"
+			}]
+			title: "Pé na estrada"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C5A058434ACE0064"]
+			description: ["Bomba de combustível e galão."]
+			id: "C51E2AF4E2D0A0C7"
+			rewards: [
+				{ id: "F7FBD5277D0E6DE8", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "0A898B4C71A504EE"
+				item: { Count: 1b, id: "mts:mts.fuelpump" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "5402503C0EDE14B0"
+				item: { Count: 1b, id: "mts:mts.jerrycan" }
+				type: "item"
+			}]
+			title: "Posto de gasolina"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C51E2AF4E2D0A0C7"]
+			description: ["Vá a 2.000 blocos do spawn."]
+			id: "8C8FFEAE5C47010F"
+			rewards: [
+				{ id: "581CA35E8AA8E3EC", type: "xp", xp: 250 }
+				{ id: "B85149AA636E51F1", table_id: 77074627911370346L, type: "random" }
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "C3969EED6098B203"
+				stage: "expedicao_2000"
+				title: "2.000 blocos do spawn"
+				type: "gamestage"
+			}]
+			title: "Expedição"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["DB5FC6AEB4D052FD"]
+			description: ["Peças do Immersive Aircraft."]
+			id: "A4B0493BB39AC196"
+			rewards: [
+				{ id: "71679F8E794299B8", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 4L
+				id: "6627BE9459E2A482"
+				item: { Count: 1b, id: "immersive_aircraft:hull" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "8343DED1C2B745B4"
+				item: { Count: 1b, id: "immersive_aircraft:engine" }
+				type: "item"
+			}]
+			title: "Casco e motor"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["A4B0493BB39AC196"]
+			description: ["Hélice e vela."]
+			id: "78E36DB90C60C3EC"
+			rewards: [
+				{ id: "5073E1E9ADA32A2C", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "2F583BA18C25F5D9"
+				item: { Count: 1b, id: "immersive_aircraft:propeller" }
+				type: "item"
+			},
+			{
+				count: 2L
+				id: "005B0018154D6640"
+				item: { Count: 1b, id: "immersive_aircraft:sail" }
+				type: "item"
+			}]
+			title: "Hélice"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["78E36DB90C60C3EC"]
+			description: ["Um biplano para cruzar o mapa."]
+			id: "127F568D59F61225"
+			rewards: [
+				{ id: "D22CADFA3819413E", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "7FC5004F0B71ABCA"
+				item: { Count: 1b, id: "immersive_aircraft:biplane" }
+				type: "item"
+			}]
+			title: "Biplano"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["127F568D59F61225"]
+			description: ["Decole."]
+			id: "7B5F55753E338E30"
+			rewards: [
+				{ id: "11ED8DA267F8011E", type: "xp", xp: 200 }
+				{ id: "1B494DC89AD3499C", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "A5B8E8B7F8F91C05"
+				stage: "aviao"
+				title: "Pilotar uma aeronave"
+				type: "gamestage"
+			}]
+			title: "Primeiro voo"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7B5F55753E338E30"]
+			description: ["O girocóptero pousa em qualquer telhado."]
+			id: "26F5D8463499949B"
+			optional: true
+			rewards: [
+				{ id: "712B69E2B7D5F557", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "7B8A39B4AB19ABD2"
+				item: { Count: 1b, id: "immersive_aircraft:gyrodyne" }
+				type: "item"
+			}]
+			title: "Girocóptero"
+			x: 6.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Veículos e expedições"]
+	title: "4 · Estradas Mortas"
+}

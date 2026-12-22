@@ -1,0 +1,13 @@
+{
+	id: "0395C159C8DB4A3C"
+	loot_size: 1
+	order_index: 1
+	rewards: [
+		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }, count: 40, weight: 4.0f }
+		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:45acp" } }, count: 30, weight: 3.0f }
+		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:12g" } }, count: 16, weight: 3.0f }
+		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:357mag" } }, count: 16 }
+		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:556x45" } }, count: 30 }
+	]
+	title: "Caixa de munição leve"
+}

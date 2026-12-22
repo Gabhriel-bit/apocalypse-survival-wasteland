@@ -1,0 +1,727 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "fortaleza"
+	group: "F7AD94C5C7373E89"
+	icon: "securitycraft:sentry"
+	id: "7669BCF9559CACF4"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4FE3B7ECC91B0C99"]
+			description: ["O reforçador universal do SecurityCraft deixa blocos indestrutíveis para zumbis."]
+			id: "3BEC6DC11D1C9BEA"
+			rewards: [
+				{ id: "DBB66861C8AD37A1", type: "xp", xp: 60 }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 1L
+				id: "F2E61356297B9C39"
+				item: { Count: 1b, id: "securitycraft:universal_block_reinforcer_lvl1" }
+				type: "item"
+			}]
+			title: "Reforçador"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3BEC6DC11D1C9BEA"]
+			description: ["Pedra e grades reforçadas."]
+			id: "8F7871BC82ECE8F1"
+			rewards: [
+				{ id: "C30B823F1FC6C6BE", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 64L
+				id: "67370887BEE3AECB"
+				item: { Count: 1b, id: "securitycraft:reinforced_stone" }
+				type: "item"
+			},
+			{
+				count: 16L
+				id: "A5BC12A261720EC5"
+				item: { Count: 1b, id: "securitycraft:reinforced_iron_bars" }
+				type: "item"
+			}]
+			title: "Muralha"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["8F7871BC82ECE8F1"]
+			description: ["Porta com teclado numérico."]
+			id: "88A910BA6A7B7493"
+			rewards: [
+				{ id: "404C9FFB645A47B6", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "7A6C40F80EE621E2"
+				item: { Count: 1b, id: "securitycraft:keypad_door_item" }
+				type: "item"
+			}]
+			title: "Porta com senha"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["88A910BA6A7B7493"]
+			description: ["Câmeras de segurança e um monitor."]
+			id: "7680D74411A26A13"
+			rewards: [
+				{ id: "6F1C88E90E9AC1FD", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 2L
+				id: "A208AA99803C582E"
+				item: { Count: 1b, id: "securitycraft:security_camera" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "2EE7F40C8D71133C"
+				item: { Count: 1b, id: "securitycraft:camera_monitor" }
+				type: "item"
+			}]
+			title: "Câmeras"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7680D74411A26A13"]
+			description: ["A sentinela atira em tudo que for hostil."]
+			id: "EB658CAEF05D9741"
+			rewards: [
+				{ id: "E457EA6A5A380268", type: "xp", xp: 200 }
+				{ id: "51B5C65A33FAFB9E", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				count: 2L
+				id: "6B1FAFE24EC6642F"
+				item: { Count: 1b, id: "securitycraft:sentry" }
+				type: "item"
+			}]
+			title: "Sentinela"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3BEC6DC11D1C9BEA"]
+			description: ["Minas e Bouncing Betty."]
+			id: "C5791255E5B90F86"
+			rewards: [
+				{ id: "7175319DF3FCF620", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 8L
+				id: "CEA1B6D37C13EB7D"
+				item: { Count: 1b, id: "securitycraft:mine" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "61EEED00A26BFDB5"
+				item: { Count: 1b, id: "securitycraft:bouncing_betty" }
+				type: "item"
+			}]
+			title: "Campo minado"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["C5791255E5B90F86"]
+			description: ["Claymores nas entradas."]
+			id: "892632E780973F1F"
+			rewards: [
+				{ id: "CA3C9489963EA648", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 4L
+				id: "69ED8E7222D50A1D"
+				item: { Count: 1b, id: "securitycraft:claymore" }
+				type: "item"
+			}]
+			title: "Claymores"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["892632E780973F1F"]
+			description: ["Barreira de laser e alarme."]
+			id: "3B0A63EB1768346C"
+			optional: true
+			rewards: [
+				{ id: "743113859360A7C5", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 2L
+				id: "4D13AF8271A4A73C"
+				item: { Count: 1b, id: "securitycraft:laser_block" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "EA6FDC00D26C41E5"
+				item: { Count: 1b, id: "securitycraft:alarm" }
+				type: "item"
+			}]
+			title: "Laser"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3B0A63EB1768346C"]
+			description: ["Sistema de minas inteligente: lança bombas em quem chegar."]
+			id: "9E9D3E61068559EB"
+			optional: true
+			rewards: [
+				{ id: "776AADA6B78DF19D", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "9BC2D1D30C3A12B5"
+				item: { Count: 1b, id: "securitycraft:ims" }
+				type: "item"
+			}]
+			title: "IMS"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3BEC6DC11D1C9BEA", "3FFDFC066D000020"]
+			description: ["Create Big Cannons: o reparo do canhão."]
+			id: "6368DDF24488280B"
+			rewards: [
+				{ id: "C97C13FC1103AC4D", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "3E26DD8F741234F3"
+				item: { Count: 1b, id: "createbigcannons:cannon_mount" }
+				type: "item"
+			}]
+			title: "Artilharia"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6368DDF24488280B"]
+			description: ["Câmara e canos de ferro fundido."]
+			id: "2A1BCF311BC9208E"
+			rewards: [
+				{ id: "36624D9FE841538F", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "CDE1CE1997C67084"
+				item: { Count: 1b, id: "createbigcannons:cast_iron_cannon_chamber" }
+				type: "item"
+			},
+			{
+				count: 2L
+				id: "872A3457BDCD1149"
+				item: { Count: 1b, id: "createbigcannons:cast_iron_cannon_barrel" }
+				type: "item"
+			}]
+			title: "Canhão"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2A1BCF311BC9208E"]
+			description: ["Bala sólida, granada explosiva e cargas de pólvora."]
+			id: "866CE6BA459D0963"
+			rewards: [
+				{ id: "2F3EE08A2675CFD3", type: "xp", xp: 150 }
+				{ id: "81FACCE57B7E35AE", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				count: 8L
+				id: "3D7BC9ED60316DE9"
+				item: { Count: 1b, id: "createbigcannons:solid_shot" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "F0E2B4732B5DA22E"
+				item: { Count: 1b, id: "createbigcannons:he_shell" }
+				type: "item"
+			},
+			{
+				count: 8L
+				id: "2A729188AD5562BB"
+				item: { Count: 1b, id: "createbigcannons:powder_charge" }
+				type: "item"
+			}]
+			title: "Projéteis"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["866CE6BA459D0963"]
+			description: ["Cano e culatra de autocanhão: fogo rápido contra a horda."]
+			id: "EC61630243D04230"
+			rewards: [
+				{ id: "2080DBD966EC8B8A", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 2L
+				id: "E1ADE9F5DA7DD952"
+				item: { Count: 1b, id: "createbigcannons:cast_iron_autocannon_barrel" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "D4D790197E727F93"
+				item: { Count: 1b, id: "createbigcannons:cast_iron_autocannon_breech" }
+				type: "item"
+			}]
+			title: "Autocanhão"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["EC61630243D04230"]
+			description: ["Munição de fragmentação para o autocanhão."]
+			id: "CD1623FD1593E9AC"
+			optional: true
+			rewards: [
+				{ id: "923BF3DAF9B06E7F", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 32L
+				id: "8A424044982A8537"
+				item: { Count: 1b, id: "createbigcannons:flak_autocannon_round" }
+				type: "item"
+			}]
+			title: "Antiaérea"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4FE3B7ECC91B0C99"]
+			description: ["Chegue ao dia 14."]
+			id: "9DA14FF9B5036AAE"
+			rewards: [
+				{ id: "FC2CCAD5DF580D9F", type: "xp", xp: 100 }
+				{ id: "C8E7B2C825000DAE", table_id: 904136410080452530L, type: "random" }
+			]
+			tasks: [{
+				id: "A16473CE65A05C8D"
+				stage: "dia_14"
+				title: "Dia 14"
+				type: "gamestage"
+			}]
+			title: "Segunda semana"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["9DA14FF9B5036AAE"]
+			description: ["Chegue ao dia 28."]
+			id: "2ED876695561E540"
+			rewards: [
+				{ id: "A8C7381CCBBCFB2E", type: "xp", xp: 150 }
+				{ id: "5E1A6CD074D742E5", table_id: 258325145009736252L, type: "random" }
+			]
+			tasks: [{
+				id: "67CD4A92BE2453DE"
+				stage: "dia_28"
+				title: "Dia 28"
+				type: "gamestage"
+			}]
+			title: "Um mês"
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2ED876695561E540"]
+			description: ["Chegue ao dia 49."]
+			id: "689200A8EA86F7F1"
+			rewards: [
+				{ id: "6DA5BD30D18EB38B", type: "xp", xp: 200 }
+				{ id: "B4D9855138B2C5A2", table_id: 204245393018436448L, type: "random" }
+			]
+			tasks: [{
+				id: "72C7D55EAE48EB82"
+				stage: "dia_49"
+				title: "Dia 49"
+				type: "gamestage"
+			}]
+			title: "Sete hordas"
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["689200A8EA86F7F1"]
+			description: ["Mutantes grandes, Immortal e Dead Beard já aparecem nas hordas."]
+			id: "D14BA94FE28A2FA9"
+			rewards: [
+				{ id: "1BBB11A0B817CBED", type: "xp", xp: 300 }
+				{ id: "DFF99F6A33301F7A", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				id: "F54C32362E6E2CDD"
+				stage: "dia_70"
+				title: "Dia 70"
+				type: "gamestage"
+			}]
+			title: "Dia 70"
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["D14BA94FE28A2FA9"]
+			description: ["Chegue ao dia 100."]
+			id: "C286DABAC28AB300"
+			rewards: [
+				{ id: "71B601D3551C79C9", type: "xp", xp: 400 }
+				{ id: "3FE6885015FCC941", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "DBCCCC88445B52C6"
+				stage: "dia_100"
+				title: "Dia 100"
+				type: "gamestage"
+			}]
+			title: "Cem dias"
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["C286DABAC28AB300"]
+			description: ["Os zumbis já têm +150% de vida — e continuam subindo até o dia 400."]
+			id: "AA2D03EC93C9FEF6"
+			rewards: [
+				{ id: "4E1FFFFA11074B8E", type: "xp", xp: 500 }
+				{ id: "AC0AEB37AC375E06", table_id: 737384752242868572L, type: "random" }
+			]
+			tasks: [{
+				id: "2C4F162E1C7C4461"
+				stage: "dia_150"
+				title: "Dia 150"
+				type: "gamestage"
+			}]
+			title: "Dia 150"
+			x: 7.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["AA2D03EC93C9FEF6"]
+			description: ["Mais mutantes grandes nas hordas e à noite."]
+			id: "3ED67E629EC567FE"
+			rewards: [
+				{ id: "527D330949AA104F", type: "xp", xp: 600 }
+				{ id: "B3A172C49FC2C1CF", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "4B476408455757EE"
+				stage: "dia_200"
+				title: "Dia 200"
+				type: "gamestage"
+			}]
+			title: "Dia 200"
+			x: 9.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["3ED67E629EC567FE"]
+			description: ["Tier 5 do mundo garantido pelos dias."]
+			id: "A9A85337A61CBC03"
+			rewards: [
+				{ id: "38C367CEC16CDF6B", type: "xp", xp: 800 }
+				{ id: "E3F6646A5D761AD3", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "6232B21A9A497C9A"
+				stage: "dia_300"
+				title: "Dia 300"
+				type: "gamestage"
+			}]
+			title: "Dia 300"
+			x: 10.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["A9A85337A61CBC03"]
+			description: ["O teto: +250% de vida e +125% de dano nos zumbis."]
+			id: "B25C423449BE294B"
+			rewards: [
+				{ id: "975CB2865AE304D2", type: "xp", xp: 1000 }
+				{ id: "7339997878485717", table_id: 816122485026931955L, type: "random" }
+				{ id: "E51A1D5D54E972A5", table_id: 737384752242868572L, type: "random" }
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "1255A73F3B81A1A4"
+				stage: "dia_400"
+				title: "Dia 400"
+				type: "gamestage"
+			}]
+			title: "Dia 400"
+			x: 12.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4FE3B7ECC91B0C99"]
+			description: ["Mate 10 crawlers."]
+			id: "E5F8FA0BFBCCDFE0"
+			rewards: [
+				{ id: "C275B4CD69E9805C", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				entity: "mutantszombies:crawler"
+				id: "2F6F59CF4B4ECF46"
+				type: "kill"
+				value: 10L
+			}]
+			title: "Rastejantes"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["E5F8FA0BFBCCDFE0"]
+			description: ["Mate 5 zombie brutes."]
+			id: "AD1649EBDB45D027"
+			rewards: [
+				{ id: "8E3BDAF644147D51", type: "xp", xp: 120 }
+				{ id: "CB44CF1D05C4EA93", table_id: 258325145009736252L, type: "random" }
+			]
+			tasks: [{
+				entity: "mutantszombies:zombie_brute"
+				id: "3A6AB69CE1BD64B4"
+				type: "kill"
+				value: 5L
+			}]
+			title: "Brutamontes"
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["AD1649EBDB45D027"]
+			description: ["Mate um Mutant Zombie (Mutant Monsters, o gigante que pula e esmaga o chão). Mutantes sempre dão Núcleo Mutante."]
+			id: "DD4E939300F20A1F"
+			optional: true
+			rewards: [
+				{ id: "088629B717B6A7A6", type: "xp", xp: 200 }
+				{ id: "2D09BB2CB3A7B710", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				entity: "mutantmonsters:mutant_zombie"
+				id: "FB1D38CB73223075"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Mutante"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["DD4E939300F20A1F"]
+			description: ["Mate um mutant brute."]
+			id: "2138ED8C95F596A3"
+			optional: true
+			rewards: [
+				{ id: "9B2037E4D58A889E", type: "xp", xp: 250 }
+				{ id: "1DBC85861FE98EE4", table_id: 737384752242868572L, type: "random" }
+			]
+			tasks: [{
+				entity: "mutantszombies:mutant_brute"
+				id: "5754F3AB3EADF55D"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Brutamontes mutante"
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["2138ED8C95F596A3"]
+			description: ["Mate o Immortal (Rotten Creatures)."]
+			id: "A207D008A6521271"
+			optional: true
+			rewards: [
+				{ id: "57697DEF99AFA54C", type: "xp", xp: 300 }
+				{ id: "C138BCE5B72F0D4B", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				entity: "rottencreatures:immortal"
+				id: "AD3FEF14A5017D81"
+				type: "kill"
+				value: 1L
+			}]
+			title: "O Imortal"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["A207D008A6521271"]
+			description: ["Mate o Dead Beard (Rotten Creatures)."]
+			id: "5A1A741F48A530D3"
+			optional: true
+			rewards: [
+				{ id: "B6C169A658DFB731", type: "xp", xp: 300 }
+				{ id: "6BEF0394AA6BABAF", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				entity: "rottencreatures:dead_beard"
+				id: "4D280F87995A567C"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Barba Morta"
+			x: 7.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4FE3B7ECC91B0C99"]
+			description: ["Elites do Champions têm afixos e brilham. Mate uma elite tier 1 ou maior."]
+			id: "A84A698E2BADF6A1"
+			rewards: [
+				{ id: "7439691BD530789C", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				id: "B97DDC14E621A0CC"
+				stage: "elite_t1"
+				title: "Matar uma elite"
+				type: "gamestage"
+			}]
+			title: "Elite"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["A84A698E2BADF6A1"]
+			description: ["Mate uma elite tier 2 ou maior (a partir do dia 30)."]
+			id: "A67C573F9F4C2DBB"
+			rewards: [
+				{ id: "B8429581BFD891AE", type: "xp", xp: 150 }
+				{ id: "A12C959B35FCE317", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "FFCE64CFEF4EAAFE"
+				stage: "elite_t2"
+				title: "Elite tier 2+"
+				type: "gamestage"
+			}]
+			title: "Elite tier 2"
+			x: 1.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["A67C573F9F4C2DBB"]
+			description: ["Mate uma elite tier 3 ou maior (a partir do dia 60)."]
+			id: "C276D344F8C39939"
+			rewards: [
+				{ id: "04EF5E578E0F544C", type: "xp", xp: 250 }
+				{ id: "6465C8DD16BDECCE", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "0B8881F71DA79000"
+				stage: "elite_t3"
+				title: "Elite tier 3+"
+				type: "gamestage"
+			}]
+			title: "Elite tier 3"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["C276D344F8C39939"]
+			description: ["Mate uma elite tier 4 ou maior (a partir do dia 90)."]
+			id: "1E03361EB5CCCB03"
+			rewards: [
+				{ id: "0AD118255570C5EB", type: "xp", xp: 400 }
+				{ id: "5706646A8BC45321", table_id: 737384752242868572L, type: "random" }
+			]
+			tasks: [{
+				id: "84BF5524D6FBB3F0"
+				stage: "elite_t4"
+				title: "Elite tier 4+"
+				type: "gamestage"
+			}]
+			title: "Elite tier 4"
+			x: 4.5d
+			y: 7.5d
+		}
+		{
+			dependencies: ["1E03361EB5CCCB03"]
+			description: ["Mate uma elite tier 5 (a partir do dia 120; mais comuns depois do dia 200)."]
+			id: "BA91347D4AC738C6"
+			optional: true
+			rewards: [
+				{ id: "B31890E32B72F50C", type: "xp", xp: 600 }
+				{ id: "995A823E3598C505", table_id: 816122485026931955L, type: "random" }
+				{ id: "ADBA63B8ABB92460", table_id: 77074627911370346L, type: "random" }
+			]
+			tasks: [{
+				id: "9BC0D642F53B9516"
+				stage: "elite_t5"
+				title: "Elite tier 5"
+				type: "gamestage"
+			}]
+			title: "Elite tier 5"
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["4FE3B7ECC91B0C99"]
+			description: ["Mate um zumbi com item afixado do Apotheosis (o item brilha com o nome colorido)."]
+			id: "2B1314180773B33C"
+			rewards: [
+				{ id: "349FDF19EA41C659", type: "xp", xp: 80 }
+				{ id: "DB984188444FE88A", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "0AEFA7EAA9417653"
+				stage: "apoth_afixado"
+				title: "Mob afixado"
+				type: "gamestage"
+			}]
+			title: "Equipado"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["2B1314180773B33C"]
+			description: ["Minibosses zumbis do Apotheosis (\"Carniceiro\", \"Alfa Mutante\") aparecem às vezes entre os zumbis e brutes. Mate um."]
+			id: "2D96ADE7977C5206"
+			rewards: [
+				{ id: "DA52399569BA2660", type: "xp", xp: 250 }
+				{ id: "84494A8238DB84DB", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "FCC790EF3995FB23"
+				stage: "apoth_miniboss"
+				title: "Miniboss do Apotheosis"
+				type: "gamestage"
+			}]
+			title: "Miniboss"
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			dependencies: ["2D96ADE7977C5206"]
+			description: ["Bosses do Apotheosis no Overworld são zumbis e husks gigantes com equipamento raro. Mate um: sempre dá um Projeto."]
+			id: "B51B82052EB35E0C"
+			optional: true
+			rewards: [
+				{ id: "E334551B4C1D1678", type: "xp", xp: 500 }
+				{ id: "A9BDA27795E649EC", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				id: "26C5CC33830D271A"
+				stage: "apoth_boss"
+				title: "Boss do Apotheosis"
+				type: "gamestage"
+			}]
+			title: "Chefe"
+			x: 3.0d
+			y: 9.0d
+		}
+	]
+	subtitle: ["Defesa da base, hordas e caçadas (o jogo todo)"]
+	title: "6 · Fortaleza"
+}

@@ -410,6 +410,50 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 88
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_armas_t2",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_refinaria",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_alto_forno",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_armas_t3",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_mekanism",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_rede_me",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_armas_t4",
+          "weight": 1
+        }
+      ]
     }
   ],
   "random_sequence": "radiotowers:chests/airdrop_loot"

@@ -1,7 +1,7 @@
 // Apocalypse Survival - HUD de dias no sidebar (scoreboard)
 // Mostra "Dia X", "Próxima horda: dia Y" (Y = próximo múltiplo de 7), o bônus atual dos zumbis
-// (mesma curva de dificuldade.js: +10% vida e +5% dano a cada 10 dias, teto no dia 150) e o tier do mundo
-// do Apotheosis (tier_mundo.js: sobe a cada 7 dias, junto com as hordas).
+// (difBonus do dificuldade.js: curva até o dia 400) e o tier do mundo do Apotheosis (tierAtual do tier_mundo.js:
+// o maior entre o tier pelo dia e o tier pelo progresso do livro).
 // Coerente com The Hordes (hordeSpawnDays=7, hordeSpawnVariation=0, hordeEventByPlayerTime=false):
 // o The Hordes conta o dia como floor(dayTime / 24000) e a horda começa às 18000 (meia-noite) do dia múltiplo de 7.
 // Contador de dias no canto superior direito, logo abaixo do minimapa do Xaero (Painter do KubeJS).
@@ -56,12 +56,13 @@ function updateHud(server) {
   if (obj == null) return
   const day = Math.floor(Number(server.overworld().getDayTime()) / DAY_LENGTH)
   const next = nextHordeDay(day)
-  const passos = Math.min(Math.floor(day / 10), 15)
+  const b = difBonus(day)
+  const tier = tierAtual(server)
   const lines = [
     '§eDia §f' + day,
     next == day ? '§4§lHORDA HOJE À NOITE!' : '§cPróxima horda: §fdia ' + next,
-    '§7Zumbis: §f+' + (passos * 10) + '% vida +' + (passos * 5) + '% dano',
-    '§dTier ' + tierTexto(tierDoDia(day)) + ' §7(sorte +' + tierSorte(tierDoDia(day)) + ')'
+    '§7Zumbis: §f+' + Math.round(b[0] * 100) + '% vida +' + Math.round(b[1] * 100) + '% dano',
+    '§dTier ' + tierTexto(tier) + ' §7(sorte +' + tierSorte(tier) + ')'
   ]
   if (day != hudPaintedDay) {
     server.players.forEach(p => paintDay(p, day))

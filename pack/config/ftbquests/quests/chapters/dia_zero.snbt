@@ -1,0 +1,369 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "dia_zero"
+	group: "F7AD94C5C7373E89"
+	icon: "minecraft:crafting_table"
+	id: "FA6EFE9A6C2B6EA2"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["O mundo acabou e você ainda está de pé. Os dias passam rápido: a primeira horda chega na noite do dia 7, e a cada 7 dias vem outra, maior. Este livro é o seu plano de sobrevivência — e, no fim, o caminho para a cura."]
+			id: "B18D206C1814C39B"
+			rewards: [
+				{ id: "4605C95FBE8F9A73", count: 6, item: { Count: 1b, id: "minecraft:bread" }, type: "item" }
+				{ id: "6D9D29156B26622C", count: 16, item: { Count: 1b, id: "minecraft:torch" }, type: "item" }
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "ECC653617B6EB41C"
+				type: "checkmark"
+			}]
+			title: "O fim do mundo"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["B18D206C1814C39B"]
+			description: ["Monte uma bancada."]
+			id: "ECE5B2F58C6EC107"
+			rewards: [
+				{ id: "ACC7D0733546EEA7", type: "xp", xp: 10 }
+			]
+			tasks: [{
+				count: 1L
+				id: "D7FC47C789E3223E"
+				item: { Count: 1b, id: "minecraft:crafting_table" }
+				type: "item"
+			}]
+			title: "Primeiros passos"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["ECE5B2F58C6EC107"]
+			description: ["Machado e picareta de pedra."]
+			id: "C8B0265CD9C17D13"
+			rewards: [
+				{ id: "2153F3A53D1CA41F", type: "xp", xp: 20 }
+			]
+			tasks: [{
+				count: 1L
+				id: "DE9804CA5566BD36"
+				item: { Count: 1b, id: "minecraft:stone_pickaxe" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "E04D575788DC4F17"
+				item: { Count: 1b, id: "minecraft:stone_axe" }
+				type: "item"
+			}]
+			title: "Ferramentas de pedra"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C8B0265CD9C17D13"]
+			description: ["Ferro é tudo: ferramentas, armadura, as primeiras máquinas e as armas tier 1."]
+			id: "3B704BF9A7E645FE"
+			rewards: [
+				{ id: "DA6F9A866EC337E4", type: "xp", xp: 30 }
+				{ id: "6E72D73978F2EA6C", table_id: 904136410080452530L, type: "random" }
+			]
+			tasks: [{
+				count: 12L
+				id: "29BF13CE2BDA4447"
+				item: { Count: 1b, id: "minecraft:iron_ingot" }
+				type: "item"
+			}]
+			title: "Ferro"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3B704BF9A7E645FE"]
+			description: ["Picareta e espada de ferro."]
+			id: "BDE09E03685D0248"
+			rewards: [
+				{ id: "104ABADFCDE42920", type: "xp", xp: 30 }
+			]
+			tasks: [{
+				count: 1L
+				id: "1AC29D51FC8B0D0B"
+				item: { Count: 1b, id: "minecraft:iron_pickaxe" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "FDCF4D698C88D155"
+				item: { Count: 1b, id: "minecraft:iron_sword" }
+				type: "item"
+			}]
+			title: "Ferramentas de ferro"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["BDE09E03685D0248"]
+			description: ["Peitoral e capacete de ferro: os zumbis batem cada vez mais forte com os dias."]
+			id: "D42805D14344E5F0"
+			rewards: [
+				{ id: "1A98EA29082DC8ED", type: "xp", xp: 40 }
+			]
+			tasks: [{
+				count: 1L
+				id: "30245C0BE0BBF0BE"
+				item: { Count: 1b, id: "minecraft:iron_chestplate" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "4D67B769D197A2B3"
+				item: { Count: 1b, id: "minecraft:iron_helmet" }
+				type: "item"
+			}]
+			title: "Armadura de ferro"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["D42805D14344E5F0"]
+			description: ["Um escudo segura a primeira horda. Não dá para dormir durante a horda!"]
+			id: "B42D371B52FF5A47"
+			rewards: [
+				{ id: "2BB6EE82DAEB7591", type: "xp", xp: 30 }
+			]
+			tasks: [{
+				count: 1L
+				id: "1BF91A63A2BB308C"
+				item: { Count: 1b, id: "minecraft:shield" }
+				type: "item"
+			}]
+			title: "Defesa básica"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["B42D371B52FF5A47", "EA107548DADB6FBE", "6962DF469451CCFA", "A6A5E098EECCA05A"]
+			description: ["Aguente a noite do dia 7. A tarefa completa quando amanhece o dia 8 com você no mundo."]
+			id: "4FE3B7ECC91B0C99"
+			rewards: [
+				{ id: "8F391B8567848DAA", type: "xp", xp: 150 }
+				{ id: "845694E5F6C9B9B7", table_id: 258325145009736252L, type: "random" }
+				{ id: "77D76EE5BF8F6CB9", stage: "cap0_ok", type: "gamestage" }
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "7341DB475FA7045F"
+				stage: "dia_8"
+				title: "Chegar ao dia 8"
+				type: "gamestage"
+			}]
+			title: "Sobreviva à primeira horda"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["B18D206C1814C39B"]
+			description: ["A sede mata mais rápido que a fome. Faça um cantil (Legendary Survival Overhaul)."]
+			id: "5C4CBA90E4EECC9F"
+			rewards: [
+				{ id: "F4D0F3990778383D", type: "xp", xp: 20 }
+			]
+			tasks: [{
+				count: 1L
+				id: "67AA370A944A71CB"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:canteen_empty" }
+				type: "item"
+			}]
+			title: "Cantil"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5C4CBA90E4EECC9F"]
+			description: ["Água crua dá doença. Ferva garrafas de água na fornalha ou na fogueira para purificar."]
+			id: "A6A5E098EECCA05A"
+			rewards: [
+				{ id: "448B0AB4DF1B5CCF", type: "xp", xp: 30 }
+				{ id: "5EDB5EAED4080811", count: 4, item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }, type: "item" }
+			]
+			tasks: [{
+				count: 4L
+				id: "1201ABF1C0B8C2D0"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
+				type: "item"
+			}]
+			title: "Água purificada"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["A6A5E098EECCA05A"]
+			description: ["Pão: a base de uma fazenda."]
+			id: "68D15ADBFFB312A4"
+			rewards: [
+				{ id: "F6207218227E1783", type: "xp", xp: 20 }
+			]
+			tasks: [{
+				count: 8L
+				id: "AA660F1E81621518"
+				item: { Count: 1b, id: "minecraft:bread" }
+				type: "item"
+			}]
+			title: "Comida de verdade"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["68D15ADBFFB312A4"]
+			description: ["O purificador do LSO limpa a água sem precisar de fornalha."]
+			id: "18951BAA4E832A38"
+			optional: true
+			rewards: [
+				{ id: "810389C92CC598CF", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 1L
+				id: "0DD8DC4CB2DD31F1"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:water_purifier" }
+				type: "item"
+			}]
+			title: "Purificador de água"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["B18D206C1814C39B"]
+			description: ["O dano é localizado: cada parte do corpo tem a sua vida. Bandagens param o sangramento."]
+			id: "6962DF469451CCFA"
+			rewards: [
+				{ id: "343775FB6C648D94", type: "xp", xp: 20 }
+				{ id: "E5AC44194F061A43", count: 2, item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }, type: "item" }
+			]
+			tasks: [{
+				count: 4L
+				id: "D7C5CCAED9D46AC2"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }
+				type: "item"
+			}]
+			title: "Bandagem"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6962DF469451CCFA"]
+			description: ["A tala (gesso) recupera membros quebrados."]
+			id: "D9FED383D07F4D80"
+			rewards: [
+				{ id: "48EE22BB25F035C5", type: "xp", xp: 30 }
+			]
+			tasks: [{
+				count: 2L
+				id: "8BA7EBE550B45CC6"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:plaster" }
+				type: "item"
+			}]
+			title: "Tala"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["D9FED383D07F4D80"]
+			description: ["O kit médico cura bem mais de uma vez."]
+			id: "9AB26E1A15CC2908"
+			rewards: [
+				{ id: "7716603AC18F69B5", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "0221CBF53F2D2B76"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:medkit" }
+				type: "item"
+			}]
+			title: "Kit médico"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["9AB26E1A15CC2908"]
+			description: ["Na mesa de costura dá para forrar a armadura contra frio e calor."]
+			id: "A893D36448ECCF88"
+			optional: true
+			rewards: [
+				{ id: "D9101A1255E0D306", type: "xp", xp: 40 }
+			]
+			tasks: [{
+				count: 1L
+				id: "1248ED3C10C218A6"
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:sewing_table" }
+				type: "item"
+			}]
+			title: "Mesa de costura"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3B704BF9A7E645FE"]
+			description: ["Porta de ferro e grades: zumbis quebram madeira."]
+			id: "EA107548DADB6FBE"
+			rewards: [
+				{ id: "F00DCA7DD2D5D6D7", type: "xp", xp: 40 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5CBD3D9FA279ED21"
+				item: { Count: 1b, id: "minecraft:iron_door" }
+				type: "item"
+			},
+			{
+				count: 16L
+				id: "CC70743563F981DC"
+				item: { Count: 1b, id: "minecraft:iron_bars" }
+				type: "item"
+			}]
+			title: "Abrigo trancado"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["EA107548DADB6FBE"]
+			description: ["Uma Sophisticated Backpack é obrigatória para as saídas de saque."]
+			id: "CE82060C0AF44C06"
+			rewards: [
+				{ id: "B9285FBEB072DCDB", type: "xp", xp: 40 }
+				{ id: "E0AEBDB773FD7F66", table_id: 904136410080452530L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "CFD9DF0A571A5820"
+				item: { Count: 1b, id: "sophisticatedbackpacks:backpack" }
+				type: "item"
+			}]
+			title: "Mochila"
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["CE82060C0AF44C06"]
+			description: ["Coloque uma cama no abrigo e durma nela uma vez (fora de noite de horda). Marque quando fizer."]
+			id: "187F42BDCB2B4687"
+			rewards: [
+				{ id: "5BA21EEA3FB8596A", type: "xp", xp: 20 }
+			]
+			tasks: [{
+				id: "80BD383815D40417"
+				type: "checkmark"
+			}]
+			title: "Ponto de renascer"
+			x: 3.0d
+			y: 4.5d
+		}
+	]
+	subtitle: ["Sobreviver à primeira semana"]
+	title: "0 · Dia Zero"
+}

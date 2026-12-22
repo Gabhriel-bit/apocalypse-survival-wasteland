@@ -2,7 +2,7 @@
 
 ## 26.12.5.0 (em andamento)
 
-Release com a feature nova da Ammo Matrix (branch `release/26.12.5.0`; as correções ficam no hotfix 26.12.4.1).
+Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`; as correções ficam no hotfix 26.12.4.1).
 
 ### Ammo Matrix (substitui a Matriz de Munição) — `docs/AMMO_MATRIX.md`
 - **Mods** (CurseForge, Forge 1.20.1), 91 → 93: **Multiblocked2** 1.0.40 (`multiblocked2-1.20.1-1.0.40.jar`, projeto
@@ -62,6 +62,33 @@ Release com a feature nova da Ammo Matrix (branch `release/26.12.5.0`; as corre�
   `docs/MUNICAO_AE2.md` e `scripts/gen_municao_ae2.py` (virou `scripts/gen_ammo_matrix.py`). Matrizes que já existiam em
   mundos somem ao carregar.
 - `scripts/sync_server.py` também copia `pack/ldlib` para o servidor de teste.
+
+### Ambientação
+Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalipse do Lost Cities (18 mods; total
+111). Detalhes em `docs/curseforge/changelogs/26.12.5.0.md`.
+
+### Campanha e progressão — `docs/PROGRESSAO.md`
+- **Livro de quests novo** (`scripts/gen_quests.py`, IDs determinísticos): capítulos 0–8 (220 quests) + Manual de
+  sobrevivência. O progresso das quests da 26.12.4 é zerado (capítulos antigos removidos). Recompensas sem armas
+  prontas (peças, Projetos, munição, gemas, upgrades, tabelas de saque `reward_tables/`).
+- **Stages automáticos** (`kubejs/server_scripts/progressao.js`): prédios limpos (placar `apoc_predios` do Lost Souls),
+  cidade (API do Lost Cities), torres (painel de rádio), airdrop, expedição, dias, veículo/avião, elites, afixados,
+  miniboss/boss do Apotheosis, `capN_ok` e `lazaro_liberado` (para os capítulos 9–10 da `feature/boss-final`).
+- **Projetos** (`startup_scripts/progressao_itens.js`, `server_scripts/projetos.js`, arte em
+  `scripts/gen_projetos_art.py`): 7 blueprints catalisadores (`keepIngredient`, funcionam em autocraft do AE2) e Kits de
+  Armeiro T2–T4 (1 por arma T2–T4 na Gun Smith Table, `scripts/gen_tiers.py`). Rotas: quest garantida, redesenho,
+  cópia, prédio limpo, miniboss, boss, airdrop.
+- **Gates entre mods**: carcaça de aço do Mekanism (componente do IE), Inscriber (liga reforçada), controlador ME
+  (circuito avançado + Projeto), fábricas e instaladores Elite/Ultimate (Núcleo Mutante).
+- **Apotheosis**: bosses/minibosses não-zumbis do Overworld desligados (datapack em `kubejs/data/apotheosis/`);
+  minibosses novos Carniceiro e Alfa Mutante.
+- **Curva até o dia 400** (`dificuldade.js`): depois do dia 150, +4% vida, +2% dano, +0,18 armadura a cada 10 dias;
+  teto no dia 400 (+250% / +125% / +12). Elites: tabelas novas nos dias 200 e 300. Hordas: +4 a cada 7 dias depois do
+  dia 125, teto 300 no dia 370; mutantes grandes nas hordas a partir dos dias 200 e 300. In Control: fases
+  `apoc_dia120` e `apoc_dia200`.
+- **Tier do mundo por progresso** (`tier_mundo.js`): max(tier pelo dia 0/30/90/180/300, tier pelo capítulo 3/5/7/8).
+  Mundos antigos podem cair de tier.
+- HUD (`hud_dias.js`) usa a curva e o tier novos. Airdrop: pool de Projetos (12%).
 
 ## 26.12.4.1 (em andamento)
 

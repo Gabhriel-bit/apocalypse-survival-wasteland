@@ -1,4 +1,9 @@
-// Apocalypse Survival - "tier do mundo" do Apotheosis, sobe a cada 7 dias
+// Apocalypse Survival - "tier do mundo" do Apotheosis
+// 26.12.5.0: tier = max(tier pelo dia, tier pelo progresso). Tabela em docs/PROGRESSAO.md.
+//   pelo dia:       tier 1 (dia 0), 2 (dia 30), 3 (dia 90), 4 (dia 180), 5 (dia 300)
+//   pelo progresso: tier 2 (capítulo 3 concluído), 3 (cap. 5), 4 (cap. 7), 5 (cap. 8)
+//   O progresso é o do MUNDO: o maior capítulo que qualquer jogador já concluiu (progressao.js, nunca desce).
+// Antes (até 26.12.4) o tier subia a cada 7 dias e chegava no 5 no dia 28 (~6–9 h de jogo).
 // O Apotheosis do pack é o 7.4.8 (MC 1.20.1), que não tem World Tiers (eles só existem no Apotheosis 8.x,
 // MC 1.21). No 7.x tudo o que é sorteado por raridade usa a SORTE do jogador (atributo minecraft:generic.luck):
 //   - raridade dos itens afixados (loot e mobs que nascem com item afixado),
@@ -7,17 +12,18 @@
 //   - raridade das gemas que caem dos monstros.
 // O peso de cada raridade é  peso + qualidade × sorte  (common 400/0, uncommon 320/5, rare 150/10,
 // epic 90/15, mythic 40/20). Este script imita os 5 World Tiers do Apotheosis 8 dando sorte a todo jogador
-// conforme o dia do mundo (o mesmo "Dia N" do HUD e do The Hordes): sobe junto com cada horda (dias 7, 14, 21, 28).
-//   Tier 1 Refúgio   (dias 0–6)   sorte +0  -> mythic 4%,  epic 9%
-//   Tier 2 Fronteira (dias 7–13)  sorte +2  -> mythic 7%,  epic 11%
-//   Tier 3 Ascensão  (dias 14–20) sorte +4  -> mythic 10%, epic 12,5%
-//   Tier 4 Cume      (dias 21–27) sorte +6  -> mythic 12%, epic 14%
-//   Tier 5 Pináculo  (dia 28+)    sorte +8  -> mythic 14%, epic 15%
+// conforme o tier:
+//   Tier 1 Refúgio   sorte +0  -> mythic 4%,  epic 9%
+//   Tier 2 Fronteira sorte +2  -> mythic 7%,  epic 11%
+//   Tier 3 Ascensão  sorte +4  -> mythic 10%, epic 12,5%
+//   Tier 4 Cume      sorte +6  -> mythic 12%, epic 14%
+//   Tier 5 Pináculo  sorte +8  -> mythic 14%, epic 15%
 // Os bosses de superfície do Overworld têm raridade limitada a uncommon–rare pelos JSON do Apotheosis; épicos e
 // míticos só no Nether e no End.
 // A sorte também melhora um pouco o loot vanilla que usa "quality" (baús, pesca), como qualquer fonte de sorte.
 
-const TIER_DIAS = 7
+const TIER_DIAS_INICIO = [0, 30, 90, 180, 300]      // dia em que começa cada tier (1..5)
+const TIER_POR_CAPITULO = [[8, 5], [7, 4], [5, 3], [3, 2]]   // [capítulo concluído, tier]
 const TIER_NOMES = ['Refúgio', 'Fronteira', 'Ascensão', 'Cume', 'Pináculo']
 const TIER_SORTE = [0, 2, 4, 6, 8]
 const TIER_MOD = 'apoc_tier_sorte'
@@ -29,7 +35,24 @@ const TIER_UUID = $TierUUID.fromString('a9c3f0d2-7b41-4e8a-9a55-0c0de7d1e4a1')
 let tierTick = 0
 
 function tierDoDia(dia) {
-  return Math.min(Math.floor(dia / TIER_DIAS), TIER_NOMES.length - 1) + 1
+  let tier = 1
+  for (let i = 0; i < TIER_DIAS_INICIO.length; i++) {
+    if (dia >= TIER_DIAS_INICIO[i]) tier = i + 1
+  }
+  return tier
+}
+
+function tierDoProgresso(server) {
+  let cap = server.persistentData.getInt('apoc_cap_mundo')
+  for (let i = 0; i < TIER_POR_CAPITULO.length; i++) {
+    if (cap >= TIER_POR_CAPITULO[i][0]) return TIER_POR_CAPITULO[i][1]
+  }
+  return 1
+}
+
+// tier valendo agora (usado também pelo hud_dias.js)
+function tierAtual(server) {
+  return Math.max(tierDoDia(tierDia(server)), tierDoProgresso(server))
 }
 
 function tierDia(server) {
@@ -56,7 +79,7 @@ function tierAplica(player, tier) {
 }
 
 function tierAtualiza(server, anunciar) {
-  let tier = tierDoDia(tierDia(server))
+  let tier = tierAtual(server)
   let pd = server.persistentData
   let antes = pd.contains('apoc_tier') ? pd.getInt('apoc_tier') : 0
   if (antes != tier) {
@@ -82,10 +105,10 @@ ServerEvents.loaded(event => { tierAtualiza(event.server, false) })
 PlayerEvents.loggedIn(event => {
   let tier = tierAtualiza(event.server, false)
   event.player.tell(Text.of('§dTier do mundo ' + tierTexto(tier) + '§7 (sorte +' + tierSorte(tier) +
-    '). Sobe a cada ' + TIER_DIAS + ' dias, junto com as hordas.'))
+    '). Sobe com os dias (30, 90, 180, 300) ou com o progresso no livro (capítulos 3, 5, 7 e 8).'))
 })
 
-PlayerEvents.respawned(event => { tierAplica(event.player, tierDoDia(tierDia(event.server))) })
+PlayerEvents.respawned(event => { tierAplica(event.player, tierAtual(event.server)) })
 
 ServerEvents.tick(event => {
   tierTick++

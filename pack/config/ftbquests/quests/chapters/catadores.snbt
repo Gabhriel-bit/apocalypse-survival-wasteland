@@ -1,0 +1,321 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "catadores"
+	group: "F7AD94C5C7373E89"
+	icon: "minecraft:compass"
+	id: "A2760932989C4F67"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3B704BF9A7E645FE"]
+			description: ["Ache uma cidade do Lost Cities. Cidades têm loot, mas também muitos zumbis."]
+			id: "38E6AD55C29BE099"
+			rewards: [
+				{ id: "E224E3AA709803E8", type: "xp", xp: 50 }
+				{ id: "E6EC739E7FF9C074", table_id: 904136410080452530L, type: "random" }
+			]
+			shape: "gear"
+			tasks: [{
+				id: "E57D5C0D32BA3744"
+				stage: "cidade"
+				title: "Entrar numa cidade"
+				type: "gamestage"
+			}]
+			title: "Cidade em ruínas"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38E6AD55C29BE099"]
+			description: ["Abra 10 baús do Lootr (cada jogador tem o próprio loot em cada baú)."]
+			id: "076B31F6190D5558"
+			rewards: [
+				{ id: "200957FEF9A9A11F", type: "xp", xp: 60 }
+				{ id: "B245DB0F86E070E2", table_id: 204245393018436448L, type: "random" }
+			]
+			tasks: [{
+				id: "617C378C4390B96E"
+				stat: "lootr:looted_stat"
+				type: "stat"
+				value: 10
+			}]
+			title: "Saqueador"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["076B31F6190D5558"]
+			description: ["Abra 50 baús do Lootr."]
+			id: "34F63130E28B6CAC"
+			rewards: [
+				{ id: "56C3547A939C2BD0", type: "xp", xp: 150 }
+				{ id: "9EECA728603672A6", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				id: "753A43BE47EFD460"
+				stat: "lootr:looted_stat"
+				type: "stat"
+				value: 50
+			}]
+			title: "Catador experiente"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38E6AD55C29BE099"]
+			description: ["Alguns prédios estão infestados (Lost Souls). Entre, mate tudo até aparecer \"prédio limpo\". Cada prédio limpo tem 30% de chance de render um Projeto."]
+			id: "01CCC7AB58951C17"
+			rewards: [
+				{ id: "A310D4B3C81FB5CA", type: "xp", xp: 80 }
+				{ id: "71D08BA3CA2B6D54", table_id: 258325145009736252L, type: "random" }
+			]
+			tasks: [{
+				id: "646F0499CF824FC6"
+				stage: "predios_1"
+				title: "Limpar 1 prédio"
+				type: "gamestage"
+			}]
+			title: "Prédio assombrado"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["01CCC7AB58951C17"]
+			description: ["Limpe 5 prédios assombrados."]
+			id: "C5A7106D4D94640F"
+			rewards: [
+				{ id: "DAB36F422D522231", type: "xp", xp: 150 }
+				{ id: "70D6669ED5E05C63", table_id: 77074627911370346L, type: "random" }
+			]
+			tasks: [{
+				id: "A33A94059D5CCAAF"
+				stage: "predios_5"
+				title: "Limpar 5 prédios"
+				type: "gamestage"
+			}]
+			title: "Faxina"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["C5A7106D4D94640F"]
+			description: ["Limpe 15 prédios assombrados."]
+			id: "AB501F6FDB4F787F"
+			rewards: [
+				{ id: "4D82011790411CD9", type: "xp", xp: 300 }
+				{ id: "B9E46CA9B49738CC", table_id: 816122485026931955L, type: "random" }
+				{ id: "EDDA63931570030E", table_id: 77074627911370346L, type: "random" }
+			]
+			tasks: [{
+				id: "FB9878A0DF117274"
+				stage: "predios_15"
+				title: "Limpar 15 prédios"
+				type: "gamestage"
+			}]
+			title: "Bairro limpo"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["AB501F6FDB4F787F"]
+			description: ["Limpe 30 prédios assombrados."]
+			id: "A5DDC68470A00900"
+			rewards: [
+				{ id: "052D59AF732D9BE2", type: "xp", xp: 600 }
+				{ id: "0E263D7D043C74BB", table_id: 816122485026931955L, type: "random" }
+				{ id: "91329552A3903652", table_id: 77074627911370346L, type: "random" }
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "5C06B2F6099BC3DF"
+				stage: "predios_30"
+				title: "Limpar 30 prédios"
+				type: "gamestage"
+			}]
+			title: "Cidade retomada"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["38E6AD55C29BE099"]
+			description: ["Ache uma usina do Big Lost City."]
+			id: "CFA1722A457637A8"
+			rewards: [
+				{ id: "1F03F5E83EAAE43F", type: "xp", xp: 80 }
+				{ id: "85D82B86B96686FD", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				id: "ECF757B8B61E53D5"
+				structure: "big_lost_city:powerplant"
+				type: "structure"
+			}]
+			title: "Usina abandonada"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["CFA1722A457637A8"]
+			description: ["Entre num arranha-céu do Big Lost City."]
+			id: "1D02DA3675C6D602"
+			optional: true
+			rewards: [
+				{ id: "9611FEE47B34F592", type: "xp", xp: 80 }
+				{ id: "105E6CAB10F3DD80", table_id: 204245393018436448L, type: "random" }
+			]
+			tasks: [{
+				id: "C0EE2BF43FB2F091"
+				structure: "big_lost_city:tallskyscraper"
+				type: "structure"
+			}]
+			title: "Arranha-céu"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1D02DA3675C6D602"]
+			description: ["Ache um armazém do Big Lost City."]
+			id: "7D4EA0799FA51400"
+			optional: true
+			rewards: [
+				{ id: "CCD7A0198B71F7BA", type: "xp", xp: 60 }
+				{ id: "9244D0407E0F3E2B", table_id: 904136410080452530L, type: "random" }
+			]
+			tasks: [{
+				id: "24403C74D95900BA"
+				structure: "big_lost_city:warehouse"
+				type: "structure"
+			}]
+			title: "Armazém"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7D4EA0799FA51400"]
+			description: ["Ache um contêiner de carga."]
+			id: "84997B3631E76968"
+			optional: true
+			rewards: [
+				{ id: "2AA3D1149E76AAF1", type: "xp", xp: 60 }
+				{ id: "162A7B0AD741235C", table_id: 258325145009736252L, type: "random" }
+			]
+			tasks: [{
+				id: "6DB086114252ABED"
+				structure: "big_lost_city:bigshippingcontainer"
+				type: "structure"
+			}]
+			title: "Contêiner de carga"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["38E6AD55C29BE099"]
+			description: ["Ache uma torre de rádio (Radio Towers). Há uma garantida perto do spawn."]
+			id: "94D7B900AD1E50D8"
+			rewards: [
+				{ id: "431700BF59CE7937", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				id: "398E570D9EA839F9"
+				structure: "radiotowers:radiotower"
+				type: "structure"
+			}]
+			title: "Torre de rádio"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["94D7B900AD1E50D8"]
+			description: ["Suba na torre e use o Radio Panel."]
+			id: "7A856D33D05B979C"
+			rewards: [
+				{ id: "BE95BC6283EB571D", type: "xp", xp: 100 }
+				{ id: "9637245274991589", table_id: 904136410080452530L, type: "random" }
+			]
+			tasks: [{
+				id: "D186E9B82466CFCD"
+				stage: "torre_1"
+				title: "Usar um painel de rádio"
+				type: "gamestage"
+			}]
+			title: "Na escuta"
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["7A856D33D05B979C"]
+			description: ["Chame um airdrop pelo rádio e pegue a caixa. Airdrops podem trazer Projetos."]
+			id: "4C56CC73CE647349"
+			rewards: [
+				{ id: "3AA186B0B4314CB6", type: "xp", xp: 150 }
+				{ id: "E5C52BB826501E43", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				id: "47B30A9BA05BBAF1"
+				stage: "airdrop_1"
+				title: "Um airdrop perto de você"
+				type: "gamestage"
+			}]
+			title: "Airdrop"
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4C56CC73CE647349"]
+			description: ["Ative 3 torres de rádio diferentes. O sinal que você vai triangular mais tarde leva ao laboratório do Projeto Lázaro."]
+			id: "0877F0DE8DC657F7"
+			rewards: [
+				{ id: "3B4A74B13214A7E7", type: "xp", xp: 400 }
+				{ id: "3E6809FE0DB0F20A", table_id: 77074627911370346L, type: "random" }
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "8D02DE7FD40CC6F1"
+				stage: "torre_3"
+				title: "Usar 3 painéis de rádio"
+				type: "gamestage"
+			}]
+			title: "Triangulação"
+			x: 4.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["38E6AD55C29BE099"]
+			description: ["Vá a 1.000 blocos do spawn."]
+			id: "6F28B9B47089057C"
+			rewards: [
+				{ id: "5D47C4E2420A3B79", type: "xp", xp: 100 }
+				{ id: "9AF0279DDC628B9E", table_id: 904136410080452530L, type: "random" }
+			]
+			tasks: [{
+				id: "B07F84D8CED8A452"
+				stage: "expedicao_1000"
+				title: "1.000 blocos do spawn"
+				type: "gamestage"
+			}]
+			title: "Longe de casa"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6F28B9B47089057C", "01CCC7AB58951C17"]
+			description: ["Projetos (blueprints) liberam as máquinas e as armas dos tiers 2-4. Vêm das quests, de prédios limpos, de airdrops, de bosses do Apotheosis — ou de redesenho na bancada. Tenha um Projeto qualquer no inventário."]
+			id: "3173B2C29973F27F"
+			rewards: [
+				{ id: "31AE10BCD00011AD", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				id: "BD06EECD264AB989"
+				stage: "projeto_1"
+				title: "Ter um Projeto no inventário"
+				type: "gamestage"
+			}]
+			title: "Planta técnica"
+			x: 1.5d
+			y: 6.0d
+		}
+	]
+	subtitle: ["Exploração: cidades, prédios assombrados e rádio"]
+	title: "1 · Catadores"
+}

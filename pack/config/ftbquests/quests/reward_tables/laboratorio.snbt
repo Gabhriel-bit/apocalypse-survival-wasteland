@@ -1,0 +1,15 @@
+{
+	id: "0A3BB7867C39C15C"
+	loot_size: 1
+	order_index: 4
+	rewards: [
+		{ item: { Count: 1b, id: "mekanism:alloy_infused" }, count: 4, weight: 4.0f }
+		{ item: { Count: 1b, id: "mekanism:basic_control_circuit" }, count: 4, weight: 3.0f }
+		{ item: { Count: 1b, id: "mekanism:ingot_osmium" }, count: 16, weight: 3.0f }
+		{ item: { Count: 1b, id: "mekanism:upgrade_speed" }, weight: 2.0f }
+		{ item: { Count: 1b, id: "mekanism:upgrade_energy" }, weight: 2.0f }
+		{ item: { Count: 1b, id: "mekanism:alloy_reinforced" }, count: 2 }
+		{ item: { Count: 1b, id: "kubejs:nucleo_mutante" } }
+	]
+	title: "Caixa do laboratório"
+}

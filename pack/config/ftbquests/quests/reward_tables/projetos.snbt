@@ -1,0 +1,15 @@
+{
+	id: "0111D2F739DA466A"
+	loot_size: 1
+	order_index: 6
+	rewards: [
+		{ item: { Count: 1b, id: "kubejs:projeto_armas_t2" }, weight: 3.0f }
+		{ item: { Count: 1b, id: "kubejs:projeto_refinaria" }, weight: 2.0f }
+		{ item: { Count: 1b, id: "kubejs:projeto_alto_forno" }, weight: 2.0f }
+		{ item: { Count: 1b, id: "kubejs:projeto_armas_t3" }, weight: 2.0f }
+		{ item: { Count: 1b, id: "kubejs:projeto_mekanism" } }
+		{ item: { Count: 1b, id: "kubejs:projeto_rede_me" } }
+		{ item: { Count: 1b, id: "kubejs:projeto_armas_t4" } }
+	]
+	title: "Planta aleatória"
+}
