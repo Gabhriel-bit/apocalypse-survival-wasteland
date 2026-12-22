@@ -71,10 +71,10 @@ function amJeiUI(recipe) {
     var seg = (ticks / 20).toFixed(2).replace('.', ',')
     var bar = new AM_ImageWidget(j.energy[0], j.energy[1], j.energy[2], j.energy[3],
       amJeiTex(j.texEnergy[0], j.texEnergy[1], j.energy[2], j.energy[3]))
-    bar.setHoverTooltips(amTips(['§e' + amNum(feT) + ' FE/t', '§7' + amNum(feT * ticks) + ' FE por lote']))
+    bar.setHoverTooltips(amTips(['§eEnergia: ' + amNum(feT) + ' FE/t', '§7' + amNum(feT * ticks) + ' FE por lote, sem upgrades']))
     ui.addWidget(bar)
     var pat = amSlot(j.pattern[0], j.pattern[1], '@item_import_0')
-    pat.setHoverTooltips(amTips(['§6Ammo Matrix Recipe: consumida a cada lote']))
+    pat.setHoverTooltips(amTips(['§6Slot de receita: consumida a cada lote']))
     ui.addWidget(pat)
     for (var i = 0; i < 9; i++) {
       ui.addWidget(amSlot(j.grid[0] + 18 * (i % 3), j.grid[1] + 18 * Math.floor(i / 3), '@item_import_' + (i + 1)))
@@ -83,7 +83,7 @@ function amJeiUI(recipe) {
     // de baixo = cheia) e a seta saía partida; aqui a vazia é a do fundo e a cheia é a seta amarela inteira.
     var arrow = new AM_ProgressWidget(AM_ProgressWidget.JEIProgress, j.arrow[0], j.arrow[1], j.arrow[2], j.arrow[3])
     arrow.setProgressTexture(AM_IGuiTexture.EMPTY, amJeiTex(j.texArrow[0], j.texArrow[1], j.arrow[2], j.arrow[3]))
-    arrow.setHoverTooltips(amTips(['§e' + ticks + ' ticks (' + seg + ' s) sem upgrades']))
+    arrow.setHoverTooltips(amTips(['§eTempo: ' + seg + ' s (' + ticks + ' ticks)', '§7sem upgrades; Speed Upgrades encurtam']))
     ui.addWidget(arrow)
     var out = amSlot(j.output[0], j.output[1], '@item_export_0')
     ui.addWidget(out)
@@ -99,7 +99,7 @@ function amJeiUI(recipe) {
       return um
     })
     ui.addWidget(amText(j.count, '×' + qtd))
-    out['appendHoverTooltips(java.util.List)'](amTips(['§e' + qtd + ' por lote']))   // sobrecarga explícita (List vs varargs)
+    out['appendHoverTooltips(java.util.List)'](amTips(['§eSai ' + qtd + (qtd == 1 ? ' munição' : ' munições') + ' por lote']))   // sobrecarga explícita (List vs varargs)
   } catch (err) {
     console.error('[Apocalypse] Ammo Matrix: erro montando a receita no JEI (' + recipe.id + '): ' + err)
   }

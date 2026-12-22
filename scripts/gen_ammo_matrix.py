@@ -226,11 +226,11 @@ def main():
         cor = CORANTES[no_nivel.setdefault(n, 0)]
         no_nivel[n] += 1
         nome_item = a['item'].split(':')[1]
-        itens.append('  R(%s, %d, %s, %s, %s)' % (json.dumps(nome_item), n, json.dumps(a['titulo']), json.dumps(aid),
+        r, partes, infl = melhor_receita(a)
+        itens.append('  R(%s, %d, %s, %d, %s)' % (json.dumps(nome_item), n, json.dumps(a['titulo']), r,
                                                   json.dumps(NOMES_COR[cor])))
         receitas.append('  P(%s, %d, %s, %s)' % (json.dumps(a['item']), n, json.dumps(aid),
                                                  json.dumps('minecraft:%s_dye' % cor)))
-        r, partes, infl = melhor_receita(a)
         ings = ['%dx %s' % (k, ing) for ing, k in partes]
         maquina.append('  M(%s, %s, %d, %s)' % (json.dumps(aid), json.dumps(a['item']), r, json.dumps(ings)))
         shape, keys = PADROES[n]
@@ -252,11 +252,12 @@ def main():
 
     js_itens = """// GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
 // Ammo Matrix Recipe: um item por munição (pattern da máquina Ammo Matrix). Nível 1 = papel; 2-4 = lixas.
-// Todos levam a tag kubejs:ammo_matrix_recipes (filtro do slot de receita da máquina).
+// Todos levam a tag kubejs:ammo_matrix_recipes (filtro do slot de receita da máquina) e a do nível
+// (kubejs:ammo_matrix_recipes/nivel_N); os nomes das tags no JEI estão em assets/kubejs/lang.
 
 StartupEvents.registry('item', event => {
-  const NIVEL = ['', 'Papel', 'Lixa', 'Lixa vermelha', 'Lixa azul']
-  const R = (id, nivel, titulo, ammo, cor) => {
+  const NIVEL = ['', 'papel', 'lixa', 'lixa vermelha', 'lixa azul']
+  const R = (id, nivel, titulo, qtd, cor) => {
     event.create(id)
       .displayName('Ammo Matrix Recipe (' + titulo + ')')
       .texture('kubejs:item/ammo_matrix_recipe_' + nivel)
@@ -264,9 +265,9 @@ StartupEvents.registry('item', event => {
       .rarity(nivel >= 4 ? 'epic' : nivel == 3 ? 'rare' : nivel == 2 ? 'uncommon' : 'common')
       .tag('kubejs:ammo_matrix_recipes')
       .tag('kubejs:ammo_matrix_recipes/nivel_' + nivel)
-      .tooltip('§7Pattern da Ammo Matrix: ' + ammo)
-      .tooltip('§8Nível ' + nivel + ' (' + NIVEL[nivel] + '), código de cor ' + cor + '.')
-      .tooltip('§8Vai no slot de receita e é consumida a cada lote.')
+      .tooltip('§7Receita da Ammo Matrix: ' + qtd + '× ' + titulo + ' por lote')
+      .tooltip('§8Nível ' + nivel + ' (' + NIVEL[nivel] + ') · corante ' + cor)
+      .tooltip('§8Vai no slot de receita da máquina e é consumida a cada lote.')
   }
 %s
 })

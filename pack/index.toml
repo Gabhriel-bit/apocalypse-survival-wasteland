@@ -194,7 +194,11 @@ hash = "a90cfe5b012e0637ef89554e5943162ab3c5f8fc30d22e3b2e70692595272a7b"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "e0714d6c9dd7212427a526cb320e1e5bf77833d9a20e708afbf76d3199ae3705"
+hash = "d84e2632b6f381f3bede318478e196228a334ac57ddae5c5376c66ed52c5db2b"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/pt_br.json"
+hash = "d84e2632b6f381f3bede318478e196228a334ac57ddae5c5376c66ed52c5db2b"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -253,6 +257,10 @@ file = "kubejs/assets/kubejs/textures/item/nucleo_mutante.png"
 hash = "a4a4c83bc4dcf06949fcca58d72aac39322f8833c129f68d2e05292bdb12a98e"
 
 [[files]]
+file = "kubejs/client_scripts/ammo_matrix_jei.js"
+hash = "603093816c71ace5c16f3a7a7c90127802249d1c26efad8a1e82433c260b7530"
+
+[[files]]
 file = "kubejs/client_scripts/jei.js"
 hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
 
@@ -302,11 +310,11 @@ hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "57cee8ea1cb913cc328c66da60bed79d37881afec471ad26e2eb545281b0a3b1"
+hash = "fb1253e1ef52a99e0111855c5b3b75cca11d63d1ccbb43e2f82502eb88598e3b"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
-hash = "bbf8c4128fc85a81a30517df7715cdde33317805e58d6efaf3b182f83545c31e"
+hash = "f682776ce5c9793e9e914a21e619b80dd7ebf4b7829c66864781019b620d3f90"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"

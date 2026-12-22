@@ -32,6 +32,13 @@
   receitas aparecem em "receita" da munição e em "usos" da Ammo Matrix Recipe e dos materiais. A quantidade da saída
   fica numa plaquinha abaixo do slot (o número no slot cobria o rótulo do calibre da TaCZ) e a seta usa
   `ProgressTexture` explícita (o construtor com `ResourceTexture` da `ProgressWidget` corta a imagem ao meio).
+- **Nomes no JEI**: as tags `kubejs:ammo_matrix_recipes` e `kubejs:ammo_matrix_recipes/nivel_1..4` têm nome na aba
+  "Item Tags" ("Ammo Matrix Recipes — Nível 1 (Papel)" etc.) em `assets/kubejs/lang/en_us.json` e no novo `pt_br.json`
+  (o JEI 15 do Forge lê `tag.item.kubejs.ammo_matrix_recipes/nivel_1`, com a barra; a forma com ponto vai junto para
+  outros visualizadores). Tooltip das Ammo Matrix Recipes sem id cru ("Receita da Ammo Matrix: 50× 9mm por lote",
+  nível e corante); páginas de informação no JEI para a máquina e as Ammo Matrix Recipes
+  (`client_scripts/ammo_matrix_jei.js`); dicas da categoria em português ("Energia", "Tempo", "Sai N munições por
+  lote"). São as únicas tags criadas pelo pack.
 - **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
   materiais) abastecem por qualquer lado: a Ammo Matrix Recipe vai para o slot de receita (o grid recusa) e os
   materiais para o grid. A saída ejeta para baixo (Pattern Provider embaixo da máquina devolve a munição à rede) e
