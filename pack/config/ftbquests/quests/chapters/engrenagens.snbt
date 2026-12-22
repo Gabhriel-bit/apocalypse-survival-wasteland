@@ -538,6 +538,42 @@
 			x: 1.5d
 			y: 7.5d
 		}
+		{
+			dependencies: ["C8EBAB1409F7FE3E"]
+			description: ["Ammo Box (bancada: tábuas e ferro; ouro e diamante na mesa de ferreiro). Para encher: ponha a box e 1 ou mais pilhas de munição do mesmo calibre no 2x2 do inventário ou na mesa de trabalho e pegue a box. Box vazia pega o calibre das balas; o que não couber fica no slot. Ferro guarda 3 pilhas, ouro 6, diamante 9. A arma recarrega direto das boxes do inventário."]
+			id: "7AA7B2F94784045F"
+			rewards: [
+				{ id: "64C157DC829A7692", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "903DC0E7206E0987"
+				item: { Count: 1b, id: "tacz:ammo_box", tag: { AmmoCount: 60, AmmoId: "tacz:9mm" } }
+				match_nbt: false
+				type: "item"
+			}]
+			title: "Recarga na bancada"
+			x: 3.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["7AA7B2F94784045F"]
+			description: ["Iron Ammo Storage (8 blocos de ferro): guarda 27 tipos de munição e aceita funil e cano. Clique direito com a Ammo Box enche a box com o calibre dela; Shift + clique direito descarrega a box no bloco."]
+			id: "4F931D8553FB41B0"
+			optional: true
+			rewards: [
+				{ id: "D8FA3C81ABD2D68D", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "EB22CC00DCB3EA59"
+				item: { Count: 1b, id: "tacz:ammo_storage" }
+				type: "item"
+			}]
+			title: "Ammo Storage"
+			x: 4.5d
+			y: 7.5d
+		}
 	]
 	subtitle: ["Create: as primeiras máquinas e as armas tier 1"]
 	title: "2 · Engrenagens"

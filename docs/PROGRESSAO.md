@@ -16,17 +16,17 @@ Todo o texto das quests está em português. Os stages são do KubeJS (tags de e
 |---|---|---|---|---|
 | 0 | Dia Zero | 19 (2) | 4–6 | `cap0_ok` (sobreviver à 1ª horda) |
 | 1 | Catadores (paralelo) | 17 (3) | 8–12 | — |
-| 2 | Engrenagens (Create) | 28 (2) | 17–22 | `cap2_ok` (armas T1) |
+| 2 | Engrenagens (Create) | 30 (3) | 17–22 | `cap2_ok` (armas T1) |
 | 3 | Aço e Petróleo (TFMG) | 23 (4) | 16–20 | `cap3_ok` (armas T2) |
 | 4 | Estradas Mortas (paralelo) | 10 (1) | 5–8 | — |
 | 5 | Engenharia de Guerra (IE) | 24 (3) | 15–19 | `cap5_ok` (armas T3) |
 | 6 | Fortaleza (paralelo, o jogo todo) | 37 (9) | 10–14 ativas | — |
 | 7 | Laboratório (Mekanism) | 32 (7) | 22–28 | `cap7_ok` |
-| 8 | A Rede (AE2) | 24 (2) | 15–19 | `cap8_ok` |
+| 8 | A Rede (AE2) | 25 (3) | 15–19 | `cap8_ok` |
 | 9 | Projeto Lázaro | 18 (3) | 11–19 | `cap9_ok` (coordenadas do Laboratório Zero) |
 | 10 | Paciente Zero | 11 (1) | 13–21 | `cap10_ok` (O Último Amanhecer) |
 | — | Manual de sobrevivência (Referência) | 7 | — | — |
-| | **Total** | **250** | **136–188 h** | |
+| | **Total** | **253** | **136–188 h** | |
 
 As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
 só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.

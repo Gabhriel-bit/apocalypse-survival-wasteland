@@ -76,7 +76,7 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 111). Detalhes em `docs/curseforge/changelogs/26.12.5.0.md`.
 
 ### Campanha e progressão — `docs/PROGRESSAO.md`
-- **Livro de quests novo** (`scripts/gen_quests.py`, IDs determinísticos): capítulos 0–8 (220 quests; 0–10 = 250) + Manual de
+- **Livro de quests novo** (`scripts/gen_quests.py`, IDs determinísticos): capítulos 0–8 (223 quests; 0–10 = 253) + Manual de
   sobrevivência. O progresso das quests da 26.12.4 é zerado (capítulos antigos removidos). Recompensas sem armas
   prontas (peças, Projetos, munição, gemas, upgrades, tabelas de saque `reward_tables/`).
 - **Stages automáticos** (`kubejs/server_scripts/progressao.js`): prédios limpos (placar `apoc_predios` do Lost Souls),
@@ -99,7 +99,7 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 - HUD (`hud_dias.js`) usa a curva e o tier novos. Airdrop: pool de Projetos (12%).
 
 ### Projeto Lázaro: capítulos 9 e 10, chefe final e Último Amanhecer — `docs/LAZARO.md`
-- **Livro**: capítulos 9 Projeto Lázaro (18 quests) e 10 Paciente Zero (11 quests); total 250 quests, 8 tabelas de saque
+- **Livro**: capítulos 9 Projeto Lázaro (18 quests) e 10 Paciente Zero (11 quests); total 253 quests, 8 tabelas de saque
   (nova: `lazaro`).
 - **Itens** (`startup_scripts/lazaro_itens.js`, arte em `scripts/gen_projetos_art.py`): Kit de Coleta, 6 amostras de
   tecido, Painel de Amostras, Soro Bruto, Antígeno Lázaro, Vacina Protótipo, Amostra-Mãe, Cultura Viral, Cura
@@ -120,6 +120,38 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
   online, vivo e a até 128 blocos da base; sem dormir; falhou, a contagem zera. Vitória: imunidade permanente
   (stage `imune_permanente`), prefixo [Lázaro], troféu e Protocolo Tier 6.
 - **NG+ tier 6** ("Abismo", sorte +10): +40% vida, +20% dano, +3 armadura sobre a curva, elites em 40%.
+
+### Recarga da Ammo Box e Ammo Refill Card — `docs/AMMO_REFILL.md`
+- **Recarga na bancada** (`server_scripts/ammo_box_receita.js`): receita sem forma no 2x2 do inventário e na mesa de
+  trabalho: Ammo Box (ferro, ouro ou diamante; criativa não) + 1 a 8 pilhas de `tacz:ammo` do mesmo calibre → a mesma
+  box com o `AmmoCount` somado (Level, cor e o resto da NBT ficam). Box vazia recebe o calibre das balas; calibre
+  diferente, calibres misturados ou box cheia: sem resultado. Capacidade do TaCZ (pilha × 3 × (nível + 1)); o que
+  passa da capacidade **fica no slot da bancada** (ação de ingrediente própria que ajusta as pilhas antes de o vanilla
+  tirar 1 de cada; nenhuma bala se perde). Só na mesa e no 2x2: em outros menus de crafting (terminal de crafting do
+  AE2, upgrade de crafting da mochila, Mechanical Crafter) a receita não dá resultado. JEI: uma receita de exemplo
+  (box vazia + 9 mm) e página de informação da Ammo Box; as 8 receitas genéricas ficam escondidas.
+- **Ammo Refill Card** (`startup_scripts/ammo_refill.js`, `server_scripts/ammo_refill.js`): upgrade do Wireless
+  Terminal e do Wireless Crafting Terminal do AE2 (`UpgradeCardItem` do próprio AE2, registrado com `Upgrades.add`,
+  1 por terminal). A cada 2 s, com o terminal no inventário e dentro do alcance (`rangeCheck` do AE2: Wireless Booster,
+  Infinity Booster Card e Dimension Card valem), recarrega as Ammo Boxes que caíram abaixo do disparo puxando munição
+  da rede ME até o alvo, sem passar da reserva. Energia: extração normal da rede + bateria do terminal (50 AE por
+  recarga + 1 AE por bala). Mensagem na barra de ação com som; sem munição: aviso (no máximo a cada 30 s) e, se ligado,
+  pedido de autocraft (1 job por calibre, 1 box de quantidade, intervalo de 60 s). Box vazia recebe o calibre da arma
+  na mão.
+- **Tela de configuração** (Shift + clique direito no terminal com o card, ou clique direito com o card na mão): menu
+  de baú do KubeJS com o fundo no estilo AE2 desenhado pelo título (fonte `kubejs:ammo_refill`, textura gerada por
+  `scripts/gen_ammo_refill_art.py`). Botão liga/desliga no padrão do AE2 (fundo de botão e ícones VALID/INVALID de
+  `ae2:textures/guis/states.png`), modo (inventário + hotbar / só hotbar / só o calibre da arma na mão), disparo
+  (10/25/50/75%), encher (50/75/100%), reserva (0/64/256/1.024), até 6 calibres (clique numa bala, box ou arma na cópia
+  do inventário), aviso e autocraft. A configuração fica na NBT do card. O inventário do jogador é devolvido na hora
+  (o `openChestGUI` do KubeJS tira os itens até a tela fechar; um crash com a tela aberta perderia tudo).
+- **Receita do card** (capítulo 8): Wireless Receiver, Calculation e Engineering Processor, Advanced Card e Iron Ammo
+  Storage do TaCZ.
+- **Quests**: capítulo 2 "Recarga na bancada" e "Ammo Storage" (opcional; ensina o clique com a box no bloco do TaCZ);
+  capítulo 8 "Refil automático" (opcional, depois de "Sem fio"). Livro: 253 quests.
+- **Texturas do AE2** (card, fundo da tela e botão liga/desliga) são derivadas das do AE2 (CC BY-NC-SA 3.0, créditos
+  ao time do Applied Energistics 2).
+- Testes: `zz_teste_ammo_refill.js` (78 verificações: receita, card, tela).
 
 ### Proposta C.3: gates e piso por capítulo
 - Peças de veículo do TFMG: parafusos e vela do MTS, motor do Immersive Aircraft (vela, ferro fundido).

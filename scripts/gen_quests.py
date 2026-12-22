@@ -35,6 +35,10 @@ TACZ_NBT_ITEMS = {"tacz:modern_kinetic_gun": "GunId", "tacz:attachment": "Attach
                   "tacz:ammo": "AmmoId", "tacz:ammo_box": "AmmoId"}
 
 
+def AMMO_BOX_ANY():
+    return {"id": "tacz:ammo_box", "tag": '{ AmmoCount: 60, AmmoId: "tacz:9mm" }', "match_nbt": False}
+
+
 def TACZ_GUN(gun_id, fire_mode="SEMI"):
     tiers = os.path.join(ROOT, "docs", "TIERS.md")
     if os.path.exists(tiers) and ("`%s`" % gun_id) not in open(tiers, encoding="utf-8").read():
@@ -163,6 +167,7 @@ def cap(fn, titulo, icone, grupo, subtitulo, trilhas):
     CAPITULOS.append((fn, titulo, icone, grupo, subtitulo, trilhas))
 
 
+AMMO_BOX = AMMO_BOX_ANY()
 GUN_T1 = TACZ_GUN('tacz:glock_17')
 GUN_T2 = TACZ_GUN('tacz:ak47', 'AUTO')
 GUN_T3 = TACZ_GUN('tacz:m700', 'BOLT')
@@ -271,6 +276,8 @@ cap('engrenagens', '2 · Engrenagens', 'create:cogwheel', 'campanha', 'Create: a
     ('mesa', [
         ('estojo', 'Cápsulas automáticas', 'Create: TaCZ Automation faz estojos de munição nas máquinas do Create.', [I('createtaczauto:casing_9mm', 32)], [XP(80)], {}),
         ('municao', 'Munição em escala', 'Junte 128 balas de 9mm (Gun Smith Table ou automação).', [I(AMMO('tacz:9mm'), 128)], [XP(100), TAB('municao_leve')], {}),
+        ('ammo_box', 'Recarga na bancada', 'Ammo Box (bancada: tábuas e ferro; ouro e diamante na mesa de ferreiro). Para encher: ponha a box e 1 ou mais pilhas de munição do mesmo calibre no 2x2 do inventário ou na mesa de trabalho e pegue a box. Box vazia pega o calibre das balas; o que não couber fica no slot. Ferro guarda 3 pilhas, ouro 6, diamante 9. A arma recarrega direto das boxes do inventário.', [I(AMMO_BOX)], [XP(60)], {}),
+        ('ammo_storage', 'Ammo Storage', 'Iron Ammo Storage (8 blocos de ferro): guarda 27 tipos de munição e aceita funil e cano. Clique direito com a Ammo Box enche a box com o calibre dela; Shift + clique direito descarrega a box no bloco.', [I('tacz:ammo_storage')], [XP(60)], {'opcional': True}),
     ]),
 ])
 
@@ -490,6 +497,9 @@ cap('a_rede', '8 · A Rede', 'ae2:controller', 'campanha', 'Applied Energistics 
         ('semfio', 'Sem fio', 'Ponto de acesso e terminal sem fio.', [I('ae2:wireless_access_point'), I('ae2:wireless_terminal')], [XP(150)], {}),
         ('celula64', 'Célula de 64k', 'Célula de 64k. Os componentes de 64k e 256k pedem 2 processadores de engenharia cada.', [I('ae2:item_storage_cell_64k')], [XP(200)], {'dep': ['celulas']}),
     ]),
+    ('semfio', [
+        ('refil', 'Refil automático', 'Ammo Refill Card: upgrade do Wireless Terminal (e do Wireless Crafting Terminal). Com o terminal no inventário e no alcance do ponto de acesso, ele recarrega as Ammo Boxes do inventário com munição da rede ME. Shift + clique direito com o terminal abre a configuração: quais boxes, quando recarregar, até quanto, a reserva da rede, os calibres e o aviso ou autocraft quando faltar munição.', [I('kubejs:ammo_refill_card')], [XP(200)], {'opcional': True}),
+    ]),
     ('montadora', [
         ('expattern', 'ExtendedAE', 'Pattern provider e interface estendidos.', [I('expatternprovider:ex_pattern_provider'), I('expatternprovider:ex_interface')], [XP(200)], {}),
         ('exassembler', 'Montadora estendida', 'Molecular assembler e drive estendidos.', [I('expatternprovider:ex_molecular_assembler'), I('expatternprovider:ex_drive')], [XP(200)], {'opcional': True}),
@@ -571,7 +581,7 @@ def valida():
     kube = set()
     for f in os.listdir(os.path.join(ROOT, 'pack', 'kubejs', 'startup_scripts')):
         t = open(os.path.join(ROOT, 'pack', 'kubejs', 'startup_scripts', f), encoding='utf-8').read()
-        kube |= {'kubejs:' + x for x in re.findall(r"event\.create\('([a-z0-9_]+)'", t)}
+        kube |= {'kubejs:' + x for x in re.findall(r"event\.create(?:Custom)?\('([a-z0-9_]+)'", t)}
         kube |= {'kubejs:projeto_' + x for x in re.findall(r"\bP\('([a-z0-9_]+)'", t)}
         kube |= {'kubejs:kit_armeiro_t' + x for x in re.findall(r"\bK\((\d)", t)}
         kube |= {'kubejs:amostra_' + x for x in re.findall(r"\bA\('([a-z0-9_]+)'", t)}

@@ -482,6 +482,24 @@
 			y: 1.5d
 		}
 		{
+			dependencies: ["9DBF882DBD5AE947"]
+			description: ["Ammo Refill Card: upgrade do Wireless Terminal (e do Wireless Crafting Terminal). Com o terminal no inventário e no alcance do ponto de acesso, ele recarrega as Ammo Boxes do inventário com munição da rede ME. Shift + clique direito com o terminal abre a configuração: quais boxes, quando recarregar, até quanto, a reserva da rede, os calibres e o aviso ou autocraft quando faltar munição."]
+			id: "399DBCC8AA954FF5"
+			optional: true
+			rewards: [
+				{ id: "5AE3F383DAC3D226", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "290BE4EC1C68F05A"
+				item: { Count: 1b, id: "kubejs:ammo_refill_card" }
+				type: "item"
+			}]
+			title: "Refil automático"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["35D7A04692C7C8B0"]
 			description: ["Pattern provider e interface estendidos."]
 			id: "732B1BCCAC20D00D"
@@ -502,7 +520,7 @@
 			}]
 			title: "ExtendedAE"
 			x: 0.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["732B1BCCAC20D00D"]
@@ -526,7 +544,7 @@
 			}]
 			title: "Montadora estendida"
 			x: 1.5d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["925F03B84A0C8B48"]
@@ -543,7 +561,7 @@
 			}]
 			title: "Químicos na rede"
 			x: 3.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["119DA7F0679C0A8D", "0680C27200C825DD"]
@@ -562,7 +580,7 @@
 			}]
 			title: "Cartão de dimensão"
 			x: 4.5d
-			y: 3.0d
+			y: 4.5d
 		}
 	]
 	subtitle: ["Applied Energistics 2: armazenamento, autocraft e Ammo Matrix"]
