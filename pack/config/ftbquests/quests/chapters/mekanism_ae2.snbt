@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["B8BE00AF44F30A95"]
+			dependencies: ["4FE56F57443D4BFF"]
 			description: ["Primeira máquina do Mekanism."]
 			id: "9598F391A72FB125"
 			tasks: [{
@@ -48,6 +48,34 @@
 			}]
 			title: "Controlador ME"
 			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C754345542CE528D"]
+			description: ["Ligas e circuitos avançados do Mekanism: base do tier 4 (snipers .338/.50, metralhadoras pesadas, minigun, RPG, miras 8x+ e térmica)."]
+			id: "F2A9E78878BDC966"
+			tasks: [{
+				count: 2L
+				id: "EE0F355A5C2F7DAF"
+				item: { Count: 1b, id: "mekanism:alloy_reinforced" }
+				type: "item"
+			}]
+			title: "Liga reforçada"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["F2A9E78878BDC966"]
+			description: ["O tier 4 também exige Núcleo Mutante: cai de mutantes (Mutant Zombie, Mutant Brute, Rotten Mutant), do Immortal e do Dead Beard, e às vezes de zumbis mortos em noite de horda."]
+			id: "B5FEB722078E71FA"
+			tasks: [{
+				count: 1L
+				id: "14C8F122060A8853"
+				item: { Count: 1b, id: "kubejs:nucleo_mutante" }
+				type: "item"
+			}]
+			title: "Núcleo Mutante"
+			x: 8.0d
 			y: 0.0d
 		}
 	]
