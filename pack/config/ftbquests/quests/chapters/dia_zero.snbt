@@ -177,7 +177,7 @@
 			tasks: [{
 				count: 1L
 				id: "67AA370A944A71CB"
-				item: { Count: 1b, id: "legendarysurvivaloverhaul:canteen_empty" }
+				item: { Count: 1b, id: "legendarysurvivaloverhaul:canteen" }
 				type: "item"
 			}]
 			title: "Cantil"

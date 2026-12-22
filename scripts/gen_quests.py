@@ -186,7 +186,7 @@ cap('dia_zero', '0 · Dia Zero', 'minecraft:crafting_table', 'campanha', 'Sobrev
         ('horda1', 'Sobreviva à primeira horda', 'Aguente a noite do dia 7. A tarefa completa quando amanhece o dia 8 com você no mundo.', [S('dia_8', 'Chegar ao dia 8')], [XP(150), TAB('municao_leve'), STG('cap0_ok')], {'forma': 'hexagon', 'tamanho': 1.5, 'dep': ['abrigo', 'bandagem', 'agua']}),
     ]),
     ('inicio', [
-        ('cantil', 'Cantil', 'A sede mata mais rápido que a fome. Faça um cantil (Legendary Survival Overhaul).', [I('legendarysurvivaloverhaul:canteen_empty')], [XP(20)], {}),
+        ('cantil', 'Cantil', 'A sede mata mais rápido que a fome. Faça um cantil (Legendary Survival Overhaul).', [I('legendarysurvivaloverhaul:canteen')], [XP(20)], {}),
         ('agua', 'Água purificada', 'Água crua dá doença. Ferva garrafas de água na fornalha ou na fogueira para purificar.', [I('legendarysurvivaloverhaul:purified_water_bottle', 4)], [XP(30), IT('legendarysurvivaloverhaul:purified_water_bottle', 4)], {}),
         ('comida', 'Comida de verdade', 'Pão: a base de uma fazenda.', [I('minecraft:bread', 8)], [XP(20)], {}),
         ('purificador', 'Purificador de água', 'O purificador do LSO limpa a água sem precisar de fornalha.', [I('legendarysurvivaloverhaul:water_purifier')], [XP(50)], {'opcional': True}),

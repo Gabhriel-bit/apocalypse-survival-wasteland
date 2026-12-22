@@ -61,7 +61,7 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
   - dias 0+: zumbis vanilla + Rotten Creatures; 21+: zombie player e mutações leves (Mutants and Zombies);
     42+: rotten mutant e mutant zombie; 70+: mutant brute, immortal, dead beard.
 - Só zumbis: o In Control nega qualquer outro hostil no Overworld (Nether e End vanilla); mutantes grandes só a partir do dia 21; sem phantoms nem patrulhas.
-- HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e sidebar com "Dia X" / "Próxima horda: dia Y" / bônus atual dos zumbis / tier do mundo.
+- HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e um painel à direita (KubeJS Painter, escala 0,7) com "Dia X" / "Próxima horda: dia Y" / bônus atual dos zumbis / dificuldade do Improved Mobs / tier do mundo.
 - Tier do mundo (Apotheosis): sobe a cada 7 dias junto com as hordas (Refúgio, Fronteira, Ascensão, Cume, Pináculo no dia 28+);
   cada tier dá +2 de sorte a todos os jogadores, e a sorte puxa a raridade de afixos, gemas e bosses do Apotheosis 7.x
   (`kubejs/server_scripts/tier_mundo.js`; o Apotheosis 7.4.8 não tem World Tiers nativos).

@@ -156,6 +156,28 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
   ao time do Applied Energistics 2).
 - Testes: `zz_teste_ammo_refill.js` (78 verificações: receita, card, tela).
 
+### Ajustes de HUD e quests (teste do dono, GUI Scale 3)
+- **HUD "Apocalypse Survival"** (`kubejs/server_scripts/hud_dias.js`): o placar lateral (scoreboard sidebar, com os
+  números vermelhos 4/3/2/1) virou um painel do Painter do KubeJS, 30% menor (escala 0,7), no mesmo lugar (direita,
+  40% da altura), com as mesmas linhas e cores, fundo escuro e faixa do título. Nova linha
+  **"Dificuldade: N.N"** (dourado) com a dificuldade do Improved Mobs (`DifficultyData`, tipo GLOBAL). O objetivo
+  `apoc_hud` antigo é removido do mundo ao carregar. O "Dia N" embaixo do minimapa continua igual.
+- **Contador "Difficulty 0.0"** do canto superior esquerdo vinha do **Improved Mobs** (overlay
+  `improvedmobs.overlay.difficulty`): desligado em `config/improvedmobs/client.toml` (`Show Difficulty = false`);
+  o valor agora aparece dentro do HUD.
+- **HUD do Mob Senses** (Caution/Noise/Light) 40% menor (`kubejs/startup_scripts/mob_senses_hud.js`): o mod não
+  tem opção de escala (só posição, x/y, opacidade, `compact` e estilo `minimal`), então o script, só no cliente,
+  desliga o desenho próprio do mod e chama o mesmo `StealthHudOverlay.drawHud` com escala 0,6, respeitando
+  `enabled`, F1, F3, espectador e o bloqueio do servidor. Suporta a âncora padrão (canto superior esquerdo). Se der
+  qualquer erro, o script se desliga e devolve o HUD original do mod.
+- **Quest "Cantil"** (capítulo 1): pedia `legendarysurvivaloverhaul:canteen_empty`, que não existe no LSO 2.4.7
+  ("Missing Item"); agora pede `legendarysurvivaloverhaul:canteen` (`scripts/gen_quests.py`). Varredura de todo o
+  livro (tarefas, recompensas e ícones de 978 objetos, 361 ids de item): era o único id quebrado.
+- **Teste novo** em `zz_teste_progressao.js`: todos os ids de item do livro existem no registro (e acusou o
+  `canteen_empty` antes da correção); HUD sem sidebar, com a linha de dificuldade, e larguras do texto.
+- Prévia antes/depois na resolução do print (1920x1009, GUI 3): `scripts/preview_hud_ajustes.py <print.png>`
+  (gera `dist/preview-hud/`).
+
 ### Proposta C.3: gates e piso por capítulo
 - Peças de veículo do TFMG: parafusos e vela do MTS, motor do Immersive Aircraft (vela, ferro fundido).
 - Create: Mechanical Crafter mais caro (tubos de elétrons + mecanismo de precisão → 2); Brass Casing com chapa de latão.
