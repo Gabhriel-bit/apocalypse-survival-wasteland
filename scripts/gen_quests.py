@@ -499,6 +499,10 @@ cap('a_rede', '8 · A Rede', 'ae2:controller', 'campanha', 'Applied Energistics 
     ]),
     ('semfio', [
         ('refil', 'Refil automático', 'Ammo Refill Card: upgrade do Wireless Terminal (e do Wireless Crafting Terminal). Com o terminal no inventário e no alcance do ponto de acesso, ele recarrega as Ammo Boxes do inventário com munição da rede ME. Shift + clique direito com o terminal abre a configuração: quais boxes, quando recarregar, até quanto, a reserva da rede, os calibres e o aviso ou autocraft quando faltar munição.', [I('kubejs:ammo_refill_card')], [XP(200)], {'opcional': True}),
+        ('universal', 'Terminal universal', 'AE2WTLib: junte na bancada o Wireless Crafting Terminal com um Wireless Pattern Encoding ou Pattern Access Terminal e eles viram o Wireless Universal Terminal, todos os terminais sem fio num item só (troque pelo botão na tela). Aceita o Ammo Refill Card e o Quantum Bridge Card (alcance infinito por uma Quantum Network Bridge) e vai no slot Curio do inventário.', [I('ae2wtlib:wireless_universal_terminal')], [XP(250)], {'opcional': True}),
+    ]),
+    ('prensas', [
+        ('slicer', 'Circuit Slicer', 'ExtendedAE: o Circuit Slicer corta blocos direto em circuitos impressos, com 100 mB de água por corte (bloco de diamante = 9 de engenharia, de ouro = 9 lógicos, de silício = 9 de silício, de certus = 4 de cálculo), bem mais rápido que o Inscriber. A receita gasta as 4 prensas: copie-as antes no Inscriber (prensa + bloco de ferro). Os processadores continuam sendo montados no Inscriber. Ligue na rede ME pelas faces com porta.', [I('expatternprovider:circuit_cutter')], [XP(250)], {'opcional': True, 'dep': ['processadores']}),
     ]),
     ('montadora', [
         ('expattern', 'ExtendedAE', 'Pattern provider e interface estendidos.', [I('expatternprovider:ex_pattern_provider'), I('expatternprovider:ex_interface')], [XP(200)], {}),

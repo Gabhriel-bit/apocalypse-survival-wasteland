@@ -156,6 +156,30 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
   ao time do Applied Energistics 2).
 - Testes: `zz_teste_ammo_refill.js` (78 verificações: receita, card, tela).
 
+### AE2: Wireless Universal Terminal (AE2WTLib) e Circuit Slicer (ExtendedAE)
+- **Mods** (CurseForge, Forge 1.20.1), 111 → 113 (114 arquivos no manifest, com o resource pack): **AE2WTLib** 15.3.3 (`ae2wtlib-15.3.3-forge.jar`, projeto 459929,
+  arquivo 7251206; pede AE2 [15.4.10,16), o pack tem 15.4.12) e **Cloth Config API** 11.1.165 (projeto 348521,
+  dependência obrigatória do AE2WTLib). Architectury 9.2.14 e Curios 5.14.1 já estavam no pack. Os dois são `both`.
+- **Wireless Universal Terminal**: junta os terminais sem fio (crafting, pattern access e pattern encoding) num item
+  só, com troca pelo botão na tela; Quantum Bridge Card (alcance infinito por uma Quantum Network Bridge) e Magnet
+  Card. Atalhos do AE2WTLib (restock, ímã, guardar a mão) e os de abrir terminais vêm sem tecla, então não há
+  conflito com as teclas padrão do pack.
+- **Slot Curio** (`kubejs/data/apocalypse/curios/entities/terminal_sem_fio.json`): o jogador ganha o slot genérico
+  `curio` do Curios, onde o AE2WTLib deixa pôr os terminais sem fio.
+- **Ammo Refill Card** no WUT e nos terminais de padrões (`startup_scripts/ammo_refill.js` pelo
+  `UpgradeHelper` do AE2WTLib); o ciclo (`server_scripts/ammo_refill.js`) acha o terminal também no slot Curio e aceita
+  o Quantum Bridge Card como alcance.
+- **Circuit Slicer** (`expatternprovider:circuit_cutter`, o "slicer"): já vinha no ExtendedAE 1.4.22 do pack.
+  Corta blocos em circuitos impressos com 100 mB de água (diamante/ouro/silício: 9 por bloco; certus: 4). Custo
+  mantido: a receita do mod gasta as 4 prensas do Inscriber (mais um sky stone tank e um stonecutter), então ele só
+  vem depois de achar e copiar as prensas; o Slicer não monta processadores, e o Inscriber continua necessário para
+  isso. A proporção de material é a mesma do Inscriber; o que muda é a velocidade.
+- **Quests** (capítulo 8, opcionais): "Terminal universal" (depois de "Sem fio") e "Circuit Slicer" (depois de
+  "Prensas" e "Processadores"). Livro: 255 quests.
+- **Testes**: `zz_teste_ammo_refill.js` cobre o WUT (4 slots com 2 terminais, card, refil no inventário e no slot
+  Curio, bateria, fora de alcance, tela) e confere que as receitas novas (AE2WTLib, Circuit Slicer, card) não colidem
+  com nenhuma outra na grade.
+
 ### Ajustes de HUD e quests (teste do dono, GUI Scale 3)
 - **HUD "Apocalypse Survival"** (`kubejs/server_scripts/hud_dias.js`): o placar lateral (scoreboard sidebar, com os
   números vermelhos 4/3/2/1) virou um painel do Painter do KubeJS, 30% menor (escala 0,7), no mesmo lugar (direita,

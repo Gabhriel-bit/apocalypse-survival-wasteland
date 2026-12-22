@@ -1,6 +1,8 @@
 // Apocalypse Survival - Ammo Refill Card (upgrade do Wireless Terminal do AE2), 26.12.5.0.
-// A cada 2 s, para cada jogador com um Wireless Terminal (ou Wireless Crafting Terminal) com o card no inventário:
-// rede ligada ao terminal → alcance pelo rangeCheck do AE2 (Wireless Booster, Infinity Booster e Dimension Card valem)
+// A cada 2 s, para cada jogador com um terminal sem fio com o card no inventário ou no slot Curio (Wireless Terminal,
+// Wireless Crafting Terminal e, com o AE2WTLib, o Wireless Universal Terminal e os de padrões):
+// rede ligada ao terminal → alcance pelo rangeCheck do AE2 (Wireless Booster, Infinity Booster e Dimension Card valem;
+// nos terminais do AE2WTLib o Quantum Bridge Card também)
 // → para cada Ammo Box escolhida abaixo do disparo, puxa da rede a munição do calibre até o alvo, respeitando a reserva.
 // Energia: extração normal da rede + bateria do terminal (50 AE por recarga + 1 AE por bala).
 // Sem munição: aviso na barra de ação (no máximo a cada 30 s) e, se ligado, pedido de autocraft (1 job por calibre,
@@ -11,7 +13,8 @@
 // Documentação: docs/AMMO_REFILL.md. Testes: test/server/kubejs/server_scripts/zz_teste_ammo_refill.js.
 
 const AR_CARD = 'kubejs:ammo_refill_card'
-const AR_TERMINAIS = ['ae2:wireless_terminal', 'ae2:wireless_crafting_terminal']
+const AR_TERMINAIS = ['ae2:wireless_terminal', 'ae2:wireless_crafting_terminal', 'ae2wtlib:wireless_universal_terminal',
+  'ae2wtlib:wireless_pattern_access_terminal', 'ae2wtlib:wireless_pattern_encoding_terminal']
 const AR_PERIODO = 40
 const AR_AVISO_TICKS = 600
 const AR_CRAFT_TICKS = 1200
@@ -23,6 +26,8 @@ const AR_MODOS = ['Inventário + hotbar', 'Só a hotbar', 'Só o calibre da arma
 const AR_MAX_CALIBRES = 6
 
 const AR_WTMH = Java.loadClass('appeng.helpers.WirelessTerminalMenuHost')
+const AR_ItemWT = Platform.isLoaded('ae2wtlib') ? Java.loadClass('de.mari_023.ae2wtlib.terminal.ItemWT') : null
+const AR_CuriosApi = Platform.isLoaded('curios') ? Java.loadClass('top.theillusivec4.curios.api.CuriosApi') : null
 const AR_AEItemKey = Java.loadClass('appeng.api.stacks.AEItemKey')
 const AR_StorageHelper = Java.loadClass('appeng.api.storage.StorageHelper')
 const AR_IActionSource = Java.loadClass('appeng.api.networking.security.IActionSource')
@@ -108,7 +113,8 @@ function arGravarNaEntrada(e, c) {
   e.getCompound('tag').put('AmmoRefill', arCfgTag(c))
 }
 
-// Primeiro terminal com o card no inventário (0-35, depois a mão secundária): { slot, stack, entrada, cfg } ou null.
+// Primeiro terminal com o card no inventário (0-35, depois a mão secundária, depois os slots do Curios):
+// { slot, curio, stack, entrada, cfg } ou null. No Curios, slot = null e curio = índice no handler do Curios.
 function arTerminalComCard(player) {
   let inv = player.getInventory()
   let slots = []
@@ -117,9 +123,33 @@ function arTerminalComCard(player) {
   for (let k = 0; k < slots.length; k++) {
     let s = inv.getItem(slots[k])
     let e = arEntradaCard(s)
-    if (e) return { slot: slots[k], stack: s, entrada: e, cfg: arCfgDaEntrada(e) }
+    if (e) return { slot: slots[k], curio: -1, stack: s, entrada: e, cfg: arCfgDaEntrada(e) }
+  }
+  let curios = arCurios(player)
+  for (let i = 0; i < curios.length; i++) {
+    let e = arEntradaCard(curios[i])
+    if (e) return { slot: null, curio: i, stack: curios[i], entrada: e, cfg: arCfgDaEntrada(e) }
   }
   return null
+}
+
+// Itens nos slots do Curios (o AE2WTLib marca os terminais sem fio com a tag curios:curio; o slot "curio" do jogador
+// vem de kubejs/data/apocalypse/curios). Os ItemStack são os do próprio handler: mexer no NBT mexe no item.
+function arCurios(player) {
+  let out = []
+  if (!AR_CuriosApi) return out
+  try {
+    let h = AR_CuriosApi.getCuriosInventory(player).resolve()
+    if (!h.isPresent()) return out
+    let inv = h.get().getEquippedCurios()
+    for (let i = 0; i < inv.getSlots(); i++) {
+      let s = inv.getStackInSlot(i)
+      if (!s.isEmpty()) out.push(s)
+    }
+  } catch (e) {
+    console.error('Ammo Refill: leitura do Curios falhou: ' + e)
+  }
+  return out
 }
 
 // ---------------------------------------------------------------- munição
@@ -191,8 +221,19 @@ function arRede(player, t) {
   let grid = t.stack.getItem().getLinkedGrid(t.stack, player.level, null)
   if (!grid) return { estado: 'semrede' }
   let host = new AR_WTMH(player, t.slot, t.stack, (p, s) => { })
-  if (!host.rangeCheck()) return { estado: 'fora', grid: grid }
+  if (!host.rangeCheck() && !arQuantico(player, t.stack)) return { estado: 'fora', grid: grid }
   return { estado: 'ok', grid: grid, host: host }
+}
+
+// Terminal do AE2WTLib com Quantum Bridge Card ligado a uma Quantum Network Bridge: alcance infinito.
+function arQuantico(player, stack) {
+  if (!AR_ItemWT || !(stack.getItem() instanceof AR_ItemWT)) return false
+  try {
+    let qb = AR_ItemWT.getQuantumBridge(stack, player.level, null, null)
+    return qb != null && qb.getActionableNode() != null && qb.getActionableNode().isPowered()
+  } catch (e) {
+    return false
+  }
 }
 
 // Munição na rede por calibre: { calibre: [{ key, n }] } (todas as variantes de NBT de tacz:ammo com o AmmoId).
