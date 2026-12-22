@@ -66,8 +66,20 @@ ServerEvents.recipes(event => {
   // ---------- Revestimento de poção nas armas (efeito aplicado no acerto) ----------
   // Arma TaCZ + poção (comum, splash ou persistente) na bancada: a arma sai "revestida" com 12 tiros
   // com o efeito da poção. Quem aplica o efeito é startup_scripts/armas_eventos.js.
+  // Ingrediente e resultado com GunId: o item tacz:modern_kinetic_gun puro não tem modelo e aparecia roxo e
+  // preto no JEI. A entrada aceita qualquer arma do pack (global.APOC_ARMAS, gerado em tiers_armas.js); o
+  // resultado de exibição é uma Glock 17, mas o real é a própria arma da grade (modifyResult abaixo).
+  const ARMAS = global.APOC_ARMAS || []
+  const armaQualquer = ARMAS.length > 0
+    ? Ingredient.of(ARMAS.map(id => Item.of('tacz:modern_kinetic_gun', { GunId: id }).weakNBT()))
+    : 'tacz:modern_kinetic_gun'
+  if (ARMAS.length == 0) console.warn('[Apocalypse] global.APOC_ARMAS vazio: receita de revestimento sem GunId no JEI')
+  const armaRevestidaExemplo = Item.of('tacz:modern_kinetic_gun', {
+    GunId: 'tacz:glock_17', GunFireMode: 'SEMI',
+    display: { Lore: [JSON.stringify({ text: 'A arma da grade, revestida (' + COATING_SHOTS + ' tiros)', color: 'dark_purple', italic: false })] }
+  })
   ;['minecraft:potion', 'minecraft:splash_potion', 'minecraft:lingering_potion'].forEach((pot, i) => {
-    event.shapeless('tacz:modern_kinetic_gun', ['tacz:modern_kinetic_gun', pot])
+    event.shapeless(armaRevestidaExemplo, [armaQualquer, pot])
       .modifyResult((grid, result) => {
         const gun = grid.find('tacz:modern_kinetic_gun')
         const potion = grid.find(pot)

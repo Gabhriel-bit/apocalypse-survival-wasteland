@@ -52,12 +52,13 @@
 		}
 		{
 			dependencies: ["491E4DB2271CB8F5"]
-			description: ["Tier 1 (pistolas, revólveres simples e espingardas de bomba/cano duplo): ferro + chapa de latão + liga de andesito do Create, na Gun Smith Table. Monte qualquer arma. Dica: arma + poção na bancada = 12 tiros revestidos com o efeito da poção (cura fere zumbis!)."]
+			description: ["Tier 1 (pistolas, revólveres simples e espingardas de bomba/cano duplo): ferro + chapa de latão + liga de andesito do Create, na Gun Smith Table. Monte qualquer arma (a tarefa aceita qualquer arma do TaCZ; o ícone é a Glock 17). Dica: arma + poção na bancada = 12 tiros revestidos com o efeito da poção (cura fere zumbis!)."]
 			id: "53E62B48BFFB7BE3"
 			tasks: [{
 				count: 1L
 				id: "77B633786BC1E0E0"
-				item: { Count: 1b, id: "tacz:modern_kinetic_gun" }
+				item: { Count: 1b, id: "tacz:modern_kinetic_gun", tag: { GunFireMode: "SEMI", GunId: "tacz:glock_17" } }
+				match_nbt: false
 				type: "item"
 			}]
 			title: "Armas tier 1"
