@@ -1,4 +1,4 @@
-// Apocalypse Survival - Ammo Refill Card (upgrade do Wireless Terminal do AE2), 26.12.5.0.
+// Apocalypse Survival - Ammo Refill Card (upgrade dos terminais sem fio do AE2 e do AE2WTLib), 26.12.5.0.
 // O card é um UpgradeCardItem do próprio AE2 (tooltip "Compatível com" e slot de upgrade como os outros cards).
 // Lógica (refil, tela, autocraft): server_scripts/ammo_refill.js. Texturas: scripts/gen_ammo_refill_art.py.
 // Documentação: docs/AMMO_REFILL.md.
@@ -26,9 +26,21 @@ StartupEvents.registry('item', event => {
 
 StartupEvents.postInit(event => {
   const card = Item.of('kubejs:ammo_refill_card').getItem()
-  ;['ae2:wireless_terminal', 'ae2:wireless_crafting_terminal'].forEach(t => {
-    AR_Upgrades.add(card, Item.of(t).getItem(), 1, 'gui.ae2.WirelessTerminals')
-  })
+  const direto = t => AR_Upgrades.add(card, Item.of(t).getItem(), 1, 'gui.ae2.WirelessTerminals')
+  direto('ae2:wireless_terminal')
+  // AE2WTLib: o helper do próprio mod registra no Wireless Universal Terminal e em todos os terminais dele
+  // (Wireless Crafting Terminal do AE2 e os de padrões, acesso e codificação), esperando o mod ficar pronto.
+  if (Platform.isLoaded('ae2wtlib')) {
+    try {
+      Java.loadClass('de.mari_023.ae2wtlib.UpgradeHelper').addUpgradeToAllTerminals(card, 1)
+      return
+    } catch (e) {
+      console.error('Ammo Refill Card: registro no AE2WTLib falhou (' + e + '), registrando direto')
+      ;['ae2wtlib:wireless_universal_terminal', 'ae2wtlib:wireless_pattern_access_terminal',
+        'ae2wtlib:wireless_pattern_encoding_terminal'].forEach(direto)
+    }
+  }
+  direto('ae2:wireless_crafting_terminal')
 })
 
 StartupEvents.modifyCreativeTab('kubejs:tab', event => {

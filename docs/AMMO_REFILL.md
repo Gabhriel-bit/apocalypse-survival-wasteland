@@ -42,15 +42,24 @@ simples na bancada e manteve o card como proposto, com um botão liga/desliga no
 ## Ammo Refill Card
 
 - Item `kubejs:ammo_refill_card`. É um `UpgradeCardItem` do AE2 (`Upgrades.createUpgradeCardItem` via `createCustom`),
-  registrado com `Upgrades.add(card, terminal, 1, "gui.ae2.WirelessTerminals")` para `ae2:wireless_terminal` e
-  `ae2:wireless_crafting_terminal`. O plano B (item comum) não foi necessário.
+  registrado com `Upgrades.add(card, terminal, 1, "gui.ae2.WirelessTerminals")` para `ae2:wireless_terminal` e, pelo
+  `UpgradeHelper.addUpgradeToAllTerminals(card, 1)` do AE2WTLib, para o Wireless Universal Terminal
+  (`ae2wtlib:wireless_universal_terminal`), o `ae2:wireless_crafting_terminal` e os terminais sem fio de padrões
+  (`ae2wtlib:wireless_pattern_access_terminal` e `wireless_pattern_encoding_terminal`). Sem o AE2WTLib, o registro volta
+  a ser direto no Wireless Crafting Terminal. O plano B (item comum) não foi necessário.
+- **Universal Terminal:** o WUT guarda os upgrades na mesma lista `upgrades` da NBT (2 slots por terminal instalado);
+  o card vale para o WUT inteiro, qualquer que seja o terminal aberto.
 - **Onde fica a configuração:** na NBT `AmmoRefill` do card, dentro da lista `upgrades` do terminal. Ela é lida e
   gravada direto na NBT do terminal.
 - **Ciclo** (`arCiclo(player)`, a cada 40 ticks, para cada jogador vivo):
-  1. Acha o primeiro terminal com o card: inventário 0–35, depois a mão secundária.
+  1. Acha o primeiro terminal com o card: inventário 0–35, depois a mão secundária, depois os slots do Curios
+     (`CuriosApi.getCuriosInventory(player)`). O AE2WTLib marca os terminais sem fio com a tag `curios:curio`, e o pack
+     dá ao jogador o slot genérico `curio` em `pack/kubejs/data/apocalypse/curios/entities/terminal_sem_fio.json`
+     (nenhum outro mod do pack o liga).
   2. Lista as boxes elegíveis conforme o modo, a lista de calibres e o disparo.
   3. Pega a rede com `getLinkedGrid` e checa o alcance com `new WirelessTerminalMenuHost(...).rangeCheck()`. Os mixins
-     do AE Infinity Booster valem.
+     do AE Infinity Booster valem. Nos terminais do AE2WTLib, o Quantum Bridge Card ligado a uma Quantum Network
+     Bridge também conta como alcance (`ItemWT.getQuantumBridge`).
   4. Lê o estoque exato de cada variante de `tacz:ammo` com `extract(SIMULATE)`, porque o cache do AE2 só atualiza
      no tick seguinte.
   5. Extrai com `StorageHelper.poweredExtraction` (energia da rede) e grava na box.
@@ -130,3 +139,5 @@ A textura do card e os botões da tela (liga/desliga, aviso e autocraft: fundo, 
 - O rótulo "Inventário" do vanilla dentro da aba cinza (em inglês, "Inventory").
 - Os botões do AE2 e os tooltips.
 - O card no slot de upgrade do terminal, com o tooltip "Compatível com" do AE2.
+- O card no Wireless Universal Terminal (aba de upgrades), Shift + clique direito com o WUT abrindo a tela, e o WUT no
+  slot Curio recarregando as boxes.

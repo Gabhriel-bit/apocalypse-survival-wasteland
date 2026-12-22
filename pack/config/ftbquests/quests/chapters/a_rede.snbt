@@ -500,6 +500,42 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["399DBCC8AA954FF5"]
+			description: ["AE2WTLib: junte na bancada o Wireless Crafting Terminal com um Wireless Pattern Encoding ou Pattern Access Terminal e eles viram o Wireless Universal Terminal, todos os terminais sem fio num item só (troque pelo botão na tela). Aceita o Ammo Refill Card e o Quantum Bridge Card (alcance infinito por uma Quantum Network Bridge) e vai no slot Curio do inventário."]
+			id: "36D83046F499439B"
+			optional: true
+			rewards: [
+				{ id: "AB330E559AE915B2", type: "xp", xp: 250 }
+			]
+			tasks: [{
+				count: 1L
+				id: "3675EE5B99245224"
+				item: { Count: 1b, id: "ae2wtlib:wireless_universal_terminal" }
+				type: "item"
+			}]
+			title: "Terminal universal"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5AE7D436653134E9", "D45EC1756B29AB33"]
+			description: ["ExtendedAE: o Circuit Slicer corta blocos direto em circuitos impressos, com 100 mB de água por corte (bloco de diamante = 9 de engenharia, de ouro = 9 lógicos, de silício = 9 de silício, de certus = 4 de cálculo), bem mais rápido que o Inscriber. A receita gasta as 4 prensas: copie-as antes no Inscriber (prensa + bloco de ferro). Os processadores continuam sendo montados no Inscriber. Ligue na rede ME pelas faces com porta."]
+			id: "BF3143F7E984EB44"
+			optional: true
+			rewards: [
+				{ id: "721F80CCAA5750BC", type: "xp", xp: 250 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5D1B02D7B486DD9E"
+				item: { Count: 1b, id: "expatternprovider:circuit_cutter" }
+				type: "item"
+			}]
+			title: "Circuit Slicer"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
 			dependencies: ["35D7A04692C7C8B0"]
 			description: ["Pattern provider e interface estendidos."]
 			id: "732B1BCCAC20D00D"
@@ -520,7 +556,7 @@
 			}]
 			title: "ExtendedAE"
 			x: 0.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["732B1BCCAC20D00D"]
@@ -544,7 +580,7 @@
 			}]
 			title: "Montadora estendida"
 			x: 1.5d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["925F03B84A0C8B48"]
@@ -561,7 +597,7 @@
 			}]
 			title: "Químicos na rede"
 			x: 3.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["119DA7F0679C0A8D", "0680C27200C825DD"]
@@ -580,7 +616,7 @@
 			}]
 			title: "Cartão de dimensão"
 			x: 4.5d
-			y: 4.5d
+			y: 6.0d
 		}
 	]
 	subtitle: ["Applied Energistics 2: armazenamento, autocraft e Ammo Matrix"]

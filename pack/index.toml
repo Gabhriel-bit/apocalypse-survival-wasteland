@@ -62,7 +62,7 @@ hash = "3d33b80f07381b3a49d469bc655158fc019cdcf538a167a7c785e21be5bfc558"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/a_rede.snbt"
-hash = "0825cb51d1412bcad5f7234f7c18977d9f4b5d7bbefa88fb298ee2c13102833f"
+hash = "326751f72dc93ebbdda4359a386293153362676f094a7c6a109e181e129c68f1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/aco_petroleo.snbt"
@@ -621,6 +621,10 @@ file = "kubejs/client_scripts/jei.js"
 hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
 
 [[files]]
+file = "kubejs/data/apocalypse/curios/entities/terminal_sem_fio.json"
+hash = "4dbf7bcac0411e2399558dac5abfb6f3f631ef094aff543011f9c772f4d8321c"
+
+[[files]]
 file = "kubejs/data/apocalypse/structures/laboratorio_zero.nbt"
 hash = "8ff5559db4619d3e82adf160b9d33af48f103cef25309867e69e56a4b7df0708"
 
@@ -686,7 +690,7 @@ hash = "bbf386c913d20fd949a0ab5c25bb37de0d4db3d8392cc24232a797cd1c1390fc"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_refill.js"
-hash = "47380ac7757cefe47cf900c973cb6c458aaaa6d6711f6b0200af9cec6ae935c6"
+hash = "540052b11b5a99247c6e8322c50f457d788c5abb5ad7162ba8f941f00f0d9315"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -762,7 +766,7 @@ hash = "8fe4cbe58d45fe7dc77315da8325d9044bd62d1eaced3b462ab58a7d8ed9612d"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_refill.js"
-hash = "13cf5cb84541ed820d8adaada1ae0477430b8a94c6095129e04b9217a984d08e"
+hash = "137dd38b8506c1e013e6cf2e6b393942b74644ff3858bd4cc1a7ef9c3c275eea"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
@@ -829,6 +833,11 @@ hash = "5f3996f32795f87086cd2e34ac1d7cc281411fe0c8799cb589706680107171ee"
 metafile = true
 
 [[files]]
+file = "mods/applied-energistics-2-wireless-terminals.pw.toml"
+hash = "f3ddc5ed65361138c4c66fd4abd05b6050b24362dc7bb83a5ca54eafb74dd181"
+metafile = true
+
+[[files]]
 file = "mods/applied-energistics-2.pw.toml"
 hash = "837835bafefef1a9b4215bd05adb23a9f4d2d83602b432aa68f124023079c2b7"
 metafile = true
@@ -866,6 +875,11 @@ metafile = true
 [[files]]
 file = "mods/cinchs-abandoned-houses.pw.toml"
 hash = "d0975fe69b0f311c7ad5bae73a871042825f6283397d1f2dd5ea608c3f366091"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "d658d6e9437c3d7078f9d8bf3ae46e952990b198d278ce2b131f875e1ee5c296"
 metafile = true
 
 [[files]]
