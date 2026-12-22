@@ -1,4 +1,6 @@
-# Apocalypse Survival
+# Apocalypse Survival: Wasteland
+
+CurseForge: <https://www.curseforge.com/projects/1893414> · Releases com o zip de cada versão: <https://github.com/Gabhriel-bit/apocalypse-survival-wasteland/releases>
 
 Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.3.0 (histórico em `docs/CHANGELOG.md`).
 
@@ -79,6 +81,30 @@ O pack usa o esquema `AA.MM.X.Y`:
 - `Y`: correção sem conteúdo novo (configs, hashes, empacotamento), começando em 0.
 
 Cada versão tem a tag `vAA.MM.X.Y` e uma Release no GitHub com o zip do CurseForge anexado.
+
+## Fluxo de release
+
+Cada versão nova entra em `main` por pull request:
+
+1. Criar a branch `release/<versão>` a partir de `main` (ex.: `release/26.12.4.0`).
+2. Fazer as mudanças do pack, subir `version` em `pack/pack.toml`, rodar `packwiz refresh` e escrever
+   `docs/CHANGELOG.md` e `docs/curseforge/changelogs/<versão>.md`.
+3. Gerar o zip em `dist/` (seção "Como gerar o zip do CurseForge"); ele fica fora do git.
+4. Abrir a PR para `main` com título `<versão>` e descrição do que foi feito (base: o changelog) e fazer o merge
+   com merge commit.
+5. Criar a tag `v<versão>` no merge e a Release do GitHub com título `<versão>`, o changelog da versão como texto
+   e o zip anexado. Enquanto a versão não estiver no CurseForge, marcar como pre-release.
+6. Enviar o mesmo zip ao CurseForge (`docs/curseforge/passo-a-passo.md`).
+
+```sh
+git switch -c release/26.12.4.0 origin/main
+# ... mudanças, commits ...
+git push -u origin release/26.12.4.0
+gh pr create --base main --title "26.12.4.0" --body-file descricao-da-pr.md
+gh pr merge --merge
+gh release create v26.12.4.0 --target main --title "26.12.4.0" \
+  --notes-file docs/curseforge/changelogs/26.12.4.0.md "dist/Apocalypse Survival-26.12.4.0.zip"
+```
 
 ## Licença
 
