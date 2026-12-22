@@ -194,11 +194,11 @@ hash = "a90cfe5b012e0637ef89554e5943162ab3c5f8fc30d22e3b2e70692595272a7b"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "d84e2632b6f381f3bede318478e196228a334ac57ddae5c5376c66ed52c5db2b"
+hash = "da889c033a6aa7963d2a5829384467826b8d24fded2ac4e2328dc795ed66e4a5"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "d84e2632b6f381f3bede318478e196228a334ac57ddae5c5376c66ed52c5db2b"
+hash = "30b0cfebcaf9f3490b833ca50c9eef54f270da527da100feb119cc5d7a6b7805"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -242,19 +242,19 @@ hash = "804049a43c7ee88b7fa38bc4ed8b052b1c72720c4127ebef4f47c63f9e0d6f15"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_1.png"
-hash = "c94dad13dcf396ac46bba45806c2337ebea872d90ee78173d81be418df260a16"
+hash = "5f814c50b5207b0ca424ad87293dc1be6661811761e91324e94a1ae0f48f2d67"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_2.png"
-hash = "3e72cce65707b279ca5f082e9f16a04f5b97c8e685fa6da7b9b61dc72481eb98"
+hash = "2a9bf00fe6a98c594701ce9011a4bf18d70fcc94d588230ccf0eef4d53b22f9c"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_3.png"
-hash = "aa84315a0dfb27afa02a35e4dd8d2672dc5750a90ec27a1c63bffef07887919a"
+hash = "3fb307f5ec806da907c60d0fac5c96b98bf19d9c57557c2c2091d3328e03b08b"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_4.png"
-hash = "949b36dc09230deb59759d03f8ca7a9b1be946ad2cbb6ba03816e0c41dc53224"
+hash = "278b6d50f6a5b40ded5aa9c929ad95e2d7489cf6b5eadded1007a43d453eb024"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/nucleo_mutante.png"
@@ -274,7 +274,7 @@ hash = "24bd615f534a26a03ba257d8dba01adb9495f24a73b35d2c9ffa63eddeb896c4"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_receitas.js"
-hash = "bc78ff4acd3e2a414b6de96ec5b91bdcb477ea317064894dd6a84f5e56b3ab7a"
+hash = "bbf386c913d20fd949a0ab5c25bb37de0d4db3d8392cc24232a797cd1c1390fc"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -318,11 +318,11 @@ hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "2e145df4c96f5af8cffb1c7a8f8184efa6edb39eb54fdcb3c7b260e6eb877635"
+hash = "ac42fa7dc78649808d79c53048481f10959b2668b5e8f3354a7618befcc66d74"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
-hash = "f682776ce5c9793e9e914a21e619b80dd7ebf4b7829c66864781019b620d3f90"
+hash = "8fe4cbe58d45fe7dc77315da8325d9044bd62d1eaced3b462ab58a7d8ed9612d"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"

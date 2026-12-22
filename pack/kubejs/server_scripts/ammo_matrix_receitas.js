@@ -25,7 +25,8 @@ ServerEvents.recipes(event => {
       .perTick(true).inputFE(100).perTick(false)
       // strongNBT: o outputItems do MBD2 converte ItemStack em Ingredient e perderia o NBT (sairia tacz:ammo sem AmmoId)
       .outputItems(Item.of('tacz:ammo', '{AmmoId:"' + ammo + '"}').strongNBT().withCount(count))
-      .id('apocalypse:ammo_matrix/' + ammo.replace(':', '/'))
+      // id no namespace da categoria (kubejs:ammo_matrix): o JEI não acrescenta "Recipe By" ao tooltip da saída
+      .id('kubejs:ammo_matrix/' + ammo.replace(':', '/'))
   }
   P("kubejs:ammo_matrix_recipe_tacz_12g", 1, "tacz:12g", "minecraft:red_dye")
   P("kubejs:ammo_matrix_recipe_tacz_22wmr", 1, "tacz:22wmr", "minecraft:orange_dye")
