@@ -5,6 +5,26 @@ file = "config/Mekanism/world.toml"
 hash = "651569c881b09693419cb82d2d0843ac210fc14610138ae52327bac93baa687e"
 
 [[files]]
+file = "config/Weather2/Misc.toml"
+hash = "bde8d66fcb0e840b626bc3afe4adb36b249aaa0a7415f715e78cbad01877d6e2"
+
+[[files]]
+file = "config/Weather2/Sand.toml"
+hash = "a8512b11ec4628a420ff86367e337bc80ad78dcb93e93d4771da644df058b9a1"
+
+[[files]]
+file = "config/Weather2/Snow.toml"
+hash = "b31552815f28c65f8952d96c8276eb7c47af1f92b5d9f7ff9d850261883be004"
+
+[[files]]
+file = "config/Weather2/Storm.toml"
+hash = "b7a9c56f577749f2d6f7ed548305e6f25b041f7912ea1c9e5095c1fb96d7d7ff"
+
+[[files]]
+file = "config/Weather2/Tornado.toml"
+hash = "eb3b0ebfc7447f02059601d7f9815f603106905707a12f766e2e8fcc9472b533"
+
+[[files]]
 file = "config/almostunified/debug.json"
 hash = "3e03a291b5310a6b94a45aff63e4731baa643701c42a968ed716483ccd1d5a37"
 
@@ -31,6 +51,10 @@ hash = "fc5219731541b1321cdbfa82db8590997cb4aac1f2283480932ca93b780c9959"
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
 hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
+
+[[files]]
+file = "config/defaultoptions/options.txt"
+hash = "eab5110d2d142f83c79f5f310b6a7126a44ebac90258426ae86a19af9059a1d0"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -138,7 +162,7 @@ hash = "79fb1ad91fa38d8ef7e5f167b8d231664160cb9c05b63756bb25fc6157d4545b"
 
 [[files]]
 file = "config/incontrol/spawn.json"
-hash = "2bea4bb517ee01c5ca6964d4c1b675a214121fda4246bf799d186bbac65c1323"
+hash = "e284d1c2f4cf5718fb796dee089b48cecd368b57dcf40523c4a1b5d766739125"
 
 [[files]]
 file = "config/incontrol/spawner.json"
@@ -149,12 +173,24 @@ file = "config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml"
 hash = "9ba6f2883a9236c164b0a7456bb887011c46f84d6eb954b7aa3434437e9f6a59"
 
 [[files]]
+file = "config/lostcities/profiles/apocalipse.json"
+hash = "e9c9f389de323663f06d07f354f7bac91ba835a54bacc473f3e762fbf68e91c7"
+
+[[files]]
+file = "config/mobsenses-server.properties"
+hash = "69b8d1c07596d51e8e8711b7f60821ab4659c41dd4a498090cbcc1b58cc6113c"
+
+[[files]]
 file = "config/mtsconfig.json"
 hash = "323e5de806276d86a9e5e06979eb1cf0ab28cb0f319167ca9ff058a67a695481"
 
 [[files]]
 file = "config/mutantmonsters-common.toml"
 hash = "b54f3054bbe7d5e26c381c0a09ee39e3092b41c9ac20ac423d74d93b56e68d13"
+
+[[files]]
+file = "config/radiotowers-common.toml"
+hash = "5c0acecc36190cdf4f87d4acfccd607e261111b5e8da62930e25b57075434624"
 
 [[files]]
 file = "config/serilum/collective.json"
@@ -182,11 +218,23 @@ hash = "74762e5dc46503af9b3c5306dbf6967ccd26eb19932801616b890634548237df"
 
 [[files]]
 file = "defaultconfigs/lostcities-server.toml"
-hash = "a43d953ee16c42e2b29869db1d40071b5b780522d65af320bd549867f805deda"
+hash = "bdf19411db803bb05a84e07615dbe91c19af44f7314aa6668232229c6bac57e0"
+
+[[files]]
+file = "defaultconfigs/lostsouls-server.toml"
+hash = "2372e7cf7bc6bb53d19fef1875d94c7644e0ea9928d77b6729b248e87d6faa91"
 
 [[files]]
 file = "defaultconfigs/mutantszombies-server.toml"
 hash = "a90cfe5b012e0637ef89554e5943162ab3c5f8fc30d22e3b2e70692595272a7b"
+
+[[files]]
+file = "kubejs/assets/doomsday_decoration/lang/pt_br.json"
+hash = "515681379775175a5e24812377102f81041956d5c27170ab22d4b6f759e43024"
+
+[[files]]
+file = "kubejs/assets/extraspecialcore/lang/pt_br.json"
+hash = "75195d26f00eb1a15e1934a069d9f4d16387b6a05c163a13d25ed8a30b4bc915"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/matriz_municao.png"
@@ -197,8 +245,28 @@ file = "kubejs/assets/kubejs/textures/item/nucleo_mutante.png"
 hash = "a4a4c83bc4dcf06949fcca58d72aac39322f8833c129f68d2e05292bdb12a98e"
 
 [[files]]
+file = "kubejs/assets/radiotowers/lang/pt_br.json"
+hash = "df80b5e8e4f2b16b10a97777b7d11f913369e1d36c68ac28d8233ce90521e6de"
+
+[[files]]
+file = "kubejs/assets/weather2/lang/pt_br.json"
+hash = "689c36d94218cb440c2187f3ba0c4886a0ffefec5a8f4f47d5de73104c823f62"
+
+[[files]]
 file = "kubejs/client_scripts/jei.js"
 hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
+
+[[files]]
+file = "kubejs/data/radiotowers/loot_tables/chests/airdrop_loot.json"
+hash = "460c4ce27c4aa24e0c8dcfb4f97f113ad4ba6faeddc794bf38725fb76722ca1b"
+
+[[files]]
+file = "kubejs/data/radiotowers/worldgen/structure_set/radiotower.json"
+hash = "fea4f1a7037bb268a024ccf6f8ee0281eba79e57a1732241ce877f61c211ff02"
+
+[[files]]
+file = "kubejs/server_scripts/ambientacao.js"
+hash = "5f31cdae8e72b335d692abcb71751b7503183b6d1671fdd6a4807ec5e07c96bc"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -265,6 +333,11 @@ hash = "0d5f27c9e5f1f62d96a8809a49492727eba303b22abab0bcecace20755c49389"
 metafile = true
 
 [[files]]
+file = "mods/apocalypse-structures-radio-towers-and-airdrops.pw.toml"
+hash = "1b57d56eb69abf925d8fda60502844c27f2054d6a2b660523c2f9f096de8d5e8"
+metafile = true
+
+[[files]]
 file = "mods/apotheosis-modern-ragnarok.pw.toml"
 hash = "722a89bb88d663a8661bb1bd049a2e5555f284a1e88d4dfd8d89ca635692962f"
 metafile = true
@@ -305,6 +378,11 @@ hash = "cc17fd6e85be435f0141ff78ce81233e0645414f6ec5bc1db112a26a79204822"
 metafile = true
 
 [[files]]
+file = "mods/big-lost-city.pw.toml"
+hash = "fd19bf499c9b1a237729fa3d4aee16fdd118c21baf0c03c663cde266b4f12662"
+metafile = true
+
+[[files]]
 file = "mods/champions-unofficial.pw.toml"
 hash = "11a379eceabbe6a04cda2bb6859610aa2da8995ff7733e8526ee65f452fcc64c"
 metafile = true
@@ -322,6 +400,11 @@ metafile = true
 [[files]]
 file = "mods/controlling.pw.toml"
 hash = "cf8c5f2a139a2571d0d4b8be2b7463255cca721ae4a5741ec71595b7ab530e71"
+metafile = true
+
+[[files]]
+file = "mods/coroutil.pw.toml"
+hash = "9f2bb57e05bad305f03c25c275c6d11e952835a41b2da68dba10a0bd1f3f6261"
 metafile = true
 
 [[files]]
@@ -385,13 +468,43 @@ hash = "3e8187acf1eb48228597648ee3bee178123bef8ece1b3dac80144467747b647b"
 metafile = true
 
 [[files]]
+file = "mods/doomsday-decoration.pw.toml"
+hash = "1c7b4939d3da8f5303044eb5b3fb64d67c17979d59d66ba0b078f7bdac888440"
+metafile = true
+
+[[files]]
+file = "mods/dynamiclights-reforged.pw.toml"
+hash = "5a8056830c89bfa054e98f4fe81cb3100a06c78e58652d71dcbc1417e751dbdf"
+metafile = true
+
+[[files]]
 file = "mods/embeddium.pw.toml"
 hash = "a74b2d65c286896335b454f61f18be630d0f13767626ebb118584907d1d37112"
 metafile = true
 
 [[files]]
+file = "mods/entity-texture-features-fabric.pw.toml"
+hash = "ca08478725920c6b4cc66c348034b420c5fe87a5ec9911d7922de77d1bce06e7"
+metafile = true
+
+[[files]]
 file = "mods/entityculling.pw.toml"
 hash = "063b40d70a0457f96aae79de7768abd88c42395e655541630b6f495bb1296794"
+metafile = true
+
+[[files]]
+file = "mods/esc-extra-special-core.pw.toml"
+hash = "9d380a3ee89354ed30d63a476478358f594ad92070ccc7df7fe45a4742f3a3a9"
+metafile = true
+
+[[files]]
+file = "mods/esl-extra-special-lib.pw.toml"
+hash = "f03a4e9274cb5f447a2514ef45598deca603f30e13fe4d694c96f72397dc2696"
+metafile = true
+
+[[files]]
+file = "mods/esn-extra-special-network.pw.toml"
+hash = "d803fa218dc60c6cb8ef8bdc53749e6ed2b81c56cb3497bb1c70b63e1d73823a"
 metafile = true
 
 [[files]]
@@ -422,6 +535,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
 hash = "95b3a27eadc2854462de996ddce5ff2468771e13ac97c46ed96d41a6edaa056e"
+metafile = true
+
+[[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "c46659c3e873e0ca121f5215991ae8bc989132a3fea0c2da9eed0f22a947b2b9"
 metafile = true
 
 [[files]]
@@ -505,6 +623,11 @@ hash = "4a8f4cd5a9b181235df99c71275a5984a4c12151b23b69a94338388312df8d2e"
 metafile = true
 
 [[files]]
+file = "mods/lost-souls.pw.toml"
+hash = "4e800b3e7f0aea7d9c2adaaf37b611d18434f9c418c449f40da8117189a666b3"
+metafile = true
+
+[[files]]
 file = "mods/mekanism-generators.pw.toml"
 hash = "a76a1f1d2139ebe5c31c628ed4bb01f3795cfae931dda4093047260507bbfd43"
 metafile = true
@@ -532,6 +655,11 @@ metafile = true
 [[files]]
 file = "mods/minecraft-transport-simulator.pw.toml"
 hash = "917dfc52d0d183d05be68aac688fd3e8369b4f4023f08a2ee9342c6829584209"
+metafile = true
+
+[[files]]
+file = "mods/mob-senses-mobs-hear-sound-light-voice-chat.pw.toml"
+hash = "1417b10fa9091f5268bb6efd94004004584d5739842bf74226a5e13e7cf0f945"
 metafile = true
 
 [[files]]
@@ -570,6 +698,11 @@ hash = "c61bd6fd72e836737b4f360b75ec6a87a3f36d7c6799aafd8528699cdd0d9d03"
 metafile = true
 
 [[files]]
+file = "mods/presence-footsteps-forge.pw.toml"
+hash = "7cc7116fee8b525e93630dc9a4d79b5a6f0ae07434cad71280fad75224442502"
+metafile = true
+
+[[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "940024d6bd348d64bccb44b4af0aca29d375f4842728e8394982754edd0b68d7"
 metafile = true
@@ -600,6 +733,11 @@ hash = "07018277086bf1bdc3f795777f0c15e50a88a0f5739863fb116679f29ce6db8c"
 metafile = true
 
 [[files]]
+file = "mods/serene-seasons.pw.toml"
+hash = "0c41a171e535eeab09672ffe05724bcc47081ab05b260bbc3882c43ee3446186"
+metafile = true
+
+[[files]]
 file = "mods/simple-hearts.pw.toml"
 hash = "2cd9aca2fe0fa40f921746d55d1b5b5cdbbe3045fff7360f3433233f1e155755"
 metafile = true
@@ -607,6 +745,11 @@ metafile = true
 [[files]]
 file = "mods/slice-and-dice.pw.toml"
 hash = "9b59e9b08c1281a521777e9924dab6c258e42c5d1c06852b9ebe9304021aec42"
+metafile = true
+
+[[files]]
+file = "mods/sodium-options-api.pw.toml"
+hash = "05db1bfe4ebff961cb8fa94f329183f0dfdf5fdcfb14e71310e75089b198ab36"
 metafile = true
 
 [[files]]
@@ -622,6 +765,11 @@ metafile = true
 [[files]]
 file = "mods/sophisticated-storage.pw.toml"
 hash = "fea3f8e72bebaaa6b13f5293e4be4094db96dbaf34491f6b7dd5e3f53afaeb7d"
+metafile = true
+
+[[files]]
+file = "mods/sound-physics-remastered.pw.toml"
+hash = "01d628d71fd20a235492879b37853c2301066aee4234df0acd62c6990b319d26"
 metafile = true
 
 [[files]]
@@ -690,6 +838,16 @@ hash = "a8d75d779b4b8175d58a1c5e2f5baf18c3f2e0cad0fffbac2331702844ddc4a9"
 metafile = true
 
 [[files]]
+file = "mods/txnilib.pw.toml"
+hash = "383e08b617b73dad02ce629f8a00bec3037bc32f68d3f984091c42fcd2a34e36"
+metafile = true
+
+[[files]]
+file = "mods/weather-storms-tornadoes.pw.toml"
+hash = "8f24f728e1e69034beb9fe44cf2b2e0b40147a4ed5559f38cc851edcb43ceaab"
+metafile = true
+
+[[files]]
 file = "mods/xaeros-minimap.pw.toml"
 hash = "14115d67f8c88a4eb12d6746f7b4bab5834b785582689f59766abcae8cb4a5b7"
 metafile = true
@@ -697,4 +855,9 @@ metafile = true
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
 hash = "b03046c3457090d684ec32cf766b066f309c88e7ed558318acef4d6915e315fe"
+metafile = true
+
+[[files]]
+file = "resourcepacks/tissous-zombie-pack-optifine-1-7x-1-20.pw.toml"
+hash = "d6659cf4b15cb7d52b46cdfc3a7884ca0799f522940498b83284ce10cf77686c"
 metafile = true

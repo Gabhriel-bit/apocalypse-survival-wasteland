@@ -1,0 +1,13 @@
+name = "Lost Souls"
+filename = "lostsouls-1.20-4.1.8.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a8f6b3d0c4b50a04a3f9b7e7c7dacfc52f9b7267"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10379003
+project-id = 271998

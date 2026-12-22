@@ -1,0 +1,13 @@
+name = "Mob Senses: Mobs Hear Sound, Guns, Light & Voice Chat"
+filename = "mob-senses-forge-neoforge-1.9.2-mc1.16.5-26.x.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f715842d7e9afe2528e88e408c0e2f612f9e5fcf"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10467769
+project-id = 1785961
