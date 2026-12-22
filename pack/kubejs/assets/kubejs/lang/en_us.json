@@ -1,0 +1,9 @@
+{
+  "block.kubejs.ammo_matrix": "Ammo Matrix",
+  "kubejs.ammo_matrix": "Ammo Matrix",
+  "gui.kubejs.ammo_matrix.pattern": "Slot da Ammo Matrix Recipe (não é gasta)",
+  "gui.kubejs.ammo_matrix.speed": "Speed Upgrade (Mekanism)",
+  "gui.kubejs.ammo_matrix.speed.tip": "Até 8: cada um corta o tempo (10^(-1/8)) e aumenta o gasto de energia",
+  "gui.kubejs.ammo_matrix.energy": "Energy Upgrade (Mekanism)",
+  "gui.kubejs.ammo_matrix.energy.tip": "Até 8: cada um reduz o gasto de energia por tick (10^(-1/8))"
+}

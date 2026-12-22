@@ -1,5 +1,38 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.4.1 (em andamento)
+
+### Ammo Matrix (substitui a Matriz de Munição) — `docs/AMMO_MATRIX.md`
+- **Mods** (CurseForge, Forge 1.20.1), 91 → 93: **Multiblocked2** 1.0.40 (`multiblocked2-1.20.1-1.0.40.jar`, projeto
+  1104057, máquinas data-driven com energia FE, traits de itens e GUI própria) e **LDLib** 1.0.52.a (projeto 626676,
+  dependência). O Custom Machinery não tem versão para 1.20.1 (só 1.16/1.18/1.19/1.21), por isso o MBD2.
+- **Máquina Ammo Matrix** (`ldlib/assets/mbd2/machine/ammo_matrix.sm`, gerado por `scripts/gen_ammo_matrix_sm.py`):
+  bloco no estilo do Inscriber do AE2 em preto e amarelo (frente acende quando trabalha), GUI com grid 3x3, slot da
+  Ammo Matrix Recipe, seta de progresso, saída, barra de FE e abas laterais com os slots de upgrade. Receita: placas de
+  aço, processador de engenharia (AE2), Gun Smith Table, revestimento de aço e circuito básico (Mekanism), mecanismo
+  de precisão (Create).
+- **Energia**: base = Advanced Crushing Factory do Mekanism sem upgrades: 5 processos × 50 J/t = 250 J/t = 100 FE/t,
+  200 ticks por lote (20.000 FE por lote). Buffer de 200.000 FE.
+- **Upgrades**: Speed Upgrade e Energy Upgrade do próprio Mekanism, até 8 de cada, com as fórmulas do Mekanism
+  (ticks = 200 × 10^(−s/8); FE/t = 100 × 10^((2s − e)/8)), em `kubejs/server_scripts/ammo_matrix_maquina.js`.
+- **Ammo Matrix Recipe**: 32 itens, um por munição (TaCZ + Daffa's Arsenal; o LesRaisins não tem munição). Nível pelo
+  tier da primeira arma que usa a munição: papel (nível 1), lixa, lixa vermelha e lixa azul (níveis 2–4), todos com
+  ponto vermelho. Bancada: papel + botões de madeira + 1 cartucho da munição no centro (receita única por munição) e,
+  nos níveis altos, lixas do Create, processador lógico/de engenharia do AE2 e circuito avançado do Mekanism.
+- **Receitas da máquina**: Ammo Matrix Recipe no slot de receita (não é gasta) + materiais no grid em qualquer ordem;
+  materiais iguais aos da antiga Matriz (100–125% da Gun Smith Table).
+- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com os materiais) abastecem o grid
+  por qualquer lado; a saída ejeta para baixo (Pattern Provider embaixo da máquina devolve a munição à rede) e aceita
+  extração por qualquer lado.
+- A saída das receitas da máquina usa ingrediente NBT estrito (`strongNBT`): o `outputItems` do MBD2 perderia o
+  `AmmoId` da munição.
+- Tipo de receita `kubejs:ammo_matrix` registrado também no Forge (tipo + serializer) pelo registrador do próprio MBD2:
+  o `createRecipeType` do KubeJS no MBD2 1.0.40 só registra no registro interno e as receitas não carregavam.
+- **Removido**: a Matriz de Munição (`kubejs:matriz_municao`), as 32 receitas dela na bancada, `municao_ae2.js`,
+  `docs/MUNICAO_AE2.md` e `scripts/gen_municao_ae2.py` (virou `scripts/gen_ammo_matrix.py`). Matrizes que já existiam em
+  mundos somem ao carregar.
+- `scripts/sync_server.py` também copia `pack/ldlib` para o servidor de teste.
+
 ## 26.12.4.0 (22/12/2026)
 
 Versão de teste local (não publicada no CurseForge).

@@ -10,16 +10,6 @@ StartupEvents.registry('item', event => {
     .glow(true)
     .tooltip('§7Tecido mutante ainda pulsando.')
     .tooltip('§8Material das armas e miras de tier 4.')
-
-  // ---------- Matriz de Munição: munição na bancada comum / autocraft do AE2 ----------
-  // Ferramenta que não é gasta (as receitas usam keepIngredient, ver server_scripts/municao_ae2.js).
-  event.create('matriz_municao')
-    .displayName('Matriz de Munição')
-    .rarity('uncommon')
-    .maxStackSize(1)
-    .tooltip('§7Molde programável de cartuchos.')
-    .tooltip('§8Matriz + materiais da Gun Smith Table na bancada = lote de munição.')
-    .tooltip('§8Não é gasta: funciona em padrão de crafting do AE2 (Molecular Assembler).')
 })
 
 // ---------- Eventos de acerto das armas TaCZ ----------

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "kubejs:block/ammo_matrix_front_on",
+    "side": "kubejs:block/ammo_matrix_side",
+    "top": "kubejs:block/ammo_matrix_top",
+    "bottom": "kubejs:block/ammo_matrix_bottom",
+    "particle": "kubejs:block/ammo_matrix_side"
+  }
+}
