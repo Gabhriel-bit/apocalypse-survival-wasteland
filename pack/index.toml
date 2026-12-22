@@ -33,12 +33,16 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "c59e73408a09e2cda3b83d4dd20bc612c29e705179401905b7d47b0eb9759472"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/create.snbt"
-hash = "13c066cb77f8920c3d290d844b7251340d4ad243da7d853ac0b7fc00f9e51c3e"
+hash = "6813a1359096378e44b7bf5b881eecc1d4691009f1db0fe90e1743ee8aacd345"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/immersive_engineering.snbt"
@@ -209,6 +213,14 @@ file = "kubejs/server_scripts/drops.js"
 hash = "d78cc96f73d747684b9b800ffb94f530963f62abb4030cc1c03cd87dd26c577c"
 
 [[files]]
+file = "kubejs/server_scripts/ferro_fundido.js"
+hash = "69a27beb9e37a780a5b1d4dae0dee909b79d53ea746fcd0e6843ca230b9b49e8"
+
+[[files]]
+file = "kubejs/server_scripts/hordas_guarda.js"
+hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
+
+[[files]]
 file = "kubejs/server_scripts/hud_dias.js"
 hash = "eff2073a26df4fb05edaabb36fdb4d1e70fcee76ffaaaf01ee6380d7de74ed11"
 
@@ -221,8 +233,12 @@ file = "kubejs/server_scripts/municao_ae2.js"
 hash = "54092cbf9b6151778d6261ce45ced7ae720d3827a3c5841e49a7462810447e7c"
 
 [[files]]
+file = "kubejs/server_scripts/polvora.js"
+hash = "c2ea60d0e288c6aceeabfd2a004482558f47b6c453a82195a3b32e571cc1706f"
+
+[[files]]
 file = "kubejs/server_scripts/receitas.js"
-hash = "1afcfe404d6883bcbe6f96ae7c93fc6bc188390fee7af3f3162040c739cc464a"
+hash = "28a7b20b2a98ed721ff942b5a0975d657c1ae6cc152975fcbc72274816d2773a"
 
 [[files]]
 file = "kubejs/server_scripts/receitas_ae2.js"
@@ -238,7 +254,7 @@ hash = "75fc8b90256f203baa9d362a678f7f3fe8273f52d36c0642aa5bb72502380240"
 
 [[files]]
 file = "kubejs/server_scripts/tiers_armas.js"
-hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
+hash = "0a8e7492c2f1b519da56b1a55262906653f2cbd80790fedf0ff29378912aa09e"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
