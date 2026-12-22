@@ -9,11 +9,20 @@ Release com a feature nova da Ammo Matrix (branch `release/26.12.5.0`; as corre�
   1104057, máquinas data-driven com energia FE, traits de itens e GUI própria) e **LDLib** 1.0.52.a (projeto 626676,
   dependência). O Custom Machinery não tem versão para 1.20.1 (só 1.16/1.18/1.19/1.21), por isso o MBD2.
 - **Máquina Ammo Matrix** (`ldlib/assets/mbd2/machine/ammo_matrix.sm`, gerado por `scripts/gen_ammo_matrix_sm.py`):
-  bloco no estilo do Inscriber do AE2 em preto e amarelo (frente acende quando trabalha), GUI com grid 3x3, slot da
+  bloco no estilo do Inscriber do AE2 em preto e amarelo (prensa animada nas faces laterais; ver abaixo), GUI com grid 3x3, slot da
   Ammo Matrix Recipe, seta de progresso, saída, barra de FE e, na aba da esquerda, os slots de Speed e Energy Upgrade
   com símbolo no fundo (">>" e raio) que some quando há upgrade no slot. Receita: placas de
   aço, processador de engenharia (AE2), Gun Smith Table, revestimento de aço e circuito básico (Mekanism), mecanismo
   de precisão (Create).
+- **Animação de prensa** (`scripts/gen_ammo_matrix_art.py`, prévias com `scripts/preview_prensa.py`): nas quatro faces
+  laterais, uma janela com uma prensa. Trabalhando, o martelo desce, estampa um disco de latão no molde, o cartucho
+  (latão com ponta de cobre) cresce e a esteira leva a bala para fora enquanto o próximo disco entra (14 quadros,
+  1,4 s por batida); a lâmpada pisca vermelha na batida e os anéis do topo acendem. Parada (ociosa ou esperando
+  energia/espaço na saída): prensa em cima, janela vazia, lâmpada apagada. É uma textura animada do vanilla
+  (`ammo_matrix_press_on.png.mcmeta`) no modelo de bloco: o atlas anima uma vez para todas as máquinas, sem
+  renderer por bloco nem GeckoLib (o pack não tem), então muitas máquinas lado a lado não pesam (todas batem no
+  mesmo ritmo). Som: um "tchac" de pistão baixinho em loop enquanto trabalha (`machineSound` do estado working do
+  MBD2, volume 0,2); sem partículas. O estado waiting volta ao modelo parado e sem som.
 - **Energia**: base = Advanced Crushing Factory do Mekanism sem upgrades: 5 processos × 50 J/t = 250 J/t = 100 FE/t,
   com a velocidade reduzida em 40% (200 ticks / 0,6 = 333 ticks = 16,65 s por lote; 33.300 FE por lote).
   Buffer de 400.000 FE (cabe o lote mais caro, com 8 Speed Upgrades: 33 ticks × 10.000 FE/t).

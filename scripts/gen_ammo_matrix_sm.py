@@ -179,12 +179,27 @@ def item_trait(name, slots, limit, recipe_io, gui_io, cap, flt=None, auto=None, 
     }
 
 
+def sound(sid, volume, pitch, loop, delay=0):
+    return {'enable': Byte(1), 'sound': sid, 'soundSource': 'BLOCKS', 'loop': Byte(1 if loop else 0),
+            'loopWithShuffle': Byte(0), 'delay': Int(delay), 'volume': Float(volume), 'pitch': Float(pitch)}
+
+
 def definition():
+    # working: prensa animada (textura .mcmeta no modelo ammo_matrix_on), anéis acesos e um "tchac" de pistão
+    # baixinho em loop (~1,4 s, o ritmo da animação). waiting (receita parada por falta de energia/saída cheia)
+    # herdaria tudo do working: volta ao modelo parado, sem luz e com som vazio.
     working = {
         'name': 'working',
         'renderer': model('kubejs:block/ammo_matrix_on'),
         'lightLevel': {'enable': Byte(1), 'value': Int(7)},
-        'children': [{'name': 'waiting', 'children': []}],
+        'machineSound': sound('minecraft:block.piston.extend', 0.2, 1.3, True, 18),
+        'children': [{
+            'name': 'waiting',
+            'renderer': model('kubejs:block/ammo_matrix'),
+            'lightLevel': {'enable': Byte(1), 'value': Int(0)},
+            'machineSound': sound('minecraft:intentionally_empty', 0.0, 1.0, False),
+            'children': [],
+        }],
     }
     root_state = {
         'name': 'base',

@@ -113,7 +113,7 @@ MBDRegistryEvents.recipeType(event => {
   AM_TYPE = new AM_RecipeType(new AM_RL('kubejs', 'ammo_matrix'))
   // Categoria "Ammo Matrix" no JEI: o MBD2 cria a categoria e põe a máquina como catalisador, mas sem uiCreator ela
   // fica vazia e o JEI não liga as receitas aos itens. Ícone provisório até o item existir (postInit).
-  AM_TYPE.setIcon(new AM_ResourceTexture(new AM_RL('kubejs', 'textures/block/ammo_matrix_front.png'), 0, 0, 1, 1))
+  AM_TYPE.setIcon(new AM_ResourceTexture(new AM_RL('kubejs', 'textures/block/ammo_matrix_press.png'), 0, 0, 1, 1))
   AM_TYPE.setUiSize(new AM_Size(AM_JEI.size[0], AM_JEI.size[1]))
   AM_TYPE.setUiCreator(recipe => amJeiUI(recipe))
   new AM_TypeRegistrar().register(AM_TYPE)

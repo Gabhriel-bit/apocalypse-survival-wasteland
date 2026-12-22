@@ -3,7 +3,8 @@
 Uso:  python -I scripts/gen_ammo_matrix_art.py
 
 Saídas em pack/kubejs/assets/kubejs/textures/:
-  block/ammo_matrix_{front,front_on,side,top,bottom}.png   bloco 16x16 no estilo do Inscriber do AE2, em preto e amarelo
+  block/ammo_matrix_{top,top_on,bottom,press}.png         bloco 16x16 no estilo do Inscriber do AE2, em preto e amarelo
+  block/ammo_matrix_press_on.png(.mcmeta)                  prensa trabalhando: textura animada (PRESS_FRAMES abaixo)
   gui/ammo_matrix.png                                      GUI 256x256 (painel, aba de upgrades, barras, símbolos)
   gui/ammo_matrix_jei.png                                  fundo da categoria Ammo Matrix no JEI (JEI abaixo)
   item/ammo_matrix_recipe_{1..4}.png                       papel (nível 1) e 3 lixas (níveis 2-4) com ponto vermelho
@@ -149,7 +150,7 @@ def block_base(rnd):
 
 def rings(cv, on=False):
     """Quadrados concêntricos do Inscriber em amarelo/preto, centro vermelho."""
-    hi, mid, lo = (Y3, Y2, Y1) if on else (Y2, Y1, Y0)
+    hi, mid, lo = (Y3, Y2, Y1) if on else (Y1, Y1, Y0)   # parada: um tom mais escuro
     cv.frame(3, 3, 10, 10, K0)
     # anel amarelo com listras de alerta (diagonais pretas)
     for y in range(4, 12):
@@ -168,39 +169,139 @@ def rings(cv, on=False):
     cv.set(8, 8, RED_D if not on else RED)
 
 
+# ---------------------------------------------------------------- prensa (faces laterais, animada quando trabalha)
+# ferramental de aço (cinza), latão e cobre com rampas próprias: o amarelo de alerta fica só nas listras
+S0 = (60, 60, 66)
+S1 = (90, 90, 98)
+S2 = (122, 122, 130)
+P1 = (74, 74, 80)          # colunas e cabeçote da prensa
+P0 = (46, 46, 51)
+BACK = (18, 18, 20)        # fundo da câmara
+B0 = (138, 98, 32)         # latão (sombra clara o bastante para a face a 60% de luz)
+B1 = (184, 134, 43)
+B2 = (232, 197, 106)
+CU_L = (224, 122, 58)      # cobre (ponta da bala)
+CU = (214, 120, 58)
+CU_D = (168, 80, 30)
+SPARK = (255, 246, 214)
+SPARK_D = (196, 176, 128)
+LAMP_OFF = (74, 20, 20)
+
+# Quadros da prensa (textura animada: PRESS_FRAMETIME ticks por quadro, 14 quadros = 1,4 s por batida).
+#   r = linha da placa do martelo (4 = em cima, 7 = batendo; a face de aço fica em r + 1),
+#   centro = peça no molde ('blank' = disco de latão, 'estampado' = disco achatado na batida,
+#   'casco' = cartucho crescendo, 'bala' = cartucho pronto com ponta de cobre),
+#   passo = avanço da esteira (1-6: a bala sai pela direita e o próximo disco entra pela esquerda),
+#   flash = faíscas da batida (2 = fortes, 1 = restando). Desce acelerando (1 px, depois 2 px na batida),
+#   segura 2 quadros, sobe devagar (3 quadros); com o martelo em cima fica 1 px de ar acima da bala.
+PRESS_FRAMETIME = 2
+PRESS_FRAMES = (
+    [dict(r=4, centro='blank', passo=0, flash=0),
+     dict(r=5, centro='blank', passo=0, flash=0),
+     dict(r=7, centro='estampado', passo=0, flash=2),   # batida
+     dict(r=7, centro='estampado', passo=0, flash=1),
+     dict(r=6, centro='casco', passo=0, flash=0),
+     dict(r=5, centro='bala', passo=0, flash=0),
+     dict(r=4, centro='bala', passo=0, flash=0)]
+    + [dict(r=4, centro='bala', passo=k, flash=0) for k in range(1, 7)]
+    + [dict(r=4, centro='blank', passo=0, flash=0)])
+WIN = (3, 12)              # interior da janela (x e y de 3 a 12)
+
+
+def press_face(f=None):
+    """Face com a janela da prensa. f=None: parada (ociosa, sem peças, lâmpada apagada)."""
+    cv = block_base(random.Random(3))      # mesmo ruído em todos os quadros (só a prensa se mexe)
+    lo, hi = WIN
+    cv.frame(lo - 1, lo - 1, hi - lo + 3, hi - lo + 3, K0)
+    cv.rect(lo, lo, hi - lo + 1, hi - lo + 1, BACK)
+    # cabeçote com rebites e lâmpada à esquerda; colunas curtas (acima da esteira, as peças passam por baixo)
+    for x in range(lo, hi + 1):
+        cv.set(x, lo, P1)
+    cv.set(lo, lo, P0)
+    cv.set(hi, lo, P0)
+    lamp = LAMP_OFF if f is None else (RED_L if f['r'] == 7 else RED)
+    cv.set(lo + 1, lo, lamp)
+    cv.set(lo + 2, lo, lamp)
+    for y in (lo + 1, lo + 2):
+        cv.set(lo + 1, y, P1)
+        cv.set(hi - 1, y, P0)
+
+    def disco(x, achatado=False):
+        for i, c in ((x, B2), (x + 1, B2 if achatado else B1)):
+            if lo <= i <= hi:
+                cv.set(i, 9, c)
+
+    def bala(x, ponta=True):
+        # 2x3: ponta de cobre (linha 7), latão (8) e aro escuro (9), luz da esquerda
+        for i, col in ((x, (CU_L, B2, B1)), (x + 1, (CU_D, B1, B0))):
+            if lo <= i <= hi:
+                for y, c in zip((7, 8, 9), col):
+                    if ponta or y > 7:
+                        cv.set(i, y, c)
+
+    # esteira (linha 10) com faixas que andam e molde de aço no meio; roletes; listra de alerta simétrica
+    passo = 0 if f is None else f['passo']
+    for x in range(lo, hi + 1):
+        cv.set(x, 10, P1 if ((x - passo) // 3) % 2 == 0 else K3)   # período 6 = 6 passos por ciclo
+        cv.set(x, 11, K0 if (x - passo) % 3 == 0 else K2)          # roletes andam junto
+        cv.set(x, 12, Y1 if ((x - lo) // 2) % 2 == 0 else K0)
+    for x in range(6, 10):
+        cv.set(x, 10, S2 if x == 6 else (S0 if x == 9 else S1))
+    if f is not None:
+        if passo == 0:
+            c = f['centro']
+            if c in ('blank', 'estampado'):
+                disco(7, achatado=(c == 'estampado'))
+            else:
+                bala(7, ponta=(c == 'bala'))
+        else:
+            bala(7 + passo)                # sai pela direita (cortada pela moldura)
+            disco(1 + passo)               # o próximo entra pela esquerda e para no molde
+    # martelo: placa amarela + face de aço (a punção), haste de aço em cima
+    r = 4 if f is None else f['r']
+    for y in range(lo + 1, r):
+        cv.set(7, y, S1)
+        cv.set(8, y, S0)
+    for x in range(5, 11):
+        cv.set(x, r, Y3 if x == 5 else (Y1 if x == 10 else Y2))
+    for x in range(6, 10):
+        cv.set(x, r + 1, S2 if x == 6 else (S0 if x == 9 else S1))
+    if f is not None and f['flash']:
+        # faíscas saindo do ponto de contato: coladas no disco na batida, mais longe e apagando depois
+        x0, x1, c = (6, 9, SPARK) if f['flash'] == 2 else (5, 10, SPARK_D)
+        cv.set(x0, 9, c)
+        cv.set(x1, 9, c)
+    return cv
+
+
 def block_textures():
-    rnd = random.Random(1)
     out = {}
-    front = block_base(rnd)
-    rings(front)
-    out['front'] = front
-    rnd = random.Random(1)
-    on = block_base(rnd)
-    rings(on, on=True)
-    out['front_on'] = on
     rnd = random.Random(2)
     top = block_base(rnd)
     rings(top)
     out['top'] = top
-    # lateral: janela aberta mostrando a prensa (como as laterais do Inscriber)
-    rnd = random.Random(3)
-    side = block_base(rnd)
-    side.frame(3, 3, 10, 10, K0)
-    side.rect(4, 4, 8, 8, K1)
-    for x in range(4, 12):               # prensa amarela no meio da janela
-        side.set(x, 7, Y1)
-        side.set(x, 8, Y0)
-    side.rect(6, 4, 4, 3, K2)            # pistão superior
-    side.rect(6, 9, 4, 3, K2)            # base
-    for x in range(4, 12):               # listra de alerta embaixo da janela
-        side.set(x, 12, Y2 if (x // 2) % 2 == 0 else K0)
-    out['side'] = side
+    rnd = random.Random(2)
+    top_on = block_base(rnd)               # trabalhando: anéis acesos e centro vermelho claro
+    rings(top_on, on=True)
+    out['top_on'] = top_on
+    out['press'] = press_face()            # frente e laterais: a prensa
     rnd = random.Random(4)
     bottom = block_base(rnd)
     bottom.frame(4, 4, 8, 8, K1)
     out['bottom'] = bottom
     for k, cv in out.items():
         cv.save(os.path.join(TEX, 'block', 'ammo_matrix_%s.png' % k))
+    # prensa trabalhando: textura animada (quadros empilhados na vertical + .mcmeta)
+    n = len(PRESS_FRAMES)
+    anim = Canvas(16, 16 * n)
+    for k, f in enumerate(PRESS_FRAMES):
+        q = press_face(f)
+        for y in range(16):
+            for x in range(16):
+                anim.set(x, 16 * k + y, q.get(x, y))
+    anim.save(os.path.join(TEX, 'block', 'ammo_matrix_press_on.png'))
+    with open(os.path.join(TEX, 'block', 'ammo_matrix_press_on.png.mcmeta'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('{\n  "animation": {\n    "frametime": %d,\n    "interpolate": false\n  }\n}\n' % PRESS_FRAMETIME)
 
 
 # ---------------------------------------------------------------- itens (Ammo Matrix Recipe)

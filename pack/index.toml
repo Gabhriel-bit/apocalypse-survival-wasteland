@@ -202,31 +202,35 @@ hash = "d84e2632b6f381f3bede318478e196228a334ac57ddae5c5376c66ed52c5db2b"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
-hash = "4d3d86e92f384919b6d5ab5a216eea28b743a8f575fa7fc1ec04d55209134948"
+hash = "8d5e8828668e9766c99a3f4a259d3a02132fae5fa32a394f2ccf95a02b56827f"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix_on.json"
-hash = "9fb81a17c0cf81ff9ace57994cffabe904c13a67b7eb8ce3d723f714649a759a"
+hash = "4178fa4f723b8b968cfb146cfb492b6fdec4ad0fa929c9083c29bd5df394d140"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_bottom.png"
 hash = "952f5716f2d4d6aaa36f1193da517f380d491046e3c62b104ce1bba28df15404"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/block/ammo_matrix_front.png"
-hash = "c6f352efd81e1c5b87db5b1bf8f04d5ca4a9c1c01959df43e2adac076a45f9ad"
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_press.png"
+hash = "353d556b7bf0736e98c3ad118f337c53032f46bad0448d5afbcdbed24cc299e6"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/block/ammo_matrix_front_on.png"
-hash = "652c37e1a0bc3667bb16032d1c1121bf74c137b6927735bebca28a2eda227d49"
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_press_on.png"
+hash = "5e9886a122ca9b9188476c168fb85b5e8c28cc7c35d1514bacfc4b0982b40a57"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/block/ammo_matrix_side.png"
-hash = "5355acf704cf50f2392979e84acbda1c32951ad14d4a9e46788e040ef38d52af"
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_press_on.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_top.png"
-hash = "fd42121cb687d0aa5d4f7b48529e2f809447afbebdb6d59b9ff3ad0954863501"
+hash = "7067e205b8606d8598c0edfba1a61465908b424da230c99862f44a6c3ce4ead6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_top_on.png"
+hash = "37a95ee42972345e49c9f91beb75a86e204a9b20260036e4528c49f71818cef1"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/ammo_matrix.png"
@@ -314,7 +318,7 @@ hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "fb1253e1ef52a99e0111855c5b3b75cca11d63d1ccbb43e2f82502eb88598e3b"
+hash = "2e145df4c96f5af8cffb1c7a8f8184efa6edb39eb54fdcb3c7b260e6eb877635"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
@@ -326,7 +330,7 @@ hash = "d40e8b127a3308e9104dc7af8b066e603892b968be6685b5aabefcac94ac1214"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"
-hash = "ea968eb77f058862598ec0be5caaa2cb6dd6f1e32f5bcb16135577d5fd1fada6"
+hash = "92fdc597b274e7fa9a2b6119aa559134d48907ab6dfae4c2f25bac80d44129aa"
 
 [[files]]
 file = "mods/advanced-wall-climber-api.pw.toml"
