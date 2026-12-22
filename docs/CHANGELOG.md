@@ -2,7 +2,7 @@
 
 ## 26.12.5.0 (em andamento)
 
-Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`; as correções ficam no hotfix 26.12.4.1).
+Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`). Inclui todas as correções da 26.12.4.1 (Cast Iron sem Blaze Burner, Large Gunpowder Pile no Osmium Compressor, tutorial WASD desligado, GUI Scale 3 e a guarda contra o crash do The Hordes); veja a seção 26.12.4.1 abaixo.
 
 ### Ammo Matrix (substitui a Matriz de Munição) — `docs/AMMO_MATRIX.md`
 - **Mods** (CurseForge, Forge 1.20.1), 91 → 93: **Multiblocked2** 1.0.40 (`multiblocked2-1.20.1-1.0.40.jar`, projeto
@@ -128,16 +128,12 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 - IE: Escavadeira só monta com o Projeto: Escavadeira (8º Projeto; quest Sondagem, redesenho, cópia, sorteio, airdrop).
 - Piso da curva por capítulo concluído (cap. 2 = dia 20 … cap. 10 = dia 250).
 
-### Correção: crash do The Hordes com dono offline — `server_scripts/hordas_guarda.js`
-- Um mob de horda que se converte (zumbi → afogado, Immortal → Zap) com o dono da horda offline e a horda ativa
-  derrubava o servidor (NPE em `HordeEvent.registerEntity`), inclusive no boot. A guarda solta esses mobs da horda.
+## 26.12.4.1 (22/12/2026)
 
-## 26.12.4.1 (em andamento)
-
-Hotfix: só correções (branch `hotfix/26.12.4.1`).
+Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai para a 26.12.5.0).
 
 ### Quests/JEI
-- Armas da TaCZ nas quests e no JEI com `GunId` (corrige o ícone roxo e preto). Já na `hotfix/26.12.4.1` (PR #5).
+- Armas da TaCZ nas quests e no JEI com `GunId` (corrige o ícone roxo e preto). (PR #5)
 
 ### Cast Iron do TFMG sem Blaze Burner — `kubejs/server_scripts/ferro_fundido.js`
 - A única receita do Cast Iron Ingot do TFMG era Compacting do Create **com calor** (Blaze Burner), e o blaze só existe
@@ -149,11 +145,30 @@ Hotfix: só correções (branch `hotfix/26.12.4.1`).
     já é o Enriched Iron).
 - Bloco e pepitas de Cast Iron do TFMG sem mudança.
 
+### Large Gunpowder Pile no Osmium Compressor — `kubejs/server_scripts/polvora.js`
+- Receita alternativa do Large Gunpowder Pile (Create TaCZ Auto) no Osmium Compressor do Mekanism: **6 pólvoras** (a
+  mesma quantidade do Compacting original do Create) + **Oxigênio** no lugar do Osmium.
+- O Compressing do Mekanism sempre exige um gás de entrada (não aceita receita sem gás nem com 0); o Oxigênio está no
+  mínimo que o tipo aceita (1 mB por tick, 200 mB por operação sem upgrades). Sai do Electrolytic Separator com água,
+  ou de pederneira (flint) direto no slot de gás do compressor (1 flint = 10 mB, 20 por pilha). Não fica mais barata
+  que a original: mesma pólvora, mais o gás e a energia.
+
+### Crash do The Hordes — `kubejs/server_scripts/hordas_guarda.js`
+- O The Hordes 1.6.3j derrubava o servidor ("Ticking entity", NPE em `HordeEvent.registerEntity`) quando um mob de
+  horda se convertia (zumbi → afogado na água, Immortal → Zap do Rotten Creatures, husk → zumbi) com a horda do dono
+  ativa e o dono offline: o mixin em `Mob.convertTo` procura o dono na lista de jogadores e passa `null`. Com o mob
+  salvo no mundo, o servidor caía de novo logo depois de cada boot.
+- Guarda: mob de horda cujo dono não está online perde a ligação com a horda (vira mob comum) ao entrar no mundo,
+  inclusive ao carregar do disco; quando um jogador sai, os mobs carregados da horda dele também. Testado no servidor
+  com um zumbi de horda na água, horda ativa e dono offline: sem a guarda, crash na conversão e de novo 45 s depois do
+  boot; com a guarda, o mesmo mundo sobe e o zumbi vira afogado sem crash.
+
 ### Opções padrão
 - **Tutorial de movimento desligado** (o aviso "Use W A S D para se mover" ao entrar no mundo):
   `config/defaultoptions/options.txt` com `tutorialStep:none`, aplicado pelo Default Options só quando o jogador ainda
   não tem `options.txt` (instalação nova); quem já joga não tem as opções sobrescritas. Nenhum outro mod do pack mostra
   tutorial de controles ao entrar (o Immersive Vehicles só entrega o manual na primeira entrada).
+- **GUI Scale padrão 3** (`guiScale:3` no mesmo `config/defaultoptions/options.txt`), também só em instalação nova.
 
 ## 26.12.4.0 (22/12/2026)
 

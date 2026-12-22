@@ -1,4 +1,4 @@
-// Apocalypse Survival - guarda contra um crash do The Hordes 1.6.3j (26.12.5.0).
+// Apocalypse Survival - guarda contra um crash do The Hordes 1.6.3j (26.12.4.1).
 //
 // Quando um mob de horda se converte (zumbi -> afogado na água, Immortal -> Zap do Rotten Creatures, husk -> zumbi),
 // o mixin do The Hordes em Mob.convertTo procura o dono da horda na lista de jogadores e chama

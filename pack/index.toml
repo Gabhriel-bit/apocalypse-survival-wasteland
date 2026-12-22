@@ -54,7 +54,7 @@ hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "eab5110d2d142f83c79f5f310b6a7126a44ebac90258426ae86a19af9059a1d0"
+hash = "bd1d70d7c7a2ea472ed174c9180bb882f775c6b17868467292ef16a51ee3abea"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -566,7 +566,7 @@ hash = "69a27beb9e37a780a5b1d4dae0dee909b79d53ea746fcd0e6843ca230b9b49e8"
 
 [[files]]
 file = "kubejs/server_scripts/hordas_guarda.js"
-hash = "dd0d8b2bee4bde476c10e12c7319e77e41fa5a1d2a92e3b6e38c8c59f1057ba6"
+hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
@@ -583,6 +583,10 @@ hash = "f5983397c211bc389f6e871cc94148ba054333fbddb691de8da02d5973a2471b"
 [[files]]
 file = "kubejs/server_scripts/loot_armas.js"
 hash = "d02d13d6347dad5972c17880245b08174edc7a9ef502fa702fdbbabe39d1ca00"
+
+[[files]]
+file = "kubejs/server_scripts/polvora.js"
+hash = "c2ea60d0e288c6aceeabfd2a004482558f47b6c453a82195a3b32e571cc1706f"
 
 [[files]]
 file = "kubejs/server_scripts/progressao.js"
