@@ -3,6 +3,30 @@ import hashlib, os, sys
 out = sys.argv[1]
 def qid(s): return hashlib.sha1(s.encode()).hexdigest()[:16].upper()
 def esc(s): return s.replace('\\', '\\\\').replace('"', '\\"')
+# Itens do TaCZ (armas, acessórios, munição, caixas de munição) são um único item cada; o modelo e o nome
+# vêm do NBT (GunId / AttachmentId / AmmoId). Sem esse NBT o ícone fica roxo e preto (missing texture).
+# Ícone/tarefa com item TaCZ: use o dict TACZ_GUN(...) abaixo, que leva o NBT de exibição e desliga o
+# match_nbt, para a tarefa aceitar qualquer arma (o FTB Quests compara só o item quando match_nbt = false).
+TACZ_NBT_ITEMS = {"tacz:modern_kinetic_gun": "GunId", "tacz:attachment": "AttachmentId",
+                  "tacz:ammo": "AmmoId", "tacz:ammo_box": "AmmoId"}
+def TACZ_GUN(gun_id, fire_mode="SEMI"):
+    tiers = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "TIERS.md")
+    if os.path.exists(tiers) and ("`%s`" % gun_id) not in open(tiers, encoding="utf-8").read():
+        sys.exit("gen_quests: GunId %s não existe no pack (docs/TIERS.md)" % gun_id)
+    return {"id": "tacz:modern_kinetic_gun", "tag": '{ GunFireMode: "%s", GunId: "%s" }' % (fire_mode, gun_id),
+            "match_nbt": False}
+def item_snbt(item):
+    """item = "mod:id" ou dict {id, tag (SNBT), match_nbt}. Devolve (snbt do item, linhas extras da tarefa)."""
+    if isinstance(item, str):
+        item = {"id": item}
+    key = TACZ_NBT_ITEMS.get(item["id"])
+    if key and key not in item.get("tag", ""):
+        sys.exit("gen_quests: %s sem %s no NBT (ícone quebrado no jogo); use TACZ_GUN(...)" % (item["id"], key))
+    snbt = '{ Count: 1b, id: "%s"%s }' % (item["id"], (", tag: " + item["tag"]) if item.get("tag") else "")
+    extra = ""
+    if "match_nbt" in item:
+        extra = "\n\t\t\t\tmatch_nbt: %s" % ("true" if item["match_nbt"] else "false")
+    return snbt, extra
 CH = [
  ("manual", "Fase 0 - Manual", "minecraft:crafting_table", [
    ("Primeiros passos", "Monte uma bancada. Os dias passam rápido: a primeira horda chega no dia 7.", "minecraft:crafting_table", 1),
@@ -13,7 +37,7 @@ CH = [
    ("Liga de andesito", "A base de toda a maquinaria do Create.", "create:andesite_alloy", 4),
    ("Latão", "Latão libera as peças de precisão.", "create:brass_ingot", 4),
    ("Mesa de armeiro", "A Gun Smith Table exige latão e um mecanismo de precisão do Create.", "tacz:gun_smith_table", 1),
-   ("Armas tier 1", "Tier 1 (pistolas, revólveres simples e espingardas de bomba/cano duplo): ferro + chapa de latão + liga de andesito do Create, na Gun Smith Table. Monte qualquer arma. Dica: arma + poção na bancada = 12 tiros revestidos com o efeito da poção (cura fere zumbis!).", "tacz:modern_kinetic_gun", 1),
+   ("Armas tier 1", "Tier 1 (pistolas, revólveres simples e espingardas de bomba/cano duplo): ferro + chapa de latão + liga de andesito do Create, na Gun Smith Table. Monte qualquer arma (a tarefa aceita qualquer arma do TaCZ; o ícone é a Glock 17). Dica: arma + poção na bancada = 12 tiros revestidos com o efeito da poção (cura fere zumbis!).", TACZ_GUN("tacz:glock_17"), 1),
  ]),
  ("tfmg", "Fase 2 - The Factory Must Grow", "tfmg:steel_ingot", [
    ("Coque", "Coque de carvão para o alto-forno.", "tfmg:coal_coke", 8),
@@ -61,6 +85,8 @@ open(os.path.join(out, "data.snbt"), "w", encoding="utf-8", newline="\n").write(
 open(os.path.join(out, "chapter_groups.snbt"), "w", encoding="utf-8", newline="\n").write("{\n\tchapter_groups: [ ]\n}\n")
 prev_last = None
 for idx, (fn, title, icon, quests) in enumerate(CH):
+    if icon in TACZ_NBT_ITEMS:
+        sys.exit("gen_quests: ícone de capítulo %s precisa de NBT; não use item TaCZ como ícone de capítulo" % icon)
     qs = []
     prev = None
     for n, (qt, desc, item, count) in enumerate(quests):
@@ -68,6 +94,7 @@ for idx, (fn, title, icon, quests) in enumerate(CH):
         if prev: deps.append(prev)
         elif prev_last: deps.append(prev_last)
         q = qid(f"{fn}/{n}")
+        isnbt, extra = item_snbt(item)
         dep = ("\n\t\t\tdependencies: [%s]" % ", ".join(f'"{d}"' for d in deps)) if deps else ""
         qs.append(f'''		{{{dep}
 			description: ["{esc(desc)}"]
@@ -75,7 +102,7 @@ for idx, (fn, title, icon, quests) in enumerate(CH):
 			tasks: [{{
 				count: {count}L
 				id: "{qid(f"{fn}/{n}/task")}"
-				item: {{ Count: 1b, id: "{item}" }}
+				item: {isnbt}{extra}
 				type: "item"
 			}}]
 			title: "{esc(qt)}"
