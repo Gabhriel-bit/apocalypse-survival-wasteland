@@ -121,7 +121,7 @@
 		}
 		{
 			dependencies: ["4AF1B93B79FF7CC8"]
-			description: ["64 doses. Faça no autocraft do AE2: padrão de crafting com a Amostra-Mãe (o Molecular Assembler devolve ela para a rede) e padrões de processamento para o soro e o antígeno."]
+			description: ["128 doses (32 receitas: 128 antígenos e 64 circuitos elite). Faça no autocraft do AE2: padrão de crafting com a Amostra-Mãe (o Molecular Assembler devolve ela para a rede) e padrões de processamento para o soro e o antígeno."]
 			id: "E39E3D16AA3D664E"
 			rewards: [
 				{ id: "03EEA0C1719233E0", type: "xp", xp: 1500 }
@@ -130,7 +130,7 @@
 			]
 			shape: "hexagon"
 			tasks: [{
-				count: 64L
+				count: 128L
 				id: "E90FDEDBC8B6C289"
 				item: { Count: 1b, id: "kubejs:cura_definitiva" }
 				type: "item"

@@ -98,11 +98,11 @@ hash = "e74f551a314f07119795e31916fdbdb3402a0301d378d30eb669567deec8ac9d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/paciente_zero.snbt"
-hash = "2c022fd49b9a476d3d2188b4c31ddfb3aee54f563cfe1d25808b33cc04e03a1c"
+hash = "89b5b1dca5ff927c215e2a5dc949aef60dd2662545dc70d713f154bad5bf47bc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/projeto_lazaro.snbt"
-hash = "b95326d66a7837d500aff706a725e78f5b76f7ab86162fa1bf2d4ee8a652f347"
+hash = "711bc8960e60fe246c26a627fa4f88a606c9616fee112d8ee79ea9bd2153eadc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/referencia.snbt"
@@ -574,11 +574,11 @@ hash = "c59029339189b4ed819de2180fa950fe48e78fbae8776a8e316e08258fd0bd22"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro.js"
-hash = "c22432872b79f72deb83e5286ce4d023b4556972079b7f565d15f836f4965b39"
+hash = "2c19328ff44f90e4453327c3d5a31c8d19e3a8c180fa6412c2d5a8d58976ee6d"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro_receitas.js"
-hash = "ef6faab7c93421ef96aaa0736c285866b5513fdfc2b80b25f98e95d87fee6bbd"
+hash = "f5983397c211bc389f6e871cc94148ba054333fbddb691de8da02d5973a2471b"
 
 [[files]]
 file = "kubejs/server_scripts/loot_armas.js"
@@ -630,7 +630,7 @@ hash = "d448e896eb226b662e5c38b4ffd50bc3ee32368b47a2167abe72b210514ef444"
 
 [[files]]
 file = "kubejs/startup_scripts/lazaro_itens.js"
-hash = "cc89a1b20323e207a2985ee1f5cb0ccf86780e1f656532f76deada983a95110a"
+hash = "385ddfdb179276d6590ee6faac7e976a880cd8f1b65a633fcbb8bf286e9aefc7"
 
 [[files]]
 file = "kubejs/startup_scripts/progressao_itens.js"

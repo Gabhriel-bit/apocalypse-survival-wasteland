@@ -47,7 +47,7 @@
 		}
 		{
 			dependencies: ["1BA46D381BFD80B0", "985ACCCE0D65ABEA", "B2657295B7C86597", "D6D71D9169E72E37", "CDF65C8F3FD7F7F6", "DA947E938DD09725", "E3F3109BDCEF382C"]
-			description: ["As 6 amostras + 1 chapa de HDPE + 2 frascos de vidro na bancada."]
+			description: ["Misturador do Create (bacia, sem calor): 2 amostras de cada uma das 6 classes + 1 chapa de HDPE + 2 frascos de vidro. Dá para automatizar com funis ou padrões de processamento do AE2."]
 			id: "CB8D13A5A73A8BDA"
 			rewards: [
 				{ id: "DF44DA53DC7EE52E", type: "xp", xp: 300 }
@@ -153,7 +153,7 @@
 		}
 		{
 			dependencies: ["64A404D4D2FB3959"]
-			description: ["A bússola do sinal aponta para o Laboratório Zero (entre 2.200 e 2.600 blocos do spawn). Leve armas tier 4, muita munição, vacinas e blocos."]
+			description: ["A bússola do sinal aponta para o Laboratório Zero (entre 3.500 e 4.000 blocos do spawn: leve um veículo ou avião e combustível). Leve armas tier 4, muita munição, vacinas e blocos."]
 			id: "87CE803280DF2DDE"
 			rewards: [
 				{ id: "F56B8598C893670F", type: "xp", xp: 1000 }
@@ -174,13 +174,13 @@
 		}
 		{
 			dependencies: ["1BA46D381BFD80B0"]
-			description: ["Rastejantes (Crawler). Chance de amostra com o kit no inventário."]
+			description: ["Rastejantes (Crawler). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
 			id: "985ACCCE0D65ABEA"
 			rewards: [
 				{ id: "CFB0F848B94A4436", type: "xp", xp: 120 }
 			]
 			tasks: [{
-				count: 1L
+				count: 2L
 				id: "FDC325868F69B8A6"
 				item: { Count: 1b, id: "kubejs:amostra_rastejante" }
 				type: "item"
@@ -191,13 +191,13 @@
 		}
 		{
 			dependencies: ["985ACCCE0D65ABEA"]
-			description: ["Cuspidores (Spitter). Chance de amostra com o kit no inventário."]
+			description: ["Cuspidores (Spitter). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
 			id: "B2657295B7C86597"
 			rewards: [
 				{ id: "7756DEACC5BE5337", type: "xp", xp: 120 }
 			]
 			tasks: [{
-				count: 1L
+				count: 2L
 				id: "5C4AB378E986418D"
 				item: { Count: 1b, id: "kubejs:amostra_cuspidor" }
 				type: "item"
@@ -208,13 +208,13 @@
 		}
 		{
 			dependencies: ["B2657295B7C86597"]
-			description: ["Zumbis bolhosos (Blister). Chance de amostra com o kit no inventário."]
+			description: ["Zumbis bolhosos (Blister). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
 			id: "D6D71D9169E72E37"
 			rewards: [
 				{ id: "F2C12BA68C71D357", type: "xp", xp: 120 }
 			]
 			tasks: [{
-				count: 1L
+				count: 2L
 				id: "AA7867A333422EA6"
 				item: { Count: 1b, id: "kubejs:amostra_bolhoso" }
 				type: "item"
@@ -225,13 +225,13 @@
 		}
 		{
 			dependencies: ["D6D71D9169E72E37"]
-			description: ["Zumbis de cabeça partida. Chance de amostra com o kit no inventário."]
+			description: ["Zumbis de cabeça partida. Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
 			id: "CDF65C8F3FD7F7F6"
 			rewards: [
 				{ id: "30BE6A317854395B", type: "xp", xp: 120 }
 			]
 			tasks: [{
-				count: 1L
+				count: 2L
 				id: "BF90E46DFBC27CF6"
 				item: { Count: 1b, id: "kubejs:amostra_cabeca_partida" }
 				type: "item"
@@ -242,14 +242,14 @@
 		}
 		{
 			dependencies: ["CDF65C8F3FD7F7F6"]
-			description: ["Brutamontes (25-60%). Chance de amostra com o kit no inventário."]
+			description: ["Brutamontes (25-60%). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
 			id: "DA947E938DD09725"
 			rewards: [
 				{ id: "88EF236EE4964F14", type: "xp", xp: 250 }
 				{ id: "5F945BDD6689DB2F", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
-				count: 1L
+				count: 2L
 				id: "0F4B6A71022356F6"
 				item: { Count: 1b, id: "kubejs:amostra_brutamontes" }
 				type: "item"
@@ -260,14 +260,14 @@
 		}
 		{
 			dependencies: ["DA947E938DD09725"]
-			description: ["Zumbis Mutantes e Rotten Mutants (60-100%). Chance de amostra com o kit no inventário."]
+			description: ["Zumbis Mutantes e Rotten Mutants (60-100%). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
 			id: "E3F3109BDCEF382C"
 			rewards: [
 				{ id: "D921A7CF7837B16B", type: "xp", xp: 250 }
 				{ id: "37A5350D423E06A7", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
-				count: 1L
+				count: 2L
 				id: "F5C6B2C84452B32C"
 				item: { Count: 1b, id: "kubejs:amostra_gigante" }
 				type: "item"
@@ -297,7 +297,7 @@
 		}
 		{
 			dependencies: ["E9EA25DB0101BC8E"]
-			description: ["64 antígenos: a Cura Definitiva vai pedir muitos."]
+			description: ["64 antígenos: a Síntese da Cura vai pedir 128."]
 			id: "FBF22E39F0264DE0"
 			optional: true
 			rewards: [

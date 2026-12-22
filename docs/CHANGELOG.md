@@ -96,10 +96,10 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 - **Itens** (`startup_scripts/lazaro_itens.js`, arte em `scripts/gen_projetos_art.py`): Kit de Coleta, 6 amostras de
   tecido, Painel de Amostras, Soro Bruto, Antígeno Lázaro, Vacina Protótipo, Amostra-Mãe, Cultura Viral, Cura
   Definitiva, Sinalizador do Amanhecer, Troféu Lázaro, Protocolo Tier 6.
-- **Cadeia** (`server_scripts/lazaro_receitas.js`): amostras por classe de mutante com o kit → painel → Câmara de
+- **Cadeia** (`server_scripts/lazaro_receitas.js`): amostras por classe de mutante com o kit → painel (Misturador do Create, 2 de cada) → Câmara de
   Injeção Química (HCl) → Câmara de Reação Pressurizada → Combinador → vacina (tira `hordes:infected`, 20 min de
   `hordes:immunity`). Triangulação pelas 3 torres de rádio → bússola com as coordenadas do Laboratório Zero (por seed,
-  2.200–2.600 blocos do spawn).
+  3.500–4.000 blocos do spawn).
 - **Laboratório Zero**: template NBT `apocalypse:laboratorio_zero` (33×16×33, `scripts/gen_laboratorio_zero.py`)
   colocado pelo KubeJS quando alguém chega a 48 blocos.
 - **Paciente Zero** (`server_scripts/lazaro.js` + `startup_scripts/lazaro_eventos.js`): mutant zombie do Mutant
@@ -107,7 +107,7 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
   elites, sem revivência, 3 fases (lacaios; imune até 4 pústulas morrerem + onda; fúria com infecção nível 3),
   coleira, revanche 1 dia depois. Calibrado no servidor com 8 armas T4: 40–87 de dano/s depois dos tetos
   (2,5–5 min de tiro sozinho, 80 s no mínimo em grupo).
-- **Cura Definitiva**: Amostra-Mãe catalisadora (volta no autocraft do AE2); 64 doses → Sinalizador.
+- **Cura Definitiva**: Amostra-Mãe catalisadora (volta no autocraft do AE2); 128 doses → Sinalizador.
 - **O Último Amanhecer**: 3 noites seguidas de horda do The Hordes (10 ondas de 30 + mutantes grandes) com o dono
   online, vivo e a até 128 blocos da base; sem dormir; falhou, a contagem zera. Vitória: imunidade permanente
   (stage `imune_permanente`), prefixo [Lázaro], troféu e Protocolo Tier 6.

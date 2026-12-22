@@ -1,14 +1,14 @@
 // Apocalypse Survival - receitas do Projeto Lázaro (capítulos 9 e 10). Cadeia em docs/LAZARO.md.
 //
 //   Kit de Coleta (HDPE, tesoura, frascos, circuito) -> 6 amostras (mutantes abatidos, lazaro.js)
-//   Painel de Amostras (6 amostras + HDPE + 2 frascos)
+//   Painel de Amostras: Misturador do Create (bacia, sem calor), 2 de cada uma das 6 amostras + HDPE + 2 frascos
 //   Câmara de Injeção Química: Painel + cloreto de hidrogênio -> 4 Soros Brutos
 //   Câmara de Reação Pressurizada: Soro + água + oxigênio -> Antígeno Lázaro (+ hidrogênio)
 //   Combinador: Antígeno + 2 frascos -> 2 Vacinas Protótipo
 // Depois do Paciente Zero (Amostra-Mãe = catalisador, keepIngredient, funciona em autocraft do AE2):
 //   Cultura Viral: Amostra-Mãe + 7 carnes podres + Núcleo Mutante -> 4 culturas
 //   Câmara de Injeção Química: Cultura + cloreto de hidrogênio -> 2 Soros Brutos
-//   Cura Definitiva: Amostra-Mãe + 4 Antígenos + 2 HDPE + 2 circuitos elite -> 4 doses (64 doses = 16 crafts)
+//   Cura Definitiva: Amostra-Mãe + 4 Antígenos + 2 HDPE + 2 circuitos elite -> 4 doses (128 doses = 32 crafts)
 
 ServerEvents.recipes(event => {
   event.shaped('kubejs:kit_coleta', [
@@ -22,11 +22,21 @@ ServerEvents.recipes(event => {
     C: '#forge:circuits/basic'
   }).id('apocalypse:lazaro/kit_coleta')
 
-  event.shapeless('kubejs:painel_amostras', [
-    'kubejs:amostra_rastejante', 'kubejs:amostra_cuspidor', 'kubejs:amostra_bolhoso',
-    'kubejs:amostra_cabeca_partida', 'kubejs:amostra_brutamontes', 'kubejs:amostra_gigante',
-    'mekanism:hdpe_sheet', 'minecraft:glass_bottle', 'minecraft:glass_bottle'
-  ]).id('apocalypse:lazaro/painel_amostras')
+  // 15 itens não cabem na bancada: Misturador do Create (bacia, sem calor); automatizável
+  let painel = []
+  ;['rastejante', 'cuspidor', 'bolhoso', 'cabeca_partida', 'brutamontes', 'gigante'].forEach(a => {
+    painel.push({ item: 'kubejs:amostra_' + a })
+    painel.push({ item: 'kubejs:amostra_' + a })
+  })
+  painel.push({ item: 'mekanism:hdpe_sheet' })
+  painel.push({ item: 'minecraft:glass_bottle' })
+  painel.push({ item: 'minecraft:glass_bottle' })
+  event.custom({
+    type: 'create:mixing',
+    ingredients: painel,
+    results: [{ item: 'kubejs:painel_amostras' }],
+    processingTime: 200
+  }).id('apocalypse:lazaro/painel_amostras')
 
   event.custom({
     type: 'mekanism:injecting',

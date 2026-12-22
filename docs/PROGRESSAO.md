@@ -23,10 +23,10 @@ Todo o texto das quests está em português. Os stages são do KubeJS (tags de e
 | 6 | Fortaleza (paralelo, o jogo todo) | 37 (9) | 10–14 ativas | — |
 | 7 | Laboratório (Mekanism) | 32 (7) | 22–28 | `cap7_ok` |
 | 8 | A Rede (AE2) | 24 (2) | 15–19 | `cap8_ok` |
-| 9 | Projeto Lázaro | 18 (3) | 9–16 | `cap9_ok` (coordenadas do Laboratório Zero) |
-| 10 | Paciente Zero | 11 (1) | 10–16 | `cap10_ok` (O Último Amanhecer) |
+| 9 | Projeto Lázaro | 18 (3) | 11–19 | `cap9_ok` (coordenadas do Laboratório Zero) |
+| 10 | Paciente Zero | 11 (1) | 13–21 | `cap10_ok` (O Último Amanhecer) |
 | — | Manual de sobrevivência (Referência) | 7 | — | — |
-| | **Total** | **250** | **131–180 h** | |
+| | **Total** | **250** | **136–188 h** | |
 
 As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
 só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.
@@ -34,6 +34,9 @@ Na proposta eram ~25 quests a mais por capítulo; ficou mais enxuto (marcos, nã
 baixaram ~10% nos capítulos 1, 2, 3, 5 e 8. Os gates da C.3 (26.12.5.0, `feature/boss-final`) somam ~1–2 h nos
 capítulos 2 (Mechanical Crafter, Brass Casing), 4 (peças do TFMG nos veículos), 5 (Projeto da escavadeira) e 8
 (processadores para 64k/256k).
+
+Ajustes aprovados depois da primeira conta (131–180 h): Painel de Amostras com 2 de cada amostra (+2–4 h no 9),
+Síntese da Cura com 128 doses (+2–3 h no 10) e Laboratório Zero a 3.500–4.000 blocos (+1–2 h no 10).
 
 Capítulos 9 e 10, chefe, Último Amanhecer e NG+: `docs/LAZARO.md`.
 

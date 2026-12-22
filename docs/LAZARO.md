@@ -29,7 +29,8 @@ Libera com `lazaro_liberado` (capítulos 7 e 8 concluídos).
    | Brutamontes | `zombie_brute` 35%, `mutant_brute` 60% | |
    | Mutante Gigante | `mutant_zombie` (os dois mods) 100%, `rotten_mutant` 60% | |
 
-2. **Painel de Amostras**: as 6 amostras + HDPE + 2 frascos (bancada).
+2. **Painel de Amostras**: Misturador do Create (bacia, sem calor), **2 de cada** uma das 6 amostras + HDPE + 2
+   frascos (15 itens não cabem na bancada; automatizável).
 3. **Soro Bruto**: Câmara de Injeção Química, painel + 2 mB/t de cloreto de hidrogênio → 4. (HCl: Infusor Químico com
    hidrogênio + cloro, do Separador Eletrolítico com água e com salmoura da Planta de Evaporação Térmica.)
 4. **Antígeno Lázaro**: Câmara de Reação Pressurizada, soro + 250 mB de água + 200 mB de oxigênio → antígeno (+100 mB
@@ -40,7 +41,7 @@ Libera com `lazaro_liberado` (capítulos 7 e 8 concluídos).
    script entrega a **bússola do sinal** (lodestone apontando para o laboratório, coordenadas na descrição) e o stage
    `lab_coordenadas` (= `cap9_ok` pela quest).
 
-Coordenadas do Laboratório Zero: por mundo (seed), a 2.200–2.600 blocos do spawn, fora de oceano e rio; ficam em
+Coordenadas do Laboratório Zero: por mundo (seed), a **3.500–4.000 blocos** do spawn, fora de oceano e rio; ficam em
 `apoc_lab_x/z` do servidor (as mesmas para todos os jogadores).
 
 ## Capítulo 10: Paciente Zero (11 quests, 1 opcional)
@@ -101,7 +102,8 @@ seguram. Leitura: **sozinho, 2,5–5 min de tiro** só na vida, mais a fase 2 (4
   HCl → 2 Soros Brutos (a fonte de soro depois do chefe; o painel de amostras continua valendo).
 - Cura Definitiva: Amostra-Mãe (fica) + 4 antígenos + 2 HDPE + 2 circuitos elite → 4 doses. Uma dose: tira a infecção e
   dá 2 dias do jogo de imunidade. A Amostra-Mãe volta também no autocraft do AE2 (padrão de crafting).
-- Quest "Síntese em escala": 64 doses (16 crafts = 64 antígenos, 32 circuitos elite) → Sinalizador do Amanhecer.
+- Quest "Síntese em escala": **128 doses** (32 crafts = 128 antígenos, 64 circuitos elite, 64 HDPE) → Sinalizador do
+  Amanhecer.
   Reposição do sinalizador: 6 doses + 2 tochas de redstone + para-raios.
 
 ### O Último Amanhecer
