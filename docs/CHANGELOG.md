@@ -25,6 +25,16 @@ Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai 
   ou de pederneira (flint) direto no slot de gás do compressor (1 flint = 10 mB, 20 por pilha). Não fica mais barata
   que a original: mesma pólvora, mais o gás e a energia.
 
+### Crash do The Hordes — `kubejs/server_scripts/hordas_guarda.js`
+- O The Hordes 1.6.3j derrubava o servidor ("Ticking entity", NPE em `HordeEvent.registerEntity`) quando um mob de
+  horda se convertia (zumbi → afogado na água, Immortal → Zap do Rotten Creatures, husk → zumbi) com a horda do dono
+  ativa e o dono offline: o mixin em `Mob.convertTo` procura o dono na lista de jogadores e passa `null`. Com o mob
+  salvo no mundo, o servidor caía de novo logo depois de cada boot.
+- Guarda: mob de horda cujo dono não está online perde a ligação com a horda (vira mob comum) ao entrar no mundo,
+  inclusive ao carregar do disco; quando um jogador sai, os mobs carregados da horda dele também. Testado no servidor
+  com um zumbi de horda na água, horda ativa e dono offline: sem a guarda, crash na conversão e de novo 45 s depois do
+  boot; com a guarda, o mesmo mundo sobe e o zumbi vira afogado sem crash.
+
 ### Opções padrão
 - **Tutorial de movimento desligado** (o aviso "Use W A S D para se mover" ao entrar no mundo):
   `config/defaultoptions/options.txt` com `tutorialStep:none`, aplicado pelo Default Options só quando o jogador ainda
