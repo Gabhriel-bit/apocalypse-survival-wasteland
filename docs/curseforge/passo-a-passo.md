@@ -1,4 +1,4 @@
-# Publicar o Apocalypse Survival no CurseForge: passo a passo
+# Publicar o Apocalypse Survival: Wasteland no CurseForge: passo a passo
 
 Tudo o que é para colar está em `docs/curseforge/`. Os zips estão em `dist/` e já foram verificados (veja "Verificação dos zips" no fim).
 Regras conferidas em 21/12/2026 nas páginas de suporte do CurseForge:
@@ -8,15 +8,15 @@ Regras conferidas em 21/12/2026 nas páginas de suporte do CurseForge:
 - [File & Project Types](https://support.curseforge.com/support/solutions/articles/9000197242);
 - [System Rejection Messages](https://support.curseforge.com/en/support/solutions/articles/9000205250).
 
-## Antes de começar: o nome "Apocalypse Survival" já existe
+## Nome do projeto: Apocalypse Survival: Wasteland
 
-Já existe um projeto chamado **Apocalypse Survival** no CurseForge (`curseforge.com/minecraft/modpacks/apocalypse-survival`, de 2020, para Minecraft 1.12.2, de outro autor). A página de criação de projeto diz que um nome já usado é recusado. Por isso o projeto precisa de outro nome.
+O projeto se chama **Apocalypse Survival: Wasteland**. O nome "Apocalypse Survival" sozinho já é usado por outro projeto no CurseForge (`curseforge.com/minecraft/modpacks/apocalypse-survival`, de 2020, para 1.12.2), e nome repetido é recusado. "Apocalypse Survival: Wasteland" estava livre em 21/12/2026.
 
-Sugestão: **Apocalypse Survival: Wasteland**. Alternativa: **Apocalypse Survival Reborn**. Nenhum dos dois existia em 21/12/2026.
-
-- A política também pede nome em inglês, sem versão do jogo nem número de versão no nome.
-- O nome do projeto não precisa ser igual ao `name` do manifest. Os zips continuam com "Apocalypse Survival" e não precisam ser refeitos.
-- Na descrição (`descricao.md`) o título é "Apocalypse Survival". Se quiser, troque a primeira linha pelo nome escolhido.
+- O link do projeto (slug) deve ficar `apocalypse-survival-wasteland`; o CurseForge o gera a partir do nome.
+- Os zips continuam com `"name": "Apocalypse Survival"` no `manifest.json`, e isso está certo.
+  - A documentação do CurseForge só confere o `projectID` do manifest contra o projeto ("Invalid manifest: References Project ID X, should be Y"). Nada exige que o `name` seja igual ao nome do projeto.
+  - A política também não permite editar o manifest à toa ("Edits to the manifest that the CurseForge App generates for a modpack are not allowed"). Por isso os zips não foram alterados.
+  - Quem instala pelo app recebe o perfil com o nome do projeto.
 
 ## 1. Criar o projeto
 
@@ -26,7 +26,7 @@ Sugestão: **Apocalypse Survival: Wasteland**. Alternativa: **Apocalypse Surviva
 
 | Campo | O que colocar |
 |---|---|
-| Name | o nome escolhido (veja acima), ex.: `Apocalypse Survival: Wasteland` |
+| Name | `Apocalypse Survival: Wasteland` |
 | Summary | a linha **EN** de `docs/curseforge/resumo.txt` (200 caracteres; o CurseForge pede inglês primeiro e só uma frase) |
 | Description | o conteúdo de `docs/curseforge/descricao.md`. Troque o editor para **Markdown** antes de colar. O inglês vem primeiro e o português depois, como a política exige. |
 | Main category | **Hardcore** |

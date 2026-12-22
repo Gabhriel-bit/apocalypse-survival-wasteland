@@ -1,6 +1,6 @@
 # Apocalypse Survival
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32. Release 26.12.3.0 (histórico em `docs/CHANGELOG.md`).
+Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival: Wasteland"). Release 26.12.3.0 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,

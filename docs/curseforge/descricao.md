@@ -1,10 +1,10 @@
-# Apocalypse Survival
+# Apocalypse Survival: Wasteland
 
 **Minecraft 1.20.1 · Forge 47.4.32 · 88 mods**
 
 The world ended. The cities are ruins, the dead walk, and every seventh night they come for you in a horde that is bigger than the last one. Scavenge the wasteland, rebuild industry from scrap, and climb from a rusty pistol to a .50 BMG rifle forged with Mekanism alloys. Do it before the horde of day 70 shows up.
 
-Apocalypse Survival is a hard post-apocalyptic survival pack built around one question: **how long can you last?** The difficulty is tied to the world day, so the longer you survive, the harder it gets.
+Apocalypse Survival: Wasteland is a hard post-apocalyptic survival pack built around one question: **how long can you last?** The difficulty is tied to the world day, so the longer you survive, the harder it gets.
 
 ## Highlights
 
@@ -199,7 +199,7 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 
 O mundo acabou. As cidades estão em ruínas, os mortos andam, e a cada sete noites eles vêm atrás de você numa horda maior que a anterior. Saqueie o que sobrou, reconstrua a indústria a partir da sucata e saia de uma pistola enferrujada até um fuzil .50 BMG feito com ligas do Mekanism, antes que chegue a horda do dia 70.
 
-Apocalypse Survival é um modpack de sobrevivência pós-apocalíptica difícil, construído em torno de uma pergunta: **quanto tempo você aguenta?** A dificuldade segue o dia do mundo: quanto mais você sobrevive, mais difícil fica.
+Apocalypse Survival: Wasteland é um modpack de sobrevivência pós-apocalíptica difícil, construído em torno de uma pergunta: **quanto tempo você aguenta?** A dificuldade segue o dia do mundo: quanto mais você sobrevive, mais difícil fica.
 
 ## Destaques
 - **Só zumbis e mutantes** no Overworld, nada de esqueletos, creepers, aranhas, phantoms ou patrulhas. Nether e End vanilla.
