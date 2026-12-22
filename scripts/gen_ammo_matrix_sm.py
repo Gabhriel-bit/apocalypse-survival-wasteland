@@ -9,12 +9,14 @@ e a GUI (widgets do LDLib com a textura kubejs:textures/gui/ammo_matrix.png, des
 scripts/gen_ammo_matrix_art.py com o mesmo layout).
 
 Traits (nomes usados em kubejs/server_scripts/ammo_matrix_maquina.js):
-  input           9 slots (grid 3x3), entrada de receita; funis/pipes/Pattern Provider inserem por qualquer lado
-  pattern         1 slot, só Ammo Matrix Recipes (tag kubejs:ammo_matrix_recipes); não é exposto à automação
+  input           9 slots (grid 3x3), entrada de receita; funis/pipes/Pattern Provider inserem por qualquer lado;
+                  recusa Ammo Matrix Recipes
+  pattern         1 slot (até 16), só Ammo Matrix Recipes (tag kubejs:ammo_matrix_recipes); a receita é consumida a
+                  cada lote, então também entra por funil/pipe/Pattern Provider
   output          1 slot de saída; ejeta sozinho para o inventário de baixo (auto-output) e aceita extração por
                   qualquer lado
   upgrade_speed   1 slot, até 8 Speed Upgrades do Mekanism (fora da receita; lido no evento de modificação)
-  upgrade_energy  1 slot, até 8 Energy Upgrades do Mekanism
+  upgrade_energy  1 slot, até 8 Energy Upgrades do Mekanism (os dois na aba da esquerda da GUI)
   energy          buffer de FE (entrada por qualquer lado)
 """
 import os
@@ -30,7 +32,7 @@ OUT = os.path.join(ROOT, 'pack', 'ldlib', 'assets', 'mbd2', 'machine', 'ammo_mat
 MACHINE_ID = 'kubejs:ammo_matrix'
 RECIPE_TYPE = 'kubejs:ammo_matrix'
 GUI_TEX = 'kubejs:textures/gui/ammo_matrix.png'
-ENERGY_CAPACITY = 200000      # FE: maior gasto por lote (8 Speed, 0 Energy: 10.000 FE/t x 20 t)
+ENERGY_CAPACITY = 400000      # FE: cabe o lote mais caro (8 Speed, 0 Energy: 10.000 FE/t x 33 t = 330.000 FE)
 ENERGY_MAX_IN = 20000         # FE/t
 PAYLOAD_STRING, PAYLOAD_ITEMSTACK = 15, 17   # ids dos payloads do LDLib (TypedPayloadRegistries)
 
@@ -156,10 +158,10 @@ def auto_io(enable, bottom='NONE', interval=20):
     return d
 
 
-def item_filter(items=(), tags=()):
+def item_filter(items=(), tags=(), whitelist=True):
     if not items and not tags:
         return {'enable': Byte(0)}
-    return {'enable': Byte(1), 'isWhitelist': Byte(1), 'matchNBT': Byte(0),
+    return {'enable': Byte(1), 'isWhitelist': Byte(1 if whitelist else 0), 'matchNBT': Byte(0),
             'filterItems': payload_list(PAYLOAD_ITEMSTACK, [{'id': i, 'Count': Byte(1)} for i in items]),
             'filterTags': payload_list(PAYLOAD_STRING, list(tags))}
 
@@ -191,8 +193,11 @@ def definition():
         'children': [working, {'name': 'suspend', 'children': []}],
     }
     traits = [
-        item_trait('input', 9, 64, 'IN', 'BOTH', sides('IN'), priority=0),
-        item_trait('pattern', 1, 1, 'IN', 'BOTH', sides('NONE', 'NONE'),
+        # grid: tudo menos Ammo Matrix Recipe (que vai só no slot de receita, também por funil/AE2)
+        item_trait('input', 9, 64, 'IN', 'BOTH', sides('IN'),
+                   item_filter(tags=['kubejs:ammo_matrix_recipes'], whitelist=False), priority=0),
+        # receita: é consumida a cada lote, então aceita uma pilha (16) e entra por automação
+        item_trait('pattern', 1, 16, 'IN', 'BOTH', sides('IN'),
                    item_filter(tags=['kubejs:ammo_matrix_recipes']), priority=1),
         item_trait('output', 1, 64, 'OUT', 'OUT', sides('OUT'), auto=auto_io(True, 'OUT', 20), priority=2),
         item_trait('upgrade_speed', 1, 8, 'NONE', 'BOTH', sides('NONE', 'NONE'),
@@ -240,10 +245,13 @@ def widget(wtype, x, y, w, h, wid='', **extra):
     return {'type': wtype, 'data': data}
 
 
-def slot(x, y, wid, tips=None):
+def slot(x, y, wid, tips=None, bg=None):
     extra = {'canTakeItems': Byte(1), 'canPutItems': Byte(1), 'drawHoverOverlay': Byte(1), 'drawHoverTips': Byte(1)}
     if tips:
         extra['tooltipTexts'] = payload_list(PAYLOAD_STRING, tips)
+    if bg:
+        # símbolo do slot vazio; ammo_matrix.js (MachineUIEvent) faz ele sumir quando há item no slot
+        extra['backgroundTexture'] = bg
     return widget('item_slot', x, y, 18, 18, wid, **extra)
 
 
@@ -278,17 +286,15 @@ def ui():
         'type': 'progress_texture', 'data': {
             'fillDirection': 'LEFT_TO_RIGHT', 'emptyBarArea': {'type': 'empty', 'data': {}},
             'filledBarArea': tex(tx, ty, tw, th), 'smoothProgress': Byte(1), 'progressSteps': Int(24)}}))
-    # upgrades nas abas laterais (ícone com dica)
-    ch.append(slot(*g['speed_slot'], 'ui:upgrade_speed_0'))
-    ch.append(slot(*g['energy_slot'], 'ui:upgrade_energy_0'))
-    sx, sy = g['speed_icon']
-    ch.append(widget('image', sx, sy, 10, 10, '', tooltipTexts=payload_list(PAYLOAD_STRING, [
+    # upgrades na aba da esquerda: dica no próprio slot e símbolo no fundo (só com o slot vazio)
+    px_, py_, pw_, ph_ = g['tex_ph_speed']
+    ch.append(slot(*g['speed_slot'], 'ui:upgrade_speed_0', [
         component(key='gui.kubejs.ammo_matrix.speed', col='yellow'),
-        component(key='gui.kubejs.ammo_matrix.speed.tip', col='gray')])))
-    nx, ny = g['energy_icon']
-    ch.append(widget('image', nx, ny, 10, 10, '', tooltipTexts=payload_list(PAYLOAD_STRING, [
+        component(key='gui.kubejs.ammo_matrix.speed.tip', col='gray')], bg=tex(px_ - 1, py_ - 1, 18, 18)))
+    px_, py_, pw_, ph_ = g['tex_ph_energy']
+    ch.append(slot(*g['energy_slot'], 'ui:upgrade_energy_0', [
         component(key='gui.kubejs.ammo_matrix.energy', col='yellow'),
-        component(key='gui.kubejs.ammo_matrix.energy.tip', col='gray')])))
+        component(key='gui.kubejs.ammo_matrix.energy.tip', col='gray')], bg=tex(px_ - 1, py_ - 1, 18, 18)))
     # inventário do jogador (o widget recria os 36 slots a partir dos filhos salvos)
     ix, iy = g['inv']
     hx, hy = g['hotbar']

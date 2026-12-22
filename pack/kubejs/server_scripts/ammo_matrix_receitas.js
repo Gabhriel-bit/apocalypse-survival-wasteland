@@ -1,63 +1,64 @@
 // GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
 // Ammo Matrix (máquina do Multiblocked2, tipo de receita kubejs:ammo_matrix; ver ammo_matrix_maquina.js):
-// - P: receita de bancada de cada Ammo Matrix Recipe (papel + botões de madeira + 1 cartucho da munição no centro;
-//   níveis altos com lixas do Create, processadores do AE2 e circuito avançado do Mekanism). O cartucho no centro
-//   torna cada receita única (teste: comando /ammomatrix_teste receitas).
-// - M: receita da máquina. A Ammo Matrix Recipe é catalisador (chance 0, não é gasta); os materiais (os mesmos da
-//   antiga Matriz de Munição, 100-125% da Gun Smith Table) entram no grid em qualquer ordem.
-//   Base de energia: Advanced Crushing Factory sem upgrades = 100 FE/t por 200 ticks (upgrades: ammo_matrix_maquina.js).
+// - P: receita de bancada de cada Ammo Matrix Recipe (papel + botões de madeira; níveis altos com lixas do Create,
+//   processadores do AE2 e circuito avançado do Mekanism) com 1 corante no centro: o código de cor da munição no
+//   nível, que torna cada receita única (teste: comando /ammomatrix_teste receitas). Nenhuma usa munição.
+// - M: receita da máquina. A Ammo Matrix Recipe é a 1ª entrada (slot de receita) e é consumida a cada lote; os
+//   materiais (os mesmos da antiga Matriz de Munição, 100-125% da Gun Smith Table) entram no grid em qualquer ordem.
+//   Base: 100 FE/t (Advanced Crushing Factory sem upgrades) por 333 ticks (upgrades: ammo_matrix_maquina.js).
 // Tabelas em docs/AMMO_MATRIX.md.
 
 ServerEvents.recipes(event => {
-  const PADROES = {"1": [["BPB", "PAP", "BPB"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper"}], "2": [["BPB", "SAS", "BPB"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper", "S": "create:sand_paper"}], "3": [["BLB", "RAR", "BPB"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper", "R": "create:red_sand_paper", "L": "ae2:logic_processor"}], "4": [["BCB", "RAR", "PEP"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper", "R": "create:red_sand_paper", "C": "#forge:circuits/advanced", "E": "ae2:engineering_processor"}]}
-  const P = (item, nivel, ammo) => {
+  const PADROES = {"1": [["BPB", "PDP", "BPB"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper"}], "2": [["BPB", "SDS", "BPB"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper", "S": "create:sand_paper"}], "3": [["BLB", "RDR", "BPB"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper", "R": "create:red_sand_paper", "L": "ae2:logic_processor"}], "4": [["BCB", "RDR", "PEP"], {"B": "#minecraft:wooden_buttons", "P": "minecraft:paper", "R": "create:red_sand_paper", "C": "#forge:circuits/advanced", "E": "ae2:engineering_processor"}]}
+  const P = (item, nivel, ammo, corante) => {
     const [shape, keys] = PADROES[nivel]
     const k = Object.assign({}, keys)
-    k.A = Item.of('tacz:ammo', '{AmmoId:"' + ammo + '"}').weakNBT()
+    k.D = corante
     event.shaped(item, shape, k).id('apocalypse:ammo_matrix/receita/' + ammo.replace(':', '/'))
   }
   const M = (ammo, item, count, ings) => {
     event.recipes.kubejs.ammo_matrix()
-      .duration(200)
-      .chance(0, r => r.inputItems(item))
+      .duration(333)
+      // 1ª entrada = Ammo Matrix Recipe (slot de receita no JEI: @item_import_0), depois os materiais (@item_import_1..)
+      .inputItems(item)
       .inputItems(ings)
       .perTick(true).inputFE(100).perTick(false)
       // strongNBT: o outputItems do MBD2 converte ItemStack em Ingredient e perderia o NBT (sairia tacz:ammo sem AmmoId)
       .outputItems(Item.of('tacz:ammo', '{AmmoId:"' + ammo + '"}').strongNBT().withCount(count))
       .id('apocalypse:ammo_matrix/' + ammo.replace(':', '/'))
   }
-  P("kubejs:ammo_matrix_recipe_tacz_12g", 1, "tacz:12g")
-  P("kubejs:ammo_matrix_recipe_tacz_22wmr", 1, "tacz:22wmr")
-  P("kubejs:ammo_matrix_recipe_tacz_45acp", 1, "tacz:45acp")
-  P("kubejs:ammo_matrix_recipe_tacz_762x25", 1, "tacz:762x25")
-  P("kubejs:ammo_matrix_recipe_tacz_9mm", 1, "tacz:9mm")
-  P("kubejs:ammo_matrix_recipe_daffas_939", 2, "daffas_arsenal:939")
-  P("kubejs:ammo_matrix_recipe_daffas_acp45", 2, "daffas_arsenal:acp45")
-  P("kubejs:ammo_matrix_recipe_daffas_daffas_flechette", 2, "daffas_arsenal:daffas_flechette")
-  P("kubejs:ammo_matrix_recipe_daffas_water", 2, "daffas_arsenal:water")
-  P("kubejs:ammo_matrix_recipe_tacz_300blk", 2, "tacz:300blk")
-  P("kubejs:ammo_matrix_recipe_tacz_46x30", 2, "tacz:46x30")
-  P("kubejs:ammo_matrix_recipe_tacz_545x39", 2, "tacz:545x39")
-  P("kubejs:ammo_matrix_recipe_tacz_556x45", 2, "tacz:556x45")
-  P("kubejs:ammo_matrix_recipe_tacz_57x28", 2, "tacz:57x28")
-  P("kubejs:ammo_matrix_recipe_tacz_58x42", 2, "tacz:58x42")
-  P("kubejs:ammo_matrix_recipe_tacz_68x51fury", 2, "tacz:68x51fury")
-  P("kubejs:ammo_matrix_recipe_tacz_762x39", 2, "tacz:762x39")
-  P("kubejs:ammo_matrix_recipe_daffas_daffas_40mm", 3, "daffas_arsenal:daffas_40mm")
-  P("kubejs:ammo_matrix_recipe_daffas_elektrikal", 3, "daffas_arsenal:elektrikal")
-  P("kubejs:ammo_matrix_recipe_tacz_308", 3, "tacz:308")
-  P("kubejs:ammo_matrix_recipe_tacz_30_06", 3, "tacz:30_06")
-  P("kubejs:ammo_matrix_recipe_tacz_357mag", 3, "tacz:357mag")
-  P("kubejs:ammo_matrix_recipe_tacz_40mm", 3, "tacz:40mm")
-  P("kubejs:ammo_matrix_recipe_tacz_45_70", 3, "tacz:45_70")
-  P("kubejs:ammo_matrix_recipe_tacz_500mag", 3, "tacz:500mag")
-  P("kubejs:ammo_matrix_recipe_tacz_50ae", 3, "tacz:50ae")
-  P("kubejs:ammo_matrix_recipe_tacz_762x54", 3, "tacz:762x54")
-  P("kubejs:ammo_matrix_recipe_tacz_792x57", 3, "tacz:792x57")
-  P("kubejs:ammo_matrix_recipe_daffas_500", 4, "daffas_arsenal:500")
-  P("kubejs:ammo_matrix_recipe_tacz_338", 4, "tacz:338")
-  P("kubejs:ammo_matrix_recipe_tacz_50bmg", 4, "tacz:50bmg")
-  P("kubejs:ammo_matrix_recipe_tacz_rpg_rocket", 4, "tacz:rpg_rocket")
+  P("kubejs:ammo_matrix_recipe_tacz_12g", 1, "tacz:12g", "minecraft:red_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_22wmr", 1, "tacz:22wmr", "minecraft:orange_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_45acp", 1, "tacz:45acp", "minecraft:yellow_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_762x25", 1, "tacz:762x25", "minecraft:lime_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_9mm", 1, "tacz:9mm", "minecraft:green_dye")
+  P("kubejs:ammo_matrix_recipe_daffas_939", 2, "daffas_arsenal:939", "minecraft:red_dye")
+  P("kubejs:ammo_matrix_recipe_daffas_acp45", 2, "daffas_arsenal:acp45", "minecraft:orange_dye")
+  P("kubejs:ammo_matrix_recipe_daffas_daffas_flechette", 2, "daffas_arsenal:daffas_flechette", "minecraft:yellow_dye")
+  P("kubejs:ammo_matrix_recipe_daffas_water", 2, "daffas_arsenal:water", "minecraft:lime_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_300blk", 2, "tacz:300blk", "minecraft:green_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_46x30", 2, "tacz:46x30", "minecraft:cyan_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_545x39", 2, "tacz:545x39", "minecraft:light_blue_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_556x45", 2, "tacz:556x45", "minecraft:blue_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_57x28", 2, "tacz:57x28", "minecraft:purple_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_58x42", 2, "tacz:58x42", "minecraft:magenta_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_68x51fury", 2, "tacz:68x51fury", "minecraft:pink_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_762x39", 2, "tacz:762x39", "minecraft:brown_dye")
+  P("kubejs:ammo_matrix_recipe_daffas_daffas_40mm", 3, "daffas_arsenal:daffas_40mm", "minecraft:red_dye")
+  P("kubejs:ammo_matrix_recipe_daffas_elektrikal", 3, "daffas_arsenal:elektrikal", "minecraft:orange_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_308", 3, "tacz:308", "minecraft:yellow_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_30_06", 3, "tacz:30_06", "minecraft:lime_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_357mag", 3, "tacz:357mag", "minecraft:green_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_40mm", 3, "tacz:40mm", "minecraft:cyan_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_45_70", 3, "tacz:45_70", "minecraft:light_blue_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_500mag", 3, "tacz:500mag", "minecraft:blue_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_50ae", 3, "tacz:50ae", "minecraft:purple_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_762x54", 3, "tacz:762x54", "minecraft:magenta_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_792x57", 3, "tacz:792x57", "minecraft:pink_dye")
+  P("kubejs:ammo_matrix_recipe_daffas_500", 4, "daffas_arsenal:500", "minecraft:red_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_338", 4, "tacz:338", "minecraft:orange_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_50bmg", 4, "tacz:50bmg", "minecraft:yellow_dye")
+  P("kubejs:ammo_matrix_recipe_tacz_rpg_rocket", 4, "tacz:rpg_rocket", "minecraft:lime_dye")
 
   M("tacz:12g", "kubejs:ammo_matrix_recipe_tacz_12g", 18, ["2x #forge:storage_blocks/copper", "1x createtaczauto:large_gunpowder_pile", "2x #forge:ingots/iron"])
   M("tacz:22wmr", "kubejs:ammo_matrix_recipe_tacz_22wmr", 50, ["5x #forge:ingots/copper", "1x #forge:gunpowder"])

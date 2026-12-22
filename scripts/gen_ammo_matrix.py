@@ -11,17 +11,19 @@ Saídas (geradas, não edite à mão):
 
 Cada munição da Gun Smith Table (TaCZ + Daffa's Arsenal; o LesRaisins não tem munição) ganha:
 - uma Ammo Matrix Recipe (kubejs:ammo_matrix_recipe_<pack>_<calibre>), feita na bancada com papel + botões de
-  madeira + 1 cartucho da própria munição no centro (o que torna cada receita única) e, nos níveis altos, lixas do
-  Create, processadores do AE2 e circuito do Mekanism. O nível (1-4) é o tier da primeira arma que usa a munição
-  (docs/TIERS.md);
-- uma receita na Ammo Matrix: a Ammo Matrix Recipe fica no slot de receita (não é gasta, chance 0) e os materiais
+  madeira (nível 1), lixas do Create (nível 2), processador lógico do AE2 (nível 3) ou circuito avançado do
+  Mekanism + processador de engenharia do AE2 (nível 4) e 1 corante no centro: o código de cor da munição dentro
+  do nível, o que torna cada receita única (sem usar munição). O nível (1-4) é o tier da primeira arma que usa a
+  munição (docs/TIERS.md);
+- uma receita na Ammo Matrix: a Ammo Matrix Recipe vai no slot de receita e é consumida a cada lote; os materiais
   vão no grid em qualquer ordem. Os materiais são os mesmos da antiga Matriz de Munição: os da Gun Smith Table em
   escala, com lingotes/lapis/redstone em bloco (9) e pólvora em "large gunpowder pile" do Create: TaCZ Automation
   (6), no máximo 8 pilhas, sem sair mais barato que a Gun Smith Table (100% a 125%). Munições pesadas usam aço, como
   em receitas.js (HEAVY abaixo precisa acompanhar aquele arquivo).
 
-Energia: base = Advanced Crushing Factory do Mekanism sem upgrades (5 processos x 50 J/t = 250 J/t = 100 FE/t,
-200 ticks por operação); os upgrades são aplicados em ammo_matrix_maquina.js com as fórmulas do Mekanism.
+Energia: base = Advanced Crushing Factory do Mekanism sem upgrades (5 processos x 50 J/t = 250 J/t = 100 FE/t);
+tempo = 200 ticks do crusher com a velocidade reduzida em 40% (200 / 0,6 = 333 ticks por operação); os upgrades
+são aplicados em ammo_matrix_maquina.js com as fórmulas do Mekanism sobre essa base.
 """
 import glob
 import itertools
@@ -47,7 +49,8 @@ MAX_INFLACAO = 1.25
 # 1 FE = 2,5 J (feConversionRate).
 MEK_CRUSHER_J_T, MEK_TICKS, MEK_PROCESSOS, J_POR_FE = 50, 200, 5, 2.5
 FE_POR_TICK = int(MEK_CRUSHER_J_T * MEK_PROCESSOS / J_POR_FE)   # 100 FE/t
-DURACAO = MEK_TICKS                                              # 200 ticks
+VELOCIDADE = 0.6                                                 # 40% mais lenta que a fábrica (pedido do dono)
+DURACAO = int(MEK_TICKS / VELOCIDADE)                            # 333 ticks
 
 PACKS = [
     ('tacz-forge-*.jar', 'assets/tacz/custom/tacz_default_gun/', 'tacz', 'tacz'),
@@ -57,13 +60,13 @@ PACKS = [
 # Munições sem arma no pack (não aparecem em docs/TIERS.md): nível pelo calibre
 NIVEL_SEM_ARMA = {'tacz:762x25': 1, 'tacz:68x51fury': 2}
 
-# Ingredientes das Ammo Matrix Recipes por nível (A = 1 cartucho da munição, no centro)
+# Ingredientes das Ammo Matrix Recipes por nível (D = corante do código de cor da munição, no centro)
 PADROES = {
-    1: (['BPB', 'PAP', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper'}),
-    2: (['BPB', 'SAS', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper', 'S': 'create:sand_paper'}),
-    3: (['BLB', 'RAR', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper',
+    1: (['BPB', 'PDP', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper'}),
+    2: (['BPB', 'SDS', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper', 'S': 'create:sand_paper'}),
+    3: (['BLB', 'RDR', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper',
                                 'R': 'create:red_sand_paper', 'L': 'ae2:logic_processor'}),
-    4: (['BCB', 'RAR', 'PEP'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper',
+    4: (['BCB', 'RDR', 'PEP'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper',
                                 'R': 'create:red_sand_paper', 'C': '#forge:circuits/advanced',
                                 'E': 'ae2:engineering_processor'}),
 }
@@ -73,6 +76,13 @@ NOMES_PADRAO = {
     '#forge:circuits/advanced': 'circuito avançado (Mekanism)', 'ae2:engineering_processor': 'processador de engenharia',
 }
 NIVEIS = {1: 'papel', 2: 'lixa', 3: 'lixa vermelha', 4: 'lixa azul'}
+# Código de cor: dentro de cada nível, a n-ésima munição (ordem do id) usa o n-ésimo corante (no máximo 16 por nível)
+CORANTES = ['red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'light_blue', 'blue', 'purple', 'magenta', 'pink',
+            'brown', 'black', 'gray', 'light_gray', 'white']
+NOMES_COR = {'red': 'vermelho', 'orange': 'laranja', 'yellow': 'amarelo', 'lime': 'verde-limão', 'green': 'verde',
+             'cyan': 'ciano', 'light_blue': 'azul-claro', 'blue': 'azul', 'purple': 'roxo', 'magenta': 'magenta',
+             'pink': 'rosa', 'brown': 'marrom', 'black': 'preto', 'gray': 'cinza', 'light_gray': 'cinza-claro',
+             'white': 'branco'}
 
 # Munições pesadas: o pack troca cobre por aço (receitas.js). (ns:calibre) -> materiais e lote
 HEAVY = {
@@ -210,11 +220,16 @@ def main():
     if faltando:
         sys.exit('munição sem nível (docs/TIERS.md ou NIVEL_SEM_ARMA): %s' % faltando)
     itens, receitas, maquina, md_rec, md_maq = [], [], [], [], []
+    no_nivel = {}
     for aid in sorted(ammo, key=lambda a: (nv[a], a)):
         a, n = ammo[aid], nv[aid]
+        cor = CORANTES[no_nivel.setdefault(n, 0)]
+        no_nivel[n] += 1
         nome_item = a['item'].split(':')[1]
-        itens.append('  R(%s, %d, %s, %s)' % (json.dumps(nome_item), n, json.dumps(a['titulo']), json.dumps(aid)))
-        receitas.append('  P(%s, %d, %s)' % (json.dumps(a['item']), n, json.dumps(aid)))
+        itens.append('  R(%s, %d, %s, %s, %s)' % (json.dumps(nome_item), n, json.dumps(a['titulo']), json.dumps(aid),
+                                                  json.dumps(NOMES_COR[cor])))
+        receitas.append('  P(%s, %d, %s, %s)' % (json.dumps(a['item']), n, json.dumps(aid),
+                                                 json.dumps('minecraft:%s_dye' % cor)))
         r, partes, infl = melhor_receita(a)
         ings = ['%dx %s' % (k, ing) for ing, k in partes]
         maquina.append('  M(%s, %s, %d, %s)' % (json.dumps(aid), json.dumps(a['item']), r, json.dumps(ings)))
@@ -222,9 +237,10 @@ def main():
         conta = {}
         for row in shape:
             for ch in row:
-                if ch != 'A':
+                if ch != 'D':
                     conta[keys[ch]] = conta.get(keys[ch], 0) + 1
-        ing_txt = ', '.join('%d× %s' % (k, NOMES_PADRAO[i]) for i, k in conta.items()) + ', 1× cartucho'
+        ing_txt = ', '.join('%d× %s' % (k, NOMES_PADRAO[i]) for i, k in conta.items()) + \
+            ', 1× corante %s' % NOMES_COR[cor]
         md_rec.append('| `%s` | %s | %d (%s) | `%s` | %s |' % (aid, a['titulo'], n, NIVEIS[n], a['item'], ing_txt))
         orig = ', '.join('%d× %s' % (c, m.split('/')[-1] if '/' in m else m) for m, c in a['mats'])
         nova = ', '.join('%d× %s' % (k, NOMES.get(ing, ing)) for ing, k in partes)
@@ -240,7 +256,7 @@ def main():
 
 StartupEvents.registry('item', event => {
   const NIVEL = ['', 'Papel', 'Lixa', 'Lixa vermelha', 'Lixa azul']
-  const R = (id, nivel, titulo, ammo) => {
+  const R = (id, nivel, titulo, ammo, cor) => {
     event.create(id)
       .displayName('Ammo Matrix Recipe (' + titulo + ')')
       .texture('kubejs:item/ammo_matrix_recipe_' + nivel)
@@ -249,33 +265,35 @@ StartupEvents.registry('item', event => {
       .tag('kubejs:ammo_matrix_recipes')
       .tag('kubejs:ammo_matrix_recipes/nivel_' + nivel)
       .tooltip('§7Pattern da Ammo Matrix: ' + ammo)
-      .tooltip('§8Nível ' + nivel + ' (' + NIVEL[nivel] + '). Vai no slot de receita e não é gasta.')
+      .tooltip('§8Nível ' + nivel + ' (' + NIVEL[nivel] + '), código de cor ' + cor + '.')
+      .tooltip('§8Vai no slot de receita e é consumida a cada lote.')
   }
 %s
 })
 """ % '\n'.join(itens)
     js_rec = """// GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
 // Ammo Matrix (máquina do Multiblocked2, tipo de receita kubejs:ammo_matrix; ver ammo_matrix_maquina.js):
-// - P: receita de bancada de cada Ammo Matrix Recipe (papel + botões de madeira + 1 cartucho da munição no centro;
-//   níveis altos com lixas do Create, processadores do AE2 e circuito avançado do Mekanism). O cartucho no centro
-//   torna cada receita única (teste: comando /ammomatrix_teste receitas).
-// - M: receita da máquina. A Ammo Matrix Recipe é catalisador (chance 0, não é gasta); os materiais (os mesmos da
-//   antiga Matriz de Munição, 100-125%% da Gun Smith Table) entram no grid em qualquer ordem.
-//   Base de energia: Advanced Crushing Factory sem upgrades = %d FE/t por %d ticks (upgrades: ammo_matrix_maquina.js).
+// - P: receita de bancada de cada Ammo Matrix Recipe (papel + botões de madeira; níveis altos com lixas do Create,
+//   processadores do AE2 e circuito avançado do Mekanism) com 1 corante no centro: o código de cor da munição no
+//   nível, que torna cada receita única (teste: comando /ammomatrix_teste receitas). Nenhuma usa munição.
+// - M: receita da máquina. A Ammo Matrix Recipe é a 1ª entrada (slot de receita) e é consumida a cada lote; os
+//   materiais (os mesmos da antiga Matriz de Munição, 100-125%% da Gun Smith Table) entram no grid em qualquer ordem.
+//   Base: %d FE/t (Advanced Crushing Factory sem upgrades) por %d ticks (upgrades: ammo_matrix_maquina.js).
 // Tabelas em docs/AMMO_MATRIX.md.
 
 ServerEvents.recipes(event => {
   const PADROES = %s
-  const P = (item, nivel, ammo) => {
+  const P = (item, nivel, ammo, corante) => {
     const [shape, keys] = PADROES[nivel]
     const k = Object.assign({}, keys)
-    k.A = Item.of('tacz:ammo', '{AmmoId:"' + ammo + '"}').weakNBT()
+    k.D = corante
     event.shaped(item, shape, k).id('apocalypse:ammo_matrix/receita/' + ammo.replace(':', '/'))
   }
   const M = (ammo, item, count, ings) => {
     event.recipes.kubejs.ammo_matrix()
       .duration(%d)
-      .chance(0, r => r.inputItems(item))
+      // 1ª entrada = Ammo Matrix Recipe (slot de receita no JEI: @item_import_0), depois os materiais (@item_import_1..)
+      .inputItems(item)
       .inputItems(ings)
       .perTick(true).inputFE(%d).perTick(false)
       // strongNBT: o outputItems do MBD2 converte ItemStack em Ingredient e perderia o NBT (sairia tacz:ammo sem AmmoId)
@@ -295,11 +313,12 @@ ServerEvents.recipes(event => {
     porn = {n: sum(1 for a in ammo if nv[a] == n) for n in (1, 2, 3, 4)}
     padroes_md = '\n'.join('| %d (%s) | `%s` | %s |' % (
         n, NIVEIS[n], ' / '.join(s), ', '.join('%s = %s' % (c, NOMES_PADRAO[i]) for c, i in k.items()) +
-        ', A = 1 cartucho da munição') for n, (s, k) in PADROES.items())
+        ', D = corante do código de cor') for n, (s, k) in PADROES.items())
     md = MD % {
         'n': len(ammo), 'n1': porn[1], 'n2': porn[2], 'n3': porn[3], 'n4': porn[4], 'padroes': padroes_md,
         'receitas': '\n'.join(md_rec), 'maquina': '\n'.join(md_maq), 'fe': FE_POR_TICK, 't': DURACAO,
-        'fe_lote': FE_POR_TICK * DURACAO, 'upg': tabela_upgrades(),
+        'fe_lote': format(FE_POR_TICK * DURACAO, ',d').replace(',', '.'), 'mek_t': MEK_TICKS,
+        's': ('%.2f' % (DURACAO / 20)).replace('.', ','), 'upg': tabela_upgrades(),
     }
     open(OUT_MD, 'w', encoding='utf-8', newline='\n').write(md)
     print('%d munições -> %s, %s, %s' % (len(ammo), OUT_ITENS, OUT_REC, OUT_MD))
@@ -316,8 +335,9 @@ def tabela_upgrades():
     linhas = []
     for s, e in ((0, 0), (1, 0), (2, 0), (4, 0), (8, 0), (0, 4), (0, 8), (4, 4), (8, 4), (8, 8)):
         t, f = mek_upgrade(s, e)
-        linhas.append('| %d | %d | %d (%.2f s) | %s | %s |' % (s, e, t, t / 20, format(f, ',d').replace(',', '.'),
-                                                            format(t * f, ',d').replace(',', '.')))
+        seg = ('%.2f' % (t / 20)).replace('.', ',')
+        linhas.append('| %d | %d | %d (%s s) | %s | %s |' % (
+            s, e, t, seg, format(f, ',d').replace(',', '.'), format(t * f, ',d').replace(',', '.')))
     return '\n'.join(linhas)
 
 
@@ -328,30 +348,36 @@ Máquina do pack (Multiblocked2) que fabrica munição com energia. Substitui a 
 - **Receita da máquina**: placa de aço ×4, processador de engenharia (AE2), Gun Smith Table, revestimento de aço
   (Mekanism), mecanismo de precisão (Create) e circuito básico (Mekanism).
 - **GUI** (estilo do Inscriber do AE2, preto e amarelo): grid 3x3 de materiais no centro, slot da Ammo Matrix
-  Recipe à esquerda, seta de progresso e saída à direita, barra de FE, slot de Speed Upgrade na aba esquerda e de
-  Energy Upgrade na aba direita.
-- **Como usar**: Ammo Matrix Recipe da munição no slot de receita (não é gasta) + materiais no grid, em qualquer
-  ordem e em qualquer slot = lote de munição.
-- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento só com os materiais) inserem no
-  grid por qualquer lado. A saída ejeta sozinha **para baixo** a cada segundo (baú, pipe ou o Pattern Provider, que
-  devolve a munição à rede) e também aceita extração por qualquer lado. Montagem típica com AE2: Pattern Provider
-  embaixo da máquina (ele insere os materiais e recebe a munição de volta). Com funil: funil em cima, baú embaixo.
-  O slot de receita e os de upgrade não são expostos à automação.
+  Recipe à esquerda, seta de progresso e saída à direita, barra de FE e, na aba da esquerda, os slots de Speed
+  Upgrade (símbolo ">>" no fundo) e Energy Upgrade (símbolo de raio), que somem quando há upgrade no slot.
+- **Como usar**: Ammo Matrix Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em
+  qualquer slot = lote de munição. **A Ammo Matrix Recipe é consumida a cada lote** (a máquina é reutilizável; a
+  receita é um componente do craft). O slot de receita aceita até 16.
+- **JEI**: categoria própria "Ammo Matrix" (ícone e catalisador = a máquina), no mesmo layout da GUI: slot da
+  receita (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote.
+- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
+  materiais) inserem por qualquer lado: a Ammo Matrix Recipe vai sozinha para o slot de receita (o grid recusa) e
+  os materiais para o grid. A saída ejeta sozinha **para baixo** a cada segundo (baú, pipe ou o Pattern Provider,
+  que devolve a munição à rede) e também aceita extração por qualquer lado. Montagem típica com AE2: Pattern
+  Provider embaixo da máquina (ele insere receita + materiais e recebe a munição de volta). Com funil: funil em
+  cima, baú embaixo. Os slots de upgrade não são expostos à automação.
 
 ## Energia
 
 Base = **Advanced Crushing Factory do Mekanism sem upgrades** (Mekanism 10.4.16, config do pack):
 Crusher usa 50 J/t por processo e 200 ticks por operação; a fábrica avançada roda 5 processos ao mesmo tempo, então
-gasta 5 × 50 = 250 J/t. Com 1 FE = 2,5 J (`feConversionRate`), 250 J/t = **%(fe)d FE/t**. A Ammo Matrix gasta isso por
-**%(t)d ticks** (10 s) por lote: **%(fe_lote)s FE por lote** (= um ciclo completo da fábrica: 5 operações × 10.000 J).
-Buffer: 200.000 FE (o maior gasto por lote, com 8 Speed Upgrades), entrada de até 20.000 FE/t por qualquer lado.
+gasta 5 × 50 = 250 J/t. Com 1 FE = 2,5 J (`feConversionRate`), 250 J/t = **%(fe)d FE/t**.
+
+Tempo: a velocidade base é a da fábrica reduzida em 40%% (× 0,6): %(mek_t)d ticks / 0,6 = **%(t)d ticks** (%(s)s s) por
+lote, gastando **%(fe_lote)s FE por lote**. Buffer: 400.000 FE (cabe o lote mais caro, com 8 Speed Upgrades),
+entrada de até 20.000 FE/t por qualquer lado.
 
 ## Upgrades
 
 Speed Upgrade e Energy Upgrade **do próprio Mekanism**, até 8 de cada (um slot por tipo), com as fórmulas do
 Mekanism (`maxUpgradeMultiplier` = 10):
 
-- ticks = 200 × 10^(−speed/8)
+- ticks = %(t)d × 10^(−speed/8) (arredondado para baixo)
 - FE/t = 100 × 10^((2 × speed − energy)/8)
 
 | Speed | Energy | Ticks por lote | FE/t | FE por lote |
@@ -362,7 +388,8 @@ Mekanism (`maxUpgradeMultiplier` = 10):
 
 Uma por munição (TaCZ e Daffa's Arsenal; o LesRaisins não adiciona munição). Nível = tier da primeira arma que usa a
 munição (`docs/TIERS.md`): nível 1 = papel (%(n1)d), 2 = lixa (%(n2)d), 3 = lixa vermelha (%(n3)d), 4 = lixa azul (%(n4)d).
-Todas têm um ponto vermelho no centro. Na bancada, o cartucho da própria munição no centro torna cada receita única.
+Todas têm um ponto vermelho no centro. Na bancada nenhuma usa munição: o corante no centro (código de cor da
+munição dentro do nível) torna cada receita única; os outros ingredientes dependem do nível.
 
 | Nível | Formato | Ingredientes |
 |---|---|---|
@@ -374,8 +401,9 @@ Todas têm um ponto vermelho no centro. Na bancada, o cartucho da própria muni�
 
 ## Receitas da máquina
 
-Materiais no grid (qualquer ordem) além da Ammo Matrix Recipe. "Custo" é o material que mais encareceu em relação à
-Gun Smith Table (100%% = igual), o mesmo da antiga Matriz de Munição.
+Materiais no grid (qualquer ordem) além da Ammo Matrix Recipe (1 por lote, consumida). "Custo" é o material que
+mais encareceu em relação à Gun Smith Table (100%% = igual), o mesmo da antiga Matriz de Munição (sem contar a
+Ammo Matrix Recipe).
 
 | Munição | Lote | Materiais | Gun Smith Table | Custo |
 |---|---|---|---|---|

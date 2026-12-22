@@ -190,7 +190,7 @@ hash = "a90cfe5b012e0637ef89554e5943162ab3c5f8fc30d22e3b2e70692595272a7b"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "4aea717cc4ba75104be69e48d2fe6f3d6fc8839c6ca25847b7f7e5a7897366d0"
+hash = "e0714d6c9dd7212427a526cb320e1e5bf77833d9a20e708afbf76d3199ae3705"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -222,7 +222,11 @@ hash = "fd42121cb687d0aa5d4f7b48529e2f809447afbebdb6d59b9ff3ad0954863501"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/ammo_matrix.png"
-hash = "a32f7c255bb1fdffd3ffbf27b93b133c886437b2fcc69b9e5730f240f77e5ef8"
+hash = "ae254316c1f43693f0a8f09650ad105698917fa12b6a9619e6bc1fa9f176bb8c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/ammo_matrix_jei.png"
+hash = "fc71408443c75bdbb986acff807de95a4f9ba15b05fffb6f2b374f3c7c743126"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_1.png"
@@ -254,7 +258,7 @@ hash = "24bd615f534a26a03ba257d8dba01adb9495f24a73b35d2c9ffa63eddeb896c4"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_receitas.js"
-hash = "f647cfd40d019e9728dc07b0194e14d02a1a6220c58dd9fc71619621a80be02d"
+hash = "bc78ff4acd3e2a414b6de96ec5b91bdcb477ea317064894dd6a84f5e56b3ab7a"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -294,11 +298,11 @@ hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "d224b47d55517f7195caaea011161fcfe8893c29e726974511a387308d38da17"
+hash = "1e942dba6d1c5e115d3b6b3175c7e230ee2051905fe7a53bb7f122bc1292865d"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
-hash = "228fccb403b2327dbe8636975656a867f7a28c6b6e24c674903d029fa7374f96"
+hash = "bbf8c4128fc85a81a30517df7715cdde33317805e58d6efaf3b182f83545c31e"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
@@ -306,7 +310,7 @@ hash = "d40e8b127a3308e9104dc7af8b066e603892b968be6685b5aabefcac94ac1214"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"
-hash = "773366269ddce2ce1b1b3a4d5b00f4f7406423b34302ee0f558cf5e6b3c50b70"
+hash = "ea968eb77f058862598ec0be5caaa2cb6dd6f1e32f5bcb16135577d5fd1fada6"
 
 [[files]]
 file = "mods/advanced-wall-climber-api.pw.toml"

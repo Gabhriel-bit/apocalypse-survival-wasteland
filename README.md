@@ -72,7 +72,7 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
 - Armas em 4 tiers (tabela em `docs/TIERS.md`): T1 ferro + latão, T2 aço do TFMG + mecanismos, T3 peças do Immersive Engineering, T4 Mekanism + Núcleo Mutante (drop de mutantes e de noites de horda). Miras fortes e supressores também.
 - Munição .308, .338, .50 BMG e .500 exige aço (unificado para o aço do TFMG pelo Almost Unified).
 - Munição com energia: a máquina **Ammo Matrix** (Multiblocked2) fabrica munição com FE a partir de uma
-  Ammo Matrix Recipe (pattern de cada munição, não é gasta) + materiais em qualquer ordem num grid 3x3; aceita Speed e
+  Ammo Matrix Recipe (uma por munição, consumida a cada lote) + materiais em qualquer ordem num grid 3x3; aceita Speed e
   Energy Upgrades do Mekanism e é automatizável por funis/pipes e pelo Pattern Provider do AE2. Receitas e conta de
   energia em `docs/AMMO_MATRIX.md` (geradas por `scripts/gen_ammo_matrix.py`). ExtendedAE e AE Infinity Booster (cartão de dimensão) no pack.
 - Apotheosis nas armas (Apotheosis Modern Ragnarok): afixos, sockets e gemas; Dano de projétil multiplica o tiro.

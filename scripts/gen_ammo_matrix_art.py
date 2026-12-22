@@ -4,10 +4,12 @@ Uso:  python -I scripts/gen_ammo_matrix_art.py
 
 Saídas em pack/kubejs/assets/kubejs/textures/:
   block/ammo_matrix_{front,front_on,side,top,bottom}.png   bloco 16x16 no estilo do Inscriber do AE2, em preto e amarelo
-  gui/ammo_matrix.png                                      GUI 256x256 (painel, abas de upgrade, barras)
+  gui/ammo_matrix.png                                      GUI 256x256 (painel, aba de upgrades, barras, símbolos)
+  gui/ammo_matrix_jei.png                                  fundo da categoria Ammo Matrix no JEI (JEI abaixo)
   item/ammo_matrix_recipe_{1..4}.png                       papel (nível 1) e 3 lixas (níveis 2-4) com ponto vermelho
 
-A posição de cada elemento da GUI (GUI abaixo) é a mesma usada por scripts/gen_ammo_matrix_sm.py.
+A posição de cada elemento da GUI (GUI abaixo) é a mesma usada por scripts/gen_ammo_matrix_sm.py; a do JEI (JEI
+abaixo) é a mesma de pack/kubejs/startup_scripts/ammo_matrix.js.
 """
 import os
 import random
@@ -19,13 +21,11 @@ TEX = os.path.join(ROOT, 'pack', 'kubejs', 'assets', 'kubejs', 'textures')
 
 # ---------------------------------------------------------------- layout da GUI (compartilhado com o .sm)
 GUI = {
-    'size': (224, 166),          # raiz: aba esquerda (24) + painel (176) + aba direita (24)
+    'size': (200, 166),          # raiz: aba de upgrades à esquerda (24) + painel (176)
     'panel_x': 24,               # painel principal começa em x=24
-    'tab_y': 16, 'tab_h': 50,    # abas laterais de upgrade
-    'speed_slot': (4, 22),       # slot do Speed Upgrade (aba esquerda)
-    'energy_slot': (202, 22),    # slot do Energy Upgrade (aba direita)
-    'speed_icon': (7, 44),       # ícones 10x10 abaixo dos slots
-    'energy_icon': (205, 44),
+    'tab_y': 16, 'tab_h': 56,    # aba de upgrades (esquerda)
+    'speed_slot': (4, 22),       # slot do Speed Upgrade (símbolo ">>" no fundo quando vazio)
+    'energy_slot': (4, 42),      # slot do Energy Upgrade (símbolo de raio no fundo quando vazio)
     'energy_bar': (32, 17, 10, 54),   # x, y, w, h (barra vertical de FE)
     'pattern_slot': (50, 35),    # slot da Ammo Matrix Recipe
     'grid': (72, 17),            # canto do grid 3x3 (slots de 18)
@@ -38,8 +38,21 @@ GUI = {
     # regiões de textura (fora da área visível) usadas pelas barras
     'tex_energy_full': (230, 0, 10, 54),
     'tex_arrow_full': (0, 176, 24, 17),
-    'tex_icon_speed': (32, 176, 10, 10),
-    'tex_icon_energy': (48, 176, 10, 10),
+    'tex_ph_speed': (64, 176, 16, 16),    # símbolos dos slots de upgrade vazios (como os de armadura do vanilla)
+    'tex_ph_energy': (80, 176, 16, 16),
+}
+
+# layout da categoria do JEI (imita a máquina produzindo); fundo em gui/ammo_matrix_jei.png
+JEI = {
+    'size': (160, 76),
+    'energy_bar': (5, 5, 10, 54),
+    'pattern_slot': (21, 23),
+    'grid': (45, 5),
+    'arrow': (104, 24, 24, 17),
+    'output_slot': (135, 23),
+    'text': (5, 61),
+    'tex_energy_full': (176, 0, 10, 54),
+    'tex_arrow_full': (176, 64, 24, 17),
 }
 
 
@@ -289,20 +302,50 @@ def hazard(cv, x, y, w, h):
             cv.set(i, j, Y2 if ((i + j) // 3) % 2 == 0 else K0)
 
 
-def icon_speed(cv, x, y, c):
-    # duas setas ">>"
-    for k in (0, 4):
-        for d in range(4):
-            cv.set(x + 1 + k + d, y + 1 + d, c)
-            cv.set(x + 1 + k + d, y + 8 - d, c)
+# símbolos 16x16 do fundo dos slots de upgrade vazios: amarelo apagado, como os placeholders de armadura
+PH_SPEED = [
+    '................',
+    '................',
+    '................',
+    '..##.....##.....',
+    '..###....###....',
+    '...###....###...',
+    '....###....###..',
+    '.....###....###.',
+    '.....###....###.',
+    '....###....###..',
+    '...###....###...',
+    '..###....###....',
+    '..##.....##.....',
+    '................',
+    '................',
+    '................',
+]
+PH_ENERGY = [
+    '................',
+    '.........###....',
+    '........###.....',
+    '.......###......',
+    '......###.......',
+    '.....###........',
+    '....#########...',
+    '...#########....',
+    '.......###......',
+    '......###.......',
+    '.....###........',
+    '....###.........',
+    '...##...........',
+    '..##............',
+    '.#..............',
+    '................',
+]
 
 
-def icon_energy(cv, x, y, c):
-    # raio
-    pts = [(6, 0), (5, 1), (4, 2), (3, 3), (2, 4), (3, 4), (4, 4), (5, 4), (6, 4), (5, 5), (4, 6), (3, 7), (2, 8),
-           (7, 0), (6, 1), (5, 2), (4, 3), (7, 4), (6, 5), (5, 6), (4, 7), (3, 8)]
-    for px, py in pts:
-        cv.set(x + 1 + px, y + py, c)
+def placeholder(cv, x, y, rows):
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            if ch == '#':
+                cv.set(x + i, y + j, (Y0[0], Y0[1], Y0[2], 200))
 
 
 def gui_texture():
@@ -311,10 +354,9 @@ def gui_texture():
     cv = Canvas(256, 256)
     W, H = g['size']
     px = g['panel_x']
-    # abas laterais (atrás do painel)
-    for tx in (0, px + 176 - 4):
-        panel(cv, tx, g['tab_y'], 28, g['tab_h'], rnd)
-        hazard(cv, tx + 3, g['tab_y'] + g['tab_h'] - 6, 22, 3)
+    # aba de upgrades à esquerda (atrás do painel)
+    panel(cv, 0, g['tab_y'], 28, g['tab_h'], rnd)
+    hazard(cv, 3, g['tab_y'] + g['tab_h'] - 6, 22, 3)
     # painel principal
     panel(cv, px, 0, 176, H, rnd)
     hazard(cv, px + 4, 3, 168, 2)                       # faixa de alerta no topo
@@ -323,12 +365,9 @@ def gui_texture():
     for j in range(g['tab_y'] + 2, g['tab_y'] + g['tab_h'] - 8):
         cv.set(px, j, K2)
         cv.set(px + 1, j, K2)
-        cv.set(px + 174, j, K2)
-        cv.set(px + 175, j, K2)
+    # slots de upgrade (o símbolo é desenhado pelo widget só quando o slot está vazio)
     slot(cv, *g['speed_slot'])
     slot(cv, *g['energy_slot'])
-    icon_speed(cv, *g['speed_icon'], Y2)
-    icon_energy(cv, *g['energy_icon'], Y2)
     # barra de energia (vazia)
     ex, ey, ew, eh = g['energy_bar']
     cv.rect(ex - 1, ey - 1, ew + 2, eh + 2, K0)
@@ -360,7 +399,15 @@ def gui_texture():
     for c in range(9):
         slot(cv, hx - 1 + 18 * c, hy - 1)
     # ---- regiões auxiliares (texturas das barras)
-    fx, fy, fw, fh = g['tex_energy_full']
+    energy_full(cv, *g['tex_energy_full'])
+    tx, ty, tw, th = g['tex_arrow_full']
+    arrow(cv, tx, ty, Y2, Y0)
+    placeholder(cv, *g['tex_ph_speed'][:2], PH_SPEED)
+    placeholder(cv, *g['tex_ph_energy'][:2], PH_ENERGY)
+    cv.save(os.path.join(TEX, 'gui', 'ammo_matrix.png'))
+
+
+def energy_full(cv, fx, fy, fw, fh):
     for j in range(fh):
         t = j / (fh - 1)
         base = Y3 if t < 0.15 else (Y2 if t < 0.7 else Y1)
@@ -369,11 +416,34 @@ def gui_texture():
             if (j % 6) == 3 and i == fw - 2:
                 c = Y0
             cv.set(fx + i, fy + j, c)
-    tx, ty, tw, th = g['tex_arrow_full']
-    arrow(cv, tx, ty, Y2, Y0)
-    icon_speed(cv, *g['tex_icon_speed'][:2], Y2)
-    icon_energy(cv, *g['tex_icon_energy'][:2], Y2)
-    cv.save(os.path.join(TEX, 'gui', 'ammo_matrix.png'))
+
+
+def jei_texture():
+    """Fundo da categoria do JEI: o mesmo visual da máquina produzindo (barra, receita, grid, seta, saída)."""
+    rnd = random.Random(8)
+    j = JEI
+    W, H = j['size']
+    cv = Canvas(256, 128)
+    panel(cv, 0, 0, W, H, rnd)
+    hazard(cv, 4, H - 5, W - 8, 2)
+    ex, ey, ew, eh = j['energy_bar']
+    cv.rect(ex - 1, ey - 1, ew + 2, eh + 2, K0)
+    cv.rect(ex, ey, ew, eh, K1)
+    sx, sy = j['pattern_slot']
+    cv.frame(sx - 2, sy - 2, 22, 22, Y1)
+    cv.frame(sx - 1, sy - 1, 20, 20, K0)
+    slot(cv, sx, sy)
+    gx, gy = j['grid']
+    cv.frame(gx - 2, gy - 2, 58, 58, Y0)
+    for r in range(3):
+        for c in range(3):
+            slot(cv, gx + 18 * c, gy + 18 * r)
+    ax, ay, aw, ah = j['arrow']
+    arrow(cv, ax, ay, K3, K1)
+    slot(cv, *j['output_slot'], big=True)
+    energy_full(cv, *j['tex_energy_full'])
+    arrow(cv, *j['tex_arrow_full'][:2], Y2, Y0)
+    cv.save(os.path.join(TEX, 'gui', 'ammo_matrix_jei.png'))
 
 
 ARROW = [
@@ -412,6 +482,7 @@ def main():
     for lv in (1, 2, 3, 4):
         recipe_item(lv)
     gui_texture()
+    jei_texture()
     print('texturas em', TEX)
 
 

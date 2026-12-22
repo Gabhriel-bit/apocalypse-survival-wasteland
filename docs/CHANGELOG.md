@@ -8,22 +8,32 @@
   dependência). O Custom Machinery não tem versão para 1.20.1 (só 1.16/1.18/1.19/1.21), por isso o MBD2.
 - **Máquina Ammo Matrix** (`ldlib/assets/mbd2/machine/ammo_matrix.sm`, gerado por `scripts/gen_ammo_matrix_sm.py`):
   bloco no estilo do Inscriber do AE2 em preto e amarelo (frente acende quando trabalha), GUI com grid 3x3, slot da
-  Ammo Matrix Recipe, seta de progresso, saída, barra de FE e abas laterais com os slots de upgrade. Receita: placas de
+  Ammo Matrix Recipe, seta de progresso, saída, barra de FE e, na aba da esquerda, os slots de Speed e Energy Upgrade
+  com símbolo no fundo (">>" e raio) que some quando há upgrade no slot. Receita: placas de
   aço, processador de engenharia (AE2), Gun Smith Table, revestimento de aço e circuito básico (Mekanism), mecanismo
   de precisão (Create).
 - **Energia**: base = Advanced Crushing Factory do Mekanism sem upgrades: 5 processos × 50 J/t = 250 J/t = 100 FE/t,
-  200 ticks por lote (20.000 FE por lote). Buffer de 200.000 FE.
+  com a velocidade reduzida em 40% (200 ticks / 0,6 = 333 ticks = 16,65 s por lote; 33.300 FE por lote).
+  Buffer de 400.000 FE (cabe o lote mais caro, com 8 Speed Upgrades: 33 ticks × 10.000 FE/t).
 - **Upgrades**: Speed Upgrade e Energy Upgrade do próprio Mekanism, até 8 de cada, com as fórmulas do Mekanism
-  (ticks = 200 × 10^(−s/8); FE/t = 100 × 10^((2s − e)/8)), em `kubejs/server_scripts/ammo_matrix_maquina.js`.
+  sobre a nova base (ticks = 333 × 10^(−s/8); FE/t = 100 × 10^((2s − e)/8)), em
+  `kubejs/server_scripts/ammo_matrix_maquina.js`. Ex.: 8 Speed = 33 ticks a 10.000 FE/t; 8 Energy = 333 ticks a
+  10 FE/t; 8 + 8 = 33 ticks a 1.000 FE/t.
 - **Ammo Matrix Recipe**: 32 itens, um por munição (TaCZ + Daffa's Arsenal; o LesRaisins não tem munição). Nível pelo
   tier da primeira arma que usa a munição: papel (nível 1), lixa, lixa vermelha e lixa azul (níveis 2–4), todos com
-  ponto vermelho. Bancada: papel + botões de madeira + 1 cartucho da munição no centro (receita única por munição) e,
-  nos níveis altos, lixas do Create, processador lógico/de engenharia do AE2 e circuito avançado do Mekanism.
-- **Receitas da máquina**: Ammo Matrix Recipe no slot de receita (não é gasta) + materiais no grid em qualquer ordem;
-  materiais iguais aos da antiga Matriz (100–125% da Gun Smith Table).
-- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com os materiais) abastecem o grid
-  por qualquer lado; a saída ejeta para baixo (Pattern Provider embaixo da máquina devolve a munição à rede) e aceita
-  extração por qualquer lado.
+  ponto vermelho. Bancada (nenhuma usa munição): papel + botões de madeira e, nos níveis altos, lixas do Create,
+  processador lógico/de engenharia do AE2 e circuito avançado do Mekanism, com 1 corante no centro — o código de cor
+  da munição dentro do nível, que torna cada receita única.
+- **Receitas da máquina**: Ammo Matrix Recipe no slot de receita + materiais no grid em qualquer ordem; a Ammo Matrix
+  Recipe é **consumida a cada lote** (a máquina é reutilizável, a receita é componente do craft; o slot aceita até
+  16). Materiais iguais aos da antiga Matriz (100–125% da Gun Smith Table).
+- **JEI**: categoria própria "Ammo Matrix" (ícone e catalisador = a máquina) com o layout da GUI: slot da receita
+  (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote. As 32
+  receitas aparecem em "receita" da munição e em "usos" da Ammo Matrix Recipe e dos materiais.
+- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
+  materiais) abastecem por qualquer lado: a Ammo Matrix Recipe vai para o slot de receita (o grid recusa) e os
+  materiais para o grid. A saída ejeta para baixo (Pattern Provider embaixo da máquina devolve a munição à rede) e
+  aceita extração por qualquer lado.
 - A saída das receitas da máquina usa ingrediente NBT estrito (`strongNBT`): o `outputItems` do MBD2 perderia o
   `AmmoId` da munição.
 - Tipo de receita `kubejs:ammo_matrix` registrado também no Forge (tipo + serializer) pelo registrador do próprio MBD2:
