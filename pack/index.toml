@@ -298,7 +298,7 @@ hash = "75195d26f00eb1a15e1934a069d9f4d16387b6a05c163a13d25ed8a30b4bc915"
 
 [[files]]
 file = "kubejs/assets/kubejs/font/ammo_refill.json"
-hash = "9b8354b7a266249ed6d40049886e634ba80b80d56f95416312c9ba36732ef41d"
+hash = "7270d0d7d2fc319a85e6d23b87b64a0ba5379e5d8f2928b40ee98ec34ceddfb7"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
@@ -345,8 +345,20 @@ file = "kubejs/assets/kubejs/textures/block/ammo_matrix_top_on.png"
 hash = "37a95ee42972345e49c9f91beb75a86e204a9b20260036e4528c49f71818cef1"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/font/ammo_refill_gui.png"
-hash = "907fe0aabbd3c63f8c11062f47c40130bac652efddb34d6d8174ed9dd673d44d"
+file = "kubejs/assets/kubejs/textures/font/ammo_refill_gui_fora.png"
+hash = "f947d126c7daf9ee3ec10012352ca14d5b56bfe34e7eff0370d2ec2c05f9c25e"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/font/ammo_refill_gui_mao.png"
+hash = "6df160ea3ae6a785b0f30baa98befe0ffb42740a1a884c4a6a80f407ad6d9e47"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/font/ammo_refill_gui_ok.png"
+hash = "71fd023888724e0bf4f7f0aab9b1e246ddb84bffa1cd68e181f2f6a04ede935d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/font/ammo_refill_gui_sem.png"
+hash = "32578af79b75be4cc744705521d6567c533645949516ffcfebb545ed798a2959"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/ammo_matrix.png"
@@ -409,72 +421,96 @@ file = "kubejs/assets/kubejs/textures/item/antigeno_lazaro.png"
 hash = "5415085fe2d6e58fdb252bef955a8c39dc1b86d0f280c9049f69b20ad57ea899"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_botao.png"
-hash = "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+file = "kubejs/assets/kubejs/textures/item/ar_aviso_off.png"
+hash = "f6126a466a47278aceb434ac65178e29689ef458452bf9f50d854317d5efdb1d"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_desligado.png"
+file = "kubejs/assets/kubejs/textures/item/ar_aviso_on.png"
+hash = "eaec8687e5dbd29804f5c9a1b0d8f1c32197b797d4420ac1df24cf9964ba08d5"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_craft_off.png"
+hash = "73c020725d4be141ac462d7740bfab1f83cbad1a4293dad12eb7f68f8a6c6164"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_craft_on.png"
+hash = "5e61804701e69c6ee052a1aa7ee9bd26258f4098d42947fc1b7ef62ea4ffec56"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_livre.png"
+hash = "96b8c09735ad9dd4d28aaa4264d3e063dedeafde5490505f2f193806e015ede7"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_modo_arma.png"
+hash = "2afb76f1d4c2887fb1e61eda4b13d35751b6e4894a0522fdeea171f4b3baa7d2"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_modo_hotbar.png"
+hash = "821fb664f1eb0b95901e7ea432376e3e7bd924d48aeb0fe7979c177fcfa0ebce"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_modo_tudo.png"
+hash = "e25cb777b7abc255a15113b82e809c79e24dbfb80cfce96728a7c92eef2487dd"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_nivel.png"
+hash = "86dbaaac9f27d390b4a164e223979ff226626f6882b2707ccbdb3c01bd7317df"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ar_power_off.png"
 hash = "3c9e70a618b19bc93aa0bc32df9d1c5bb9ef170765a44d91496b47686c988b2c"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_ligado.png"
+file = "kubejs/assets/kubejs/textures/item/ar_power_on.png"
 hash = "4cbde17a435fed70e18f1fd682268e3c43d09f7c53aca95cf4961035870ba543"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_s_fora.png"
-hash = "b6906b5efc9f0522e9d47f48fcd4b68b6ea121697ba745d78dcfd267b76a6286"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_f100.png"
+hash = "b23e2ae071d74c8c5f24a5e499cac1ec9d7f1b0bc80533f7a828660e17885c4e"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_s_ok.png"
-hash = "9856e8872031ea657bbe1b8adbd063e4117a6ace9557259cd1a1fe53fd1372ca"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_f50.png"
+hash = "5023f00964983de41fcb3e1ca4dfc4cd0867f6e04cf10b804eaf124933a0c0b1"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_s_sem.png"
-hash = "133f87da80b051b0020854611a14a6975bf1663c24a0a6b4837b4ce6c19e29b6"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_f75.png"
+hash = "a1798a031455c2724fe0c77f2cafcf078ad29036bc764e50b2b11ff2d335688a"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_f100.png"
-hash = "331695ab79fa7f808fc2946065b660d08d0b76dce6e664a1ee797a2e02df4f46"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_r0.png"
+hash = "217b72dc68a547c2836787938b7444c99b5f911e660ad5741ddabdf3bdc04b23"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_f50.png"
-hash = "088129b0d050473e677a7dd37cf8a0944279d9d397dcf54bebda036ea028e713"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_r1024.png"
+hash = "d22a3f6e4b422c08d001a0934dadf515d1e4a6d507338284021ed3ca43fce513"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_f75.png"
-hash = "bf341d091296a7a03a0d71eff1ea99c05a9c3e350957d962bc9b809fabff9a9d"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_r256.png"
+hash = "9fed5306e9ccaa49ff719d29af4e5cb0ddf17ce3c51a6081e5c083ceb9483a91"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_r0.png"
-hash = "8810f1ec31a7eb6de2e7386f217de8bc839aac5d858b10926c734e9019db127d"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_r64.png"
+hash = "b4465f55655b463d7cc90522d75ac9b9fdb5df9461dce0b3cf13fc02f4843d51"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_r1024.png"
-hash = "cda4c2c79f2e51301e38f02c17290e68319e9e16f1043930e91335b23df86d05"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_t10.png"
+hash = "587096b34005e98ff3e0f041c568892a2565f2b79f0b4904f3e2d4fd3e647c06"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_r256.png"
-hash = "25d99960408b6f87a799ac58ac00f0e231538bdc4c7cc09952d4e6184cb1cd24"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_t25.png"
+hash = "29d13c96d48f6f6d0d21adf502311794140b6541b5185790e8d460aad0e9ca83"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_r64.png"
-hash = "8e270dfb3a77cf6f6b3265a1d5098da267d07e8fb0ce402d5009ea3e8ece6272"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_t50.png"
+hash = "5023f00964983de41fcb3e1ca4dfc4cd0867f6e04cf10b804eaf124933a0c0b1"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_t10.png"
-hash = "7c8d35fcba8f00b9202d4b9341677aaf33af43091e0fd6b1cadb86fbfe9e9474"
+file = "kubejs/assets/kubejs/textures/item/ar_sel_t75.png"
+hash = "a1798a031455c2724fe0c77f2cafcf078ad29036bc764e50b2b11ff2d335688a"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_t25.png"
-hash = "1cdb9e58cb7841acfedcd7f1fc28ee93ebe3f0e7f3a53019e56bf578ff138f7e"
-
-[[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_t50.png"
-hash = "29ecc14e32f0d5001ac5d07806440ebd29f9c839dc081cccce365ce85f59e597"
-
-[[files]]
-file = "kubejs/assets/kubejs/textures/item/ar_v_t75.png"
-hash = "2c052c891f737590cfa0adbf00dbf5dd812de43050919a635012ff9756fe7d36"
+file = "kubejs/assets/kubejs/textures/item/ar_vazio.png"
+hash = "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/cultura_viral.png"
@@ -646,7 +682,7 @@ hash = "bbf386c913d20fd949a0ab5c25bb37de0d4db3d8392cc24232a797cd1c1390fc"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_refill.js"
-hash = "0a1bbe51e3a7c76d6016cb001ff197a870aa1ec91c45d141634fa5ffdde3f8c9"
+hash = "47380ac7757cefe47cf900c973cb6c458aaaa6d6711f6b0200af9cec6ae935c6"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -722,7 +758,7 @@ hash = "8fe4cbe58d45fe7dc77315da8325d9044bd62d1eaced3b462ab58a7d8ed9612d"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_refill.js"
-hash = "5f463a3c31bfa15adf1921102f003f272ee6c35545fc1a0c3e203652ee732dd0"
+hash = "13cf5cb84541ed820d8adaada1ae0477430b8a94c6095129e04b9217a984d08e"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"

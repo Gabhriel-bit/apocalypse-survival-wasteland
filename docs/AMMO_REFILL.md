@@ -11,8 +11,9 @@ simples na bancada e manteve o card como proposto, com um botão liga/desliga no
 | Card: item e registro no AE2 | `pack/kubejs/startup_scripts/ammo_refill.js` |
 | Card: ciclo, autocraft, tela, receita | `pack/kubejs/server_scripts/ammo_refill.js` |
 | JEI e tooltip | `pack/kubejs/client_scripts/ammo_refill_jei.js` |
-| Fonte do fundo da tela | `pack/kubejs/assets/kubejs/font/ammo_refill.json` + `textures/font/ammo_refill_gui.png` |
-| Texturas (card, fundo, botões, valores) | `scripts/gen_ammo_refill_art.py` (usa `scripts/preview_ammo_refill.py`) |
+| Fonte do fundo da tela | `pack/kubejs/assets/kubejs/font/ammo_refill.json` + `textures/font/ammo_refill_gui_{ok,fora,sem,mao}.png` |
+| Texturas (card, fundos da HUD, itens de interface) | `scripts/gen_ammo_refill_art.py` (usa `scripts/preview_ammo_refill.py`) |
+| Prévias da HUD (antes x depois, GUI 2 e 3) | `scripts/preview_hud_moderna.py` → `dist/preview-ammo-refill/hud-moderna/` |
 | Quests | `scripts/gen_quests.py`: `engrenagens/ammo_box`, `engrenagens/ammo_storage`, `a_rede/refil` |
 | Teste de servidor | `test/server/kubejs/server_scripts/zz_teste_ammo_refill.js` (`/kubejs custom_command teste_ammo_refill`) |
 
@@ -62,25 +63,44 @@ simples na bancada e manteve o card como proposto, com um botão liga/desliga no
     1 pedido por calibre a cada 60 s. O cálculo é conferido nos ticks seguintes e enviado com `submitJob`. A mensagem
     diz se o pedido foi feito ou se faltam materiais.
 
-### Tela
+### Tela (HUD moderna)
 
-- `player.openChestGUI` com 6 linhas e título fixo. O título é o glifo `` da fonte `kubejs:ammo_refill`, um
-  bitmap 176x222 com ascent 13 depois de um espaço de −8 px, e cobre o fundo do baú. Os itens são desenhados por cima
-  do título, então ficam visíveis.
-- Reabrir com o mesmo título só troca os dados. O cursor não pula.
+- `player.openChestGUI` com 6 linhas. O título é um glifo da fonte `kubejs:ammo_refill` (bitmap 176x222, ascent 13,
+  depois de um espaço de −8 px) que cobre o fundo do baú. Os itens são desenhados por cima do título, então ficam
+  visíveis.
+- **Tema escuro** com o amarelo da Ammo Matrix (`#F5C518`) só no que está escolhido. Há um fundo por estado da rede
+  (o selo faz parte do fundo):
+
+  | Estado | Glifo | Selo |
+  |---|---|---|
+  | `ok` | `U+E000` | Rede OK (verde) |
+  | `fora` | `U+E002` | Fora de alcance (âmbar) |
+  | `sem` | `U+E003` | Sem rede (vermelho) |
+  | `mao` | `U+E004` | Sem terminal (vermelho; card na mão, cabeçalho "CARD NA MÃO") |
+
+- Reabrir com o mesmo título só troca os dados, e o cursor não pula. Se o estado da rede mudar entre dois cliques, o
+  título muda e a tela reabre.
+- **Poços:** os quadrados das opções e do inventário são semitransparentes sobre o cinza do slot do vanilla. Assim o
+  realce do mouse continua aparecendo, mesmo com o título desenhado depois dele.
 - **Inventário:** o `openChestGUI` tira o inventário do jogador até a tela fechar. `arDevolverInventario` devolve tudo
   na hora (pelo `server.restoreInventories()`), e a parte de baixo da tela é só uma cópia, sem movimentar itens.
-  Clicar numa bala, box ou arma da cópia põe o calibre na lista.
-- **Linhas da tela:**
+  Clicar numa bala, box ou arma da cópia põe o calibre na lista. O rótulo "Inventário" do vanilla fica numa aba cinza.
+- **Layout** (slot `(coluna, linha)` da parte de cima):
 
   | Linha | Conteúdo |
   |---|---|
-  | 0 | Botão liga/desliga do AE2 (`kubejs:ar_ligado` / `kubejs:ar_desligado`, montado com o fundo `TOOLBAR_BUTTON_BACKGROUND` e os ícones `VALID`/`INVALID` de `ae2:textures/guis/states.png`), o modo e o estado da rede (OK / FORA / --) |
-  | 1–3 | Recarga, Encher e Reserva: [−] valor [+]. Os valores são itens com texto 3x5 (`kubejs:ar_v_*`) |
-  | 4 | Até 6 calibres. Clique tira da lista |
-  | 5 | Aviso e autocraft |
+  | 0 | c0 liga/desliga (botão do AE2: `TOOLBAR_BUTTON_BACKGROUND` + `VALID`/`INVALID` de `ae2:textures/guis/states.png`), c1 aviso (sino), c2 autocraft (martelo do AE2); desligado = ícone apagado + selo "proibido". c3..c8: selo do estado da rede (tooltip com a bateria do terminal) |
+  | 1 | Boxes: controle segmentado (c3 tudo, c4 hotbar, c5 arma) |
+  | 2 | Recarga: paradas 10, 25, 50 e 75% (c3..c6) |
+  | 3 | Encher: paradas 50, 75 e 100% (c3..c5) |
+  | 4 | Reserva: paradas 0, 64, 256 e 1k balas (c3..c6) |
+  | 5 | Até 6 calibres (chips). Clique tira da lista; "+" = calibre livre |
 
-- Os itens de interface têm a tag `kubejs:ammo_refill_ui` e ficam escondidos no JEI e no criativo.
+  Nas barras, o clique numa parada escolhe o valor direto. A escolhida fica amarela, e as de baixo mostram o nível.
+- **Itens de interface** (23, `kubejs:ar_*`, tag `kubejs:ammo_refill_ui`, escondidos no JEI e no criativo):
+  `ar_vazio` (transparente, só tooltip), `ar_power_on/off`, `ar_aviso_on/off`, `ar_craft_on/off`,
+  `ar_modo_{tudo,hotbar,arma}`, `ar_sel_{t10,t25,t50,t75,f50,f75,f100,r0,r64,r256,r1024}`, `ar_nivel` e `ar_livre`.
+  A lista é a mesma em `scripts/gen_ammo_refill_art.py` (`UI_ITENS`), em `startup_scripts/ammo_refill.js` e no teste.
 
 ### Receita e quests
 
@@ -98,17 +118,15 @@ simples na bancada e manteve o card como proposto, com um botão liga/desliga no
 
 ## Licença das texturas
 
-A textura do card, o fundo da tela (painel `ae2:textures/guis/background.png`) e o botão liga/desliga derivam das
-texturas do Applied Energistics 2, licenciadas como CC BY-NC-SA 3.0. Créditos ao time do AE2
+A textura do card e os botões da tela (liga/desliga, aviso e autocraft: fundo, ícones `VALID`/`INVALID` e martelo de
+`ae2:textures/guis/states.png`) derivam das texturas do Applied Energistics 2, licenciadas como CC BY-NC-SA 3.0. Créditos ao time do AE2
 (github.com/AppliedEnergistics/Applied-Energistics-2).
 
 ## Para conferir no jogo (sem cliente de teste)
 
 - O alinhamento do fundo da tela com os slots: o glifo deve cobrir exatamente o baú, em GUI Scale 2 e 3.
-- Os itens de valor (3x5 px) precisam ser legíveis.
-- O botão liga/desliga e os tooltips.
+- Os itens por cima do fundo e o realce do mouse nos poços (opções e inventário).
+- Os números das paradas e o texto do selo, nítidos em GUI Scale 2 e 3.
+- O rótulo "Inventário" do vanilla dentro da aba cinza (em inglês, "Inventory").
+- Os botões do AE2 e os tooltips.
 - O card no slot de upgrade do terminal, com o tooltip "Compatível com" do AE2.
-- A receita de exemplo e as páginas de informação no JEI.
-- As mensagens com o nome traduzido do calibre.
-- A recarga na bancada com o resultado mostrado pelo servidor. No cliente o resultado previsto é a box sem NBT por
-  um instante, como em toda receita com `modifyResult`.
