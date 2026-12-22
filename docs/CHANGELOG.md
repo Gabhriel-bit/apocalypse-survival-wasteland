@@ -29,7 +29,9 @@
   16). Materiais iguais aos da antiga Matriz (100–125% da Gun Smith Table).
 - **JEI**: categoria própria "Ammo Matrix" (ícone e catalisador = a máquina) com o layout da GUI: slot da receita
   (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote. As 32
-  receitas aparecem em "receita" da munição e em "usos" da Ammo Matrix Recipe e dos materiais.
+  receitas aparecem em "receita" da munição e em "usos" da Ammo Matrix Recipe e dos materiais. A quantidade da saída
+  fica numa plaquinha abaixo do slot (o número no slot cobria o rótulo do calibre da TaCZ) e a seta usa
+  `ProgressTexture` explícita (o construtor com `ResourceTexture` da `ProgressWidget` corta a imagem ao meio).
 - **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
   materiais) abastecem por qualquer lado: a Ammo Matrix Recipe vai para o slot de receita (o grid recusa) e os
   materiais para o grid. A saída ejeta para baixo (Pattern Provider embaixo da máquina devolve a munição à rede) e
@@ -42,6 +44,12 @@
   `docs/MUNICAO_AE2.md` e `scripts/gen_municao_ae2.py` (virou `scripts/gen_ammo_matrix.py`). Matrizes que já existiam em
   mundos somem ao carregar.
 - `scripts/sync_server.py` também copia `pack/ldlib` para o servidor de teste.
+
+### Opções padrão
+- **Tutorial de movimento desligado** (o aviso "Use W A S D para se mover" ao entrar no mundo):
+  `config/defaultoptions/options.txt` com `tutorialStep:none`, aplicado pelo Default Options só quando o jogador ainda
+  não tem `options.txt` (instalação nova); quem já joga não tem as opções sobrescritas. Nenhum outro mod do pack mostra
+  tutorial de controles ao entrar (o Immersive Vehicles só entrega o manual na primeira entrada).
 
 ## 26.12.4.0 (22/12/2026)
 

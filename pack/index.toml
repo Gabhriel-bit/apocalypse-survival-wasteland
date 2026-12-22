@@ -33,6 +33,10 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "23bb5f4f97b53e2f967d5b9d81499f68e383f1b7a6e507109ea82a7b4d1ee571"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
@@ -226,7 +230,7 @@ hash = "ae254316c1f43693f0a8f09650ad105698917fa12b6a9619e6bc1fa9f176bb8c"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/ammo_matrix_jei.png"
-hash = "fc71408443c75bdbb986acff807de95a4f9ba15b05fffb6f2b374f3c7c743126"
+hash = "804049a43c7ee88b7fa38bc4ed8b052b1c72720c4127ebef4f47c63f9e0d6f15"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_1.png"
@@ -298,7 +302,7 @@ hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "1e942dba6d1c5e115d3b6b3175c7e230ee2051905fe7a53bb7f122bc1292865d"
+hash = "57cee8ea1cb913cc328c66da60bed79d37881afec471ad26e2eb545281b0a3b1"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"

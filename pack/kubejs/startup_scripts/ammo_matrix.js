@@ -13,9 +13,9 @@ const AM_WidgetGroup = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.Widge
 const AM_ImageWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.ImageWidget')
 const AM_SlotWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.SlotWidget')
 const AM_ProgressWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.ProgressWidget')
-const AM_LabelWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.LabelWidget')
 const AM_ResourceTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ResourceTexture')
 const AM_ItemStackTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ItemStackTexture')
+const AM_TextTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.TextTexture')
 const AM_IGuiTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.IGuiTexture')
 const AM_ArrayList = Java.loadClass('java.util.ArrayList')
 
@@ -24,8 +24,8 @@ let AM_TYPE = null
 
 // Layout da categoria do JEI (o mesmo de JEI em scripts/gen_ammo_matrix_art.py; textura 256x128)
 const AM_JEI = {
-  size: [160, 76], energy: [5, 5, 10, 54], pattern: [21, 23], grid: [45, 5], arrow: [104, 24, 24, 17],
-  output: [135, 23], text: [5, 61], texEnergy: [176, 0], texArrow: [176, 64]
+  size: [174, 86], energy: [8, 8, 10, 54], pattern: [26, 26], grid: [52, 8], arrow: [113, 27, 24, 17],
+  output: [147, 26], count: [143, 51, 26, 9], text: [5, 67, 164, 9], texEnergy: [176, 0], texArrow: [176, 64]
 }
 const AM_JEI_TEX = new AM_RL('kubejs', 'textures/gui/ammo_matrix_jei.png')
 
@@ -51,6 +51,11 @@ function amSlot(x, y, id) {
   return s
 }
 
+// Texto centrado numa caixa (TextTexture centra na largura do widget), amarelo da GUI, sem sombra
+function amText(box, str) {
+  return new AM_ImageWidget(box[0], box[1], box[2], box[3], new AM_TextTexture(str, 0xFFF2C21B | 0).setDropShadow(false))
+}
+
 // Uma receita no JEI, com o visual da máquina produzindo. Os slots com id @item_import_<i> / @item_export_<i> são
 // preenchidos pelo MBD2 (bindXEIRecipeUI) na ordem das entradas da receita: 0 = Ammo Matrix Recipe, 1.. = materiais.
 // (var, não const/let: o Rhino do KubeJS acusa "redeclaration" de const dentro de try numa função chamada várias vezes)
@@ -74,18 +79,27 @@ function amJeiUI(recipe) {
     for (var i = 0; i < 9; i++) {
       ui.addWidget(amSlot(j.grid[0] + 18 * (i % 3), j.grid[1] + 18 * Math.floor(i / 3), '@item_import_' + (i + 1)))
     }
-    var arrow = new AM_ProgressWidget(AM_ProgressWidget.JEIProgress, j.arrow[0], j.arrow[1], j.arrow[2], j.arrow[3],
-      amJeiTex(j.texArrow[0], j.texArrow[1], j.arrow[2], j.arrow[3]))
+    // Seta: o construtor (..., ResourceTexture) da ProgressWidget corta a imagem ao meio (metade de cima = vazia,
+    // de baixo = cheia) e a seta saía partida; aqui a vazia é a do fundo e a cheia é a seta amarela inteira.
+    var arrow = new AM_ProgressWidget(AM_ProgressWidget.JEIProgress, j.arrow[0], j.arrow[1], j.arrow[2], j.arrow[3])
+    arrow.setProgressTexture(AM_IGuiTexture.EMPTY, amJeiTex(j.texArrow[0], j.texArrow[1], j.arrow[2], j.arrow[3]))
     arrow.setHoverTooltips(amTips(['§e' + ticks + ' ticks (' + seg + ' s) sem upgrades']))
     ui.addWidget(arrow)
-    ui.addWidget(amSlot(j.output[0], j.output[1], '@item_export_0'))
-    var txt = new AM_LabelWidget()   // sem argumentos: o construtor (x, y, texto) é ambíguo para o Rhino
-    txt.setSelfPosition(j.text[0], j.text[1])
-    txt.setComponent(Text.of(seg + ' s · ' + amNum(feT) + ' FE/t · ' + amNum(feT * ticks) + ' FE'))
-    txt.setTextColor(0xFFF2C21B | 0)   // ARGB como int com sinal
-    txt.setDropShadow(false)
-    ui.addWidget(txt)
+    var out = amSlot(j.output[0], j.output[1], '@item_export_0')
+    ui.addWidget(out)
+    ui.addWidget(amText(j.text, seg + ' s · ' + amNum(feT) + ' FE/t · ' + amNum(feT * ticks) + ' FE'))
     AM_TYPE.bindXEIRecipeUI(ui, recipe)
+    // Quantidade da saída na plaquinha abaixo do slot: o número desenhado no slot ficava em cima do rótulo do
+    // calibre que a TaCZ desenha no ícone da munição. O slot desenha a munição sem o número (itemHook).
+    var qtd = out.getItem().getCount()
+    out.setItemHook(st => {
+      if (st.isEmpty() || st.getCount() == 1) return st
+      var um = st.copy()
+      um.setCount(1)
+      return um
+    })
+    ui.addWidget(amText(j.count, '×' + qtd))
+    out['appendHoverTooltips(java.util.List)'](amTips(['§e' + qtd + ' por lote']))   // sobrecarga explícita (List vs varargs)
   } catch (err) {
     console.error('[Apocalypse] Ammo Matrix: erro montando a receita no JEI (' + recipe.id + '): ' + err)
   }

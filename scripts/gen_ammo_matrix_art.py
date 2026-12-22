@@ -44,13 +44,15 @@ GUI = {
 
 # layout da categoria do JEI (imita a máquina produzindo); fundo em gui/ammo_matrix_jei.png
 JEI = {
-    'size': (160, 76),
-    'energy_bar': (5, 5, 10, 54),
-    'pattern_slot': (21, 23),
-    'grid': (45, 5),
-    'arrow': (104, 24, 24, 17),
-    'output_slot': (135, 23),
-    'text': (5, 61),
+    'size': (174, 86),           # margem de 5 px em volta de tudo
+    'energy_bar': (8, 8, 10, 54),
+    'pattern_slot': (26, 26),
+    'grid': (52, 8),
+    'arrow': (113, 27, 24, 17),  # seta inteira (24x17), centrada na linha dos slots receita/saída
+    'output_slot': (147, 26),
+    'count': (143, 51, 26, 9),   # quantidade da saída ("x50"), abaixo da moldura (fora do ícone da munição)
+    'text': (5, 67, 164, 9),     # linha de tempo/energia, centrada
+    'hazard_y': 79,
     'tex_energy_full': (176, 0, 10, 54),
     'tex_arrow_full': (176, 64, 24, 17),
 }
@@ -425,7 +427,7 @@ def jei_texture():
     W, H = j['size']
     cv = Canvas(256, 128)
     panel(cv, 0, 0, W, H, rnd)
-    hazard(cv, 4, H - 5, W - 8, 2)
+    hazard(cv, 5, j['hazard_y'], W - 10, 2)
     ex, ey, ew, eh = j['energy_bar']
     cv.rect(ex - 1, ey - 1, ew + 2, eh + 2, K0)
     cv.rect(ex, ey, ew, eh, K1)
@@ -441,6 +443,9 @@ def jei_texture():
     ax, ay, aw, ah = j['arrow']
     arrow(cv, ax, ay, K3, K1)
     slot(cv, *j['output_slot'], big=True)
+    cx, cy, cw, ch = j['count']   # plaquinha da quantidade, abaixo da saída
+    cv.rect(cx, cy - 1, cw, ch + 2, K0)
+    cv.rect(cx + 1, cy, cw - 2, ch, K1)
     energy_full(cv, *j['tex_energy_full'])
     arrow(cv, *j['tex_arrow_full'][:2], Y2, Y0)
     cv.save(os.path.join(TEX, 'gui', 'ammo_matrix_jei.png'))
