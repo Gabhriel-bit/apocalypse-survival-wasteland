@@ -1,5 +1,37 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.4.1 (em andamento)
+
+Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai para a 26.12.5.0).
+
+### Quests/JEI
+- Armas da TaCZ nas quests e no JEI com `GunId` (corrige o ícone roxo e preto). (PR #5)
+
+### Cast Iron do TFMG sem Blaze Burner — `kubejs/server_scripts/ferro_fundido.js`
+- A única receita do Cast Iron Ingot do TFMG era Compacting do Create **com calor** (Blaze Burner), e o blaze só existe
+  nas fortalezas do Nether. Duas receitas novas, sem calor e um pouco mais caras:
+  - **Mixing do Create sem calor**: 1 lingote de ferro + 2 carvões (ou carvão vegetal) + 1 areia → 1 Cast Iron Ingot.
+    A areia (o silício do ferro fundido) deixa a combinação diferente do aço do Create Big Cannons (Mixing aquecido,
+    2 ferros + 1 carvão).
+  - **Metallurgic Infuser do Mekanism**: 1 pó de ferro + 20 de carbono → 1 Cast Iron Ingot (lingote de ferro + carbono
+    já é o Enriched Iron).
+- Bloco e pepitas de Cast Iron do TFMG sem mudança.
+
+### Large Gunpowder Pile no Osmium Compressor — `kubejs/server_scripts/polvora.js`
+- Receita alternativa do Large Gunpowder Pile (Create TaCZ Auto) no Osmium Compressor do Mekanism: **6 pólvoras** (a
+  mesma quantidade do Compacting original do Create) + **Oxigênio** no lugar do Osmium.
+- O Compressing do Mekanism sempre exige um gás de entrada (não aceita receita sem gás nem com 0); o Oxigênio está no
+  mínimo que o tipo aceita (1 mB por tick, 200 mB por operação sem upgrades). Sai do Electrolytic Separator com água,
+  ou de pederneira (flint) direto no slot de gás do compressor (1 flint = 10 mB, 20 por pilha). Não fica mais barata
+  que a original: mesma pólvora, mais o gás e a energia.
+
+### Opções padrão
+- **Tutorial de movimento desligado** (o aviso "Use W A S D para se mover" ao entrar no mundo):
+  `config/defaultoptions/options.txt` com `tutorialStep:none`, aplicado pelo Default Options só quando o jogador ainda
+  não tem `options.txt` (instalação nova); quem já joga não tem as opções sobrescritas. Nenhum outro mod do pack mostra
+  tutorial de controles ao entrar (o Immersive Vehicles só entrega o manual na primeira entrada).
+- **GUI Scale padrão 3** (`guiScale:3` no mesmo `config/defaultoptions/options.txt`), também só em instalação nova.
+
 ## 26.12.4.0 (22/12/2026)
 
 Versão de teste local (não publicada no CurseForge).
