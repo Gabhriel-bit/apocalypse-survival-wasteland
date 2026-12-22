@@ -1,5 +1,90 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.4.0 (22/12/2026)
+
+Versão de teste local (não publicada no CurseForge).
+
+### Mods
+Adicionados (CurseForge, Forge 1.20.1), 88 → 91 mods:
+- **ExtendedAE** 1.20-1.4.22 (`ExtendedAE-1.20-1.4.22-forge.jar`, projeto 892005): versões estendidas de pattern provider, interface, barramentos, molecular assembler etc. Exige AE2 ≥ 15.4.1 (o pack tem 15.4.12), GuideME (já no pack) e Glodium.
+- **Glodium** 1.20-1.5 (projeto 957920): biblioteca do ExtendedAE.
+- **AEInfinityBooster** 2.1.2 (`aeinfinitybooster-forge-2.1.2-mc1.20.1.jar`, projeto 559313): Infinity Range Booster (alcance infinito no mesmo mundo) e Dimension Card (acesso sem fio entre dimensões). Exige AE2 ≥ 15.4.0.
+- Applied Mekanistics continua igual (sem conflito: os três só dependem do AE2).
+
+### 1. Loot de armas pelos mobs (`kubejs/server_scripts/loot_armas.js`, tabela em `docs/LOOT.md`)
+- Monstros mortos por jogador podem dropar os materiais das receitas de armas/munição/acessórios, por classe do mob:
+  zumbi comum = T1 (5%), mutante médio / elite T1–2 / mob afixado do Apotheosis = T1–T2, mutante grande / elite T3 /
+  miniboss do Apotheosis = T2–T3, elite T4–5 / boss do Apotheosis = T3–T4 (boss épico ou acima: T4 em 60%).
+- Chances crescem com o dia do mundo até ×1,5 no dia 140. O Núcleo Mutante continua em `drops.js` e também entra no pool T4.
+- Feito com `EntityEvents.death` do KubeJS (o mesmo do `drops.js`), sem LootJS: não precisou de dependência nova.
+- O Apotheosis marca bosses e minibosses no persistentData do **Forge** (`ForgeData`); no KubeJS `entity.persistentData`
+  é outro compound, por isso o script lê o NBT da entidade.
+
+### 2. Tier do mundo do Apotheosis a cada 7 dias (`kubejs/server_scripts/tier_mundo.js`)
+- O Apotheosis do pack é o **7.4.8** (1.20.1): **não tem World Tiers** (só no 8.x / 1.21). O Apotheosis Modern Ragnarok
+  também não tem. A versão do Apotheosis não foi trocada.
+- Equivalente: no 7.x tudo o que sorteia raridade usa a **sorte** do jogador (raridade dos itens afixados, qual boss nasce
+  e a raridade dele, minibosses, gemas). O script imita os 5 tiers do Apotheosis 8 com sorte por dia do mundo:
+
+| Tier | Dias | Sorte | Mythic | Epic | Rare |
+|---|---|---|---|---|---|
+| 1 Refúgio | 0–6 | +0 | 4% | 9% | 15% |
+| 2 Fronteira | 7–13 | +2 | 7% | 11% | 15% |
+| 3 Ascensão | 14–20 | +4 | 10% | 12,5% | 16% |
+| 4 Cume | 21–27 | +6 | 12% | 14% | 16% |
+| 5 Pináculo | 28+ | +8 | 14% | 15% | 16% |
+
+- O tier sobe na virada do dia 7, 14, 21 e 28, o mesmo dia da horda. Aviso no chat e título na tela para todos, mensagem
+  ao entrar no servidor, e uma linha nova no sidebar: "Tier N Nome (sorte +X)".
+- Limite do próprio Apotheosis: os bosses de superfície do Overworld têm raridade fixa entre uncommon e rare (`max_rarity`
+  nos JSON dos bosses); a sorte muda a chance entre essas duas. Bosses épicos e míticos só no Nether e no End. Itens
+  afixados, gemas e minibosses usam a tabela completa acima.
+- A sorte é um modificador transitório (`apoc_tier_sorte`) reaplicado a cada 2 s e ao renascer. Também melhora um pouco o
+  loot vanilla que usa "quality" (baús, pesca).
+
+### 3. Matriz de Munição (AE2) (`kubejs/startup_scripts/armas_eventos.js`, `server_scripts/municao_ae2.js`, `receitas_ae2.js`)
+- Item novo **Matriz de Munição**: placas de aço, processadores de cálculo e de engenharia do AE2, mecanismo de precisão e uma
+  Gun Smith Table.
+- Na bancada comum: matriz + materiais da Gun Smith Table → lote de munição. A matriz **não é gasta** (`keepIngredient`).
+  Por ser receita de crafting comum, funciona em **padrão de crafting do AE2** (Pattern Encoding Terminal → Molecular
+  Assembler / pattern provider do ExtendedAE).
+- 32 receitas, uma por calibre do TaCZ e do Daffa's Arsenal, geradas por `scripts/gen_municao_ae2.py` (tabela em
+  `docs/MUNICAO_AE2.md`). Os materiais vêm em escala, com blocos e "monte grande de pólvora" para caber na grade. Nunca saem
+  mais baratos que a Gun Smith Table (100–125% do custo) e o lote respeita a pilha máxima da munição. Calibres pesados
+  continuam com aço; a .50 BMG gasta 1 vara de blaze por lote de 7.
+
+### 4. Receitas dos addons
+- Infinity Range Booster: 3 wireless boosters, 2 olhos do fim, 1 Núcleo Mutante e 3 ligas reforçadas do Mekanism (era nether
+  star + netherite).
+- Dimension Card: 2 Infinity Boosters, 4 ligas atômicas, 2 singularidades quânticas entrelaçadas e 1 nether star (eram 4
+  cartões + 4 nether stars).
+- ExtendedAE com as receitas do próprio mod (inscriber e processadores do AE2).
+
+### Teste de servidor
+Forge 47.4.32, Java 21, mundo novo, 91 mods (81 no servidor; os client-only ficam de fora):
+- Subiu até "Done" (16,9 s), sem crash. ExtendedAE 1.4.22, Glodium 1.5 e AEInfinityBooster 2.1.2 carregaram. KubeJS: 2/2
+  scripts de startup e 12/12 de servidor (11 do pack + 1 de teste), 0 erros; `/reload` também sem erros. Receitas: 205
+  adicionadas, 169 removidas, 0 falhas.
+- Matriz de Munição: as 32 receitas batem na grade, saem com o NBT certo (`{AmmoId:"tacz:9mm"}`) e devolvem a matriz.
+  **Molecular Assembler de verdade** (célula de energia criativa + assembler + baú, padrão codificado com
+  `PatternDetailsHelper` e empurrado com `pushPattern`): o AE2 decodificou o padrão vendo a matriz como item que volta, e o
+  baú recebeu 50 balas 9mm + a Matriz de Munição.
+- Infinity Booster, Dimension Card e Matriz de Munição com 1 receita cada (as originais dos cartões removidas).
+- Loot (handler chamado direto em mobs reais, com classe, tier do Champions e marcas do Apotheosis lidas das entidades):
+  1000 zumbis comuns → 6,0% com drop T1; 300 zombie brutes (classe 2) → T1 25% / T2 10%; 200 Mutant Zombies (classe 3) →
+  T2 32% / T3 17%; elites T3 (classe 3) e T5 (classe 4); minibosses → classe 3; 100 bosses de superfície → classe 4,
+  T3 52% / T4 37%; 100 bosses épicos do Nether → classe 4 "raro", T4 59% (alvo 60%). Simulação de 20 000 rolagens por
+  classe bate com a tabela (ex.: classe 4 no dia 140: T3 90% / T4 52%).
+- Tier do mundo com `/time set`: dia 0 → tier 1 (sorte 0), dia 7 → 2 (+2), 14 → 3 (+4), 21 → 4 (+6), 28 → 5 (+8), dia 70
+  continua 5. Aviso no chat a cada subida, HUD com "Tier N Nome (sorte +X)". A sorte foi conferida num FakePlayer.
+- Não testado (precisa de cliente): o kill pelo evento com jogador real (o FakePlayer não consegue dar dano pelo KubeJS;
+  o evento é o mesmo `EntityEvents.death` do `drops.js`), o autocraft completo pelo terminal do AE2 com CPU de crafting,
+  o título/sidebar na tela e o ícone da matriz.
+
+### Correções
+- `armas_eventos.js` (revestimento de poção): `gun.hasTag()` no KubeJS é o teste de *tag de item*, não de NBT, e
+  `getTag()` não existe no ItemStack do KubeJS. A checagem passou a usar `gun.nbt`.
+
 ## 26.12.3.0 (21/12/2026)
 
 Dificuldade bem mais forte e progressiva com o **dia do mundo** (`floor(dayTime / 24000)`, o mesmo número do HUD e do The Hordes). Tudo é calculado no momento em que o zumbi nasce: um zumbi que nasceu no dia 20 continua com a força do dia 20.

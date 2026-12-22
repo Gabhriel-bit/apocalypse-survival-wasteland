@@ -189,6 +189,10 @@ file = "defaultconfigs/mutantszombies-server.toml"
 hash = "a90cfe5b012e0637ef89554e5943162ab3c5f8fc30d22e3b2e70692595272a7b"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/matriz_municao.png"
+hash = "2b6a9549a4e24b4784303fc84eee06d83e7a60847f8308cf6ee244267c35261c"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/nucleo_mutante.png"
 hash = "a4a4c83bc4dcf06949fcca58d72aac39322f8833c129f68d2e05292bdb12a98e"
 
@@ -206,15 +210,31 @@ hash = "d78cc96f73d747684b9b800ffb94f530963f62abb4030cc1c03cd87dd26c577c"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "066819863a337de249a95866191ef66d42ac0d19d1abbe86f14f322348ab5137"
+hash = "eff2073a26df4fb05edaabb36fdb4d1e70fcee76ffaaaf01ee6380d7de74ed11"
+
+[[files]]
+file = "kubejs/server_scripts/loot_armas.js"
+hash = "d02d13d6347dad5972c17880245b08174edc7a9ef502fa702fdbbabe39d1ca00"
+
+[[files]]
+file = "kubejs/server_scripts/municao_ae2.js"
+hash = "54092cbf9b6151778d6261ce45ced7ae720d3827a3c5841e49a7462810447e7c"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"
 hash = "1afcfe404d6883bcbe6f96ae7c93fc6bc188390fee7af3f3162040c739cc464a"
 
 [[files]]
+file = "kubejs/server_scripts/receitas_ae2.js"
+hash = "c9f64c2885d417615727eacf9e940a90d225edd736fb4fd456c0845caca0bb7e"
+
+[[files]]
 file = "kubejs/server_scripts/tags.js"
 hash = "8304f13299b77fac8bc398f2bbfe9cbbee00028eb24676b9b3cbf7a3b5964f63"
+
+[[files]]
+file = "kubejs/server_scripts/tier_mundo.js"
+hash = "75fc8b90256f203baa9d362a678f7f3fe8273f52d36c0642aa5bb72502380240"
 
 [[files]]
 file = "kubejs/server_scripts/tiers_armas.js"
@@ -222,11 +242,16 @@ hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
-hash = "dcdbc7e87b727e69a71c963e0c62c88499de6993e8571e1915981645aa742184"
+hash = "83ca70c0f08de2a1a158119ff8f139566ef51d412c4c997637e545d5a8b61312"
 
 [[files]]
 file = "mods/advanced-wall-climber-api.pw.toml"
 hash = "4fe3aa20bdb34e5a8f6f5fd948c98b06aff0e945f9bcaf125b1fc51260537b20"
+metafile = true
+
+[[files]]
+file = "mods/aeinfinitybooster.pw.toml"
+hash = "ee40ed5fd4dff41219d5feac131b201e652cc470f35e0c0a1b4af80b78bc3e85"
 metafile = true
 
 [[files]]
@@ -370,6 +395,11 @@ hash = "063b40d70a0457f96aae79de7768abd88c42395e655541630b6f495bb1296794"
 metafile = true
 
 [[files]]
+file = "mods/extendedae.pw.toml"
+hash = "6ad309b0b938305fab3ac8551d7f75396e25fdbc6734ae278ecc9b2bcd8d739f"
+metafile = true
+
+[[files]]
 file = "mods/ferritecore.pw.toml"
 hash = "5bd0506bc0be25116b234f2b5af9447f60d82ae1cb6c5be4e12d8841f6c2501c"
 metafile = true
@@ -392,6 +422,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
 hash = "95b3a27eadc2854462de996ddce5ff2468771e13ac97c46ed96d41a6edaa056e"
+metafile = true
+
+[[files]]
+file = "mods/glodium.pw.toml"
+hash = "2a7944b951ebfaa4dcf963c3e2faf43eb8115d99a4390daa49dd8ea6676e8828"
 metafile = true
 
 [[files]]
