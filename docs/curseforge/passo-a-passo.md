@@ -1,4 +1,4 @@
-# Publicar o Apocalypse Survival: Wasteland no CurseForge: passo a passo
+# Publicar o Apocalypse Survival - Wasteland no CurseForge: passo a passo
 
 Tudo o que é para colar está em `docs/curseforge/`. Os zips estão em `dist/` e já foram verificados (veja "Verificação dos zips" no fim).
 Regras conferidas em 21/12/2026 nas páginas de suporte do CurseForge:
@@ -8,14 +8,16 @@ Regras conferidas em 21/12/2026 nas páginas de suporte do CurseForge:
 - [File & Project Types](https://support.curseforge.com/support/solutions/articles/9000197242);
 - [System Rejection Messages](https://support.curseforge.com/en/support/solutions/articles/9000205250).
 
-## Nome do projeto: Apocalypse Survival: Wasteland
+## Nome do projeto: Apocalypse Survival - Wasteland
 
-O projeto se chama **Apocalypse Survival: Wasteland**. O nome "Apocalypse Survival" sozinho já é usado por outro projeto no CurseForge (`curseforge.com/minecraft/modpacks/apocalypse-survival`, de 2020, para 1.12.2), e nome repetido é recusado. "Apocalypse Survival: Wasteland" estava livre em 21/12/2026.
-
-- O link do projeto (slug) deve ficar `apocalypse-survival-wasteland`; o CurseForge o gera a partir do nome.
+O projeto foi criado como **Apocalypse Survival - Wasteland**, com **Project ID 1893414**.
+- O nome "Apocalypse Survival" sozinho já é usado por outro projeto no CurseForge (`curseforge.com/minecraft/modpacks/apocalypse-survival`, de 2020, para 1.12.2), e nome repetido é recusado.
+- O CurseForge não aceitou ":" no nome, por isso ficou o hífen.
+- Slug provável: `apocalypse-survival-wasteland`.
+- O `projectID` de todos os zips é `1893414` (veja "Verificação dos zips").
 - Os zips continuam com `"name": "Apocalypse Survival"` no `manifest.json`, e isso está certo.
   - A documentação do CurseForge só confere o `projectID` do manifest contra o projeto ("Invalid manifest: References Project ID X, should be Y"). Nada exige que o `name` seja igual ao nome do projeto.
-  - A política também não permite editar o manifest à toa ("Edits to the manifest that the CurseForge App generates for a modpack are not allowed"). Por isso os zips não foram alterados.
+  - A política também não permite editar o manifest à toa ("Edits to the manifest that the CurseForge App generates for a modpack are not allowed"). Por isso o `name` não foi alterado.
   - Quem instala pelo app recebe o perfil com o nome do projeto.
 
 ## 1. Criar o projeto
@@ -26,7 +28,7 @@ O projeto se chama **Apocalypse Survival: Wasteland**. O nome "Apocalypse Surviv
 
 | Campo | O que colocar |
 |---|---|
-| Name | `Apocalypse Survival: Wasteland` |
+| Name | `Apocalypse Survival - Wasteland` |
 | Summary | a linha **EN** de `docs/curseforge/resumo.txt` (200 caracteres; o CurseForge pede inglês primeiro e só uma frase) |
 | Description | o conteúdo de `docs/curseforge/descricao.md`. Troque o editor para **Markdown** antes de colar. O inglês vem primeiro e o português depois, como a política exige. |
 | Main category | **Hardcore** |
@@ -94,13 +96,15 @@ Para cada arquivo:
 - Para usar o **⋮ → Change Version** no app, o perfil precisa ser instalado a partir do projeto publicado (Browse Modpacks → seu pack → Install).
   - O perfil que você criou importando o zip não fica ligado ao projeto.
   - Para levar o mundo, copie a pasta `saves/<mundo>` do perfil antigo para o novo (botão ⋮ → Open Folder nos dois).
-- Futuras versões: siga o README (packwiz refresh + curseforge export) e envie o zip novo com o changelog da versão. O `pack.toml` agora tem `author`, então o manifest exportado já sai preenchido.
+- Futuras versões: siga o README e envie o zip novo com o changelog da versão.
+  - O README faz packwiz refresh, curseforge export e depois `scripts/cf_manifest.py --project-id 1893414`.
+  - O `author` já sai preenchido do `pack.toml`. O packwiz sempre grava `"projectID": 0` e não tem opção para mudar isso, por isso o passo do script é obrigatório.
 
 ## 4. Se a moderação recusar
 
 | Mensagem | O que fazer |
 |---|---|
-| `Invalid manifest: References Project ID 0, should be Y` | Os zips vêm do packwiz com `"projectID": 0`. Rode `python -I scripts/cf_manifest.py --project-id Y "dist/Apocalypse Survival-26.12.X.0.zip"` (Y = Project ID, na lateral da página do projeto) e reenvie. O script só troca esse campo. |
+| `Invalid manifest: References Project ID X, should be 1893414` | O zip saiu sem o passo do script (o packwiz grava 0). Rode `python -I scripts/cf_manifest.py --project-id 1893414 "dist/Apocalypse Survival-26.12.X.0.zip"` e reenvie. O script só troca esse campo. |
 | Pedido para exportar pelo app ("Modpacks must be created with the CurseForge App") | Os zips foram feitos com o packwiz e têm o mesmo formato do export do app (`manifest.json` + `overrides/`, sem pasta raiz), formato usado por vários packs publicados. Se mesmo assim pedirem: no app, Import do zip → ⋮ → Share Profile → .zip, marcando só `config`, `defaultconfigs` e `kubejs`. Não marque `options.txt`, `saves`, `logs`, `crash-reports` nem `mods`. |
 | Descrição insuficiente ou categoria errada | Ajuste o texto ou as categorias e reenvie para revisão. |
 
@@ -108,10 +112,10 @@ Para cada arquivo:
 
 | Zip | Mods | Overrides | SHA-256 |
 |---|---|---|---|
-| 26.12.0.0 | 78 | 37 arquivos | `acb6412ebe53d2c22b9709b222bd584ce5959b793d06e83b26ca5ed1c0d3f024` |
-| 26.12.1.0 | 83 | 41 arquivos | `1b84278b62a3e8f83ab524cbec57e233a71568cc4e74e67d1a287887b8668262` |
-| 26.12.2.0 | 88 | 51 arquivos | `b372cfbe7b173c7a5f927e0ec7361b9c83fb78753f809e5872a988bfea73fac4` |
-| 26.12.3.0 | 88 | 56 arquivos | `dcbd7e0ba2112f84cbb305cad38d9f344490bb00d2cf40e7af92684525c17c79` |
+| 26.12.0.0 | 78 | 37 arquivos | `eb45126185e9b700bab1ac34cc0fb95305ddcbd40263e75a12d920072a747112` |
+| 26.12.1.0 | 83 | 41 arquivos | `612497dae48b438e4a66724b776adf72c0a2c81943f0bcb2ea59caa82c4fc838` |
+| 26.12.2.0 | 88 | 51 arquivos | `bc1631637ca34ea5972d0d898870de40bada8ace1516b484787897d69344a6d5` |
+| 26.12.3.0 | 88 | 56 arquivos | `82637668d1f901fe73d582cc055c66b636fb9ebc34fe07b3b9853dc810950f28` |
 
 **O que foi conferido em cada zip:**
 - `manifest.json` válido: `minecraftModpack` v1, Minecraft `1.20.1`, `forge-47.4.32` primário, `name`, `version` igual ao nome do arquivo e `overrides`.
@@ -120,7 +124,10 @@ Para cada arquivo:
 - Nenhum `.jar` em `overrides/`, nem logs, saves, `options.txt`, caches, `.git`, `__MACOSX` ou `.DS_Store`. Só configs, defaultconfigs, KubeJS e quests.
 - Todos os 90 projetos e 90 arquivos citados nas quatro versões existem no CurseForge, estão aprovados e disponíveis, são da categoria Mods e o arquivo é para 1.20.1.
 
-**Corrigido:** o campo `author` estava vazio nos quatro manifests (o `pack.toml` não tinha autor). Agora é `Gabhriel_Silveira`, e nada mais mudou nos zips: o conteúdo de `overrides/`, a lista de mods e a versão são os mesmos.
+**Corrigido nos manifests:**
+- `author` estava vazio (o `pack.toml` não tinha autor) e agora é `Gabhriel_Silveira`.
+- `projectID` estava `0` (padrão do packwiz) e agora é `1893414`, o ID do projeto. A recusa "References Project ID X, should be Y" compara esse campo com o projeto.
+- Nada mais mudou nos zips: o conteúdo de `overrides/`, a lista de mods e a versão são os mesmos.
 - Para usar outro nome de autor (ex.: seu usuário do CurseForge), rode `python -I scripts/cf_manifest.py --author NOME dist/*.zip` e ajuste `author` em `pack/pack.toml`.
 
 **Mods com distribuição por terceiros bloqueada (`allowModDistribution = false`):**

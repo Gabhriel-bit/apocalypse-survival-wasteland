@@ -2,7 +2,9 @@
 # Uso:
 #   python -I scripts/cf_manifest.py --author NOME [--project-id N] dist/*.zip
 # O packwiz exporta "author" vazio quando pack.toml não tem author, e "projectID": 0.
-# --project-id só é necessário se a moderação recusar com "Invalid manifest: References Project ID 0, should be Y".
+# O projeto no CurseForge é "Apocalypse Survival - Wasteland", Project ID 1893414. Todo export precisa de
+# --project-id 1893414, porque o packwiz não tem opção para esse campo e a moderação recusa
+# "Invalid manifest: References Project ID X, should be Y".
 import argparse, json, os, shutil, tempfile, zipfile
 
 ap = argparse.ArgumentParser()

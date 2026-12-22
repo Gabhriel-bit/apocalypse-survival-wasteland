@@ -1,6 +1,6 @@
 # Apocalypse Survival
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival: Wasteland"). Release 26.12.3.0 (histórico em `docs/CHANGELOG.md`).
+Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.3.0 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,
@@ -26,6 +26,9 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 cd pack
 ../tools/packwiz.exe refresh
 ../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.3.0.zip"
+cd ..
+# o packwiz sempre grava "projectID": 0; o CurseForge recusa se não for o ID do projeto
+python -I scripts/cf_manifest.py --project-id 1893414 "dist/Apocalypse Survival-26.12.3.0.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
