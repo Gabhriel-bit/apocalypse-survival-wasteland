@@ -1,52 +1,152 @@
 [
-	{
-		"entity": "minecraft:pillager",
-		"weight": 15,
-		"first_day": 0,
-		"last_day": 0
-	},
-	{
-		"entity": "minecraft:vindicator",
-		"weight": 10,
-		"first_day": 0,
-		"last_day": 0
-	},
-	{
-		"entity": "minecraft:witch",
-		"weight": 5,
-		"first_day": 20,
-		"last_day": 0
-	},
-	{
-		"entity": "minecraft:ravager",
-		"weight": 5,
-		"first_day": 30,
-		"last_day": 40
-	},
-	{
-		"entity": "minecraft:evoker",
-		"weight": 3,
-		"first_day": 40,
-		"last_day": 40
-	},
-	{
-		"entity": "minecraft:illusioner",
-		"weight": 5,
-		"first_day": 50,
-		"last_day": 0
-	},
-	{
-		"entity": "minecraft:ravager",
-		"weight": 3,
-		"first_day": 50,
-		"last_day": 0,
-		"nbt": "{Passengers:[{id:evoker}]}"
-	},
-	{
-		"entity": "minecraft:ravager",
-		"weight": 5,
-		"first_day": 50,
-		"last_day": 0,
-		"nbt": "{Passengers:[{id:pillager}]}"
-	}
+  {
+    "entity": "minecraft:zombie",
+    "weight": 40,
+    "first_day": 0,
+    "last_day": 41
+  },
+  {
+    "entity": "minecraft:zombie",
+    "weight": 28,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:husk",
+    "weight": 12,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "minecraft:zombie_villager",
+    "weight": 6,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:swampy",
+    "weight": 5,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:burned",
+    "weight": 5,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:frostbitten",
+    "weight": 5,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:mummy",
+    "weight": 4,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:zombie_lackey",
+    "weight": 4,
+    "first_day": 0,
+    "last_day": 0
+  },
+  {
+    "entity": "hordes:zombie_player",
+    "weight": 6,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:undead_miner",
+    "weight": 6,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:zap",
+    "weight": 4,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:crawler",
+    "weight": 10,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:blister_zombie",
+    "weight": 8,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:split_head_zombie",
+    "weight": 8,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:spitter",
+    "weight": 6,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:zombie_brute",
+    "weight": 4,
+    "first_day": 21,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:zombie_brute",
+    "weight": 4,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:rotten_mutant",
+    "weight": 4,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:mutant_zombie",
+    "weight": 3,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantmonsters:mutant_zombie",
+    "weight": 2,
+    "first_day": 42,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantszombies:mutant_brute",
+    "weight": 3,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "mutantmonsters:mutant_zombie",
+    "weight": 2,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:immortal",
+    "weight": 2,
+    "first_day": 70,
+    "last_day": 0
+  },
+  {
+    "entity": "rottencreatures:dead_beard",
+    "weight": 1,
+    "first_day": 70,
+    "last_day": 0
+  }
 ]

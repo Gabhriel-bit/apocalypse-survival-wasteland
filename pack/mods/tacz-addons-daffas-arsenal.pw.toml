@@ -1,0 +1,13 @@
+name = "[TACZ Addons] Daffa's Arsenal"
+filename = "daffas_arsenal-4.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b3edb5c8ba621c6bc4b500dc5eded4e81fc69e97"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10430434
+project-id = 1254350

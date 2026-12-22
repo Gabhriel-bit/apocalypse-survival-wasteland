@@ -50,6 +50,20 @@
 			x: 4.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["491E4DB2271CB8F5"]
+			description: ["Tier 1 (pistolas, revólveres simples e espingardas de bomba/cano duplo): ferro + chapa de latão + liga de andesito do Create, na Gun Smith Table. Monte qualquer arma. Dica: arma + poção na bancada = 12 tiros revestidos com o efeito da poção (cura fere zumbis!)."]
+			id: "53E62B48BFFB7BE3"
+			tasks: [{
+				count: 1L
+				id: "77B633786BC1E0E0"
+				item: { Count: 1b, id: "tacz:modern_kinetic_gun" }
+				type: "item"
+			}]
+			title: "Armas tier 1"
+			x: 6.0d
+			y: 0.0d
+		}
 	]
 	title: "Fase 1 - Create"
 }

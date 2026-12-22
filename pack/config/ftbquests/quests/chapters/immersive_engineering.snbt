@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["9052CF11A33C115E"]
+			dependencies: ["29A4B2EA0FAC006C"]
 			description: ["Ferramenta para montar as multiblocos do IE."]
 			id: "C8345B86C89FDCEA"
 			tasks: [{
@@ -48,6 +48,20 @@
 			}]
 			title: "Tijolos de alto-forno"
 			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["B8BE00AF44F30A95"]
+			description: ["Cano de arma do IE: libera o tier 3 (fuzis de batalha, DMRs, snipers de ferrolho, escopetas automáticas, magnums, lança-granadas, metralhadoras leves) = placas e lingotes de aço + componentes de aço e eletrônico do IE + cano. Miras 4x-6x e supressores também pedem peças do IE."]
+			id: "4FE56F57443D4BFF"
+			tasks: [{
+				count: 1L
+				id: "08094C262FED2085"
+				item: { Count: 1b, id: "immersiveengineering:gunpart_barrel" }
+				type: "item"
+			}]
+			title: "Armas tier 3"
+			x: 6.0d
 			y: 0.0d
 		}
 	]

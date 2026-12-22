@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["491E4DB2271CB8F5"]
+			dependencies: ["53E62B48BFFB7BE3"]
 			description: ["Coque de carvão para o alto-forno."]
 			id: "93786A1AC289B466"
 			tasks: [{
@@ -24,7 +24,7 @@
 		}
 		{
 			dependencies: ["93786A1AC289B466"]
-			description: ["Aço do TFMG: necessário para munição pesada (.308, .338, .50 BMG)."]
+			description: ["Aço do TFMG: necessário para munição pesada (.308, .338, .50 BMG, .500) e para as armas a partir do tier 2."]
 			id: "6E2BA5234E2D6DBC"
 			tasks: [{
 				count: 8L
@@ -48,6 +48,20 @@
 			}]
 			title: "Gasolina"
 			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["9052CF11A33C115E"]
+			description: ["Mecanismo de aço do TFMG: libera o tier 2 (submetralhadoras e fuzis de assalto leves) = aço + mecanismo de aço + mecanismo de precisão + chapa de latão."]
+			id: "29A4B2EA0FAC006C"
+			tasks: [{
+				count: 1L
+				id: "17DAD1783930C6A7"
+				item: { Count: 1b, id: "tfmg:steel_mechanism" }
+				type: "item"
+			}]
+			title: "Armas tier 2"
+			x: 6.0d
 			y: 0.0d
 		}
 	]

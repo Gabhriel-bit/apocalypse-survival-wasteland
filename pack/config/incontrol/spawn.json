@@ -1,0 +1,65 @@
+[
+  {
+    "dimension": [
+      "minecraft:overworld",
+      "lostcities:lostcity"
+    ],
+    "mob": [
+      "mutantszombies:mutant_zombie",
+      "mutantszombies:mutant_brute",
+      "mutantszombies:rotten_mutant",
+      "mutantmonsters:mutant_zombie",
+      "mutantmonsters:mutant_zombie_villager",
+      "rottencreatures:immortal",
+      "rottencreatures:dead_beard"
+    ],
+    "maxdaycount": 20,
+    "result": "deny"
+  },
+  {
+    "dimension": [
+      "minecraft:overworld",
+      "lostcities:lostcity"
+    ],
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:zombie_villager",
+      "minecraft:husk",
+      "minecraft:drowned",
+      "minecraft:zombie_horse",
+      "minecraft:zombified_piglin",
+      "minecraft:zoglin",
+      "hordes:zombie_player",
+      "hordes:drowned_player",
+      "hordes:husk_player",
+      "rottencreatures:burned",
+      "rottencreatures:frostbitten",
+      "rottencreatures:swampy",
+      "rottencreatures:undead_miner",
+      "rottencreatures:mummy",
+      "rottencreatures:zombie_lackey",
+      "rottencreatures:zap",
+      "rottencreatures:immortal",
+      "rottencreatures:dead_beard",
+      "mutantszombies:crawler",
+      "mutantszombies:blister_zombie",
+      "mutantszombies:split_head_zombie",
+      "mutantszombies:spitter",
+      "mutantszombies:zombie_brute",
+      "mutantszombies:mutant_zombie",
+      "mutantszombies:mutant_brute",
+      "mutantszombies:rotten_mutant",
+      "mutantmonsters:mutant_zombie",
+      "mutantmonsters:mutant_zombie_villager"
+    ],
+    "result": "default"
+  },
+  {
+    "dimension": [
+      "minecraft:overworld",
+      "lostcities:lostcity"
+    ],
+    "hostile": true,
+    "result": "deny"
+  }
+]

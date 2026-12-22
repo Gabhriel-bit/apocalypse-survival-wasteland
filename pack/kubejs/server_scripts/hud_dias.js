@@ -2,13 +2,36 @@
 // Mostra "Dia X" e "Próxima horda: dia Y", com Y = próximo múltiplo de 7.
 // Coerente com The Hordes (hordeSpawnDays=7, hordeSpawnVariation=0, hordeEventByPlayerTime=false):
 // o The Hordes conta o dia como floor(dayTime / 24000) e a horda começa às 18000 (meia-noite) do dia múltiplo de 7.
-// O Day Count (cliente) usa dayOffset=0 para mostrar o mesmo número.
+// Contador de dias no canto superior direito, logo abaixo do minimapa do Xaero (Painter do KubeJS).
+// O Day Count (cliente) não tem âncora à direita (só coordenadas absolutas), por isso o overlay dele
+// fica desligado em config/daycount-client.toml e o número é desenhado aqui.
+// Premissa de posição: minimapa do Xaero com tamanho e escala automáticos (padrão). Nesse modo a altura
+// do minimapa em pixels de GUI é ~0,24 x altura da tela em qualquer escala de GUI (2, 3, 4/auto), e as
+// linhas de informação embaixo dele (coordenadas) ocupam ~0,04. O texto vai em y = 0,30 x altura.
 
 const HUD_OBJ = 'apoc_hud'
 const HORDE_DAYS = 7
 const DAY_LENGTH = 24000
 let hudTick = 0
 let hudLines = []
+let hudPaintedDay = -1
+const HUD_DAY_Y = '$screenH * 0.30'
+
+function paintDay(player, day) {
+  player.paint({
+    apoc_dia: {
+      type: 'text',
+      text: '§eDia §f' + day,
+      alignX: 'right',
+      alignY: 'top',
+      x: -6,
+      y: HUD_DAY_Y,
+      scale: 1.5,
+      shadow: true,
+      draw: 'ingame'
+    }
+  })
+}
 
 function hudObjective(server) {
   const sb = server.scoreboard
@@ -35,6 +58,10 @@ function updateHud(server) {
     '§eDia §f' + day,
     next == day ? '§4§lHORDA HOJE À NOITE!' : '§cPróxima horda: §fdia ' + next
   ]
+  if (day != hudPaintedDay) {
+    server.players.forEach(p => paintDay(p, day))
+    hudPaintedDay = day
+  }
   if (String(lines) == String(hudLines)) return
   const sb = server.scoreboard
   // limpa todas as linhas (inclusive restos de um /reload anterior)
@@ -46,7 +73,16 @@ function updateHud(server) {
 
 ServerEvents.loaded(event => {
   hudLines = []
+  hudPaintedDay = -1
+  // Só zumbis: sem phantoms (insônia) e sem patrulhas de pillagers
+  event.server.runCommandSilent('gamerule doInsomnia false')
+  event.server.runCommandSilent('gamerule doPatrolSpawning false')
   updateHud(event.server)
+})
+
+PlayerEvents.loggedIn(event => {
+  const day = Math.floor(Number(event.server.overworld().getDayTime()) / DAY_LENGTH)
+  paintDay(event.player, day)
 })
 
 ServerEvents.tick(event => {

@@ -13,25 +13,30 @@ CH = [
    ("Liga de andesito", "A base de toda a maquinaria do Create.", "create:andesite_alloy", 4),
    ("Latão", "Latão libera as peças de precisão.", "create:brass_ingot", 4),
    ("Mesa de armeiro", "A Gun Smith Table exige latão e um mecanismo de precisão do Create.", "tacz:gun_smith_table", 1),
+   ("Armas tier 1", "Tier 1 (pistolas, revólveres simples e espingardas de bomba/cano duplo): ferro + chapa de latão + liga de andesito do Create, na Gun Smith Table. Monte qualquer arma. Dica: arma + poção na bancada = 12 tiros revestidos com o efeito da poção (cura fere zumbis!).", "tacz:modern_kinetic_gun", 1),
  ]),
  ("tfmg", "Fase 2 - The Factory Must Grow", "tfmg:steel_ingot", [
    ("Coque", "Coque de carvão para o alto-forno.", "tfmg:coal_coke", 8),
-   ("Aço", "Aço do TFMG: necessário para munição pesada (.308, .338, .50 BMG).", "tfmg:steel_ingot", 8),
+   ("Aço", "Aço do TFMG: necessário para munição pesada (.308, .338, .50 BMG, .500) e para as armas a partir do tier 2.", "tfmg:steel_ingot", 8),
    ("Gasolina", "Combustível para os veículos do Immersive Vehicles.", "tfmg:gasoline_bucket", 1),
+   ("Armas tier 2", "Mecanismo de aço do TFMG: libera o tier 2 (submetralhadoras e fuzis de assalto leves) = aço + mecanismo de aço + mecanismo de precisão + chapa de latão.", "tfmg:steel_mechanism", 1),
  ]),
  ("immersive_engineering", "Fase 3 - Immersive Engineering", "immersiveengineering:hammer", [
    ("Martelo de engenheiro", "Ferramenta para montar as multiblocos do IE.", "immersiveengineering:hammer", 1),
    ("Tijolos de coque", "Forno de coque do IE.", "immersiveengineering:cokebrick", 27),
    ("Tijolos de alto-forno", "Alto-forno do IE.", "immersiveengineering:blastbrick", 27),
+   ("Armas tier 3", "Cano de arma do IE: libera o tier 3 (fuzis de batalha, DMRs, snipers de ferrolho, escopetas automáticas, magnums, lança-granadas, metralhadoras leves) = placas e lingotes de aço + componentes de aço e eletrônico do IE + cano. Miras 4x-6x e supressores também pedem peças do IE.", "immersiveengineering:gunpart_barrel", 1),
  ]),
  ("mekanism_ae2", "Fase 4 - Mekanism e AE2", "mekanism:metallurgic_infuser", [
    ("Infusor metalúrgico", "Primeira máquina do Mekanism.", "mekanism:metallurgic_infuser", 1),
    ("Câmara de enriquecimento", "Dobra o minério.", "mekanism:enrichment_chamber", 1),
    ("Controlador ME", "O coração da rede do Applied Energistics 2.", "ae2:controller", 1),
+   ("Liga reforçada", "Ligas e circuitos avançados do Mekanism: base do tier 4 (snipers .338/.50, metralhadoras pesadas, minigun, RPG, miras 8x+ e térmica).", "mekanism:alloy_reinforced", 2),
+   ("Núcleo Mutante", "O tier 4 também exige Núcleo Mutante: cai de mutantes (Mutant Zombie, Mutant Brute, Rotten Mutant), do Immortal e do Dead Beard, e às vezes de zumbis mortos em noite de horda.", "kubejs:nucleo_mutante", 1),
  ]),
 ]
 os.makedirs(os.path.join(out, "chapters"), exist_ok=True)
-open(os.path.join(out, "data.snbt"), "w", encoding="utf-8").write('''{
+open(os.path.join(out, "data.snbt"), "w", encoding="utf-8", newline="\n").write('''{
 	default_autoclaim_rewards: "disabled"
 	default_consume_items: false
 	default_quest_disable_jei: false
@@ -53,7 +58,7 @@ open(os.path.join(out, "data.snbt"), "w", encoding="utf-8").write('''{
 	version: 13
 }
 ''' % qid("file"))
-open(os.path.join(out, "chapter_groups.snbt"), "w", encoding="utf-8").write("{\n\tchapter_groups: [ ]\n}\n")
+open(os.path.join(out, "chapter_groups.snbt"), "w", encoding="utf-8", newline="\n").write("{\n\tchapter_groups: [ ]\n}\n")
 prev_last = None
 for idx, (fn, title, icon, quests) in enumerate(CH):
     qs = []
@@ -79,7 +84,7 @@ for idx, (fn, title, icon, quests) in enumerate(CH):
 		}}''')
         prev = q
     prev_last = prev
-    open(os.path.join(out, "chapters", fn + ".snbt"), "w", encoding="utf-8").write(f'''{{
+    open(os.path.join(out, "chapters", fn + ".snbt"), "w", encoding="utf-8", newline="\n").write(f'''{{
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "{fn}"
