@@ -10,6 +10,16 @@ StartupEvents.registry('item', event => {
     .glow(true)
     .tooltip('§7Tecido mutante ainda pulsando.')
     .tooltip('§8Material das armas e miras de tier 4.')
+
+  // ---------- Matriz de Munição: munição na bancada comum / autocraft do AE2 ----------
+  // Ferramenta que não é gasta (as receitas usam keepIngredient, ver server_scripts/municao_ae2.js).
+  event.create('matriz_municao')
+    .displayName('Matriz de Munição')
+    .rarity('uncommon')
+    .maxStackSize(1)
+    .tooltip('§7Molde programável de cartuchos.')
+    .tooltip('§8Matriz + materiais da Gun Smith Table na bancada = lote de munição.')
+    .tooltip('§8Não é gasta: funciona em padrão de crafting do AE2 (Molecular Assembler).')
 })
 
 // ---------- Eventos de acerto das armas TaCZ ----------
@@ -70,8 +80,10 @@ ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Post', 
     const target = event.getHurtEntity()
     if (attacker == null || target == null || !attacker.isLiving() || !target.isLiving()) return
     const gun = attacker.getMainHandItem()
-    if (gun == null || gun.isEmpty() || !gun.hasTag()) return
-    const tag = gun.getTag()
+    if (gun == null || gun.isEmpty()) return
+    // gun.hasTag() no KubeJS é o teste de tag de item (kjs$hasTag), não de NBT; o NBT é .nbt
+    const tag = gun.nbt
+    if (tag == null) return
     if (!tag.contains('ApocPotion')) return
     const coating = tag.getCompound('ApocPotion')
     const potionId = coating.getString('Potion')

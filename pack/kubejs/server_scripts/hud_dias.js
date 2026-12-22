@@ -1,6 +1,7 @@
 // Apocalypse Survival - HUD de dias no sidebar (scoreboard)
-// Mostra "Dia X", "Próxima horda: dia Y" (Y = próximo múltiplo de 7) e o bônus atual dos zumbis
-// (mesma curva de dificuldade.js: +10% vida e +5% dano a cada 10 dias, teto no dia 150).
+// Mostra "Dia X", "Próxima horda: dia Y" (Y = próximo múltiplo de 7), o bônus atual dos zumbis
+// (mesma curva de dificuldade.js: +10% vida e +5% dano a cada 10 dias, teto no dia 150) e o tier do mundo
+// do Apotheosis (tier_mundo.js: sobe a cada 7 dias, junto com as hordas).
 // Coerente com The Hordes (hordeSpawnDays=7, hordeSpawnVariation=0, hordeEventByPlayerTime=false):
 // o The Hordes conta o dia como floor(dayTime / 24000) e a horda começa às 18000 (meia-noite) do dia múltiplo de 7.
 // Contador de dias no canto superior direito, logo abaixo do minimapa do Xaero (Painter do KubeJS).
@@ -59,7 +60,8 @@ function updateHud(server) {
   const lines = [
     '§eDia §f' + day,
     next == day ? '§4§lHORDA HOJE À NOITE!' : '§cPróxima horda: §fdia ' + next,
-    '§7Zumbis: §f+' + (passos * 10) + '% vida +' + (passos * 5) + '% dano'
+    '§7Zumbis: §f+' + (passos * 10) + '% vida +' + (passos * 5) + '% dano',
+    '§dTier ' + tierTexto(tierDoDia(day)) + ' §7(sorte +' + tierSorte(tierDoDia(day)) + ')'
   ]
   if (day != hudPaintedDay) {
     server.players.forEach(p => paintDay(p, day))
@@ -69,9 +71,9 @@ function updateHud(server) {
   const sb = server.scoreboard
   // limpa todas as linhas (inclusive restos de um /reload anterior)
   server.runCommandSilent('scoreboard players reset * ' + HUD_OBJ)
-  sb.getOrCreatePlayerScore(lines[0], obj).setScore(3)
-  sb.getOrCreatePlayerScore(lines[1], obj).setScore(2)
-  sb.getOrCreatePlayerScore(lines[2], obj).setScore(1)
+  for (let i = 0; i < lines.length; i++) {
+    sb.getOrCreatePlayerScore(lines[i], obj).setScore(lines.length - i)
+  }
   hudLines = lines
 }
 
