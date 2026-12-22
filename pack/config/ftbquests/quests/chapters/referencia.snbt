@@ -5,7 +5,7 @@
 	group: "819C26385F35D040"
 	icon: "minecraft:book"
 	id: "606D2B154F68C13C"
-	order_index: 9
+	order_index: 11
 	quest_links: [ ]
 	quests: [
 		{
@@ -24,7 +24,7 @@
 		}
 		{
 			dependencies: ["ADD1A5335DCDCCB9"]
-			description: ["Todo zumbi que nasce ganha vida, dano e armadura pelo dia: até o dia 150, +10% de vida e +5% de dano a cada 10 dias; depois, +4% e +2% a cada 10 dias até o dia 400 (+250% de vida, +125% de dano, +12 de armadura). Elites do Champions ficam mais comuns e mais fortes com os dias (até 30% no dia 300)."]
+			description: ["Todo zumbi que nasce ganha vida, dano e armadura pelo dia: até o dia 150, +10% de vida e +5% de dano a cada 10 dias; depois, +4% e +2% a cada 10 dias até o dia 400 (+250% de vida, +125% de dano, +12 de armadura). Elites do Champions ficam mais comuns e mais fortes com os dias (até 30% no dia 300). Piso por capítulo: depois do capítulo 2 os zumbis nascem no mínimo como no dia 20; 3 = dia 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250."]
 			id: "F560F3984D8838D9"
 			rewards: [
 				{ id: "D473F3DB1B21DB93", type: "xp", xp: 20 }

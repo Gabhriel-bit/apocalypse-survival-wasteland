@@ -43,7 +43,8 @@ const PROG_PROJETOS = [
   ['kubejs:projeto_armas_t3', 'cap3_ok'],
   ['kubejs:projeto_mekanism', 'cap3_ok'],
   ['kubejs:projeto_armas_t4', 'cap5_ok'],
-  ['kubejs:projeto_rede_me', 'cap5_ok']
+  ['kubejs:projeto_rede_me', 'cap5_ok'],
+  ['kubejs:projeto_escavadeira', 'cap3_ok']
 ]
 
 const $ProgLostCities = (() => {
@@ -170,7 +171,7 @@ function progCiclo(server, player) {
 // Progresso do MUNDO (usado pelo tier_mundo.js): o maior capítulo concluído por qualquer jogador. Nunca desce.
 function progMundoAtualiza(server, player) {
   let cap = 0
-  for (let n = 8; n >= 0; n--) {
+  for (let n = 10; n >= 0; n--) {
     if (player.stages.has('cap' + n + '_ok')) { cap = n; break }
   }
   let pd = server.persistentData

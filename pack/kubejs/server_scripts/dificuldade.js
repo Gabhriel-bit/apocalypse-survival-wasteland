@@ -7,6 +7,8 @@
 //      dias 0–150 (passo = floor(dia / 10), até 15):      vida +10%, dano +5%, armadura +0,5 por passo
 //      dias 150–400 (passo extra = floor((dia-150) / 10), até 25): vida +4%, dano +2%, armadura +0,18 por passo
 //      dia 150: vida +150%, dano +75%, armadura +7,5   |   dia 400 (teto): vida +250%, dano +125%, armadura +12
+//    Piso por capítulo concluído no mundo (DIF_PISO_CAPITULO): cap. 2 = dia 20, 3 = 40, 5 = 80, 7 = 130,
+//    8 = 170, 9 = 200, 10 = 250. NG+ (tier 6): +40% vida, +20% dano, +3 armadura e elites 40%.
 //    O Improved Mobs continua com a dificuldade dele (velocidade, resistência a knockback e a magia,
 //    equipamento, quebrar blocos), mas a escala de vida e dano dele foi zerada em
 //    config/improvedmobs/common.toml para não somar com esta.
@@ -28,6 +30,14 @@ const DIF_MAX_PASSOS_FASE2 = 25
 const DIF_VIDA_FASE2 = 0.04
 const DIF_DANO_FASE2 = 0.02
 const DIF_ARMADURA_FASE2 = 0.18
+// Piso por capítulo (26.12.5.0): quem avança rápido no livro enfrenta zumbis de um "dia mínimo", mesmo que o mundo
+// seja novo. [capítulo concluído no mundo (apoc_cap_mundo, progressao.js), dia mínimo para vida/dano/armadura]
+const DIF_PISO_CAPITULO = [[10, 250], [9, 200], [8, 170], [7, 130], [5, 80], [3, 40], [2, 20]]
+// NG+ (Protocolo Tier 6, lazaro.js): bônus somado ao do dia e elites mais fortes
+const DIF_NG_VIDA = 0.40
+const DIF_NG_DANO = 0.20
+const DIF_NG_ARMADURA = 3
+const DIF_NG_ELITE = [0, 0.40, [10, 20, 25, 25, 20]]
 
 let DIF_ZUMBIS = {}
 ;[
@@ -89,6 +99,30 @@ function difBonus(dia) {
     p * DIF_ARMADURA_POR_PASSO + q * DIF_ARMADURA_FASE2]
 }
 
+// dia usado na escala de vida/dano/armadura: o maior entre o dia do mundo e o piso do capítulo
+function difDiaPiso(server) {
+  let cap = server.persistentData.getInt('apoc_cap_mundo')
+  for (let i = 0; i < DIF_PISO_CAPITULO.length; i++) {
+    if (cap >= DIF_PISO_CAPITULO[i][0]) return DIF_PISO_CAPITULO[i][1]
+  }
+  return 0
+}
+
+function difDiaEfetivo(server) {
+  return Math.max(difDia(server), difDiaPiso(server))
+}
+
+function difNgPlus(server) {
+  return server.persistentData.getBoolean('apoc_ng_plus')
+}
+
+// bônus que vale agora para quem nasce (com piso e NG+). Usado também pelo hud_dias.js.
+function difBonusAtual(server) {
+  let b = difBonus(difDiaEfetivo(server))
+  if (difNgPlus(server)) return [b[0] + DIF_NG_VIDA, b[1] + DIF_NG_DANO, b[2] + DIF_NG_ARMADURA]
+  return b
+}
+
 function difElite(dia) {
   for (let i = 0; i < DIF_ELITES.length; i++) {
     if (dia >= DIF_ELITES[i][0]) return DIF_ELITES[i]
@@ -107,8 +141,7 @@ function difSorteiaTier(pesos) {
   return 1
 }
 
-function difAplicaAtributos(entity, dia) {
-  let b = difBonus(dia)
+function difAplicaAtributos(entity, b) {
   if (b[0] <= 0) return
   entity.modifyAttribute($Attributes.MAX_HEALTH, 'apoc_dif_vida', b[0], $Operation.MULTIPLY_BASE)
   entity.modifyAttribute($Attributes.ATTACK_DAMAGE, 'apoc_dif_dano', b[1], $Operation.MULTIPLY_BASE)
@@ -117,7 +150,7 @@ function difAplicaAtributos(entity, dia) {
 }
 
 function difTentaElite(entity, dia) {
-  let regra = difElite(dia)
+  let regra = difNgPlus(entity.server) ? DIF_NG_ELITE : difElite(dia)
   if (regra == null || Math.random() >= regra[1]) return
   try {
     let api = $ChampionsApi.get()
@@ -167,7 +200,7 @@ EntityEvents.spawned(event => {
   pd.putBoolean('apoc_dif', true)
   let dia = difDia(entity.server)
   pd.putInt('apoc_dif_dia', dia)
-  difAplicaAtributos(entity, dia)
+  difAplicaAtributos(entity, difBonusAtual(entity.server))
   if (!DIF_SEM_ELITE[id]) difTentaElite(entity, dia)
 })
 

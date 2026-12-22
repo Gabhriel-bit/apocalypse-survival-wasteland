@@ -1,0 +1,339 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "projeto_lazaro"
+	group: "F7AD94C5C7373E89"
+	icon: "kubejs:antigeno_lazaro"
+	id: "42C9E093F8779AA3"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0680C27200C825DD", "D44D1215D3E97240"]
+			description: ["Laboratório e rede prontos. Os mutantes carregam a resposta no próprio tecido: colete uma amostra de cada classe, decifre o vírus no Mekanism e siga o sinal até o laboratório de onde tudo começou."]
+			id: "95528D66A403348B"
+			rewards: [
+				{ id: "A1CFC42169FB2028", type: "xp", xp: 500 }
+				{ id: "E405B2AFDF8FBC2F", item: { Count: 1b, id: "kubejs:kit_coleta" }, type: "item" }
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "199B267B0636AF1C"
+				stage: "lazaro_liberado"
+				title: "Capítulos 7 e 8 concluídos"
+				type: "gamestage"
+			}]
+			title: "Projeto Lázaro"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["95528D66A403348B"]
+			description: ["Com o Kit de Coleta no inventário, mutantes abatidos por você podem deixar uma amostra de tecido (gasta 1 de durabilidade). Receita: chapas de HDPE, tesoura, 2 frascos e um circuito básico."]
+			id: "1BA46D381BFD80B0"
+			rewards: [
+				{ id: "39ED8A7857B560ED", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "AA64BBB44523000E"
+				item: { Count: 1b, id: "kubejs:kit_coleta" }
+				type: "item"
+			}]
+			title: "Kit de Coleta"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BA46D381BFD80B0", "985ACCCE0D65ABEA", "B2657295B7C86597", "D6D71D9169E72E37", "CDF65C8F3FD7F7F6", "DA947E938DD09725", "E3F3109BDCEF382C"]
+			description: ["As 6 amostras + 1 chapa de HDPE + 2 frascos de vidro na bancada."]
+			id: "CB8D13A5A73A8BDA"
+			rewards: [
+				{ id: "DF44DA53DC7EE52E", type: "xp", xp: 300 }
+				{ id: "EEFD7A337B9EBC2A", table_id: 884712955648925091L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "F8FC814D17D1AB68"
+				item: { Count: 1b, id: "kubejs:painel_amostras" }
+				type: "item"
+			}]
+			title: "Painel de Amostras"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["CB8D13A5A73A8BDA"]
+			description: ["Câmara de Injeção Química: Painel de Amostras + cloreto de hidrogênio = 4 Soros Brutos. Cloreto de hidrogênio: Infusor Químico com hidrogênio + cloro; os dois saem do Separador Eletrolítico (água dá hidrogênio e oxigênio; salmoura da Planta de Evaporação Térmica dá cloro e sódio)."]
+			id: "E97B2816EB717849"
+			rewards: [
+				{ id: "2447ABA128189031", type: "xp", xp: 300 }
+			]
+			tasks: [{
+				count: 4L
+				id: "5C4CE375BABF8C95"
+				item: { Count: 1b, id: "kubejs:soro_bruto" }
+				type: "item"
+			}]
+			title: "Soro Bruto"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["E97B2816EB717849"]
+			description: ["Câmara de Reação Pressurizada: Soro Bruto + água + oxigênio = Antígeno (sobra hidrogênio)."]
+			id: "7F812148F3DAC5EB"
+			rewards: [
+				{ id: "117E3240CC1879F0", type: "xp", xp: 400 }
+			]
+			tasks: [{
+				count: 2L
+				id: "F1F082133AACB513"
+				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
+				type: "item"
+			}]
+			title: "Antígeno Lázaro"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7F812148F3DAC5EB"]
+			description: ["Combinador: Antígeno + 2 frascos = 2 Vacinas. Clique direito com a vacina: cura a infecção do The Hordes e dá 20 minutos de imunidade."]
+			id: "2177BC9607C9FFE0"
+			rewards: [
+				{ id: "9897F4FD74A4DC54", type: "xp", xp: 500 }
+				{ id: "38056766014CFB83", table_id: 884712955648925091L, type: "random" }
+			]
+			tasks: [{
+				count: 2L
+				id: "64F0739E0D1DA01E"
+				item: { Count: 1b, id: "kubejs:vacina_prototipo" }
+				type: "item"
+			}]
+			title: "Vacina Protótipo"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2177BC9607C9FFE0"]
+			description: ["Use uma vacina (clique direito)."]
+			id: "A4A3C843AD177A89"
+			rewards: [
+				{ id: "4DBBB5A06A5228C5", type: "xp", xp: 100 }
+				{ id: "5E2722914A65EDED", count: 2, item: { Count: 1b, id: "kubejs:vacina_prototipo" }, type: "item" }
+			]
+			tasks: [{
+				id: "93CAC9C39F5A32F3"
+				stage: "vacina_usada"
+				title: "Usar uma Vacina Protótipo"
+				type: "gamestage"
+			}]
+			title: "Primeira dose"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A4A3C843AD177A89", "2177BC9607C9FFE0"]
+			description: ["Com 3 torres de rádio ativadas (capítulo 1: Usar 3 painéis de rádio) os sinais se cruzam num ponto: o laboratório onde o vírus nasceu. Completar esta quest entrega a bússola do sinal."]
+			id: "64A404D4D2FB3959"
+			rewards: [
+				{ id: "E66F0F71F051E9A7", type: "xp", xp: 500 }
+				{ id: "5A941E33503F061C", stage: "lab_sinal", type: "gamestage" }
+			]
+			tasks: [{
+				id: "6B50EC79E765EC4C"
+				stage: "torre_3"
+				title: "Usar 3 painéis de rádio"
+				type: "gamestage"
+			}]
+			title: "Triangulação"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["64A404D4D2FB3959"]
+			description: ["A bússola do sinal aponta para o Laboratório Zero (entre 2.200 e 2.600 blocos do spawn). Leve armas tier 4, muita munição, vacinas e blocos."]
+			id: "87CE803280DF2DDE"
+			rewards: [
+				{ id: "F56B8598C893670F", type: "xp", xp: 1000 }
+				{ id: "E7D020581A3E2F32", table_id: 884712955648925091L, type: "random" }
+				{ id: "C1E7EBA6FAB8B191", stage: "cap9_ok", type: "gamestage" }
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "3598438FFBC6AC80"
+				stage: "lab_coordenadas"
+				title: "Receber as coordenadas"
+				type: "gamestage"
+			}]
+			title: "O sinal do Laboratório Zero"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BA46D381BFD80B0"]
+			description: ["Rastejantes (Crawler). Chance de amostra com o kit no inventário."]
+			id: "985ACCCE0D65ABEA"
+			rewards: [
+				{ id: "CFB0F848B94A4436", type: "xp", xp: 120 }
+			]
+			tasks: [{
+				count: 1L
+				id: "FDC325868F69B8A6"
+				item: { Count: 1b, id: "kubejs:amostra_rastejante" }
+				type: "item"
+			}]
+			title: "Amostra: Rastejante"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["985ACCCE0D65ABEA"]
+			description: ["Cuspidores (Spitter). Chance de amostra com o kit no inventário."]
+			id: "B2657295B7C86597"
+			rewards: [
+				{ id: "7756DEACC5BE5337", type: "xp", xp: 120 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5C4AB378E986418D"
+				item: { Count: 1b, id: "kubejs:amostra_cuspidor" }
+				type: "item"
+			}]
+			title: "Amostra: Cuspidor"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["B2657295B7C86597"]
+			description: ["Zumbis bolhosos (Blister). Chance de amostra com o kit no inventário."]
+			id: "D6D71D9169E72E37"
+			rewards: [
+				{ id: "F2C12BA68C71D357", type: "xp", xp: 120 }
+			]
+			tasks: [{
+				count: 1L
+				id: "AA7867A333422EA6"
+				item: { Count: 1b, id: "kubejs:amostra_bolhoso" }
+				type: "item"
+			}]
+			title: "Amostra: Bolhoso"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["D6D71D9169E72E37"]
+			description: ["Zumbis de cabeça partida. Chance de amostra com o kit no inventário."]
+			id: "CDF65C8F3FD7F7F6"
+			rewards: [
+				{ id: "30BE6A317854395B", type: "xp", xp: 120 }
+			]
+			tasks: [{
+				count: 1L
+				id: "BF90E46DFBC27CF6"
+				item: { Count: 1b, id: "kubejs:amostra_cabeca_partida" }
+				type: "item"
+			}]
+			title: "Amostra: Cabeça Partida"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["CDF65C8F3FD7F7F6"]
+			description: ["Brutamontes (25-60%). Chance de amostra com o kit no inventário."]
+			id: "DA947E938DD09725"
+			rewards: [
+				{ id: "88EF236EE4964F14", type: "xp", xp: 250 }
+				{ id: "5F945BDD6689DB2F", table_id: 884712955648925091L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "0F4B6A71022356F6"
+				item: { Count: 1b, id: "kubejs:amostra_brutamontes" }
+				type: "item"
+			}]
+			title: "Amostra: Brutamontes"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["DA947E938DD09725"]
+			description: ["Zumbis Mutantes e Rotten Mutants (60-100%). Chance de amostra com o kit no inventário."]
+			id: "E3F3109BDCEF382C"
+			rewards: [
+				{ id: "D921A7CF7837B16B", type: "xp", xp: 250 }
+				{ id: "37A5350D423E06A7", table_id: 884712955648925091L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "F5C6B2C84452B32C"
+				item: { Count: 1b, id: "kubejs:amostra_gigante" }
+				type: "item"
+			}]
+			title: "Amostra: Mutante Gigante"
+			x: 7.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2177BC9607C9FFE0"]
+			description: ["Automatize a cadeia (padrões de processamento do AE2 nas máquinas do Mekanism)."]
+			id: "E9EA25DB0101BC8E"
+			optional: true
+			rewards: [
+				{ id: "AFE050F3DD41FEB6", type: "xp", xp: 400 }
+				{ id: "BACE01DDF5EE9C8F", table_id: 884712955648925091L, type: "random" }
+			]
+			tasks: [{
+				count: 16L
+				id: "719AF68303AC815F"
+				item: { Count: 1b, id: "kubejs:vacina_prototipo" }
+				type: "item"
+			}]
+			title: "Vacinas em escala"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["E9EA25DB0101BC8E"]
+			description: ["64 antígenos: a Cura Definitiva vai pedir muitos."]
+			id: "FBF22E39F0264DE0"
+			optional: true
+			rewards: [
+				{ id: "DC8390A7B674D88C", type: "xp", xp: 600 }
+				{ id: "457543C3304C5B5B", table_id: 737384752242868572L, type: "random" }
+			]
+			tasks: [{
+				count: 64L
+				id: "F662D5BF6C02B870"
+				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
+				type: "item"
+			}]
+			title: "Antígeno automatizado"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["FBF22E39F0264DE0"]
+			description: ["Brutamontes mutantes dão amostras com mais frequência."]
+			id: "2EFF680AFA0EE423"
+			optional: true
+			rewards: [
+				{ id: "53CDCB66A8A68AF2", type: "xp", xp: 400 }
+				{ id: "B58110CEB3D7DCFC", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				entity: "mutantszombies:mutant_brute"
+				id: "A788E4D1743C268E"
+				type: "kill"
+				value: 10L
+			}]
+			title: "Caçada de brutamontes"
+			x: 3.0d
+			y: 3.0d
+		}
+	]
+	subtitle: ["A pesquisa da cura: amostras, vacina e o sinal do Laboratório Zero"]
+	title: "9 · Projeto Lázaro"
+}

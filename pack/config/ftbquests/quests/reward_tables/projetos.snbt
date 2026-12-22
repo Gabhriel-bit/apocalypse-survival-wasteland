@@ -10,6 +10,7 @@
 		{ item: { Count: 1b, id: "kubejs:projeto_mekanism" } }
 		{ item: { Count: 1b, id: "kubejs:projeto_rede_me" } }
 		{ item: { Count: 1b, id: "kubejs:projeto_armas_t4" } }
+		{ item: { Count: 1b, id: "kubejs:projeto_escavadeira" } }
 	]
 	title: "Planta aleatória"
 }

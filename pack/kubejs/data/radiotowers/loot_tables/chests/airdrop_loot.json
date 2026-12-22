@@ -416,7 +416,7 @@
       "entries": [
         {
           "type": "minecraft:empty",
-          "weight": 88
+          "weight": 87
         },
         {
           "type": "minecraft:item",
@@ -451,6 +451,11 @@
         {
           "type": "minecraft:item",
           "name": "kubejs:projeto_armas_t4",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_escavadeira",
           "weight": 1
         }
       ]

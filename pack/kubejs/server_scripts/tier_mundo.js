@@ -18,14 +18,15 @@
 //   Tier 3 Ascensão  sorte +4  -> mythic 10%, epic 12,5%
 //   Tier 4 Cume      sorte +6  -> mythic 12%, epic 14%
 //   Tier 5 Pináculo  sorte +8  -> mythic 14%, epic 15%
+//   Tier 6 Abismo    sorte +10 -> só com o NG+ ligado (Protocolo Tier 6, lazaro.js)
 // Os bosses de superfície do Overworld têm raridade limitada a uncommon–rare pelos JSON do Apotheosis; épicos e
 // míticos só no Nether e no End.
 // A sorte também melhora um pouco o loot vanilla que usa "quality" (baús, pesca), como qualquer fonte de sorte.
 
 const TIER_DIAS_INICIO = [0, 30, 90, 180, 300]      // dia em que começa cada tier (1..5)
 const TIER_POR_CAPITULO = [[8, 5], [7, 4], [5, 3], [3, 2]]   // [capítulo concluído, tier]
-const TIER_NOMES = ['Refúgio', 'Fronteira', 'Ascensão', 'Cume', 'Pináculo']
-const TIER_SORTE = [0, 2, 4, 6, 8]
+const TIER_NOMES = ['Refúgio', 'Fronteira', 'Ascensão', 'Cume', 'Pináculo', 'Abismo']
+const TIER_SORTE = [0, 2, 4, 6, 8, 10]   // tier 6 = NG+ (Protocolo Tier 6, lazaro.js)
 const TIER_MOD = 'apoc_tier_sorte'
 const $TierUUID = Java.loadClass('java.util.UUID')
 const $TierModifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier')
@@ -52,6 +53,7 @@ function tierDoProgresso(server) {
 
 // tier valendo agora (usado também pelo hud_dias.js)
 function tierAtual(server) {
+  if (server.persistentData.getBoolean('apoc_ng_plus')) return 6
   return Math.max(tierDoDia(tierDia(server)), tierDoProgresso(server))
 }
 

@@ -4,8 +4,8 @@
 #
 # 26.12.5.0: campanha "Projeto Lázaro" (capítulos 0-8) + capítulo de referência. O conteúdo fica nas tabelas
 # abaixo (CAPITULOS); o gerador cuida de IDs, dependências, posições, recompensas e validação dos IDs de item.
-# Os capítulos 9-10 (Projeto Lázaro / Paciente Zero) entram em feature/boss-final, presos ao stage
-# "lazaro_liberado" (progressao.js) e às torres (stage torre_3).
+# Capítulos 9-10 (Projeto Lázaro / Paciente Zero, feature/boss-final): presos ao stage "lazaro_liberado"
+# (progressao.js) e às torres (stage torre_3); a lógica do chefe e do Último Amanhecer fica em lazaro.js.
 #
 # Tarefas:   I(item, n)  K(entidade, n)  S(stage, rótulo)  C()  ST(estrutura)  STAT(stat, n)
 # Recompensas: XP(n)  IT(item, n)  TAB(tabela)  STG(stage)
@@ -143,7 +143,11 @@ TABELAS = {
     'projetos': ('Planta aleatória', [
         ('kubejs:projeto_armas_t2', 1, 3), ('kubejs:projeto_refinaria', 1, 2), ('kubejs:projeto_alto_forno', 1, 2),
         ('kubejs:projeto_armas_t3', 1, 2), ('kubejs:projeto_mekanism', 1, 1), ('kubejs:projeto_rede_me', 1, 1),
-        ('kubejs:projeto_armas_t4', 1, 1)]),
+        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1)]),
+    'lazaro': ('Suprimentos do Projeto Lázaro', [
+        ('kubejs:vacina_prototipo', 2, 3), ('kubejs:antigeno_lazaro', 4, 3), ('mekanism:hdpe_sheet', 8, 2),
+        ('mekanism:elite_control_circuit', 2, 2), ('kubejs:nucleo_mutante', 2, 2), ('legendarysurvivaloverhaul:medkit', 2, 2),
+        ('apotheosis:epic_material', 1, 1)]),
 }
 
 # ------------------------------------------------------------------ campanha
@@ -257,7 +261,7 @@ cap('engrenagens', '2 · Engrenagens', 'create:cogwheel', 'campanha', 'Create: a
         ('ventilador', 'Lavagem e defumação', 'Ventilador encapsulado: lava minério com água, cozinha com fogo.', [I('create:encased_fan', 2)], [XP(50)], {}),
         ('serra', 'Serra e broca', 'Serra e broca mecânicas para contraptions.', [I('create:mechanical_saw'), I('create:mechanical_drill')], [XP(50)], {}),
         ('bico', 'Bico e dreno', 'Encher e esvaziar itens com fluido.', [I('create:spout'), I('create:item_drain')], [XP(50)], {}),
-        ('montador', 'Montador mecânico', 'Mechanical Crafters fazem receitas grandes sozinhos.', [I('create:mechanical_crafter', 9)], [XP(100)], {'dep': ['precisao']}),
+        ('montador', 'Montador mecânico', 'Mechanical Crafters fazem receitas grandes sozinhos. Receita mais cara neste pack: válvulas + mecanismo de precisão + carcaça de latão = 2. A carcaça de latão pede chapa de latão (prensa), não lingote.', [I('create:mechanical_crafter', 9)], [XP(100)], {'dep': ['precisao']}),
     ]),
     ('latao', [
         ('alternador', 'Eletricidade', 'Create Crafts & Additions: o alternador transforma rotação em FE.', [I('createaddition:alternator')], [XP(80)], {}),
@@ -308,14 +312,14 @@ cap('aco_petroleo', '3 · Aço e Petróleo', 'tfmg:steel_ingot', 'campanha', 'Th
 # ---------------- 4. Estradas Mortas (veículos)
 cap('estradas_mortas', '4 · Estradas Mortas', 'mts:mts.wrench', 'campanha', 'Veículos e expedições', [
     ('aco_petroleo/combustiveis', [
-        ('bancada', 'Oficina de veículos', 'Bancadas do Immersive Vehicles: veículos, motores e rodas.', [I('mts:mts.vehiclebench'), I('mts:mts.enginebench'), I('mts:mts.wheelbench')], [XP(80)], {'forma': 'gear'}),
+        ('bancada', 'Oficina de veículos', 'Bancadas do Immersive Vehicles: veículos, motores e rodas. Os parafusos (2 parafusos do TFMG = 4) e as velas de ignição (vela do TFMG = 2) dos veículos saem de peças do TFMG.', [I('mts:mts.vehiclebench'), I('mts:mts.enginebench'), I('mts:mts.wheelbench')], [XP(80)], {'forma': 'gear'}),
         ('assentos', 'Bancos e chave inglesa', 'Bancada de bancos e a chave inglesa do Immersive Vehicles.', [I('mts:mts.seatbench'), I('mts:mts.wrench')], [XP(60)], {}),
         ('dirigir', 'Pé na estrada', 'Monte um veículo e dirija.', [S('veiculo', 'Dirigir um veículo')], [XP(200), TAB('industria')], {}),
         ('bomba', 'Posto de gasolina', 'Bomba de combustível e galão.', [I('mts:mts.fuelpump'), I('mts:mts.jerrycan')], [XP(80)], {}),
         ('exp2000', 'Expedição', 'Vá a 2.000 blocos do spawn.', [S('expedicao_2000', '2.000 blocos do spawn')], [XP(250), TAB('projetos')], {'forma': 'hexagon'}),
     ]),
     ('bancada', [
-        ('casco', 'Casco e motor', 'Peças do Immersive Aircraft.', [I('immersive_aircraft:hull', 4), I('immersive_aircraft:engine')], [XP(80)], {}),
+        ('casco', 'Casco e motor', 'Peças do Immersive Aircraft. O motor pede vela de ignição e ferro fundido do TFMG.', [I('immersive_aircraft:hull', 4), I('immersive_aircraft:engine')], [XP(80)], {}),
         ('helice', 'Hélice', 'Hélice e vela.', [I('immersive_aircraft:propeller'), I('immersive_aircraft:sail', 2)], [XP(60)], {}),
         ('biplano', 'Biplano', 'Um biplano para cruzar o mapa.', [I('immersive_aircraft:biplane')], [XP(150)], {}),
         ('voar', 'Primeiro voo', 'Decole.', [S('aviao', 'Pilotar uma aeronave')], [XP(200), TAB('apotheosis')], {}),
@@ -348,7 +352,8 @@ cap('engenharia_guerra', '5 · Engenharia de Guerra', 'immersiveengineering:hamm
         ('engenharia', 'Blocos de engenharia', 'Blocos de engenharia leve e pesada: a base das multiblocos.', [I('immersiveengineering:light_engineering', 8), I('immersiveengineering:heavy_engineering', 8)], [XP(100)], {}),
         ('moldes', 'Prensa de metal', 'Moldes da prensa de metal (chapa e fio).', [I('immersiveengineering:mold_plate'), I('immersiveengineering:mold_wire')], [XP(80)], {}),
         ('eletrodo', 'Forno a arco', 'Eletrodos de grafite para o forno a arco.', [I('immersiveengineering:graphite_electrode', 4)], [XP(150)], {'opcional': True}),
-        ('amostra', 'Sondagem', 'Sonda de amostra e uma amostra de veio mineral (para a escavadeira).', [I('immersiveengineering:sample_drill'), I('immersiveengineering:coresample')], [XP(100)], {}),
+        ('amostra', 'Sondagem', 'Sonda de amostra e uma amostra de veio mineral (para a escavadeira).', [I('immersiveengineering:sample_drill'), I('immersiveengineering:coresample')], [XP(100), IT('kubejs:projeto_escavadeira')], {}),
+        ('escavadeira', 'Escavadeira', 'A Escavadeira do IE (com a roda de caçambas) minera os veios da sondagem sem parar. Só monta com o Projeto: Escavadeira no inventário na hora do martelo (não é gasto).', [S('escavadeira', 'Montar a Escavadeira')], [XP(400), TAB('industria')], {'opcional': True}),
     ]),
     ('componentes', [
         ('torreta', 'Torreta', 'Torreta de tiro do IE: defesa automática da base.', [I('immersiveengineering:turret_gun')], [XP(200)], {}),
@@ -483,7 +488,7 @@ cap('a_rede', '8 · A Rede', 'ae2:controller', 'campanha', 'Applied Energistics 
         ('barramentos', 'Barramentos', 'Barramentos de importação, exportação e armazenamento.', [I('ae2:import_bus'), I('ae2:export_bus'), I('ae2:storage_bus')], [XP(100)], {}),
         ('interface', 'Interface', 'Interface ME e emissor de nível.', [I('ae2:interface'), I('ae2:level_emitter')], [XP(80)], {}),
         ('semfio', 'Sem fio', 'Ponto de acesso e terminal sem fio.', [I('ae2:wireless_access_point'), I('ae2:wireless_terminal')], [XP(150)], {}),
-        ('celula64', 'Célula de 64k', 'Célula de 64k.', [I('ae2:item_storage_cell_64k')], [XP(200)], {'dep': ['celulas']}),
+        ('celula64', 'Célula de 64k', 'Célula de 64k. Os componentes de 64k e 256k pedem 2 processadores de engenharia cada.', [I('ae2:item_storage_cell_64k')], [XP(200)], {'dep': ['celulas']}),
     ]),
     ('montadora', [
         ('expattern', 'ExtendedAE', 'Pattern provider e interface estendidos.', [I('expatternprovider:ex_pattern_provider'), I('expatternprovider:ex_interface')], [XP(200)], {}),
@@ -493,11 +498,58 @@ cap('a_rede', '8 · A Rede', 'ae2:controller', 'campanha', 'Applied Energistics 
     ]),
 ])
 
+
+# ---------------- 9. Projeto Lázaro (pesquisa da cura)
+AMOSTRAS = [('rastejante', 'Rastejante', 'mutantszombies:crawler', 'Rastejantes (Crawler)'),
+            ('cuspidor', 'Cuspidor', 'mutantszombies:spitter', 'Cuspidores (Spitter)'),
+            ('bolhoso', 'Bolhoso', 'mutantszombies:blister_zombie', 'Zumbis bolhosos (Blister)'),
+            ('cabeca_partida', 'Cabeça Partida', 'mutantszombies:split_head_zombie', 'Zumbis de cabeça partida'),
+            ('brutamontes', 'Brutamontes', 'mutantszombies:zombie_brute', 'Brutamontes (25-60%)'),
+            ('gigante', 'Mutante Gigante', 'mutantmonsters:mutant_zombie', 'Zumbis Mutantes e Rotten Mutants (60-100%)')]
+cap('projeto_lazaro', '9 · Projeto Lázaro', 'kubejs:antigeno_lazaro', 'campanha', 'A pesquisa da cura: amostras, vacina e o sinal do Laboratório Zero', [
+    ('a_rede/final', [
+        ('inicio', 'Projeto Lázaro', 'Laboratório e rede prontos. Os mutantes carregam a resposta no próprio tecido: colete uma amostra de cada classe, decifre o vírus no Mekanism e siga o sinal até o laboratório de onde tudo começou.', [S('lazaro_liberado', 'Capítulos 7 e 8 concluídos')], [XP(500), IT('kubejs:kit_coleta')], {'forma': 'gear', 'tamanho': 1.5, 'dep': ['laboratorio/final']}),
+        ('kit', 'Kit de Coleta', 'Com o Kit de Coleta no inventário, mutantes abatidos por você podem deixar uma amostra de tecido (gasta 1 de durabilidade). Receita: chapas de HDPE, tesoura, 2 frascos e um circuito básico.', [I('kubejs:kit_coleta')], [XP(100)], {}),
+        ('painel', 'Painel de Amostras', 'As 6 amostras + 1 chapa de HDPE + 2 frascos de vidro na bancada.', [I('kubejs:painel_amostras')], [XP(300), TAB('lazaro')], {'dep': ['amostra_' + a[0] for a in AMOSTRAS]}),
+        ('soro', 'Soro Bruto', 'Câmara de Injeção Química: Painel de Amostras + cloreto de hidrogênio = 4 Soros Brutos. Cloreto de hidrogênio: Infusor Químico com hidrogênio + cloro; os dois saem do Separador Eletrolítico (água dá hidrogênio e oxigênio; salmoura da Planta de Evaporação Térmica dá cloro e sódio).', [I('kubejs:soro_bruto', 4)], [XP(300)], {}),
+        ('antigeno', 'Antígeno Lázaro', 'Câmara de Reação Pressurizada: Soro Bruto + água + oxigênio = Antígeno (sobra hidrogênio).', [I('kubejs:antigeno_lazaro', 2)], [XP(400)], {}),
+        ('vacina', 'Vacina Protótipo', 'Combinador: Antígeno + 2 frascos = 2 Vacinas. Clique direito com a vacina: cura a infecção do The Hordes e dá 20 minutos de imunidade.', [I('kubejs:vacina_prototipo', 2)], [XP(500), TAB('lazaro')], {}),
+        ('dose', 'Primeira dose', 'Use uma vacina (clique direito).', [S('vacina_usada', 'Usar uma Vacina Protótipo')], [XP(100), IT('kubejs:vacina_prototipo', 2)], {}),
+        ('sinal', 'Triangulação', 'Com 3 torres de rádio ativadas (capítulo 1: Usar 3 painéis de rádio) os sinais se cruzam num ponto: o laboratório onde o vírus nasceu. Completar esta quest entrega a bússola do sinal.', [S('torre_3', 'Usar 3 painéis de rádio')], [XP(500), STG('lab_sinal')], {'dep': ['vacina']}),
+        ('coordenadas', 'O sinal do Laboratório Zero', 'A bússola do sinal aponta para o Laboratório Zero (entre 2.200 e 2.600 blocos do spawn). Leve armas tier 4, muita munição, vacinas e blocos.', [S('lab_coordenadas', 'Receber as coordenadas')], [XP(1000), TAB('lazaro'), STG('cap9_ok')], {'forma': 'hexagon', 'tamanho': 1.5}),
+    ]),
+    ('kit', [
+        ('amostra_' + a[0], 'Amostra: ' + a[1], '%s. Chance de amostra com o kit no inventário.' % a[3], [I('kubejs:amostra_' + a[0])], [XP(120 if i < 4 else 250)] + ([TAB('lazaro')] if i >= 4 else []), {}) for i, a in enumerate(AMOSTRAS)
+    ]),
+    ('vacina', [
+        ('vacinas', 'Vacinas em escala', 'Automatize a cadeia (padrões de processamento do AE2 nas máquinas do Mekanism).', [I('kubejs:vacina_prototipo', 16)], [XP(400), TAB('lazaro')], {'opcional': True}),
+        ('antigenos', 'Antígeno automatizado', '64 antígenos: a Cura Definitiva vai pedir muitos.', [I('kubejs:antigeno_lazaro', 64)], [XP(600), TAB('laboratorio')], {'opcional': True}),
+        ('caca', 'Caçada de brutamontes', 'Brutamontes mutantes dão amostras com mais frequência.', [K('mutantszombies:mutant_brute', 10)], [XP(400), TAB('apotheosis')], {'opcional': True}),
+    ]),
+])
+
+# ---------------- 10. Paciente Zero (final)
+cap('paciente_zero', '10 · Paciente Zero', 'kubejs:amostra_mae', 'campanha', 'O Laboratório Zero, o chefe, a Cura Definitiva e o Último Amanhecer', [
+    ('projeto_lazaro/coordenadas', [
+        ('chegada', 'Laboratório Zero', 'Siga a bússola do sinal. O laboratório aparece quando você chega a uns 50 blocos dele.', [S('lab_chegou', 'Chegar ao Laboratório Zero')], [XP(500), TAB('lazaro')], {'forma': 'gear', 'tamanho': 1.5}),
+        ('arena', 'O tanque quebrado', 'Entre no laboratório: o Paciente Zero acorda quando alguém chega perto do tanque de contenção no centro.', [S('lab_arena', 'Entrar na arena')], [XP(200)], {}),
+        ('chefe', 'Paciente Zero', 'Vida fixa altíssima e um teto de dano por golpe e por segundo: armas tier 4 e paciência. Fase 1: chama rastejantes e cuspidores. Fase 2 (2/3 da vida): fica imune até as 4 pústulas brilhantes morrerem e chama uma onda. Fase 3 (1/3): fúria, mais rápido e mais forte, e cada golpe infecta (leve vacinas!). Se fugir, a vida dele não volta.', [S('paciente_zero', 'Derrotar o Paciente Zero')], [XP(3000), TAB('apotheosis'), TAB('apotheosis'), IT('apotheosis:mythic_material')], {'forma': 'hexagon', 'tamanho': 2.0}),
+        ('mae', 'Amostra-Mãe', 'A cepa original. É catalisador: não é gasta nas receitas da Cultura Viral e da Cura Definitiva. Perdeu? Revanche: um dia depois da última morte, agache no centro da arena.', [I('kubejs:amostra_mae')], [XP(300)], {}),
+        ('cultura', 'Cultura Viral', 'Amostra-Mãe + 7 carnes podres + Núcleo Mutante = 4 culturas. Câmara de Injeção Química: cultura + cloreto de hidrogênio = 2 Soros Brutos.', [I('kubejs:cultura_viral', 16)], [XP(400)], {}),
+        ('cura', 'Cura Definitiva', 'Amostra-Mãe + 4 Antígenos + 2 chapas de HDPE + 2 circuitos elite = 4 doses. Uma dose cura e dá 2 dias de imunidade.', [I('kubejs:cura_definitiva', 4)], [XP(600), TAB('lazaro')], {}),
+        ('sintese', 'Síntese em escala', '64 doses. Faça no autocraft do AE2: padrão de crafting com a Amostra-Mãe (o Molecular Assembler devolve ela para a rede) e padrões de processamento para o soro e o antígeno.', [I('kubejs:cura_definitiva', 64)], [XP(1500), IT('kubejs:sinalizador_amanhecer'), STG('cura_sintetizada')], {'forma': 'hexagon'}),
+        ('noite1', 'O Último Amanhecer: 1ª noite', 'Use o Sinalizador na base (clique direito). Nas próximas 3 noites seguidas a transmissão atrai a horda máxima (10 ondas do The Hordes de 30 zumbis + mutantes gigantes por noite). Fique a até 128 blocos da base, online e vivo a noite toda: se cair, a contagem volta a zero na noite seguinte. Não dá para dormir.', [S('amanhecer_1', 'Sobreviver à 1ª noite')], [XP(1000)], {}),
+        ('noite2', 'O Último Amanhecer: 2ª noite', 'Mais uma noite.', [S('amanhecer_2', 'Sobreviver à 2ª noite')], [XP(1500)], {}),
+        ('final', 'O Último Amanhecer', 'A terceira manhã. A fórmula está no ar: imunidade permanente à infecção, o título [Lázaro], o troféu e o Protocolo Tier 6.', [S('amanhecer_ok', 'Sobreviver às 3 noites')], [XP(5000), TAB('apotheosis'), STG('cap10_ok')], {'forma': 'gear', 'tamanho': 2.0}),
+        ('ngplus', 'Tier 6 (NG+)', 'Opcional: agache e clique com o Protocolo Tier 6 para ligar o NG+ do mundo. Tier 6 do Apotheosis (sorte +10), zumbis +40% de vida e +20% de dano além da curva, elites em 40% (20% tier 5). Não tem volta.', [S('ng_plus', 'Ligar o NG+')], [XP(500)], {'opcional': True}),
+    ]),
+])
+
 # ---------------- Referência
 cap('referencia', 'Manual de sobrevivência', 'minecraft:book', 'referencia', 'Como o pack funciona (marque para ganhar XP)', [
     (None, [
         ('dias', 'Dias e hordas', 'Um dia do jogo leva 20 minutos (13 se dormir à noite). A horda vem a cada 7 dias à meia-noite, cresce 8 zumbis por semana até o dia 125 e depois 4 por semana até 300 no dia 370; nunca mais de 250 vivos ao mesmo tempo. O sidebar mostra o dia, a próxima horda, o bônus dos zumbis e o tier do mundo.', [C()], [XP(20)], {}),
-        ('curva', 'Dificuldade', 'Todo zumbi que nasce ganha vida, dano e armadura pelo dia: até o dia 150, +10% de vida e +5% de dano a cada 10 dias; depois, +4% e +2% a cada 10 dias até o dia 400 (+250% de vida, +125% de dano, +12 de armadura). Elites do Champions ficam mais comuns e mais fortes com os dias (até 30% no dia 300).', [C()], [XP(20)], {}),
+        ('curva', 'Dificuldade', 'Todo zumbi que nasce ganha vida, dano e armadura pelo dia: até o dia 150, +10% de vida e +5% de dano a cada 10 dias; depois, +4% e +2% a cada 10 dias até o dia 400 (+250% de vida, +125% de dano, +12 de armadura). Elites do Champions ficam mais comuns e mais fortes com os dias (até 30% no dia 300). Piso por capítulo: depois do capítulo 2 os zumbis nascem no mínimo como no dia 20; 3 = dia 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.', [C()], [XP(20)], {}),
         ('tier', 'Tier do mundo', 'O tier do Apotheosis (sorte para afixos, gemas e bosses) é o maior entre o tier pelos dias (30, 90, 180, 300) e o tier pelo livro (capítulos 3, 5, 7 e 8 concluídos por qualquer jogador). Quem corre na tecnologia enfrenta tier alto mais cedo.', [C()], [XP(20)], {}),
         ('armas', 'Tiers das armas', 'T1 Create (ferro, latão) · T2 TFMG (aço, mecanismos) · T3 Immersive Engineering (chapas, componentes, cano) · T4 Mekanism (ligas, circuitos) + Núcleo Mutante. T2-T4 gastam um Kit de Armeiro, que pede o Projeto do tier.', [C()], [XP(20)], {}),
         ('projetos', 'Projetos', 'Projetos (blueprints) são catalisadores: voltam inteiros, também no autocraft do AE2. Origens: quests, prédios limpos (30%), airdrops, bosses (100%) e minibosses (35%) do Apotheosis. Sem sorte: redesenho na bancada (livro e pena + materiais do tier) e cópia (Projeto + papel + tinta + lápis = 2).', [C()], [XP(20)], {}),
@@ -522,6 +574,8 @@ def valida():
         kube |= {'kubejs:' + x for x in re.findall(r"event\.create\('([a-z0-9_]+)'", t)}
         kube |= {'kubejs:projeto_' + x for x in re.findall(r"\bP\('([a-z0-9_]+)'", t)}
         kube |= {'kubejs:kit_armeiro_t' + x for x in re.findall(r"\bK\((\d)", t)}
+        kube |= {'kubejs:amostra_' + x for x in re.findall(r"\bA\('([a-z0-9_]+)'", t)}
+        kube |= {'kubejs:' + x for x in re.findall(r"\bS\('([a-z0-9_]+)'", t)}
         kube |= {'kubejs:' + x for x in re.findall(r'R\("(ammo_matrix_recipe_[a-z0-9_]+)"', t)}
     kube.add('kubejs:ammo_matrix')
     faltando = sorted(i for i in USADOS if not i.startswith('minecraft:') and i not in conhecidos and i not in kube)

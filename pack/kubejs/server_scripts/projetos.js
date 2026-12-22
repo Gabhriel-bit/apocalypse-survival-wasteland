@@ -13,6 +13,12 @@
 //   Carcaça de Aço do Mekanism pede componente de aço do IE
 //   Inscriber do AE2 pede liga reforçada do Mekanism
 //   Fábricas e instaladores Elite/Ultimate do Mekanism pedem 2 Núcleos Mutantes (no lugar do ouro/diamante)
+// Custos de automação e veículos (26.12.5.0, feature/boss-final):
+//   Immersive Vehicles (MTS Official Pack): parafusos e velas de ignição saem de peças do TFMG
+//   Motor do Immersive Aircraft: vela de ignição e ferro fundido do TFMG
+//   Mechanical Crafter: + mecanismo de precisão (2 por receita, eram 3); Brass Casing: chapa de latão (era lingote)
+//   Componentes de célula 64k e 256k do AE2: + 2 processadores de engenharia
+//   Escavadeira do IE: Projeto: Escavadeira no inventário ao montar (startup_scripts/lazaro_eventos.js)
 // Rotas sem sorte para todo Projeto: "redesenho" (livro + materiais do próprio tier) e cópia (Projeto + papel + tinta).
 
 ServerEvents.recipes(event => {
@@ -160,6 +166,61 @@ ServerEvents.recipes(event => {
     }).id('apocalypse:gates/tier_installer_' + n[0])
   })
 
+  // ---------- Veículos: peças do TFMG ----------
+  event.remove({ id: 'mtsofficialpack:screws' })
+  event.shapeless(Item.of('mts:mtsofficialpack.screws', 4), ['tfmg:screw', 'tfmg:screw']).id('apocalypse:gates/mts_screws')
+  event.remove({ id: 'mtsofficialpack:sparkplug' })
+  event.shapeless(Item.of('mts:mtsofficialpack.sparkplug', 2), ['tfmg:spark_plug', '#forge:nuggets/iron']).id('apocalypse:gates/mts_sparkplug')
+  event.remove({ id: 'immersive_aircraft:engine' })
+  event.shaped('immersive_aircraft:engine', [
+    ' S ',
+    'PFP',
+    'CIC'
+  ], {
+    S: 'tfmg:spark_plug',
+    P: 'minecraft:piston',
+    F: 'minecraft:blast_furnace',
+    C: 'tfmg:cast_iron_ingot',
+    I: 'immersive_aircraft:boiler'
+  }).id('apocalypse:gates/aircraft_engine')
+
+  // ---------- Create: automação mais cara ----------
+  event.remove({ id: 'create:crafting/kinetics/mechanical_crafter' })
+  event.shaped(Item.of('create:mechanical_crafter', 2), [
+    'BPB',
+    ' C ',
+    ' R '
+  ], {
+    B: 'create:electron_tube',
+    P: 'create:precision_mechanism',
+    C: 'create:brass_casing',
+    R: 'minecraft:crafting_table'
+  }).id('apocalypse:gates/mechanical_crafter')
+  ;['log', 'wood'].forEach(t => {
+    event.remove({ id: 'create:item_application/brass_casing_from_' + t })
+    event.custom({
+      type: 'create:item_application',
+      ingredients: [{ tag: 'forge:stripped_' + t + 's' }, { tag: 'forge:plates/brass' }],
+      results: [{ item: 'create:brass_casing' }]
+    }).id('apocalypse:gates/brass_casing_from_' + t)
+  })
+
+  // ---------- AE2: 64k e 256k pedem processadores de engenharia ----------
+  ;[['64k', '16k', '#forge:dusts/glowstone'], ['256k', '64k', 'ae2:sky_dust']].forEach(c => {
+    event.remove({ id: 'ae2:network/cells/item_storage_components_cell_' + c[0] + '_part' })
+    event.shaped('ae2:cell_component_' + c[0], [
+      'aba',
+      'cdc',
+      'ebe'
+    ], {
+      a: c[2],
+      b: 'ae2:calculation_processor',
+      c: 'ae2:cell_component_' + c[1],
+      d: 'ae2:quartz_glass',
+      e: 'ae2:engineering_processor'
+    }).id('apocalypse:gates/ae2_cell_component_' + c[0])
+  })
+
   // ---------- Sobrevivência automatizável ----------
   // Água purificada do LSO no misturador do Create, sem calor: o carvão vegetal filtra (quest "Água automática").
   event.custom({
@@ -180,7 +241,8 @@ ServerEvents.recipes(event => {
     refinaria: { S: '#forge:plates/lead', M: 'tfmg:steel_mechanism', X: 'tfmg:industrial_pipe' },
     alto_forno: { S: '#forge:plates/steel', M: 'immersiveengineering:blastbrick', X: 'immersiveengineering:component_iron' },
     mekanism: { S: '#forge:ingots/osmium', M: 'minecraft:redstone_block', X: '#forge:ingots/steel' },
-    rede_me: { S: 'ae2:fluix_crystal', M: 'ae2:engineering_processor', X: 'ae2:smooth_sky_stone_block' }
+    rede_me: { S: 'ae2:fluix_crystal', M: 'ae2:engineering_processor', X: 'ae2:smooth_sky_stone_block' },
+    escavadeira: { S: '#forge:plates/steel', M: 'immersiveengineering:component_steel', X: 'immersiveengineering:sheetmetal_steel' }
   }
   Object.keys(REDESENHO).forEach(id => {
     let k = REDESENHO[id]

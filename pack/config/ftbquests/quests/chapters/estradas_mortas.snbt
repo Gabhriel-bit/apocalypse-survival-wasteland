@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["161A725A5DEA5128"]
-			description: ["Bancadas do Immersive Vehicles: veículos, motores e rodas."]
+			description: ["Bancadas do Immersive Vehicles: veículos, motores e rodas. Os parafusos (2 parafusos do TFMG = 4) e as velas de ignição (vela do TFMG = 2) dos veículos saem de peças do TFMG."]
 			id: "DB5FC6AEB4D052FD"
 			rewards: [
 				{ id: "3E2E07D7D037555D", type: "xp", xp: 80 }
@@ -123,7 +123,7 @@
 		}
 		{
 			dependencies: ["DB5FC6AEB4D052FD"]
-			description: ["Peças do Immersive Aircraft."]
+			description: ["Peças do Immersive Aircraft. O motor pede vela de ignição e ferro fundido do TFMG."]
 			id: "A4B0493BB39AC196"
 			rewards: [
 				{ id: "71679F8E794299B8", type: "xp", xp: 80 }

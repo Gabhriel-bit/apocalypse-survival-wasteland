@@ -408,6 +408,7 @@
 			id: "6A73AFCF090F0745"
 			rewards: [
 				{ id: "65FAF0455A32F440", type: "xp", xp: 100 }
+				{ id: "B1272346B8FBDD4D", item: { Count: 1b, id: "kubejs:projeto_escavadeira" }, type: "item" }
 			]
 			tasks: [{
 				count: 1L
@@ -423,6 +424,25 @@
 			}]
 			title: "Sondagem"
 			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6A73AFCF090F0745"]
+			description: ["A Escavadeira do IE (com a roda de caçambas) minera os veios da sondagem sem parar. Só monta com o Projeto: Escavadeira no inventário na hora do martelo (não é gasto)."]
+			id: "0263255F72772D02"
+			optional: true
+			rewards: [
+				{ id: "F22E053579F95D0A", type: "xp", xp: 400 }
+				{ id: "9DE6EE1AA0DB5F0B", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				id: "35DA889CAA2B4E20"
+				stage: "escavadeira"
+				title: "Montar a Escavadeira"
+				type: "gamestage"
+			}]
+			title: "Escavadeira"
+			x: 6.0d
 			y: 3.0d
 		}
 		{

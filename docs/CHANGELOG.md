@@ -68,7 +68,7 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 111). Detalhes em `docs/curseforge/changelogs/26.12.5.0.md`.
 
 ### Campanha e progressão — `docs/PROGRESSAO.md`
-- **Livro de quests novo** (`scripts/gen_quests.py`, IDs determinísticos): capítulos 0–8 (220 quests) + Manual de
+- **Livro de quests novo** (`scripts/gen_quests.py`, IDs determinísticos): capítulos 0–8 (220 quests; 0–10 = 250) + Manual de
   sobrevivência. O progresso das quests da 26.12.4 é zerado (capítulos antigos removidos). Recompensas sem armas
   prontas (peças, Projetos, munição, gemas, upgrades, tabelas de saque `reward_tables/`).
 - **Stages automáticos** (`kubejs/server_scripts/progressao.js`): prédios limpos (placar `apoc_predios` do Lost Souls),
@@ -89,6 +89,40 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 - **Tier do mundo por progresso** (`tier_mundo.js`): max(tier pelo dia 0/30/90/180/300, tier pelo capítulo 3/5/7/8).
   Mundos antigos podem cair de tier.
 - HUD (`hud_dias.js`) usa a curva e o tier novos. Airdrop: pool de Projetos (12%).
+
+### Projeto Lázaro: capítulos 9 e 10, chefe final e Último Amanhecer — `docs/LAZARO.md`
+- **Livro**: capítulos 9 Projeto Lázaro (18 quests) e 10 Paciente Zero (11 quests); total 250 quests, 8 tabelas de saque
+  (nova: `lazaro`).
+- **Itens** (`startup_scripts/lazaro_itens.js`, arte em `scripts/gen_projetos_art.py`): Kit de Coleta, 6 amostras de
+  tecido, Painel de Amostras, Soro Bruto, Antígeno Lázaro, Vacina Protótipo, Amostra-Mãe, Cultura Viral, Cura
+  Definitiva, Sinalizador do Amanhecer, Troféu Lázaro, Protocolo Tier 6.
+- **Cadeia** (`server_scripts/lazaro_receitas.js`): amostras por classe de mutante com o kit → painel → Câmara de
+  Injeção Química (HCl) → Câmara de Reação Pressurizada → Combinador → vacina (tira `hordes:infected`, 20 min de
+  `hordes:immunity`). Triangulação pelas 3 torres de rádio → bússola com as coordenadas do Laboratório Zero (por seed,
+  2.200–2.600 blocos do spawn).
+- **Laboratório Zero**: template NBT `apocalypse:laboratorio_zero` (33×16×33, `scripts/gen_laboratorio_zero.py`)
+  colocado pelo KubeJS quando alguém chega a 48 blocos.
+- **Paciente Zero** (`server_scripts/lazaro.js` + `startup_scripts/lazaro_eventos.js`): mutant zombie do Mutant
+  Monsters com 12.000 de vida virtual, teto de 60 por golpe e 150 por segundo, barra de boss, fora da curva e das
+  elites, sem revivência, 3 fases (lacaios; imune até 4 pústulas morrerem + onda; fúria com infecção nível 3),
+  coleira, revanche 1 dia depois. Calibrado no servidor com 8 armas T4: 40–87 de dano/s depois dos tetos
+  (2,5–5 min de tiro sozinho, 80 s no mínimo em grupo).
+- **Cura Definitiva**: Amostra-Mãe catalisadora (volta no autocraft do AE2); 64 doses → Sinalizador.
+- **O Último Amanhecer**: 3 noites seguidas de horda do The Hordes (10 ondas de 30 + mutantes grandes) com o dono
+  online, vivo e a até 128 blocos da base; sem dormir; falhou, a contagem zera. Vitória: imunidade permanente
+  (stage `imune_permanente`), prefixo [Lázaro], troféu e Protocolo Tier 6.
+- **NG+ tier 6** ("Abismo", sorte +10): +40% vida, +20% dano, +3 armadura sobre a curva, elites em 40%.
+
+### Proposta C.3: gates e piso por capítulo
+- Peças de veículo do TFMG: parafusos e vela do MTS, motor do Immersive Aircraft (vela, ferro fundido).
+- Create: Mechanical Crafter mais caro (tubos de elétrons + mecanismo de precisão → 2); Brass Casing com chapa de latão.
+- AE2: componentes de 64k/256k pedem processadores de engenharia.
+- IE: Escavadeira só monta com o Projeto: Escavadeira (8º Projeto; quest Sondagem, redesenho, cópia, sorteio, airdrop).
+- Piso da curva por capítulo concluído (cap. 2 = dia 20 … cap. 10 = dia 250).
+
+### Correção: crash do The Hordes com dono offline — `server_scripts/hordas_guarda.js`
+- Um mob de horda que se converte (zumbi → afogado, Immortal → Zap) com o dono da horda offline e a horda ativa
+  derrubava o servidor (NPE em `HordeEvent.registerEntity`), inclusive no boot. A guarda solta esses mobs da horda.
 
 ## 26.12.4.1 (em andamento)
 

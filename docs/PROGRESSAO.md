@@ -16,25 +16,26 @@ Todo o texto das quests está em português. Os stages são do KubeJS (tags de e
 |---|---|---|---|---|
 | 0 | Dia Zero | 19 (2) | 4–6 | `cap0_ok` (sobreviver à 1ª horda) |
 | 1 | Catadores (paralelo) | 17 (3) | 8–12 | — |
-| 2 | Engrenagens (Create) | 28 (2) | 16–20 | `cap2_ok` (armas T1) |
+| 2 | Engrenagens (Create) | 28 (2) | 17–22 | `cap2_ok` (armas T1) |
 | 3 | Aço e Petróleo (TFMG) | 23 (4) | 16–20 | `cap3_ok` (armas T2) |
-| 4 | Estradas Mortas (paralelo) | 10 (1) | 4–6 | — |
-| 5 | Engenharia de Guerra (IE) | 23 (2) | 14–18 | `cap5_ok` (armas T3) |
+| 4 | Estradas Mortas (paralelo) | 10 (1) | 5–8 | — |
+| 5 | Engenharia de Guerra (IE) | 24 (3) | 15–19 | `cap5_ok` (armas T3) |
 | 6 | Fortaleza (paralelo, o jogo todo) | 37 (9) | 10–14 ativas | — |
 | 7 | Laboratório (Mekanism) | 32 (7) | 22–28 | `cap7_ok` |
-| 8 | A Rede (AE2) | 24 (2) | 14–18 | `cap8_ok` |
+| 8 | A Rede (AE2) | 24 (2) | 15–19 | `cap8_ok` |
+| 9 | Projeto Lázaro | 18 (3) | 9–16 | `cap9_ok` (coordenadas do Laboratório Zero) |
+| 10 | Paciente Zero | 11 (1) | 10–16 | `cap10_ok` (O Último Amanhecer) |
 | — | Manual de sobrevivência (Referência) | 7 | — | — |
-| | **Total** | **220** | **108–142 h** | |
+| | **Total** | **250** | **131–180 h** | |
 
 As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
 só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.
 Na proposta eram ~25 quests a mais por capítulo; ficou mais enxuto (marcos, não cada máquina), e as horas
-baixaram ~10% nos capítulos 1, 2, 3, 5 e 8.
+baixaram ~10% nos capítulos 1, 2, 3, 5 e 8. Os gates da C.3 (26.12.5.0, `feature/boss-final`) somam ~1–2 h nos
+capítulos 2 (Mechanical Crafter, Brass Casing), 4 (peças do TFMG nos veículos), 5 (Projeto da escavadeira) e 8
+(processadores para 64k/256k).
 
-Capítulos 9 (Projeto Lázaro) e 10 (Paciente Zero) ficam para `feature/boss-final`. Já existem para eles:
-- stage `lazaro_liberado` (dado quando o jogador tem `cap7_ok` e `cap8_ok`);
-- stages `torre_3` (3 painéis de rádio: "triangular o sinal"), `elite_t5`, `apoth_boss`, `dia_300`, `dia_400`;
-- grupo de capítulos "Campanha: Projeto Lázaro" (os capítulos novos entram nele).
+Capítulos 9 e 10, chefe, Último Amanhecer e NG+: `docs/LAZARO.md`.
 
 Mudar de 26.12.4 para 26.12.5 **zera o progresso das quests** (os capítulos antigos manual/create/tfmg/
 immersive_engineering/mekanism_ae2 foram trocados por estes).
@@ -63,6 +64,14 @@ stages KubeJS ↔ FTB Quests, prédios, dias, expedição, cidade, painéis de r
 | `apoth_boss` | matar boss do Apotheosis (Projeto garantido; também dá os dois de cima) |
 | `cap0/2/3/5/7/8_ok` | recompensa da quest final do capítulo |
 | `lazaro_liberado` | `cap7_ok` + `cap8_ok` |
+| `escavadeira` | montar a Escavadeira do IE com o Projeto: Escavadeira no inventário (`lazaro_eventos.js`) |
+| `amostra_*` | primeira amostra de tecido de cada classe (`lazaro.js`) |
+| `vacina_usada`, `cura_usada` | usar uma Vacina Protótipo / Cura Definitiva |
+| `lab_sinal` → `lab_coordenadas` | recompensa da quest Triangulação → bússola + coordenadas do Laboratório Zero |
+| `lab_chegou`, `lab_arena`, `paciente_zero` | chegar a 48 blocos do laboratório, entrar na arena, matar o chefe |
+| `amanhecer_inicio/1/2/3/ok`, `imune_permanente` | O Último Amanhecer |
+| `ng_plus` | ligar o NG+ com o Protocolo Tier 6 |
+| `cap9_ok`, `cap10_ok` | quests finais dos capítulos 9 e 10 |
 
 ### Apotheosis no Overworld
 
@@ -90,6 +99,7 @@ Itens `kubejs:projeto_*` (até 16 por pilha). Na receita o Projeto é **catalisa
 | Mekanism | Infusor Metalúrgico | Engenharia de Guerra: Armas tier 3 | `cap3_ok` |
 | Armas T4 | Kit de Armeiro T4 | Laboratório: Liga reforçada | `cap5_ok` |
 | Rede ME | Controlador ME | Laboratório: Liga reforçada | `cap5_ok` |
+| Escavadeira | montar a Escavadeira do IE (o Projeto fica no inventário, não é gasto) | Engenharia de Guerra: Sondagem | `cap3_ok` |
 
 Rotas para ninguém travar:
 1. **Quest**: cada Projeto é recompensa garantida de uma quest anterior à que pede o item.
@@ -110,8 +120,15 @@ A mesa consome todos os materiais, por isso o Projeto vai no kit e não na arma.
   a fábrica mantém o conteúdo, receita `mekanism:mek_data`).
 - Água purificada do LSO no misturador do Create (água + garrafa + carvão vegetal), para a quest "Água automática".
 
-Ficaram para depois (proposta C.3): peças de veículo do TFMG, custo do Mechanical Crafter, processadores para
-64k, Projeto da escavadeira do IE, piso de vida por capítulo.
+Da proposta C.3 (26.12.5.0, `projetos.js`):
+- **Veículos**: parafusos do MTS = 2 parafusos do TFMG → 4; vela do MTS = vela do TFMG + pepita de ferro → 2; motor do
+  Immersive Aircraft pede vela do TFMG, 2 lingotes de ferro fundido, caldeira, alto-forno e 2 pistões.
+- **Create**: Mechanical Crafter = 2 tubos de elétrons + mecanismo de precisão + Brass Casing + bancada → 2;
+  Brass Casing pede chapa de latão (no lugar do lingote) na aplicação em tronco/madeira descascados.
+- **AE2**: componentes de 64k e 256k pedem 2 processadores de cálculo + 2 de engenharia.
+- **IE**: a Escavadeira só forma com o Projeto: Escavadeira no inventário (evento de formação de multibloco).
+Testados no servidor (`zz_teste_lazaro.js`): receitas novas batem, originais removidas, peças do TFMG/IE/AE2 têm
+receita, escavadeira cancelada sem Projeto e liberada com ele, crusher não afetado.
 
 ## Curva de dificuldade (`dificuldade.js`)
 
@@ -130,6 +147,13 @@ Degraus de 10 dias. Até o dia 150: +10% vida, +5% dano, +0,5 armadura por degra
 | 400 | +250% | +125% | +12 | 30% | 25/25/24/16/10 |
 
 Antes (até 26.12.4) o teto era o dia 150 (+150% / +75% / +7,5).
+
+**Piso por capítulo** (`DIF_PISO_CAPITULO`): o dia usado na curva é `max(dia do mundo, piso)`, pelo maior capítulo
+concluído no mundo (`apoc_cap_mundo`): cap. 2 = dia 20, 3 = 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.
+Quem corre na tecnologia não enfrenta zumbis de dia 30 com armas T4. O HUD mostra o bônus com o piso.
+
+**NG+ (tier 6)**: ligado pelo Protocolo Tier 6 (recompensa do Último Amanhecer). Soma +40% de vida, +20% de dano e
++3 de armadura em cima da curva; elites em 40% (tiers 10/20/25/25/20%). Fica em `apoc_ng_plus` e não desliga.
 
 ### The Hordes (`tamanho_por_dia.json`, `tables/default.json`)
 
@@ -155,6 +179,7 @@ Fases novas `apoc_dia120` e `apoc_dia200`:
 | 3 | Ascensão | +4 | 90 | cap. 5 (armas T3) |
 | 4 | Cume | +6 | 180 | cap. 7 (Mekanism) |
 | 5 | Pináculo | +8 | 300 | cap. 8 (AE2) |
+| 6 | Abismo | +10 | — | NG+ ligado (Protocolo Tier 6) |
 
 O progresso do mundo fica em `apoc_cap_mundo` (persistentData do servidor) e nunca desce. Antes o tier subia a
 cada 7 dias (tier 5 no dia 28); em mundos antigos o tier pode **cair** ao atualizar até alguém concluir capítulos.

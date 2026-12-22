@@ -24,6 +24,7 @@ StartupEvents.registry('item', event => {
   P('alto_forno', 'Alto-Forno Reforçado', 'uncommon', 'Tijolo de Alto-Forno Reforçado (Immersive Engineering)')
   P('mekanism', 'Maquinário Mekanism', 'rare', 'Infusor Metalúrgico (Mekanism)')
   P('rede_me', 'Rede ME', 'rare', 'Controlador ME (Applied Energistics 2)')
+  P('escavadeira', 'Escavadeira', 'rare', 'montar a Escavadeira do Immersive Engineering (no inventário, ao bater o martelo)')
 
   const K = (tier, raridade) => {
     event.create('kit_armeiro_t' + tier)

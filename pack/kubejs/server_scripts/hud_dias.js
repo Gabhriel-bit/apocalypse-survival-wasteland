@@ -56,7 +56,7 @@ function updateHud(server) {
   if (obj == null) return
   const day = Math.floor(Number(server.overworld().getDayTime()) / DAY_LENGTH)
   const next = nextHordeDay(day)
-  const b = difBonus(day)
+  const b = difBonusAtual(server)
   const tier = tierAtual(server)
   const lines = [
     '§eDia §f' + day,

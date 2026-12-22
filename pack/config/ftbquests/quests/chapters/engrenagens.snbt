@@ -436,7 +436,7 @@
 		}
 		{
 			dependencies: ["E84988C1C9B57EF2", "3FFDFC066D000020"]
-			description: ["Mechanical Crafters fazem receitas grandes sozinhos."]
+			description: ["Mechanical Crafters fazem receitas grandes sozinhos. Receita mais cara neste pack: válvulas + mecanismo de precisão + carcaça de latão = 2. A carcaça de latão pede chapa de latão (prensa), não lingote."]
 			id: "2BD47D072D3628D5"
 			rewards: [
 				{ id: "35C5DF60C68D6E21", type: "xp", xp: 100 }
