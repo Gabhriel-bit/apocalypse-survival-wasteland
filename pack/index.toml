@@ -217,6 +217,10 @@ file = "kubejs/server_scripts/ferro_fundido.js"
 hash = "69a27beb9e37a780a5b1d4dae0dee909b79d53ea746fcd0e6843ca230b9b49e8"
 
 [[files]]
+file = "kubejs/server_scripts/hordas_guarda.js"
+hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
+
+[[files]]
 file = "kubejs/server_scripts/hud_dias.js"
 hash = "eff2073a26df4fb05edaabb36fdb4d1e70fcee76ffaaaf01ee6380d7de74ed11"
 
