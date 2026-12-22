@@ -1,0 +1,32 @@
+# Ajusta campos de topo do manifest.json dentro dos zips exportados (sem tocar no resto do zip).
+# Uso:
+#   python -I scripts/cf_manifest.py --author NOME [--project-id N] dist/*.zip
+# O packwiz exporta "author" vazio quando pack.toml não tem author, e "projectID": 0.
+# --project-id só é necessário se a moderação recusar com "Invalid manifest: References Project ID 0, should be Y".
+import argparse, json, os, shutil, tempfile, zipfile
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--author")
+ap.add_argument("--project-id", type=int)
+ap.add_argument("zips", nargs="+")
+a = ap.parse_args()
+
+for z in a.zips:
+    src = zipfile.ZipFile(z)
+    m = json.loads(src.read("manifest.json"))
+    before = (m.get("author"), m.get("projectID"))
+    if a.author is not None:
+        m["author"] = a.author
+    if a.project_id is not None:
+        m["projectID"] = a.project_id
+    fd, tmp = tempfile.mkstemp(suffix=".zip", dir=os.path.dirname(os.path.abspath(z)))
+    os.close(fd)
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for info in src.infolist():
+            data = src.read(info.filename)
+            if info.filename == "manifest.json":
+                data = (json.dumps(m, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+            dst.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+    src.close()
+    shutil.move(tmp, z)
+    print(f"{os.path.basename(z)}: author/projectID {before} -> {(m.get('author'), m.get('projectID'))}")

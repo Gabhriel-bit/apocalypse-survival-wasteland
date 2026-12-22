@@ -14,7 +14,8 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 | `pack/` | Projeto [packwiz](https://packwiz.infra.link/): `pack.toml`, `index.toml`, `mods/*.pw.toml` (projectID/fileID do CurseForge) |
 | `pack/config`, `pack/defaultconfigs`, `pack/kubejs` | Overrides do pack (vão para `overrides/` no zip) |
 | `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas e `gen_quests.py` as quests |
-| `art/` | Capa do pack |
+| `art/` | Capa do pack (1024×1024) e logo do CurseForge (`apocalypse-survival-logo-400.png`, 400×400) |
+| `docs/curseforge/` | Kit de publicação no CurseForge: resumo, descrição, passo a passo e changelogs por versão |
 | `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
 | `tools/`, `test/`, `dist/` | Ignorados no git: binário do packwiz, cache de jars, servidor de teste, zip exportado |
 
@@ -28,7 +29,8 @@ cd pack
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
-("Create Custom Profile" → "Import").
+("Create Custom Profile" → "Import"). Para publicar no CurseForge, siga `docs/curseforge/passo-a-passo.md`;
+`scripts/cf_manifest.py` ajusta `author`/`projectID` do manifest de zips já exportados.
 
 ## Como testar um servidor local
 
