@@ -298,15 +298,15 @@ hash = "75195d26f00eb1a15e1934a069d9f4d16387b6a05c163a13d25ed8a30b4bc915"
 
 [[files]]
 file = "kubejs/assets/kubejs/font/ammo_refill.json"
-hash = "a062181c618d20430b4c179bbd37fb5389cf852c1300a4ba4bc610b412b7f9a3"
+hash = "9b8354b7a266249ed6d40049886e634ba80b80d56f95416312c9ba36732ef41d"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "09f3d764ce38b9940bc6bb950cd6fbb1f024362753b813455e7240c240b66da2"
+hash = "8c27b334055b3af2051342dd82fd003fe495506e786a08e19a31e94289af532b"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "93125c062fa42ab56f148e77f7ba340e50b9e9dc562731d24f89a46739a50f2d"
+hash = "4cbc57421e5b76d96b51879e586b0a1fdc577a3aa73f7d5a1f555f98bd85b92d"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
