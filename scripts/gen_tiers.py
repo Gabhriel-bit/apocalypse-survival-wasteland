@@ -212,6 +212,10 @@ def main():
           '// Receitas em tiers da Gun Smith Table (TaCZ + Daffa\'s Arsenal). Tabela em docs/TIERS.md.',
           '// T1 ferro + latão (Create) | T2 aço (TFMG) + mecanismos | T3 aço + peças do Immersive Engineering',
           '// T4 ligas/circuitos do Mekanism + Núcleo Mutante (drop de mutantes e das hordas).',
+          '',
+          '// Todos os GunId do pack. Usado em receitas.js (revestimento de poção) para o JEI mostrar armas reais:',
+          '// tacz:modern_kinetic_gun sem GunId não tem modelo (textura roxa e preta).',
+          'global.APOC_ARMAS = ' + json.dumps(sorted(g['id'] for g in guns)),
           '', 'ServerEvents.recipes(event => {', '  const R = (id, mats, result) => {',
           '    event.remove({ id: id })',
           "    event.custom({ type: 'tacz:gun_smith_table_crafting', materials: mats, result: result })"
