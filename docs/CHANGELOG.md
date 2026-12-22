@@ -1,6 +1,8 @@
 # Changelog — Apocalypse Survival
 
-## 26.12.4.1 (em andamento)
+## 26.12.5.0 (em andamento)
+
+Release com a feature nova da Ammo Matrix (branch `release/26.12.5.0`; as correções ficam no hotfix 26.12.4.1).
 
 ### Ammo Matrix (substitui a Matriz de Munição) — `docs/AMMO_MATRIX.md`
 - **Mods** (CurseForge, Forge 1.20.1), 91 → 93: **Multiblocked2** 1.0.40 (`multiblocked2-1.20.1-1.0.40.jar`, projeto
@@ -51,6 +53,13 @@
   `docs/MUNICAO_AE2.md` e `scripts/gen_municao_ae2.py` (virou `scripts/gen_ammo_matrix.py`). Matrizes que já existiam em
   mundos somem ao carregar.
 - `scripts/sync_server.py` também copia `pack/ldlib` para o servidor de teste.
+
+## 26.12.4.1 (em andamento)
+
+Hotfix: só correções (branch `hotfix/26.12.4.1`).
+
+### Quests/JEI
+- Armas da TaCZ nas quests e no JEI com `GunId` (corrige o ícone roxo e preto). Já na `hotfix/26.12.4.1` (PR #5).
 
 ### Cast Iron do TFMG sem Blaze Burner — `kubejs/server_scripts/ferro_fundido.js`
 - A única receita do Cast Iron Ingot do TFMG era Compacting do Create **com calor** (Blaze Burner), e o blaze só existe
