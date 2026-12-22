@@ -66,11 +66,15 @@ hash = "f1cf736ed2959afa041218856fc20e690691b1089dc78456bb9839da723773b2"
 
 [[files]]
 file = "config/hordes-common.toml"
-hash = "b82db382ee6d88a8d7f7d21ff3b7bec1c38a6c6a7e3c4f0e344f7d5bdc163d5f"
+hash = "5ebc2b668ff76a123d7b78d73745249535b31ffea994f00fff1f2d3784ace189"
 
 [[files]]
 file = "config/hordes/data/hordes/horde_data/scripts/default.json"
 hash = "6d868f97dd5e9f5094033cb67888f30fa0651f75da8139f8f9df00d597b67c07"
+
+[[files]]
+file = "config/hordes/data/hordes/horde_data/scripts/tamanho_por_dia.json"
+hash = "ac2c1d97a4d7bc23f8d3e800fd2929fb397103cc88c390a13010753315964340"
 
 [[files]]
 file = "config/hordes/data/hordes/horde_data/tables/default.json"
@@ -126,11 +130,19 @@ hash = "e9273b84a8f7ee88f5b92f737e9e3b3b3394447372a52eaeff92255ad4f94a11"
 
 [[files]]
 file = "config/improvedmobs/common.toml"
-hash = "710b17a378946601c27f3c2544cad10c46f41c69288f9f6c29247e63cf7f2ac5"
+hash = "9b2d7a175d5b66145e06eef097b4cba8a3e8f655ff274b34db6b1866cdca1257"
+
+[[files]]
+file = "config/incontrol/phases.json"
+hash = "79fb1ad91fa38d8ef7e5f167b8d231664160cb9c05b63756bb25fc6157d4545b"
 
 [[files]]
 file = "config/incontrol/spawn.json"
 hash = "2bea4bb517ee01c5ca6964d4c1b675a214121fda4246bf799d186bbac65c1323"
+
+[[files]]
+file = "config/incontrol/spawner.json"
+hash = "368bf90df6b8c75066990f4df648e16aadda6388a4a9625d6d5c8aaca1c08fe9"
 
 [[files]]
 file = "config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml"
@@ -157,6 +169,10 @@ file = "config/xaerohud.txt"
 hash = "93ee732607cbf556ac8f1205f156c98b5a90e7bc17020af56823b3f5c0bbef01"
 
 [[files]]
+file = "defaultconfigs/champions-server.toml"
+hash = "ff95d2c6d1233d7cb62647539f535b7f82670c8cb246c0ca09689cae3b189469"
+
+[[files]]
 file = "defaultconfigs/ftbultimine/ftbultimine-server.snbt"
 hash = "3b434246f2ca4ade4d0afcdfbb13bbcfd11fee67c5d289e0394a5c736294706c"
 
@@ -181,12 +197,16 @@ file = "kubejs/client_scripts/jei.js"
 hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
 
 [[files]]
+file = "kubejs/server_scripts/dificuldade.js"
+hash = "376badbb1cd6f88d0b3adc348b8117b4cc5cb4e7de8561da0929a20484e7c26d"
+
+[[files]]
 file = "kubejs/server_scripts/drops.js"
 hash = "d78cc96f73d747684b9b800ffb94f530963f62abb4030cc1c03cd87dd26c577c"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "9ff347770c7f1cad3c0b9c334d9d1c319756740022e4ce6f1cfe09996e58bee1"
+hash = "066819863a337de249a95866191ef66d42ac0d19d1abbe86f14f322348ab5137"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"

@@ -1,5 +1,88 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.3.0 (21/12/2026)
+
+Dificuldade bem mais forte e progressiva com o **dia do mundo** (`floor(dayTime / 24000)`, o mesmo número do HUD e do The Hordes). Tudo é calculado no momento em que o zumbi nasce: um zumbi que nasceu no dia 20 continua com a força do dia 20.
+
+### Curva de dificuldade por dia
+Valores para um jogador sozinho. A horda nunca passa de 250 zumbis vivos ao mesmo tempo por jogador (`hordeSpawnMax`): com o total da noite acima disso, uma onda só nasce inteira se o jogador for matando. "Vida/Dano/Armadura" valem para todo zumbi e mutante que nasce naquele dia (natural, horda, spawner do In Control, `/summon`, conversão), não só os da horda.
+
+| Dia da horda | Zumbis por onda | Total na noite (6 ondas) | Vida | Dano | Armadura | Elites (chance, tiers) | Spawn noturno extra |
+|---|---|---|---|---|---|---|---|
+| 7 | 28 | 168 | +0% | +0% | +0 | 1% (T1) | — |
+| 14 | 36 | 216 | +10% | +5% | +0,5 | 4% (T1) | — |
+| 21 | 44 | 264 | +20% | +10% | +1 | 4% (T1) | — |
+| 28 | 52 | 312 | +20% | +10% | +1 | 4% (T1) | — |
+| 35 | 60 | 360 | +30% | +15% | +1,5 | 8% (T1–2) | fase 30 |
+| 42 | 68 | 408 | +40% | +20% | +2 | 8% (T1–2) | fase 30 |
+| 49 | 76 | 456 | +40% | +20% | +2 | 8% (T1–2) | fase 30 |
+| 56 | 84 | 504 | +50% | +25% | +2,5 | 8% (T1–2) | fase 30 |
+| 63 | 92 | 552 | +60% | +30% | +3 | 12% (T1–3) | fases 30 + 60 |
+| 70 | 100 | 600 | +70% | +35% | +3,5 | 12% (T1–3) | fases 30 + 60 |
+| 77 | 108 | 648 | +70% | +35% | +3,5 | 12% (T1–3) | fases 30 + 60 |
+| 84 | 116 | 696 | +80% | +40% | +4 | 12% (T1–3) | fases 30 + 60 |
+| 91 | 124 | 744 | +90% | +45% | +4,5 | 16% (T1–4) | fases 30 + 60 |
+| 98 | 132 | 792 | +90% | +45% | +4,5 | 16% (T1–4) | fases 30 + 60 |
+| 105 | 140 | 840 | +100% | +50% | +5 | 16% (T1–4) | fases 30 + 60 |
+| 112 | 148 | 888 | +110% | +55% | +5,5 | 16% (T1–4) | fases 30 + 60 |
+| 119 | 156 | 936 | +110% | +55% | +5,5 | 16% (T1–4) | fases 30 + 60 |
+| 126 | 160 | 960 | +120% | +60% | +6 | 20% (T1–5) | fases 30 + 60 |
+| 133 | 160 | 960 | +130% | +65% | +6,5 | 20% (T1–5) | fases 30 + 60 |
+| 140 | 160 | 960 | +140% | +70% | +7 | 20% (T1–5) | fases 30 + 60 |
+| 147 | 160 | 960 | +140% | +70% | +7 | 20% (T1–5) | fases 30 + 60 |
+| 154 | 160 | 960 | +150% | +75% | +7,5 | 20% (T1–5) | fases 30 + 60 |
+
+Entre as hordas a escala dos atributos e das elites anda em degraus de 10 dias:
+
+| Dias | Vida | Dano | Armadura | Elites | Spawn noturno (In Control) |
+|---|---|---|---|---|---|
+| 0–9 | +0% | +0% | +0 | 1%, só T1 | vanilla |
+| 10–29 | +10% a +20% | +5% a +10% | +0,5 a +1 | 4%, só T1 | vanilla |
+| 30–59 | +30% a +50% | +15% a +25% | +1,5 a +2,5 | 8%, T1 75 / T2 25 | + regra "dia 30" |
+| 60–89 | +60% a +80% | +30% a +40% | +3 a +4 | 12%, T1 55 / T2 30 / T3 15 | + regras "dia 30" e "dia 60" |
+| 90–119 | +90% a +110% | +45% a +55% | +4,5 a +5,5 | 16%, T1 45 / T2 30 / T3 17 / T4 8 | idem |
+| 120–149 | +120% a +140% | +60% a +70% | +6 a +7 | 20%, T1 40 / T2 28 / T3 18 / T4 10 / T5 4 | idem |
+| 150+ | **+150% (teto)** | **+75% (teto)** | **+7,5 (teto)** | 20%, T1–T5 | idem |
+
+Exemplos medidos no servidor de teste: zumbi vanilla 20 de vida / 3 de dano / 2 de armadura → dia 75: 34 / 4,05 / 5,5 → dia 150: 50 / 5,25 / 9,5. Mutant Zombie (Mutant Monsters) 150 → 255 de vida no dia 75. O bônus de dano é `multiply_base`, então também multiplica a arma que o Improved Mobs dá ao zumbi. As elites somam por cima os modificadores do Champions (até +35% vida, +50% dano e +2 armadura no T5, mais os afixos).
+
+### 1. Hordas (The Hordes)
+- **Tamanho por dia via script de dados**: `config/hordes/data/hordes/horde_data/scripts/tamanho_por_dia.json` usa `hordes:set_spawn_amount` com degraus por dia: `20 + 8 × (dia ÷ 7)` zumbis por onda, teto de 160 por onda a partir do dia 126. Dia 70 = **100 por onda**.
+  - Por que script e não só a config: a fórmula do mod é linear, não composta (`spawnAmount × (1 + (dia ÷ 7) × (multiplicador − 1))`). Com 1,15 a horda do dia 70 teria 50 por onda, não ~100. Além disso o mod calcula com o dia da horda *anterior* (atraso de uma horda); o script usa o dia atual. `hordeSpawnMultiplier = 1.4` ficou na config como reserva, com a mesma curva.
+  - A horda tem 6 ondas (`hordeSpawnDuration 6000 ÷ hordeSpawnInterval 1000`).
+- `hordeSpawnMax` 160 → **250** (por jogador, zumbis da horda vivos ao mesmo tempo). Testado estável (ver Teste de servidor).
+- **Multiplayer**: cada jogador tem a própria horda. `hordeMultiplayerScaling` 0,8 → **0,75**: para cada outro jogador a até 25 blocos com horda ativa, a onda de cada um é multiplicada por 0,75. Grupo de 2 recebe 1,5× a horda de um jogador sozinho, grupo de 3 ou 4 cerca de 1,7×, em vez de 2×, 3× ou 4×. Jogadores separados continuam recebendo hordas completas cada um.
+- Notificações do The Hordes, horário (meia-noite do dia múltiplo de 7) e sono bloqueado não mudaram.
+
+### 2. Força dos zumbis por dia (KubeJS)
+- `kubejs/server_scripts/dificuldade.js`, evento `EntityEvents.spawned`: para os 28 zumbis e mutantes liberados no In Control, aplica modificadores permanentes `apoc_dif_vida`, `apoc_dif_dano` e `apoc_dif_armadura` uma vez só (marca `apoc_dif` e `apoc_dif_dia` no persistentData) e enche a vida.
+- **Improved Mobs**: `Health Increase Multiplier` e `Damage Increase Multiplier` zerados, para não somar duas escalas de vida e dano. O resto da dificuldade do IM continua (velocidade, resistência a knockback e a magia, equipamento e encantamento, quebrar e roubar blocos). A dificuldade do IM também segue o dia do mundo (conta o `dayTime`, e `Punish Time Skip` soma pulos de tempo).
+
+### 3. Elites (Champions-Unofficial)
+- O mod só tem chance global (era 10%) e pesos de tier fixos. `defaultconfigs/champions-server.toml`: `spawnChance = 0.0`; o KubeJS também força 0 ao carregar e a cada 10 s (cobre mundos que já têm `serverconfig`).
+- Quem cria as elites agora é o `dificuldade.js`, só para zumbis e mutantes, com chance e tier pela tabela acima, chamando a API do mod (`ChampionsApi.getTierByLevel` + `ChampionsRegistries.builder().trySpawn`). Os afixos vêm dos arquétipos do mod (`zombie_line` para zumbis vanilla, `modded_mob` para os outros mods). Zoglin fica sem elite (nenhum arquétipo cobre).
+- **Bug encontrado no Champions 20.1.1.6**: `isChampion()` responde true para qualquer mob (o dado vazio tem o tier `minecraft:tier_1`). Por isso o spawn natural de elites do próprio mod nunca acontecia no pack. O script checa `getChampion()`, que só existe com tier válido.
+
+### 4. Spawn noturno mais denso (In Control)
+- `config/incontrol/phases.json`: fases `apoc_noite` (18h–5h do jogo, `dayTime` 13000–23000), `apoc_dia30` e `apoc_dia60`.
+- `config/incontrol/spawner.json`, duas regras extras no Overworld e no Lost Cities, a 24–64 blocos de um jogador, só em lugar escuro (regras normais de spawn de monstro, então base iluminada continua protegida) e passando pelo `spawn.json`:
+  - noite + dia 30+: zombie, husk, zombie villager, crawler, swampy; grupos de 2–4; até 14 por tipo perto do jogador, 50 por tipo no mundo, para de spawnar com 140 hostis no mundo;
+  - noite + dia 60+ (soma com a anterior): zombie, husk, zombie player, crawler, split head, spitter, zombie brute; grupos de 3–6; até 20 por tipo perto, 70 por tipo no mundo, para com 190 hostis.
+  - Os tetos de hostis seguram o TPS: durante uma horda grande o spawner extra para sozinho.
+- **Contador de dias do In Control sincronizado com o dia do mundo**: o In Control conta só as viradas de dia que ele vê (não acompanha `/time set`), e o `mindaycount` do spawner tem um bug (condição com OU que nunca filtra). O `dificuldade.js` acerta o contador a cada 10 s (`DataStorage.setDaycounter`), e as fases usam esse contador. Isso também alinha a regra antiga "mutantes grandes só a partir do dia 20" com o "Dia N" do HUD.
+
+### 5. HUD
+- O sidebar ganhou uma terceira linha: "Zumbis: +X% vida +Y% dano", com o bônus do dia (mesma curva). "Dia X" e "Próxima horda: dia Y" continuam iguais.
+
+### Teste de servidor
+Forge 47.4.32, Java 21, mundo novo:
+- Subiu até "Done" (16,0 s), sem crash. KubeJS 7/7 scripts de servidor, 0 erros (dois erros de Rhino com `const` dentro de `try` foram corrigidos durante o teste). The Hordes carregou `hordes:tamanho_por_dia`; In Control leu `phases.json` e `spawner.json` sem erro; `serverconfig/champions-server.toml` do mundo novo veio com `spawnChance = 0.0`.
+- `/time set` para o dia 75: `/incontrol days` = 75, fases `apoc_noite apoc_dia30 apoc_dia60` ativas. `/summon`: zumbi 20 → 34 de vida, dano 3 → 4,05, armadura 2 → 5,5; crawler, swampy, mutant zombie (dos dois mods) com os mesmos percentuais. Elites: 18 de 120 (15%, alvo 12%), só T1–T3.
+- Dia 150: zumbi 50 de vida, 5,25 de dano, 9,5 de armadura (tetos). Elites: 31 de 151 (20,5%, alvo 20%), T1–T5; numa segunda leva, 59 de 243.
+- **TPS com horda simulada**: 250 zumbis do dia 150 (mistura de zombie, husk, crawler, swampy, spitter, zombie player e zombie brute, cerca de 24% elites) correndo atrás de aldeões e depois amontoados: tick médio de 6,7–8,2 ms, **TPS 20** o tempo todo (o limite de 20 TPS é 50 ms). Por isso `hordeSpawnMax` ficou em 250.
+  - Sem jogador conectado não dá para rodar `/hordes start` (a horda é por jogador) nem o spawner do In Control (só roda com jogador online). A simulação usou `/summon` com IA normal. Para ela o mundo precisou tickar sem jogador, então o `pauseEventServer` do The Hordes foi desligado só no servidor de teste.
+- Não testado (precisa de cliente): o tamanho real das ondas com `/hordes start`, o spawner noturno, a terceira linha do sidebar na tela (o scoreboard foi conferido pelo console).
+
 ## 26.12.2.0 (21/12/2026)
 
 ### Mods
