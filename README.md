@@ -2,7 +2,7 @@
 
 CurseForge: <https://www.curseforge.com/projects/1893414> · Releases com o zip de cada versão: <https://github.com/Gabhriel-bit/apocalypse-survival-wasteland/releases>
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.4.0 (histórico em `docs/CHANGELOG.md`).
+Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.4.1 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,

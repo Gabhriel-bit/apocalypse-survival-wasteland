@@ -1,6 +1,6 @@
 # Changelog — Apocalypse Survival
 
-## 26.12.4.1 (em andamento)
+## 26.12.4.1 (22/12/2026)
 
 Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai para a 26.12.5.0).
 
