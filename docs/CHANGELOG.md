@@ -32,7 +32,11 @@ Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5
   10 FE/t; 8 + 8 = 33 ticks a 1.000 FE/t.
 - **Ammo Matrix Recipe**: 32 itens, um por munição (TaCZ + Daffa's Arsenal; o LesRaisins não tem munição). Nível pelo
   tier da primeira arma que usa a munição: papel (nível 1), lixa, lixa vermelha e lixa azul (níveis 2–4), todos com
-  ponto vermelho. Bancada (nenhuma usa munição): papel + botões de madeira e, nos níveis altos, lixas do Create,
+  ponto vermelho. Texturas com volume (`scripts/gen_ammo_matrix_art.py`, prévias com
+  `scripts/preview_receitas.py`): luz em cima/à esquerda, sombra e espessura embaixo/à direita, canto dobrado mostrando
+  o verso, contorno escuro e selo vermelho com brilho; o nível 1 tem linhas de texto e as lixas têm grão crescente
+  (2 e 3 nas cores das lixas do Create, 4 azul). Nome e tooltip pelo lang (pt_br e en_us): nível e material,
+  "Produz N× munição por lote", código de cor do corante e para que serve. Bancada (nenhuma usa munição): papel + botões de madeira e, nos níveis altos, lixas do Create,
   processador lógico/de engenharia do AE2 e circuito avançado do Mekanism, com 1 corante no centro — o código de cor
   da munição dentro do nível, que torna cada receita única.
 - **Receitas da máquina**: Ammo Matrix Recipe no slot de receita + materiais no grid em qualquer ordem; a Ammo Matrix
@@ -43,6 +47,10 @@ Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5
   receitas aparecem em "receita" da munição e em "usos" da Ammo Matrix Recipe e dos materiais. A quantidade da saída
   fica numa plaquinha abaixo do slot (o número no slot cobria o rótulo do calibre da TaCZ) e a seta usa
   `ProgressTexture` explícita (o construtor com `ResourceTexture` da `ProgressWidget` corta a imagem ao meio).
+  Tooltip dos slots: o JEI 15.75 pede o tooltip com `getTooltip(builder, ingrediente, player, flag)`, que o renderer
+  do LDLib 1.0.52.a não implementa, e os slots saíam sem tooltip (a saída só com "Recipe By"); o próprio LDLib
+  passa a desenhar o tooltip completo de cada slot (`setShouldRenderTooltips`), e as receitas da máquina usam ids
+  `kubejs:ammo_matrix/...` (mesmo namespace da categoria, sem "Recipe By"). R/U e favoritos seguem pelo slot do JEI.
 - **Nomes no JEI**: as tags `kubejs:ammo_matrix_recipes` e `kubejs:ammo_matrix_recipes/nivel_1..4` têm nome na aba
   "Item Tags" ("Ammo Matrix Recipes — Nível 1 (Papel)" etc.) em `assets/kubejs/lang/en_us.json` e no novo `pt_br.json`
   (o JEI 15 do Forge lê `tag.item.kubejs.ammo_matrix_recipes/nivel_1`, com a barra; a forma com ponto vai junto para

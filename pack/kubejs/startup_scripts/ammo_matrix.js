@@ -63,6 +63,11 @@ function amJeiUI(recipe) {
   var j = AM_JEI
   var ui = new AM_WidgetGroup(0, 0, j.size[0], j.size[1])
   try {
+    // Tooltip dos slots: o JEI 15.75 chama getTooltip(builder, ingrediente, player, flag), que o renderer do LDLib
+    // 1.0.52.a não implementa (só a versão antiga, sem player), e os slots ficavam sem tooltip (a saída só com
+    // "Recipe By"). O próprio LDLib desenha o tooltip completo do slot (item + dicas) com shouldRenderTooltips ligado
+    // no ModularWrapper; o fundo (vazio) do slot de receita liga isso no desenho de fundo, que vem antes do de
+    // frente (onde o tooltip é montado), quando a UI já está dentro do wrapper do JEI.
     ui.addWidget(new AM_ImageWidget(0, 0, j.size[0], j.size[1], amJeiTex(0, 0, j.size[0], j.size[1])))
     var feList = recipe.inputs.get(AM_FE)
     var feT = 0
@@ -74,6 +79,11 @@ function amJeiUI(recipe) {
     bar.setHoverTooltips(amTips(['§eEnergia: ' + amNum(feT) + ' FE/t', '§7' + amNum(feT * ticks) + ' FE por lote, sem upgrades']))
     ui.addWidget(bar)
     var pat = amSlot(j.pattern[0], j.pattern[1], '@item_import_0')
+    pat.setBackgroundTexture((graphics, mouseX, mouseY, x, y, width, height) => {
+      var mui = ui.getGui()
+      var wrapper = mui ? mui.getModularUIGui() : null
+      if (wrapper && wrapper.setShouldRenderTooltips && !wrapper.isShouldRenderTooltips()) wrapper.setShouldRenderTooltips(true)
+    })
     pat.setHoverTooltips(amTips(['§6Slot de receita: consumida a cada lote']))
     ui.addWidget(pat)
     for (var i = 0; i < 9; i++) {

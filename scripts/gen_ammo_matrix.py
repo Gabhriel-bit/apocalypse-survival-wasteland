@@ -211,6 +211,30 @@ def melhor_receita(a):
 
 
 
+TIP = 'tooltip.kubejs.ammo_matrix_recipe.'
+LANG_DIR = os.path.join(ROOT, 'pack', 'kubejs', 'assets', 'kubejs', 'lang')
+# textos fixos do tooltip das Ammo Matrix Recipes (o resto das chaves de lang da Ammo Matrix é escrito à mão)
+LANG_TIP = {
+    'pt_br': {'nivel': 'Nível %s · %s', 'material.1': 'Papel', 'material.2': 'Lixa', 'material.3': 'Lixa vermelha',
+              'material.4': 'Lixa azul', 'produz': 'Produz %s por lote', 'cor': 'Código de cor: %s',
+              'uso': 'Vai no slot de receita da Ammo Matrix; é consumida a cada lote.'},
+    'en_us': {'nivel': 'Tier %s · %s', 'material.1': 'Paper', 'material.2': 'Sandpaper', 'material.3': 'Red sandpaper',
+              'material.4': 'Blue sandpaper', 'produz': 'Makes %s per batch', 'cor': 'Color code: %s',
+              'uso': 'Goes in the Ammo Matrix recipe slot; used up each batch.'},
+}
+
+
+def escrever_lang(nomes_itens):
+    """Atualiza as chaves geradas (nome e tooltip das Ammo Matrix Recipes) nos lang, sem mexer nas outras."""
+    for lang, tips in LANG_TIP.items():
+        path = os.path.join(LANG_DIR, lang + '.json')
+        d = json.load(open(path, encoding='utf-8'))
+        d = {k: v for k, v in d.items() if not (k.startswith('item.kubejs.ammo_matrix_recipe_') or k.startswith(TIP))}
+        d.update(nomes_itens)
+        d.update({TIP + k: v for k, v in tips.items()})
+        open(path, 'w', encoding='utf-8', newline='\n').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -220,6 +244,7 @@ def main():
     if faltando:
         sys.exit('munição sem nível (docs/TIERS.md ou NIVEL_SEM_ARMA): %s' % faltando)
     itens, receitas, maquina, md_rec, md_maq = [], [], [], [], []
+    nomes_itens = {}
     no_nivel = {}
     for aid in sorted(ammo, key=lambda a: (nv[a], a)):
         a, n = ammo[aid], nv[aid]
@@ -227,8 +252,8 @@ def main():
         no_nivel[n] += 1
         nome_item = a['item'].split(':')[1]
         r, partes, infl = melhor_receita(a)
-        itens.append('  R(%s, %d, %s, %d, %s)' % (json.dumps(nome_item), n, json.dumps(a['titulo']), r,
-                                                  json.dumps(NOMES_COR[cor])))
+        itens.append('  R(%s, %d, %s, %d, %s)' % (json.dumps(nome_item), n, json.dumps(a['titulo']), r, json.dumps(cor)))
+        nomes_itens['item.kubejs.' + nome_item] = 'Ammo Matrix Recipe: ' + a['titulo']
         receitas.append('  P(%s, %d, %s, %s)' % (json.dumps(a['item']), n, json.dumps(aid),
                                                  json.dumps('minecraft:%s_dye' % cor)))
         ings = ['%dx %s' % (k, ing) for ing, k in partes]
@@ -256,18 +281,23 @@ def main():
 // (kubejs:ammo_matrix_recipes/nivel_N); os nomes das tags no JEI estão em assets/kubejs/lang.
 
 StartupEvents.registry('item', event => {
-  const NIVEL = ['', 'papel', 'lixa', 'lixa vermelha', 'lixa azul']
-  const R = (id, nivel, titulo, qtd, cor) => {
+  // Nome e tooltip traduzíveis (assets/kubejs/lang/pt_br.json e en_us.json, chaves geradas por este script):
+  // nível e material na cor do nível, munição e quantidade por lote, código de cor (corante, na cor dele) e uso.
+  const DyeColor = Java.loadClass('net.minecraft.world.item.DyeColor')
+  const T = 'tooltip.kubejs.ammo_matrix_recipe.'
+  const COR_NIVEL = ['', 'white', 'yellow', 'gold', 'aqua']
+  const R = (id, nivel, titulo, qtd, corante) => {
+    const cor = DyeColor.byName(corante, DyeColor.WHITE).getTextColor()
     event.create(id)
-      .displayName('Ammo Matrix Recipe (' + titulo + ')')
       .texture('kubejs:item/ammo_matrix_recipe_' + nivel)
       .maxStackSize(16)
       .rarity(nivel >= 4 ? 'epic' : nivel == 3 ? 'rare' : nivel == 2 ? 'uncommon' : 'common')
       .tag('kubejs:ammo_matrix_recipes')
       .tag('kubejs:ammo_matrix_recipes/nivel_' + nivel)
-      .tooltip('§7Receita da Ammo Matrix: ' + qtd + '× ' + titulo + ' por lote')
-      .tooltip('§8Nível ' + nivel + ' (' + NIVEL[nivel] + ') · corante ' + cor)
-      .tooltip('§8Vai no slot de receita da máquina e é consumida a cada lote.')
+      .tooltip(Text.translate(T + 'nivel', String(nivel), Text.translate(T + 'material.' + nivel))[COR_NIVEL[nivel]]())
+      .tooltip(Text.translate(T + 'produz', Text.of(qtd + '× ' + titulo).white()).gray())
+      .tooltip(Text.translate(T + 'cor', Text.translate('color.minecraft.' + corante).color(cor)).gray())
+      .tooltip(Text.translate(T + 'uso').darkGray())
   }
 %s
 })
@@ -299,7 +329,8 @@ ServerEvents.recipes(event => {
       .perTick(true).inputFE(%d).perTick(false)
       // strongNBT: o outputItems do MBD2 converte ItemStack em Ingredient e perderia o NBT (sairia tacz:ammo sem AmmoId)
       .outputItems(Item.of('tacz:ammo', '{AmmoId:"' + ammo + '"}').strongNBT().withCount(count))
-      .id('apocalypse:ammo_matrix/' + ammo.replace(':', '/'))
+      // id no namespace da categoria (kubejs:ammo_matrix): o JEI não acrescenta "Recipe By" ao tooltip da saída
+      .id('kubejs:ammo_matrix/' + ammo.replace(':', '/'))
   }
 %s
 
@@ -309,6 +340,7 @@ ServerEvents.recipes(event => {
 """ % (FE_POR_TICK, DURACAO, json.dumps({n: [s, k] for n, (s, k) in PADROES.items()}), DURACAO, FE_POR_TICK,
        '\n'.join(receitas), '\n'.join(maquina), len(receitas), len(maquina))
     open(OUT_ITENS, 'w', encoding='utf-8', newline='\n').write(js_itens)
+    escrever_lang(nomes_itens)
     open(OUT_REC, 'w', encoding='utf-8', newline='\n').write(js_rec)
 
     porn = {n: sum(1 for a in ammo if nv[a] == n) for n in (1, 2, 3, 4)}

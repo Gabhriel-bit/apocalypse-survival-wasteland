@@ -305,70 +305,121 @@ def block_textures():
 
 
 # ---------------------------------------------------------------- itens (Ammo Matrix Recipe)
-# folha dobrada vista de cima, inclinada (silhueta 14x10 com a ponta direita curvada)
-SHEET = [
-    '................',
-    '................',
-    '................',
-    '.........###....',
-    '......########..',
-    '...###########..',
-    '..############..',
-    '.#############..',
-    '.##############.',
-    '..#############.',
-    '..############..',
-    '...##########...',
-    '....#######.....',
-    '.....###........',
-    '................',
-    '................',
-]
-CURL = {(13, 4), (14, 8), (14, 9), (13, 3), (12, 3)}
+# Folha vista de cima com volume: luz de cima/esquerda (borda clara), sombra e espessura embaixo/direita, o canto de
+# cima à direita dobrado para dentro mostrando o verso (com sombra na folha), contorno escuro e um selo vermelho com
+# brilho no meio. Nível 1 = papel com linhas de texto; 2-4 = lixas com grão crescente (2 e 3 nas cores das lixas do
+# Create, 4 azul) e verso de papel kraft claro na dobra.
+SHEET_X0, SHEET_X1, SHEET_Y0, SHEET_Y1 = 2, 14, 3, 12   # face (inclusive); espessura na linha SHEET_Y1 + 1
+DOG = 4                                                # tamanho do canto dobrado
+SEAL = {  # selo vermelho (R vermelho, H brilho, W reflexo, D sombra)
+    (7, 6): 'R', (8, 6): 'R',
+    (6, 7): 'R', (7, 7): 'W', (8, 7): 'H', (9, 7): 'R',
+    (6, 8): 'R', (7, 8): 'H', (8, 8): 'R', (9, 8): 'D',
+    (7, 9): 'D', (8, 9): 'D',
+}
+SEAL_SHADOW = ((9, 9),)   # só a quina: mais que isso emendava com a sombra da dobra num vinco até o selo
+RECIPE_PAL = {
+    # face, verso da dobra, contorno
+    1: ((236, 233, 222), (253, 252, 248), (70, 64, 56)),   # verso mais claro que a face: a aba parece levantada
+    2: ((224, 202, 150), (251, 246, 234), (84, 66, 36)),
+    3: ((212, 110, 64), (238, 224, 198), (80, 34, 18)),
+    4: ((56, 146, 204), (234, 228, 212), (14, 38, 70)),
+}
+GRIT = {1: 0.0, 2: 0.30, 3: 0.40, 4: 0.55}
+GRIT_CLARO = {2: 0.5, 3: 0.4, 4: 0.6}
+GRIT_SEM = {4: ((9, 5), (9, 10))}   # sem grão aqui: alinhava com as sombras da dobra e do selo numa "rachadura"   # fração de pontos claros no grão (o resto é escuro)
+FOLD_SHADOW = {1: 0.74, 2: 0.66, 3: 0.68, 4: 0.56}   # sombra da aba: mais escura que o grão escuro
+FLAP_EDGE = {1: (222, 219, 208)}   # borda da aba junto ao vinco (nível 1; nos outros: verso escurecido)
+INK = (138, 142, 154)              # tinta das linhas de texto do nível 1
+SEAL_HALO = {3: ((7, 5), (8, 5), (6, 6), (5, 7))}   # aro claro no lado iluminado do selo: separa o vermelho da folha laranja
+
+
+def recipe_mask():
+    """Classifica cada pixel: face, borda clara, sombra, espessura, dobra (verso), vinco, contorno."""
+    x0, x1, y0, y1 = SHEET_X0, SHEET_X1, SHEET_Y0, SHEET_Y1
+    cx, cy = x1 - DOG + 1, y0           # canto da dobra: diagonal de (cx, cy) a (x1, y0 + DOG - 1)
+    m = {}
+    for y in range(y0, y1 + 2):
+        for x in range(x0, x1 + 1):
+            if y == y1 + 1:
+                m[(x, y)] = 't'
+                continue
+            dx, dy = x - cx, y - cy
+            if 0 <= dx < DOG and 0 <= dy < DOG and dx > dy:
+                continue                    # canto cortado (foi dobrado)
+            if 0 <= dx < DOG and 0 <= dy < DOG and dx == dy:
+                m[(x, y)] = 'v'             # vinco
+            elif x == x0 or y == y0:
+                m[(x, y)] = 'L'
+            elif x == x1 or y == y1:
+                m[(x, y)] = 'd'
+            else:
+                m[(x, y)] = '#'
+    # aba dobrada = canto cortado espelhado na diagonal
+    for dy in range(DOG):
+        for dx in range(DOG):
+            if dx > dy:
+                fx, fy = cx + dy, cy + dx
+                m[(fx, fy)] = 'f' if dx - dy > 1 else 'F'
+    # sombra da aba na folha (à esquerda e embaixo da aba)
+    for (x, y), ch in list(m.items()):
+        if ch in 'fF':
+            for sx, sy in ((x - 1, y), (x, y + 1)):
+                if m.get((sx, sy)) in ('#', 'L', 'd'):
+                    m[(sx, sy)] = 's'
+    # contorno em volta de tudo
+    for (x, y) in [(x, y) for y in range(16) for x in range(16)]:
+        if (x, y) in m:
+            continue
+        if any((x + ax, y + ay) in m and m[(x + ax, y + ay)] != 'o' for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            m[(x, y)] = 'o'
+    return m
 
 
 def recipe_item(level):
-    rnd = random.Random(10 + level)
-    base = {1: (238, 236, 226), 2: (232, 214, 160), 3: (222, 128, 70), 4: (70, 206, 200)}[level]
-    grit = level > 1
+    rnd = random.Random(20 + level)
+    face, back, edge = RECIPE_PAL[level]
+    col = {
+        'o': edge, 'L': shade(face, 1.13), '#': face, 'd': shade(face, 0.86), 't': shade(face, 0.6),
+        'f': back, 'F': FLAP_EDGE.get(level, shade(back, 0.8)), 's': shade(face, FOLD_SHADOW[level]), 'v': shade(back, 0.62),
+    }
+    m = recipe_mask()
     cv = Canvas(16, 16)
-    for y, row in enumerate(SHEET):
-        for x, ch in enumerate(row):
-            if ch != '#':
+    for (x, y), ch in m.items():
+        cv.set(x, y, col[ch])
+    if level == 1:
+        for y, xa, xb in ((5, 4, 6), (10, 3, 5), (11, 7, 11)):   # linhas de texto da receita (sem encostar no selo)
+            for x in range(xa, xb + 1):
+                if m.get((x, y)) == '#':
+                    cv.set(x, y, INK)
+    else:
+        # grão: pontos soltos claros (pegam luz) e escuros (sombra); mais denso e mais contrastado a cada nível
+        k = {2: (1.1, 0.79), 3: (1.14, 0.8), 4: (1.2, 0.74)}[level]
+        for (x, y), ch in sorted(m.items()):
+            if ch != '#' or (x, y) in SEAL or (x, y) in SEAL_SHADOW or rnd.random() >= GRIT[level]:
                 continue
-            c = base
-            # luz vinda de cima-esquerda; borda inferior mais escura
-            if y >= 11 or SHEET[y + 1][x] != '#':
-                c = shade(c, 0.72)
-            elif y <= 4 or SHEET[y - 1][x] != '#':
-                c = shade(c, 1.12)
-            if (x, y) in CURL:
-                c = shade(base, 0.85)
-            if grit and rnd.random() < 0.35:   # grão da lixa
-                c = shade(c, rnd.choice((0.82, 0.9, 1.08)))
-            elif not grit and rnd.random() < 0.12:
-                c = shade(c, 0.94)
-            cv.set(x, y, c)
-    # contorno escuro
+            claro = rnd.random() < GRIT_CLARO[level]
+            if (x, y) in GRIT_SEM.get(level, ()):
+                continue
+            if x == SHEET_X0 + 1 or y == SHEET_Y0 + 1:
+                continue                             # ponto colado na borda clara vira listra/serrilhado
+            if any((x + ax, y + ay) in SEAL for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                continue                             # ponto encostado no selo parece parte dele
+            cv.set(x, y, shade(face, k[0] if claro else k[1]))
+    for (x, y) in SEAL_SHADOW:
+        cv.set(x, y, shade(cv.get(x, y), 0.74))
+    seal = {'R': RED, 'H': RED_L, 'W': (255, 214, 200), 'D': RED_D}
+    for (x, y), ch in SEAL.items():
+        cv.set(x, y, seal[ch])
+    for (x, y) in SEAL_HALO.get(level, ()):
+        cv.set(x, y, (242, 184, 140))
+    # sobe uma linha: a folha ocupava y 2-14 com as linhas 0-1 vazias; centrada fica y 1-13
     out = Canvas(16, 16)
-    out.px = list(cv.px)
-    edge = shade(base, 0.45)
-    for y in range(16):
+    for y in range(1, 16):
         for x in range(16):
-            if cv.get(x, y)[3]:
-                continue
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                nx, ny = x + dx, y + dy
-                if 0 <= nx < 16 and 0 <= ny < 16 and cv.get(nx, ny)[3]:
-                    out.set(x, y, edge)
-                    break
-    # ponto vermelho no centro (2x2 com brilho)
-    out.rect(7, 6, 2, 4, RED)
-    out.rect(6, 7, 4, 2, RED)
-    out.set(7, 7, RED_L)
-    for x, y in ((9, 8), (8, 9), (6, 8), (8, 6)):
-        out.set(x, y, RED_D if (x, y) in ((9, 8), (8, 9)) else RED)
-    out.save(os.path.join(TEX, 'item', 'ammo_matrix_recipe_%d.png' % level))
+            out.set(x, y - 1, cv.get(x, y))
+    cv = out
+    cv.save(os.path.join(TEX, 'item', 'ammo_matrix_recipe_%d.png' % level))
 
 
 # ---------------------------------------------------------------- GUI
