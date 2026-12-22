@@ -1,0 +1,18 @@
+{
+  "block.kubejs.ammo_matrix": "Ammo Matrix",
+  "kubejs.ammo_matrix": "Ammo Matrix",
+  "gui.kubejs.ammo_matrix.pattern": "Slot da Ammo Matrix Recipe (consumida a cada lote; até 16)",
+  "gui.kubejs.ammo_matrix.speed": "Speed Upgrade (Mekanism)",
+  "gui.kubejs.ammo_matrix.speed.tip": "Até 8: cada um deixa o lote mais rápido e aumenta o gasto de energia",
+  "gui.kubejs.ammo_matrix.energy": "Energy Upgrade (Mekanism)",
+  "gui.kubejs.ammo_matrix.energy.tip": "Até 8: cada um reduz o gasto de energia por tick",
+  "tag.item.kubejs.ammo_matrix_recipes": "Ammo Matrix Recipes (todas)",
+  "tag.item.kubejs.ammo_matrix_recipes/nivel_1": "Ammo Matrix Recipes — Nível 1 (Papel)",
+  "tag.item.kubejs.ammo_matrix_recipes/nivel_2": "Ammo Matrix Recipes — Nível 2 (Lixa)",
+  "tag.item.kubejs.ammo_matrix_recipes/nivel_3": "Ammo Matrix Recipes — Nível 3 (Lixa vermelha)",
+  "tag.item.kubejs.ammo_matrix_recipes/nivel_4": "Ammo Matrix Recipes — Nível 4 (Lixa azul)",
+  "tag.item.kubejs.ammo_matrix_recipes.nivel_1": "Ammo Matrix Recipes — Nível 1 (Papel)",
+  "tag.item.kubejs.ammo_matrix_recipes.nivel_2": "Ammo Matrix Recipes — Nível 2 (Lixa)",
+  "tag.item.kubejs.ammo_matrix_recipes.nivel_3": "Ammo Matrix Recipes — Nível 3 (Lixa vermelha)",
+  "tag.item.kubejs.ammo_matrix_recipes.nivel_4": "Ammo Matrix Recipes — Nível 4 (Lixa azul)"
+}

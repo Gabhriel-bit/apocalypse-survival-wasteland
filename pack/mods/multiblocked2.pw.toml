@@ -1,0 +1,13 @@
+name = "Multiblocked2"
+filename = "multiblocked2-1.20.1-1.0.40.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b065ae0efa569626ef2b29d5a2bf7f6aa0ddba38"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9788394
+project-id = 1104057

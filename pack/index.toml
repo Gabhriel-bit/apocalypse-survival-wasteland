@@ -33,6 +33,10 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "23bb5f4f97b53e2f967d5b9d81499f68e383f1b7a6e507109ea82a7b4d1ee571"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
@@ -189,16 +193,88 @@ file = "defaultconfigs/mutantszombies-server.toml"
 hash = "a90cfe5b012e0637ef89554e5943162ab3c5f8fc30d22e3b2e70692595272a7b"
 
 [[files]]
-file = "kubejs/assets/kubejs/textures/item/matriz_municao.png"
-hash = "2b6a9549a4e24b4784303fc84eee06d83e7a60847f8308cf6ee244267c35261c"
+file = "kubejs/assets/kubejs/lang/en_us.json"
+hash = "d84e2632b6f381f3bede318478e196228a334ac57ddae5c5376c66ed52c5db2b"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/pt_br.json"
+hash = "d84e2632b6f381f3bede318478e196228a334ac57ddae5c5376c66ed52c5db2b"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
+hash = "8d5e8828668e9766c99a3f4a259d3a02132fae5fa32a394f2ccf95a02b56827f"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/block/ammo_matrix_on.json"
+hash = "4178fa4f723b8b968cfb146cfb492b6fdec4ad0fa929c9083c29bd5df394d140"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_bottom.png"
+hash = "952f5716f2d4d6aaa36f1193da517f380d491046e3c62b104ce1bba28df15404"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_press.png"
+hash = "353d556b7bf0736e98c3ad118f337c53032f46bad0448d5afbcdbed24cc299e6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_press_on.png"
+hash = "5e9886a122ca9b9188476c168fb85b5e8c28cc7c35d1514bacfc4b0982b40a57"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_press_on.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_top.png"
+hash = "7067e205b8606d8598c0edfba1a61465908b424da230c99862f44a6c3ce4ead6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_top_on.png"
+hash = "37a95ee42972345e49c9f91beb75a86e204a9b20260036e4528c49f71818cef1"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/ammo_matrix.png"
+hash = "ae254316c1f43693f0a8f09650ad105698917fa12b6a9619e6bc1fa9f176bb8c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/ammo_matrix_jei.png"
+hash = "804049a43c7ee88b7fa38bc4ed8b052b1c72720c4127ebef4f47c63f9e0d6f15"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_1.png"
+hash = "c94dad13dcf396ac46bba45806c2337ebea872d90ee78173d81be418df260a16"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_2.png"
+hash = "3e72cce65707b279ca5f082e9f16a04f5b97c8e685fa6da7b9b61dc72481eb98"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_3.png"
+hash = "aa84315a0dfb27afa02a35e4dd8d2672dc5750a90ec27a1c63bffef07887919a"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_4.png"
+hash = "949b36dc09230deb59759d03f8ca7a9b1be946ad2cbb6ba03816e0c41dc53224"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/nucleo_mutante.png"
 hash = "a4a4c83bc4dcf06949fcca58d72aac39322f8833c129f68d2e05292bdb12a98e"
 
 [[files]]
+file = "kubejs/client_scripts/ammo_matrix_jei.js"
+hash = "603093816c71ace5c16f3a7a7c90127802249d1c26efad8a1e82433c260b7530"
+
+[[files]]
 file = "kubejs/client_scripts/jei.js"
 hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
+
+[[files]]
+file = "kubejs/server_scripts/ammo_matrix_maquina.js"
+hash = "24bd615f534a26a03ba257d8dba01adb9495f24a73b35d2c9ffa63eddeb896c4"
+
+[[files]]
+file = "kubejs/server_scripts/ammo_matrix_receitas.js"
+hash = "bc78ff4acd3e2a414b6de96ec5b91bdcb477ea317064894dd6a84f5e56b3ab7a"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -209,6 +285,10 @@ file = "kubejs/server_scripts/drops.js"
 hash = "d78cc96f73d747684b9b800ffb94f530963f62abb4030cc1c03cd87dd26c577c"
 
 [[files]]
+file = "kubejs/server_scripts/ferro_fundido.js"
+hash = "69a27beb9e37a780a5b1d4dae0dee909b79d53ea746fcd0e6843ca230b9b49e8"
+
+[[files]]
 file = "kubejs/server_scripts/hud_dias.js"
 hash = "eff2073a26df4fb05edaabb36fdb4d1e70fcee76ffaaaf01ee6380d7de74ed11"
 
@@ -217,16 +297,12 @@ file = "kubejs/server_scripts/loot_armas.js"
 hash = "d02d13d6347dad5972c17880245b08174edc7a9ef502fa702fdbbabe39d1ca00"
 
 [[files]]
-file = "kubejs/server_scripts/municao_ae2.js"
-hash = "54092cbf9b6151778d6261ce45ced7ae720d3827a3c5841e49a7462810447e7c"
-
-[[files]]
 file = "kubejs/server_scripts/receitas.js"
 hash = "1afcfe404d6883bcbe6f96ae7c93fc6bc188390fee7af3f3162040c739cc464a"
 
 [[files]]
 file = "kubejs/server_scripts/receitas_ae2.js"
-hash = "c9f64c2885d417615727eacf9e940a90d225edd736fb4fd456c0845caca0bb7e"
+hash = "1dc2a43b23b94a2e67ff5e6062e1ae28cae5ccf9be59afdd0e272a8fcffe9d90"
 
 [[files]]
 file = "kubejs/server_scripts/tags.js"
@@ -241,8 +317,20 @@ file = "kubejs/server_scripts/tiers_armas.js"
 hash = "77f7b046d13218f7a52c7c79dee32159c74c27bde50ac8a06c6dde1da29c37b8"
 
 [[files]]
+file = "kubejs/startup_scripts/ammo_matrix.js"
+hash = "2e145df4c96f5af8cffb1c7a8f8184efa6edb39eb54fdcb3c7b260e6eb877635"
+
+[[files]]
+file = "kubejs/startup_scripts/ammo_matrix_itens.js"
+hash = "f682776ce5c9793e9e914a21e619b80dd7ebf4b7829c66864781019b620d3f90"
+
+[[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
-hash = "83ca70c0f08de2a1a158119ff8f139566ef51d412c4c997637e545d5a8b61312"
+hash = "d40e8b127a3308e9104dc7af8b066e603892b968be6685b5aabefcac94ac1214"
+
+[[files]]
+file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"
+hash = "92fdc597b274e7fa9a2b6119aa559134d48907ab6dfae4c2f25bac80d44129aa"
 
 [[files]]
 file = "mods/advanced-wall-climber-api.pw.toml"
@@ -490,6 +578,11 @@ hash = "ed086cdfde6ba4bb175468a76f3df3b9517aea3fe95b09bed0f1fa70f7caeb6a"
 metafile = true
 
 [[files]]
+file = "mods/ldlib.pw.toml"
+hash = "8f100c7527759b5c79c0a305c39f94717d1ac1373338254f5d3c078abfd4b2a6"
+metafile = true
+
+[[files]]
 file = "mods/legendary-survival-overhaul.pw.toml"
 hash = "3d2ba45f2586438819ce7a876a1b671834b5df0ae07d6c04cbb0eca0c794ac02"
 metafile = true
@@ -537,6 +630,11 @@ metafile = true
 [[files]]
 file = "mods/modernfix.pw.toml"
 hash = "27d4762194503a7f77289a14f24a606bbdab1794efeebb3f943d02e3392e4c99"
+metafile = true
+
+[[files]]
+file = "mods/multiblocked2.pw.toml"
+hash = "da67c68ea64e924f57bd838c4dc90905675fc94e545ed6bca0a638dd2c66d66e"
 metafile = true
 
 [[files]]

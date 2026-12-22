@@ -14,11 +14,11 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 | Caminho | Conteúdo |
 |---|---|
 | `pack/` | Projeto [packwiz](https://packwiz.infra.link/): `pack.toml`, `index.toml`, `mods/*.pw.toml` (projectID/fileID do CurseForge) |
-| `pack/config`, `pack/defaultconfigs`, `pack/kubejs` | Overrides do pack (vão para `overrides/` no zip) |
-| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_municao_ae2.py` as da Matriz de Munição e `gen_quests.py` as quests |
+| `pack/config`, `pack/defaultconfigs`, `pack/kubejs`, `pack/ldlib` | Overrides do pack (`ldlib/` = projetos de máquina do Multiblocked2) (vão para `overrides/` no zip) |
+| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_ammo_matrix.py` as da Ammo Matrix (com `gen_ammo_matrix_sm.py`, máquina do MBD2, e `gen_ammo_matrix_art.py`, texturas) e `gen_quests.py` as quests |
 | `art/` | Capa do pack (1024×1024) e logo do CurseForge (`apocalypse-survival-logo-400.png`, 400×400) |
 | `docs/curseforge/` | Kit de publicação no CurseForge: resumo, descrição, passo a passo e changelogs por versão |
-| `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/LOOT.md`, `docs/MUNICAO_AE2.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
+| `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/LOOT.md`, `docs/AMMO_MATRIX.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
 | `tools/`, `test/`, `dist/` | Ignorados no git: binário do packwiz, cache de jars, servidor de teste, zip exportado |
 
 ## Como gerar o zip do CurseForge
@@ -71,9 +71,10 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
 - Gun Smith Table do TaCZ exige chapas de latão, engrenagens e mecanismo de precisão do Create.
 - Armas em 4 tiers (tabela em `docs/TIERS.md`): T1 ferro + latão, T2 aço do TFMG + mecanismos, T3 peças do Immersive Engineering, T4 Mekanism + Núcleo Mutante (drop de mutantes e de noites de horda). Miras fortes e supressores também.
 - Munição .308, .338, .50 BMG e .500 exige aço (unificado para o aço do TFMG pelo Almost Unified).
-- AE2 + munição: a Matriz de Munição (processadores do AE2 + Gun Smith Table) faz munição na bancada comum sem ser gasta,
-  então funciona em padrão de crafting do AE2 (Molecular Assembler). Receitas em `docs/MUNICAO_AE2.md`
-  (geradas por `scripts/gen_municao_ae2.py`). ExtendedAE e AE Infinity Booster (cartão de dimensão) no pack.
+- Munição com energia: a máquina **Ammo Matrix** (Multiblocked2) fabrica munição com FE a partir de uma
+  Ammo Matrix Recipe (uma por munição, consumida a cada lote) + materiais em qualquer ordem num grid 3x3; aceita Speed e
+  Energy Upgrades do Mekanism e é automatizável por funis/pipes e pelo Pattern Provider do AE2. Receitas e conta de
+  energia em `docs/AMMO_MATRIX.md` (geradas por `scripts/gen_ammo_matrix.py`). ExtendedAE e AE Infinity Booster (cartão de dimensão) no pack.
 - Apotheosis nas armas (Apotheosis Modern Ragnarok): afixos, sockets e gemas; Dano de projétil multiplica o tiro.
 - Arma + poção na bancada = 12 tiros com o efeito da poção (cura instantânea fere zumbis).
 - Veículos rodam com gasolina, diesel e querosene do TFMG (sem lava).

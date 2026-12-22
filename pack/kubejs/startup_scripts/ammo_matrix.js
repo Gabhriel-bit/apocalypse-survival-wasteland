@@ -1,0 +1,141 @@
+// Apocalypse Survival - Ammo Matrix (máquina do Multiblocked2)
+// A máquina em si (bloco, traits de itens/energia, GUI) está no projeto do MBD2 ldlib/assets/mbd2/machine/ammo_matrix.sm,
+// gerado por scripts/gen_ammo_matrix_sm.py. Aqui: o tipo de receita, a categoria do JEI e os símbolos dos slots de
+// upgrade. As receitas ficam em server_scripts/ammo_matrix_receitas.js (geradas) e os upgrades em
+// server_scripts/ammo_matrix_maquina.js. Os itens Ammo Matrix Recipe estão em ammo_matrix_itens.js (gerado por
+// scripts/gen_ammo_matrix.py). Texturas: scripts/gen_ammo_matrix_art.py (layout do JEI = AM_JEI abaixo).
+const AM_RecipeType = Java.loadClass('com.lowdragmc.mbd2.api.recipe.MBDRecipeType')
+const AM_TypeRegistrar = Java.loadClass('com.lowdragmc.mbd2.common.event.MBDRegistryEvent$MBDRecipeType')
+const AM_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+const AM_FE = Java.loadClass('com.lowdragmc.mbd2.common.capability.recipe.ForgeEnergyRecipeCapability').CAP
+const AM_Size = Java.loadClass('com.lowdragmc.lowdraglib.utils.Size')
+const AM_WidgetGroup = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.WidgetGroup')
+const AM_ImageWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.ImageWidget')
+const AM_SlotWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.SlotWidget')
+const AM_ProgressWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.ProgressWidget')
+const AM_ResourceTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ResourceTexture')
+const AM_ItemStackTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ItemStackTexture')
+const AM_TextTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.TextTexture')
+const AM_IGuiTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.IGuiTexture')
+const AM_ArrayList = Java.loadClass('java.util.ArrayList')
+
+const AM_ID = 'kubejs:ammo_matrix'
+let AM_TYPE = null
+
+// Layout da categoria do JEI (o mesmo de JEI em scripts/gen_ammo_matrix_art.py; textura 256x128)
+const AM_JEI = {
+  size: [174, 86], energy: [8, 8, 10, 54], pattern: [26, 26], grid: [52, 8], arrow: [113, 27, 24, 17],
+  output: [147, 26], count: [143, 51, 26, 9], text: [5, 67, 164, 9], texEnergy: [176, 0], texArrow: [176, 64]
+}
+const AM_JEI_TEX = new AM_RL('kubejs', 'textures/gui/ammo_matrix_jei.png')
+
+function amJeiTex(x, y, w, h) {
+  return new AM_ResourceTexture(AM_JEI_TEX, x / 256, y / 128, w / 256, h / 128)
+}
+
+function amNum(n) {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+}
+
+function amTips(lines) {
+  const l = new AM_ArrayList()
+  lines.forEach(s => l.add(Text.of(s)))
+  return l
+}
+
+function amSlot(x, y, id) {
+  const s = new AM_SlotWidget()
+  s.setSelfPosition(x, y)
+  s.setBackgroundTexture(AM_IGuiTexture.EMPTY)   // a moldura do slot já está no fundo
+  s.setId(id)
+  return s
+}
+
+// Texto centrado numa caixa (TextTexture centra na largura do widget), amarelo da GUI, sem sombra
+function amText(box, str) {
+  return new AM_ImageWidget(box[0], box[1], box[2], box[3], new AM_TextTexture(str, 0xFFF2C21B | 0).setDropShadow(false))
+}
+
+// Uma receita no JEI, com o visual da máquina produzindo. Os slots com id @item_import_<i> / @item_export_<i> são
+// preenchidos pelo MBD2 (bindXEIRecipeUI) na ordem das entradas da receita: 0 = Ammo Matrix Recipe, 1.. = materiais.
+// (var, não const/let: o Rhino do KubeJS acusa "redeclaration" de const dentro de try numa função chamada várias vezes)
+function amJeiUI(recipe) {
+  var j = AM_JEI
+  var ui = new AM_WidgetGroup(0, 0, j.size[0], j.size[1])
+  try {
+    ui.addWidget(new AM_ImageWidget(0, 0, j.size[0], j.size[1], amJeiTex(0, 0, j.size[0], j.size[1])))
+    var feList = recipe.inputs.get(AM_FE)
+    var feT = 0
+    if (feList) feList.forEach(c => { if (c.perTick) feT += Number(c.content) })
+    var ticks = recipe.duration
+    var seg = (ticks / 20).toFixed(2).replace('.', ',')
+    var bar = new AM_ImageWidget(j.energy[0], j.energy[1], j.energy[2], j.energy[3],
+      amJeiTex(j.texEnergy[0], j.texEnergy[1], j.energy[2], j.energy[3]))
+    bar.setHoverTooltips(amTips(['§eEnergia: ' + amNum(feT) + ' FE/t', '§7' + amNum(feT * ticks) + ' FE por lote, sem upgrades']))
+    ui.addWidget(bar)
+    var pat = amSlot(j.pattern[0], j.pattern[1], '@item_import_0')
+    pat.setHoverTooltips(amTips(['§6Slot de receita: consumida a cada lote']))
+    ui.addWidget(pat)
+    for (var i = 0; i < 9; i++) {
+      ui.addWidget(amSlot(j.grid[0] + 18 * (i % 3), j.grid[1] + 18 * Math.floor(i / 3), '@item_import_' + (i + 1)))
+    }
+    // Seta: o construtor (..., ResourceTexture) da ProgressWidget corta a imagem ao meio (metade de cima = vazia,
+    // de baixo = cheia) e a seta saía partida; aqui a vazia é a do fundo e a cheia é a seta amarela inteira.
+    var arrow = new AM_ProgressWidget(AM_ProgressWidget.JEIProgress, j.arrow[0], j.arrow[1], j.arrow[2], j.arrow[3])
+    arrow.setProgressTexture(AM_IGuiTexture.EMPTY, amJeiTex(j.texArrow[0], j.texArrow[1], j.arrow[2], j.arrow[3]))
+    arrow.setHoverTooltips(amTips(['§eTempo: ' + seg + ' s (' + ticks + ' ticks)', '§7sem upgrades; Speed Upgrades encurtam']))
+    ui.addWidget(arrow)
+    var out = amSlot(j.output[0], j.output[1], '@item_export_0')
+    ui.addWidget(out)
+    ui.addWidget(amText(j.text, seg + ' s · ' + amNum(feT) + ' FE/t · ' + amNum(feT * ticks) + ' FE'))
+    AM_TYPE.bindXEIRecipeUI(ui, recipe)
+    // Quantidade da saída na plaquinha abaixo do slot: o número desenhado no slot ficava em cima do rótulo do
+    // calibre que a TaCZ desenha no ícone da munição. O slot desenha a munição sem o número (itemHook).
+    var qtd = out.getItem().getCount()
+    out.setItemHook(st => {
+      if (st.isEmpty() || st.getCount() == 1) return st
+      var um = st.copy()
+      um.setCount(1)
+      return um
+    })
+    ui.addWidget(amText(j.count, '×' + qtd))
+    out['appendHoverTooltips(java.util.List)'](amTips(['§eSai ' + qtd + (qtd == 1 ? ' munição' : ' munições') + ' por lote']))   // sobrecarga explícita (List vs varargs)
+  } catch (err) {
+    console.error('[Apocalypse] Ammo Matrix: erro montando a receita no JEI (' + recipe.id + '): ' + err)
+  }
+  return ui
+}
+
+MBDRegistryEvents.recipeType(event => {
+  // No MBD2 1.0.40 o event.createRecipeType do KubeJS só registra no registro interno do MBD2; sem o registro no Forge
+  // (tipo + serializer) as receitas não carregam ("Serializer for type kubejs:ammo_matrix is not found").
+  // O registrador que o MBD2 usa para os arquivos .rt faz os três registros de uma vez.
+  AM_TYPE = new AM_RecipeType(new AM_RL('kubejs', 'ammo_matrix'))
+  // Categoria "Ammo Matrix" no JEI: o MBD2 cria a categoria e põe a máquina como catalisador, mas sem uiCreator ela
+  // fica vazia e o JEI não liga as receitas aos itens. Ícone provisório até o item existir (postInit).
+  AM_TYPE.setIcon(new AM_ResourceTexture(new AM_RL('kubejs', 'textures/block/ammo_matrix_press.png'), 0, 0, 1, 1))
+  AM_TYPE.setUiSize(new AM_Size(AM_JEI.size[0], AM_JEI.size[1]))
+  AM_TYPE.setUiCreator(recipe => amJeiUI(recipe))
+  new AM_TypeRegistrar().register(AM_TYPE)
+})
+
+StartupEvents.postInit(event => {
+  // ícone da categoria do JEI = o bloco Ammo Matrix (como a aba de cada mesa/máquina)
+  if (AM_TYPE) AM_TYPE.setIcon(new AM_ItemStackTexture().setItems(Item.of(AM_ID)))
+})
+
+// Slots de upgrade: o símbolo (">>" no Speed, raio no Energy) é o fundo do slot no .sm; aqui ele passa a ser
+// desenhado só com o slot vazio, como os slots de armadura do vanilla. MachineUIEvent sai no barramento do Forge
+// quando a GUI da máquina é montada (cliente e servidor; no servidor nada é desenhado).
+ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent', event => {
+  if (String(event.machine.getDefinition().id()) != AM_ID || !event.root) return
+  ;['ui:upgrade_speed_0', 'ui:upgrade_energy_0'].forEach(id => {
+    const slot = event.root.getFirstWidgetById('^' + id + '$')
+    if (!slot) return
+    const symbol = slot.getBackgroundTexture()
+    if (!symbol) return
+    slot.setBackgroundTexture((graphics, mouseX, mouseY, x, y, width, height) => {
+      if (slot.getItem().isEmpty()) symbol.draw(graphics, mouseX, mouseY, x, y, width, height)
+    })
+  })
+})

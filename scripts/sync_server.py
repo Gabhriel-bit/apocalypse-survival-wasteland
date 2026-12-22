@@ -7,7 +7,7 @@ for p in glob.glob(os.path.join(pack, "mods", "*.pw.toml")):
     d = tomllib.load(open(p, "rb"))
     if d.get("side", "both") == "client": continue
     shutil.copy2(os.path.join(cache, d["filename"]), mods); n += 1
-for sub in ("config", "defaultconfigs", "kubejs"):
+for sub in ("config", "defaultconfigs", "kubejs", "ldlib"):
     src = os.path.join(pack, sub)
     if os.path.isdir(src): shutil.copytree(src, os.path.join(srv, sub), dirs_exist_ok=True)
 print("mods copiados:", n)

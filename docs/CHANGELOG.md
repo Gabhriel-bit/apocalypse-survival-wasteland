@@ -1,5 +1,91 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.5.0 (em andamento)
+
+Release com a feature nova da Ammo Matrix (branch `release/26.12.5.0`; as correções ficam no hotfix 26.12.4.1).
+
+### Ammo Matrix (substitui a Matriz de Munição) — `docs/AMMO_MATRIX.md`
+- **Mods** (CurseForge, Forge 1.20.1), 91 → 93: **Multiblocked2** 1.0.40 (`multiblocked2-1.20.1-1.0.40.jar`, projeto
+  1104057, máquinas data-driven com energia FE, traits de itens e GUI própria) e **LDLib** 1.0.52.a (projeto 626676,
+  dependência). O Custom Machinery não tem versão para 1.20.1 (só 1.16/1.18/1.19/1.21), por isso o MBD2.
+- **Máquina Ammo Matrix** (`ldlib/assets/mbd2/machine/ammo_matrix.sm`, gerado por `scripts/gen_ammo_matrix_sm.py`):
+  bloco no estilo do Inscriber do AE2 em preto e amarelo (prensa animada nas faces laterais; ver abaixo), GUI com grid 3x3, slot da
+  Ammo Matrix Recipe, seta de progresso, saída, barra de FE e, na aba da esquerda, os slots de Speed e Energy Upgrade
+  com símbolo no fundo (">>" e raio) que some quando há upgrade no slot. Receita: placas de
+  aço, processador de engenharia (AE2), Gun Smith Table, revestimento de aço e circuito básico (Mekanism), mecanismo
+  de precisão (Create).
+- **Animação de prensa** (`scripts/gen_ammo_matrix_art.py`, prévias com `scripts/preview_prensa.py`): nas quatro faces
+  laterais, uma janela com uma prensa. Trabalhando, o martelo desce, estampa um disco de latão no molde, o cartucho
+  (latão com ponta de cobre) cresce e a esteira leva a bala para fora enquanto o próximo disco entra (14 quadros,
+  1,4 s por batida); a lâmpada pisca vermelha na batida e os anéis do topo acendem. Parada (ociosa ou esperando
+  energia/espaço na saída): prensa em cima, janela vazia, lâmpada apagada. É uma textura animada do vanilla
+  (`ammo_matrix_press_on.png.mcmeta`) no modelo de bloco: o atlas anima uma vez para todas as máquinas, sem
+  renderer por bloco nem GeckoLib (o pack não tem), então muitas máquinas lado a lado não pesam (todas batem no
+  mesmo ritmo). Som: um "tchac" de pistão baixinho em loop enquanto trabalha (`machineSound` do estado working do
+  MBD2, volume 0,2); sem partículas. O estado waiting volta ao modelo parado e sem som.
+- **Energia**: base = Advanced Crushing Factory do Mekanism sem upgrades: 5 processos × 50 J/t = 250 J/t = 100 FE/t,
+  com a velocidade reduzida em 40% (200 ticks / 0,6 = 333 ticks = 16,65 s por lote; 33.300 FE por lote).
+  Buffer de 400.000 FE (cabe o lote mais caro, com 8 Speed Upgrades: 33 ticks × 10.000 FE/t).
+- **Upgrades**: Speed Upgrade e Energy Upgrade do próprio Mekanism, até 8 de cada, com as fórmulas do Mekanism
+  sobre a nova base (ticks = 333 × 10^(−s/8); FE/t = 100 × 10^((2s − e)/8)), em
+  `kubejs/server_scripts/ammo_matrix_maquina.js`. Ex.: 8 Speed = 33 ticks a 10.000 FE/t; 8 Energy = 333 ticks a
+  10 FE/t; 8 + 8 = 33 ticks a 1.000 FE/t.
+- **Ammo Matrix Recipe**: 32 itens, um por munição (TaCZ + Daffa's Arsenal; o LesRaisins não tem munição). Nível pelo
+  tier da primeira arma que usa a munição: papel (nível 1), lixa, lixa vermelha e lixa azul (níveis 2–4), todos com
+  ponto vermelho. Bancada (nenhuma usa munição): papel + botões de madeira e, nos níveis altos, lixas do Create,
+  processador lógico/de engenharia do AE2 e circuito avançado do Mekanism, com 1 corante no centro — o código de cor
+  da munição dentro do nível, que torna cada receita única.
+- **Receitas da máquina**: Ammo Matrix Recipe no slot de receita + materiais no grid em qualquer ordem; a Ammo Matrix
+  Recipe é **consumida a cada lote** (a máquina é reutilizável, a receita é componente do craft; o slot aceita até
+  16). Materiais iguais aos da antiga Matriz (100–125% da Gun Smith Table).
+- **JEI**: categoria própria "Ammo Matrix" (ícone e catalisador = a máquina) com o layout da GUI: slot da receita
+  (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote. As 32
+  receitas aparecem em "receita" da munição e em "usos" da Ammo Matrix Recipe e dos materiais. A quantidade da saída
+  fica numa plaquinha abaixo do slot (o número no slot cobria o rótulo do calibre da TaCZ) e a seta usa
+  `ProgressTexture` explícita (o construtor com `ResourceTexture` da `ProgressWidget` corta a imagem ao meio).
+- **Nomes no JEI**: as tags `kubejs:ammo_matrix_recipes` e `kubejs:ammo_matrix_recipes/nivel_1..4` têm nome na aba
+  "Item Tags" ("Ammo Matrix Recipes — Nível 1 (Papel)" etc.) em `assets/kubejs/lang/en_us.json` e no novo `pt_br.json`
+  (o JEI 15 do Forge lê `tag.item.kubejs.ammo_matrix_recipes/nivel_1`, com a barra; a forma com ponto vai junto para
+  outros visualizadores). Tooltip das Ammo Matrix Recipes sem id cru ("Receita da Ammo Matrix: 50× 9mm por lote",
+  nível e corante); páginas de informação no JEI para a máquina e as Ammo Matrix Recipes
+  (`client_scripts/ammo_matrix_jei.js`); dicas da categoria em português ("Energia", "Tempo", "Sai N munições por
+  lote"). São as únicas tags criadas pelo pack.
+- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
+  materiais) abastecem por qualquer lado: a Ammo Matrix Recipe vai para o slot de receita (o grid recusa) e os
+  materiais para o grid. A saída ejeta para baixo (Pattern Provider embaixo da máquina devolve a munição à rede) e
+  aceita extração por qualquer lado.
+- A saída das receitas da máquina usa ingrediente NBT estrito (`strongNBT`): o `outputItems` do MBD2 perderia o
+  `AmmoId` da munição.
+- Tipo de receita `kubejs:ammo_matrix` registrado também no Forge (tipo + serializer) pelo registrador do próprio MBD2:
+  o `createRecipeType` do KubeJS no MBD2 1.0.40 só registra no registro interno e as receitas não carregavam.
+- **Removido**: a Matriz de Munição (`kubejs:matriz_municao`), as 32 receitas dela na bancada, `municao_ae2.js`,
+  `docs/MUNICAO_AE2.md` e `scripts/gen_municao_ae2.py` (virou `scripts/gen_ammo_matrix.py`). Matrizes que já existiam em
+  mundos somem ao carregar.
+- `scripts/sync_server.py` também copia `pack/ldlib` para o servidor de teste.
+
+## 26.12.4.1 (em andamento)
+
+Hotfix: só correções (branch `hotfix/26.12.4.1`).
+
+### Quests/JEI
+- Armas da TaCZ nas quests e no JEI com `GunId` (corrige o ícone roxo e preto). Já na `hotfix/26.12.4.1` (PR #5).
+
+### Cast Iron do TFMG sem Blaze Burner — `kubejs/server_scripts/ferro_fundido.js`
+- A única receita do Cast Iron Ingot do TFMG era Compacting do Create **com calor** (Blaze Burner), e o blaze só existe
+  nas fortalezas do Nether. Duas receitas novas, sem calor e um pouco mais caras:
+  - **Mixing do Create sem calor**: 1 lingote de ferro + 2 carvões (ou carvão vegetal) + 1 areia → 1 Cast Iron Ingot.
+    A areia (o silício do ferro fundido) deixa a combinação diferente do aço do Create Big Cannons (Mixing aquecido,
+    2 ferros + 1 carvão).
+  - **Metallurgic Infuser do Mekanism**: 1 pó de ferro + 20 de carbono → 1 Cast Iron Ingot (lingote de ferro + carbono
+    já é o Enriched Iron).
+- Bloco e pepitas de Cast Iron do TFMG sem mudança.
+
+### Opções padrão
+- **Tutorial de movimento desligado** (o aviso "Use W A S D para se mover" ao entrar no mundo):
+  `config/defaultoptions/options.txt` com `tutorialStep:none`, aplicado pelo Default Options só quando o jogador ainda
+  não tem `options.txt` (instalação nova); quem já joga não tem as opções sobrescritas. Nenhum outro mod do pack mostra
+  tutorial de controles ao entrar (o Immersive Vehicles só entrega o manual na primeira entrada).
+
 ## 26.12.4.0 (22/12/2026)
 
 Versão de teste local (não publicada no CurseForge).
