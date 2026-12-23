@@ -45,6 +45,10 @@ file = "config/apotheosis_modern_ragnarok-common.toml"
 hash = "b95b45482c87b5564c28a0afbae9d546e87c5631f7bedffcbc5086dffc6d74e8"
 
 [[files]]
+file = "config/chloride-client.toml"
+hash = "0bf8b3ead05bb13414ea1ce9852f5633779caf574bd1eaaf10b37f2c363a4846"
+
+[[files]]
 file = "config/daycount-client.toml"
 hash = "fc5219731541b1321cdbfa82db8590997cb4aac1f2283480932ca93b780c9959"
 
