@@ -261,6 +261,15 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
   - KubeJS 24/24 scripts sem erro e ids das quests válidos.
   - O servidor dedicado sobe com os 9 mods de servidor; os 5 só de cliente não vão para o servidor.
 
+### Coordenadas acima da hotbar desligadas (teste do zip -6)
+- O texto colorido "X | Y | Z" acima da hotbar é o overlay de coordenadas do **Chloride** (entrou com os mods de
+  desempenho). Desligado em `config/chloride-client.toml` (`[overlay.coords] mode = "OFF"`); o minimapa do Xaero já
+  mostra as coordenadas. O resto do arquivo são os padrões do mod.
+- O contador "FPS | MIN | AVG" do canto superior esquerdo é o overlay de FPS do mesmo Chloride (`[overlay.fps]
+  mode = "ADVANCED"`) e continua ligado.
+- Em perfil já existente o arquivo do perfil pode continuar valendo: desligar em Opções → Vídeo → Chloride →
+  Overlay → Coordenadas (Off), ou usar um perfil novo.
+
 ### Proposta C.3: gates e piso por capítulo
 - Peças de veículo do TFMG: parafusos e vela do MTS, motor do Immersive Aircraft (vela, ferro fundido).
 - Create: Mechanical Crafter mais caro (tubos de elétrons + mecanismo de precisão → 2); Brass Casing com chapa de latão.
