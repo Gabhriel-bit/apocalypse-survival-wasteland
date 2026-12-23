@@ -1,6 +1,6 @@
 # Changelog — Apocalypse Survival
 
-## 26.12.5.0 (em andamento)
+## 26.12.5.0 (23/12/2026)
 
 Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`). Inclui todas as correções da 26.12.4.1 (Cast Iron sem Blaze Burner, Large Gunpowder Pile no Osmium Compressor, tutorial WASD desligado, GUI Scale 3 e a guarda contra o crash do The Hordes); veja a seção 26.12.4.1 abaixo.
 
