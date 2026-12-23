@@ -1,0 +1,15 @@
+{
+	id: "02D5A01A51DFBB60"
+	loot_size: 1
+	order_index: 2
+	rewards: [
+		{ item: { Count: 1b, id: "minecraft:iron_ingot" }, count: 16, weight: 4.0f }
+		{ item: { Count: 1b, id: "create:andesite_alloy" }, count: 12, weight: 3.0f }
+		{ item: { Count: 1b, id: "create:brass_ingot" }, count: 6, weight: 3.0f }
+		{ item: { Count: 1b, id: "create:zinc_ingot" }, count: 12, weight: 2.0f }
+		{ item: { Count: 1b, id: "minecraft:copper_ingot" }, count: 24, weight: 2.0f }
+		{ item: { Count: 1b, id: "create:precision_mechanism" } }
+		{ item: { Count: 1b, id: "create:electron_tube" }, count: 4, weight: 2.0f }
+	]
+	title: "Caixa da oficina"
+}

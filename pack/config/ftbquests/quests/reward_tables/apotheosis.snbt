@@ -1,0 +1,15 @@
+{
+	id: "0B5373137D3D44F3"
+	loot_size: 1
+	order_index: 5
+	rewards: [
+		{ item: { Count: 1b, id: "apotheosis:common_material" }, count: 8, weight: 4.0f }
+		{ item: { Count: 1b, id: "apotheosis:uncommon_material" }, count: 4, weight: 3.0f }
+		{ item: { Count: 1b, id: "apotheosis:rare_material" }, count: 2, weight: 2.0f }
+		{ item: { Count: 1b, id: "apotheosis:gem_dust" }, count: 8, weight: 3.0f }
+		{ item: { Count: 1b, id: "apotheosis:sigil_of_socketing" }, weight: 2.0f }
+		{ item: { Count: 1b, id: "apotheosis:sigil_of_enhancement" } }
+		{ item: { Count: 1b, id: "apotheosis:epic_material" } }
+	]
+	title: "Relicário"
+}

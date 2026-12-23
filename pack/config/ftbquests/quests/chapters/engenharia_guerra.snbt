@@ -1,0 +1,520 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "engenharia_guerra"
+	group: "F7AD94C5C7373E89"
+	icon: "immersiveengineering:hammer"
+	id: "81BBB0D99D7B655C"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["119FF9194B6915F7"]
+			description: ["Ferramenta para montar as multiblocos do IE."]
+			id: "C562038B93DFBD02"
+			rewards: [
+				{ id: "E0AB2C29AD19783E", type: "xp", xp: 50 }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 1L
+				id: "A0A829DE9759E1EC"
+				item: { Count: 1b, id: "immersiveengineering:hammer" }
+				type: "item"
+			}]
+			title: "Martelo de engenheiro"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C562038B93DFBD02"]
+			description: ["Tijolos do forno de coque do IE (3x3x3)."]
+			id: "028B8EBB6EDE721B"
+			rewards: [
+				{ id: "6822537AD762B7A6", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 27L
+				id: "1FD5BACBDFD99BD3"
+				item: { Count: 1b, id: "immersiveengineering:cokebrick" }
+				type: "item"
+			}]
+			title: "Forno de coque"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["028B8EBB6EDE721B"]
+			description: ["O forno de coque dá creosoto; creosoto trata a madeira."]
+			id: "CB94EC9E65304C91"
+			rewards: [
+				{ id: "9DBF2F1254BFE3EC", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "0F945C1A34E95AA9"
+				item: { Count: 1b, id: "immersiveengineering:creosote_bucket" }
+				type: "item"
+			},
+			{
+				count: 16L
+				id: "649A6065F08EFC49"
+				item: { Count: 1b, id: "immersiveengineering:treated_wood_horizontal" }
+				type: "item"
+			}]
+			title: "Creosoto e madeira tratada"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["CB94EC9E65304C91"]
+			description: ["Tijolos do alto-forno do IE (3x3x3)."]
+			id: "AC8F8BF98CFE009F"
+			rewards: [
+				{ id: "CF2A71437A14B833", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 27L
+				id: "8958770125B5F5C0"
+				item: { Count: 1b, id: "immersiveengineering:blastbrick" }
+				type: "item"
+			}]
+			title: "Alto-forno"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["AC8F8BF98CFE009F"]
+			description: ["Chapas de aço (martelo ou prensa)."]
+			id: "FDB4237AE79606DD"
+			rewards: [
+				{ id: "DD308A94C86EDA39", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 16L
+				id: "85DC77553D10241B"
+				item: { Count: 1b, id: "immersiveengineering:plate_steel" }
+				type: "item"
+			}]
+			title: "Chapas de aço"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["FDB4237AE79606DD"]
+			description: ["Tijolo de alto-forno reforçado: 3 tijolos + 2 chapas de aço + Projeto: Alto-Forno Reforçado (não é gasto) = 3. O alto-forno avançado pede 27."]
+			id: "AAF47C543F7F7F61"
+			rewards: [
+				{ id: "B940154204AF20CA", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 27L
+				id: "4E8F391758BCD878"
+				item: { Count: 1b, id: "immersiveengineering:blastbrick_reinforced" }
+				type: "item"
+			}]
+			title: "Alto-forno avançado"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["AAF47C543F7F7F61"]
+			description: ["Componentes de ferro, de aço e eletrônicos."]
+			id: "33678CBEA0C618E6"
+			rewards: [
+				{ id: "F31486716208E657", type: "xp", xp: 100 }
+				{ id: "4C427BA1F787BD9B", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				count: 4L
+				id: "3AF580943661D62A"
+				item: { Count: 1b, id: "immersiveengineering:component_iron" }
+				type: "item"
+			},
+			{
+				count: 8L
+				id: "B0607E4A0D2DC587"
+				item: { Count: 1b, id: "immersiveengineering:component_steel" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "E199FEE742F082F1"
+				item: { Count: 1b, id: "immersiveengineering:component_electronic" }
+				type: "item"
+			}]
+			title: "Componentes"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["33678CBEA0C618E6"]
+			description: ["Peças de arma do IE: cano, cão e tambor."]
+			id: "490804A217F695C7"
+			rewards: [
+				{ id: "DBB69C61AEA76E75", type: "xp", xp: 120 }
+			]
+			tasks: [{
+				count: 1L
+				id: "BF01BED12997544E"
+				item: { Count: 1b, id: "immersiveengineering:gunpart_barrel" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "8D3CDF0627D8B0AA"
+				item: { Count: 1b, id: "immersiveengineering:gunpart_hammer" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "CD6FB47C0DB81CCE"
+				item: { Count: 1b, id: "immersiveengineering:gunpart_drum" }
+				type: "item"
+			}]
+			title: "Cano de arma"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["490804A217F695C7"]
+			description: ["Projeto: Armas Tier 3 + chapas de aço + componentes de aço + vara tratada = 2 kits."]
+			id: "4C7510C600DA5321"
+			rewards: [
+				{ id: "356E0C343D058D92", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "A4847C4394CDCB6C"
+				item: { Count: 1b, id: "kubejs:kit_armeiro_t3" }
+				type: "item"
+			}]
+			title: "Kit de Armeiro T3"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C7510C600DA5321"]
+			description: ["Tier 3 (fuzis de batalha, DMRs, snipers de ferrolho, escopetas automáticas, magnums, metralhadoras leves): aço + peças do IE + cano + Kit de Armeiro T3. Miras 4x-6x e supressores também pedem peças do IE. O ícone é a M700."]
+			id: "0F3C0D5E11E7DA17"
+			rewards: [
+				{ id: "B0AD5157C77FCFF9", type: "xp", xp: 400 }
+				{ id: "DA01247944DFFC72", table_id: 425786934263314130L, type: "random" }
+				{ id: "DD68EB7BBF7B7D0B", item: { Count: 1b, id: "kubejs:projeto_mekanism" }, type: "item" }
+				{ id: "812A49013AC86D6C", stage: "cap5_ok", type: "gamestage" }
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 1L
+				id: "FFD03C8D3BCF1F56"
+				item: { Count: 1b, id: "tacz:modern_kinetic_gun", tag: { GunFireMode: "BOLT", GunId: "tacz:m700" } }
+				match_nbt: false
+				type: "item"
+			}]
+			title: "Armas tier 3"
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C562038B93DFBD02"]
+			description: ["Bobinas de fio de cobre e conectores de baixa tensão."]
+			id: "F8C66EF1C2D444F3"
+			rewards: [
+				{ id: "1BDDC31359D1AC31", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 8L
+				id: "56DB7BBE3F9E31DC"
+				item: { Count: 1b, id: "immersiveengineering:wirecoil_copper" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "C68FF706567F4C2B"
+				item: { Count: 1b, id: "immersiveengineering:connector_lv" }
+				type: "item"
+			}]
+			title: "Fiação"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["F8C66EF1C2D444F3"]
+			description: ["Capacitor de baixa tensão."]
+			id: "7D20EDC201528392"
+			rewards: [
+				{ id: "A3DFAAB0595731CB", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 1L
+				id: "510C3D1AEA0883E7"
+				item: { Count: 1b, id: "immersiveengineering:capacitor_lv" }
+				type: "item"
+			}]
+			title: "Capacitor"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7D20EDC201528392"]
+			description: ["Moinho de vento e roda d'água do IE com dínamo cinético."]
+			id: "F4B343026A13699E"
+			rewards: [
+				{ id: "4C321F26AE071FB7", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "15C723226887DD11"
+				item: { Count: 1b, id: "immersiveengineering:windmill" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "823703B85721B958"
+				item: { Count: 1b, id: "immersiveengineering:dynamo" }
+				type: "item"
+			}]
+			title: "Energia do vento e da água"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["F4B343026A13699E"]
+			description: ["Fio de electrum, conectores e transformador."]
+			id: "F5F6B120806C596E"
+			rewards: [
+				{ id: "AA0DE1D54516B6D8", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 8L
+				id: "380876FE39A0AAB2"
+				item: { Count: 1b, id: "immersiveengineering:wirecoil_electrum" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "C5B29A7DB66CD43D"
+				item: { Count: 1b, id: "immersiveengineering:connector_mv" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "58E8C1756FE54315"
+				item: { Count: 1b, id: "immersiveengineering:transformer" }
+				type: "item"
+			}]
+			title: "Média tensão"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["F5F6B120806C596E", "FDB4237AE79606DD"]
+			description: ["Fio de aço, conectores de alta tensão e capacitor HV."]
+			id: "7BECEE70C5D218FD"
+			rewards: [
+				{ id: "79E8392B59194B59", type: "xp", xp: 200 }
+				{ id: "F622D63D932BFA06", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				count: 8L
+				id: "C88261B6D99BDCBA"
+				item: { Count: 1b, id: "immersiveengineering:wirecoil_steel" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "CB94B63AF966F5B5"
+				item: { Count: 1b, id: "immersiveengineering:connector_hv" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "95677F224C4A79DF"
+				item: { Count: 1b, id: "immersiveengineering:capacitor_hv" }
+				type: "item"
+			}]
+			title: "Alta tensão"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["FDB4237AE79606DD"]
+			description: ["Blocos de engenharia leve e pesada: a base das multiblocos."]
+			id: "0F67B8E4FD772519"
+			rewards: [
+				{ id: "380BA3593FE8E776", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 8L
+				id: "B26C3F8094D93E70"
+				item: { Count: 1b, id: "immersiveengineering:light_engineering" }
+				type: "item"
+			},
+			{
+				count: 8L
+				id: "18C38C80BD1FCC26"
+				item: { Count: 1b, id: "immersiveengineering:heavy_engineering" }
+				type: "item"
+			}]
+			title: "Blocos de engenharia"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0F67B8E4FD772519"]
+			description: ["Moldes da prensa de metal (chapa e fio)."]
+			id: "8FCC168C0C031442"
+			rewards: [
+				{ id: "EB063071D1281607", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "EBF707E71D4CD1FA"
+				item: { Count: 1b, id: "immersiveengineering:mold_plate" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "131331D54260295B"
+				item: { Count: 1b, id: "immersiveengineering:mold_wire" }
+				type: "item"
+			}]
+			title: "Prensa de metal"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["8FCC168C0C031442"]
+			description: ["Eletrodos de grafite para o forno a arco."]
+			id: "5A2ACEF5FB0D4534"
+			optional: true
+			rewards: [
+				{ id: "B412583EBEE07537", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 4L
+				id: "48FD1293A1C8D058"
+				item: { Count: 1b, id: "immersiveengineering:graphite_electrode" }
+				type: "item"
+			}]
+			title: "Forno a arco"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5A2ACEF5FB0D4534"]
+			description: ["Sonda de amostra e uma amostra de veio mineral (para a escavadeira)."]
+			id: "6A73AFCF090F0745"
+			rewards: [
+				{ id: "65FAF0455A32F440", type: "xp", xp: 100 }
+				{ id: "B1272346B8FBDD4D", item: { Count: 1b, id: "kubejs:projeto_escavadeira" }, type: "item" }
+			]
+			tasks: [{
+				count: 1L
+				id: "E9EBAFAF9D1AD784"
+				item: { Count: 1b, id: "immersiveengineering:sample_drill" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "153642149391B27D"
+				item: { Count: 1b, id: "immersiveengineering:coresample" }
+				type: "item"
+			}]
+			title: "Sondagem"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6A73AFCF090F0745"]
+			description: ["A Escavadeira do IE (com a roda de caçambas) minera os veios da sondagem sem parar. Só monta com o Projeto: Escavadeira no inventário na hora do martelo (não é gasto)."]
+			id: "0263255F72772D02"
+			optional: true
+			rewards: [
+				{ id: "F22E053579F95D0A", type: "xp", xp: 400 }
+				{ id: "9DE6EE1AA0DB5F0B", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				id: "35DA889CAA2B4E20"
+				stage: "escavadeira"
+				title: "Montar a Escavadeira"
+				type: "gamestage"
+			}]
+			title: "Escavadeira"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["33678CBEA0C618E6"]
+			description: ["Torreta de tiro do IE: defesa automática da base."]
+			id: "C09E8527006E541E"
+			rewards: [
+				{ id: "1F87BAC486304E6A", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "FE5A8BB393555675"
+				item: { Count: 1b, id: "immersiveengineering:turret_gun" }
+				type: "item"
+			}]
+			title: "Torreta"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["C09E8527006E541E"]
+			description: ["Arame farpado segura zumbis no muro."]
+			id: "4CF34C8C4071E478"
+			rewards: [
+				{ id: "F66B70C01C9063F9", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 16L
+				id: "B915223DBC75B51F"
+				item: { Count: 1b, id: "immersiveengineering:razor_wire" }
+				type: "item"
+			}]
+			title: "Arame farpado"
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4CF34C8C4071E478"]
+			description: ["Holofotes iluminam o perímetro (e chamam a atenção dos zumbis com o Mob Senses)."]
+			id: "32241464CE452555"
+			rewards: [
+				{ id: "E91083D79A155568", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 2L
+				id: "17897969F7209E49"
+				item: { Count: 1b, id: "immersiveengineering:floodlight" }
+				type: "item"
+			}]
+			title: "Holofotes"
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["32241464CE452555"]
+			description: ["Bobina de Tesla: descarga em tudo que chegar perto."]
+			id: "CB1D6E8215E67BB7"
+			optional: true
+			rewards: [
+				{ id: "D40102C94B4F0001", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "445597C22F8075ED"
+				item: { Count: 1b, id: "immersiveengineering:tesla_coil" }
+				type: "item"
+			}]
+			title: "Bobina de Tesla"
+			x: 4.5d
+			y: 4.5d
+		}
+	]
+	subtitle: ["Immersive Engineering: alta tensão, indústria e armas tier 3"]
+	title: "5 · Engenharia de Guerra"
+}

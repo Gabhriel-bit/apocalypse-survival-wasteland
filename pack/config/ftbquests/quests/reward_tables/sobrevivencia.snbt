@@ -1,0 +1,16 @@
+{
+	id: "0C8C23464F579FB2"
+	loot_size: 1
+	order_index: 0
+	rewards: [
+		{ item: { Count: 1b, id: "minecraft:bread" }, count: 8, weight: 4.0f }
+		{ item: { Count: 1b, id: "minecraft:cooked_beef" }, count: 6, weight: 3.0f }
+		{ item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }, count: 4, weight: 4.0f }
+		{ item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }, count: 4, weight: 3.0f }
+		{ item: { Count: 1b, id: "legendarysurvivaloverhaul:plaster" }, count: 2, weight: 2.0f }
+		{ item: { Count: 1b, id: "legendarysurvivaloverhaul:healing_herbs" }, count: 4, weight: 2.0f }
+		{ item: { Count: 1b, id: "minecraft:torch" }, count: 32, weight: 2.0f }
+		{ item: { Count: 1b, id: "minecraft:arrow" }, count: 32 }
+	]
+	title: "Suprimentos de sobrevivência"
+}

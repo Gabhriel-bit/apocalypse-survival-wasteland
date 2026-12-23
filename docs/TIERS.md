@@ -7,9 +7,9 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 | Tier | Materiais por porte (P1) |
 |---|---|
 | T1 Sobrevivência | 8× forge:ingots/iron (×porte), 2× forge:plates/brass (×porte), 2× create:andesite_alloy |
-| T2 Oficina | 6× forge:ingots/steel (×porte), 2× forge:plates/brass, 1× create:precision_mechanism, 1× tfmg:steel_mechanism (×porte) |
-| T3 Indústria | 4× forge:plates/steel (×porte), 4× forge:ingots/steel (×porte), 2× immersiveengineering:component_steel (×porte), 1× immersiveengineering:component_electronic, 1× immersiveengineering:gunpart_barrel, 1× tfmg:steel_mechanism |
-| T4 Arsenal pesado | 8× forge:plates/steel (×porte), 3× immersiveengineering:component_steel (×porte), 2× immersiveengineering:gunpart_barrel, 2× mekanism:alloy_reinforced (×porte), 2× forge:circuits/advanced, 1× kubejs:nucleo_mutante (×porte) |
+| T2 Oficina | 6× forge:ingots/steel (×porte), 2× forge:plates/brass, 1× create:precision_mechanism, 1× tfmg:steel_mechanism (×porte), 1× kubejs:kit_armeiro_t2 |
+| T3 Indústria | 4× forge:plates/steel (×porte), 4× forge:ingots/steel (×porte), 2× immersiveengineering:component_steel (×porte), 1× immersiveengineering:component_electronic, 1× immersiveengineering:gunpart_barrel, 1× tfmg:steel_mechanism, 1× kubejs:kit_armeiro_t3 |
+| T4 Arsenal pesado | 8× forge:plates/steel (×porte), 3× immersiveengineering:component_steel (×porte), 2× immersiveengineering:gunpart_barrel, 2× mekanism:alloy_reinforced (×porte), 2× forge:circuits/advanced, 1× kubejs:nucleo_mutante (×porte), 1× kubejs:kit_armeiro_t4 |
 
 | Acessório | Materiais extras |
 |---|---|

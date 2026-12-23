@@ -1,0 +1,469 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "aco_petroleo"
+	group: "F7AD94C5C7373E89"
+	icon: "tfmg:steel_ingot"
+	id: "BAB2103F3F6DB7D4"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6C2B196C54D7CF02"]
+			description: ["Forno de coque do TFMG: carvão vira coque."]
+			id: "F955735BC77E8BB1"
+			rewards: [
+				{ id: "80504CF74E857F50", type: "xp", xp: 50 }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 16L
+				id: "E69A31BEF6B1BB18"
+				item: { Count: 1b, id: "tfmg:coal_coke" }
+				type: "item"
+			}]
+			title: "Coque"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["F955735BC77E8BB1"]
+			description: ["Tijolos refratários para o alto-forno."]
+			id: "2D7F77F02BF5BA82"
+			rewards: [
+				{ id: "080961B44382E861", type: "xp", xp: 50 }
+			]
+			tasks: [{
+				count: 32L
+				id: "D94FFEC5757E371C"
+				item: { Count: 1b, id: "tfmg:fireproof_bricks" }
+				type: "item"
+			}]
+			title: "Tijolos refratários"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2D7F77F02BF5BA82"]
+			description: ["Saída e escotilha do alto-forno do TFMG."]
+			id: "0F008B8E59F1B01F"
+			rewards: [
+				{ id: "4573BEED87F84E58", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "088F475B69EE6816"
+				item: { Count: 1b, id: "tfmg:blast_furnace_output" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "2F8941F0330F456C"
+				item: { Count: 1b, id: "tfmg:blast_furnace_hatch" }
+				type: "item"
+			}]
+			title: "Alto-forno"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F008B8E59F1B01F"]
+			description: ["Aço do TFMG: munição pesada, máquinas e armas a partir do tier 2."]
+			id: "36B89A8E1F62941E"
+			rewards: [
+				{ id: "9A7DD881C1ED2367", type: "xp", xp: 120 }
+				{ id: "9CDD4CE1F93164B0", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				count: 16L
+				id: "E08BF7E5E11CCBFB"
+				item: { Count: 1b, id: "tfmg:steel_ingot" }
+				type: "item"
+			}]
+			title: "Aço"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36B89A8E1F62941E"]
+			description: ["Bacia de fundição para moldar aço."]
+			id: "931F78DF90ED3621"
+			rewards: [
+				{ id: "A66877A8D3EF2B86", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "3D4FF774893520BD"
+				item: { Count: 1b, id: "tfmg:casting_basin" }
+				type: "item"
+			}]
+			title: "Fundição"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["931F78DF90ED3621"]
+			description: ["Mecanismo de aço: peça das máquinas pesadas e das armas tier 2."]
+			id: "0A62710848F32148"
+			rewards: [
+				{ id: "3E2F87607A5CCF34", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 2L
+				id: "2C7F6B3621EACA6A"
+				item: { Count: 1b, id: "tfmg:steel_mechanism" }
+				type: "item"
+			}]
+			title: "Mecanismo de aço"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0A62710848F32148"]
+			description: ["Projeto: Armas Tier 2 + aço + chapas de latão + liga de andesito na bancada = 2 kits. O Projeto não é gasto. Cada arma tier 2 gasta 1 kit na Gun Smith Table."]
+			id: "008D3E3411C36628"
+			rewards: [
+				{ id: "DE4DC5F4A1CB39D7", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "CB47C4E15A3FC99D"
+				item: { Count: 1b, id: "kubejs:kit_armeiro_t2" }
+				type: "item"
+			}]
+			title: "Kit de Armeiro T2"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["008D3E3411C36628"]
+			description: ["Tier 2 (submetralhadoras e fuzis de assalto leves): aço + mecanismo de aço + mecanismo de precisão + chapa de latão + Kit de Armeiro T2. A tarefa aceita qualquer arma (o ícone é a AK-47)."]
+			id: "119FF9194B6915F7"
+			rewards: [
+				{ id: "24AC77F96DC9AF71", type: "xp", xp: 250 }
+				{ id: "226EB73522977504", table_id: 425786934263314130L, type: "random" }
+				{ id: "DD1E2F7A04B20642", item: { Count: 1b, id: "kubejs:projeto_alto_forno" }, type: "item" }
+				{ id: "5AA3E5276725874E", item: { Count: 1b, id: "kubejs:projeto_armas_t3" }, type: "item" }
+				{ id: "D2D14FF2B31CA62F", stage: "cap3_ok", type: "gamestage" }
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 1L
+				id: "0ADE63EF21CF6794"
+				item: { Count: 1b, id: "tacz:modern_kinetic_gun", tag: { GunFireMode: "AUTO", GunId: "tacz:ak47" } }
+				match_nbt: false
+				type: "item"
+			}]
+			title: "Armas tier 2"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36B89A8E1F62941E"]
+			description: ["O scanner de superfície acha jazidas de petróleo."]
+			id: "B17495DE6F139A5F"
+			rewards: [
+				{ id: "FC1F490EF179FFCC", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "F38F651CB34D8B05"
+				item: { Count: 1b, id: "tfmg:surface_scanner" }
+				type: "item"
+			}]
+			title: "Prospecção"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["B17495DE6F139A5F"]
+			description: ["Base, manivela e martelo da bomba de petróleo."]
+			id: "442277A38B96ED18"
+			rewards: [
+				{ id: "0CB5FF00D17D9E52", type: "xp", xp: 120 }
+			]
+			tasks: [{
+				count: 1L
+				id: "1D52305E5B43CC7C"
+				item: { Count: 1b, id: "tfmg:pumpjack_base" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "B7A2CA68AB14737B"
+				item: { Count: 1b, id: "tfmg:pumpjack_crank" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "AEF58596DF2CFD6E"
+				item: { Count: 1b, id: "tfmg:pumpjack_hammer" }
+				type: "item"
+			}]
+			title: "Cavalo de pau"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["442277A38B96ED18"]
+			description: ["Um balde de petróleo cru."]
+			id: "179F08B3F62115CC"
+			rewards: [
+				{ id: "738886499EAA579C", type: "xp", xp: 80 }
+				{ id: "5F802AFC73E31491", item: { Count: 1b, id: "kubejs:projeto_refinaria" }, type: "item" }
+			]
+			tasks: [{
+				count: 1L
+				id: "C4058C78EFA4BDCE"
+				item: { Count: 1b, id: "tfmg:crude_oil_bucket" }
+				type: "item"
+			}]
+			title: "Petróleo cru"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["179F08B3F62115CC"]
+			description: ["O controlador da torre de destilação pede o Projeto: Refinaria (não é gasto)."]
+			id: "AAE90DC635241530"
+			rewards: [
+				{ id: "6B5BC13A711D5812", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "54A39D123A50875D"
+				item: { Count: 1b, id: "tfmg:steel_distillation_controller" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "FE1296029DCAE2C6"
+				item: { Count: 1b, id: "tfmg:steel_distillation_output" }
+				type: "item"
+			}]
+			title: "Refinaria"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["AAE90DC635241530"]
+			description: ["Gasolina, diesel e querosene: veículos, geradores e aviões."]
+			id: "161A725A5DEA5128"
+			rewards: [
+				{ id: "73687A28875C3276", type: "xp", xp: 150 }
+				{ id: "9F7FADD1B8681171", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "3542D610E0B2804D"
+				item: { Count: 1b, id: "tfmg:gasoline_bucket" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "AE877BD7BD557635"
+				item: { Count: 1b, id: "tfmg:diesel_bucket" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "3E7676CFFB185D41"
+				item: { Count: 1b, id: "tfmg:kerosene_bucket" }
+				type: "item"
+			}]
+			title: "Combustíveis"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["161A725A5DEA5128"]
+			description: ["Chapas de plástico (nafta + GLP)."]
+			id: "47D3E54D47FE5AE4"
+			rewards: [
+				{ id: "4E0DC54D34666E85", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 8L
+				id: "A5F144480D870A33"
+				item: { Count: 1b, id: "tfmg:plastic_sheet" }
+				type: "item"
+			}]
+			title: "Plástico"
+			x: 7.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["36B89A8E1F62941E", "161A725A5DEA5128"]
+			description: ["Motor comum do TFMG: força rotacional a partir de combustível."]
+			id: "07A309EC2739E02E"
+			rewards: [
+				{ id: "360FD31548F280DE", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5A782A2A4BF49917"
+				item: { Count: 1b, id: "tfmg:regular_engine" }
+				type: "item"
+			}]
+			title: "Motor a gasolina"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["07A309EC2739E02E"]
+			description: ["Mais força, mais consumo."]
+			id: "EDC802DDADF2AF98"
+			optional: true
+			rewards: [
+				{ id: "CAA37B714E598AE5", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "937E73998A003670"
+				item: { Count: 1b, id: "tfmg:radial_engine" }
+				type: "item"
+			}]
+			title: "Motor radial"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["EDC802DDADF2AF98"]
+			description: ["Motor de turbina a querosene."]
+			id: "932A8BD585D350D2"
+			optional: true
+			rewards: [
+				{ id: "D1C086ED5BA31F8C", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "6C2280FE555217DE"
+				item: { Count: 1b, id: "tfmg:turbine_engine" }
+				type: "item"
+			}]
+			title: "Turbina"
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["932A8BD585D350D2"]
+			description: ["Gerador do TFMG e motor elétrico."]
+			id: "1F1F22578D19CA4A"
+			rewards: [
+				{ id: "2DE436D06395392F", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5A59AA56F05522B0"
+				item: { Count: 1b, id: "tfmg:generator" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "DF260A20DBDD1780"
+				item: { Count: 1b, id: "tfmg:electric_motor" }
+				type: "item"
+			}]
+			title: "Gerador elétrico"
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1F1F22578D19CA4A"]
+			description: ["Guarde a energia do gerador."]
+			id: "906AB1ED9B0E2DA3"
+			optional: true
+			rewards: [
+				{ id: "C218BB20871F135D", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "3A2873D70CE57CE5"
+				item: { Count: 1b, id: "tfmg:accumulator" }
+				type: "item"
+			}]
+			title: "Acumulador"
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["36B89A8E1F62941E"]
+			description: ["Lingotes de chumbo e de alumínio do TFMG."]
+			id: "72EC36CD744C68DC"
+			rewards: [
+				{ id: "0C92C8A8EC5328D0", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 8L
+				id: "687719A14E4E8815"
+				item: { Count: 1b, id: "tfmg:lead_ingot" }
+				type: "item"
+			},
+			{
+				count: 8L
+				id: "8FED2262E965D82A"
+				item: { Count: 1b, id: "tfmg:aluminum_ingot" }
+				type: "item"
+			}]
+			title: "Chumbo e alumínio"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["72EC36CD744C68DC"]
+			description: ["Ferro fundido sem Blaze Burner: misturador (ferro + 2 carvões + areia) ou infusor metalúrgico."]
+			id: "C9778266E10F2058"
+			rewards: [
+				{ id: "20C25A733BC76310", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 8L
+				id: "82C62CECD6A77982"
+				item: { Count: 1b, id: "tfmg:cast_iron_ingot" }
+				type: "item"
+			}]
+			title: "Ferro fundido"
+			x: 1.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["C9778266E10F2058"]
+			description: ["Concreto com vergalhão: a melhor muralha contra horda."]
+			id: "85BD40AB8117D258"
+			rewards: [
+				{ id: "93481DF23256D9A9", type: "xp", xp: 100 }
+				{ id: "48987AAF2221998A", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				count: 64L
+				id: "83D78F4A5DBBC13C"
+				item: { Count: 1b, id: "tfmg:rebar_concrete" }
+				type: "item"
+			}]
+			title: "Concreto armado"
+			x: 3.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["85BD40AB8117D258"]
+			description: ["Lítio para baterias e cargas."]
+			id: "6CA33D00DCFE939E"
+			optional: true
+			rewards: [
+				{ id: "C619FC5BB6B92B9C", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 4L
+				id: "1B04EE7736DDB731"
+				item: { Count: 1b, id: "tfmg:lithium_ingot" }
+				type: "item"
+			}]
+			title: "Lítio"
+			x: 4.5d
+			y: 4.5d
+		}
+	]
+	subtitle: ["The Factory Must Grow: aço, petróleo e motores"]
+	title: "3 · Aço e Petróleo"
+}

@@ -1,0 +1,13 @@
+name = "Mekanism CTM w/ Fusion"
+filename = "[Forge] Mekanism CTM-Fusion 1.1.zip"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "88d0bf45c7ef7fbc851a6945b25a60510efceda9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7906176
+project-id = 959102

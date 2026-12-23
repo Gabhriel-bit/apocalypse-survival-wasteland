@@ -1,5 +1,312 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.5.0 (23/12/2026)
+
+Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`). Inclui todas as correções da 26.12.4.1 (Cast Iron sem Blaze Burner, Large Gunpowder Pile no Osmium Compressor, tutorial WASD desligado, GUI Scale 3 e a guarda contra o crash do The Hordes); veja a seção 26.12.4.1 abaixo.
+
+### Ammo Matrix (substitui a Matriz de Munição) — `docs/AMMO_MATRIX.md`
+- **Mods** (CurseForge, Forge 1.20.1), 91 → 93: **Multiblocked2** 1.0.40 (`multiblocked2-1.20.1-1.0.40.jar`, projeto
+  1104057, máquinas data-driven com energia FE, traits de itens e GUI própria) e **LDLib** 1.0.52.a (projeto 626676,
+  dependência). O Custom Machinery não tem versão para 1.20.1 (só 1.16/1.18/1.19/1.21), por isso o MBD2.
+- **Máquina Ammo Matrix** (`ldlib/assets/mbd2/machine/ammo_matrix.sm`, gerado por `scripts/gen_ammo_matrix_sm.py`):
+  bloco no estilo do Inscriber do AE2 em preto e amarelo (prensa animada nas faces laterais; ver abaixo), GUI com grid 3x3, slot da
+  Ammo Matrix Recipe, seta de progresso, saída, barra de FE e, na aba da esquerda, os slots de Speed e Energy Upgrade
+  com símbolo no fundo (">>" e raio) que some quando há upgrade no slot. Receita: placas de
+  aço, processador de engenharia (AE2), Gun Smith Table, revestimento de aço e circuito básico (Mekanism), mecanismo
+  de precisão (Create).
+- **Animação de prensa** (`scripts/gen_ammo_matrix_art.py`, prévias com `scripts/preview_prensa.py`): nas quatro faces
+  laterais, uma janela com uma prensa. Trabalhando, o martelo desce, estampa um disco de latão no molde, o cartucho
+  (latão com ponta de cobre) cresce e a esteira leva a bala para fora enquanto o próximo disco entra (14 quadros,
+  1,4 s por batida); a lâmpada pisca vermelha na batida e os anéis do topo acendem. Parada (ociosa ou esperando
+  energia/espaço na saída): prensa em cima, janela vazia, lâmpada apagada. É uma textura animada do vanilla
+  (`ammo_matrix_press_on.png.mcmeta`) no modelo de bloco: o atlas anima uma vez para todas as máquinas, sem
+  renderer por bloco nem GeckoLib (o pack não tem), então muitas máquinas lado a lado não pesam (todas batem no
+  mesmo ritmo). Som: um "tchac" de pistão baixinho em loop enquanto trabalha (`machineSound` do estado working do
+  MBD2, volume 0,2); sem partículas. O estado waiting volta ao modelo parado e sem som.
+- **Energia**: base = Advanced Crushing Factory do Mekanism sem upgrades: 5 processos × 50 J/t = 250 J/t = 100 FE/t,
+  com a velocidade reduzida em 40% (200 ticks / 0,6 = 333 ticks = 16,65 s por lote; 33.300 FE por lote).
+  Buffer de 400.000 FE (cabe o lote mais caro, com 8 Speed Upgrades: 33 ticks × 10.000 FE/t).
+- **Upgrades**: Speed Upgrade e Energy Upgrade do próprio Mekanism, até 8 de cada, com as fórmulas do Mekanism
+  sobre a nova base (ticks = 333 × 10^(−s/8); FE/t = 100 × 10^((2s − e)/8)), em
+  `kubejs/server_scripts/ammo_matrix_maquina.js`. Ex.: 8 Speed = 33 ticks a 10.000 FE/t; 8 Energy = 333 ticks a
+  10 FE/t; 8 + 8 = 33 ticks a 1.000 FE/t.
+- **Ammo Matrix Recipe**: 32 itens, um por munição (TaCZ + Daffa's Arsenal; o LesRaisins não tem munição). Nível pelo
+  tier da primeira arma que usa a munição: papel (nível 1), lixa, lixa vermelha e lixa azul (níveis 2–4), todos com
+  ponto vermelho. Texturas com volume (`scripts/gen_ammo_matrix_art.py`, prévias com
+  `scripts/preview_receitas.py`): luz em cima/à esquerda, sombra e espessura embaixo/à direita, canto dobrado mostrando
+  o verso, contorno escuro e selo vermelho com brilho; o nível 1 tem linhas de texto e as lixas têm grão crescente
+  (2 e 3 nas cores das lixas do Create, 4 azul). Nome e tooltip pelo lang (pt_br e en_us): nível e material,
+  "Produz N× munição por lote", código de cor do corante e para que serve. Bancada (nenhuma usa munição): papel + botões de madeira e, nos níveis altos, lixas do Create,
+  processador lógico/de engenharia do AE2 e circuito avançado do Mekanism, com 1 corante no centro — o código de cor
+  da munição dentro do nível, que torna cada receita única.
+- **Receitas da máquina**: Ammo Matrix Recipe no slot de receita + materiais no grid em qualquer ordem; a Ammo Matrix
+  Recipe é **consumida a cada lote** (a máquina é reutilizável, a receita é componente do craft; o slot aceita até
+  16). Materiais iguais aos da antiga Matriz (100–125% da Gun Smith Table).
+- **JEI**: categoria própria "Ammo Matrix" (ícone e catalisador = a máquina) com o layout da GUI: slot da receita
+  (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote. As 32
+  receitas aparecem em "receita" da munição e em "usos" da Ammo Matrix Recipe e dos materiais. A quantidade da saída
+  fica numa plaquinha abaixo do slot (o número no slot cobria o rótulo do calibre da TaCZ) e a seta usa
+  `ProgressTexture` explícita (o construtor com `ResourceTexture` da `ProgressWidget` corta a imagem ao meio).
+  Tooltip dos slots: o JEI 15.75 pede o tooltip com `getTooltip(builder, ingrediente, player, flag)`, que o renderer
+  do LDLib 1.0.52.a não implementa, e os slots saíam sem tooltip (a saída só com "Recipe By"); o próprio LDLib
+  passa a desenhar o tooltip completo de cada slot (`setShouldRenderTooltips`), e as receitas da máquina usam ids
+  `kubejs:ammo_matrix/...` (mesmo namespace da categoria, sem "Recipe By"). R/U e favoritos seguem pelo slot do JEI.
+- **Nomes no JEI**: as tags `kubejs:ammo_matrix_recipes` e `kubejs:ammo_matrix_recipes/nivel_1..4` têm nome na aba
+  "Item Tags" ("Ammo Matrix Recipes — Nível 1 (Papel)" etc.) em `assets/kubejs/lang/en_us.json` e no novo `pt_br.json`
+  (o JEI 15 do Forge lê `tag.item.kubejs.ammo_matrix_recipes/nivel_1`, com a barra; a forma com ponto vai junto para
+  outros visualizadores). Tooltip das Ammo Matrix Recipes sem id cru ("Receita da Ammo Matrix: 50× 9mm por lote",
+  nível e corante); páginas de informação no JEI para a máquina e as Ammo Matrix Recipes
+  (`client_scripts/ammo_matrix_jei.js`); dicas da categoria em português ("Energia", "Tempo", "Sai N munições por
+  lote"). São as únicas tags criadas pelo pack.
+- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
+  materiais) abastecem por qualquer lado: a Ammo Matrix Recipe vai para o slot de receita (o grid recusa) e os
+  materiais para o grid. A saída ejeta para baixo (Pattern Provider embaixo da máquina devolve a munição à rede) e
+  aceita extração por qualquer lado.
+- A saída das receitas da máquina usa ingrediente NBT estrito (`strongNBT`): o `outputItems` do MBD2 perderia o
+  `AmmoId` da munição.
+- Tipo de receita `kubejs:ammo_matrix` registrado também no Forge (tipo + serializer) pelo registrador do próprio MBD2:
+  o `createRecipeType` do KubeJS no MBD2 1.0.40 só registra no registro interno e as receitas não carregavam.
+- **Removido**: a Matriz de Munição (`kubejs:matriz_municao`), as 32 receitas dela na bancada, `municao_ae2.js`,
+  `docs/MUNICAO_AE2.md` e `scripts/gen_municao_ae2.py` (virou `scripts/gen_ammo_matrix.py`). Matrizes que já existiam em
+  mundos somem ao carregar.
+- `scripts/sync_server.py` também copia `pack/ldlib` para o servidor de teste.
+
+### Ambientação
+Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalipse do Lost Cities (18 mods; total
+111). Detalhes em `docs/curseforge/changelogs/26.12.5.0.md`.
+
+### Campanha e progressão — `docs/PROGRESSAO.md`
+- **Livro de quests novo** (`scripts/gen_quests.py`, IDs determinísticos): capítulos 0–8 (223 quests; 0–10 = 253) + Manual de
+  sobrevivência. O progresso das quests da 26.12.4 é zerado (capítulos antigos removidos). Recompensas sem armas
+  prontas (peças, Projetos, munição, gemas, upgrades, tabelas de saque `reward_tables/`).
+- **Stages automáticos** (`kubejs/server_scripts/progressao.js`): prédios limpos (placar `apoc_predios` do Lost Souls),
+  cidade (API do Lost Cities), torres (painel de rádio), airdrop, expedição, dias, veículo/avião, elites, afixados,
+  miniboss/boss do Apotheosis, `capN_ok` e `lazaro_liberado` (para os capítulos 9–10 da `feature/boss-final`).
+- **Projetos** (`startup_scripts/progressao_itens.js`, `server_scripts/projetos.js`, arte em
+  `scripts/gen_projetos_art.py`): 7 blueprints catalisadores (`keepIngredient`, funcionam em autocraft do AE2) e Kits de
+  Armeiro T2–T4 (1 por arma T2–T4 na Gun Smith Table, `scripts/gen_tiers.py`). Rotas: quest garantida, redesenho,
+  cópia, prédio limpo, miniboss, boss, airdrop.
+- **Gates entre mods**: carcaça de aço do Mekanism (componente do IE), Inscriber (liga reforçada), controlador ME
+  (circuito avançado + Projeto), fábricas e instaladores Elite/Ultimate (Núcleo Mutante).
+- **Apotheosis**: bosses/minibosses não-zumbis do Overworld desligados (datapack em `kubejs/data/apotheosis/`);
+  minibosses novos Carniceiro e Alfa Mutante.
+- **Curva até o dia 400** (`dificuldade.js`): depois do dia 150, +4% vida, +2% dano, +0,18 armadura a cada 10 dias;
+  teto no dia 400 (+250% / +125% / +12). Elites: tabelas novas nos dias 200 e 300. Hordas: +4 a cada 7 dias depois do
+  dia 125, teto 300 no dia 370; mutantes grandes nas hordas a partir dos dias 200 e 300. In Control: fases
+  `apoc_dia120` e `apoc_dia200`.
+- **Tier do mundo por progresso** (`tier_mundo.js`): max(tier pelo dia 0/30/90/180/300, tier pelo capítulo 3/5/7/8).
+  Mundos antigos podem cair de tier.
+- HUD (`hud_dias.js`) usa a curva e o tier novos. Airdrop: pool de Projetos (12%).
+
+### Projeto Lázaro: capítulos 9 e 10, chefe final e Último Amanhecer — `docs/LAZARO.md`
+- **Livro**: capítulos 9 Projeto Lázaro (18 quests) e 10 Paciente Zero (11 quests); total 253 quests, 8 tabelas de saque
+  (nova: `lazaro`).
+- **Itens** (`startup_scripts/lazaro_itens.js`, arte em `scripts/gen_projetos_art.py`): Kit de Coleta, 6 amostras de
+  tecido, Painel de Amostras, Soro Bruto, Antígeno Lázaro, Vacina Protótipo, Amostra-Mãe, Cultura Viral, Cura
+  Definitiva, Sinalizador do Amanhecer, Troféu Lázaro, Protocolo Tier 6.
+- **Cadeia** (`server_scripts/lazaro_receitas.js`): amostras por classe de mutante com o kit → painel (Misturador do Create, 2 de cada) → Câmara de
+  Injeção Química (HCl) → Câmara de Reação Pressurizada → Combinador → vacina (tira `hordes:infected`, 20 min de
+  `hordes:immunity`). Triangulação pelas 3 torres de rádio → bússola com as coordenadas do Laboratório Zero (por seed,
+  3.500–4.000 blocos do spawn).
+- **Laboratório Zero**: template NBT `apocalypse:laboratorio_zero` (33×16×33, `scripts/gen_laboratorio_zero.py`)
+  colocado pelo KubeJS quando alguém chega a 48 blocos.
+- **Paciente Zero** (`server_scripts/lazaro.js` + `startup_scripts/lazaro_eventos.js`): mutant zombie do Mutant
+  Monsters com 12.000 de vida virtual, teto de 60 por golpe e 150 por segundo, barra de boss, fora da curva e das
+  elites, sem revivência, 3 fases (lacaios; imune até 4 pústulas morrerem + onda; fúria com infecção nível 3),
+  coleira, revanche 1 dia depois. Calibrado no servidor com 8 armas T4: 40–87 de dano/s depois dos tetos
+  (2,5–5 min de tiro sozinho, 80 s no mínimo em grupo).
+- **Cura Definitiva**: Amostra-Mãe catalisadora (volta no autocraft do AE2); 128 doses → Sinalizador.
+- **O Último Amanhecer**: 3 noites seguidas de horda do The Hordes (10 ondas de 30 + mutantes grandes) com o dono
+  online, vivo e a até 128 blocos da base; sem dormir; falhou, a contagem zera. Vitória: imunidade permanente
+  (stage `imune_permanente`), prefixo [Lázaro], troféu e Protocolo Tier 6.
+- **NG+ tier 6** ("Abismo", sorte +10): +40% vida, +20% dano, +3 armadura sobre a curva, elites em 40%.
+
+### Recarga da Ammo Box e Ammo Refill Card — `docs/AMMO_REFILL.md`
+- **Recarga na bancada** (`server_scripts/ammo_box_receita.js`): receita sem forma no 2x2 do inventário e na mesa de
+  trabalho: Ammo Box (ferro, ouro ou diamante; criativa não) + 1 a 8 pilhas de `tacz:ammo` do mesmo calibre → a mesma
+  box com o `AmmoCount` somado (Level, cor e o resto da NBT ficam). Box vazia recebe o calibre das balas; calibre
+  diferente, calibres misturados ou box cheia: sem resultado. Capacidade do TaCZ (pilha × 3 × (nível + 1)); o que
+  passa da capacidade **fica no slot da bancada** (ação de ingrediente própria que ajusta as pilhas antes de o vanilla
+  tirar 1 de cada; nenhuma bala se perde). Só na mesa e no 2x2: em outros menus de crafting (terminal de crafting do
+  AE2, upgrade de crafting da mochila, Mechanical Crafter) a receita não dá resultado. JEI: uma receita de exemplo
+  (box vazia + 9 mm) e página de informação da Ammo Box; as 8 receitas genéricas ficam escondidas.
+- **Ammo Refill Card** (`startup_scripts/ammo_refill.js`, `server_scripts/ammo_refill.js`): upgrade do Wireless
+  Terminal e do Wireless Crafting Terminal do AE2 (`UpgradeCardItem` do próprio AE2, registrado com `Upgrades.add`,
+  1 por terminal). A cada 2 s, com o terminal no inventário e dentro do alcance (`rangeCheck` do AE2: Wireless Booster,
+  Infinity Booster Card e Dimension Card valem), recarrega as Ammo Boxes que caíram abaixo do disparo puxando munição
+  da rede ME até o alvo, sem passar da reserva. Energia: extração normal da rede + bateria do terminal (50 AE por
+  recarga + 1 AE por bala). Mensagem na barra de ação com som; sem munição: aviso (no máximo a cada 30 s) e, se ligado,
+  pedido de autocraft (1 job por calibre, 1 box de quantidade, intervalo de 60 s). Box vazia recebe o calibre da arma
+  na mão.
+- **Tela de configuração** (Shift + clique direito no terminal com o card, ou clique direito com o card na mão): menu
+  de baú do KubeJS com uma **HUD moderna** desenhada pelo título (fonte `kubejs:ammo_refill`, um fundo por estado da
+  rede, texturas de `scripts/gen_ammo_refill_art.py`; prévias antes x depois em `dist/preview-ammo-refill/hud-moderna/`,
+  revisadas em 3 rodadas de crítica). Tema escuro com o amarelo da Ammo Matrix só no que está escolhido; selo do estado
+  da rede (Rede OK / Fora de alcance / Sem rede / Sem terminal); botões do AE2 para liga/desliga (VALID/INVALID),
+  aviso e autocraft; Boxes em controle segmentado (inventário + hotbar / só hotbar / só o calibre da arma na mão);
+  barras com paradas clicáveis para disparo (10/25/50/75%), encher (50/75/100%) e reserva (0/64/256/1k); até 6
+  calibres em chips (clique numa bala, box ou arma na cópia do inventário). Poços semitransparentes mantêm o realce
+  do mouse. A configuração fica na NBT do card. O inventário do jogador é devolvido na hora (o `openChestGUI` do
+  KubeJS tira os itens até a tela fechar; um crash com a tela aberta perderia tudo).
+- **Receita do card** (capítulo 8): Wireless Receiver, Calculation e Engineering Processor, Advanced Card e Iron Ammo
+  Storage do TaCZ.
+- **Quests**: capítulo 2 "Recarga na bancada" e "Ammo Storage" (opcional; ensina o clique com a box no bloco do TaCZ);
+  capítulo 8 "Refil automático" (opcional, depois de "Sem fio"). Livro: 253 quests.
+- **Texturas do AE2** (card, fundo da tela e botão liga/desliga) são derivadas das do AE2 (CC BY-NC-SA 3.0, créditos
+  ao time do Applied Energistics 2).
+- Testes: `zz_teste_ammo_refill.js` (78 verificações: receita, card, tela).
+
+### AE2: Wireless Universal Terminal (AE2WTLib) e Circuit Slicer (ExtendedAE)
+- **Mods** (CurseForge, Forge 1.20.1), 111 → 113 (114 arquivos no manifest, com o resource pack): **AE2WTLib** 15.3.3 (`ae2wtlib-15.3.3-forge.jar`, projeto 459929,
+  arquivo 7251206; pede AE2 [15.4.10,16), o pack tem 15.4.12) e **Cloth Config API** 11.1.165 (projeto 348521,
+  dependência obrigatória do AE2WTLib). Architectury 9.2.14 e Curios 5.14.1 já estavam no pack. Os dois são `both`.
+- **Wireless Universal Terminal**: junta os terminais sem fio (crafting, pattern access e pattern encoding) num item
+  só, com troca pelo botão na tela; Quantum Bridge Card (alcance infinito por uma Quantum Network Bridge) e Magnet
+  Card. Atalhos do AE2WTLib (restock, ímã, guardar a mão) e os de abrir terminais vêm sem tecla, então não há
+  conflito com as teclas padrão do pack.
+- **Slot Curio** (`kubejs/data/apocalypse/curios/entities/terminal_sem_fio.json`): o jogador ganha o slot genérico
+  `curio` do Curios, onde o AE2WTLib deixa pôr os terminais sem fio.
+- **Ammo Refill Card** no WUT e nos terminais de padrões (`startup_scripts/ammo_refill.js` pelo
+  `UpgradeHelper` do AE2WTLib); o ciclo (`server_scripts/ammo_refill.js`) acha o terminal também no slot Curio e aceita
+  o Quantum Bridge Card como alcance.
+- **Circuit Slicer** (`expatternprovider:circuit_cutter`, o "slicer"): já vinha no ExtendedAE 1.4.22 do pack.
+  Corta blocos em circuitos impressos com 100 mB de água (diamante/ouro/silício: 9 por bloco; certus: 4). Custo
+  mantido: a receita do mod gasta as 4 prensas do Inscriber (mais um sky stone tank e um stonecutter), então ele só
+  vem depois de achar e copiar as prensas; o Slicer não monta processadores, e o Inscriber continua necessário para
+  isso. A proporção de material é a mesma do Inscriber; o que muda é a velocidade.
+- **Quests** (capítulo 8, opcionais): "Terminal universal" (depois de "Sem fio") e "Circuit Slicer" (depois de
+  "Prensas" e "Processadores"). Livro: 255 quests.
+- **Testes**: `zz_teste_ammo_refill.js` cobre o WUT (4 slots com 2 terminais, card, refil no inventário e no slot
+  Curio, bateria, fora de alcance, tela) e confere que as receitas novas (AE2WTLib, Circuit Slicer, card) não colidem
+  com nenhuma outra na grade.
+
+### Ajustes de HUD e quests (teste do dono, GUI Scale 3)
+- **HUD "Apocalypse Survival"** (`kubejs/server_scripts/hud_dias.js`): o placar lateral (scoreboard sidebar, com os
+  números vermelhos 4/3/2/1) virou um painel do Painter do KubeJS, 30% menor (escala 0,7), no mesmo lugar (direita,
+  40% da altura), com as mesmas linhas e cores, fundo escuro e faixa do título. Nova linha
+  **"Dificuldade: N.N"** (dourado) com a dificuldade do Improved Mobs (`DifficultyData`, tipo GLOBAL). O objetivo
+  `apoc_hud` antigo é removido do mundo ao carregar. O "Dia N" embaixo do minimapa continua igual.
+- **Contador "Difficulty 0.0"** do canto superior esquerdo vinha do **Improved Mobs** (overlay
+  `improvedmobs.overlay.difficulty`): desligado em `config/improvedmobs/client.toml` (`Show Difficulty = false`);
+  o valor agora aparece dentro do HUD.
+- **HUD do Mob Senses** (Caution/Noise/Light) 40% menor (`kubejs/startup_scripts/mob_senses_hud.js`): o mod não
+  tem opção de escala (só posição, x/y, opacidade, `compact` e estilo `minimal`), então o script, só no cliente,
+  desliga o desenho próprio do mod e chama o mesmo `StealthHudOverlay.drawHud` com escala 0,6, respeitando
+  `enabled`, F1, F3, espectador e o bloqueio do servidor. Suporta a âncora padrão (canto superior esquerdo). Se der
+  qualquer erro, o script se desliga e devolve o HUD original do mod.
+- **Quest "Cantil"** (capítulo 1): pedia `legendarysurvivaloverhaul:canteen_empty`, que não existe no LSO 2.4.7
+  ("Missing Item"); agora pede `legendarysurvivaloverhaul:canteen` (`scripts/gen_quests.py`). Varredura de todo o
+  livro (tarefas, recompensas e ícones de 978 objetos, 361 ids de item): era o único id quebrado.
+- **Teste novo** em `zz_teste_progressao.js`: todos os ids de item do livro existem no registro (e acusou o
+  `canteen_empty` antes da correção); HUD sem sidebar, com a linha de dificuldade, e larguras do texto.
+- Prévia antes/depois na resolução do print (1920x1009, GUI 3): `scripts/preview_hud_ajustes.py <print.png>`
+  (gera `dist/preview-hud/`).
+
+### Texturas, shader e desempenho — `docs/proposta-texturas-desempenho.md`
+- **Mods novos (14), 113 → 127.** Os de desempenho:
+  - **Só no cliente:** Chloride 2.0.3, BadOptimizations 3.0.1, Dynamic FPS 3.11.4, Fusion 1.3.18 (texturas
+    conectadas) e Oculus Flywheel Compat 2.0.3.
+  - **Cliente e servidor:** AllTheLeaks 1.1.6, Packet Fixer 3.3.2, Clumps 12.0.0.4, Let Me Despawn 1.26.11.1
+    (+ Almanac 1.26.11.1), FastSuite 5.1.2, FastWorkbench 8.0.4, FastFurnace 8.0.2 e Chunky 1.3.146.
+  - Versões, motivos e conflitos estão na proposta.
+- **Resource packs ligados por padrão** (`config/defaultoptions/options.txt`, só em instalação nova), de baixo para
+  cima:
+  1. Ashen 16x
+  2. Realistic Woods 1.1
+  3. Motschen's Better Leaves 9.6
+  4. Fusion Connected Glass 1.0.1
+  5. Fusion Connected Blocks 1.1.0
+  6. Fusion Block Transitions 1.0.3
+  7. Mekanism CTM (Fusion) 1.1
+  8. **Apocalypse Survival - Ambiente** (novo, do próprio pack)
+  9. Tissou's Zombie Pack 2.7 (no topo)
+- **"Apocalypse Survival - Ambiente"** (`resourcepacks/Apocalypse Survival - Ambiente/`, gerado por
+  `scripts/gen_ambiente_colormaps.py`):
+  - **Colormaps:** grama e folhagem secas, cor de palha, oliva sujo e sálvia acinzentada, no lugar do verde vivo.
+  - **Por que um pack próprio:** o colormap do Ashen só funciona com o Polytone, que não está no pack.
+  - **Packs externos avaliados e recusados:**
+    - Urban Decay (Modrinth): All Rights Reserved e conversão total, que brigaria com o Ashen.
+    - Rust Aesthetic: só GUI.
+    - Wasteland Warfare: armaduras 512x.
+- **Shader ligado por padrão:**
+  - **Configs:**
+    - `config/oculus.properties`: `enableShaders=true`.
+    - `shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`: Complementary Unbound r5.10.1 com perfil "fim de mundo".
+  - **Visual:**
+    - Céu encoberto, com nuvens 1,4x mais densas e mais escuras.
+    - Neblina mais perto (início em 70, em vez de 100).
+    - Saturação 0,80, contraste 1,15 e sombras dessaturadas.
+    - Luz de dia amarelo-poeira, noite azulada (85% da luz).
+    - Chuva 1,5x mais visível, água turva, sem arco-íris e poucas estrelas.
+  - **Leve:** MakeUp Ultra Fast 9.6b vem junto como alternativa (F7, escolher, Aplicar). Para desligar: F7 →
+    Shaders OFF.
+  - **Custo:** o Complementary custa de 40% a 60% do FPS e pede uma GTX 1060 / RX 580 ou melhor para ~60 FPS com
+    10 chunks.
+  - Os valores foram conferidos contra as listas do `lib/common.glsl` do shader.
+- **Opções padrão** (instalação nova): render 10, simulação 8, Fancy (o Better Leaves precisa), distância de
+  entidade 1.0, biome blend 1 e FPS máximo 120.
+- **Dynamic FPS** (`config/dynamic_fps.json`): 15 FPS fora de foco, sem cortar o som, `download_natives` desligado.
+- **Manifest:** `recommendedRam` 8192 (`scripts/cf_manifest.py --recommended-ram 8192`). Os 2 shaders e os 8
+  packs vão como arquivos do CurseForge no manifest (137 arquivos); o Ambiente e as configs vão em overrides.
+- **Correção (bug antigo):** `keepIngredient` dos 7 Projetos devolvia **todos** os ingredientes, na bancada e no
+  Molecular Assembler do AE2.
+  - **Causa:** `'kubejs:projeto_' + id` vira ConsString no Rhino e o KubeJS monta um filtro vazio.
+  - **Correção:** `projetos.js` agora usa `Ingredient.of(...)`.
+  - **Testes:** novos testes conferem que só o Projeto volta e que ele fica na grade ao pegar pela saída do
+    FastWorkbench.
+- **Prévias** (mockup 2D com as texturas reais; o shader é aproximado, sem cliente): `scripts/preview_ambiente.py`
+  gera `dist/preview-ambiente/`.
+- **Testes:**
+  - Progressão 136/0, Ammo Refill 123/0 e Lázaro 165/0.
+  - KubeJS 24/24 scripts sem erro e ids das quests válidos.
+  - O servidor dedicado sobe com os 9 mods de servidor; os 5 só de cliente não vão para o servidor.
+
+### Coordenadas acima da hotbar desligadas (teste do zip -6)
+- O texto colorido "X | Y | Z" acima da hotbar é o overlay de coordenadas do **Chloride** (entrou com os mods de
+  desempenho). Desligado em `config/chloride-client.toml` (`[overlay.coords] mode = "OFF"`); o minimapa do Xaero já
+  mostra as coordenadas. O resto do arquivo são os padrões do mod.
+- O contador "FPS | MIN | AVG" do canto superior esquerdo é o overlay de FPS do mesmo Chloride (`[overlay.fps]
+  mode = "ADVANCED"`) e continua ligado.
+- Em perfil já existente o arquivo do perfil pode continuar valendo: desligar em Opções → Vídeo → Chloride →
+  Overlay → Coordenadas (Off), ou usar um perfil novo.
+
+### Mineração infinita: CobbleGen + Create — `docs/COBBLEGEN.md`
+- **Mod novo:** CobbleGen 5.4.12+1.20.1 (CurseForge 581293, arquivo 9826853; cliente e servidor). 127 → 128 mods.
+  Sem mod de upgrades (o "Cobblegen Upgrades" não existe para 1.20.1): os tiers são feitos na própria config do mod.
+- **Tiers pelo bloco embaixo do bloco gerado** (`config/cobblegen.json5`, gerado por `scripts/gen_cobblegen.py`):
+  - T0 sem modificador: pedregulho / pedra / basalto (cap. 2).
+  - T1 bloco de ferro: + andesito, diorito, granito, tufo (cap. 2).
+  - T2 bloco de latão: + deepslate (cap. 2, latão).
+  - T3 bloco de aço do TFMG: + calcita (cap. 3).
+  - T4 bloco de aço do IE: + pedra-negra, também no gerador de basalto (cap. 5).
+  - T5 bloco de ósmio: + pedra do Fim (cap. 7).
+- **Cadeia do Create:** broca → crushing wheels → 5 sedimentos novos (Cinza basáltica, Cascalho profundo, Pó calcário,
+  Areia negra, Pó de pedra do Fim; 1 + 10% de chance de outro) → Bulk Washing → pepitas, pós e minérios moídos
+  (`crushed_raw_*`). Com as receitas que o Create já tem (cascalho, areia, areia vermelha, tufo, diorito) saem todos os
+  materiais básicos: ferro, ouro, cobre, zinco, carvão, redstone, lápis, quartzo, glowstone, sílex, argila, chumbo,
+  estanho, níquel, alumínio/bauxita, prata, lítio, ósmio, urânio, certus, enxofre e salitre do TFMG, diamante e
+  esmeralda. Os raros têm chance baixa (diamante 0,8%, esmeralda 0,6%, urânio 2%) e só saem do T5.
+- JEI: o CobbleGen mostra os geradores com o modificador; páginas de informação nos sedimentos e nos 5 blocos
+  modificadores. Shipado também `config/cobblegen-meta.json5` (padrões do mod) para o servidor não acusar erro na
+  primeira subida.
+- **Quests:** capítulo opcional **Mineração infinita** (10 quests, todas opcionais) depois do Ventilador, com um passo
+  por tier preso ao capítulo do material do modificador.
+- **Testes** (servidor dedicado):
+  - CobbleGen 104/0: itens, receitas de crushing e lavagem (entrada única, saídas e chances), receitas do Create usadas,
+    e o gerador de verdade com 200 amostras por tier (só sai o que a escada permite e tudo aparece; terra embaixo = só
+    pedregulho; lava fonte + água continua obsidiana).
+  - Progressão 136/0, Ammo Refill 123/0 e Lázaro 165/0; KubeJS 26/26 sem erro; ids das quests válidos (265 quests).
+  - **TPS:** 16 geradores reais (broca a 256 RPM, um modificador diferente em cada) + 16 linhas de crushing wheels com
+    túnel de lavagem, ~1 pedra/s por linha, por 150 s: tick médio 2,5 ms (0,7 ms parado), **TPS 20**. Saíram todos
+    os materiais da tabela, inclusive 4 diamantes e 3 esmeraldas.
+
+### Proposta C.3: gates e piso por capítulo
+- Peças de veículo do TFMG: parafusos e vela do MTS, motor do Immersive Aircraft (vela, ferro fundido).
+- Create: Mechanical Crafter mais caro (tubos de elétrons + mecanismo de precisão → 2); Brass Casing com chapa de latão.
+- AE2: componentes de 64k/256k pedem processadores de engenharia.
+- IE: Escavadeira só monta com o Projeto: Escavadeira (8º Projeto; quest Sondagem, redesenho, cópia, sorteio, airdrop).
+- Piso da curva por capítulo concluído (cap. 2 = dia 20 … cap. 10 = dia 250).
+
 ## 26.12.4.1 (22/12/2026)
 
 Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai para a 26.12.5.0).

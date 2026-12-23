@@ -1,0 +1,16 @@
+{
+  "block.weather2.anemometer": "Anemômetro",
+  "block.weather2.sand_layer": "Camada de Areia",
+  "block.weather2.tornado_sensor": "Sensor de Tornado",
+  "block.weather2.tornado_siren": "Sirene Meteorológica",
+  "block.weather2.tornado_siren_manual": "Sirene Manual de Redstone",
+  "block.weather2.weather_deflector": "Defletor de Tempestades",
+  "block.weather2.weather_forecast": "Previsão do Tempo",
+  "block.weather2.weather_machine": "Máquina do Tempo (clique direito para alternar)",
+  "block.weather2.wind_turbine": "Turbina Eólica",
+  "block.weather2.wind_vane": "Cata-Vento",
+  "item.weather2.pocket_sand": "Areia de Bolso!",
+  "item.weather2.sand_layer_placeable": "Camada de Areia",
+  "item.weather2.weather_item": "Item Meteorológico",
+  "itemGroup.weather2": "Itens do Weather2"
+}
