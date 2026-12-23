@@ -1,0 +1,254 @@
+// Apocalypse Survival: tiers do CobbleGen pelo bloco EMBAIXO do bloco gerado.
+// Gerado por scripts/gen_cobblegen.py (não edite à mão); tabela e cadeia do Create em docs/COBBLEGEN.md.
+// Minérios nunca saem direto do gerador: só pedras, que viram sedimento nas crushing wheels e materiais na lavagem.
+{
+  "formatVersion": "1.0",
+  "cobbleGen": [
+    {
+      "id": "minecraft:cobblestone",
+      "weight": 100.0
+    }
+  ],
+  "stoneGen": [
+    {
+      "id": "minecraft:stone",
+      "weight": 100.0
+    }
+  ],
+  "basaltGen": [
+    {
+      "id": "minecraft:basalt",
+      "weight": 100.0
+    }
+  ],
+  "customGen": {
+    "cobbleGen": {
+      "minecraft:iron_block": [
+        {
+          "id": "minecraft:cobblestone",
+          "weight": 40.0
+        },
+        {
+          "id": "minecraft:andesite",
+          "weight": 15.0
+        },
+        {
+          "id": "minecraft:diorite",
+          "weight": 15.0
+        },
+        {
+          "id": "minecraft:granite",
+          "weight": 15.0
+        },
+        {
+          "id": "minecraft:tuff",
+          "weight": 15.0
+        }
+      ],
+      "create:brass_block": [
+        {
+          "id": "minecraft:cobblestone",
+          "weight": 25.0
+        },
+        {
+          "id": "minecraft:cobbled_deepslate",
+          "weight": 30.0
+        },
+        {
+          "id": "minecraft:tuff",
+          "weight": 15.0
+        },
+        {
+          "id": "minecraft:granite",
+          "weight": 10.0
+        },
+        {
+          "id": "minecraft:diorite",
+          "weight": 10.0
+        },
+        {
+          "id": "minecraft:andesite",
+          "weight": 10.0
+        }
+      ],
+      "tfmg:steel_block": [
+        {
+          "id": "minecraft:cobbled_deepslate",
+          "weight": 35.0
+        },
+        {
+          "id": "minecraft:calcite",
+          "weight": 30.0
+        },
+        {
+          "id": "minecraft:tuff",
+          "weight": 15.0
+        },
+        {
+          "id": "minecraft:cobblestone",
+          "weight": 20.0
+        }
+      ],
+      "immersiveengineering:storage_steel": [
+        {
+          "id": "minecraft:blackstone",
+          "weight": 30.0
+        },
+        {
+          "id": "minecraft:cobbled_deepslate",
+          "weight": 25.0
+        },
+        {
+          "id": "minecraft:calcite",
+          "weight": 25.0
+        },
+        {
+          "id": "minecraft:tuff",
+          "weight": 20.0
+        }
+      ],
+      "mekanism:block_osmium": [
+        {
+          "id": "minecraft:end_stone",
+          "weight": 35.0
+        },
+        {
+          "id": "minecraft:blackstone",
+          "weight": 25.0
+        },
+        {
+          "id": "minecraft:cobbled_deepslate",
+          "weight": 25.0
+        },
+        {
+          "id": "minecraft:calcite",
+          "weight": 15.0
+        }
+      ]
+    },
+    "stoneGen": {
+      "minecraft:iron_block": [
+        {
+          "id": "minecraft:stone",
+          "weight": 40.0
+        },
+        {
+          "id": "minecraft:andesite",
+          "weight": 20.0
+        },
+        {
+          "id": "minecraft:diorite",
+          "weight": 20.0
+        },
+        {
+          "id": "minecraft:granite",
+          "weight": 20.0
+        }
+      ],
+      "create:brass_block": [
+        {
+          "id": "minecraft:stone",
+          "weight": 40.0
+        },
+        {
+          "id": "minecraft:deepslate",
+          "weight": 30.0
+        },
+        {
+          "id": "minecraft:tuff",
+          "weight": 30.0
+        }
+      ],
+      "tfmg:steel_block": [
+        {
+          "id": "minecraft:deepslate",
+          "weight": 40.0
+        },
+        {
+          "id": "minecraft:calcite",
+          "weight": 30.0
+        },
+        {
+          "id": "minecraft:tuff",
+          "weight": 30.0
+        }
+      ],
+      "immersiveengineering:storage_steel": [
+        {
+          "id": "minecraft:deepslate",
+          "weight": 35.0
+        },
+        {
+          "id": "minecraft:calcite",
+          "weight": 35.0
+        },
+        {
+          "id": "minecraft:blackstone",
+          "weight": 30.0
+        }
+      ],
+      "mekanism:block_osmium": [
+        {
+          "id": "minecraft:end_stone",
+          "weight": 35.0
+        },
+        {
+          "id": "minecraft:deepslate",
+          "weight": 25.0
+        },
+        {
+          "id": "minecraft:calcite",
+          "weight": 20.0
+        },
+        {
+          "id": "minecraft:blackstone",
+          "weight": 20.0
+        }
+      ]
+    },
+    "basaltGen": {
+      "minecraft:iron_block": [
+        {
+          "id": "minecraft:basalt",
+          "weight": 100.0
+        }
+      ],
+      "create:brass_block": [
+        {
+          "id": "minecraft:basalt",
+          "weight": 100.0
+        }
+      ],
+      "tfmg:steel_block": [
+        {
+          "id": "minecraft:basalt",
+          "weight": 100.0
+        }
+      ],
+      "immersiveengineering:storage_steel": [
+        {
+          "id": "minecraft:basalt",
+          "weight": 50.0
+        },
+        {
+          "id": "minecraft:blackstone",
+          "weight": 50.0
+        }
+      ],
+      "mekanism:block_osmium": [
+        {
+          "id": "minecraft:basalt",
+          "weight": 30.0
+        },
+        {
+          "id": "minecraft:blackstone",
+          "weight": 40.0
+        },
+        {
+          "id": "minecraft:end_stone",
+          "weight": 30.0
+        }
+      ]
+    }
+  }
+}

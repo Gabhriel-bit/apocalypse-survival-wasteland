@@ -572,6 +572,25 @@ cap('referencia', 'Manual de sobrevivência', 'minecraft:book', 'referencia', 'C
     ]),
 ])
 
+# ---------------- Mineração infinita (CobbleGen + Create; tabela em docs/COBBLEGEN.md, gerada por scripts/gen_cobblegen.py)
+OPC = {'opcional': True}
+cap('mineracao_infinita', 'Mineração infinita', 'create:crushing_wheel', 'referencia', 'Opcional: gerador de pedra + crushing wheels + lavagem = materiais sem fim', [
+    ('engrenagens/ventilador', [
+        ('gerador', 'Gerador de pedra', 'Lava + água fazem pedregulho; uma broca mecânica quebra sozinha. O bloco EMBAIXO do bloco gerado é o "modificador" (CobbleGen): ele muda o que sai. Sem modificador: só pedregulho. O JEI mostra cada gerador.', [I('minecraft:cobblestone', 256)], [XP(60)], dict(OPC, forma='gear', tamanho=1.25)),
+        ('lavagem', 'Lavagem em massa', 'Pedregulho na millstone ou nas crushing wheels vira cascalho; cascalho passando na frente de um ventilador soprando através de água (Bulk Washing) solta pederneira e pepitas de ferro. Cascalho moído vira areia, que lavada dá argila.', [I('minecraft:iron_nugget', 64), I('minecraft:clay_ball', 16)], [XP(80)], OPC),
+        ('t1', 'Modificador: bloco de ferro', 'Bloco de ferro embaixo: o gerador solta também andesito, diorito, granito e tufo. Tufo nas crushing wheels dá pepitas de ferro, cobre, zinco e ouro; diorito dá quartzo; granito vira areia vermelha, que lavada dá ouro.', [I('minecraft:tuff', 64), I('minecraft:granite', 64)], [XP(100)], OPC),
+        ('t2', 'Modificador: bloco de latão', 'Bloco de latão embaixo: + ardósia. Ardósia nas crushing wheels = Cascalho profundo; lavado, dá redstone, carvão, lápis e minério moído de ferro, cobre e zinco.', [I('kubejs:cascalho_profundo', 64)], [XP(150)], dict(OPC, dep=['engrenagens/latao'])),
+        ('t3', 'Modificador: bloco de aço (TFMG)', 'Bloco de aço do TFMG embaixo: + calcita. Calcita nas crushing wheels = Pó calcário; lavado, dá bauxita, chumbo, níquel, alumínio e lítio moídos.', [I('kubejs:po_calcario', 64)], [XP(200)], dict(OPC, dep=['aco_petroleo/aco'])),
+        ('t4', 'Modificador: bloco de aço (IE)', 'Bloco de aço do Immersive Engineering embaixo: + pedra-negra. Pedra-negra nas crushing wheels = Areia negra; lavada, dá glowstone, certus, quartzo e estanho, prata e ouro moídos.', [I('kubejs:areia_negra', 64)], [XP(250)], dict(OPC, dep=['engenharia_guerra/chapas'])),
+        ('t5', 'Modificador: bloco de ósmio', 'Bloco de ósmio embaixo: + pedra do Fim. Pedra do Fim nas crushing wheels = Pó de pedra do Fim; lavado, dá ósmio e urânio moídos, lápis, certus e, bem raro, diamante e esmeralda.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
+        ('sem_fim', 'Mina sem fim', 'Um diamante tirado da lavagem. Daqui em diante, a base não precisa mais sair para minerar.', [I('minecraft:diamond')], [XP(500), TAB('industria')], dict(OPC, forma='hexagon', tamanho=1.25)),
+    ]),
+    ('lavagem', [
+        ('basalto', 'Cinza basáltica', 'Gerador de basalto: lava encostando em gelo azul, com solo de almas embaixo (ou o modificador do tier no lugar do solo de almas). Basalto nas crushing wheels = Cinza basáltica; lavada, dá enxofre e nitrato do TFMG (pólvora) e carvão.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
+        ('lavagem2', 'Segunda lavagem', 'Minério moído (crushed) lavado de novo vira pepitas; também vai para a fornalha ou para o Mekanism.', [I('create:crushed_raw_iron', 16)], [XP(80)], OPC),
+    ]),
+])
+
 # ------------------------------------------------------------------ validação dos IDs
 def valida():
     conhecidos = set()

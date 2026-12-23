@@ -1,0 +1,211 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "mineracao_infinita"
+	group: "819C26385F35D040"
+	icon: "create:crushing_wheel"
+	id: "96750FA6E65CB3D7"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["B21767B7AE9DDBAD"]
+			description: ["Lava + água fazem pedregulho; uma broca mecânica quebra sozinha. O bloco EMBAIXO do bloco gerado é o \"modificador\" (CobbleGen): ele muda o que sai. Sem modificador: só pedregulho. O JEI mostra cada gerador."]
+			id: "0C55E2374EB07CA5"
+			optional: true
+			rewards: [
+				{ id: "4394BCABFAD01471", type: "xp", xp: 60 }
+			]
+			shape: "gear"
+			size: 1.2d
+			tasks: [{
+				count: 256L
+				id: "ECAC9CFBFFAF82FB"
+				item: { Count: 1b, id: "minecraft:cobblestone" }
+				type: "item"
+			}]
+			title: "Gerador de pedra"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0C55E2374EB07CA5"]
+			description: ["Pedregulho na millstone ou nas crushing wheels vira cascalho; cascalho passando na frente de um ventilador soprando através de água (Bulk Washing) solta pederneira e pepitas de ferro. Cascalho moído vira areia, que lavada dá argila."]
+			id: "5772F5F04B8B91CB"
+			optional: true
+			rewards: [
+				{ id: "B50DE3E403050DC7", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 64L
+				id: "325D97F2D4783AED"
+				item: { Count: 1b, id: "minecraft:iron_nugget" }
+				type: "item"
+			},
+			{
+				count: 16L
+				id: "4FCB9605D93DA9BD"
+				item: { Count: 1b, id: "minecraft:clay_ball" }
+				type: "item"
+			}]
+			title: "Lavagem em massa"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5772F5F04B8B91CB"]
+			description: ["Bloco de ferro embaixo: o gerador solta também andesito, diorito, granito e tufo. Tufo nas crushing wheels dá pepitas de ferro, cobre, zinco e ouro; diorito dá quartzo; granito vira areia vermelha, que lavada dá ouro."]
+			id: "6144A9B4C242877D"
+			optional: true
+			rewards: [
+				{ id: "F3AC0B9D5244FEEC", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 64L
+				id: "1359D5BF957BA208"
+				item: { Count: 1b, id: "minecraft:tuff" }
+				type: "item"
+			},
+			{
+				count: 64L
+				id: "AF5618CFF4A8B896"
+				item: { Count: 1b, id: "minecraft:granite" }
+				type: "item"
+			}]
+			title: "Modificador: bloco de ferro"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6144A9B4C242877D", "2480B36C1B6A5F97"]
+			description: ["Bloco de latão embaixo: + ardósia. Ardósia nas crushing wheels = Cascalho profundo; lavado, dá redstone, carvão, lápis e minério moído de ferro, cobre e zinco."]
+			id: "9C60DE45F955AD0D"
+			optional: true
+			rewards: [
+				{ id: "3CBB4B91E6F64A53", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 64L
+				id: "7E2D8D4FCB064CEF"
+				item: { Count: 1b, id: "kubejs:cascalho_profundo" }
+				type: "item"
+			}]
+			title: "Modificador: bloco de latão"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["9C60DE45F955AD0D", "36B89A8E1F62941E"]
+			description: ["Bloco de aço do TFMG embaixo: + calcita. Calcita nas crushing wheels = Pó calcário; lavado, dá bauxita, chumbo, níquel, alumínio e lítio moídos."]
+			id: "16B6B49EE3F331A2"
+			optional: true
+			rewards: [
+				{ id: "8568D67238AC98A2", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 64L
+				id: "B629DF96802B2B64"
+				item: { Count: 1b, id: "kubejs:po_calcario" }
+				type: "item"
+			}]
+			title: "Modificador: bloco de aço (TFMG)"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["16B6B49EE3F331A2", "FDB4237AE79606DD"]
+			description: ["Bloco de aço do Immersive Engineering embaixo: + pedra-negra. Pedra-negra nas crushing wheels = Areia negra; lavada, dá glowstone, certus, quartzo e estanho, prata e ouro moídos."]
+			id: "0910E075FBD23A90"
+			optional: true
+			rewards: [
+				{ id: "36D2B450715BD99F", type: "xp", xp: 250 }
+			]
+			tasks: [{
+				count: 64L
+				id: "5CABC790CA2A3528"
+				item: { Count: 1b, id: "kubejs:areia_negra" }
+				type: "item"
+			}]
+			title: "Modificador: bloco de aço (IE)"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0910E075FBD23A90", "F1E93FE1733EB7C0"]
+			description: ["Bloco de ósmio embaixo: + pedra do Fim. Pedra do Fim nas crushing wheels = Pó de pedra do Fim; lavado, dá ósmio e urânio moídos, lápis, certus e, bem raro, diamante e esmeralda."]
+			id: "C6A3DE5C8DF12A15"
+			optional: true
+			rewards: [
+				{ id: "ABC0CF3BDDA062E1", type: "xp", xp: 300 }
+			]
+			tasks: [{
+				count: 64L
+				id: "BEB7895AAAD15AE4"
+				item: { Count: 1b, id: "kubejs:po_do_fim" }
+				type: "item"
+			}]
+			title: "Modificador: bloco de ósmio"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C6A3DE5C8DF12A15"]
+			description: ["Um diamante tirado da lavagem. Daqui em diante, a base não precisa mais sair para minerar."]
+			id: "24DB011576494068"
+			optional: true
+			rewards: [
+				{ id: "ED06F338D7714683", type: "xp", xp: 500 }
+				{ id: "A0F3E21A821B0102", table_id: 425786934263314130L, type: "random" }
+			]
+			shape: "hexagon"
+			size: 1.2d
+			tasks: [{
+				count: 1L
+				id: "14ED7AA1A4238B08"
+				item: { Count: 1b, id: "minecraft:diamond" }
+				type: "item"
+			}]
+			title: "Mina sem fim"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5772F5F04B8B91CB"]
+			description: ["Gerador de basalto: lava encostando em gelo azul, com solo de almas embaixo (ou o modificador do tier no lugar do solo de almas). Basalto nas crushing wheels = Cinza basáltica; lavada, dá enxofre e nitrato do TFMG (pólvora) e carvão."]
+			id: "811152DBECCF4CC3"
+			optional: true
+			rewards: [
+				{ id: "32E57C35A5009D08", type: "xp", xp: 120 }
+			]
+			tasks: [{
+				count: 64L
+				id: "06B52C500D96F565"
+				item: { Count: 1b, id: "kubejs:cinza_basaltica" }
+				type: "item"
+			}]
+			title: "Cinza basáltica"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["811152DBECCF4CC3"]
+			description: ["Minério moído (crushed) lavado de novo vira pepitas; também vai para a fornalha ou para o Mekanism."]
+			id: "F9631047C3C23FD3"
+			optional: true
+			rewards: [
+				{ id: "60D2BD123BDB14A4", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 16L
+				id: "069299742593F88A"
+				item: { Count: 1b, id: "create:crushed_raw_iron" }
+				type: "item"
+			}]
+			title: "Segunda lavagem"
+			x: 1.5d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Opcional: gerador de pedra + crushing wheels + lavagem = materiais sem fim"]
+	title: "Mineração infinita"
+}

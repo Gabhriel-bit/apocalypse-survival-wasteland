@@ -49,6 +49,14 @@ file = "config/chloride-client.toml"
 hash = "0bf8b3ead05bb13414ea1ce9852f5633779caf574bd1eaaf10b37f2c363a4846"
 
 [[files]]
+file = "config/cobblegen-meta.json5"
+hash = "c73af483374311a1120ab77b8364733cda3bd142c598fe26c16297d1f652aa5e"
+
+[[files]]
+file = "config/cobblegen.json5"
+hash = "9154903bd5bd007b83fab00280fcad84aa4531ed33ce7759e4810899e7d68514"
+
+[[files]]
 file = "config/daycount-client.toml"
 hash = "fc5219731541b1321cdbfa82db8590997cb4aac1f2283480932ca93b780c9959"
 
@@ -103,6 +111,10 @@ hash = "5abbc01a7b4e4cb53f73352320f46d839bce09d03a91a071f74aa20115d537e1"
 [[files]]
 file = "config/ftbquests/quests/chapters/laboratorio.snbt"
 hash = "e74f551a314f07119795e31916fdbdb3402a0301d378d30eb669567deec8ac9d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/mineracao_infinita.snbt"
+hash = "d002b8a7742cca839588598d8aa5ec2ada75c10bbcfcc5410c1e267eca6c9a5a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/paciente_zero.snbt"
@@ -529,6 +541,18 @@ file = "kubejs/assets/kubejs/textures/item/ar_vazio.png"
 hash = "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/areia_negra.png"
+hash = "3962e6899a9e0edf325127363a5f7b98730e3ca6fc154dca4e66ad11bf695f44"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/cascalho_profundo.png"
+hash = "682799e500f3b8719e80ba423f44a2606a4d71ae6b8c076b459e47395d483633"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/cinza_basaltica.png"
+hash = "3a68581699d9d9b2d50ed6b469b891295f2acceb83313512f32b104c11c53d59"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/cultura_viral.png"
 hash = "b62ed2839e97d49e60cc68bc742bc1c698bf7626bada9c29793afd0d79eb33b4"
 
@@ -559,6 +583,14 @@ hash = "a4a4c83bc4dcf06949fcca58d72aac39322f8833c129f68d2e05292bdb12a98e"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/painel_amostras.png"
 hash = "9593bf259dfa3d30ce25d2baa0b075ac7ce6853dd34c4f9a9c8b102770115f57"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/po_calcario.png"
+hash = "1e2d19351e73a6d596318f89f9ce0934e042c4200462926ee17360fcd9c38d41"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/po_do_fim.png"
+hash = "ef000b9cb1b2c48229c9c169cfb9a4e98041cb7dc333b07a3d1142d88bf9faa7"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/projeto_alto_forno.png"
@@ -627,6 +659,10 @@ hash = "603093816c71ace5c16f3a7a7c90127802249d1c26efad8a1e82433c260b7530"
 [[files]]
 file = "kubejs/client_scripts/ammo_refill_jei.js"
 hash = "3eea10862f45ddc8a3bc6efef42254f9ff46a0308000c95ec62919e42445a2d2"
+
+[[files]]
+file = "kubejs/client_scripts/cobblegen_jei.js"
+hash = "964f4ae32d8a62871542637e6dc2929e723408094154c82ed82592a389c98583"
 
 [[files]]
 file = "kubejs/client_scripts/jei.js"
@@ -703,6 +739,10 @@ hash = "bbf386c913d20fd949a0ab5c25bb37de0d4db3d8392cc24232a797cd1c1390fc"
 [[files]]
 file = "kubejs/server_scripts/ammo_refill.js"
 hash = "540052b11b5a99247c6e8322c50f457d788c5abb5ad7162ba8f941f00f0d9315"
+
+[[files]]
+file = "kubejs/server_scripts/cobblegen.js"
+hash = "03b186dd6f480829e562481a8f15d05bc3f013af7458a03e2b9df95a60fb6068"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -783,6 +823,10 @@ hash = "137dd38b8506c1e013e6cf2e6b393942b74644ff3858bd4cc1a7ef9c3c275eea"
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
 hash = "d40e8b127a3308e9104dc7af8b066e603892b968be6685b5aabefcac94ac1214"
+
+[[files]]
+file = "kubejs/startup_scripts/cobblegen_itens.js"
+hash = "17bc78994b90e1c7a43a76bb06e177a31114a70c982a65c800d668dc42fb7cd0"
 
 [[files]]
 file = "kubejs/startup_scripts/lazaro_eventos.js"
@@ -922,6 +966,11 @@ metafile = true
 [[files]]
 file = "mods/clumps.pw.toml"
 hash = "e3173aaa4e9078ad7ace2b9ef43ce15ce9919c0b566d8830cea87264f92b3a6a"
+metafile = true
+
+[[files]]
+file = "mods/cobblegen.pw.toml"
+hash = "87e6fc0074f47d4f5fd6c89e090d2694d5643f2bd7883699d1bb8d065223fa82"
 metafile = true
 
 [[files]]
