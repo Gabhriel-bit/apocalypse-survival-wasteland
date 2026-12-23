@@ -270,6 +270,36 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 - Em perfil já existente o arquivo do perfil pode continuar valendo: desligar em Opções → Vídeo → Chloride →
   Overlay → Coordenadas (Off), ou usar um perfil novo.
 
+### Mineração infinita: CobbleGen + Create — `docs/COBBLEGEN.md`
+- **Mod novo:** CobbleGen 5.4.12+1.20.1 (CurseForge 581293, arquivo 9826853; cliente e servidor). 127 → 128 mods.
+  Sem mod de upgrades (o "Cobblegen Upgrades" não existe para 1.20.1): os tiers são feitos na própria config do mod.
+- **Tiers pelo bloco embaixo do bloco gerado** (`config/cobblegen.json5`, gerado por `scripts/gen_cobblegen.py`):
+  - T0 sem modificador: pedregulho / pedra / basalto (cap. 2).
+  - T1 bloco de ferro: + andesito, diorito, granito, tufo (cap. 2).
+  - T2 bloco de latão: + deepslate (cap. 2, latão).
+  - T3 bloco de aço do TFMG: + calcita (cap. 3).
+  - T4 bloco de aço do IE: + pedra-negra, também no gerador de basalto (cap. 5).
+  - T5 bloco de ósmio: + pedra do Fim (cap. 7).
+- **Cadeia do Create:** broca → crushing wheels → 5 sedimentos novos (Cinza basáltica, Cascalho profundo, Pó calcário,
+  Areia negra, Pó de pedra do Fim; 1 + 10% de chance de outro) → Bulk Washing → pepitas, pós e minérios moídos
+  (`crushed_raw_*`). Com as receitas que o Create já tem (cascalho, areia, areia vermelha, tufo, diorito) saem todos os
+  materiais básicos: ferro, ouro, cobre, zinco, carvão, redstone, lápis, quartzo, glowstone, sílex, argila, chumbo,
+  estanho, níquel, alumínio/bauxita, prata, lítio, ósmio, urânio, certus, enxofre e salitre do TFMG, diamante e
+  esmeralda. Os raros têm chance baixa (diamante 0,8%, esmeralda 0,6%, urânio 2%) e só saem do T5.
+- JEI: o CobbleGen mostra os geradores com o modificador; páginas de informação nos sedimentos e nos 5 blocos
+  modificadores. Shipado também `config/cobblegen-meta.json5` (padrões do mod) para o servidor não acusar erro na
+  primeira subida.
+- **Quests:** capítulo opcional **Mineração infinita** (10 quests, todas opcionais) depois do Ventilador, com um passo
+  por tier preso ao capítulo do material do modificador.
+- **Testes** (servidor dedicado):
+  - CobbleGen 104/0: itens, receitas de crushing e lavagem (entrada única, saídas e chances), receitas do Create usadas,
+    e o gerador de verdade com 200 amostras por tier (só sai o que a escada permite e tudo aparece; terra embaixo = só
+    pedregulho; lava fonte + água continua obsidiana).
+  - Progressão 136/0, Ammo Refill 123/0 e Lázaro 165/0; KubeJS 26/26 sem erro; ids das quests válidos (265 quests).
+  - **TPS:** 16 geradores reais (broca a 256 RPM, um modificador diferente em cada) + 16 linhas de crushing wheels com
+    túnel de lavagem, ~1 pedra/s por linha, por 150 s: tick médio 2,5 ms (0,7 ms parado), **TPS 20**. Saíram todos
+    os materiais da tabela, inclusive 4 diamantes e 3 esmeraldas.
+
 ### Proposta C.3: gates e piso por capítulo
 - Peças de veículo do TFMG: parafusos e vela do MTS, motor do Immersive Aircraft (vela, ferro fundido).
 - Create: Mechanical Crafter mais caro (tubos de elétrons + mecanismo de precisão → 2); Brass Casing com chapa de latão.
