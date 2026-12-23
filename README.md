@@ -14,11 +14,11 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 | Caminho | Conteúdo |
 |---|---|
 | `pack/` | Projeto [packwiz](https://packwiz.infra.link/): `pack.toml`, `index.toml`, `mods/*.pw.toml` (projectID/fileID do CurseForge) |
-| `pack/config`, `pack/defaultconfigs`, `pack/kubejs` | Overrides do pack (vão para `overrides/` no zip) |
-| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_municao_ae2.py` as da Matriz de Munição e `gen_quests.py` as quests |
+| `pack/config`, `pack/defaultconfigs`, `pack/kubejs`, `pack/ldlib` | Overrides do pack (`ldlib/` = projetos de máquina do Multiblocked2) (vão para `overrides/` no zip) |
+| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_ammo_matrix.py` as da Ammo Matrix (com `gen_ammo_matrix_sm.py`, máquina do MBD2, e `gen_ammo_matrix_art.py`, texturas) e `gen_quests.py` as quests |
 | `art/` | Capa do pack (1024×1024) e logo do CurseForge (`apocalypse-survival-logo-400.png`, 400×400) |
 | `docs/curseforge/` | Kit de publicação no CurseForge: resumo, descrição, passo a passo e changelogs por versão |
-| `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/LOOT.md`, `docs/MUNICAO_AE2.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
+| `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/LOOT.md`, `docs/AMMO_MATRIX.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
 | `tools/`, `test/`, `dist/` | Ignorados no git: binário do packwiz, cache de jars, servidor de teste, zip exportado |
 
 ## Como gerar o zip do CurseForge
@@ -30,12 +30,12 @@ cd pack
 ../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.4.0.zip"
 cd ..
 # o packwiz sempre grava "projectID": 0; o CurseForge recusa se não for o ID do projeto
-python -I scripts/cf_manifest.py --project-id 1893414 "dist/Apocalypse Survival-26.12.4.0.zip"
+python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.4.0.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
 ("Create Custom Profile" → "Import"). Para publicar no CurseForge, siga `docs/curseforge/passo-a-passo.md`;
-`scripts/cf_manifest.py` ajusta `author`/`projectID` do manifest de zips já exportados.
+`scripts/cf_manifest.py` ajusta `author`/`projectID`/`recommendedRam` do manifest de zips já exportados.
 
 ## Como testar um servidor local
 
@@ -61,7 +61,7 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
   - dias 0+: zumbis vanilla + Rotten Creatures; 21+: zombie player e mutações leves (Mutants and Zombies);
     42+: rotten mutant e mutant zombie; 70+: mutant brute, immortal, dead beard.
 - Só zumbis: o In Control nega qualquer outro hostil no Overworld (Nether e End vanilla); mutantes grandes só a partir do dia 21; sem phantoms nem patrulhas.
-- HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e sidebar com "Dia X" / "Próxima horda: dia Y" / bônus atual dos zumbis / tier do mundo.
+- HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e um painel à direita (KubeJS Painter, escala 0,7) com "Dia X" / "Próxima horda: dia Y" / bônus atual dos zumbis / dificuldade do Improved Mobs / tier do mundo.
 - Tier do mundo (Apotheosis): sobe a cada 7 dias junto com as hordas (Refúgio, Fronteira, Ascensão, Cume, Pináculo no dia 28+);
   cada tier dá +2 de sorte a todos os jogadores, e a sorte puxa a raridade de afixos, gemas e bosses do Apotheosis 7.x
   (`kubejs/server_scripts/tier_mundo.js`; o Apotheosis 7.4.8 não tem World Tiers nativos).
@@ -71,9 +71,10 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
 - Gun Smith Table do TaCZ exige chapas de latão, engrenagens e mecanismo de precisão do Create.
 - Armas em 4 tiers (tabela em `docs/TIERS.md`): T1 ferro + latão, T2 aço do TFMG + mecanismos, T3 peças do Immersive Engineering, T4 Mekanism + Núcleo Mutante (drop de mutantes e de noites de horda). Miras fortes e supressores também.
 - Munição .308, .338, .50 BMG e .500 exige aço (unificado para o aço do TFMG pelo Almost Unified).
-- AE2 + munição: a Matriz de Munição (processadores do AE2 + Gun Smith Table) faz munição na bancada comum sem ser gasta,
-  então funciona em padrão de crafting do AE2 (Molecular Assembler). Receitas em `docs/MUNICAO_AE2.md`
-  (geradas por `scripts/gen_municao_ae2.py`). ExtendedAE e AE Infinity Booster (cartão de dimensão) no pack.
+- Munição com energia: a máquina **Ammo Matrix** (Multiblocked2) fabrica munição com FE a partir de uma
+  Ammo Matrix Recipe (uma por munição, consumida a cada lote) + materiais em qualquer ordem num grid 3x3; aceita Speed e
+  Energy Upgrades do Mekanism e é automatizável por funis/pipes e pelo Pattern Provider do AE2. Receitas e conta de
+  energia em `docs/AMMO_MATRIX.md` (geradas por `scripts/gen_ammo_matrix.py`). ExtendedAE e AE Infinity Booster (cartão de dimensão) no pack.
 - Apotheosis nas armas (Apotheosis Modern Ragnarok): afixos, sockets e gemas; Dano de projétil multiplica o tiro.
 - Arma + poção na bancada = 12 tiros com o efeito da poção (cura instantânea fere zumbis).
 - Veículos rodam com gasolina, diesel e querosene do TFMG (sem lava).

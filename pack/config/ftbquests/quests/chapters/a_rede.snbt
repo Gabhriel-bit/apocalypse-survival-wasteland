@@ -1,0 +1,624 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "a_rede"
+	group: "F7AD94C5C7373E89"
+	icon: "ae2:controller"
+	id: "0E1351920B3F9B62"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7C532949340846AB"]
+			description: ["Cristais de quartzo certus (meteoritos e geodos)."]
+			id: "7294B271591D2E9C"
+			rewards: [
+				{ id: "852CFDD38A6A998F", type: "xp", xp: 50 }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 16L
+				id: "12A8D90C63CD7BA7"
+				item: { Count: 1b, id: "ae2:certus_quartz_crystal" }
+				type: "item"
+			}]
+			title: "Quartzo certus"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7294B271591D2E9C"]
+			description: ["O carregador do AE2 carrega o quartzo."]
+			id: "72314E7B44C04030"
+			rewards: [
+				{ id: "88F34E0D251DD7BE", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "BC977734A28A2E21"
+				item: { Count: 1b, id: "ae2:charger" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "BC4C12D123A74FA2"
+				item: { Count: 1b, id: "ae2:charged_certus_quartz_crystal" }
+				type: "item"
+			}]
+			title: "Carregador"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["72314E7B44C04030"]
+			description: ["Cristais de fluix."]
+			id: "B80539A413F97812"
+			rewards: [
+				{ id: "9543FA6AD5E1FE0D", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 16L
+				id: "B02CB016336AC2DB"
+				item: { Count: 1b, id: "ae2:fluix_crystal" }
+				type: "item"
+			}]
+			title: "Fluix"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["B80539A413F97812"]
+			description: ["O Inscriber do AE2 pede liga reforçada do Mekanism."]
+			id: "F6C8D1E2344616BD"
+			rewards: [
+				{ id: "DB24C1B7C36C4E92", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "A540FF802458B826"
+				item: { Count: 1b, id: "ae2:inscriber" }
+				type: "item"
+			}]
+			title: "Inscriber"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["F6C8D1E2344616BD"]
+			description: ["As 4 prensas do Inscriber (meteoritos)."]
+			id: "5AE7D436653134E9"
+			rewards: [
+				{ id: "F54CDE9F343F544E", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "02A0330E95548008"
+				item: { Count: 1b, id: "ae2:silicon_press" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "3DD4097FB84C030B"
+				item: { Count: 1b, id: "ae2:logic_processor_press" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "F85D486AD9CF7479"
+				item: { Count: 1b, id: "ae2:calculation_processor_press" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "0168802547D1490D"
+				item: { Count: 1b, id: "ae2:engineering_processor_press" }
+				type: "item"
+			}]
+			title: "Prensas"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5AE7D436653134E9"]
+			description: ["Processadores lógico, de cálculo e de engenharia."]
+			id: "D45EC1756B29AB33"
+			rewards: [
+				{ id: "DCAF5F3E553B0D5C", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 4L
+				id: "F90E43720F6996DB"
+				item: { Count: 1b, id: "ae2:logic_processor" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "BF602DAFCFD7CDDF"
+				item: { Count: 1b, id: "ae2:calculation_processor" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "7F272EB38756AE03"
+				item: { Count: 1b, id: "ae2:engineering_processor" }
+				type: "item"
+			}]
+			title: "Processadores"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["D45EC1756B29AB33"]
+			description: ["O Controlador ME pede o Projeto: Rede ME (não é gasto) e um circuito avançado do Mekanism."]
+			id: "C8F69C14DB1B24B8"
+			rewards: [
+				{ id: "37268603D5EC5352", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "8600DF5D37686A39"
+				item: { Count: 1b, id: "ae2:controller" }
+				type: "item"
+			}]
+			title: "Controlador ME"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C8F69C14DB1B24B8"]
+			description: ["Drive, terminal e uma célula de 1k."]
+			id: "1796C7ACEB54F55E"
+			rewards: [
+				{ id: "4DECDB8D3F3861E1", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "6DD836D5936762C1"
+				item: { Count: 1b, id: "ae2:drive" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "1305F2498ADAEB2C"
+				item: { Count: 1b, id: "ae2:terminal" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "18179D9B4773B219"
+				item: { Count: 1b, id: "ae2:item_storage_cell_1k" }
+				type: "item"
+			}]
+			title: "Armazenamento"
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1796C7ACEB54F55E"]
+			description: ["Células de 4k e 16k."]
+			id: "5BE0B8C4DB2B17FC"
+			rewards: [
+				{ id: "E09398ACE17A0A02", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "154F363241A758F3"
+				item: { Count: 1b, id: "ae2:item_storage_cell_4k" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "07F1E6700ACA59C4"
+				item: { Count: 1b, id: "ae2:item_storage_cell_16k" }
+				type: "item"
+			}]
+			title: "Mais espaço"
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BE0B8C4DB2B17FC"]
+			description: ["Terminal de codificação e padrões em branco."]
+			id: "DC380277839E1FCE"
+			rewards: [
+				{ id: "FC9BFBD649C7C019", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "92277C4FA0021C76"
+				item: { Count: 1b, id: "ae2:pattern_encoding_terminal" }
+				type: "item"
+			},
+			{
+				count: 8L
+				id: "17EED0174E45EBAB"
+				item: { Count: 1b, id: "ae2:blank_pattern" }
+				type: "item"
+			}]
+			title: "Padrões"
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["DC380277839E1FCE"]
+			description: ["Pattern provider + molecular assembler: receitas sozinhas. Padrões com Projeto funcionam: o assembler devolve o Projeto para a rede."]
+			id: "35D7A04692C7C8B0"
+			rewards: [
+				{ id: "338F2D0902104480", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "0FE2DB8260074D79"
+				item: { Count: 1b, id: "ae2:pattern_provider" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "ECBCD2D4B559E83E"
+				item: { Count: 1b, id: "ae2:molecular_assembler" }
+				type: "item"
+			}]
+			title: "Autocraft"
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35D7A04692C7C8B0"]
+			description: ["Unidade de crafting, armazenamento e acelerador."]
+			id: "B85B5D5C5A8F7451"
+			rewards: [
+				{ id: "D141EF3739146002", type: "xp", xp: 200 }
+				{ id: "0B82EBEECE64B4B9", table_id: 737384752242868572L, type: "random" }
+			]
+			tasks: [{
+				count: 2L
+				id: "E3BBC73EA6FE30D0"
+				item: { Count: 1b, id: "ae2:crafting_unit" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "4B26C8338FF54C20"
+				item: { Count: 1b, id: "ae2:1k_crafting_storage" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "2B481CC06467BF53"
+				item: { Count: 1b, id: "ae2:crafting_accelerator" }
+				type: "item"
+			}]
+			title: "CPU de crafting"
+			x: 16.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["B85B5D5C5A8F7451"]
+			description: ["A máquina Ammo Matrix faz munição com energia. Alimente pelo pattern provider (padrão de processamento com 1 Ammo Matrix Recipe + materiais)."]
+			id: "41BF2E8EC61E3665"
+			rewards: [
+				{ id: "E03E1D9BFDEF8E00", type: "xp", xp: 300 }
+				{ id: "548FBD9D1ED93156", table_id: 258325145009736252L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "7DA776C6D012C46C"
+				item: { Count: 1b, id: "kubejs:ammo_matrix" }
+				type: "item"
+			},
+			{
+				count: 4L
+				id: "6C40638FD2B72014"
+				item: { Count: 1b, id: "kubejs:ammo_matrix_recipe_tacz_9mm" }
+				type: "item"
+			}]
+			title: "Ammo Matrix"
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41BF2E8EC61E3665"]
+			description: ["Infinity Booster Card: rede sem limite de alcance. A base está pronta para o Projeto Lázaro."]
+			id: "0680C27200C825DD"
+			rewards: [
+				{ id: "B28B02B5F683CA3F", type: "xp", xp: 1000 }
+				{ id: "9C9EA687A66AD50A", table_id: 816122485026931955L, type: "random" }
+				{ id: "6F9E0CB11EFD0F65", stage: "cap8_ok", type: "gamestage" }
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				count: 1L
+				id: "6F3084226D42B441"
+				item: { Count: 1b, id: "aeinfinitybooster:infinity_card" }
+				type: "item"
+			}]
+			title: "A Rede"
+			x: 19.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["C8F69C14DB1B24B8"]
+			description: ["Aceitador de energia e células de energia."]
+			id: "839E47E224082CF3"
+			rewards: [
+				{ id: "5C140BDBED671B51", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "4EACA5E78CEAF854"
+				item: { Count: 1b, id: "ae2:energy_acceptor" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "10DCB357FC8E2CC2"
+				item: { Count: 1b, id: "ae2:energy_cell" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "B61ECF657A256D08"
+				item: { Count: 1b, id: "ae2:dense_energy_cell" }
+				type: "item"
+			}]
+			title: "Energia da rede"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["839E47E224082CF3"]
+			description: ["Cabos de vidro e cabos inteligentes de fluix."]
+			id: "89D61469FC962D45"
+			rewards: [
+				{ id: "AB82B5317DF849F5", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 32L
+				id: "85155E94497946B4"
+				item: { Count: 1b, id: "ae2:fluix_glass_cable" }
+				type: "item"
+			},
+			{
+				count: 16L
+				id: "F9F8A5F6D6838CDC"
+				item: { Count: 1b, id: "ae2:fluix_smart_cable" }
+				type: "item"
+			}]
+			title: "Cabos"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["89D61469FC962D45"]
+			description: ["Barramentos de importação, exportação e armazenamento."]
+			id: "77D1E6AFF337C01D"
+			rewards: [
+				{ id: "4ED5479522A4BC49", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "C0D8BB97ADDA3F39"
+				item: { Count: 1b, id: "ae2:import_bus" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "B72F0603E445F9A5"
+				item: { Count: 1b, id: "ae2:export_bus" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "62D63F3D50CDB72B"
+				item: { Count: 1b, id: "ae2:storage_bus" }
+				type: "item"
+			}]
+			title: "Barramentos"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["77D1E6AFF337C01D"]
+			description: ["Interface ME e emissor de nível."]
+			id: "4FB44CFAA29A10DE"
+			rewards: [
+				{ id: "3E032D2C81B88D65", type: "xp", xp: 80 }
+			]
+			tasks: [{
+				count: 1L
+				id: "C30E0BCCD7FD33EC"
+				item: { Count: 1b, id: "ae2:interface" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "FE77CC94D16E65A9"
+				item: { Count: 1b, id: "ae2:level_emitter" }
+				type: "item"
+			}]
+			title: "Interface"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4FB44CFAA29A10DE"]
+			description: ["Ponto de acesso e terminal sem fio."]
+			id: "9DBF882DBD5AE947"
+			rewards: [
+				{ id: "A458CF4548C89488", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "D44E2752F4A4DEC5"
+				item: { Count: 1b, id: "ae2:wireless_access_point" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "D9075BE3F4335132"
+				item: { Count: 1b, id: "ae2:wireless_terminal" }
+				type: "item"
+			}]
+			title: "Sem fio"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["9DBF882DBD5AE947", "5BE0B8C4DB2B17FC"]
+			description: ["Célula de 64k. Os componentes de 64k e 256k pedem 2 processadores de engenharia cada."]
+			id: "C01221D21F710D9F"
+			rewards: [
+				{ id: "C3ED41A3A6DFF464", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "A7BE23C1DEE7B5D4"
+				item: { Count: 1b, id: "ae2:item_storage_cell_64k" }
+				type: "item"
+			}]
+			title: "Célula de 64k"
+			x: 7.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["9DBF882DBD5AE947"]
+			description: ["Ammo Refill Card: upgrade do Wireless Terminal (e do Wireless Crafting Terminal). Com o terminal no inventário e no alcance do ponto de acesso, ele recarrega as Ammo Boxes do inventário com munição da rede ME. Shift + clique direito com o terminal abre a configuração: quais boxes, quando recarregar, até quanto, a reserva da rede, os calibres e o aviso ou autocraft quando faltar munição."]
+			id: "399DBCC8AA954FF5"
+			optional: true
+			rewards: [
+				{ id: "5AE3F383DAC3D226", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "290BE4EC1C68F05A"
+				item: { Count: 1b, id: "kubejs:ammo_refill_card" }
+				type: "item"
+			}]
+			title: "Refil automático"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["399DBCC8AA954FF5"]
+			description: ["AE2WTLib: junte na bancada o Wireless Crafting Terminal com um Wireless Pattern Encoding ou Pattern Access Terminal e eles viram o Wireless Universal Terminal, todos os terminais sem fio num item só (troque pelo botão na tela). Aceita o Ammo Refill Card e o Quantum Bridge Card (alcance infinito por uma Quantum Network Bridge) e vai no slot Curio do inventário."]
+			id: "36D83046F499439B"
+			optional: true
+			rewards: [
+				{ id: "AB330E559AE915B2", type: "xp", xp: 250 }
+			]
+			tasks: [{
+				count: 1L
+				id: "3675EE5B99245224"
+				item: { Count: 1b, id: "ae2wtlib:wireless_universal_terminal" }
+				type: "item"
+			}]
+			title: "Terminal universal"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5AE7D436653134E9", "D45EC1756B29AB33"]
+			description: ["ExtendedAE: o Circuit Slicer corta blocos direto em circuitos impressos, com 100 mB de água por corte (bloco de diamante = 9 de engenharia, de ouro = 9 lógicos, de silício = 9 de silício, de certus = 4 de cálculo), bem mais rápido que o Inscriber. A receita gasta as 4 prensas: copie-as antes no Inscriber (prensa + bloco de ferro). Os processadores continuam sendo montados no Inscriber. Ligue na rede ME pelas faces com porta."]
+			id: "BF3143F7E984EB44"
+			optional: true
+			rewards: [
+				{ id: "721F80CCAA5750BC", type: "xp", xp: 250 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5D1B02D7B486DD9E"
+				item: { Count: 1b, id: "expatternprovider:circuit_cutter" }
+				type: "item"
+			}]
+			title: "Circuit Slicer"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["35D7A04692C7C8B0"]
+			description: ["Pattern provider e interface estendidos."]
+			id: "732B1BCCAC20D00D"
+			rewards: [
+				{ id: "FEBF54D657FEF5D7", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "222BA6E718935279"
+				item: { Count: 1b, id: "expatternprovider:ex_pattern_provider" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "5A11929EB6B03C58"
+				item: { Count: 1b, id: "expatternprovider:ex_interface" }
+				type: "item"
+			}]
+			title: "ExtendedAE"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["732B1BCCAC20D00D"]
+			description: ["Molecular assembler e drive estendidos."]
+			id: "925F03B84A0C8B48"
+			optional: true
+			rewards: [
+				{ id: "D5B59EA15EFEE01D", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "C6DF015E20249838"
+				item: { Count: 1b, id: "expatternprovider:ex_molecular_assembler" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "16DD1DE35D1A718C"
+				item: { Count: 1b, id: "expatternprovider:ex_drive" }
+				type: "item"
+			}]
+			title: "Montadora estendida"
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["925F03B84A0C8B48"]
+			description: ["Applied Mekanistics: célula química de 1k."]
+			id: "119DA7F0679C0A8D"
+			rewards: [
+				{ id: "8B078AB0F2173B29", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5A036ED7EC75E971"
+				item: { Count: 1b, id: "appmek:chemical_storage_cell_1k" }
+				type: "item"
+			}]
+			title: "Químicos na rede"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["119DA7F0679C0A8D", "0680C27200C825DD"]
+			description: ["Rede entre dimensões."]
+			id: "40BBD9683F121DAE"
+			optional: true
+			rewards: [
+				{ id: "4C1AD7398AE877D1", type: "xp", xp: 600 }
+				{ id: "97B7751EF0F6E015", table_id: 816122485026931955L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "794D26BBDD18B26B"
+				item: { Count: 1b, id: "aeinfinitybooster:dimension_card" }
+				type: "item"
+			}]
+			title: "Cartão de dimensão"
+			x: 4.5d
+			y: 6.0d
+		}
+	]
+	subtitle: ["Applied Energistics 2: armazenamento, autocraft e Ammo Matrix"]
+	title: "8 · A Rede"
+}

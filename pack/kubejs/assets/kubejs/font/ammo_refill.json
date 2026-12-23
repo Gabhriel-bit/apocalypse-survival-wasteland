@@ -1,0 +1,46 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue001": -8
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "kubejs:font/ammo_refill_gui_ok.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kubejs:font/ammo_refill_gui_fora.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kubejs:font/ammo_refill_gui_sem.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kubejs:font/ammo_refill_gui_mao.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue004"
+      ]
+    }
+  ]
+}

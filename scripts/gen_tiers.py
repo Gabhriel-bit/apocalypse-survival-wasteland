@@ -77,20 +77,25 @@ TIERS = {
     2: [(('tag', 'forge:ingots/steel'), 6, True),
         (('tag', 'forge:plates/brass'), 2, False),
         (('item', 'create:precision_mechanism'), 1, False),
-        (('item', 'tfmg:steel_mechanism'), 1, True)],
+        (('item', 'tfmg:steel_mechanism'), 1, True),
+        (('item', 'kubejs:kit_armeiro_t2'), 1, False)],
     3: [(('tag', 'forge:plates/steel'), 4, True),
         (('tag', 'forge:ingots/steel'), 4, True),
         (('item', 'immersiveengineering:component_steel'), 2, True),
         (('item', 'immersiveengineering:component_electronic'), 1, False),
         (('item', 'immersiveengineering:gunpart_barrel'), 1, False),
-        (('item', 'tfmg:steel_mechanism'), 1, False)],
+        (('item', 'tfmg:steel_mechanism'), 1, False),
+        (('item', 'kubejs:kit_armeiro_t3'), 1, False)],
     4: [(('tag', 'forge:plates/steel'), 8, True),
         (('item', 'immersiveengineering:component_steel'), 3, True),
         (('item', 'immersiveengineering:gunpart_barrel'), 2, False),
         (('item', 'mekanism:alloy_reinforced'), 2, True),
         (('tag', 'forge:circuits/advanced'), 2, False),
-        (('item', CORE), 1, True)],
+        (('item', CORE), 1, True),
+        (('item', 'kubejs:kit_armeiro_t4'), 1, False)],
 }
+# Kit de Armeiro (26.12.5.0): 1 por arma dos tiers 2-4, inclusive upgrade de arma (max(1, n//2) = 1).
+# A receita do kit leva o Projeto do tier como catalisador (server_scripts/projetos.js).
 
 # Acessórios fortes: miras de alta ampliação e supressores
 ATT_TIERS = {

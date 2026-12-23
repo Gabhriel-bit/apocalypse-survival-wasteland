@@ -2,20 +2,7 @@
 // ExtendedAE fica com as receitas do mod (inscriber/processadores do AE2, já é tech de meio/fim).
 
 ServerEvents.recipes(event => {
-  // ---------- Matriz de Munição (munição no autocraft do AE2) ----------
-  // Exige a Gun Smith Table (Create: latão + mecanismo de precisão) e processadores do AE2.
-  // As receitas de munição com a matriz são geradas em municao_ae2.js (scripts/gen_municao_ae2.py).
-  event.shaped('kubejs:matriz_municao', [
-    'SCS',
-    'EGE',
-    'SPS'
-  ], {
-    S: '#forge:plates/steel',
-    C: 'ae2:calculation_processor',
-    E: 'ae2:engineering_processor',
-    G: 'tacz:gun_smith_table',
-    P: 'create:precision_mechanism'
-  }).id('apocalypse:ae2/matriz_municao')
+  // A antiga Matriz de Munição virou a máquina Ammo Matrix (ammo_matrix_maquina.js).
 
   // ---------- AE Infinity Booster: cartões no tier 4 do pack ----------
   // Original: 3 wireless boosters + nether star + 3 netherite (cartão de alcance infinito) e
