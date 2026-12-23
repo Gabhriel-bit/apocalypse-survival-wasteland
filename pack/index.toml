@@ -54,7 +54,11 @@ hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "bd1d70d7c7a2ea472ed174c9180bb882f775c6b17868467292ef16a51ee3abea"
+hash = "aee92365c1c7231e50fe51e0dad5b7a88397595fdcf2c5770db225279d2d9342"
+
+[[files]]
+file = "config/dynamic_fps.json"
+hash = "9ca37fa86fd711731b51a80ff926f718f4777c98243a5578adefa01f6aa8703d"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -251,6 +255,10 @@ hash = "323e5de806276d86a9e5e06979eb1cf0ab28cb0f319167ca9ff058a67a695481"
 [[files]]
 file = "config/mutantmonsters-common.toml"
 hash = "b54f3054bbe7d5e26c381c0a09ee39e3092b41c9ac20ac423d74d93b56e68d13"
+
+[[files]]
+file = "config/oculus.properties"
+hash = "25cbdb125f29b27fd5ec77f12734bf127544a1f3dba0b1c12b8483389edb0a8f"
 
 [[files]]
 file = "config/radiotowers-common.toml"
@@ -734,7 +742,7 @@ hash = "1f084d05bfc4afc3310558ea4d0b080868486e87119933915edccf88d72bb261"
 
 [[files]]
 file = "kubejs/server_scripts/projetos.js"
-hash = "effc32844aa83e1447c3e6b1badbcc1234ac9aa1921e0ac31ef8d06ec902b5b3"
+hash = "e84dcddefa176566bd0fe7dd624df4943f5fddd7451b05b07dabc00b3487506d"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"
@@ -803,6 +811,16 @@ hash = "ee40ed5fd4dff41219d5feac131b201e652cc470f35e0c0a1b4af80b78bc3e85"
 metafile = true
 
 [[files]]
+file = "mods/alltheleaks.pw.toml"
+hash = "ade3b812d95faf58feb0b0f1d684a31708a60767f7056cfa48685dc8b72908aa"
+metafile = true
+
+[[files]]
+file = "mods/almanac-lib.pw.toml"
+hash = "c6be4b8407a9f7307071cefc56dd7580ba054d86c94f57448479a360fa1a94bf"
+metafile = true
+
+[[files]]
 file = "mods/almostunified.pw.toml"
 hash = "8e9376087852491eb52037279506fefc45e174303530630e8b8afa571b1bd697"
 metafile = true
@@ -858,6 +876,11 @@ hash = "e78a95a5dea14600ea73936a1209d3f6a44ece2d2122ea1b94fc6ecbb763f820"
 metafile = true
 
 [[files]]
+file = "mods/badoptimizations.pw.toml"
+hash = "b9109dd9e9c3c227785f79776a85de97a67b27fd75df77060c07df670af0c62a"
+metafile = true
+
+[[files]]
 file = "mods/balm.pw.toml"
 hash = "cc17fd6e85be435f0141ff78ce81233e0645414f6ec5bc1db112a26a79204822"
 metafile = true
@@ -873,6 +896,16 @@ hash = "11a379eceabbe6a04cda2bb6859610aa2da8995ff7733e8526ee65f452fcc64c"
 metafile = true
 
 [[files]]
+file = "mods/chloride.pw.toml"
+hash = "6e79551fbe22c3ed68d5f7982b465815eceaf1c001b28a3d1973741b31e0714d"
+metafile = true
+
+[[files]]
+file = "mods/chunky-pregenerator-forge.pw.toml"
+hash = "7d3fded0a343b2953e2a77fd1d2ed7abc547d7008f5b1b842546f28b8df1b802"
+metafile = true
+
+[[files]]
 file = "mods/cinchs-abandoned-houses.pw.toml"
 hash = "d0975fe69b0f311c7ad5bae73a871042825f6283397d1f2dd5ea608c3f366091"
 metafile = true
@@ -880,6 +913,11 @@ metafile = true
 [[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "d658d6e9437c3d7078f9d8bf3ae46e952990b198d278ce2b131f875e1ee5c296"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "e3173aaa4e9078ad7ace2b9ef43ce15ce9919c0b566d8830cea87264f92b3a6a"
 metafile = true
 
 [[files]]
@@ -963,6 +1001,11 @@ hash = "1c7b4939d3da8f5303044eb5b3fb64d67c17979d59d66ba0b078f7bdac888440"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "70eb6e1674e173285168b5b5e4a44bc2a6d588033585c66fecb5e496b734c88c"
+metafile = true
+
+[[files]]
 file = "mods/dynamiclights-reforged.pw.toml"
 hash = "5a8056830c89bfa054e98f4fe81cb3100a06c78e58652d71dcbc1417e751dbdf"
 metafile = true
@@ -1003,6 +1046,21 @@ hash = "6ad309b0b938305fab3ac8551d7f75396e25fdbc6734ae278ecc9b2bcd8d739f"
 metafile = true
 
 [[files]]
+file = "mods/fastfurnace.pw.toml"
+hash = "932ddad36de5cc064fd285cff392872050de95e262029d336e99f44e0ce01d97"
+metafile = true
+
+[[files]]
+file = "mods/fastsuite.pw.toml"
+hash = "75dc68e45d7c68af849412a7813d2c87da6b35c5f6205da71fafb6bb249c9f3e"
+metafile = true
+
+[[files]]
+file = "mods/fastworkbench.pw.toml"
+hash = "77095e78d0432b58d1243f271e953c8c6b318bf8dbd0563358b07e15baf30a9c"
+metafile = true
+
+[[files]]
 file = "mods/ferritecore.pw.toml"
 hash = "5bd0506bc0be25116b234f2b5af9447f60d82ae1cb6c5be4e12d8841f6c2501c"
 metafile = true
@@ -1025,6 +1083,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
 hash = "95b3a27eadc2854462de996ddce5ff2468771e13ac97c46ed96d41a6edaa056e"
+metafile = true
+
+[[files]]
+file = "mods/fusion-connected-textures.pw.toml"
+hash = "6cfc80172bd23f8da61106d49f0d0b7005d41a470525a7cdd771af93a46a8c88"
 metafile = true
 
 [[files]]
@@ -1078,6 +1141,11 @@ hash = "58170607da6517dc43eeb5a664dea9dec7d96a8ad9e99d2623c2a5a9099c91be"
 metafile = true
 
 [[files]]
+file = "mods/iris-flywheel-compat.pw.toml"
+hash = "9a4c54491b61110383b5e55036d900ef8457e2a7d6261c821bda60a3b55a8688"
+metafile = true
+
+[[files]]
 file = "mods/jade.pw.toml"
 hash = "2908739ce311577da4194fd74498ed37baf1e546f716736c1b408a20a7c92b70"
 metafile = true
@@ -1105,6 +1173,11 @@ metafile = true
 [[files]]
 file = "mods/legendary-survival-overhaul.pw.toml"
 hash = "3d2ba45f2586438819ce7a876a1b671834b5df0ae07d6c04cbb0eca0c794ac02"
+metafile = true
+
+[[files]]
+file = "mods/let-me-despawn.pw.toml"
+hash = "1b715f52cff358cfb1043c9ac1bdda3ea694df8c729a728ba6ed0c75f359d7dd"
 metafile = true
 
 [[files]]
@@ -1180,6 +1253,11 @@ metafile = true
 [[files]]
 file = "mods/oculus.pw.toml"
 hash = "200f79b635a087841698c85ac7028f0a1fac2cc4ffae1d59ff3f07a94abfe70e"
+metafile = true
+
+[[files]]
+file = "mods/packet-fixer.pw.toml"
+hash = "c1629f045dd324a286871a1d2503bb0cf22cdb8a354da2d07dc7cef3e9afcada"
 metafile = true
 
 [[files]]
@@ -1358,6 +1436,71 @@ hash = "b03046c3457090d684ec32cf766b066f309c88e7ed558318acef4d6915e315fe"
 metafile = true
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/colormap/foliage.png"
+hash = "b4a4a1b1d55072275cc64a61a995835f97c7189d8cc22fb4b439c6d769fa5a7c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/colormap/grass.png"
+hash = "6e41c0619f09d2e98128d10786ccf83e878b62020e503136956409f0e1cac4d9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/pack.mcmeta"
+hash = "560b8e798a1bbc3d985d0183ab45a51e0bfc868adb09643ee4a6cf3c7cda578c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/pack.png"
+hash = "a7a0e778a9df87826676a891b28a86e214c141f37b335d628594089f8e837f59"
+
+[[files]]
+file = "resourcepacks/ashen-16x.pw.toml"
+hash = "419237f14326dd967eb1926af9053873cdeba403359fec989cfc250716cba926"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fusion-block-transitions.pw.toml"
+hash = "3d5152df2501abf43532d7d3428c07090082cbbe5893a0d174caceff5ee9f7a0"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fusion-connected-blocks.pw.toml"
+hash = "1939e0bb5fc6f9fcf22800c96b663034078f02c3b9b3532b876693f8bc6488e0"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fusion-connected-glass.pw.toml"
+hash = "b5adc604f7875ced2804536228739046b56ec384d46bd31077025ed4ab21c528"
+metafile = true
+
+[[files]]
+file = "resourcepacks/mekanism-ctm-w-fusion.pw.toml"
+hash = "9043bcd542a770148cf3bf9dcaa9ec86f1d367b14190aa1930ad8ca10dfa2629"
+metafile = true
+
+[[files]]
+file = "resourcepacks/motschens-better-leaves.pw.toml"
+hash = "65b91c7c913f52dd44a88643f685e3ffe06a75b4a2ef0d6c2b794f457c8cad88"
+metafile = true
+
+[[files]]
+file = "resourcepacks/realistic-woods.pw.toml"
+hash = "a0012c82f0f81a590e2f46bbc938be9d6c2e3c40f2b8138685a99b78f19a1b09"
+metafile = true
+
+[[files]]
 file = "resourcepacks/tissous-zombie-pack-optifine-1-7x-1-20.pw.toml"
 hash = "d6659cf4b15cb7d52b46cdfc3a7884ca0799f522940498b83284ce10cf77686c"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt"
+hash = "210693d387c461a3072145e1d9d15f2fcf83502cef6c5e3346e7bff0f8c93a36"
+
+[[files]]
+file = "shaderpacks/complementary-unbound.pw.toml"
+hash = "aac46be3bcf68c96a60f274e389be639af700d66ebf32d2b2b931c5287ddc9cd"
+metafile = true
+
+[[files]]
+file = "shaderpacks/makeup-ultra-fast-shader.pw.toml"
+hash = "61ba7b3307190e2d6aebc768e8d1cbc1c77c412185fac8517cba67522d529d11"
 metafile = true

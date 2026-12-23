@@ -202,6 +202,65 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 - Prévia antes/depois na resolução do print (1920x1009, GUI 3): `scripts/preview_hud_ajustes.py <print.png>`
   (gera `dist/preview-hud/`).
 
+### Texturas, shader e desempenho — `docs/proposta-texturas-desempenho.md`
+- **Mods novos (14), 113 → 127.** Os de desempenho:
+  - **Só no cliente:** Chloride 2.0.3, BadOptimizations 3.0.1, Dynamic FPS 3.11.4, Fusion 1.3.18 (texturas
+    conectadas) e Oculus Flywheel Compat 2.0.3.
+  - **Cliente e servidor:** AllTheLeaks 1.1.6, Packet Fixer 3.3.2, Clumps 12.0.0.4, Let Me Despawn 1.26.11.1
+    (+ Almanac 1.26.11.1), FastSuite 5.1.2, FastWorkbench 8.0.4, FastFurnace 8.0.2 e Chunky 1.3.146.
+  - Versões, motivos e conflitos estão na proposta.
+- **Resource packs ligados por padrão** (`config/defaultoptions/options.txt`, só em instalação nova), de baixo para
+  cima:
+  1. Ashen 16x
+  2. Realistic Woods 1.1
+  3. Motschen's Better Leaves 9.6
+  4. Fusion Connected Glass 1.0.1
+  5. Fusion Connected Blocks 1.1.0
+  6. Fusion Block Transitions 1.0.3
+  7. Mekanism CTM (Fusion) 1.1
+  8. **Apocalypse Survival - Ambiente** (novo, do próprio pack)
+  9. Tissou's Zombie Pack 2.7 (no topo)
+- **"Apocalypse Survival - Ambiente"** (`resourcepacks/Apocalypse Survival - Ambiente/`, gerado por
+  `scripts/gen_ambiente_colormaps.py`):
+  - **Colormaps:** grama e folhagem secas, cor de palha, oliva sujo e sálvia acinzentada, no lugar do verde vivo.
+  - **Por que um pack próprio:** o colormap do Ashen só funciona com o Polytone, que não está no pack.
+  - **Packs externos avaliados e recusados:**
+    - Urban Decay (Modrinth): All Rights Reserved e conversão total, que brigaria com o Ashen.
+    - Rust Aesthetic: só GUI.
+    - Wasteland Warfare: armaduras 512x.
+- **Shader ligado por padrão:**
+  - **Configs:**
+    - `config/oculus.properties`: `enableShaders=true`.
+    - `shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`: Complementary Unbound r5.10.1 com perfil "fim de mundo".
+  - **Visual:**
+    - Céu encoberto, com nuvens 1,4x mais densas e mais escuras.
+    - Neblina mais perto (início em 70, em vez de 100).
+    - Saturação 0,80, contraste 1,15 e sombras dessaturadas.
+    - Luz de dia amarelo-poeira, noite azulada (85% da luz).
+    - Chuva 1,5x mais visível, água turva, sem arco-íris e poucas estrelas.
+  - **Leve:** MakeUp Ultra Fast 9.6b vem junto como alternativa (F7, escolher, Aplicar). Para desligar: F7 →
+    Shaders OFF.
+  - **Custo:** o Complementary custa de 40% a 60% do FPS e pede uma GTX 1060 / RX 580 ou melhor para ~60 FPS com
+    10 chunks.
+  - Os valores foram conferidos contra as listas do `lib/common.glsl` do shader.
+- **Opções padrão** (instalação nova): render 10, simulação 8, Fancy (o Better Leaves precisa), distância de
+  entidade 1.0, biome blend 1 e FPS máximo 120.
+- **Dynamic FPS** (`config/dynamic_fps.json`): 15 FPS fora de foco, sem cortar o som, `download_natives` desligado.
+- **Manifest:** `recommendedRam` 8192 (`scripts/cf_manifest.py --recommended-ram 8192`). Os 2 shaders e os 8
+  packs vão como arquivos do CurseForge no manifest (137 arquivos); o Ambiente e as configs vão em overrides.
+- **Correção (bug antigo):** `keepIngredient` dos 7 Projetos devolvia **todos** os ingredientes, na bancada e no
+  Molecular Assembler do AE2.
+  - **Causa:** `'kubejs:projeto_' + id` vira ConsString no Rhino e o KubeJS monta um filtro vazio.
+  - **Correção:** `projetos.js` agora usa `Ingredient.of(...)`.
+  - **Testes:** novos testes conferem que só o Projeto volta e que ele fica na grade ao pegar pela saída do
+    FastWorkbench.
+- **Prévias** (mockup 2D com as texturas reais; o shader é aproximado, sem cliente): `scripts/preview_ambiente.py`
+  gera `dist/preview-ambiente/`.
+- **Testes:**
+  - Progressão 136/0, Ammo Refill 123/0 e Lázaro 165/0.
+  - KubeJS 24/24 scripts sem erro e ids das quests válidos.
+  - O servidor dedicado sobe com os 9 mods de servidor; os 5 só de cliente não vão para o servidor.
+
 ### Proposta C.3: gates e piso por capítulo
 - Peças de veículo do TFMG: parafusos e vela do MTS, motor do Immersive Aircraft (vela, ferro fundido).
 - Create: Mechanical Crafter mais caro (tubos de elétrons + mecanismo de precisão → 2); Brass Casing com chapa de latão.

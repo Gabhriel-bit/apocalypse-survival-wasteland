@@ -23,7 +23,9 @@
 
 ServerEvents.recipes(event => {
   const P = id => Item.of('kubejs:projeto_' + id)
-  const keepP = id => 'kubejs:projeto_' + id
+  // Ingredient, não string: 'a' + b vira ConsString no Rhino (não é java.lang.String) e o filtro do
+  // keepIngredient sai vazio, o que devolvia TODOS os ingredientes da grade (e no Molecular Assembler).
+  const keepP = id => Ingredient.of('kubejs:projeto_' + id)
 
   // ---------- Kits de Armeiro ----------
   event.shaped(Item.of('kubejs:kit_armeiro_t2', 2), [

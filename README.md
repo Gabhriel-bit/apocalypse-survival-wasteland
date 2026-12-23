@@ -30,12 +30,12 @@ cd pack
 ../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.4.0.zip"
 cd ..
 # o packwiz sempre grava "projectID": 0; o CurseForge recusa se não for o ID do projeto
-python -I scripts/cf_manifest.py --project-id 1893414 "dist/Apocalypse Survival-26.12.4.0.zip"
+python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.4.0.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
 ("Create Custom Profile" → "Import"). Para publicar no CurseForge, siga `docs/curseforge/passo-a-passo.md`;
-`scripts/cf_manifest.py` ajusta `author`/`projectID` do manifest de zips já exportados.
+`scripts/cf_manifest.py` ajusta `author`/`projectID`/`recommendedRam` do manifest de zips já exportados.
 
 ## Como testar um servidor local
 
