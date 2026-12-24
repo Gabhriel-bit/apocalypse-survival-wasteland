@@ -12,10 +12,10 @@ global.TORRE = {
   ID: 'kubejs:torre_monitoramento',
   // 0 = N, 1 = L, 2 = S, 3 = O. yaw do Minecraft para o cano apontar para fora da face.
   FACES: [
-    { letra: 'N', nome: 'Norte', dx: 0, dz: -1, yaw: 180 },
-    { letra: 'L', nome: 'Leste', dx: 1, dz: 0, yaw: -90 },
-    { letra: 'S', nome: 'Sul', dx: 0, dz: 1, yaw: 0 },
-    { letra: 'O', nome: 'Oeste', dx: -1, dz: 0, yaw: 90 }
+    { letra: 'N', nome: 'North', dx: 0, dz: -1, yaw: 180 },
+    { letra: 'E', nome: 'East', dx: 1, dz: 0, yaw: -90 },
+    { letra: 'S', nome: 'South', dx: 0, dz: 1, yaw: 0 },
+    { letra: 'W', nome: 'West', dx: -1, dz: 0, yaw: 90 }
   ],
   PIVO: 0.5625,        // distância do centro do bloco até o pivô do garfo (blocos)
   PIVO_Y: 0.5,         // altura do pivô
@@ -42,25 +42,28 @@ global.TORRE = {
     'kubejs:upgrade_torre_eficiencia_3': { tipo: 'eficiencia', nivel: 3, economia: 0.45 }
   },
   SLOTS_UPGRADE: ['upgrade_ia', 'upgrade_alcance', 'upgrade_eficiencia'],
-  PRIORIDADES: ['Mais próximo', 'Mais vida', 'Mais rápido', 'Mais armadura'],
-  REDSTONE: ['Ignora', 'Com sinal', 'Sem sinal'],   // liga sempre / só com sinal / só sem sinal
+  // Textos do jogo em inglês (pedido do dono: a torre aparece em inglês mesmo com o jogo em pt_br)
+  PRIORIDADES: ['Nearest', 'Strongest', 'Fastest', 'Armored'],   // mais próximo / mais vida / mais rápido / mais armadura
+  PRIORIDADES_DESC: ['closest target first', 'highest health first', 'fastest mob first', 'highest armor first'],
+  REDSTONE: ['Any', 'High', 'Low'],   // liga sempre / só com sinal / só sem sinal
+  REDSTONE_DESC: ['ignores redstone', 'works only with a signal', 'works only without a signal'],
   // filtro (bits): 1 zumbis, 2 mutantes, 4 outros hostis, 8 atirar em mobs com etiqueta de nome
   FILTRO_PADRAO: 15,
   // estado de cada face: [texto, cor, LED]
   ESTADOS: [
-    ['Sem arma', '§8', null],
-    ['Livre', '§a', 'verde'],
-    ['Atirando', '§c', 'verde'],
-    ['Recarregando', '§b', 'azul'],
-    ['Sem munição', '§e', 'amarelo'],
-    ['Obstruída', '§c', 'vermelho'],
-    ['Face OFF', '§8', null],
-    ['Sem energia', '§8', null],
-    ['Não aceita', '§c', 'vermelho'],
-    ['Torre OFF', '§8', null],
-    ['Preparando', '§b', 'azul'],
-    ['Mirando', '§e', 'verde'],
-    ['Arma travada', '§c', 'vermelho']
+    ['No weapon', '§8', null],
+    ['Ready', '§a', 'verde'],
+    ['Firing', '§c', 'verde'],
+    ['Reloading', '§b', 'azul'],
+    ['No ammo', '§e', 'amarelo'],
+    ['Obstructed', '§c', 'vermelho'],
+    ['Face off', '§8', null],
+    ['No power', '§8', null],
+    ['Not accepted', '§c', 'vermelho'],
+    ['Tower off', '§8', null],
+    ['Preparing', '§b', 'azul'],
+    ['Aiming', '§e', 'verde'],
+    ['Gun jammed', '§c', 'vermelho']
   ],
   E: {
     SEM_ARMA: 0, LIVRE: 1, ATIRANDO: 2, RECARREGANDO: 3, SEM_MUNICAO: 4, OBSTRUIDA: 5, FACE_OFF: 6,
@@ -116,26 +119,26 @@ StartupEvents.registry('item', event => {
       .tag('kubejs:upgrades_torre')
     linhas.forEach(l => b.tooltip(l))
   }
-  U('placa_upgrade_torre', 'Placa de Upgrade da Torre', 'common',
-    ['§7Base dos upgrades da Torre de Monitoramento.'])
-  U('upgrade_torre_ia', 'Upgrade da Torre: IA (Monitoramento)', 'rare',
-    ['§7Libera a escolha da prioridade de alvo na torre:', '§fmais próximo, mais vida, mais rápido ou mais armadura.'])
+  U('placa_upgrade_torre', 'Tower Upgrade Board', 'common',
+    ['§7Blank circuit board for Monitoring Tower upgrades.'])
+  U('upgrade_torre_ia', 'Tower Upgrade: AI Targeting', 'rare',
+    ['§7Unlocks the target priority in the tower screen:', '§fnearest, strongest, fastest or armored.'])
   const ALC = { 1: 24, 2: 32, 3: 40 }
   const EFI = { 1: 15, 2: 30, 3: 45 }
   const MK = { 1: 'I', 2: 'II', 3: 'III' }
   const RAR = { 1: 'common', 2: 'uncommon', 3: 'rare' }
   ;[1, 2, 3].forEach(n => {
-    U('upgrade_torre_alcance_' + n, 'Upgrade da Torre: Alcance Mk ' + MK[n], RAR[n],
-      ['§7Raio de detecção e disparo: §f' + ALC[n] + ' blocos §7(base 16).', '§8+' + (5 * n) + ' FE/t em espera.'])
-    U('upgrade_torre_eficiencia_' + n, 'Upgrade da Torre: Eficiência Mk ' + MK[n], RAR[n],
-      ['§7Economiza §f' + EFI[n] + '% §7das balas ao recarregar.', '§8Soma com o afixo Bullet Saver (teto 75%).'])
+    U('upgrade_torre_alcance_' + n, 'Tower Upgrade: Range ' + MK[n], RAR[n],
+      ['§7Detection and firing radius: §f' + ALC[n] + ' blocks §7(base 16).', '§8+' + (5 * n) + ' FE/t while idle.'])
+    U('upgrade_torre_eficiencia_' + n, 'Tower Upgrade: Efficiency ' + MK[n], RAR[n],
+      ['§7Saves §f' + EFI[n] + '% §7of the bullets when reloading.', '§8Stacks with the Bullet Saver affix (75% cap).'])
   })
 })
 
 // ---------- Peças do modelo (blocos escondidos, sem item; o render da torre desenha cada uma) ----------
 StartupEvents.registry('block', event => {
   const peca = (id, modelo) => event.create(id)
-    .displayName('Torre: peça ' + id)
+    .displayName('Tower part ' + id)
     .model('kubejs:block/' + modelo)
     .noItem()
     .noDrops()
@@ -152,11 +155,22 @@ StartupEvents.registry('block', event => {
 const TM_LabelWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.LabelWidget')
 const TM_ButtonWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.ButtonWidget')
 const TM_TextTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.TextTexture')
-const TM_GuiTextureGroup = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup')
 const TM_ColorRectTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ColorRectTexture')
-const TM_ColorBorderTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ColorBorderTexture')
-// Posições: as mesmas de GUI em scripts/gen_torre_art.py
-const TM_GUI = { rowsY: 18, rowH: 22, letraX: 23, textoX: 54, botao: [142, 4, 26, 14], power: [194, 3, 32, 12], cfg1: 110, cfg2: 126, info: 142 }
+const TM_ResourceTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ResourceTexture')
+const TM_ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
+// Posições: as mesmas de GUI em scripts/gen_torre_art.py. Larguras pensadas para a fonte do pack (Last Days,
+// letras de 7 px): textos de botão com folga de pelo menos 4 px de cada lado.
+const TM_GUI = {
+  power: [232, 4, 16, 16], rowsY: 24, rowH: 21, letraX: 23, textoX: 53, botao: [161, 2, 16, 16],
+  cfg1: 111, ia: [8, 102], rs: [113, 66], cfg2: 128, filtroX: [8, 68, 128, 188], filtroW: 58, info: 145
+}
+// Ícones em 2x (32 px de textura para 16 px de GUI): base do botão, base com o mouse em cima, ligado (check
+// verde), desligado (símbolo de proibido) e as versões pequenas dos filtros. Ver ICONES_TEX no gerador.
+const TM_ICONES = 'kubejs:textures/gui/torre_icones.png'
+const TM_ICONE = {
+  botao: [0, 0, 32, 32], botaoHover: [32, 0, 32, 32], on: [64, 0, 32, 32], off: [96, 0, 32, 32],
+  miniOn: [128, 0, 16, 16], miniOff: [144, 0, 16, 16]
+}
 
 function tmCfg(machine) {
   var cd = machine.getCustomData()
@@ -168,18 +182,99 @@ function tmCfgInt(machine, chave, padrao) {
   return c && c.contains(chave) ? c.getInt(chave) : padrao
 }
 
-function tmBotao(x, y, w, h, texto, aoClicar) {
-  var fundo = new TM_GuiTextureGroup(new TM_ColorRectTexture(0xFF1A1A1C | 0), new TM_ColorBorderTexture(1, 0xFF78580A | 0))
-  var hover = new TM_GuiTextureGroup(new TM_ColorRectTexture(0xFF323236 | 0), new TM_ColorBorderTexture(1, 0xFFF2C21B | 0))
+// ResourceTexture(String) é ambíguo no Rhino (String | ResourceLocation): construtor de 5 argumentos com o
+// ResourceLocation já pronto
+function tmIcone(nome) {
+  var r = TM_ICONE[nome]
+  return new TM_ResourceTexture(new TM_ResourceLocation(TM_ICONES), r[0] / 256, r[1] / 256, r[2] / 256, r[3] / 256)
+}
+
+var TM_RET = {}
+function tmRet(g, x, y, w, h, cor) {
+  var t = TM_RET[cor]
+  if (!t) { t = new TM_ColorRectTexture(cor | 0); TM_RET[cor] = t }
+  t.draw(g, 0, 0, x, y, w, h)
+}
+
+// Fundo dos botões de texto: borda (amarela com o mouse em cima), corpo, brilho em cima e sombra embaixo
+function tmFundo(g, x, y, w, h, hover) {
+  tmRet(g, x, y, w, h, hover ? 0xFFF2C21B : 0xFF0C0C0D)
+  tmRet(g, x + 1, y + 1, w - 2, h - 2, hover ? 0xFF3C3C43 : 0xFF2B2B30)
+  tmRet(g, x + 1, y + 1, w - 2, 1, hover ? 0xFF64646C : 0xFF4A4A52)
+  tmRet(g, x + 1, y + h - 2, w - 2, 1, 0xFF151517)
+}
+
+function tmTexto(fn) {
   // setSupplier, não o construtor: o Rhino escolheria TextTexture(String) para uma função. String(): o texto
   // montado com + é ConsString no Rhino, e o LDLib espera java.lang.String.
-  var txt = new TM_TextTexture('').setSupplier(() => String(texto())).setColor(0xFFF2C21B | 0).setDropShadow(false)
-  var b = new TM_ButtonWidget(x, y, w, h, new TM_GuiTextureGroup(fundo, txt), cd => {
+  return new TM_TextTexture('').setSupplier(() => String(fn())).setColor(0xFFF2C21B | 0).setDropShadow(false)
+}
+
+// Botão com desenho próprio e tooltip que muda com o estado. desenho(g, mx, my, x, y, w, h, hover);
+// linhas() devolve as linhas do tooltip (texto com §); só refaz a lista quando o texto muda.
+function tmBotao(x, y, w, h, desenho, linhas, aoClicar) {
+  var b = null
+  var ultimo = null
+  var tex = (g, mx, my, px, py, pw, ph) => {
+    var hover = mx >= px && my >= py && mx < px + pw && my < py + ph
+    desenho(g, mx, my, px, py, pw, ph, hover)
+    if (!b) return
+    var l = linhas()
+    var chave = l.join('\n')
+    if (chave == ultimo) return
+    ultimo = chave
+    // a lista do próprio widget: setHoverTooltips(List) cai na sobrecarga de Component... do KubeJS, que junta
+    // tudo numa linha só
+    var lista = b.getTooltipTexts()
+    lista.clear()
+    l.forEach(t => lista.add(Text.of(String(t))))
+  }
+  b = new TM_ButtonWidget(x, y, w, h, tex, cd => {
     if (cd.isRemote) return
     try { aoClicar() } catch (err) { console.error('[Torre] botão: ' + err) }
   })
-  b.setHoverTexture(new TM_GuiTextureGroup(hover, txt))
   return b
+}
+
+// Liga/desliga quadrado (como o do Ammo Refill Card): ícone de check verde ou de proibido, tooltip com
+// "On"/"Off" colorido, uma linha de descrição e "Click: turn on/off"
+function tmBotaoLiga(x, y, ligado, desc, aoClicar) {
+  var base = tmIcone('botao')
+  var baseH = tmIcone('botaoHover')
+  var on = tmIcone('on')
+  var off = tmIcone('off')
+  return tmBotao(x, y, 16, 16,
+    (g, mx, my, px, py, pw, ph, hover) => {
+      ;(hover ? baseH : base).draw(g, mx, my, px, py, pw, ph)
+      ;(ligado() ? on : off).draw(g, mx, my, px, py, pw, ph)
+    },
+    () => ligado() ? ['§aOn', '§7' + desc, '§8Click: turn off'] : ['§cOff', '§7' + desc, '§8Click: turn on'],
+    aoClicar)
+}
+
+// Filtro de alvo: mini ícone + nome
+function tmBotaoFiltro(x, y, w, nome, desc, ligado, aoClicar) {
+  var on = tmIcone('miniOn')
+  var off = tmIcone('miniOff')
+  var txt = tmTexto(() => (ligado() ? '§a' : '§8') + nome)
+  return tmBotao(x, y, w, 14,
+    (g, mx, my, px, py, pw, ph, hover) => {
+      tmFundo(g, px, py, pw, ph, hover)
+      ;(ligado() ? on : off).draw(g, mx, my, px + 4, py + 3, 8, 8)
+      txt.draw(g, mx, my, px + 13, py, pw - 15, ph)
+    },
+    () => ligado() ? ['§a' + nome + ': On', '§7' + desc, '§8Click: turn off'] : ['§c' + nome + ': Off', '§7' + desc, '§8Click: turn on'],
+    aoClicar)
+}
+
+// Botão de opção (IA, redstone): texto centralizado
+function tmBotaoOpcao(x, y, w, texto, linhas, aoClicar) {
+  var txt = tmTexto(texto)
+  return tmBotao(x, y, w, 14,
+    (g, mx, my, px, py, pw, ph, hover) => {
+      tmFundo(g, px, py, pw, ph, hover)
+      txt.draw(g, mx, my, px, py, pw, ph)
+    }, linhas, aoClicar)
 }
 
 function tmLabel(x, y, machine, chave) {
@@ -206,10 +301,15 @@ function tmMudaCfg(machine, fn) {
   if (global.torreMudaCfg) global.torreMudaCfg(machine, fn)
 }
 
+function tmOpcoes(nomes, descs, atual) {
+  return nomes.map((n, i) => (i == atual ? '§e» §f' : '§8  ') + n + (i == atual ? '§7' : '§8') + ': ' + descs[i])
+}
+
 ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent', event => {
   if (String(event.machine.getDefinition().id()) != global.TORRE.ID || !event.root) return
   var m = event.machine
   var root = event.root
+  var T = global.TORRE
   try {
     // símbolos dos slots vazios: somem quando há item (como os slots de armadura)
     var ids = ['ui:arma_0', 'ui:arma_1', 'ui:arma_2', 'ui:arma_3', 'ui:upgrade_ia_0', 'ui:upgrade_alcance_0', 'ui:upgrade_eficiencia_0']
@@ -224,37 +324,46 @@ ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.M
       })
     })
     var P = TM_GUI
-    root.addWidget(tmBotao(P.power[0], P.power[1], P.power[2], P.power[3],
-      () => tmCfgInt(m, 'on', 1) ? '§aLIGADA' : '§cDESLIGADA',
+    root.addWidget(tmBotaoLiga(P.power[0], P.power[1], () => tmCfgInt(m, 'on', 1) != 0,
+      'Monitoring Tower: scans, aims and fires on its own.',
       () => tmMudaCfg(m, c => c.putInt('on', c.getInt('on') ? 0 : 1))))
     for (var f = 0; f < 4; f++) {
       var y = P.rowsY + P.rowH * f
-      var face = global.TORRE.FACES[f]
+      var face = T.FACES[f]
       // LabelWidget(x, y, texto) é ambíguo no Rhino (String | Component): construtor vazio + texto fixo
-      root.addWidget(tmLabelFixo(P.letraX, y + 6, '§6' + face.letra))
+      root.addWidget(tmLabelFixo(P.letraX, y + 7, '§6' + face.letra))
       root.addWidget(tmLabel(P.textoX, y + 2, m, 'f' + f + 'a'))
       root.addWidget(tmLabel(P.textoX, y + 11, m, 'f' + f + 'b'))
-      ;(function (bit) {
-        root.addWidget(tmBotao(P.botao[0], y + P.botao[1], P.botao[2], P.botao[3],
-          () => (tmCfgInt(m, 'faces', 15) & bit) ? '§aON' : '§8OFF',
+      ;(function (bit, nome) {
+        root.addWidget(tmBotaoLiga(P.botao[0], y + P.botao[1], () => (tmCfgInt(m, 'faces', 15) & bit) != 0,
+          nome + ' face: the gun in this row fires to the ' + nome.toLowerCase() + '.',
           () => tmMudaCfg(m, c => c.putInt('faces', c.getInt('faces') ^ bit))))
-      })(1 << f)
+      })(1 << f, face.nome)
     }
-    root.addWidget(tmBotao(8, P.cfg1, 132, 14,
-      () => tmCfgInt(m, 'ia', 0) ? 'IA: §f' + global.TORRE.PRIORIDADES[tmCfgInt(m, 'prio', 0)] : 'IA: §8sem upgrade',
+    root.addWidget(tmBotaoOpcao(P.ia[0], P.cfg1, P.ia[1],
+      () => tmCfgInt(m, 'ia', 0) ? 'AI: §f' + T.PRIORIDADES[tmCfgInt(m, 'prio', 0)] : 'AI: §8locked',
+      () => tmCfgInt(m, 'ia', 0)
+        ? ['§eTarget priority (AI)'].concat(tmOpcoes(T.PRIORIDADES, T.PRIORIDADES_DESC, tmCfgInt(m, 'prio', 0)), ['§8Click: next option'])
+        : ['§eTarget priority (AI)', '§cLocked: §7put an AI Targeting upgrade', '§7in the upgrade slot (chapter 7, Mekanism).'],
       () => tmMudaCfg(m, c => c.putInt('prio', c.getInt('ia') ? (c.getInt('prio') + 1) % 4 : 0))))
-    root.addWidget(tmBotao(144, P.cfg1, 82, 14,
-      () => 'RS: §f' + global.TORRE.REDSTONE[tmCfgInt(m, 'rs', 0)],
+    root.addWidget(tmBotaoOpcao(P.rs[0], P.cfg1, P.rs[1],
+      () => 'RS: §f' + T.REDSTONE[tmCfgInt(m, 'rs', 0)],
+      () => ['§eRedstone control'].concat(tmOpcoes(T.REDSTONE, T.REDSTONE_DESC, tmCfgInt(m, 'rs', 0)), ['§8Click: next option']),
       () => tmMudaCfg(m, c => c.putInt('rs', (c.getInt('rs') + 1) % 3))))
-    var filtros = [[1, 'Zumbi', 8, 50], [2, 'Mutante', 60, 60], [4, 'Outros', 122, 48], [8, 'Nome', 172, 54]]
-    filtros.forEach(fl => {
-      root.addWidget(tmBotao(fl[2], P.cfg2, fl[3], 14,
-        () => ((tmCfgInt(m, 'filtro', 15) & fl[0]) ? '§a✔ ' : '§8✘ ') + fl[1],
+    var filtros = [
+      [1, 'Zombie', 'Shoots zombies (zombie, husk, drowned...).'],
+      [2, 'Mutant', 'Shoots mutants (Mutant Monsters, Mutants & Zombies).'],
+      [4, 'Other', 'Shoots other hostile mobs (skeletons, spiders...).'],
+      [8, 'Named', 'Also shoots hostile mobs that have a name tag.']
+    ]
+    filtros.forEach((fl, i) => {
+      root.addWidget(tmBotaoFiltro(P.filtroX[i], P.cfg2, P.filtroW, fl[1], fl[2],
+        () => (tmCfgInt(m, 'filtro', 15) & fl[0]) != 0,
         () => tmMudaCfg(m, c => c.putInt('filtro', c.getInt('filtro') ^ fl[0]))))
     })
-    root.addWidget(tmLabel(9, P.info + 1, m, 'estado'))
-    root.addWidget(tmLabel(9, P.info + 10, m, 'alvo'))
-    root.addWidget(tmLabel(9, P.info + 19, m, 'energia'))
+    root.addWidget(tmLabel(11, P.info + 3, m, 'estado'))
+    root.addWidget(tmLabel(11, P.info + 12, m, 'alvo'))
+    root.addWidget(tmLabel(11, P.info + 21, m, 'energia'))
   } catch (err) {
     console.error('[Torre] erro montando a GUI: ' + err)
   }

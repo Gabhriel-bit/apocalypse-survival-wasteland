@@ -665,14 +665,14 @@ MBDMachineEvents.onOpenUI(TMS.ID, e => {
   var ev = e.getEvent()
   if (tmsPode(ev.machine, ev.player)) return
   ev.setCanceled(true)
-  ev.player.tell(Text.of('§cEsta torre é de ' + tmsDonoNome(ev.machine) + ' (só o dono e o time dele abrem).'))
+  ev.player.tell(Text.of('§cThis tower belongs to ' + tmsDonoNome(ev.machine) + ' (only the owner and their team can open it).'))
 })
 
 BlockEvents.broken(TMS.ID, e => {
   var opt = $TIMachine.ofMachine(e.level, e.block.pos)
   if (!opt.isPresent()) return
   if (tmsPode(opt.get(), e.player)) return
-  e.player.tell(Text.of('§cEsta torre é de ' + tmsDonoNome(opt.get()) + ' (só o dono e o time dele quebram).'))
+  e.player.tell(Text.of('§cThis tower belongs to ' + tmsDonoNome(opt.get()) + ' (only the owner and their team can break it).'))
   e.cancel()
 })
 
@@ -680,46 +680,51 @@ BlockEvents.broken(TMS.ID, e => {
 global.torreDebug = function () { return TMS_RT }
 
 // ---------- Textos da GUI (chamados pelos LabelWidget da startup, no servidor) ----------
+// Textos do jogo em inglês (também com o jogo em pt_br): número com vírgula de milhar e ponto decimal
 function tmsNum(n) {
-  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
 
-// 93.365 -> "93,4k" (a linha de energia precisa caber na GUI)
+// 93365 -> "93.4k" (a linha de energia precisa caber na GUI)
 function tmsK(n) {
   if (n < 1000) return String(Math.round(n))
-  return (n / 1000).toFixed(n < 100000 ? 1 : 0).replace('.', ',').replace(',0', '') + 'k'
+  return (n / 1000).toFixed(n < 100000 ? 1 : 0).replace('.0', '') + 'k'
+}
+
+// Nome do alvo cortado para caber na caixa de informações (fonte do pack: ~7 px por letra)
+function tmsCorta(t, max) {
+  t = String(t)
+  return t.length > max ? t.substring(0, max - 1) + '.' : t
 }
 
 global.torreTexto = function (m, chave) {
   var rt = tmsRt(m)
   if (chave == 'estado') {
-    if (rt.ativa) return rt.combate ? '§c● EM COMBATE' : '§a● ATIVA'
-    return tmsCfg(m).on ? '§e● SEM ENERGIA' : '§8● DESLIGADA'
+    if (rt.ativa) return rt.combate ? '§c● IN COMBAT' : '§a● ACTIVE'
+    return tmsCfg(m).on ? '§e● NO POWER' : '§8● OFF'
   }
   if (chave == 'alvo') {
     for (var i = 0; i < 4; i++) {
       var f = rt.faces[i]
       if (!f.alvo) continue
       var e = f.alvo
-      var d = Math.sqrt(e.distanceToSqr(tmsPivo(m, i))).toFixed(1).replace('.', ',')
-      return '§7Alvo: §f' + e.getName().getString() + ' §c♥ ' + Math.ceil(e.getHealth()) + '/' + Math.ceil(e.getMaxHealth()) +
-        ' §7' + d + ' m §8(face ' + TMS.FACES[i].letra + ')'
+      var d = Math.sqrt(e.distanceToSqr(tmsPivo(m, i))).toFixed(1)
+      return '§7Target: §f' + tmsCorta(e.getName().getString(), 11) + ' §c♥§f' + Math.ceil(e.getHealth()) +
+        ' §8· §7' + d + ' m §8· ' + TMS.FACES[i].letra
     }
-    return '§7Alvo: §8nenhum §7· alcance §f' + rt.alcance + ' m'
+    return '§7Target: §8none §7· range §f' + rt.alcance + ' m'
   }
   if (chave == 'energia') {
     var en = m.getTraitByName('energy').storage
     // %% porque o LDLib passa o texto do LabelWidget por String.format ("Format error" com um % sozinho)
-    return '§e⚡ §f' + tmsK(en.getEnergyStored()) + '§7/' + tmsK(en.getMaxEnergyStored()) + ' FE  §7−' + tmsNum(rt.feT) + ' FE/t' +
-      (rt.upg && rt.upg.economia > 0 ? '  §8eco ' + Math.round(rt.upg.economia * 100) + '%%' : '')
+    return '§e⚡ §f' + tmsK(en.getEnergyStored()) + '§7/' + tmsK(en.getMaxEnergyStored()) + ' FE §8· §7-' + tmsNum(rt.feT) + ' FE/t' +
+      (rt.upg && rt.upg.economia > 0 ? ' §8· saves ' + Math.round(rt.upg.economia * 100) + '%%' : '')
   }
   var fi = Number(chave.charAt(1))
   var fc = rt.faces[fi]
   var est = TMS.ESTADOS[fc.estado] || ['?', '§7']
-  if (chave.charAt(2) == 'a') {
-    var extra = fc.alvo && (fc.estado == TMS_E.ATIRANDO || fc.estado == TMS_E.MIRANDO) ? ' §7» ' + fc.alvo.getName().getString() : ''
-    return est[1] + est[0] + extra
-  }
+  // só o estado: o alvo aparece na caixa de informações (o nome não cabe antes do botão da face)
+  if (chave.charAt(2) == 'a') return est[1] + est[0]
   if (!fc.info) return ''
   var gun = m.getTraitByName('arma').storage.getStackInSlot(fi)
   if (gun.isEmpty()) return ''
@@ -800,7 +805,7 @@ ServerEvents.commandRegistry(event => {
         var src = ctx.source
         var pos = Arguments.BLOCK_POS.getResult(ctx, 'pos')
         var opt = $TIMachine.ofMachine(src.level, pos)
-        if (!opt.isPresent()) { src.sendFailure(Text.of('sem torre em ' + pos)); return 0 }
+        if (!opt.isPresent()) { src.sendFailure(Text.of('no tower at ' + pos)); return 0 }
         var m = opt.get()
         var rt = tmsRt(m)
         var cfg = tmsCfg(m)

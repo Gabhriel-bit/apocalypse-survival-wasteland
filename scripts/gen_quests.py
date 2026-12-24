@@ -383,12 +383,13 @@ cap('fortaleza', '6 · Fortaleza', 'securitycraft:sentry', 'campanha', 'Defesa d
         ('cameras', 'Câmeras', 'Câmeras de segurança e um monitor.', [I('securitycraft:security_camera', 2), I('securitycraft:camera_monitor')], [XP(80)], {}),
         ('sentinela', 'Sentinela', 'A sentinela atira em tudo que for hostil.', [I('securitycraft:sentry', 2)], [XP(200), TAB('apotheosis')], {}),
     ]),
+    # Torre de Monitoramento: quests em inglês, como o resto da torre (pedido do dono)
     ('engrenagens/arma1', [
-        ('planta_torre', 'Planta da torre', 'Com aço dá para montar uma defesa automática. Faça um mecanismo de aço (TFMG): a recompensa é o Projeto: Torre de Monitoramento.', [I('tfmg:steel_mechanism')], [XP(80), IT('kubejs:projeto_torre')], {}),
-        ('torre', 'Torre de Monitoramento', 'A torre atira sozinha em zumbis e mutantes com as armas do TaCZ que você puser nela (uma por face: N, L, S, O). Precisa de energia (FE) e da munição das armas, por cima ou por baixo; um bloco encostado numa face a obstrui. Nunca mira em jogadores, pets ou animais.', [I('kubejs:torre_monitoramento')], [XP(200), TAB('municao_leve')], {'forma': 'gear'}),
-        ('torre_alcance', 'Mais longe', 'Upgrade de Alcance Mk I: o raio da torre sobe de 16 para 24 blocos (Mk II e III: 32 e 40).', [I('kubejs:upgrade_torre_alcance_1')], [XP(100)], {}),
-        ('torre_eficiencia', 'Cada bala conta', 'Upgrade de Eficiência Mk I: a torre economiza 15% das balas ao recarregar (Mk II e III: 30% e 45%).', [I('kubejs:upgrade_torre_eficiencia_1')], [XP(100)], {'opcional': True}),
-        ('torre_ia', 'Olhos no escuro', 'Upgrade de IA (Monitoramento), do Laboratório: escolha na tela da torre se ela mira no mais próximo, no de mais vida, no mais rápido ou no de mais armadura.', [I('kubejs:upgrade_torre_ia')], [XP(300), TAB('laboratorio')], {'dep': ['laboratorio/infundida'], 'opcional': True}),
+        ('planta_torre', 'Tower blueprint', 'With steel you can build an automatic defense. Craft a Steel Mechanism (TFMG): the reward is the Blueprint: Monitoring Tower.', [I('tfmg:steel_mechanism')], [XP(80), IT('kubejs:projeto_torre')], {}),
+        ('torre', 'Monitoring Tower', 'The tower shoots zombies and mutants on its own with the TaCZ guns you put in it (one per face: N, E, S, W). It needs power (FE) and ammo for the guns, from the top or the bottom; a block placed against a face obstructs it. It never aims at players, pets or animals.', [I('kubejs:torre_monitoramento')], [XP(200), TAB('municao_leve')], {'forma': 'gear'}),
+        ('torre_alcance', 'Reach further', 'Range Upgrade I: the tower radius goes from 16 to 24 blocks (II and III: 32 and 40).', [I('kubejs:upgrade_torre_alcance_1')], [XP(100)], {}),
+        ('torre_eficiencia', 'Every bullet counts', 'Efficiency Upgrade I: the tower saves 15% of the bullets when reloading (II and III: 30% and 45%).', [I('kubejs:upgrade_torre_eficiencia_1')], [XP(100)], {'opcional': True}),
+        ('torre_ia', 'Eyes in the dark', 'AI Targeting Upgrade, from the Laboratory: choose in the tower screen whether it aims at the nearest, the strongest (most health), the fastest or the most armored target.', [I('kubejs:upgrade_torre_ia')], [XP(300), TAB('laboratorio')], {'dep': ['laboratorio/infundida'], 'opcional': True}),
     ]),
     ('reforcador', [
         ('minas', 'Campo minado', 'Minas e Bouncing Betty.', [I('securitycraft:mine', 8), I('securitycraft:bouncing_betty', 4)], [XP(80)], {}),

@@ -109,7 +109,7 @@
 		}
 		{
 			dependencies: ["6C2B196C54D7CF02"]
-			description: ["Com aço dá para montar uma defesa automática. Faça um mecanismo de aço (TFMG): a recompensa é o Projeto: Torre de Monitoramento."]
+			description: ["With steel you can build an automatic defense. Craft a Steel Mechanism (TFMG): the reward is the Blueprint: Monitoring Tower."]
 			id: "60366242667051D5"
 			rewards: [
 				{ id: "8F650B1160BD82F2", type: "xp", xp: 80 }
@@ -121,13 +121,13 @@
 				item: { Count: 1b, id: "tfmg:steel_mechanism" }
 				type: "item"
 			}]
-			title: "Planta da torre"
+			title: "Tower blueprint"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["60366242667051D5"]
-			description: ["A torre atira sozinha em zumbis e mutantes com as armas do TaCZ que você puser nela (uma por face: N, L, S, O). Precisa de energia (FE) e da munição das armas, por cima ou por baixo; um bloco encostado numa face a obstrui. Nunca mira em jogadores, pets ou animais."]
+			description: ["The tower shoots zombies and mutants on its own with the TaCZ guns you put in it (one per face: N, E, S, W). It needs power (FE) and ammo for the guns, from the top or the bottom; a block placed against a face obstructs it. It never aims at players, pets or animals."]
 			id: "38712D5305C1600A"
 			rewards: [
 				{ id: "32DE5EC5401FD2F2", type: "xp", xp: 200 }
@@ -140,13 +140,13 @@
 				item: { Count: 1b, id: "kubejs:torre_monitoramento" }
 				type: "item"
 			}]
-			title: "Torre de Monitoramento"
+			title: "Monitoring Tower"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["38712D5305C1600A"]
-			description: ["Upgrade de Alcance Mk I: o raio da torre sobe de 16 para 24 blocos (Mk II e III: 32 e 40)."]
+			description: ["Range Upgrade I: the tower radius goes from 16 to 24 blocks (II and III: 32 and 40)."]
 			id: "EAA340296AD41728"
 			rewards: [
 				{ id: "D1AA13A86A4B9C97", type: "xp", xp: 100 }
@@ -157,13 +157,13 @@
 				item: { Count: 1b, id: "kubejs:upgrade_torre_alcance_1" }
 				type: "item"
 			}]
-			title: "Mais longe"
+			title: "Reach further"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["EAA340296AD41728"]
-			description: ["Upgrade de Eficiência Mk I: a torre economiza 15% das balas ao recarregar (Mk II e III: 30% e 45%)."]
+			description: ["Efficiency Upgrade I: the tower saves 15% of the bullets when reloading (II and III: 30% and 45%)."]
 			id: "C684000AF2CA7B03"
 			optional: true
 			rewards: [
@@ -175,13 +175,13 @@
 				item: { Count: 1b, id: "kubejs:upgrade_torre_eficiencia_1" }
 				type: "item"
 			}]
-			title: "Cada bala conta"
+			title: "Every bullet counts"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["C684000AF2CA7B03", "498F0DC9C409EC6D"]
-			description: ["Upgrade de IA (Monitoramento), do Laboratório: escolha na tela da torre se ela mira no mais próximo, no de mais vida, no mais rápido ou no de mais armadura."]
+			description: ["AI Targeting Upgrade, from the Laboratory: choose in the tower screen whether it aims at the nearest, the strongest (most health), the fastest or the most armored target."]
 			id: "06913DEA1F3CA8AC"
 			optional: true
 			rewards: [
@@ -194,7 +194,7 @@
 				item: { Count: 1b, id: "kubejs:upgrade_torre_ia" }
 				type: "item"
 			}]
-			title: "Olhos no escuro"
+			title: "Eyes in the dark"
 			x: 6.0d
 			y: 1.5d
 		}

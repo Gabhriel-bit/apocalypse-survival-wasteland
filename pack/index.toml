@@ -106,7 +106,7 @@ hash = "9cc228c405c6c46ac9d0ec851608049342c86a31e4bb8982ca4c6be0dd32eeca"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fortaleza.snbt"
-hash = "b7e77e435ce2b6947f47d1d444a61a683750d30095d670fea7f8ee92b9af67fe"
+hash = "35e6577a46cc67240a655eccdad31d40c35433bd89f09a214d6d1928146ab2db"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/laboratorio.snbt"
@@ -330,11 +330,11 @@ hash = "7270d0d7d2fc319a85e6d23b87b64a0ba5379e5d8f2928b40ee98ec34ceddfb7"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "75f8246746f20f282384aa96de76ee0aca798bce143e93b6a26d50a3f5ae7394"
+hash = "341f536d71a5bc46d506803c8b9a5f980189a9067e063cddf7d6a1f874361af7"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "64972c7706f36abc75788de98d673580e00d43f3a2459087802582bcb58fa163"
+hash = "b07f9128feba264041465811b80df5530225261307e8fcdb164caa87d91c7ad9"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -477,8 +477,12 @@ file = "kubejs/assets/kubejs/textures/gui/ammo_matrix_jei.png"
 hash = "804049a43c7ee88b7fa38bc4ed8b052b1c72720c4127ebef4f47c63f9e0d6f15"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/gui/torre_icones.png"
+hash = "98b165eb4a38d7610eb34b9bae8537d43845e1f5df5ded0087c433bf8dd8a7cf"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/gui/torre_monitoramento.png"
-hash = "63f933e82133bab25b528a1578d134d44a9a75e9b89dc8191686a39012503410"
+hash = "6e6cdd4d22651977d10f9e07aa6b460c1b2b96b3f89f838eaacc757a7721a522"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_1.png"
@@ -674,7 +678,7 @@ hash = "9593bf259dfa3d30ce25d2baa0b075ac7ce6853dd34c4f9a9c8b102770115f57"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/placa_upgrade_torre.png"
-hash = "bc46d7bd178726d77e8c4ae862c733335d336b1b146b54147e05440a69a2a026"
+hash = "dae117bcddb22880a4893ff62f6b115c9357bd3cf084da4ac8d4ae785bfcfd0c"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/po_calcario.png"
@@ -738,31 +742,31 @@ hash = "0065b0c3b33fc1033058f68d08acb2d94153ef77ed9afee8717fc138180d5c81"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/upgrade_torre_alcance_1.png"
-hash = "2dbd6ac8b33d536f8bd270c67f3edd02d150f92eafbd2061186968c49ae3e4eb"
+hash = "d483990fb455cfbed65a6d4f2148964943ad50478263733030b0662af6168065"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/upgrade_torre_alcance_2.png"
-hash = "03630d77149d403f3be7e43e33440ffd2a6090eb87ead58e8152e1369177977a"
+hash = "ef9437ea8beeb3e52c9cceeafdf2a11694b9493d25b332ea0de5cdc5e99dc292"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/upgrade_torre_alcance_3.png"
-hash = "e447d52603c5e974bef9c7ccfa2ac366cea9087b52d2214c7261cfcc7ca0ab27"
+hash = "a08607eda2dc5567415a39d1708114f60a4333ecc60f4dfb842cda922b9fc2de"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/upgrade_torre_eficiencia_1.png"
-hash = "86316a3baba01ec7f55feaaf47769086dd5cfa110f11fa85c8c5d8224b95fd60"
+hash = "37e9fbd906e9d372100f0a85bd6473c56ea7009bcea07ec04a2ca1c0b5853212"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/upgrade_torre_eficiencia_2.png"
-hash = "5fc8e0b3399d6cd6c181a90836a8145315d15a1ece6f5fd74e139742403cf461"
+hash = "180540e889c348e342025229317763f5870d384a0ca3dbdb6f037aef6e585811"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/upgrade_torre_eficiencia_3.png"
-hash = "c812ce80d551ec8827ad31546f29811dab67a8c97fd6dcdb7c0663dc5260dbb3"
+hash = "c53e58bed417c362468b6c72beaec3ce9f10e374284f28618418a812a81b3fe1"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/upgrade_torre_ia.png"
-hash = "4d2ece8d3aeb64a2a5f22e1e3e2194cd6f2af051063238908db912eb26a4561b"
+hash = "9647a666791121d3d688ad8132d77319f887f1fce6f0bcf017c91ec3868c233d"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/vacina_prototipo.png"
@@ -794,7 +798,7 @@ hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
 
 [[files]]
 file = "kubejs/client_scripts/torre_monitoramento.js"
-hash = "6dd61024313d75d30d50ba8d734761e30361fc8bc4c5d631317adc8d2972ce96"
+hash = "4b91e69c1427b8bd6e40d2cf3086267d7ae765b9d0b254266ed0a2b44435f1c6"
 
 [[files]]
 file = "kubejs/data/apocalypse/curios/entities/terminal_sem_fio.json"
@@ -1070,7 +1074,7 @@ hash = "8d0a20dd93fec8b778a6eeddfa56c82ae043936709ff2355acf5f0537330e293"
 
 [[files]]
 file = "kubejs/server_scripts/torre_monitoramento.js"
-hash = "c728389c0ca1b03c68f729786deae0ca8a7bc7dcd1f4ef1917724638bcd37afb"
+hash = "b43259e1ce2b5615a9de55c4d00bb52ebe7d52b0c548021a28c0414ae9e78156"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
@@ -1114,11 +1118,11 @@ hash = "c10f7a6b8020a5ce7ffb92a71bde4b80dc42ef3a9a5b7402db3988252c73c8ca"
 
 [[files]]
 file = "kubejs/startup_scripts/progressao_itens.js"
-hash = "42ef1e0fb2657ba2ef2c430be1096794142c85948c84d5dd561e6254a661275a"
+hash = "add0661a29e9826b4434ffaced1f25e2b881437460e1cfe29631348b6e53a457"
 
 [[files]]
 file = "kubejs/startup_scripts/torre_monitoramento.js"
-hash = "1d94f7df8e81dc2195bb110bb7d1a182fa57d0a31928c96e2f9b45501aedb5ad"
+hash = "66d30dd653cf852a0ab837d5e8246219bfc014867387cfc78f47a60fe1fdbba3"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"
@@ -1126,7 +1130,7 @@ hash = "92fdc597b274e7fa9a2b6119aa559134d48907ab6dfae4c2f25bac80d44129aa"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/torre_monitoramento.sm"
-hash = "47ae27ac87dbb8f71c5ad1aaadf1aaa5039b519013184ddb10a32f640f1a6589"
+hash = "0d5e57558f7587fe0d27004aa31ab399458eba409d95729b6776ebc629dc3763"
 
 [[files]]
 file = "mods/advanced-wall-climber-api.pw.toml"

@@ -211,13 +211,13 @@ MBDMachineEvents.onRegisterCustomRenderers(event => {
   })
 })
 
-// ---------- JEI: explicação da torre ----------
+// ---------- JEI: explicação da torre (em inglês, como o resto da torre) ----------
 JEIEvents.information(event => {
   event.addItem(TMC.ID, [
-    'Torre de Monitoramento: defende a base sozinha contra zumbis e mutantes.',
-    'Coloque até 4 armas do TaCZ (uma por face: N, L, S, O), munição dessas armas e energia (FE) por cima ou por baixo.',
-    'Cada face cobre 90° na horizontal; um bloco encostado numa face a obstrui. Não atira através de blocos.',
-    'Nunca mira em jogadores, pets nem animais. Só o dono e o time dele abrem ou quebram a torre.',
-    'Upgrades: IA (prioridade de alvo), Alcance (24/32/40 blocos) e Eficiência (economiza balas).'
+    'Monitoring Tower: defends your base on its own against zombies and mutants.',
+    'Insert up to 4 TaCZ guns (one per face: N, E, S, W), ammo for those guns, and power (FE) from the top or the bottom.',
+    'Each face covers 90° horizontally; a block placed against a face obstructs it. It never shoots through blocks.',
+    'It never aims at players, pets or animals. Only the owner and their team can open or break the tower.',
+    'Upgrades: AI Targeting (target priority), Range (24/32/40 blocks) and Efficiency (saves bullets).'
   ])
 })

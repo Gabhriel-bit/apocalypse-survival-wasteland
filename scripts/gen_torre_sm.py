@@ -23,13 +23,14 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_ammo_matrix_sm import (Byte, Float, Int, PAYLOAD_STRING, color, component, item_filter,  # noqa: E402
                                 payload_list, widget, write_nbt, auto_io)
-from gen_torre_art import GUI, PH_POS  # noqa: E402
+from gen_torre_art import GUI, ICONES_TEX  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'pack', 'ldlib', 'assets', 'mbd2', 'machine', 'torre_monitoramento.sm')
 
 MACHINE_ID = 'kubejs:torre_monitoramento'
 GUI_TEX = 'kubejs:textures/gui/torre_monitoramento.png'
+ICONES = 'kubejs:textures/gui/torre_icones.png'   # barra de energia e símbolos dos slots vazios (2x)
 ENERGY_CAPACITY = 100000
 ENERGY_MAX_IN = 5000
 UPGRADES = {
@@ -39,9 +40,9 @@ UPGRADES = {
 }
 
 
-def tex(x, y, w, h):
+def tex(x, y, w, h, img=GUI_TEX):
     return {'type': 'resource_texture', 'data': {
-        'imageLocation': GUI_TEX, 'offsetX': Float(x / 256), 'offsetY': Float(y / 256),
+        'imageLocation': img, 'offsetX': Float(x / 256), 'offsetY': Float(y / 256),
         'imageWidth': Float(w / 256), 'imageHeight': Float(h / 256)}}
 
 
@@ -125,8 +126,8 @@ def slot(x, y, wid, tips=None, ph=None):
     if tips:
         extra['tooltipTexts'] = payload_list(PAYLOAD_STRING, tips)
     if ph:
-        px, py = PH_POS[ph]
-        extra['backgroundTexture'] = tex(px - 1, py - 1, 18, 18)   # some quando há item (startup_scripts)
+        px, py, pw, phh = ICONES_TEX['ph_' + ph]
+        extra['backgroundTexture'] = tex(px, py, pw, phh, ICONES)   # some quando há item (startup_scripts)
     return widget('item_slot', x, y, 18, 18, wid, **extra)
 
 
@@ -139,11 +140,11 @@ def ui():
     W, H = g['size']
     ch = [label(*g['title'], 'block.kubejs.torre_monitoramento')]
     ex, ey, ew, eh = g['energy_bar']
-    fx, fy, fw, fh = g['tex_energy_full']
+    fx, fy, fw, fh = ICONES_TEX['energia']
     ch.append(widget('progress', ex, ey, ew, eh, 'ui:energy', progressTexture={
         'type': 'progress_texture', 'data': {
             'fillDirection': 'DOWN_TO_UP', 'emptyBarArea': {'type': 'empty', 'data': {}},
-            'filledBarArea': tex(fx, fy, fw, fh), 'smoothProgress': Byte(1), 'progressSteps': Int(86)}}))
+            'filledBarArea': tex(fx, fy, fw, fh, ICONES), 'smoothProgress': Byte(1), 'progressSteps': Int(86)}}))
     for f in range(4):
         y = g['rows_y'] + g['row_h'] * f
         ch.append(slot(g['row_slot_x'], y + 1, 'ui:arma_%d' % f,

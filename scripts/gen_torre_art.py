@@ -29,23 +29,23 @@ ASSETS = os.path.join(ROOT, 'pack', 'kubejs', 'assets', 'kubejs')
 TEX = os.path.join(ASSETS, 'textures')
 MODELS = os.path.join(ASSETS, 'models', 'block')
 
-# Posições da GUI (raiz 232x254). Slots: canto superior esquerdo da moldura 18x18.
+# Posições da GUI (raiz 256x256). Slots: canto superior esquerdo da moldura 18x18. Medidas pensadas para a
+# fonte do pack (resource pack Last Days: letras de 7 px, mais largas que as do vanilla); ver TM_GUI na startup.
 GUI = {
-    'size': (232, 254),
-    'title': (8, 6),
-    'power': (194, 3, 32, 12),          # botão liga/desliga da torre
-    'energy_bar': (8, 19, 10, 86),
-    'rows_y': 18, 'row_h': 22,          # uma linha por face: N, L, S, O
-    'row_letter_x': 23, 'row_slot_x': 32, 'row_text_x': 54, 'row_btn': (142, 4, 26, 14),
-    'ammo_title': (174, 17), 'ammo': (174, 27),
-    'upg_title': (174, 85), 'upg': (174, 94),   # IA, Alcance, Eficiência (lado a lado)
-    'cfg1_y': 110, 'cfg2_y': 126,
-    'info_y': 142,                 # 3 linhas: estado da torre, alvo, energia
-    'inv': (36, 172), 'hotbar': (36, 232),
-    'tex_energy_full': (240, 0, 10, 86),
-    'tex_ph': (0, 254 - 254, 0, 0),
+    'size': (256, 256),
+    'header': (4, 3, 248, 18),          # faixa do título (y 3 a 20)
+    'title': (10, 8),
+    'power': (232, 4, 16, 16),          # botão liga/desliga da torre
+    'energy_bar': (8, 24, 8, 82),
+    'rows_y': 24, 'row_h': 21,          # uma linha por face: N, E, S, W
+    'row_x': 19, 'row_w': 161,
+    'row_letter_x': 23, 'row_slot_x': 31, 'row_text_x': 53, 'row_btn': (161, 2, 16, 16),
+    'ammo_panel': (183, 24, 65, 70), 'ammo_title': (202, 27), 'ammo': (188, 37),
+    'upg_panel': (183, 95, 65, 31), 'upg_title': (188, 98), 'upg': (188, 107),   # IA, Alcance, Eficiência
+    'cfg1_y': 111, 'cfg2_y': 128,
+    'info': (6, 145, 244, 31),          # 3 linhas: estado da torre, alvo, energia
+    'inv': (48, 178), 'hotbar': (48, 235),
 }
-PH_POS = {'ia': (64, 236), 'alcance': (80, 236), 'eficiencia': (96, 236), 'arma': (112, 236), 'municao': (128, 236)}
 
 ST = (86, 88, 96)          # aço claro
 ST_D = (58, 60, 66)
@@ -292,70 +292,366 @@ def models():
         'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]}}})
 
 
-# ---------------------------------------------------------------- itens (upgrades)
-def card(rnd, frame):
-    cv = Canvas(16, 16)
-    cv.rect(2, 1, 12, 14, K0)
-    for y in range(2, 14):
-        for x in range(3, 13):
-            cv.set(x, y, noisy(K2, rnd, 0.06))
-    cv.frame(2, 1, 12, 14, frame)
-    for x in (4, 6, 8, 10):          # contatos dourados embaixo
-        cv.set(x, 14, Y1)
-        cv.set(x + 1, 14, Y1)
-    return cv
+# ---------------------------------------------------------------- pintura com alpha e antialiasing
+# Os chips de upgrade (32x32) e os ícones dos botões (torre_icones.png, em 2x: 32 px de textura para 16 px
+# de GUI) são desenhados com cobertura por supersampling, gradientes, brilho e sombra.
+def over(cv, x, y, c, a=1.0):
+    """Pinta c (RGB) por cima do pixel com opacidade a (alpha "over")."""
+    if a <= 0 or not (0 <= x < cv.w and 0 <= y < cv.h):
+        return
+    a = min(1.0, a)
+    d = cv.px[y * cv.w + x]
+    da = (d[3] if len(d) == 4 else 255) / 255
+    oa = a + da * (1 - a)
+    if oa <= 0:
+        return
+    rgb = tuple(int(round((c[i] * a + d[i] * da * (1 - a)) / oa)) for i in range(3))
+    cv.px[y * cv.w + x] = rgb + (int(round(oa * 255)),)
 
 
-def pips(cv, n):
-    for i in range(n):
-        cv.set(4 + 2 * i, 3, Y3)
+def fill_aa(cv, inside, color, alpha=1.0, box=None, ss=4):
+    """inside(fx, fy) em coordenadas contínuas; color é uma cor ou uma função (fx, fy) -> cor."""
+    x0, y0, x1, y1 = box or (0, 0, cv.w, cv.h)
+    for y in range(max(0, y0), min(cv.h, y1)):
+        for x in range(max(0, x0), min(cv.w, x1)):
+            n = 0
+            for j in range(ss):
+                for i in range(ss):
+                    if inside(x + (i + 0.5) / ss, y + (j + 0.5) / ss):
+                        n += 1
+            if n:
+                c = color(x + 0.5, y + 0.5) if callable(color) else color
+                over(cv, x, y, c, alpha * n / (ss * ss))
 
 
-ICONES = {
-    'ia': ['..####..', '.#....#.', '#..##..#', '#.####.#', '#..##..#', '.#....#.', '..####..'],
-    'alcance': ['...#....', '..#.#...', '.#...#..', '#..#..#.', '.#...#..', '..#.#...', '...#....'],
-    'eficiencia': ['...##...', '..####..', '..####..', '..####..', '..####..', '.######.', '.######.'],
+def lerp(c1, c2, t):
+    t = max(0.0, min(1.0, t))
+    return tuple(int(round(c1[i] + (c2[i] - c1[i]) * t)) for i in range(3))
+
+
+def vgrad(c1, c2, y0, y1):
+    return lambda fx, fy: lerp(c1, c2, (fy - y0) / max(0.001, y1 - y0))
+
+
+def rrect(x0, y0, x1, y1, r):
+    def f(px, py):
+        if px < x0 or px > x1 or py < y0 or py > y1:
+            return False
+        cx = min(max(px, x0 + r), x1 - r)
+        cy = min(max(py, y0 + r), y1 - r)
+        return (px - cx) ** 2 + (py - cy) ** 2 <= r * r
+    return f
+
+
+def circle(cx, cy, r):
+    return lambda px, py: (px - cx) ** 2 + (py - cy) ** 2 <= r * r
+
+
+def seg_dist(px, py, ax, ay, bx, by):
+    vx, vy = bx - ax, by - ay
+    t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy)))
+    return ((px - ax - t * vx) ** 2 + (py - ay - t * vy) ** 2) ** 0.5
+
+
+def stroke(pts, w):
+    """Polilinha com espessura w (pontas redondas)."""
+    def f(px, py):
+        return any(seg_dist(px, py, *pts[i], *pts[i + 1]) <= w / 2 for i in range(len(pts) - 1))
+    return f
+
+
+def union(*fs):
+    return lambda px, py: any(f(px, py) for f in fs)
+
+
+def inter(*fs):
+    return lambda px, py: all(f(px, py) for f in fs)
+
+
+def minus(a, b):
+    return lambda px, py: a(px, py) and not b(px, py)
+
+
+def shifted(f, dx, dy):
+    return lambda px, py: f(px - dx, py - dy)
+
+
+def glossy(cv, shape, top, bottom, y0, y1, outline=None, ow=1.0, shadow=0.45, box=None, sx=1.0, sy=1.2):
+    """Forma "3D": sombra projetada, contorno, corpo em gradiente, brilho na borda de cima/esquerda e
+    sombra própria na de baixo/direita."""
+    if shadow:
+        fill_aa(cv, shifted(shape, sx, sy), (0, 0, 0), shadow, box)
+    if outline:
+        grow = lambda px, py: any(shape(px + dx, py + dy) for dx, dy in
+                                  ((ow, 0), (-ow, 0), (0, ow), (0, -ow), (ow * .7, ow * .7), (-ow * .7, ow * .7),
+                                   (ow * .7, -ow * .7), (-ow * .7, -ow * .7)))
+        fill_aa(cv, grow, outline, 1.0, box)
+    fill_aa(cv, shape, vgrad(top, bottom, y0, y1), 1.0, box)
+    fill_aa(cv, minus(shape, shifted(shape, 0.9, 1.1)), (255, 255, 255), 0.45, box)
+    fill_aa(cv, minus(shape, shifted(shape, -0.9, -1.1)), (0, 0, 0), 0.30, box)
+
+
+def upscale(cv, k):
+    out = Canvas(cv.w * k, cv.h * k)
+    for y in range(out.h):
+        for x in range(out.w):
+            out.px[y * out.w + x] = cv.px[(y // k) * cv.w + x // k]
+    return out
+
+
+def blit(dst, src, ox, oy, alpha=1.0, tint=None):
+    for y in range(src.h):
+        for x in range(src.w):
+            c = src.px[y * src.w + x]
+            a = (c[3] if len(c) == 4 else 255) / 255 * alpha
+            if a <= 0:
+                continue
+            rgb = c[:3]
+            if tint:
+                lum = (rgb[0] * 0.3 + rgb[1] * 0.59 + rgb[2] * 0.11) / 255
+                rgb = shade(tint, 0.35 + 0.9 * lum)[:3]
+            over(dst, ox + x, oy + y, rgb, a)
+
+
+# ---------------------------------------------------------------- itens (chips de upgrade, 32x32)
+# cor por tipo: placa (PCB), brilho do chip central
+CHIP = {
+    'base': {'pcb': (40, 64, 52), 'glow': None},
+    'ia': {'pcb': (70, 36, 116), 'glow': (226, 132, 255)},
+    'alcance': {'pcb': (18, 64, 122), 'glow': (96, 210, 255)},
+    'eficiencia': {'pcb': (22, 98, 46), 'glow': (130, 255, 120)},
 }
-COR = {'ia': (90, 220, 255), 'alcance': (120, 230, 120), 'eficiencia': (255, 190, 60)}
+GOLD_T = (255, 232, 140)
+GOLD_B = (178, 122, 26)
+SILVER = (206, 210, 220)
+
+# numerais romanos do nível (barras de 1 px unidas em cima e embaixo, legíveis em 16 px de GUI) e "AI"
+GLIFOS = {
+    'I': ['###', '.#.', '.#.', '.#.', '###'],
+    'II': ['#####', '.#.#.', '.#.#.', '.#.#.', '#####'],
+    'III': ['#######', '.#.#.#.', '.#.#.#.', '.#.#.#.', '#######'],
+    'AI': ['.#..###', '#.#..#.', '###..#.', '#.#..#.', '#.#.###'],
+}
 
 
-def icon(cv, rows, cor, ox=4, oy=5):
+def emblema(cv, tipo, cx, cy):
+    g = CHIP[tipo]['glow']
+    gd = shade(g, 0.55)[:3]
+    # halo: brilho suave do núcleo
+    for r, a in ((6.5, 0.16), (5.0, 0.20)):
+        fill_aa(cv, circle(cx, cy, r), g, a)
+    if tipo == 'alcance':          # mira / radar
+        ring = minus(circle(cx, cy, 4.6), circle(cx, cy, 3.1))
+        cruz = union(stroke([(cx, cy - 5.6), (cx, cy - 2.2)], 1.1), stroke([(cx, cy + 2.2), (cx, cy + 5.6)], 1.1),
+                     stroke([(cx - 5.6, cy), (cx - 2.2, cy)], 1.1), stroke([(cx + 2.2, cy), (cx + 5.6, cy)], 1.1))
+        glossy(cv, union(ring, cruz), shade(g, 1.25)[:3], gd, cy - 5, cy + 5, shadow=0)
+        fill_aa(cv, circle(cx, cy, 1.1), (255, 255, 255), 0.95)
+    elif tipo == 'eficiencia':     # bala
+        corpo = union(rrect(cx - 1.9, cy - 2.0, cx + 1.9, cy + 4.6, 0.6), circle(cx, cy - 2.0, 1.9))
+        ogiva = inter(corpo, lambda px, py: py < cy - 0.6)
+        glossy(cv, corpo, shade(g, 1.25)[:3], gd, cy - 4, cy + 5, shadow=0)
+        fill_aa(cv, ogiva, (255, 255, 255), 0.30)
+        fill_aa(cv, rrect(cx - 2.3, cy + 3.4, cx + 2.3, cy + 4.9, 0.4), shade(g, 0.8)[:3], 1.0)
+    elif tipo == 'ia':             # olho
+        olho = inter(circle(cx, cy + 4.6, 7.0), circle(cx, cy - 4.6, 7.0))
+        glossy(cv, olho, shade(g, 1.25)[:3], gd, cy - 3, cy + 3, shadow=0)
+        fill_aa(cv, circle(cx, cy, 1.8), (30, 6, 40), 1.0)
+        fill_aa(cv, circle(cx - 0.6, cy - 0.7, 0.6), (255, 255, 255), 0.9)
+
+
+def chip(tipo, nivel=None, marca=True):
+    """Chip de upgrade: placa de circuito com bisel e sombra, conector de contatos dourados, trilhas,
+    componentes SMD, chip central preto com pinos, brilho e o emblema do tipo, e a marca de nível."""
+    t = CHIP[tipo]
+    pcb = t['pcb']
+    cv = Canvas(32, 32)
+    placa = rrect(2, 3, 30, 30, 2.6)
+    fill_aa(cv, shifted(placa, 1, 1.2), (0, 0, 0), 0.45)                       # sombra projetada
+    fill_aa(cv, placa, vgrad(shade(pcb, 1.25)[:3], shade(pcb, 0.72)[:3], 3, 30))
+    # trilhas (cor clara da placa) e vias douradas
+    trilha = shade(pcb, 1.75)[:3]
+    for x in (8.5, 12, 15.5, 19, 22.5):
+        fill_aa(cv, stroke([(x, 21.5), (x, 25)], 0.9), trilha, 0.9)
+    for pts in (((13, 11), (9.5, 11), (7, 13.5)), ((13, 16), (6, 16)), ((27, 10), (28.4, 10)),
+                ((27, 18), (28.4, 18))):
+        fill_aa(cv, stroke(list(pts), 0.9), trilha, 0.9)
+    for vx, vy in ((7, 13.5), (5.5, 16), (27.2, 24.6)):
+        fill_aa(cv, minus(circle(vx, vy, 1.3), circle(vx, vy, 0.55)), GOLD_B, 1.0)
+    # componentes SMD: resistor e capacitor
+    fill_aa(cv, rrect(4.2, 18.6, 8.6, 20.6, 0.3), (24, 24, 28), 1.0)
+    fill_aa(cv, rrect(4.2, 18.6, 5.2, 20.6, 0.2), SILVER, 1.0)
+    fill_aa(cv, rrect(7.6, 18.6, 8.6, 20.6, 0.2), SILVER, 1.0)
+    fill_aa(cv, rrect(9.6, 18.2, 11.6, 21.0, 0.4), (196, 140, 60), 1.0)
+    # bisel da placa
+    fill_aa(cv, minus(placa, shifted(placa, 1, 1)), (255, 255, 255), 0.32)
+    fill_aa(cv, minus(placa, shifted(placa, -1, -1)), (0, 0, 0), 0.40)
+    # conector de borda: dedos dourados
+    for i in range(6):
+        x = 6.0 + i * 3.6
+        dedo = rrect(x, 24.6, x + 2.3, 29.4, 0.6)
+        fill_aa(cv, dedo, vgrad(GOLD_T, GOLD_B, 24.6, 29.4))
+        fill_aa(cv, rrect(x, 24.6, x + 0.8, 29.4, 0.3), (255, 250, 210), 0.55)
+    if tipo == 'base':
+        # soquete vazio: moldura escura com os furos dos pinos
+        sq = rrect(12.5, 7, 26.5, 21, 1.2)
+        fill_aa(cv, minus(sq, rrect(14, 8.5, 25, 19.5, 0.8)), (20, 22, 24), 1.0)
+        for k in range(4):
+            for (px, py) in ((15.5 + 2.7 * k, 7.75), (15.5 + 2.7 * k, 20.25), (13.25, 10 + 2.7 * k),
+                             (25.75, 10 + 2.7 * k)):
+                fill_aa(cv, circle(px, py, 0.5), GOLD_T, 1.0)
+        fill_aa(cv, minus(sq, shifted(sq, 0.8, 0.8)), (255, 255, 255), 0.25)
+        return cv
+    # pinos prateados do chip
+    for k in range(4):
+        y = 9.4 + 3.2 * k
+        fill_aa(cv, rrect(11.2, y, 13.2, y + 1.1, 0.2), SILVER, 1.0)
+        fill_aa(cv, rrect(26.8, y, 28.8, y + 1.1, 0.2), SILVER, 1.0)
+        x = 15.4 + 3.2 * k
+        fill_aa(cv, rrect(x, 5.4, x + 1.1, 7.4, 0.2), SILVER, 1.0)
+        fill_aa(cv, rrect(x, 20.6, x + 1.1, 22.6, 0.2), SILVER, 1.0)
+    corpo = rrect(13, 7, 27, 21, 1.2)
+    fill_aa(cv, shifted(corpo, 0.8, 1.0), (0, 0, 0), 0.55)
+    fill_aa(cv, corpo, vgrad((58, 58, 68), (16, 16, 20), 7, 21))
+    fill_aa(cv, minus(corpo, shifted(corpo, 0.8, 0.8)), (255, 255, 255), 0.35)
+    emblema(cv, tipo, 20, 14)
+    # reflexo diagonal no vidro/epóxi do chip
+    fill_aa(cv, inter(corpo, lambda px, py: (px - 13) + (py - 7) < 6.5), (255, 255, 255), 0.13)
+    fill_aa(cv, inter(corpo, lambda px, py: 9 < (px - 13) + (py - 7) < 10.5), (255, 255, 255), 0.07)
+    if not marca:
+        return cv
+    # marca de nível (ou "AI") numa plaquinha escura no canto
+    rot = 'AI' if tipo == 'ia' else ('I', 'II', 'III')[nivel - 1]
+    rows = GLIFOS[rot]
+    w = len(rows[0])
+    fill_aa(cv, rrect(3.2, 4.2, 3.2 + w + 2.6, 12.0, 1.0), (10, 10, 12), 0.85)
+    fill_aa(cv, minus(rrect(3.2, 4.2, 3.2 + w + 2.6, 12.0, 1.0), rrect(4.0, 5.0, 2.4 + w + 2.6, 11.2, 0.6)),
+            shade(pcb, 1.9)[:3], 0.8)
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch == '#':
-                cv.set(ox + i, oy + j, cor)
+                over(cv, 5 + i, 6 + j, lerp((255, 246, 200), (232, 190, 90), j / 4), 1.0)
+    return cv
 
 
 def itens():
-    rnd = random.Random(31)
     out = os.path.join(TEX, 'item')
-    cv = card(rnd, ST)
-    icon(cv, ['.######.', '#......#', '#.#..#.#', '#......#', '#.####.#', '#......#', '.######.'], ST_L)
-    opaco(cv).save(os.path.join(out, 'placa_upgrade_torre.png'))
-    cv = card(rnd, COR['ia'])
-    icon(cv, ICONES['ia'], COR['ia'])
-    opaco(cv).save(os.path.join(out, 'upgrade_torre_ia.png'))
+    opaco_alpha(chip('base')).save(os.path.join(out, 'placa_upgrade_torre.png'))
+    opaco_alpha(chip('ia')).save(os.path.join(out, 'upgrade_torre_ia.png'))
     for tipo in ('alcance', 'eficiencia'):
         for nv in (1, 2, 3):
-            cv = card(rnd, shade(COR[tipo], 0.55 + 0.2 * nv))
-            icon(cv, ICONES[tipo], COR[tipo])
-            pips(cv, nv)
-            opaco(cv).save(os.path.join(out, 'upgrade_torre_%s_%d.png' % (tipo, nv)))
+            opaco_alpha(chip(tipo, nv)).save(os.path.join(out, 'upgrade_torre_%s_%d.png' % (tipo, nv)))
 
 
-# ---------------------------------------------------------------- GUI
-PH = {   # símbolos dos slots vazios (16x16, amarelo apagado)
-    'ia': ICONES['ia'], 'alcance': ICONES['alcance'], 'eficiencia': ICONES['eficiencia'],
+def opaco_alpha(cv):
+    """Garante 4 bytes por pixel (ver opaco) sem mexer na transparência."""
+    cv.px = [c if len(c) == 4 else (c[0], c[1], c[2], 255) for c in cv.px]
+    return cv
+
+
+# ---------------------------------------------------------------- ícones dos botões (torre_icones.png, 2x)
+# Regiões em pixels da textura 256x256 (as mesmas de TM_ICONES em startup_scripts/torre_monitoramento.js).
+ICONES_TEX = {
+    'botao': (0, 0, 32, 32), 'botao_hover': (32, 0, 32, 32),
+    'on': (64, 0, 32, 32), 'off': (96, 0, 32, 32),
+    'mini_on': (128, 0, 16, 16), 'mini_off': (144, 0, 16, 16),
+    'energia': (224, 0, 16, 164),
+    # símbolos dos slots vazios: 36x36 = o slot inteiro de 18 px (o desenho de 32 fica a 2 px da borda)
+    'ph_arma': (0, 64, 36, 36), 'ph_municao': (36, 64, 36, 36), 'ph_ia': (72, 64, 36, 36),
+    'ph_alcance': (108, 64, 36, 36), 'ph_eficiencia': (144, 64, 36, 36),
+}
+
+
+def botao(cv, ox, oy, hover):
+    """Base quadrada de aço escovado: contorno, gradiente, brilho de cima, sombra embaixo e reflexo."""
+    box = (ox, oy, ox + 32, oy + 32)
+    caixa = rrect(ox + 0.5, oy + 0.5, ox + 31.5, oy + 31.5, 4)
+    corpo = rrect(ox + 2, oy + 2, ox + 30, oy + 30, 3)
+    fill_aa(cv, caixa, Y2 if hover else (16, 16, 18), 1.0, box)
+    if hover:
+        fill_aa(cv, minus(caixa, rrect(ox + 1.3, oy + 1.3, ox + 30.7, oy + 30.7, 3.4)), Y3, 1.0, box)
+    top, bot = ((178, 180, 190), (112, 114, 124)) if hover else ((156, 158, 168), (92, 94, 102))
+    fill_aa(cv, corpo, vgrad(top, bot, oy + 2, oy + 30), 1.0, box)
+    fill_aa(cv, minus(corpo, shifted(corpo, 1.6, 1.6)), (255, 255, 255), 0.50, box)
+    fill_aa(cv, minus(corpo, shifted(corpo, -1.6, -1.6)), (0, 0, 0), 0.45, box)
+    fill_aa(cv, inter(corpo, rrect(ox + 3, oy + 3, ox + 29, oy + 15, 3)), (255, 255, 255), 0.10, box)
+
+
+def icone_on(cv, ox, oy, k=1.0, box=None):
+    pts = [(ox + 8 * k, oy + 16.5 * k), (ox + 13.5 * k, oy + 22 * k), (ox + 24 * k, oy + 10 * k)]
+    glossy(cv, stroke(pts, 4.6 * k), (170, 255, 150), (26, 168, 56), oy + 9 * k, oy + 24 * k,
+           outline=(8, 62, 20), ow=1.1 * k, shadow=0.45, box=box, sx=k, sy=1.2 * k)
+
+
+def icone_off(cv, ox, oy, k=1.0, box=None):
+    cx, cy = ox + 16 * k, oy + 16 * k
+    anel = minus(circle(cx, cy, 10.6 * k), circle(cx, cy, 7.2 * k))
+    barra = inter(stroke([(cx - 7 * k, cy - 7 * k), (cx + 7 * k, cy + 7 * k)], 3.4 * k), circle(cx, cy, 8 * k))
+    glossy(cv, union(anel, barra), (255, 128, 112), (178, 22, 22), cy - 11 * k, cy + 11 * k,
+           outline=(84, 6, 6), ow=1.0 * k, shadow=0.45, box=box, sx=k, sy=1.2 * k)
+
+
+PH = {   # símbolos dos slots vazios da arma e da munição (8x7, amarelo apagado, em 2x)
     'arma': ['........', '########', '########', '.###.#..', '.##.....', '.##.....', '........'],
     'municao': ['..#..#..', '.###.###', '.###.###', '.###.###', '.###.###', '.###.###', '........'],
 }
 
 
-def placeholder(cv, x, y, rows):
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            if ch == '#':
-                cv.set(x + 4 + i, y + 4 + j, (Y0[0], Y0[1], Y0[2], 200))
+def icones_texture():
+    cv = Canvas(256, 256)
+    botao(cv, 0, 0, False)
+    botao(cv, 32, 0, True)
+    icone_on(cv, 64, 0, box=(64, 0, 96, 32))
+    icone_off(cv, 96, 0, box=(96, 0, 128, 32))
+    icone_on(cv, 128, 0, 0.5, box=(128, 0, 144, 16))
+    icone_off(cv, 144, 0, 0.5, box=(144, 0, 160, 16))
+    barra = Canvas(8, 82)
+    energy_full(barra, 0, 0, 8, 82)
+    blit(cv, upscale(opaco_alpha(barra), 2), 224, 0)
+    for nome in ('arma', 'municao'):
+        x, y = ICONES_TEX['ph_' + nome][:2]
+        p = Canvas(16, 16)
+        for j, row in enumerate(PH[nome]):
+            for i, ch in enumerate(row):
+                if ch == '#':
+                    p.set(4 + i, 4 + j, (Y0[0], Y0[1], Y0[2], 200))
+        blit(cv, upscale(p, 2), x + 2, y + 2)
+    for tipo in ('ia', 'alcance', 'eficiencia'):
+        x, y = ICONES_TEX['ph_' + tipo][:2]
+        # silhueta apagada do chip, na cor do tipo
+        blit(cv, chip(tipo, 1, marca=False), x + 2, y + 2, 0.38, tint=shade(CHIP[tipo]['glow'], 0.7)[:3])
+    opaco_alpha(cv).save(os.path.join(TEX, 'gui', 'torre_icones.png'))
+
+
+# ---------------------------------------------------------------- GUI (fundo 256x256)
+def cabecalho(cv, x, y, w, h=11):
+    cv.rect(x, y, w, h, K1)
+    for i in range(x, x + w):
+        cv.set(i, y + h - 1, Y0)
+        cv.set(i, y, K3)
+
+
+def painel(cv, x, y, w, h):
+    cv.rect(x, y, w, h, K1)
+    cv.frame(x, y, w, h, K0)
+    for i in range(x + 1, x + w - 1):
+        cv.set(i, y + h - 1, K3)
+
+
+def slot_upgrade(cv, x, y, tipo):
+    """Slot 18x18 no estilo dos chips: fundo de placa escura, bisel, faixa da cor do tipo e pinos dourados."""
+    base = shade(CHIP[tipo]['pcb'], 0.42)[:3]
+    cv.rect(x, y, 18, 18, base)
+    for i in range(18):
+        cv.set(x + i, y, K0)
+        cv.set(x, y + i, K0)
+        cv.set(x + i, y + 17, shade(CHIP[tipo]['pcb'], 1.3)[:3])
+        cv.set(x + 17, y + i, shade(CHIP[tipo]['pcb'], 1.3)[:3])
+    for i in range(3, 15):
+        cv.set(x + i, y + 1, shade(CHIP[tipo]['glow'], 0.55)[:3])
+    for px in range(4, 15, 2):            # contatos dourados embaixo
+        cv.set(x + px, y + 16, Y1)
+    for px, py in ((1, 1), (16, 1), (1, 16), (16, 16)):
+        cv.set(x + px, y + py, Y0)
 
 
 def gui_texture():
@@ -364,8 +660,9 @@ def gui_texture():
     W, H = g['size']
     cv = Canvas(256, 256)
     panel(cv, 0, 0, W, H, rnd)
-    hazard(cv, 4, 3, 150, 2)
-    hazard(cv, 4, H - 5, W - 8, 2)
+    hx, hy, hw, hh = g['header']
+    cabecalho(cv, hx, hy, hw, hh)
+    hazard(cv, 4, H - 4, W - 8, 2)
     # barra de energia
     ex, ey, ew, eh = g['energy_bar']
     cv.rect(ex - 1, ey - 1, ew + 2, eh + 2, K0)
@@ -375,23 +672,28 @@ def gui_texture():
     # linhas das faces
     for f in range(4):
         y = g['rows_y'] + g['row_h'] * f
-        cv.rect(g['row_letter_x'] - 3, y, 152, g['row_h'] - 2, K1)
-        cv.frame(g['row_letter_x'] - 3, y, 152, g['row_h'] - 2, K0)
+        x0 = g['row_x']
+        cv.rect(x0, y, g['row_w'], g['row_h'] - 1, K1)
+        cv.frame(x0, y, g['row_w'], g['row_h'] - 1, K0)
+        for i in range(x0 + 1, x0 + g['row_w'] - 1):
+            cv.set(i, y + g['row_h'] - 2, K3)
         slot(cv, g['row_slot_x'], y + 1)
-    # munição 3x3 e upgrades
+    # munição 3x3 e upgrades, cada um num painel com cabeçalho
+    for nome in ('ammo_panel', 'upg_panel'):
+        px, py, pw, ph = g[nome]
+        painel(cv, px, py, pw, ph)
+        cabecalho(cv, px + 1, py + 1, pw - 2)
     ax, ay = g['ammo']
-    cv.frame(ax - 2, ay - 2, 58, 58, Y0)
     for r in range(3):
         for c in range(3):
             slot(cv, ax + 18 * c, ay + 18 * r)
     ux, uy = g['upg']
-    cv.frame(ux - 2, uy - 2, 58, 22, Y1)
-    for i in range(3):
-        slot(cv, ux + 18 * i, uy)
-    # faixa das configurações e das informações
-    cv.rect(6, g['cfg1_y'] - 2, W - 12, 32, K1)
-    cv.rect(6, g['info_y'] - 2, W - 12, 29, K1)
-    cv.frame(6, g['info_y'] - 2, W - 12, 29, Y0)
+    for i, tipo in enumerate(('ia', 'alcance', 'eficiencia')):
+        slot_upgrade(cv, ux + 18 * i, uy, tipo)
+    # caixa das informações
+    ix, iy, iw, ih = g['info']
+    cv.rect(ix, iy, iw, ih, K1)
+    cv.frame(ix, iy, iw, ih, Y0)
     # inventário
     ix, iy = g['inv']
     for r in range(3):
@@ -400,10 +702,6 @@ def gui_texture():
     hx, hy = g['hotbar']
     for c in range(9):
         slot(cv, hx - 1 + 18 * c, hy - 1)
-    # regiões auxiliares
-    energy_full(cv, *g['tex_energy_full'])
-    for k, (x, y) in PH_POS.items():
-        placeholder(cv, x - 4 + 4, y - 4 + 4, PH[k])
     opaco(cv).save(os.path.join(TEX, 'gui', 'torre_monitoramento.png'))
 
 
@@ -421,6 +719,7 @@ def main():
         put(led(cor), 'torre_led_' + nome)
     models()
     itens()
+    icones_texture()
     gui_texture()
     print('torre: texturas e modelos em', ASSETS)
 

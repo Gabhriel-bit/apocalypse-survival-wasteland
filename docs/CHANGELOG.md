@@ -5,23 +5,27 @@
 Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no CurseForge).
 
 ### Torre de Monitoramento: defesa automática de base com as armas do TaCZ
-- **Máquina nova** `kubejs:torre_monitoramento` (Multiblocked2 + KubeJS, sem jar novo; `docs/TORRE.md`): 4 suportes
-  laterais (N, L, S, O), cada um com uma arma do TaCZ posta na GUI e desenhada no suporte (modelo 3D da própria
+- **Máquina nova** `kubejs:torre_monitoramento`, **Monitoring Tower** (Multiblocked2 + KubeJS, sem jar novo;
+  `docs/TORRE.md`): 4 suportes laterais (N, E, S, W), cada um com uma arma do TaCZ posta na GUI e desenhada no suporte (modelo 3D da própria
   arma), girando para o alvo, com recuo e som de tiro. Gasta FE o tempo todo (10 FE/t parada, 40 FE/t em combate,
   100 FE por tiro; buffer de 100k) e a munição da arma (balas soltas ou Ammo Box nos 9 slots). Energia e itens
   entram só por cima e por baixo.
 - **Só hostis**: nunca atira em jogador, pet, aldeão ou passivo (nem com eles na linha de fogo), nem através de
-  blocos (raycast); face com bloco encostado fica "Obstruída". Varredura a cada 10 ticks.
+  blocos (raycast); face com bloco encostado fica "Obstructed". Varredura a cada 10 ticks.
 - **Tiro de verdade do TaCZ** por um atirador falso por face: dano da arma, afixos e gemas do Apotheosis Modern
   Ragnarok (crítico, sangramento, fragilizar, ferida grave, dano de fogo...), revestimento de poção e durabilidade
   (TACZ: Durability) como na mão do jogador. Respeita carregador, tempo de recarga e ferrolho. RPG e
   lança-granadas não são aceitos na v1.
-- **Upgrades** (um slot de cada): Alcance Mk I–III (+8/+16/+24 blocos, base 16), Eficiência Mk I–III (15/30/45% das
-  balas da recarga não saem do estoque) e IA (capítulo 7: prioridade mais próximo / mais vida / mais rápido / mais
-  armadura). GUI com estado de cada face, liga/desliga por face, redstone e filtro de alvos.
+- **Upgrades** (um slot de cada), chips de circuito 32x32 com cor por tipo e marca de nível: **Range I–III**
+  (+8/+16/+24 blocos, base 16), **Efficiency I–III** (15/30/45% das balas da recarga não saem do estoque) e **AI
+  Targeting** (capítulo 7: prioridade Nearest / Strongest / Fastest / Armored), feitos da **Tower Upgrade Board**.
+- **GUI** com estado de cada face, liga/desliga geral e por face no estilo do Ammo Refill Card (ícone de check /
+  proibido em 3D, tooltip On/Off), redstone (Any / High / Low) e filtros de alvo (Zombie, Mutant, Other, Named),
+  medida para a fonte do pack sem nada sobreposto.
+- **Toda em inglês**, também com o jogo em pt_br: itens, GUI, estados, tooltips, Projeto, quests e página do JEI.
 - **Dono**: só quem colocou e o time dele (FTB Teams) abrem e quebram (admin no criativo também).
-- **Progressão**: receita com o novo **Projeto: Torre de Monitoramento** (catalisador), da quest "Planta da torre"
-  (Fortaleza, depois da 1ª arma; 4 quests novas), do sorteio de Projetos (`cap2_ok`) e do airdrop.
+- **Progressão**: receita com o novo **Blueprint: Monitoring Tower** (Projeto, catalisador), da quest "Tower
+  blueprint" (Fortaleza, depois da 1ª arma; 4 quests novas), do sorteio de Projetos (`cap2_ok`) e do airdrop.
 - **Correção** (`armas_eventos.js`): a ponte "Dano de projétil" do Apotheosis e o revestimento de poção das armas
   davam "redeclaration of var attacker" em todo acerto (`const` dentro do `try`) e nunca rodavam; agora usam `var`.
 - `pack/index.toml`: o hash de `mob_senses_hud.js` estava desatualizado desde o PR #22.
