@@ -1,5 +1,29 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.5.1 (em teste)
+
+Hotfix (branch `hotfix/26.12.5.1`): Immersive Vehicles removido a pedido do dono. Aviões continuam (Immersive Aircraft).
+
+### Mods (128 → 124)
+- Saíram o **Immersive Vehicles (MTS)** 25.0.0 e os 3 content packs que só existem por causa dele: **Official Content
+  Pack** V30, **Trin Civil Pack V4** 4.5.0 ("tcp V4") e **Trin Part Pack** 2.29.0. Nenhum outro mod dependia deles.
+- `config/mtsconfig.json` (combustíveis do TFMG nos motores do MTS) removido.
+
+### Receitas (`kubejs/server_scripts/projetos.js`)
+- Saíram as receitas de parafusos e vela de ignição do MTS feitas com peças do TFMG. O motor do Immersive Aircraft
+  continua pedindo vela e ferro fundido do TFMG.
+
+### Quests (capítulo 4 · Estradas Mortas, agora "Aviões e expedições")
+- Saíram as quests do Immersive Vehicles: Oficina de veículos, Bancos e chave inglesa, Pé na estrada e Posto de
+  gasolina (10 → 6 quests). A linha do Immersive Aircraft passa a depender direto de Combustíveis (capítulo 3), e a
+  Expedição (2.000 blocos) passa a depender do Primeiro voo. A Caixa industrial que vinha em "Pé na estrada" foi para
+  o Biplano. As quests que ficaram mantêm o ID, então o progresso delas continua valendo nos mundos existentes.
+- O stage `veiculo` (`progressao.js`) não é mais dado. "O sinal do Laboratório Zero" agora sugere levar um avião.
+
+### Mundos existentes
+- Veículos do MTS no mundo, itens `mts:` em inventários e baús e blocos colocados (bancadas, bomba de combustível,
+  decoração) somem ao carregar o mundo. Ao abrir o mundo, o Forge pode avisar que há conteúdo de mods ausentes.
+
 ## 26.12.5.0 (23/12/2026)
 
 Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`). Inclui todas as correções da 26.12.4.1 (Cast Iron sem Blaze Burner, Large Gunpowder Pile no Osmium Compressor, tutorial WASD desligado, GUI Scale 3 e a guarda contra o crash do The Hordes); veja a seção 26.12.4.1 abaixo.

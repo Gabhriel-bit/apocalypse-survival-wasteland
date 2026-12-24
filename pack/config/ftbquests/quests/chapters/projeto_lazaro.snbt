@@ -153,7 +153,7 @@
 		}
 		{
 			dependencies: ["64A404D4D2FB3959"]
-			description: ["A bússola do sinal aponta para o Laboratório Zero (entre 3.500 e 4.000 blocos do spawn: leve um veículo ou avião e combustível). Leve armas tier 4, muita munição, vacinas e blocos."]
+			description: ["A bússola do sinal aponta para o Laboratório Zero (entre 3.500 e 4.000 blocos do spawn: leve um avião e combustível). Leve armas tier 4, muita munição, vacinas e blocos."]
 			id: "87CE803280DF2DDE"
 			rewards: [
 				{ id: "F56B8598C893670F", type: "xp", xp: 1000 }
