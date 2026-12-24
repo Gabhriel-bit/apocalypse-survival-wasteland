@@ -56,5 +56,8 @@
   "tooltip.kubejs.ammo_matrix_recipe.cor": "Color code: %s",
   "tooltip.kubejs.ammo_matrix_recipe.uso": "Goes in the Ammo Matrix recipe slot; used up each batch.",
   "item.kubejs.ammo_refill_card": "Ammo Refill Card",
-  "tag.item.kubejs.ammo_refill_ui": "Ammo Refill Card (interface)"
+  "tag.item.kubejs.ammo_refill_ui": "Ammo Refill Card (interface)",
+  "text.apotheosis.category.apocalypse:amuleto": "Amuleto",
+  "text.apotheosis.category.apocalypse:amuleto.plural": "Amuletos",
+  "gem_class.amuleto": "Amuleto"
 }

@@ -56,5 +56,9 @@
   "tooltip.kubejs.ammo_matrix_recipe.cor": "Código de cor: %s",
   "tooltip.kubejs.ammo_matrix_recipe.uso": "Vai no slot de receita da Ammo Matrix; é consumida a cada lote.",
   "item.kubejs.ammo_refill_card": "Ammo Refill Card",
-  "tag.item.kubejs.ammo_refill_ui": "Ammo Refill Card (interface)"
+  "tag.item.kubejs.ammo_refill_ui": "Ammo Refill Card (interface)",
+  "item.kubejs.amuleto_alerta": "Amuleto de Alerta",
+  "text.apotheosis.category.apocalypse:amuleto": "Amuleto",
+  "text.apotheosis.category.apocalypse:amuleto.plural": "Amuletos",
+  "gem_class.amuleto": "Amuleto"
 }

@@ -1,0 +1,235 @@
+// Apocalypse Survival - Amuleto de Alerta (26.12.6.0).
+// Item do slot "Amuleto" (charm) do Curios. Só com ele equipado aparece o painel "Caution / Noise / Light" do Mob
+// Senses (o desenho do painel fica em mob_senses_hud.js; sem o amuleto o painel fica escondido).
+//
+// Apotheosis 7.4.8 não conhece os slots do Curios: os afixos e as gemas só valem na armadura e nas mãos. Este script:
+//  1) registra a categoria de saque "apocalypse:amuleto" só para este item (raridade, afixos, sockets e gemas na
+//     Mesa de Reforja, na mesa de ferreiro e no Sigilo de Socket como qualquer item do Apotheosis);
+//  2) passa os atributos dos afixos e das gemas para o slot do Curios (CurioAttributeModifierEvent), com UUID por slot;
+//  3) passa as habilidades (redução de dano e efeitos ao levar dano/atacar), que o Apotheosis só lê da armadura e das
+//     mãos (LivingHurtEvent no servidor).
+// A categoria não tem slot do vanilla: segurar o amuleto na mão não dá bônus nenhum.
+// Os afixos e as gemas que aceitam "apocalypse:amuleto" estão em kubejs/data/apotheosis (scripts/gen_amuleto_apotheosis.py).
+// Só 1 amuleto por jogador (o pack tem 2 slots de amuleto: kubejs/data/apocalypse/curios/slots/charm.json).
+// Receita: server_scripts/amuleto_alerta.js. Teste: test/server/kubejs/server_scripts/zz_teste_amuleto.js.
+
+const AMULETO_ID = 'kubejs:amuleto_alerta'
+const AMULETO_CATEGORIA = 'apocalypse:amuleto'
+
+StartupEvents.registry('item', event => {
+  event.create('amuleto_alerta')
+    .displayName('Amuleto de Alerta')
+    .texture('kubejs:item/amuleto_alerta')
+    .maxStackSize(1)
+    .rarity('uncommon')
+    .tag('curios:charm')
+    .tooltip('§7Microfone, fotocélula e uma válvula: sente o que os zumbis sentem.')
+    .tooltip('§bNo slot de Amuleto (Curios): §fmostra o painel Caution / Noise / Light.')
+    .tooltip('§8Sem ele equipado o painel fica escondido. Só 1 por jogador.')
+    .tooltip('§8Aceita raridade, afixos, sockets e gemas do Apotheosis (Mesa de Reforja).')
+})
+
+const AM = {
+  ok: false,
+  falhou: false,
+  item: null,
+  cat: null,
+  proxy: null,
+  C: null
+}
+
+function amCarregar() {
+  if (AM.ok) return true
+  if (AM.falhou) return false
+  try {
+    AM.C = {
+      Curios: Java.loadClass('top.theillusivec4.curios.api.CuriosApi'),
+      AffixHelper: Java.loadClass('dev.shadowsoffire.apotheosis.adventure.affix.AffixHelper'),
+      SocketHelper: Java.loadClass('dev.shadowsoffire.apotheosis.adventure.socket.SocketHelper'),
+      LootCategory: Java.loadClass('dev.shadowsoffire.apotheosis.adventure.loot.LootCategory'),
+      EquipmentSlot: Java.loadClass('net.minecraft.world.entity.EquipmentSlot'),
+      Modifier: Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier'),
+      UUID: Java.loadClass('java.util.UUID'),
+      Result: Java.loadClass('net.minecraftforge.eventbus.api.Event$Result')
+    }
+    AM.item = Item.of(AMULETO_ID).getItem()
+    // As botas de ferro emprestam a categoria "boots" (slot dos pés) para o AttributeAffix montar o modificador; o
+    // modificador final é recriado com o UUID do slot do Curios.
+    AM.proxy = Item.of('minecraft:iron_boots')
+    AM.ok = true
+    return true
+  } catch (e) {
+    AM.falhou = true
+    console.error('Amuleto de Alerta: classes do Curios/Apotheosis não carregaram: ' + e)
+    return false
+  }
+}
+
+// A categoria precisa existir antes de o servidor ler os afixos e as gemas (datapack); o item precisa existir para o
+// Ingredient (o teste do Ingredient é Java puro, sem chamar o Rhino a cada LootCategory.forItem).
+StartupEvents.postInit(event => {
+  try {
+    if (!amCarregar()) return
+    if (AM.C.LootCategory.byId(AMULETO_CATEGORIA) == null) {
+      AM.cat = AM.C.LootCategory.register(null, AMULETO_CATEGORIA, Ingredient.of(AMULETO_ID), AM.C.LootCategory.NONE.getSlots())
+    } else {
+      AM.cat = AM.C.LootCategory.byId(AMULETO_CATEGORIA)
+    }
+    console.info('Amuleto de Alerta: categoria do Apotheosis ' + AMULETO_CATEGORIA + ' registrada')
+  } catch (e) {
+    console.error('Amuleto de Alerta: falha ao registrar a categoria do Apotheosis: ' + e)
+  }
+})
+
+function amEhAmuleto(stack) {
+  return stack != null && !stack.isEmpty() && AM.item != null && stack.getItem() == AM.item
+}
+
+// Amuletos nos slots do Curios: lista JS de { stack, slot, index } (vazia se o Curios não respondeu).
+// Só os slots que aceitam o amuleto ("charm" pela tag; "curio" é o slot genérico). Percorre à mão: findCurios(Item)
+// é ambíguo para o Rhino e o mapa getCurios() é imutável (o Rhino não consegue iterar).
+const AM_SLOTS = ['charm', 'curio']
+function amEquipados(entity) {
+  let saida = []
+  if (entity == null || !amCarregar()) return saida
+  let opt = AM.C.Curios.getCuriosInventory(entity).resolve()
+  if (!opt.isPresent()) return saida
+  for (let k = 0; k < AM_SLOTS.length; k++) {
+    let sh = opt.get().getStacksHandler(AM_SLOTS[k])
+    if (!sh.isPresent()) continue
+    let pilhas = sh.get().getStacks()
+    for (let i = 0; i < pilhas.getSlots(); i++) {
+      let st = pilhas.getStackInSlot(i)
+      if (amEhAmuleto(st)) saida.push({ stack: st, slot: AM_SLOTS[k], index: i })
+    }
+  }
+  return saida
+}
+
+// Usado pelo painel do Mob Senses (cliente) e pelo teste (servidor).
+global.amuletoAlertaEquipado = function (entity) {
+  return amEquipados(entity).length > 0
+}
+
+// UUID estável por slot + afixo/gema (o Curios tira e põe os modificadores pelo UUID).
+function amHash32(s, semente) {
+  let h = semente >>> 0
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 16777619) >>> 0
+  }
+  return h >>> 0
+}
+function amUuid(chave) {
+  let hex = ''
+  let sementes = [2166136261, 3735928559, 305419896, 2654435769]
+  for (let i = 0; i < 4; i++) hex += ('00000000' + amHash32(chave, sementes[i]).toString(16)).slice(-8)
+  return AM.C.UUID.fromString(hex.substring(0, 8) + '-' + hex.substring(8, 12) + '-' + hex.substring(12, 16) + '-' + hex.substring(16, 20) + '-' + hex.substring(20, 32))
+}
+
+// Chama cb(atributo, modificador, chave) para cada atributo dos afixos e das gemas do amuleto.
+function amModificadores(stack, cb) {
+  let afixos = AM.C.AffixHelper.getAffixes(stack)
+  let it = afixos.values().iterator()
+  while (it.hasNext()) {
+    let inst = it.next()
+    if (!inst.isValid()) continue
+    let chave = 'afixo/' + inst.affix().getId()
+    inst.affix().get().addModifiers(AM.proxy, inst.rarity().get(), inst.level(), AM.C.EquipmentSlot.FEET, (attr, mod) => cb(attr, mod, chave))
+  }
+  let gemas = AM.C.SocketHelper.getGems(stack)
+  for (let i = 0; i < gemas.size(); i++) {
+    let gi = gemas.get(i)
+    if (!gi.isValid()) continue
+    let bonus = gi.gem().get().getBonus(gi.cat(), gi.rarity().get())
+    if (!bonus.isPresent()) continue
+    let chave = 'gema/' + i
+    bonus.get().addModifiers(gi.gemStack(), gi.rarity().get(), (attr, mod) => cb(attr, mod, chave))
+  }
+}
+global.amuletoAlertaModificadores = function (stack) {
+  let saida = []
+  if (!amCarregar() || !amEhAmuleto(stack)) return saida
+  amModificadores(stack, (attr, mod, chave) => saida.push({ attr: attr, mod: mod, chave: chave }))
+  return saida
+}
+
+// 2) atributos no slot do Curios
+ForgeEvents.onEvent('top.theillusivec4.curios.api.event.CurioAttributeModifierEvent', event => {
+  try {
+    let stack = event.getItemStack()
+    if (!amCarregar() || !amEhAmuleto(stack)) return
+    let base = String(event.getUuid())
+    let n = 0
+    amModificadores(stack, (attr, mod, chave) => {
+      n++
+      event.addModifier(attr, new AM.C.Modifier(amUuid(base + '/' + chave + '/' + n), mod.getName(), mod.getAmount(), mod.getOperation()))
+    })
+  } catch (e) {
+    console.error('Amuleto de Alerta: atributos do Apotheosis no slot do Curios falharam: ' + e)
+  }
+})
+
+// 3) habilidades: redução de dano e efeitos ao levar dano (vítima com amuleto) e ao atacar (atacante com amuleto)
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', event => {
+  try {
+    if (AM.falhou) return
+    let vitima = event.getEntity()
+    let src = event.getSource()
+    let atacante = src.getActual() // DamageSource.getEntity() no KubeJS
+    let vitimaJogador = vitima != null && vitima.isPlayer()
+    let atacanteJogador = atacante != null && atacante.isPlayer() && atacante != vitima
+    if (!vitimaJogador && !atacanteJogador) return
+    if (vitimaJogador) {
+      let lista = amEquipados(vitima)
+      if (lista.length > 0) {
+        let dano = event.getAmount()
+        for (let k = 0; k < lista.length; k++) {
+          let stack = lista[k].stack
+          let gemas = AM.C.SocketHelper.getGems(stack)
+          dano = gemas.onHurt(src, vitima, dano)
+          if (atacante != null && atacante.isLiving()) gemas.doPostHurt(vitima, atacante)
+          let it = AM.C.AffixHelper.getAffixes(stack).values().iterator()
+          while (it.hasNext()) {
+            let inst = it.next()
+            if (!inst.isValid()) continue
+            dano = inst.onHurt(src, vitima, dano)
+            if (atacante != null && atacante.isLiving()) inst.doPostHurt(vitima, atacante)
+          }
+        }
+        event.setAmount(dano)
+      }
+    }
+    if (atacanteJogador && vitima != null) {
+      let lista = amEquipados(atacante)
+      for (let k = 0; k < lista.length; k++) {
+        let stack = lista[k].stack
+        AM.C.SocketHelper.getGems(stack).doPostAttack(atacante, vitima)
+        let it = AM.C.AffixHelper.getAffixes(stack).values().iterator()
+        while (it.hasNext()) {
+          let inst = it.next()
+          if (inst.isValid()) inst.doPostAttack(atacante, vitima)
+        }
+      }
+    }
+  } catch (e) {
+    console.error('Amuleto de Alerta: habilidades do Apotheosis falharam: ' + e)
+  }
+})
+
+// Só 1 amuleto por jogador (os afixos somariam nos 2 slots de amuleto).
+ForgeEvents.onEvent('top.theillusivec4.curios.api.event.CurioEquipEvent', event => {
+  try {
+    if (!amCarregar() || !amEhAmuleto(event.getStack())) return
+    let ctx = event.getSlotContext()
+    let lista = amEquipados(ctx.entity())
+    for (let k = 0; k < lista.length; k++) {
+      if (lista[k].slot != String(ctx.identifier()) || lista[k].index != ctx.index()) {
+        event.setResult(AM.C.Result.DENY)
+        return
+      }
+    }
+  } catch (e) {
+    console.error('Amuleto de Alerta: checagem de 1 por jogador falhou: ' + e)
+  }
+})
