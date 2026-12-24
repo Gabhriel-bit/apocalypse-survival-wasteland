@@ -1,6 +1,47 @@
 # Changelog — Apocalypse Survival
 
-## 26.12.6.0 (em andamento)
+## 26.12.6.0 (em teste)
+
+Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no CurseForge).
+
+### Amuleto de Alerta: o painel Caution / Noise / Light do Mob Senses não vem mais ligado
+- **Item novo** `kubejs:amuleto_alerta` ("Amuleto de Alerta", `startup_scripts/amuleto_alerta.js`, textura de
+  `scripts/gen_amuleto_art.py`): vai num slot de **Amuleto** (charm) do Curios (tag `curios:charm`). Só com ele
+  equipado o painel do Mob Senses aparece; sem ele o painel fica escondido desde o primeiro quadro (antes ele vinha
+  sempre). `mob_senses_hud.js` desliga o desenho do mod a cada quadro e só desenha o painel (escala 0,6, como na
+  26.12.5.0) com o amuleto num slot do Curios. Funciona em multiplayer sem pacote próprio: o Curios já sincroniza os
+  slots do jogador com o cliente dele. O `/mshud on|off`, o `enabled=` do cliente e o `allow_client_hud` do servidor
+  continuam valendo. Se o desenho em escala falhar, cai para o painel original do mod, ainda só com o amuleto.
+  Usa `var` dentro do evento (correção da 26.12.5.1, PR #19).
+- **Slots**: o LSO dá 1 slot de Amuleto ao jogador; o pack soma mais 1 (`data/apocalypse/curios/slots/charm.json`,
+  `operation: ADD`), para o amuleto não brigar com o Potion Charm do Apotheosis nem com o kit de primeiros socorros
+  do LSO. **Só 1 Amuleto de Alerta por jogador** (`CurioEquipEvent` recusa o segundo).
+- **Receita** (bancada, `server_scripts/amuleto_alerta.js`, id `apocalypse:amuleto_alerta`): 1 linha em cima,
+  chapa de cobre + válvula eletrônica + chapa de cobre no meio, 1 redstone embaixo. Pede a prensa e a lixa do
+  Create (capítulo 2): dá para ter antes ou logo depois da 1ª horda.
+- **Apotheosis 7.4.8** (sem mod novo): o mod só aplica afixos e gemas na armadura e nas mãos. O script registra a
+  categoria de saque `apocalypse:amuleto` (só este item, sem slot do vanilla: na mão não dá nada) e:
+  - **raridade e afixos** na Mesa de Reforja e no saque do Apotheosis: 17 afixos de armadura passam a aceitar o
+    amuleto (`scripts/gen_amuleto_apotheosis.py` grava as cópias em `kubejs/data/apotheosis/affixes/armor/`):
+    atributos Abençoado (vida), Afortunado (sorte), Ferroforjado (armadura), Espiritual (cura recebida), Robusto
+    (repulsão), Tocado pelo Aço (resistência) e Levado pelo Vento (velocidade); habilidades de redução de dano
+    (explosão, físico, fogo, queda, magia) e de efeito ao levar dano (cegueira em quem bateu, resistência,
+    vitalidade, velocidade, cura). Comum a mítico sem erro de "Failed to execute LootRule";
+  - **sockets e gemas**: 14 gemas ganham um bônus de classe "Amuleto" igual ao bônus de armadura delas
+    (`kubejs/data/apotheosis/gems/`); Terra, Realeza, Endersurge, Matamagos e Inferno (sem bônus de atributo) não
+    entram no amuleto;
+  - os atributos dos afixos e das gemas valem no slot do Curios (`CurioAttributeModifierEvent`, UUID estável por
+    slot, aparecem no tooltip "Quando usado como Amuleto" e no painel de atributos do Apothic Attributes); as
+    habilidades passam pelo `LivingHurtEvent` (o Apotheosis só lê armadura e mãos).
+- **Quests**: "Amuleto de Alerta" no capítulo 2 (depois de "Válvula eletrônica") e "Barulho e luz" no Manual de
+  sobrevivência explicam o painel, o slot, a receita e o Apotheosis (`scripts/gen_quests.py`; 267 quests).
+- **Prévias**: `scripts/preview_amuleto.py` (projeção a partir de um print: painel antes, sem e com o amuleto; item,
+  receita, slots e tooltip).
+- **Teste** novo `zz_teste_amuleto.js` (servidor de teste): 50 verificações, 0 falhas (item, tag, receita, 2 slots,
+  painel sem/com amuleto, 1 por jogador, categoria, afixos de comum a mítico, atributos entrando e saindo do slot sem
+  vazar, nada na mão, gema Guardião encaixada dando armadura, Bloqueador reduzindo golpe físico, Ligeiro dando
+  Velocidade). Suítes antigas sem falhas: progressão 136, Ammo Refill 123, CobbleGen 104, Lázaro 165; KubeJS 11/11
+  startup e 29/29 server sem erros, também depois de `/reload`.
 
 ### Texturas "Cidade morta" no lugar do visual medieval — `docs/proposta-texturas-apocalipse.md`
 - **Por quê:** o Ashen 16x se descreve como "a medieval-fantasy take on Minecraft". Ele trocava 98% dos blocos e a GUI
