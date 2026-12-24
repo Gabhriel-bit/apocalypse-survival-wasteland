@@ -1,0 +1,80 @@
+# Mapa, zonas de risco e estruturas (item 231, fase A — 26.12.5.1)
+
+Proposta completa em `docs/proposta-item231-mapa-exploracao.md`. Esta é a parte que já está no pack. Nenhum mod
+novo; só configs, datapack (`kubejs/data`) e KubeJS.
+
+## Zonas de risco
+
+A distância conta a partir de **(0,0)** e é "quadrada": o maior entre |x| e |z| (o mesmo formato da caixa do In
+Control). Só vale no Overworld.
+
+| Zona | Distância | Vida × | Dano × | Elite | In Control |
+|---|---|---|---|---|---|
+| Z0 Abrigo | 0–399 | 0,80 | 0,80 | — | metade dos spawns naturais de zumbi é negada (`random 0.5`) |
+| Z1 Subúrbio | 400–1.199 | 1,00 | 1,00 | — | normal |
+| Z2 Cidade | 1.200–2.499 | 1,15 | 1,10 | +5 p.p. | normal |
+| Z3 Zona vermelha | 2.500+ | 1,35 | 1,20 | +10 p.p. e tier +1 | normal |
+
+- **Vida e dano**: multiplicam o que o dia já deu (`(1 + bônus do dia) × zona`). Ex.: dia 100 em Z3 = vida
+  (1 + 1,0) × 1,35 = 2,7× a base. Na Z0, no começo do jogo, o zumbi fica abaixo do normal (0,8×).
+- **Elite**: a chance do dia (`DIF_ELITES`) mais a da zona; na Z3 o tier sorteado sobe 1 (até 5).
+- **Hordas**: os zumbis do The Hordes (`hordes:*`) não entram na regra de −50% da Z0 (a horda continua cheia), mas
+  recebem o multiplicador da zona como qualquer zumbi.
+- O zumbi guarda a zona em que nasceu em `persistentData.apoc_dif_zona`.
+
+**Como mudar** (o dono ainda vai decidir o tamanho da Z0):
+1. `kubejs/server_scripts/dificuldade.js`, constante `DIF_ZONAS` no topo: distância máxima, vida, dano, elite e tier
+   de cada zona.
+2. Se mudar a Z0, mude também `config/incontrol/areas.json` (`dimx` e `dimz` = a distância da Z0; a caixa vai de
+   −dimx a +dimx). O autoteste (`apoc_selftest`) falha se os dois não baterem.
+3. Para tirar o −50% da Z0: apague a regra com `"area": "apoc_z0"` em `config/incontrol/spawn.json` (a 2ª).
+
+## Estruturas: só zumbis
+
+| Mod | O que mudou | Arquivo |
+|---|---|---|
+| Lost Cities (+ LCMT) | spawners das cidades: zumbi, husk, zumbi aldeão e crawler (antes zumbi/esqueleto/aranha e blaze/bruxa) | `kubejs/data/lostcities/lostcities/conditions/easymobs.json`, `hardmobs.json` |
+| Structory | aldeões, illagers, bruxa e creeper das ruínas e assentamentos: pools vazios | `kubejs/data/structory/worldgen/template_pool/entities/...` |
+| Structory | mansão (`old_manor`) e ruína da floresta densa: os spawners de aranha viram ar (processor `minecraft:rule` no pool); o pool da aranha solta ficou vazio | `.../harvest/manor/main.json`, `ruin.json`, `harvest/old_manor/spider.json` |
+| Qualquer mod e o vanilla | spawner que não é de zumbi (masmorra, mina abandonada, spawners de pillager embaixo da terra) vira spawner de zumbi quando o chunk carrega; vale também para mundos existentes | `kubejs/startup_scripts/spawners_zumbi.js` |
+| Big Lost City | os spawners já eram de zumbi; os 2 creepers fixos do armazém (`warehouselt.nbt`) são barrados pela regra `onjoin` do In Control (hostil que não é zumbi não entra) | — |
+
+Sobra (aceito na fase A): aranhas fixas no telhado da mansão do Structory (`roof1-3.nbt`) e o golem/aldeões do
+assentamento grande também são entidades dentro da estrutura. As aranhas são barradas pelo In Control; aldeões e
+golem não são hostis e continuam aparecendo no `outcast_villager` grande.
+
+Mudanças de estrutura e de spawner valem só em **chunks novos** (mundo novo ou área ainda não explorada).
+
+## Loot por tipo de prédio
+
+Tabelas e grupos em `docs/LOOT_ESTRUTURAS.md` (gerado por `scripts/gen_loot_estruturas.py`). Resumo:
+
+- 14 tipos (`apocalypse:chests/<tipo>`): casa, apartamento, porão, escritório, cofre, mercado, loja, fábrica,
+  laboratório, posto, restaurante, túnel, esconderijo e militar.
+- As tabelas de Lost Cities, LCMT, Big Lost City, Structory, Cinch's e Radio Towers foram trocadas por uma referência
+  ao tipo certo. Saíram totem, maçã encantada e diamante.
+- Lost Cities: `conditions/chestloot.json` roteia por part/andar/porão (posto, restaurante e cabana do LCMT, túnel de
+  trem, porão, andares altos = escritório; o resto = apartamento).
+- Portões: arma e munição T2 só com o capítulo 3; T3 com o capítulo 5 **e** dia 180; T4 nunca em baú. Remédios fortes
+  e granadas por dia. Projetos com a mesma regra do `progressao.js`. O fragmento de coração do LSO está no grupo raro.
+- Loot muda nos baús ainda não abertos (cada jogador tem o seu, pelo Lootr); não precisa de mundo novo.
+
+## Sons, baús e logo
+
+- **Sound Physics Remastered** (`config/sound_physics_remastered/soundphysics.properties`): 20 raios de reverb, 3
+  quicadas, 10 raios de oclusão, distância 2,0 e processamento até 128 blocos. `sound_rates.properties`: no máximo
+  2–4 gemidos/passos de zumbi por tick com reverb (o resto toca sem o efeito).
+- **Presence Footsteps** (`config/presencefootsteps/userconfig.json`): volume 65 e no máximo 20 entidades com passos.
+- **AmbientSounds**: sem mudança (volume 1).
+- **Lootr** (`config/lootr-client.toml`): `vanilla_textures = true`, os baús de loot usam a textura do resource
+  pack. Perde-se o aviso visual de "já aberto".
+- **Logo do menu**: `minecraft.png` 1024×256 próprio no pack "Apocalypse Survival - Ambiente" (gerado por
+  `scripts/gen_logo.py`), sem o "Java Edition". O Ambiente fica acima do LAST DAYS, então este logo vence o dele.
+
+## Outros
+
+- **Immersive Aircraft** (`config/immersive_aircraft.json`, arquivo completo com `"version": 1`): só gasolina
+  (16.000), diesel (12.000) e querosene (24.000) do TFMG; `acceptVanillaFuel` desligado (nada de carvão, lava ou pó
+  de blaze).
+- **Simple Hearts** (`kubejs/data/minecraft/loot_tables/entities/zombie.json`): coração e pedaço de coração podre só
+  caem quando o jogador mata o zumbi (`killed_by_player`).
