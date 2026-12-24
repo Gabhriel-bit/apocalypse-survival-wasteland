@@ -7,6 +7,8 @@
 // deslocado em direção ao canto superior esquerdo.
 // Se algo falhar (versão nova do mod, classe renomeada), o script devolve o painel original e para.
 // ForgeEvents só existe no startup; o evento de renderização só existe no cliente.
+// Dentro do evento é var, não const/let: o Rhino do KubeJS acusa "redeclaration of var" de const dentro de try numa
+// função chamada várias vezes (aconteceu na 26.12.5.0: o painel voltava ao tamanho original no primeiro quadro).
 
 const MS_ESCALA = 0.6
 
@@ -16,7 +18,7 @@ if (Platform.isClientEnvironment()) {
 
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', event => {
     if (!msAtivo) return
-    let hud = null
+    var hud = null
     try {
       if (MS == null) {
         MS = {
@@ -26,18 +28,18 @@ if (Platform.isClientEnvironment()) {
           mc: Java.loadClass('net.minecraft.client.Minecraft')
         }
       }
-      const mc = MS.mc.getInstance()
-      const cfg = MS.mod.clientSettings()
+      var mc = MS.mc.getInstance()
+      var cfg = MS.mod.clientSettings()
       if (cfg.file() == null) return // o próprio mod ainda não leu o arquivo do cliente: deixa o primeiro quadro com ele
       hud = MS.mod.hud()
       hud.setEnabled(false) // o listener do mod para de desenhar; quem desenha agora é este script
       if (mc.player == null || mc.level == null || mc.options.hideGui || mc.options.renderDebug) return
       if (!cfg.enabled() || mc.player.isSpectator()) return
-      const link = MS.mod.serverLink()
+      var link = MS.mod.serverLink()
       if (link.connected() && !link.allowClientHud()) return // servidor travou o HUD (fair-play)
       MS.mod.setLocalPlayerId(mc.player.getUuid())
       MS.overlay.samplePlayer(mc.player, mc.level, hud, mc.getSingleplayerServer() == null)
-      const g = event.getGuiGraphics()
+      var g = event.getGuiGraphics()
       g.pose().pushPose()
       try {
         g.pose().scale(MS_ESCALA, MS_ESCALA, 1)
