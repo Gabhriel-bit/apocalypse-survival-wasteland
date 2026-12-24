@@ -66,7 +66,7 @@ hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "aee92365c1c7231e50fe51e0dad5b7a88397595fdcf2c5770db225279d2d9342"
+hash = "48c0b66509a034cdb7a3d7eca069fa413178a24be782018518c6d9f9483cf77b"
 
 [[files]]
 file = "config/dynamic_fps.json"
@@ -1489,6 +1489,10 @@ hash = "b03046c3457090d684ec32cf766b066f309c88e7ed558318acef4d6915e315fe"
 metafile = true
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/models/block/lily_pad.json"
+hash = "8167a89f34e72317d47e191d79db32eb33317a69b0b99fd87ad871464225c5f2"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/colormap/foliage.png"
 hash = "b4a4a1b1d55072275cc64a61a995835f97c7189d8cc22fb4b439c6d769fa5a7c"
 
@@ -1505,23 +1509,13 @@ file = "resourcepacks/Apocalypse Survival - Ambiente/pack.png"
 hash = "a7a0e778a9df87826676a891b28a86e214c141f37b335d628594089f8e837f59"
 
 [[files]]
-file = "resourcepacks/ashen-16x.pw.toml"
-hash = "419237f14326dd967eb1926af9053873cdeba403359fec989cfc250716cba926"
+file = "resourcepacks/apocalypse-gui.pw.toml"
+hash = "00153b49d0f151e496a16277e6e0f5f3ece7d79b0630e449ffa41ace7f362818"
 metafile = true
 
 [[files]]
-file = "resourcepacks/fusion-block-transitions.pw.toml"
-hash = "3d5152df2501abf43532d7d3428c07090082cbbe5893a0d174caceff5ee9f7a0"
-metafile = true
-
-[[files]]
-file = "resourcepacks/fusion-connected-blocks.pw.toml"
-hash = "1939e0bb5fc6f9fcf22800c96b663034078f02c3b9b3532b876693f8bc6488e0"
-metafile = true
-
-[[files]]
-file = "resourcepacks/fusion-connected-glass.pw.toml"
-hash = "b5adc604f7875ced2804536228739046b56ec384d46bd31077025ed4ab21c528"
+file = "resourcepacks/last-days.pw.toml"
+hash = "5ec706de28e3bfd77aa1ce3250a671cd04f1ff0284f440539940d38494b5b919"
 metafile = true
 
 [[files]]
@@ -1535,18 +1529,13 @@ hash = "65b91c7c913f52dd44a88643f685e3ffe06a75b4a2ef0d6c2b794f457c8cad88"
 metafile = true
 
 [[files]]
-file = "resourcepacks/realistic-woods.pw.toml"
-hash = "a0012c82f0f81a590e2f46bbc938be9d6c2e3c40f2b8138685a99b78f19a1b09"
-metafile = true
-
-[[files]]
 file = "resourcepacks/tissous-zombie-pack-optifine-1-7x-1-20.pw.toml"
 hash = "d6659cf4b15cb7d52b46cdfc3a7884ca0799f522940498b83284ce10cf77686c"
 metafile = true
 
 [[files]]
 file = "shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt"
-hash = "210693d387c461a3072145e1d9d15f2fcf83502cef6c5e3346e7bff0f8c93a36"
+hash = "7b635091030c52b8be8c1c5907dad91e26f4fb531c70afcb12152318d2fad807"
 
 [[files]]
 file = "shaderpacks/complementary-unbound.pw.toml"

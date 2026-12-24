@@ -1,5 +1,50 @@
 # Changelog — Apocalypse Survival
 
+## 26.12.6.0 (em andamento)
+
+### Texturas "Cidade morta" no lugar do visual medieval — `docs/proposta-texturas-apocalipse.md`
+- **Por quê:** o Ashen 16x se descreve como "a medieval-fantasy take on Minecraft". Ele trocava 98% dos blocos e a GUI
+  (moldura de pedra entalhada), e o mundo ficava com cara de castelo, não de fim do mundo. O dono escolheu a opção A
+  da proposta (prévias e comparação em `dist/preview-texturas-apocalipse/`).
+- **Resource packs ligados por padrão** (`config/defaultoptions/options.txt`, só em instalação nova), de baixo para
+  cima:
+  1. Motschen's Better Leaves 9.6
+  2. **LAST DAYS 32x** (novo; CurseForge 53922, arquivo 4629817, CC BY-NC-SA): pack pós-apocalíptico completo.
+     Concreto vira chapa rebitada, vidro ganha tela de arame, madeira escura e podre, pedra e terra sujas, mobs e
+     sons novos e trilha sonora própria (mantida a pedido do dono).
+  3. Mekanism CTM (Fusion) 1.1
+  4. **Apocalypse Gui 1.0.0** (novo; CurseForge 1283450): GUI de concreto manchado de sangue e musgo, com telas do
+     vanilla, TaCZ, Legendary Survival Overhaul, Sophisticated e Curios.
+  5. Apocalypse Survival - Ambiente (grama e folhas secas)
+  6. Tissou's Zombie Pack 2.7 (no topo: os zumbis continuam dele, com textura e som)
+- **Saem:** Ashen 16x, Realistic Woods, Fusion Connected Glass, Fusion Connected Blocks e Fusion Block Transitions.
+  Os três do Fusion desenhavam vidro, blocos e grama no estilo vanilla limpo por cima do LAST DAYS. O mod Fusion fica,
+  por causa do Mekanism CTM. Resource packs: 9 → 6. Mods: sem mudança.
+- **Arquivo de 1.19:** o LAST DAYS só tem arquivo marcado para 1.19 (pack_format 9). Ele carrega normalmente na
+  1.20.1 e está em `incompatibleResourcePacks` no `options.txt`: sem isso, o Minecraft o tiraria da lista na
+  primeira abertura e mostraria o aviso de versão. O packwiz aceitou o arquivo, e o `manifest.json` do export do
+  CurseForge o referencia como os outros (arquivo aprovado no CF e com distribuição liberada).
+- **Shader, perfil "céu poluído"** (`shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`), valores conferidos contra as
+  listas do `lib/common.glsl` do r5.10.1:
+  - Neblina no máximo (`ATM_FOG_MULT` 0,80 → 0,95) e mais perto (`ATM_FOG_DISTANCE` 70 → 45).
+  - Cores lavadas: saturação 0,80 → 0,65 e vibração 0,85 → 0,70.
+  - Céu de dia amarelado de poeira (`ATM_NOON` 1,10/0,95/0,75), nascer do sol cor de ferrugem
+    (`ATM_MORNING` 1,10/0,85/0,60) e sol mais fraco (`LIGHT_NOON_I` 0,85 → 0,80).
+  - Nuvens cor de fuligem (`CLOUD_R/G/B` 75/75/80 → 85/80/65).
+  - Poças na chuva (`RAIN_PUDDLES=1`).
+- **Correção no Ambiente:** o modelo de vitória-régia do LAST DAYS aponta a partícula para uma textura que não existe
+  no pack (`item/custom_items/lily_pad`), e quebrar uma vitória-régia soltaria partículas roxas e pretas. O Ambiente,
+  que fica acima dele, traz `models/block/lily_pad.json` com o mesmo modelo e a partícula em `block/lily_pad`.
+- **Teste no jogo** (cliente de teste com o pack, Forge 47.4.32 e mundo de teste): os 6 packs carregam nessa ordem,
+  sem aviso de versão nem pack removido, e o shader compila. Prints reais da cidade do Lost Cities de dia, na chuva
+  (tempestade do Weather2) e à noite, do inventário e do HUD estão em `dist/preview-texturas-apocalipse/real/`.
+- **Desempenho:** blocos em 32x usam cerca de 4 vezes a memória de vídeo do atlas de blocos (+100 a 200 MB). Na
+  estimativa, o FPS fica de 0 a 5% abaixo da 26.12.5.0. A RAM sugerida continua 8 GB.
+- **Instalação existente:** como antes, o defaultoptions só vale em instância nova. Em instância já existente,
+  ligue os packs em Opções → Pacotes de recursos na ordem acima (o LAST DAYS mostra o aviso "feito para uma versão
+  antiga"; é só confirmar). O perfil novo do shader vem em `shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`; se o
+  visual continuar o antigo depois do update, confira esse arquivo e recarregue com F6.
+
 ## 26.12.5.0 (23/12/2026)
 
 Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`). Inclui todas as correções da 26.12.4.1 (Cast Iron sem Blaze Burner, Large Gunpowder Pile no Osmium Compressor, tutorial WASD desligado, GUI Scale 3 e a guarda contra o crash do The Hordes); veja a seção 26.12.4.1 abaixo.

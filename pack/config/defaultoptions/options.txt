@@ -7,4 +7,5 @@ graphicsMode:1
 entityDistanceScaling:1.0
 biomeBlendRadius:1
 maxFps:120
-resourcePacks:["vanilla","mod_resources","file/Ashen_16x.zip","file/Realistic Woods - 1.1.zip","file/Better-Leaves-9.6.zip","file/Fusion Connected Glass v1.0.1 for Minecraft 1.20-1.21.8.zip","file/Fusion Connected Blocks v1.1.0 for Minecraft 1.20-26.2.zip","file/Fusion Block Transitions v1.0.3 for Minecraft 1.20-1.21.8.zip","file/[Forge] Mekanism CTM-Fusion 1.1.zip","file/Apocalypse Survival - Ambiente","file/TZP_1.20.1_2.7.zip"]
+resourcePacks:["vanilla","mod_resources","file/Better-Leaves-9.6.zip","file/LAST_DAYS_1_19_X.zip","file/[Forge] Mekanism CTM-Fusion 1.1.zip","file/Apocalypse gui 1.20.1 1.0.0.zip","file/Apocalypse Survival - Ambiente","file/TZP_1.20.1_2.7.zip"]
+incompatibleResourcePacks:["file/LAST_DAYS_1_19_X.zip"]
