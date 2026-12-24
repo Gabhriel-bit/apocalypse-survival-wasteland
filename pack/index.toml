@@ -98,7 +98,7 @@ hash = "bd9ee291ef3c62217ebc6c8d3f9bb7d192cfc0c0e0cae7ed3329f898fa51e7b7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engrenagens.snbt"
-hash = "39bc97b376a6a83eed0f9c5b86fa6094131cfc88517cd4698990df6a2335983c"
+hash = "317abed7961d815623b0dcdc08cf8fc921240e01e9cff45cbc7a080f83ca2d8a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/estradas_mortas.snbt"
@@ -126,7 +126,7 @@ hash = "711bc8960e60fe246c26a627fa4f88a606c9616fee112d8ee79ea9bd2153eadc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/referencia.snbt"
-hash = "9eadb5bd7377f58fe9567fa4c1692c1719856655f832521850847b4f6f7e0950"
+hash = "341c4ba00a786fb2827e9b9e8a6c27868e71da80633aa3a831799e6e89585536"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -330,11 +330,11 @@ hash = "7270d0d7d2fc319a85e6d23b87b64a0ba5379e5d8f2928b40ee98ec34ceddfb7"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "8c27b334055b3af2051342dd82fd003fe495506e786a08e19a31e94289af532b"
+hash = "02887d869e7acd869822aa6986e6f951e596dc732b11efa0d6965087999e7f5c"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "4cbc57421e5b76d96b51879e586b0a1fdc577a3aa73f7d5a1f555f98bd85b92d"
+hash = "33ab27287d18014b82058b71e7fd30f486778a45d6602be801f753e4d822bc07"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -443,6 +443,10 @@ hash = "4a26c275ed69df07eec89eeb298e46aa2a1765b0ef414069a858f77d7c60a735"
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/amostra_rastejante.png"
 hash = "ff348b217fe9f1cf27dc6866633b0f65d859f8f4e4f2a20dfc518d9cd361a249"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/amuleto_alerta.png"
+hash = "28a57212d87164e05eefa886a90e9796e884fb959f1083a6bf324d3ea71db0b8"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/antigeno_lazaro.png"
@@ -673,8 +677,80 @@ file = "kubejs/data/apocalypse/curios/entities/terminal_sem_fio.json"
 hash = "4dbf7bcac0411e2399558dac5abfb6f3f631ef094aff543011f9c772f4d8321c"
 
 [[files]]
+file = "kubejs/data/apocalypse/curios/slots/charm.json"
+hash = "e2bf14329bb33c9fc9a3dd35350b69cb40c9b94b8cb2a2f91f7d173c04003c5f"
+
+[[files]]
 file = "kubejs/data/apocalypse/structures/laboratorio_zero.nbt"
 hash = "8ff5559db4619d3e82adf160b9d33af48f103cef25309867e69e56a4b7df0708"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/attribute/blessed.json"
+hash = "dc10230f7cc6dd8dc131469fbfc3414b5409ca930deed72157afc9cdb41dff10"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/attribute/fortunate.json"
+hash = "5453293c53413aa87bc774ad292f6d30e26eaffd97b087372a573f86fb5fc443"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/attribute/ironforged.json"
+hash = "c734b35da16922054828f2daf47692c05ef0d8502313055368a64e56a304ab83"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/attribute/spiritual.json"
+hash = "7def075c411759e57f2b9e8cb50a45d7a4c6aa98f82127830f834c0194fdbb00"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/attribute/stalwart.json"
+hash = "10872904a5abced179fce43ecbe3c4d28805005f35bb826f7a80456bb256cf53"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/attribute/steel_touched.json"
+hash = "823a6c12f09356b76536afc617f79da3dee62244e36b1334aa762749778e2861"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/attribute/windswept.json"
+hash = "8df01c9950cdea9ca954ceb30229b0876cb4e4a6fe540f96273b3c502aa25bb5"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/dmg_reduction/blast_forged.json"
+hash = "aeb1d12d7e5968f65a81d4b44008b5109a6d36c808a176f968f76a5a1f257e92"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/dmg_reduction/blockading.json"
+hash = "12d3f4d566da6e34de6444858150e08d63bb47a8a922b4ab73f0405d6f1f9032"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/dmg_reduction/dwarven.json"
+hash = "b95b7375ede79b73dc794b59a2c44421633c6954796b239fbf1d36753d8466c5"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/dmg_reduction/feathery.json"
+hash = "80259417075ac5f985967f04b17582593c2348cb639dead92f2e3c752679b2eb"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/dmg_reduction/runed.json"
+hash = "66ac56760d50b03b411e97f646fe3c6ed1e54fef4e42ab91c1e2355129f6fae1"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/mob_effect/blinding.json"
+hash = "abdf6af92959248d1a0a27eeb0d94910f884e49efe808ef283106f4559150c59"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/mob_effect/bolstering.json"
+hash = "3938482ecd827c863208b91dd8a0da6054516bd3c0a0b8bed211046dc00fd7ee"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/mob_effect/bursting.json"
+hash = "b1d1846374a262d0303e0f1a9a6b5b66b949488e784b902864e36f9021f5cafa"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/mob_effect/nimble.json"
+hash = "f5bd6aeb8a7b45f2a6c086ba0b5dabba49366d6bdba868ea1bbdfcb38e4d9222"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/armor/mob_effect/revitalizing.json"
+hash = "2a7221c5d26d3bf63668180b73a0f4fecdf2440509c009bb8fb996fa28acdeaf"
 
 [[files]]
 file = "kubejs/data/apotheosis/bosses/overworld/skeleton.json"
@@ -691,6 +767,62 @@ hash = "c62965603243f2aa557a7362b74c52d71610fd388a7f502a9ae655b723fa7852"
 [[files]]
 file = "kubejs/data/apotheosis/bosses/overworld/witch.json"
 hash = "89fa4a4c44e3869faec123b943a3cc90cbf367d83c665fa2846d0b2559e65185"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/ballast.json"
+hash = "be42e9c599ae51e80e04cba102bb995ad112015ac76f6a3944841760ab5b7f61"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/brawlers.json"
+hash = "8014ad945783fd3aae2a643a0bba674aa5c17fdee3b1ea36dc459d2f2e8e5ce5"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/breach.json"
+hash = "9c096d9cec64a6ec0e6d5dae6459801b196aa2254201f9febeb60d10c6e3313f"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/combatant.json"
+hash = "c21e41cfe2753990004b464dc554232ed3df6d62e9529a1bca2900ae9032985e"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/guardian.json"
+hash = "ebd5e93dca38e57cd44693c77b81b70b0f9e72986b181332b976976eca429935"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/lightning.json"
+hash = "ce124baf79a5b68de6dc8d0ad88ec08d753b6075ef8d8f81757a2c1a2eff8eb5"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/lunar.json"
+hash = "b71ebe4b98666a3a1d9b3613f8dd579cf47e0bfd88fdda262649228017216254"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/samurai.json"
+hash = "bf314b1dadd92586995cd83f66f88240083d6529ecbfa868b1230934299e1823"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/slipstream.json"
+hash = "c7eb9c460ba407a93ab815a1568e40b0e6ae52d8157efacc51c6cd60cf0d649d"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/solar.json"
+hash = "0d94e3caaf88c652ae0cd332de07ac483af0c1dc5558a012e35cf1ad6b41c66c"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/splendor.json"
+hash = "81e4fa9acca779b35d2e4d825264016d677d5fc59f96118cdddd43d71ed7409f"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/tyrannical.json"
+hash = "c23a62fc718c079a231f5d7bb66dab75fe7e3dd2499a446f9d0ab503e545bd84"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/warlord.json"
+hash = "68335cf446b500d12046955112bf4effb5c52172820eaee5de3a6266c1e8be49"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/the_nether/blood_lord.json"
+hash = "d2da9872a7f45405d2d0792c84e78603d8ab5e9810137ccd0502e94ac380d7a9"
 
 [[files]]
 file = "kubejs/data/apotheosis/minibosses/overworld/alfa_mutante.json"
@@ -739,6 +871,10 @@ hash = "bbf386c913d20fd949a0ab5c25bb37de0d4db3d8392cc24232a797cd1c1390fc"
 [[files]]
 file = "kubejs/server_scripts/ammo_refill.js"
 hash = "540052b11b5a99247c6e8322c50f457d788c5abb5ad7162ba8f941f00f0d9315"
+
+[[files]]
+file = "kubejs/server_scripts/amuleto_alerta.js"
+hash = "b41bd0fa0396e325fa27c4700cb9779f97dff306a580642325064b1b8baa5542"
 
 [[files]]
 file = "kubejs/server_scripts/cobblegen.js"
@@ -821,6 +957,10 @@ file = "kubejs/startup_scripts/ammo_refill.js"
 hash = "137dd38b8506c1e013e6cf2e6b393942b74644ff3858bd4cc1a7ef9c3c275eea"
 
 [[files]]
+file = "kubejs/startup_scripts/amuleto_alerta.js"
+hash = "7de74b9f3b038f17b63f3738d06969698539ca10d741a6ba15efe01143f056c7"
+
+[[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
 hash = "d40e8b127a3308e9104dc7af8b066e603892b968be6685b5aabefcac94ac1214"
 
@@ -838,7 +978,11 @@ hash = "385ddfdb179276d6590ee6faac7e976a880cd8f1b65a633fcbb8bf286e9aefc7"
 
 [[files]]
 file = "kubejs/startup_scripts/mob_senses_hud.js"
-hash = "5366c004b41c48060bffb33ea1fe210c9b58876a154cbb7d858d7c45c2e27a3d"
+hash = "826318f3c519b6efcc69977cc2e91a10839d78c5ebe540fed8d8f21d4c2bf529"
+
+[[files]]
+file = "kubejs/startup_scripts/overlay_oculos_create.js"
+hash = "c10f7a6b8020a5ce7ffb92a71bde4b80dc42ef3a9a5b7402db3988252c73c8ca"
 
 [[files]]
 file = "kubejs/startup_scripts/progressao_itens.js"

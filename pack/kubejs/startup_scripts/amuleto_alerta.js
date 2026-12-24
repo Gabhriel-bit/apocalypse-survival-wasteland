@@ -12,6 +12,7 @@
 // Os afixos e as gemas que aceitam "apocalypse:amuleto" estão em kubejs/data/apotheosis (scripts/gen_amuleto_apotheosis.py).
 // Só 1 amuleto por jogador (o pack tem 2 slots de amuleto: kubejs/data/apocalypse/curios/slots/charm.json).
 // Receita: server_scripts/amuleto_alerta.js. Teste: test/server/kubejs/server_scripts/zz_teste_amuleto.js.
+// Dentro de funções e eventos é var, não const/let (Rhino: "redeclaration of var" em funções chamadas várias vezes).
 
 const AMULETO_ID = 'kubejs:amuleto_alerta'
 const AMULETO_CATEGORIA = 'apocalypse:amuleto'
@@ -55,7 +56,7 @@ function amCarregar() {
     AM.item = Item.of(AMULETO_ID).getItem()
     // As botas de ferro emprestam a categoria "boots" (slot dos pés) para o AttributeAffix montar o modificador; o
     // modificador final é recriado com o UUID do slot do Curios.
-    AM.proxy = Item.of('minecraft:iron_boots')
+    AM.proxy = Item.of('minecraft:iron_boots', '{affix_data:{}}')
     AM.ok = true
     return true
   } catch (e) {
@@ -90,16 +91,16 @@ function amEhAmuleto(stack) {
 // é ambíguo para o Rhino e o mapa getCurios() é imutável (o Rhino não consegue iterar).
 const AM_SLOTS = ['charm', 'curio']
 function amEquipados(entity) {
-  let saida = []
+  var saida = []
   if (entity == null || !amCarregar()) return saida
-  let opt = AM.C.Curios.getCuriosInventory(entity).resolve()
+  var opt = AM.C.Curios.getCuriosInventory(entity).resolve()
   if (!opt.isPresent()) return saida
-  for (let k = 0; k < AM_SLOTS.length; k++) {
-    let sh = opt.get().getStacksHandler(AM_SLOTS[k])
+  for (var k = 0; k < AM_SLOTS.length; k++) {
+    var sh = opt.get().getStacksHandler(AM_SLOTS[k])
     if (!sh.isPresent()) continue
-    let pilhas = sh.get().getStacks()
-    for (let i = 0; i < pilhas.getSlots(); i++) {
-      let st = pilhas.getStackInSlot(i)
+    var pilhas = sh.get().getStacks()
+    for (var i = 0; i < pilhas.getSlots(); i++) {
+      var st = pilhas.getStackInSlot(i)
       if (amEhAmuleto(st)) saida.push({ stack: st, slot: AM_SLOTS[k], index: i })
     }
   }
@@ -113,42 +114,42 @@ global.amuletoAlertaEquipado = function (entity) {
 
 // UUID estável por slot + afixo/gema (o Curios tira e põe os modificadores pelo UUID).
 function amHash32(s, semente) {
-  let h = semente >>> 0
-  for (let i = 0; i < s.length; i++) {
+  var h = semente >>> 0
+  for (var i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i)
     h = Math.imul(h, 16777619) >>> 0
   }
   return h >>> 0
 }
 function amUuid(chave) {
-  let hex = ''
-  let sementes = [2166136261, 3735928559, 305419896, 2654435769]
-  for (let i = 0; i < 4; i++) hex += ('00000000' + amHash32(chave, sementes[i]).toString(16)).slice(-8)
+  var hex = ''
+  var sementes = [2166136261, 3735928559, 305419896, 2654435769]
+  for (var i = 0; i < 4; i++) hex += ('00000000' + amHash32(chave, sementes[i]).toString(16)).slice(-8)
   return AM.C.UUID.fromString(hex.substring(0, 8) + '-' + hex.substring(8, 12) + '-' + hex.substring(12, 16) + '-' + hex.substring(16, 20) + '-' + hex.substring(20, 32))
 }
 
 // Chama cb(atributo, modificador, chave) para cada atributo dos afixos e das gemas do amuleto.
 function amModificadores(stack, cb) {
-  let afixos = AM.C.AffixHelper.getAffixes(stack)
-  let it = afixos.values().iterator()
+  var afixos = AM.C.AffixHelper.getAffixes(stack)
+  var it = afixos.values().iterator()
   while (it.hasNext()) {
-    let inst = it.next()
+    var inst = it.next()
     if (!inst.isValid()) continue
-    let chave = 'afixo/' + inst.affix().getId()
+    var chave = 'afixo/' + inst.affix().getId()
     inst.affix().get().addModifiers(AM.proxy, inst.rarity().get(), inst.level(), AM.C.EquipmentSlot.FEET, (attr, mod) => cb(attr, mod, chave))
   }
-  let gemas = AM.C.SocketHelper.getGems(stack)
-  for (let i = 0; i < gemas.size(); i++) {
-    let gi = gemas.get(i)
+  var gemas = AM.C.SocketHelper.getGems(stack)
+  for (var i = 0; i < gemas.size(); i++) {
+    var gi = gemas.get(i)
     if (!gi.isValid()) continue
-    let bonus = gi.gem().get().getBonus(gi.cat(), gi.rarity().get())
+    var bonus = gi.gem().get().getBonus(gi.cat(), gi.rarity().get())
     if (!bonus.isPresent()) continue
-    let chave = 'gema/' + i
+    var chave = 'gema/' + i
     bonus.get().addModifiers(gi.gemStack(), gi.rarity().get(), (attr, mod) => cb(attr, mod, chave))
   }
 }
 global.amuletoAlertaModificadores = function (stack) {
-  let saida = []
+  var saida = []
   if (!amCarregar() || !amEhAmuleto(stack)) return saida
   amModificadores(stack, (attr, mod, chave) => saida.push({ attr: attr, mod: mod, chave: chave }))
   return saida
@@ -157,10 +158,10 @@ global.amuletoAlertaModificadores = function (stack) {
 // 2) atributos no slot do Curios
 ForgeEvents.onEvent('top.theillusivec4.curios.api.event.CurioAttributeModifierEvent', event => {
   try {
-    let stack = event.getItemStack()
+    var stack = event.getItemStack()
     if (!amCarregar() || !amEhAmuleto(stack)) return
-    let base = String(event.getUuid())
-    let n = 0
+    var base = String(event.getUuid())
+    var n = 0
     amModificadores(stack, (attr, mod, chave) => {
       n++
       event.addModifier(attr, new AM.C.Modifier(amUuid(base + '/' + chave + '/' + n), mod.getName(), mod.getAmount(), mod.getOperation()))
@@ -174,24 +175,24 @@ ForgeEvents.onEvent('top.theillusivec4.curios.api.event.CurioAttributeModifierEv
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', event => {
   try {
     if (AM.falhou) return
-    let vitima = event.getEntity()
-    let src = event.getSource()
-    let atacante = src.getActual() // DamageSource.getEntity() no KubeJS
-    let vitimaJogador = vitima != null && vitima.isPlayer()
-    let atacanteJogador = atacante != null && atacante.isPlayer() && atacante != vitima
+    var vitima = event.getEntity()
+    var src = event.getSource()
+    var atacante = src.getActual() // DamageSource.getEntity() no KubeJS
+    var vitimaJogador = vitima != null && vitima.isPlayer()
+    var atacanteJogador = atacante != null && atacante.isPlayer() && atacante != vitima
     if (!vitimaJogador && !atacanteJogador) return
     if (vitimaJogador) {
-      let lista = amEquipados(vitima)
+      var lista = amEquipados(vitima)
       if (lista.length > 0) {
-        let dano = event.getAmount()
-        for (let k = 0; k < lista.length; k++) {
-          let stack = lista[k].stack
-          let gemas = AM.C.SocketHelper.getGems(stack)
+        var dano = event.getAmount()
+        for (var k = 0; k < lista.length; k++) {
+          var stack = lista[k].stack
+          var gemas = AM.C.SocketHelper.getGems(stack)
           dano = gemas.onHurt(src, vitima, dano)
           if (atacante != null && atacante.isLiving()) gemas.doPostHurt(vitima, atacante)
-          let it = AM.C.AffixHelper.getAffixes(stack).values().iterator()
+          var it = AM.C.AffixHelper.getAffixes(stack).values().iterator()
           while (it.hasNext()) {
-            let inst = it.next()
+            var inst = it.next()
             if (!inst.isValid()) continue
             dano = inst.onHurt(src, vitima, dano)
             if (atacante != null && atacante.isLiving()) inst.doPostHurt(vitima, atacante)
@@ -201,13 +202,13 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', ev
       }
     }
     if (atacanteJogador && vitima != null) {
-      let lista = amEquipados(atacante)
-      for (let k = 0; k < lista.length; k++) {
-        let stack = lista[k].stack
+      var lista = amEquipados(atacante)
+      for (var k = 0; k < lista.length; k++) {
+        var stack = lista[k].stack
         AM.C.SocketHelper.getGems(stack).doPostAttack(atacante, vitima)
-        let it = AM.C.AffixHelper.getAffixes(stack).values().iterator()
+        var it = AM.C.AffixHelper.getAffixes(stack).values().iterator()
         while (it.hasNext()) {
-          let inst = it.next()
+          var inst = it.next()
           if (inst.isValid()) inst.doPostAttack(atacante, vitima)
         }
       }
@@ -221,9 +222,9 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', ev
 ForgeEvents.onEvent('top.theillusivec4.curios.api.event.CurioEquipEvent', event => {
   try {
     if (!amCarregar() || !amEhAmuleto(event.getStack())) return
-    let ctx = event.getSlotContext()
-    let lista = amEquipados(ctx.entity())
-    for (let k = 0; k < lista.length; k++) {
+    var ctx = event.getSlotContext()
+    var lista = amEquipados(ctx.entity())
+    for (var k = 0; k < lista.length; k++) {
       if (lista[k].slot != String(ctx.identifier()) || lista[k].index != ctx.index()) {
         event.setResult(AM.C.Result.DENY)
         return
