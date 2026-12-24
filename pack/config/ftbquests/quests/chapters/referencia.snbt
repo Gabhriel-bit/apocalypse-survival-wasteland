@@ -112,6 +112,21 @@
 			x: 9.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["46A3ABEC38D15827"]
+			description: ["Zumbis ouvem e enxergam (Mob Senses): tiro sem supressor se ouve a 64 blocos, explosão a 48, quebrar bloco a 18; tocha na mão e lugares claros te entregam de longe; agachado no escuro você quase some. O painel Caution / Noise / Light não vem ligado: só aparece com o Amuleto de Alerta equipado no slot de Amuleto do Curios (capítulo 2)."]
+			id: "20C2A4DCA9F11BBC"
+			rewards: [
+				{ id: "88B0C95EBA5A8225", type: "xp", xp: 20 }
+			]
+			tasks: [{
+				id: "941CFE08A57E501F"
+				type: "checkmark"
+			}]
+			title: "Barulho e luz"
+			x: 10.5d
+			y: 0.0d
+		}
 	]
 	subtitle: ["Como o pack funciona (marque para ganhar XP)"]
 	title: "Manual de sobrevivência"

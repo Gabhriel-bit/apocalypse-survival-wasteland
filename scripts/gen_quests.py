@@ -279,6 +279,9 @@ cap('engrenagens', '2 · Engrenagens', 'create:cogwheel', 'campanha', 'Create: a
         ('ammo_box', 'Recarga na bancada', 'Ammo Box (bancada: tábuas e ferro; ouro e diamante na mesa de ferreiro). Para encher: ponha a box e 1 ou mais pilhas de munição do mesmo calibre no 2x2 do inventário ou na mesa de trabalho e pegue a box. Box vazia pega o calibre das balas; o que não couber fica no slot. Ferro guarda 3 pilhas, ouro 6, diamante 9. A arma recarrega direto das boxes do inventário.', [I(AMMO_BOX)], [XP(60)], {}),
         ('ammo_storage', 'Ammo Storage', 'Iron Ammo Storage (8 blocos de ferro): guarda 27 tipos de munição e aceita funil e cano. Clique direito com a Ammo Box enche a box com o calibre dela; Shift + clique direito descarrega a box no bloco.', [I('tacz:ammo_storage')], [XP(60)], {'opcional': True}),
     ]),
+    ('tubo', [
+        ('amuleto', 'Amuleto de Alerta', 'Os zumbis ouvem e enxergam (Mob Senses): passos, tiros, portas e blocos quebrados fazem barulho; tocha na mão e lugares claros te entregam; agachado no escuro você some. O painel Caution / Noise / Light mostra o quanto você está chamando a atenção, mas ele não vem ligado: só aparece com o Amuleto de Alerta num slot de Amuleto do Curios (o pack tem 2; só 1 Amuleto de Alerta por jogador). Receita: 1 linha, 2 chapas de cobre, 1 válvula eletrônica e 1 redstone. Ele é um item do Apotheosis: na Mesa de Reforja ganha raridade e afixos (vida, armadura, velocidade, sorte, redução de dano, efeitos ao levar dano) e com o Sigilo de Socket aceita gemas.', [I('kubejs:amuleto_alerta')], [XP(60)], {}),
+    ]),
 ])
 
 # ---------------- 3. Aço e Petróleo (TFMG)
@@ -569,6 +572,7 @@ cap('referencia', 'Manual de sobrevivência', 'minecraft:book', 'referencia', 'C
         ('projetos', 'Projetos', 'Projetos (blueprints) são catalisadores: voltam inteiros, também no autocraft do AE2. Origens: quests, prédios limpos (30%), airdrops, bosses (100%) e minibosses (35%) do Apotheosis. Sem sorte: redesenho na bancada (livro e pena + materiais do tier) e cópia (Projeto + papel + tinta + lápis = 2).', [C()], [XP(20)], {}),
         ('mobs', 'Só zumbis', 'No Overworld só existem zumbis e mutantes. Qualquer outro hostil (de estrutura, de spawner ou de outro mod) é removido ao entrar no mundo. Mutantes começam no dia 20; mutantes grandes no 42; no 120 e no 200 a noite fica pior.', [C()], [XP(20)], {}),
         ('clima', 'Clima e estações', 'Tempestades e tornados (Weather2) são raros e não arrancam blocos. As estações do Serene Seasons mudam a temperatura do LSO e a colheita no inverno.', [C()], [XP(20)], {}),
+        ('furtividade', 'Barulho e luz', 'Zumbis ouvem e enxergam (Mob Senses): tiro sem supressor se ouve a 64 blocos, explosão a 48, quebrar bloco a 18; tocha na mão e lugares claros te entregam de longe; agachado no escuro você quase some. O painel Caution / Noise / Light não vem ligado: só aparece com o Amuleto de Alerta equipado no slot de Amuleto do Curios (capítulo 2).', [C()], [XP(20)], {}),
     ]),
 ])
 
