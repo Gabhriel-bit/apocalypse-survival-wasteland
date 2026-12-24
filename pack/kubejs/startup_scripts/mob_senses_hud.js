@@ -13,69 +13,86 @@
 // ForgeEvents só existe no startup; o evento de renderização só existe no cliente.
 // Dentro do evento é var, não const/let: o Rhino do KubeJS acusa "redeclaration of var" de const dentro de try numa
 // função chamada várias vezes (aconteceu na 26.12.5.0: o painel voltava ao tamanho original no primeiro quadro).
+// Também nada de const/let dentro do if (Platform.isClientEnvironment()): no cliente o Rhino acusou "redeclaration of
+// var msTemAmuleto" ao carregar e o script inteiro parava (26.12.6.0 teste-1: o painel aparecia sempre). O estado
+// fica no objeto MSH do topo e as funções são declarações de topo.
+// O cache do amuleto é pelo relógio do JavaScript (Date.now(), 100 ms): player.tickCount e level.getGameTime() não
+// existem pelo Rhino no cliente (o primeiro dava sempre o mesmo valor e o painel nunca aparecia; o segundo dá
+// "Cannot find function getGameTime"). Uma falha ao checar o amuleto só esconde o painel, sem desligar o modo em escala.
 
 const MS_ESCALA = 0.6
+const MS_CACHE_MS = 100
+const MSH = {
+  modo: 'escala', // 'escala' -> 'nativo' (painel do mod, sem escala) -> 'off'
+  MS: null,
+  tempo: 0,
+  amuleto: false,
+  avisou: false
+}
+
+// Recalcula no máximo a cada 100 ms (o render roda a cada quadro).
+function msTemAmuleto(mc) {
+  var t = Date.now()
+  if (t - MSH.tempo >= MS_CACHE_MS) {
+    MSH.tempo = t
+    try {
+      MSH.amuleto = global.amuletoAlertaEquipado != null && global.amuletoAlertaEquipado(mc.player) == true
+    } catch (e) {
+      MSH.amuleto = false
+      if (!MSH.avisou) { MSH.avisou = true; console.error('Amuleto de Alerta: falha ao checar o slot do Curios; painel escondido: ' + e) }
+    }
+  }
+  return MSH.amuleto
+}
+
+function msRender(event) {
+  if (MSH.modo == 'off') return
+  var hud = null
+  try {
+    if (MSH.MS == null) {
+      MSH.MS = {
+        mod: Java.loadClass('com.kasper.mobsenses.MobSenses'),
+        overlay: Java.loadClass('com.kasper.mobsenses.b.forge_1_20_1.client.StealthHudOverlay'),
+        canvas: Java.loadClass('com.kasper.mobsenses.b.forge_1_20_1.GuiCanvas'),
+        mc: Java.loadClass('net.minecraft.client.Minecraft')
+      }
+    }
+    var MS = MSH.MS
+    var mc = MS.mc.getInstance()
+    hud = MS.mod.hud()
+    if (mc.player == null || mc.level == null) { hud.setEnabled(false); MSH.tempo = 0; return }
+    var amuleto = msTemAmuleto(mc)
+    if (MSH.modo == 'nativo') { hud.setEnabled(amuleto); return }
+    hud.setEnabled(false) // o listener do mod para de desenhar; quem desenha agora é este script
+    if (!amuleto) return
+    var cfg = MS.mod.clientSettings()
+    if (cfg.file() == null) return // o próprio mod ainda não leu o arquivo do cliente (lê no próximo quadro)
+    if (mc.options.hideGui || mc.options.renderDebug) return
+    if (!cfg.enabled() || mc.player.isSpectator()) return
+    var link = MS.mod.serverLink()
+    if (link.connected() && !link.allowClientHud()) return // servidor travou o HUD (fair-play)
+    MS.mod.setLocalPlayerId(mc.player.getUuid())
+    MS.overlay.samplePlayer(mc.player, mc.level, hud, mc.getSingleplayerServer() == null)
+    var g = event.getGuiGraphics()
+    g.pose().pushPose()
+    try {
+      g.pose().scale(MS_ESCALA, MS_ESCALA, 1)
+      MS.overlay.drawHud(new MS.canvas(g, mc.font), hud, cfg)
+    } finally {
+      g.pose().popPose()
+    }
+  } catch (e) {
+    if (MSH.modo == 'escala' && hud != null) {
+      MSH.modo = 'nativo'
+      console.error('Mob Senses em escala ' + MS_ESCALA + ' falhou; painel original do mod, só com o Amuleto de Alerta: ' + e)
+    } else {
+      MSH.modo = 'off'
+      try { if (hud != null) hud.setEnabled(false) } catch (e2) { }
+      console.error('Painel do Mob Senses desligado (falha ao checar o Amuleto de Alerta): ' + e)
+    }
+  }
+}
 
 if (Platform.isClientEnvironment()) {
-  let msModo = 'escala' // 'escala' -> 'nativo' (painel do mod, sem escala) -> 'off'
-  let MS = null
-  let msAmuletoTick = -1
-  let msAmuleto = false
-
-  // Recalcula uma vez por tick do jogador (o render roda a cada quadro).
-  const msTemAmuleto = (player) => {
-    var t = player.tickCount
-    if (t != msAmuletoTick) {
-      msAmuletoTick = t
-      msAmuleto = global.amuletoAlertaEquipado != null && global.amuletoAlertaEquipado(player) == true
-    }
-    return msAmuleto
-  }
-
-  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', event => {
-    if (msModo == 'off') return
-    var hud = null
-    try {
-      if (MS == null) {
-        MS = {
-          mod: Java.loadClass('com.kasper.mobsenses.MobSenses'),
-          overlay: Java.loadClass('com.kasper.mobsenses.b.forge_1_20_1.client.StealthHudOverlay'),
-          canvas: Java.loadClass('com.kasper.mobsenses.b.forge_1_20_1.GuiCanvas'),
-          mc: Java.loadClass('net.minecraft.client.Minecraft')
-        }
-      }
-      var mc = MS.mc.getInstance()
-      hud = MS.mod.hud()
-      if (mc.player == null || mc.level == null) { hud.setEnabled(false); return }
-      var amuleto = msTemAmuleto(mc.player)
-      if (msModo == 'nativo') { hud.setEnabled(amuleto); return }
-      hud.setEnabled(false) // o listener do mod para de desenhar; quem desenha agora é este script
-      if (!amuleto) return
-      var cfg = MS.mod.clientSettings()
-      if (cfg.file() == null) return // o próprio mod ainda não leu o arquivo do cliente (lê no próximo quadro)
-      if (mc.options.hideGui || mc.options.renderDebug) return
-      if (!cfg.enabled() || mc.player.isSpectator()) return
-      var link = MS.mod.serverLink()
-      if (link.connected() && !link.allowClientHud()) return // servidor travou o HUD (fair-play)
-      MS.mod.setLocalPlayerId(mc.player.getUuid())
-      MS.overlay.samplePlayer(mc.player, mc.level, hud, mc.getSingleplayerServer() == null)
-      var g = event.getGuiGraphics()
-      g.pose().pushPose()
-      try {
-        g.pose().scale(MS_ESCALA, MS_ESCALA, 1)
-        MS.overlay.drawHud(new MS.canvas(g, mc.font), hud, cfg)
-      } finally {
-        g.pose().popPose()
-      }
-    } catch (e) {
-      if (msModo == 'escala' && hud != null) {
-        msModo = 'nativo'
-        console.error('Mob Senses em escala ' + MS_ESCALA + ' falhou; painel original do mod, só com o Amuleto de Alerta: ' + e)
-      } else {
-        msModo = 'off'
-        try { if (hud != null) hud.setEnabled(false) } catch (e2) { }
-        console.error('Painel do Mob Senses desligado (falha ao checar o Amuleto de Alerta): ' + e)
-      }
-    }
-  })
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', event => msRender(event))
 }
