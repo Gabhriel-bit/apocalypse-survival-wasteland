@@ -108,6 +108,97 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["6C2B196C54D7CF02"]
+			description: ["Com aço dá para montar uma defesa automática. Faça um mecanismo de aço (TFMG): a recompensa é o Projeto: Torre de Monitoramento."]
+			id: "60366242667051D5"
+			rewards: [
+				{ id: "8F650B1160BD82F2", type: "xp", xp: 80 }
+				{ id: "C294EBBCC0420892", item: { Count: 1b, id: "kubejs:projeto_torre" }, type: "item" }
+			]
+			tasks: [{
+				count: 1L
+				id: "4157FE2FC0E304AE"
+				item: { Count: 1b, id: "tfmg:steel_mechanism" }
+				type: "item"
+			}]
+			title: "Planta da torre"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["60366242667051D5"]
+			description: ["A torre atira sozinha em zumbis e mutantes com as armas do TaCZ que você puser nela (uma por face: N, L, S, O). Precisa de energia (FE) e da munição das armas, por cima ou por baixo; um bloco encostado numa face a obstrui. Nunca mira em jogadores, pets ou animais."]
+			id: "38712D5305C1600A"
+			rewards: [
+				{ id: "32DE5EC5401FD2F2", type: "xp", xp: 200 }
+				{ id: "67880A7B43A24B89", table_id: 258325145009736252L, type: "random" }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 1L
+				id: "6410A9F4371623B8"
+				item: { Count: 1b, id: "kubejs:torre_monitoramento" }
+				type: "item"
+			}]
+			title: "Torre de Monitoramento"
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["38712D5305C1600A"]
+			description: ["Upgrade de Alcance Mk I: o raio da torre sobe de 16 para 24 blocos (Mk II e III: 32 e 40)."]
+			id: "EAA340296AD41728"
+			rewards: [
+				{ id: "D1AA13A86A4B9C97", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "5E05146D9F3B769A"
+				item: { Count: 1b, id: "kubejs:upgrade_torre_alcance_1" }
+				type: "item"
+			}]
+			title: "Mais longe"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["EAA340296AD41728"]
+			description: ["Upgrade de Eficiência Mk I: a torre economiza 15% das balas ao recarregar (Mk II e III: 30% e 45%)."]
+			id: "C684000AF2CA7B03"
+			optional: true
+			rewards: [
+				{ id: "DC5103D357F6D962", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "EE75EF609F62197E"
+				item: { Count: 1b, id: "kubejs:upgrade_torre_eficiencia_1" }
+				type: "item"
+			}]
+			title: "Cada bala conta"
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["C684000AF2CA7B03", "498F0DC9C409EC6D"]
+			description: ["Upgrade de IA (Monitoramento), do Laboratório: escolha na tela da torre se ela mira no mais próximo, no de mais vida, no mais rápido ou no de mais armadura."]
+			id: "06913DEA1F3CA8AC"
+			optional: true
+			rewards: [
+				{ id: "957422C01A7B2431", type: "xp", xp: 300 }
+				{ id: "2662353651B59E8B", table_id: 737384752242868572L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "749A746C43106A87"
+				item: { Count: 1b, id: "kubejs:upgrade_torre_ia" }
+				type: "item"
+			}]
+			title: "Olhos no escuro"
+			x: 6.0d
+			y: 1.5d
+		}
+		{
 			dependencies: ["3BEC6DC11D1C9BEA"]
 			description: ["Minas e Bouncing Betty."]
 			id: "C5791255E5B90F86"
@@ -128,7 +219,7 @@
 			}]
 			title: "Campo minado"
 			x: 0.0d
-			y: 1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["C5791255E5B90F86"]
@@ -145,7 +236,7 @@
 			}]
 			title: "Claymores"
 			x: 1.5d
-			y: 1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["892632E780973F1F"]
@@ -169,7 +260,7 @@
 			}]
 			title: "Laser"
 			x: 3.0d
-			y: 1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["3B0A63EB1768346C"]
@@ -187,7 +278,7 @@
 			}]
 			title: "IMS"
 			x: 4.5d
-			y: 1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["3BEC6DC11D1C9BEA", "3FFDFC066D000020"]
@@ -204,7 +295,7 @@
 			}]
 			title: "Artilharia"
 			x: 0.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["6368DDF24488280B"]
@@ -227,7 +318,7 @@
 			}]
 			title: "Canhão"
 			x: 1.5d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["2A1BCF311BC9208E"]
@@ -257,7 +348,7 @@
 			}]
 			title: "Projéteis"
 			x: 3.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["866CE6BA459D0963"]
@@ -280,7 +371,7 @@
 			}]
 			title: "Autocanhão"
 			x: 4.5d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["EC61630243D04230"]
@@ -298,7 +389,7 @@
 			}]
 			title: "Antiaérea"
 			x: 6.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -316,7 +407,7 @@
 			}]
 			title: "Segunda semana"
 			x: 0.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["9DA14FF9B5036AAE"]
@@ -334,7 +425,7 @@
 			}]
 			title: "Um mês"
 			x: 1.5d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["2ED876695561E540"]
@@ -352,7 +443,7 @@
 			}]
 			title: "Sete hordas"
 			x: 3.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["689200A8EA86F7F1"]
@@ -370,7 +461,7 @@
 			}]
 			title: "Dia 70"
 			x: 4.5d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["D14BA94FE28A2FA9"]
@@ -388,7 +479,7 @@
 			}]
 			title: "Cem dias"
 			x: 6.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["C286DABAC28AB300"]
@@ -406,7 +497,7 @@
 			}]
 			title: "Dia 150"
 			x: 7.5d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["AA2D03EC93C9FEF6"]
@@ -424,7 +515,7 @@
 			}]
 			title: "Dia 200"
 			x: 9.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["3ED67E629EC567FE"]
@@ -442,7 +533,7 @@
 			}]
 			title: "Dia 300"
 			x: 10.5d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["A9A85337A61CBC03"]
@@ -462,7 +553,7 @@
 			}]
 			title: "Dia 400"
 			x: 12.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -479,7 +570,7 @@
 			}]
 			title: "Rastejantes"
 			x: 0.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["E5F8FA0BFBCCDFE0"]
@@ -497,7 +588,7 @@
 			}]
 			title: "Brutamontes"
 			x: 1.5d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["AD1649EBDB45D027"]
@@ -516,7 +607,7 @@
 			}]
 			title: "Mutante"
 			x: 3.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["DD4E939300F20A1F"]
@@ -535,7 +626,7 @@
 			}]
 			title: "Brutamontes mutante"
 			x: 4.5d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["2138ED8C95F596A3"]
@@ -554,7 +645,7 @@
 			}]
 			title: "O Imortal"
 			x: 6.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["A207D008A6521271"]
@@ -573,7 +664,7 @@
 			}]
 			title: "Barba Morta"
 			x: 7.5d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -590,7 +681,7 @@
 			}]
 			title: "Elite"
 			x: 0.0d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["A84A698E2BADF6A1"]
@@ -608,7 +699,7 @@
 			}]
 			title: "Elite tier 2"
 			x: 1.5d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["A67C573F9F4C2DBB"]
@@ -626,7 +717,7 @@
 			}]
 			title: "Elite tier 3"
 			x: 3.0d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["C276D344F8C39939"]
@@ -644,7 +735,7 @@
 			}]
 			title: "Elite tier 4"
 			x: 4.5d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["1E03361EB5CCCB03"]
@@ -664,7 +755,7 @@
 			}]
 			title: "Elite tier 5"
 			x: 6.0d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -682,7 +773,7 @@
 			}]
 			title: "Equipado"
 			x: 0.0d
-			y: 9.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["2B1314180773B33C"]
@@ -700,7 +791,7 @@
 			}]
 			title: "Miniboss"
 			x: 1.5d
-			y: 9.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["2D96ADE7977C5206"]
@@ -719,7 +810,7 @@
 			}]
 			title: "Chefe"
 			x: 3.0d
-			y: 9.0d
+			y: 10.5d
 		}
 	]
 	subtitle: ["Defesa da base, hordas e caçadas (o jogo todo)"]

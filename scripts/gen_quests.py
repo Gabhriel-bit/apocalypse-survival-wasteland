@@ -147,7 +147,8 @@ TABELAS = {
     'projetos': ('Planta aleatória', [
         ('kubejs:projeto_armas_t2', 1, 3), ('kubejs:projeto_refinaria', 1, 2), ('kubejs:projeto_alto_forno', 1, 2),
         ('kubejs:projeto_armas_t3', 1, 2), ('kubejs:projeto_mekanism', 1, 1), ('kubejs:projeto_rede_me', 1, 1),
-        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1)]),
+        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1),
+        ('kubejs:projeto_torre', 1, 2)]),
     'lazaro': ('Suprimentos do Projeto Lázaro', [
         ('kubejs:vacina_prototipo', 2, 3), ('kubejs:antigeno_lazaro', 4, 3), ('mekanism:hdpe_sheet', 8, 2),
         ('mekanism:elite_control_circuit', 2, 2), ('kubejs:nucleo_mutante', 2, 2), ('legendarysurvivaloverhaul:medkit', 2, 2),
@@ -381,6 +382,13 @@ cap('fortaleza', '6 · Fortaleza', 'securitycraft:sentry', 'campanha', 'Defesa d
         ('teclado', 'Porta com senha', 'Porta com teclado numérico.', [I('securitycraft:keypad_door_item')], [XP(60)], {}),
         ('cameras', 'Câmeras', 'Câmeras de segurança e um monitor.', [I('securitycraft:security_camera', 2), I('securitycraft:camera_monitor')], [XP(80)], {}),
         ('sentinela', 'Sentinela', 'A sentinela atira em tudo que for hostil.', [I('securitycraft:sentry', 2)], [XP(200), TAB('apotheosis')], {}),
+    ]),
+    ('engrenagens/arma1', [
+        ('planta_torre', 'Planta da torre', 'Com aço dá para montar uma defesa automática. Faça um mecanismo de aço (TFMG): a recompensa é o Projeto: Torre de Monitoramento.', [I('tfmg:steel_mechanism')], [XP(80), IT('kubejs:projeto_torre')], {}),
+        ('torre', 'Torre de Monitoramento', 'A torre atira sozinha em zumbis e mutantes com as armas do TaCZ que você puser nela (uma por face: N, L, S, O). Precisa de energia (FE) e da munição das armas, por cima ou por baixo; um bloco encostado numa face a obstrui. Nunca mira em jogadores, pets ou animais.', [I('kubejs:torre_monitoramento')], [XP(200), TAB('municao_leve')], {'forma': 'gear'}),
+        ('torre_alcance', 'Mais longe', 'Upgrade de Alcance Mk I: o raio da torre sobe de 16 para 24 blocos (Mk II e III: 32 e 40).', [I('kubejs:upgrade_torre_alcance_1')], [XP(100)], {}),
+        ('torre_eficiencia', 'Cada bala conta', 'Upgrade de Eficiência Mk I: a torre economiza 15% das balas ao recarregar (Mk II e III: 30% e 45%).', [I('kubejs:upgrade_torre_eficiencia_1')], [XP(100)], {'opcional': True}),
+        ('torre_ia', 'Olhos no escuro', 'Upgrade de IA (Monitoramento), do Laboratório: escolha na tela da torre se ela mira no mais próximo, no de mais vida, no mais rápido ou no de mais armadura.', [I('kubejs:upgrade_torre_ia')], [XP(300), TAB('laboratorio')], {'dep': ['laboratorio/infundida'], 'opcional': True}),
     ]),
     ('reforcador', [
         ('minas', 'Campo minado', 'Minas e Bouncing Betty.', [I('securitycraft:mine', 8), I('securitycraft:bouncing_betty', 4)], [XP(80)], {}),

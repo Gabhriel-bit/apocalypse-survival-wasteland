@@ -25,6 +25,7 @@ StartupEvents.registry('item', event => {
   P('mekanism', 'Maquinário Mekanism', 'rare', 'Infusor Metalúrgico (Mekanism)')
   P('rede_me', 'Rede ME', 'rare', 'Controlador ME (Applied Energistics 2)')
   P('escavadeira', 'Escavadeira', 'rare', 'montar a Escavadeira do Immersive Engineering (no inventário, ao bater o martelo)')
+  P('torre', 'Torre de Monitoramento', 'uncommon', 'Torre de Monitoramento (defesa automática da base)')
 
   const K = (tier, raridade) => {
     event.create('kit_armeiro_t' + tier)

@@ -46,16 +46,18 @@ function coatingLore(stack, potionId, shots) {
 
 // Ponte Apotheosis -> balas: o atributo "Dano de projétil" (attributeslib:projectile_damage) multiplica o
 // dano base do tiro. Crítico, roubo de vida, dano elemental, perfuração etc. já vêm do Apotheosis Modern Ragnarok.
+// var (não const/let) dentro dos handlers: com const dentro do try o Rhino dava "redeclaration of var attacker"
+// a partir do 2º acerto e a ponte/revestimento nunca rodavam (achado no teste da Torre, 26.12.6.0)
 ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Pre', event => {
   try {
     if (!event.getLogicalSide().isServer()) return
-    const attacker = event.getAttacker()
+    var attacker = event.getAttacker()
     if (attacker == null || !attacker.isLiving()) return
-    const attr = projectileDamage()
+    var attr = projectileDamage()
     if (attr == null) return
-    const inst = attacker.getAttribute(attr)
+    var inst = attacker.getAttribute(attr)
     if (inst == null) return
-    const mult = inst.getValue()
+    var mult = inst.getValue()
     if (mult > 0 && Math.abs(mult - 1.0) > 0.001) event.setBaseAmount(event.getBaseAmount() * mult)
   } catch (e) {
     console.error('[Apocalypse] projectile_damage nas balas: ' + e)
@@ -66,25 +68,25 @@ ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Pre', e
 ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Post', event => {
   try {
     if (!event.getLogicalSide().isServer()) return
-    const attacker = event.getAttacker()
-    const target = event.getHurtEntity()
+    var attacker = event.getAttacker()
+    var target = event.getHurtEntity()
     if (attacker == null || target == null || !attacker.isLiving() || !target.isLiving()) return
-    const gun = attacker.getMainHandItem()
+    var gun = attacker.getMainHandItem()
     if (gun == null || gun.isEmpty()) return
     // gun.hasTag() no KubeJS é o teste de tag de item (kjs$hasTag), não de NBT; o NBT é .nbt
-    const tag = gun.nbt
+    var tag = gun.nbt
     if (tag == null) return
     if (!tag.contains('ApocPotion')) return
-    const coating = tag.getCompound('ApocPotion')
-    const potionId = coating.getString('Potion')
-    let shots = coating.getInt('Shots')
-    const potion = PotionClass.byName(potionId)
+    var coating = tag.getCompound('ApocPotion')
+    var potionId = coating.getString('Potion')
+    var shots = coating.getInt('Shots')
+    var potion = PotionClass.byName(potionId)
     potion.getEffects().forEach(eff => {
-      const type = eff.getEffect()
+      var type = eff.getEffect()
       if (type.isInstantenous()) {
         type.applyInstantenousEffect(attacker, attacker, target, eff.getAmplifier(), 0.5)
       } else {
-        const ticks = Math.max(COATING_MIN_TICKS, Math.min(COATING_MAX_TICKS, Math.floor(eff.getDuration() / COATING_DIVISOR)))
+        var ticks = Math.max(COATING_MIN_TICKS, Math.min(COATING_MAX_TICKS, Math.floor(eff.getDuration() / COATING_DIVISOR)))
         target.addEffect(new MobEffectInstance(type, ticks, eff.getAmplifier()), attacker)
       }
     })

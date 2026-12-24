@@ -4,6 +4,28 @@
 
 Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no CurseForge).
 
+### Torre de Monitoramento: defesa automática de base com as armas do TaCZ
+- **Máquina nova** `kubejs:torre_monitoramento` (Multiblocked2 + KubeJS, sem jar novo; `docs/TORRE.md`): 4 suportes
+  laterais (N, L, S, O), cada um com uma arma do TaCZ posta na GUI e desenhada no suporte (modelo 3D da própria
+  arma), girando para o alvo, com recuo e som de tiro. Gasta FE o tempo todo (10 FE/t parada, 40 FE/t em combate,
+  100 FE por tiro; buffer de 100k) e a munição da arma (balas soltas ou Ammo Box nos 9 slots). Energia e itens
+  entram só por cima e por baixo.
+- **Só hostis**: nunca atira em jogador, pet, aldeão ou passivo (nem com eles na linha de fogo), nem através de
+  blocos (raycast); face com bloco encostado fica "Obstruída". Varredura a cada 10 ticks.
+- **Tiro de verdade do TaCZ** por um atirador falso por face: dano da arma, afixos e gemas do Apotheosis Modern
+  Ragnarok (crítico, sangramento, fragilizar, ferida grave, dano de fogo...), revestimento de poção e durabilidade
+  (TACZ: Durability) como na mão do jogador. Respeita carregador, tempo de recarga e ferrolho. RPG e
+  lança-granadas não são aceitos na v1.
+- **Upgrades** (um slot de cada): Alcance Mk I–III (+8/+16/+24 blocos, base 16), Eficiência Mk I–III (15/30/45% das
+  balas da recarga não saem do estoque) e IA (capítulo 7: prioridade mais próximo / mais vida / mais rápido / mais
+  armadura). GUI com estado de cada face, liga/desliga por face, redstone e filtro de alvos.
+- **Dono**: só quem colocou e o time dele (FTB Teams) abrem e quebram (admin no criativo também).
+- **Progressão**: receita com o novo **Projeto: Torre de Monitoramento** (catalisador), da quest "Planta da torre"
+  (Fortaleza, depois da 1ª arma; 4 quests novas), do sorteio de Projetos (`cap2_ok`) e do airdrop.
+- **Correção** (`armas_eventos.js`): a ponte "Dano de projétil" do Apotheosis e o revestimento de poção das armas
+  davam "redeclaration of var attacker" em todo acerto (`const` dentro do `try`) e nunca rodavam; agora usam `var`.
+- `pack/index.toml`: o hash de `mob_senses_hud.js` estava desatualizado desde o PR #22.
+
 ### Amuleto de Alerta: o painel Caution / Noise / Light do Mob Senses não vem mais ligado
 - **Item novo** `kubejs:amuleto_alerta` ("Amuleto de Alerta", `startup_scripts/amuleto_alerta.js`, textura de
   `scripts/gen_amuleto_art.py`): vai num slot de **Amuleto** (charm) do Curios (tag `curios:charm`). Só com ele

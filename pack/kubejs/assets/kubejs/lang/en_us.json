@@ -59,5 +59,18 @@
   "tag.item.kubejs.ammo_refill_ui": "Ammo Refill Card (interface)",
   "text.apotheosis.category.apocalypse:amuleto": "Amuleto",
   "text.apotheosis.category.apocalypse:amuleto.plural": "Amuletos",
-  "gem_class.amuleto": "Amuleto"
+  "gem_class.amuleto": "Amuleto",
+  "block.kubejs.torre_monitoramento": "Torre de Monitoramento",
+  "kubejs.torre_monitoramento": "Torre de Monitoramento",
+  "gui.kubejs.torre.arma": "Arma do TaCZ desta face",
+  "gui.kubejs.torre.arma.tip": "Atira só para este lado (90°). Lançadores explosivos não são aceitos.",
+  "gui.kubejs.torre.municao": "Munição",
+  "gui.kubejs.torre.upgrades": "Upgrades",
+  "gui.kubejs.torre.ia": "Upgrade de IA (Monitoramento)",
+  "gui.kubejs.torre.ia.tip": "Libera a escolha da prioridade de alvo",
+  "gui.kubejs.torre.alcance": "Upgrade de Alcance (Mk I a III)",
+  "gui.kubejs.torre.alcance.tip": "Raio de 16 para 24/32/40 blocos",
+  "gui.kubejs.torre.eficiencia": "Upgrade de Eficiência (Mk I a III)",
+  "gui.kubejs.torre.eficiencia.tip": "Economiza 15/30/45% das balas ao recarregar",
+  "tag.item.kubejs.upgrades_torre": "Upgrades da Torre de Monitoramento"
 }
