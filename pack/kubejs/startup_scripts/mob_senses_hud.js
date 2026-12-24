@@ -11,6 +11,8 @@
 // Se o desenho em escala falhar (versão nova do mod, classe renomeada), o script passa a ligar o painel original do mod
 // só enquanto o amuleto estiver equipado; se nem isso der, o painel fica desligado.
 // ForgeEvents só existe no startup; o evento de renderização só existe no cliente.
+// Dentro do evento é var, não const/let: o Rhino do KubeJS acusa "redeclaration of var" de const dentro de try numa
+// função chamada várias vezes (aconteceu na 26.12.5.0: o painel voltava ao tamanho original no primeiro quadro).
 
 const MS_ESCALA = 0.6
 
@@ -22,7 +24,7 @@ if (Platform.isClientEnvironment()) {
 
   // Recalcula uma vez por tick do jogador (o render roda a cada quadro).
   const msTemAmuleto = (player) => {
-    let t = player.tickCount
+    var t = player.tickCount
     if (t != msAmuletoTick) {
       msAmuletoTick = t
       msAmuleto = global.amuletoAlertaEquipado != null && global.amuletoAlertaEquipado(player) == true
@@ -32,7 +34,7 @@ if (Platform.isClientEnvironment()) {
 
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', event => {
     if (msModo == 'off') return
-    let hud = null
+    var hud = null
     try {
       if (MS == null) {
         MS = {
@@ -42,22 +44,22 @@ if (Platform.isClientEnvironment()) {
           mc: Java.loadClass('net.minecraft.client.Minecraft')
         }
       }
-      const mc = MS.mc.getInstance()
+      var mc = MS.mc.getInstance()
       hud = MS.mod.hud()
       if (mc.player == null || mc.level == null) { hud.setEnabled(false); return }
-      const amuleto = msTemAmuleto(mc.player)
+      var amuleto = msTemAmuleto(mc.player)
       if (msModo == 'nativo') { hud.setEnabled(amuleto); return }
       hud.setEnabled(false) // o listener do mod para de desenhar; quem desenha agora é este script
       if (!amuleto) return
-      const cfg = MS.mod.clientSettings()
+      var cfg = MS.mod.clientSettings()
       if (cfg.file() == null) return // o próprio mod ainda não leu o arquivo do cliente (lê no próximo quadro)
       if (mc.options.hideGui || mc.options.renderDebug) return
       if (!cfg.enabled() || mc.player.isSpectator()) return
-      const link = MS.mod.serverLink()
+      var link = MS.mod.serverLink()
       if (link.connected() && !link.allowClientHud()) return // servidor travou o HUD (fair-play)
       MS.mod.setLocalPlayerId(mc.player.getUuid())
       MS.overlay.samplePlayer(mc.player, mc.level, hud, mc.getSingleplayerServer() == null)
-      const g = event.getGuiGraphics()
+      var g = event.getGuiGraphics()
       g.pose().pushPose()
       try {
         g.pose().scale(MS_ESCALA, MS_ESCALA, 1)
