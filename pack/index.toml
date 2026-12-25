@@ -978,7 +978,7 @@ hash = "385ddfdb179276d6590ee6faac7e976a880cd8f1b65a633fcbb8bf286e9aefc7"
 
 [[files]]
 file = "kubejs/startup_scripts/mob_senses_hud.js"
-hash = "826318f3c519b6efcc69977cc2e91a10839d78c5ebe540fed8d8f21d4c2bf529"
+hash = "83c14096b0aadee4d0a6cc0031eeca68f97ad25ed0fab5f6a1e6c3a905d504a5"
 
 [[files]]
 file = "kubejs/startup_scripts/overlay_oculos_create.js"
@@ -1423,6 +1423,11 @@ hash = "917dfc52d0d183d05be68aac688fd3e8369b4f4023f08a2ee9342c6829584209"
 metafile = true
 
 [[files]]
+file = "mods/mmmmmmmmmmmm.pw.toml"
+hash = "230b5d280d6d121701c8f275ae47dca348e806738d03767aa8e450e7267ef908"
+metafile = true
+
+[[files]]
 file = "mods/mob-senses-mobs-hear-sound-light-voice-chat.pw.toml"
 hash = "1417b10fa9091f5268bb6efd94004004584d5739842bf74226a5e13e7cf0f945"
 metafile = true
@@ -1505,6 +1510,11 @@ metafile = true
 [[files]]
 file = "mods/security-craft.pw.toml"
 hash = "07018277086bf1bdc3f795777f0c15e50a88a0f5739863fb116679f29ce6db8c"
+metafile = true
+
+[[files]]
+file = "mods/selene.pw.toml"
+hash = "69fe56d2b9c2c1689e8bc90722b539ce888432c27bbe848e8256f65565600011"
 metafile = true
 
 [[files]]
