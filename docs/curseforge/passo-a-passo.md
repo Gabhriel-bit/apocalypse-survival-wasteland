@@ -46,7 +46,7 @@ Por que as sugeridas:
 - **Combat / PvP**: armas TaCZ e Apotheosis.
 - **Horror**: apocalipse zumbi.
 - **Quests**: capítulos do FTB Quests.
-- Se preferir trocar uma delas: **Exploration** (Lost Cities, veículos) ou **Multiplayer** (hordas escaladas por grupo).
+- Se preferir trocar uma delas: **Exploration** (Lost Cities, aviões) ou **Multiplayer** (hordas escaladas por grupo).
 - A página de suporte avisa que categorias sem relação com o pack podem fazer a moderação devolver o projeto.
 
 **Licença.** A licença vale só para os arquivos próprios do pack: configs, scripts KubeJS e quests. Os mods continuam com as licenças dos autores e são baixados do CurseForge, não redistribuídos.

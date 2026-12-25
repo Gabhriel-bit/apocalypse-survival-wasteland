@@ -6,8 +6,8 @@ Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - 
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,
-Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ dependentes da indústria (Create → TFMG → Immersive Engineering → Mekanism/AE2) e veículos
-(Immersive Vehicles, Immersive Aircraft).
+Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ dependentes da indústria (Create → TFMG → Immersive Engineering → Mekanism/AE2) e aviões
+(Immersive Aircraft).
 
 ## Estrutura
 

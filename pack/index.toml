@@ -102,7 +102,7 @@ hash = "39bc97b376a6a83eed0f9c5b86fa6094131cfc88517cd4698990df6a2335983c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/estradas_mortas.snbt"
-hash = "9cc228c405c6c46ac9d0ec851608049342c86a31e4bb8982ca4c6be0dd32eeca"
+hash = "b5889ab48ea987777ec39d07d2eabafcd42e4d4075fdd1000d0908b2880f9749"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fortaleza.snbt"
@@ -122,7 +122,7 @@ hash = "89b5b1dca5ff927c215e2a5dc949aef60dd2662545dc70d713f154bad5bf47bc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/projeto_lazaro.snbt"
-hash = "711bc8960e60fe246c26a627fa4f88a606c9616fee112d8ee79ea9bd2153eadc"
+hash = "86ef173d7c48588d59a2c871fc5b9bbdbcc70416ca67599daaf853ba98e83533"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/referencia.snbt"
@@ -263,10 +263,6 @@ hash = "e9c9f389de323663f06d07f354f7bac91ba835a54bacc473f3e762fbf68e91c7"
 [[files]]
 file = "config/mobsenses-server.properties"
 hash = "69b8d1c07596d51e8e8711b7f60821ab4659c41dd4a498090cbcc1b58cc6113c"
-
-[[files]]
-file = "config/mtsconfig.json"
-hash = "323e5de806276d86a9e5e06979eb1cf0ab28cb0f319167ca9ff058a67a695481"
 
 [[files]]
 file = "config/mutantmonsters-common.toml"
@@ -782,11 +778,11 @@ hash = "c2ea60d0e288c6aceeabfd2a004482558f47b6c453a82195a3b32e571cc1706f"
 
 [[files]]
 file = "kubejs/server_scripts/progressao.js"
-hash = "1f084d05bfc4afc3310558ea4d0b080868486e87119933915edccf88d72bb261"
+hash = "169b416627ec1fe902c7ea91b37bdf1e6af637bc554555d5101d80aa92ccd016"
 
 [[files]]
 file = "kubejs/server_scripts/projetos.js"
-hash = "e84dcddefa176566bd0fe7dd624df4943f5fddd7451b05b07dabc00b3487506d"
+hash = "aea68b1e758fdb5ffe3a991b106a809c88989e8549d4ad4938655718cd860796"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"
@@ -1174,11 +1170,6 @@ hash = "6439c6f409308c4a89a12708b54cef41aa5382dc78e6f352b3e8005e96a21a8e"
 metafile = true
 
 [[files]]
-file = "mods/immersive-vehicles-trin-civil-pack.pw.toml"
-hash = "1afe02b2b6b9c419444165728b513d49acc9ff40f4ac002a37f83b40f5cb3377"
-metafile = true
-
-[[files]]
 file = "mods/improved-mobs.pw.toml"
 hash = "fffe0cee903750d5d8316f3c8d46f5eea2d55ea613a95bc607f83f84312fe437"
 metafile = true
@@ -1271,11 +1262,6 @@ metafile = true
 [[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "0cd79c1824d616052f8a5d7d32388e13174ed37ddfa25d084ddcaea6fce1d995"
-metafile = true
-
-[[files]]
-file = "mods/minecraft-transport-simulator.pw.toml"
-hash = "917dfc52d0d183d05be68aac688fd3e8369b4f4023f08a2ee9342c6829584209"
 metafile = true
 
 [[files]]
@@ -1454,18 +1440,8 @@ hash = "9bfaf7f4d2a7440218859c5173f1b8a6e67751e3dc48eae3fc2f45bfdd756308"
 metafile = true
 
 [[files]]
-file = "mods/transport-simulator-official-vehicle-set.pw.toml"
-hash = "8883b2f7dfa32f62f9a25d1d2853d3b21b176e06f0f4458ac52f68147a60038b"
-metafile = true
-
-[[files]]
 file = "mods/tree-harvester.pw.toml"
 hash = "5511bb631f30aa0a558f9ee57e522042936193236f6b3cf65efc903564746455"
-metafile = true
-
-[[files]]
-file = "mods/trin-part-pack.pw.toml"
-hash = "a8d75d779b4b8175d58a1c5e2f5baf18c3f2e0cad0fffbac2331702844ddc4a9"
 metafile = true
 
 [[files]]
