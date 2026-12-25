@@ -1567,6 +1567,11 @@ hash = "917dfc52d0d183d05be68aac688fd3e8369b4f4023f08a2ee9342c6829584209"
 metafile = true
 
 [[files]]
+file = "mods/mmmmmmmmmmmm.pw.toml"
+hash = "230b5d280d6d121701c8f275ae47dca348e806738d03767aa8e450e7267ef908"
+metafile = true
+
+[[files]]
 file = "mods/mob-senses-mobs-hear-sound-light-voice-chat.pw.toml"
 hash = "1417b10fa9091f5268bb6efd94004004584d5739842bf74226a5e13e7cf0f945"
 metafile = true
@@ -1649,6 +1654,11 @@ metafile = true
 [[files]]
 file = "mods/security-craft.pw.toml"
 hash = "07018277086bf1bdc3f795777f0c15e50a88a0f5739863fb116679f29ce6db8c"
+metafile = true
+
+[[files]]
+file = "mods/selene.pw.toml"
+hash = "69fe56d2b9c2c1689e8bc90722b539ce888432c27bbe848e8256f65565600011"
 metafile = true
 
 [[files]]
