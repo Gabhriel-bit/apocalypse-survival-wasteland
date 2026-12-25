@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/comida_enlatada",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/comida_lixo",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/agua",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 3
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:chests/restaurante"
+}

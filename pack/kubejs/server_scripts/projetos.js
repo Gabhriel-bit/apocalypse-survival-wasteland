@@ -13,8 +13,7 @@
 //   Carcaça de Aço do Mekanism pede componente de aço do IE
 //   Inscriber do AE2 pede liga reforçada do Mekanism
 //   Fábricas e instaladores Elite/Ultimate do Mekanism pedem 2 Núcleos Mutantes (no lugar do ouro/diamante)
-// Custos de automação e veículos (26.12.5.0, feature/boss-final):
-//   Immersive Vehicles (MTS Official Pack): parafusos e velas de ignição saem de peças do TFMG
+// Custos de automação e veículos (26.12.5.0, feature/boss-final; Immersive Vehicles removido na 26.12.5.1):
 //   Motor do Immersive Aircraft: vela de ignição e ferro fundido do TFMG
 //   Mechanical Crafter: + mecanismo de precisão (2 por receita, eram 3); Brass Casing: chapa de latão (era lingote)
 //   Componentes de célula 64k e 256k do AE2: + 2 processadores de engenharia
@@ -168,11 +167,7 @@ ServerEvents.recipes(event => {
     }).id('apocalypse:gates/tier_installer_' + n[0])
   })
 
-  // ---------- Veículos: peças do TFMG ----------
-  event.remove({ id: 'mtsofficialpack:screws' })
-  event.shapeless(Item.of('mts:mtsofficialpack.screws', 4), ['tfmg:screw', 'tfmg:screw']).id('apocalypse:gates/mts_screws')
-  event.remove({ id: 'mtsofficialpack:sparkplug' })
-  event.shapeless(Item.of('mts:mtsofficialpack.sparkplug', 2), ['tfmg:spark_plug', '#forge:nuggets/iron']).id('apocalypse:gates/mts_sparkplug')
+  // ---------- Aviões: peças do TFMG ----------
   event.remove({ id: 'immersive_aircraft:engine' })
   event.shaped('immersive_aircraft:engine', [
     ' S ',
