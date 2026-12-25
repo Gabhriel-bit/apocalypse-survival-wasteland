@@ -1,5 +1,9 @@
 # Apocalypse Survival: Wasteland
 
+> **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
+> desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
+> As Releases do GitHub dessas versões ficam marcadas como pre-release.
+
 CurseForge: <https://www.curseforge.com/projects/1893414> · Releases com o zip de cada versão: <https://github.com/Gabhriel-bit/apocalypse-survival-wasteland/releases>
 
 Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.5.0 (histórico em `docs/CHANGELOG.md`).
@@ -104,7 +108,7 @@ Cada versão nova entra em `main` por pull request:
 4. Abrir a PR para `main` com título `<versão>` e descrição do que foi feito (base: o changelog) e fazer o merge
    com merge commit.
 5. Criar a tag `v<versão>` no merge e a Release do GitHub com título `<versão>`, o changelog da versão como texto
-   e o zip anexado. Enquanto a versão não estiver no CurseForge, marcar como pre-release.
+   e o zip anexado, marcada como pre-release (todas as versões 26.12.* são beta).
 6. Enviar o mesmo zip ao CurseForge (`docs/curseforge/passo-a-passo.md`).
 
 ```sh
@@ -113,7 +117,7 @@ git switch -c release/26.12.4.0 origin/main
 git push -u origin release/26.12.4.0
 gh pr create --base main --title "26.12.4.0" --body-file descricao-da-pr.md
 gh pr merge --merge
-gh release create v26.12.4.0 --target main --title "26.12.4.0" \
+gh release create v26.12.4.0 --target main --title "26.12.4.0" --prerelease \
   --notes-file docs/curseforge/changelogs/26.12.4.0.md "dist/Apocalypse Survival-26.12.4.0.zip"
 ```
 

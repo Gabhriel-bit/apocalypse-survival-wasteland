@@ -67,10 +67,10 @@ Em **Projects → (seu projeto) → Files → Upload file**. Envie **um por vez 
 
 | # | Arquivo (`dist/`) | Display Name | Release Type | Changelog |
 |---|---|---|---|---|
-| 1 | `Apocalypse Survival-26.12.0.0.zip` | `Apocalypse Survival 26.12.0.0` | Release | `docs/curseforge/changelogs/26.12.0.0.md` |
-| 2 | `Apocalypse Survival-26.12.1.0.zip` | `Apocalypse Survival 26.12.1.0` | Release | `docs/curseforge/changelogs/26.12.1.0.md` |
-| 3 | `Apocalypse Survival-26.12.2.0.zip` | `Apocalypse Survival 26.12.2.0` | Release | `docs/curseforge/changelogs/26.12.2.0.md` |
-| 4 | `Apocalypse Survival-26.12.3.0.zip` | `Apocalypse Survival 26.12.3.0` | **Release** | `docs/curseforge/changelogs/26.12.3.0.md` |
+| 1 | `Apocalypse Survival-26.12.0.0.zip` | `Apocalypse Survival 26.12.0.0` | **Beta** | `docs/curseforge/changelogs/26.12.0.0.md` |
+| 2 | `Apocalypse Survival-26.12.1.0.zip` | `Apocalypse Survival 26.12.1.0` | **Beta** | `docs/curseforge/changelogs/26.12.1.0.md` |
+| 3 | `Apocalypse Survival-26.12.2.0.zip` | `Apocalypse Survival 26.12.2.0` | **Beta** | `docs/curseforge/changelogs/26.12.2.0.md` |
+| 4 | `Apocalypse Survival-26.12.3.0.zip` | `Apocalypse Survival 26.12.3.0` | **Beta** | `docs/curseforge/changelogs/26.12.3.0.md` |
 
 Para cada arquivo:
 - **Game Version:** `1.20.1`.
@@ -84,11 +84,12 @@ Para cada arquivo:
 - Nesse caso, arquive esse arquivo depois de aprovado ou reenvie a 26.12.3.0 por último.
 - Para evitar isso, você pode esperar a 26.12.0.0 ser aprovada (é ela que leva o projeto à moderação) antes de enviar as outras três.
 
-**Por que Release em todas.**
-- No app, Release sincroniza para todos. Beta e Alpha só aparecem para quem ligou essas opções. Com as antigas em Beta, a maioria dos jogadores não as veria no "Change Version", que é justamente o motivo de publicar.
-- As quatro são versões completas e jogáveis; cada uma subiu limpa no servidor de teste (Done, KubeJS sem erros, TPS 20).
-- A 26.12.3.0 é a recomendada, e a ordem de envio garante que ela fica como latest.
-- Se quiser marcar as antigas como superadas, use **Beta** nas três primeiras. O custo é que elas somem do "Change Version" de quem não ativou Beta.
+**Por que Beta em todas.**
+- Todas as versões da série 26.12.* são beta: o pack ainda está em desenvolvimento e pode mudar entre versões.
+- No app, Release sincroniza para todos; Beta e Alpha só aparecem para quem ligou essas opções. Quem não ativou Beta
+  pode não ver essas versões no "Change Version". É o custo de marcá-las corretamente como beta.
+- A 26.12.3.0 continua sendo a recomendada entre as quatro, e a ordem de envio garante que ela fica como latest.
+- Versões futuras da série 26.12.* também vão como **Beta**.
 
 ## 3. Depois de aprovado
 

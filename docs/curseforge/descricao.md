@@ -1,5 +1,8 @@
 # Apocalypse Survival - Wasteland
 
+> **Beta.** Every 26.12.* version (26.12.0.0 onward) is a **beta**: the pack is still in development, and content,
+> recipes and balance may change between versions. Back up your worlds before updating.
+
 **Minecraft 1.20.1 · Forge 47.4.32 · 88 mods**
 
 The world ended. The cities are ruins, the dead walk, and every seventh night they come for you in a horde that is bigger than the last one. Scavenge the wasteland, rebuild industry from scrap, and climb from a rusty pistol to a .50 BMG rifle forged with Mekanism alloys. Do it before the horde of day 70 shows up.
@@ -194,6 +197,9 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 ---
 
 # Português (PT-BR)
+
+> **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
+> desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
 **Minecraft 1.20.1 · Forge 47.4.32 · 88 mods**
 

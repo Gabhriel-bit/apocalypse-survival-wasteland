@@ -1,5 +1,8 @@
 # Relatório — Apocalypse Survival 26.12.0.0
 
+> **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
+> desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
+
 - Minecraft 1.20.1, Forge **47.4.32** (recomendada/mais recente 47.x em 21/12/2026).
 - Zip CurseForge: `dist/Apocalypse Survival-26.12.0.0.zip` (manifest.json + modlist.html + overrides/), gerado com `packwiz curseforge export`.
 - **78 mods** no manifest, todos hospedados no CurseForge com arquivo Forge 1.20.1 (70 no servidor, 8 client-only).
