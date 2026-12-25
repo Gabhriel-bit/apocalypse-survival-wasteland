@@ -3,7 +3,7 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
-## 26.12.5.1 — beta (em teste)
+## 26.12.5.1 — beta (24/12/2026)
 
 Hotfix (branch `hotfix/26.12.5.1`): Immersive Vehicles removido a pedido do dono (aviões continuam, Immersive Aircraft),
 menu principal refeito no estilo da capa do modpack e mapa e exploração, fase A do item 231 (veja abaixo).
