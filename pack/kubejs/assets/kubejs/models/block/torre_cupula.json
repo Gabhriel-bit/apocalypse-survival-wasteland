@@ -1,0 +1,137 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "cupula": "kubejs:block/torre_cupula",
+  "lente": "kubejs:block/torre_lente",
+  "particle": "kubejs:block/torre_lado"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    13,
+    5
+   ],
+   "to": [
+    11,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cupula",
+     "uv": [
+      5,
+      0,
+      11,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#cupula",
+     "uv": [
+      5,
+      0,
+      11,
+      3
+     ]
+    },
+    "east": {
+     "texture": "#cupula",
+     "uv": [
+      5,
+      0,
+      11,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#cupula",
+     "uv": [
+      5,
+      0,
+      11,
+      3
+     ]
+    },
+    "up": {
+     "texture": "#cupula",
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ]
+    },
+    "down": {
+     "texture": "#cupula",
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    14,
+    4.5
+   ],
+   "to": [
+    9,
+    15,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lente",
+     "uv": [
+      7,
+      1,
+      9,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#lente",
+     "uv": [
+      4.5,
+      1,
+      5,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#lente",
+     "uv": [
+      4.5,
+      1,
+      5,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#lente",
+     "uv": [
+      7,
+      4.5,
+      9,
+      5
+     ]
+    },
+    "down": {
+     "texture": "#lente",
+     "uv": [
+      7,
+      4.5,
+      9,
+      5
+     ]
+    }
+   }
+  }
+ ]
+}

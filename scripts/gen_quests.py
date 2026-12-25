@@ -147,7 +147,8 @@ TABELAS = {
     'projetos': ('Planta aleatória', [
         ('kubejs:projeto_armas_t2', 1, 3), ('kubejs:projeto_refinaria', 1, 2), ('kubejs:projeto_alto_forno', 1, 2),
         ('kubejs:projeto_armas_t3', 1, 2), ('kubejs:projeto_mekanism', 1, 1), ('kubejs:projeto_rede_me', 1, 1),
-        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1)]),
+        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1),
+        ('kubejs:projeto_torre', 1, 2)]),
     'lazaro': ('Suprimentos do Projeto Lázaro', [
         ('kubejs:vacina_prototipo', 2, 3), ('kubejs:antigeno_lazaro', 4, 3), ('mekanism:hdpe_sheet', 8, 2),
         ('mekanism:elite_control_circuit', 2, 2), ('kubejs:nucleo_mutante', 2, 2), ('legendarysurvivaloverhaul:medkit', 2, 2),
@@ -379,6 +380,15 @@ cap('fortaleza', '6 · Fortaleza', 'securitycraft:sentry', 'campanha', 'Defesa d
         ('teclado', 'Porta com senha', 'Porta com teclado numérico.', [I('securitycraft:keypad_door_item')], [XP(60)], {}),
         ('cameras', 'Câmeras', 'Câmeras de segurança e um monitor.', [I('securitycraft:security_camera', 2), I('securitycraft:camera_monitor')], [XP(80)], {}),
         ('sentinela', 'Sentinela', 'A sentinela atira em tudo que for hostil.', [I('securitycraft:sentry', 2)], [XP(200), TAB('apotheosis')], {}),
+    ]),
+    # Torre de Monitoramento: quests em inglês, como o resto da torre (pedido do dono)
+    ('engrenagens/arma1', [
+        ('planta_torre', 'Tower blueprint', 'With steel you can build an automatic defense. Craft a Steel Mechanism (TFMG): the reward is the Blueprint: Monitoring Tower.', [I('tfmg:steel_mechanism')], [XP(80), IT('kubejs:projeto_torre')], {}),
+        ('torre', 'Monitoring Tower', 'The tower shoots zombies and mutants on its own with the TaCZ guns you put in it (one per face: N, E, S, W). It needs power (FE) and ammo for the guns, from the top or the bottom; a block placed against a face obstructs it. It never aims at players, pets or animals.', [I('kubejs:torre_monitoramento')], [XP(200), TAB('municao_leve')], {'forma': 'gear'}),
+        ('torre_alcance', 'Reach further', 'Range Upgrade I: the tower radius goes from 16 to 24 blocks (II and III: 32 and 40).', [I('kubejs:upgrade_torre_alcance_1')], [XP(100)], {}),
+        ('torre_eficiencia', 'Every bullet counts', 'Efficiency Upgrade I: the tower saves 15% of the bullets when reloading (II and III: 30% and 45%).', [I('kubejs:upgrade_torre_eficiencia_1')], [XP(100)], {'opcional': True}),
+        ('torre_ia', 'Eyes in the dark', 'AI Targeting Upgrade, from the Laboratory: choose in the tower screen whether it aims at the nearest, the strongest (most health), the fastest or the most armored target.', [I('kubejs:upgrade_torre_ia')], [XP(300), TAB('laboratorio')], {'dep': ['laboratorio/infundida'], 'opcional': True}),
+        ('torre_reparo', 'Self-maintenance', 'Auto Repair Upgrade (chapter 5, Immersive Engineering): the tower repairs its guns with power, 100 FE per durability point, but only the wear they took while mounted in the tower.', [I('kubejs:upgrade_torre_reparo')], [XP(150)], {'dep': ['engenharia_guerra/componentes'], 'opcional': True}),
     ]),
     ('reforcador', [
         ('minas', 'Campo minado', 'Minas e Bouncing Betty.', [I('securitycraft:mine', 8), I('securitycraft:bouncing_betty', 4)], [XP(80)], {}),

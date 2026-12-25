@@ -103,6 +103,7 @@ Itens `kubejs:projeto_*` (até 16 por pilha). Na receita o Projeto é **catalisa
 | Armas T4 | Kit de Armeiro T4 | Laboratório: Liga reforçada | `cap5_ok` |
 | Rede ME | Controlador ME | Laboratório: Liga reforçada | `cap5_ok` |
 | Escavadeira | montar a Escavadeira do IE (o Projeto fica no inventário, não é gasto) | Engenharia de Guerra: Sondagem | `cap3_ok` |
+| Torre | Monitoring Tower (26.12.6.0, `docs/TORRE.md`) | Fortaleza: Tower blueprint | `cap2_ok` |
 
 Rotas para ninguém travar:
 1. **Quest**: cada Projeto é recompensa garantida de uma quest anterior à que pede o item.

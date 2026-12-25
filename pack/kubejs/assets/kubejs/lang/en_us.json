@@ -59,5 +59,22 @@
   "tag.item.kubejs.ammo_refill_ui": "Ammo Refill Card (interface)",
   "text.apotheosis.category.apocalypse:amuleto": "Amuleto",
   "text.apotheosis.category.apocalypse:amuleto.plural": "Amuletos",
-  "gem_class.amuleto": "Amuleto"
+  "gem_class.amuleto": "Amuleto",
+  "block.kubejs.torre_monitoramento": "Monitoring Tower",
+  "kubejs.torre_monitoramento": "Monitoring Tower",
+  "gui.kubejs.torre.arma": "TaCZ gun for this face",
+  "gui.kubejs.torre.arma.tip": "Fires to this side (120°, overlapping the next faces). Explosive launchers are not accepted.",
+  "gui.kubejs.torre.municao": "Ammo",
+  "gui.kubejs.torre.upgrades": "Upgrades",
+  "gui.kubejs.torre.ia": "AI Targeting upgrade",
+  "gui.kubejs.torre.ia.tip": "Unlocks the target priority setting",
+  "gui.kubejs.torre.alcance": "Range upgrade (I to III)",
+  "gui.kubejs.torre.alcance.tip": "Radius from 16 to 24/32/40 blocks",
+  "gui.kubejs.torre.eficiencia": "Efficiency upgrade (I to III)",
+  "gui.kubejs.torre.eficiencia.tip": "Saves 15/30/45% of the bullets when reloading",
+  "gui.kubejs.torre.reparo": "Auto Repair upgrade",
+  "gui.kubejs.torre.reparo.tip": "Only the wear taken in this tower (100 FE/point)",
+  "gui.kubejs.torre.municao.slot": "Ammo (up to 3 stacks per slot)",
+  "gui.kubejs.torre.municao.tip": "Loose rounds or Ammo Boxes; hoppers, pipes and AE2 from the top or bottom",
+  "tag.item.kubejs.upgrades_torre": "Monitoring Tower upgrades"
 }
