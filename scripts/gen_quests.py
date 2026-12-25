@@ -147,7 +147,8 @@ TABELAS = {
     'projetos': ('Planta aleatória', [
         ('kubejs:projeto_armas_t2', 1, 3), ('kubejs:projeto_refinaria', 1, 2), ('kubejs:projeto_alto_forno', 1, 2),
         ('kubejs:projeto_armas_t3', 1, 2), ('kubejs:projeto_mekanism', 1, 1), ('kubejs:projeto_rede_me', 1, 1),
-        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1)]),
+        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1), ('kubejs:projeto_oficina', 1, 1),
+        ('kubejs:projeto_reforcador', 1, 1)]),
     'lazaro': ('Suprimentos do Projeto Lázaro', [
         ('kubejs:vacina_prototipo', 2, 3), ('kubejs:antigeno_lazaro', 4, 3), ('mekanism:hdpe_sheet', 8, 2),
         ('mekanism:elite_control_circuit', 2, 2), ('kubejs:nucleo_mutante', 2, 2), ('legendarysurvivaloverhaul:medkit', 2, 2),
@@ -259,7 +260,6 @@ cap('engrenagens', '2 · Engrenagens', 'create:cogwheel', 'campanha', 'Create: a
     ('roda', [
         ('colheita', 'Colheitadeira', 'Colheitadeira mecânica num contraption: a base da fazenda automática.', [I('create:mechanical_harvester', 2)], [XP(60)], {}),
         ('arado', 'Arado', 'Arado mecânico e deployer replantam sozinhos.', [I('create:mechanical_plough'), I('create:deployer')], [XP(60)], {}),
-        ('fatiador', 'Cozinha automática', 'Slice & Dice: o fatiador usa facas e ferramentas em máquinas do Create.', [I('sliceanddice:slicer')], [XP(60)], {'opcional': True}),
         ('agua_auto', 'Água automática', 'Misturador do Create: 250 mB de água + garrafa de vidro + carvão vegetal = água purificada (o carvão filtra). Automatize a água da base.', [I('legendarysurvivaloverhaul:purified_water_bottle', 32)], [XP(120), TAB('sobrevivencia')], {'dep': ['misturador']}),
     ]),
     ('prensa', [
@@ -298,7 +298,7 @@ cap('aco_petroleo', '3 · Aço e Petróleo', 'tfmg:steel_ingot', 'campanha', 'Th
         ('bomba', 'Cavalo de pau', 'Base, manivela e martelo da bomba de petróleo.', [I('tfmg:pumpjack_base'), I('tfmg:pumpjack_crank'), I('tfmg:pumpjack_hammer')], [XP(120)], {}),
         ('cru', 'Petróleo cru', 'Um balde de petróleo cru.', [I('tfmg:crude_oil_bucket')], [XP(80), IT('kubejs:projeto_refinaria')], {}),
         ('torre', 'Refinaria', 'O controlador da torre de destilação pede o Projeto: Refinaria (não é gasto).', [I('tfmg:steel_distillation_controller'), I('tfmg:steel_distillation_output', 4)], [XP(200)], {}),
-        ('combustiveis', 'Combustíveis', 'Gasolina, diesel e querosene: veículos, geradores e aviões.', [I('tfmg:gasoline_bucket'), I('tfmg:diesel_bucket'), I('tfmg:kerosene_bucket')], [XP(150), TAB('industria')], {}),
+        ('combustiveis', 'Combustíveis', 'Gasolina, diesel e querosene: carros, geradores e aviões.', [I('tfmg:gasoline_bucket'), I('tfmg:diesel_bucket'), I('tfmg:kerosene_bucket')], [XP(150), TAB('industria'), IT('kubejs:projeto_oficina')], {}),
         ('plastico', 'Plástico', 'Chapas de plástico (nafta + GLP).', [I('tfmg:plastic_sheet', 8)], [XP(100)], {}),
     ]),
     ('aco', [
@@ -319,13 +319,25 @@ cap('aco_petroleo', '3 · Aço e Petróleo', 'tfmg:steel_ingot', 'campanha', 'Th
 # ---------------- 4. Estradas Mortas (aviões)
 # 26.12.5.1: Immersive Vehicles removido (quests bancada/assentos/dirigir/bomba e o stage "veiculo" saíram). As chaves das
 # quests de avião e da expedição não mudaram, então os IDs e o progresso dos mundos existentes continuam valendo.
-cap('estradas_mortas', '4 · Estradas Mortas', 'immersive_aircraft:biplane', 'campanha', 'Aviões e expedições', [
+# Item 231, fase B: carros (Ultimate Car Mod) e helicópteros (Civilian Aviation) voltaram; o stage "veiculo" é o do carro.
+cap('estradas_mortas', '4 · Estradas Mortas', 'immersive_aircraft:biplane', 'campanha', 'Carros, aviões, helicópteros e expedições', [
+    ('aco_petroleo/combustiveis', [
+        ('oficina_carro', 'Oficina mecânica', 'Ultimate Car Mod. A bancada da oficina pede aço e mecanismo de aço do TFMG + Projeto: Oficina Mecânica (veio com os combustíveis; não é gasto). Monte a oficina com a bancada no meio de 8 molduras (3x3) e clique nela.', [I('car:car_workshop'), I('car:car_workshop_outter', 8)], [XP(100)], {'forma': 'gear'}),
+        ('motor_carro', 'Primeiro motor', 'Motor de 3 cilindros na Mechanical Crafter: Bloco de Motor Sucateado + 3 cilindros + 2 velas + virabrequim do TFMG. O bloco não tem receita: procure em oficinas e fábricas, postos de gasolina e prédios da cidade.', [I('car:engine_3_cylinder')], [XP(150)], {}),
+        ('estrada', 'Pé na estrada', 'Na oficina: carroceria (a de madeira é a mais barata), as rodas dela (borracha + chapa de aço, ou Pneu Usado), motor, tanque e bateria. Dirija: Alt+R liga o motor, Alt+B buzina, Alt+I abre o carro (WASD dirige). Kit de reparo conserta. A SUV só usa roda grande, que sobe bloco inteiro.', [S('veiculo', 'Dirigir um carro')], [XP(250), TAB('industria')], {'forma': 'hexagon'}),
+        ('posto_carro', 'Posto de combustível', 'A bomba do UCM aceita gasolina e diesel do TFMG (cano ou balde). O galão leva combustível até o carro parado longe da bomba.', [I('car:gas_station'), I('car:canister')], [XP(100)], {}),
+        ('motor6', 'Motor de 6 cilindros', 'Dois motores de 3 cilindros + Módulo de Injeção Eletrônica (só loot: laboratórios, base militar, fábricas) + turbo do TFMG, na Mechanical Crafter. O motor de caminhão usa Bloco de Motor, 4 cilindros diesel, transmissão e o módulo.', [I('car:engine_6_cylinder')], [XP(200)], {'opcional': True}),
+    ]),
     ('aco_petroleo/combustiveis', [
         ('casco', 'Casco e motor', 'Peças do Immersive Aircraft. O motor pede vela de ignição e ferro fundido do TFMG.', [I('immersive_aircraft:hull', 4), I('immersive_aircraft:engine')], [XP(80)], {'forma': 'gear'}),
         ('helice', 'Hélice', 'Hélice e vela.', [I('immersive_aircraft:propeller'), I('immersive_aircraft:sail', 2)], [XP(60)], {}),
         ('biplano', 'Biplano', 'Um biplano para cruzar o mapa.', [I('immersive_aircraft:biplane')], [XP(150), TAB('industria')], {}),
         ('voar', 'Primeiro voo', 'Decole.', [S('aviao', 'Pilotar uma aeronave')], [XP(200), TAB('apotheosis')], {}),
         ('girocoptero', 'Girocóptero', 'O girocóptero pousa em qualquer telhado.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
+    ]),
+    ('voar', [
+        ('rotor', 'Asas giratórias', 'O Civilian Aviation tem helicópteros. O Dragonfly pede um Kit de Rotor Militar, motor, 2 hélices, canos reforçados, casco e chapas de aço do IE. O kit não tem receita (torres de rádio, airdrops, elites tier 3+ e minibosses): este aqui é por conta da casa.', [I('immersiveengineering:plate_steel', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),
+        ('dragonfly', 'Dragonfly', 'Decole de helicóptero. Ele pousa em qualquer lugar e leva 2.', [S('helicoptero', 'Pilotar um helicóptero')], [XP(300), TAB('apotheosis')], {'forma': 'hexagon'}),
     ]),
     ('voar', [
         ('exp2000', 'Expedição', 'Vá a 2.000 blocos do spawn.', [S('expedicao_2000', '2.000 blocos do spawn')], [XP(250), TAB('projetos')], {'forma': 'hexagon'}),
@@ -339,7 +351,7 @@ cap('engenharia_guerra', '5 · Engenharia de Guerra', 'immersiveengineering:hamm
         ('coqueira', 'Forno de coque', 'Tijolos do forno de coque do IE (3x3x3).', [I('immersiveengineering:cokebrick', 27)], [XP(60)], {}),
         ('creosoto', 'Creosoto e madeira tratada', 'O forno de coque dá creosoto; creosoto trata a madeira.', [I('immersiveengineering:creosote_bucket'), I('immersiveengineering:treated_wood_horizontal', 16)], [XP(60)], {}),
         ('altoforno', 'Alto-forno', 'Tijolos do alto-forno do IE (3x3x3).', [I('immersiveengineering:blastbrick', 27)], [XP(60)], {}),
-        ('chapas', 'Chapas de aço', 'Chapas de aço (martelo ou prensa).', [I('immersiveengineering:plate_steel', 16)], [XP(60)], {}),
+        ('chapas', 'Chapas de aço', 'Chapas de aço (martelo ou prensa).', [I('immersiveengineering:plate_steel', 16)], [XP(60), IT('kubejs:projeto_reforcador')], {}),
         ('reforcado', 'Alto-forno avançado', 'Tijolo de alto-forno reforçado: 3 tijolos + 2 chapas de aço + Projeto: Alto-Forno Reforçado (não é gasto) = 3. O alto-forno avançado pede 27.', [I('immersiveengineering:blastbrick_reinforced', 27)], [XP(150)], {}),
         ('componentes', 'Componentes', 'Componentes de ferro, de aço e eletrônicos.', [I('immersiveengineering:component_iron', 4), I('immersiveengineering:component_steel', 8), I('immersiveengineering:component_electronic', 4)], [XP(100), TAB('industria')], {}),
         ('cano', 'Cano de arma', 'Peças de arma do IE: cano, cão e tambor.', [I('immersiveengineering:gunpart_barrel'), I('immersiveengineering:gunpart_hammer'), I('immersiveengineering:gunpart_drum')], [XP(120)], {}),
@@ -371,19 +383,22 @@ cap('engenharia_guerra', '5 · Engenharia de Guerra', 'immersiveengineering:hamm
 # ---------------- 6. Fortaleza (defesa)
 cap('fortaleza', '6 · Fortaleza', 'securitycraft:sentry', 'campanha', 'Defesa da base, hordas e caçadas (o jogo todo)', [
     ('dia_zero/horda1', [
-        ('reforcador', 'Reforçador', 'O reforçador universal do SecurityCraft deixa blocos indestrutíveis para zumbis.', [I('securitycraft:universal_block_reinforcer_lvl1')], [XP(60)], {'forma': 'gear'}),
-        ('muralha', 'Muralha', 'Pedra e grades reforçadas.', [I('securitycraft:reinforced_stone', 64), I('securitycraft:reinforced_iron_bars', 16)], [XP(100)], {}),
+        ('muralha', 'Barricadas', 'Just Barricades: 6 lajes de madeira = 4 barricadas (a tarefa pede as de carvalho; qualquer madeira funciona no muro). Nenhum muro segura zumbi para sempre: eles quebram uma camada por vez e, depois de 4, a barricada cai. Conserte com graveto (clique direito) antes disso.', [I('just_barricades:oak_barricade', 16)], [XP(100)], {'forma': 'gear'}),
         ('teclado', 'Porta com senha', 'Porta com teclado numérico.', [I('securitycraft:keypad_door_item')], [XP(60)], {}),
         ('cameras', 'Câmeras', 'Câmeras de segurança e um monitor.', [I('securitycraft:security_camera', 2), I('securitycraft:camera_monitor')], [XP(80)], {}),
         ('sentinela', 'Sentinela', 'A sentinela atira em tudo que for hostil.', [I('securitycraft:sentry', 2)], [XP(200), TAB('apotheosis')], {}),
     ]),
-    ('reforcador', [
+    ('muralha', [
+        ('reforcador', 'Reforçador', 'O reforçador universal do SecurityCraft só reforça portas, alçapões, portões de cerca e grades de ferro. A receita pede chapa e componente de aço do IE + Projeto: Reforçador (veio com as chapas de aço; não é gasto). Portão e grade reforçados não quebram, mas a parede em volta continua sendo barricada.', [I('securitycraft:universal_block_reinforcer_lvl1')], [XP(100)], {'dep': ['engenharia_guerra/chapas']}),
+        ('portao', 'Portão reforçado', 'Grades de ferro e portões de cerca reforçados: a entrada da base.', [I('securitycraft:reinforced_iron_bars', 16), I('securitycraft:reinforced_oak_fence_gate', 2)], [XP(100)], {}),
+    ]),
+    ('muralha', [
         ('minas', 'Campo minado', 'Minas e Bouncing Betty.', [I('securitycraft:mine', 8), I('securitycraft:bouncing_betty', 4)], [XP(80)], {}),
         ('claymore', 'Claymores', 'Claymores nas entradas.', [I('securitycraft:claymore', 4)], [XP(60)], {}),
         ('laser', 'Laser', 'Barreira de laser e alarme.', [I('securitycraft:laser_block', 2), I('securitycraft:alarm')], [XP(60)], {'opcional': True}),
         ('ims', 'IMS', 'Sistema de minas inteligente: lança bombas em quem chegar.', [I('securitycraft:ims')], [XP(150)], {'opcional': True}),
     ]),
-    ('reforcador', [
+    ('muralha', [
         ('reparo', 'Artilharia', 'Create Big Cannons: o reparo do canhão.', [I('createbigcannons:cannon_mount')], [XP(100)], {'dep': ['engrenagens/precisao']}),
         ('canhao', 'Canhão', 'Câmara e canos de ferro fundido.', [I('createbigcannons:cast_iron_cannon_chamber'), I('createbigcannons:cast_iron_cannon_barrel', 2)], [XP(150)], {}),
         ('projeteis', 'Projéteis', 'Bala sólida, granada explosiva e cargas de pólvora.', [I('createbigcannons:solid_shot', 8), I('createbigcannons:he_shell', 4), I('createbigcannons:powder_charge', 8)], [XP(150), TAB('industria')], {}),
@@ -437,6 +452,7 @@ cap('laboratorio', '7 · Laboratório', 'mekanism:metallurgic_infuser', 'campanh
         ('quintuplicar', 'Quintuplicar minério', 'Dissolução, lavagem e cristalização química (5x).', [I('mekanism:chemical_dissolution_chamber'), I('mekanism:chemical_washer'), I('mekanism:chemical_crystallizer')], [XP(300), TAB('laboratorio')], {}),
         ('reforcada', 'Liga reforçada', 'Liga reforçada (diamante no infusor): base do tier 4 e do Inscriber do AE2.', [I('mekanism:alloy_reinforced', 8)], [XP(150), IT('kubejs:projeto_armas_t4'), IT('kubejs:projeto_rede_me')], {}),
         ('avancado', 'Circuito avançado', 'Circuitos avançados (tier 4 e Controlador ME).', [I('mekanism:advanced_control_circuit', 4)], [XP(120)], {}),
+        ('ranger', 'Ranger', 'O helicóptero pesado (com baú): Dragonfly + Painel de Aviônica + hélice reforçada + 2 componentes de aço + chapa de aço. O painel sai de airdrops, laboratórios e da base militar, ou conserte um Painel Danificado na bancada com circuito avançado + 2 componentes eletrônicos do IE.', [I('kubejs:painel_avionica')], [XP(300), TAB('laboratorio')], {'opcional': True}),
         ('kit4', 'Kit de Armeiro T4', 'Projeto: Armas Tier 4 + chapas de aço + ligas reforçadas + componente de aço = 1 kit.', [I('kubejs:kit_armeiro_t4')], [XP(150)], {}),
         ('arma4', 'Armas tier 4', 'Tier 4 (snipers .338/.50, metralhadoras pesadas, minigun, RPG): ligas e circuitos do Mekanism + Núcleo Mutante + Kit de Armeiro T4. O ícone é a M95.', [I(GUN_T4)], [XP(600), TAB('laboratorio'), TAB('apotheosis')], {'forma': 'hexagon'}),
         ('atomica', 'Liga atômica', 'Liga atômica e circuito elite.', [I('mekanism:alloy_atomic', 4), I('mekanism:elite_control_circuit', 2)], [XP(300)], {}),
@@ -607,6 +623,7 @@ def valida():
         kube |= {'kubejs:kit_armeiro_t' + x for x in re.findall(r"\bK\((\d)", t)}
         kube |= {'kubejs:amostra_' + x for x in re.findall(r"\bA\('([a-z0-9_]+)'", t)}
         kube |= {'kubejs:' + x for x in re.findall(r"\bS\('([a-z0-9_]+)'", t)}
+        kube |= {'kubejs:' + x for x in re.findall(r"\bV\('([a-z0-9_]+)'", t)}
         kube |= {'kubejs:' + x for x in re.findall(r'R\("(ammo_matrix_recipe_[a-z0-9_]+)"', t)}
     kube.add('kubejs:ammo_matrix')
     faltando = sorted(i for i in USADOS if not i.startswith('minecraft:') and i not in conhecidos and i not in kube)

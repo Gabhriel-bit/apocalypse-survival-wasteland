@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:kit_rotor_militar",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:pools/rotor"
+}

@@ -25,6 +25,8 @@ StartupEvents.registry('item', event => {
   P('mekanism', 'Maquinário Mekanism', 'rare', 'Infusor Metalúrgico (Mekanism)')
   P('rede_me', 'Rede ME', 'rare', 'Controlador ME (Applied Energistics 2)')
   P('escavadeira', 'Escavadeira', 'rare', 'montar a Escavadeira do Immersive Engineering (no inventário, ao bater o martelo)')
+  P('oficina', 'Oficina Mecânica', 'uncommon', 'Oficina do Ultimate Car Mod (bancada e moldura)')
+  P('reforcador', 'Reforçador', 'rare', 'Reforçador Universal do SecurityCraft (só portas, alçapões, portões e grades)')
 
   const K = (tier, raridade) => {
     event.create('kit_armeiro_t' + tier)

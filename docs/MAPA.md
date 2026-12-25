@@ -80,3 +80,42 @@ Tabelas e grupos em `docs/LOOT_ESTRUTURAS.md` (gerado por `scripts/gen_loot_estr
   de blaze).
 - **Simple Hearts** (`kubejs/data/minecraft/loot_tables/entities/zombie.json`): coração e pedaço de coração podre só
   caem quando o jogador mata o zumbi (`killed_by_player`).
+
+## Fase B: Nolando Apocalypse, veículos e muralha (item 231)
+
+### Estruturas do Nolando Apocalypse 1.1.4
+
+| Set (`kubejs/data/nolandoapocalypse/worldgen/structure_set`) | Estruturas | Espaçamento / separação (chunks) | Original |
+|---|---|---|---|
+| `stonecities` | Stonebrook (peso 7), Westwood (1): cidades grandes | 140 / 90 | 110 / 78 |
+| `commondistrict` | distrito de casas | 120 / 80 | 95 / 85 |
+| `mirazad` | vila | 120 / 80 | 85 / 66 |
+| `school` | escola (11 spawners) | 130 / 80 | 121 / 60 |
+| `prison` | presídio (18 spawners) | 160 / 100 | 110 / 65 |
+| `ferris_wheel` | roda-gigante | 160 / 100 | 110 / 65 |
+| `generic_structures` | posto, delegacia, avião caído, estande de tiro | 48 / 28 | 60 / 40 |
+
+- Os 55 spawners são todos de `minecraft:zombie`. O `forge/structure_modifier/modded_zombies.json` (que punha mobs do
+  nolandozombies, mod que não está no pack) virou `forge:none`.
+- As 11 estruturas estão no `avoidStructures` do Lost Cities (`defaultconfigs/lostcities-server.toml`): a cidade não
+  gera prédio no chunk da estrutura.
+- Loot: as 26 tabelas de baú apontam para os tipos do pack (ver `docs/LOOT_ESTRUTURAS.md`); as 8 tabelas dos GLMs
+  ficaram vazias; caixote de armas, pilha de munição e kit de primeiros socorros soltam arma T1, munição T1 e item
+  médico.
+
+### Peças-chave de veículo (só loot)
+
+| Peça | Onde | Chance aproximada por baú |
+|---|---|---|
+| Bloco de Motor Sucateado | `oficina` (kit de manutenção da fábrica do LCMT), `fabrica`, `posto`, `apartamento`, `destroco` | 14% / 5% / 3% / 3% / 4% |
+| Módulo de Injeção Eletrônica | `laboratorio`, `militar`, `fabrica` | 7% / 4% / 3% |
+| Kit de Rotor Militar | `militar` (torre de rádio, Big Lost City tier 4), airdrop, `destroco`; elites T3+ 2%, minibosses 15% | 4% / 6% / 4% |
+| Painel de Aviônica (Danificado ×2) | airdrop, `laboratorio`, `militar`, `destroco` | 5% (+10%) / 3% (+6%) / ... |
+
+Nenhuma das quatro tem receita (o selftest confere todas as receitas do servidor). O Painel Danificado conserta na
+bancada com circuito avançado + 2 componentes eletrônicos do IE.
+
+### Muralha
+
+Just Barricades com `zombie_break_chance = 0.01` (um zumbi encostado tira uma camada a cada ~5 s; 4 camadas) e
+graveto para consertar. O reforçador do SecurityCraft só reforça portas, alçapões, portões de cerca e grades de ferro.

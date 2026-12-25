@@ -213,6 +213,25 @@
 		}
 		{
 			dependencies: ["1D2A95CD423FBDC9"]
+			description: ["O helicóptero pesado (com baú): Dragonfly + Painel de Aviônica + hélice reforçada + 2 componentes de aço + chapa de aço. O painel sai de airdrops, laboratórios e da base militar, ou conserte um Painel Danificado na bancada com circuito avançado + 2 componentes eletrônicos do IE."]
+			id: "B51407B6EC770127"
+			optional: true
+			rewards: [
+				{ id: "B3F1DFB135237370", type: "xp", xp: 300 }
+				{ id: "FFEC4BE47387F250", table_id: 737384752242868572L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "22752CB4A90191A6"
+				item: { Count: 1b, id: "kubejs:painel_avionica" }
+				type: "item"
+			}]
+			title: "Ranger"
+			x: 16.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["B51407B6EC770127"]
 			description: ["Projeto: Armas Tier 4 + chapas de aço + ligas reforçadas + componente de aço = 1 kit."]
 			id: "A634792C67EDCB3B"
 			rewards: [
@@ -225,7 +244,7 @@
 				type: "item"
 			}]
 			title: "Kit de Armeiro T4"
-			x: 16.5d
+			x: 18.0d
 			y: 0.0d
 		}
 		{
@@ -246,7 +265,7 @@
 				type: "item"
 			}]
 			title: "Armas tier 4"
-			x: 18.0d
+			x: 19.5d
 			y: 0.0d
 		}
 		{
@@ -269,7 +288,7 @@
 				type: "item"
 			}]
 			title: "Liga atômica"
-			x: 19.5d
+			x: 21.0d
 			y: 0.0d
 		}
 		{
@@ -296,7 +315,7 @@
 				type: "item"
 			}]
 			title: "Laboratório completo"
-			x: 21.0d
+			x: 22.5d
 			y: 0.0d
 		}
 		{

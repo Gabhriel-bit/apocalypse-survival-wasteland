@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "nolandoapocalypse:mirazad",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 83571,
+    "spacing": 120,
+    "separation": 80,
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "nolandoapocalypse:prison",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 75699011,
+    "spacing": 160,
+    "separation": 100,
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular"
+  }
+}

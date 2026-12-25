@@ -336,25 +336,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["8EEFCABAAA72EDD0"]
-			description: ["Slice & Dice: o fatiador usa facas e ferramentas em máquinas do Create."]
-			id: "D1A9289F3D44A2E3"
-			optional: true
-			rewards: [
-				{ id: "3FA1E2C949F49524", type: "xp", xp: 60 }
-			]
-			tasks: [{
-				count: 1L
-				id: "749F730B289B4891"
-				item: { Count: 1b, id: "sliceanddice:slicer" }
-				type: "item"
-			}]
-			title: "Cozinha automática"
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			dependencies: ["D1A9289F3D44A2E3", "06625E90D84E1BAF"]
+			dependencies: ["8EEFCABAAA72EDD0", "06625E90D84E1BAF"]
 			description: ["Misturador do Create: 250 mB de água + garrafa de vidro + carvão vegetal = água purificada (o carvão filtra). Automatize a água da base."]
 			id: "2647F1E8A7FD0210"
 			rewards: [
@@ -368,7 +350,7 @@
 				type: "item"
 			}]
 			title: "Água automática"
-			x: 4.5d
+			x: 3.0d
 			y: 3.0d
 		}
 		{

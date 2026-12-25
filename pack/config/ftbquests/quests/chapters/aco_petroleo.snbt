@@ -248,11 +248,12 @@
 		}
 		{
 			dependencies: ["AAE90DC635241530"]
-			description: ["Gasolina, diesel e querosene: veículos, geradores e aviões."]
+			description: ["Gasolina, diesel e querosene: carros, geradores e aviões."]
 			id: "161A725A5DEA5128"
 			rewards: [
 				{ id: "73687A28875C3276", type: "xp", xp: 150 }
 				{ id: "9F7FADD1B8681171", table_id: 425786934263314130L, type: "random" }
+				{ id: "41A427CF5AB6A75A", item: { Count: 1b, id: "kubejs:projeto_oficina" }, type: "item" }
 			]
 			tasks: [{
 				count: 1L

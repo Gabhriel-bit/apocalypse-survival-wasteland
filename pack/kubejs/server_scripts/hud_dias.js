@@ -7,8 +7,7 @@
 // Coerente com The Hordes (hordeSpawnDays=7, hordeSpawnVariation=0, hordeEventByPlayerTime=false):
 // o The Hordes conta o dia como floor(dayTime / 24000) e a horda começa às 18000 (meia-noite) do dia múltiplo de 7.
 // Contador de dias no canto superior direito, logo abaixo do minimapa do Xaero (Painter do KubeJS).
-// O Day Count (cliente) não tem âncora à direita (só coordenadas absolutas), por isso o overlay dele
-// fica desligado em config/daycount-client.toml e o número é desenhado aqui.
+// O número do dia é desenhado aqui (o Day Count saiu do pack no item 231, fase B).
 // Premissa de posição: minimapa do Xaero com tamanho e escala automáticos (padrão). Nesse modo a altura
 // do minimapa em pixels de GUI é ~0,24 x altura da tela em qualquer escala de GUI (2, 3, 4/auto), e as
 // linhas de informação embaixo dele (coordenadas) ocupam ~0,04. O texto vai em y = 0,30 x altura.

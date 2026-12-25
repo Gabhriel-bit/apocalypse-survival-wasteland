@@ -127,6 +127,76 @@
               }
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_beef",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_pork",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_fish",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_whole_chicken",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_potato",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_carrots",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_beets",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_mushrooms",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_bread",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_borscht",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_apple_slices",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:canned_melon",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:corned_beef",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "rationcraft:can_of_condensed_milk",
+          "weight": 1
         }
       ]
     }

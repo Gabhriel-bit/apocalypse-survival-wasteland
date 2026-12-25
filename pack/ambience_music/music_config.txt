@@ -1,0 +1,14 @@
+playlist explorar = [ "EmptyCity.ogg", "post-apocalyptic_morning.ogg" ];
+playlist noite = [ "post-apocalyptic_night.ogg", "Factory.ogg" ];
+playlist combate = [ "pulse.mp3" ];
+playlist horda = [ "urgent.mp3" ];
+
+begin
+  when (@main_menu) play explorar;
+  when (@in_game) begin
+    when ($flags["horda"] == "1") interrupt play horda priority 3;
+    when (@in_combat) play combate priority 2;
+    when (@night) play noite;
+    play explorar;
+  end
+end

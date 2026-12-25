@@ -43,7 +43,7 @@ BELOW_NORMAL = 0x00004000
 
 # ------------------------------------------------------------------------------------------- RCON
 class Rcon:
-    def __init__(self, host, porta, senha, timeout=30):
+    def __init__(self, host, porta, senha, timeout=150):  # forceload grande pode levar mais de 30 s
         self.s = socket.create_connection((host, porta), timeout=timeout)
         self.id = 0
         self._env(3, senha)
@@ -470,6 +470,9 @@ def main():
         'rcon.password': senha, 'broadcast-rcon-to-ops': 'false', 'level-name': a.mundo, 'level-seed': a.seed,
         'online-mode': 'false', 'motd': 'apocalypse-teste', 'max-players': 2, 'view-distance': 8,
         'simulation-distance': 6, 'spawn-protection': 0, 'enable-query': 'false', 'white-list': 'true',
+        # o forceload da bateria gera os chunks no mesmo tick (81 chunks de cidade + estruturas passam de 60 s
+        # às vezes); o watchdog padrão derrubava o servidor de teste, não é problema de jogo normal
+        'max-tick-time': 300000,
     })
     jvm_args(srv, a.xmx)
 
