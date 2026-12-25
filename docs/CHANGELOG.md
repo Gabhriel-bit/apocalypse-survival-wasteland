@@ -56,6 +56,22 @@ Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no Curs
 - Mods: 128 → 130. Sem config nem quest próprias nesta etapa. A config do Apotheosis Modern Ragnarok já trazia
   `dummmmmmy:target_dummy` no `armor_squash_blacklist`.
 
+### Snad: areia que faz cana-de-açúcar e cacto crescerem mais rápido
+- **Mod novo:** Snad 20.1.0 (CurseForge 241344, arquivo 5432114, `Snad-20.1.0.jar`, de RoBrit / TheRoBrit, todos os
+  direitos reservados), `side = "both"`. O sha1 é o mesmo no CurseForge e no Modrinth. Sem dependências além do
+  Forge 47+ e do Minecraft 1.20.1. É a única versão Forge 1.20.1 do mod.
+- **Blocos:** Snad (2 areias), Snad Vermelha (2 areias vermelhas) e Snad das Almas ("Suol Snad", 2 areias das almas),
+  na bancada, sem forma. Cai como areia. A cada tick aleatório o bloco dá mais ticks de crescimento (`Growth Speed`
+  da config) à coluna de planta em cima dele: cana-de-açúcar, cacto, bambu e o que mais aceitar areia; a Snad das
+  Almas faz o mesmo com o fungo do Nether. Serve para fazenda de cana (papel do Ammo Matrix) e de cacto.
+- **Tradução:** `kubejs/assets/snad/lang/pt_br.json` (`scripts/gen_ptbr.py`), porque o mod só traz inglês, polonês e
+  chinês.
+- **Conflitos:** nenhuma outra receita sem forma de 2 areias, 2 areias vermelhas ou 2 areias das almas nos 130 jars do
+  pack, e nenhum script do KubeJS mexe em areia. As tags `*_plantable_on` do mod somam às do Immersive Engineering e do
+  SecurityCraft (sem `replace`). Não adiciona mobs.
+- Mods: 130 → 131. A config (`snad-common.toml`: `Growth Speed` e `Movement Speed` da Snad das Almas) fica no padrão
+  do mod.
+
 ### Texturas "Cidade morta" no lugar do visual medieval — `docs/proposta-texturas-apocalipse.md`
 - **Por quê:** o Ashen 16x se descreve como "a medieval-fantasy take on Minecraft". Ele trocava 98% dos blocos e a GUI
   (moldura de pedra entalhada), e o mundo ficava com cara de castelo, não de fim do mundo. O dono escolheu a opção A

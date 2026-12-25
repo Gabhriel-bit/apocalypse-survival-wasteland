@@ -653,6 +653,10 @@ file = "kubejs/assets/radiotowers/lang/pt_br.json"
 hash = "df80b5e8e4f2b16b10a97777b7d11f913369e1d36c68ac28d8233ce90521e6de"
 
 [[files]]
+file = "kubejs/assets/snad/lang/pt_br.json"
+hash = "433ef21045e599842cf45631866e4803d212c420038e0c8df5249a3c5fe57c7f"
+
+[[files]]
 file = "kubejs/assets/weather2/lang/pt_br.json"
 hash = "689c36d94218cb440c2187f3ba0c4886a0ffefec5a8f4f47d5de73104c823f62"
 
@@ -1530,6 +1534,11 @@ metafile = true
 [[files]]
 file = "mods/slice-and-dice.pw.toml"
 hash = "9b59e9b08c1281a521777e9924dab6c258e42c5d1c06852b9ebe9304021aec42"
+metafile = true
+
+[[files]]
+file = "mods/snad.pw.toml"
+hash = "3ad4e9731f8c3bcef4534354ffe2a9557f528ca453de4e6d52f2f560d273032a"
 metafile = true
 
 [[files]]
