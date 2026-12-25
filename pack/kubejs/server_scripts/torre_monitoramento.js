@@ -40,6 +40,7 @@ const $TIMachine = Java.loadClass('com.lowdragmc.mbd2.api.machine.IMachine')
 const $TParticles = Java.loadClass('net.minecraft.core.particles.ParticleTypes')
 const $TCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const $TItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+const $TBlock = Java.loadClass('net.minecraft.world.level.block.Block')
 const $TFTB = (() => { try { return Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI') } catch (e) { return null } })()
 
 // Estado de execução por torre (não persistido): atiradores falsos, alvos, recarga, ângulos.
@@ -65,12 +66,13 @@ function tmsRt(m) {
     rt = {
       chave: k, prox: 0, fase: Math.abs(p.getX() * 7 + p.getY() * 13 + p.getZ() * 31) % TMS.VARREDURA,
       faces: [{}, {}, {}, {}], alvos: [], upg: null, alcance: TMS.ALCANCE_BASE, sinal: false,
-      pub: '', combate: false, feT: 0, ativa: 0
+      pub: '', combate: false, feT: 0, ativa: 0, reparo: 0, pendente: 0
     }
     for (var i = 0; i < 4; i++) {
       rt.faces[i] = { estado: TMS_E.SEM_ARMA, alvo: null, yaw: TMS.FACES[i].yaw, pitch: 0, recargaAte: 0,
         prontoEm: 0, ultimoTiro: -100, boltAte: 0, seguraAte: 0, segura: true, reserva: 0, info: null, fp: null,
-        mods: null, sujo: false, obstruida: false, resultado: '', bloqueado: 0 }
+        mods: null, sujo: false, obstruida: false, resultado: '', bloqueado: 0, destravaAte: 0, esperaAte: 0,
+        danoVisto: -1 }
     }
     TMS_RT[k] = rt
   }
@@ -171,6 +173,7 @@ function tmsSolta(f) {
     if (!f.fp.getMainHandItem().isEmpty()) f.fp.setItemInHand($THand.MAIN_HAND, $TItemStack.EMPTY)
   } catch (err) { tmsLog('solta', 'soltar arma: ' + err) }
   f.info = null
+  f.eq = false
 }
 
 // Arma nova no slot: o atirador falso segura a MESMA pilha do slot (munição e durabilidade mudam nela).
@@ -194,9 +197,61 @@ function tmsEquipa(m, rt, i, gun) {
   $TSynced.AIMING_PROGRESS_KEY.setValue(fp, new $TFloat(1.0))
   $TSynced.IS_AIMING_KEY.setValue(fp, true)
   f.info = tmsArmaInfo(gun)
+  f.eq = true
   f.prontoEm = m.getLevel().getServer().getTickCount() + (f.info ? f.info.saque : 10) + 1
   f.recargaAte = 0
+  f.destravaAte = 0
+  f.esperaAte = 0
   f.alvo = null
+  f.danoVisto = gun.getDamageValue()
+  tmsDesgaste(gun, 0)   // limita o desgaste guardado ao dano atual (reparo feito fora da torre)
+}
+
+// ---------- Desgaste e Auto Repair ----------
+// Quanto a arma perdeu de durabilidade nesta torre (ou em outra), guardado na própria arma: o Auto Repair nunca
+// repara além disso. soma > 0 acrescenta; o valor fica sempre entre 0 e o dano atual da arma.
+function tmsDesgaste(gun, soma) {
+  var tag = gun.getNbt()
+  var atual = tag && tag.contains(TMS.DESGASTE) ? tag.getInt(TMS.DESGASTE) : 0
+  var novo = Math.max(0, Math.min(gun.getDamageValue(), atual + soma))
+  if (novo == atual) return atual
+  if (novo == 0) tag.remove(TMS.DESGASTE)
+  else gun.getOrCreateTag().putInt(TMS.DESGASTE, novo)
+  return novo
+}
+
+function tmsAcompanhaDesgaste(f, gun) {
+  var d = gun.getDamageValue()
+  if (f.danoVisto >= 0 && d > f.danoVisto) { tmsDesgaste(gun, d - f.danoVisto); f.sujo = true }
+  f.danoVisto = d
+}
+
+// Repara 1 ponto em cada arma com desgaste da torre. rt.reparo: 0 sem upgrade, 1 parado, 2 reparando, 3 sem FE.
+function tmsRepara(m, rt, energia) {
+  var armas = m.getTraitByName('arma').storage
+  var R = TMS.REPARO
+  var pend = 0
+  var fez = false
+  var falta = false
+  for (var k = 0; k < 4; k++) {
+    var gun = armas.getStackInSlot(k)
+    if (gun.isEmpty() || gun.getMaxDamage() <= 0) continue
+    var f = rt.faces[k]
+    // conta antes o desgaste do último tiro (o reparo roda antes das faces no tick)
+    if (f.eq) tmsAcompanhaDesgaste(f, gun)
+    var w = tmsDesgaste(gun, 0)
+    if (w <= 0) continue
+    if (energia.getEnergyStored() < R.reserva + R.fe) { pend += w; falta = true; continue }
+    energia.extractEnergy(R.fe, false)
+    gun.setDamageValue(gun.getDamageValue() - 1)
+    tmsDesgaste(gun, -1)
+    if (f.eq) f.danoVisto = gun.getDamageValue()
+    f.sujo = true
+    fez = true
+    pend += w - 1
+  }
+  rt.pendente = pend
+  rt.reparo = fez ? 2 : (falta ? 3 : 1)
 }
 
 function tmsArmaInfo(gun) {
@@ -235,11 +290,21 @@ function tmsMunicaoServe(gun, s) {
   return 0
 }
 
+// Todos os slots de munição: [storage, slot], os escondidos primeiro (gastos antes, o slot visível fica por último)
+function tmsSlotsMunicao(m) {
+  var out = []
+  var ext = m.getTraitByName('municao_extra')
+  if (ext) for (var k = ext.storage.getSlots() - 1; k >= 0; k--) out.push([ext.storage, k])
+  var vis = m.getTraitByName('municao').storage
+  for (var j = vis.getSlots() - 1; j >= 0; j--) out.push([vis, j])
+  return out
+}
+
 function tmsContaBalas(m, gun) {
-  var st = m.getTraitByName('municao').storage
   var n = 0
-  for (var k = 0; k < st.getSlots(); k++) {
-    var s = st.getStackInSlot(k)
+  var sl = tmsSlotsMunicao(m)
+  for (var k = 0; k < sl.length; k++) {
+    var s = sl[k][0].getStackInSlot(sl[k][1])
     if (s.isEmpty()) continue
     var tipo = tmsMunicaoServe(gun, s)
     if (tipo == 1) n += s.getCount()
@@ -251,10 +316,11 @@ function tmsContaBalas(m, gun) {
 
 // Tira até n balas (soltas ou de Ammo Box) e devolve quantas tirou
 function tmsTiraBalas(m, gun, n) {
-  var trait = m.getTraitByName('municao')
-  var st = trait.storage
+  var sl = tmsSlotsMunicao(m)
   var tirou = 0
-  for (var k = 0; k < st.getSlots() && tirou < n; k++) {
+  for (var i = 0; i < sl.length && tirou < n; i++) {
+    var st = sl[i][0]
+    var k = sl[i][1]
     var s = st.getStackInSlot(k)
     if (s.isEmpty()) continue
     var tipo = tmsMunicaoServe(gun, s)
@@ -277,6 +343,132 @@ function tmsTiraBalas(m, gun, n) {
   return tirou
 }
 
+// Tipo de munição de uma pilha (bala solta ou caixa, pelo calibre): um grupo de slots só guarda um tipo
+function tmsTipoMunicao(s) {
+  var item = s.getItem()
+  if (item instanceof $TIAmmo) return 'a' + item.getAmmoId(s)
+  if (item instanceof $TIAmmoBox) return 'b' + item.getAmmoId(s) + (item.isCreative(s) ? 'c' : '') + (item.isAllTypeCreative(s) ? 'x' : '')
+  return 'o' + s.getId()
+}
+
+// Grupos de munição: o slot visível g e os escondidos g e g+4. Arruma a cada poucos ticks:
+// - pilhas de outro tipo no grupo (ou sobras da torre antiga de 9 slots) vão para um grupo do mesmo tipo ou vazio;
+//   sem lugar, caem em cima da torre;
+// - balas soltas: o visível fica com até MUNICAO.manter e o resto vai para os escondidos (até 3 pilhas no total);
+// - caixas (não empilham): o visível nunca fica vazio enquanto o grupo tiver alguma.
+function tmsArrumaMunicao(m) {
+  var vis = m.getTraitByName('municao').storage
+  var extT = m.getTraitByName('municao_extra')
+  if (!extT) return
+  var ext = extT.storage
+  var G = TMS.MUNICAO.grupos
+  var grupos = []
+  for (var g = 0; g < G; g++) grupos.push([[vis, g], [ext, g], [ext, g + G]])
+  var soltos = []
+  for (var k = G; k < vis.getSlots(); k++) {
+    var sv = vis.getStackInSlot(k)
+    if (!sv.isEmpty()) { soltos.push(sv.copy()); vis.setStackInSlot(k, $TItemStack.EMPTY) }
+  }
+  var tipos = []
+  for (var g2 = 0; g2 < G; g2++) {
+    tipos.push(null)
+    for (var j = 0; j < 3; j++) {
+      var p = grupos[g2][j]
+      var s = p[0].getStackInSlot(p[1])
+      if (s.isEmpty()) continue
+      var tp = tmsTipoMunicao(s)
+      if (tipos[g2] == null) tipos[g2] = tp
+      else if (tp != tipos[g2]) { soltos.push(s.copy()); p[0].setStackInSlot(p[1], $TItemStack.EMPTY) }
+    }
+  }
+  soltos.forEach(s => {
+    var tp = tmsTipoMunicao(s)
+    var resto = s
+    for (var passo = 0; passo < 2 && !resto.isEmpty(); passo++) {
+      for (var g3 = 0; g3 < G && !resto.isEmpty(); g3++) {
+        if (passo == 0 ? tipos[g3] != tp : tipos[g3] != null) continue
+        for (var j2 = 0; j2 < 3 && !resto.isEmpty(); j2++) {
+          var q = grupos[g3][j2]
+          resto = q[0].insertItem(q[1], resto, false)
+        }
+        if (tipos[g3] == null && resto.getCount() < s.getCount()) tipos[g3] = tp
+      }
+    }
+    if (!resto.isEmpty()) $TBlock.popResource(m.getLevel(), m.getPos().above(), resto)
+  })
+  for (var g4 = 0; g4 < G; g4++) {
+    if (tipos[g4] == null) continue
+    var pl = grupos[g4]
+    var st = pl.map(q2 => q2[0].getStackInSlot(q2[1]))
+    var proto = null
+    for (var j3 = 0; j3 < 3; j3++) if (!st[j3].isEmpty()) { proto = st[j3]; break }
+    if (!proto) continue
+    var cap = Math.min(64, proto.getMaxStackSize())
+    if (cap <= 1) {
+      if (st[0].isEmpty()) {
+        var de = st[1].isEmpty() ? 2 : 1
+        pl[0][0].setStackInSlot(pl[0][1], st[de].copy())
+        pl[de][0].setStackInSlot(pl[de][1], $TItemStack.EMPTY)
+      }
+      continue
+    }
+    var total = 0
+    var iguais = true
+    for (var j4 = 0; j4 < 3; j4++) {
+      if (st[j4].isEmpty()) continue
+      if (!$TItemStack.isSameItemSameTags(st[j4], proto)) iguais = false
+      total += st[j4].getCount()
+    }
+    if (!iguais) continue
+    // no máximo meia pilha no visível enquanto os escondidos têm espaço: o funil sempre acha lugar no slot
+    // visível (as pilhas do TaCZ variam por calibre: .338 = 30, .308 = 48, 9 mm = 64)
+    var manter = Math.min(TMS.MUNICAO.manter, Math.max(1, Math.floor(cap / 2)))
+    var nv = Math.min(cap, Math.min(total, manter) + Math.max(0, total - manter - 2 * cap))
+    var r1 = Math.min(cap, total - nv)
+    var r2 = Math.min(cap, total - nv - r1)
+    var quer = [nv, r1, r2]
+    if (total > nv + r1 + r2) $TBlock.popResource(m.getLevel(), m.getPos().above(), proto.copyWithCount(total - nv - r1 - r2))
+    for (var j5 = 0; j5 < 3; j5++) {
+      if (st[j5].getCount() == quer[j5] && (quer[j5] > 0 || st[j5].isEmpty())) continue
+      pl[j5][0].setStackInSlot(pl[j5][1], quer[j5] > 0 ? proto.copyWithCount(quer[j5]) : $TItemStack.EMPTY)
+    }
+  }
+}
+
+// Os slots visíveis mudaram desde a última arrumação (funil, pipe, AE2, jogador)? Só eles importam: a recarga gasta
+// primeiro dos escondidos. Compara a pilha (mesmo objeto Java) e a quantidade; barato o bastante para cada 5 ticks.
+function tmsMunicaoMudou(m, rt) {
+  var vis = m.getTraitByName('municao').storage
+  if (!rt.munVis) rt.munVis = []
+  var mudou = vis.getSlots() > TMS.MUNICAO.grupos   // torre antiga de 9 slots: migra
+  for (var k = 0; k < TMS.MUNICAO.grupos; k++) {
+    var s = vis.getStackInSlot(k)
+    var c = s.getCount()
+    var v = rt.munVis[k]
+    if (!v || v.s !== s || v.c != c) { mudou = true; rt.munVis[k] = { s: s, c: c } }
+  }
+  return mudou
+}
+
+// Total de balas de um grupo (para o número ao lado do slot visível); -1 = caixa criativa
+function tmsBalasGrupo(m, g) {
+  var vis = m.getTraitByName('municao').storage
+  var extT = m.getTraitByName('municao_extra')
+  var pl = [[vis, g]]
+  if (extT) { pl.push([extT.storage, g]); pl.push([extT.storage, g + TMS.MUNICAO.grupos]) }
+  var n = 0
+  for (var j = 0; j < pl.length; j++) {
+    var s = pl[j][0].getStackInSlot(pl[j][1])
+    if (s.isEmpty()) continue
+    var item = s.getItem()
+    if (item instanceof $TIAmmoBox) {
+      if (item.isCreative(s) || item.isAllTypeCreative(s)) return -1
+      n += item.getAmmoCount(s)
+    } else n += s.getCount()
+  }
+  return n
+}
+
 // Recarga completa: enche o carregador; a Eficiência faz parte das balas não sair do estoque.
 function tmsCompletaRecarga(m, rt, i, gun) {
   var f = rt.faces[i]
@@ -295,7 +487,7 @@ function tmsCompletaRecarga(m, rt, i, gun) {
 
 // ---------- Upgrades ----------
 function tmsUpgrades(m) {
-  var u = { ia: false, alcance: 0, nivelAlcance: 0, economia: 0 }
+  var u = { ia: false, alcance: 0, nivelAlcance: 0, economia: 0, reparo: false }
   TMS.SLOTS_UPGRADE.forEach(nome => {
     var t = m.getTraitByName(nome)
     if (!t) return
@@ -306,6 +498,7 @@ function tmsUpgrades(m) {
     if (d.tipo == 'ia') u.ia = true
     if (d.alcance) { u.alcance += d.alcance; u.nivelAlcance += d.nivel }
     if (d.economia) u.economia += d.economia
+    if (d.tipo == 'reparo') u.reparo = true
   })
   u.economia = Math.min(TMS.ECONOMIA_MAX, u.economia)
   return u
@@ -454,10 +647,13 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   if (varre) f.obstruida = tmsObstruida(m, i)
   if (f.obstruida) { f.estado = TMS_E.OBSTRUIDA; f.alvo = null; return }
   var fp = tmsFake(m, rt, i)
-  if (!fp.getMainHandItem().equals(gun)) tmsEquipa(m, rt, i, gun)
+  // f.eq: o FakePlayer é reaproveitado (FakePlayerFactory) e depois de um /reload já segura a arma
+  if (!f.eq || !fp.getMainHandItem().equals(gun)) tmsEquipa(m, rt, i, gun)
   var info = f.info
   if (!info || info.explosiva || info.invAmmo) { f.estado = TMS_E.NAO_ACEITA; f.alvo = null; return }
   var ig = info.ig
+  tmsAcompanhaDesgaste(f, gun)
+  tmsEsfria(ig, gun)
   if (varre) f.reserva = tmsContaBalas(m, gun)
   // recarga (o carregador e o tempo de recarga da própria arma)
   if (f.recargaAte > 0) {
@@ -465,6 +661,22 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     f.recargaAte = 0
     tmsCompletaRecarga(m, rt, i, gun)
     f.reserva = tmsContaBalas(m, gun)
+  }
+  // arma emperrada (tacz-durability marca "Jammed" na arma e cancela o disparo): a torre destrava sozinha,
+  // no tempo de meia recarga, e recarrega se o carregador estiver baixo
+  var tg = gun.getNbt()
+  if (f.destravaAte > 0) {
+    if (t < f.destravaAte) { f.estado = TMS_E.DESTRAVANDO; return }
+    f.destravaAte = 0
+    if (tg) tg.putBoolean('Jammed', false)   // o mesmo que o UnjamPacket do tacz-durability faz
+    f.sujo = true
+    var depois = ig.getCurrentAmmoCount(gun) + (ig.hasBulletInBarrel(gun) ? 1 : 0)
+    f.reserva = tmsContaBalas(m, gun)
+    if (depois <= info.cap / 4 && f.reserva > 0) { f.recargaAte = t + info.recarga; f.estado = TMS_E.RECARREGANDO; return }
+  } else if (tg && tg.getBoolean('Jammed')) {
+    f.destravaAte = t + Math.max(20, Math.round(info.recarga / 2))
+    f.estado = TMS_E.DESTRAVANDO
+    return
   }
   var mag = ig.getCurrentAmmoCount(gun) + (ig.hasBulletInBarrel(gun) ? 1 : 0)
   if (mag <= 0) {
@@ -481,6 +693,12 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   if (!f.alvo) {
     f.yaw = tmsGira(f.yaw, TMS.FACES[i].yaw, TMS.GIRO / 3)
     f.pitch = tmsGira(f.pitch, 0, TMS.GIRO / 3)
+    // recarga tática: sem alvo e com o carregador incompleto, completa (a próxima onda começa de pente cheio)
+    if (mag < info.cap && f.reserva > 0 && t >= f.prontoEm) {
+      f.recargaAte = t + info.recarga
+      f.estado = TMS_E.RECARREGANDO
+      return
+    }
     f.estado = TMS_E.LIVRE
     return
   }
@@ -503,6 +721,8 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     return
   }
   f.bloqueado = 0
+  // disparo recusado há pouco (arma quebrada, evento cancelado): tenta de novo a cada segundo
+  if (t < f.esperaAte) return
   // ferrolho manual: a torre arma a próxima bala depois do tempo de ferrolho da arma
   if (info.bolt == 'MANUAL_ACTION' && !ig.hasBulletInBarrel(gun)) {
     if (t < f.boltAte) { f.estado = TMS_E.ATIRANDO; return }
@@ -520,10 +740,12 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   fp.setOnGround(true)
   var op = $TOperator.fromLivingEntity(fp)
   var r = String(op.shoot(null, null))
+  tmsEsfria(ig, gun)
   f.resultado = r
   if (r == 'SUCCESS') {
     energia.extractEnergy(TMS.FE.tiro, false)
     f.ultimoTiro = t
+    f.tiros = (f.tiros || 0) + 1   // diagnóstico
     f.sujo = true
     if (info.bolt == 'MANUAL_ACTION') f.boltAte = t + info.ferrolho
     f.estado = TMS_E.ATIRANDO
@@ -536,12 +758,35 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     f.estado = TMS_E.PREPARANDO
   } else if (r == 'NO_AMMO' || r == 'NEED_BOLT') {
     f.estado = TMS_E.ATIRANDO
+  } else if (r == 'OVERHEATED') {
+    f.estado = TMS_E.ATIRANDO       // não deveria acontecer (tmsEsfria): tenta no próximo tick
   } else if (r == 'FORGE_EVENT_CANCEL') {
-    f.estado = TMS_E.TRAVADA        // ex.: arma quebrada (tacz-durability)
+    // tacz-durability: emperrou (destrava no próximo tick) ou quebrou (o Auto Repair conserta o desgaste da torre)
+    var tg2 = gun.getNbt()
+    if (tg2 && tg2.getBoolean('Jammed')) {
+      f.destravaAte = t + Math.max(20, Math.round(info.recarga / 2))
+      f.estado = TMS_E.DESTRAVANDO
+    } else if (gun.getMaxDamage() > 0 && gun.getDamageValue() >= gun.getMaxDamage()) {
+      f.estado = rt.upg && rt.upg.reparo && tmsDesgaste(gun, 0) > 0 && rt.reparo != 3 ? TMS_E.REPARANDO : TMS_E.QUEBRADA
+      f.esperaAte = t + 20
+    } else {
+      f.estado = TMS_E.TRAVADA
+      f.esperaAte = t + 20
+      tmsLog('cancel_' + info.id, 'disparo cancelado por outro mod (' + info.id + ')')
+    }
   } else {
     f.estado = TMS_E.TRAVADA
+    f.esperaAte = t + 20
     tmsLog('shoot_' + r, 'disparo recusado pelo TaCZ: ' + r + ' (' + info.id + ')')
   }
+}
+
+// Superaquecimento: montada na torre a arma não acumula calor nem trava por ele (fora da torre volta ao normal,
+// o calor e a trava ficam na própria pilha da arma)
+function tmsEsfria(ig, gun) {
+  if (!ig.hasHeatData(gun)) return
+  if (ig.getHeatAmount(gun) != 0) ig.setHeatAmount(gun, 0)
+  if (ig.isOverheatLocked(gun)) ig.setOverheatLocked(gun, false)
 }
 
 function tmsPublica(m, rt) {
@@ -586,6 +831,8 @@ function tmsTick(m) {
     if ((rt.upg.ia ? 1 : 0) != cfg.ia) global.torreMudaCfg(m, c => c.putInt('ia', rt.upg.ia ? 1 : 0))
   }
   if (!rt.upg) rt.upg = tmsUpgrades(m)
+  // munição em grupos de até 3 pilhas: também com a torre desligada ou sem FE (o funil continua enchendo)
+  if (t % 5 == rt.fase % 5 && (tmsMunicaoMudou(m, rt) || t % 100 == rt.fase)) { tmsArrumaMunicao(m); tmsMunicaoMudou(m, rt) }
   var ligada = cfg.on == 1 && (cfg.rs == 0 || (cfg.rs == 1 && rt.sinal) || (cfg.rs == 2 && !rt.sinal))
   var energia = m.getTraitByName('energy').storage
   if (!ligada) {
@@ -605,6 +852,13 @@ function tmsTick(m) {
   }
   var antes = energia.getEnergyStored()
   energia.extractEnergy(consumo, false)
+  // Auto Repair: antes do atalho da torre ociosa
+  if (rt.upg.reparo) {
+    if (t % TMS.REPARO.intervalo == rt.fase % TMS.REPARO.intervalo) {
+      tmsRepara(m, rt, energia)
+      if (rt.reparo == 2) rt.ocioso = false
+    }
+  } else rt.reparo = 0
   // ociosa (sem alvo, sem recarga, armas em repouso): fora da varredura nada muda, só gasta a energia de espera
   if (!varre && rt.ocioso && rt.ativa == 1) { rt.feT = rt.feT * 0.9 + consumo * 0.1; return }
   rt.ativa = 1
@@ -615,7 +869,8 @@ function tmsTick(m) {
   rt.ocioso = true
   for (var j = 0; j < 4; j++) {
     var fj = rt.faces[j]
-    if (fj.alvo || fj.recargaAte > 0 || fj.sujo || fj.yaw != TMS.FACES[j].yaw || fj.pitch != 0) { rt.ocioso = false; break }
+    if (fj.alvo || fj.recargaAte > 0 || fj.destravaAte > 0 || fj.esperaAte > t || fj.sujo || fj.yaw != TMS.FACES[j].yaw ||
+      fj.pitch != 0) { rt.ocioso = false; break }
   }
   // a pilha da arma muda por dentro (munição, durabilidade): salva e sincroniza o slot a cada segundo
   if (t % 20 == rt.fase) {
@@ -700,8 +955,31 @@ function tmsCorta(t, max) {
 global.torreTexto = function (m, chave) {
   var rt = tmsRt(m)
   if (chave == 'estado') {
-    if (rt.ativa) return rt.combate ? '§c● IN COMBAT' : '§a● ACTIVE'
-    return tmsCfg(m).on ? '§e● NO POWER' : '§8● OFF'
+    if (!rt.ativa) return tmsCfg(m).on ? '§e● NO POWER' : '§8● OFF'
+    var txt = rt.combate ? '§c● IN COMBAT' : '§a● ACTIVE'
+    if (rt.reparo == 2) txt += ' §8· §6Auto Repair: §f' + tmsNum(rt.pendente) + ' §6pts left'
+    else if (rt.reparo == 3) txt += ' §8· §cAuto Repair: no spare FE'
+    return txt
+  }
+  // número ao lado de cada slot de munição: total de balas do grupo (até 3 pilhas)
+  if (chave.charAt(0) == 'm') {
+    var n = tmsBalasGrupo(m, Number(chave.charAt(1)))
+    if (n < 0) return '§d∞'
+    if (n == 0) return ''
+    return '§f' + (n < 1000 ? String(n) : tmsK(n))
+  }
+  // ao lado de cada slot de upgrade: o que ele faz agora
+  if (chave.charAt(0) == 'u') {
+    var nome = TMS.SLOTS_UPGRADE[Number(chave.charAt(1))]
+    var tr = m.getTraitByName(nome)
+    var su = tr ? tr.storage.getStackInSlot(0) : null
+    var d = su && !su.isEmpty() ? TMS.UPGRADES[String(su.getId())] : null
+    if (!d) return ''
+    if (d.tipo == 'ia') return '§dOn'
+    if (d.tipo == 'alcance') return '§b' + (TMS.ALCANCE_BASE + d.alcance) + ' m'
+    if (d.tipo == 'eficiencia') return '§a-' + Math.round(d.economia * 100) + '%%'
+    if (d.tipo == 'reparo') return rt.reparo == 2 ? '§6Fixing' : rt.reparo == 3 ? '§cNo FE' : '§7Idle'
+    return ''
   }
   if (chave == 'alvo') {
     for (var i = 0; i < 4; i++) {
@@ -789,6 +1067,10 @@ ServerEvents.recipes(event => {
   event.shapeless('kubejs:upgrade_torre_alcance_3', ['kubejs:upgrade_torre_alcance_2',
     'ae2:engineering_processor', '#forge:circuits/advanced'])
     .id('apocalypse:torre/alcance_3')
+  // Auto Repair: capítulo 5 (Immersive Engineering), junto do Mk II; a bigorna é o "reparo"
+  event.shapeless('kubejs:upgrade_torre_reparo', ['kubejs:placa_upgrade_torre', 'minecraft:anvil',
+    '2x immersiveengineering:component_electronic', 'tfmg:steel_mechanism'])
+    .id('apocalypse:torre/reparo')
 })
 
 ServerEvents.tags('block', event => {
@@ -816,7 +1098,11 @@ ServerEvents.commandRegistry(event => {
           var f = rt.faces[i]
           linhas.push('  ' + TMS.FACES[i].letra + ': ' + (TMS.ESTADOS[f.estado] || ['?'])[0] + ' arma=' + (f.info ? f.info.id : '-') +
             ' alvo=' + (f.alvo ? f.alvo.getType().toString() + '#' + f.alvo.getId() : '-') + ' yaw=' + f.yaw.toFixed(1) +
-            ' pitch=' + f.pitch.toFixed(1) + ' reserva=' + f.reserva + ' ultimo=' + f.resultado)
+            ' pitch=' + f.pitch.toFixed(1) + ' reserva=' + f.reserva + ' ultimo=' + f.resultado +
+          (f.info ? ' mag=' + f.info.ig.getCurrentAmmoCount(f.fp.getMainHandItem()) + '/' + f.info.cap : '') +
+          (f.fp && !f.fp.getMainHandItem().isEmpty() ? ' dano=' + f.fp.getMainHandItem().getDamageValue() + '/' +
+            f.fp.getMainHandItem().getMaxDamage() + ' desgaste=' + tmsDesgaste(f.fp.getMainHandItem(), 0) +
+            (f.info && f.info.ig.hasHeatData(f.fp.getMainHandItem()) ? ' calor=' + f.info.ig.getHeatAmount(f.fp.getMainHandItem()) : '') : ''))
           // candidatos no setor desta face: v = visível, s = linha de fogo segura
           var piv = tmsPivo(m, i)
           var det = []

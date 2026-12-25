@@ -9,8 +9,8 @@ Saídas em pack/kubejs/assets/kubejs/:
   models/block/torre_suporte.json      garfo de uma face, com o pivô no centro do bloco (gira com a mira)
   models/block/torre_led_*.json        LED de estado de uma face
   models/block/torre_completa.json     tudo junto (ícone do item e partícula)
-  textures/item/placa_upgrade_torre.png, upgrade_torre_{ia,alcance_1..3,eficiencia_1..3}.png
-  textures/gui/torre_monitoramento.png GUI 256x256 (GUI abaixo, as mesmas posições de scripts/gen_torre_sm.py)
+  textures/item/placa_upgrade_torre.png, upgrade_torre_{ia,alcance_1..3,eficiencia_1..3,reparo}.png
+  textures/gui/torre_monitoramento.png GUI 288x256 (GUI abaixo, as mesmas posições de scripts/gen_torre_sm.py)
 
 As peças animadas são blocos escondidos (sem item) em startup_scripts/torre_monitoramento.js; o render
 (client_scripts/torre_monitoramento.js) desenha cada peça com a rotação da mira.
@@ -29,22 +29,23 @@ ASSETS = os.path.join(ROOT, 'pack', 'kubejs', 'assets', 'kubejs')
 TEX = os.path.join(ASSETS, 'textures')
 MODELS = os.path.join(ASSETS, 'models', 'block')
 
-# Posições da GUI (raiz 256x256). Slots: canto superior esquerdo da moldura 18x18. Medidas pensadas para a
+# Posições da GUI (raiz 288x256). Slots: canto superior esquerdo da moldura 18x18. Medidas pensadas para a
 # fonte do pack (resource pack Last Days: letras de 7 px, mais largas que as do vanilla); ver TM_GUI na startup.
 GUI = {
-    'size': (256, 256),
-    'header': (4, 3, 248, 18),          # faixa do título (y 3 a 20)
+    'size': (288, 256),
+    'header': (4, 3, 280, 18),          # faixa do título (y 3 a 20)
     'title': (10, 8),
-    'power': (232, 4, 16, 16),          # botão liga/desliga da torre
+    'power': (264, 4, 16, 16),          # botão liga/desliga da torre
     'energy_bar': (8, 24, 8, 82),
     'rows_y': 24, 'row_h': 21,          # uma linha por face: N, E, S, W
-    'row_x': 19, 'row_w': 161,
-    'row_letter_x': 23, 'row_slot_x': 31, 'row_text_x': 53, 'row_btn': (161, 2, 16, 16),
-    'ammo_panel': (183, 24, 65, 70), 'ammo_title': (202, 27), 'ammo': (188, 37),
-    'upg_panel': (183, 95, 65, 31), 'upg_title': (188, 98), 'upg': (188, 107),   # IA, Alcance, Eficiência
-    'cfg1_y': 111, 'cfg2_y': 128,
-    'info': (6, 145, 244, 31),          # 3 linhas: estado da torre, alvo, energia
-    'inv': (48, 178), 'hotbar': (48, 235),
+    'row_x': 19, 'row_w': 144,
+    'row_letter_x': 23, 'row_slot_x': 31, 'row_text_x': 53, 'row_btn': (144, 2, 16, 16),
+    # duas colunas de 4 slots (um embaixo do outro), com o número/estado à direita de cada slot (x 190 e 244)
+    'ammo_panel': (166, 24, 52, 86), 'ammo_title': (179, 27), 'ammo': (169, 37),
+    'upg_panel': (220, 24, 64, 86), 'upg_title': (224, 27), 'upg': (223, 37),   # IA, Alcance, Eficiência, Reparo
+    'cfg1_y': 112, 'cfg2_y': 129,
+    'info': (6, 145, 276, 31),          # 3 linhas: estado da torre, alvo, energia
+    'inv': (63, 178), 'hotbar': (63, 235),
 }
 
 ST = (86, 88, 96)          # aço claro
@@ -420,6 +421,7 @@ CHIP = {
     'ia': {'pcb': (70, 36, 116), 'glow': (226, 132, 255)},
     'alcance': {'pcb': (18, 64, 122), 'glow': (96, 210, 255)},
     'eficiencia': {'pcb': (22, 98, 46), 'glow': (130, 255, 120)},
+    'reparo': {'pcb': (124, 62, 14), 'glow': (255, 178, 64)},
 }
 GOLD_T = (255, 232, 140)
 GOLD_B = (178, 122, 26)
@@ -431,6 +433,7 @@ GLIFOS = {
     'II': ['#####', '.#.#.', '.#.#.', '.#.#.', '#####'],
     'III': ['#######', '.#.#.#.', '.#.#.#.', '.#.#.#.', '#######'],
     'AI': ['.#..###', '#.#..#.', '###..#.', '#.#..#.', '#.#.###'],
+    'AR': ['.#..##.', '#.#.#.#', '###.##.', '#.#.#.#', '#.#.#.#'],
 }
 
 
@@ -452,6 +455,12 @@ def emblema(cv, tipo, cx, cy):
         glossy(cv, corpo, shade(g, 1.25)[:3], gd, cy - 4, cy + 5, shadow=0)
         fill_aa(cv, ogiva, (255, 255, 255), 0.30)
         fill_aa(cv, rrect(cx - 2.3, cy + 3.4, cx + 2.3, cy + 4.9, 0.4), shade(g, 0.8)[:3], 1.0)
+    elif tipo == 'reparo':         # chave de boca na diagonal
+        cabo = stroke([(cx - 4.6, cy + 4.6), (cx + 1.0, cy - 1.0)], 2.2)
+        cabeca = circle(cx + 2.2, cy - 2.2, 3.4)
+        boca = union(circle(cx + 2.9, cy - 2.9, 1.15), stroke([(cx + 2.9, cy - 2.9), (cx + 7.0, cy - 7.0)], 2.3))
+        glossy(cv, minus(union(cabo, cabeca), boca), shade(g, 1.25)[:3], gd, cy - 5, cy + 5, shadow=0)
+        fill_aa(cv, circle(cx - 3.2, cy + 3.2, 0.7), (40, 18, 4), 0.9)
     elif tipo == 'ia':             # olho
         olho = inter(circle(cx, cy + 4.6, 7.0), circle(cx, cy - 4.6, 7.0))
         glossy(cv, olho, shade(g, 1.25)[:3], gd, cy - 3, cy + 3, shadow=0)
@@ -520,7 +529,7 @@ def chip(tipo, nivel=None, marca=True):
     if not marca:
         return cv
     # marca de nível (ou "AI") numa plaquinha escura no canto
-    rot = 'AI' if tipo == 'ia' else ('I', 'II', 'III')[nivel - 1]
+    rot = {'ia': 'AI', 'reparo': 'AR'}.get(tipo) or ('I', 'II', 'III')[nivel - 1]
     rows = GLIFOS[rot]
     w = len(rows[0])
     fill_aa(cv, rrect(3.2, 4.2, 3.2 + w + 2.6, 12.0, 1.0), (10, 10, 12), 0.85)
@@ -540,6 +549,7 @@ def itens():
     for tipo in ('alcance', 'eficiencia'):
         for nv in (1, 2, 3):
             opaco_alpha(chip(tipo, nv)).save(os.path.join(out, 'upgrade_torre_%s_%d.png' % (tipo, nv)))
+    opaco_alpha(chip('reparo')).save(os.path.join(out, 'upgrade_torre_reparo.png'))
 
 
 def opaco_alpha(cv):
@@ -557,7 +567,7 @@ ICONES_TEX = {
     'energia': (224, 0, 16, 164),
     # símbolos dos slots vazios: 36x36 = o slot inteiro de 18 px (o desenho de 32 fica a 2 px da borda)
     'ph_arma': (0, 64, 36, 36), 'ph_municao': (36, 64, 36, 36), 'ph_ia': (72, 64, 36, 36),
-    'ph_alcance': (108, 64, 36, 36), 'ph_eficiencia': (144, 64, 36, 36),
+    'ph_alcance': (108, 64, 36, 36), 'ph_eficiencia': (144, 64, 36, 36), 'ph_reparo': (180, 64, 36, 36),
 }
 
 
@@ -615,14 +625,14 @@ def icones_texture():
                 if ch == '#':
                     p.set(4 + i, 4 + j, (Y0[0], Y0[1], Y0[2], 200))
         blit(cv, upscale(p, 2), x + 2, y + 2)
-    for tipo in ('ia', 'alcance', 'eficiencia'):
+    for tipo in ('ia', 'alcance', 'eficiencia', 'reparo'):
         x, y = ICONES_TEX['ph_' + tipo][:2]
         # silhueta apagada do chip, na cor do tipo
         blit(cv, chip(tipo, 1, marca=False), x + 2, y + 2, 0.38, tint=shade(CHIP[tipo]['glow'], 0.7)[:3])
     opaco_alpha(cv).save(os.path.join(TEX, 'gui', 'torre_icones.png'))
 
 
-# ---------------------------------------------------------------- GUI (fundo 256x256)
+# ---------------------------------------------------------------- GUI (fundo 288x256)
 def cabecalho(cv, x, y, w, h=11):
     cv.rect(x, y, w, h, K1)
     for i in range(x, x + w):
@@ -658,7 +668,7 @@ def gui_texture():
     rnd = random.Random(9)
     g = GUI
     W, H = g['size']
-    cv = Canvas(256, 256)
+    cv = Canvas(W, H)
     panel(cv, 0, 0, W, H, rnd)
     hx, hy, hw, hh = g['header']
     cabecalho(cv, hx, hy, hw, hh)
@@ -678,18 +688,22 @@ def gui_texture():
         for i in range(x0 + 1, x0 + g['row_w'] - 1):
             cv.set(i, y + g['row_h'] - 2, K3)
         slot(cv, g['row_slot_x'], y + 1)
-    # munição 3x3 e upgrades, cada um num painel com cabeçalho
+    # munição e upgrades: duas colunas de 4 slots, cada uma num painel com cabeçalho; à direita de cada slot
+    # um nicho escuro para o número de balas / o estado do upgrade (texto da startup)
     for nome in ('ammo_panel', 'upg_panel'):
         px, py, pw, ph = g[nome]
         painel(cv, px, py, pw, ph)
         cabecalho(cv, px + 1, py + 1, pw - 2)
     ax, ay = g['ammo']
-    for r in range(3):
-        for c in range(3):
-            slot(cv, ax + 18 * c, ay + 18 * r)
     ux, uy = g['upg']
-    for i, tipo in enumerate(('ia', 'alcance', 'eficiencia')):
-        slot_upgrade(cv, ux + 18 * i, uy, tipo)
+    for i in range(4):
+        slot(cv, ax, ay + 18 * i)
+        slot_upgrade(cv, ux, uy + 18 * i, ('ia', 'alcance', 'eficiencia', 'reparo')[i])
+        for x0, x1 in ((ax + 19, g['ammo_panel'][0] + g['ammo_panel'][2] - 2),
+                       (ux + 19, g['upg_panel'][0] + g['upg_panel'][2] - 2)):
+            cv.rect(x0, ay + 18 * i + 2, x1 - x0, 14, K0)
+            for xx in range(x0, x1):
+                cv.set(xx, ay + 18 * i + 15, K2)
     # caixa das informações
     ix, iy, iw, ih = g['info']
     cv.rect(ix, iy, iw, ih, K1)

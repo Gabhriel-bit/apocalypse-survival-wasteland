@@ -390,6 +390,7 @@ cap('fortaleza', '6 · Fortaleza', 'securitycraft:sentry', 'campanha', 'Defesa d
         ('torre_alcance', 'Reach further', 'Range Upgrade I: the tower radius goes from 16 to 24 blocks (II and III: 32 and 40).', [I('kubejs:upgrade_torre_alcance_1')], [XP(100)], {}),
         ('torre_eficiencia', 'Every bullet counts', 'Efficiency Upgrade I: the tower saves 15% of the bullets when reloading (II and III: 30% and 45%).', [I('kubejs:upgrade_torre_eficiencia_1')], [XP(100)], {'opcional': True}),
         ('torre_ia', 'Eyes in the dark', 'AI Targeting Upgrade, from the Laboratory: choose in the tower screen whether it aims at the nearest, the strongest (most health), the fastest or the most armored target.', [I('kubejs:upgrade_torre_ia')], [XP(300), TAB('laboratorio')], {'dep': ['laboratorio/infundida'], 'opcional': True}),
+        ('torre_reparo', 'Self-maintenance', 'Auto Repair Upgrade (chapter 5, Immersive Engineering): the tower repairs its guns with power, 100 FE per durability point, but only the wear they took while mounted in the tower.', [I('kubejs:upgrade_torre_reparo')], [XP(150)], {'dep': ['engenharia_guerra/componentes'], 'opcional': True}),
     ]),
     ('reforcador', [
         ('minas', 'Campo minado', 'Minas e Bouncing Betty.', [I('securitycraft:mine', 8), I('securitycraft:bouncing_betty', 4)], [XP(80)], {}),

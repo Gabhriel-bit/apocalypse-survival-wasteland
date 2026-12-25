@@ -20,7 +20,9 @@ global.TORRE = {
   PIVO: 0.5625,        // distância do centro do bloco até o pivô do garfo (blocos)
   PIVO_Y: 0.5,         // altura do pivô
   CANO: 0.55,          // do pivô até a boca do cano
-  ARCO: 45,            // ± graus na horizontal a partir da face
+  // ± graus na horizontal a partir da face. Mais que 45: os setores vizinhos se sobrepõem e a diagonal exata
+  // entre duas faces fica coberta pelas duas (com 45 ela ficava de fora: os pivôs ficam fora do centro do bloco).
+  ARCO: 60,
   PITCH_MIN: -60,      // até 60° para cima
   PITCH_MAX: 35,       // até 35° para baixo
   GIRO: 9,             // graus por tick (180°/s)
@@ -39,9 +41,18 @@ global.TORRE = {
     'kubejs:upgrade_torre_alcance_3': { tipo: 'alcance', nivel: 3, alcance: 24 },
     'kubejs:upgrade_torre_eficiencia_1': { tipo: 'eficiencia', nivel: 1, economia: 0.15 },
     'kubejs:upgrade_torre_eficiencia_2': { tipo: 'eficiencia', nivel: 2, economia: 0.30 },
-    'kubejs:upgrade_torre_eficiencia_3': { tipo: 'eficiencia', nivel: 3, economia: 0.45 }
+    'kubejs:upgrade_torre_eficiencia_3': { tipo: 'eficiencia', nivel: 3, economia: 0.45 },
+    'kubejs:upgrade_torre_reparo': { tipo: 'reparo', nivel: 1 }
   },
-  SLOTS_UPGRADE: ['upgrade_ia', 'upgrade_alcance', 'upgrade_eficiencia'],
+  SLOTS_UPGRADE: ['upgrade_ia', 'upgrade_alcance', 'upgrade_eficiencia', 'upgrade_reparo'],
+  // Auto Repair: 1 ponto de durabilidade a cada `intervalo` ticks por arma (4 pontos/s), `fe` FE por ponto, e só
+  // enquanto sobra `reserva` FE para atirar. Repara só o desgaste ganho na torre (NBT da arma: DESGASTE).
+  REPARO: { fe: 100, intervalo: 5, reserva: 2000 },
+  DESGASTE: 'TorreDesgaste',
+  // Munição: 4 slots visíveis (trait municao) e 8 escondidos (municao_extra), 3 pilhas por slot visível
+  // (ex.: 192 balas soltas). O slot visível guarda até `manter` e o resto vai para os escondidos do mesmo grupo,
+  // assim funil/pipe/AE2 sempre acham espaço no slot visível até o grupo encher.
+  MUNICAO: { grupos: 4, manter: 32 },
   // Textos do jogo em inglês (pedido do dono: a torre aparece em inglês mesmo com o jogo em pt_br)
   PRIORIDADES: ['Nearest', 'Strongest', 'Fastest', 'Armored'],   // mais próximo / mais vida / mais rápido / mais armadura
   PRIORIDADES_DESC: ['closest target first', 'highest health first', 'fastest mob first', 'highest armor first'],
@@ -63,11 +74,15 @@ global.TORRE = {
     ['Tower off', '§8', null],
     ['Preparing', '§b', 'azul'],
     ['Aiming', '§e', 'verde'],
-    ['Gun jammed', '§c', 'vermelho']
+    ['Gun jammed', '§c', 'vermelho'],
+    ['Clearing jam', '§e', 'amarelo'],
+    ['Broken', '§c', 'vermelho'],
+    ['Repairing', '§6', 'amarelo']
   ],
   E: {
     SEM_ARMA: 0, LIVRE: 1, ATIRANDO: 2, RECARREGANDO: 3, SEM_MUNICAO: 4, OBSTRUIDA: 5, FACE_OFF: 6,
-    SEM_ENERGIA: 7, NAO_ACEITA: 8, TORRE_OFF: 9, PREPARANDO: 10, MIRANDO: 11, TRAVADA: 12
+    SEM_ENERGIA: 7, NAO_ACEITA: 8, TORRE_OFF: 9, PREPARANDO: 10, MIRANDO: 11, TRAVADA: 12, DESTRAVANDO: 13,
+    QUEBRADA: 14, REPARANDO: 15
   },
   FAKE_NOME: '[Torre]'
 }
@@ -133,6 +148,9 @@ StartupEvents.registry('item', event => {
     U('upgrade_torre_eficiencia_' + n, 'Tower Upgrade: Efficiency ' + MK[n], RAR[n],
       ['§7Saves §f' + EFI[n] + '% §7of the bullets when reloading.', '§8Stacks with the Bullet Saver affix (75% cap).'])
   })
+  U('upgrade_torre_reparo', 'Tower Upgrade: Auto Repair', 'uncommon',
+    ['§7Repairs the mounted guns with power (FE),', '§7but only the durability they lost §fin this tower§7.',
+      '§f100 FE §7per point, §f4 §7points/s per gun.', '§8Keeps 2,000 FE in reserve for firing.'])
 })
 
 // ---------- Peças do modelo (blocos escondidos, sem item; o render da torre desenha cada uma) ----------
@@ -161,8 +179,10 @@ const TM_ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLoca
 // Posições: as mesmas de GUI em scripts/gen_torre_art.py. Larguras pensadas para a fonte do pack (Last Days,
 // letras de 7 px): textos de botão com folga de pelo menos 4 px de cada lado.
 const TM_GUI = {
-  power: [232, 4, 16, 16], rowsY: 24, rowH: 21, letraX: 23, textoX: 53, botao: [161, 2, 16, 16],
-  cfg1: 111, ia: [8, 102], rs: [113, 66], cfg2: 128, filtroX: [8, 68, 128, 188], filtroW: 58, info: 145
+  power: [264, 4, 16, 16], rowsY: 24, rowH: 21, letraX: 23, textoX: 53, botao: [144, 2, 16, 16],
+  // colunas de munição e de upgrades: 4 slots um embaixo do outro, com o número/estado à direita do slot
+  colY: 37, colH: 18, municaoTxt: 190, upgradeTxt: 244,
+  cfg1: 112, ia: [8, 150], rs: [162, 118], cfg2: 129, filtroX: [8, 77, 146, 215], filtroW: 65, info: 145
 }
 // Ícones em 2x (32 px de textura para 16 px de GUI): base do botão, base com o mouse em cima, ligado (check
 // verde), desligado (símbolo de proibido) e as versões pequenas dos filtros. Ver ICONES_TEX no gerador.
@@ -312,8 +332,9 @@ ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.M
   var T = global.TORRE
   try {
     // símbolos dos slots vazios: somem quando há item (como os slots de armadura)
-    var ids = ['ui:arma_0', 'ui:arma_1', 'ui:arma_2', 'ui:arma_3', 'ui:upgrade_ia_0', 'ui:upgrade_alcance_0', 'ui:upgrade_eficiencia_0']
-    for (var k = 0; k < 9; k++) ids.push('ui:municao_' + k)
+    var ids = ['ui:arma_0', 'ui:arma_1', 'ui:arma_2', 'ui:arma_3']
+    T.SLOTS_UPGRADE.forEach(n => ids.push('ui:' + n + '_0'))
+    for (var k = 0; k < T.MUNICAO.grupos; k++) ids.push('ui:municao_' + k)
     ids.forEach(id => {
       var slot = root.getFirstWidgetById('^' + id + '$')
       if (!slot) return
@@ -323,6 +344,12 @@ ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.M
         if (slot.getItem().isEmpty()) simbolo.draw(graphics, mouseX, mouseY, x, y, width, height)
       })
     })
+    // munição: o slot mostra só o ícone (sem o número do Minecraft por cima das balas); o total do grupo
+    // (até 3 pilhas) aparece ao lado. O gancho só muda o desenho, não a pilha.
+    for (var g = 0; g < T.MUNICAO.grupos; g++) {
+      var sm = root.getFirstWidgetById('^ui:municao_' + g + '$')
+      if (sm) sm.setItemHook(s => s.isEmpty() ? s : s.copyWithCount(1))
+    }
     var P = TM_GUI
     root.addWidget(tmBotaoLiga(P.power[0], P.power[1], () => tmCfgInt(m, 'on', 1) != 0,
       'Monitoring Tower: scans, aims and fires on its own.',
@@ -361,6 +388,10 @@ ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.M
         () => (tmCfgInt(m, 'filtro', 15) & fl[0]) != 0,
         () => tmMudaCfg(m, c => c.putInt('filtro', c.getInt('filtro') ^ fl[0]))))
     })
+    for (var c = 0; c < 4; c++) {
+      root.addWidget(tmLabel(P.municaoTxt, P.colY + P.colH * c + 5, m, 'm' + c))
+      root.addWidget(tmLabel(P.upgradeTxt, P.colY + P.colH * c + 5, m, 'u' + c))
+    }
     root.addWidget(tmLabel(11, P.info + 3, m, 'estado'))
     root.addWidget(tmLabel(11, P.info + 12, m, 'alvo'))
     root.addWidget(tmLabel(11, P.info + 21, m, 'energia'))

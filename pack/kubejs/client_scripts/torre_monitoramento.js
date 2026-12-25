@@ -216,8 +216,15 @@ JEIEvents.information(event => {
   event.addItem(TMC.ID, [
     'Monitoring Tower: defends your base on its own against zombies and mutants.',
     'Insert up to 4 TaCZ guns (one per face: N, E, S, W), ammo for those guns, and power (FE) from the top or the bottom.',
-    'Each face covers 90° horizontally; a block placed against a face obstructs it. It never shoots through blocks.',
+    'Each face covers 120° horizontally (neighbor faces overlap on the diagonals); a block placed against a face obstructs it. It never shoots through blocks.',
     'It never aims at players, pets or animals. Only the owner and their team can open or break the tower.',
-    'Upgrades: AI Targeting (target priority), Range (24/32/40 blocks) and Efficiency (saves bullets).'
+    'Each ammo slot holds up to 3 stacks (192 loose rounds); the number next to the slot is the total.',
+    'Jammed guns are cleared and reloaded automatically, and guns with overheat do not heat up while mounted.',
+    'Upgrades: AI Targeting (target priority), Range (24/32/40 blocks), Efficiency (saves bullets) and Auto Repair (fixes the wear taken in the tower with FE).'
+  ])
+  event.addItem('kubejs:upgrade_torre_reparo', [
+    'Auto Repair: repairs the guns mounted in the Monitoring Tower with power, 1 durability point every 5 ticks per gun (4 points/s), 100 FE per point.',
+    'Each gun remembers how much durability it lost while mounted in a tower, and the upgrade never repairs more than that: wear from your own use is not repaired.',
+    'It keeps 2,000 FE in the tower for firing. Unlocked in chapter 5 (Immersive Engineering).'
   ])
 })

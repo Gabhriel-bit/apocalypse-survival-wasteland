@@ -11,10 +11,13 @@ no renderizador customizado "kubejs:torre_monitoramento" de kubejs/client_script
 
 Traits:
   arma                4 slots (1 arma do TaCZ cada; 0 = N, 1 = L, 2 = S, 3 = O); sem automação
-  municao             9 slots de balas soltas e Ammo Box do TaCZ; funil/pipe/AE2 por cima e por baixo
+  municao             4 slots visíveis de balas soltas e Ammo Box do TaCZ; funil/pipe/AE2 por cima e por baixo
+  municao_extra       8 slots escondidos (2 por slot visível: 3 pilhas por slot, ex.: 192 balas); sem automação,
+                      o servidor passa as balas do slot visível para cá (tmsArrumaMunicao)
   upgrade_ia          1 slot: IA (Monitoramento)
   upgrade_alcance     1 slot: Alcance Mk I/II/III
   upgrade_eficiencia  1 slot: Eficiência Mk I/II/III
+  upgrade_reparo      1 slot: Auto Repair
   energy              100.000 FE, entrada de até 5.000 FE/t por cima e por baixo (as laterais são dos suportes)
 """
 import os
@@ -37,13 +40,16 @@ UPGRADES = {
     'upgrade_ia': ['kubejs:upgrade_torre_ia'],
     'upgrade_alcance': ['kubejs:upgrade_torre_alcance_%d' % i for i in (1, 2, 3)],
     'upgrade_eficiencia': ['kubejs:upgrade_torre_eficiencia_%d' % i for i in (1, 2, 3)],
+    'upgrade_reparo': ['kubejs:upgrade_torre_reparo'],
 }
+TEX_SIZE = {GUI_TEX: GUI['size'], ICONES: (256, 256)}
 
 
 def tex(x, y, w, h, img=GUI_TEX):
+    iw, ih = TEX_SIZE[img]   # o LDLib usa frações do tamanho da imagem
     return {'type': 'resource_texture', 'data': {
-        'imageLocation': img, 'offsetX': Float(x / 256), 'offsetY': Float(y / 256),
-        'imageWidth': Float(w / 256), 'imageHeight': Float(h / 256)}}
+        'imageLocation': img, 'offsetX': Float(x / iw), 'offsetY': Float(y / ih),
+        'imageWidth': Float(w / iw), 'imageHeight': Float(h / ih)}}
 
 
 def io_cima_baixo(io):
@@ -85,10 +91,11 @@ def definition():
     }
     traits = [
         item_trait('arma', 4, 1, io_nenhum(), item_filter(items=['tacz:modern_kinetic_gun']), 0),
-        item_trait('municao', 9, 64, io_cima_baixo('IN'), item_filter(items=['tacz:ammo', 'tacz:ammo_box']), 1),
+        item_trait('municao', 4, 64, io_cima_baixo('IN'), item_filter(items=['tacz:ammo', 'tacz:ammo_box']), 1),
+        item_trait('municao_extra', 8, 64, io_nenhum(), item_filter(items=['tacz:ammo', 'tacz:ammo_box']), 8),
     ]
     for i, (nome, itens) in enumerate(UPGRADES.items()):
-        traits.append(item_trait(nome, 1, 1, io_nenhum(), item_filter(items=itens), 2 + i))
+        traits.append(item_trait(nome, 1, 1, io_nenhum(), item_filter(items=itens), 2 + i))   # 2 a 5
     traits.append({
         '_type': 'forge_energy_storage', 'name': 'energy', 'priority': Int(9),
         'recipeHandlerIO': 'NONE', 'isDistinct': Byte(0),
@@ -135,6 +142,10 @@ def label(x, y, key, col=0xFFF2C21B):
     return widget('label', x, y, 10, 10, '', lastTextValue=key, color=color(col), dropShadow=Byte(0))
 
 
+UPGRADE_SLOTS = (('upgrade_ia', 'ia'), ('upgrade_alcance', 'alcance'), ('upgrade_eficiencia', 'eficiencia'),
+                 ('upgrade_reparo', 'reparo'))
+
+
 def ui():
     g = GUI
     W, H = g['size']
@@ -152,13 +163,14 @@ def ui():
                         component(key='gui.kubejs.torre.arma.tip', col='gray')], ph='arma'))
     ch.append(label(*g['ammo_title'], 'gui.kubejs.torre.municao', 0xFFB0B0B0))
     ax, ay = g['ammo']
-    for i in range(9):
-        ch.append(slot(ax + 18 * (i % 3), ay + 18 * (i // 3), 'ui:municao_%d' % i, ph='municao'))
+    for i in range(4):
+        ch.append(slot(ax, ay + 18 * i, 'ui:municao_%d' % i, ph='municao',
+                       tips=[component(key='gui.kubejs.torre.municao.slot', col='gold'),
+                             component(key='gui.kubejs.torre.municao.tip', col='gray')]))
     ch.append(label(*g['upg_title'], 'gui.kubejs.torre.upgrades', 0xFFB0B0B0))
     ux, uy = g['upg']
-    for i, (nome, ph) in enumerate((('upgrade_ia', 'ia'), ('upgrade_alcance', 'alcance'),
-                                    ('upgrade_eficiencia', 'eficiencia'))):
-        ch.append(slot(ux + 18 * i, uy, 'ui:%s_0' % nome,
+    for i, (nome, ph) in enumerate(UPGRADE_SLOTS):
+        ch.append(slot(ux, uy + 18 * i, 'ui:%s_0' % nome,
                        [component(key='gui.kubejs.torre.%s' % ph, col='yellow'),
                         component(key='gui.kubejs.torre.%s.tip' % ph, col='gray')], ph=ph))
     ix, iy = g['inv']

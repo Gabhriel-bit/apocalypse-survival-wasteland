@@ -8,7 +8,7 @@ Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no Curs
 - **Máquina nova** `kubejs:torre_monitoramento`, **Monitoring Tower** (Multiblocked2 + KubeJS, sem jar novo;
   `docs/TORRE.md`): 4 suportes laterais (N, E, S, W), cada um com uma arma do TaCZ posta na GUI e desenhada no suporte (modelo 3D da própria
   arma), girando para o alvo, com recuo e som de tiro. Gasta FE o tempo todo (10 FE/t parada, 40 FE/t em combate,
-  100 FE por tiro; buffer de 100k) e a munição da arma (balas soltas ou Ammo Box nos 9 slots). Energia e itens
+  100 FE por tiro; buffer de 100k) e a munição da arma (balas soltas ou Ammo Box nos 4 slots de até 3 pilhas). Energia e itens
   entram só por cima e por baixo.
 - **Só hostis**: nunca atira em jogador, pet, aldeão ou passivo (nem com eles na linha de fogo), nem através de
   blocos (raycast); face com bloco encostado fica "Obstructed". Varredura a cada 10 ticks.
@@ -26,6 +26,12 @@ Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no Curs
 - **Dono**: só quem colocou e o time dele (FTB Teams) abrem e quebram (admin no criativo também).
 - **Progressão**: receita com o novo **Blueprint: Monitoring Tower** (Projeto, catalisador), da quest "Tower
   blueprint" (Fortaleza, depois da 1ª arma; 4 quests novas), do sorteio de Projetos (`cap2_ok`) e do airdrop.
+- **Teste 3 do dono**: a arma emperrada (TACZ: Durability, ex.: MG338 em 1/75) agora é destravada e recarregada
+  sozinha (*Clearing jam*), e a torre faz recarga tática sem alvo; armas com superaquecimento não esquentam nem
+  travam montadas; os setores das faces passaram de ±45° para **±60°** (a diagonal entre duas faces era ponto cego,
+  agora as duas atiram); **Ammo** virou 4 slots verticais com até 3 pilhas cada e o total ao lado do slot; coluna
+  de **Upgrades** com 4 slots ao lado do Ammo; upgrade novo **Auto Repair** (capítulo 5: repara com FE só o
+  desgaste que a arma ganhou na torre, 100 FE por ponto, quest "Self-maintenance").
 - **Correção** (`armas_eventos.js`): a ponte "Dano de projétil" do Apotheosis e o revestimento de poção das armas
   davam "redeclaration of var attacker" em todo acerto (`const` dentro do `try`) e nunca rodavam; agora usam `var`.
 - `pack/index.toml`: o hash de `mob_senses_hud.js` estava desatualizado desde o PR #22.

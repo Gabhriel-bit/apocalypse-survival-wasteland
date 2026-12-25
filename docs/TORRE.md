@@ -22,14 +22,18 @@ the Blueprint, the quests and the JEI page.
 
 **Monitoring Tower.** Defends your base on its own against zombies and mutants. Put up to **4 TaCZ guns** in it
 (one per face: **N, E, S, W**), ammo for those guns in the **Ammo** slots and power (**FE**) from the top or the
-bottom. Each face covers 90° horizontally; a block placed against a face obstructs it, and the tower never
-shoots through blocks. It never aims at players, pets or animals. Only the owner (whoever placed it) and their
+bottom. Each face covers 120° horizontally, so neighbor faces overlap and both fire on the diagonals; a block
+placed against a face obstructs it, and the tower never shoots through blocks. It never aims at players, pets or animals. Only the owner (whoever placed it) and their
 FTB team can open or break it.
 
 **Screen.**
 - Top right: master switch (green check = **On**, red "no" sign = **Off**). Each face row has its own switch.
 - Face row: letter, gun slot, state (*Ready, Aiming, Firing, Reloading, No ammo, Obstructed, Face off, No power,
-  Not accepted, Tower off, Preparing, Gun jammed*) and magazine/reserve (`25/30 + 103`).
+  Not accepted, Tower off, Preparing, Clearing jam, Broken, Repairing*) and magazine/reserve (`25/30 + 103`).
+- **Ammo:** 4 slots, one under the other; each holds up to **3 stacks** of one ammo type (192 loose 9 mm rounds,
+  90 of .338...). The number next to the slot is the total. Hoppers, pipes and AE2 insert from the top or bottom.
+- Jammed guns (TACZ: Durability) are cleared and reloaded on their own; with no target the tower tops up the
+  magazine. Guns with overheat do not heat up or lock while mounted (back to normal when taken out).
 - **AI:** target priority (*Nearest, Strongest, Fastest, Armored*), only with the AI Targeting upgrade.
 - **RS:** redstone control (*Any*: ignores redstone; *High*: works only with a signal; *Low*: only without one).
 - Target filters: **Zombie, Mutant, Other** (other hostile mobs) and **Named** (also shoots name-tagged mobs).
@@ -43,14 +47,21 @@ FTB team can open or break it.
 | Tower Upgrade: Range I / II / III | radius 24 / 32 / 40 blocks (base 16); +5 FE/t idle per level |
 | Tower Upgrade: Efficiency I / II / III | saves 15% / 30% / 45% of the bullets when reloading (stacks with Bullet Saver, 75% cap) |
 | Tower Upgrade: AI Targeting | unlocks the target priority (chapter 7, Mekanism) |
+| Tower Upgrade: Auto Repair | repairs the mounted guns with FE, only the durability lost in the tower: 100 FE per point, 4 points/s per gun, keeps 2,000 FE for firing (chapter 5, Immersive Engineering) |
+
+The upgrade column shows, next to each slot, what it does now: AI *On*, the range (`40 m`), the bullets saved
+(`-45%`) and the repair state (*Fixing*, *Idle*, *No FE*).
 
 **Blueprint: Monitoring Tower** comes from the quest "Tower blueprint" (Fortress chapter), the blueprint table
 and airdrops; it is not consumed by the recipe.
 
 ## Como funciona
 
-- **Faces e setor.** Cada face cobre ±45° na horizontal, de 60° para cima a 35° para baixo, a partir do pivô do
-  suporte. O suporte gira 180°/s; a face só atira com a mira a até 3° do alvo.
+- **Faces e setor.** Cada face cobre ±60° na horizontal (`TORRE.ARCO`), de 60° para cima a 35° para baixo, a
+  partir do pivô do suporte. Os setores vizinhos se sobrepõem em 30°: a diagonal exata entre duas faces é coberta
+  pelas duas. Com ±45° ela ficava de fora (ponto cego do teste-2): o pivô fica 0,56 bloco fora do centro, então um
+  mob na diagonal do bloco está a mais de 45° das duas faces. O bloco do canto (diagonal) não obstrui face nenhuma;
+  ele só tira a linha de visão do que estiver atrás dele. O suporte gira 180°/s; a face só atira com a mira a até 3° do alvo.
 - **Face obstruída.** Bloco com colisão encostado na lateral (inclusive cabo, cano, vidro) desliga a face:
   não detecta nem atira ("Obstructed", LED vermelho). Energia e itens entram **só por cima e por baixo**.
 - **Linha de visão.** Raycast de bloco (colisão) do pivô até o peito e até os olhos do alvo; vidro e folhas
@@ -65,6 +76,14 @@ and airdrops; it is not consumed by the recipe.
   de mira, penetração, efeitos), passa pelos eventos do TaCZ e do Apotheosis Modern Ragnarok e gasta durabilidade
   (TACZ: Durability) como na mão do jogador. Recarga e ferrolho seguem os tempos da arma (o FakePlayer não
   "tica", então a torre conta o tempo). Os atributos da arma (afixos, gemas) valem no atirador.
+- **Arma emperrada** (TACZ: Durability marca `Jammed` na arma e cancela o tiro): a face fica *Clearing jam* por meia
+  recarga da arma (mín. 1 s), tira a marca (o mesmo que o `UnjamPacket` do mod) e, se o pente estiver em 1/4 ou
+  menos, recarrega. Antes a face ficava "Gun jammed" para sempre (teste-2, MG338 em 1/75). Arma quebrada (dano no
+  máximo): *Broken*, tenta a cada 1 s; com Auto Repair e desgaste da torre, *Repairing*.
+- **Recarga tática:** sem alvo e com o pente incompleto, a face recarrega (antes só recarregava no pente vazio).
+- **Superaquecimento** (MG338, Migraine 3, RPD, Minigun...): o calor e a trava ficam na pilha da arma; a torre zera
+  os dois antes e depois de cada tiro (`IGun.setHeatAmount`/`setOverheatLocked`). Fora da torre a arma volta ao
+  normal (o FakePlayer não "tica", então o calor nunca esfriava e a arma travava).
 - **Recusadas na v1:** armas explosivas (RPG, lança-granadas: "Not accepted") e armas que usam munição de
   inventário/dummy.
 - **Mobs não miram no atirador falso** (`LivingChangeTargetEvent`) e uma trava no `EntityHurtByGunEvent$Pre`
@@ -75,10 +94,12 @@ and airdrops; it is not consumed by the recipe.
 **Tudo em inglês** (pedido do dono, 26.12.6.0): os textos ficam fixos no código e nas chaves `*.torre*` de
 `en_us.json` **e** `pt_br.json` (as duas em inglês), então o jogo mostra inglês mesmo com o idioma em pt_br.
 
-Tela de 256x256 medida para a fonte do pack (resource pack Last Days: letras de 7 px, mais largas que as do
+Tela de 288x256 medida para a fonte do pack (resource pack Last Days: letras de 7 px, mais largas que as do
 vanilla), sem nada sobreposto: cabeçalho com o título e o **liga/desliga geral**; 4 linhas de face (letra, slot da
-arma, estado, pente/reserva e o **liga/desliga da face**); à direita os painéis **Ammo** (3x3) e **Upgrades** (IA,
-Alcance, Eficiência), com o título dentro de um cabeçalho; botões **AI** (prioridade, só com o upgrade) e **RS**
+arma, estado, pente/reserva e o **liga/desliga da face**); à direita duas colunas de 4 slots, **Ammo** e
+**Upgrades** (IA, Alcance, Eficiência, Reparo), com o título num cabeçalho e, à direita de cada slot, um nicho
+escuro com o número de balas do grupo / o estado do upgrade (o número do Minecraft não é desenhado em cima das
+balas: `SlotWidget.setItemHook` devolve a pilha com 1 só para o desenho); botões **AI** (prioridade, só com o upgrade) e **RS**
 (Any / High / Low); os 4 filtros (Zombie, Mutant, Other, Named) com mini-ícone; caixa de informações (estado,
 alvo, energia) e o inventário.
 
@@ -91,8 +112,8 @@ quando vazios.
 
 **Chips de upgrade** (32x32): placa de circuito com bisel e sombra, conector de contatos dourados, trilhas, vias e
 componentes SMD, chip central preto com pinos, reflexo e o emblema do tipo brilhando (mira = Alcance, bala =
-Eficiência, olho = IA), cor por tipo (azul, verde, roxo; a placa base é cinza-esverdeada com o soquete vazio) e a
-marca **I / II / III** (ou **AI**) numa plaquinha no canto.
+Eficiência, olho = IA, chave de boca = Auto Repair), cor por tipo (azul, verde, roxo, laranja; a placa base é
+cinza-esverdeada com o soquete vazio) e a marca **I / II / III** (ou **AI** / **AR**) numa plaquinha no canto.
 
 **Dono:** quem coloca vira dono. Só o dono e o time dele (FTB Teams) abrem a GUI ou quebram a torre; admin (op)
 no criativo também.
@@ -111,6 +132,22 @@ no criativo também.
 | Alcance (Range) I / II / III | +8 / +16 / +24 blocos (base 16) | luneta + vidro; Mk I + 2 componentes eletrônicos + luneta; Mk II + processador de engenharia + circuito avançado |
 | Eficiência (Efficiency) I / II / III | 15% / 30% / 45% das balas da recarga não saem do estoque | pólvora + mecanismo de aço; Mk I + 2 componentes de aço + componente eletrônico; Mk II + 2 ligas reforçadas + circuito avançado |
 | IA (AI Targeting) | libera a prioridade: Nearest / Strongest / Fastest / Armored | placa + 2 circuitos avançados + liga infundida + núcleo mutante (capítulo 7, Mekanism) |
+
+| Auto Repair | repara 1 ponto a cada 5 ticks por arma (4/s), 100 FE por ponto, só com 2.000 FE de folga; nunca além do desgaste ganho na torre | placa + bigorna + 2 componentes eletrônicos do IE + mecanismo de aço (capítulo 5) |
+
+**Desgaste da torre.** Cada arma guarda na NBT (`TorreDesgaste`) quanto perdeu de durabilidade montada numa torre: a
+face compara o dano da arma tick a tick (antes do reparo, que roda primeiro no tick) e soma o aumento. O valor é
+sempre limitado ao dano atual (se o jogador consertou a arma fora, ele cai junto). O Auto Repair só desconta desse
+valor: o desgaste do uso do jogador fora da torre nunca é reparado. Em fogo automático contínuo (~5 pontos/s) o
+reparo (4/s) fica um pouco atrás e alcança quando a torre para.
+
+**Munição em grupos.** Trait `municao` (4 slots visíveis, funil/pipe/AE2 por cima e por baixo) e `municao_extra`
+(8 escondidos, sem automação): o grupo g é o visível g e os escondidos g e g+4, um tipo de munição por grupo. A cada
+5 ticks a torre arruma: o visível fica com no máximo meia pilha (32 de 9 mm, 15 de .338) enquanto os escondidos têm
+espaço, então o funil sempre acha lugar no slot visível até o grupo ter 3 pilhas; pilha de outro tipo vai para um
+grupo do mesmo tipo ou vazio (sem lugar, cai em cima da torre); torre antiga de 9 slots é migrada do mesmo jeito.
+As pilhas do TaCZ variam por calibre (.338 = 30, .308 = 48, 7,62x39 = 60, 9 mm = 64), então "3 pilhas" é 3x o
+tamanho do calibre.
 
 A Eficiência é aplicada na recarga (probabilística por bala), até 75%. Para um upgrade novo do mesmo tipo basta o
 item e uma entrada em `global.TORRE.UPGRADES`; um tipo novo pede também um slot no `.sm`.
@@ -158,6 +195,33 @@ Roteiro em `tools/teste_server/kubejs/server_scripts/zz_teste_torre.js` (fora do
   listam as opções com a atual marcada. Face e filtro desligados mostram o ícone de proibido.
 - A trava de segurança segue valendo: um zumbi atrás do aldeão do cenário (face E) não é alvo; no alto, acima da
   linha do aldeão, a face E atira ("Firing", "IN COMBAT").
+
+### Teste 3 (travamento, overheat, diagonal, Ammo e Auto Repair; servidor dedicado + cliente, 24/12/2026)
+
+- **Arma emperrada** (`/torre_teste armas`: MG338 com 1/75 e `Jammed`, Glock emperrada): *Clearing jam* por ~3 s,
+  depois *Reloading* (pente em 1/4 ou menos) e *Firing*. Antes ficava "Gun jammed" para sempre. Testadas MG338,
+  Migraine 3, RPD, Glock 17 e M4A1.
+- **Recarga tática:** MG338 em 46/75 sem alvo recarregou sozinha quando o funil trouxe balas (46 → 70 → 75).
+- **Superaquecimento:** MG338 59 tiros (fora da torre trava em 42), Migraine 3 81 tiros (trava em 42), RPD 84
+  tiros (trava em 63), todas com calor 0/500 e sem trava. Antes o FakePlayer nunca esfriava a arma.
+- **Diagonal:** zumbi exatamente na diagonal, a 4 e a 14 blocos, nas 4 diagonais: as duas faces vizinhas miram e
+  acertam (ex.: NE a 4: N 17 + E 17; NW a 14: N 19 + W 7). Com a face N bloqueada só a E atira no NE; um pilar no
+  canto diagonal tira a linha de visão do que está atrás dele e não obstrui as faces E e S.
+- **Ammo:** 4 grupos de até 3 pilhas (180 de 5,56 = 3 x 60; 90 de .338 = 3 x 30); funil por cima enche o slot
+  visível e a torre passa o excedente para os escondidos a cada 5 ticks, também sem FE; o número fica ao lado do
+  slot e o ícone sem o número por cima.
+- **Auto Repair:** MG338 com 100 de dano de fora: a torre gasta, guarda o desgaste e repara até voltar a 100, nunca
+  abaixo. Em combate: *Fixing* e "Auto Repair: N pts left" na GUI. Desgaste simulado de 40 pontos com a torre
+  parada: reparado em ~10 s (4 pontos/s).
+- **Desempenho:** 20 torres em combate (80 armas, ~185 acertos/s) 12,1 ms/tick (antes 8,8 ms com ~110 acertos/s:
+  agora as armas não param por trava nem calor); 20 torres ociosas ≈ 0,06 ms/tick cada. A arrumação da munição só
+  roda quando um slot visível muda (pilha ou quantidade), mais uma passada a cada 5 s.
+- **Achados:** `ItemStack.getTag()` não existe no Rhino do KubeJS (é `getNbt()`); o reparo roda antes das faces no
+  tick e precisa contar o desgaste do último tiro antes de reparar (senão o tiro some da conta); depois de um
+  `/reload` o FakePlayer (reaproveitado pela `FakePlayerFactory`) já segura a arma e a face não reequipava ("Not
+  accepted"): agora cada face marca `f.eq`.
+- **Não testado em jogo:** migrar uma torre do teste-2 com 9 slots de munição (o código move os slots 4 a 8 para os
+  grupos ou derruba em cima da torre, mas o mundo de teste não tinha uma torre antiga).
 
 ### Achados do teste (Rhino/KubeJS deste pack)
 

@@ -199,6 +199,24 @@
 			y: 1.5d
 		}
 		{
+			dependencies: ["06913DEA1F3CA8AC", "33678CBEA0C618E6"]
+			description: ["Auto Repair Upgrade (chapter 5, Immersive Engineering): the tower repairs its guns with power, 100 FE per durability point, but only the wear they took while mounted in the tower."]
+			id: "BA0D84F75DA0B444"
+			optional: true
+			rewards: [
+				{ id: "8AAF94ADC6EF5F74", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "907DAF68118607CB"
+				item: { Count: 1b, id: "kubejs:upgrade_torre_reparo" }
+				type: "item"
+			}]
+			title: "Self-maintenance"
+			x: 7.5d
+			y: 1.5d
+		}
+		{
 			dependencies: ["3BEC6DC11D1C9BEA"]
 			description: ["Minas e Bouncing Betty."]
 			id: "C5791255E5B90F86"
