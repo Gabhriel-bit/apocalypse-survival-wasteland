@@ -14,7 +14,11 @@
 //    config/improvedmobs/common.toml para não somar com esta.
 // 2) Elites do Champions: a chance global do mod fica em 0 (defaultconfigs/champions-server.toml e
 //    forçada aqui) e quem sorteia é este script, só para zumbis/mutantes, com chance e tier por dia.
-// 3) Sincroniza o contador de dias do In Control com o dia do mundo. O In Control conta sozinho só as
+// 3) Zonas de risco (26.12.5.1, item 231 fase A): quanto mais longe de (0,0), mais forte. Multiplica a vida e o
+//    dano já escalados pelo dia e soma chance de elite (DIF_ZONAS abaixo; tabela em docs/MAPA.md). Distância
+//    "quadrada" (o maior entre |x| e |z|), igual à caixa do In Control (config/incontrol/areas.json, zona Z0).
+//    Para mudar o tamanho da Z0, mude aqui E no areas.json (dimx/dimz).
+// 4) Sincroniza o contador de dias do In Control com o dia do mundo. O In Control conta sozinho só as
 //    viradas de dia que ele vê (não acompanha /time set); as regras dele (mutantes só a partir do dia 20,
 //    fases apoc_dia30/apoc_dia60 do spawner noturno) usam esse contador.
 
@@ -38,6 +42,17 @@ const DIF_NG_VIDA = 0.40
 const DIF_NG_DANO = 0.20
 const DIF_NG_ARMADURA = 3
 const DIF_NG_ELITE = [0, 0.40, [10, 20, 25, 25, 20]]
+
+// Zonas de risco: [distância máxima de (0,0) em blocos, vida ×, dano ×, chance extra de elite, tiers extras do elite, nome]
+// A distância é max(|x|, |z|). Só vale no Overworld (e na dimensão do Lost Cities, se usada).
+const DIF_ZONAS = [
+  [400, 0.80, 0.80, 0.00, 0, 'Z0 Abrigo'],
+  [1200, 1.00, 1.00, 0.00, 0, 'Z1 Subúrbio'],
+  [2500, 1.15, 1.10, 0.05, 0, 'Z2 Cidade'],
+  [Infinity, 1.35, 1.20, 0.10, 1, 'Z3 Zona vermelha']
+]
+const DIF_ZONA_DIMENSOES = { 'minecraft:overworld': true, 'lostcities:lostcity': true }
+const DIF_ZONA_NEUTRA = [Infinity, 1, 1, 0, 0, 'fora das zonas']
 
 let DIF_ZUMBIS = {}
 ;[
@@ -123,6 +138,21 @@ function difBonusAtual(server) {
   return b
 }
 
+// zona de risco de uma posição: linha de DIF_ZONAS (ou DIF_ZONA_NEUTRA fora do Overworld)
+function difZona(dimensao, x, z) {
+  if (!DIF_ZONA_DIMENSOES[String(dimensao)]) return DIF_ZONA_NEUTRA
+  let d = Math.max(Math.abs(Number(x)), Math.abs(Number(z)))
+  for (let i = 0; i < DIF_ZONAS.length; i++) {
+    if (d < DIF_ZONAS[i][0]) return DIF_ZONAS[i]
+  }
+  return DIF_ZONAS[DIF_ZONAS.length - 1]
+}
+
+// junta o bônus do dia [vida, dano, armadura] com a zona: (1 + bônus) × multiplicador da zona - 1
+function difComZona(b, zona) {
+  return [(1 + b[0]) * zona[1] - 1, (1 + b[1]) * zona[2] - 1, b[2]]
+}
+
 function difElite(dia) {
   for (let i = 0; i < DIF_ELITES.length; i++) {
     if (dia >= DIF_ELITES[i][0]) return DIF_ELITES[i]
@@ -142,22 +172,23 @@ function difSorteiaTier(pesos) {
 }
 
 function difAplicaAtributos(entity, b) {
-  if (b[0] <= 0) return
+  // a zona Z0 deixa o bônus negativo (vida e dano abaixo do normal) no começo do jogo: também aplica
+  if (b[0] == 0 && b[1] == 0 && b[2] == 0) return
   entity.modifyAttribute($Attributes.MAX_HEALTH, 'apoc_dif_vida', b[0], $Operation.MULTIPLY_BASE)
   entity.modifyAttribute($Attributes.ATTACK_DAMAGE, 'apoc_dif_dano', b[1], $Operation.MULTIPLY_BASE)
   entity.modifyAttribute($Attributes.ARMOR, 'apoc_dif_armadura', b[2], $Operation.ADDITION)
   entity.setHealth(entity.getMaxHealth())
 }
 
-function difTentaElite(entity, dia) {
+function difTentaElite(entity, dia, zona) {
   let regra = difNgPlus(entity.server) ? DIF_NG_ELITE : difElite(dia)
-  if (regra == null || Math.random() >= regra[1]) return
+  if (regra == null || Math.random() >= regra[1] + zona[3]) return
   try {
     let api = $ChampionsApi.get()
     // isChampion() do Champions 20.1.1.6 dá true para qualquer mob (o dado vazio tem tier "minecraft:tier_1"),
     // por isso a checagem é por getChampion(), que só existe com um tier válido.
     if (api.getChampion(entity).isPresent()) return
-    let tier = api.getTierByLevel(difSorteiaTier(regra[2]))
+    let tier = api.getTierByLevel(Math.min(5, difSorteiaTier(regra[2]) + zona[4]))
     if (tier.isPresent()) {
       $ChampionsRegistries.builder().trySpawn(entity, tier.get(), entity.getRandom())
     }
@@ -200,8 +231,10 @@ EntityEvents.spawned(event => {
   pd.putBoolean('apoc_dif', true)
   let dia = difDia(entity.server)
   pd.putInt('apoc_dif_dia', dia)
-  difAplicaAtributos(entity, difBonusAtual(entity.server))
-  if (!DIF_SEM_ELITE[id]) difTentaElite(entity, dia)
+  let zona = difZona(entity.level.dimension, entity.getX(), entity.getZ())
+  pd.putString('apoc_dif_zona', zona[5])
+  difAplicaAtributos(entity, difComZona(difBonusAtual(entity.server), zona))
+  if (!DIF_SEM_ELITE[id]) difTentaElite(entity, dia, zona)
 })
 
 ServerEvents.loaded(event => {

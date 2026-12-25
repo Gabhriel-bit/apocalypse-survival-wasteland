@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/comida_lixo",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/comida_enlatada",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/agua",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/papelada",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/sucata_t1",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/medico_basico",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/ferramentas",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/municao_t1",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/raro",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:chests/apartamento"
+}

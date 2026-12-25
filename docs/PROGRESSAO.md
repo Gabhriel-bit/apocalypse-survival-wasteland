@@ -18,7 +18,7 @@ Todo o texto das quests está em português. Os stages são do KubeJS (tags de e
 | 1 | Catadores (paralelo) | 17 (3) | 8–12 | — |
 | 2 | Engrenagens (Create) | 31 (3) | 17–22 | `cap2_ok` (armas T1) |
 | 3 | Aço e Petróleo (TFMG) | 23 (4) | 16–20 | `cap3_ok` (armas T2) |
-| 4 | Estradas Mortas (paralelo) | 10 (1) | 5–8 | — |
+| 4 | Estradas Mortas (paralelo) | 6 (1) | 3–5 | — |
 | 5 | Engenharia de Guerra (IE) | 24 (3) | 15–19 | `cap5_ok` (armas T3) |
 | 6 | Fortaleza (paralelo, o jogo todo) | 37 (9) | 10–14 ativas | — |
 | 7 | Laboratório (Mekanism) | 32 (7) | 22–28 | `cap7_ok` |
@@ -26,7 +26,7 @@ Todo o texto das quests está em português. Os stages são do KubeJS (tags de e
 | 9 | Projeto Lázaro | 18 (3) | 11–19 | `cap9_ok` (coordenadas do Laboratório Zero) |
 | 10 | Paciente Zero | 11 (1) | 13–21 | `cap10_ok` (O Último Amanhecer) |
 | — | Manual de sobrevivência (Referência) | 8 | — | — |
-| | **Total** | **255** | **136–188 h** | |
+| | **Total** | **251** | **133–185 h** | |
 
 As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
 só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.
@@ -60,7 +60,7 @@ stages KubeJS ↔ FTB Quests, prédios, dias, expedição, cidade, painéis de r
 | `torre_1`, `torre_3` | clicar em 1 / 3 painéis de rádio (`radiotowers:radio_panel`) diferentes que vieram com a torre (painel colocado por jogador não conta) |
 | `airdrop_1` | um airdrop do Radio Towers nasce a até 160 blocos |
 | `projeto_1` | ter qualquer Projeto (`#kubejs:projetos`) no inventário (quest "Planta técnica") |
-| `veiculo`, `aviao` | montado num veículo `mts:` / `immersive_aircraft:` |
+| `aviao` | montado numa aeronave `immersive_aircraft:` (o stage `veiculo` saiu com o Immersive Vehicles na 26.12.5.1) |
 | `elite_t1..t5` | matar elite do Champions (tier N dá todos até N) |
 | `apoth_afixado` | matar mob com item afixado do Apotheosis |
 | `apoth_miniboss` | matar miniboss do Apotheosis (35% de Projeto) |
@@ -125,8 +125,7 @@ A mesa consome todos os materiais, por isso o Projeto vai no kit e não na arma.
 - Água purificada do LSO no misturador do Create (água + garrafa + carvão vegetal), para a quest "Água automática".
 
 Da proposta C.3 (26.12.5.0, `projetos.js`):
-- **Veículos**: parafusos do MTS = 2 parafusos do TFMG → 4; vela do MTS = vela do TFMG + pepita de ferro → 2; motor do
-  Immersive Aircraft pede vela do TFMG, 2 lingotes de ferro fundido, caldeira, alto-forno e 2 pistões.
+- **Aviões**: o motor do Immersive Aircraft pede vela do TFMG, 2 lingotes de ferro fundido, caldeira, alto-forno e 2 pistões.
 - **Create**: Mechanical Crafter = 2 tubos de elétrons + mecanismo de precisão + Brass Casing + bancada → 2;
   Brass Casing pede chapa de latão (no lugar do lingote) na aplicação em tronco/madeira descascados.
 - **AE2**: componentes de 64k e 256k pedem 2 processadores de cálculo + 2 de engenharia.

@@ -1,5 +1,8 @@
 # Apocalypse Survival - Wasteland
 
+> **Beta.** Every 26.12.* version (26.12.0.0 onward) is a **beta**: the pack is still in development, and content,
+> recipes and balance may change between versions. Back up your worlds before updating.
+
 **Minecraft 1.20.1 · Forge 47.4.32 · 88 mods**
 
 The world ended. The cities are ruins, the dead walk, and every seventh night they come for you in a horde that is bigger than the last one. Scavenge the wasteland, rebuild industry from scrap, and climb from a rusty pistol to a .50 BMG rifle forged with Mekanism alloys. Do it before the horde of day 70 shows up.
@@ -41,8 +44,8 @@ With Apotheosis Modern Ragnarok, TaCZ guns get rarities, affixes, sockets and ge
 ### ⚙️ Technology: Create, TFMG, Immersive Engineering, Mekanism, AE2
 Progression goes Create → Create: The Factory Must Grow → Immersive Engineering → Mekanism and Applied Energistics 2. FTB Quests chapters guide each step. Almost Unified merges duplicate metals and ores, with TFMG steel as the canonical steel.
 
-### 🚗 Vehicles
-Immersive Vehicles (cars from the Official Content Pack and Trin Civil Pack) and Immersive Aircraft. Vehicles run on TFMG gasoline, diesel and kerosene. Lava is not a fuel.
+### ✈️ Aircraft
+Immersive Aircraft. Planes run on TFMG gasoline, diesel and kerosene. Lava is not a fuel.
 
 ### 🎒 Survival and quality of life
 - **Sophisticated Backpacks and Storage**, Lootr chests, Corpse graves, Inventory Sorter.
@@ -95,7 +98,7 @@ Vanilla, TaCZ and the other mods had many key conflicts. The pack ships conflict
 TaCZ keeps R (reload), G (fire mode), H (inspect), V (melee), C (crawl) and Z (refit). The Controlling mod adds search and a conflict filter to the Controls screen.
 
 ## Main mods
-TaCZ (Timeless and Classics Zero) + Daffa's Arsenal + LesRaisins Tactical Equipements + TaCZ Durability · The Hordes · Mutants and Zombies · Mutant Monsters · Rotten Creatures · Champions Unofficial · Improved Mobs · In Control! · Create + The Factory Must Grow + Crafts & Additions + Big Cannons + Enchantment Industry + Slice & Dice + TaCZ Automation · Immersive Engineering · Mekanism (+ Generators, Tools) · Applied Energistics 2 + Applied Mekanistics · Apotheosis + Apotheosis Modern Ragnarok · Immersive Vehicles + Immersive Aircraft · The Lost Cities · Sophisticated Backpacks / Storage · Legendary Survival Overhaul · FTB Quests / Ultimine · KubeJS · Xaero's Minimap and World Map · Embeddium + Oculus + ModernFix + FerriteCore.
+TaCZ (Timeless and Classics Zero) + Daffa's Arsenal + LesRaisins Tactical Equipements + TaCZ Durability · The Hordes · Mutants and Zombies · Mutant Monsters · Rotten Creatures · Champions Unofficial · Improved Mobs · In Control! · Create + The Factory Must Grow + Crafts & Additions + Big Cannons + Enchantment Industry + Slice & Dice + TaCZ Automation · Immersive Engineering · Mekanism (+ Generators, Tools) · Applied Energistics 2 + Applied Mekanistics · Apotheosis + Apotheosis Modern Ragnarok · Immersive Aircraft · The Lost Cities · Sophisticated Backpacks / Storage · Legendary Survival Overhaul · FTB Quests / Ultimine · KubeJS · Xaero's Minimap and World Map · Embeddium + Oculus + ModernFix + FerriteCore.
 
 ## Credits
 All mods are downloaded from CurseForge and belong to their authors. Thank you to everyone who made this pack possible:
@@ -144,9 +147,6 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 | [ImmediatelyFast](https://www.curseforge.com/minecraft/mc-mods/immediatelyfast) | RaphiMC | client |
 | [Immersive Aircraft](https://www.curseforge.com/minecraft/mc-mods/immersive-aircraft) | Conczin | both |
 | [Immersive Engineering](https://www.curseforge.com/minecraft/mc-mods/immersive-engineering) | BluSunrize, Sky_Som, malte0811 | both |
-| [Immersive Vehicles (MTS)](https://www.curseforge.com/minecraft/mc-mods/minecraft-transport-simulator) | Mr_Mulle | both |
-| [Immersive Vehicles (MTS/IV) - Official Content Pack - \[OCP\] - Planes, Cars, Helicopters & More!](https://www.curseforge.com/minecraft/mc-mods/transport-simulator-official-vehicle-set) | Mr_Mulle | both |
-| [Immersive Vehicles Trin Part Pack](https://www.curseforge.com/minecraft/mc-mods/trin-part-pack) | TheOddlySeagull | both |
 | [Improved Mobs (Forge, NeoForge)](https://www.curseforge.com/minecraft/mc-mods/improved-mobs) | flemmli97 | both |
 | [In Control!](https://www.curseforge.com/minecraft/mc-mods/in-control) | McJty | both |
 | [Inventory Sorter](https://www.curseforge.com/minecraft/mc-mods/inventory-sorter) | cpw | both |
@@ -187,13 +187,15 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 | [The Hordes](https://www.curseforge.com/minecraft/mc-mods/the-hordes) | smileycorp | both |
 | [The Lost Cities](https://www.curseforge.com/minecraft/mc-mods/the-lost-cities) | McJty | both |
 | [Tree Harvester](https://www.curseforge.com/minecraft/mc-mods/tree-harvester) | Serilum | both |
-| [Trin Civil Pack V4 - Amazing Cars and Cool Trcks](https://www.curseforge.com/minecraft/mc-mods/immersive-vehicles-trin-civil-pack) | TheOddlySeagull | both |
 | [Xaero's Minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap) | xaero96 | client |
 | [Xaero's World Map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map) | xaero96 | client |
 
 ---
 
 # Português (PT-BR)
+
+> **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
+> desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
 **Minecraft 1.20.1 · Forge 47.4.32 · 88 mods**
 
@@ -213,7 +215,7 @@ Apocalypse Survival - Wasteland é um modpack de sobrevivência pós-apocalípti
   - Munição pesada exige aço. Arma + poção na bancada reveste 12 tiros com o efeito (Cura instantânea fere zumbis).
 - **Apotheosis nas armas:** raridade, afixos, sockets e gemas nas armas TaCZ. O Dano de projétil multiplica cada tiro.
 - **Tecnologia:** Create → TFMG → Immersive Engineering → Mekanism e AE2, com quests do FTB Quests em cada etapa.
-- **Veículos:** Immersive Vehicles e Immersive Aircraft movidos a gasolina, diesel e querosene do TFMG.
+- **Aviões:** Immersive Aircraft movido a gasolina, diesel e querosene do TFMG.
 - **Mochilas e sobrevivência:** Sophisticated Backpacks e Storage, Lootr, Corpse, Legendary Survival Overhaul (temperatura, sede, dano por parte do corpo), Tree Harvester (corta a árvore inteira e replanta) e FTB Ultimine (até 64 blocos).
 - **HUD:** minimapa do Xaero no canto superior direito, "Dia N" logo abaixo e um painel compacto com o dia, a próxima horda, o bônus atual dos zumbis e a dificuldade.
 

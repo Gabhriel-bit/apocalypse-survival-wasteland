@@ -320,21 +320,19 @@ cap('aco_petroleo', '3 · Aço e Petróleo', 'tfmg:steel_ingot', 'campanha', 'Th
     ]),
 ])
 
-# ---------------- 4. Estradas Mortas (veículos)
-cap('estradas_mortas', '4 · Estradas Mortas', 'mts:mts.wrench', 'campanha', 'Veículos e expedições', [
+# ---------------- 4. Estradas Mortas (aviões)
+# 26.12.5.1: Immersive Vehicles removido (quests bancada/assentos/dirigir/bomba e o stage "veiculo" saíram). As chaves das
+# quests de avião e da expedição não mudaram, então os IDs e o progresso dos mundos existentes continuam valendo.
+cap('estradas_mortas', '4 · Estradas Mortas', 'immersive_aircraft:biplane', 'campanha', 'Aviões e expedições', [
     ('aco_petroleo/combustiveis', [
-        ('bancada', 'Oficina de veículos', 'Bancadas do Immersive Vehicles: veículos, motores e rodas. Os parafusos (2 parafusos do TFMG = 4) e as velas de ignição (vela do TFMG = 2) dos veículos saem de peças do TFMG.', [I('mts:mts.vehiclebench'), I('mts:mts.enginebench'), I('mts:mts.wheelbench')], [XP(80)], {'forma': 'gear'}),
-        ('assentos', 'Bancos e chave inglesa', 'Bancada de bancos e a chave inglesa do Immersive Vehicles.', [I('mts:mts.seatbench'), I('mts:mts.wrench')], [XP(60)], {}),
-        ('dirigir', 'Pé na estrada', 'Monte um veículo e dirija.', [S('veiculo', 'Dirigir um veículo')], [XP(200), TAB('industria')], {}),
-        ('bomba', 'Posto de gasolina', 'Bomba de combustível e galão.', [I('mts:mts.fuelpump'), I('mts:mts.jerrycan')], [XP(80)], {}),
-        ('exp2000', 'Expedição', 'Vá a 2.000 blocos do spawn.', [S('expedicao_2000', '2.000 blocos do spawn')], [XP(250), TAB('projetos')], {'forma': 'hexagon'}),
-    ]),
-    ('bancada', [
-        ('casco', 'Casco e motor', 'Peças do Immersive Aircraft. O motor pede vela de ignição e ferro fundido do TFMG.', [I('immersive_aircraft:hull', 4), I('immersive_aircraft:engine')], [XP(80)], {}),
+        ('casco', 'Casco e motor', 'Peças do Immersive Aircraft. O motor pede vela de ignição e ferro fundido do TFMG.', [I('immersive_aircraft:hull', 4), I('immersive_aircraft:engine')], [XP(80)], {'forma': 'gear'}),
         ('helice', 'Hélice', 'Hélice e vela.', [I('immersive_aircraft:propeller'), I('immersive_aircraft:sail', 2)], [XP(60)], {}),
-        ('biplano', 'Biplano', 'Um biplano para cruzar o mapa.', [I('immersive_aircraft:biplane')], [XP(150)], {}),
+        ('biplano', 'Biplano', 'Um biplano para cruzar o mapa.', [I('immersive_aircraft:biplane')], [XP(150), TAB('industria')], {}),
         ('voar', 'Primeiro voo', 'Decole.', [S('aviao', 'Pilotar uma aeronave')], [XP(200), TAB('apotheosis')], {}),
         ('girocoptero', 'Girocóptero', 'O girocóptero pousa em qualquer telhado.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
+    ]),
+    ('voar', [
+        ('exp2000', 'Expedição', 'Vá a 2.000 blocos do spawn.', [S('expedicao_2000', '2.000 blocos do spawn')], [XP(250), TAB('projetos')], {'forma': 'hexagon'}),
     ]),
 ])
 
@@ -543,7 +541,7 @@ cap('projeto_lazaro', '9 · Projeto Lázaro', 'kubejs:antigeno_lazaro', 'campanh
         ('vacina', 'Vacina Protótipo', 'Combinador: Antígeno + 2 frascos = 2 Vacinas. Clique direito com a vacina: cura a infecção do The Hordes e dá 20 minutos de imunidade.', [I('kubejs:vacina_prototipo', 2)], [XP(500), TAB('lazaro')], {}),
         ('dose', 'Primeira dose', 'Use uma vacina (clique direito).', [S('vacina_usada', 'Usar uma Vacina Protótipo')], [XP(100), IT('kubejs:vacina_prototipo', 2)], {}),
         ('sinal', 'Triangulação', 'Com 3 torres de rádio ativadas (capítulo 1: Usar 3 painéis de rádio) os sinais se cruzam num ponto: o laboratório onde o vírus nasceu. Completar esta quest entrega a bússola do sinal.', [S('torre_3', 'Usar 3 painéis de rádio')], [XP(500), STG('lab_sinal')], {'dep': ['vacina']}),
-        ('coordenadas', 'O sinal do Laboratório Zero', 'A bússola do sinal aponta para o Laboratório Zero (entre 3.500 e 4.000 blocos do spawn: leve um veículo ou avião e combustível). Leve armas tier 4, muita munição, vacinas e blocos.', [S('lab_coordenadas', 'Receber as coordenadas')], [XP(1000), TAB('lazaro'), STG('cap9_ok')], {'forma': 'hexagon', 'tamanho': 1.5}),
+        ('coordenadas', 'O sinal do Laboratório Zero', 'A bússola do sinal aponta para o Laboratório Zero (entre 3.500 e 4.000 blocos do spawn: leve um avião e combustível). Leve armas tier 4, muita munição, vacinas e blocos.', [S('lab_coordenadas', 'Receber as coordenadas')], [XP(1000), TAB('lazaro'), STG('cap9_ok')], {'forma': 'hexagon', 'tamanho': 1.5}),
     ]),
     ('kit', [
         ('amostra_' + a[0], 'Amostra: ' + a[1], '%s. Chance de amostra com o kit no inventário. O Painel pede 2 de cada.' % a[3], [I('kubejs:amostra_' + a[0], 2)], [XP(120 if i < 4 else 250)] + ([TAB('lazaro')] if i >= 4 else []), {}) for i, a in enumerate(AMOSTRAS)

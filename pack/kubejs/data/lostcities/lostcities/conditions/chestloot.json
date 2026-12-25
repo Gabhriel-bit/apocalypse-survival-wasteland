@@ -1,0 +1,43 @@
+{
+  "values": [
+    {
+      "factor": 1,
+      "value": "apocalypse:chests/apartamento"
+    },
+    {
+      "factor": 100,
+      "value": "apocalypse:chests/escritorio",
+      "range": "8,100"
+    },
+    {
+      "factor": 1000,
+      "value": "apocalypse:chests/porao",
+      "cellar": true
+    },
+    {
+      "factor": 100000,
+      "value": "apocalypse:chests/tunel",
+      "inpart": "rail_dungeon1"
+    },
+    {
+      "factor": 100000,
+      "value": "apocalypse:chests/tunel",
+      "inpart": "rail_dungeon2"
+    },
+    {
+      "factor": 100000,
+      "value": "apocalypse:chests/posto",
+      "inpart": "lcmt:highway/gas_station_1"
+    },
+    {
+      "factor": 100000,
+      "value": "apocalypse:chests/restaurante",
+      "inpart": "lcmt:highway/restaurant_main_1"
+    },
+    {
+      "factor": 100000,
+      "value": "apocalypse:chests/casa",
+      "inpart": "lcmt:cabin/cabin"
+    }
+  ]
+}
