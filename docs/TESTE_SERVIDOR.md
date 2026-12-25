@@ -22,6 +22,8 @@ python -I scripts/teste_servidor.py --jars "D:/jars;D:/jars2" --pregen 0 --bater
   se estiver, não liga (código 2). `--forcar` ignora, mas não é recomendado.
 - **Portas**: 25631 (jogo, só 127.0.0.1) e 25632 (RCON, senha aleatória por rodada). Mude com `--porta` e
   `--porta-rcon` se outro worker estiver usando.
+- **The Hordes**: o `sync_server.py` desliga o `pauseEventServer` só no servidor de teste. Sem jogador, ele para o
+  mundo e nada agendado roda (nem o autoteste automático).
 - **Processo**: prioridade baixa (BELOW_NORMAL), `-XX:ActiveProcessorCount=4`, `-Xmx6G` (`--xmx`).
 - **Saída**: `test/reports/<versão>-<data>.md` e `.json`, e código 0 só se a bateria, o autoteste e os logs passarem.
 
@@ -45,6 +47,8 @@ python -I scripts/teste_servidor.py --jars "D:/jars;D:/jars2" --pregen 0 --bater
    structure` da mansão e da ruína do Structory, do assentamento e do armazém do Big Lost City; depois
    `apoc_selftest_estruturas` procura spawners que não sejam de zumbi e mobs proibidos em volta; `forge tps`, spark e
    pregen curto com o Chunky (raio 400 por padrão), e a procura de spawners de novo em volta de 0,0 (cidade do LC).
+   Antes disso, `apoc_selftest_drone` (~12 s) confere o W.I.T.H.E.R. War Drone: receitas, invocação nova e vanilla,
+   escala, blindagem, drops, Nether Star, Wither Skeleton no Nether e os outros hostis barrados no Overworld.
 4. **Logs**: `[ERROR]` do KubeJS fora da lista `CONHECIDOS` do `scripts/debug_instancia.py` = falha; o `latest.log` é
    separado em crash, dependência, mixin, loot, worldgen, Lost Cities, In Control, receita e desempenho.
 

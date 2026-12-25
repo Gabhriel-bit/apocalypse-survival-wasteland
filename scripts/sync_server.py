@@ -51,6 +51,11 @@ def main(argv):
             shutil.copytree(src, os.path.join(srv, sub), dirs_exist_ok=True)
     if test_kit:
         shutil.copytree(test_kit, srv, dirs_exist_ok=True, ignore=shutil.ignore_patterns('bateria*.txt', '*.md'))
+        # sem jogador, o The Hordes cancela o tick do servidor: nada agendado roda (só no servidor de teste)
+        hordes = os.path.join(srv, 'config', 'hordes-common.toml')
+        if os.path.isfile(hordes):
+            txt = open(hordes, encoding='utf-8').read()
+            open(hordes, 'w', encoding='utf-8').write(txt.replace('pauseEventServer = true', 'pauseEventServer = false'))
     print('mods copiados:', n)
     if falta:
         print('FALTAM jars (rode scripts/fetch.py):', ', '.join(falta))
