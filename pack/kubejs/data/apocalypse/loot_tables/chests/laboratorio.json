@@ -53,6 +53,16 @@
           "weight": 2
         },
         {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/injecao",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/avionica",
+          "weight": 4
+        },
+        {
           "type": "minecraft:empty",
           "weight": 30
         }

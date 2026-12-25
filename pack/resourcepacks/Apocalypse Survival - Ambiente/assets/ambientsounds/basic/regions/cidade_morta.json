@@ -1,0 +1,57 @@
+{
+    "name": "cidade_morta",
+    "features": [
+        "cidade_morta"
+    ],
+    "bad-regions": [
+        "ocean",
+        "cave",
+        "underwater",
+        "nether"
+    ],
+    "sounds": [
+        {
+            "name": "vento-entre-predios",
+            "category": "wind",
+            "files": [
+                "ambientsounds:wind.howling-wind"
+            ],
+            "air": {
+                "min": 0.3
+            },
+            "transition": 200,
+            "volume": 0.35
+        },
+        {
+            "name": "corvos",
+            "category": "bird",
+            "files": [
+                "ambientsounds:animals.crow"
+            ],
+            "pause": {
+                "min": 1200,
+                "max": 6000
+            },
+            "day": 1,
+            "night": 0.1,
+            "volume": 0.5
+        },
+        {
+            "name": "passaros-sinistros",
+            "category": "bird_night",
+            "files": [
+                "ambientsounds:animals.bird-ambience-spooky",
+                "ambientsounds:animals.bird-ambience-spooky2",
+                "ambientsounds:animals.bird-ambience-spooky3"
+            ],
+            "day": 0,
+            "night": 1,
+            "transition": 500,
+            "length": {
+                "min": 1500,
+                "max": 3000
+            },
+            "volume": 0.4
+        }
+    ]
+}

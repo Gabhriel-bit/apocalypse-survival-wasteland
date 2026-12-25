@@ -1,0 +1,12 @@
+# Ultimate Car Mod: combustíveis aceitos e eficiência (100 = padrão). Item 231, fase B.
+# A gasolina e o diesel vêm da refinaria do TFMG; o biodiesel do UCM continua valendo (a cadeia dele saiu do pack,
+# mas não há por que quebrar o tanque de quem tiver). A bomba aceita a tag #car:gas_station (kubejs veiculos.js).
+
+["tfmg:gasoline"]
+	efficiency = 100
+
+["tfmg:diesel"]
+	efficiency = 120
+
+["car:bio_diesel"]
+	efficiency = 100

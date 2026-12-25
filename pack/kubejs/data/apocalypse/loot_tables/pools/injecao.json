@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:modulo_injecao",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:pools/injecao"
+}

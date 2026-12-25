@@ -1,6 +1,38 @@
 hash-format = "sha256"
 
 [[files]]
+file = "ambience_music/CREDITOS_AUDIO.md"
+hash = "a1d2b0c49409a3ea7729fc45603144d832608b13b918a29d410753a45dc2b42c"
+
+[[files]]
+file = "ambience_music/music/EmptyCity.ogg"
+hash = "10cdeb8e7ede29f8afeedaec23f16297752a89aac36c37b06a0262b5190efaad"
+
+[[files]]
+file = "ambience_music/music/Factory.ogg"
+hash = "c8c1b2b5bad66d2951cc366ad3337a67882a769b1c3057b2791fa2085ae4d09e"
+
+[[files]]
+file = "ambience_music/music/post-apocalyptic_morning.ogg"
+hash = "3559833f54a607cf7a36d4fcef92f440caefde036304f78546f41353774ebe4a"
+
+[[files]]
+file = "ambience_music/music/post-apocalyptic_night.ogg"
+hash = "e8c8c4bbb3e77a0cef15b597d6c0527fe1b7a4e569780a83b889eaf449cbb1e2"
+
+[[files]]
+file = "ambience_music/music/pulse.mp3"
+hash = "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98"
+
+[[files]]
+file = "ambience_music/music/urgent.mp3"
+hash = "4aba1f1a01f328e0337a3764eb89d8d69e13ea2a86929840c787f4d736565b82"
+
+[[files]]
+file = "ambience_music/music_config.txt"
+hash = "4a5b92059f41cbc9729c696c13468ef17276e5788f636bde83a604ae6b4dc103"
+
+[[files]]
 file = "config/Mekanism/world.toml"
 hash = "651569c881b09693419cb82d2d0843ac210fc14610138ae52327bac93baa687e"
 
@@ -57,16 +89,12 @@ file = "config/cobblegen.json5"
 hash = "9154903bd5bd007b83fab00280fcad84aa4531ed33ce7759e4810899e7d68514"
 
 [[files]]
-file = "config/daycount-client.toml"
-hash = "fc5219731541b1321cdbfa82db8590997cb4aac1f2283480932ca93b780c9959"
-
-[[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
+hash = "9267f9d02d374e82c1097e62a4e91e5c037f73cbfe48d7cb244909a96fb2b32b"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "37d545b2629fa6b623f850b4bb1bab4c219334b41399905bdfbc06f423c0184e"
+hash = "094d02588d395b6b3856648ca0e217fd8d324ce7c5912612191c913f98158227"
 
 [[files]]
 file = "config/dynamic_fps.json"
@@ -82,7 +110,7 @@ hash = "326751f72dc93ebbdda4359a386293153362676f094a7c6a109e181e129c68f1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/aco_petroleo.snbt"
-hash = "bc5dc2b5c12eef328810b5c395386e26da477207b2799e2af47c7bab357d1e23"
+hash = "e1f162716a3b042c75845a7689920a69bf1be74c3d4738c5faf68ff475c0ec33"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/catadores.snbt"
@@ -94,23 +122,23 @@ hash = "5ed260225e37bd0de65303fb707815d3b08b86067548529d481e1d46634932fd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engenharia_guerra.snbt"
-hash = "bd9ee291ef3c62217ebc6c8d3f9bb7d192cfc0c0e0cae7ed3329f898fa51e7b7"
+hash = "9b5a083c3457703a91aa52e7e023b0a65ebe76a0f90a558aa0d51ee7a5103d5a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engrenagens.snbt"
-hash = "39bc97b376a6a83eed0f9c5b86fa6094131cfc88517cd4698990df6a2335983c"
+hash = "02b9b59e78cd76f1bcfeb2a64a4075dfdd53dce1a760459f127d8f8ff1459bab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/estradas_mortas.snbt"
-hash = "b5889ab48ea987777ec39d07d2eabafcd42e4d4075fdd1000d0908b2880f9749"
+hash = "d4cc32b28b7a3783865565855c0fefeec9f45ac090a05516ca1762f22ed6461e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fortaleza.snbt"
-hash = "5abbc01a7b4e4cb53f73352320f46d839bce09d03a91a071f74aa20115d537e1"
+hash = "f51ef8a4853cc42beb549890c73bea96dee186e59248b1ca72afcb3d1567f445"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/laboratorio.snbt"
-hash = "e74f551a314f07119795e31916fdbdb3402a0301d378d30eb669567deec8ac9d"
+hash = "8fe6a6e6fe0fe2ea6439e2b0ff36281de2d4c6ba9a40fc2e1338a5a13058e2ec"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mineracao_infinita.snbt"
@@ -158,7 +186,7 @@ hash = "71b6c9b2a150bf714aa32a76da82237595299f2fb888f4aef6cc682da02bbb4c"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/projetos.snbt"
-hash = "80f0fca1aeabc9e6c7f5e06b7f993b6bb5678ec692cbd29f47bb4fd9bfa51a21"
+hash = "3958dfa4416a30063bd876d8205648cfc62f872534d2506b769dd757e4c5b951"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/sobrevivencia.snbt"
@@ -261,6 +289,10 @@ file = "config/incontrol/spawner.json"
 hash = "9adcaf4da8e73483d067615734c6656147378df860fddd5bf23f54c382274dcb"
 
 [[files]]
+file = "config/just_barricades-common.toml"
+hash = "f01270811b38f8763b7a4acccf1fbeb5dcc48ab7959c62184489da3d3324daf2"
+
+[[files]]
 file = "config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml"
 hash = "9ba6f2883a9236c164b0a7456bb887011c46f84d6eb954b7aa3434437e9f6a59"
 
@@ -309,8 +341,20 @@ file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "f3829d6f3c6c483c852baa4aa548bc159fc2dbc6e94a41c1747c6cb1ab07c602"
 
 [[files]]
+file = "config/soundculling.json"
+hash = "c80fa9faf033932c6886a6cf9b60025d1bdf600ca90d140532f34fd36ae37d56"
+
+[[files]]
 file = "config/xaerohud.txt"
 hash = "93ee732607cbf556ac8f1205f156c98b5a90e7bc17020af56823b3f5c0bbef01"
+
+[[files]]
+file = "defaultconfigs/car-server.toml"
+hash = "92bba105c6d6ac4b339a349804a9d83348afa86a8abd5a2a7be22278b6d9ccbe"
+
+[[files]]
+file = "defaultconfigs/car/fuel.toml"
+hash = "fab906f800abc126c90e3bed627c2cacc45997ea059052ee68ef248c722766ce"
 
 [[files]]
 file = "defaultconfigs/champions-server.toml"
@@ -326,7 +370,7 @@ hash = "74762e5dc46503af9b3c5306dbf6967ccd26eb19932801616b890634548237df"
 
 [[files]]
 file = "defaultconfigs/lostcities-server.toml"
-hash = "bdf19411db803bb05a84e07615dbe91c19af44f7314aa6668232229c6bac57e0"
+hash = "b60769f21d692c01abfe91ed335c6b824c8f67e2dfdc1eb6130ffdd60933b809"
 
 [[files]]
 file = "defaultconfigs/lostsouls-server.toml"
@@ -343,6 +387,10 @@ hash = "515681379775175a5e24812377102f81041956d5c27170ab22d4b6f759e43024"
 [[files]]
 file = "kubejs/assets/extraspecialcore/lang/pt_br.json"
 hash = "75195d26f00eb1a15e1934a069d9f4d16387b6a05c163a13d25ed8a30b4bc915"
+
+[[files]]
+file = "kubejs/assets/just_barricades/lang/pt_br.json"
+hash = "ab89f8eeabbd568c8656be5292cc0eef520acb9c967ba74294a86e0f7e710307"
 
 [[files]]
 file = "kubejs/assets/kubejs/font/ammo_refill.json"
@@ -565,6 +613,10 @@ file = "kubejs/assets/kubejs/textures/item/areia_negra.png"
 hash = "3962e6899a9e0edf325127363a5f7b98730e3ca6fc154dca4e66ad11bf695f44"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/bloco_motor_sucateado.png"
+hash = "20dd1809e5ed0e2576faa854734609626b61f96e821043e4e754aef0d3aad692"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/cascalho_profundo.png"
 hash = "682799e500f3b8719e80ba423f44a2606a4d71ae6b8c076b459e47395d483633"
 
@@ -597,12 +649,32 @@ file = "kubejs/assets/kubejs/textures/item/kit_coleta.png"
 hash = "13c2077afe8285f27e0423fa12b35790b100fb9c409b23deb55e183f143d3d7d"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/kit_rotor_militar.png"
+hash = "2c9979db85b4c221e1c7c3ab98ed4e3e94a699baadf72ed2e52155ece122ff5c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/modulo_injecao.png"
+hash = "00be7d0248a50d42e97e5c5b20bf03f83b5ba550d8686806e9890de2676d4b1b"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/nucleo_mutante.png"
 hash = "a4a4c83bc4dcf06949fcca58d72aac39322f8833c129f68d2e05292bdb12a98e"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/painel_amostras.png"
 hash = "9593bf259dfa3d30ce25d2baa0b075ac7ce6853dd34c4f9a9c8b102770115f57"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/painel_avionica.png"
+hash = "0cc9bf702c96068ef0f41f397fab51bacafc54a46ee95a2b182f2af1cc9b04d4"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/painel_danificado.png"
+hash = "d0565eb3a753e7b8cf8b4e02c3d02806d4b5c4459f9007be5f3503b6dfd90084"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/pneu_usado.png"
+hash = "a488051ceacda0009a916cbb0480153f232f969a83176157f1f0cb7564c09a00"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/po_calcario.png"
@@ -637,12 +709,20 @@ file = "kubejs/assets/kubejs/textures/item/projeto_mekanism.png"
 hash = "b7b7ea665742d3c76af9fdd453089a98702b6e1a21d14f94f2cec950d73e58e9"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/projeto_oficina.png"
+hash = "b6c267f0b05856a6458b2712397a4ac2f51e63edfd25469f257931040586679b"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/projeto_rede_me.png"
 hash = "017bf1d9b44902f7f54966acf6ce8df2daaa2e3fc6ab320d6d7b1d39e385e778"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/projeto_refinaria.png"
 hash = "3754f8bdc6d5ed8782a0e5086af0a073719beef1c545b0528e10b0e1e6de94d0"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/projeto_reforcador.png"
+hash = "8055f0770cb916a9be0310afe518b7d7ca92aa4257d47eeb64a802d17d81feb8"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/protocolo_tier6.png"
@@ -694,7 +774,7 @@ hash = "4dbf7bcac0411e2399558dac5abfb6f3f631ef094aff543011f9c772f4d8321c"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/apartamento.json"
-hash = "951ac3e3525898771ad67daf35c8d5786bb6593563e9e3f3bd7aba7be2dc94b8"
+hash = "ec61604f7303cc63ef3238fed9fee503aefb944e72db99ec6b29837514d039ee"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/casa.json"
@@ -705,8 +785,16 @@ file = "kubejs/data/apocalypse/loot_tables/chests/cofre.json"
 hash = "d0da6acf32fac8fbbedaf5bb2c458b0e0b31685e45504d1e8f3fcc061f0f8844"
 
 [[files]]
+file = "kubejs/data/apocalypse/loot_tables/chests/delegacia.json"
+hash = "029dac4b14ca672de5b683fa17df9a5fe8f53a32df3a9f65e6535639e25adbe4"
+
+[[files]]
+file = "kubejs/data/apocalypse/loot_tables/chests/destroco.json"
+hash = "4866ab5d3acfd89b7ff0f8699a62454185b553b81d02da807a51d9b9b361f2d2"
+
+[[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/esconderijo.json"
-hash = "506248b5bfeb8daf68f955016261a5c686b8226deb4bb2ffcd1c7552f5808040"
+hash = "e7667d125e9a3d649149f27dff4150e1195bede539c2a4b530488546d2f33418"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/escritorio.json"
@@ -714,11 +802,11 @@ hash = "0c5995bca3dc3af8d526ce7b7809a23f0d370e90ea6c0480b47ccdf762681e56"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/fabrica.json"
-hash = "1fa652d907d493f5fa97d1ae4e623903418a25fa92d5d2cb8632cd5c47ebab79"
+hash = "daff28b708aa3b76283b96973857517ff04a50e7da76ad28b25cf5e4abec7b49"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/laboratorio.json"
-hash = "cc8fb47fe7e0ddd59f5f07ee0175c214f32c0c6c4b6e8c211339123bd285d2d3"
+hash = "483a9a8662851ff05aa72082fa881b054d128cda7639cb542e6e5d84ae1ba498"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/loja.json"
@@ -730,7 +818,11 @@ hash = "9450a5354b2144290d92a493baa9ce7f06fa1a06bafb222647c83dded6719b3f"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/militar.json"
-hash = "6c821a565962cab1684d9ee8b3575f9834e0c8e26b53155aba5869c5fb2c6962"
+hash = "47cd7fb17a91a7a4d160130117a9190536758215f4b0fc0bf3056a1d8255d364"
+
+[[files]]
+file = "kubejs/data/apocalypse/loot_tables/chests/oficina.json"
+hash = "e057b6249688c9e4158fc06b6fd952d54828c2e74ba954050440c6254c579019"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/porao.json"
@@ -738,7 +830,7 @@ hash = "df7f4bca19668027973f99b8849505c32c1b8e439916692c238f9a376eb1d864"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/posto.json"
-hash = "571cf2be7c7c8a2ce4ff2b90c1c2e661f5b1c57d912fd0cd6ef13ae6f9749598"
+hash = "07d35118a4fb6aa86c36249ec64a7c2ef37d8cd793237426988e4d79c1f49245"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/chests/restaurante.json"
@@ -765,12 +857,20 @@ file = "kubejs/data/apocalypse/loot_tables/pools/armas_t3.json"
 hash = "6b1d143d75b848e7773fb090e69aed8e7def8a9a1d62e05d1af98197b1d9a96a"
 
 [[files]]
+file = "kubejs/data/apocalypse/loot_tables/pools/avionica.json"
+hash = "e4965c7e25fd4485c85430c771907f9101398a1433a4f76a47d018aa2a3948fb"
+
+[[files]]
+file = "kubejs/data/apocalypse/loot_tables/pools/bloco_motor.json"
+hash = "81c1c41cc834729a7717e00f6b096f58e9cb3e70cd415c71af60a82ba07ad17b"
+
+[[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/combustivel.json"
 hash = "50b35928d260a1062b4faee79c565a99534bfeae1e3aef8cd2250e5ff467e2a4"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/comida_enlatada.json"
-hash = "fd0b85fde8943fbbba02d4d9054053d4922b0ce95b74ba5d2abbd77c63f1e679"
+hash = "a6d2b388605c1dc7cec240ddd729e9fd4ba47bd64a76e0512d76c5d016e8f999"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/comida_lixo.json"
@@ -791,6 +891,10 @@ hash = "d8f9a0c53b0f75fceb29a5563416c254d3393538f4e934c3f06f716651aa49d4"
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/hazmat.json"
 hash = "f2a4d7f6eca80f4644f976fa82b2d942ae9869f46f6ad278ec65bbbb8d171b25"
+
+[[files]]
+file = "kubejs/data/apocalypse/loot_tables/pools/injecao.json"
+hash = "460d3f67d02a53d5dc16d7d22b4663996445352ea5fbc8f37fcbc11b502a1cf3"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/medico_avancado.json"
@@ -829,8 +933,16 @@ file = "kubejs/data/apocalypse/loot_tables/pools/protecao.json"
 hash = "e41b730b3654ac7e96415c942072f73a444127780d18758e196cab369a7231be"
 
 [[files]]
+file = "kubejs/data/apocalypse/loot_tables/pools/racao.json"
+hash = "37dcab35ac04fd42cbd9ee84f22bf4ac4567ac7f13e30fe0a61507811bfd3ec6"
+
+[[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/raro.json"
-hash = "9a2019d89a83b2b111da0c6129c811fb60f3ca76505c847c68f976c0c149e47f"
+hash = "58f10af546828e746bf5f293a9a4c911995222a7675e1a8fdfb9760c51508823"
+
+[[files]]
+file = "kubejs/data/apocalypse/loot_tables/pools/rotor.json"
+hash = "862c7f64c44ac222c05a7d8a45f3896ac99297ae87cb9807afbec381ec499414"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/sucata_t1.json"
@@ -838,7 +950,7 @@ hash = "06135010d15bc9e3565d8e1a733c0373877fabb45b8e173ad5435f561063e42e"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/veiculo.json"
-hash = "6b09db0ca3cc7b6ea2dc317d0307f9304505a7a44311144f649de9f64f99a25f"
+hash = "046d5792dcb006216d4a5174f188240deabe40075269b5d06780799cd07bfec9"
 
 [[files]]
 file = "kubejs/data/apocalypse/structures/laboratorio_zero.nbt"
@@ -954,7 +1066,7 @@ hash = "f9c7e819f26a9494fbc471e6f1eda34ac6580bdc46128417b212206b68bfb67c"
 
 [[files]]
 file = "kubejs/data/lcmt/loot_tables/chests/factory_maintenance_kit.json"
-hash = "f9c7e819f26a9494fbc471e6f1eda34ac6580bdc46128417b212206b68bfb67c"
+hash = "aabd5d6ae661bc4f86c67ff2f3938d21d3fca3e092e46f3689707527ba0c750c"
 
 [[files]]
 file = "kubejs/data/lcmt/loot_tables/chests/library_books.json"
@@ -1005,6 +1117,186 @@ file = "kubejs/data/minecraft/loot_tables/entities/zombie.json"
 hash = "c35d6fce90addfe834b8decffd6cac856a93b06190440d473fd519268549bac3"
 
 [[files]]
+file = "kubejs/data/nolandoapocalypse/forge/structure_modifier/modded_zombies.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/blocks/ammo_pile.json"
+hash = "0fc894968dded50dffaa84dd1e00b10a25fe77ba8c9c186502e393b0dd293c27"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/blocks/first_aid_box.json"
+hash = "945f06f0c8eec8e6b303bd16fc43516adb5cc574eba3e9b1cb6e71fb599a9cc7"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/blocks/weapon_crate.json"
+hash = "f358bf8c194b1f1993f889a15f32b98e0fc676842c81d91aa34e30f0163b308e"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_marbledsfirstaid_loot.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_marbledsfirstaid_loot_generic.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_tacz_loot_ammo_common.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_tacz_loot_ammo_rare.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_tacz_loot_ammo_uncommon.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_tacz_loot_gun_common.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_tacz_loot_gun_rare.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/additional_tacz_loot_gun_uncommon.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/commondistrict_common.json"
+hash = "7562a3b00826410072d53e3465f921fbd952cc91c781af5a34c50acaa5e4c2d6"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/commondistrict_rare.json"
+hash = "9c0bbd1974a487eb15b9bf5d9ed88dc0efa05f9110db4fcec4315b8d253d08b7"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/commondistrict_uncommon.json"
+hash = "7f46526f29d14d57e976c7bf6d0e602f72f8597a74cd08cb1107c72bcdf0ba02"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/commonschool.json"
+hash = "4ed8a79b0998de4a5ea9f3e025705f9167d80528204ec845d246e9cfb31b38f8"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/crashedairplanecommon.json"
+hash = "bbf07686a85eec784a65fe2f8d2d84354dc815b02fbc09f861e351591679fa0c"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/crashedairplaneuncommon.json"
+hash = "bbf07686a85eec784a65fe2f8d2d84354dc815b02fbc09f861e351591679fa0c"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/epicferriswheel.json"
+hash = "fe16f038d6321231ae7c63f0fe2dd944f8ec9aa3d5c6e3d729e9d17518053c49"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/epicschool.json"
+hash = "54c4aa898d8859cc084286a81f853d400c4fe1a92d4fa70b4ce7b8a820309132"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/generalbuildings_common.json"
+hash = "aeddc2074437a38b614c0675f2684618413b5b1d5d7f16ff5d26b42372482b77"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/legendaryschool.json"
+hash = "9c0bbd1974a487eb15b9bf5d9ed88dc0efa05f9110db4fcec4315b8d253d08b7"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/mirazadcommon.json"
+hash = "7562a3b00826410072d53e3465f921fbd952cc91c781af5a34c50acaa5e4c2d6"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/mirazadrare.json"
+hash = "9c0bbd1974a487eb15b9bf5d9ed88dc0efa05f9110db4fcec4315b8d253d08b7"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/mirazaduncommon.json"
+hash = "9b1feb3a3cf84fa3bd693e66be2d1e2204343b1a4c42a4b945fd010bae70d792"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/prison_common.json"
+hash = "823b3d62be663366f0a97263dea578736d87377a8ee90832c308b973bf65fe68"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/prison_uncommon.json"
+hash = "823b3d62be663366f0a97263dea578736d87377a8ee90832c308b973bf65fe68"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/stonebrookcommon.json"
+hash = "7562a3b00826410072d53e3465f921fbd952cc91c781af5a34c50acaa5e4c2d6"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/stonebrookgunstore.json"
+hash = "823b3d62be663366f0a97263dea578736d87377a8ee90832c308b973bf65fe68"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/stonebrookhospital.json"
+hash = "54c4aa898d8859cc084286a81f853d400c4fe1a92d4fa70b4ce7b8a820309132"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/stonebrooklegendary.json"
+hash = "fe16f038d6321231ae7c63f0fe2dd944f8ec9aa3d5c6e3d729e9d17518053c49"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/stonebrookrare.json"
+hash = "9c0bbd1974a487eb15b9bf5d9ed88dc0efa05f9110db4fcec4315b8d253d08b7"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/stonebrookuncommon.json"
+hash = "9b1feb3a3cf84fa3bd693e66be2d1e2204343b1a4c42a4b945fd010bae70d792"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/uncommonferriswheel.json"
+hash = "7562a3b00826410072d53e3465f921fbd952cc91c781af5a34c50acaa5e4c2d6"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/uncommonschool.json"
+hash = "4ed8a79b0998de4a5ea9f3e025705f9167d80528204ec845d246e9cfb31b38f8"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/westwoodcommon.json"
+hash = "7562a3b00826410072d53e3465f921fbd952cc91c781af5a34c50acaa5e4c2d6"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/westwoodrare.json"
+hash = "9c0bbd1974a487eb15b9bf5d9ed88dc0efa05f9110db4fcec4315b8d253d08b7"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/loot_tables/chests/westwooduncommon.json"
+hash = "9b1feb3a3cf84fa3bd693e66be2d1e2204343b1a4c42a4b945fd010bae70d792"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/worldgen/structure_set/commondistrict.json"
+hash = "f4e84dd27b9f6a82646ba5f5ae6de9854dd84972f4e60512d35e591ea462cd91"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/worldgen/structure_set/ferris_wheel.json"
+hash = "37bf279e14517cbbac95b669682f5ef88d3e456121fb489aa16996dee5e4055e"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/worldgen/structure_set/generic_structures.json"
+hash = "3d7a91e732b479e97456745d079693013089884b03c363f1bcbe12a12a7a3e95"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/worldgen/structure_set/mirazad.json"
+hash = "0656cc6b385d7b40c804af2e5661c145ac62f48193938beeb370063595e1ba8c"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/worldgen/structure_set/prison.json"
+hash = "10c3031eca4e9664b08a80ca0a60133ea6a0c4946d1da0b023a8085d78d58175"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/worldgen/structure_set/school.json"
+hash = "2a921ffbfbd163e5fdf1f3d76004a38490438e7e9a74f91b7cb3ee9da9e9454c"
+
+[[files]]
+file = "kubejs/data/nolandoapocalypse/worldgen/structure_set/stonecities.json"
+hash = "6263f9a23f9eaa937fdf175819f285ce111b60ac217ce3ce55f407e98f08c9cf"
+
+[[files]]
 file = "kubejs/data/radiotowers/loot_tables/airdrop_loot_easy.json"
 hash = "7f9477a2e12d002531faf5349337afa1c301c17b29aab2922f70c29fcfcb9dc7"
 
@@ -1018,7 +1310,7 @@ hash = "7f9477a2e12d002531faf5349337afa1c301c17b29aab2922f70c29fcfcb9dc7"
 
 [[files]]
 file = "kubejs/data/radiotowers/loot_tables/chests/airdrop_loot.json"
-hash = "3f57f1832220a551667010846f362d38a8a68171783249cc451f07d9d6402ca7"
+hash = "12bd7f81dbae1875f5f4cad0458d31507c94287c2b8f6251e329a9e20e8b4e9f"
 
 [[files]]
 file = "kubejs/data/radiotowers/loot_tables/radio_tower_overrun_loot.json"
@@ -1027,6 +1319,50 @@ hash = "ee49a523cd96c82edf127037714c68844a2a2f5193c4ac69426af7da0e588731"
 [[files]]
 file = "kubejs/data/radiotowers/worldgen/structure_set/radiotower.json"
 hash = "fea4f1a7037bb268a024ccf6f8ee0281eba79e57a1732241ce877f61c211ff02"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/can_of_condensed_milk.json"
+hash = "01867a88529afd89536c4037f5f3dc2941078f010713c8987c2c2a23a1aa199a"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/canned_apple_slices.json"
+hash = "01867a88529afd89536c4037f5f3dc2941078f010713c8987c2c2a23a1aa199a"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/canned_borscht.json"
+hash = "955a491b71c013ae0b234e4337cad950eeec2cd2eb81b24c2a65d28c3b8cdc24"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/canned_melon.json"
+hash = "1d663db3722e9f5a79fe4a12ad4e4ad4edfaa6ea724192a0deb1879f1920bbd7"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/citrus_drink.json"
+hash = "b04577497cf3596b840efaff8e9f8f75c854d795fa151652e1ecda36fe0018fd"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/covfefe.json"
+hash = "44d9a9b314da375faf76400ed1a2fedb5f0ee50ea8f72ab9383b5e9bf160b1e7"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/hot_chocolate.json"
+hash = "ac345358e258625a7dd4374b21bde7a2726398f59185497c3d2ab2c2abd06211"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/hot_tea.json"
+hash = "3fd736b47d4bdbb7cb3b55a46a9d1e60622851bd5aa3644c6b638f3a62e19741"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/hot_water_cup.json"
+hash = "0bc69bbbba5ea3eb4349bfb2451fedba1549f88f34146aca6c1fe89b8dbf3a52"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/iced_tea.json"
+hash = "3fd736b47d4bdbb7cb3b55a46a9d1e60622851bd5aa3644c6b638f3a62e19741"
+
+[[files]]
+file = "kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables/water_cup.json"
+hash = "917abf553a33271d8834b706319e10eb2f725963d25a55b71350ce8ff6d43b33"
 
 [[files]]
 file = "kubejs/data/structory/loot_tables/extra/copper.json"
@@ -1234,7 +1570,7 @@ hash = "d83e7b9b4ab13ee7e57e6c73a3e6dbcffc13ce722c8564f8e21e2767f0e3878a"
 
 [[files]]
 file = "kubejs/server_scripts/ambientacao.js"
-hash = "5f31cdae8e72b335d692abcb71751b7503183b6d1671fdd6a4807ec5e07c96bc"
+hash = "95b8177f257e6e01c76853a860c8e0ed17843848d8b9dcef78eff70298bea598"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_box_receita.js"
@@ -1274,7 +1610,7 @@ hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "3d10eee5f12cd74e9718872b0cae0167733b0736172888a1edb2a81f078c8a33"
+hash = "131e448dc5f5fdb111887b9e2b992213617adbb0ffbacc76d4fbe3ed2259e921"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro.js"
@@ -1294,11 +1630,11 @@ hash = "c2ea60d0e288c6aceeabfd2a004482558f47b6c453a82195a3b32e571cc1706f"
 
 [[files]]
 file = "kubejs/server_scripts/progressao.js"
-hash = "169b416627ec1fe902c7ea91b37bdf1e6af637bc554555d5101d80aa92ccd016"
+hash = "7d33731ada210d8e906008ca97b39b3b3059b1fabc864dc571ef676f436faf10"
 
 [[files]]
 file = "kubejs/server_scripts/projetos.js"
-hash = "aea68b1e758fdb5ffe3a991b106a809c88989e8549d4ad4938655718cd860796"
+hash = "142347b672fa7435c4fdcd96b477534f04a14ca1c794baf2d791da60daced73e"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"
@@ -1307,6 +1643,10 @@ hash = "28a7b20b2a98ed721ff942b5a0975d657c1ae6cc152975fcbc72274816d2773a"
 [[files]]
 file = "kubejs/server_scripts/receitas_ae2.js"
 hash = "1dc2a43b23b94a2e67ff5e6062e1ae28cae5ccf9be59afdd0e272a8fcffe9d90"
+
+[[files]]
+file = "kubejs/server_scripts/securitycraft_receitas.js"
+hash = "35bd91d0ecbabc6d7a1b2c0d52727cd3bc2f1be5c59f811db73d4b478863dc57"
 
 [[files]]
 file = "kubejs/server_scripts/tags.js"
@@ -1319,6 +1659,10 @@ hash = "2b99068b6782d07606ae28868e223bce583ab4673832a175e9c5586916298f0c"
 [[files]]
 file = "kubejs/server_scripts/tiers_armas.js"
 hash = "8d0a20dd93fec8b778a6eeddfa56c82ae043936709ff2355acf5f0537330e293"
+
+[[files]]
+file = "kubejs/server_scripts/veiculos.js"
+hash = "e3599d261cba52339590bfaaed8266e3117a32dabc88e9ab1f0a2134d6f77685"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
@@ -1358,11 +1702,19 @@ hash = "c10f7a6b8020a5ce7ffb92a71bde4b80dc42ef3a9a5b7402db3988252c73c8ca"
 
 [[files]]
 file = "kubejs/startup_scripts/progressao_itens.js"
-hash = "0ad02f0f973d66a24428486e7768e9e0c4d234c70b0e774a8292f89dfefacf68"
+hash = "48898fd789d245ded1265559f1fea6213ddb84d913ea8af4f8153b2c7c8d6821"
+
+[[files]]
+file = "kubejs/startup_scripts/securitycraft_reforcador.js"
+hash = "e5915ab57974f5d7ebe168ffb16f2897e8754bd23ad8d02568af9f0117f4f105"
 
 [[files]]
 file = "kubejs/startup_scripts/spawners_zumbi.js"
 hash = "ba986982584abfcdb1a680b8d3dd894f2ae106c64d5fed2d84cfb3aaebc177e2"
+
+[[files]]
+file = "kubejs/startup_scripts/veiculos_itens.js"
+hash = "41ab4ad1993849c36d2bf6d74832ffe2016e22392b09768f8f1928e7b1b4605e"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"
@@ -1391,6 +1743,11 @@ metafile = true
 [[files]]
 file = "mods/almostunified.pw.toml"
 hash = "8e9376087852491eb52037279506fefc45e174303530630e8b8afa571b1bd697"
+metafile = true
+
+[[files]]
+file = "mods/ambience-mini.pw.toml"
+hash = "67aa7cdac225044fc35b07fbe9b541c5b9bbe74b6ad889a98c87fcc72e714d8a"
 metafile = true
 
 [[files]]
@@ -1479,6 +1836,11 @@ hash = "d0975fe69b0f311c7ad5bae73a871042825f6283397d1f2dd5ea608c3f366091"
 metafile = true
 
 [[files]]
+file = "mods/civilian-aviation.pw.toml"
+hash = "f379ca1aea60db0d406586c866fe349a892792a2e9e76622b4ef5812d78e0ee1"
+metafile = true
+
+[[files]]
 file = "mods/cloth-config.pw.toml"
 hash = "d658d6e9437c3d7078f9d8bf3ae46e952990b198d278ce2b131f875e1ee5c296"
 metafile = true
@@ -1519,16 +1881,6 @@ hash = "fdb42bca6a22d299313dc072a7f86523140614e8dc478636c872e2310d10dfbe"
 metafile = true
 
 [[files]]
-file = "mods/create-dragons-plus.pw.toml"
-hash = "c1a6a538d47ce42185897da988194fcca1c1289e12611a33ee1396019513e91e"
-metafile = true
-
-[[files]]
-file = "mods/create-enchantment-industry.pw.toml"
-hash = "c831fbdafcbf40aeaf1cdba58f72eb8bc794e7c893bde3e9c72473a43efa1ce0"
-metafile = true
-
-[[files]]
 file = "mods/create-industry.pw.toml"
 hash = "04f84cbd5fd5408dd66d8bf48b6dffaee55baecfb84220e5dda82f43a36c3d85"
 metafile = true
@@ -1556,11 +1908,6 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "55d77d596c2d805f28b47ea53725ccaa220d2857177cad3909e48d8c12b2a2cb"
-metafile = true
-
-[[files]]
-file = "mods/daycount.pw.toml"
-hash = "2b34770c500bf7ba921d5380f637926b6227fcdad76798f97b459390c7927485"
 metafile = true
 
 [[files]]
@@ -1724,8 +2071,8 @@ hash = "bc4fd5133b5fe416def40e66fcaf4fceaf97ebb2182481b4997689233f82d9c7"
 metafile = true
 
 [[files]]
-file = "mods/kotlin-for-forge.pw.toml"
-hash = "9f9711d67d906fd15153085849669ea6f4ccac382eaece652a8a5f12cbcb1c6c"
+file = "mods/just-barricades.pw.toml"
+hash = "8f2cc057a480cdfb5ef2f7fcac835f7e7daeb09b2bdd2f4c50f934ce6b410d8a"
 metafile = true
 
 [[files]]
@@ -1814,6 +2161,11 @@ hash = "74f38ae81996c0ea41a4cf14fceca4fc65dc9c40d85335cb41b1eb57235af76d"
 metafile = true
 
 [[files]]
+file = "mods/nolando-apocalypse.pw.toml"
+hash = "451176cf015378169caaaab6dcd8ae294609cc26f4e762cfa1ceeb7d216da0c0"
+metafile = true
+
+[[files]]
 file = "mods/oculus.pw.toml"
 hash = "200f79b635a087841698c85ac7028f0a1fac2cc4ffae1d59ff3f07a94abfe70e"
 metafile = true
@@ -1846,6 +2198,11 @@ metafile = true
 [[files]]
 file = "mods/puzzles-lib.pw.toml"
 hash = "940024d6bd348d64bccb44b4af0aca29d375f4842728e8394982754edd0b68d7"
+metafile = true
+
+[[files]]
+file = "mods/rationcraft.pw.toml"
+hash = "a05d3986e6da31d95735d0a33bae8009004173e32f0dc24b78abdea1f696f768"
 metafile = true
 
 [[files]]
@@ -1884,8 +2241,8 @@ hash = "2cd9aca2fe0fa40f921746d55d1b5b5cdbbe3045fff7360f3433233f1e155755"
 metafile = true
 
 [[files]]
-file = "mods/slice-and-dice.pw.toml"
-hash = "9b59e9b08c1281a521777e9924dab6c258e42c5d1c06852b9ebe9304021aec42"
+file = "mods/snassets-library-particles.pw.toml"
+hash = "04a6d8d6170e29cf5e8bbd59e285f535f069b666e7740d12e9937a347d70b52e"
 metafile = true
 
 [[files]]
@@ -1906,6 +2263,11 @@ metafile = true
 [[files]]
 file = "mods/sophisticated-storage.pw.toml"
 hash = "fea3f8e72bebaaa6b13f5293e4be4094db96dbaf34491f6b7dd5e3f53afaeb7d"
+metafile = true
+
+[[files]]
+file = "mods/sound-culling.pw.toml"
+hash = "c7c63e5705466c5a6ca39e297c7ef3ed4af0c9a9899b932bfc925b3d3c549687"
 metafile = true
 
 [[files]]
@@ -1931,11 +2293,6 @@ metafile = true
 [[files]]
 file = "mods/tacz-durability.pw.toml"
 hash = "5b2a8fc6e8859211a1cd388cfd7effa0218db4c1bb8add9cf13d6baced531922"
-metafile = true
-
-[[files]]
-file = "mods/tacz-js.pw.toml"
-hash = "c25daae4c728442a9f6135f4d064a1e644bf7fe694343e9bb08476739e9acf43"
 metafile = true
 
 [[files]]
@@ -1969,8 +2326,13 @@ hash = "5511bb631f30aa0a558f9ee57e522042936193236f6b3cf65efc903564746455"
 metafile = true
 
 [[files]]
-file = "mods/txnilib.pw.toml"
-hash = "383e08b617b73dad02ce629f8a00bec3037bc32f68d3f984091c42fcd2a34e36"
+file = "mods/ultimate-car-mod.pw.toml"
+hash = "9cad7b228a8e966b36398fbc644a420bf1b818f90352e1e8c90bca52dfef2cc0"
+metafile = true
+
+[[files]]
+file = "mods/voidless-framework.pw.toml"
+hash = "9def7bf77025565a0ae240168673597ac0dabcec32a31cec3f21e41ea9e635b7"
 metafile = true
 
 [[files]]
@@ -1987,6 +2349,18 @@ metafile = true
 file = "mods/xaeros-world-map.pw.toml"
 hash = "b03046c3457090d684ec32cf766b066f309c88e7ed558318acef4d6915e315fe"
 metafile = true
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/ambientsounds/basic/blockgroups/cidade_morta.json"
+hash = "94c928af3d5d7ef7132d16f9d497042c4f6e9feb1980eae8cd4205298c527d0d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/ambientsounds/basic/features/cidade_morta.json"
+hash = "616a6466d4877ec21ff95f763a589621dd34fb0bcc36b1e18e1ce2677a6b86ce"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/ambientsounds/basic/regions/cidade_morta.json"
+hash = "2572ee014bde8db4e93bdc592389bb7bb3ae4f954d930166ab0f8ec2dc9c55ae"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/colormap/foliage.png"
@@ -2010,7 +2384,7 @@ hash = "10d7c8f4fbe52e6c93221bdb88952bc14fd63b02e2115220951fb96fc242a038"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/pack.mcmeta"
-hash = "560b8e798a1bbc3d985d0183ab45a51e0bfc868adb09643ee4a6cf3c7cda578c"
+hash = "a7086f49f20c53cf2e3f15f3840bccc17752e64da129cdc2c769a49ba74596ba"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/pack.png"
@@ -2074,6 +2448,11 @@ hash = "419237f14326dd967eb1926af9053873cdeba403359fec989cfc250716cba926"
 metafile = true
 
 [[files]]
+file = "resourcepacks/create-military-grade-parade-protocol.pw.toml"
+hash = "8d82aed35e6821790d313028f881e0643c71b2f5c1e69c5de2e81b9301e2f9aa"
+metafile = true
+
+[[files]]
 file = "resourcepacks/fusion-block-transitions.pw.toml"
 hash = "3d5152df2501abf43532d7d3428c07090082cbbe5893a0d174caceff5ee9f7a0"
 metafile = true
@@ -2101,6 +2480,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/realistic-woods.pw.toml"
 hash = "a0012c82f0f81a590e2f46bbc938be9d6c2e3c40f2b8138685a99b78f19a1b09"
+metafile = true
+
+[[files]]
+file = "resourcepacks/tactical-pda-ftb-quests-new-book.pw.toml"
+hash = "a5b1f4b0b61aba6040caccdfd9e89f4219f8d6c95bc43f6121694a9c673e7027"
 metafile = true
 
 [[files]]

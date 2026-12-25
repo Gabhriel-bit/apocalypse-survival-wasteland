@@ -89,6 +89,7 @@
 			id: "FDB4237AE79606DD"
 			rewards: [
 				{ id: "DD308A94C86EDA39", type: "xp", xp: 60 }
+				{ id: "C0625EE978F2A440", item: { Count: 1b, id: "kubejs:projeto_reforcador" }, type: "item" }
 			]
 			tasks: [{
 				count: 16L

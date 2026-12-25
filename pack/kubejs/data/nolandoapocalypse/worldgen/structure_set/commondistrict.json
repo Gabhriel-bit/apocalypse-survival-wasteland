@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "nolandoapocalypse:commondistrict",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 2390214,
+    "spacing": 120,
+    "separation": 80,
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular"
+  }
+}

@@ -15,7 +15,10 @@
 //   apoth_boss          matou um boss/invasor do Apotheosis. No Overworld só nascem os bosses zumbis (regra onjoin
 //                       do In Control), então a quest pede "boss zumbi" e qualquer boss que o jogador encontre vale.
 //   expedicao_1000/2000 chegou a 1.000 / 2.000 blocos (na horizontal) do spawn do mundo, no Overworld
-//   aviao               pilotou uma aeronave do Immersive Aircraft (o stage "veiculo" saiu com o Immersive Vehicles na 26.12.5.1)
+//   aviao               pilotou uma aeronave do Immersive Aircraft ou do Civilian Aviation
+//   veiculo             dirigiu um carro do Ultimate Car Mod (item 231, fase B; o stage antigo do Immersive Vehicles
+//                       saiu na 26.12.5.1 e voltou com o mesmo nome)
+//   helicoptero         pilotou um helicóptero do Civilian Aviation (Dragonfly ou Ranger)
 //   capN_ok             concluiu o capítulo N do livro (recompensa "gamestage" da quest final do capítulo)
 //   lazaro_liberado     tem cap7_ok e cap8_ok: abre o arco final (feature/boss-final, capítulos 9-10)
 //
@@ -44,7 +47,9 @@ const PROG_PROJETOS = [
   ['kubejs:projeto_mekanism', 'cap3_ok'],
   ['kubejs:projeto_armas_t4', 'cap5_ok'],
   ['kubejs:projeto_rede_me', 'cap5_ok'],
-  ['kubejs:projeto_escavadeira', 'cap3_ok']
+  ['kubejs:projeto_escavadeira', 'cap3_ok'],
+  ['kubejs:projeto_oficina', 'cap3_ok'],
+  ['kubejs:projeto_reforcador', 'cap3_ok']
 ]
 
 const $ProgLostCities = (() => {
@@ -152,6 +157,9 @@ function progCiclo(server, player) {
   if (v != null) {
     let t = String(v.type)
     if (t.indexOf('immersive_aircraft:') == 0) progStage(player, 'aviao', 'Primeiro voo')
+    if (t.indexOf('civilian_aviation:') == 0) progStage(player, 'aviao', 'Primeiro voo')
+    if (t.indexOf('civilian_aviation:bell') == 0) progStage(player, 'helicoptero', 'Primeiro voo de helicóptero')
+    if (t == 'car:car') progStage(player, 'veiculo', 'Pé na estrada')
   }
   // quest "Planta técnica": qualquer Projeto no inventário (o FTB Quests sem mod de filtro só aceita um item exato)
   if (!player.stages.has('projeto_1')) {

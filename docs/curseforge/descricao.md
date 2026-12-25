@@ -41,8 +41,10 @@ With Apotheosis Modern Ragnarok, TaCZ guns get rarities, affixes, sockets and ge
 ### ⚙️ Technology: Create, TFMG, Immersive Engineering, Mekanism, AE2
 Progression goes Create → Create: The Factory Must Grow → Immersive Engineering → Mekanism and Applied Energistics 2. FTB Quests chapters guide each step. Almost Unified merges duplicate metals and ores, with TFMG steel as the canonical steel.
 
-### ✈️ Aircraft
-Immersive Aircraft. Planes run on TFMG gasoline, diesel and kerosene. Lava is not a fuel.
+### 🚗 Cars, planes and helicopters
+- **Cars** (Ultimate Car Mod), built part by part in a workshop: body, wheels, engine, tank and battery. They run on TFMG gasoline and diesel. Engines need a Scrapped Engine Block and the bigger ones an Electronic Injection Module, found only as loot.
+- **Planes** (Immersive Aircraft) run on TFMG gasoline, diesel and kerosene. Lava is not a fuel.
+- **Helicopters** (Civilian Aviation): the light Dragonfly needs a Military Rotor Kit and the heavy Ranger an Avionics Panel. Both come only from radio towers, airdrops, labs and military loot (the first rotor kit is a quest reward).
 
 ### 🎒 Survival and quality of life
 - **Sophisticated Backpacks and Storage**, Lootr chests, Corpse graves, Inventory Sorter.
@@ -86,6 +88,7 @@ Vanilla, TaCZ and the other mods had many key conflicts. The pack ships conflict
 | Reload shaders (Oculus) | **F6** |
 | Shader pack selection (Oculus) | **F7** |
 | Aircraft dismount / boost (Immersive Aircraft) | X / Caps Lock |
+| Car engine / horn / car menu (Ultimate Car Mod) | Alt+R / Alt+B / Alt+I |
 | New waypoint / enlarge minimap (Xaero) | J / Ctrl+Z |
 | Curios / body health (LSO) / death history (Corpse) | Alt+G / Alt+H / Alt+U |
 | Backpack interaction / cannon pitch mode (CBC) | Alt+C / Alt+V |
@@ -95,7 +98,7 @@ Vanilla, TaCZ and the other mods had many key conflicts. The pack ships conflict
 TaCZ keeps R (reload), G (fire mode), H (inspect), V (melee), C (crawl) and Z (refit). The Controlling mod adds search and a conflict filter to the Controls screen.
 
 ## Main mods
-TaCZ (Timeless and Classics Zero) + Daffa's Arsenal + LesRaisins Tactical Equipements + TaCZ Durability · The Hordes · Mutants and Zombies · Mutant Monsters · Rotten Creatures · Champions Unofficial · Improved Mobs · In Control! · Create + The Factory Must Grow + Crafts & Additions + Big Cannons + Enchantment Industry + Slice & Dice + TaCZ Automation · Immersive Engineering · Mekanism (+ Generators, Tools) · Applied Energistics 2 + Applied Mekanistics · Apotheosis + Apotheosis Modern Ragnarok · Immersive Aircraft · The Lost Cities · Sophisticated Backpacks / Storage · Legendary Survival Overhaul · FTB Quests / Ultimine · KubeJS · Xaero's Minimap and World Map · Embeddium + Oculus + ModernFix + FerriteCore.
+TaCZ (Timeless and Classics Zero) + Daffa's Arsenal + LesRaisins Tactical Equipements + TaCZ Durability · The Hordes · Mutants and Zombies · Mutant Monsters · Rotten Creatures · Champions Unofficial · Improved Mobs · In Control! · Create + The Factory Must Grow + Crafts & Additions + Big Cannons + TaCZ Automation · Immersive Engineering · Mekanism (+ Generators, Tools) · Applied Energistics 2 + Applied Mekanistics · Apotheosis + Apotheosis Modern Ragnarok · Immersive Aircraft + Civilian Aviation · Ultimate Car Mod · The Lost Cities + Nolando Apocalypse · Sophisticated Backpacks / Storage · Legendary Survival Overhaul · FTB Quests / Ultimine · KubeJS · Xaero's Minimap and World Map · Embeddium + Oculus + ModernFix + FerriteCore.
 
 ## Credits
 All mods are downloaded from CurseForge and belong to their authors. Thank you to everyone who made this pack possible:
@@ -107,6 +110,7 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 | [\[TaCZ\] Timeless and Classics Zero Guns](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero) | nekocrane, f1zeil, maydaymemory, TartaricAcid | both |
 | [Advanced Wall Climber API](https://www.curseforge.com/minecraft/mc-mods/advanced-wall-climber-api) | Nyfaria | both |
 | [Almost Unified](https://www.curseforge.com/minecraft/mc-mods/almostunified) | AlmostReliable, Relentless, Lytho | both |
+| [Ambience Mini](https://www.curseforge.com/minecraft/mc-mods/ambience-mini) | Molybdenum042 | both |
 | [AmbientSounds 6](https://www.curseforge.com/minecraft/mc-mods/ambientsounds) | CreativeMD | client |
 | [Apotheosis](https://www.curseforge.com/minecraft/mc-mods/apotheosis) | Shadows_of_Fire | both |
 | [Apotheosis Modern Ragnarok: Zero](https://www.curseforge.com/minecraft/mc-mods/apotheosis-modern-ragnarok) | chloe_koopa | both |
@@ -118,20 +122,17 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) | BlayTheNinth | both |
 | [Champions Unofficial](https://www.curseforge.com/minecraft/mc-mods/champions-unofficial) | kyogi, PickAID | both |
 | [Cinch's Abandoned Houses](https://www.curseforge.com/minecraft/mc-mods/cinchs-abandoned-houses) | Cinchtail | both |
+| [Civilian Aviation - Immersive Aircraft - Planes and Helicopters](https://www.curseforge.com/minecraft/mc-mods/civilian-aviation) | Mr_Mulle, VellEagle | both |
 | [Collective](https://www.curseforge.com/minecraft/mc-mods/collective) | Serilum | both |
 | [Controlling](https://www.curseforge.com/minecraft/mc-mods/controlling) | Jaredlll08 | client |
 | [Corpse](https://www.curseforge.com/minecraft/mc-mods/corpse) | henkelmax | both |
 | [Create](https://www.curseforge.com/minecraft/mc-mods/create) | simibubi, IThundxr | both |
 | [Create Big Cannons](https://www.curseforge.com/minecraft/mc-mods/create-big-cannons) | rbasamoyai | both |
 | [Create Crafts & Additions](https://www.curseforge.com/minecraft/mc-mods/createaddition) | MRHminer | both |
-| [Create Slice & Dice](https://www.curseforge.com/minecraft/mc-mods/slice-and-dice) | possible_triangle | both |
-| [Create: Dragons Plus](https://www.curseforge.com/minecraft/mc-mods/create-dragons-plus) | DragonsPlus, RaymondBlaze, MarbleGate | both |
-| [Create: Enchantment Industry](https://www.curseforge.com/minecraft/mc-mods/create-enchantment-industry) | DragonsPlus, MarbleGate, RaymondBlaze | both |
 | [Create: TaCZ Automation](https://www.curseforge.com/minecraft/mc-mods/create-tacz-automation) | TerraPixel | both |
 | [Create: The Factory Must Grow](https://www.curseforge.com/minecraft/mc-mods/create-industry) | Dr_Mango_Tea | both |
 | [CreativeCore](https://www.curseforge.com/minecraft/mc-mods/creativecore) | CreativeMD | both |
 | [Curios API](https://www.curseforge.com/minecraft/mc-mods/curios) | TheIllusiveC4 | both |
-| [Day Count - a day counter HUD (Forge/NeoForge/Fabric)](https://www.curseforge.com/minecraft/mc-mods/daycount) | MCModsPete | client |
 | [Default Options](https://www.curseforge.com/minecraft/mc-mods/default-options) | BlayTheNinth | both |
 | [Embeddium](https://www.curseforge.com/minecraft/mc-mods/embeddium) | FiniteReality | client |
 | [Entity Culling Fabric/Forge](https://www.curseforge.com/minecraft/mc-mods/entityculling) | tr7zw | client |
@@ -148,8 +149,8 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 | [In Control!](https://www.curseforge.com/minecraft/mc-mods/in-control) | McJty | both |
 | [Inventory Sorter](https://www.curseforge.com/minecraft/mc-mods/inventory-sorter) | cpw | both |
 | [Jade 🔍](https://www.curseforge.com/minecraft/mc-mods/jade) | Snownee | both |
+| [Just Barricades](https://www.curseforge.com/minecraft/mc-mods/just-barricades) | Tejty | both |
 | [Just Enough Items (JEI)](https://www.curseforge.com/minecraft/mc-mods/jei) | mezz | both |
-| [Kotlin for Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge) | thedarkcolour | both |
 | [KubeJS](https://www.curseforge.com/minecraft/mc-mods/kubejs) | Lat | both |
 | [Legendary Survival Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) | legendary_workshop, Alex_Hashtag, armkath, krampus_there | both |
 | [Lootr (Forge & NeoForge)](https://www.curseforge.com/minecraft/mc-mods/lootr) | Noobanidus, ZestyBlaze, embeddedt | both |
@@ -162,28 +163,33 @@ All mods are downloaded from CurseForge and belong to their authors. Thank you t
 | [ModernFix](https://www.curseforge.com/minecraft/mc-mods/modernfix) | embeddedt | both |
 | [Mutant Monsters](https://www.curseforge.com/minecraft/mc-mods/mutant-monsters) | Fuzs | both |
 | [Mutants and Zombies](https://www.curseforge.com/minecraft/mc-mods/mutants-and-zombies) | MCModsPete | both |
+| [Nolando Apocalypse](https://www.curseforge.com/minecraft/mc-mods/nolando-apocalypse) | nolandooo | both |
 | [Oculus](https://www.curseforge.com/minecraft/mc-mods/oculus) | Asek3 | client |
 | [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) | Vazkii | both |
 | [Placebo](https://www.curseforge.com/minecraft/mc-mods/placebo) | Shadows_of_Fire | both |
 | [Platform](https://www.curseforge.com/minecraft/mc-mods/platform) | BlackGear | both |
 | [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Fuzs | both |
+| [Rationcraft](https://www.curseforge.com/minecraft/mc-mods/rationcraft) | Squeekblach | both |
 | [Rhino](https://www.curseforge.com/minecraft/mc-mods/rhino) | Lat | both |
 | [Ritchie's Projectile Library](https://www.curseforge.com/minecraft/mc-mods/ritchies-projectile-library) | rbasamoyai | both |
 | [Rotten Creatures](https://www.curseforge.com/minecraft/mc-mods/rotten-creatures) | fusionstudiomc, jonah_fuses, BlackGear | both |
 | [Searchables](https://www.curseforge.com/minecraft/mc-mods/searchables) | Jaredlll08 | client |
 | [Security Craft](https://www.curseforge.com/minecraft/mc-mods/security-craft) | Geforce132, bl4ckscor3, Redstone_Dubstep | both |
 | [Simple Hearts](https://www.curseforge.com/minecraft/mc-mods/simple-hearts) | underwork_ | both |
+| [SnAssets Library - Particles](https://www.curseforge.com/minecraft/mc-mods/snassets-library-particles) | Mr_Mulle | both |
 | [Sophisticated Backpacks](https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks) | P3pp3rF1y | both |
 | [Sophisticated Core](https://www.curseforge.com/minecraft/mc-mods/sophisticated-core) | P3pp3rF1y | both |
 | [Sophisticated Storage](https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage) | P3pp3rF1y | both |
+| [Sound Culling](https://www.curseforge.com/minecraft/mc-mods/sound-culling) | Cukkoo | client |
 | [spark](https://www.curseforge.com/minecraft/mc-mods/spark) | Iucko | both |
 | [Structory](https://www.curseforge.com/minecraft/mc-mods/structory) | botanydev | both |
-| [TaCZ JS](https://www.curseforge.com/minecraft/mc-mods/tacz-js) | im_gizmo | both |
 | [TACZ: Durability (Timeless and Classics Guns)](https://www.curseforge.com/minecraft/mc-mods/tacz-durability) | jeducklet | both |
 | [TenshiLib (Forge/NeoForge)](https://www.curseforge.com/minecraft/mc-mods/tenshilib) | flemmli97 | both |
 | [The Hordes](https://www.curseforge.com/minecraft/mc-mods/the-hordes) | smileycorp | both |
 | [The Lost Cities](https://www.curseforge.com/minecraft/mc-mods/the-lost-cities) | McJty | both |
 | [Tree Harvester](https://www.curseforge.com/minecraft/mc-mods/tree-harvester) | Serilum | both |
+| [Ultimate Car Mod](https://www.curseforge.com/minecraft/mc-mods/ultimate-car-mod) | henkelmax | both |
+| [Voidless Framework](https://www.curseforge.com/minecraft/mc-mods/voidless-framework) | VoidlessMedia | both |
 | [Xaero's Minimap](https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap) | xaero96 | client |
 | [Xaero's World Map](https://www.curseforge.com/minecraft/mc-mods/xaeros-world-map) | xaero96 | client |
 
@@ -209,7 +215,7 @@ Apocalypse Survival - Wasteland é um modpack de sobrevivência pós-apocalípti
   - Munição pesada exige aço. Arma + poção na bancada reveste 12 tiros com o efeito (Cura instantânea fere zumbis).
 - **Apotheosis nas armas:** raridade, afixos, sockets e gemas nas armas TaCZ. O Dano de projétil multiplica cada tiro.
 - **Tecnologia:** Create → TFMG → Immersive Engineering → Mekanism e AE2, com quests do FTB Quests em cada etapa.
-- **Aviões:** Immersive Aircraft movido a gasolina, diesel e querosene do TFMG.
+- **Carros, aviões e helicópteros:** carros do Ultimate Car Mod montados peça por peça na oficina, a gasolina e diesel do TFMG (o motor pede o Bloco de Motor Sucateado e o Módulo de Injeção, que só saem de loot); aviões do Immersive Aircraft; helicópteros do Civilian Aviation com o Kit de Rotor Militar e o Painel de Aviônica (torres de rádio, airdrops, laboratórios e base militar).
 - **Mochilas e sobrevivência:** Sophisticated Backpacks e Storage, Lootr, Corpse, Legendary Survival Overhaul (temperatura, sede, dano por parte do corpo), Tree Harvester (corta a árvore inteira e replanta) e FTB Ultimine (até 64 blocos).
 - **HUD:** minimapa do Xaero no canto superior direito, "Dia N" logo abaixo e um painel compacto com o dia, a próxima horda, o bônus atual dos zumbis e a dificuldade.
 
@@ -224,6 +230,7 @@ A tabela completa da curva de dificuldade está na seção em inglês acima.
 As teclas padrão vêm sem conflito pelo Default Options. Quem já mudou uma tecla não perde a mudança nas atualizações.
 - Recarregar shaders: **F6**. Seleção de shaders: **F7**.
 - Desmontar aeronave: X. Boost: Caps Lock.
+- Carro: liga o motor Alt+R, buzina Alt+B, menu do carro Alt+I.
 - Waypoint do Xaero: J. Ampliar minimapa: Ctrl+Z.
 - Curios: Alt+G. Saúde do corpo (LSO): Alt+H. Histórico de mortes: Alt+U.
 - Interação da mochila: Alt+C. Modo da carreta (CBC): Alt+V.

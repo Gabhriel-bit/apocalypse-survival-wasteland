@@ -25,6 +25,11 @@
         },
         {
           "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/racao",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
           "name": "apocalypse:pools/ferramentas",
           "weight": 1
         },
