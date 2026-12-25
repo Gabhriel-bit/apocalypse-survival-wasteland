@@ -669,6 +669,10 @@ file = "kubejs/client_scripts/cobblegen_jei.js"
 hash = "964f4ae32d8a62871542637e6dc2929e723408094154c82ed82592a389c98583"
 
 [[files]]
+file = "kubejs/client_scripts/hud_dias_cliente.js"
+hash = "3d2362314b52031fa357f583b504fee61f452543dc370266bbbc0f110ecab899"
+
+[[files]]
 file = "kubejs/client_scripts/jei.js"
 hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
 
@@ -898,7 +902,7 @@ hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "3d10eee5f12cd74e9718872b0cae0167733b0736172888a1edb2a81f078c8a33"
+hash = "b443330ec9296435f287c0f032faa3506359de6d0a280dc4fe1ff274e5a4774d"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro.js"
@@ -978,7 +982,7 @@ hash = "385ddfdb179276d6590ee6faac7e976a880cd8f1b65a633fcbb8bf286e9aefc7"
 
 [[files]]
 file = "kubejs/startup_scripts/mob_senses_hud.js"
-hash = "83c14096b0aadee4d0a6cc0031eeca68f97ad25ed0fab5f6a1e6c3a905d504a5"
+hash = "191df3f28cec1d322cc96f5da590acd1a9d4d698720d64698f5ca518c25cc898"
 
 [[files]]
 file = "kubejs/startup_scripts/overlay_oculos_create.js"

@@ -53,6 +53,24 @@ Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no Curs
 - Mods: 128 → 130. Sem config nem quest próprias nesta etapa. A config do Apotheosis Modern Ragnarok já trazia
   `dummmmmmy:target_dummy` no `armor_squash_blacklist`.
 
+### Ajustes de HUD: Caution abaixo do FPS e fundo do painel de dias (teste do dono, 1920x1080)
+- **Caution / Noise / Light** (`startup_scripts/mob_senses_hud.js`): o painel ficava em cima do contador
+  "FPS | MIN | AVG" do Chloride. Agora desce para logo abaixo dele em qualquer escala de GUI, sem sair da borda
+  esquerda. O FPS do Chloride fica a 12 px reais do topo (`verticalMargin` do `[overlay.fps]`), com a altura de uma
+  linha de texto da GUI, e o painel começa 3 px de GUI abaixo.
+- **Painel de dias** (`server_scripts/hud_dias.js`): o texto passava do fundo pela esquerda porque a tabela de
+  larguras era a da fonte vanilla, e o LAST_DAYS (ligado por padrão) tem a fonte mais larga, com quase toda letra
+  1 px a mais. A tabela agora é a da fonte do LAST_DAYS, medida no jogo e conferida em 10 linhas. O fundo envolve
+  todas as linhas com a mesma margem (3 px de GUI) nos 4 lados, e a largura segue a linha mais longa. Se o jogador
+  usa outra fonte, `client_scripts/hud_dias_cliente.js` mede as linhas com a fonte dele (canal `apoc_hud`) e corrige
+  só a largura do fundo no cliente. Nada de variáveis do Painter: uma variável que o cliente não definiu derruba o
+  jogo ao desenhar.
+- **"Dia X" e o painel**: o "Dia X" ia em 0,30 da altura e encostava nas coordenadas do minimapa em 1280x720. Agora vai
+  em 0,325 da altura, e o painel fica logo abaixo dele. Os dois descem junto com o minimapa quando há ícone de efeito
+  no canto superior direito: o Xaero desce o minimapa 26 px de GUI por fila de efeitos (bons e ruins).
+- Testado em servidor dedicado + cliente em 1920x1080 e 1280x720, com escala de GUI 1, 2, 3, 4 e automática, com efeito
+  bom, com efeito bom e ruim, no dia 123 (linhas mais largas) e com o LAST_DAYS desligado.
+
 ### Texturas "Cidade morta" no lugar do visual medieval — `docs/proposta-texturas-apocalipse.md`
 - **Por quê:** o Ashen 16x se descreve como "a medieval-fantasy take on Minecraft". Ele trocava 98% dos blocos e a GUI
   (moldura de pedra entalhada), e o mundo ficava com cara de castelo, não de fim do mundo. O dono escolheu a opção A
