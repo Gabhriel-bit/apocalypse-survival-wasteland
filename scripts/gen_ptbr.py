@@ -1,7 +1,7 @@
 # Gera pt_br.json (kubejs/assets/<mod>/lang) para mods sem tradução em português.
 # Uso: python -I scripts/gen_ptbr.py <jarcache> <pack>
 # Doomsday Decoration: 1152 nomes em inglês com padrões fixos (cores + material + formato, veículos), traduzidos por regra
-# com concordância de gênero/número; o resto vem do dicionário NOMES. Radio Towers, Weather2 e ESC: textos fixos.
+# com concordância de gênero/número; o resto vem do dicionário NOMES. Radio Towers, Weather2, ESC e Snad: textos fixos.
 import json, os, re, sys, zipfile
 
 jarcache, pack = sys.argv[1], sys.argv[2]
@@ -347,6 +347,13 @@ WEATHER = {
     "item.weather2.pocket_sand": "Areia de Bolso!",
 }
 
+# Snad: areia "dupla" que acelera cana-de-açúcar, cacto e bambu (Suol Snad: fungo do Nether)
+SNAD = {
+    "block.snad.snad": "Snad",
+    "block.snad.red_snad": "Snad Vermelha",
+    "block.snad.suol_snad": "Snad das Almas",
+}
+
 ESC = {f"esc.subtitle.menu.sound_{i}": f"Som de menu {i}" for i in range(1, 21)}
 ESC.update({"esc.action_wheel.cancel": "Cancelar", "esc.action_wheel.hint": "Mire · 1-9 · solte no centro para cancelar"})
 
@@ -363,6 +370,7 @@ grava("doomsday_decoration", dd)
 grava("radiotowers", RADIO)
 grava("weather2", WEATHER)
 grava("extraspecialcore", ESC)
+grava("snad", SNAD)
 print("doomsday:", len(dd), "chaves, sem tradução:", len(falta))
 for v in sorted(set(falta)):
     print("  FALTA:", v)
