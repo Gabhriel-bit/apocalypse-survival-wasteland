@@ -18,6 +18,42 @@
   },
   {
     "dimension": [
+      "minecraft:overworld"
+    ],
+    "area": "apoc_z0",
+    "mob": [
+      "minecraft:zombie",
+      "minecraft:zombie_villager",
+      "minecraft:husk",
+      "minecraft:drowned",
+      "minecraft:zombie_horse",
+      "minecraft:zombified_piglin",
+      "minecraft:zoglin",
+      "rottencreatures:burned",
+      "rottencreatures:frostbitten",
+      "rottencreatures:swampy",
+      "rottencreatures:undead_miner",
+      "rottencreatures:mummy",
+      "rottencreatures:zombie_lackey",
+      "rottencreatures:zap",
+      "rottencreatures:immortal",
+      "rottencreatures:dead_beard",
+      "mutantszombies:crawler",
+      "mutantszombies:blister_zombie",
+      "mutantszombies:split_head_zombie",
+      "mutantszombies:spitter",
+      "mutantszombies:zombie_brute",
+      "mutantszombies:mutant_zombie",
+      "mutantszombies:mutant_brute",
+      "mutantszombies:rotten_mutant",
+      "mutantmonsters:mutant_zombie",
+      "mutantmonsters:mutant_zombie_villager"
+    ],
+    "random": 0.5,
+    "result": "deny"
+  },
+  {
+    "dimension": [
       "minecraft:overworld",
       "lostcities:lostcity"
     ],

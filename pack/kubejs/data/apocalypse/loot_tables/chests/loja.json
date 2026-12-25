@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/ferramentas",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/protecao",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/papelada",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/eletronica",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/raro",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 20
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:chests/loja"
+}
