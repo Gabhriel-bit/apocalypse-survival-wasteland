@@ -9,6 +9,119 @@ Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no Curs
 (seção abaixo): Immersive Vehicles e os 3 content packs dele removidos, menu principal no estilo da capa e mapa e
 exploração, fase A. Com isso, mods 130 → 126 e o resource pack Apocalypse Survival - Menu entra no topo da lista.
 
+Inclui também a **fase B do mapa e exploração** (item 231, PR #33, que entrou primeiro na `hotfix/26.12.5.1`):
+carros do Ultimate Car Mod, helicópteros do Civilian Aviation, comida do Rationcraft, barricadas, estruturas do
+Nolando Apocalypse e ambientação (seção abaixo). Mods 127 → 129; os resource packs CMG: Parade Protocol e Tactical
+PDA entram logo acima do Apocalypse Gui (ordem: Better Leaves, LAST DAYS, Mekanism CTM, Apocalypse Gui, CMG,
+Tactical PDA, Ambiente, TZP, Menu).
+
+### Mapa e exploração, fase B (item 231, PR #33)
+
+Changelog do CurseForge da fase B: `docs/curseforge/changelogs/proxima-fase-B.md`. Decisões do dono na proposta
+(`docs/proposta-item231-mapa-exploracao.md`). Nenhum mod novo adiciona mob hostil; a dificuldade por dias não mudou.
+
+#### Mods (127 → 129 na 26.12.6.0; 124 → 126 por cima da 26.12.5.1)
+- Entraram (CurseForge, 1.20.1 Forge, distribuição liberada):
+  - **Ultimate Car Mod** 1.0.45 (`car-forge-1.20.1-1.0.45.jar`);
+  - **Civilian Aviation** 1.0.3 e **SnAssets Library - Particles** 1.0.3 (helicópteros do Immersive Aircraft);
+  - **Rationcraft** 1.3.7 e **Voidless Framework** 1.3.4 (enlatados e rações);
+  - **Just Barricades** 1.0.0 (barricadas de madeira que os zumbis quebram);
+  - **Nolando Apocalypse** 1.1.4 (11 estruturas: cidades, escola, presídio, posto, delegacia, avião caído...);
+  - **Ambience Mini** 2.7.12 (trilha por situação);
+  - só no cliente: **Sound Culling** 2.1.0.
+- Resource packs (cliente): **CMG: Parade Protocol** 2.0.2 (build do Create 6) e **Tactical PDA** 1.3 (livro do FTB
+  Quests). Ordem no `defaultoptions` na 26.12.6.0: ... Mekanism CTM, Apocalypse Gui, CMG, Tactical PDA, Ambiente, TZP,
+  Menu (o Menu continua no topo).
+- Saíram: **Day Count** 1.6.2 (e `config/daycount-client.toml`; o "Dia N" é do `hud_dias.js`), **TaCZ JS** 1.5.0,
+  **Create: Enchantment Industry** 2.5.4b + **Create: Dragons Plus** 1.11.9 e **Create Slice & Dice** 3.6.0 +
+  **Kotlin for Forge** 4.13.0. Nenhum script ou receita do pack usava esses mods.
+- Saiu também o **TxniLib** 2.1.0 (cliente): nenhum mod o declara; o Modrinth o lista para o Sodium Dynamic Lights,
+  mas um cliente de teste sem ele, com tocha na mão de noite e 48 zumbis em volta, rodou sem erro.
+
+#### Carros (Ultimate Car Mod, `kubejs/server_scripts/veiculos.js`)
+- Oficina com **Projeto: Oficina Mecânica** (catalisador; recompensa garantida da quest Combustíveis, também no
+  sorteio e no airdrop) + aço e mecanismo de aço do TFMG.
+- Carrocerias de metal com chapa de aço (a SUV com chapa pesada do TFMG), rodas de borracha do TFMG ou **Pneu Usado**,
+  tanque com tanque de aço do TFMG, bateria de chumbo, capacitor e ácido sulfúrico.
+- Motores na Mechanical Crafter: **Bloco de Motor Sucateado** (3 cilindros e caminhão) e **Módulo de Injeção
+  Eletrônica** (6 cilindros e caminhão). As duas peças não têm receita: só loot.
+- Combustível: gasolina (eficiência 100) e diesel (120) do TFMG (`defaultconfigs/car/fuel.toml`, tag
+  `#car:gas_station`). A cadeia de biodiesel do UCM (prensa, reatores, gerador, cabos) saiu.
+- `defaultconfigs/car-server.toml`: buzina não espanta mob (`horn_flee = false`). Teclas sem conflito: Alt+R liga,
+  Alt+B buzina, Alt+I abre o carro.
+
+#### Helicópteros (Civilian Aviation)
+- **Dragonfly** (4 cores): Kit de Rotor Militar + motor + hélices + canos + casco + chapas de aço do IE.
+- **Ranger** (14 cores): Dragonfly + Painel de Aviônica + hélice reforçada + componentes de aço.
+- Removidas por regex as 18 receitas originais. O Painel Danificado conserta com circuito avançado + 2 componentes
+  eletrônicos. Kit de Rotor: torre de rádio e base militar, airdrop (6%), elites tier 3+ (2%), minibosses e bosses do
+  Apotheosis (15%) e 1 garantido na quest "Asas giratórias".
+- Peças do Immersive Aircraft: casco e hélice com chapa de alumínio do TFMG, canos reforçados com cano de aço,
+  hélice reforçada com componentes de aço do IE. Os aviões do Civilian Aviation ficam com as receitas dele.
+- Stages novos: `veiculo` (dirigir um carro) e `helicoptero` (pilotar o Dragonfly ou o Ranger).
+
+#### Comida (Rationcraft)
+- Latas no grupo `comida_enlatada` (mercado, casa, restaurante, porão) e ração militar (grupo novo `racao`: ração,
+  bolacha, salame, scho-ka-kola) na base militar e no esconderijo. As latas comem sem abridor.
+- Bebidas e latas com caldo com hidratação do LSO (`kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst`): copo
+  de água crua igual à garrafa vanilla, água quente, chás, suco cítrico, chocolate, café.
+
+#### Muralha e SecurityCraft
+- **Just Barricades**: 6 lajes = 4 barricadas, 4 camadas; um zumbi encostado tira uma camada (chance de 1% por tick,
+  era 2,5%); graveto conserta (25% de devolver). `config/just_barricades-common.toml`, nomes em pt-BR.
+- **Reforçador do SecurityCraft só para portas, alçapões, portões de cerca e grades de ferro**
+  (`startup_scripts/securitycraft_reforcador.js`: poda o mapa estático que as 3 rotas de reforço usam). Minas,
+  sentinela, câmeras e o resto do SecurityCraft continuam; as receitas que pediam blocos reforçados que não dá mais
+  para fazer (sentinela, câmera, teclado, IMS, lentes...) pedem o bloco comum (`server_scripts/securitycraft_receitas.js`).
+- Reforçador nível 1: chapa e componente de aço do IE + **Projeto: Reforçador** (recompensa da quest Chapas de aço);
+  níveis 2 e 3 partem do anterior.
+- Quests da Fortaleza: "Muralha" virou **Barricadas** (16 barricadas, sem prometer bloco inquebrável), o Reforçador
+  vem depois das chapas de aço do IE, e Minas e Artilharia passam a depender das barricadas. Quest nova: Portão
+  reforçado.
+
+#### Rejeitado no teste: Modern Mayhem
+- O **[MM] Modern Mayhem** (conferi as quatro versões mais novas, 1.1.4 a 2.0.1) derruba o cliente na abertura: o mixin
+  `GunHudOverlayMixin` procura `handleInventoryAmmo` no HUD do TaCZ, que não existe no TaCZ 1.2.0-hotfix2 do pack
+  (o servidor não carrega esse mixin, por isso o teste headless passou). Saiu com a GeckoLib, que só ele usava; o
+  grupo de loot `equip_militar` também saiu. O TaCZ não pode voltar para 1.1.x (o Apotheosis Modern Ragnarok é
+  feito para o 1.2.0).
+
+#### Rejeitados no teste de cliente: os três opcionais pesam na horda
+- **ExtraSounds Next** 1.5.6, **CameraOverhaul** 2.1.2 e **EnhancedVisuals** 1.8.36 eram opcionais "se não pesarem
+  nas hordas". Cliente de teste (1600x900, distância 10, noite na cidade do spawn, 48 zumbis em volta, uma rodada
+  de cada): com os três, 234 FPS de média e p10 172 na horda; sem eles, 289 de média e p10 248 (−19% na média,
+  −31% no p10). Parado na cidade não mudou (347 e 326). O servidor integrado ficou igual (20 TPS, mediana 14 ms).
+  Saíram os três; não deu para medir um por um (o jogo do dono abriu e os testes pararam).
+
+#### Nolando Apocalypse (3 consertos)
+1. `structure_modifier` dos mobs extras (do mod nolandozombies, que não está no pack) desligado (`forge:none`).
+2. As 8 tabelas que os GLMs dele acrescentam em todo baú (armas e munição do TaCZ de qualquer tier, itens de outro
+   mod) ficaram vazias; as 26 tabelas de baú apontam para os tipos do pack (casa, apartamento, cofre, escritório,
+   laboratório, esconderijo, posto e os novos `delegacia` e `destroco`). Os blocos de caixote de armas, pilha de
+   munição e kit de primeiros socorros soltam arma T1, munição T1 e item médico.
+3. As 11 estruturas entram no `avoidStructures` do Lost Cities (a cidade não corta a estrutura).
+- Espaçamento (chunks): cidades grandes 140/90, distrito 120/80, Mirazad 120/80, escola 130/80, presídio e roda-gigante
+  160/100; posto, delegacia, avião caído e estande de tiro mais comuns, 48/28. Spawners só de zumbi (55, já eram).
+
+#### Loot (`scripts/gen_loot_estruturas.py`)
+- Grupos novos: `bloco_motor`, `injecao`, `rotor`, `avionica`, `racao`; tipos novos: `oficina`
+  (`lcmt:chests/factory_maintenance_kit`, o melhor para o Bloco de Motor), `delegacia` e `destroco`. Pneu Usado, kit
+  de reparo e galão no grupo `veiculo`. Projetos Oficina e Reforçador no grupo `raro` (capítulo 3).
+- Airdrop: pool nova com Kit de Rotor (6%), Painel de Aviônica (5%) e Painel Danificado (10%).
+
+#### Ambientação
+- **Ambience Mini** (`ambience_music/`): explorar (dia e menu), noite, combate e horda, com prioridade para a horda.
+  Trilha CC0 do OpenGameArt, créditos em `ambience_music/CREDITOS_AUDIO.md`. A flag `horda` vem do
+  `server_scripts/ambientacao.js` (noite de horda, das 18000 às 24000 do dia múltiplo de 7), que também toca a
+  trombeta de invasão vanilla para todos no começo da horda.
+- **AmbientSounds**: região "cidade morta" no pack "Apocalypse Survival - Ambiente" (vento entre prédios, corvos de
+  dia e pássaros sinistros à noite perto de concreto, tijolo e vidro).
+- **Sound Culling** no preset Balanced, sem cortar TaCZ, AmbientSounds, música e a trombeta (`config/soundculling.json`).
+
+#### Mundos existentes
+- Estruturas do Nolando só em chunks novos. Blocos reforçados que já existem continuam reforçados; o reforçador só
+  não reforça mais paredes. O "Cozinha automática" (Slice & Dice) sumiu do livro; itens dos mods removidos somem.
+
 ### Torre de Monitoramento: defesa automática de base com as armas do TaCZ
 - **Máquina nova** `kubejs:torre_monitoramento`, **Monitoring Tower** (Multiblocked2 + KubeJS, sem jar novo;
   `docs/TORRE.md`): 4 suportes laterais (N, E, S, W), cada um com uma arma do TaCZ posta na GUI e desenhada no suporte (modelo 3D da própria

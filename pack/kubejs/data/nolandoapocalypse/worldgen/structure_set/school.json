@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "nolandoapocalypse:school",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 15928386,
+    "spacing": 130,
+    "separation": 80,
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular"
+  }
+}

@@ -240,7 +240,9 @@ ServerEvents.recipes(event => {
     mekanism: { S: '#forge:ingots/osmium', M: 'minecraft:redstone_block', X: '#forge:ingots/steel' },
     rede_me: { S: 'ae2:fluix_crystal', M: 'ae2:engineering_processor', X: 'ae2:smooth_sky_stone_block' },
     escavadeira: { S: '#forge:plates/steel', M: 'immersiveengineering:component_steel', X: 'immersiveengineering:sheetmetal_steel' },
-    torre: { S: '#forge:plates/steel', M: 'tfmg:steel_mechanism', X: 'minecraft:observer' }
+    torre: { S: '#forge:plates/steel', M: 'tfmg:steel_mechanism', X: 'minecraft:observer' },
+    oficina: { S: 'tfmg:steel_ingot', M: 'tfmg:steel_mechanism', X: 'minecraft:piston' },
+    reforcador: { S: '#forge:plates/steel', M: 'immersiveengineering:component_steel', X: 'minecraft:iron_bars' }
   }
   Object.keys(REDESENHO).forEach(id => {
     let k = REDESENHO[id]

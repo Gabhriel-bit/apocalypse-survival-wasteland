@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "nolandoapocalypse:ferris_wheel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 16562912,
+    "spacing": 160,
+    "separation": 100,
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular"
+  }
+}

@@ -1,0 +1,13 @@
+name = "Sound Culling"
+filename = "soundculling-2.1.0.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "3e5f4a77863e36ba138289c22b10cf09b9512596"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9240903
+project-id = 1548142

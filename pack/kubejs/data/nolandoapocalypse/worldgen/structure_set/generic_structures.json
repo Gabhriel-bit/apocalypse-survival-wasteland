@@ -1,0 +1,27 @@
+{
+  "structures": [
+    {
+      "structure": "nolandoapocalypse:gas_station",
+      "weight": 1
+    },
+    {
+      "structure": "nolandoapocalypse:crashed_airplane",
+      "weight": 1
+    },
+    {
+      "structure": "nolandoapocalypse:shootingrange",
+      "weight": 1
+    },
+    {
+      "structure": "nolandoapocalypse:police_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 56202173,
+    "spacing": 48,
+    "separation": 28,
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular"
+  }
+}

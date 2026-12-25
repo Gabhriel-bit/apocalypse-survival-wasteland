@@ -1,0 +1,13 @@
+name = "Tactical PDA - FTB quests new Book"
+filename = "Tactical_PDA_Ftbquests_v1.3.zip"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "205fa60a714f9c052e6eca0a2b8062a58db07b52"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6678146
+project-id = 1291187

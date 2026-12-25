@@ -10,43 +10,20 @@
 	quests: [
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["O reforçador universal do SecurityCraft deixa blocos indestrutíveis para zumbis."]
-			id: "3BEC6DC11D1C9BEA"
-			rewards: [
-				{ id: "DBB66861C8AD37A1", type: "xp", xp: 60 }
-			]
-			shape: "gear"
-			tasks: [{
-				count: 1L
-				id: "F2E61356297B9C39"
-				item: { Count: 1b, id: "securitycraft:universal_block_reinforcer_lvl1" }
-				type: "item"
-			}]
-			title: "Reforçador"
-			x: 0.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["3BEC6DC11D1C9BEA"]
-			description: ["Pedra e grades reforçadas."]
+			description: ["Just Barricades: 6 lajes de madeira = 4 barricadas (a tarefa pede as de carvalho; qualquer madeira funciona no muro). Nenhum muro segura zumbi para sempre: eles quebram uma camada por vez e, depois de 4, a barricada cai. Conserte com graveto (clique direito) antes disso."]
 			id: "8F7871BC82ECE8F1"
 			rewards: [
 				{ id: "C30B823F1FC6C6BE", type: "xp", xp: 100 }
 			]
+			shape: "gear"
 			tasks: [{
-				count: 64L
-				id: "67370887BEE3AECB"
-				item: { Count: 1b, id: "securitycraft:reinforced_stone" }
-				type: "item"
-			},
-			{
 				count: 16L
-				id: "A5BC12A261720EC5"
-				item: { Count: 1b, id: "securitycraft:reinforced_iron_bars" }
+				id: "67370887BEE3AECB"
+				item: { Count: 1b, id: "just_barricades:oak_barricade" }
 				type: "item"
 			}]
-			title: "Muralha"
-			x: 1.5d
+			title: "Barricadas"
+			x: 0.0d
 			y: 0.0d
 		}
 		{
@@ -63,7 +40,7 @@
 				type: "item"
 			}]
 			title: "Porta com senha"
-			x: 3.0d
+			x: 1.5d
 			y: 0.0d
 		}
 		{
@@ -86,7 +63,7 @@
 				type: "item"
 			}]
 			title: "Câmeras"
-			x: 4.5d
+			x: 3.0d
 			y: 0.0d
 		}
 		{
@@ -104,7 +81,7 @@
 				type: "item"
 			}]
 			title: "Sentinela"
-			x: 6.0d
+			x: 4.5d
 			y: 0.0d
 		}
 		{
@@ -217,7 +194,47 @@
 			y: 1.5d
 		}
 		{
+			dependencies: ["8F7871BC82ECE8F1", "FDB4237AE79606DD"]
+			description: ["O reforçador universal do SecurityCraft só reforça portas, alçapões, portões de cerca e grades de ferro. A receita pede chapa e componente de aço do IE + Projeto: Reforçador (veio com as chapas de aço; não é gasto). Portão e grade reforçados não quebram, mas a parede em volta continua sendo barricada."]
+			id: "3BEC6DC11D1C9BEA"
+			rewards: [
+				{ id: "DBB66861C8AD37A1", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "F2E61356297B9C39"
+				item: { Count: 1b, id: "securitycraft:universal_block_reinforcer_lvl1" }
+				type: "item"
+			}]
+			title: "Reforçador"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["3BEC6DC11D1C9BEA"]
+			description: ["Grades de ferro e portões de cerca reforçados: a entrada da base."]
+			id: "C9ECD56FBE4C7E12"
+			rewards: [
+				{ id: "1EB315ED2F2AD474", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 16L
+				id: "08A785DC5D7E7327"
+				item: { Count: 1b, id: "securitycraft:reinforced_iron_bars" }
+				type: "item"
+			},
+			{
+				count: 2L
+				id: "6A5776FF3A1DDF2F"
+				item: { Count: 1b, id: "securitycraft:reinforced_oak_fence_gate" }
+				type: "item"
+			}]
+			title: "Portão reforçado"
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["8F7871BC82ECE8F1"]
 			description: ["Minas e Bouncing Betty."]
 			id: "C5791255E5B90F86"
 			rewards: [
@@ -237,7 +254,7 @@
 			}]
 			title: "Campo minado"
 			x: 0.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["C5791255E5B90F86"]
@@ -254,7 +271,7 @@
 			}]
 			title: "Claymores"
 			x: 1.5d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["892632E780973F1F"]
@@ -278,7 +295,7 @@
 			}]
 			title: "Laser"
 			x: 3.0d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["3B0A63EB1768346C"]
@@ -296,10 +313,10 @@
 			}]
 			title: "IMS"
 			x: 4.5d
-			y: 3.0d
+			y: 4.5d
 		}
 		{
-			dependencies: ["3BEC6DC11D1C9BEA", "3FFDFC066D000020"]
+			dependencies: ["8F7871BC82ECE8F1", "3FFDFC066D000020"]
 			description: ["Create Big Cannons: o reparo do canhão."]
 			id: "6368DDF24488280B"
 			rewards: [
@@ -313,7 +330,7 @@
 			}]
 			title: "Artilharia"
 			x: 0.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["6368DDF24488280B"]
@@ -336,7 +353,7 @@
 			}]
 			title: "Canhão"
 			x: 1.5d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["2A1BCF311BC9208E"]
@@ -366,7 +383,7 @@
 			}]
 			title: "Projéteis"
 			x: 3.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["866CE6BA459D0963"]
@@ -389,7 +406,7 @@
 			}]
 			title: "Autocanhão"
 			x: 4.5d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["EC61630243D04230"]
@@ -407,7 +424,7 @@
 			}]
 			title: "Antiaérea"
 			x: 6.0d
-			y: 4.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -425,7 +442,7 @@
 			}]
 			title: "Segunda semana"
 			x: 0.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["9DA14FF9B5036AAE"]
@@ -443,7 +460,7 @@
 			}]
 			title: "Um mês"
 			x: 1.5d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["2ED876695561E540"]
@@ -461,7 +478,7 @@
 			}]
 			title: "Sete hordas"
 			x: 3.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["689200A8EA86F7F1"]
@@ -479,7 +496,7 @@
 			}]
 			title: "Dia 70"
 			x: 4.5d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["D14BA94FE28A2FA9"]
@@ -497,7 +514,7 @@
 			}]
 			title: "Cem dias"
 			x: 6.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["C286DABAC28AB300"]
@@ -515,7 +532,7 @@
 			}]
 			title: "Dia 150"
 			x: 7.5d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["AA2D03EC93C9FEF6"]
@@ -533,7 +550,7 @@
 			}]
 			title: "Dia 200"
 			x: 9.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["3ED67E629EC567FE"]
@@ -551,7 +568,7 @@
 			}]
 			title: "Dia 300"
 			x: 10.5d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["A9A85337A61CBC03"]
@@ -571,7 +588,7 @@
 			}]
 			title: "Dia 400"
 			x: 12.0d
-			y: 6.0d
+			y: 7.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -588,7 +605,7 @@
 			}]
 			title: "Rastejantes"
 			x: 0.0d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["E5F8FA0BFBCCDFE0"]
@@ -606,7 +623,7 @@
 			}]
 			title: "Brutamontes"
 			x: 1.5d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["AD1649EBDB45D027"]
@@ -625,7 +642,7 @@
 			}]
 			title: "Mutante"
 			x: 3.0d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["DD4E939300F20A1F"]
@@ -644,7 +661,7 @@
 			}]
 			title: "Brutamontes mutante"
 			x: 4.5d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["2138ED8C95F596A3"]
@@ -663,7 +680,7 @@
 			}]
 			title: "O Imortal"
 			x: 6.0d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["A207D008A6521271"]
@@ -682,7 +699,7 @@
 			}]
 			title: "Barba Morta"
 			x: 7.5d
-			y: 7.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -699,7 +716,7 @@
 			}]
 			title: "Elite"
 			x: 0.0d
-			y: 9.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["A84A698E2BADF6A1"]
@@ -717,7 +734,7 @@
 			}]
 			title: "Elite tier 2"
 			x: 1.5d
-			y: 9.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["A67C573F9F4C2DBB"]
@@ -735,7 +752,7 @@
 			}]
 			title: "Elite tier 3"
 			x: 3.0d
-			y: 9.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["C276D344F8C39939"]
@@ -753,7 +770,7 @@
 			}]
 			title: "Elite tier 4"
 			x: 4.5d
-			y: 9.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["1E03361EB5CCCB03"]
@@ -773,7 +790,7 @@
 			}]
 			title: "Elite tier 5"
 			x: 6.0d
-			y: 9.0d
+			y: 10.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
@@ -791,7 +808,7 @@
 			}]
 			title: "Equipado"
 			x: 0.0d
-			y: 10.5d
+			y: 12.0d
 		}
 		{
 			dependencies: ["2B1314180773B33C"]
@@ -809,7 +826,7 @@
 			}]
 			title: "Miniboss"
 			x: 1.5d
-			y: 10.5d
+			y: 12.0d
 		}
 		{
 			dependencies: ["2D96ADE7977C5206"]
@@ -828,7 +845,7 @@
 			}]
 			title: "Chefe"
 			x: 3.0d
-			y: 10.5d
+			y: 12.0d
 		}
 	]
 	subtitle: ["Defesa da base, hordas e caçadas (o jogo todo)"]

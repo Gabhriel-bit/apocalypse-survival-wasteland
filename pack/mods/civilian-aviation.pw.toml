@@ -1,0 +1,13 @@
+name = "Civilian Aviation - Immersive Aircraft - Planes and Helicopters"
+filename = "civilian_aviation-1.0.3-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4ed8c8b68570a75b538e26d5fb9fe07e8943bca2"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9276186
+project-id = 1543732
