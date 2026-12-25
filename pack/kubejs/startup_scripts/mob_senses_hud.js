@@ -16,12 +16,20 @@
 // Também nada de const/let dentro do if (Platform.isClientEnvironment()): no cliente o Rhino acusou "redeclaration of
 // var msTemAmuleto" ao carregar e o script inteiro parava (26.12.6.0 teste-1: o painel aparecia sempre). O estado
 // fica no objeto MSH do topo e as funções são declarações de topo.
+// Abaixo do FPS do Chloride (26.12.6.0): o contador "FPS | MIN | AVG" (config/chloride-client.toml, [overlay.fps],
+// verticalMargin = 12) fica a 12 pixels REAIS do topo em qualquer escala de GUI e tem a altura de uma linha de texto da
+// GUI (8 px com a sombra). O painel desce para MS_FPS_FOLGA px abaixo dele: em pixels de GUI o FPS termina em
+// 12/escala + 8 (escala 3: ~12; escala 1: 20). O x e o deslocamento do arquivo do mod continuam valendo (borda esquerda).
 // O cache do amuleto é pelo relógio do JavaScript (Date.now(), 100 ms): player.tickCount e level.getGameTime() não
 // existem pelo Rhino no cliente (o primeiro dava sempre o mesmo valor e o painel nunca aparecia; o segundo dá
 // "Cannot find function getGameTime"). Uma falha ao checar o amuleto só esconde o painel, sem desligar o modo em escala.
 
 const MS_ESCALA = 0.6
 const MS_CACHE_MS = 100
+const MS_FPS_MARGEM = 12 // verticalMargin do [overlay.fps] do Chloride, em pixels reais
+const MS_FPS_ALTURA = 8  // linha de texto da GUI com a sombra
+const MS_FPS_FOLGA = 3   // pixels de GUI entre o FPS e o painel
+const MS_TOPO = 6        // topo do painel sem o deslocamento: y=10 do mobsenses-client.properties x escala 0,6
 const MSH = {
   modo: 'escala', // 'escala' -> 'nativo' (painel do mod, sem escala) -> 'off'
   MS: null,
@@ -43,6 +51,13 @@ function msTemAmuleto(mc) {
     }
   }
   return MSH.amuleto
+}
+
+// Quanto descer o painel (pixels de GUI) para começar logo abaixo do FPS do Chloride.
+function msDesceFps(mc) {
+  var esc = Number(mc.getWindow().getGuiScale())
+  if (!(esc > 0)) esc = 1
+  return Math.max(0, Math.ceil(MS_FPS_MARGEM / esc) + MS_FPS_ALTURA + MS_FPS_FOLGA - MS_TOPO)
 }
 
 function msRender(event) {
@@ -76,6 +91,7 @@ function msRender(event) {
     var g = event.getGuiGraphics()
     g.pose().pushPose()
     try {
+      g.pose().translate(0, msDesceFps(mc), 0)
       g.pose().scale(MS_ESCALA, MS_ESCALA, 1)
       MS.overlay.drawHud(new MS.canvas(g, mc.font), hud, cfg)
     } finally {
