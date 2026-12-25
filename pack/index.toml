@@ -66,7 +66,7 @@ hash = "dc88cb868338b44cd581582f9fb3b0ffc7f40a30039d8d84522c7447a24cf3e5"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "aee92365c1c7231e50fe51e0dad5b7a88397595fdcf2c5770db225279d2d9342"
+hash = "37d545b2629fa6b623f850b4bb1bab4c219334b41399905bdfbc06f423c0184e"
 
 [[files]]
 file = "config/dynamic_fps.json"
@@ -834,7 +834,7 @@ hash = "385ddfdb179276d6590ee6faac7e976a880cd8f1b65a633fcbb8bf286e9aefc7"
 
 [[files]]
 file = "kubejs/startup_scripts/mob_senses_hud.js"
-hash = "5366c004b41c48060bffb33ea1fe210c9b58876a154cbb7d858d7c45c2e27a3d"
+hash = "cf15b93e7f231fef8cbd274ea04cf6337182c300107efdf210978897008cc984"
 
 [[files]]
 file = "kubejs/startup_scripts/progressao_itens.js"
@@ -1479,6 +1479,58 @@ hash = "560b8e798a1bbc3d985d0183ab45a51e0bfc868adb09643ee4a6cf3c7cda578c"
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/pack.png"
 hash = "a7a0e778a9df87826676a891b28a86e214c141f37b335d628594089f8e837f59"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/texts/splashes.txt"
+hash = "c3298559f102a3d3f0427fdcac47bad3c2d712d87166857aac3f3ebfb070a101"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_0.png"
+hash = "23ba0ded57b104e273ade0407609ce049d28a113ce194be0c0fdae8b38f01e70"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_1.png"
+hash = "5860629b4cd503abc10c4abfcfb114194bd316d9475f4f2bd90ea218e645419e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_2.png"
+hash = "c90ef2a10f6e67b7d10cc634e1721aea8d399c2fb32e009edde4f98e0946e8c9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_3.png"
+hash = "f91efb7a913080e4b55401d5a03894d8e500fd571b2cc3f182c55d63b27daa59"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_4.png"
+hash = "de0bc86b06195a2ca7a9e450721333a18070dc2e92d140f6ece05f400282c4c5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_5.png"
+hash = "2f7e2709965d896c35b2250667c3ae100d51232f474d301afee2999c42fadded"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_overlay.png"
+hash = "3bb4454ce5297237fa43d743e0cb8e6573f5d992346e1f32d5dac4beffda4731"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/edition.png"
+hash = "d43d02a27b9c97dfef79e7700988b44cf701af140ea478fd6dea3739d644a600"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/minceraft.png"
+hash = "58817e21f0275b86dbab22b54f473e4b05acc4e0d7526df37a0cd062b304731a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/minecraft.png"
+hash = "58817e21f0275b86dbab22b54f473e4b05acc4e0d7526df37a0cd062b304731a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/pack.mcmeta"
+hash = "8f302ceb3d25a18e60d8fb8a0c5a5f6ed2f588a7881c41e20aeacc0ecc55382a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Menu/pack.png"
+hash = "c57de5def700f8768214ae8a8111666f89579294cd8ceee05fec80431dbf5a12"
 
 [[files]]
 file = "resourcepacks/ashen-16x.pw.toml"

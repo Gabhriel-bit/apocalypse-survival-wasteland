@@ -3,6 +3,7 @@
 ## 26.12.5.1 (em teste)
 
 Hotfix (branch `hotfix/26.12.5.1`): Immersive Vehicles removido a pedido do dono. Aviões continuam (Immersive Aircraft).
+Menu principal refeito no estilo da capa do modpack.
 
 ### Mods (128 → 124)
 - Saíram o **Immersive Vehicles (MTS)** 25.0.0 e os 3 content packs que só existem por causa dele: **Official Content
@@ -19,6 +20,23 @@ Hotfix (branch `hotfix/26.12.5.1`): Immersive Vehicles removido a pedido do dono
   Expedição (2.000 blocos) passa a depender do Primeiro voo. A Caixa industrial que vinha em "Pé na estrada" foi para
   o Biplano. As quests que ficaram mantêm o ID, então o progresso delas continua valendo nos mundos existentes.
 - O stage `veiculo` (`progressao.js`) não é mais dado. "O sinal do Laboratório Zero" agora sugere levar um avião.
+
+### Menu principal no estilo da capa (resource pack "Apocalypse Survival - Menu")
+- Pack novo em `resourcepacks/Apocalypse Survival - Menu`, gerado por `scripts/gen_menu.py` a partir de
+  `art/apocalypse-survival-cover.png`. Fica no topo da ordem do `defaultoptions`, então vence o logo, o panorama e as
+  frases de qualquer outro pack (o LAST DAYS da 26.12.6.0 traz um logo verde "LAST DAYS MINECRAFT REALMS", panorama
+  verde e frases em inglês de outro mapa).
+- **Logo**: o título "APOCALYPSE / SURVIVAL" recortado da capa, com contorno e sombra, e "— WASTELAND —" em ferrugem
+  no lugar do "Java Edition".
+- **Panorama**: a capa (lua vermelha, soldado no blindado, fábricas em chamas, horda) aparece sem distorção ao abrir
+  o menu; em volta, a mesma cidade mais escura, céu de fuligem e chão de entulho. Escurecimento no alto e no pé da
+  tela para o logo e os botões lerem bem.
+- **Frases** (splash): 25 frases do tema em português, em laranja.
+- `panoramaScrollSpeed:0.0` no `defaultoptions`: em instalação nova o fundo fica parado, igual à capa. Quem quiser o
+  giro liga em Opções → Acessibilidade → Velocidade do panorama (Panorama Scroll Speed).
+- Sem mod novo. O "Merry X-mas!" de 24/12 (e o "Happy new year!" de 1/1 e o "Spooky" de 31/10) é fixo no código do
+  Minecraft e não sai por resource pack.
+- `index.toml`: corrigido o hash desatualizado de `kubejs/startup_scripts/mob_senses_hud.js` (vinha do PR #19).
 
 ### Mundos existentes
 - Veículos do MTS no mundo, itens `mts:` em inventários e baús e blocos colocados (bancadas, bomba de combustível,
