@@ -44,7 +44,8 @@ const PROG_PROJETOS = [
   ['kubejs:projeto_mekanism', 'cap3_ok'],
   ['kubejs:projeto_armas_t4', 'cap5_ok'],
   ['kubejs:projeto_rede_me', 'cap5_ok'],
-  ['kubejs:projeto_escavadeira', 'cap3_ok']
+  ['kubejs:projeto_escavadeira', 'cap3_ok'],
+  ['kubejs:projeto_torre', 'cap2_ok']
 ]
 
 const $ProgLostCities = (() => {

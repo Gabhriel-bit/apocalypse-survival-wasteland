@@ -457,6 +457,11 @@
           "type": "minecraft:item",
           "name": "kubejs:projeto_escavadeira",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_torre",
+          "weight": 1
         }
       ]
     }
