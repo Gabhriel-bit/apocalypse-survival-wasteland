@@ -15,7 +15,7 @@
 //   apoth_boss          matou um boss/invasor do Apotheosis. No Overworld só nascem os bosses zumbis (regra onjoin
 //                       do In Control), então a quest pede "boss zumbi" e qualquer boss que o jogador encontre vale.
 //   expedicao_1000/2000 chegou a 1.000 / 2.000 blocos (na horizontal) do spawn do mundo, no Overworld
-//   veiculo / aviao     dirigiu um veículo do Immersive Vehicles / pilotou uma aeronave do Immersive Aircraft
+//   aviao               pilotou uma aeronave do Immersive Aircraft (o stage "veiculo" saiu com o Immersive Vehicles na 26.12.5.1)
 //   capN_ok             concluiu o capítulo N do livro (recompensa "gamestage" da quest final do capítulo)
 //   lazaro_liberado     tem cap7_ok e cap8_ok: abre o arco final (feature/boss-final, capítulos 9-10)
 //
@@ -151,7 +151,6 @@ function progCiclo(server, player) {
   let v = player.vehicle
   if (v != null) {
     let t = String(v.type)
-    if (t.indexOf('mts:') == 0) progStage(player, 'veiculo', 'Primeira viagem de veículo')
     if (t.indexOf('immersive_aircraft:') == 0) progStage(player, 'aviao', 'Primeiro voo')
   }
   // quest "Planta técnica": qualquer Projeto no inventário (o FTB Quests sem mod de filtro só aceita um item exato)

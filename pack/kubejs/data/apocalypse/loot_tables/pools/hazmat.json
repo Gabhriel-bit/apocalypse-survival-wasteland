@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mekanism:hazmat_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mekanism:hazmat_gown",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mekanism:hazmat_pants",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "mekanism:hazmat_boots",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:pools/hazmat"
+}
