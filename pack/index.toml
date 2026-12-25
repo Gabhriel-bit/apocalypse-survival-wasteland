@@ -94,7 +94,7 @@ hash = "9267f9d02d374e82c1097e62a4e91e5c037f73cbfe48d7cb244909a96fb2b32b"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
-hash = "a9bec2ba87d9387b8c4b8d4adfde8d93d961f387e7111f3353d1a69cb2190df7"
+hash = "c58d6848360d397d06760cf5e844b01964b2df502d9275b29e6583686e5a8595"
 
 [[files]]
 file = "config/dynamic_fps.json"
@@ -902,7 +902,7 @@ hash = "964f4ae32d8a62871542637e6dc2929e723408094154c82ed82592a389c98583"
 
 [[files]]
 file = "kubejs/client_scripts/hud_dias_cliente.js"
-hash = "3d2362314b52031fa357f583b504fee61f452543dc370266bbbc0f110ecab899"
+hash = "e14f361d1234d5ab77846691b5f375afd3b7112fa8c1bbc571e8acd0c57124e2"
 
 [[files]]
 file = "kubejs/client_scripts/jei.js"
@@ -1886,7 +1886,7 @@ hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "789c728ee18f078e7b969fc46d8ea3e34f5780aa3caf62b4cf3b078ce848d37f"
+hash = "9137d2bc6579511af9879e81c7d2af71c618ed98f6c151661c1cd8b154e1fb9e"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro.js"
@@ -1998,7 +1998,7 @@ hash = "ba986982584abfcdb1a680b8d3dd894f2ae106c64d5fed2d84cfb3aaebc177e2"
 
 [[files]]
 file = "kubejs/startup_scripts/torre_monitoramento.js"
-hash = "708dc4047f00ab956611f5a2b6ee73caedee98f24a3d632841dc9c172aaffa85"
+hash = "cce6fa4b2457405bd46b044ad8e09dd64ceb284b8eb9d731f807d0643d3bfe3f"
 
 [[files]]
 file = "kubejs/startup_scripts/veiculos_itens.js"
@@ -2695,39 +2695,1703 @@ hash = "10d7c8f4fbe52e6c93221bdb88952bc14fd63b02e2115220951fb96fc242a038"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/pack.mcmeta"
-hash = "a7086f49f20c53cf2e3f15f3840bccc17752e64da129cdc2c769a49ba74596ba"
+hash = "4f703540dc05cac4ef205a6c6a7c7c3675a53b3bcbefd5299b9b28ebbdf7e2f1"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/pack.png"
 hash = "a7a0e778a9df87826676a891b28a86e214c141f37b335d628594089f8e837f59"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/CREDITS.txt"
+hash = "e4a6ec1d8496b096d500d76e3eb58005f51b4f03bd277c6b2cbe81863ac9f77b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ae2/screens/common/palette.json"
+hash = "c104ce83db5ee825b2da443d4da0427555f9c49990f86e77ecda0357c107baa1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/enchanting_info.png"
+hash = "82eae25d9fb2d553ab57160b906a26297911c21b952ae492a2e55c7b48a78f7e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/enchanting_jei.png"
+hash = "158ca7f28db17820ae5b51f3a47490f0997b321bb6de484c217405b09360ac72"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/enchanting_table.png"
+hash = "7a1a5cd6952bcef005345bde38322acb2c38ca69fa63d1a075595787618d31df"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/fletching_table.png"
+hash = "679693b9fa77866a232f079055da013ca006209cb00d95f1f83f0f8901eb8239"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/gem_cutting_jei.png"
+hash = "ef2ed46be4a37224703b323cc3d9ce0529696d8531c4c896c676823e3b33c74a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/salvage_jei.png"
+hash = "bf8cf97971b0e82afda1e4055d335590015f517a5980e90be17ef390f72be45b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/smithing_jei.png"
+hash = "3526a42358c75b9daed6be9d83642b198270b20dd282eb37edf810e6d35c133d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/apotheosis/textures/gui/spawner_jei.png"
+hash = "c4f0162e066cc739c7ccf06a9826aa396c26029deda8f8537ea7d43762e5f38e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/attributeslib/textures/gui/attributes_gui.png"
+hash = "1fcfec855872a24a7ca84eaaab63575c57546a3f942059a2fd50cfa47b854b26"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_backmix_reactor.png"
+hash = "e7e636f95fc9765b6fe53c1053d820daa0582ac207e54afa12b33ef3dbdceed3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_blastfurnace.png"
+hash = "55622e568d4c671769e19e5c837f39450fd64f678a83a3700495938ceaeac3d0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_car.png"
+hash = "69b60c91b56da1b336ea40d41638ce6c03afe96b6848e06306dd958cdffa6e3d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_car_workshop_crafting.png"
+hash = "cd7c4f45c50900017aa2065ff973cf8e2f1fda834e4fef15f8dd60d8f866224d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_car_workshop_repair.png"
+hash = "ec70224fa93bfc8a5c85d143adcbcf390b1af49fb2018fd8d53f9af313a63d2d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_fluid_extractor.png"
+hash = "9462b61c51cdc244ba90d1eb2e1baa62f16fd2e0867a73891b432eb9bcae1c20"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_gas_station.png"
+hash = "284973c3ebee9cb88ff054ea1b4faec435b68b1a5e89cc4c9b9d576f9b8f759b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_gas_station_admin.png"
+hash = "3015094c7a4588d6b51c89eaf313e54b23bb2e4da1bddee0e30d0aae41c0855f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_generator.png"
+hash = "27816d777ba44c008dba6d5fd7ce728f583223e9f93e361d91ec4c863463b1de"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_license_plate.png"
+hash = "b182d6070228432410efed90014ee49e28a819fade74dffca3f654a7bd3f4378"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_oil_mill.png"
+hash = "accd08bda89969735ccc4c60cb0f59d1764d42702a6092c11e491bc4db635de7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_painter.png"
+hash = "be624aedf429e543e53e5fb9af7054c2c4f26c6ef74f9d4c69658f77b54bc8d0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_sign.png"
+hash = "6935d265f8fbbec959418a6b5d58096a8eb5ad0430d640ba962cbf40f5edbf61"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/car/textures/gui/gui_split_tank.png"
+hash = "16d5867562a95f91ccbee09c701a48d4bf4283fc77e748ccc5661882629f307a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/coroutil/textures/gui/book512.png"
+hash = "16bf5067083d937181f547e34d5a8dcaf16495b25c181617c838e2d36045bcfb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/coroutil/textures/gui/gui512.png"
+hash = "b974d8464624d4ef9b3946caa52eb1c0b41bc4017b9319856eff34dd29ebd45f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/corpse/textures/gui/gui_corpse.png"
+hash = "f94107ff28b5ca4a27215fa0c120f1e529b203e79b568bc2bea555662f63b726"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/corpse/textures/gui/gui_death_history.png"
+hash = "a7d129b15ffd43205429c1d63c24c6454796935d78d5f192b9377c7bcba54f9a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/corpse/textures/gui/inventory_corpse.png"
+hash = "5f5ef6aa28c78f25eb8af4807df7497a577343ffcdd69918e4fbe36286e0370f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/create/textures/gui/player_inventory.png"
+hash = "c50174c368afae433132de26dc5f893b5f399fda814b4e62d26dd2f75684892b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/gui/inventory.png"
+hash = "1ed30e188273989b43427ec7d84c27821ddc30ff1ee52f0df9dad226f94b784e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/gui/inventory_revamp.png"
+hash = "4fb4536133066142bc75ea2ba0f1b9098967d48b5240ebca9a23209cbcb7319d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_back_slot.png"
+hash = "df63a3816dcd637aff32b5928811a98d6c7304295adb6e10c5910ba3e356139a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_belt_slot.png"
+hash = "809163f124de9d0f1af34a798bb4fbee52903915ad8f6faf31eb8c4b9bafccd1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_body_slot.png"
+hash = "1da3ef3895f34fcfd67171d9b19aa956b7c1f4b580f1f3f92e32b2e3bf76a0a3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_bracelet_slot.png"
+hash = "13c4c58337dce4ec44bdec335d8227d58e659c8cbed07cadd6ebdd9e7303dddb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_charm_slot.png"
+hash = "1daa9ef3574ffcad7a6fa4847c90be42adc7a064f51d6e4e04b9b5ede27d9166"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_cosmetic_slot.png"
+hash = "2c31a5bc2ce6547c5fb4ddae2b5054f6ea2a03b321066020fbee8c823ccbdebd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_curio_slot.png"
+hash = "b98387ba1ab09821e2e3a33bb8e32a7d21e944e9a1e5af84388614e56a375f7a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_hands_slot.png"
+hash = "ca73859cef8ec42ca78c22beddc835e988df28bdfc9476fb9db689da2eef10f9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_head_slot.png"
+hash = "527fd4d2236d8cb221a9fb46e45819d7adad323289e015e91b5bd9d756679eb2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_necklace_slot.png"
+hash = "6edc0cfffb1398c713613577b2f221bf6e5124cf1cf7f2eca83d057f4d5d3922"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/curios/textures/slot/empty_ring_slot.png"
+hash = "722ac99329355f5ed941da3dcec0098405cd3d453b4267249d7b4e988c983511"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/immersive_aircraft/textures/gui/container/inventory.png"
+hash = "6d161c315f323068120f3281df15eaa82589b60731262664816401e20b65c9c5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/bookmark_list_background.png"
+hash = "d3d8381f53f4418560dc241ad5b23eb175731b85b0db30efcdcb5ec979665503"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/bookmark_list_slot_background.png"
+hash = "9e8d2a38b196deb0669599853431054b00bd5d2b7fc9da7bf7ba43d7d63363eb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/brewing_stand_arrow.png"
+hash = "e881279610da29316b3163b56ff46a95b97e48e13252390745ed00d806a08a42"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/brewing_stand_background_v2.png"
+hash = "14a560330ad7485079076c7a1c230e378b9dda7ffaf84e8af0c82b6b921e31d5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/brewing_stand_bubbles.png"
+hash = "290496d208fa06a0df9604682887d4b546ef58bb8e219e6e6ec18ac1b31b4f6e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/button_disabled.png"
+hash = "e28808475ee056fbc76fe0522d91f5e42d35e4c7f40464f9868631653b2f0abe"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/button_enabled.png"
+hash = "1cee750b459b81f41b10d93e5dff1056c47960d9d4bc42c0b2898828a2eea542"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/button_highlight.png"
+hash = "1a6d3aea961d90e0298cab5b3be5f7bcb9ddc1cc8b6e990bc2ce1bb17ede2d8e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/button_pressed.png"
+hash = "d28b4f1b8ad854f0930226de5fd2ff4a3bfe8b0a2d9616bad3f326fef943dea5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/button_pressed_highlight.png"
+hash = "f7eacff2bed785002de1f9926a2e6d7ca501c1b9db88fbed1283b743b037681d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/catalyst_tab.png"
+hash = "a72caf7458831dfcf48c4727a2a865b28679263aba015e27b4b7c99a1db9dfc6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/gui_background.png"
+hash = "c7a1a1543573e754a3d5cba10a4e349cce05ef38207b8355a710805fff7d197e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/arrow_next.png"
+hash = "d7abbd509702e3421a27c72498bd271a6a159312c366fa10d997f7f58906fd53"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/arrow_previous.png"
+hash = "66f905f360104340ecd39dbc191b3c5726bf1551a268b430161d70c9b3fe511c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/bookmark_button_disabled.png"
+hash = "435a37b5640e98760582b84b6968fd68915bf1639c7c6d6c9873f22338a0350d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/bookmark_button_enabled.png"
+hash = "39e4b9ab98588512d40ee09d364d65162873293e13857aeaf46b1a70c6bc1e94"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/bookmarks_first.png"
+hash = "d8f3c771d9e3dd48aa94214643460acee452ed354be4ac1f592161624f86c551"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/config_button.png"
+hash = "38a768b580ef18cdc64162bba11e816373a8e860e9b2806c1e159df012add1f7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/craftable_first.png"
+hash = "0e1e407b96ee03d8a465dfaafcd609ae4685f6f80561bd99bb60d3d8b6b28128"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/flame_empty.png"
+hash = "50a339d06d8409f6f066986afbeff5747334f764999300dfb8590e1bf6dfa8fc"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/history_button_disabled.png"
+hash = "f6cba04c9cd8e104dd5eb64536ecae651f62adb27aa8620549fd7e7bd3f63212"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/history_button_enabled.png"
+hash = "7312808371f832a34093c60e306a7fef5c4742ddb92eac40653ac773be53d9ac"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/recipe_transfer.png"
+hash = "1263dce908407a9005eba2a10f110a69cc389b363c10c3504b095d0ce7830dff"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/icons/shapeless_icon.png"
+hash = "ec5b0b8bdbc7c2d7200818d84bc9f39d99e8ad2cd9e5865f17851698585dd389"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/ingredient_list_background.png"
+hash = "37658f1dcddb56d3aaf3a6c716864bfd56a776562ead44c1750dd2bb6129524b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/ingredient_list_slot_background.png"
+hash = "780575b8aafc289681cd5b22e4227acf14649e575a9ae9631531f38de9eb8500"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/interactive_ingredient_tooltip_background.png"
+hash = "3ca401dd3bab2d1b9fea39747c5e5ec03f2086b47574421f40b32301f335bf36"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/interactive_ingredient_tooltip_background.png.mcmeta"
+hash = "a719ef1d22403f2aacb702f8f83940449db2d962781ea33e77060fccee15fb40"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/output_slot.png"
+hash = "f8fef15c66fd12fdd6c8f39bea115e890b6a82ee5fd1787af01b2faf2079c4ec"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/recipe_arrow.png"
+hash = "ac2b446c7813c531d480f7de872a0596b5bc62961856f77cda8811c918ce659f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/recipe_catalyst_slot_background.png"
+hash = "d96827094e0e59a568281a1e78c949a857e0ac3a1a7ce66133916bbd9b0e04e7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/recipe_options_tab.png"
+hash = "849096ff241cedcf48f1190e0b0d314cc5baab858749aa9fe1ca7a46237383ff"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/recipe_plus_sign.png"
+hash = "af8df9e93feb68bc7380bc0ad03136bada8dbaadfda266f35b63de27941f493b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/recipe_preview_background.png"
+hash = "63641dfc80c1ad640d91a9e56d18c667ed01f1e2dc92024a35e60838e6eb6091"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/scrollbar_background.png"
+hash = "c04e7a51f7d6868d71954df7c7308f694b84fa76444353034cacba1db46c30d4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/scrollbar_marker.png"
+hash = "083fa7729598bd7d58d55471fda8fab6fe254b17ebbe78470613340beac2c10a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/single_recipe_background.png"
+hash = "c2fe6863e3b883c20d3e6e378f6075745a026b687cda9f38fdb73c204ca6f351"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/slot.png"
+hash = "d7aabad72493dedd5c419f756dda4a8861432eb792665da928ef7a2d63a51d32"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/tab_selected.png"
+hash = "375e6c294b369d46273d77298efe45cde4c6d9011981b411270e724d32bc34ef"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/tab_unselected.png"
+hash = "851152f9f138d8e844507cc70b1f85a072707e2e2b6e21988ca29c0b4dcdfcac"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/legendarysurvivaloverhaul/textures/gui/body_health_screen.png"
+hash = "8891a54298c9cfe6a42713e843bb3f7d679e8c4d41088aa201716861ec61c7de"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/legendarysurvivaloverhaul/textures/gui/cooler_screen.png"
+hash = "d2df72458f3dde82dc4707c5c97b633dedb9ae4fe317ba72d191f9921646da01"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/legendarysurvivaloverhaul/textures/gui/heater_screen.png"
+hash = "51001b8473278a145af2ba22bade9d293977694e1387fb31be94da422eb65924"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/legendarysurvivaloverhaul/textures/gui/sewing_table_screen.png"
+hash = "b7db70c84c8a96c8ecfa1f55d9797eb20ae734d2836e7fc416e15a73b97fc0cc"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/amplifier_contents.png"
+hash = "cd4d4a1fc209a4baa6529107fcd40842e4472e28b4df78dc786a46f6709e8519"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/amplifier_entity.png"
+hash = "04c84decd2ecc9cb26e6ab22b98d336d3f21741928219fe8097a3aa5add7503c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/amplifier_off.png"
+hash = "bf0d066dc78f6be7657bd058c0a48555348a668ff342234ccb5a36add3cc6d2e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/base.png"
+hash = "de6286f4e95d74e481ab8350dc9c1b5fe53667bf2efe036c920eec0fd82cd7be"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button.png"
+hash = "f69efe2d049fa6e97d69397b81bbdaba00de1d5f78f4c68516e356007a8c8768"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/auto_eject.png"
+hash = "a2202517124c3d73c8b0487d9d709f81369d904c8171ca61b055c96d57e95e50"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/auto_pull.png"
+hash = "d6b2d7916a8e7ac5020821d3682f7dc0f73d85ce963561631a49c7fbe60ca977"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/auto_toggle.png"
+hash = "320565445c2ccc2ff3c26336677d779d908a1c65b9d2d9019c0f4cf48f513c94"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/back.png"
+hash = "1a4551a889d69c458b082a5b8c195d3c073a3d0ab5996fa79bda78602d63665a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/checkmark.png"
+hash = "cca39f1407fc6be9fbe401284e7c67346916b576dacf5b9e2c71d0706a6e5069"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/clear_sides.png"
+hash = "6cb9713973700e06b65ab9c041cf4fcdc62401d005d3ddc62f346632ad628608"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/close.png"
+hash = "df0cefe2436f8cd70290b8114b2f61c837e4ca486e4a4fe7e20582eb31ae1757"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/craft_available.png"
+hash = "4573261758db54f5f701658c5feaa52a69387ef9a9193716305b26642327af91"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/craft_single.png"
+hash = "d447d93bd6403e2d09f20a9dea7426fd032b31f40879340cc1ce21e1e98c6043"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/crafting.png"
+hash = "b816eaedd23a68b69ffa21ad129fd7326d56673fc4550a6bd1083725b309af68"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/default.png"
+hash = "623f0ed99ab68cffc0f7943e7e15d7550809b2a75ed01110b416928ea82ae71e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/down.png"
+hash = "4824d526f52d218bd1c618150bacda597e72399d8702e0764ebbda846472bdb2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/drop.png"
+hash = "badd550670ed9f0cd2de9e5ebea63c3fb33ffb85549906ba8b4fc29af38fb9a5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/empty.png"
+hash = "a67ae49f82ae81ab44fbd22595b17ac9001694a6028567270ed53902a3c9b055"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/encode_formula.png"
+hash = "2c86e84cea312c5572adbf7a4117026d4217e72ace04bfadd74e5a3333aadc96"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/exclamation.png"
+hash = "064f1e3fe3d86296d09762e10c0145fc4fb65af82228408b0491cd410690d11d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/fill.png"
+hash = "8eb89f0271a61c29f9b755a83d148bfd71370b7907517baa154e1f798e7d15c3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/fill_empty.png"
+hash = "fe3cee380d2c8f70e9b83730cea4a8524b2626664191d1fa69c4cdef6b2cdaa5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/filter_arrows.png"
+hash = "4efde506bb040f8bb44f6970e47afd69670770f78a563996e713ca3a728c531b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/filter_holder.png"
+hash = "d329d078a91dc504c33c19c7e53b6dd234543f9454483b3e76610076ac5cbc38"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/follow.png"
+hash = "60755d1a238b27f69d3fa13856083749abd301cc232e297fa7c6b6cdea330ef7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/fuzzy.png"
+hash = "1477309a2ee014e9b65d12bacd38199e13e4abf7864813057fa744303148c8ca"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/home.png"
+hash = "b01a25c0ed440091e7516dc787d2ff3da0eba5e8833965b6bb41e81253fcb1a2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/inventory.png"
+hash = "1b56f26c4a0dfc58b3929e5175b0649c587a60f88819aee4c19053021d04f971"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/left.png"
+hash = "b64cad0abe45dc32dcd370082eed8d132642ab94bc10ee82f5501b3576c081f4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/main.png"
+hash = "b5e9a5afab311400de6f99127ba8eaa96a3141e22dbffa971eff6670b5cbb630"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/minus.png"
+hash = "2be4d80aabc2ba28da763c0817163d438ebea5d770cbcaa48146a7a5c3df02dd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/plus.png"
+hash = "b0b2b4a37f9262223a856189df39fd6040a81853f20b0d875615ae441f865c0b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/private.png"
+hash = "f6ad1f7ef0d3bb2af2700315721d942a01c5d951d9ab3bdcfb417c2c08b7236b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/public.png"
+hash = "9b5f4a7b1f32b5070c12b9aff3a3bf2bf8847b7b2f9c6c6d710ca39d1ea2add6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/rename.png"
+hash = "8b610bf165dde4a1ddaece6fa83ae286be68ec5a85962900b71487b487c40413"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/repair.png"
+hash = "9d1c0816c43ef54008d6ac7b9c77f4c2f4d3844617829522de91af4ee47e858f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/reset.png"
+hash = "b31b20c7b7f950aa95855fafb9e1ab0ac7984d5649ff24dc2f439e7370089431"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/right.png"
+hash = "2af390ae0fb729e2304fdc5ca00ef14a366cb9aa36ebde8d4e46fbfe566b0f85"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/round_robin.png"
+hash = "abe5f715f2974b0fa790fbb4ebfab7b2f19437012e9d52862e745c06b9c0e3e3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/silk_touch.png"
+hash = "600dc94603a3604113a2bbec31a5f1e98897b676f4843c5c923130b9ee59afc7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/single.png"
+hash = "d628fdd2849a89d5c768526783788c9e372079a5a767c44456a5afcd964e91b6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/skin.png"
+hash = "536c1f37072d9103e0ebbef23983d61d6b33baa66f945018d5e0948370446284"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/smelting.png"
+hash = "29653d6d920c1fa5c579e1e98e2fbcd740851c6ab11ccfbf34a48f7d752b0e8f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/stock_control.png"
+hash = "4a7f3765cac03dbc4b6d29e50b8afe696151834cae91bf3cc24428277324a1f2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/toggle.png"
+hash = "08fbbd0a631539ecfb49e304992633a2b415c9233fa0a6c45a3abc8bdfa7b3f4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/toggle_flipped.png"
+hash = "a547033f5bae5a109d1261c0d56839f63b96d367a32190f92d4a99de9d9cdee3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/trusted.png"
+hash = "165efa39fbd82fbce5e8eb3eccee01643de8f9cebd07ade1f53a0676e9975ee0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/button/up.png"
+hash = "4c849255bebe0c2310138b0afff884ae125b43f7a4416b52921fb1f7f222ef69"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/configuration.png"
+hash = "df85b26a27bd2e1497c0061675b9351b930f60b654a08cd5f0802a4f89c14569"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/container_edit_mode_both.png"
+hash = "2f6c62b60b1b1f7942fa0663ed838accc6e822a25d74a55c4a94f213a759a9cd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/container_edit_mode_empty.png"
+hash = "4941a670731d8692ca83703933914d1d10541fa9edbfb33f59250dce11a69866"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/container_edit_mode_fill.png"
+hash = "88da8ea2018de13914adc0f8e499d1fdaa1b4007f96c298beef6b7148409d777"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/down_arrow.png"
+hash = "05a7bfa6861a7c808b2d101eaf09ab7d0fb81195b8c05b27659637c764ac6dfb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/dump.png"
+hash = "b376d3e90ccb1e91bcb42cccbeb22a0d4ba4913fadc95de80a7fe8a7af09e9a5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/element_holder.png"
+hash = "9c26b5239704594490eb651565715733d29db208232a618bb9e25f7831c04e73"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/energy.png"
+hash = "5c949f542d88bf8727712e9385f264800f8490b577c12adb7844a54d669b2cc3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/fluids.png"
+hash = "3e546562cb9063a28aeca6fac62fbbc563163c14c9acfd276829936c4cdc3d69"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/frequency.png"
+hash = "20d64dde7b6bc31c0f4e9521545c1cec4877124b72e91da7677f57f195d9f8be"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gas_mode_dump.png"
+hash = "e21ed3c7539877b0a9d2527d70a9c926dbec700d4aa77a2c6caf22646bdb233f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gas_mode_idle.png"
+hash = "d7506f6e63a167f87be30fd4bce6c93cbe0f96d54508cd0cf3b8c0ea904e59b4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gases.png"
+hash = "22e0786649bf2b67673fbf2f288135a78f4ea6a8e138c775153db778265da32f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gauge/medium.png"
+hash = "379fd9bee0a4efc72969f0241860b2c7f88966067f7d123f53e07518497b358a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gauge/normal.png"
+hash = "30cd541baad841f64b3e8d68e61a3d3737a8c7a1a2fe0986472439f98bf67172"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gauge/small.png"
+hash = "f9f692a3474ab0da682912222ba56a6902ed161e0042dfeeb0edd616502db385"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gauge/small_med.png"
+hash = "f4fe1a472de6f176432912185013b559dbf3914a1a96769c47f69dbb98c84706"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gauge/standard.png"
+hash = "302a75ebbf80776f452ab70a692d2c2cb24d410ce1e82ade4fa2ef4e458d3cf1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/gauge/wide.png"
+hash = "d597c433b684430985e8a5e626516c6b8bf7057eafc98105b9827cbd2d8052e9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/heat.png"
+hash = "70bd3d6a24d532ba4cde300672ae3d0ccbd96c844df5ca2fef1e035be3d44134"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/holder_left.png"
+hash = "e5a38a49885e71db433c93681817424da5a976b5027518ecc43bbb1313d06899"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/holder_right.png"
+hash = "2395553173cb5c6f688646ba8157574a60fb8b46b3dfcd924c83fb819d335e0e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/infuse_types.png"
+hash = "84ea4aa1305a408bcbc6dc8036fcaa81d56421ad50499ed392403b6fbe1e7e8c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/inner_screen.png"
+hash = "a4236e8baeffb6452e7fd5bf77b1ff227ef89971abe131fce081d7f61552d547"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/items.png"
+hash = "45ce0d64513c8c339531923e93f6a0260baf1c46c71b60e42e8ac0a3399015db"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/module_selection.png"
+hash = "c3f3f665dc106e5f17660ca56859ef93f7db5180a0c5c28f68ed17316ea420e9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/pigments.png"
+hash = "1e8ad4e533cee77da3c1e9d5c92e2d24cb5cc4174cd45017c52a233be130ef4d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/private.png"
+hash = "2a2a3280c819194c0fc132129f5ac9937e9eb944379d2851620f4a2de69ff88f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/bar.png"
+hash = "faf89978172213372d0c81620ae2d722522cf8cc2865bb8a0d17abb7ad98bca8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/bidirectional.png"
+hash = "2656a8785a6c3bcc6b02373230a880712951c58b0d56c6e87a6f24e837227806"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/down.png"
+hash = "1850ac9d6b41343020e0893b721ddd314b6e31866b0238ca8edfec94baf21291"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/flame.png"
+hash = "cd0e89079a1c7d3221fada8607f214b8acebe622352e9a51ceccac22115bc308"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/installing.png"
+hash = "654cd45e6bcdaa127477280e189c53bdadd4eacf45c615f5c94ce46d525d19eb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/large_left.png"
+hash = "ea9c1cea60817d1b4c73606a560409fcc14a28e8b594df9487adbb7c627c4d0c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/large_right.png"
+hash = "15bad839c40f71d62512ca296d99bea89c76381210d58eed231b4f914e340a25"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/right.png"
+hash = "dadd4bbdb19122ad6150e8fa8321827426870edfc33bc1186673a37c6e01c5a4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/small_left.png"
+hash = "39738c683b86670424c0b325abc62968707bac57b487599c63b9f8faaa67fcf7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/small_right.png"
+hash = "a33e1b1c1e8f414f064ebfeab121465de11ed22c1257f386567f9f6547748e20"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/tall_right.png"
+hash = "8020e7f8c2acedb15cf66c258a83f7312d63f1e46052611fe21692cfe67ccbb9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/progress/uninstalling.png"
+hash = "5fee37bba4839de599393147263ef16bb65670d4c60227738e2ad1c780f59fc8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/protected.png"
+hash = "f877d45cb84ead8cade7060ae85f7028fa7a99f5bb91bd38954315c4626657cb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/public.png"
+hash = "9f06a7e3174ac3ecae1b764fc41cdb35eb88a9efca46e6c737762f6ae1f07196"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/radio_button.png"
+hash = "d0acbd8976131b4a415fc1e46cdb57e2913795e1c7e606e64a576485ebe536a9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/radioactive.png"
+hash = "51e6c8687165c218dde48df93e8cf218760abfd003164ec7e548a8c75deb4288"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/redstone_control_disabled.png"
+hash = "37542812270e4b49c233661d0848953df13f0d48d07ac0452c6b18e5897d7782"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/redstone_control_high.png"
+hash = "f830db774d6aaa70567f81c7efe658b525f2c4cc5f75d1d04087305a0349c5a8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/redstone_control_low.png"
+hash = "98cebe28a70e54270dc79efbe1c54d9c6abe49c9d332555de2a98246d2e7e690"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/right_arrow.png"
+hash = "e2cb77421ef67ebad614f6e0badb08265f786adf81ab2db266e7353385d979af"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/scroll_bar.png"
+hash = "a5f6a0e0a8a924516a1a4737857e26599456767f4e3db0c1a670652ecfbc3f16"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/scroll_list.png"
+hash = "96a2b18faf760267ce6cc5f0d23b0030086ffd1cbd51737a9ee48b5eef9b2bb0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slider.png"
+hash = "34f1233aed52e329cd0f3dfabf20a3c56d74039ccab279400be5956b00d6ad56"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/extra.png"
+hash = "8a685e69da4b3c5f7200d43d1452db1d7b3a1bb163856e04d7cbd0104c68300f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/inner_holder_slot.png"
+hash = "d91c1e25ff9d6c2631ac259babe9b3f62fc8c9d1cd57542d795f1ed7b802ed58"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/input.png"
+hash = "4ad55537705f24946e98bfdbb7c1298acf4b0dab413e01a344e8637aafad800e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/input_2.png"
+hash = "95a0296f15acc06481e5851f41cece3ce2faa6b7494c2530182c85f4d508428f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/normal.png"
+hash = "2ad3f7e8a59ec521cd1647794149f5c4eba14b2886a5ce54a2c3503432be3d25"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/ore.png"
+hash = "aca342828fc4f6beb72e95bb45bdebc2fc6ecd6f056f14614a755203f1138c29"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/output.png"
+hash = "36cefddcaf70769de5bc0f868ee118c8e3f62afd18a0cef925c179b3dac5a39e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/output_2.png"
+hash = "a537a702815d4f617b6884342c651349000adc68a28fdb3a9b983da82b0b0bcd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/output_large.png"
+hash = "735c4febc2f6746015a9084121b40453f3382faf340bde046eb123d29bfa1e0a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/output_wide.png"
+hash = "869f202624ba2bfe2a5b0a5c54bb9ed9f5966a86d5b54070f47a9f85ede454fa"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/power.png"
+hash = "1aedf71b411cdb38ed4bc4ad15d06c8727cac887b8068b3e9bddc95631be2426"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/slots.png"
+hash = "b0c10736b15055ed25dcbccb18c2d85507b354dc4c40b2dfe044e2da2d210565"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slot/slots_dark.png"
+hash = "31fe38c1de4b0344b4253db4e6ad35b70d6c568d986ba24c4a77ceac527e4864"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/slurries.png"
+hash = "0d2f3cffbab513d1cec9494bcda91baa1f50ec7fe48cf6c8e3bcf54484d4c05c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/smooth_slider.png"
+hash = "c985b05003005906200aa97c46eb886efc2c897cd1573f79681456d6703f0ce6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/sorting.png"
+hash = "90f4243a0187b330e9c8e12e05aaf99a2ac08cb2d16ecee5eacf8dc8a79caea9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/stats.png"
+hash = "5316036fad8a41d0936f9847fcb8232dfeb79b38b785dd3b252e0b4c8feb505b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/tabs/energy_info.png"
+hash = "e94563ba2340608fe5089495fd41205ea02d98ab37c490447c10fb1f6ed58e28"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/tabs/heat_info.png"
+hash = "fcee69b798aa05ec4defb29b664e2144bbb45d1f2de352f1e8bbf88dab63d35a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/teleporter_no_frame.png"
+hash = "47216a3b3fb969bf10261c372c73a32b9ddb7d76bee9f50306a749b76bae235b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/teleporter_no_frequency.png"
+hash = "45d034b5daeac930d9e5b8a5fd7f3f64a3ec5aa9a5af95c603d63746a435396d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/teleporter_no_link.png"
+hash = "02ab448131d9d491649b515b1422c15135f97dc59c57d62de76132325d51237e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/teleporter_ready.png"
+hash = "5ee68584f3387edf4b07949bd3259950fb1d0fd4695f235cde2a48c0fd4d78c4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/transporter_config.png"
+hash = "3b283d1676d2b9a85b05f88df920c8a538f3b9544a14d1f90dd0721fd0d15e75"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/up_arrow.png"
+hash = "26f392458acd6d91cedb530052e306fc9806d1228db83f11e12fce5cc6e2af52"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/upgrade.png"
+hash = "593b876df49463f2d5f457201a79c768b7ee08e460b1fc7b680ac815e5c6d964"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/upgrade_selection.png"
+hash = "01002d22d1eb7a345cd20097262c474ed1f874b8daf26b0d45b2ee275ae13284"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/visuals.png"
+hash = "cb528b0cfc6eb124af3edb3d859ee30a6235cff62d02696e74f27ecbe06727b9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/textures/colormap/gui_text.png"
+hash = "ea5821fa0902e671ffcd9e0fb58e922561df40151bbb6c212c1d8022933da15d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanismgenerators/gui/button/reactor_logic.png"
+hash = "5ea3f3963c9efd7485fa460a738a9c0cf9ad79af3c31ff5928d61f9b8723d704"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanismgenerators/gui/fuel.png"
+hash = "fc71d221bf36df01805c47e9a275d3cc42a4f0222234e2735bc683d6e40e32c8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanismgenerators/gui/no_sun.png"
+hash = "58776ee2bc2a9e4b25cc0f9c6b09ad3d16fae5021473a0172b18460c453e6855"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanismgenerators/gui/sees_sun.png"
+hash = "4b4573465f5adb0ce9510b8775f07e7953f9d0ee04c0cfb6d33ce422971aee24"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/shaders/core/rendertype_text.fsh"
+hash = "6dc64d67b2b826cc28be33751fb1ef8861cf4b00c25de497a1c35aa38b9eb977"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/shaders/core/rendertype_text.vsh"
+hash = "a82bf44e65462a3098f0d6f8e94267349efe567fb2c25b658d019dea56f0ec21"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/font/ascii.png"
+hash = "31b85e254a350590fd312e8fa6c6d7b9b75de2db5cbe937ec1d84e0821cf761b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/font/ascii_sga.png"
+hash = "b5c6377357af30804473ba449e43779df3cce82dd557811e3bbd788431e63465"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/accessibility.png"
+hash = "bf836f78c3d66e6bc38638017ec35e7221597c6044c5d1078ac3d6b916db8597"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/backgrounds/adventure.png"
+hash = "867cd26ccb810032fad556f43bdb4eda84239a4af13750691642e3f7eb43f4ea"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/backgrounds/end.png"
+hash = "939fa6b1e6cfa5a84e4acbc529e66f93d67afdb1043605732df509d63b4dfa22"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/backgrounds/husbandry.png"
+hash = "f02fa4bc32b9fb9a095cdb6b176e6bd2a0623db878687d1719807654ee17364d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/backgrounds/nether.png"
+hash = "20955da3b5253a434ac027e08f913f5f9866daac312937bf9d5752a9ce8c0cbe"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/backgrounds/stone.png"
+hash = "9f7b3de7f22eb96892d3e49132cbf6a3f093b5078a621fd973ef52345effacc4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/tabs.png"
+hash = "3795ea8f64f4341c0b4c052b373591d1d698e79d01f580494d2c627e6491276b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/widgets.png"
+hash = "d05fa210bcc9855194019206c21eb6a2fb6de5d058dd02ecd39fc61c5e00e4d3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/advancements/window.png"
+hash = "087cf578088c52c69310fd64e7063801c6f22ba1e9375a5ff65635c1f3ff0fe1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/bars.png"
+hash = "6556f20427df98a8fdd22727d57fd5b68d1b77c4f8eba20cfe05c1a089723d24"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/book.png"
+hash = "e65f5d28e666432e3d36d8888e7922619098a79e9b6c1e86aa5e078e59bc4dd6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/checkbox.png"
+hash = "fb4ba53d4afff19f053ccad970deb21295316ced736d3e1e2f760a717b4abcc3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/anvil.png"
+hash = "607c4dd52820ee2f71ad084b17d437ec3c3670c8c204d705ffb5dc983503d7cd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/beacon.png"
+hash = "596899b9ba2ef534d16d3c3c517030b26684c38b68af36efdb556db6bc5edbc2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/blast_furnace.png"
+hash = "0e4a68d78925cd3ab54af1eb0dbee44dfe8e57dc945b5d625a5c6cd2a9106b48"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/brewing_stand.png"
+hash = "3a0e6e78890d8f6410fd377a082b63a1cd81c40b6d70bd435ed5d772cf76bd2f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/bundle.png"
+hash = "87a117872204a1f3d15f7802d12d710bedd32bbb9bab70407d7a8ba84aba6924"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/cartography_table.png"
+hash = "ccdb60cb18613c376620edd8f43c8a75df766d5ebc18078e115a63b9e00e79e3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/crafting_table.png"
+hash = "e8ec1875390fc45731540d4e19cdd46ed0eb51b41b682efb943bb6130f347b0c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/creative_inventory/tab_inventory.png"
+hash = "fd89e49fb6b15244e3b297da71cf91266f9d01357c4f7e8291d90fd21f78722f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/creative_inventory/tab_item_search.png"
+hash = "812e8c4f38bfa4832569ca58e13362a34c3978cd026e0322f0d9dfae3e79b92c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/creative_inventory/tab_items.png"
+hash = "d8c7ac65ff3b6bd68ebc82a61989020af63347610f279e0f85b4401aa332d8ca"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/creative_inventory/tabs.png"
+hash = "c4b86db80fb959f735723e4c9e6b33f33f8e81aecd6a4badc14415a840f76144"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/dispenser.png"
+hash = "d97d733061b12d85bcd673d8572b3d6aee6b87c79a29c638cb3b35d2cb84b633"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/enchanting_table.png"
+hash = "c3b34b980d68452cceea78ed53728dc23784baad936838556f1ab45bee8ca6e5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/furnace.png"
+hash = "d4ef8358f5f309f1e710734af34559bf17d49177b9035458c55ef5e78b823660"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/gamemode_switcher.png"
+hash = "ff13d1fd4245d4b736cea8546f7ca5eb4347b553602fba5b85166d1b8ccce215"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/generic_54.png"
+hash = "52b20c48190f56eee6eb0237738a149cb62a052f359a851a492af6473313768d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/grindstone.png"
+hash = "28d344d2985e18376172c2052d6f67be83c10ca5066cc5ca5c9a0cfaac2c8898"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/hopper.png"
+hash = "e5aa583655c05fe91123c2b3cf295092c757ad4d09685338181028cae04fea14"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/horse.png"
+hash = "41ff06c98403df8bc2fad5ae5043f5c9aaa7bc0254d9f58f05766d0c0b366b7d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/inventory.png"
+hash = "62793200eb35e7888b8583ba064f5045be0ad78e5ad861d7cdc85503c554fee6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/legacy_smithing.png"
+hash = "d89eb56a7be67e11d1f67c59095f13d8fbb3c721bb46016d388149fbeeae9c16"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/loom.png"
+hash = "fe4dcb92ea65f2a030417128ec8bf23bddcf25f3cee8c7e17c26e240f63cb472"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/shulker_box.png"
+hash = "845d19e0afdd8f7597c9e472d7cb93f06b92967f923e4d3aa62740829f1f9bab"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/smithing.png"
+hash = "b4bbfa4ef3db134ab6de92cb562b898215865725c62f3efbb0cf8e7ee088d8f8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/smoker.png"
+hash = "6ef420de1d7c18d0a9b31701e9f4d0182662d0f7c1d2e1d7a642c6986cbec7df"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/stats_icons.png"
+hash = "71c287f688c0ca2b42865ccff4d3e7260c482de419c4a06fae6e5247e0445ffc"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/stonecutter.png"
+hash = "893811d3a335e40908c96401be92d99ab6a138e8cbe0e6e0954ec3beaffa5577"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/container/villager2.png"
+hash = "40d936d03925f445fe1c6f640d6834a95494636977df3bd29dab2043f155c997"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/demo_background.png"
+hash = "01eec8f1552800aac0d0ca234e89054aa7e25fd06cb165d342a73d70dcba04e3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/icons.png"
+hash = "3f385c98cae4404cb5a19ccd06c4c4673d246382d9c5e2709f4a90fc4b222bc9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/light_dirt_background.png"
+hash = "87ade023411967bee82c665071b4fd85ca349fe66a5bd735a84452e4ed16a8ae"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/options_background.png"
+hash = "f797e68da7118a95bca70f037a467b36c3d511c26f789952554bf341e4b1fbd1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/presets/isles.png"
+hash = "8ba0bcf7075462bebede3320093e33a817fce9b1c69f411d8b32822035964c6a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/recipe_book.png"
+hash = "3133ad33566ce8e4374dfefeae95134ea8d2b6856bda7a9373ebcb3f740ca92c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/recipe_button.png"
+hash = "b249667703e51b1a168c303eba1d18dcfa032e2062764ca9a53901d53320df99"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/report_button.png"
+hash = "dc17587fc88a323e8adcae4180af7f71213fbb6d02b84620beb7e80e723f07d4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/resource_packs.png"
+hash = "b5c1ae55465f1e364a96c1cf65139871a8df865238eeee7e65afa511530165a6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/server_selection.png"
+hash = "ae6fe742ac537412bf1a689c5dc94dd67ebf6821ceb38db0e2eba30592360c4f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/slider.png"
+hash = "ec4b644d77c74893c9a1427e4e5989e89c38a2775a14ceab5253504b078f5dff"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/social_interactions.png"
+hash = "e7e8dbb56a878ae54687dd90aa04c32ebfe4e62e2562e8712d2e0d6e1b9ea991"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/spectator_widgets.png"
+hash = "1e540bf405e626b6625e4d248ef84fcb441a108fcec7354af7fbf03ee3b8b159"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/stream_indicator.png"
+hash = "93bb0f62efda268e780b623efa325191de74ade19d43a22a69758569d4eb9f75"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/tab_button.png"
+hash = "952e7fad3152bf54e41dfbb787ac702133b33590cc61de5ff0539a857f58cc19"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/toasts.png"
+hash = "6effbccc2085c9da46043dc8d301235b88e5598d691050d9f18e9d8f78d82440"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/widgets.png"
+hash = "34a36ae228a08acfe07a68ad3bcfe07c1cb8ea231b12227325802c62c4752b9a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/gui/world_selection.png"
+hash = "21a10ad7c8a315a37c03554e62b3df40583b4a2e3de94961f41434fd3e371cc4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_armor_slot_boots.png"
+hash = "c5fb7535020e08967c37a216709faf1b153fcc8108e7f1f15ac406f1e64c1e82"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_armor_slot_chestplate.png"
+hash = "75c6c3e3829a316fd1283f4050ef0d98fc75651827a6b264f4900fdbcd47fefd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_armor_slot_helmet.png"
+hash = "7c1907ad4b0af99a8b03a6e29d092ddb417928e7f6a530efff54334fbff1b531"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_armor_slot_leggings.png"
+hash = "26705e259b2cae31e1bc4df3c1447b42cd68a45769afe58b7e40279ca369036c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_armor_slot_shield.png"
+hash = "3440420e68dc32be96c5720639fe8152f8e382ca519dd18a628af0806f4f4bf7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_amethyst_shard.png"
+hash = "2279377f1b3441ad1b1ccd48be7d1697f1bbda08b59ca2c50b59dcb9a95fdee2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_axe.png"
+hash = "fac81dbdc9dbf859b523ebed4f2b69e11780469309e35d07fdd1db1935ec5c04"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_diamond.png"
+hash = "d099583df55f4fe408b0bcac667ba1b51345685e222399f5fc92d32393b7e42e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_emerald.png"
+hash = "88fefb7dedd5a91f424f460565dda6480b5d889ec879d87bf2b825185ccf0541"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_hoe.png"
+hash = "159fb6c7862528abc81ecc41631dd4dc5ca74f66c9ec5961b966c6e5c292ffff"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_ingot.png"
+hash = "ae12abe0358f4cf7092b7c1acf66e1802ebf3b26f533df58559e046cdca5f51c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_lapis_lazuli.png"
+hash = "ee35cdb44b124e2b8ad2be17cbdbf156745b46b159d72eb4fbb1cea6ba7a1efd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_pickaxe.png"
+hash = "ec661b54c796e423aef01459b1981c4243301c620b948a17b89db694e1f8bbe6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_quartz.png"
+hash = "f70e6107bf948ad376fa5980122dca9d90298bb4e2bc085b9acfb1c0251b164c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_redstone_dust.png"
+hash = "fb3b0cab1bab63dd5800c2429c894862a6bdbe5040adea6dc33e94be1c6de747"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_shovel.png"
+hash = "71b560b9c3f7245f3349cc05a6208157ff0b238a5d318af4e4298b1503e9959b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_smithing_template_armor_trim.png"
+hash = "cae06720c2370e0559bfa4c94e89601dff94892940508e9a57982b84b44c52c0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_smithing_template_netherite_upgrade.png"
+hash = "3d7a034b0e2fef895144882bffd1cba7a3119ec7c5f7b659ad92cbf8e8eeb3d1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/item/empty_slot_sword.png"
+hash = "022acf65eac4fa42b4fcab82e1a19e37e01dcdd841a42af0b26f317b3d3b5688"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/absorption.png"
+hash = "9777a0dccafae69124a40240a9a971191809c2dd1dc44cadf62caeb13335c4d7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/bad_omen.png"
+hash = "48e173bea23857ea14af4e02a1036ab70b871bb960dd12d8442ea923478ae260"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/blindness.png"
+hash = "b990bff15dd463a8ca5d6ffd541405a31e65c40e24d2f0ce58cb017a1f2020d6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/conduit_power.png"
+hash = "12bae767054b8a2464e9d48dd4b6451a3ec98df64ca5bf7328158c03e707a028"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/darkness.png"
+hash = "5a66124b5674801cae43a9573cdc8005439551248356d49e7520e490b03cccfd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/dolphins_grace.png"
+hash = "d33f1bcff4ad26e477c66216150d14b5318bc3a37a3a3d0e31f5c5dede1620b5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/fire_resistance.png"
+hash = "dca6c8fcff19e6fecbbac5e6146db00a7faa6a8c46433a01dd2c729c62adfc3c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/glowing.png"
+hash = "9189bde8dd46d3db8ee9eec752352b0f9ceb0a4254a5fecf6c83a0268762a2ae"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/haste.png"
+hash = "c12c0584f1009efcae086406616267afd4d8119101d690611e57d19dc3daab88"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/health_boost.png"
+hash = "ae89f614721fe9efb06a03957ca73de92dd14485450ae669c30444e84fbab5b0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/hero_of_the_village.png"
+hash = "1a64db9b999eaee031ae6acfa612c755537e583dc95da8d2e55f0968e3455317"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/hunger.png"
+hash = "c7ee556ce42c75a4edc48f90972af31ba0b76452b9ab8d1dcbc73bc2c07eff29"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/instant_damage.png"
+hash = "1402bc7afbab1e380f39d7b052422f280ce3f8d29c67423fc307c1b56400f17c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/instant_health.png"
+hash = "4f95919cf671b33f6c413688c82733b300c60ae7613f818be0baa20a082a6e08"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/invisibility.png"
+hash = "f9ff9e07b4261f9ab4195614444b8cfa58d439ab39d7b537b061122be758a2ff"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/jump_boost.png"
+hash = "3cbdffe3a2069222edcdccc1e82d9ce6c40131ef6f77c7578cfae627cd823b49"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/levitation.png"
+hash = "a0dcace6ead79f13e23bb4cf515dd629653c2d4025044725b7181722c5e90e14"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/luck.png"
+hash = "5e8ce8f232e5e0aa64ace78ca13da2aab3ff425449ea2323d5dc78400291f3ab"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/mining_fatigue.png"
+hash = "f0cb6a1231181324af60364131628f71688a0747f9f7d6d875a2d81308d99cec"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/nausea.png"
+hash = "50569784338ba6a9597a15bc3db43b6f043066de73dea18393090c4eec75b8e4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/night_vision.png"
+hash = "39f737964a79ed1b7c2a70a6b0057b60c4f91235cf368d1727fad8c7ab145f8e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/poison.png"
+hash = "6af75e2fe2657afa0608b6183f90fa36a3156ba8c89332a4faa7ed182fbbdce0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/regeneration.png"
+hash = "1f853797e47d310da64a498c291f2a2a4db75523db7e6a1d968af901164bc339"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/resistance.png"
+hash = "150841bba63864c41d8bd82651fbf23ed398190ac77a5b47defefab90875e284"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/saturation.png"
+hash = "14f13f08dc162679b0d8a328027c9773507e504e503b7056710f84b05d06feb4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/slow_falling.png"
+hash = "8823bac94c594b3148dcca7faa9152f731c4e751d09d49e513445dcf862f070f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/slowness.png"
+hash = "cac5157d5c6ff2c0e22100148b3008d825e3c54363cd03eef33617527f6175b5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/speed.png"
+hash = "78826fc73a87d37cbc3915bf0cf9798e5566b9fb8105e99c7546cff4f5134211"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/strength.png"
+hash = "bc9adc58ce8ec9903b874efe25d724a1da50e441407c6dc680e6a5e78d030289"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/unluck.png"
+hash = "2612ff2cc2a6a4827016a4ae66f3833c60ff795dcf20490738505a1945f59387"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/water_breathing.png"
+hash = "35d0bcaa8a264e3940bd967d6d8bc2b07dfc416de3515521110b2bacfdb06690"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/weakness.png"
+hash = "1166a40343f411949d0f6d768c0aa7c6fc8842b35302b3cfa77ef795177a8069"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/mob_effect/wither.png"
+hash = "d6904c767de0cb1945d514462a75d73afbe88de0e989ece6254fa803d0b48713"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mutantmonsters/textures/gui/creeper_minion_tracker.png"
+hash = "6b782e13a03975af63f5c722f25960f37bcab280f927d1c98a8696ce3af699a6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/accept_icon.png"
+hash = "3a04ee857c46c4d22a4ec61e5469c9f4452b18c4b3fa30d0d30508d8b9b81499"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/adventure.png"
+hash = "bf1c29456591cbd9347c73e3476df8f1d7efa081196cabb7553a172f29caed04"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/cross_icon.png"
+hash = "71cb56145d7651d52f147b3d3c2ae554c24e05b08503b2fffc770480f6b23cf1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/cross_player_icon.png"
+hash = "a4f17819f66778686fc56723fe851a1d53c9322bde421ca7d2fa60c18fabd28c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/darken.png"
+hash = "dc5687b50f70cb95379bfced5a0eae768dd4382cd6b393ee77d65bbdd6373fbf"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/empty_frame.png"
+hash = "929770adef3f9746580cd5ae5764ce41715368b127d2283b99108c594977812a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/experience.png"
+hash = "a172dad76bf63731eacd3637fa1adece0c13e6b93b9a1e27c8c9e39c2422745d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/expired_icon.png"
+hash = "ba200dc42a30b107531faf16248c461f0d27c06d8d55c62f552e0a5011bc9667"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/expires_soon_icon.png"
+hash = "81b2f8471a6448b35ee1f8a28d1955417e625203ae8ce673e8515282467fa335"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/inspiration.png"
+hash = "c9e0c67aa6443afb4d7c8cde1c6e0e617b44eb63aa554923c83a3abd1f96c678"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/invitation_icons.png"
+hash = "a9ebc463f54c7b93ae4ef7cf7f8ffb99ee5d6ad4e348f9538359646d6fe22c4c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/invite_icon.png"
+hash = "55b8dd205cfdc9710c0b3606827c576097abbd81c1e0fa7a77ced26da53deb8b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/link_icons.png"
+hash = "3df4716729209770d32de580e4cf457697087da0cf7fdf3f8f21170660c385fe"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/new_world.png"
+hash = "d6a526b4a941612f5138188cfea241360c744c93b7383cd2096ce7db8780cf38"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/news_icon.png"
+hash = "56db5b69e0d819df14c376ae1078ac1feeefe1802cd36d7764f906b32eb27b68"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/news_notification_mainscreen.png"
+hash = "0e44ae025ab19f4419e521fe7ebb06d0eb785bbc1fff6136c469a1ddf315a407"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/off_icon.png"
+hash = "73ab1ff6ca58cfbd23d4ce1ed4516f00301500932d5a7404553b7824f51eb17c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/on_icon.png"
+hash = "2cd11fba3d48ec58e01e328b8bb2b89bd60f2ca33f8000974c37167910fbf32e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/op_icon.png"
+hash = "52063a1a4e4b260c4c8bc4912a4c619d04fbb82f36dd0807b61f20626c858c63"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/plus_icon.png"
+hash = "ca16a5a55402edacbf476da2ac566a30f7fbf73a12876ed6990484e3a11ff3db"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/popup.png"
+hash = "1bc776c3c9a74a1fccd9fb142258ad8eb77159750542cb949df38f50ef701ccc"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/reject_icon.png"
+hash = "127e33d9b32b6a6b9b6a3a65639396a4d78b815679e67fd149df951ac40ff45a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/restore_icon.png"
+hash = "409a5949aef8715ff8157db7a2903bddf29d0b93ed9cf1d945cf0c9e2c6d6c0e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/slot_frame.png"
+hash = "36f27477602d3fc3b9a57a87b3bfa29331cc99b9ea53675596875fb77540e83d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/survival_spawn.png"
+hash = "833405fdae2d15f82373d74a25133d89ec04f69ffb32310aa781ffd2882c13f8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/trailer_icons.png"
+hash = "7e0b9e8ce7760acf5a7e941f014a6bc6c080bf8276a30120524f293db23cc9d5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/trial_icon.png"
+hash = "14adcc933e909e0821ba37abf3afcdd2dd2b1ff023288f87c1e272d054a850d7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/upload.png"
+hash = "41a413a0da5473ab4a10e79e8c9a41ea85d670d764d10995731f74deda59f95b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/user_icon.png"
+hash = "751cfc2b60dfbb8fcff77db4a7c52c3111ec85ecdc4d5bcdee1433d293e46a3c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/realms/world_icon.png"
+hash = "0f1c4f733be6433ca8f6eb98070425b094ed1a30493319dd00eafb9d9dd48e13"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/title/realms.png"
+hash = "594534122372c47ff98d4d9fb2a436447aac270267d6245053315ad0c61d9bee"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/realms/textures/gui/title/realms.png.mcmeta"
+hash = "a4f5e3c3235dd128ee6d2ce397217e8c77037dbcf641aaa5bef65824e3b4b168"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/alarm.png"
+hash = "51caa0f663f29bc65f692910c969044f7c3a7eb3d13cacd43d230cb0b57e02ca"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/alarm_options.png"
+hash = "5eafda082d8a7d660ba059e96c8c1d3f6979b04770fbd038ad70cb760e871bea"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/blank.png"
+hash = "452afb109fb070851a8eacb7e7d9ed7f8aa020ba91e73b3f5d6c84686abd9936"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/block_change_detector.png"
+hash = "1c6fe05c5e87d5b028ca717f050e4e6d5ed4fc518862e3835022d8d41ed2f4ee"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/block_pocket_manager.png"
+hash = "d01721eeddab87ca2b9d6b2a929937038704c7e3478170f5b9e62a1a22d030f8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/block_pocket_manager_confirm.png"
+hash = "f57b8bcfa093e7a4392bf8eccd60a2bef6bad9d5709bc29d6036ba3f2cd34e16"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/block_pocket_manager_storage.png"
+hash = "5b34770bf0fdcd8a0ed860d840a5382fec4c3102616f2a7fa186b94444719ccd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/briefcase_inventory.png"
+hash = "33b9c30ad2edb5f3d9dddfa5f5048c5de00dbb4879f66037c7f09ce04374275f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/check_passcode.png"
+hash = "9e006fd928e44f16f16dd7049be0ded12003d77ee17e5d6cfd0039c5a07b039e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/color_chooser.png"
+hash = "8266dd4c0cc0727d37e221774ed71e2d446ce6d5b13845fcf3af118c4eea2766"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/customize0.png"
+hash = "9eaa0c67a850ee2620d333daa72cb874836fd17be6b89a2b108d2ef39bbfee6b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/customize1.png"
+hash = "41299ccaaec8227bfe02bd738db7200f5ab3d2fde75fae21cdf0ae0c1a1adc28"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/customize2.png"
+hash = "fe3c8507010122da2de04aaccb58c318258b3aee4963db1ea0993e52120f58b5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/customize3.png"
+hash = "78c89f8b96472745d578c8ff6907b5fa54a02f81a6001144909617d13f23d836"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/customize4.png"
+hash = "e357202011d6c83dc02aaeae7819f5bc66721faad5cc27565b249c84c8e7e45c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/customize5.png"
+hash = "1b12b3e96254bf62bb63ce6852ec17e352009d50cfaaf0b73a803ab5e8d3d3cb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/customize6.png"
+hash = "a3ce3f95583a9723c96f6d19d5c56c2f0cdcb4e8f17736ad9f81d296967ceb46"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/edit_module.png"
+hash = "7f3d1b4e4fc74f8b185dadb7ac90f489933422b5c45c907e24efa8a4899226dc"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/inventory_scanner_enhanced_gui.png"
+hash = "c5ff2f204a54504a21267efc443566a28abc909a3b07b3c70280bfb072594afd"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/inventory_scanner_gui.png"
+hash = "0727c299616bc407f157f8cf4e10e8904625931e39a9b7f24dade2fceb0ca67e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/keycard_holder.png"
+hash = "5d8afe5aa67a76b5d4cd46ddf648021c1fbd61cd12265e4e82f84edbbac1b671"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/keycard_reader.png"
+hash = "63ab874240d36182f3912c76eb8af1c39b0e17492360a530cfa7d2666251c81a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/laser_block.png"
+hash = "cf70435b047348a763c5ec8be8ae74ed0ecf838c419d3bc89d0f5583b2e7d3ef"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/mrat.png"
+hash = "0d92f2278473db40c61b95af9d60a06e55fffa333bda17bdd269a5735e5637c1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/projector.png"
+hash = "f502c87c5c0d1c54b8fe1a698c9d1f6377c2228e3fd873e7538dcb03398b1b21"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/secure_redstone_interface.png"
+hash = "fa0006731e71af7671b5eb77b6efe789f445c060287208d5a74dc180848dec67"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/secure_trading_station.png"
+hash = "b0dd5f399006daca44ae6c5af5126ce2d5aec2a76f979744339bb04d4e108f06"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/secure_trading_station_owner.png"
+hash = "4d3190005b5aa32cbd9bc790b1c82d89eeafd88ea63c2ba5f72dc10ea0e99c84"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/secure_trading_station_owner_storage.png"
+hash = "f258db09472a3e96a8f4ebafe13254a1b246f077d2e7257a9dd21accfe1dae03"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/secure_trading_station_storage.png"
+hash = "06d2cea143a7f98deaaf66cd78e2832e84a7c739a376ca962525e88fbca6e312"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/single_lens.png"
+hash = "495c6f149f4b621391b86861be84cb9016d09c801febd1ea6669ba254256a53b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/sonic_security_system.png"
+hash = "ac0353a23c264c61f9f238a8c3a22854c66d7ac9a475275701f307865341148b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/srat.png"
+hash = "eeebdbc6d405c3871b12ab747e35949a21d01d96275b14e8a53d4ad40e84f6b7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/state_selector.png"
+hash = "3a3a60fcd53fed25fc7464b4ede344696991ed3b2c7abbc92499dd2f37931a04"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/trophy_system.png"
+hash = "9e881f2f1d4a45c4e929c225eeb958889815816b9ea1306424e636d12530d7f7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/securitycraft/textures/gui/container/universal_block_reinforcer.png"
+hash = "0da1aa0f30c7a911ae0ad35f6583cb18e914bde0554418ddb10816b6018bdaf6"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/sophisticatedcore/textures/gui/gui_controls.png"
+hash = "bd7b96ea8cd4a5a35a64eff1836436d64ca7e37a64f247fc30fed4237447df3d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/sophisticatedcore/textures/gui/slots_background.png"
+hash = "702349336cbc67a4ffd0582a948af1a154acd9b75c5354a3be8efe1a66d306ef"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/sophisticatedcore/textures/gui/storage_background_12.png"
+hash = "c384b57a30005e6e58f2d43d9ab857ea147aec9d88be1ccbb827dea47bec5641"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/sophisticatedcore/textures/gui/storage_background_12_wider.png"
+hash = "a3032265db3287fd1309bf0a4338996a6cf08afa6b81b9241a9a81f3003fbb25"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/sophisticatedcore/textures/gui/storage_background_9.png"
+hash = "2462a6731f2a2998e000506e7ccd19e7ae9bb87ff94549e7a9450dd594414188"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/sophisticatedcore/textures/gui/storage_background_9_wider.png"
+hash = "f0304024262517635424612cc9b7d8a60b8345f04a17ed252bc53e9bfe8cfcdb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/sophisticatedstorage/textures/gui/decoration_table.png"
+hash = "3ee2ca9eb69847e61a7e5b6ff656a39e34aa1df4f7008e6082ed3ba750b03c9b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/weather2/textures/gui/gui512.png"
+hash = "5167fb11021d6418fbe76b92cfc16476ce200d5ffb7863a6051029f7f0148b3c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/weather2/textures/gui/weatherGui.png"
+hash = "098d5489f37be1fc89b7b2a763d9cf3495a7be7b131eb9bac838b0184f5a33e3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/pack.mcmeta"
+hash = "7509a25e3b8c046ff4cc014cec0222e52675094d08b744bbf79b25e5f6ecc678"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/pack.png"
+hash = "c57de5def700f8768214ae8a8111666f89579294cd8ceee05fec80431dbf5a12"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/texts/splashes.txt"
-hash = "c3298559f102a3d3f0427fdcac47bad3c2d712d87166857aac3f3ebfb070a101"
+hash = "9e8dce0d4b85fdc00a65cb210ea27e2bc2901ff10f9290bdfe2886a4ca0b9c1f"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_0.png"
-hash = "23ba0ded57b104e273ade0407609ce049d28a113ce194be0c0fdae8b38f01e70"
+hash = "182585db7a8a9c86fcb764da5fcf78634472fa9148c7452fb0451e58579517d1"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_1.png"
-hash = "5860629b4cd503abc10c4abfcfb114194bd316d9475f4f2bd90ea218e645419e"
+hash = "44540cdf9373e1ca59f7377a6c1b79d889ba0ae1098dee49b96e8593b193f5e9"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_2.png"
-hash = "c90ef2a10f6e67b7d10cc634e1721aea8d399c2fb32e009edde4f98e0946e8c9"
+hash = "4c1e6915c392db8ab6abb0d661facfe0b89124c17b472312ca494401b9b63335"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_3.png"
-hash = "f91efb7a913080e4b55401d5a03894d8e500fd571b2cc3f182c55d63b27daa59"
+hash = "6a828f6247517300409a3a3993ecf9071a376943c84a3434b656e5fa3a25f9d1"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_4.png"
-hash = "de0bc86b06195a2ca7a9e450721333a18070dc2e92d140f6ece05f400282c4c5"
+hash = "396af88d2013f581a3b45cfc403da750da4b81e183f651501f238b92e3c74f2e"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_5.png"
-hash = "2f7e2709965d896c35b2250667c3ae100d51232f474d301afee2999c42fadded"
+hash = "ddc78a827d17acca8dbde7d4eb958c7c6069276dfd29dc93937e58a194d2fbaa"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/assets/minecraft/textures/gui/title/background/panorama_overlay.png"
@@ -2747,16 +4411,11 @@ hash = "58817e21f0275b86dbab22b54f473e4b05acc4e0d7526df37a0cd062b304731a"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/pack.mcmeta"
-hash = "8f302ceb3d25a18e60d8fb8a0c5a5f6ed2f588a7881c41e20aeacc0ecc55382a"
+hash = "0aeec837d64cc4425c13c477ee7208204a92c417173bb681ffa15510a0f871c3"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Menu/pack.png"
 hash = "c57de5def700f8768214ae8a8111666f89579294cd8ceee05fec80431dbf5a12"
-
-[[files]]
-file = "resourcepacks/apocalypse-gui.pw.toml"
-hash = "00153b49d0f151e496a16277e6e0f5f3ece7d79b0630e449ffa41ace7f362818"
-metafile = true
 
 [[files]]
 file = "resourcepacks/create-military-grade-parade-protocol.pw.toml"
@@ -2790,7 +4449,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt"
-hash = "7b635091030c52b8be8c1c5907dad91e26f4fb531c70afcb12152318d2fad807"
+hash = "429be948e72e72bd81196fd7d116b0aba9a6b1dad32234a7cf155660f3354fdb"
 
 [[files]]
 file = "shaderpacks/complementary-unbound.pw.toml"

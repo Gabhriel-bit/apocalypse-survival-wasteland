@@ -1,5 +1,5 @@
 // Apocalypse Survival - correção do fundo do painel de dias no cliente (o desenho é do server_scripts/hud_dias.js).
-// O servidor calcula a largura do fundo com a fonte do resource pack LAST_DAYS (ligado por padrão). Se o jogador usa
+// O servidor calcula a largura do fundo com a fonte vanilla (a do pack Interface, ligado por padrão). Se o jogador usa
 // outra fonte (desligou o pack, outro pack de fonte), o texto ficaria mais estreito ou mais largo que o fundo. O
 // servidor manda as linhas pelo canal apoc_hud; aqui elas são medidas com a fonte em uso (Client.font.width, que já
 // conta cores e negrito) e, se a maior linha não bater com a do servidor, só a largura dos dois retângulos de fundo é

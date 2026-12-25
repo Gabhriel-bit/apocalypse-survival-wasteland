@@ -12,13 +12,13 @@ Tudo sai de art/apocalypse-survival-cover.png (arte do próprio pack):
   gui/title/edition.png        512x64 (no lugar do "Java Edition"): "WASTELAND" em ferrugem
   gui/title/background/panorama_0..5.png
                                cubo do panorama. A face da frente mostra a capa sem distorção na câmera do
-                               menu (85° de FOV, olhando 25° para baixo); em volta, a mesma cidade em anel,
-                               mais escura, com céu de fuligem e chão de entulho
+                               menu (85° de FOV, olhando 10° para baixo); em volta, a cidade continua em anel:
+                               céu, ruínas, fumaça e entulho desenhados aqui na paleta da capa, sem espelhar nada
   gui/title/background/panorama_overlay.png
                                escurece o alto (atrás do logo) e o pé da tela
   texts/splashes.txt           frases do tema, em laranja (§6)
 
-O pack fica no topo da ordem (options.txt do defaultoptions), então vence o LAST DAYS e qualquer outro.
+O pack fica no topo da ordem (options.txt do defaultoptions), então vence qualquer outro.
 """
 import math
 import os
@@ -36,36 +36,36 @@ BG = os.path.join(TITLE, 'background')
 TEXTS = os.path.join(RP, 'assets', 'minecraft', 'texts')
 
 FACE = 1024
-PITCH = 25.0           # PanoramaRenderer do 1.20.1: sin(spin * 0.001) * 5 + 25 (parado: 25)
+PITCH = 10.0           # PanoramaRenderer do 1.20.1: inclinação fixa de 10° (só o giro muda)
 FOV = 85.0             # CubeMap: perspectiva de 1.4835298 rad
 TOPO_CAPA = 248        # primeira linha da capa abaixo do título
 POSTER_LARG = 2.7      # largura da capa no plano da câmera (tan); a tela 16:9 tem 3.26
 SPLASHES = [
-    'Não beba a água da chuva!',
+    "Don't drink the rainwater!",
     'Wasteland!',
-    'A lua vermelha está chegando...',
-    'Fique longe da cidade à noite!',
-    'Munição é moeda!',
-    'Eles ouvem os seus passos!',
-    'Barricada primeiro, perguntas depois!',
-    'Um tiro, cem zumbis!',
-    'O rádio ainda chia...',
-    'Ferrugem por todo lado!',
-    'Sobreviva mais um dia!',
-    'Ninguém vem te salvar!',
-    'A horda não dorme!',
-    'Cuidado com a radiação!',
-    'Guarde as balas para os grandes!',
-    'Lanterna sempre carregada!',
-    'O céu não é mais azul!',
-    'Cada bala conta!',
-    'A cidade morta guarda segredos!',
-    'Mordida não tem cura!',
-    'Óculos de visão noturna salvam vidas!',
-    'Faça barulho só se puder correr!',
-    'Último sinal: Torre de rádio!',
-    'Comida enlatada nunca estraga!',
-    'Bem-vindo ao fim do mundo!',
+    'The red moon is coming...',
+    'Stay out of the city at night!',
+    'Ammo is currency!',
+    'They can hear your footsteps!',
+    'Barricade first, ask questions later!',
+    'One shot, a hundred zombies!',
+    'The radio still crackles...',
+    'Rust everywhere!',
+    'Survive one more day!',
+    'Nobody is coming to save you!',
+    'The horde never sleeps!',
+    'Watch out for radiation!',
+    'Save your bullets for the big ones!',
+    'Keep your flashlight charged!',
+    "The sky isn't blue anymore!",
+    'Every bullet counts!',
+    'The dead city keeps its secrets!',
+    'There is no cure for a bite!',
+    'Night vision goggles save lives!',
+    'Only make noise if you can run!',
+    'Last signal: the radio tower!',
+    'Canned food never goes bad!',
+    'Welcome to the end of the world!',
 ]
 
 
@@ -88,12 +88,6 @@ def amostra(img, x, y):
     c = img[y0 + 1, x0]
     d = img[y0 + 1, x0 + 1]
     return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
-
-
-def espelha(v, n):
-    """Coordenada refletida (sem repetir a borda) em [0, n)."""
-    p = np.mod(v, 2 * n)
-    return np.where(p < n, p, 2 * n - 1 - p)
 
 
 # ---------------------------------------------------------------- logo
@@ -228,59 +222,133 @@ def direcoes_face(k, n):
     return d / np.linalg.norm(d, axis=-1, keepdims=True)
 
 
+CEU = [(0, (34, 10, 12)), (150, (58, 14, 15)), (250, (104, 24, 20)), (350, (172, 46, 26)), (440, (222, 88, 32)),
+       (520, (238, 128, 44)), (600, (170, 82, 52)), (700, (92, 48, 42)), (1500, (40, 24, 22))]
+BLOCO = 3               # o anel é pintado em blocos de 3 px, o tamanho dos cubos mais finos da capa
+
+
+def ruido(h, w, cel, r):
+    """Ruído suave, contínuo na horizontal (o anel fecha sem emenda)."""
+    gy, gx = max(2, round(h / cel)), max(2, round(w / cel))
+    g = r.random((gy + 1, gx))
+    y, x = np.arange(h) / h * gy, np.arange(w) / w * gx
+    y0, x0 = y.astype(int), x.astype(int)
+    fy, fx = (y - y0)[:, None], (x - x0)[None]
+    fy, fx = fy * fy * (3 - 2 * fy), fx * fx * (3 - 2 * fx)
+    a, b = g[y0][:, x0], g[y0][:, (x0 + 1) % gx]
+    c, d = g[y0 + 1][:, x0], g[y0 + 1][:, (x0 + 1) % gx]
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
 class Ambiente:
+    """A capa na frente e, em volta, a continuação da cidade num cilindro que casa com as bordas dela."""
+
     def __init__(self, capa):
-        c = np.asarray(capa).astype(float) / 255.0
-        self.c = c
-        # anel: [capa | espelho | capa | espelho] com o título trocado por céu; 90° por cópia
-        ceu = c[TOPO_CAPA:TOPO_CAPA + 24].mean(0, keepdims=True)
-        anel = c.copy()
-        anel[:TOPO_CAPA] = ceu
-        img = Image.fromarray((anel * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(2.2))
-        self.anel = np.asarray(img).astype(float) / 255.0 * 0.62
-        self.horiz = 640     # linha da capa no horizonte do anel
-        self.R = 4096 / (2 * math.pi)
-        self.fumaca = np.array([0.075, 0.025, 0.02])
-        self.entulho = np.array([0.06, 0.035, 0.03])
-        rnd = np.random.default_rng(231)
-        self.ruido = rnd.random((256, 256))
+        self.c = np.asarray(capa).astype(float) / 255.0
+        self.th = math.tan(math.radians(FOV / 2))
+        self.px = 1024 / POSTER_LARG                                   # pixels da capa por unidade do plano da câmera
+        self.horiz = TOPO_CAPA + (self.th - math.tan(math.radians(PITCH))) * self.px
+        self.raio = math.hypot(POSTER_LARG / 2, 1.14) * self.px        # distância da borda da capa: mesma escala ali
+        self.larg = int(2 * math.pi * self.raio / BLOCO / 8) * 8
+        self.anel = self.pinta()
+
+    def pinta(self):
+        r = np.random.default_rng(243)
+        W, H = self.larg, 1500 // BLOCO
+        lin = np.arange(H) * BLOCO
+        ceu = np.stack([np.interp(lin, [a for a, _ in CEU], [c[i] for _, c in CEU]) for i in range(3)], -1)
+        # nuvens em faixas: manchas de fuligem com a barriga em brasa
+        n = ruido(H, W, 60, r) * .5 + ruido(H * 3, W, 22, r)[::3] * .3 + ruido(H * 3, W, 8, r)[::3] * .2
+        desloca = np.clip((np.arange(H)[:, None] + (n - .5) * 95).astype(int), 0, H - 1)
+        im = ceu[desloca[:, :]] * (0.62 + 0.75 * n)[..., None]
+        im *= np.where((smooth(.50, .62, n) > .5) & (lin[:, None] < 520), .72, 1.0)[..., None]
+        y = lin[:, None]
+
+        def predios(qtd, larg, topo, base, cor, janela, furo):
+            for _ in range(qtd):
+                w = int(r.integers(*larg))
+                x0 = int(r.integers(0, W))
+                t = int(r.integers(*topo)) // BLOCO
+                b = base // BLOCO
+                xs = np.arange(x0, x0 + w) % W
+                alt = t + np.repeat(r.integers(0, 14, w // 3 + 1), 3)[:w] * (r.random(w) < .8)
+                alt = np.where(np.arange(w) > w * r.uniform(.5, .9), alt + int(r.integers(4, 26)), alt)
+                yy = np.arange(t, b)[:, None]
+                m = yy >= alt[None]
+                jx, jy = np.arange(w) % 5, (yy - t) % 6
+                jan = (jx[None] >= 2) & (jx[None] < 4) & (jy >= 2) & (jy < 5)
+                g = np.repeat(np.repeat(r.random(((b - t) // 6 + 1, w // 5 + 1)), 6, 0), 5, 1)[:b - t, :w]
+                buraco = jan & (g < furo) | (g > .985) & (yy < t + (b - t) // 2)
+                tom = (.80 + .35 * r.random((b - t, w)))[..., None] * np.linspace(.85, 1.2, w)[None, :, None]
+                sub = im[t:b][:, xs]
+                p = np.array(cor, float) * tom
+                p = np.where((jan & ~buraco)[..., None], p * janela, p)
+                p = np.where((jan & (g > .955))[..., None], np.array([250, 140, 40.]), p)
+                nevoa = smooth(base - 230, base + 10, yy * BLOCO)[..., None] * .75
+                p = p * (1 - nevoa) + np.array([150, 74, 52.]) * nevoa
+                bloco = im[t:b]
+                bloco[:, xs] = np.where((m & ~buraco)[..., None], p, sub)
+
+        def fumaca(x0, base, alt, larg):
+            g = ruido(H, W, 9, r)
+            t = np.clip((base - y) / alt, 0, 1)
+            xs = (np.arange(W)[None] - x0 - 26 * t ** 1.4 - 4 * np.sin(t * 9) + W // 2) % W - W // 2
+            a = np.clip(1 - np.abs(xs) / (larg * (.25 + 1.3 * t)), 0, 1) * (t > 0) * (1 - t) ** .5
+            a = np.clip(a * 2.2 * (.35 + g), 0, .82)[..., None]
+            im[:] = im * (1 - a) + np.array([34, 17, 17.]) * a
+
+        predios(60, (8, 26), (455, 590), 690, (128, 58, 42), .82, .15)
+        for i in range(7):
+            fumaca(int((i + r.random()) * W / 7), 600, int(r.integers(320, 480)), int(r.integers(9, 17)))
+        predios(34, (18, 46), (330, 540), 720, (74, 42, 40), .55, .40)
+        predios(8, (34, 62), (215, 330), 745, (54, 32, 33), .50, .45)
+        # névoa rente ao chão e, dela para baixo, entulho cada vez mais escuro
+        nv = (smooth(560, 690, lin) * smooth(860, 720, lin))[:, None] * (.35 + .5 * ruido(H, W, 30, r))
+        im = im * (1 - nv[..., None]) + np.array([146, 74, 56.]) * nv[..., None]
+        for topo, cor, cel in ((742, (66, 38, 33), 26), (806, (44, 27, 24), 34), (890, (30, 19, 17), 44)):
+            borda = topo + 60 * (ruido(2, W, cel, r)[0] - .5) + 22 * np.repeat(r.random(W // 4), 4)
+            g = np.repeat(np.repeat(r.random((H // 2, W // 4)), 2, 0), 4, 1)
+            chao = np.array(cor, float) * (.65 + .6 * g + .5 * (g > .93))[..., None]
+            chao *= (1 - .75 * smooth(topo, 1500, lin))[:, None, None]
+            im = np.where((y > borda[None])[..., None], chao, im)
+            self.mortos(im, r, topo, W)
+        im = np.clip(im, 0, 255) / 255.0
+        im = np.kron(im, np.ones((BLOCO, BLOCO, 1)))
+        return im
+
+    @staticmethod
+    def mortos(im, r, topo, W):
+        """Horda ao longe: silhuetas de blocos com olhos de brasa."""
+        esc = {742: 1, 806: 2, 890: 3}[topo]
+        for _ in range({742: 60, 806: 26, 890: 9}[topo]):
+            x, y = int(r.integers(0, W)), (topo + int(r.integers(-6, 40))) // BLOCO
+            cor = np.array([46, 27, 25.]) * (1.25 - .25 * esc)
+            braco = int(r.integers(2, 5))
+            for dx, dy, w, h in ((-2, -9, 4, 4), (-2, -5, 4, 6), (-4, -5, 2, braco), (2, -5, 2, 6), (-2, 1, 2, 5), (1, 1, 2, 4)):
+                ys = slice(max(0, y + dy * esc), y + (dy + h) * esc)
+                xs = np.arange(x + dx * esc, x + (dx + w) * esc) % W
+                bl = im[ys]
+                bl[:, xs] = cor * (.8 + .4 * r.random((bl.shape[0], len(xs), 1)))
+            for dx in (-1, 1):
+                im[y - 7 * esc:y - 7 * esc + max(1, esc - 1), (x + dx * esc - (dx > 0)) % W] = (255, 60, 24)
 
     def anel_cor(self, th, fi):
-        col = np.mod((th + 45.0) / 90.0, 4.0) * 1024
-        k = np.floor(col / 1024).astype(int)
-        x = col - k * 1024
-        x = np.where(k % 2 == 1, 1023 - x, x)
-        y = self.horiz - np.tan(np.radians(np.clip(fi, -80, 80))) * self.R
-        base = amostra(self.anel, x, y)
-        # acima do céu da capa: fumaça cada vez mais escura; abaixo: entulho
-        topo = np.degrees(np.arctan((self.horiz - TOPO_CAPA) / self.R))
-        pe = -np.degrees(np.arctan((1023 - self.horiz) / self.R))
-        t_c = smooth(topo - 12, topo + 30, fi)[..., None]
-        t_p = smooth(pe + 6, pe - 22, fi)[..., None]
-        n = self.ruido[(np.floor(x / 6).astype(int)) % 256, (np.floor(np.abs(fi) * 3).astype(int)) % 256][..., None]
-        chao = self.entulho * (0.7 + 0.6 * n)
-        cor = base * (1 - t_c) + self.fumaca * t_c
-        cor = cor * (1 - t_p) + chao * t_p
-        return cor
+        x = np.mod(th / 360.0, 1.0) * (self.anel.shape[1] - 1.01)
+        y = self.horiz - np.tan(np.radians(np.clip(fi, -80, 80))) * self.raio
+        return amostra(self.anel, x, y)
 
     def poster(self, d):
         f, r, u = base_camera(PITCH)
         t = d @ f
         ok = t > 0.08
         ts = np.where(ok, t, 1.0)
-        px = (d @ r) / ts
-        py = (d @ u) / ts
-        th = math.tan(math.radians(FOV / 2))
-        linhas = 1024 * (2 * th) / POSTER_LARG
-        cx = (px / POSTER_LARG + 0.5) * 1024
-        cy = TOPO_CAPA + (th - py) / (2 * th) * linhas
-        # fora da capa: reflexo dela, sumindo aos poucos
-        fora_x = np.maximum(np.maximum(-cx, cx - 1024), 0)
-        fora_y = np.maximum(np.maximum(TOPO_CAPA - cy, cy - 1024), 0)
-        a = smooth(260, 0, fora_x) * smooth(90, 0, fora_y) * ok
-        x = espelha(cx, 1024)
-        yy = TOPO_CAPA + espelha(cy - TOPO_CAPA, 1024 - TOPO_CAPA)
-        return amostra(self.c, x, yy), a
+        cx = 512 + (d @ r) / ts * self.px
+        cy = TOPO_CAPA + (self.th - (d @ u) / ts) * self.px
+        # as bordas da capa se desfazem na paisagem, com um contorno irregular (sem reflexo)
+        ond = 34 * np.sin(cy / 37) + 22 * np.sin(cy / 13 + 1.7)
+        a = smooth(4, 118 , cx + ond * smooth(0, 60, cx)) * smooth(1020, 906, cx + ond * smooth(1024, 964, cx))
+        a = a * smooth(1022, 930, cy) * smooth(TOPO_CAPA - 60, TOPO_CAPA + 10, cy) * ok
+        return amostra(self.c, cx, np.maximum(cy, TOPO_CAPA)), a
 
     def cor(self, d):
         th = np.degrees(np.arctan2(d[..., 0], d[..., 2]))
@@ -394,7 +462,7 @@ def main():
         fh.write(''.join('§6' + s + '\n' for s in SPLASHES))
     with open(os.path.join(RP, 'pack.mcmeta'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('{\n  "pack": {\n    "pack_format": 15,\n'
-                 '    "description": "Apocalypse Survival: menu principal (logo, panorama e frases)"\n  }\n}\n')
+                 '    "description": "Apocalypse Survival: main menu logo, panorama and splashes"\n  }\n}\n')
     capa.resize((128, 128), Image.LANCZOS).save(os.path.join(RP, 'pack.png'), optimize=True)
     print('ok:', RP)
     if '--preview' in sys.argv:

@@ -7,6 +7,6 @@ graphicsMode:1
 entityDistanceScaling:1.0
 biomeBlendRadius:1
 maxFps:120
-resourcePacks:["vanilla","mod_resources","file/Better-Leaves-9.6.zip","file/LAST_DAYS_1_19_X.zip","file/[Forge] Mekanism CTM-Fusion 1.1.zip","file/Apocalypse gui 1.20.1 1.0.0.zip","file/CMGPP-2.0.2-forge-C6.zip","file/Tactical_PDA_Ftbquests_v1.3.zip","file/Apocalypse Survival - Ambiente","file/TZP_1.20.1_2.7.zip","file/Apocalypse Survival - Menu"]
+resourcePacks:["vanilla","mod_resources","file/Better-Leaves-9.6.zip","file/LAST_DAYS_1_19_X.zip","file/[Forge] Mekanism CTM-Fusion 1.1.zip","file/CMGPP-2.0.2-forge-C6.zip","file/Tactical_PDA_Ftbquests_v1.3.zip","file/Apocalypse Survival - Ambiente","file/TZP_1.20.1_2.7.zip","file/Apocalypse Survival - Interface","file/Apocalypse Survival - Menu"]
 incompatibleResourcePacks:["file/LAST_DAYS_1_19_X.zip"]
 panoramaScrollSpeed:0.0

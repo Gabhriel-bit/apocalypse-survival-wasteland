@@ -15,8 +15,8 @@
 // Xaero desce o minimapa uma fila de ícones (só efeitos bons ou só ruins) ou duas (bons e ruins); o "Dia" e o painel
 // descem junto (hudEfeitos, conferido a cada 2 s como o resto do HUD).
 // Fundo do painel (26.12.6.0): margem HUD_MARGEM igual nos 4 lados e largura pela maior linha. As larguras vêm da fonte
-// do resource pack LAST_DAYS, ligado por padrão (quase toda letra 1 px mais larga que a vanilla; a tabela antiga era a
-// vanilla e o texto passava do fundo pela esquerda). Se o jogador usa outra fonte, client_scripts/hud_dias_cliente.js
+// vanilla, que o resource pack Apocalypse Survival - Interface traz de volta por cima da do LAST DAYS (quase toda letra
+// 1 px mais larga). Se o jogador usa outra fonte, client_scripts/hud_dias_cliente.js
 // mede as linhas com a fonte dele (canal apoc_hud) e corrige só a largura do fundo no próprio cliente.
 // Nada de variáveis do Painter ($x) nos objetos: variável que o cliente não definiu derruba o jogo ao desenhar.
 
@@ -40,13 +40,12 @@ let hudLines = []
 let hudPaintedDay = -1
 const hudEfeitosPintado = {} // uuid -> deslocamento dos efeitos com que o "Dia" e o painel foram desenhados
 
-// Largura dos caracteres na fonte do LAST_DAYS (px, já com o 1 px vazio depois da letra; medida no jogo com
-// Client.font.width); o resto = 7. Negrito: +1 em todo caractere, espaço inclusive.
+// Largura dos caracteres na fonte vanilla (px, já com o 1 px vazio depois da letra; tirada dos arquivos da fonte do
+// 1.20.1, com o ☣ do unifont); o resto = 6. Negrito: +1 em todo caractere, espaço inclusive.
 const HUD_LARGURA = (() => {
   const m = {}
   const grupos = {
-    3: '!,.:;i|í', 4: " '`lÍ", 5: 'It[]', 8: '@~☣',
-    6: '"()*<>{}fkáàâãéêóôõúüçÁÀÂÃÉÊÓÔÕÚÇ'
+    2: "!',.:;i|", 3: '`lí', 4: ' "()*I[]t{}Í', 5: '<>fk', 7: '@~', 8: '☣'
   }
   Object.keys(grupos).forEach(w => grupos[w].split('').forEach(c => { m[c] = Number(w) }))
   return m
@@ -63,7 +62,7 @@ function hudLargura(texto) {
       else if (f === 'r' || '0123456789abcdef'.indexOf(f) >= 0) negrito = false
       continue
     }
-    w += (HUD_LARGURA[c] || 7) + (negrito ? 1 : 0)
+    w += (HUD_LARGURA[c] || 6) + (negrito ? 1 : 0)
   }
   return w
 }
