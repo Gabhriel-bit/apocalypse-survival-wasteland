@@ -17,8 +17,9 @@ Tactical PDA, Ambiente, TZP, Menu).
 
 ### Mapa e exploração, fase B (item 231, PR #33)
 
-Changelog do CurseForge da fase B: `docs/curseforge/changelogs/proxima-fase-B.md`. Decisões do dono na proposta
-(`docs/proposta-item231-mapa-exploracao.md`). Nenhum mod novo adiciona mob hostil; a dificuldade por dias não mudou.
+No changelog do CurseForge da 26.12.6.0 (`docs/curseforge/changelogs/26.12.6.0.md`, seções do fim). Decisões do
+dono na proposta (`docs/proposta-item231-mapa-exploracao.md`). Nenhum mod novo adiciona mob hostil; a dificuldade
+por dias não mudou.
 
 #### Mods (127 → 129 na 26.12.6.0; 124 → 126 por cima da 26.12.5.1)
 - Entraram (CurseForge, 1.20.1 Forge, distribuição liberada):
