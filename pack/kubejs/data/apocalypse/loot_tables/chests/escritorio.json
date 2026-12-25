@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/papelada",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/eletronica",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/comida_lixo",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/agua",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/medico_basico",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/raro",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:chests/escritorio"
+}
