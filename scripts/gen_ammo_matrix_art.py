@@ -1,4 +1,4 @@
-"""Desenha as texturas da Ammo Matrix (bloco, GUI e itens Ammo Matrix Recipe) em PNG, sem dependências.
+"""Desenha as texturas do Round Assembler (bloco, GUI e itens Round Assembler Recipe) em PNG, sem dependências.
 
 Uso:  python -I scripts/gen_ammo_matrix_art.py
 
@@ -6,7 +6,7 @@ Saídas em pack/kubejs/assets/kubejs/textures/:
   block/ammo_matrix_{top,top_on,bottom,press}.png         bloco 16x16 no estilo do Inscriber do AE2, em preto e amarelo
   block/ammo_matrix_press_on.png(.mcmeta)                  prensa trabalhando: textura animada (PRESS_FRAMES abaixo)
   gui/ammo_matrix.png                                      GUI 256x256 (painel, aba de upgrades, barras, símbolos)
-  gui/ammo_matrix_jei.png                                  fundo da categoria Ammo Matrix no JEI (JEI abaixo)
+  gui/ammo_matrix_jei.png                                  fundo da categoria Round Assembler no JEI (JEI abaixo)
   item/ammo_matrix_recipe_{1..4}.png                       papel (nível 1) e 3 lixas (níveis 2-4) com ponto vermelho
 
 A posição de cada elemento da GUI (GUI abaixo) é a mesma usada por scripts/gen_ammo_matrix_sm.py; a do JEI (JEI
@@ -28,7 +28,7 @@ GUI = {
     'speed_slot': (4, 22),       # slot do Speed Upgrade (símbolo ">>" no fundo quando vazio)
     'energy_slot': (4, 42),      # slot do Energy Upgrade (símbolo de raio no fundo quando vazio)
     'energy_bar': (32, 17, 10, 54),   # x, y, w, h (barra vertical de FE)
-    'pattern_slot': (50, 35),    # slot da Ammo Matrix Recipe
+    'pattern_slot': (50, 35),    # slot da Round Assembler Recipe
     'grid': (72, 17),            # canto do grid 3x3 (slots de 18)
     'arrow': (132, 36, 24, 17),  # seta de progresso
     'output_slot': (166, 35),    # slot de saída (moldura grande em volta)
@@ -304,7 +304,7 @@ def block_textures():
         fh.write('{\n  "animation": {\n    "frametime": %d,\n    "interpolate": false\n  }\n}\n' % PRESS_FRAMETIME)
 
 
-# ---------------------------------------------------------------- itens (Ammo Matrix Recipe)
+# ---------------------------------------------------------------- itens (Round Assembler Recipe)
 # Folha vista de cima com volume: luz de cima/esquerda (borda clara), sombra e espessura embaixo/direita, o canto de
 # cima à direita dobrado para dentro mostrando o verso (com sombra na folha), contorno escuro e um selo vermelho com
 # brilho no meio. Nível 1 = papel com linhas de texto; 2-4 = lixas com grão crescente (2 e 3 nas cores das lixas do

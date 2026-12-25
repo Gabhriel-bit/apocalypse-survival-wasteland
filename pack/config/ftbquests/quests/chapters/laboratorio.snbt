@@ -535,7 +535,7 @@
 		}
 		{
 			dependencies: ["1D2A95CD423FBDC9"]
-			description: ["Upgrades de velocidade e de energia (também servem na Ammo Matrix)."]
+			description: ["Upgrades de velocidade e de energia (também servem no Round Assembler)."]
 			id: "9321754BBB303F0D"
 			rewards: [
 				{ id: "7B3D4572B101E2CA", type: "xp", xp: 150 }

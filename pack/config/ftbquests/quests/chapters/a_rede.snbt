@@ -294,7 +294,7 @@
 		}
 		{
 			dependencies: ["B85B5D5C5A8F7451"]
-			description: ["A máquina Ammo Matrix faz munição com energia. Alimente pelo pattern provider (padrão de processamento com 1 Ammo Matrix Recipe + materiais)."]
+			description: ["A máquina Round Assembler faz munição com energia. Alimente pelo pattern provider (padrão de processamento com 1 Round Assembler Recipe + materiais)."]
 			id: "41BF2E8EC61E3665"
 			rewards: [
 				{ id: "E03E1D9BFDEF8E00", type: "xp", xp: 300 }
@@ -312,7 +312,7 @@
 				item: { Count: 1b, id: "kubejs:ammo_matrix_recipe_tacz_9mm" }
 				type: "item"
 			}]
-			title: "Ammo Matrix"
+			title: "Round Assembler"
 			x: 18.0d
 			y: 0.0d
 		}
@@ -619,6 +619,6 @@
 			y: 6.0d
 		}
 	]
-	subtitle: ["Applied Energistics 2: armazenamento, autocraft e Ammo Matrix"]
+	subtitle: ["Applied Energistics 2: armazenamento, autocraft e Round Assembler"]
 	title: "8 · A Rede"
 }
