@@ -1,25 +1,25 @@
-§6Não beba a água da chuva!
+§6Don't drink the rainwater!
 §6Wasteland!
-§6A lua vermelha está chegando...
-§6Fique longe da cidade à noite!
-§6Munição é moeda!
-§6Eles ouvem os seus passos!
-§6Barricada primeiro, perguntas depois!
-§6Um tiro, cem zumbis!
-§6O rádio ainda chia...
-§6Ferrugem por todo lado!
-§6Sobreviva mais um dia!
-§6Ninguém vem te salvar!
-§6A horda não dorme!
-§6Cuidado com a radiação!
-§6Guarde as balas para os grandes!
-§6Lanterna sempre carregada!
-§6O céu não é mais azul!
-§6Cada bala conta!
-§6A cidade morta guarda segredos!
-§6Mordida não tem cura!
-§6Óculos de visão noturna salvam vidas!
-§6Faça barulho só se puder correr!
-§6Último sinal: Torre de rádio!
-§6Comida enlatada nunca estraga!
-§6Bem-vindo ao fim do mundo!
+§6The red moon is coming...
+§6Stay out of the city at night!
+§6Ammo is currency!
+§6They can hear your footsteps!
+§6Barricade first, ask questions later!
+§6One shot, a hundred zombies!
+§6The radio still crackles...
+§6Rust everywhere!
+§6Survive one more day!
+§6Nobody is coming to save you!
+§6The horde never sleeps!
+§6Watch out for radiation!
+§6Save your bullets for the big ones!
+§6Keep your flashlight charged!
+§6The sky isn't blue anymore!
+§6Every bullet counts!
+§6The dead city keeps its secrets!
+§6There is no cure for a bite!
+§6Night vision goggles save lives!
+§6Only make noise if you can run!
+§6Last signal: the radio tower!
+§6Canned food never goes bad!
+§6Welcome to the end of the world!

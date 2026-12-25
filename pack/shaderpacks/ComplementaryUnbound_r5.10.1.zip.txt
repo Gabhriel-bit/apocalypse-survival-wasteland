@@ -1,11 +1,11 @@
 #Apocalypse Survival: perfil "ceu poluido" do Complementary Unbound r5.10.1 (26.12.6.0)
-#Neblina densa e perto, cores lavadas, ceu e nuvens cor de fumaca/fuligem, sol fraco, pocas na chuva.
+#Neblina densa e perto, cores lavadas, amanhecer e entardecer laranja como na capa, ceu e nuvens cor de fuligem, sol fraco, pocas na chuva.
 #Para voltar ao padrao do shader: F7 > Configuracoes do shader > Reset (ou apague este arquivo).
 LIGHT_COLOR_MULTS=true
 ATM_COLOR_MULTS=true
-LIGHT_MORNING_R=1.00
-LIGHT_MORNING_G=0.90
-LIGHT_MORNING_B=0.75
+LIGHT_MORNING_R=1.10
+LIGHT_MORNING_G=0.80
+LIGHT_MORNING_B=0.60
 LIGHT_MORNING_I=0.90
 LIGHT_NOON_R=1.00
 LIGHT_NOON_G=0.95
@@ -16,9 +16,9 @@ LIGHT_NIGHT_G=0.90
 LIGHT_NIGHT_B=1.10
 LIGHT_NIGHT_I=0.85
 LIGHT_RAIN_I=0.85
-ATM_MORNING_R=1.10
-ATM_MORNING_G=0.85
-ATM_MORNING_B=0.60
+ATM_MORNING_R=1.50
+ATM_MORNING_G=0.65
+ATM_MORNING_B=0.50
 ATM_NOON_R=1.10
 ATM_NOON_G=0.95
 ATM_NOON_B=0.75

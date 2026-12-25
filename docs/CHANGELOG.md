@@ -12,8 +12,35 @@ exploração, fase A. Com isso, mods 130 → 126 e o resource pack Apocalypse Su
 Inclui também a **fase B do mapa e exploração** (item 231, PR #33, que entrou primeiro na `hotfix/26.12.5.1`):
 carros do Ultimate Car Mod, helicópteros do Civilian Aviation, comida do Rationcraft, barricadas, estruturas do
 Nolando Apocalypse e ambientação (seção abaixo). Mods 127 → 129; os resource packs CMG: Parade Protocol e Tactical
-PDA entram logo acima do Apocalypse Gui (ordem: Better Leaves, LAST DAYS, Mekanism CTM, Apocalypse Gui, CMG,
-Tactical PDA, Ambiente, TZP, Menu).
+PDA entram logo acima do Mekanism CTM (ordem: Better Leaves, LAST DAYS, Mekanism CTM, CMG, Tactical PDA, Ambiente,
+TZP, Interface, Menu).
+
+### Interface no estilo da capa, entrega 1 (item 243)
+O dono escolheu a opção C da proposta: pack próprio completo no lugar do LAST DAYS e do Apocalypse Gui, em duas
+entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) vem depois do teste dela.
+
+- **Resource pack novo: Apocalypse Survival - Interface** (`scripts/gen_interface.py`), abaixo só do Menu: metal
+  escuro, ferrugem e brasa. Cobre botões, HUD (corações, fome, XP, hotbar), inventário, baús, bancadas, abas do
+  criativo, livro de receitas, conquistas, avisos e fundo das telas de opções.
+  - **Recoloridos** (licença aberta, créditos em `CREDITS.txt` dentro do pack): Mekanism e Generators, SecurityCraft,
+    Apotheosis, Apothic Attributes e JEI (MIT), Curios (LGPL), Legendary Survival Overhaul e Immersive Aircraft (GPL).
+  - **Redesenhados do zero** (a licença não deixa recolorir): Sophisticated Backpacks/Storage, Corpse, Ultimate Car
+    Mod, inventário do Create, Mutant Monsters, Weather2 e CoroUtil. O `scripts/interface_layouts.json` guarda só a
+    posição dos slots; nenhum pixel desses mods é usado.
+  - **Ficam como estão:** Immersive Engineering (pede permissão), AE2 (licença não comercial), telas próprias do
+    Create, TFMG, TaCZ, FTB Quests e as telas do Apotheosis que já eram escuras.
+- **Títulos das telas em cor de osso:** o jogo escreve em cinza escuro, que sumiria no metal. O shader de texto
+  `rendertype_text` troca só essa cor, só na GUI. No AE2, que continua claro, o texto continua escuro (paleta dele).
+- **Fonte:** volta a do vanilla. A do LAST DAYS tinha quase toda letra 1 px mais larga e cortava "Minecraft Realms".
+  A tabela de larguras do painel de dias (`hud_dias.js`) passou para a fonte vanilla.
+- **Sai o Apocalypse Gui.** O **LAST DAYS fica até a entrega 2**, só para blocos, itens, mobs e sons: a interface
+  verde dele fica toda coberta pela nossa.
+- **Menu principal:** o panorama não espelha mais o soldado e a lua. A câmera do 1.20.1 olha 10° para baixo, e o
+  `gen_menu.py` supunha 25°: a capa não enchia a tela e o resto era reflexo. Agora ela enche a altura, e em volta a
+  cidade continua com céu, ruínas, fumaça e entulho desenhados pelo script. As 25 frases (splash) e as descrições
+  dos packs passaram para o inglês, como todo texto que o jogador vê.
+- **Céu:** laranja mais forte no amanhecer e no entardecer (`ATM_MORNING` 1,10/0,85/0,60 → 1,50/0,65/0,50 e
+  `LIGHT_MORNING` 1,00/0,90/0,75 → 1,10/0,80/0,60 no perfil do Complementary). Meio-dia, noite e biomas não mudaram.
 
 ### Mapa e exploração, fase B (item 231, PR #33)
 
@@ -31,8 +58,8 @@ por dias não mudou.
   - **Ambience Mini** 2.7.12 (trilha por situação);
   - só no cliente: **Sound Culling** 2.1.0.
 - Resource packs (cliente): **CMG: Parade Protocol** 2.0.2 (build do Create 6) e **Tactical PDA** 1.3 (livro do FTB
-  Quests). Ordem no `defaultoptions` na 26.12.6.0: ... Mekanism CTM, Apocalypse Gui, CMG, Tactical PDA, Ambiente, TZP,
-  Menu (o Menu continua no topo).
+  Quests). Ordem no `defaultoptions` na 26.12.6.0: ... Mekanism CTM, CMG, Tactical PDA, Ambiente, TZP,
+  Interface, Menu (o Menu continua no topo).
 - Saíram: **Day Count** 1.6.2 (e `config/daycount-client.toml`; o "Dia N" é do `hud_dias.js`), **TaCZ JS** 1.5.0,
   **Create: Enchantment Industry** 2.5.4b + **Create: Dragons Plus** 1.11.9 e **Create Slice & Dice** 3.6.0 +
   **Kotlin for Forge** 4.13.0. Nenhum script ou receita do pack usava esses mods.
@@ -254,7 +281,7 @@ por dias não mudou.
      Concreto vira chapa rebitada, vidro ganha tela de arame, madeira escura e podre, pedra e terra sujas, mobs e
      sons novos e trilha sonora própria (mantida a pedido do dono).
   3. Mekanism CTM (Fusion) 1.1
-  4. **Apocalypse Gui 1.0.0** (novo; CurseForge 1283450): GUI de concreto manchado de sangue e musgo, com telas do
+  4. **Apocalypse Gui 1.0.0** (trocado depois pelo Apocalypse Survival - Interface, item 243, no começo desta versão; CurseForge 1283450): GUI de concreto manchado de sangue e musgo, com telas do
      vanilla, TaCZ, Legendary Survival Overhaul, Sophisticated e Curios.
   5. Apocalypse Survival - Ambiente (grama e folhas secas)
   6. Tissou's Zombie Pack 2.7 (os zumbis continuam dele, com textura e som)
