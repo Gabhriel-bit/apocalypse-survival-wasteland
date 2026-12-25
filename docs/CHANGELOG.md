@@ -1,6 +1,9 @@
 # Changelog — Apocalypse Survival
 
-## 26.12.5.1 (em teste)
+> **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
+> desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
+
+## 26.12.5.1 — beta (em teste)
 
 Hotfix (branch `hotfix/26.12.5.1`): Immersive Vehicles removido a pedido do dono (aviões continuam, Immersive Aircraft),
 menu principal refeito no estilo da capa do modpack e mapa e exploração, fase A do item 231 (veja abaixo).
@@ -85,7 +88,7 @@ loot vale para baús ainda não abertos.
 - `scripts/teste_servidor.py` (servidor sem janela, RCON, bateria e relatório), `test-kit/` com o autoteste
   `zz_selftest.js` e a bateria; `scripts/sync_server.py` agora limpa `kubejs/` e `config/` do servidor antes de copiar.
 
-## 26.12.5.0 (23/12/2026)
+## 26.12.5.0 — beta (23/12/2026)
 
 Release com a Ammo Matrix, a ambientação e a campanha (branch `release/26.12.5.0`). Inclui todas as correções da 26.12.4.1 (Cast Iron sem Blaze Burner, Large Gunpowder Pile no Osmium Compressor, tutorial WASD desligado, GUI Scale 3 e a guarda contra o crash do The Hordes); veja a seção 26.12.4.1 abaixo.
 
@@ -392,7 +395,7 @@ Weather2, Mob Senses, Lost Souls, Big Lost City, Radio Towers e perfil apocalips
 - IE: Escavadeira só monta com o Projeto: Escavadeira (8º Projeto; quest Sondagem, redesenho, cópia, sorteio, airdrop).
 - Piso da curva por capítulo concluído (cap. 2 = dia 20 … cap. 10 = dia 250).
 
-## 26.12.4.1 (22/12/2026)
+## 26.12.4.1 — beta (22/12/2026)
 
 Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai para a 26.12.5.0).
 
@@ -434,7 +437,7 @@ Hotfix: só correções (branch `hotfix/26.12.4.1`), sem a Ammo Matrix (que vai 
   tutorial de controles ao entrar (o Immersive Vehicles só entrega o manual na primeira entrada).
 - **GUI Scale padrão 3** (`guiScale:3` no mesmo `config/defaultoptions/options.txt`), também só em instalação nova.
 
-## 26.12.4.0 (22/12/2026)
+## 26.12.4.0 — beta (22/12/2026)
 
 Versão de teste local (não publicada no CurseForge).
 
@@ -519,7 +522,7 @@ Forge 47.4.32, Java 21, mundo novo, 91 mods (81 no servidor; os client-only fica
 - `armas_eventos.js` (revestimento de poção): `gun.hasTag()` no KubeJS é o teste de *tag de item*, não de NBT, e
   `getTag()` não existe no ItemStack do KubeJS. A checagem passou a usar `gun.nbt`.
 
-## 26.12.3.0 (21/12/2026)
+## 26.12.3.0 — beta (21/12/2026)
 
 Dificuldade bem mais forte e progressiva com o **dia do mundo** (`floor(dayTime / 24000)`, o mesmo número do HUD e do The Hordes). Tudo é calculado no momento em que o zumbi nasce: um zumbi que nasceu no dia 20 continua com a força do dia 20.
 
@@ -602,7 +605,7 @@ Forge 47.4.32, Java 21, mundo novo:
   - Sem jogador conectado não dá para rodar `/hordes start` (a horda é por jogador) nem o spawner do In Control (só roda com jogador online). A simulação usou `/summon` com IA normal. Para ela o mundo precisou tickar sem jogador, então o `pauseEventServer` do The Hordes foi desligado só no servidor de teste.
 - Não testado (precisa de cliente): o tamanho real das ondas com `/hordes start`, o spawner noturno, a terceira linha do sidebar na tela (o scoreboard foi conferido pelo console).
 
-## 26.12.2.0 (21/12/2026)
+## 26.12.2.0 — beta (21/12/2026)
 
 ### Mods
 Adicionados (CurseForge, Forge 1.20.1):
@@ -754,7 +757,7 @@ Forge 47.4.32, Java 21, mundo novo:
 - Erros no log que já existiam antes desta versão: tag `forge:buckets/sulfuric_acid` do TFMG e receita `large_gunpowder_recipe_2` do Create: TaCZ Automation (JSON malformado no mod).
 - Não testado (precisa de cliente/jogador): o efeito das poções e do Dano de projétil nos tiros, a posição visual do HUD e as teclas na tela de controles.
 
-## 26.12.1.0 (21/12/2026)
+## 26.12.1.0 — beta (21/12/2026)
 
 Adicionados (CurseForge, Forge 1.20.1):
 - **FTB Ultimine** 2001.1.8, usando o FTB Library e o Architectury que já estavam no pack. Tecla padrão mantida (`` ` ``). `defaultconfigs/ftbultimine/ftbultimine-server.snbt`: `max_blocks = 64` e `exhaustion_per_block = 20` (custo de fome ligado).
@@ -772,6 +775,6 @@ Por que Tree Harvester e não FallingTree: o FallingTree 4.3.6 (1.20.1) derruba 
 
 Teste de servidor: subiu até "Done" (15,2 s; carga total 38,8 s), sem crash, KubeJS sem erros, configs do Tree Harvester e do Ultimine carregadas sem reset. `execute if block` confirmou `oak_log` em `#ftbultimine:excluded_blocks` e pedra fora. TPS 20 e 1,4 GB de 6 GB com o servidor ocioso. O corte da árvore em si não foi testado em jogo (precisa de jogador).
 
-## 26.12.0.0 (21/12/2026)
+## 26.12.0.0 — beta (21/12/2026)
 
 Primeira release. Ver `docs/RELATORIO-26.12.0.0.md`.
