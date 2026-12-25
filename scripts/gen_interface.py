@@ -427,8 +427,7 @@ def mods_abertos(j):
     mekanism(j)
 
 
-MEK_FORA = ('hud/', 'radial/', 'icons/', 'warning', 'blur', 'color_picker', 'compass', 'transparency_grid', 'shadow', 'holder_left',
-            'holder_right', 'digital', 'button_digital', 'slot/digital', 'slot/overlay', 'arrow_selection', 'tabs/energy_info_',
+MEK_FORA = ('hud/', 'radial/', 'icons/', 'warning', 'blur', 'color_picker', 'compass', 'transparency_grid', 'shadow', 'digital', 'button_digital', 'slot/digital', 'slot/overlay', 'arrow_selection', 'tabs/energy_info_',
             'tabs/heat_info_', 'tabs/warning', 'slot/output_warning', 'slot/output_large_warning', 'slot/output_wide_warning', 'state_holder', 'bar/')
 
 
@@ -439,6 +438,9 @@ def mekanism(j):
             n = rel[4:]
             a = j.le(ns, rel)
             op = a[..., 3] > 60
+            if n.startswith('holder_'):      # moldura das abas: o mod pinta por cima (vermelho, verde...)
+                Saida.png(np.dstack([a[..., :3] * C(.66, .47, .34), a[..., 3]]), ns, rel)
+                continue
             if any(n.startswith(p) for p in MEK_FORA) or not op.any():
                 continue
             L, S = lum(a[..., :3])[op], sat(a[..., :3])[op]
@@ -845,6 +847,7 @@ uniform vec4 FogColor;
 
 in float vertexDistance;
 in vec4 vertexColor;
+in vec4 rawColor;
 in vec2 texCoord0;
 
 out vec4 fragColor;
@@ -852,8 +855,9 @@ out vec4 fragColor;
 void main() {
     vec4 tint = vertexColor;
     // Screen titles are 0x404040 in the game code and would vanish on the dark rust panels: turn that one color into
-    // bone. GUI only (the GUI is drawn far from the camera plane); the tolerance covers the lightmap (252/255).
-    if (vertexDistance > 800.0 && all(lessThan(abs(tint.rgb - vec3(0.2495)), vec3(0.006)))) {
+    // bone. GUI only (the GUI is drawn far from the camera plane). The tolerance is half a color step, because the
+    // drop shadow of white text is 0x3F3F3F and must stay dark.
+    if (vertexDistance > 800.0 && all(lessThan(abs(rawColor.rgb - vec3(64.0 / 255.0)), vec3(0.5 / 255.0)))) {
         tint.rgb = vec3(0.910, 0.855, 0.745);
     }
     vec4 color = texture(Sampler0, texCoord0) * tint * ColorModulator;
@@ -861,6 +865,38 @@ void main() {
         discard;
     }
     fragColor = linear_fog(color, vertexDistance, FogStart, FogEnd, FogColor);
+}
+'''
+
+# vértice do vanilla 1.20.1 + a cor original do texto (sem a luz) para o fragmento comparar
+VERTICE = '''#version 150
+
+#moj_import <fog.glsl>
+
+in vec3 Position;
+in vec4 Color;
+in vec2 UV0;
+in ivec2 UV2;
+
+uniform sampler2D Sampler2;
+
+uniform mat4 ModelViewMat;
+uniform mat4 ProjMat;
+uniform mat3 IViewRotMat;
+uniform int FogShape;
+
+out float vertexDistance;
+out vec4 vertexColor;
+out vec4 rawColor;
+out vec2 texCoord0;
+
+void main() {
+    gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
+
+    vertexDistance = fog_distance(ModelViewMat, IViewRotMat * Position, FogShape);
+    vertexColor = Color * texelFetch(Sampler2, UV2 / 16, 0);
+    rawColor = Color;
+    texCoord0 = UV0;
 }
 '''
 
@@ -914,7 +950,8 @@ def main():
     mods_abertos(j)
     with open(LAYOUTS, encoding='utf-8') as f:
         redesenhados(j, json.load(f))
-    Saida.texto(SHADER, 'assets', 'minecraft', 'shaders', 'core', 'rendertype_text.fsh')
+    for ext, fonte in (('vsh', VERTICE), ('fsh', SHADER)):
+        Saida.texto(fonte, 'assets', 'minecraft', 'shaders', 'core', 'rendertype_text.' + ext)
     # o jogo só lê o .mcmeta do mesmo pack da imagem
     base = os.path.join(RP, 'assets')
     for f in glob.glob(os.path.join(glob.escape(base), '**', '*.png'), recursive=True):

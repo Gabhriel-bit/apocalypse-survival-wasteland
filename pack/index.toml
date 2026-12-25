@@ -3334,6 +3334,14 @@ file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/heat.p
 hash = "70bd3d6a24d532ba4cde300672ae3d0ccbd96c844df5ca2fef1e035be3d44134"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/holder_left.png"
+hash = "e5a38a49885e71db433c93681817424da5a976b5027518ecc43bbb1313d06899"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/holder_right.png"
+hash = "2395553173cb5c6f688646ba8157574a60fb8b46b3dfcd924c83fb819d335e0e"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - Interface/assets/mekanism/gui/infuse_types.png"
 hash = "84ea4aa1305a408bcbc6dc8036fcaa81d56421ad50499ed392403b6fbe1e7e8c"
 
@@ -3583,7 +3591,11 @@ hash = "4b4573465f5adb0ce9510b8775f07e7953f9d0ee04c0cfb6d33ce422971aee24"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/shaders/core/rendertype_text.fsh"
-hash = "4c75fcd6de32f0df11f59cf6c7c7595f611e7c5c0abadab6412f4be0b6a69d97"
+hash = "6dc64d67b2b826cc28be33751fb1ef8861cf4b00c25de497a1c35aa38b9eb977"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/shaders/core/rendertype_text.vsh"
+hash = "a82bf44e65462a3098f0d6f8e94267349efe567fb2c25b658d019dea56f0ec21"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Interface/assets/minecraft/textures/font/ascii.png"
@@ -4437,7 +4449,7 @@ metafile = true
 
 [[files]]
 file = "shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt"
-hash = "4c3dcbaedfc723d7a7c36662b774a852f8b6be4faca7e4dc7a63349906bff52d"
+hash = "429be948e72e72bd81196fd7d116b0aba9a6b1dad32234a7cf155660f3354fdb"
 
 [[files]]
 file = "shaderpacks/complementary-unbound.pw.toml"

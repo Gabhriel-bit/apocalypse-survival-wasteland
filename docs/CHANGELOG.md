@@ -39,7 +39,7 @@ entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) ve
   `gen_menu.py` supunha 25°: a capa não enchia a tela e o resto era reflexo. Agora ela enche a altura, e em volta a
   cidade continua com céu, ruínas, fumaça e entulho desenhados pelo script. As 25 frases (splash) e as descrições
   dos packs passaram para o inglês, como todo texto que o jogador vê.
-- **Céu:** laranja mais forte no amanhecer e no entardecer (`ATM_MORNING` 1,10/0,85/0,60 → 1,50/0,65/0,50 e
+- **Céu:** laranja mais forte no amanhecer e no entardecer (`ATM_MORNING` 1,10/0,85/0,60 → 1,50/0,75/0,50 e
   `LIGHT_MORNING` 1,00/0,90/0,75 → 1,10/0,80/0,60 no perfil do Complementary). Meio-dia, noite e biomas não mudaram.
 
 ### Mapa e exploração, fase B (item 231, PR #33)
