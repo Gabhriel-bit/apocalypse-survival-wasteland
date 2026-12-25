@@ -1,0 +1,13 @@
+name = "CMG: Parade Protocol"
+filename = "CMGPP-2.0.2-forge-C6.zip"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "800213947c38eb84c287391e287f6ec79fefe1b5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10496276
+project-id = 1262216

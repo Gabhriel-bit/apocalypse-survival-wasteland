@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "nolandoapocalypse:stonebrook",
+      "weight": 7
+    },
+    {
+      "structure": "nolandoapocalypse:westwood",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1958825,
+    "spacing": 140,
+    "separation": 90,
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular"
+  }
+}

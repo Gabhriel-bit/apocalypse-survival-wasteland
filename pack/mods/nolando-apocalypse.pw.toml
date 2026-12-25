@@ -1,0 +1,13 @@
+name = "Nolando Apocalypse"
+filename = "nolandoapocalypse-1.1.4-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9e4222a2e1e1124795e2173b8174242dd2d62e45"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9451605
+project-id = 1325949

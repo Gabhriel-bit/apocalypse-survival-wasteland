@@ -1,0 +1,13 @@
+name = "Ultimate Car Mod"
+filename = "car-forge-1.20.1-1.0.45.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3605b62e492f1a9d00ee40aaf31ae5449b86d75f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7141961
+project-id = 267458

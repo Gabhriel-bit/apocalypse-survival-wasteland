@@ -52,7 +52,7 @@ python -I scripts/sync_server.py pack tools/jarcache test/server   # copia mods 
 ```
 
 Mods marcados `side = "client"` (não vão para o servidor): Embeddium, Oculus, ImmediatelyFast, Entity Culling,
-Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds, Controlling, Searchables.
+Xaero's Minimap, Xaero's World Map, AmbientSounds, Controlling, Searchables, Sound Culling.
 
 ## Progressão e regras principais
 

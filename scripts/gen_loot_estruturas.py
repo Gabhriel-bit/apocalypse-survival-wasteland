@@ -1,4 +1,4 @@
-"""Gera o loot por tipo de prédio (item 231, fase A).
+"""Gera o loot por tipo de prédio (item 231, fases A e B).
 
 Uso:  python -I scripts/gen_loot_estruturas.py
 
@@ -86,6 +86,18 @@ GRUPOS = {
         consumivel('condensed_milk', 3, 1, 2), it('minecraft:baked_potato', 3, 2, 5), it('minecraft:cooked_beef', 2, 1, 3),
         it('minecraft:cooked_porkchop', 2, 1, 3), it('minecraft:cooked_chicken', 2, 1, 3), it('minecraft:honey_bottle', 1, 1, 2),
         it('minecraft:pumpkin_pie', 1, 1, 2), it('minecraft:golden_carrot', 1, 1, 2),
+        # Rationcraft (fase B): latas lacradas, comem sem abridor (config/rationcraft.toml "Edible Cans")
+        it('rationcraft:canned_beef', 2), it('rationcraft:canned_pork', 2), it('rationcraft:canned_fish', 2),
+        it('rationcraft:canned_whole_chicken', 1), it('rationcraft:canned_potato', 2), it('rationcraft:canned_carrots', 2),
+        it('rationcraft:canned_beets', 1), it('rationcraft:canned_mushrooms', 1), it('rationcraft:canned_bread', 1),
+        it('rationcraft:canned_borscht', 1), it('rationcraft:canned_apple_slices', 1), it('rationcraft:canned_melon', 1),
+        it('rationcraft:corned_beef', 1), it('rationcraft:can_of_condensed_milk', 1),
+    ],
+    # ração militar (Rationcraft): base militar e esconderijo
+    'racao': [
+        it('rationcraft:ration_pack', 2), it('rationcraft:hardtack', 3, 2, 4), it('rationcraft:package_of_hardtack', 1),
+        it('rationcraft:dry_sausage', 2, 1, 2), it('rationcraft:salted_pork', 2, 1, 2), it('rationcraft:scho_ka_kola', 2),
+        it('rationcraft:corned_beef', 2), it('rationcraft:instant_coffee', 1, 1, 3), it('rationcraft:tea_bag', 1, 1, 3),
     ],
     'agua': [
         it('legendarysurvivaloverhaul:purified_water_bottle', 5, 1, 3), it('legendarysurvivaloverhaul:canteen', 1),
@@ -181,7 +193,15 @@ GRUPOS = {
         it('immersive_aircraft:propeller', 2), it('immersive_aircraft:sail', 2), it('immersive_aircraft:hull', 2),
         it('immersive_aircraft:engine', 1), it('immersive_aircraft:boiler', 1), it('tfmg:spark_plug', 2, 1, 2),
         it('tfmg:engine_cylinder', 1),
+        # Ultimate Car Mod (fase B)
+        it('kubejs:pneu_usado', 3, 1, 2), it('car:repair_kit', 1), it('car:canister', 1),
     ],
+    # peças-chave de veículo (fase B, startup_scripts/veiculos_itens.js): sem receita, só loot. Um grupo por peça para
+    # cada tipo de prédio dar o peso certo (raridade inicial da proposta, seção 4.2)
+    'bloco_motor': [it('kubejs:bloco_motor_sucateado', 1)],
+    'injecao': [it('kubejs:modulo_injecao', 1)],
+    'rotor': [it('kubejs:kit_rotor_militar', 1)],
+    'avionica': [it('kubejs:painel_avionica', 1), it('kubejs:painel_danificado', 2)],
     'papelada': [
         it('minecraft:paper', 4, 2, 8), it('minecraft:book', 2, 1, 3), it('minecraft:writable_book', 1), it('minecraft:map', 1),
         it('minecraft:compass', 1), it('minecraft:clock', 1), it('securitycraft:keycard_lv1', 1),
@@ -193,7 +213,7 @@ GRUPOS = {
     ],
     # raro: fragmento de coração do LSO (a troca do chestloot tirou as fontes vanilla dele) e Projetos com a regra do
     # progressao.js (PROG_PROJETOS: armas_t2 e refinaria livres; alto_forno cap2; armas_t3, mekanism e escavadeira cap3;
-    # armas_t4 e rede_me cap5)
+    # armas_t4 e rede_me cap5; fase B: oficina e reforcador cap3)
     'raro': [
         it('legendarysurvivaloverhaul:heart_fragment', 6),
         it('kubejs:projeto_armas_t2', 2), it('kubejs:projeto_refinaria', 2),
@@ -201,6 +221,8 @@ GRUPOS = {
         it('kubejs:projeto_armas_t3', 1, portao=('cap3', [cap('cap3_ok')])),
         it('kubejs:projeto_mekanism', 1, portao=('cap3', [cap('cap3_ok')])),
         it('kubejs:projeto_escavadeira', 1, portao=('cap3', [cap('cap3_ok')])),
+        it('kubejs:projeto_oficina', 1, portao=('cap3', [cap('cap3_ok')])),
+        it('kubejs:projeto_reforcador', 1, portao=('cap3', [cap('cap3_ok')])),
         it('kubejs:projeto_armas_t4', 1, portao=('cap5', [cap('cap5_ok')])),
         it('kubejs:projeto_rede_me', 1, portao=('cap5', [cap('cap5_ok')])),
     ],
@@ -218,7 +240,7 @@ TIPOS = {
     'apartamento': [
         (2, 4, [('comida_lixo', 4), ('comida_enlatada', 2), ('agua', 3), ('papelada', 2), ('sucata_t1', 2),
                 ('medico_basico', 1), ('ferramentas', 1)], 4),
-        (1, 1, [('municao_t1', 3), ('raro', 1)], 30),
+        (1, 1, [('municao_t1', 3), ('raro', 1), ('bloco_motor', 1)], 30),
     ],
     'porao': [
         (2, 3, [('sucata_t1', 4), ('ferramentas', 3), ('pecas_t2', 2), ('combustivel', 1), ('comida_enlatada', 1)], 3),
@@ -242,15 +264,20 @@ TIPOS = {
     'fabrica': [
         (2, 4, [('sucata_t1', 4), ('pecas_t2', 3), ('ferramentas', 2), ('combustivel', 2), ('eletronica', 1),
                 ('pecas_t3', 1)], 3),
-        (1, 1, [('veiculo', 3), ('raro', 1)], 30),
+        (1, 1, [('veiculo', 3), ('bloco_motor', 2), ('injecao', 1), ('raro', 1)], 30),
+    ],
+    # oficina do LCMT (factory_maintenance_kit): o melhor lugar para o Bloco de Motor
+    'oficina': [
+        (2, 3, [('ferramentas', 3), ('sucata_t1', 2), ('pecas_t2', 2), ('veiculo', 3), ('combustivel', 1)], 2),
+        (1, 1, [('bloco_motor', 2)], 12),
     ],
     'laboratorio': [
         (2, 3, [('eletronica', 4), ('medico_avancado', 3), ('medico_basico', 2), ('hazmat', 1), ('pecas_t2', 1)], 3),
-        (1, 1, [('pecas_t3', 2), ('raro', 2)], 30),
+        (1, 1, [('pecas_t3', 2), ('raro', 2), ('injecao', 3), ('avionica', 4)], 30),
     ],
     'posto': [
         (2, 3, [('combustivel', 4), ('comida_lixo', 3), ('ferramentas', 2), ('agua', 2), ('sucata_t1', 1)], 3),
-        (1, 1, [('veiculo', 3), ('municao_t1', 1)], 30),
+        (1, 1, [('veiculo', 3), ('bloco_motor', 1), ('municao_t1', 1)], 30),
     ],
     'restaurante': [
         (2, 4, [('comida_enlatada', 4), ('comida_lixo', 3), ('agua', 3)], 3),
@@ -260,14 +287,26 @@ TIPOS = {
         (1, 1, [('municao_t1', 3), ('explosivos', 1)], 10),
     ],
     'esconderijo': [
-        (2, 3, [('municao_t1', 3), ('medico_basico', 2), ('comida_enlatada', 2), ('ferramentas', 1), ('explosivos', 1)], 1),
+        (2, 3, [('municao_t1', 3), ('medico_basico', 2), ('comida_enlatada', 2), ('racao', 1), ('ferramentas', 1),
+                ('explosivos', 1)], 1),
         (1, 1, [('armas_t1', 1), ('raro', 1)], 8),
     ],
     'militar': [
         (3, 5, [('municao_t1', 4), ('municao_t2', 3), ('explosivos', 2), ('protecao', 2), ('medico_avancado', 2),
-                ('comida_enlatada', 2)], 2),
+                ('comida_enlatada', 1), ('racao', 2)], 2),
         (1, 2, [('armas_t1', 3), ('armas_t2', 2), ('municao_t3', 1), ('armas_t3', 1), ('veiculo', 2), ('pecas_t3', 1),
-                ('raro', 2)], 10),
+                ('raro', 2), ('rotor', 1), ('injecao', 1), ('avionica', 1)], 10),
+    ],
+    # delegacia e presídio do Nolando: munição e proteção de polícia
+    'delegacia': [
+        (2, 4, [('municao_t1', 4), ('municao_t2', 1), ('protecao', 3), ('medico_basico', 2), ('explosivos', 1),
+                ('comida_enlatada', 1), ('papelada', 1)], 3),
+        (1, 1, [('armas_t1', 3), ('armas_t2', 1), ('raro', 1)], 20),
+    ],
+    # avião caído do Nolando
+    'destroco': [
+        (2, 3, [('veiculo', 4), ('sucata_t1', 3), ('combustivel', 2), ('comida_enlatada', 2), ('medico_basico', 1)], 3),
+        (1, 1, [('avionica', 3), ('rotor', 1), ('bloco_motor', 1), ('raro', 1)], 20),
     ],
 }
 
@@ -283,7 +322,7 @@ SOBRESCRITAS = {
     'lcmt:chests/factory_barrel_metal': 'fabrica',
     'lcmt:chests/factory_barrel_raw_ores': 'fabrica',
     'lcmt:chests/factory_barrel_valuables': 'fabrica',
-    'lcmt:chests/factory_maintenance_kit': 'fabrica',
+    'lcmt:chests/factory_maintenance_kit': 'oficina',
     'lcmt:chests/library_books': 'escritorio',
     'lcmt:chests/shopping_food_basic': 'mercado',
     'lcmt:chests/shopping_vending_machine': 'mercado',
@@ -320,6 +359,35 @@ _STRUCTORY = {
 }
 for _n, _t in _STRUCTORY.items():
     SOBRESCRITAS['structory:' + _n] = _t
+# Nolando Apocalypse (fase B): as 26 tabelas usadas pelas estruturas (as 8 "additional_*" dos GLMs ficam vazias abaixo)
+_NOLANDO = {
+    'commondistrict_common': 'casa', 'commondistrict_uncommon': 'loja', 'commondistrict_rare': 'cofre',
+    'commonschool': 'escritorio', 'uncommonschool': 'escritorio', 'epicschool': 'laboratorio', 'legendaryschool': 'cofre',
+    'crashedairplanecommon': 'destroco', 'crashedairplaneuncommon': 'destroco',
+    'uncommonferriswheel': 'casa', 'epicferriswheel': 'esconderijo',
+    'generalbuildings_common': 'posto',  # posto de gasolina e delegacia pequena dividem esta tabela
+    'mirazadcommon': 'casa', 'mirazaduncommon': 'apartamento', 'mirazadrare': 'cofre',
+    'prison_common': 'delegacia', 'prison_uncommon': 'delegacia',
+    'stonebrookcommon': 'casa', 'stonebrookuncommon': 'apartamento', 'stonebrookrare': 'cofre',
+    'stonebrooklegendary': 'esconderijo', 'stonebrookgunstore': 'delegacia', 'stonebrookhospital': 'laboratorio',
+    'westwoodcommon': 'casa', 'westwooduncommon': 'apartamento', 'westwoodrare': 'cofre',
+}
+for _n, _t in _NOLANDO.items():
+    SOBRESCRITAS['nolandoapocalypse:chests/' + _n] = _t
+
+# tabelas trocadas por uma vazia: as que os GLMs do Nolando acrescentam em todo baú dele (armas e munição de qualquer
+# tier do TaCZ e itens de um mod que não está no pack). O GLM continua, mas sem nada para acrescentar.
+VAZIAS = ['nolandoapocalypse:chests/additional_' + _n for _n in (
+    'tacz_loot_ammo_common', 'tacz_loot_ammo_uncommon', 'tacz_loot_ammo_rare', 'tacz_loot_gun_common',
+    'tacz_loot_gun_uncommon', 'tacz_loot_gun_rare', 'marbledsfirstaid_loot', 'marbledsfirstaid_loot_generic')]
+
+# blocos do Nolando que soltam loot ao quebrar: (grupo, rolagens). O caixote de armas dava até m249/scar_h/mk14/m700 e a
+# pilha de munição soltava qualquer calibre; o kit de primeiros socorros pedia itens de um mod que não está no pack.
+BLOCOS = {
+    'nolandoapocalypse:blocks/weapon_crate': ('armas_t1', 1),
+    'nolandoapocalypse:blocks/ammo_pile': ('municao_t1', 1),
+    'nolandoapocalypse:blocks/first_aid_box': ('medico_basico', 2),
+}
 
 # ---------------------------------------------------------------- Lost Cities: chestloot por part/andar/porão
 # Regras do LC (conferidas no código, docs/item231-anexos/frente2-critica.md):
@@ -388,6 +456,9 @@ def validar(armas, municoes):
     for k, v in SOBRESCRITAS.items():
         if not v.startswith('@') and v not in TIPOS:
             erros.append(f'{k}: tipo {v} não existe')
+    for rid, (g, _) in BLOCOS.items():
+        if g not in GRUPOS:
+            erros.append(f'{rid}: grupo {g} não existe')
     for c in CHESTLOOT:
         if c['value'] not in TIPOS:
             erros.append(f'chestloot: tipo {c["value"]} não existe')
@@ -474,6 +545,11 @@ def main():
     for rid, t in SOBRESCRITAS.items():
         alvo = t[1:] if t.startswith('@') else f'{NS}:chests/{t}'
         escrever(caminho_tabela(rid), tabela_ref(alvo))
+    for rid in VAZIAS:
+        escrever(caminho_tabela(rid), {'type': 'minecraft:chest', 'pools': []})
+    for rid, (g, n) in BLOCOS.items():
+        escrever(caminho_tabela(rid), {'type': 'minecraft:block', 'pools': [
+            {'rolls': n, 'entries': [{'type': 'minecraft:loot_table', 'name': f'{NS}:pools/{g}'}]}]})
     cl = []
     for c in CHESTLOOT:
         c = dict(c)
@@ -483,12 +559,15 @@ def main():
 
     # lista para o autoteste
     itens = sorted({i[0] for g in GRUPOS.values() for i in g})
-    tabelas = [f'{NS}:chests/{t}' for t in TIPOS] + [f'{NS}:pools/{g}' for g in GRUPOS] + sorted(SOBRESCRITAS)
+    tabelas = ([f'{NS}:chests/{t}' for t in TIPOS] + [f'{NS}:pools/{g}' for g in GRUPOS] + sorted(SOBRESCRITAS)
+               + sorted(BLOCOS))
     js = ('// GERADO por scripts/gen_loot_estruturas.py: não editar à mão.\n'
           '// Tabelas de loot do item 231 e itens usadas por elas, para o zz_selftest.js.\n'
           f'global.SELFTEST_LOOT_TABELAS = {json.dumps(tabelas, indent=2)}\n'
           f'global.SELFTEST_LOOT_ITENS = {json.dumps(itens, indent=2)}\n'
-          f'global.SELFTEST_ARMAS_T1 = {json.dumps(sorted(k for k, v in armas.items() if v == 1), indent=2)}\n')
+          f'global.SELFTEST_ARMAS_T1 = {json.dumps(sorted(k for k, v in armas.items() if v == 1), indent=2)}\n'
+          f'global.SELFTEST_LOOT_VAZIAS = {json.dumps(VAZIAS, indent=2)}\n'
+          f'global.SELFTEST_LOOT_BLOCOS = {json.dumps({k: v[0] for k, v in BLOCOS.items()}, indent=2)}\n')
     p = os.path.join(ROOT, 'test-kit', 'kubejs', 'server_scripts', 'zz_selftest_loot.js')
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8', newline='\n') as f:
@@ -496,7 +575,7 @@ def main():
 
     # documentação
     md = ['# Loot por tipo de prédio (gerado por scripts/gen_loot_estruturas.py)', '',
-          'Item 231, fase A. Cada baú rola os pools do tipo; cada pool sorteia um **grupo** (ou nada: "já saqueado") e o',
+          'Item 231, fases A e B. Cada baú rola os pools do tipo; cada pool sorteia um **grupo** (ou nada: "já saqueado") e o',
           'grupo sorteia **um item**. Itens com portão só saem se a condição valer para quem abre o baú (Lootr: cada',
           'jogador tem o seu baú) ou para o dia do mundo. O Apotheosis ainda aplica afixo e gema nas tabelas `chests/`.',
           '', 'Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`). Armas e munição seguem',
@@ -521,6 +600,10 @@ def main():
     md += ['', '## De onde vem cada tipo', '', '| Tabela original | Tipo |', '|---|---|']
     for rid, t in sorted(SOBRESCRITAS.items()):
         md.append(f'| `{rid}` | {t.lstrip("@")} |')
+    for rid in VAZIAS:
+        md.append(f'| `{rid}` | (vazia: GLM do Nolando sem efeito) |')
+    for rid, (g, n) in sorted(BLOCOS.items()):
+        md.append(f'| `{rid}` (bloco) | grupo `{g}` × {n} |')
     md += ['', '**Lost Cities** (`lostcities/lostcities/conditions/chestloot.json`, vale para o LC e o LCMT):', '',
            '| Contexto | Tipo | Fator |', '|---|---|---|']
     for c in CHESTLOOT:

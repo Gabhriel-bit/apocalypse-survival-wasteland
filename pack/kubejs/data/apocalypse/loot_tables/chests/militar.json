@@ -36,6 +36,11 @@
         {
           "type": "minecraft:loot_table",
           "name": "apocalypse:pools/comida_enlatada",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/racao",
           "weight": 2
         },
         {
@@ -85,6 +90,21 @@
           "type": "minecraft:loot_table",
           "name": "apocalypse:pools/raro",
           "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/rotor",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/injecao",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/avionica",
+          "weight": 1
         },
         {
           "type": "minecraft:empty",

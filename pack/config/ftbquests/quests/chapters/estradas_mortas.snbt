@@ -10,6 +10,107 @@
 	quests: [
 		{
 			dependencies: ["161A725A5DEA5128"]
+			description: ["Ultimate Car Mod. A bancada da oficina pede aço e mecanismo de aço do TFMG + Projeto: Oficina Mecânica (veio com os combustíveis; não é gasto). Monte a oficina com a bancada no meio de 8 molduras (3x3) e clique nela."]
+			id: "1A6CA4D004AA5451"
+			rewards: [
+				{ id: "4849D182423E0EBB", type: "xp", xp: 100 }
+			]
+			shape: "gear"
+			tasks: [{
+				count: 1L
+				id: "98AD30EE3E7BA737"
+				item: { Count: 1b, id: "car:car_workshop" }
+				type: "item"
+			},
+			{
+				count: 8L
+				id: "E780AE22C3E873E5"
+				item: { Count: 1b, id: "car:car_workshop_outter" }
+				type: "item"
+			}]
+			title: "Oficina mecânica"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A6CA4D004AA5451"]
+			description: ["Motor de 3 cilindros na Mechanical Crafter: Bloco de Motor Sucateado + 3 cilindros + 2 velas + virabrequim do TFMG. O bloco não tem receita: procure em oficinas e fábricas, postos de gasolina e prédios da cidade."]
+			id: "D25B7F8925D31E01"
+			rewards: [
+				{ id: "FA0279EB56D6CEDF", type: "xp", xp: 150 }
+			]
+			tasks: [{
+				count: 1L
+				id: "4C900D737C6BC0C6"
+				item: { Count: 1b, id: "car:engine_3_cylinder" }
+				type: "item"
+			}]
+			title: "Primeiro motor"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["D25B7F8925D31E01"]
+			description: ["Na oficina: carroceria (a de madeira é a mais barata), as rodas dela (borracha + chapa de aço, ou Pneu Usado), motor, tanque e bateria. Dirija: Alt+R liga o motor, Alt+B buzina, Alt+I abre o carro (WASD dirige). Kit de reparo conserta. A SUV só usa roda grande, que sobe bloco inteiro."]
+			id: "BADD7A6FEF03121D"
+			rewards: [
+				{ id: "8BA08F54AE970586", type: "xp", xp: 250 }
+				{ id: "6C6CF4029C17F417", table_id: 425786934263314130L, type: "random" }
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "D8855D681D7BBA02"
+				stage: "veiculo"
+				title: "Dirigir um carro"
+				type: "gamestage"
+			}]
+			title: "Pé na estrada"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["BADD7A6FEF03121D"]
+			description: ["A bomba do UCM aceita gasolina e diesel do TFMG (cano ou balde). O galão leva combustível até o carro parado longe da bomba."]
+			id: "D17F12717E509B96"
+			rewards: [
+				{ id: "BFAE8BD975654F11", type: "xp", xp: 100 }
+			]
+			tasks: [{
+				count: 1L
+				id: "15530538E37DCB84"
+				item: { Count: 1b, id: "car:gas_station" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "CAA9F6E6E13DD94F"
+				item: { Count: 1b, id: "car:canister" }
+				type: "item"
+			}]
+			title: "Posto de combustível"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["D17F12717E509B96"]
+			description: ["Dois motores de 3 cilindros + Módulo de Injeção Eletrônica (só loot: laboratórios, base militar, fábricas) + turbo do TFMG, na Mechanical Crafter. O motor de caminhão usa Bloco de Motor, 4 cilindros diesel, transmissão e o módulo."]
+			id: "8E8A9C3702FA7D17"
+			optional: true
+			rewards: [
+				{ id: "80A1DEE831920EFA", type: "xp", xp: 200 }
+			]
+			tasks: [{
+				count: 1L
+				id: "FD93E038482D34E4"
+				item: { Count: 1b, id: "car:engine_6_cylinder" }
+				type: "item"
+			}]
+			title: "Motor de 6 cilindros"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["161A725A5DEA5128"]
 			description: ["Peças do Immersive Aircraft. O motor pede vela de ignição e ferro fundido do TFMG."]
 			id: "A4B0493BB39AC196"
 			rewards: [
@@ -30,7 +131,7 @@
 			}]
 			title: "Casco e motor"
 			x: 0.0d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["A4B0493BB39AC196"]
@@ -53,7 +154,7 @@
 			}]
 			title: "Hélice"
 			x: 1.5d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["78E36DB90C60C3EC"]
@@ -71,7 +172,7 @@
 			}]
 			title: "Biplano"
 			x: 3.0d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["127F568D59F61225"]
@@ -89,7 +190,7 @@
 			}]
 			title: "Primeiro voo"
 			x: 4.5d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["7B5F55753E338E30"]
@@ -107,7 +208,50 @@
 			}]
 			title: "Girocóptero"
 			x: 6.0d
-			y: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7B5F55753E338E30", "FDB4237AE79606DD"]
+			description: ["O Civilian Aviation tem helicópteros. O Dragonfly pede um Kit de Rotor Militar, motor, 2 hélices, canos reforçados, casco e chapas de aço do IE. O kit não tem receita (torres de rádio, airdrops, elites tier 3+ e minibosses): este aqui é por conta da casa."]
+			id: "04CA06E8EB382387"
+			rewards: [
+				{ id: "E2F97860A9538A22", type: "xp", xp: 100 }
+				{ id: "9E0F8F2F759A61A3", item: { Count: 1b, id: "kubejs:kit_rotor_militar" }, type: "item" }
+			]
+			tasks: [{
+				count: 2L
+				id: "14309F8B80892CC7"
+				item: { Count: 1b, id: "immersiveengineering:plate_steel" }
+				type: "item"
+			},
+			{
+				count: 1L
+				id: "F8D22AC5D8183BDE"
+				item: { Count: 1b, id: "immersive_aircraft:sturdy_pipes" }
+				type: "item"
+			}]
+			title: "Asas giratórias"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["04CA06E8EB382387"]
+			description: ["Decole de helicóptero. Ele pousa em qualquer lugar e leva 2."]
+			id: "7119074A83B2E87E"
+			rewards: [
+				{ id: "651CA140674DDD38", type: "xp", xp: 300 }
+				{ id: "CB3024A4A13D3216", table_id: 816122485026931955L, type: "random" }
+			]
+			shape: "hexagon"
+			tasks: [{
+				id: "A4EDF8F605DCA3C2"
+				stage: "helicoptero"
+				title: "Pilotar um helicóptero"
+				type: "gamestage"
+			}]
+			title: "Dragonfly"
+			x: 1.5d
+			y: 3.0d
 		}
 		{
 			dependencies: ["7B5F55753E338E30"]
@@ -126,9 +270,9 @@
 			}]
 			title: "Expedição"
 			x: 0.0d
-			y: 1.5d
+			y: 4.5d
 		}
 	]
-	subtitle: ["Aviões e expedições"]
+	subtitle: ["Carros, aviões, helicópteros e expedições"]
 	title: "4 · Estradas Mortas"
 }

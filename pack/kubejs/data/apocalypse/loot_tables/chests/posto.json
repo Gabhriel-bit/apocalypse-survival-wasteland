@@ -49,6 +49,11 @@
         },
         {
           "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/bloco_motor",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:loot_table",
           "name": "apocalypse:pools/municao_t1",
           "weight": 1
         },
