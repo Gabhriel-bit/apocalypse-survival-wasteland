@@ -43,6 +43,16 @@ Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no Curs
   Velocidade). Suítes antigas sem falhas: progressão 136, Ammo Refill 123, CobbleGen 104, Lázaro 165; KubeJS 11/11
   startup e 29/29 server sem erros, também depois de `/reload`.
 
+### Boneco de treino: MmmMmmMmmMmm (Target Dummy)
+- **Mod novo:** MmmMmmMmmMmm 1.20-2.0.12 (CurseForge 225738, arquivo 7963208, `dummmmmmy-1.20-2.0.12-forge.jar`,
+  CC0), `side = "both"`. Boneco de treino que se coloca no chão e mostra o dano de cada golpe e o DPS. Serve para
+  comparar armas do TaCZ, encantamentos e afixos do Apotheosis sem gastar zumbi. O boneco não morre nem dá saque.
+- **Dependência nova:** Moonlight Lib 1.20-2.16.40 (CurseForge 499980, arquivo 10493645,
+  `moonlight-1.20-2.16.40-forge.jar`), `side = "both"`. O MmmMmmMmmMmm pede `moonlight [1.20-2.16.19,]`.
+- **Receita** (a do mod, sem mudança): fardo de feno em cima de um suporte de armadura, na bancada.
+- Mods: 128 → 130. Sem config nem quest próprias nesta etapa. A config do Apotheosis Modern Ragnarok já trazia
+  `dummmmmmy:target_dummy` no `armor_squash_blacklist`.
+
 ### Texturas "Cidade morta" no lugar do visual medieval — `docs/proposta-texturas-apocalipse.md`
 - **Por quê:** o Ashen 16x se descreve como "a medieval-fantasy take on Minecraft". Ele trocava 98% dos blocos e a GUI
   (moldura de pedra entalhada), e o mundo ficava com cara de castelo, não de fim do mundo. O dono escolheu a opção A
