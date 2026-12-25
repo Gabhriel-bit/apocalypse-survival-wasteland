@@ -1842,7 +1842,7 @@ hash = "d83e7b9b4ab13ee7e57e6c73a3e6dbcffc13ce722c8564f8e21e2767f0e3878a"
 
 [[files]]
 file = "kubejs/server_scripts/ambientacao.js"
-hash = "95b8177f257e6e01c76853a860c8e0ed17843848d8b9dcef78eff70298bea598"
+hash = "d5240396477a6cd04d28ae0e9492ebabbb85ff5cf3c3c538cfebeed6741cfe61"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_box_receita.js"

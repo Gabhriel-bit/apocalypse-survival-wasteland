@@ -3,7 +3,11 @@
 // hordes-common.toml: hordeStartTime 18000, hordeSpawnDuration 6000, hordeSpawnDays 7), "0" fora dela.
 // O ambience_music/music_config.txt toca a playlist "horda" com prioridade quando a flag vale "1".
 // No começo da horda toca a trombeta de invasão vanilla para todos (sem arquivo de som novo).
+// Placar "apoc_predios" (26.12.5.0): o Lost Souls roda `scoreboard players add @s apoc_predios 1` quando o jogador
+// limpa um prédio infestado (commandCleared em defaultconfigs/lostsouls-server.toml); progressao.js transforma o placar
+// nos stages predios_1/5/15/30. O objetivo é criado ao carregar o servidor; se já existir, o comando só falha em silêncio.
 
+const PREDIOS_OBJ = 'apoc_predios'
 let ambHorda = null
 let ambTick = 0
 
@@ -27,7 +31,10 @@ function ambAtualiza(server, forcar) {
   }
 }
 
-ServerEvents.loaded(event => { ambAtualiza(event.server, true) })
+ServerEvents.loaded(event => {
+  event.server.runCommandSilent('scoreboard objectives add ' + PREDIOS_OBJ + ' dummy "Prédios limpos"')
+  ambAtualiza(event.server, true)
+})
 
 ServerEvents.tick(event => {
   ambTick++

@@ -119,6 +119,11 @@ por dias não mudou.
   dia e pássaros sinistros à noite perto de concreto, tijolo e vidro).
 - **Sound Culling** no preset Balanced, sem cortar TaCZ, AmbientSounds, música e a trombeta (`config/soundculling.json`).
 
+#### Correção no merge na 26.12.6.0
+- `server_scripts/ambientacao.js`: a reescrita da fase B tirou a criação do placar `apoc_predios` (Lost Souls →
+  stages `predios_1/5/15/30`). Em mundo novo o placar não existia e as quests de prédios limpos não andavam; voltou
+  junto com a flag da horda.
+
 #### Mundos existentes
 - Estruturas do Nolando só em chunks novos. Blocos reforçados que já existem continuam reforçados; o reforçador só
   não reforça mais paredes. O "Cozinha automática" (Slice & Dice) sumiu do livro; itens dos mods removidos somem.
