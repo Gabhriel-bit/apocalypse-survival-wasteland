@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "factor": 3,
+      "value": "minecraft:zombie"
+    },
+    {
+      "factor": 1,
+      "value": "minecraft:husk"
+    }
+  ]
+}

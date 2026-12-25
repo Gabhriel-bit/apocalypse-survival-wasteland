@@ -1,0 +1,63 @@
+# Bateria do teste do servidor (scripts/teste_servidor.py; formato no cabeçalho do driver).
+# Roda num mundo novo de teste. Coordenadas: 0,0 = Z0; 2600,2600 = Z3; estruturas em -3000/-2600.
+
+# --- áreas carregadas para o autoteste
+forceload add -96 -96 95 95 => (Marked|already)
+forceload add 2592 2592 2607 2607 => (Marked|already)
+
+# --- autoteste geral (mods, itens, tabelas, portões, Apotheosis, revestimento de poção, zonas, In Control, aeronaves)
+kubejs custom_command apoc_selftest
+log: SELFTEST (OK|FAIL) .*\(comando\) | 180
+
+# --- In Control: esqueleto não entra no mundo (regra onjoin dos hostis)
+summon minecraft:skeleton 8 100 8
+execute if entity @e[type=minecraft:skeleton] => Test failed
+
+# --- loot: baú de verdade com as tabelas novas e as sobrescritas
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot apocalypse:chests/casa => Dropped
+data get block 0 -60 0 Items => (has the following|Items)
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot apocalypse:chests/militar => Dropped
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot lcmt:chests/shopping_food_basic => Dropped
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot structory:mood/desert => Dropped
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot cinchsabandonedhouses:chests/abandoned_furnace_house => Dropped
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot radiotowers:radio_tower_overrun_loot => Dropped
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot radiotowers:airdrop_loot_hard => Dropped
+setblock 0 -60 0 minecraft:air
+
+# --- estruturas: sem spawner de aranha/esqueleto e sem mob proibido
+forceload add -3072 -3072 -2929 -2929 => (Marked|already)
+forceload add -3072 -2672 -2929 -2529 => (Marked|already)
+forceload add -2672 -2672 -2529 -2529 => (Marked|already)
+forceload add -2672 -3072 -2529 -2929 => (Marked|already)
+place structure structory:old_manor -3000 80 -3000 => Generated structure
+place structure structory:dense_forest_ruin -3000 80 -2600 => Generated structure
+place structure structory:outcast_villager_grassy -2600 80 -2600 => Generated structure
+place structure big_lost_city:warehouse -2600 80 -3000 => Generated structure
+~ 3
+kubejs custom_command apoc_selftest_estruturas
+log: SELFTEST (OK|FAIL) .*\(estruturas\) | 120
+
+# --- desempenho e pregen curto (o raio muda com --pregen; 0 pula)
+forge tps => Mean TPS
+! spark healthreport --memory
+~ 10
+@chunky 400
+forge tps => Mean TPS
+! spark tps
+~ 5
+kubejs custom_command apoc_selftest_estruturas
+log: SELFTEST (OK|FAIL) .*\(estruturas\) | 120

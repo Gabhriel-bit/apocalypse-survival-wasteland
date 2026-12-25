@@ -1,0 +1,13 @@
+[
+  {
+    "name": "apoc_z0",
+    "dimension": "minecraft:overworld",
+    "type": "BOX",
+    "x": 0,
+    "y": 64,
+    "z": 0,
+    "dimx": 400,
+    "dimy": 512,
+    "dimz": 400
+  }
+]
