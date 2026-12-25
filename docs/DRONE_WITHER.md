@@ -69,7 +69,7 @@ A **Nether Star** vem do código do jogo e continua garantida. A tabela soma, em
 | Kit de Armeiro T3 / T4 | 1–2 / 1 |
 | Peças de arma do Immersive Engineering (cano, percussor, tambor, componente de aço) | 2 sorteios |
 | Large Gunpowder Pile (Create TaCZ Automation) | 6–10 |
-| Ammo Matrix Recipe (.50 BMG, .338, foguete RPG ou .500) | 2–4 de um tipo |
+| Receita do Round Assembler, `kubejs:ammo_matrix_recipe_*` (.50 BMG, .338, foguete RPG ou .500) | 2–4 de um tipo |
 | Cápsulas (.50 BMG, .338 ou RPG) | 1 tipo |
 
 Bônus: mais 1 sorteio a partir do dia 100, outro no dia 200 e mais 2 no dia 300.
