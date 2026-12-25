@@ -1,18 +1,43 @@
 # Changelog — Apocalypse Survival
 
-## 26.12.5.1 (em teste) — Mapa e exploração, fase A (item 231)
+## 26.12.5.1 (em teste)
+
+Hotfix (branch `hotfix/26.12.5.1`): Immersive Vehicles removido a pedido do dono (aviões continuam, Immersive Aircraft) e
+mapa e exploração, fase A do item 231 (veja abaixo).
+
+### Mods (128 → 124)
+- Saíram o **Immersive Vehicles (MTS)** 25.0.0 e os 3 content packs que só existem por causa dele: **Official Content
+  Pack** V30, **Trin Civil Pack V4** 4.5.0 ("tcp V4") e **Trin Part Pack** 2.29.0. Nenhum outro mod dependia deles.
+- `config/mtsconfig.json` (combustíveis do TFMG nos motores do MTS) removido.
+
+### Receitas (`kubejs/server_scripts/projetos.js`)
+- Saíram as receitas de parafusos e vela de ignição do MTS feitas com peças do TFMG. O motor do Immersive Aircraft
+  continua pedindo vela e ferro fundido do TFMG.
+
+### Quests (capítulo 4 · Estradas Mortas, agora "Aviões e expedições")
+- Saíram as quests do Immersive Vehicles: Oficina de veículos, Bancos e chave inglesa, Pé na estrada e Posto de
+  gasolina (10 → 6 quests). A linha do Immersive Aircraft passa a depender direto de Combustíveis (capítulo 3), e a
+  Expedição (2.000 blocos) passa a depender do Primeiro voo. A Caixa industrial que vinha em "Pé na estrada" foi para
+  o Biplano. As quests que ficaram mantêm o ID, então o progresso delas continua valendo nos mundos existentes.
+- O stage `veiculo` (`progressao.js`) não é mais dado. "O sinal do Laboratório Zero" agora sugere levar um avião.
+
+### Mundos existentes
+- Veículos do MTS no mundo, itens `mts:` em inventários e baús e blocos colocados (bancadas, bomba de combustível,
+  decoração) somem ao carregar o mundo. Ao abrir o mundo, o Forge pode avisar que há conteúdo de mods ausentes.
+
+### Mapa e exploração, fase A (item 231)
 
 Sem mod novo: configs, datapack (`kubejs/data`) e KubeJS. Detalhes em `docs/MAPA.md`, loot em
 `docs/LOOT_ESTRUTURAS.md` e teste em `docs/TESTE_SERVIDOR.md`. Spawners e estruturas mudam só em chunks novos; o
 loot vale para baús ainda não abertos.
 
-### Zonas de risco (`dificuldade.js`, `config/incontrol/areas.json` e `spawn.json`)
+#### Zonas de risco (`dificuldade.js`, `config/incontrol/areas.json` e `spawn.json`)
 - Distância de (0,0), o maior entre |x| e |z|: **Z0** até 400 (vida e dano ×0,8; metade dos spawns naturais de zumbi
   negada pelo In Control, sem tocar nas hordas), **Z1** até 1.200 (normal), **Z2** até 2.500 (vida ×1,15, dano ×1,1,
   +5 p.p. de elite) e **Z3** depois (vida ×1,35, dano ×1,2, +10 p.p. de elite e tier +1). Multiplica o que o dia já
   dá; tudo numa constante (`DIF_ZONAS`) e no `areas.json`, fácil de mudar.
 
-### Estruturas só com zumbis
+#### Estruturas só com zumbis
 - Lost Cities: spawners das cidades agora são de zumbi, husk, zumbi aldeão e crawler (antes esqueleto, aranha, blaze
   e bruxa). Structory: sem aldeões, illagers, bruxa e creeper nos pools; spawners de aranha da mansão viram ar.
   Big Lost City: os spawners já eram de zumbi (os 2 creepers fixos do armazém são barrados pelo In Control).
@@ -20,7 +45,7 @@ loot vale para baús ainda não abertos.
   todos embaixo da terra) vira spawner de zumbi quando o chunk carrega (`startup_scripts/spawners_zumbi.js`), inclusive
   em mundos existentes. Achado pelo teste automatizado.
 
-### Loot por tipo de prédio (`scripts/gen_loot_estruturas.py`)
+#### Loot por tipo de prédio (`scripts/gen_loot_estruturas.py`)
 - 14 tipos (casa, apartamento, porão, escritório, cofre, mercado, loja, fábrica, laboratório, posto, restaurante,
   túnel, esconderijo, militar) com comida, água, remédios do LSO e do lrtactical, ferramentas, sucata, peças, munição
   e armas descarregadas do TaCZ, combustível do TFMG, peças de avião e Projetos.
@@ -30,7 +55,7 @@ loot vale para baús ainda não abertos.
 - Portões: arma e munição T2 com o capítulo 3; T3 com o capítulo 5 e dia 180; T4 nunca em baú. O Apotheosis
   continua pondo afixo e gema no loot das tabelas `chests/`.
 
-### Configs
+#### Configs
 - **Immersive Aircraft**: arquivo completo (`"version": 1`); combustível só gasolina, diesel e querosene do TFMG.
 - **Sons**: Sound Physics com menos raios e limite de gemidos/passos de zumbi por tick; Presence Footsteps com
   volume 65 e no máximo 20 entidades com passos.
@@ -38,7 +63,7 @@ loot vale para baús ainda não abertos.
 - **Logo do menu** próprio no pack "Apocalypse Survival - Ambiente" (o do LAST DAYS sai achatado no 1.20.1).
 - **Simple Hearts**: coração podre e pedaço só quando o jogador mata o zumbi.
 
-### Teste automatizado
+#### Teste automatizado
 - `scripts/teste_servidor.py` (servidor sem janela, RCON, bateria e relatório), `test-kit/` com o autoteste
   `zz_selftest.js` e a bateria; `scripts/sync_server.py` agora limpa `kubejs/` e `config/` do servidor antes de copiar.
 
