@@ -573,8 +573,11 @@ function stFornos(server) {
   ;['million_furnace', 'rainbow_core', 'rainbow_plating', 'allthemodium_furnace'].forEach(id =>
     stCheck('fornos: ' + id + ' sem receita', de(id).length == 0))
   var C = Java.loadClass('ironfurnaces.Config')
-  stCheck('fornos: config do pack lida', C.netheriteFurnaceSpeed.get() == 20 && C.netheriteFurnaceGeneration.get() == 500 &&
+  stCheck('fornos: config do pack lida', C.netheriteFurnaceGeneration.get() == 500 &&
     C.enableRainbowContent.get() == false && C.disableWebContent.get() == true)
+  // velocidade: o padrão do código do mod em todos os níveis (26.12.7.0); o tempo de verdade é medido em zz_selftest_fornos_niveis.js
+  var lidas = ['copper', 'iron', 'silver', 'gold', 'diamond', 'emerald', 'crystal', 'obsidian', 'netherite', 'million'].map(f => [f, C[f + 'FurnaceSpeed'].get(), C[f + 'FurnaceSpeed'].getDefault()])
+  stCheck('fornos: velocidade padrão do mod em todos', lidas.every(l => l[1] == l[2]), lidas.map(l => l[0] + ' ' + l[1] + '/' + l[2]).join(', '))
 }
 
 function stResumo(nome) {
