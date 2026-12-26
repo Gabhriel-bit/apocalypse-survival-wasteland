@@ -198,11 +198,95 @@ hash = "6534e1b5388ef6884c69a02633bea6dc30ccbd2cd1ca8250095e142cf5ae13d5"
 
 [[files]]
 file = "config/hordes-client.toml"
-hash = "f1cf736ed2959afa041218856fc20e690691b1089dc78456bb9839da723773b2"
+hash = "8460f12ce149bf923a7576012e0d7553e80e421a8f6ecc49a16243429091e899"
 
 [[files]]
 file = "config/hordes-common.toml"
 hash = "5ebc2b668ff76a123d7b78d73745249535b31ffea994f00fff1f2d3784ace189"
+
+[[files]]
+file = "config/hordes/assets/hordes/attributes.json"
+hash = "10af8d01627f71e8a222e34c08a2356e4c0903d53c5d248e393dd3f8a678331a"
+
+[[files]]
+file = "config/hordes/assets/hordes/lang/en_us.json"
+hash = "70e7d135def9951f315def2e270dc77fdd18a23494603075459cd1ad14e754b7"
+
+[[files]]
+file = "config/hordes/assets/hordes/lang/ru_ru.json"
+hash = "c3959593d1441437d29f12d683e11467ca2796c2b1bc1beb32af7319ff0105d8"
+
+[[files]]
+file = "config/hordes/assets/hordes/lang/zh_cn.json"
+hash = "9a4497d886071632ecd68651bc023cc3dfd0638b81566cd398df402ef359cedd"
+
+[[files]]
+file = "config/hordes/assets/hordes/sounds.json"
+hash = "5ff3a16bccaf4896516d86823369e688ae0f9eaa5d7c108e2570aef0e1e086f5"
+
+[[files]]
+file = "config/hordes/assets/hordes/sounds/horde_spawn.ogg"
+hash = "9c76756888dd0441e5d03f673468639d4b161155ff35a6465e7e0883015ed74c"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/attribute/infection_resistance.png"
+hash = "79fe8d7288d50d5be689865d45957e14a356fe39de519312275271a29f402bd5"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/attribute/infectivity.png"
+hash = "c87519975c55acd3f24aa543e0ab81f8abadf9bc7b827cbd8fbfa5319ebc3f51"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/layer/drowned_player_outer_layer.png"
+hash = "059aaa31daa4e67c9e6b9ab3f2997ae8465ac93eff14efd0ed678a6a778f3edb"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/layer/husk_player_outer_layer.png"
+hash = "a43fd9be157f35b077ff3e45c09bc663f8ddb0f78ccd2bae074628bed4f49e79"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/layer/zombie_player_outer_layer.png"
+hash = "432dcdd517f91da848ddeb88641fea42feefd20539a6c711d588d88aee20933d"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_evoker.png"
+hash = "31e5a51b7469e685b0b5e79042eef558a5f8cf1e95680ef753970ddf665d6b04"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_illusioner.png"
+hash = "a8521bca09e8209c952b07d26654941f6a0c8f306e7af2f943b85765460dbef2"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_pillager.png"
+hash = "698f9ce96407747b72f11ef043401e2fec33fb5c6b943d2627e4868add3c2cbc"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_vindicator.png"
+hash = "07e98c04cbcc39989e5926a7cb425c5308bb86afee16256e0c5bbe59508a752a"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_wandering_trader.png"
+hash = "7afc7014dd6aefd46eafed96cf39e38c7f93169a291770465514c1b3bd9a99f7"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombie_witch.png"
+hash = "c6378c6fddb0cf0ccac4b28b5e35526295fda299eb78afbb03301ba01c80e3df"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/entity/zombified_piglin_brute.png"
+hash = "c7eff73dd3dd65fba69fb6dcf4fedef0b4de6a0695dcb68fb5c5ab19c98de7dd"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/gui/jei/cure_list.png"
+hash = "a2d9bdc6cdd651fc1dbdd8b32d686eb429cefee575c99876f87b826475e9c884"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/mob_effect/immunity.png"
+hash = "82a86834d4c5399d965ee246fe85595795dbb269c5fc66b44439d5d82ce46960"
+
+[[files]]
+file = "config/hordes/assets/hordes/textures/mob_effect/infected.png"
+hash = "8d869b1801188009b70a8c607209ca1d493394a580585ae4a115c88d751c1ee2"
 
 [[files]]
 file = "config/hordes/data/hordes/horde_data/scripts/default.json"
@@ -545,6 +629,46 @@ file = "kubejs/assets/kubejs/textures/block/war_drone_core_topo.png"
 hash = "f32103f624af1d92086bcc74a899d71aff0e61141e74dc7d4f9a262cbb2d91bf"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/olhos.png"
+hash = "9a26a2f0658a5b4f4a6a861e35e4cf8f61dace7487fd7108fa6978018ce12abe"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_1_largo.png"
+hash = "3cf3772d072a7e9a22638818c49da8f41d37a83ec46c58f848ae3272b24e8d03"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_1_slim.png"
+hash = "ac875b9d34d66774abef73ae05d54f5a8e9bf438b9d64eb5c8fff75c3b01425c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_2_largo.png"
+hash = "5f950f326cb1f08cdcd12454ee56d60e59511574a3e71702b89f0c67efa2c749"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_2_slim.png"
+hash = "9f22666e1c21b29df16a9e7f7fcbf754d3b24ee0415062ec22727ba126a92733"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_3_largo.png"
+hash = "c78d5755dbc8ade1c1cb6eb83171788e976f219c049cf776346c1fbbe3005964"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_3_slim.png"
+hash = "b445e99614bd759280833435c58582de7ba2ecfc4ba6d66d406aa9f1278c4527"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_4_largo.png"
+hash = "a8bf36a91ab95fbc5380c6925f26952a6bfefdc8552149aac331ea49defb1a8e"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/pele_4_slim.png"
+hash = "c5e836f52e81aa6886248a0ca019d08d6502ead8b6263935667e7ebebc4f0197"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/infeccao/relevo.png"
+hash = "5f4aae60ea0d9dfa340d3bf7cce7fe012fc11c6ee1d740a06805b70dc363879b"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/entity/war_drone.png"
 hash = "365f2eb4d492ce2fb6ab79aeae19c992eb37d0c9f561a35cb0dde16d373b8f12"
 
@@ -587,6 +711,10 @@ hash = "91c8739bbf82ca91162611e511aee7e381f99d64ac64810dd38a4f1a893d0c0d"
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/estatisticas_icones.png"
 hash = "cd90eb22b48fd615e71f219c8620f9159017fe2ed50b0465ff5b405d8dc27e4c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/infeccao_borda.png"
+hash = "e78060fb568117963a4b4e650d6f3ca212730d9a1e7ca48309fcb3609e47a1bc"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/torre_icones.png"
@@ -955,6 +1083,10 @@ hash = "bce7f9259102e56b82c82092b38280ed7923f592a15aa5a72fd4f5f5d57b229f"
 [[files]]
 file = "kubejs/client_scripts/hud_dias_cliente.js"
 hash = "e14f361d1234d5ab77846691b5f375afd3b7112fa8c1bbc571e8acd0c57124e2"
+
+[[files]]
+file = "kubejs/client_scripts/infeccao.js"
+hash = "fa3832fde0b19abc0bbb66dc0d3236f66b7f20c36bd6dc87490b5405edabbbee"
 
 [[files]]
 file = "kubejs/client_scripts/jei.js"
@@ -1953,6 +2085,10 @@ file = "kubejs/server_scripts/hud_dias.js"
 hash = "970ddde3eeced9630bef6eb21f3607d852dc040146ae5a724582a114ab044002"
 
 [[files]]
+file = "kubejs/server_scripts/infeccao.js"
+hash = "7a4066a824c2f54413893704815567b9c24246402b18a13d1854ff147d840c0c"
+
+[[files]]
 file = "kubejs/server_scripts/iron_furnaces.js"
 hash = "fcc168e18df1e6a779f674c750a98a157823956d2268f70890007b2801c5580b"
 
@@ -2047,6 +2183,14 @@ hash = "315e99c7c36fa6f16adc8c2cd841fd818c65d03f92afa9ac44557f37b388166e"
 [[files]]
 file = "kubejs/startup_scripts/estatisticas.js"
 hash = "ced958d0d3f4eb931d74dedbeae01d4716e1902ea1751ffcb0c4b45220cc41ba"
+
+[[files]]
+file = "kubejs/startup_scripts/infeccao.js"
+hash = "885ec5cdf577babe8ee73828e5385e9fdee799058eb79af762c6ab416c901918"
+
+[[files]]
+file = "kubejs/startup_scripts/infeccao_modelo.js"
+hash = "2e04eac6d93bfe4ed07861fe10d5b2252a46b2f8be3702b07785cff90695d060"
 
 [[files]]
 file = "kubejs/startup_scripts/iron_furnaces_upgrade.js"

@@ -5,7 +5,25 @@
 
 ## 26.12.7.0 — beta (em desenvolvimento)
 
-Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0. Ainda sem mudanças no pack.
+Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
+
+### Infecção: nome, ícone e visual 3D no jogador (pedido do dono)
+- **Defeito:** o efeito aparecia como `effect.hordes.infected`, com ícone roxo e preto. O The Hordes só lê nomes, ícones, sons
+  e texturas de `config/hordes/assets`, e o pack trazia essa pasta sem os `assets/`. Agora vêm completos: o efeito se chama
+  **Infected** (II, III e IV nas fases seguintes) e tem ícone próprio.
+- **Voltaram junto**, pelo mesmo motivo: o uivo do começo da horda, o som de infecção, a textura do zumbi que nasce do
+  jogador morto e dos illagers zumbis, a página de curas no JEI e a dica "Cures infection". O ícone da imunidade e o fundo
+  da página do JEI foram redesenhados no estilo do pack.
+- **Visual 3D por fase**, no corpo, no inventário e para os outros jogadores: mordida e veias saltadas num braço → veias nos
+  dois braços e no pescoço, pele esverdeada → cortes, costelas e dentes à mostra, olhos amarelados → pele podre, pústulas e
+  olhos que brilham. O relevo é geometria de verdade, por cima da roupa da skin e adaptado à armadura.
+- **Primeira pessoa:** o braço mostra as mesmas veias e feridas, também com as armas do TaCZ.
+- **Tela:** borda esverdeada só nas fases 3 e 4. O filtro do mod, que tingia a tela inteira e os outros seres vivos de
+  vermelho, foi desligado.
+- Some ao curar e ao morrer. Tempos, chances e cura não mudaram. Sem mod novo e sem ID mudado. Detalhes: `docs/INFECCAO.md`.
+- **Testes (26/12/2026):** no cliente, as 4 fases em três skins (clássica, com capuz e slim), com armadura de ferro e de aço,
+  mão vazia e AK do TaCZ, com e sem shader, cura com maçã dourada e morte; dois clientes no mesmo mundo; servidor dedicado
+  com um cliente e a bateria completa, sem erro novo no KubeJS.
 
 ## 26.12.6.1 — beta (26/12/2026)
 
