@@ -1,16 +1,16 @@
 [furnaces]
 	[furnaces.emerald_furnace]
 		tier = 1
-		speed = 60
+		speed = 40
 		generation = 200
 	[furnaces.crystal_furnace]
-		speed = 60
+		speed = 40
 		generation = 200
 	[furnaces.obsidian_furnace]
-		speed = 40
+		speed = 20
 		generation = 300
 	[furnaces.netherite_furnace]
-		speed = 20
+		speed = 5
 		generation = 500
 	[furnaces.diamond_furnace]
 		tier = 1

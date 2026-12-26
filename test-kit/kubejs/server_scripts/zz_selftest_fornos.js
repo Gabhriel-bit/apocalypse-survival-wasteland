@@ -130,9 +130,12 @@ ServerEvents.customCommand('apoc_selftest_fornos', event => {
         stCheck('fornos: ' + t[1] + ' guarda os itens do forno comum', sfSlot(level, x, z, 0).indexOf('8 minecraft:raw_iron') == 0 && sfSlot(level, x, z, 1).indexOf('coal') > 0,
           sfSlot(level, x, z, 0) + ' / ' + sfSlot(level, x, z, 1))
       } else {
-        stCheck('fornos: ' + t[1] + ' guarda itens, augments, energia e nome', sfSlot(level, x, z, 9) == '8 minecraft:raw_iron' && sfSlot(level, x, z, 4) == '1 ironfurnaces:augment_speed' &&
-          sfSlot(level, x, z, 5) == '1 ironfurnaces:augment_factory' && Number(nbt.getInt('Energy')) > 3000 && String(nbt.getString('CustomName')).indexOf('Forge One') > 0,
-          sfSlot(level, x, z, 9) + ' / FE ' + nbt.getInt('Energy'))
+        // o de netherite (2 ticks por item com Speed) já fundiu algum: conta crus + lingotes, e os 8.000 FE gastos em cada um
+        var cru = sfSlot(level, x, z, 9), pronto = sfSlot(level, x, z, 15)
+        var feitos = pronto.indexOf('minecraft:iron_ingot') > 0 ? parseInt(pronto) : 0
+        stCheck('fornos: ' + t[1] + ' guarda itens, augments, energia e nome', cru.indexOf('minecraft:raw_iron') > 0 && parseInt(cru) + feitos == 8 && sfSlot(level, x, z, 4) == '1 ironfurnaces:augment_speed' &&
+          sfSlot(level, x, z, 5) == '1 ironfurnaces:augment_factory' && Number(nbt.getInt('Energy')) + feitos * 8000 > 3000 && String(nbt.getString('CustomName')).indexOf('Forge One') > 0,
+          cru + ' + ' + pronto + ' / FE ' + nbt.getInt('Energy'))
       }
     })
     stCheck('fornos: nenhuma troca joga itens no chão', sfChao(level) == 0, String(sfChao(level)))

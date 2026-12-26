@@ -54,6 +54,8 @@ python -I scripts/teste_servidor.py --jars "D:/jars;D:/jars2" --pregen 0 --bater
    E `apoc_selftest_carne` (~58 s) monta as máquinas das 13 receitas da carne podre (os multiblocos do IE se formam com o
    martelo), põe a carne pela entrada e conta a saída: chances em 512 carnes, fluidos em mB, Spider Eye, Cultura Viral e o
    Mixer só com carne, que não pode fazer nada.
+   E `apoc_selftest_fornos_niveis` (~13 s) funde os minérios do vanilla, Create, IE, Mekanism e TFMG nos 9 níveis de forno,
+   compara os lingotes e mede os ticks por item, com e sem o augment Speed.
 4. **Logs**: `[ERROR]` do KubeJS fora da lista `CONHECIDOS` do `scripts/debug_instancia.py` = falha; o `latest.log` é
    separado em crash, dependência, mixin, loot, worldgen, Lost Cities, In Control, receita e desempenho.
 
