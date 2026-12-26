@@ -15,8 +15,7 @@
 // Xaero desce o minimapa uma fila de ícones (só efeitos bons ou só ruins) ou duas (bons e ruins); o "Dia" e o painel
 // descem junto (hudEfeitos, conferido a cada 2 s como o resto do HUD).
 // Fundo do painel (26.12.6.0): margem HUD_MARGEM igual nos 4 lados e largura pela maior linha. As larguras vêm da fonte
-// vanilla, que o resource pack Apocalypse Survival - Interface traz de volta por cima da do LAST DAYS (quase toda letra
-// 1 px mais larga). Se o jogador usa outra fonte, client_scripts/hud_dias_cliente.js
+// vanilla, que o resource pack Apocalypse Survival - Interface traz. Se o jogador usa outra fonte, client_scripts/hud_dias_cliente.js
 // mede as linhas com a fonte dele (canal apoc_hud) e corrige só a largura do fundo no próprio cliente.
 // Nada de variáveis do Painter ($x) nos objetos: variável que o cliente não definiu derruba o jogo ao desenhar.
 

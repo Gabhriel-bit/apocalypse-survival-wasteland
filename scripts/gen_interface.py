@@ -335,8 +335,8 @@ def icons(j):
     Saida.png(o, 'minecraft/textures/gui/icons.png')
 
 
-# telas vanilla: recolorir; "tom" = só o tom (papel, fotos, ícones coloridos); "igual" = cópia do vanilla, só para
-# ficar por cima da versão verde do LAST DAYS enquanto ele for o pack de blocos
+# telas vanilla: recolorir; "tom" = só o tom (papel, fotos, ícones coloridos); "igual" = cópia do vanilla, para
+# ficar por cima de outro pack que o jogador ligue embaixo
 VAN_TOM = ('book.png', 'advancements/backgrounds/', 'presets/', 'stream_indicator', 'spectator_widgets', 'resource_packs',
            'world_selection', 'server_selection', 'realms/')
 VAN_FORA = ('title/', 'hanging_signs/', 'widgets.png', 'icons.png', 'options_background', 'light_dirt_background',
@@ -382,7 +382,7 @@ def vanilla(j):
         Saida.png(clareia(j.le('minecraft', rel), C(112, 90, 74)), 'minecraft', rel)
     for rel in j.nomes('minecraft', 'textures/mob_effect/'):
         Saida.png(tom(j.le('minecraft', rel), .12, .97), 'minecraft', rel)
-    # fonte vanilla (a do LAST DAYS é 1 px mais larga por letra e cortava "Minecraft Realms")
+    # fonte vanilla: o painel de dias (hud_dias.js) mede as linhas por ela
     for f in ('ascii', 'ascii_sga'):
         Saida.png(j.le('minecraft', f'textures/font/{f}.png'), f'minecraft/textures/font/{f}.png')
 
