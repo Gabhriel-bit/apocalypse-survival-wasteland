@@ -405,9 +405,21 @@ function ccGastaPonto(e) {
   } else CC.gastar = { id: e.id, quando: Date.now() }
 }
 
+// Só linhas inteiras: a roda do LDLib anda 13 pixels, a altura de uma linha, e a janela mede 8 linhas. Arrastar a barra
+// anda pixel a pixel, então o fundo da lista (desenhado antes das linhas) soma o que foi arrastado e encaixa na linha.
 function ccListaExtras() {
-  var L = 131, H = 15
-  var lista = new $CcLista(12, 104, L, 110)
+  var L = 131, H = 13, N = 8
+  var lista = new $CcLista(12, 106, L, H * N)
+  var rola = { y: 0, linha: 0, fim: H * Math.max(0, global.CLASSES.EXTRAS.length - N) }
+  lista.setBackground((g, mx, my, x, y, w, h) => {
+    try {
+      var agora = Number(lista.getScrollYOffset())
+      if (agora == rola.linha) return
+      rola.y = Math.max(0, Math.min(rola.fim, rola.y + agora - rola.linha))
+      rola.linha = H * Math.round(rola.y / H)
+      lista.setScrollYOffset(rola.linha)
+    } catch (e) { ccErro('rolagem dos extras', e) }
+  })
   lista.setYScrollBarWidth(4)
   lista.setYBarStyle(new $CcRet(CC_COR.trilho), new $CcRet(CC_COR.puxador))
   global.CLASSES.EXTRAS.forEach((e, i) => {
@@ -423,7 +435,7 @@ function ccListaExtras() {
       ccDica(dica, ccDicaExtra(e, tem ? '§aYou have this extra.' : pode ? '§eClick + twice to spend ' + ccPontosTexto(e.custo) + '.' : '§8Not enough free points.'))
     })
     lista.addWidget(dica.w)
-    lista.addWidget(ccBotao(L - 17, H * i + 2, 11, 11, (g, sobre, x, y, w, h) => {
+    lista.addWidget(ccBotao(L - 17, H * i + 1, 11, 11, (g, sobre, x, y, w, h) => {
       var tem = global.CLS_CLI.extras.indexOf(e.id) >= 0
       ccPlaca(g, 'mais', tem ? 2 : e.custo > ccLivres() ? 3 : sobre ? 1 : 0, x, y)
     }, cd => { if (global.CLS_CLI.extras.indexOf(e.id) < 0) ccGastaPonto(e) }))
