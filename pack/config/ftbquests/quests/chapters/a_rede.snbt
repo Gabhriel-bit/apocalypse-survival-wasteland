@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["7C532949340846AB"]
-			description: ["Cristais de quartzo certus (meteoritos e geodos)."]
+			description: ["Certus quartz crystals (meteorites and geodes)."]
 			id: "7294B271591D2E9C"
 			rewards: [
 				{ id: "852CFDD38A6A998F", type: "xp", xp: 50 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "ae2:certus_quartz_crystal" }
 				type: "item"
 			}]
-			title: "Quartzo certus"
+			title: "Certus quartz"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7294B271591D2E9C"]
-			description: ["O carregador do AE2 carrega o quartzo."]
+			description: ["The AE2 charger charges the quartz."]
 			id: "72314E7B44C04030"
 			rewards: [
 				{ id: "88F34E0D251DD7BE", type: "xp", xp: 60 }
@@ -45,13 +45,13 @@
 				item: { Count: 1b, id: "ae2:charged_certus_quartz_crystal" }
 				type: "item"
 			}]
-			title: "Carregador"
+			title: "Charger"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["72314E7B44C04030"]
-			description: ["Cristais de fluix."]
+			description: ["Fluix crystals."]
 			id: "B80539A413F97812"
 			rewards: [
 				{ id: "9543FA6AD5E1FE0D", type: "xp", xp: 60 }
@@ -68,7 +68,7 @@
 		}
 		{
 			dependencies: ["B80539A413F97812"]
-			description: ["O Inscriber do AE2 pede liga reforçada do Mekanism."]
+			description: ["The AE2 Inscriber needs Mekanism reinforced alloy."]
 			id: "F6C8D1E2344616BD"
 			rewards: [
 				{ id: "DB24C1B7C36C4E92", type: "xp", xp: 100 }
@@ -85,7 +85,7 @@
 		}
 		{
 			dependencies: ["F6C8D1E2344616BD"]
-			description: ["As 4 prensas do Inscriber (meteoritos)."]
+			description: ["The 4 Inscriber presses (meteorites)."]
 			id: "5AE7D436653134E9"
 			rewards: [
 				{ id: "F54CDE9F343F544E", type: "xp", xp: 200 }
@@ -114,13 +114,13 @@
 				item: { Count: 1b, id: "ae2:engineering_processor_press" }
 				type: "item"
 			}]
-			title: "Prensas"
+			title: "Presses"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5AE7D436653134E9"]
-			description: ["Processadores lógico, de cálculo e de engenharia."]
+			description: ["Logic, calculation and engineering processors."]
 			id: "D45EC1756B29AB33"
 			rewards: [
 				{ id: "DCAF5F3E553B0D5C", type: "xp", xp: 200 }
@@ -143,13 +143,13 @@
 				item: { Count: 1b, id: "ae2:engineering_processor" }
 				type: "item"
 			}]
-			title: "Processadores"
+			title: "Processors"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["D45EC1756B29AB33"]
-			description: ["O Controlador ME pede o Projeto: Rede ME (não é gasto) e um circuito avançado do Mekanism."]
+			description: ["The ME Controller needs the Blueprint: ME Network (not consumed) and a Mekanism advanced circuit."]
 			id: "C8F69C14DB1B24B8"
 			rewards: [
 				{ id: "37268603D5EC5352", type: "xp", xp: 200 }
@@ -160,13 +160,13 @@
 				item: { Count: 1b, id: "ae2:controller" }
 				type: "item"
 			}]
-			title: "Controlador ME"
+			title: "ME Controller"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["C8F69C14DB1B24B8"]
-			description: ["Drive, terminal e uma célula de 1k."]
+			description: ["A drive, a terminal and a 1k cell."]
 			id: "1796C7ACEB54F55E"
 			rewards: [
 				{ id: "4DECDB8D3F3861E1", type: "xp", xp: 150 }
@@ -189,13 +189,13 @@
 				item: { Count: 1b, id: "ae2:item_storage_cell_1k" }
 				type: "item"
 			}]
-			title: "Armazenamento"
+			title: "Storage"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1796C7ACEB54F55E"]
-			description: ["Células de 4k e 16k."]
+			description: ["4k and 16k cells."]
 			id: "5BE0B8C4DB2B17FC"
 			rewards: [
 				{ id: "E09398ACE17A0A02", type: "xp", xp: 150 }
@@ -212,13 +212,13 @@
 				item: { Count: 1b, id: "ae2:item_storage_cell_16k" }
 				type: "item"
 			}]
-			title: "Mais espaço"
+			title: "More space"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5BE0B8C4DB2B17FC"]
-			description: ["Terminal de codificação e padrões em branco."]
+			description: ["Pattern encoding terminal and blank patterns."]
 			id: "DC380277839E1FCE"
 			rewards: [
 				{ id: "FC9BFBD649C7C019", type: "xp", xp: 100 }
@@ -235,13 +235,13 @@
 				item: { Count: 1b, id: "ae2:blank_pattern" }
 				type: "item"
 			}]
-			title: "Padrões"
+			title: "Patterns"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["DC380277839E1FCE"]
-			description: ["Pattern provider + molecular assembler: receitas sozinhas. Padrões com Projeto funcionam: o assembler devolve o Projeto para a rede."]
+			description: ["Pattern provider + molecular assembler: recipes that craft themselves. Patterns with a Blueprint work: the assembler returns the Blueprint to the network."]
 			id: "35D7A04692C7C8B0"
 			rewards: [
 				{ id: "338F2D0902104480", type: "xp", xp: 200 }
@@ -258,13 +258,13 @@
 				item: { Count: 1b, id: "ae2:molecular_assembler" }
 				type: "item"
 			}]
-			title: "Autocraft"
+			title: "Autocrafting"
 			x: 15.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["35D7A04692C7C8B0"]
-			description: ["Unidade de crafting, armazenamento e acelerador."]
+			description: ["Crafting unit, storage and accelerator."]
 			id: "B85B5D5C5A8F7451"
 			rewards: [
 				{ id: "D141EF3739146002", type: "xp", xp: 200 }
@@ -288,13 +288,13 @@
 				item: { Count: 1b, id: "ae2:crafting_accelerator" }
 				type: "item"
 			}]
-			title: "CPU de crafting"
+			title: "Crafting CPU"
 			x: 16.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["B85B5D5C5A8F7451"]
-			description: ["A máquina Round Assembler faz munição com energia. Alimente pelo pattern provider (padrão de processamento com 1 Round Assembler Recipe + materiais)."]
+			description: ["The Round Assembler makes ammo with power. Feed it from the pattern provider (a processing pattern with 1 Round Assembler Recipe + materials)."]
 			id: "41BF2E8EC61E3665"
 			rewards: [
 				{ id: "E03E1D9BFDEF8E00", type: "xp", xp: 300 }
@@ -318,7 +318,7 @@
 		}
 		{
 			dependencies: ["41BF2E8EC61E3665"]
-			description: ["Infinity Booster Card: rede sem limite de alcance. A base está pronta para o Projeto Lázaro."]
+			description: ["Infinity Booster Card: a network with unlimited range. Your base is ready for Project Lazarus."]
 			id: "0680C27200C825DD"
 			rewards: [
 				{ id: "B28B02B5F683CA3F", type: "xp", xp: 1000 }
@@ -333,13 +333,13 @@
 				item: { Count: 1b, id: "aeinfinitybooster:infinity_card" }
 				type: "item"
 			}]
-			title: "A Rede"
+			title: "The Network"
 			x: 19.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["C8F69C14DB1B24B8"]
-			description: ["Aceitador de energia e células de energia."]
+			description: ["Energy acceptor and energy cells."]
 			id: "839E47E224082CF3"
 			rewards: [
 				{ id: "5C140BDBED671B51", type: "xp", xp: 100 }
@@ -362,13 +362,13 @@
 				item: { Count: 1b, id: "ae2:dense_energy_cell" }
 				type: "item"
 			}]
-			title: "Energia da rede"
+			title: "Network power"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["839E47E224082CF3"]
-			description: ["Cabos de vidro e cabos inteligentes de fluix."]
+			description: ["Fluix glass cables and smart cables."]
 			id: "89D61469FC962D45"
 			rewards: [
 				{ id: "AB82B5317DF849F5", type: "xp", xp: 60 }
@@ -385,13 +385,13 @@
 				item: { Count: 1b, id: "ae2:fluix_smart_cable" }
 				type: "item"
 			}]
-			title: "Cabos"
+			title: "Cables"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["89D61469FC962D45"]
-			description: ["Barramentos de importação, exportação e armazenamento."]
+			description: ["Import, export and storage buses."]
 			id: "77D1E6AFF337C01D"
 			rewards: [
 				{ id: "4ED5479522A4BC49", type: "xp", xp: 100 }
@@ -414,13 +414,13 @@
 				item: { Count: 1b, id: "ae2:storage_bus" }
 				type: "item"
 			}]
-			title: "Barramentos"
+			title: "Buses"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["77D1E6AFF337C01D"]
-			description: ["Interface ME e emissor de nível."]
+			description: ["ME interface and level emitter."]
 			id: "4FB44CFAA29A10DE"
 			rewards: [
 				{ id: "3E032D2C81B88D65", type: "xp", xp: 80 }
@@ -443,7 +443,7 @@
 		}
 		{
 			dependencies: ["4FB44CFAA29A10DE"]
-			description: ["Ponto de acesso e terminal sem fio."]
+			description: ["Wireless access point and wireless terminal."]
 			id: "9DBF882DBD5AE947"
 			rewards: [
 				{ id: "A458CF4548C89488", type: "xp", xp: 150 }
@@ -460,13 +460,13 @@
 				item: { Count: 1b, id: "ae2:wireless_terminal" }
 				type: "item"
 			}]
-			title: "Sem fio"
+			title: "Wireless"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["9DBF882DBD5AE947", "5BE0B8C4DB2B17FC"]
-			description: ["Célula de 64k. Os componentes de 64k e 256k pedem 2 processadores de engenharia cada."]
+			description: ["A 64k cell. The 64k and 256k components take 2 engineering processors each."]
 			id: "C01221D21F710D9F"
 			rewards: [
 				{ id: "C3ED41A3A6DFF464", type: "xp", xp: 200 }
@@ -477,13 +477,13 @@
 				item: { Count: 1b, id: "ae2:item_storage_cell_64k" }
 				type: "item"
 			}]
-			title: "Célula de 64k"
+			title: "64k cell"
 			x: 7.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["9DBF882DBD5AE947"]
-			description: ["Ammo Refill Card: upgrade do Wireless Terminal (e do Wireless Crafting Terminal). Com o terminal no inventário e no alcance do ponto de acesso, ele recarrega as Ammo Boxes do inventário com munição da rede ME. Shift + clique direito com o terminal abre a configuração: quais boxes, quando recarregar, até quanto, a reserva da rede, os calibres e o aviso ou autocraft quando faltar munição."]
+			description: ["Ammo Refill Card: an upgrade for the Wireless Terminal (and the Wireless Crafting Terminal). With the terminal in your inventory and in range of the access point, it refills the Ammo Boxes in your inventory with ammo from the ME network. Shift + right-click with the terminal opens the settings: which boxes, when to refill, up to how much, the network reserve, the calibers and the warning or autocrafting when ammo runs out."]
 			id: "399DBCC8AA954FF5"
 			optional: true
 			rewards: [
@@ -495,13 +495,13 @@
 				item: { Count: 1b, id: "kubejs:ammo_refill_card" }
 				type: "item"
 			}]
-			title: "Refil automático"
+			title: "Automatic refill"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["399DBCC8AA954FF5"]
-			description: ["AE2WTLib: junte na bancada o Wireless Crafting Terminal com um Wireless Pattern Encoding ou Pattern Access Terminal e eles viram o Wireless Universal Terminal, todos os terminais sem fio num item só (troque pelo botão na tela). Aceita o Ammo Refill Card e o Quantum Bridge Card (alcance infinito por uma Quantum Network Bridge) e vai no slot Curio do inventário."]
+			description: ["AE2WTLib: combine the Wireless Crafting Terminal with a Wireless Pattern Encoding or Pattern Access Terminal at the crafting table and they become the Wireless Universal Terminal, every wireless terminal in one item (switch with the button on the screen). It takes the Ammo Refill Card and the Quantum Bridge Card (infinite range through a Quantum Network Bridge) and goes in the Curio slot of your inventory."]
 			id: "36D83046F499439B"
 			optional: true
 			rewards: [
@@ -513,13 +513,13 @@
 				item: { Count: 1b, id: "ae2wtlib:wireless_universal_terminal" }
 				type: "item"
 			}]
-			title: "Terminal universal"
+			title: "Universal terminal"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["5AE7D436653134E9", "D45EC1756B29AB33"]
-			description: ["ExtendedAE: o Circuit Slicer corta blocos direto em circuitos impressos, com 100 mB de água por corte (bloco de diamante = 9 de engenharia, de ouro = 9 lógicos, de silício = 9 de silício, de certus = 4 de cálculo), bem mais rápido que o Inscriber. A receita gasta as 4 prensas: copie-as antes no Inscriber (prensa + bloco de ferro). Os processadores continuam sendo montados no Inscriber. Ligue na rede ME pelas faces com porta."]
+			description: ["ExtendedAE: the Circuit Slicer cuts blocks straight into printed circuits, with 100 mB of water per cut (block of diamond = 9 engineering, gold = 9 logic, silicon = 9 silicon, certus = 4 calculation), much faster than the Inscriber. The recipe uses up the 4 presses: copy them first in the Inscriber (press + block of iron). Processors are still assembled in the Inscriber. Connect it to the ME network through the faces with a port."]
 			id: "BF3143F7E984EB44"
 			optional: true
 			rewards: [
@@ -537,7 +537,7 @@
 		}
 		{
 			dependencies: ["35D7A04692C7C8B0"]
-			description: ["Pattern provider e interface estendidos."]
+			description: ["Extended pattern provider and interface."]
 			id: "732B1BCCAC20D00D"
 			rewards: [
 				{ id: "FEBF54D657FEF5D7", type: "xp", xp: 200 }
@@ -560,7 +560,7 @@
 		}
 		{
 			dependencies: ["732B1BCCAC20D00D"]
-			description: ["Molecular assembler e drive estendidos."]
+			description: ["Extended molecular assembler and drive."]
 			id: "925F03B84A0C8B48"
 			optional: true
 			rewards: [
@@ -578,13 +578,13 @@
 				item: { Count: 1b, id: "expatternprovider:ex_drive" }
 				type: "item"
 			}]
-			title: "Montadora estendida"
+			title: "Extended assembler"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["925F03B84A0C8B48"]
-			description: ["Applied Mekanistics: célula química de 1k."]
+			description: ["Applied Mekanistics: a 1k chemical cell."]
 			id: "119DA7F0679C0A8D"
 			rewards: [
 				{ id: "8B078AB0F2173B29", type: "xp", xp: 150 }
@@ -595,13 +595,13 @@
 				item: { Count: 1b, id: "appmek:chemical_storage_cell_1k" }
 				type: "item"
 			}]
-			title: "Químicos na rede"
+			title: "Chemicals in the network"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["119DA7F0679C0A8D", "0680C27200C825DD"]
-			description: ["Rede entre dimensões."]
+			description: ["A network across dimensions."]
 			id: "40BBD9683F121DAE"
 			optional: true
 			rewards: [
@@ -614,11 +614,11 @@
 				item: { Count: 1b, id: "aeinfinitybooster:dimension_card" }
 				type: "item"
 			}]
-			title: "Cartão de dimensão"
+			title: "Dimension card"
 			x: 4.5d
 			y: 6.0d
 		}
 	]
-	subtitle: ["Applied Energistics 2: armazenamento, autocraft e Round Assembler"]
-	title: "8 · A Rede"
+	subtitle: ["Applied Energistics 2: storage, autocrafting and the Round Assembler"]
+	title: "8 · The Network"
 }

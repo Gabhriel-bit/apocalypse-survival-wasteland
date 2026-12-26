@@ -93,7 +93,7 @@ function estValor(it) {
   var id = it[0], tipo = it[2], d = ESTC.dados
   if (tipo == 'a') {
     var a = estMobSenses(id)
-    return a == null ? ['Needs amulet', EST_COR.fraco] : [estPorcento(a), a >= 60 ? EST_COR.ruim : EST_COR.valor]
+    return a == null ? ['Needs charm', EST_COR.fraco] : [estPorcento(a), a >= 60 ? EST_COR.ruim : EST_COR.valor]
   }
   if (d == null) return ['...', EST_COR.fraco]
   var v = d[id]

@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["161A725A5DEA5128"]
-			description: ["Ultimate Car Mod. A bancada da oficina pede aço e mecanismo de aço do TFMG + Projeto: Oficina Mecânica (veio com os combustíveis; não é gasto). Monte a oficina com a bancada no meio de 8 molduras (3x3) e clique nela."]
+			description: ["Ultimate Car Mod. The workshop needs TFMG steel and a steel mechanism + Blueprint: Car Workshop (you got it with the fuels; not consumed). Build it with the workshop in the middle of 8 frames (3x3) and click it."]
 			id: "1A6CA4D004AA5451"
 			rewards: [
 				{ id: "4849D182423E0EBB", type: "xp", xp: 100 }
@@ -28,13 +28,13 @@
 				item: { Count: 1b, id: "car:car_workshop_outter" }
 				type: "item"
 			}]
-			title: "Oficina mecânica"
+			title: "Car workshop"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1A6CA4D004AA5451"]
-			description: ["Motor de 3 cilindros na Mechanical Crafter: Bloco de Motor Sucateado + 3 cilindros + 2 velas + virabrequim do TFMG. O bloco não tem receita: procure em oficinas e fábricas, postos de gasolina e prédios da cidade."]
+			description: ["3-cylinder engine in the Mechanical Crafter: Scrapped Engine Block + 3 cylinders + 2 spark plugs + a TFMG crankshaft. The block has no recipe: look for it in workshops and factories, gas stations and city buildings."]
 			id: "D25B7F8925D31E01"
 			rewards: [
 				{ id: "FA0279EB56D6CEDF", type: "xp", xp: 150 }
@@ -45,13 +45,13 @@
 				item: { Count: 1b, id: "car:engine_3_cylinder" }
 				type: "item"
 			}]
-			title: "Primeiro motor"
+			title: "First engine"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["D25B7F8925D31E01"]
-			description: ["Na oficina: carroceria (a de madeira é a mais barata), as rodas dela (borracha + chapa de aço, ou Pneu Usado), motor, tanque e bateria. Dirija: Alt+R liga o motor, Alt+B buzina, Alt+I abre o carro (WASD dirige). Kit de reparo conserta. A SUV só usa roda grande, que sobe bloco inteiro."]
+			description: ["At the workshop: a body (the wooden one is the cheapest), its wheels (rubber + steel sheet, or a Used Tire), engine, tank and battery. Drive: Alt+R starts the engine, Alt+B honks, Alt+I opens the car (WASD to drive). A repair kit fixes it. The SUV only takes big wheels, which climb a full block."]
 			id: "BADD7A6FEF03121D"
 			rewards: [
 				{ id: "8BA08F54AE970586", type: "xp", xp: 250 }
@@ -61,16 +61,16 @@
 			tasks: [{
 				id: "D8855D681D7BBA02"
 				stage: "veiculo"
-				title: "Dirigir um carro"
+				title: "Drive a car"
 				type: "gamestage"
 			}]
-			title: "Pé na estrada"
+			title: "On the road"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["BADD7A6FEF03121D"]
-			description: ["A bomba do UCM aceita gasolina e diesel do TFMG (cano ou balde). O galão leva combustível até o carro parado longe da bomba."]
+			description: ["The UCM pump takes TFMG gasoline and diesel (pipe or bucket). The canister carries fuel to a car stranded far from the pump."]
 			id: "D17F12717E509B96"
 			rewards: [
 				{ id: "BFAE8BD975654F11", type: "xp", xp: 100 }
@@ -87,13 +87,13 @@
 				item: { Count: 1b, id: "car:canister" }
 				type: "item"
 			}]
-			title: "Posto de combustível"
+			title: "Gas station"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["D17F12717E509B96"]
-			description: ["Dois motores de 3 cilindros + Módulo de Injeção Eletrônica (só loot: laboratórios, base militar, fábricas) + turbo do TFMG, na Mechanical Crafter. O motor de caminhão usa Bloco de Motor, 4 cilindros diesel, transmissão e o módulo."]
+			description: ["Two 3-cylinder engines + an Electronic Injection Module (loot only: laboratories, military base, factories) + a TFMG turbo, in the Mechanical Crafter. The truck engine uses an Engine Block, 4 diesel cylinders, a transmission and the module."]
 			id: "8E8A9C3702FA7D17"
 			optional: true
 			rewards: [
@@ -105,13 +105,13 @@
 				item: { Count: 1b, id: "car:engine_6_cylinder" }
 				type: "item"
 			}]
-			title: "Motor de 6 cilindros"
+			title: "6-cylinder engine"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["161A725A5DEA5128"]
-			description: ["Peças do Immersive Aircraft. O motor pede vela de ignição e ferro fundido do TFMG."]
+			description: ["Immersive Aircraft parts. The engine needs a TFMG spark plug and cast iron."]
 			id: "A4B0493BB39AC196"
 			rewards: [
 				{ id: "71679F8E794299B8", type: "xp", xp: 80 }
@@ -129,13 +129,13 @@
 				item: { Count: 1b, id: "immersive_aircraft:engine" }
 				type: "item"
 			}]
-			title: "Casco e motor"
+			title: "Hull and engine"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["A4B0493BB39AC196"]
-			description: ["Hélice e vela."]
+			description: ["A propeller and a sail."]
 			id: "78E36DB90C60C3EC"
 			rewards: [
 				{ id: "5073E1E9ADA32A2C", type: "xp", xp: 60 }
@@ -152,13 +152,13 @@
 				item: { Count: 1b, id: "immersive_aircraft:sail" }
 				type: "item"
 			}]
-			title: "Hélice"
+			title: "Propeller"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["78E36DB90C60C3EC"]
-			description: ["Um biplano para cruzar o mapa."]
+			description: ["A biplane to cross the map."]
 			id: "127F568D59F61225"
 			rewards: [
 				{ id: "D22CADFA3819413E", type: "xp", xp: 150 }
@@ -170,13 +170,13 @@
 				item: { Count: 1b, id: "immersive_aircraft:biplane" }
 				type: "item"
 			}]
-			title: "Biplano"
+			title: "Biplane"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["127F568D59F61225"]
-			description: ["Decole."]
+			description: ["Take off."]
 			id: "7B5F55753E338E30"
 			rewards: [
 				{ id: "11ED8DA267F8011E", type: "xp", xp: 200 }
@@ -185,16 +185,16 @@
 			tasks: [{
 				id: "A5B8E8B7F8F91C05"
 				stage: "aviao"
-				title: "Pilotar uma aeronave"
+				title: "Fly an aircraft"
 				type: "gamestage"
 			}]
-			title: "Primeiro voo"
+			title: "First flight"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["7B5F55753E338E30"]
-			description: ["O girocóptero pousa em qualquer telhado."]
+			description: ["The gyrodyne lands on any rooftop."]
 			id: "26F5D8463499949B"
 			optional: true
 			rewards: [
@@ -206,13 +206,13 @@
 				item: { Count: 1b, id: "immersive_aircraft:gyrodyne" }
 				type: "item"
 			}]
-			title: "Girocóptero"
+			title: "Gyrodyne"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["7B5F55753E338E30", "FDB4237AE79606DD"]
-			description: ["O Civilian Aviation tem helicópteros. O Dragonfly pede um Kit de Rotor Militar, motor, 2 hélices, canos reforçados, casco e chapas de aço do IE. O kit não tem receita (torres de rádio, airdrops, elites tier 3+ e minibosses): este aqui é por conta da casa."]
+			description: ["Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and IE steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house."]
 			id: "04CA06E8EB382387"
 			rewards: [
 				{ id: "E2F97860A9538A22", type: "xp", xp: 100 }
@@ -230,13 +230,13 @@
 				item: { Count: 1b, id: "immersive_aircraft:sturdy_pipes" }
 				type: "item"
 			}]
-			title: "Asas giratórias"
+			title: "Rotary wings"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["04CA06E8EB382387"]
-			description: ["Decole de helicóptero. Ele pousa em qualquer lugar e leva 2."]
+			description: ["Take off in a helicopter. It lands anywhere and carries 2."]
 			id: "7119074A83B2E87E"
 			rewards: [
 				{ id: "651CA140674DDD38", type: "xp", xp: 300 }
@@ -246,7 +246,7 @@
 			tasks: [{
 				id: "A4EDF8F605DCA3C2"
 				stage: "helicoptero"
-				title: "Pilotar um helicóptero"
+				title: "Fly a helicopter"
 				type: "gamestage"
 			}]
 			title: "Dragonfly"
@@ -255,7 +255,7 @@
 		}
 		{
 			dependencies: ["7B5F55753E338E30"]
-			description: ["Vá a 2.000 blocos do spawn."]
+			description: ["Go 2,000 blocks away from spawn."]
 			id: "8C8FFEAE5C47010F"
 			rewards: [
 				{ id: "581CA35E8AA8E3EC", type: "xp", xp: 250 }
@@ -265,14 +265,14 @@
 			tasks: [{
 				id: "C3969EED6098B203"
 				stage: "expedicao_2000"
-				title: "2.000 blocos do spawn"
+				title: "2,000 blocks from spawn"
 				type: "gamestage"
 			}]
-			title: "Expedição"
+			title: "Expedition"
 			x: 0.0d
 			y: 4.5d
 		}
 	]
-	subtitle: ["Carros, aviões, helicópteros e expedições"]
-	title: "4 · Estradas Mortas"
+	subtitle: ["Cars, planes, helicopters and expeditions"]
+	title: "4 · Dead Roads"
 }

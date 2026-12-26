@@ -83,9 +83,9 @@ global.ESTATISTICAS = {
       ['calor', 'Heat Resistance', 'n', 'Degrees of heat your equipment cancels.', 'legendarysurvivaloverhaul:heat_resistance', 1],
       ['frio', 'Cold Resistance', 'n', 'Degrees of cold your equipment cancels.', 'legendarysurvivaloverhaul:cold_resistance', 1],
       ['termica', 'Thermal Resistance', 'n', 'Degrees of heat or cold your equipment cancels, whichever you need.', 'legendarysurvivaloverhaul:thermal_resistance', 1],
-      ['caution', 'Caution', 'a', 'How exposed you are to zombies right now, from your noise and light. Needs the Alert Amulet equipped.'],
-      ['noise', 'Noise', 'a', 'How loud you are right now. Sneaking is quieter; running and shooting are louder. Needs the Alert Amulet equipped.'],
-      ['light', 'Light', 'a', 'How well lit you are. Zombies see you from farther away in the light. Needs the Alert Amulet equipped.']
+      ['caution', 'Caution', 'a', 'How exposed you are to zombies right now, from your noise and light. Needs the Caution Charm equipped.'],
+      ['noise', 'Noise', 'a', 'How loud you are right now. Sneaking is quieter; running and shooting are louder. Needs the Caution Charm equipped.'],
+      ['light', 'Light', 'a', 'How well lit you are. Zombies see you from farther away in the light. Needs the Caution Charm equipped.']
     ] },
     { nome: 'Utility', itens: [
       ['velocidade', 'Movement Speed', 'p', 'How fast you walk compared to normal.', 'minecraft:generic.movement_speed', 1000],
