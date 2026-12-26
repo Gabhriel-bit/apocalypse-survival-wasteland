@@ -378,7 +378,7 @@ hash = "9adcaf4da8e73483d067615734c6656147378df860fddd5bf23f54c382274dcb"
 
 [[files]]
 file = "config/ironfurnaces-client.toml"
-hash = "e438e7bf84a1215fd587c1835dbdfebd6e9c6c6c98a66dc67c9a03b04410de2b"
+hash = "1c583f81b028038f76e3c93095ab11708e6868c13a8f9102d9c29e22ca20a874"
 
 [[files]]
 file = "config/just_barricades-common.toml"
@@ -2051,6 +2051,10 @@ hash = "a1543cffe9ea937ac7d9a4327ac34ab57b46a49e16c1a7c87510abc6ccd67f05"
 [[files]]
 file = "kubejs/server_scripts/amuleto_alerta.js"
 hash = "b41bd0fa0396e325fa27c4700cb9779f97dff306a580642325064b1b8baa5542"
+
+[[files]]
+file = "kubejs/server_scripts/carne_podre.js"
+hash = "d61bbf72f56da6421b23be061dea1440fae111c14365d963b93c7aea17f8633f"
 
 [[files]]
 file = "kubejs/server_scripts/cobblegen.js"
