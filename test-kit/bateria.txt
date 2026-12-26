@@ -19,6 +19,10 @@ execute in minecraft:the_nether run forceload add 0 0 15 15 => (Marked|already)
 kubejs custom_command apoc_selftest_drone
 log: SELFTEST (OK|FAIL) .*\(drone\) | 90
 
+# --- classes do jogador, extras, depósito de XP e itens, Retraining Manual (com jogadores falsos)
+kubejs custom_command apoc_selftest_classes
+log: SELFTEST (OK|FAIL) .*\(classes\) | 180
+
 # --- Iron Furnaces: augments e troca pelo Upgrade, com um jogador falso clicando (~22 s)
 kubejs custom_command apoc_selftest_fornos
 log: SELFTEST (OK|FAIL) .*\(fornos\) | 90
