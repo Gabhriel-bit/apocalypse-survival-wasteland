@@ -94,7 +94,7 @@ and airdrops; it is not consumed by the recipe.
 **Tudo em inglês** (pedido do dono, 26.12.6.0): os textos ficam fixos no código e nas chaves `*.torre*` de
 `en_us.json` **e** `pt_br.json` (as duas em inglês), então o jogo mostra inglês mesmo com o idioma em pt_br.
 
-Tela de 288x256 medida para a fonte do pack (resource pack Last Days: letras de 7 px, mais largas que as do
+Tela de 288x256 medida para a fonte do LAST DAYS, que saiu na 26.12.6.0 (letras de 7 px, mais largas que as do
 vanilla), sem nada sobreposto: cabeçalho com o título e o **liga/desliga geral**; 4 linhas de face (letra, slot da
 arma, estado, pente/reserva e o **liga/desliga da face**); à direita duas colunas de 4 slots, **Ammo** e
 **Upgrades** (IA, Alcance, Eficiência, Reparo), com o título num cabeçalho e, à direita de cada slot, um nicho

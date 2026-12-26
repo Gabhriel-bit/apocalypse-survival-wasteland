@@ -69,9 +69,9 @@ Tabelas e grupos em `docs/LOOT_ESTRUTURAS.md` (gerado por `scripts/gen_loot_estr
 - **Lootr** (`config/lootr-client.toml`): `vanilla_textures = true`, os baús de loot usam a textura do resource
   pack. Perde-se o aviso visual de "já aberto".
 - **Logo do menu**: `minecraft.png` 1024×256 próprio no pack "Apocalypse Survival - Ambiente" (gerado por
-  `scripts/gen_logo.py`), sem o "Java Edition". O Ambiente fica acima do LAST DAYS, então este logo vence o dele.
-  Desde a 26.12.5.1 o pack "Apocalypse Survival - Menu" (`scripts/gen_menu.py`), no topo da ordem, vence os dois; este
-  logo fica de reserva se o Menu for desligado.
+  `scripts/gen_logo.py`), sem o "Java Edition".
+  Desde a 26.12.5.1 o pack "Apocalypse Survival - Menu" (`scripts/gen_menu.py`), no topo da ordem, vence este logo, que
+  fica de reserva se o Menu for desligado.
 
 ## Outros
 

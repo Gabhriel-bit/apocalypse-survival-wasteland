@@ -12,12 +12,31 @@ exploração, fase A. Com isso, mods 130 → 126 e o resource pack Apocalypse Su
 Inclui também a **fase B do mapa e exploração** (item 231, PR #33, que entrou primeiro na `hotfix/26.12.5.1`):
 carros do Ultimate Car Mod, helicópteros do Civilian Aviation, comida do Rationcraft, barricadas, estruturas do
 Nolando Apocalypse e ambientação (seção abaixo). Mods 127 → 129; os resource packs CMG: Parade Protocol e Tactical
-PDA entram logo acima do Mekanism CTM (ordem: Better Leaves, LAST DAYS, Mekanism CTM, CMG, Tactical PDA, Ambiente,
+PDA entram logo acima do Mekanism CTM (ordem: Better Leaves, World, Mekanism CTM, CMG, Tactical PDA, Ambiente,
 TZP, Interface, Menu).
+
+### Blocos, itens, armaduras e baús no estilo da capa, entrega 2 (item 243)
+- **Resource pack novo: Apocalypse Survival - World** (`scripts/gen_mundo.py`), no lugar do **LAST DAYS, que sai**. Parte
+  do desenho do vanilla 1.20.1, com cada material passando por uma receita: concreto descascado com cimento à mostra,
+  tijolo com fuligem, bloco de ferro como chapa parafusada, vidro sujo com moldura enferrujada, madeira queimada, metal
+  com ferrugem, neve cor de cinza. Cerca de 2.570 texturas: blocos em 32x, itens em 16x.
+  - **Variantes sorteadas** em 62 blocos comuns da cidade (concreto, terracota, tijolo, pedra, vidro, bloco de ferro):
+    rachado, mais sujo e, no concreto, um raro buraco com o vergalhão à mostra.
+  - **Também:** armaduras no corpo, escudo, baús, camas, placas, shulkers, barcos, vagonetes, quadros e a lua vermelha (a
+    lua só aparece sem shader: o Complementary desenha a dele). O baú de Natal do vanilla (24 a 26/12) usa o desenho
+    normal.
+  - **Mods recoloridos** (só licença MIT, créditos em `CREDITS.txt`): Mekanism, Generators, Tools, SecurityCraft e Lootr.
+  - **Ficam como estão:** Create (o CMG já dá a cara militar), TFMG, Immersive Engineering, AE2, Sophisticated, TaCZ,
+    Doomsday Decoration, Ultimate Car Mod, Rationcraft e os outros sem licença aberta.
+  - **Ficam com o desenho do vanilla:** água, rachaduras de quebrar bloco, ovos de spawn, relógio, bússola e estampas de estandarte no escudo.
+- **O que muda com a saída do LAST DAYS:** mobs, sons e música voltam ao vanilla (os zumbis continuam do Tissou's e a
+  trilha por situação é do Ambience Mini). O pack não tem mais nenhum resource pack de versão antiga, então
+  `incompatibleResourcePacks` fica vazio.
+- **Ambiente:** sai o `models/block/lily_pad.json`, que só consertava o modelo do LAST DAYS.
 
 ### Interface no estilo da capa, entrega 1 (item 243)
 O dono escolheu a opção C da proposta: pack próprio completo no lugar do LAST DAYS e do Apocalypse Gui, em duas
-entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) vem depois do teste dela.
+entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) está na seção acima.
 
 - **Resource pack novo: Apocalypse Survival - Interface** (`scripts/gen_interface.py`), abaixo só do Menu: metal
   escuro, ferrugem e brasa. Cobre botões, HUD (corações, fome, XP, hotbar), inventário, baús, bancadas, abas do
@@ -33,8 +52,7 @@ entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) ve
   `rendertype_text` troca só essa cor, só na GUI. No AE2, que continua claro, o texto continua escuro (paleta dele).
 - **Fonte:** volta a do vanilla. A do LAST DAYS tinha quase toda letra 1 px mais larga e cortava "Minecraft Realms".
   A tabela de larguras do painel de dias (`hud_dias.js`) passou para a fonte vanilla.
-- **Sai o Apocalypse Gui.** O **LAST DAYS fica até a entrega 2**, só para blocos, itens, mobs e sons: a interface
-  verde dele fica toda coberta pela nossa.
+- **Sai o Apocalypse Gui.** O LAST DAYS sai na entrega 2.
 - **Menu principal:** o panorama não espelha mais o soldado e a lua. A câmera do 1.20.1 olha 10° para baixo, e o
   `gen_menu.py` supunha 25°: a capa não enchia a tela e o resto era reflexo. Agora ela enche a altura, e em volta a
   cidade continua com céu, ruínas, fumaça e entulho desenhados pelo script. As 25 frases (splash) e as descrições
@@ -317,7 +335,7 @@ Pedido do dono: um botão no inventário com todas as estatísticas do jogador, 
 - **Resource packs ligados por padrão** (`config/defaultoptions/options.txt`, só em instalação nova), de baixo para
   cima:
   1. Motschen's Better Leaves 9.6
-  2. **LAST DAYS 32x** (novo; CurseForge 53922, arquivo 4629817, CC BY-NC-SA): pack pós-apocalíptico completo.
+  2. **LAST DAYS 32x** (trocado depois pelo Apocalypse Survival - World, item 243, no começo desta versão; CurseForge 53922, arquivo 4629817, CC BY-NC-SA): pack pós-apocalíptico completo.
      Concreto vira chapa rebitada, vidro ganha tela de arame, madeira escura e podre, pedra e terra sujas, mobs e
      sons novos e trilha sonora própria (mantida a pedido do dono).
   3. Mekanism CTM (Fusion) 1.1
@@ -350,8 +368,7 @@ Pedido do dono: um botão no inventário com todas as estatísticas do jogador, 
 - **Desempenho:** blocos em 32x usam cerca de 4 vezes a memória de vídeo do atlas de blocos (+100 a 200 MB). Na
   estimativa, o FPS fica de 0 a 5% abaixo da 26.12.5.0. A RAM sugerida continua 8 GB.
 - **Instalação existente:** como antes, o defaultoptions só vale em instância nova. Em instância já existente,
-  ligue os packs em Opções → Pacotes de recursos na ordem acima (o LAST DAYS mostra o aviso "feito para uma versão
-  antiga"; é só confirmar). O perfil novo do shader vem em `shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`; se o
+  ligue os packs em Opções → Pacotes de recursos na ordem da lista no topo desta versão. O perfil novo do shader vem em `shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`; se o
   visual continuar o antigo depois do update, confira esse arquivo e recarregue com F6.
 
 ## 26.12.5.1 — beta (24/12/2026)

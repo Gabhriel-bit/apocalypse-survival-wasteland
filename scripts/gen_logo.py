@@ -9,8 +9,7 @@ Saídas:
   .../assets/minecraft/textures/gui/title/minceraft.png   o mesmo (easter egg do vanilla)
   .../assets/minecraft/textures/gui/title/edition.png     512x64 transparente (tira o "Java Edition")
 
-O Ambiente fica acima do LAST DAYS na ordem dos packs, então este logo vence o dele (que sai achatado no 1.20.1,
-porque segue o layout da 1.19). Fonte de pixel própria, 5x7, desenhada aqui: nada copiado de outro pack.
+Fica de reserva: o pack Apocalypse Survival - Menu, no topo da ordem, tem o logo que aparece no jogo. Fonte de pixel própria, 5x7, desenhada aqui: nada copiado de outro pack.
 """
 import os
 import random
