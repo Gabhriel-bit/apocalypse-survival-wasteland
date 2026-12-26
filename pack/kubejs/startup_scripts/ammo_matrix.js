@@ -34,7 +34,7 @@ function amJeiTex(x, y, w, h) {
 }
 
 function amNum(n) {
-  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 }
 
 function amTips(lines) {
@@ -51,9 +51,9 @@ function amSlot(x, y, id) {
   return s
 }
 
-// Texto centrado numa caixa (TextTexture centra na largura do widget), amarelo da GUI, sem sombra
+// Texto centrado numa caixa (TextTexture centra na largura do widget), cor de osso (pack Interface), sem sombra
 function amText(box, str) {
-  return new AM_ImageWidget(box[0], box[1], box[2], box[3], new AM_TextTexture(str, 0xFFF2C21B | 0).setDropShadow(false))
+  return new AM_ImageWidget(box[0], box[1], box[2], box[3], new AM_TextTexture(str, 0xFFE8DABE | 0).setDropShadow(false))
 }
 
 // Uma receita no JEI, com o visual da máquina produzindo. Os slots com id @item_import_<i> / @item_export_<i> são
@@ -73,10 +73,10 @@ function amJeiUI(recipe) {
     var feT = 0
     if (feList) feList.forEach(c => { if (c.perTick) feT += Number(c.content) })
     var ticks = recipe.duration
-    var seg = (ticks / 20).toFixed(2).replace('.', ',')
+    var seg = (ticks / 20).toFixed(2)
     var bar = new AM_ImageWidget(j.energy[0], j.energy[1], j.energy[2], j.energy[3],
       amJeiTex(j.texEnergy[0], j.texEnergy[1], j.energy[2], j.energy[3]))
-    bar.setHoverTooltips(amTips(['§eEnergia: ' + amNum(feT) + ' FE/t', '§7' + amNum(feT * ticks) + ' FE por lote, sem upgrades']))
+    bar.setHoverTooltips(amTips(['§eEnergy: ' + amNum(feT) + ' FE/t', '§7' + amNum(feT * ticks) + ' FE per batch, without upgrades']))
     ui.addWidget(bar)
     var pat = amSlot(j.pattern[0], j.pattern[1], '@item_import_0')
     pat.setBackgroundTexture((graphics, mouseX, mouseY, x, y, width, height) => {
@@ -84,16 +84,16 @@ function amJeiUI(recipe) {
       var wrapper = mui ? mui.getModularUIGui() : null
       if (wrapper && wrapper.setShouldRenderTooltips && !wrapper.isShouldRenderTooltips()) wrapper.setShouldRenderTooltips(true)
     })
-    pat.setHoverTooltips(amTips(['§6Slot de receita: consumida a cada lote']))
+    pat.setHoverTooltips(amTips(['§6Recipe slot: one is used per batch']))
     ui.addWidget(pat)
     for (var i = 0; i < 9; i++) {
       ui.addWidget(amSlot(j.grid[0] + 18 * (i % 3), j.grid[1] + 18 * Math.floor(i / 3), '@item_import_' + (i + 1)))
     }
     // Seta: o construtor (..., ResourceTexture) da ProgressWidget corta a imagem ao meio (metade de cima = vazia,
-    // de baixo = cheia) e a seta saía partida; aqui a vazia é a do fundo e a cheia é a seta amarela inteira.
+    // de baixo = cheia) e a seta saía partida; aqui a vazia é a do fundo e a cheia é a seta de brasa inteira.
     var arrow = new AM_ProgressWidget(AM_ProgressWidget.JEIProgress, j.arrow[0], j.arrow[1], j.arrow[2], j.arrow[3])
     arrow.setProgressTexture(AM_IGuiTexture.EMPTY, amJeiTex(j.texArrow[0], j.texArrow[1], j.arrow[2], j.arrow[3]))
-    arrow.setHoverTooltips(amTips(['§eTempo: ' + seg + ' s (' + ticks + ' ticks)', '§7sem upgrades; Speed Upgrades encurtam']))
+    arrow.setHoverTooltips(amTips(['§eTime: ' + seg + ' s (' + ticks + ' ticks)', '§7without upgrades; Speed Upgrades make it shorter']))
     ui.addWidget(arrow)
     var out = amSlot(j.output[0], j.output[1], '@item_export_0')
     ui.addWidget(out)
@@ -109,7 +109,7 @@ function amJeiUI(recipe) {
       return um
     })
     ui.addWidget(amText(j.count, '×' + qtd))
-    out['appendHoverTooltips(java.util.List)'](amTips(['§eSai ' + qtd + (qtd == 1 ? ' munição' : ' munições') + ' por lote']))   // sobrecarga explícita (List vs varargs)
+    out['appendHoverTooltips(java.util.List)'](amTips(['§eMakes ' + qtd + (qtd == 1 ? ' round' : ' rounds') + ' per batch']))   // sobrecarga explícita (List vs varargs)
   } catch (err) {
     console.error('[Apocalypse] Round Assembler: erro montando a receita no JEI (' + recipe.id + '): ' + err)
   }

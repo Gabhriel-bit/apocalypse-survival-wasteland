@@ -293,6 +293,10 @@ file = "config/incontrol/spawner.json"
 hash = "9adcaf4da8e73483d067615734c6656147378df860fddd5bf23f54c382274dcb"
 
 [[files]]
+file = "config/ironfurnaces-client.toml"
+hash = "e438e7bf84a1215fd587c1835dbdfebd6e9c6c6c98a66dc67c9a03b04410de2b"
+
+[[files]]
 file = "config/just_barricades-common.toml"
 hash = "f01270811b38f8763b7a4acccf1fbeb5dcc48ab7959c62184489da3d3324daf2"
 
@@ -402,7 +406,7 @@ hash = "7270d0d7d2fc319a85e6d23b87b64a0ba5379e5d8f2928b40ee98ec34ceddfb7"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "b04b74d428451d33cd5123534e810fa1200fb6a83b3018acca9d087a14ce1d81"
+hash = "436f92a905294e38ad9714236c4c64f1e1902ea5b1cab16de553e3d97eb0d0a4"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
@@ -570,11 +574,11 @@ hash = "32578af79b75be4cc744705521d6567c533645949516ffcfebb545ed798a2959"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/ammo_matrix.png"
-hash = "ae254316c1f43693f0a8f09650ad105698917fa12b6a9619e6bc1fa9f176bb8c"
+hash = "c90870ff66b7c8bddc0df5019ea6cdd4201adefbb46ab43ef552b23728843f2a"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/ammo_matrix_jei.png"
-hash = "804049a43c7ee88b7fa38bc4ed8b052b1c72720c4127ebef4f47c63f9e0d6f15"
+hash = "7753e0c60d95bc2a8e9238a52f1b7fb5d5d239e869a265293afb6323080e3712"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/gui/estatisticas_fundo.png"
@@ -930,7 +934,7 @@ hash = "689c36d94218cb440c2187f3ba0c4886a0ffefec5a8f4f47d5de73104c823f62"
 
 [[files]]
 file = "kubejs/client_scripts/ammo_matrix_jei.js"
-hash = "aee6ec27ac78af53c01f1ada51bc0adca8383e38ec572349f5c2082721d944f5"
+hash = "a07c82b87244bb3f30c71c4a73761880240ec93af9cfb754f3527f06b7adc2a6"
 
 [[files]]
 file = "kubejs/client_scripts/ammo_refill_jei.js"
@@ -954,7 +958,7 @@ hash = "e14f361d1234d5ab77846691b5f375afd3b7112fa8c1bbc571e8acd0c57124e2"
 
 [[files]]
 file = "kubejs/client_scripts/jei.js"
-hash = "fed25b9fa80ac85c11ba20e0e373941cb1d854ef1c6e631594a8b95525936a2e"
+hash = "db0889b997bd8d253d03a59c5a026cb3854148a9a789e45a952c611b4f2aa718"
 
 [[files]]
 file = "kubejs/client_scripts/torre_monitoramento.js"
@@ -1949,6 +1953,10 @@ file = "kubejs/server_scripts/hud_dias.js"
 hash = "1065fa993a5033aca59534ef54f6f0b49792a8557807fcf524b333d947402d71"
 
 [[files]]
+file = "kubejs/server_scripts/iron_furnaces.js"
+hash = "fcc168e18df1e6a779f674c750a98a157823956d2268f70890007b2801c5580b"
+
+[[files]]
 file = "kubejs/server_scripts/lazaro.js"
 hash = "2c19328ff44f90e4453327c3d5a31c8d19e3a8c180fa6412c2d5a8d58976ee6d"
 
@@ -2006,7 +2014,7 @@ hash = "e3599d261cba52339590bfaaed8266e3117a32dabc88e9ab1f0a2134d6f77685"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "5bfd951e2a25c74f98a17aa9b7e5da928a170f694f45dda56902c9523c43ee2b"
+hash = "1eeeb81df6cb7217ca00a29d8d6547dd37cb574a85f405e6583e7a67605f0392"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
@@ -2078,7 +2086,7 @@ hash = "41ab4ad1993849c36d2bf6d74832ffe2016e22392b09768f8f1928e7b1b4605e"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"
-hash = "92fdc597b274e7fa9a2b6119aa559134d48907ab6dfae4c2f25bac80d44129aa"
+hash = "b59ee0ff6a1a4719aee6e9ab6341c85ad8eeb655bf090e61905d2bc765a50fcb"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/torre_monitoramento.sm"
@@ -2422,6 +2430,11 @@ metafile = true
 [[files]]
 file = "mods/iris-flywheel-compat.pw.toml"
 hash = "9a4c54491b61110383b5e55036d900ef8457e2a7d6261c821bda60a3b55a8688"
+metafile = true
+
+[[files]]
+file = "mods/iron-furnaces.pw.toml"
+hash = "8a29668768e271e497991b609c4783da72c80f583e554f88a8751ec1d2fcc1d5"
 metafile = true
 
 [[files]]
@@ -2795,7 +2808,7 @@ hash = "a7a0e778a9df87826676a891b28a86e214c141f37b335d628594089f8e837f59"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Interface/CREDITS.txt"
-hash = "e4a6ec1d8496b096d500d76e3eb58005f51b4f03bd277c6b2cbe81863ac9f77b"
+hash = "16590f32b25c760f0964bbe3982e116e642011798455063bb8831084bcc223b6"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Interface/assets/ae2/screens/common/palette.json"
@@ -2972,6 +2985,70 @@ hash = "722ac99329355f5ed941da3dcec0098405cd3d453b4267249d7b4e988c983511"
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Interface/assets/immersive_aircraft/textures/gui/container/inventory.png"
 hash = "6d161c315f323068120f3281df15eaa82589b60731262664816401e20b65c9c5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/augment.png"
+hash = "749959f4b227ba845fe779977bc96d7940dd84f8ab1c53b7ef809e64dd277c87"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace.png"
+hash = "bc8cc6362bed45d7f3d625bb38e1794d19efac1036c76a9039b753d7b926329e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_allthemodium.png"
+hash = "db691afa7896d1260932491daaee6df25ccdb682d55e463872a1e3b13b518d2c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_factory.png"
+hash = "13fef4c900356c57f689405d9dfd2673f0073211920fa26fb6dfa99af10a25ed"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_generator.png"
+hash = "0167c8be9cf88473483658a7b032ba2c04cce7a6c0e998b74f308bb99c081711"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_generator_allthemodium.png"
+hash = "9588a5008fb0ee1e7b0095bcf6157ccf1e3fed1db43ae5ea455c9194d94c0b5e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_generator_netherite.png"
+hash = "b1775d0e93c324db74b09a29a5694a88ecbf9746d9dac7cd862d7bbdc2a13551"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_generator_unobtainium.png"
+hash = "638acb027aedbeb343bbeb1cb5f1d168e42e2b871f5795ba958a822fbc2cd215"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_generator_vibranium.png"
+hash = "4f700efcadb4e565489381c9ade92e9d17fd177eeec14ba18bfca60988e7904f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_netherite.png"
+hash = "0b82068486ce91e472d1dc486f622fb4dccdb05ba64504074528bdfcfdba0ad7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_unobtainium.png"
+hash = "3c5d5c2c794c4566037c63348e800ae522af12f84d14cd2d3f17b502930b59c4"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/furnace_vibranium.png"
+hash = "08d9a8a52f6f5433e24781694f70ac577f3c14ae0f5cf3c9a31085b0d1791989"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/heater.png"
+hash = "9e393fd072d32f147eee578a85bc955ed65b648c386a797f727ff74d1a2deb2b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/jei.png"
+hash = "cbfca46cfb550f0f5866360c3c431ed284a7b3e0aba040906d56e09a69b6c6bf"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/ironfurnaces/textures/gui/widgets.png"
+hash = "e12cbe0e1335f0c5cd333b11ca0ce697efc02424ba94fa655c08b58310c793a3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/gui/colors.json"
+hash = "8a2d7ae250f97d5f737be1c8e2774b012b6fe5ae186e5f3a90d4b778910e11ef"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Interface/assets/jei/textures/gui/sprites/bookmark_list_background.png"

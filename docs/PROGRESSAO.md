@@ -122,6 +122,10 @@ A mesa consome todos os materiais, por isso o Projeto vai no kit e não na arma.
 - Controlador ME pede circuito avançado (`#forge:circuits/advanced`).
 - Fábricas e instaladores Elite/Ultimate do Mekanism pedem 2 Núcleos Mutantes (no lugar do ouro/diamante;
   a fábrica mantém o conteúdo, receita `mekanism:mek_data`).
+- **Iron Furnaces** (26.12.6.0, `iron_furnaces.js`): cobre, ferro, prata, ouro e esmeralda com a receita do mod;
+  diamante pede aço (capítulo 3), obsidiana o componente de aço do IE (5), cristal a liga infundida e netherite a liga
+  reforçada do Mekanism (7). Augments: Speed = mecanismo de precisão, Generator = dínamo do IE, Factory = Carcaça de
+  Aço do Mekanism. Os Upgrades (trocam o forno já colocado) pedem as mesmas peças. O Rainbow Furnace saiu do pack.
 - Água purificada do LSO no misturador do Create (água + garrafa + carvão vegetal), para a quest "Água automática".
 
 Da proposta C.3 (26.12.5.0, `projetos.js`):

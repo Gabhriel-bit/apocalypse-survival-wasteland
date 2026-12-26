@@ -1,17 +1,19 @@
-"""Desenha as texturas do Round Assembler (bloco, GUI e itens Round Assembler Recipe) em PNG, sem dependências.
+"""Desenha as texturas do Round Assembler (bloco, GUI e itens Round Assembler Recipe) em PNG.
 
 Uso:  python -I scripts/gen_ammo_matrix_art.py
 
 Saídas em pack/kubejs/assets/kubejs/textures/:
   block/ammo_matrix_{top,top_on,bottom,press}.png         bloco 16x16 no estilo do Inscriber do AE2, em preto e amarelo
   block/ammo_matrix_press_on.png(.mcmeta)                  prensa trabalhando: textura animada (PRESS_FRAMES abaixo)
-  gui/ammo_matrix.png                                      GUI 256x256 (painel, aba de upgrades, barras, símbolos)
+  gui/ammo_matrix.png                                      GUI 256x256 em 2x (painel, aba de upgrades, barras, símbolos)
   gui/ammo_matrix_jei.png                                  fundo da categoria Round Assembler no JEI (JEI abaixo)
   item/ammo_matrix_recipe_{1..4}.png                       papel (nível 1) e 3 lixas (níveis 2-4) com ponto vermelho
 
 A posição de cada elemento da GUI (GUI abaixo) é a mesma usada por scripts/gen_ammo_matrix_sm.py; a do JEI (JEI
-abaixo) é a mesma de pack/kubejs/startup_scripts/ammo_matrix.js.
+abaixo) é a mesma de pack/kubejs/startup_scripts/ammo_matrix.js. A GUI usa as peças de scripts/gen_interface.py
+(metal enferrujado e brasa), que precisa de Pillow e numpy; o bloco e os itens não têm dependências.
 """
+import importlib.util
 import os
 import random
 import struct
@@ -53,7 +55,6 @@ JEI = {
     'output_slot': (147, 26),
     'count': (143, 51, 26, 9),   # quantidade da saída ("x50"), abaixo da moldura (fora do ícone da munição)
     'text': (5, 67, 164, 9),     # linha de tempo/energia, centrada
-    'hazard_y': 79,
     'tex_energy_full': (176, 0, 10, 54),
     'tex_arrow_full': (176, 64, 24, 17),
 }
@@ -422,41 +423,84 @@ def recipe_item(level):
     cv.save(os.path.join(TEX, 'item', 'ammo_matrix_recipe_%d.png' % level))
 
 
-# ---------------------------------------------------------------- GUI
-def slot(cv, x, y, big=False):
-    """Slot 18x18 (ou moldura 26x26 em volta de um slot): escuro com bisel."""
-    if big:
-        cv.rect(x - 4, y - 4, 26, 26, K0)
-        cv.frame(x - 4, y - 4, 26, 26, Y1)
-        cv.frame(x - 3, y - 3, 24, 24, K1)
-    cv.rect(x, y, 18, 18, K1)
-    for i in range(18):
-        cv.set(x + i, y, K0)
-        cv.set(x, y + i, K0)
-        cv.set(x + i, y + 17, K4)
-        cv.set(x + 17, y + i, K4)
+# ---------------------------------------------------------------- GUI (estilo do pack Interface)
+def pecas():
+    """scripts/gen_interface.py: mesma paleta, chapa, slots e setas das outras telas (precisa de Pillow e numpy)."""
+    spec = importlib.util.spec_from_file_location('gen_interface', os.path.join(ROOT, 'scripts', 'gen_interface.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
-def panel(cv, x, y, w, h, rnd):
-    cv.rect(x, y, w, h, K0)
-    for j in range(y + 2, y + h - 2):
-        for i in range(x + 2, x + w - 2):
-            cv.set(i, j, noisy(K2, rnd, 0.04))
-    for i in range(x + 1, x + w - 1):
-        cv.set(i, y + 1, K4)
-        cv.set(i, y + h - 2, K1)
-    for j in range(y + 1, y + h - 1):
-        cv.set(x + 1, j, K4)
-        cv.set(x + w - 2, j, K1)
+def salvar(gi, a, nome):
+    a = gi.np.clip(a, 0, 255).round().astype('uint8')
+    gi.Image.fromarray(a, 'RGBA').save(os.path.join(TEX, 'gui', nome), optimize=True)
 
 
-def hazard(cv, x, y, w, h):
-    for j in range(y, y + h):
-        for i in range(x, x + w):
-            cv.set(i, j, Y2 if ((i + j) // 3) % 2 == 0 else K0)
+def moldura(gi, t, x, y, w, h, cor):
+    """Aro de 1 px em volta de uma caixa (fuligem por fora, cor por dentro)."""
+    t.cor(x - 2, y - 2, w + 4, h + 4, gi.SOOT)
+    t.cor(x - 1, y - 1, w + 2, h + 2, cor)
 
 
-# símbolos 16x16 do fundo dos slots de upgrade vazios: amarelo apagado, como os placeholders de armadura
+def maquina(gi, t, g):
+    """Barra de energia, slot da receita, grid, seta e saída: iguais na máquina e no JEI."""
+    ex, ey, ew, eh = g['energy_bar']
+    t.poco(ex - 1, ey - 1, ew + 2, eh + 2, gi.C(14, 9, 8))
+    sx, sy = g['pattern_slot']
+    moldura(gi, t, sx, sy, 18, 18, gi.FIRE)              # slot da receita: aro de brasa
+    t.poco(sx, sy, 18, 18)
+    gx, gy = g['grid']
+    for r in range(3):
+        for c in range(3):
+            t.poco(gx + 18 * c, gy + 18 * r, 18, 18)
+    t.seta(*g['arrow'], gi.OSSO_FRACO)
+    ox, oy = g['output_slot']
+    t.poco(ox - 4, oy - 4, 26, 26)                       # saída grande, como a da fornalha
+    # peças que os widgets desenham por cima: barra cheia e seta cheia
+    fx, fy, fw, fh = g['tex_energy_full']
+    for y in range(fh):
+        q = y / (fh - 1)
+        cor = gi.EMBER * (1 - q) + gi.RUST1 * q if y % 6 != 3 else gi.RUST0
+        t.cor(fx, fy + y, fw, 1, cor)
+        t.cor(fx, fy + y, 1, 1, cor * .7)
+        t.cor(fx + fw - 1, fy + y, 1, 1, cor * .7)
+    t.seta(*g['tex_arrow_full'], gi.EMBER)
+
+
+def gui_texture(gi):
+    g = GUI
+    t = gi.Tela(256, 'round_assembler')
+    W, H = g['size']
+    px = g['panel_x']
+    t.painel([(px, 0, W - px, H), (0, g['tab_y'], px + 4, g['tab_h'])], rebites=False)   # painel + aba de upgrades
+    for x, y in ((px + 4, 4), (W - 6, 4), (px + 4, H - 6), (W - 6, H - 6)):
+        gi.rebite(t.a, y * t.k, x * t.k, t.k)
+    for s in ('speed_slot', 'energy_slot'):              # o símbolo é desenhado pelo widget só com o slot vazio
+        t.poco(*g[s], 18, 18)
+    maquina(gi, t, g)
+    (ix, iy), (hx, hy) = g['inv'], g['hotbar']
+    for c in range(9):
+        for r in range(3):
+            t.poco(ix - 1 + 18 * c, iy - 1 + 18 * r, 18, 18)
+        t.poco(hx - 1 + 18 * c, hy - 1, 18, 18)
+    for chave, linhas in (('tex_ph_speed', PH_SPEED), ('tex_ph_energy', PH_ENERGY)):
+        t.desenho(*g[chave][:2], linhas, {'#': gi.OSSO_FRACO})
+    salvar(gi, t.a, 'ammo_matrix.png')
+
+
+def jei_texture(gi):
+    """Fundo da categoria do JEI: o mesmo visual da máquina produzindo (barra, receita, grid, seta, saída)."""
+    j = JEI
+    t = gi.Tela(256, 'round_assembler_jei')
+    t.painel([(0, 0, *j['size'])], rebites=False)
+    maquina(gi, t, j)
+    cx, cy, cw, ch = j['count']                          # plaquinha da quantidade, abaixo da saída
+    t.poco(cx, cy - 1, cw, ch + 2, gi.C(20, 13, 11))
+    salvar(gi, t.a[:128 * t.k], 'ammo_matrix_jei.png')
+
+
+# símbolos 16x16 do fundo dos slots de upgrade vazios: osso apagado, como os placeholders de armadura
 PH_SPEED = [
     '................',
     '................',
@@ -495,151 +539,13 @@ PH_ENERGY = [
 ]
 
 
-def placeholder(cv, x, y, rows):
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            if ch == '#':
-                cv.set(x + i, y + j, (Y0[0], Y0[1], Y0[2], 200))
-
-
-def gui_texture():
-    rnd = random.Random(7)
-    g = GUI
-    cv = Canvas(256, 256)
-    W, H = g['size']
-    px = g['panel_x']
-    # aba de upgrades à esquerda (atrás do painel)
-    panel(cv, 0, g['tab_y'], 28, g['tab_h'], rnd)
-    hazard(cv, 3, g['tab_y'] + g['tab_h'] - 6, 22, 3)
-    # painel principal
-    panel(cv, px, 0, 176, H, rnd)
-    hazard(cv, px + 4, 3, 168, 2)                       # faixa de alerta no topo
-    hazard(cv, px + 4, H - 5, 168, 2)                   # e embaixo
-    # reabrir a passagem painel <-> abas para parecerem encaixadas
-    for j in range(g['tab_y'] + 2, g['tab_y'] + g['tab_h'] - 8):
-        cv.set(px, j, K2)
-        cv.set(px + 1, j, K2)
-    # slots de upgrade (o símbolo é desenhado pelo widget só quando o slot está vazio)
-    slot(cv, *g['speed_slot'])
-    slot(cv, *g['energy_slot'])
-    # barra de energia (vazia)
-    ex, ey, ew, eh = g['energy_bar']
-    cv.rect(ex - 1, ey - 1, ew + 2, eh + 2, K0)
-    cv.rect(ex, ey, ew, eh, K1)
-    for j in range(ey + 3, ey + eh, 6):
-        cv.set(ex + ew - 2, j, K3)
-    # slot da receita com moldura amarela
-    sx, sy = g['pattern_slot']
-    cv.frame(sx - 2, sy - 2, 22, 22, Y1)
-    cv.frame(sx - 1, sy - 1, 20, 20, K0)
-    slot(cv, sx, sy)
-    # grid 3x3
-    gx, gy = g['grid']
-    cv.frame(gx - 2, gy - 2, 58, 58, Y0)
-    for r in range(3):
-        for c in range(3):
-            slot(cv, gx + 18 * c, gy + 18 * r)
-    # seta vazia
-    ax, ay, aw, ah = g['arrow']
-    arrow(cv, ax, ay, K3, K1)
-    # saída
-    slot(cv, *g['output_slot'], big=True)
-    # inventário
-    ix, iy = g['inv']
-    for r in range(3):
-        for c in range(9):
-            slot(cv, ix - 1 + 18 * c, iy - 1 + 18 * r)
-    hx, hy = g['hotbar']
-    for c in range(9):
-        slot(cv, hx - 1 + 18 * c, hy - 1)
-    # ---- regiões auxiliares (texturas das barras)
-    energy_full(cv, *g['tex_energy_full'])
-    tx, ty, tw, th = g['tex_arrow_full']
-    arrow(cv, tx, ty, Y2, Y0)
-    placeholder(cv, *g['tex_ph_speed'][:2], PH_SPEED)
-    placeholder(cv, *g['tex_ph_energy'][:2], PH_ENERGY)
-    cv.save(os.path.join(TEX, 'gui', 'ammo_matrix.png'))
-
-
-def energy_full(cv, fx, fy, fw, fh):
-    for j in range(fh):
-        t = j / (fh - 1)
-        base = Y3 if t < 0.15 else (Y2 if t < 0.7 else Y1)
-        for i in range(fw):
-            c = base if 0 < i < fw - 1 else shade(base, 0.7)
-            if (j % 6) == 3 and i == fw - 2:
-                c = Y0
-            cv.set(fx + i, fy + j, c)
-
-
-def jei_texture():
-    """Fundo da categoria do JEI: o mesmo visual da máquina produzindo (barra, receita, grid, seta, saída)."""
-    rnd = random.Random(8)
-    j = JEI
-    W, H = j['size']
-    cv = Canvas(256, 128)
-    panel(cv, 0, 0, W, H, rnd)
-    hazard(cv, 5, j['hazard_y'], W - 10, 2)
-    ex, ey, ew, eh = j['energy_bar']
-    cv.rect(ex - 1, ey - 1, ew + 2, eh + 2, K0)
-    cv.rect(ex, ey, ew, eh, K1)
-    sx, sy = j['pattern_slot']
-    cv.frame(sx - 2, sy - 2, 22, 22, Y1)
-    cv.frame(sx - 1, sy - 1, 20, 20, K0)
-    slot(cv, sx, sy)
-    gx, gy = j['grid']
-    cv.frame(gx - 2, gy - 2, 58, 58, Y0)
-    for r in range(3):
-        for c in range(3):
-            slot(cv, gx + 18 * c, gy + 18 * r)
-    ax, ay, aw, ah = j['arrow']
-    arrow(cv, ax, ay, K3, K1)
-    slot(cv, *j['output_slot'], big=True)
-    cx, cy, cw, ch = j['count']   # plaquinha da quantidade, abaixo da saída
-    cv.rect(cx, cy - 1, cw, ch + 2, K0)
-    cv.rect(cx + 1, cy, cw - 2, ch, K1)
-    energy_full(cv, *j['tex_energy_full'])
-    arrow(cv, *j['tex_arrow_full'][:2], Y2, Y0)
-    cv.save(os.path.join(TEX, 'gui', 'ammo_matrix_jei.png'))
-
-
-ARROW = [
-    '..............##........',
-    '..............###.......',
-    '..............####......',
-    '..............#####.....',
-    '..............######....',
-    '#####################...',
-    '######################..',
-    '#######################.',
-    '########################',
-    '#######################.',
-    '######################..',
-    '#####################...',
-    '..............######....',
-    '..............#####.....',
-    '..............####......',
-    '..............###.......',
-    '..............##........',
-]
-
-
-def arrow(cv, x, y, fill, edge):
-    for j, row in enumerate(ARROW):
-        for i, ch in enumerate(row):
-            if ch == '#':
-                border = (j == 0 or j == len(ARROW) - 1 or i == 0 or i == len(row) - 1
-                          or ARROW[j - 1][i] != '#' or ARROW[j + 1][i] != '#'
-                          or row[i - 1] != '#' or (i + 1 < len(row) and row[i + 1] != '#'))
-                cv.set(x + i, y + j, edge if border else fill)
-
-
 def main():
     block_textures()
     for lv in (1, 2, 3, 4):
         recipe_item(lv)
-    gui_texture()
-    jei_texture()
+    gi = pecas()
+    gui_texture(gi)
+    jei_texture(gi)
     print('texturas em', TEX)
 
 

@@ -19,6 +19,15 @@ execute in minecraft:the_nether run forceload add 0 0 15 15 => (Marked|already)
 kubejs custom_command apoc_selftest_drone
 log: SELFTEST (OK|FAIL) .*\(drone\) | 90
 
+# --- Iron Furnaces: o forno de ferro funde de verdade (160 ticks por item)
+setblock 4 -60 0 minecraft:air
+setblock 4 -60 0 ironfurnaces:iron_furnace => Changed the block
+item replace block 4 -60 0 container.0 with minecraft:raw_iron 2 => Replaced
+item replace block 4 -60 0 container.1 with minecraft:coal 1 => Replaced
+~ 20
+data get block 4 -60 0 Items => iron_ingot
+setblock 4 -60 0 minecraft:air
+
 # --- loot: baú de verdade com as tabelas novas e as sobrescritas
 setblock 0 -60 0 minecraft:air
 setblock 0 -60 0 minecraft:chest => Changed the block

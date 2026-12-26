@@ -270,7 +270,7 @@ def slot(x, y, wid, tips=None, bg=None):
     return widget('item_slot', x, y, 18, 18, wid, **extra)
 
 
-def label(x, y, key, col=0xFFF2C21B):
+def label(x, y, key, col=0xFFE8DABE):   # osso, como os títulos do pack Interface
     return widget('label', x, y, 10, 10, '', lastTextValue=key, color=color(col), dropShadow=Byte(0))
 
 
@@ -279,7 +279,7 @@ def ui():
     W, H = g['size']
     ch = []
     ch.append(label(*g['title'], 'block.kubejs.ammo_matrix'))
-    ch.append(label(*g['inv_title'], 'container.inventory', 0xFFB0B0B0))
+    ch.append(label(*g['inv_title'], 'container.inventory'))
     # energia (vertical, de baixo para cima)
     ex, ey, ew, eh = g['energy_bar']
     fx, fy, fw, fh = g['tex_energy_full']

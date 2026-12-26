@@ -6,7 +6,8 @@ Uso:  python -I scripts/gen_interface.py --vanilla CLIENTE_1.20.1.jar --mods PAS
 
 Três jeitos de fazer cada tela, conforme a licença:
   1. RECOLORIR (vanilla e mods de licença aberta: Mekanism, SecurityCraft, Apotheosis, Apothic Attributes e JEI, MIT;
-     Curios, LGPL; Legendary Survival Overhaul e Immersive Aircraft, GPL): os cinzas da GUI viram a nossa paleta.
+     Curios, LGPL; Legendary Survival Overhaul, Immersive Aircraft e Iron Furnaces, GPL): os cinzas da GUI viram a
+     nossa paleta.
      Licenças e créditos: CREDITS.txt dentro do pack.
   2. REDESENHAR (Sophisticated, Corpse, Ultimate Car Mod, inventário do Create, CoroUtil, Weather2, Mutant Monsters):
      a licença não deixa recolorir. Nenhum pixel desses mods é usado: scripts/interface_layouts.json guarda só
@@ -14,6 +15,8 @@ Três jeitos de fazer cada tela, conforme a licença:
   3. NÃO TOCAR: Immersive Engineering, AE2, TFMG, TaCZ, FTB e as telas próprias do Create.
 Os títulos das telas são 0x404040 no código do jogo e sumiriam no painel escuro: o shader rendertype_text troca só essa
 cor por osso, só na GUI. O AE2 (painel claro, sem licença para recolorir) recebe outra cor de texto pela paleta dele.
+O JEI escreve em preto e em cinza 0x505050 / 0x808080. Clarear o preto no shader estragaria os livros e o contorno do
+nível de XP, então as cores dele vão pelo mapa do próprio JEI (assets/jei/gui/colors.json, CORES_JEI abaixo).
 """
 import argparse
 import glob
@@ -402,6 +405,7 @@ def mods_abertos(j):
         Saida.png(clareia(j.le('curios', rel), C(112, 90, 74)), 'curios', rel)
     lote('legendarysurvivaloverhaul', ['textures/gui/' + n + '_screen.png' for n in ('cooler', 'heater', 'sewing_table', 'body_health')], manter=True)
     lote('immersive_aircraft', ['textures/gui/container/inventory.png'], manter=True)
+    iron_furnaces(j)
     # JEI: sprites pequenos num atlas próprio, por isso 1x
     pre = 'textures/gui/sprites/'
     r = semente('jei')
@@ -425,6 +429,31 @@ def mods_abertos(j):
             o = reskin(a, n, 1, rebites=False, manter=True, simb=min(a.shape[:2]) > 30)
         Saida.png(o, 'jei', rel)
     mekanism(j)
+
+
+def iron_furnaces(j):
+    """Fornos, aquecedor, gerador e página do JEI. As barras de energia e as chamas coloridas ficam (são o sinal do tier)."""
+    ns, pre = 'ironfurnaces', 'textures/gui/'
+    for rel in j.nomes(ns, pre):
+        n = rel[len(pre):]
+        a = j.le(ns, rel)
+        # folha de botões e fundo do JEI: sem rebites; na folha, o cinza é fundo de botão, menos nas duas engrenagens
+        folha = n == 'widgets.png'
+        o = reskin(a, ns + rel, K, manter=True, rebites=n not in ('widgets.png', 'jei.png'), simb=not folha)
+        if folha:
+            claro = reskin(a, ns + rel, K, manter=True, rebites=False)
+            for x, y, w, h in ((4, 32, 16, 18), (41, 59, 15, 14)):
+                q = a[y:y + h, x:x + w, :3]
+                fundo = np.abs(q - q[-1, 0]).max(-1) < 3        # o cinza em volta da engrenagem continua escuro
+                m = np.zeros(a.shape[:2], bool)
+                m[y:y + h, x:x + w] = ~fundo
+                o[up(m, K)] = claro[up(m, K)]
+        elif n.startswith('furnace') and 'generator' not in n:      # seta de progresso cheia, à direita do painel
+            y0, y1 = (0, 22) if n == 'furnace_factory.png' else (14, 31)
+            cheia = lum(a[..., :3]) > 250
+            cheia[:, :176] = cheia[:y0] = cheia[y1:] = False
+            o[up(cheia, K), :3] = EMBER
+        Saida.png(o, ns, rel)
 
 
 MEK_FORA = ('hud/', 'radial/', 'icons/', 'warning', 'blur', 'color_picker', 'compass', 'transparency_grid', 'shadow', 'digital', 'button_digital', 'slot/digital', 'slot/overlay', 'arrow_selection', 'tabs/energy_info_',
@@ -900,6 +929,18 @@ void main() {
 }
 '''
 
+# textos do JEI sobre o nosso painel escuro: osso nos textos, osso apagado nos números secundários
+CORES_JEI = {
+    'recipeTextWidgetText': '0xFFE8DABE',
+    'recipeScrollBoxText': '0xFFE8DABE',
+    'tagInformationText': '0xFFE8DABE',
+    'recipeBrewingStepsText': '0xFFBFA886',
+    'recipeCompostingChanceText': '0xFFBFA886',
+    'recipeCookingExperienceText': '0xFFBFA886',
+    'recipeCookingTimeText': '0xFFBFA886',
+    'recipeFuelSmeltCountText': '0xFFBFA886',
+}
+
 CREDITOS = '''Apocalypse Survival - Interface
 ================================
 
@@ -913,6 +954,7 @@ Recolored from open-licensed projects. The modified files keep the license of th
 - Curios API (assets/curios): LGPL-3.0-or-later, C4 / TheIllusiveC4, https://github.com/TheIllusiveC4/Curios
 - Legendary Survival Overhaul (assets/legendarysurvivaloverhaul): GPL-3.0, sfiomn, https://github.com/sfiomn/LegendarySurvivalOverhaul
 - Immersive Aircraft (assets/immersive_aircraft): GPL-3.0, Luke100000, https://github.com/Luke100000/ImmersiveAircraft
+- Iron Furnaces (assets/ironfurnaces): GPL-3.0, Qelifern (pizzaatime), XenoMustache and BOLT_M4G1C, https://github.com/Qelifern/IronFurnaces
 
 MIT license text (applies to the MIT projects above):
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
@@ -962,6 +1004,7 @@ def main():
     pal = json.loads(j.bruto('ae2', 'screens/common/palette.json'))
     pal['palette']['DEFAULT_TEXT_COLOR'] = '#383838'
     Saida.texto(json.dumps(pal, indent=2) + '\n', 'assets', 'ae2', 'screens', 'common', 'palette.json')
+    Saida.texto(json.dumps(CORES_JEI, indent=2) + '\n', 'assets', 'jei', 'gui', 'colors.json')
     Saida.texto(CREDITOS, 'CREDITS.txt')
     Saida.texto('{\n  "pack": {\n    "pack_format": 15,\n    "description": "Apocalypse Survival: rusted metal interface"\n  }\n}\n', 'pack.mcmeta')
     capa = Image.open(os.path.join(ROOT, 'art', 'apocalypse-survival-cover.png')).convert('RGB')
