@@ -29,7 +29,11 @@
     "minecraft:entity.lightning_bolt.thunder",
     "minecraft:entity.creeper.primed",
     "minecraft:entity.tnt.primed",
-    "minecraft:event.raid.horn"
+    "minecraft:event.raid.horn",
+    "minecraft:entity.wither.ambient",
+    "minecraft:entity.wither.shoot",
+    "minecraft:entity.wither.spawn",
+    "minecraft:entity.wither.death"
   ],
   "enabledCategories": [],
   "rules": [

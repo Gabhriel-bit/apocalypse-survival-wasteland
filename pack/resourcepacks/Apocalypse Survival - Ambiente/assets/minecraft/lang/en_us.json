@@ -1,0 +1,13 @@
+{
+  "entity.minecraft.wither": "W.I.T.H.E.R. War Drone",
+  "entity.minecraft.wither_skull": "Drone Warhead",
+  "subtitles.entity.wither.ambient": "War Drone rotors roar",
+  "subtitles.entity.wither.death": "War Drone crashes",
+  "subtitles.entity.wither.hurt": "War Drone armor clangs",
+  "subtitles.entity.wither.shoot": "War Drone fires",
+  "subtitles.entity.wither.spawn": "War Drone online",
+  "death.attack.witherSkull": "%1$s was hit by a warhead from %2$s",
+  "death.attack.witherSkull.item": "%1$s was hit by a warhead from %2$s using %3$s",
+  "advancements.nether.summon_wither.title": "Rotors Turning",
+  "advancements.nether.summon_wither.description": "Launch the W.I.T.H.E.R. War Drone"
+}

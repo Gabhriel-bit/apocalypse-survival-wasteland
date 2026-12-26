@@ -49,6 +49,19 @@ entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) ve
   `/ammomatrix_*`): máquinas, itens e padrões do AE2 dos mundos existentes continuam valendo.
 - As seções das versões anteriores deste changelog mantêm o nome antigo.
 
+### W.I.T.H.E.R. War Drone (o Wither como robô voador)
+Documentação: `docs/DRONE_WITHER.md`. Sem mod novo.
+- **Wither liberado no Overworld** (exceção no In Control) e com invocação nova: **W.I.T.H.E.R. Drone Core** em cima de
+  uma célula 3x3 de Steel Casing, 4 blocos de aço e 4 Encased Fans. O jeito vanilla (areia das almas) foi desligado.
+- O núcleo pede chapas de aço, circuito elite, 2 Kits de Armeiro T4, 2 Núcleos Mutantes, Turbine Engine e um crânio de
+  Wither Skeleton **ou** um circuito ultimate.
+- **Wither Skeleton**: continua nascendo nas fortalezas do Nether (não estava bloqueado lá) e barrado no Overworld.
+- **Drops**: Nether Star + circuitos e ligas elite/ultimate, upgrades, Tier Installer, Kits de Armeiro T3/T4, peças de
+  arma do IE, pólvora, cápsulas e receitas do Round Assembler para calibres pesados; mais sorteios nos dias 100, 200 e 300.
+- **Luta**: vida e armadura pela curva por dia; blindagem reativa limita o dano a 15 por segundo.
+- **Visual**: modelo e textura próprios de drone militar enferrujado, nome e barra "W.I.T.H.E.R. War Drone", sons
+  mecânicos do jogo e dos mods do pack. Capítulo 7: 2 quests opcionais em inglês.
+
 ### Mapa e exploração, fase B (item 231, PR #33)
 
 No changelog do CurseForge da 26.12.6.0 (`docs/curseforge/changelogs/26.12.6.0.md`, seções do fim). Decisões do
@@ -161,6 +174,26 @@ por dias não mudou.
 #### Mundos existentes
 - Estruturas do Nolando só em chunks novos. Blocos reforçados que já existem continuam reforçados; o reforçador só
   não reforça mais paredes. O "Cozinha automática" (Slice & Dice) sumiu do livro; itens dos mods removidos somem.
+
+### Estatísticas do jogador: botão no inventário
+
+Pedido do dono: um botão no inventário com todas as estatísticas do jogador, cada linha no formato
+`[!] Nome da estatística  Valor` (com `%` quando for porcentagem), e o `[!]` explicando para que ela serve.
+- **Onde:** botão de gráfico (20x18) no inventário e na tela do Curios, no lugar do livro de receitas do vanilla (ou ao
+  lado dele, se estiver na tela). O inventário do criativo não tem o botão.
+- **O que mostra:** 74 estatísticas em 7 categorias (Combat, Ranged, Defense, Body, Survival, Utility, Progress), com
+  rolagem e um botão por categoria. Tudo em inglês. Valor verde = melhor que o valor base, vermelho = pior.
+- **Botão antigo:** o de atributos do Apothic Attributes (10x10, em cima do boneco) foi desligado em
+  `config/attributeslib.cfg` (`Enable Attributes GUI = false`), para não haver dois botões com a mesma função. Ele só
+  mostrava atributos, sem unidade e com nomes técnicos, e não dá para acrescentar temperatura, sede, abates etc. nele.
+  Os atributos dos mods continuam iguais: só a janela saiu. As fórmulas de combate do arquivo são as padrões do mod.
+- **Caution, Noise e Light** só têm valor com o Amuleto de Alerta equipado, a mesma regra do painel do Mob Senses.
+- **Days Survived** conta os dias do calendário desde a última morte (`apoc_vida` nos dados do servidor). Em mundos
+  que já existiam, o começo da vida atual é estimado pela estatística do vanilla.
+- **Como foi feito:** sem mod novo. `startup_scripts/estatisticas.js` (lista, textos e botão),
+  `server_scripts/estatisticas.js` (valores; o cliente não conhece alguns atributos, como dano e repulsão),
+  `client_scripts/estatisticas.js` (tela do LDLib), `scripts/gen_estatisticas_art.py` (texturas na paleta do pack
+  Interface, sem depender dele). O autoteste do servidor confere que todas têm valor.
 
 ### Torre de Monitoramento: defesa automática de base com as armas do TaCZ
 - **Máquina nova** `kubejs:torre_monitoramento`, **Monitoring Tower** (Multiblocked2 + KubeJS, sem jar novo;
