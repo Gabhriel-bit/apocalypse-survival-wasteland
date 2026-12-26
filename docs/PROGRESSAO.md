@@ -7,7 +7,7 @@ Arquivos:
 - `pack/kubejs/startup_scripts/progressao_itens.js`: itens (Projetos e Kits de Armeiro).
 - `dificuldade.js`, `tier_mundo.js`, The Hordes e In Control: curva.
 
-Todo o texto das quests está em português. Os stages são do KubeJS (tags de entidade) e o FTB Quests lê os mesmos
+Todo o texto das quests está em inglês desde a 26.12.6.1 (`scripts/confere_ingles.py` confere). Os stages são do KubeJS (tags de entidade) e o FTB Quests lê os mesmos
 (o provedor padrão do FTB Library também usa tags de entidade), então as tarefas "gamestage" funcionam sem mod extra.
 
 ## Capítulos
