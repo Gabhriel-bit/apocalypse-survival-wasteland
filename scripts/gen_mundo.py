@@ -376,4 +376,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    from a_mano import guarda
+    with guarda(RP):     # o que foi desenhado à mão na pasta não se perde
+        main()
