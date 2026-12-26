@@ -12,5 +12,5 @@
 		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:308" } }, count: 20 }
 		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:762x39" } }, count: 30 }
 	]
-	title: "Caixa industrial"
+	title: "Industrial crate"
 }

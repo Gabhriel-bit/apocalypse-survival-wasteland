@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["Ache uma cidade do Lost Cities. Cidades têm loot, mas também muitos zumbis."]
+			description: ["Find a Lost Cities city. Cities have loot, but also a lot of zombies."]
 			id: "38E6AD55C29BE099"
 			rewards: [
 				{ id: "E224E3AA709803E8", type: "xp", xp: 50 }
@@ -20,16 +20,16 @@
 			tasks: [{
 				id: "E57D5C0D32BA3744"
 				stage: "cidade"
-				title: "Entrar numa cidade"
+				title: "Enter a city"
 				type: "gamestage"
 			}]
-			title: "Cidade em ruínas"
+			title: "Ruined city"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Abra 10 baús do Lootr (cada jogador tem o próprio loot em cada baú)."]
+			description: ["Open 10 Lootr chests (every player gets their own loot from each chest)."]
 			id: "076B31F6190D5558"
 			rewards: [
 				{ id: "200957FEF9A9A11F", type: "xp", xp: 60 }
@@ -41,13 +41,13 @@
 				type: "stat"
 				value: 10
 			}]
-			title: "Saqueador"
+			title: "Looter"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["076B31F6190D5558"]
-			description: ["Abra 50 baús do Lootr."]
+			description: ["Open 50 Lootr chests."]
 			id: "34F63130E28B6CAC"
 			rewards: [
 				{ id: "56C3547A939C2BD0", type: "xp", xp: 150 }
@@ -59,13 +59,13 @@
 				type: "stat"
 				value: 50
 			}]
-			title: "Catador experiente"
+			title: "Seasoned scavenger"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Alguns prédios estão infestados (Lost Souls). Entre, mate tudo até aparecer \"prédio limpo\". Cada prédio limpo tem 30% de chance de render um Projeto."]
+			description: ["Some buildings are infested (Lost Souls). Go in and kill everything until the game says the building is safer. Each cleared building has a 30% chance to give you a Blueprint."]
 			id: "01CCC7AB58951C17"
 			rewards: [
 				{ id: "A310D4B3C81FB5CA", type: "xp", xp: 80 }
@@ -74,16 +74,16 @@
 			tasks: [{
 				id: "646F0499CF824FC6"
 				stage: "predios_1"
-				title: "Limpar 1 prédio"
+				title: "Clear 1 building"
 				type: "gamestage"
 			}]
-			title: "Prédio assombrado"
+			title: "Haunted building"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["01CCC7AB58951C17"]
-			description: ["Limpe 5 prédios assombrados."]
+			description: ["Clear 5 haunted buildings."]
 			id: "C5A7106D4D94640F"
 			rewards: [
 				{ id: "DAB36F422D522231", type: "xp", xp: 150 }
@@ -92,16 +92,16 @@
 			tasks: [{
 				id: "A33A94059D5CCAAF"
 				stage: "predios_5"
-				title: "Limpar 5 prédios"
+				title: "Clear 5 buildings"
 				type: "gamestage"
 			}]
-			title: "Faxina"
+			title: "Clean-up"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["C5A7106D4D94640F"]
-			description: ["Limpe 15 prédios assombrados."]
+			description: ["Clear 15 haunted buildings."]
 			id: "AB501F6FDB4F787F"
 			rewards: [
 				{ id: "4D82011790411CD9", type: "xp", xp: 300 }
@@ -111,16 +111,16 @@
 			tasks: [{
 				id: "FB9878A0DF117274"
 				stage: "predios_15"
-				title: "Limpar 15 prédios"
+				title: "Clear 15 buildings"
 				type: "gamestage"
 			}]
-			title: "Bairro limpo"
+			title: "Clean neighborhood"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["AB501F6FDB4F787F"]
-			description: ["Limpe 30 prédios assombrados."]
+			description: ["Clear 30 haunted buildings."]
 			id: "A5DDC68470A00900"
 			rewards: [
 				{ id: "052D59AF732D9BE2", type: "xp", xp: 600 }
@@ -131,16 +131,16 @@
 			tasks: [{
 				id: "5C06B2F6099BC3DF"
 				stage: "predios_30"
-				title: "Limpar 30 prédios"
+				title: "Clear 30 buildings"
 				type: "gamestage"
 			}]
-			title: "Cidade retomada"
+			title: "City reclaimed"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Ache uma usina do Big Lost City."]
+			description: ["Find a Big Lost City power plant."]
 			id: "CFA1722A457637A8"
 			rewards: [
 				{ id: "1F03F5E83EAAE43F", type: "xp", xp: 80 }
@@ -151,13 +151,13 @@
 				structure: "big_lost_city:powerplant"
 				type: "structure"
 			}]
-			title: "Usina abandonada"
+			title: "Abandoned power plant"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["CFA1722A457637A8"]
-			description: ["Entre num arranha-céu do Big Lost City."]
+			description: ["Enter a Big Lost City skyscraper."]
 			id: "1D02DA3675C6D602"
 			optional: true
 			rewards: [
@@ -169,13 +169,13 @@
 				structure: "big_lost_city:tallskyscraper"
 				type: "structure"
 			}]
-			title: "Arranha-céu"
+			title: "Skyscraper"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1D02DA3675C6D602"]
-			description: ["Ache um armazém do Big Lost City."]
+			description: ["Find a Big Lost City warehouse."]
 			id: "7D4EA0799FA51400"
 			optional: true
 			rewards: [
@@ -187,13 +187,13 @@
 				structure: "big_lost_city:warehouse"
 				type: "structure"
 			}]
-			title: "Armazém"
+			title: "Warehouse"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["7D4EA0799FA51400"]
-			description: ["Ache um contêiner de carga."]
+			description: ["Find a shipping container."]
 			id: "84997B3631E76968"
 			optional: true
 			rewards: [
@@ -205,13 +205,13 @@
 				structure: "big_lost_city:bigshippingcontainer"
 				type: "structure"
 			}]
-			title: "Contêiner de carga"
+			title: "Shipping container"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Ache uma torre de rádio (Radio Towers). Há uma garantida perto do spawn."]
+			description: ["Find a radio tower (Radio Towers). There is always one near spawn."]
 			id: "94D7B900AD1E50D8"
 			rewards: [
 				{ id: "431700BF59CE7937", type: "xp", xp: 60 }
@@ -221,13 +221,13 @@
 				structure: "radiotowers:radiotower"
 				type: "structure"
 			}]
-			title: "Torre de rádio"
+			title: "Radio tower"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["94D7B900AD1E50D8"]
-			description: ["Suba na torre e use o Radio Panel."]
+			description: ["Climb the tower and use the Radio Panel."]
 			id: "7A856D33D05B979C"
 			rewards: [
 				{ id: "BE95BC6283EB571D", type: "xp", xp: 100 }
@@ -236,16 +236,16 @@
 			tasks: [{
 				id: "D186E9B82466CFCD"
 				stage: "torre_1"
-				title: "Usar um painel de rádio"
+				title: "Use a radio panel"
 				type: "gamestage"
 			}]
-			title: "Na escuta"
+			title: "Listening in"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["7A856D33D05B979C"]
-			description: ["Chame um airdrop pelo rádio e pegue a caixa. Airdrops podem trazer Projetos."]
+			description: ["Call an airdrop on the radio and grab the crate. Airdrops can bring Blueprints."]
 			id: "4C56CC73CE647349"
 			rewards: [
 				{ id: "3AA186B0B4314CB6", type: "xp", xp: 150 }
@@ -254,7 +254,7 @@
 			tasks: [{
 				id: "47B30A9BA05BBAF1"
 				stage: "airdrop_1"
-				title: "Um airdrop perto de você"
+				title: "An airdrop near you"
 				type: "gamestage"
 			}]
 			title: "Airdrop"
@@ -263,7 +263,7 @@
 		}
 		{
 			dependencies: ["4C56CC73CE647349"]
-			description: ["Ative 3 torres de rádio diferentes. O sinal que você vai triangular mais tarde leva ao laboratório do Projeto Lázaro."]
+			description: ["Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory."]
 			id: "0877F0DE8DC657F7"
 			rewards: [
 				{ id: "3B4A74B13214A7E7", type: "xp", xp: 400 }
@@ -273,16 +273,16 @@
 			tasks: [{
 				id: "8D02DE7FD40CC6F1"
 				stage: "torre_3"
-				title: "Usar 3 painéis de rádio"
+				title: "Use 3 radio panels"
 				type: "gamestage"
 			}]
-			title: "Triangulação"
+			title: "Triangulation"
 			x: 4.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Vá a 1.000 blocos do spawn."]
+			description: ["Go 1,000 blocks away from spawn."]
 			id: "6F28B9B47089057C"
 			rewards: [
 				{ id: "5D47C4E2420A3B79", type: "xp", xp: 100 }
@@ -291,16 +291,16 @@
 			tasks: [{
 				id: "B07F84D8CED8A452"
 				stage: "expedicao_1000"
-				title: "1.000 blocos do spawn"
+				title: "1,000 blocks from spawn"
 				type: "gamestage"
 			}]
-			title: "Longe de casa"
+			title: "Far from home"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["6F28B9B47089057C", "01CCC7AB58951C17"]
-			description: ["Projetos (blueprints) liberam as máquinas e as armas dos tiers 2-4. Vêm das quests, de prédios limpos, de airdrops, de bosses do Apotheosis — ou de redesenho na bancada. Tenha um Projeto qualquer no inventário."]
+			description: ["Blueprints unlock the machines and the guns of tiers 2-4. They come from quests, cleared buildings, airdrops and Apotheosis bosses, or you can redraw them at the crafting table. Have any Blueprint in your inventory."]
 			id: "3173B2C29973F27F"
 			rewards: [
 				{ id: "31AE10BCD00011AD", type: "xp", xp: 100 }
@@ -308,14 +308,14 @@
 			tasks: [{
 				id: "BD06EECD264AB989"
 				stage: "projeto_1"
-				title: "Ter um Projeto no inventário"
+				title: "Have a Blueprint in your inventory"
 				type: "gamestage"
 			}]
-			title: "Planta técnica"
+			title: "Technical blueprint"
 			x: 1.5d
 			y: 6.0d
 		}
 	]
-	subtitle: ["Exploração: cidades, prédios assombrados e rádio"]
-	title: "1 · Catadores"
+	subtitle: ["Exploration: cities, haunted buildings and radio"]
+	title: "1 · Scavengers"
 }

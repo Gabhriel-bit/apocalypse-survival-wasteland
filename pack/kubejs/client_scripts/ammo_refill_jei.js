@@ -10,23 +10,23 @@ JEIEvents.removeRecipes(event => {
 
 JEIEvents.information(event => {
   event.addItem('tacz:ammo_box', [
-    'Recarga na bancada: ponha a Ammo Box e 1 ou mais pilhas de munição do mesmo calibre no 2x2 do inventário ou na mesa de trabalho, em qualquer posição. Sai a mesma box com as balas somadas.',
-    'Box vazia recebe o calibre das balas. Calibre diferente do da box, ou dois calibres misturados: a receita não aparece.',
-    'Capacidade: pilha do calibre × 3 (ferro), × 6 (ouro), × 9 (diamante). O que não couber fica no slot da bancada; nenhuma bala se perde. Box criativa não entra.',
-    'Também funciona clicando com o botão direito da box em cima de uma pilha de munição no inventário (do próprio TaCZ), e no Ammo Storage do TaCZ.'
+    'Reloading at the table: put the Ammo Box and 1 or more stacks of ammo of the same caliber in the 2x2 inventory grid or in a crafting table, in any position. You get the same box back with the rounds added.',
+    'An empty box takes the caliber of the rounds. With a caliber different from the one in the box, or two calibers mixed, the recipe does not show up.',
+    'Capacity: the caliber\'s stack size × 3 (iron), × 6 (gold), × 9 (diamond). Whatever does not fit stays in the crafting slot; no round is lost. Creative boxes do not work.',
+    'You can also right-click a stack of ammo in your inventory with the box (from TaCZ itself), or use the TaCZ Ammo Storage.'
   ])
   event.addItem('kubejs:ammo_refill_card', [
-    'Ammo Refill Card: upgrade do Wireless Terminal e do Wireless Crafting Terminal do AE2 (1 por terminal).',
-    'Com o terminal no inventário e dentro do alcance do Wireless Access Point, ele recarrega as Ammo Boxes do inventário puxando munição da rede ME, a cada 2 s.',
-    'Configuração: Shift + clique direito com o terminal, ou clique direito com o card na mão. Escolha quais boxes, quando recarregar, até quanto, a reserva que fica na rede, os calibres e o aviso/autocraft quando faltar munição.',
-    'Gasta energia da rede (extração normal) e da bateria do terminal: 50 AE por recarga + 1 AE por bala. O alcance é o do terminal: Wireless Booster, Infinity Booster Card e Dimension Card valem.'
+    'Ammo Refill Card: an upgrade for the AE2 Wireless Terminal and Wireless Crafting Terminal (1 per terminal).',
+    'With the terminal in your inventory and in range of the Wireless Access Point, it refills the Ammo Boxes in your inventory with ammo from the ME network, every 2 s.',
+    'Settings: Shift + right-click with the terminal, or right-click with the card in your hand. Choose which boxes, when to refill, up to how much, the reserve that stays in the network, the calibers and the warning/autocrafting when ammo runs out.',
+    'It uses network power (normal extraction) and the terminal battery: 50 AE per refill + 1 AE per round. The range is the range of the terminal: Wireless Booster, Infinity Booster Card and Dimension Card all count.'
   ])
 })
 
 ItemEvents.tooltip(event => {
   event.add('kubejs:ammo_refill_card', [
-    Text.gray('Recarrega as Ammo Boxes do inventário com munição da rede ME.'),
-    Text.darkGray('Shift + clique direito com o terminal: configuração.')
+    Text.gray('Refills the Ammo Boxes in your inventory with ammo from the ME network.'),
+    Text.darkGray('Shift + right-click with the terminal: settings.')
   ])
 })
 

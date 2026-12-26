@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["B21767B7AE9DDBAD"]
-			description: ["Lava + água fazem pedregulho; uma broca mecânica quebra sozinha. O bloco EMBAIXO do bloco gerado é o \"modificador\" (CobbleGen): ele muda o que sai. Sem modificador: só pedregulho. O JEI mostra cada gerador."]
+			description: ["Lava + water make cobblestone; a mechanical drill breaks it on its own. The block UNDER the generated block is the \"modifier\" (CobbleGen): it changes what comes out. No modifier: only cobblestone. JEI shows every generator."]
 			id: "0C55E2374EB07CA5"
 			optional: true
 			rewards: [
@@ -24,13 +24,13 @@
 				item: { Count: 1b, id: "minecraft:cobblestone" }
 				type: "item"
 			}]
-			title: "Gerador de pedra"
+			title: "Stone generator"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0C55E2374EB07CA5"]
-			description: ["Pedregulho na millstone ou nas crushing wheels vira cascalho; cascalho passando na frente de um ventilador soprando através de água (Bulk Washing) solta pederneira e pepitas de ferro. Cascalho moído vira areia, que lavada dá argila."]
+			description: ["Cobblestone in the millstone or the crushing wheels becomes gravel; gravel passing in front of a fan that blows through water (Bulk Washing) gives flint and iron nuggets. Crushed gravel becomes sand, and washed sand gives clay."]
 			id: "5772F5F04B8B91CB"
 			optional: true
 			rewards: [
@@ -48,13 +48,13 @@
 				item: { Count: 1b, id: "minecraft:clay_ball" }
 				type: "item"
 			}]
-			title: "Lavagem em massa"
+			title: "Bulk washing"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5772F5F04B8B91CB"]
-			description: ["Bloco de ferro embaixo: o gerador solta também andesito, diorito, granito e tufo. Tufo nas crushing wheels dá pepitas de ferro, cobre, zinco e ouro; diorito dá quartzo; granito vira areia vermelha, que lavada dá ouro."]
+			description: ["Block of iron underneath: the generator also gives andesite, diorite, granite and tuff. Tuff in the crushing wheels gives iron, copper, zinc and gold nuggets; diorite gives quartz; granite becomes red sand, and washed red sand gives gold."]
 			id: "6144A9B4C242877D"
 			optional: true
 			rewards: [
@@ -72,13 +72,13 @@
 				item: { Count: 1b, id: "minecraft:granite" }
 				type: "item"
 			}]
-			title: "Modificador: bloco de ferro"
+			title: "Modifier: block of iron"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["6144A9B4C242877D", "2480B36C1B6A5F97"]
-			description: ["Bloco de latão embaixo: + ardósia. Ardósia nas crushing wheels = Cascalho profundo; lavado, dá redstone, carvão, lápis e minério moído de ferro, cobre e zinco."]
+			description: ["Block of brass underneath: + deepslate. Deepslate in the crushing wheels = Deep Gravel; washed, it gives redstone, coal, lapis and crushed iron, copper and zinc ore."]
 			id: "9C60DE45F955AD0D"
 			optional: true
 			rewards: [
@@ -90,13 +90,13 @@
 				item: { Count: 1b, id: "kubejs:cascalho_profundo" }
 				type: "item"
 			}]
-			title: "Modificador: bloco de latão"
+			title: "Modifier: block of brass"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["9C60DE45F955AD0D", "36B89A8E1F62941E"]
-			description: ["Bloco de aço do TFMG embaixo: + calcita. Calcita nas crushing wheels = Pó calcário; lavado, dá bauxita, chumbo, níquel, alumínio e lítio moídos."]
+			description: ["TFMG block of steel underneath: + calcite. Calcite in the crushing wheels = Limestone Dust; washed, it gives crushed bauxite, lead, nickel, aluminum and lithium."]
 			id: "16B6B49EE3F331A2"
 			optional: true
 			rewards: [
@@ -108,13 +108,13 @@
 				item: { Count: 1b, id: "kubejs:po_calcario" }
 				type: "item"
 			}]
-			title: "Modificador: bloco de aço (TFMG)"
+			title: "Modifier: block of steel (TFMG)"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["16B6B49EE3F331A2", "FDB4237AE79606DD"]
-			description: ["Bloco de aço do Immersive Engineering embaixo: + pedra-negra. Pedra-negra nas crushing wheels = Areia negra; lavada, dá glowstone, certus, quartzo e estanho, prata e ouro moídos."]
+			description: ["Immersive Engineering block of steel underneath: + blackstone. Blackstone in the crushing wheels = Black Sand; washed, it gives glowstone, certus, quartz and crushed tin, silver and gold."]
 			id: "0910E075FBD23A90"
 			optional: true
 			rewards: [
@@ -126,13 +126,13 @@
 				item: { Count: 1b, id: "kubejs:areia_negra" }
 				type: "item"
 			}]
-			title: "Modificador: bloco de aço (IE)"
+			title: "Modifier: block of steel (IE)"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0910E075FBD23A90", "F1E93FE1733EB7C0"]
-			description: ["Bloco de ósmio embaixo: + pedra do Fim. Pedra do Fim nas crushing wheels = Pó de pedra do Fim; lavado, dá ósmio e urânio moídos, lápis, certus e, bem raro, diamante e esmeralda."]
+			description: ["Block of osmium underneath: + end stone. End stone in the crushing wheels = End Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald."]
 			id: "C6A3DE5C8DF12A15"
 			optional: true
 			rewards: [
@@ -144,13 +144,13 @@
 				item: { Count: 1b, id: "kubejs:po_do_fim" }
 				type: "item"
 			}]
-			title: "Modificador: bloco de ósmio"
+			title: "Modifier: block of osmium"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["C6A3DE5C8DF12A15"]
-			description: ["Um diamante tirado da lavagem. Daqui em diante, a base não precisa mais sair para minerar."]
+			description: ["A diamond out of the washing. From now on, your base never has to go out mining again."]
 			id: "24DB011576494068"
 			optional: true
 			rewards: [
@@ -165,13 +165,13 @@
 				item: { Count: 1b, id: "minecraft:diamond" }
 				type: "item"
 			}]
-			title: "Mina sem fim"
+			title: "Endless mine"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5772F5F04B8B91CB"]
-			description: ["Gerador de basalto: lava encostando em gelo azul, com solo de almas embaixo (ou o modificador do tier no lugar do solo de almas). Basalto nas crushing wheels = Cinza basáltica; lavada, dá enxofre e nitrato do TFMG (pólvora) e carvão."]
+			description: ["Basalt generator: lava touching blue ice, with soul soil underneath (or the modifier of the tier instead of the soul soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal."]
 			id: "811152DBECCF4CC3"
 			optional: true
 			rewards: [
@@ -183,13 +183,13 @@
 				item: { Count: 1b, id: "kubejs:cinza_basaltica" }
 				type: "item"
 			}]
-			title: "Cinza basáltica"
+			title: "Basaltic ash"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["811152DBECCF4CC3"]
-			description: ["Minério moído (crushed) lavado de novo vira pepitas; também vai para a fornalha ou para o Mekanism."]
+			description: ["Crushed ore washed again becomes nuggets; it can also go in the furnace or in Mekanism."]
 			id: "F9631047C3C23FD3"
 			optional: true
 			rewards: [
@@ -201,11 +201,11 @@
 				item: { Count: 1b, id: "create:crushed_raw_iron" }
 				type: "item"
 			}]
-			title: "Segunda lavagem"
+			title: "Second washing"
 			x: 1.5d
 			y: 1.5d
 		}
 	]
-	subtitle: ["Opcional: gerador de pedra + crushing wheels + lavagem = materiais sem fim"]
-	title: "Mineração infinita"
+	subtitle: ["Optional: stone generator + crushing wheels + washing = endless materials"]
+	title: "Infinite Mining"
 }

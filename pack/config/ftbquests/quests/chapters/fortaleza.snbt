@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Just Barricades: 6 lajes de madeira = 4 barricadas (a tarefa pede as de carvalho; qualquer madeira funciona no muro). Nenhum muro segura zumbi para sempre: eles quebram uma camada por vez e, depois de 4, a barricada cai. Conserte com graveto (clique direito) antes disso."]
+			description: ["Just Barricades: 6 wooden slabs = 4 barricades (the task asks for oak ones; any wood works on the wall). No wall holds zombies forever: they break one layer at a time and, after 4, the barricade falls. Repair it with a stick (right-click) before that."]
 			id: "8F7871BC82ECE8F1"
 			rewards: [
 				{ id: "C30B823F1FC6C6BE", type: "xp", xp: 100 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "just_barricades:oak_barricade" }
 				type: "item"
 			}]
-			title: "Barricadas"
+			title: "Barricades"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["8F7871BC82ECE8F1"]
-			description: ["Porta com teclado numérico."]
+			description: ["A door with a keypad."]
 			id: "88A910BA6A7B7493"
 			rewards: [
 				{ id: "404C9FFB645A47B6", type: "xp", xp: 60 }
@@ -39,13 +39,13 @@
 				item: { Count: 1b, id: "securitycraft:keypad_door_item" }
 				type: "item"
 			}]
-			title: "Porta com senha"
+			title: "Door with a passcode"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["88A910BA6A7B7493"]
-			description: ["Câmeras de segurança e um monitor."]
+			description: ["Security cameras and a monitor."]
 			id: "7680D74411A26A13"
 			rewards: [
 				{ id: "6F1C88E90E9AC1FD", type: "xp", xp: 80 }
@@ -62,13 +62,13 @@
 				item: { Count: 1b, id: "securitycraft:camera_monitor" }
 				type: "item"
 			}]
-			title: "Câmeras"
+			title: "Cameras"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7680D74411A26A13"]
-			description: ["A sentinela atira em tudo que for hostil."]
+			description: ["The sentry shoots everything hostile."]
 			id: "EB658CAEF05D9741"
 			rewards: [
 				{ id: "E457EA6A5A380268", type: "xp", xp: 200 }
@@ -80,7 +80,7 @@
 				item: { Count: 1b, id: "securitycraft:sentry" }
 				type: "item"
 			}]
-			title: "Sentinela"
+			title: "Sentry"
 			x: 4.5d
 			y: 0.0d
 		}
@@ -195,7 +195,7 @@
 		}
 		{
 			dependencies: ["8F7871BC82ECE8F1", "FDB4237AE79606DD"]
-			description: ["O reforçador universal do SecurityCraft só reforça portas, alçapões, portões de cerca e grades de ferro. A receita pede chapa e componente de aço do IE + Projeto: Reforçador (veio com as chapas de aço; não é gasto). Portão e grade reforçados não quebram, mas a parede em volta continua sendo barricada."]
+			description: ["The SecurityCraft universal block reinforcer only reinforces doors, trapdoors, fence gates and iron bars. The recipe needs an IE steel plate and steel component + Blueprint: Block Reinforcer (you got it with the steel plates; not consumed). Reinforced gates and bars do not break, but the wall around them is still barricades."]
 			id: "3BEC6DC11D1C9BEA"
 			rewards: [
 				{ id: "DBB66861C8AD37A1", type: "xp", xp: 100 }
@@ -206,13 +206,13 @@
 				item: { Count: 1b, id: "securitycraft:universal_block_reinforcer_lvl1" }
 				type: "item"
 			}]
-			title: "Reforçador"
+			title: "Block reinforcer"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["3BEC6DC11D1C9BEA"]
-			description: ["Grades de ferro e portões de cerca reforçados: a entrada da base."]
+			description: ["Reinforced iron bars and fence gates: the entrance to your base."]
 			id: "C9ECD56FBE4C7E12"
 			rewards: [
 				{ id: "1EB315ED2F2AD474", type: "xp", xp: 100 }
@@ -229,13 +229,13 @@
 				item: { Count: 1b, id: "securitycraft:reinforced_oak_fence_gate" }
 				type: "item"
 			}]
-			title: "Portão reforçado"
+			title: "Reinforced gate"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["8F7871BC82ECE8F1"]
-			description: ["Minas e Bouncing Betty."]
+			description: ["Mines and Bouncing Betties."]
 			id: "C5791255E5B90F86"
 			rewards: [
 				{ id: "7175319DF3FCF620", type: "xp", xp: 80 }
@@ -252,13 +252,13 @@
 				item: { Count: 1b, id: "securitycraft:bouncing_betty" }
 				type: "item"
 			}]
-			title: "Campo minado"
+			title: "Minefield"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["C5791255E5B90F86"]
-			description: ["Claymores nas entradas."]
+			description: ["Claymores at the entrances."]
 			id: "892632E780973F1F"
 			rewards: [
 				{ id: "CA3C9489963EA648", type: "xp", xp: 60 }
@@ -275,7 +275,7 @@
 		}
 		{
 			dependencies: ["892632E780973F1F"]
-			description: ["Barreira de laser e alarme."]
+			description: ["A laser fence and an alarm."]
 			id: "3B0A63EB1768346C"
 			optional: true
 			rewards: [
@@ -299,7 +299,7 @@
 		}
 		{
 			dependencies: ["3B0A63EB1768346C"]
-			description: ["Sistema de minas inteligente: lança bombas em quem chegar."]
+			description: ["Intelligent Munition System: launches bombs at anyone who gets close."]
 			id: "9E9D3E61068559EB"
 			optional: true
 			rewards: [
@@ -317,7 +317,7 @@
 		}
 		{
 			dependencies: ["8F7871BC82ECE8F1", "3FFDFC066D000020"]
-			description: ["Create Big Cannons: o reparo do canhão."]
+			description: ["Create Big Cannons: the cannon mount."]
 			id: "6368DDF24488280B"
 			rewards: [
 				{ id: "C97C13FC1103AC4D", type: "xp", xp: 100 }
@@ -328,13 +328,13 @@
 				item: { Count: 1b, id: "createbigcannons:cannon_mount" }
 				type: "item"
 			}]
-			title: "Artilharia"
+			title: "Artillery"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["6368DDF24488280B"]
-			description: ["Câmara e canos de ferro fundido."]
+			description: ["Cast iron chamber and barrels."]
 			id: "2A1BCF311BC9208E"
 			rewards: [
 				{ id: "36624D9FE841538F", type: "xp", xp: 150 }
@@ -351,13 +351,13 @@
 				item: { Count: 1b, id: "createbigcannons:cast_iron_cannon_barrel" }
 				type: "item"
 			}]
-			title: "Canhão"
+			title: "Cannon"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["2A1BCF311BC9208E"]
-			description: ["Bala sólida, granada explosiva e cargas de pólvora."]
+			description: ["Solid shot, high explosive shells and powder charges."]
 			id: "866CE6BA459D0963"
 			rewards: [
 				{ id: "2F3EE08A2675CFD3", type: "xp", xp: 150 }
@@ -381,13 +381,13 @@
 				item: { Count: 1b, id: "createbigcannons:powder_charge" }
 				type: "item"
 			}]
-			title: "Projéteis"
+			title: "Projectiles"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["866CE6BA459D0963"]
-			description: ["Cano e culatra de autocanhão: fogo rápido contra a horda."]
+			description: ["Autocannon barrel and breech: rapid fire against the horde."]
 			id: "EC61630243D04230"
 			rewards: [
 				{ id: "2080DBD966EC8B8A", type: "xp", xp: 200 }
@@ -404,13 +404,13 @@
 				item: { Count: 1b, id: "createbigcannons:cast_iron_autocannon_breech" }
 				type: "item"
 			}]
-			title: "Autocanhão"
+			title: "Autocannon"
 			x: 4.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["EC61630243D04230"]
-			description: ["Munição de fragmentação para o autocanhão."]
+			description: ["Flak rounds for the autocannon."]
 			id: "CD1623FD1593E9AC"
 			optional: true
 			rewards: [
@@ -422,13 +422,13 @@
 				item: { Count: 1b, id: "createbigcannons:flak_autocannon_round" }
 				type: "item"
 			}]
-			title: "Antiaérea"
+			title: "Anti-air"
 			x: 6.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Chegue ao dia 14."]
+			description: ["Reach day 14."]
 			id: "9DA14FF9B5036AAE"
 			rewards: [
 				{ id: "FC2CCAD5DF580D9F", type: "xp", xp: 100 }
@@ -437,16 +437,16 @@
 			tasks: [{
 				id: "A16473CE65A05C8D"
 				stage: "dia_14"
-				title: "Dia 14"
+				title: "Day 14"
 				type: "gamestage"
 			}]
-			title: "Segunda semana"
+			title: "Second week"
 			x: 0.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["9DA14FF9B5036AAE"]
-			description: ["Chegue ao dia 28."]
+			description: ["Reach day 28."]
 			id: "2ED876695561E540"
 			rewards: [
 				{ id: "A8C7381CCBBCFB2E", type: "xp", xp: 150 }
@@ -455,16 +455,16 @@
 			tasks: [{
 				id: "67CD4A92BE2453DE"
 				stage: "dia_28"
-				title: "Dia 28"
+				title: "Day 28"
 				type: "gamestage"
 			}]
-			title: "Um mês"
+			title: "One month"
 			x: 1.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["2ED876695561E540"]
-			description: ["Chegue ao dia 49."]
+			description: ["Reach day 49."]
 			id: "689200A8EA86F7F1"
 			rewards: [
 				{ id: "6DA5BD30D18EB38B", type: "xp", xp: 200 }
@@ -473,16 +473,16 @@
 			tasks: [{
 				id: "72C7D55EAE48EB82"
 				stage: "dia_49"
-				title: "Dia 49"
+				title: "Day 49"
 				type: "gamestage"
 			}]
-			title: "Sete hordas"
+			title: "Seven hordes"
 			x: 3.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["689200A8EA86F7F1"]
-			description: ["Mutantes grandes, Immortal e Dead Beard já aparecem nas hordas."]
+			description: ["Big mutants, Immortal and Dead Beard now show up in the hordes."]
 			id: "D14BA94FE28A2FA9"
 			rewards: [
 				{ id: "1BBB11A0B817CBED", type: "xp", xp: 300 }
@@ -491,16 +491,16 @@
 			tasks: [{
 				id: "F54C32362E6E2CDD"
 				stage: "dia_70"
-				title: "Dia 70"
+				title: "Day 70"
 				type: "gamestage"
 			}]
-			title: "Dia 70"
+			title: "Day 70"
 			x: 4.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["D14BA94FE28A2FA9"]
-			description: ["Chegue ao dia 100."]
+			description: ["Reach day 100."]
 			id: "C286DABAC28AB300"
 			rewards: [
 				{ id: "71B601D3551C79C9", type: "xp", xp: 400 }
@@ -509,16 +509,16 @@
 			tasks: [{
 				id: "DBCCCC88445B52C6"
 				stage: "dia_100"
-				title: "Dia 100"
+				title: "Day 100"
 				type: "gamestage"
 			}]
-			title: "Cem dias"
+			title: "One hundred days"
 			x: 6.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["C286DABAC28AB300"]
-			description: ["Os zumbis já têm +150% de vida — e continuam subindo até o dia 400."]
+			description: ["Zombies already have +150% health, and it keeps rising until day 400."]
 			id: "AA2D03EC93C9FEF6"
 			rewards: [
 				{ id: "4E1FFFFA11074B8E", type: "xp", xp: 500 }
@@ -527,16 +527,16 @@
 			tasks: [{
 				id: "2C4F162E1C7C4461"
 				stage: "dia_150"
-				title: "Dia 150"
+				title: "Day 150"
 				type: "gamestage"
 			}]
-			title: "Dia 150"
+			title: "Day 150"
 			x: 7.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["AA2D03EC93C9FEF6"]
-			description: ["Mais mutantes grandes nas hordas e à noite."]
+			description: ["More big mutants in the hordes and at night."]
 			id: "3ED67E629EC567FE"
 			rewards: [
 				{ id: "527D330949AA104F", type: "xp", xp: 600 }
@@ -545,16 +545,16 @@
 			tasks: [{
 				id: "4B476408455757EE"
 				stage: "dia_200"
-				title: "Dia 200"
+				title: "Day 200"
 				type: "gamestage"
 			}]
-			title: "Dia 200"
+			title: "Day 200"
 			x: 9.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["3ED67E629EC567FE"]
-			description: ["Tier 5 do mundo garantido pelos dias."]
+			description: ["World tier 5, guaranteed by the days."]
 			id: "A9A85337A61CBC03"
 			rewards: [
 				{ id: "38C367CEC16CDF6B", type: "xp", xp: 800 }
@@ -563,16 +563,16 @@
 			tasks: [{
 				id: "6232B21A9A497C9A"
 				stage: "dia_300"
-				title: "Dia 300"
+				title: "Day 300"
 				type: "gamestage"
 			}]
-			title: "Dia 300"
+			title: "Day 300"
 			x: 10.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["A9A85337A61CBC03"]
-			description: ["O teto: +250% de vida e +125% de dano nos zumbis."]
+			description: ["The cap: zombies with +250% health and +125% damage."]
 			id: "B25C423449BE294B"
 			rewards: [
 				{ id: "975CB2865AE304D2", type: "xp", xp: 1000 }
@@ -583,16 +583,16 @@
 			tasks: [{
 				id: "1255A73F3B81A1A4"
 				stage: "dia_400"
-				title: "Dia 400"
+				title: "Day 400"
 				type: "gamestage"
 			}]
-			title: "Dia 400"
+			title: "Day 400"
 			x: 12.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Mate 10 crawlers."]
+			description: ["Kill 10 crawlers."]
 			id: "E5F8FA0BFBCCDFE0"
 			rewards: [
 				{ id: "C275B4CD69E9805C", type: "xp", xp: 60 }
@@ -603,13 +603,13 @@
 				type: "kill"
 				value: 10L
 			}]
-			title: "Rastejantes"
+			title: "Crawlers"
 			x: 0.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["E5F8FA0BFBCCDFE0"]
-			description: ["Mate 5 zombie brutes."]
+			description: ["Kill 5 zombie brutes."]
 			id: "AD1649EBDB45D027"
 			rewards: [
 				{ id: "8E3BDAF644147D51", type: "xp", xp: 120 }
@@ -621,13 +621,13 @@
 				type: "kill"
 				value: 5L
 			}]
-			title: "Brutamontes"
+			title: "Brutes"
 			x: 1.5d
 			y: 9.0d
 		}
 		{
 			dependencies: ["AD1649EBDB45D027"]
-			description: ["Mate um Mutant Zombie (Mutant Monsters, o gigante que pula e esmaga o chão). Mutantes sempre dão Núcleo Mutante."]
+			description: ["Kill a Mutant Zombie (Mutant Monsters, the giant that leaps and smashes the ground). Mutants always drop a Mutant Core."]
 			id: "DD4E939300F20A1F"
 			optional: true
 			rewards: [
@@ -640,13 +640,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "Mutante"
+			title: "Mutant"
 			x: 3.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["DD4E939300F20A1F"]
-			description: ["Mate um mutant brute."]
+			description: ["Kill a mutant brute."]
 			id: "2138ED8C95F596A3"
 			optional: true
 			rewards: [
@@ -659,13 +659,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "Brutamontes mutante"
+			title: "Mutant brute"
 			x: 4.5d
 			y: 9.0d
 		}
 		{
 			dependencies: ["2138ED8C95F596A3"]
-			description: ["Mate o Immortal (Rotten Creatures)."]
+			description: ["Kill the Immortal (Rotten Creatures)."]
 			id: "A207D008A6521271"
 			optional: true
 			rewards: [
@@ -678,13 +678,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "O Imortal"
+			title: "The Immortal"
 			x: 6.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["A207D008A6521271"]
-			description: ["Mate o Dead Beard (Rotten Creatures)."]
+			description: ["Kill Dead Beard (Rotten Creatures)."]
 			id: "5A1A741F48A530D3"
 			optional: true
 			rewards: [
@@ -697,13 +697,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "Barba Morta"
+			title: "Dead Beard"
 			x: 7.5d
 			y: 9.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Elites do Champions têm afixos e brilham. Mate uma elite tier 1 ou maior."]
+			description: ["Champions elites have affixes and glow. Kill an elite of tier 1 or higher."]
 			id: "A84A698E2BADF6A1"
 			rewards: [
 				{ id: "7439691BD530789C", type: "xp", xp: 80 }
@@ -711,7 +711,7 @@
 			tasks: [{
 				id: "B97DDC14E621A0CC"
 				stage: "elite_t1"
-				title: "Matar uma elite"
+				title: "Kill an elite"
 				type: "gamestage"
 			}]
 			title: "Elite"
@@ -720,7 +720,7 @@
 		}
 		{
 			dependencies: ["A84A698E2BADF6A1"]
-			description: ["Mate uma elite tier 2 ou maior (a partir do dia 30)."]
+			description: ["Kill an elite of tier 2 or higher (from day 30)."]
 			id: "A67C573F9F4C2DBB"
 			rewards: [
 				{ id: "B8429581BFD891AE", type: "xp", xp: 150 }
@@ -729,16 +729,16 @@
 			tasks: [{
 				id: "FFCE64CFEF4EAAFE"
 				stage: "elite_t2"
-				title: "Elite tier 2+"
+				title: "Tier 2+ elite"
 				type: "gamestage"
 			}]
-			title: "Elite tier 2"
+			title: "Tier 2 elite"
 			x: 1.5d
 			y: 10.5d
 		}
 		{
 			dependencies: ["A67C573F9F4C2DBB"]
-			description: ["Mate uma elite tier 3 ou maior (a partir do dia 60)."]
+			description: ["Kill an elite of tier 3 or higher (from day 60)."]
 			id: "C276D344F8C39939"
 			rewards: [
 				{ id: "04EF5E578E0F544C", type: "xp", xp: 250 }
@@ -747,16 +747,16 @@
 			tasks: [{
 				id: "0B8881F71DA79000"
 				stage: "elite_t3"
-				title: "Elite tier 3+"
+				title: "Tier 3+ elite"
 				type: "gamestage"
 			}]
-			title: "Elite tier 3"
+			title: "Tier 3 elite"
 			x: 3.0d
 			y: 10.5d
 		}
 		{
 			dependencies: ["C276D344F8C39939"]
-			description: ["Mate uma elite tier 4 ou maior (a partir do dia 90)."]
+			description: ["Kill an elite of tier 4 or higher (from day 90)."]
 			id: "1E03361EB5CCCB03"
 			rewards: [
 				{ id: "0AD118255570C5EB", type: "xp", xp: 400 }
@@ -765,16 +765,16 @@
 			tasks: [{
 				id: "84BF5524D6FBB3F0"
 				stage: "elite_t4"
-				title: "Elite tier 4+"
+				title: "Tier 4+ elite"
 				type: "gamestage"
 			}]
-			title: "Elite tier 4"
+			title: "Tier 4 elite"
 			x: 4.5d
 			y: 10.5d
 		}
 		{
 			dependencies: ["1E03361EB5CCCB03"]
-			description: ["Mate uma elite tier 5 (a partir do dia 120; mais comuns depois do dia 200)."]
+			description: ["Kill a tier 5 elite (from day 120; more common after day 200)."]
 			id: "BA91347D4AC738C6"
 			optional: true
 			rewards: [
@@ -785,16 +785,16 @@
 			tasks: [{
 				id: "9BC0D642F53B9516"
 				stage: "elite_t5"
-				title: "Elite tier 5"
+				title: "Tier 5 elite"
 				type: "gamestage"
 			}]
-			title: "Elite tier 5"
+			title: "Tier 5 elite"
 			x: 6.0d
 			y: 10.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Mate um zumbi com item afixado do Apotheosis (o item brilha com o nome colorido)."]
+			description: ["Kill a zombie carrying an Apotheosis affix item (the item glows and has a colored name)."]
 			id: "2B1314180773B33C"
 			rewards: [
 				{ id: "349FDF19EA41C659", type: "xp", xp: 80 }
@@ -803,16 +803,16 @@
 			tasks: [{
 				id: "0AEFA7EAA9417653"
 				stage: "apoth_afixado"
-				title: "Mob afixado"
+				title: "Mob with affix gear"
 				type: "gamestage"
 			}]
-			title: "Equipado"
+			title: "Geared up"
 			x: 0.0d
 			y: 12.0d
 		}
 		{
 			dependencies: ["2B1314180773B33C"]
-			description: ["Minibosses zumbis do Apotheosis (\"Carniceiro\", \"Alfa Mutante\") aparecem às vezes entre os zumbis e brutes. Mate um."]
+			description: ["Apotheosis zombie minibosses (\"Butcher\", \"Mutant Alpha\") sometimes show up among the zombies and brutes. Kill one."]
 			id: "2D96ADE7977C5206"
 			rewards: [
 				{ id: "DA52399569BA2660", type: "xp", xp: 250 }
@@ -821,7 +821,7 @@
 			tasks: [{
 				id: "FCC790EF3995FB23"
 				stage: "apoth_miniboss"
-				title: "Miniboss do Apotheosis"
+				title: "Apotheosis miniboss"
 				type: "gamestage"
 			}]
 			title: "Miniboss"
@@ -830,7 +830,7 @@
 		}
 		{
 			dependencies: ["2D96ADE7977C5206"]
-			description: ["Bosses do Apotheosis no Overworld são zumbis e husks gigantes com equipamento raro. Mate um: sempre dá um Projeto."]
+			description: ["In the Overworld, Apotheosis bosses are giant zombies and husks with rare gear. Kill one: it always gives a Blueprint."]
 			id: "B51B82052EB35E0C"
 			optional: true
 			rewards: [
@@ -840,14 +840,14 @@
 			tasks: [{
 				id: "26C5CC33830D271A"
 				stage: "apoth_boss"
-				title: "Boss do Apotheosis"
+				title: "Apotheosis boss"
 				type: "gamestage"
 			}]
-			title: "Chefe"
+			title: "Boss"
 			x: 3.0d
 			y: 12.0d
 		}
 	]
-	subtitle: ["Defesa da base, hordas e caçadas (o jogo todo)"]
-	title: "6 · Fortaleza"
+	subtitle: ["Base defense, hordes and hunts (the whole game)"]
+	title: "6 · Fortress"
 }

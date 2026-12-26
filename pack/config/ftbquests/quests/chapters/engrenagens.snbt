@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["A base de toda a maquinaria do Create."]
+			description: ["The base of all Create machinery."]
 			id: "28B2F0A500FCD8C5"
 			rewards: [
 				{ id: "B8E245DB0CB376C1", type: "xp", xp: 30 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "create:andesite_alloy" }
 				type: "item"
 			}]
-			title: "Liga de andesito"
+			title: "Andesite alloy"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["28B2F0A500FCD8C5"]
-			description: ["Transmissão de força rotacional."]
+			description: ["Transmission of rotational force."]
 			id: "588D8D036EA53F9C"
 			rewards: [
 				{ id: "0D3283D4FE8A6F41", type: "xp", xp: 30 }
@@ -45,13 +45,13 @@
 				item: { Count: 1b, id: "create:cogwheel" }
 				type: "item"
 			}]
-			title: "Eixos e engrenagens"
+			title: "Shafts and cogwheels"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["588D8D036EA53F9C"]
-			description: ["Sua primeira fonte de força."]
+			description: ["Your first source of power."]
 			id: "4C7C6554BC09E4C2"
 			rewards: [
 				{ id: "C46E33724390C132", type: "xp", xp: 40 }
@@ -62,13 +62,13 @@
 				item: { Count: 1b, id: "create:water_wheel" }
 				type: "item"
 			}]
-			title: "Roda d'água"
+			title: "Water wheel"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4C7C6554BC09E4C2"]
-			description: ["O moinho mói minério e trigo."]
+			description: ["The millstone grinds ore and wheat."]
 			id: "0A029CE99594DF4B"
 			rewards: [
 				{ id: "E9CD64EB4C4EEC96", type: "xp", xp: 40 }
@@ -79,13 +79,13 @@
 				item: { Count: 1b, id: "create:millstone" }
 				type: "item"
 			}]
-			title: "Moinho"
+			title: "Millstone"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0A029CE99594DF4B"]
-			description: ["Chapas de metal e compactação."]
+			description: ["Metal sheets and compacting."]
 			id: "301D504ED2A91B40"
 			rewards: [
 				{ id: "8AACB489827DB743", type: "xp", xp: 50 }
@@ -96,13 +96,13 @@
 				item: { Count: 1b, id: "create:mechanical_press" }
 				type: "item"
 			}]
-			title: "Prensa mecânica"
+			title: "Mechanical press"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["301D504ED2A91B40"]
-			description: ["Bacia + misturador mecânico: ligas e massas."]
+			description: ["Basin + mechanical mixer: alloys and doughs."]
 			id: "06625E90D84E1BAF"
 			rewards: [
 				{ id: "94B18806A570C7C3", type: "xp", xp: 50 }
@@ -119,13 +119,13 @@
 				item: { Count: 1b, id: "create:mechanical_mixer" }
 				type: "item"
 			}]
-			title: "Misturador"
+			title: "Mixer"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["06625E90D84E1BAF"]
-			description: ["Cobre + zinco no misturador aquecido."]
+			description: ["Copper + zinc in a heated mixer."]
 			id: "2480B36C1B6A5F97"
 			rewards: [
 				{ id: "DF44914C2FC5D769", type: "xp", xp: 60 }
@@ -137,13 +137,13 @@
 				item: { Count: 1b, id: "create:brass_ingot" }
 				type: "item"
 			}]
-			title: "Latão"
+			title: "Brass"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2480B36C1B6A5F97"]
-			description: ["Válvulas eletrônicas para as máquinas de latão."]
+			description: ["Electron tubes for the brass machines."]
 			id: "0E0667FFAC60B6C9"
 			rewards: [
 				{ id: "6AA3F5B7F82809D9", type: "xp", xp: 50 }
@@ -154,13 +154,13 @@
 				item: { Count: 1b, id: "create:electron_tube" }
 				type: "item"
 			}]
-			title: "Válvula eletrônica"
+			title: "Electron tube"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0E0667FFAC60B6C9"]
-			description: ["Montagem em sequência (deployer + prensa + serra)."]
+			description: ["Sequenced assembly (deployer + press + saw)."]
 			id: "3FFDFC066D000020"
 			rewards: [
 				{ id: "6FB873C5646DE9DB", type: "xp", xp: 100 }
@@ -171,13 +171,13 @@
 				item: { Count: 1b, id: "create:precision_mechanism" }
 				type: "item"
 			}]
-			title: "Mecanismo de precisão"
+			title: "Precision mechanism"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3FFDFC066D000020"]
-			description: ["A Gun Smith Table exige latão e um mecanismo de precisão."]
+			description: ["The Gun Smith Table needs brass and a precision mechanism."]
 			id: "46685E99D30386F6"
 			rewards: [
 				{ id: "AD1B8754B6BE8C80", type: "xp", xp: 100 }
@@ -188,13 +188,13 @@
 				item: { Count: 1b, id: "tacz:gun_smith_table" }
 				type: "item"
 			}]
-			title: "Mesa de armeiro"
+			title: "Gun smith table"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["46685E99D30386F6"]
-			description: ["Tier 1 (pistolas, revólveres e espingardas simples): ferro + chapa de latão + liga de andesito. A tarefa aceita qualquer arma do TaCZ (o ícone é a Glock 17). Arma + poção na bancada = 12 tiros revestidos com o efeito."]
+			description: ["Tier 1 (pistols, revolvers and simple shotguns): iron + brass sheet + andesite alloy. The task accepts any TaCZ gun (the icon is the Glock 17). Gun + potion at the crafting table = 12 rounds coated with the effect."]
 			id: "6C2B196C54D7CF02"
 			rewards: [
 				{ id: "63EE4977CD60E12E", type: "xp", xp: 150 }
@@ -211,13 +211,13 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Armas tier 1"
+			title: "Tier 1 guns"
 			x: 15.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["588D8D036EA53F9C"]
-			description: ["Esteiras e depósitos movem itens entre as máquinas."]
+			description: ["Belts and depots move items between machines."]
 			id: "311E0FBC79C2297D"
 			rewards: [
 				{ id: "B58F2F2E32C116AE", type: "xp", xp: 30 }
@@ -234,13 +234,13 @@
 				item: { Count: 1b, id: "create:depot" }
 				type: "item"
 			}]
-			title: "Esteiras"
+			title: "Belts"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["311E0FBC79C2297D"]
-			description: ["Funis e calhas tiram e colocam itens."]
+			description: ["Funnels and chutes take items out and put them in."]
 			id: "B241F974980FCA36"
 			rewards: [
 				{ id: "EC37D1257172BB88", type: "xp", xp: 30 }
@@ -257,13 +257,13 @@
 				item: { Count: 1b, id: "create:chute" }
 				type: "item"
 			}]
-			title: "Funis e calhas"
+			title: "Funnels and chutes"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["B241F974980FCA36", "3FFDFC066D000020"]
-			description: ["O braço mecânico distribui itens sozinho."]
+			description: ["The mechanical arm hands out items on its own."]
 			id: "99EACB32E58BCA83"
 			rewards: [
 				{ id: "0295FA2536CF2613", type: "xp", xp: 80 }
@@ -274,13 +274,13 @@
 				item: { Count: 1b, id: "create:mechanical_arm" }
 				type: "item"
 			}]
-			title: "Braço mecânico"
+			title: "Mechanical arm"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["99EACB32E58BCA83", "2480B36C1B6A5F97"]
-			description: ["Divide itens entre várias esteiras."]
+			description: ["Splits items between several belts."]
 			id: "12A2E0593EA2C994"
 			rewards: [
 				{ id: "299B91692B657B0B", type: "xp", xp: 40 }
@@ -291,13 +291,13 @@
 				item: { Count: 1b, id: "create:brass_tunnel" }
 				type: "item"
 			}]
-			title: "Túnel de latão"
+			title: "Brass tunnel"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["4C7C6554BC09E4C2"]
-			description: ["Colheitadeira mecânica num contraption: a base da fazenda automática."]
+			description: ["A mechanical harvester on a contraption: the base of the automatic farm."]
 			id: "82CD25443429F278"
 			rewards: [
 				{ id: "B48542B39930470C", type: "xp", xp: 60 }
@@ -308,13 +308,13 @@
 				item: { Count: 1b, id: "create:mechanical_harvester" }
 				type: "item"
 			}]
-			title: "Colheitadeira"
+			title: "Harvester"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["82CD25443429F278"]
-			description: ["Arado mecânico e deployer replantam sozinhos."]
+			description: ["A mechanical plough and a deployer replant on their own."]
 			id: "8EEFCABAAA72EDD0"
 			rewards: [
 				{ id: "F89E0654E8D32D6E", type: "xp", xp: 60 }
@@ -331,13 +331,13 @@
 				item: { Count: 1b, id: "create:deployer" }
 				type: "item"
 			}]
-			title: "Arado"
+			title: "Plough"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["8EEFCABAAA72EDD0", "06625E90D84E1BAF"]
-			description: ["Misturador do Create: 250 mB de água + garrafa de vidro + carvão vegetal = água purificada (o carvão filtra). Automatize a água da base."]
+			description: ["Create mixer: 250 mB of water + a glass bottle + charcoal = purified water (the charcoal filters it). Automate your base's water."]
 			id: "2647F1E8A7FD0210"
 			rewards: [
 				{ id: "D023096789ADD897", type: "xp", xp: 120 }
@@ -349,13 +349,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
 				type: "item"
 			}]
-			title: "Água automática"
+			title: "Automatic water"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["301D504ED2A91B40"]
-			description: ["Ventilador encapsulado: lava minério com água, cozinha com fogo."]
+			description: ["Encased fan: washes ore with water, cooks with fire."]
 			id: "B21767B7AE9DDBAD"
 			rewards: [
 				{ id: "CE583CE6C37487B3", type: "xp", xp: 50 }
@@ -366,13 +366,13 @@
 				item: { Count: 1b, id: "create:encased_fan" }
 				type: "item"
 			}]
-			title: "Lavagem e defumação"
+			title: "Washing and smoking"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["B21767B7AE9DDBAD"]
-			description: ["Serra e broca mecânicas para contraptions."]
+			description: ["Mechanical saw and drill for contraptions."]
 			id: "7700927A6EDD692B"
 			rewards: [
 				{ id: "C2A2A57E77B202B5", type: "xp", xp: 50 }
@@ -389,13 +389,13 @@
 				item: { Count: 1b, id: "create:mechanical_drill" }
 				type: "item"
 			}]
-			title: "Serra e broca"
+			title: "Saw and drill"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["7700927A6EDD692B"]
-			description: ["Encher e esvaziar itens com fluido."]
+			description: ["Fill items with fluid and empty them."]
 			id: "E84988C1C9B57EF2"
 			rewards: [
 				{ id: "D636EF3E06FAA318", type: "xp", xp: 50 }
@@ -412,13 +412,13 @@
 				item: { Count: 1b, id: "create:item_drain" }
 				type: "item"
 			}]
-			title: "Bico e dreno"
+			title: "Spout and drain"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["E84988C1C9B57EF2", "3FFDFC066D000020"]
-			description: ["Mechanical Crafters fazem receitas grandes sozinhos. Receita mais cara neste pack: válvulas + mecanismo de precisão + carcaça de latão = 2. A carcaça de latão pede chapa de latão (prensa), não lingote."]
+			description: ["Mechanical Crafters make big recipes on their own. The recipe is more expensive in this pack: electron tubes + a precision mechanism + a brass casing = 2. The brass casing takes a brass sheet (press), not an ingot."]
 			id: "2BD47D072D3628D5"
 			rewards: [
 				{ id: "35C5DF60C68D6E21", type: "xp", xp: 100 }
@@ -429,13 +429,13 @@
 				item: { Count: 1b, id: "create:mechanical_crafter" }
 				type: "item"
 			}]
-			title: "Montador mecânico"
+			title: "Mechanical crafter"
 			x: 4.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["2480B36C1B6A5F97"]
-			description: ["Create Crafts & Additions: o alternador transforma rotação em FE."]
+			description: ["Create Crafts & Additions: the alternator turns rotation into FE."]
 			id: "2DB0EF9B91140DC5"
 			rewards: [
 				{ id: "4DEFF575429E978D", type: "xp", xp: 80 }
@@ -446,13 +446,13 @@
 				item: { Count: 1b, id: "createaddition:alternator" }
 				type: "item"
 			}]
-			title: "Eletricidade"
+			title: "Electricity"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["2DB0EF9B91140DC5"]
-			description: ["E o motor elétrico faz o caminho inverso."]
+			description: ["And the electric motor does the opposite."]
 			id: "F7C23897D09872D9"
 			rewards: [
 				{ id: "74C2B71FA6AD44BC", type: "xp", xp: 80 }
@@ -463,13 +463,13 @@
 				item: { Count: 1b, id: "createaddition:electric_motor" }
 				type: "item"
 			}]
-			title: "Motor elétrico"
+			title: "Electric motor"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["F7C23897D09872D9"]
-			description: ["Acumulador modular para guardar energia."]
+			description: ["A modular accumulator to store power."]
 			id: "33FD04B3E51A2220"
 			optional: true
 			rewards: [
@@ -481,13 +481,13 @@
 				item: { Count: 1b, id: "createaddition:modular_accumulator" }
 				type: "item"
 			}]
-			title: "Bateria"
+			title: "Battery"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["46685E99D30386F6"]
-			description: ["Create: TaCZ Automation faz estojos de munição nas máquinas do Create."]
+			description: ["Create: TaCZ Automation makes ammo casings in the Create machines."]
 			id: "29CAD1168472C0EA"
 			rewards: [
 				{ id: "9647B97F4E29ECFD", type: "xp", xp: 80 }
@@ -498,13 +498,13 @@
 				item: { Count: 1b, id: "createtaczauto:casing_9mm" }
 				type: "item"
 			}]
-			title: "Cápsulas automáticas"
+			title: "Automatic casings"
 			x: 0.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["29CAD1168472C0EA"]
-			description: ["Junte 128 balas de 9mm (Gun Smith Table ou automação)."]
+			description: ["Gather 128 rounds of 9mm (Gun Smith Table or automation)."]
 			id: "C8EBAB1409F7FE3E"
 			rewards: [
 				{ id: "9CA735CEAB5F20C8", type: "xp", xp: 100 }
@@ -516,13 +516,13 @@
 				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
 				type: "item"
 			}]
-			title: "Munição em escala"
+			title: "Ammo at scale"
 			x: 1.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["C8EBAB1409F7FE3E"]
-			description: ["Ammo Box (bancada: tábuas e ferro; ouro e diamante na mesa de ferreiro). Para encher: ponha a box e 1 ou mais pilhas de munição do mesmo calibre no 2x2 do inventário ou na mesa de trabalho e pegue a box. Box vazia pega o calibre das balas; o que não couber fica no slot. Ferro guarda 3 pilhas, ouro 6, diamante 9. A arma recarrega direto das boxes do inventário."]
+			description: ["Ammo Box (crafting table: planks and iron; gold and diamond at the smithing table). To fill it: put the box and 1 or more stacks of ammo of the same caliber in the 2x2 inventory grid or in a crafting table and take the box. An empty box takes the caliber of the rounds; whatever does not fit stays in the slot. Iron holds 3 stacks, gold 6, diamond 9. Guns reload straight from the boxes in your inventory."]
 			id: "7AA7B2F94784045F"
 			rewards: [
 				{ id: "64C157DC829A7692", type: "xp", xp: 60 }
@@ -534,13 +534,13 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Recarga na bancada"
+			title: "Reloading at the table"
 			x: 3.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["7AA7B2F94784045F"]
-			description: ["Iron Ammo Storage (8 blocos de ferro): guarda 27 tipos de munição e aceita funil e cano. Clique direito com a Ammo Box enche a box com o calibre dela; Shift + clique direito descarrega a box no bloco."]
+			description: ["Iron Ammo Storage (8 blocks of iron): holds 27 types of ammo and works with hoppers and pipes. Right-click it with the Ammo Box to fill the box with its caliber; Shift + right-click empties the box into the block."]
 			id: "4F931D8553FB41B0"
 			optional: true
 			rewards: [
@@ -558,7 +558,7 @@
 		}
 		{
 			dependencies: ["0E0667FFAC60B6C9"]
-			description: ["Os zumbis ouvem e enxergam (Mob Senses): passos, tiros, portas e blocos quebrados fazem barulho; tocha na mão e lugares claros te entregam; agachado no escuro você some. O painel Caution / Noise / Light mostra o quanto você está chamando a atenção, mas ele não vem ligado: só aparece com o Amuleto de Alerta num slot de Amuleto do Curios (o pack tem 2; só 1 Amuleto de Alerta por jogador). Receita: 1 linha, 2 chapas de cobre, 1 válvula eletrônica e 1 redstone. Ele é um item do Apotheosis: na Mesa de Reforja ganha raridade e afixos (vida, armadura, velocidade, sorte, redução de dano, efeitos ao levar dano) e com o Sigilo de Socket aceita gemas."]
+			description: ["Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution / Noise / Light panel shows how much attention you are drawing, but it is off by default: it only shows up with the Caution Charm in a Curios Charm slot (the pack has 2; only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems."]
 			id: "EC9FA67DD85FD040"
 			rewards: [
 				{ id: "D129C358CD6DBE68", type: "xp", xp: 60 }
@@ -569,11 +569,11 @@
 				item: { Count: 1b, id: "kubejs:amuleto_alerta" }
 				type: "item"
 			}]
-			title: "Amuleto de Alerta"
+			title: "Caution Charm"
 			x: 0.0d
 			y: 9.0d
 		}
 	]
-	subtitle: ["Create: as primeiras máquinas e as armas tier 1"]
-	title: "2 · Engrenagens"
+	subtitle: ["Create: the first machines and the tier 1 guns"]
+	title: "2 · Cogs"
 }

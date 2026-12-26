@@ -76,7 +76,13 @@ Para cada arquivo:
 - **Game Version:** `1.20.1`.
 - **Modloader:** se o formulário pedir, `Forge`.
 - **Changelog:** escolha o formato **Markdown** e cole o `.md` correspondente.
-- **Related Projects:** deixe vazio. Os mods já estão no `manifest.json`.
+- **Related Projects:** não mexa. O formulário mostra a lista copiada da versão anterior, mas o CurseForge refaz a lista
+  pelo `manifest.json` quando aprova o arquivo (visto na 26.12.6.0: 137 de 137 certos). Depois da aprovação, confira:
+  1. `python -I scripts/gen_curseforge.py` grava a lista certa em `docs/curseforge/projetos-relacionados.md`;
+  2. abra o arquivo em `authors.curseforge.com/#/projects/1893414/files/<ID>`, rode no console
+     `copy([...document.querySelectorAll('table tr')].map(r => [...r.querySelectorAll('a')].pop()?.href).filter(Boolean).join('\n'))`
+     e salve o resultado num `.txt`;
+  3. `python -I scripts/gen_curseforge.py --compara <arquivo.txt>` diz o que tirar e o que pôr.
 - **Release Options:** publicar automaticamente depois da moderação.
 
 **Por que nessa ordem.** O app e o site tratam como "latest" o arquivo mais recente. Enviando 26.12.0.0 → 26.12.3.0, a 26.12.3.0 fica por último e vira a versão instalada por padrão.
@@ -97,6 +103,7 @@ Para cada arquivo:
 - Para usar o **⋮ → Change Version** no app, o perfil precisa ser instalado a partir do projeto publicado (Browse Modpacks → seu pack → Install).
   - O perfil que você criou importando o zip não fica ligado ao projeto.
   - Para levar o mundo, copie a pasta `saves/<mundo>` do perfil antigo para o novo (botão ⋮ → Open Folder nos dois).
+- Mudou mod, resource pack ou shader? Rode `python -I scripts/gen_curseforge.py` e cole a descrição nova na aba Description.
 - Futuras versões: siga o README e envie o zip novo com o changelog da versão.
   - O README faz packwiz refresh, curseforge export e depois `scripts/cf_manifest.py --project-id 1893414`.
   - O `author` já sai preenchido do `pack.toml`. O packwiz sempre grava `"projectID": 0` e não tem opção para mudar isso, por isso o passo do script é obrigatório.

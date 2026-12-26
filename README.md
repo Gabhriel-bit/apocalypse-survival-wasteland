@@ -6,7 +6,7 @@
 
 CurseForge: <https://www.curseforge.com/projects/1893414> · Releases com o zip de cada versão: <https://github.com/Gabhriel-bit/apocalypse-survival-wasteland/releases>
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.6.0 (histórico em `docs/CHANGELOG.md`).
+Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.6.1 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,
@@ -19,7 +19,7 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 |---|---|
 | `pack/` | Projeto [packwiz](https://packwiz.infra.link/): `pack.toml`, `index.toml`, `mods/*.pw.toml` (projectID/fileID do CurseForge) |
 | `pack/config`, `pack/defaultconfigs`, `pack/kubejs`, `pack/ldlib` | Overrides do pack (`ldlib/` = projetos de máquina do Multiblocked2) (vão para `overrides/` no zip) |
-| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_ammo_matrix.py` as do Round Assembler (com `gen_ammo_matrix_sm.py`, máquina do MBD2, e `gen_ammo_matrix_art.py`, texturas) e `gen_quests.py` as quests; `debug_instancia.py` liga o modo debug da instância local e analisa os logs depois de jogar (`docs/DEBUG.md`) |
+| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_ammo_matrix.py` as do Round Assembler (com `gen_ammo_matrix_sm.py`, máquina do MBD2, e `gen_ammo_matrix_art.py`, texturas) e `gen_quests.py` as quests; `confere_ingles.py` acha português que sobrou no jogo; `gen_curseforge.py` atualiza a descrição e os projetos relacionados do CurseForge; `debug_instancia.py` liga o modo debug da instância local e analisa os logs depois de jogar (`docs/DEBUG.md`) |
 | `art/` | Capa do pack (1024×1024) e logo do CurseForge (`apocalypse-survival-logo-400.png`, 400×400) |
 | `docs/curseforge/` | Kit de publicação no CurseForge: resumo, descrição, passo a passo e changelogs por versão |
 | `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/LOOT.md`, `docs/AMMO_MATRIX.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
@@ -31,10 +31,10 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 # packwiz.exe em tools/ (https://nightly.link/packwiz/packwiz/workflows/go/main/Windows%2064-bit.zip)
 cd pack
 ../tools/packwiz.exe refresh
-../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.6.0.zip"
+../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.6.1.zip"
 cd ..
 # o packwiz sempre grava "projectID": 0; o CurseForge recusa se não for o ID do projeto
-python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.6.0.zip"
+python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.6.1.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
@@ -51,31 +51,34 @@ python -I scripts/sync_server.py pack tools/jarcache test/server   # copia mods 
 # copiar scripts/start_test_server.sh para test/server e rodá-lo (comandos do console: anexar linhas em test/server/cmds.txt)
 ```
 
-Mods marcados `side = "client"` (não vão para o servidor): Embeddium, Oculus, ImmediatelyFast, Entity Culling,
-Xaero's Minimap, Xaero's World Map, AmbientSounds, Controlling, Searchables, Sound Culling.
+Mods marcados `side = "client"` (não vão para o servidor): (Sodium) Chloride, AmbientSounds 6, BadOptimizations,
+Controlling, Dynamic FPS, Embeddium, Entity Culling Fabric/Forge, Fusion (Connected Textures), ImmediatelyFast, Iris &
+Oculus Flywheel Compat, Oculus, Presence Footsteps (Forge), Searchables, Sodium/Embeddium Dynamic Lights,
+Sodium/Embeddium Options API, Sound Culling, Sound Physics Remastered, Xaero's Minimap, Xaero's World Map, [ETF]
+Entity Texture Features - [Fabric & Forge].
 
 ## Progressão e regras principais
 
-- Horda a cada 7 dias (dias 7, 14, 21…), começa à meia-noite, sem dormir durante a horda. São 6 ondas de
-  `20 + 8 × (dia ÷ 7)` zumbis (100 por onda no dia 70, teto 160 por onda), no máximo 250 vivos por jogador;
+- Horda a cada 7 dias (dias 7, 14, 21…), começa à meia-noite, sem dormir durante a horda. São 6 ondas: 28
+  zumbis por onda no dia 7, 100 no dia 70, 200 no dia 196 e 300 (teto) a partir do dia 371, no máximo 250 vivos por jogador;
   em grupo cada onda encolhe 25% por jogador próximo.
-- Dificuldade pelo dia do mundo (tabela completa em `docs/CHANGELOG.md`, 26.12.3.0): zumbis e mutantes nascem com
-  +10% de vida, +5% de dano e +0,5 de armadura a cada 10 dias (teto no dia 150: +150% / +75% / +7,5),
-  elites do Champions de 1% (T1) a 20% (T1–T5), e spawn noturno extra do In Control a partir dos dias 30 e 60.
+- Dificuldade pelo dia do mundo (tabela completa em `docs/PROGRESSAO.md`): zumbis e mutantes nascem com
+  +10% de vida, +5% de dano e +0,5 de armadura a cada 10 dias até o dia 150, e mais devagar até o teto no dia 400 (+250% / +125% / +12),
+  elites do Champions de 1% (T1) a 30% (T1–T5), e spawn noturno extra do In Control a partir dos dias 30, 60, 120 e 200.
   - dias 0+: zumbis vanilla + Rotten Creatures; 21+: zombie player e mutações leves (Mutants and Zombies);
     42+: rotten mutant e mutant zombie; 70+: mutant brute, immortal, dead beard.
 - Só zumbis: o In Control nega qualquer outro hostil no Overworld (Nether e End vanilla); mutantes grandes só a partir do dia 21; sem phantoms nem patrulhas.
-- HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e um painel à direita (KubeJS Painter, escala 0,7) com "Dia X" / "Próxima horda: dia Y" / bônus atual dos zumbis / dificuldade do Improved Mobs / tier do mundo.
+- HUD: minimapa do Xaero no canto superior direito, "Day N" logo abaixo (KubeJS) e um painel à direita (KubeJS Painter, escala 0,7) com "Day X" / "Next horde: day Y" / bônus atual dos zumbis / dificuldade do Improved Mobs / tier do mundo.
   O painel Caution / Noise / Light do Mob Senses (canto superior esquerdo, escala 0,6) só aparece com o
-  **Amuleto de Alerta** (`kubejs:amuleto_alerta`) num slot de Amuleto do Curios; o item aceita afixos e gemas do Apotheosis.
-- Tier do mundo (Apotheosis): sobe a cada 7 dias junto com as hordas (Refúgio, Fronteira, Ascensão, Cume, Pináculo no dia 28+);
+  **Caution Charm** (`kubejs:amuleto_alerta`) num slot Charm do Curios; o item aceita afixos e gemas do Apotheosis.
+- Tier do mundo (Apotheosis): o maior entre o tier pelo dia (30, 90, 180, 300) e o tier pelo progresso no livro (capítulos 3, 5, 7 e 8): Haven, Frontier, Ascent, Summit, Pinnacle, e Abyss no NG+;
   cada tier dá +2 de sorte a todos os jogadores, e a sorte puxa a raridade de afixos, gemas e bosses do Apotheosis 7.x
   (`kubejs/server_scripts/tier_mundo.js`; o Apotheosis 7.4.8 não tem World Tiers nativos).
 - Loot de armas: monstros mortos por jogador dropam materiais das receitas T1–T4; quanto mais forte o mob (mutante grande,
   elite do Champions, miniboss/boss do Apotheosis), mais avançado o loot (tabela em `docs/LOOT.md`).
 - Teclas padrão sem conflitos via Default Options (`config/defaultoptions/keybindings.txt`); shaders do Oculus em F6/F7.
 - Gun Smith Table do TaCZ exige chapas de latão, engrenagens e mecanismo de precisão do Create.
-- Armas em 4 tiers (tabela em `docs/TIERS.md`): T1 ferro + latão, T2 aço do TFMG + mecanismos, T3 peças do Immersive Engineering, T4 Mekanism + Núcleo Mutante (drop de mutantes e de noites de horda). Miras fortes e supressores também.
+- Armas em 4 tiers (tabela em `docs/TIERS.md`): T1 ferro + latão, T2 aço do TFMG + mecanismos, T3 peças do Immersive Engineering, T4 Mekanism + Mutant Core (drop de mutantes e de noites de horda). Miras fortes e supressores também.
 - Munição .308, .338, .50 BMG e .500 exige aço (unificado para o aço do TFMG pelo Almost Unified).
 - Munição com energia: a máquina **Round Assembler** (Multiblocked2) fabrica munição com FE a partir de uma
   Round Assembler Recipe (uma por munição, consumida a cada lote) + materiais em qualquer ordem num grid 3x3; aceita Speed e
@@ -112,13 +115,13 @@ Cada versão nova entra em `main` por pull request:
 6. Enviar o mesmo zip ao CurseForge (`docs/curseforge/passo-a-passo.md`).
 
 ```sh
-git switch -c release/26.12.6.0 origin/main
+git switch -c release/26.12.6.1 origin/main
 # ... mudanças, commits ...
-git push -u origin release/26.12.6.0
-gh pr create --base main --title "26.12.6.0" --body-file descricao-da-pr.md
+git push -u origin release/26.12.6.1
+gh pr create --base main --title "26.12.6.1" --body-file descricao-da-pr.md
 gh pr merge --merge
-gh release create v26.12.6.0 --target main --title "26.12.6.0" --prerelease \
-  --notes-file docs/curseforge/changelogs/26.12.6.0.md "dist/Apocalypse Survival-26.12.6.0.zip"
+gh release create v26.12.6.1 --target main --title "26.12.6.1" --prerelease \
+  --notes-file docs/curseforge/changelogs/26.12.6.1.md "dist/Apocalypse Survival-26.12.6.1.zip"
 ```
 
 ## Licença

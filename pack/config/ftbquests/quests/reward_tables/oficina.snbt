@@ -11,5 +11,5 @@
 		{ item: { Count: 1b, id: "create:precision_mechanism" } }
 		{ item: { Count: 1b, id: "create:electron_tube" }, count: 4, weight: 2.0f }
 	]
-	title: "Caixa da oficina"
+	title: "Workshop crate"
 }

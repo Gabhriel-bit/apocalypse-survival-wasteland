@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["87CE803280DF2DDE"]
-			description: ["Siga a bússola do sinal. O laboratório aparece quando você chega a uns 50 blocos dele."]
+			description: ["Follow the signal compass. The laboratory appears when you get about 50 blocks from it."]
 			id: "95A0729673F2E966"
 			rewards: [
 				{ id: "EF7A001A0C38F943", type: "xp", xp: 500 }
@@ -21,16 +21,16 @@
 			tasks: [{
 				id: "81124B282EB89B95"
 				stage: "lab_chegou"
-				title: "Chegar ao Laboratório Zero"
+				title: "Reach Laboratory Zero"
 				type: "gamestage"
 			}]
-			title: "Laboratório Zero"
+			title: "Laboratory Zero"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["95A0729673F2E966"]
-			description: ["Entre no laboratório: o Paciente Zero acorda quando alguém chega perto do tanque de contenção no centro."]
+			description: ["Enter the laboratory: Patient Zero wakes up when someone gets close to the containment tank in the center."]
 			id: "52B50A564A97F609"
 			rewards: [
 				{ id: "E78518D5BD1FD561", type: "xp", xp: 200 }
@@ -38,16 +38,16 @@
 			tasks: [{
 				id: "344B95ADE97F6D0E"
 				stage: "lab_arena"
-				title: "Entrar na arena"
+				title: "Enter the arena"
 				type: "gamestage"
 			}]
-			title: "O tanque quebrado"
+			title: "The broken tank"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["52B50A564A97F609"]
-			description: ["Vida fixa altíssima e um teto de dano por golpe e por segundo: armas tier 4 e paciência. Fase 1: chama rastejantes e cuspidores. Fase 2 (2/3 da vida): fica imune até as 4 pústulas brilhantes morrerem e chama uma onda. Fase 3 (1/3): fúria, mais rápido e mais forte, e cada golpe infecta (leve vacinas!). Se fugir, a vida dele não volta."]
+			description: ["Very high fixed health and a cap on damage per hit and per second: tier 4 guns and patience. Phase 1: calls crawlers and spitters. Phase 2 (2/3 of its health): it is immune until the 4 glowing pustules die, and it calls a wave. Phase 3 (1/3): rage, faster and stronger, and every hit infects you (bring vaccines!). If you run away, its health does not come back."]
 			id: "45E8500B132AE931"
 			rewards: [
 				{ id: "CE23CB72734C5CBF", type: "xp", xp: 3000 }
@@ -60,16 +60,16 @@
 			tasks: [{
 				id: "493721E3036B2F45"
 				stage: "paciente_zero"
-				title: "Derrotar o Paciente Zero"
+				title: "Defeat Patient Zero"
 				type: "gamestage"
 			}]
-			title: "Paciente Zero"
+			title: "Patient Zero"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["45E8500B132AE931"]
-			description: ["A cepa original. É catalisador: não é gasta nas receitas da Cultura Viral e da Cura Definitiva. Perdeu? Revanche: um dia depois da última morte, agache no centro da arena."]
+			description: ["The original strain. It is a catalyst: the Viral Culture and Definitive Cure recipes do not consume it. Lost it? Rematch: one day after its last death, crouch in the center of the arena."]
 			id: "1214670B9EBC24BA"
 			rewards: [
 				{ id: "73AAC07C24730B4A", type: "xp", xp: 300 }
@@ -80,13 +80,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_mae" }
 				type: "item"
 			}]
-			title: "Amostra-Mãe"
+			title: "Mother Sample"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1214670B9EBC24BA"]
-			description: ["Amostra-Mãe + 7 carnes podres + Núcleo Mutante = 4 culturas. Câmara de Injeção Química: cultura + cloreto de hidrogênio = 2 Soros Brutos."]
+			description: ["Mother Sample + 7 rotten flesh + Mutant Core = 4 cultures. Chemical Injection Chamber: culture + hydrogen chloride = 2 Raw Serum."]
 			id: "5301C4C2A3A0DD5F"
 			rewards: [
 				{ id: "4376E7296B481B6C", type: "xp", xp: 400 }
@@ -97,13 +97,13 @@
 				item: { Count: 1b, id: "kubejs:cultura_viral" }
 				type: "item"
 			}]
-			title: "Cultura Viral"
+			title: "Viral Culture"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5301C4C2A3A0DD5F"]
-			description: ["Amostra-Mãe + 4 Antígenos + 2 chapas de HDPE + 2 circuitos elite = 4 doses. Uma dose cura e dá 2 dias de imunidade."]
+			description: ["Mother Sample + 4 Antigens + 2 HDPE sheets + 2 elite circuits = 4 doses. One dose cures you and gives 2 days of immunity."]
 			id: "4AF1B93B79FF7CC8"
 			rewards: [
 				{ id: "D46793F702BAA057", type: "xp", xp: 600 }
@@ -115,13 +115,13 @@
 				item: { Count: 1b, id: "kubejs:cura_definitiva" }
 				type: "item"
 			}]
-			title: "Cura Definitiva"
+			title: "Definitive Cure"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4AF1B93B79FF7CC8"]
-			description: ["128 doses (32 receitas: 128 antígenos e 64 circuitos elite). Faça no autocraft do AE2: padrão de crafting com a Amostra-Mãe (o Molecular Assembler devolve ela para a rede) e padrões de processamento para o soro e o antígeno."]
+			description: ["128 doses (32 crafts: 128 antigens and 64 elite circuits). Use AE2 autocrafting: a crafting pattern with the Mother Sample (the Molecular Assembler returns it to the network) and processing patterns for the serum and the antigen."]
 			id: "E39E3D16AA3D664E"
 			rewards: [
 				{ id: "03EEA0C1719233E0", type: "xp", xp: 1500 }
@@ -135,13 +135,13 @@
 				item: { Count: 1b, id: "kubejs:cura_definitiva" }
 				type: "item"
 			}]
-			title: "Síntese em escala"
+			title: "Synthesis at scale"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["E39E3D16AA3D664E"]
-			description: ["Use o Sinalizador na base (clique direito). Nas próximas 3 noites seguidas a transmissão atrai a horda máxima (10 ondas do The Hordes de 30 zumbis + mutantes gigantes por noite). Fique a até 128 blocos da base, online e vivo a noite toda: se cair, a contagem volta a zero na noite seguinte. Não dá para dormir."]
+			description: ["Use the Beacon at your base (right-click). For the next 3 nights in a row the broadcast draws the biggest horde (10 The Hordes waves of 30 zombies + giant mutants per night). Stay within 128 blocks of the base, online and alive all night long: if you fall, the count goes back to zero on the next night. You can't sleep."]
 			id: "CD1F1DE285EFBF60"
 			rewards: [
 				{ id: "0CA15B62E2FB8160", type: "xp", xp: 1000 }
@@ -149,16 +149,16 @@
 			tasks: [{
 				id: "FA144A1A0F564AE6"
 				stage: "amanhecer_1"
-				title: "Sobreviver à 1ª noite"
+				title: "Survive the 1st night"
 				type: "gamestage"
 			}]
-			title: "O Último Amanhecer: 1ª noite"
+			title: "The Last Dawn: 1st night"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["CD1F1DE285EFBF60"]
-			description: ["Mais uma noite."]
+			description: ["One more night."]
 			id: "2FACA86B46B76208"
 			rewards: [
 				{ id: "777706C9151199FA", type: "xp", xp: 1500 }
@@ -166,16 +166,16 @@
 			tasks: [{
 				id: "26EDC1AC655B5D44"
 				stage: "amanhecer_2"
-				title: "Sobreviver à 2ª noite"
+				title: "Survive the 2nd night"
 				type: "gamestage"
 			}]
-			title: "O Último Amanhecer: 2ª noite"
+			title: "The Last Dawn: 2nd night"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2FACA86B46B76208"]
-			description: ["A terceira manhã. A fórmula está no ar: imunidade permanente à infecção, o título [Lázaro], o troféu e o Protocolo Tier 6."]
+			description: ["The third morning. The formula is on the air: permanent immunity to the infection, the [Lazarus] title, the trophy and the Tier 6 Protocol."]
 			id: "FD9CD8E462570855"
 			rewards: [
 				{ id: "8096B5D3685A3BF3", type: "xp", xp: 5000 }
@@ -187,16 +187,16 @@
 			tasks: [{
 				id: "3FEAF43D2E426503"
 				stage: "amanhecer_ok"
-				title: "Sobreviver às 3 noites"
+				title: "Survive the 3 nights"
 				type: "gamestage"
 			}]
-			title: "O Último Amanhecer"
+			title: "The Last Dawn"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["FD9CD8E462570855"]
-			description: ["Opcional: agache e clique com o Protocolo Tier 6 para ligar o NG+ do mundo. Tier 6 do Apotheosis (sorte +10), zumbis +40% de vida e +20% de dano além da curva, elites em 40% (20% tier 5). Não tem volta."]
+			description: ["Optional: crouch and click with the Tier 6 Protocol to turn on NG+ for the world. Apotheosis tier 6 (luck +10), zombies with +40% health and +20% damage on top of the curve, elites at 40% (20% tier 5). There is no going back."]
 			id: "1617D77164F4281C"
 			optional: true
 			rewards: [
@@ -205,7 +205,7 @@
 			tasks: [{
 				id: "4F78FD478BBCDB07"
 				stage: "ng_plus"
-				title: "Ligar o NG+"
+				title: "Turn on NG+"
 				type: "gamestage"
 			}]
 			title: "Tier 6 (NG+)"
@@ -213,6 +213,6 @@
 			y: 0.0d
 		}
 	]
-	subtitle: ["O Laboratório Zero, o chefe, a Cura Definitiva e o Último Amanhecer"]
-	title: "10 · Paciente Zero"
+	subtitle: ["Laboratory Zero, the boss, the Definitive Cure and the Last Dawn"]
+	title: "10 · Patient Zero"
 }

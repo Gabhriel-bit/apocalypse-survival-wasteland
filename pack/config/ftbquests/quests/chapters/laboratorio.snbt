@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0F3C0D5E11E7DA17"]
-			description: ["A primeira máquina do Mekanism pede o Projeto: Maquinário Mekanism (não é gasto)."]
+			description: ["The first Mekanism machine needs the Blueprint: Mekanism Machinery (not consumed)."]
 			id: "D7798A0BADF85B2E"
 			rewards: [
 				{ id: "3FE314859A436043", type: "xp", xp: 100 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "mekanism:metallurgic_infuser" }
 				type: "item"
 			}]
-			title: "Infusor metalúrgico"
+			title: "Metallurgic infuser"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["D7798A0BADF85B2E"]
-			description: ["Ósmio: o metal do Mekanism."]
+			description: ["Osmium: the Mekanism metal."]
 			id: "F1E93FE1733EB7C0"
 			rewards: [
 				{ id: "3872268ED05CDA21", type: "xp", xp: 60 }
@@ -39,13 +39,13 @@
 				item: { Count: 1b, id: "mekanism:ingot_osmium" }
 				type: "item"
 			}]
-			title: "Ósmio"
+			title: "Osmium"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["F1E93FE1733EB7C0"]
-			description: ["Dobra o minério."]
+			description: ["Doubles your ore."]
 			id: "BF52D93A9C9076BD"
 			rewards: [
 				{ id: "B148CD4AE1322935", type: "xp", xp: 80 }
@@ -56,13 +56,13 @@
 				item: { Count: 1b, id: "mekanism:enrichment_chamber" }
 				type: "item"
 			}]
-			title: "Câmara de enriquecimento"
+			title: "Enrichment chamber"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["BF52D93A9C9076BD"]
-			description: ["Circuitos de controle."]
+			description: ["Control circuits."]
 			id: "80F2D0C43F626888"
 			rewards: [
 				{ id: "83F55674E9654EB7", type: "xp", xp: 60 }
@@ -73,13 +73,13 @@
 				item: { Count: 1b, id: "mekanism:basic_control_circuit" }
 				type: "item"
 			}]
-			title: "Circuito básico"
+			title: "Basic circuit"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["80F2D0C43F626888"]
-			description: ["A carcaça de aço do Mekanism pede componentes de aço do IE."]
+			description: ["The Mekanism steel casing needs IE steel components."]
 			id: "FB6733C3D424C020"
 			rewards: [
 				{ id: "89A10978C319DF1C", type: "xp", xp: 80 }
@@ -90,13 +90,13 @@
 				item: { Count: 1b, id: "mekanism:steel_casing" }
 				type: "item"
 			}]
-			title: "Carcaça de aço"
+			title: "Steel casing"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["FB6733C3D424C020"]
-			description: ["Liga infundida (redstone no infusor)."]
+			description: ["Infused alloy (redstone in the infuser)."]
 			id: "498F0DC9C409EC6D"
 			rewards: [
 				{ id: "727A1C6568927CDF", type: "xp", xp: 80 }
@@ -107,13 +107,13 @@
 				item: { Count: 1b, id: "mekanism:alloy_infused" }
 				type: "item"
 			}]
-			title: "Liga infundida"
+			title: "Infused alloy"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["498F0DC9C409EC6D"]
-			description: ["Câmara de purificação (3x)."]
+			description: ["Purification chamber (3x)."]
 			id: "E3C48BA27EDEF70D"
 			rewards: [
 				{ id: "E60BFFE3235B114F", type: "xp", xp: 150 }
@@ -124,13 +124,13 @@
 				item: { Count: 1b, id: "mekanism:purification_chamber" }
 				type: "item"
 			}]
-			title: "Triplicar minério"
+			title: "Triple your ore"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["E3C48BA27EDEF70D"]
-			description: ["Câmara de injeção química (4x)."]
+			description: ["Chemical injection chamber (4x)."]
 			id: "C6B0754C90860F3F"
 			rewards: [
 				{ id: "7E79F6FA4537A6A3", type: "xp", xp: 200 }
@@ -141,13 +141,13 @@
 				item: { Count: 1b, id: "mekanism:chemical_injection_chamber" }
 				type: "item"
 			}]
-			title: "Quadruplicar minério"
+			title: "Quadruple your ore"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["C6B0754C90860F3F"]
-			description: ["Dissolução, lavagem e cristalização química (5x)."]
+			description: ["Chemical dissolution, washing and crystallizing (5x)."]
 			id: "3A6D1EF04CBF4962"
 			rewards: [
 				{ id: "BCCC2CD40FACC3C6", type: "xp", xp: 300 }
@@ -171,13 +171,13 @@
 				item: { Count: 1b, id: "mekanism:chemical_crystallizer" }
 				type: "item"
 			}]
-			title: "Quintuplicar minério"
+			title: "Quintuple your ore"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3A6D1EF04CBF4962"]
-			description: ["Liga reforçada (diamante no infusor): base do tier 4 e do Inscriber do AE2."]
+			description: ["Reinforced alloy (diamond in the infuser): the base of tier 4 and of the AE2 Inscriber."]
 			id: "7C532949340846AB"
 			rewards: [
 				{ id: "2081D3544CF1E215", type: "xp", xp: 150 }
@@ -190,13 +190,13 @@
 				item: { Count: 1b, id: "mekanism:alloy_reinforced" }
 				type: "item"
 			}]
-			title: "Liga reforçada"
+			title: "Reinforced alloy"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7C532949340846AB"]
-			description: ["Circuitos avançados (tier 4 e Controlador ME)."]
+			description: ["Advanced circuits (tier 4 and the ME Controller)."]
 			id: "1D2A95CD423FBDC9"
 			rewards: [
 				{ id: "DF35E554956885F7", type: "xp", xp: 120 }
@@ -207,13 +207,13 @@
 				item: { Count: 1b, id: "mekanism:advanced_control_circuit" }
 				type: "item"
 			}]
-			title: "Circuito avançado"
+			title: "Advanced circuit"
 			x: 15.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1D2A95CD423FBDC9"]
-			description: ["O helicóptero pesado (com baú): Dragonfly + Painel de Aviônica + hélice reforçada + 2 componentes de aço + chapa de aço. O painel sai de airdrops, laboratórios e da base militar, ou conserte um Painel Danificado na bancada com circuito avançado + 2 componentes eletrônicos do IE."]
+			description: ["The heavy helicopter (with a chest): Dragonfly + Avionics Panel + enhanced propeller + 2 steel components + a steel plate. The panel comes from airdrops, laboratories and the military base, or repair a Damaged Avionics Panel at the crafting table with an advanced circuit + 2 IE electronic components."]
 			id: "B51407B6EC770127"
 			optional: true
 			rewards: [
@@ -232,7 +232,7 @@
 		}
 		{
 			dependencies: ["B51407B6EC770127"]
-			description: ["Projeto: Armas Tier 4 + chapas de aço + ligas reforçadas + componente de aço = 1 kit."]
+			description: ["Blueprint: Tier 4 Guns + steel plates + reinforced alloys + a steel component = 1 kit."]
 			id: "A634792C67EDCB3B"
 			rewards: [
 				{ id: "47B3B82F1E3616D1", type: "xp", xp: 150 }
@@ -243,13 +243,13 @@
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t4" }
 				type: "item"
 			}]
-			title: "Kit de Armeiro T4"
+			title: "Tier 4 Gunsmith Kit"
 			x: 18.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["A634792C67EDCB3B"]
-			description: ["Tier 4 (snipers .338/.50, metralhadoras pesadas, minigun, RPG): ligas e circuitos do Mekanism + Núcleo Mutante + Kit de Armeiro T4. O ícone é a M95."]
+			description: ["Tier 4 (.338/.50 snipers, heavy machine guns, minigun, RPG): Mekanism alloys and circuits + Mutant Core + Tier 4 Gunsmith Kit. The icon is the M95."]
 			id: "1CBE4305DEF1DF14"
 			rewards: [
 				{ id: "D9BE62E9DE7B364B", type: "xp", xp: 600 }
@@ -264,13 +264,13 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Armas tier 4"
+			title: "Tier 4 guns"
 			x: 19.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1CBE4305DEF1DF14"]
-			description: ["Liga atômica e circuito elite."]
+			description: ["Atomic alloy and an elite circuit."]
 			id: "EABDE58691280E1C"
 			rewards: [
 				{ id: "0004A0131A7429D9", type: "xp", xp: 300 }
@@ -287,13 +287,13 @@
 				item: { Count: 1b, id: "mekanism:elite_control_circuit" }
 				type: "item"
 			}]
-			title: "Liga atômica"
+			title: "Atomic alloy"
 			x: 21.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["EABDE58691280E1C", "1CBE4305DEF1DF14"]
-			description: ["Circuito ultimate e núcleos mutantes: o laboratório está pronto para a pesquisa da cura."]
+			description: ["An ultimate circuit and mutant cores: the laboratory is ready to research the cure."]
 			id: "D44D1215D3E97240"
 			rewards: [
 				{ id: "69E3906FDD280593", type: "xp", xp: 800 }
@@ -314,13 +314,13 @@
 				item: { Count: 1b, id: "kubejs:nucleo_mutante" }
 				type: "item"
 			}]
-			title: "Laboratório completo"
+			title: "Complete laboratory"
 			x: 22.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["F1E93FE1733EB7C0"]
-			description: ["Gerador de calor do Mekanism Generators."]
+			description: ["The Mekanism Generators heat generator."]
 			id: "D145FED65DC94230"
 			rewards: [
 				{ id: "6386D9C0739321D6", type: "xp", xp: 60 }
@@ -331,13 +331,13 @@
 				item: { Count: 1b, id: "mekanismgenerators:heat_generator" }
 				type: "item"
 			}]
-			title: "Gerador de calor"
+			title: "Heat generator"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["D145FED65DC94230"]
-			description: ["Gerador solar e eólico."]
+			description: ["Solar and wind generators."]
 			id: "B4050248E24CF2EC"
 			rewards: [
 				{ id: "6328767D4EEA0609", type: "xp", xp: 100 }
@@ -354,13 +354,13 @@
 				item: { Count: 1b, id: "mekanismgenerators:wind_generator" }
 				type: "item"
 			}]
-			title: "Solar e vento"
+			title: "Sun and wind"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["B4050248E24CF2EC"]
-			description: ["Cubos de energia básico e avançado."]
+			description: ["Basic and advanced energy cubes."]
 			id: "5B2DE4DD8F834EA0"
 			rewards: [
 				{ id: "4AB71D5A9ED66FDF", type: "xp", xp: 80 }
@@ -377,13 +377,13 @@
 				item: { Count: 1b, id: "mekanism:advanced_energy_cube" }
 				type: "item"
 			}]
-			title: "Cubo de energia"
+			title: "Energy cube"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["5B2DE4DD8F834EA0"]
-			description: ["Separador eletrolítico e gerador a gás."]
+			description: ["Electrolytic separator and gas-burning generator."]
 			id: "655588C3E23C49CE"
 			rewards: [
 				{ id: "DEA1242CD4BFA55F", type: "xp", xp: 150 }
@@ -400,13 +400,13 @@
 				item: { Count: 1b, id: "mekanismgenerators:gas_burning_generator" }
 				type: "item"
 			}]
-			title: "Hidrogênio"
+			title: "Hydrogen"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["655588C3E23C49CE"]
-			description: ["Carcaça, porta, célula e provedor de indução."]
+			description: ["Induction casing, port, cell and provider."]
 			id: "9B438DC477B5BE86"
 			optional: true
 			rewards: [
@@ -436,13 +436,13 @@
 				item: { Count: 1b, id: "mekanism:basic_induction_provider" }
 				type: "item"
 			}]
-			title: "Matriz de indução"
+			title: "Induction matrix"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["FB6733C3D424C020"]
-			description: ["Oxidante e infusor químicos."]
+			description: ["Chemical oxidizer and chemical infuser."]
 			id: "DF41A1B46B1060C8"
 			rewards: [
 				{ id: "5A3335FE91955531", type: "xp", xp: 100 }
@@ -459,13 +459,13 @@
 				item: { Count: 1b, id: "mekanism:chemical_infuser" }
 				type: "item"
 			}]
-			title: "Química"
+			title: "Chemistry"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["DF41A1B46B1060C8"]
-			description: ["Câmara de reação pressurizada (plástico HDPE, combustível)."]
+			description: ["Pressurized reaction chamber (HDPE plastic, fuel)."]
 			id: "F0F7A40B6948E993"
 			rewards: [
 				{ id: "2ADD3C3CF712D809", type: "xp", xp: 150 }
@@ -476,13 +476,13 @@
 				item: { Count: 1b, id: "mekanism:pressurized_reaction_chamber" }
 				type: "item"
 			}]
-			title: "Câmara de reação"
+			title: "Reaction chamber"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["F0F7A40B6948E993"]
-			description: ["Chapas de HDPE."]
+			description: ["HDPE sheets."]
 			id: "30A36044937F06E4"
 			rewards: [
 				{ id: "7CE982DD95381AD1", type: "xp", xp: 100 }
@@ -493,13 +493,13 @@
 				item: { Count: 1b, id: "mekanism:hdpe_sheet" }
 				type: "item"
 			}]
-			title: "Plástico HDPE"
+			title: "HDPE plastic"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["30A36044937F06E4"]
-			description: ["Controlador da torre de evaporação (salmoura e lítio)."]
+			description: ["Controller of the evaporation tower (brine and lithium)."]
 			id: "F2904BF17D5C6EAA"
 			optional: true
 			rewards: [
@@ -511,13 +511,13 @@
 				item: { Count: 1b, id: "mekanism:thermal_evaporation_controller" }
 				type: "item"
 			}]
-			title: "Evaporação térmica"
+			title: "Thermal evaporation"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["F2904BF17D5C6EAA"]
-			description: ["O minerador digital escava por você."]
+			description: ["The digital miner digs for you."]
 			id: "271CF8E39F957FA7"
 			optional: true
 			rewards: [
@@ -529,13 +529,13 @@
 				item: { Count: 1b, id: "mekanism:digital_miner" }
 				type: "item"
 			}]
-			title: "Minerador digital"
+			title: "Digital miner"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1D2A95CD423FBDC9"]
-			description: ["Upgrades de velocidade e de energia (também servem no Round Assembler)."]
+			description: ["Speed and energy upgrades (they also work in the Round Assembler)."]
 			id: "9321754BBB303F0D"
 			rewards: [
 				{ id: "7B3D4572B101E2CA", type: "xp", xp: 150 }
@@ -558,7 +558,7 @@
 		}
 		{
 			dependencies: ["9321754BBB303F0D"]
-			description: ["Fábrica de fundição básica: processa 3 itens de uma vez."]
+			description: ["Basic smelting factory: processes 3 items at once."]
 			id: "2E6F25926FDF8FF3"
 			rewards: [
 				{ id: "072BE06AC8627BF8", type: "xp", xp: 100 }
@@ -569,13 +569,13 @@
 				item: { Count: 1b, id: "mekanism:basic_smelting_factory" }
 				type: "item"
 			}]
-			title: "Fábrica"
+			title: "Factory"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["2E6F25926FDF8FF3"]
-			description: ["Fábricas e instaladores elite/ultimate pedem 2 Núcleos Mutantes."]
+			description: ["Elite and ultimate factories and tier installers take 2 Mutant Cores."]
 			id: "9197E4199FE2F2CF"
 			rewards: [
 				{ id: "A0CD437BA13E8A77", type: "xp", xp: 250 }
@@ -586,13 +586,13 @@
 				item: { Count: 1b, id: "mekanism:elite_tier_installer" }
 				type: "item"
 			}]
-			title: "Fábrica elite"
+			title: "Elite factory"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["7C532949340846AB"]
-			description: ["Carcaça, portas, barras de controle e combustível do reator de fissão. O maior marco de energia do pack."]
+			description: ["Casing, ports, control rods and fuel of the fission reactor. The biggest power milestone of the pack."]
 			id: "FE66B88CF3106605"
 			optional: true
 			rewards: [
@@ -624,13 +624,13 @@
 				item: { Count: 1b, id: "mekanismgenerators:fission_fuel_assembly" }
 				type: "item"
 			}]
-			title: "Reator de fissão"
+			title: "Fission reactor"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["FE66B88CF3106605"]
-			description: ["Carcaça, rotor, pás e bobina da turbina."]
+			description: ["Casing, rotor, blades and coil of the turbine."]
 			id: "0C07CFDBE8923439"
 			optional: true
 			rewards: [
@@ -660,13 +660,13 @@
 				item: { Count: 1b, id: "mekanismgenerators:electromagnetic_coil" }
 				type: "item"
 			}]
-			title: "Turbina industrial"
+			title: "Industrial turbine"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["0C07CFDBE8923439"]
-			description: ["Voar sobre a horda."]
+			description: ["Fly over the horde."]
 			id: "CEC5F7090FDA6A6E"
 			optional: true
 			rewards: [
@@ -684,7 +684,7 @@
 		}
 		{
 			dependencies: ["CEC5F7090FDA6A6E"]
-			description: ["Teletransportador e moldura."]
+			description: ["A teleporter and its frame."]
 			id: "5FBEF1219127FB7F"
 			optional: true
 			rewards: [
@@ -702,7 +702,7 @@
 				item: { Count: 1b, id: "mekanism:teleporter_frame" }
 				type: "item"
 			}]
-			title: "Teletransporte"
+			title: "Teleporter"
 			x: 4.5d
 			y: 6.0d
 		}
@@ -746,6 +746,6 @@
 			y: 7.5d
 		}
 	]
-	subtitle: ["Mekanism: processamento, química, energia e armas tier 4"]
-	title: "7 · Laboratório"
+	subtitle: ["Mekanism: processing, chemistry, power and tier 4 guns"]
+	title: "7 · Laboratory"
 }
