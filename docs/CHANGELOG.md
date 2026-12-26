@@ -3,7 +3,7 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
-## 26.12.6.1 — beta (hotfix, em teste)
+## 26.12.6.1 — beta (26/12/2026)
 
 O que faltou na 26.12.6.0: tudo o que o jogador vê em inglês, página do CurseForge atualizada e os fornos do Iron Furnaces
 testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam valendo.
@@ -35,7 +35,13 @@ testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam
   e direção, nos 13 Upgrades, e não derruba nada. Em bloco que não serve, não acontece nada. Os outros mods não mudam.
 - **Augments testados** com um jogador clicando no servidor: Speed, Fuel, Blasting, Smoking, Factory e Generator entram e
   fazem o que dizem. Não precisaram de correção.
-- **Autoteste novo:** `apoc_selftest_fornos` (171 conferências; sem a correção, 30 falham). Entrou na bateria.
+- **Autoteste novo:** `apoc_selftest_fornos` (42 conferências; sem a correção, 30 falham). Entrou na bateria.
+
+### Testes
+- Bateria completa do `teste_servidor.py --mundo-novo` sem falha e sem erro novo do KubeJS: pack 138/138, drone 22/22,
+  estruturas 22/22 e fornos 42/42.
+- Cliente aberto com o pack inteiro: painel de dias, livro e janela de quest, Caution Charm, Blueprint, estatísticas, fábrica
+  do Iron Furnaces com augments e o mesmo forno depois do Upgrade.
 
 ### Página do CurseForge
 - **Descrição reescrita** (`docs/curseforge/descricao.md`): dizia 88 mods e trazia números da 26.12.3.0. Agora são 130 mods, a
