@@ -80,7 +80,7 @@ Extra night spawns start on day 30 and get denser on day 60.
 ## Requirements
 - **RAM:** allocate **8 GB** (6 GB minimum; 10 GB with the heavy shader plus extra entity packs; more than 12 GB does not help). The pack suggests 8 GB to the CurseForge app. In the CurseForge app: Settings → Minecraft → Java Settings → Allocated Memory.
 - The CurseForge app installs Forge 47.4.32 and Java automatically.
-- **Shader on by default:** Complementary Unbound with a "polluted sky" profile (dense, close fog, washed-out colors, dusty yellow sky, soot-colored clouds, puddles in the rain). Textures: LAST DAYS 32x (post-apocalyptic) with the Apocalypse Gui, the pack's own dry grass colors and Tissou's Zombie Pack on top. It needs a dedicated GPU (GTX 1060 / RX 580 or better for ~60 FPS at 10 chunks). On a weaker PC press **F7** and pick **MakeUp Ultra Fast** (light) or turn shaders off.
+- **Shader on by default:** Complementary Unbound with a "polluted sky" profile (dense, close fog, washed-out colors, dusty yellow sky, orange sunrise and sunset, soot-colored clouds, puddles in the rain). Textures: LAST DAYS 32x (post-apocalyptic) with the pack's own rusted metal interface (Apocalypse Survival - Interface), its own dry grass colors and Tissou's Zombie Pack on top. It needs a dedicated GPU (GTX 1060 / RX 580 or better for ~60 FPS at 10 chunks). On a weaker PC press **F7** and pick **MakeUp Ultra Fast** (light) or turn shaders off.
 - The texts the pack adds (quests and HUD) are in Brazilian Portuguese. Mod items and menus follow your game language.
 
 ## Changed keybinds
@@ -230,7 +230,7 @@ A tabela completa da curva de dificuldade está na seção em inglês acima.
 ## Requisitos
 - **RAM:** reserve **8 GB** (mínimo 6 GB; 10 GB com o shader pesado e packs extras de entidade; mais de 12 GB não ajuda). O pack sugere 8 GB ao app CurseForge. No app CurseForge: Configurações → Minecraft → Java Settings → Allocated Memory.
 - O app instala o Forge 47.4.32 e o Java sozinho.
-- **Shader ligado por padrão:** Complementary Unbound com perfil "céu poluído" (neblina densa e perto, cores lavadas, céu amarelado de poeira, nuvens cor de fuligem, poças na chuva). Texturas: LAST DAYS 32x (pós-apocalíptico) com a Apocalypse Gui, as cores de grama seca do próprio pack e o Tissou's Zombie Pack no topo. Pede placa de vídeo dedicada (GTX 1060 / RX 580 ou melhor para ~60 FPS com 10 chunks). Em PC fraco aperte **F7** e escolha o **MakeUp Ultra Fast** (leve) ou desligue os shaders.
+- **Shader ligado por padrão:** Complementary Unbound com perfil "céu poluído" (neblina densa e perto, cores lavadas, céu amarelado de poeira, amanhecer e entardecer laranja, nuvens cor de fuligem, poças na chuva). Texturas: LAST DAYS 32x (pós-apocalíptico) com a interface de metal enferrujado do próprio pack (Apocalypse Survival - Interface), as cores de grama seca do próprio pack e o Tissou's Zombie Pack no topo. Pede placa de vídeo dedicada (GTX 1060 / RX 580 ou melhor para ~60 FPS com 10 chunks). Em PC fraco aperte **F7** e escolha o **MakeUp Ultra Fast** (leve) ou desligue os shaders.
 
 ## Atalhos alterados
 As teclas padrão vêm sem conflito pelo Default Options. Quem já mudou uma tecla não perde a mudança nas atualizações.

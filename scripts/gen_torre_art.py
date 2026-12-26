@@ -30,7 +30,7 @@ TEX = os.path.join(ASSETS, 'textures')
 MODELS = os.path.join(ASSETS, 'models', 'block')
 
 # Posições da GUI (raiz 288x256). Slots: canto superior esquerdo da moldura 18x18. Medidas pensadas para a
-# fonte do pack (resource pack Last Days: letras de 7 px, mais largas que as do vanilla); ver TM_GUI na startup.
+# letras de 7 px (a fonte do pack hoje é a vanilla, de 6 px, e sobra folga); ver TM_GUI na startup.
 GUI = {
     'size': (288, 256),
     'header': (4, 3, 280, 18),          # faixa do título (y 3 a 20)

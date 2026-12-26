@@ -176,8 +176,8 @@ const TM_TextTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.Text
 const TM_ColorRectTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ColorRectTexture')
 const TM_ResourceTexture = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ResourceTexture')
 const TM_ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
-// Posições: as mesmas de GUI em scripts/gen_torre_art.py. Larguras pensadas para a fonte do pack (Last Days,
-// letras de 7 px): textos de botão com folga de pelo menos 4 px de cada lado.
+// Posições: as mesmas de GUI em scripts/gen_torre_art.py. Larguras pensadas para letras de 7 px (a fonte do
+// pack hoje é a vanilla, de 6 px, e sobra folga): textos de botão com folga de pelo menos 4 px de cada lado.
 const TM_GUI = {
   power: [264, 4, 16, 16], rowsY: 24, rowH: 21, letraX: 23, textoX: 53, botao: [144, 2, 16, 16],
   // colunas de munição e de upgrades: 4 slots um embaixo do outro, com o número/estado à direita do slot
