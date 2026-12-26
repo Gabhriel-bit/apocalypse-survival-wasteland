@@ -3,6 +3,10 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
+## 26.12.7.0 — beta (em desenvolvimento)
+
+Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0. Ainda sem mudanças no pack.
+
 ## 26.12.6.0 — beta (25/12/2026)
 
 Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
