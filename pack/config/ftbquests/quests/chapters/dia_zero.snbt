@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["O mundo acabou e você ainda está de pé. Os dias passam rápido: a primeira horda chega na noite do dia 7, e a cada 7 dias vem outra, maior. Este livro é o seu plano de sobrevivência — e, no fim, o caminho para a cura."]
+			description: ["The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure."]
 			id: "B18D206C1814C39B"
 			rewards: [
 				{ id: "4605C95FBE8F9A73", count: 6, item: { Count: 1b, id: "minecraft:bread" }, type: "item" }
@@ -21,13 +21,13 @@
 				id: "ECC653617B6EB41C"
 				type: "checkmark"
 			}]
-			title: "O fim do mundo"
+			title: "The end of the world"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["B18D206C1814C39B"]
-			description: ["Monte uma bancada."]
+			description: ["Craft a crafting table."]
 			id: "ECE5B2F58C6EC107"
 			rewards: [
 				{ id: "ACC7D0733546EEA7", type: "xp", xp: 10 }
@@ -38,13 +38,13 @@
 				item: { Count: 1b, id: "minecraft:crafting_table" }
 				type: "item"
 			}]
-			title: "Primeiros passos"
+			title: "First steps"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["ECE5B2F58C6EC107"]
-			description: ["Machado e picareta de pedra."]
+			description: ["A stone axe and a stone pickaxe."]
 			id: "C8B0265CD9C17D13"
 			rewards: [
 				{ id: "2153F3A53D1CA41F", type: "xp", xp: 20 }
@@ -61,13 +61,13 @@
 				item: { Count: 1b, id: "minecraft:stone_axe" }
 				type: "item"
 			}]
-			title: "Ferramentas de pedra"
+			title: "Stone tools"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["C8B0265CD9C17D13"]
-			description: ["Ferro é tudo: ferramentas, armadura, as primeiras máquinas e as armas tier 1."]
+			description: ["Iron is everything: tools, armor, the first machines and the tier 1 guns."]
 			id: "3B704BF9A7E645FE"
 			rewards: [
 				{ id: "DA6F9A866EC337E4", type: "xp", xp: 30 }
@@ -79,13 +79,13 @@
 				item: { Count: 1b, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
-			title: "Ferro"
+			title: "Iron"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["Picareta e espada de ferro."]
+			description: ["An iron pickaxe and an iron sword."]
 			id: "BDE09E03685D0248"
 			rewards: [
 				{ id: "104ABADFCDE42920", type: "xp", xp: 30 }
@@ -102,13 +102,13 @@
 				item: { Count: 1b, id: "minecraft:iron_sword" }
 				type: "item"
 			}]
-			title: "Ferramentas de ferro"
+			title: "Iron tools"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["BDE09E03685D0248"]
-			description: ["Peitoral e capacete de ferro: os zumbis batem cada vez mais forte com os dias."]
+			description: ["An iron chestplate and helmet: zombies hit harder and harder as the days go by."]
 			id: "D42805D14344E5F0"
 			rewards: [
 				{ id: "1A98EA29082DC8ED", type: "xp", xp: 40 }
@@ -125,13 +125,13 @@
 				item: { Count: 1b, id: "minecraft:iron_helmet" }
 				type: "item"
 			}]
-			title: "Armadura de ferro"
+			title: "Iron armor"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["D42805D14344E5F0"]
-			description: ["Um escudo segura a primeira horda. Não dá para dormir durante a horda!"]
+			description: ["A shield holds back the first horde. You can't sleep through the horde!"]
 			id: "B42D371B52FF5A47"
 			rewards: [
 				{ id: "2BB6EE82DAEB7591", type: "xp", xp: 30 }
@@ -142,13 +142,13 @@
 				item: { Count: 1b, id: "minecraft:shield" }
 				type: "item"
 			}]
-			title: "Defesa básica"
+			title: "Basic defense"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["B42D371B52FF5A47", "EA107548DADB6FBE", "6962DF469451CCFA", "A6A5E098EECCA05A"]
-			description: ["Aguente a noite do dia 7. A tarefa completa quando amanhece o dia 8 com você no mundo."]
+			description: ["Hold out through the night of day 7. The task completes when day 8 dawns with you in the world."]
 			id: "4FE3B7ECC91B0C99"
 			rewards: [
 				{ id: "8F391B8567848DAA", type: "xp", xp: 150 }
@@ -160,16 +160,16 @@
 			tasks: [{
 				id: "7341DB475FA7045F"
 				stage: "dia_8"
-				title: "Chegar ao dia 8"
+				title: "Reach day 8"
 				type: "gamestage"
 			}]
-			title: "Sobreviva à primeira horda"
+			title: "Survive the first horde"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["B18D206C1814C39B"]
-			description: ["A sede mata mais rápido que a fome. Faça um cantil (Legendary Survival Overhaul)."]
+			description: ["Thirst kills faster than hunger. Craft a canteen (Legendary Survival Overhaul)."]
 			id: "5C4CBA90E4EECC9F"
 			rewards: [
 				{ id: "F4D0F3990778383D", type: "xp", xp: 20 }
@@ -180,13 +180,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:canteen" }
 				type: "item"
 			}]
-			title: "Cantil"
+			title: "Canteen"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["5C4CBA90E4EECC9F"]
-			description: ["Água crua dá doença. Ferva garrafas de água na fornalha ou na fogueira para purificar."]
+			description: ["Raw water makes you sick. Boil water bottles in a furnace or on a campfire to purify them."]
 			id: "A6A5E098EECCA05A"
 			rewards: [
 				{ id: "448B0AB4DF1B5CCF", type: "xp", xp: 30 }
@@ -198,13 +198,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
 				type: "item"
 			}]
-			title: "Água purificada"
+			title: "Purified water"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["A6A5E098EECCA05A"]
-			description: ["Pão: a base de uma fazenda."]
+			description: ["Bread: the backbone of a farm."]
 			id: "68D15ADBFFB312A4"
 			rewards: [
 				{ id: "F6207218227E1783", type: "xp", xp: 20 }
@@ -215,13 +215,13 @@
 				item: { Count: 1b, id: "minecraft:bread" }
 				type: "item"
 			}]
-			title: "Comida de verdade"
+			title: "Real food"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["68D15ADBFFB312A4"]
-			description: ["O purificador do LSO limpa a água sem precisar de fornalha."]
+			description: ["The LSO purifier cleans water without a furnace."]
 			id: "18951BAA4E832A38"
 			optional: true
 			rewards: [
@@ -233,13 +233,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:water_purifier" }
 				type: "item"
 			}]
-			title: "Purificador de água"
+			title: "Water purifier"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["B18D206C1814C39B"]
-			description: ["O dano é localizado: cada parte do corpo tem a sua vida. Bandagens param o sangramento."]
+			description: ["Damage is localized: each body part has its own health. Bandages stop the bleeding."]
 			id: "6962DF469451CCFA"
 			rewards: [
 				{ id: "343775FB6C648D94", type: "xp", xp: 20 }
@@ -251,13 +251,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }
 				type: "item"
 			}]
-			title: "Bandagem"
+			title: "Bandage"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["6962DF469451CCFA"]
-			description: ["A tala (gesso) recupera membros quebrados."]
+			description: ["The plaster cast mends broken limbs."]
 			id: "D9FED383D07F4D80"
 			rewards: [
 				{ id: "48EE22BB25F035C5", type: "xp", xp: 30 }
@@ -268,13 +268,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:plaster" }
 				type: "item"
 			}]
-			title: "Tala"
+			title: "Splint"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["D9FED383D07F4D80"]
-			description: ["O kit médico cura bem mais de uma vez."]
+			description: ["The medkit heals a lot more at once."]
 			id: "9AB26E1A15CC2908"
 			rewards: [
 				{ id: "7716603AC18F69B5", type: "xp", xp: 60 }
@@ -285,13 +285,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:medkit" }
 				type: "item"
 			}]
-			title: "Kit médico"
+			title: "Medkit"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["9AB26E1A15CC2908"]
-			description: ["Na mesa de costura dá para forrar a armadura contra frio e calor."]
+			description: ["At the sewing table you can line your armor against cold and heat."]
 			id: "A893D36448ECCF88"
 			optional: true
 			rewards: [
@@ -303,13 +303,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:sewing_table" }
 				type: "item"
 			}]
-			title: "Mesa de costura"
+			title: "Sewing table"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["Porta de ferro e grades: zumbis quebram madeira."]
+			description: ["An iron door and iron bars: zombies break through wood."]
 			id: "EA107548DADB6FBE"
 			rewards: [
 				{ id: "F00DCA7DD2D5D6D7", type: "xp", xp: 40 }
@@ -326,13 +326,13 @@
 				item: { Count: 1b, id: "minecraft:iron_bars" }
 				type: "item"
 			}]
-			title: "Abrigo trancado"
+			title: "Locked shelter"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["EA107548DADB6FBE"]
-			description: ["Uma Sophisticated Backpack é obrigatória para as saídas de saque."]
+			description: ["A Sophisticated Backpack is a must for looting runs."]
 			id: "CE82060C0AF44C06"
 			rewards: [
 				{ id: "B9285FBEB072DCDB", type: "xp", xp: 40 }
@@ -344,13 +344,13 @@
 				item: { Count: 1b, id: "sophisticatedbackpacks:backpack" }
 				type: "item"
 			}]
-			title: "Mochila"
+			title: "Backpack"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["CE82060C0AF44C06"]
-			description: ["Coloque uma cama no abrigo e durma nela uma vez (fora de noite de horda). Marque quando fizer."]
+			description: ["Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done."]
 			id: "187F42BDCB2B4687"
 			rewards: [
 				{ id: "5BA21EEA3FB8596A", type: "xp", xp: 20 }
@@ -359,11 +359,11 @@
 				id: "80BD383815D40417"
 				type: "checkmark"
 			}]
-			title: "Ponto de renascer"
+			title: "Respawn point"
 			x: 3.0d
 			y: 4.5d
 		}
 	]
-	subtitle: ["Sobreviver à primeira semana"]
-	title: "0 · Dia Zero"
+	subtitle: ["Survive the first week"]
+	title: "0 · Day Zero"
 }

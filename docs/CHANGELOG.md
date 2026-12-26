@@ -7,6 +7,55 @@
 
 Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0. Ainda sem mudanças no pack.
 
+## 26.12.6.1 — beta (26/12/2026)
+
+O que faltou na 26.12.6.0: tudo o que o jogador vê em inglês, página do CurseForge atualizada e os fornos do Iron Furnaces
+testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam valendo.
+
+### Tudo o que o jogador vê em inglês
+- **Quests:** os 13 capítulos (279 quests), os títulos das tarefas e as tabelas de recompensa. As chaves do gerador, que dão
+  os IDs, não mudaram: o progresso dos mundos continua.
+- **Itens próprios:** nomes e dicas. Os principais: Amuleto de Alerta → **Caution Charm**, Núcleo Mutante → Mutant Core,
+  Projeto: X → Blueprint: X, Kit de Armeiro T2 → Tier 2 Gunsmith Kit, Kit de Coleta → Sampling Kit, Amostra-Mãe → Mother
+  Sample, Cura Definitiva → Definitive Cure, Sinalizador → Last Dawn Beacon, Bloco de Motor Sucateado → Scrapped Engine Block.
+- **Painel de dias:** "Day / Next horde / Zombies / Difficulty / Tier". Os tiers do mundo são Haven, Frontier, Ascent, Summit,
+  Pinnacle e Abyss.
+- **Chat, títulos, barra do chefe e telas:** progressão, tier do mundo, Projeto Lázaro (Patient Zero, The Last Dawn), Ammo
+  Refill Card, Player Statistics, JEI e os minibosses do Apotheosis (Butcher e Mutant Alpha).
+- **Lost Souls e Lost Cities:** mensagens dos prédios e descrição do perfil do mundo. Em mundo antigo, as mensagens que o pack
+  tinha gravado em português são trocadas ao carregar; o que o dono do servidor mudou fica como está.
+- Conferido também no jogo aberto: o cliente de teste leu nome e dica dos 157 itens do pack e do Iron Furnaces. Só 7 itens de
+  interface do Ammo Refill Card, que não saem da tela dele, montavam o nome pelo ID em português; agora têm nome em inglês.
+- Itens que já existiam com texto gravado neles (bússola do sinal, arma revestida) ficam com o texto antigo até serem usados
+  ou refeitos. O `pt_br.json` continua como tradução.
+- **Verificador:** `scripts/confere_ingles.py` lê o que aparece no jogo e falha se achar português (0 textos de 2.452; na
+  26.12.6.0 eram 888).
+
+### Iron Furnaces: troca pelo Upgrade corrigida
+- **Defeito do mod:** agachar e clicar com o Upgrade num forno já colocado trocava o bloco, mas jogava no chão o que estava
+  dentro (com augment de fábrica ou gerador, tudo), virava o forno para o jogador e perdia nome, energia e XP guardado. Usar
+  o Upgrade em bloco sem conteúdo (pedra, terra) dava erro no servidor.
+- **Correção** (`kubejs/startup_scripts/iron_furnaces_upgrade.js`): a troca agora guarda itens, augments, energia, XP, nome
+  e direção, nos 13 Upgrades, e não derruba nada. Em bloco que não serve, não acontece nada. Os outros mods não mudam.
+- **Augments testados** com um jogador clicando no servidor: Speed, Fuel, Blasting, Smoking, Factory e Generator entram e
+  fazem o que dizem. Não precisaram de correção.
+- **Autoteste novo:** `apoc_selftest_fornos` (42 conferências; sem a correção, 30 falham). Entrou na bateria.
+
+### Testes
+- Bateria completa do `teste_servidor.py --mundo-novo` sem falha e sem erro novo do KubeJS: pack 138/138, drone 22/22,
+  estruturas 22/22 e fornos 42/42.
+- Cliente aberto com o pack inteiro: painel de dias, livro e janela de quest, Caution Charm, Blueprint, estatísticas, fábrica
+  do Iron Furnaces com augments e o mesmo forno depois do Upgrade.
+
+### Página do CurseForge
+- **Descrição reescrita** (`docs/curseforge/descricao.md`): dizia 88 mods e trazia números da 26.12.3.0. Agora são 130 mods, a
+  curva até o dia 400, a campanha, o War Drone, a Monitoring Tower, os fornos, as zonas de risco e o visual próprio do pack.
+- **`scripts/gen_curseforge.py`**: conta os mods, refaz a tabela de créditos e a lista de projetos relacionados
+  (`docs/curseforge/projetos-relacionados.md`), e compara a lista com a do formulário do arquivo.
+- **Projetos relacionados da 26.12.6.0:** o CurseForge refez a lista pelo `manifest.json` ao aprovar o arquivo. Os 137
+  projetos estão certos; não foi preciso mexer.
+- README e `docs/PROGRESSAO.md`: números de horda, dificuldade e tier que eram de versões antigas.
+
 ## 26.12.6.0 — beta (25/12/2026)
 
 Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,

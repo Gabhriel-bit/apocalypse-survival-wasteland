@@ -24,15 +24,15 @@
 	#List of console commands to execute when a building is cleared
 	commandCleared = ["scoreboard players add @s apoc_predios 1"]
 	#This message is given when the player tries to open a chest in a haunted building
-	messageUnsafeBuilding = "§eO prédio ainda não está seguro!"
+	messageUnsafeBuilding = "§eThe building is not safe yet!"
 	#This message is given when the player enters a haunted building for the first time
-	messageBuildingHaunted = "§eEste prédio está infestado. Cuidado!"
+	messageBuildingHaunted = "§eThis building is infested. Be careful!"
 	#This message is given when the player enters a haunted building after at least 'messageInterval' ticks have passed. Use <same> to have the same message as the first time
 	messageBuildingHauntedRepeat = "<same>"
 	#This message is given when the player clears a building
-	messageBuildingCleared = "§aO prédio parece bem mais seguro agora!"
+	messageBuildingCleared = "§aThe building feels a lot safer now!"
 	#This message is given when the player is halfway clearing a building
-	messageBuildingHalfway = "§eMetade do caminho! Continue!"
+	messageBuildingHalfway = "§eHalfway there! Keep going!"
 	#The delay (in ticks) before a new 'haunted' message is given to the player
 	#Range: 1 ~ 1000000
 	messageInterval = 12000

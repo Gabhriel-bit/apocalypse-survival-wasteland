@@ -12,5 +12,5 @@
 		{ item: { Count: 1b, id: "minecraft:torch" }, count: 32, weight: 2.0f }
 		{ item: { Count: 1b, id: "minecraft:arrow" }, count: 32 }
 	]
-	title: "Suprimentos de sobrevivência"
+	title: "Survival supplies"
 }

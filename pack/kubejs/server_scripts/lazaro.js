@@ -134,7 +134,7 @@ function lzAmostra(e, player) {
   kit.setDamageValue(kit.getDamageValue() + 1)
   if (kit.getDamageValue() >= kit.getMaxDamage()) {
     kit.shrink(1)
-    player.tell(Text.of('§7O Kit de Coleta acabou.'))
+    player.tell(Text.of('§7The Sampling Kit is used up.'))
   }
   lzStage(player, 'amostra_' + c[0], null)
 }
@@ -150,7 +150,7 @@ function lzUsaVacina(p, item, ticks, stage) {
   lzImuniza(p, ticks)
   if (!p.isCreative()) item.shrink(1)
   p.addItemCooldown(item.getItem(), 40)
-  p.tell(Text.of('§bA infecção recua. Imunidade por ' + Math.round(ticks / 1200) + ' minutos.'))
+  p.tell(Text.of('§bThe infection recedes. Immunity for ' + Math.round(ticks / 1200) + ' minutes.'))
   lzStage(p, stage, null)
 }
 ItemEvents.rightClicked('kubejs:vacina_prototipo', event => lzVacina(event, VAC_IMUNIDADE, 'vacina_usada'))
@@ -183,7 +183,7 @@ function lzLab(server) {
 
 function lzBussola(server) {
   let c = lzLab(server)
-  let nome = JSON.stringify({ text: 'Sinal do Laboratório Zero', color: 'aqua', italic: false })
+  let nome = JSON.stringify({ text: 'Laboratory Zero Signal', color: 'aqua', italic: false })
   let lore = JSON.stringify({ text: 'X ' + c[0] + '  Z ' + c[1], color: 'gray', italic: false })
   return Item.of('minecraft:compass', '{LodestoneDimension:"minecraft:overworld",LodestoneTracked:0b,LodestonePos:{X:' + c[0] +
     ',Y:80,Z:' + c[1] + '},display:{Name:\'' + nome + '\',Lore:[\'' + lore + '\']}}')
@@ -251,7 +251,7 @@ function lzInvoca(level, id, x, y, z, pustula) {
   e.persistentData.putBoolean('apoc_pz_lacaio', true)
   if (pustula) {
     e.persistentData.putBoolean('apoc_pz_pustula', true)
-    e.mergeNbt({ CustomName: JSON.stringify({ text: 'Pústula', color: 'gold' }), CustomNameVisible: true, PersistenceRequired: true, Glowing: true })
+    e.mergeNbt({ CustomName: JSON.stringify({ text: 'Pustule', color: 'gold' }), CustomNameVisible: true, PersistenceRequired: true, Glowing: true })
   }
   e.spawn()
   return e
@@ -276,7 +276,7 @@ function lzSpawnChefe(server, level) {
   pd.putInt('pz_fase', 1)
   e.mergeNbt({
     Lives: 0, PersistenceRequired: true, CustomNameVisible: true,
-    CustomName: JSON.stringify({ text: 'Paciente Zero', color: 'dark_red', bold: true })
+    CustomName: JSON.stringify({ text: 'Patient Zero', color: 'dark_red', bold: true })
   })
   e.spawn()
   e.getAttribute(LZ_Attributes.MAX_HEALTH).setBaseValue(PZ_VIDA_REAL)
@@ -287,8 +287,8 @@ function lzSpawnChefe(server, level) {
   server.persistentData.putLong('apoc_pz_nasceu', lzAgora(level))
   lzJogadores(server).forEach(p => {
     if (lzDist2(p.x, p.z, c[0], c[1]) < 80 * 80) {
-      lzCmd(server, 'title ' + p.username + ' title {"text":"Paciente Zero","color":"dark_red","bold":true}')
-      lzCmd(server, 'title ' + p.username + ' subtitle {"text":"a origem de tudo acordou","color":"gray"}')
+      lzCmd(server, 'title ' + p.username + ' title {"text":"Patient Zero","color":"dark_red","bold":true}')
+      lzCmd(server, 'title ' + p.username + ' subtitle {"text":"the origin of it all has awakened","color":"gray"}')
     }
   })
   console.info('[Apocalypse] lázaro: Paciente Zero nasceu (vida real ' + e.getMaxHealth() + ', virtual ' + PZ_VIDA + ')')
@@ -297,7 +297,7 @@ function lzSpawnChefe(server, level) {
 
 function lzObtemBarra(server) {
   if (lzBarra == null) {
-    lzBarra = new LZ_BossEvent(Text.of('Paciente Zero'), LZ_BarColor.RED, LZ_BarOverlay.NOTCHED_10)
+    lzBarra = new LZ_BossEvent(Text.of('Patient Zero'), LZ_BarColor.RED, LZ_BarOverlay.NOTCHED_10)
     lzBarra.setDarkenScreen(true)
   }
   return lzBarra
@@ -314,7 +314,7 @@ function lzAtualizaBarra(server, chefe) {
   barra.setProgress(frac)
   let fase = pd.getInt('pz_fase')
   let protegido = fase == 2 && pd.getInt('pz_pustulas_vivas') > 0
-  barra.setName(Text.of('Paciente Zero — fase ' + fase + (protegido ? ' (protegido pelas pústulas)' : '')))
+  barra.setName(Text.of('Patient Zero: phase ' + fase + (protegido ? ' (shielded by the pustules)' : '')))
   barra.setColor(fase == 3 ? LZ_BarColor.PURPLE : (protegido ? LZ_BarColor.YELLOW : LZ_BarColor.RED))
   lzJogadores(server).forEach(p => {
     if (p.level == chefe.level && lzDist2(p.x, p.z, chefe.x, chefe.z) < 80 * 80) barra.addPlayer(p)
@@ -333,12 +333,12 @@ function lzCicloChefe(server, level, chefe, t) {
     pd.putInt('pz_fase', 2)
     lzAnel(level, c[0], y, c[1], 10, PZ_PUSTULAS, ['mutantszombies:blister_zombie'], true)
     lzAnel(level, c[0], y, c[1], 13, 10, ['minecraft:zombie', 'mutantszombies:zombie_brute', 'mutantszombies:crawler', 'hordes:zombie_player'], false)
-    lzAvisa(server, chefe, '§6As pústulas protegem o Paciente Zero. Mate as ' + PZ_PUSTULAS + ' pústulas brilhantes!')
+    lzAvisa(server, chefe, '§6The pustules shield Patient Zero. Kill the ' + PZ_PUSTULAS + ' glowing pustules!')
     fase = 2
   } else if (fase == 2 && frac <= PZ_FASE3) {
     pd.putInt('pz_fase', 3)
     lzAnel(level, c[0], y, c[1], 12, 6, ['mutantszombies:mutant_brute', 'mutantszombies:spitter'], false)
-    lzAvisa(server, chefe, '§5O Paciente Zero entra em fúria. Cada golpe dele infecta!')
+    lzAvisa(server, chefe, '§5Patient Zero flies into a rage. Every hit infects you!')
     fase = 3
   }
   if (fase == 2) pd.putInt('pz_pustulas_vivas', lzContaMarcados(level, 'apoc_pz_pustula'))
@@ -423,8 +423,8 @@ EntityEvents.death(event => {
   if (matou != null && quem.indexOf(matou) < 0) quem.push(matou)
   quem.forEach(p => {
     p.give(Item.of('kubejs:amostra_mae'))
-    lzStage(p, 'paciente_zero', '§4O Paciente Zero caiu. §fVocê recolheu a Amostra-Mãe.')
-    lzCmd(server, 'title ' + p.username + ' title {"text":"Amostra-Mãe","color":"dark_red"}')
+    lzStage(p, 'paciente_zero', '§4Patient Zero is down. §fYou collected the Mother Sample.')
+    lzCmd(server, 'title ' + p.username + ' title {"text":"Mother Sample","color":"dark_red"}')
   })
   lzAtualizaBarra(server, null)
 })
@@ -439,11 +439,11 @@ ItemEvents.rightClicked('kubejs:sinalizador_amanhecer', event => {
 function amComeca(p) {
   let pd = p.server.persistentData
   if (pd.getBoolean('apoc_am_ativo')) {
-    p.tell(Text.of('§eO Último Amanhecer já está em andamento.'))
+    p.tell(Text.of('§eThe Last Dawn is already under way.'))
     return false
   }
   if (String(p.level.dimension) != 'minecraft:overworld') {
-    p.tell(Text.of('§cSó no Overworld.'))
+    p.tell(Text.of('§cOnly in the Overworld.'))
     return false
   }
   pd.putBoolean('apoc_am_ativo', true)
@@ -454,7 +454,7 @@ function amComeca(p) {
   pd.putInt('apoc_am_noite', -1)
   pd.putBoolean('apoc_am_falhou', false)
   lzStage(p, 'amanhecer_inicio', null)
-  p.server.tell(Text.of('§6' + p.username + ' começou a transmitir a fórmula da Cura. §cO Último Amanhecer: 3 noites seguidas de horda máxima.'))
+  p.server.tell(Text.of('§6' + p.username + ' started broadcasting the formula of the Cure. §cThe Last Dawn: 3 nights in a row of the biggest horde.'))
   return true
 }
 
@@ -483,7 +483,7 @@ function amFalha(server, motivo) {
   if (pd.getBoolean('apoc_am_falhou')) return
   pd.putBoolean('apoc_am_falhou', true)
   pd.putInt('apoc_am_noites', 0)
-  server.tell(Text.of('§cA transmissão caiu (' + motivo + '). A contagem do Último Amanhecer volta a zero; recomeça na próxima noite.'))
+  server.tell(Text.of('§cThe broadcast went down (' + motivo + '). The Last Dawn count goes back to zero; it starts again next night.'))
 }
 
 function amCiclo(server, t) {
@@ -503,17 +503,17 @@ function amCiclo(server, t) {
     pd.putBoolean('apoc_am_falhou', false)
     pd.putInt('apoc_am_onda', 0)
     noite = dia
-    server.tell(Text.of('§4Noite ' + (pd.getInt('apoc_am_noites') + 1) + ' de 3 do Último Amanhecer.'))
+    server.tell(Text.of('§4Night ' + (pd.getInt('apoc_am_noites') + 1) + ' of 3 of the Last Dawn.'))
     if (p != null) {
       let h = amHorda(p)
       if (!h.isActive()) h.tryStartEvent(p, 10000, true)
     }
   }
   if (noite == dia && noiteAgora) {
-    if (p == null) { amFalha(server, nome + ' saiu do jogo'); return }
+    if (p == null) { amFalha(server, nome + ' left the game'); return }
     if (String(p.level.dimension) != 'minecraft:overworld' ||
       lzDist2(p.x, p.z, pd.getInt('apoc_am_x'), pd.getInt('apoc_am_z')) > AM_RAIO_BASE * AM_RAIO_BASE) {
-      amFalha(server, nome + ' saiu da base')
+      amFalha(server, nome + ' left the base')
       return
     }
     // ondas: uma a cada 1000 ticks da noite
@@ -540,7 +540,7 @@ function amCiclo(server, t) {
     let n = pd.getInt('apoc_am_noites') + 1
     pd.putInt('apoc_am_noites', n)
     amTodos(server, p).forEach(q => lzStage(q, 'amanhecer_' + n, null))
-    server.tell(Text.of('§6Amanheceu. Noite ' + n + ' de 3 do Último Amanhecer vencida.'))
+    server.tell(Text.of('§6Dawn breaks. Night ' + n + ' of 3 of the Last Dawn is won.'))
     if (n >= 3) amVitoria(server, nome, p)
   }
 }
@@ -550,26 +550,26 @@ function amVitoria(server, nome, dono) {
   pd.putBoolean('apoc_am_ativo', false)
   pd.putBoolean('apoc_am_vencido', true)
   lzCmd(server, 'team add apoc_lazaro')
-  lzCmd(server, 'team modify apoc_lazaro prefix {"text":"[Lázaro] ","color":"gold"}')
+  lzCmd(server, 'team modify apoc_lazaro prefix {"text":"[Lazarus] ","color":"gold"}')
   amTodos(server, dono).forEach(p => {
     if (String(p.level.dimension) != 'minecraft:overworld') return
     if (lzDist2(p.x, p.z, pd.getInt('apoc_am_x'), pd.getInt('apoc_am_z')) > AM_RAIO_BASE * AM_RAIO_BASE * 4 && p.username != nome) return
     lzStage(p, 'amanhecer_ok', null)
-    lzStage(p, 'imune_permanente', '§bVocê está imune à infecção para sempre.')
+    lzStage(p, 'imune_permanente', '§bYou are immune to the infection forever.')
     p.give(Item.of('kubejs:trofeu_lazaro'))
     p.give(Item.of('kubejs:protocolo_tier6'))
     lzCmd(server, 'team join apoc_lazaro ' + p.username)
-    lzCmd(server, 'title ' + p.username + ' title {"text":"O Último Amanhecer","color":"gold"}')
-    lzCmd(server, 'title ' + p.username + ' subtitle {"text":"a cura existe","color":"white"}')
+    lzCmd(server, 'title ' + p.username + ' title {"text":"The Last Dawn","color":"gold"}')
+    lzCmd(server, 'title ' + p.username + ' subtitle {"text":"the cure exists","color":"white"}')
   })
-  server.tell(Text.of('§6§lO Último Amanhecer chegou. A Cura Definitiva está no ar.'))
+  server.tell(Text.of('§6§lThe Last Dawn has come. The Definitive Cure is on the air.'))
 }
 
 // sem dormir durante o evento (pularia a noite)
 BlockEvents.rightClicked(event => {
   if (!event.server || !event.server.persistentData.getBoolean('apoc_am_ativo')) return
   if (String(event.block.id).indexOf('_bed') < 0) return
-  event.player.tell(Text.of('§cNão dá para dormir durante o Último Amanhecer.'))
+  event.player.tell(Text.of('§cYou can\'t sleep during the Last Dawn.'))
   event.cancel()
 })
 
@@ -579,7 +579,7 @@ ItemEvents.rightClicked('kubejs:protocolo_tier6', event => {
   if (event.level.isClientSide()) return
   event.cancel()
   if (!p.isShiftKeyDown()) {
-    p.tell(Text.of('§7Agache e clique de novo para ligar o NG+ (tier 6) neste mundo. Não tem volta.'))
+    p.tell(Text.of('§7Crouch and click again to turn on NG+ (tier 6) in this world. There is no going back.'))
     return
   }
   if (lzNgPlus(p) && !p.isCreative()) event.item.shrink(1)
@@ -588,12 +588,12 @@ ItemEvents.rightClicked('kubejs:protocolo_tier6', event => {
 function lzNgPlus(p) {
   let pd = p.server.persistentData
   if (pd.getBoolean('apoc_ng_plus')) {
-    p.tell(Text.of('§7O NG+ já está ligado.'))
+    p.tell(Text.of('§7NG+ is already on.'))
     return false
   }
   pd.putBoolean('apoc_ng_plus', true)
   lzStage(p, 'ng_plus', null)
-  p.server.tell(Text.of('§4§lNG+ ligado por ' + p.username + ': tier 6. Hordas e elites mais fortes.'))
+  p.server.tell(Text.of('§4§lNG+ turned on by ' + p.username + ': tier 6. Stronger hordes and elites.'))
   console.info('[Apocalypse] lázaro: NG+ ligado por ' + p.username)
   return true
 }
@@ -604,7 +604,7 @@ function lzCicloJogador(server, p) {
   if (p.stages.has('lab_sinal') && !p.stages.has('lab_coordenadas')) {
     let c = lzLab(server)
     p.give(lzBussola(server))
-    lzStage(p, 'lab_coordenadas', '§bSinal triangulado: §fLaboratório Zero em X ' + c[0] + ', Z ' + c[1] + '. A bússola aponta para lá.')
+    lzStage(p, 'lab_coordenadas', '§bSignal triangulated: §fLaboratory Zero at X ' + c[0] + ', Z ' + c[1] + '. The compass points there.')
   }
   if (p.stages.has('imune_permanente') && !p.hasEffect(lzEfeito('hordes:immunity'))) lzImuniza(p, -1)
 }
@@ -619,7 +619,7 @@ function lzCicloLab(server, t) {
     if (p.level != level || !p.stages.has('lab_coordenadas')) return
     let d2 = lzDist2(p.x, p.z, c[0], c[1])
     if (d2 < LZ_RAIO_COLOCA * LZ_RAIO_COLOCA) {
-      lzStage(p, 'lab_chegou', '§7Você chegou ao Laboratório Zero.')
+      lzStage(p, 'lab_chegou', '§7You reached Laboratory Zero.')
       perto.push([p, d2])
     }
   })
@@ -670,5 +670,11 @@ EntityEvents.death('minecraft:player', event => {
   let pd = p.server.persistentData
   if (!pd.getBoolean('apoc_am_ativo') || String(pd.getString('apoc_am_jogador')) != p.username) return
   let hora = Number(p.server.overworld().getLevelData().getDayTime()) % 24000
-  if (hora >= 13000 && hora < 23000) amFalha(p.server, p.username + ' morreu')
+  if (hora >= 13000 && hora < 23000) amFalha(p.server, p.username + ' died')
+})
+
+// Mundo que já venceu o Último Amanhecer antes da 26.12.6.1: o time guarda o prefixo antigo, em português
+ServerEvents.loaded(event => {
+  if (!event.server.persistentData.getBoolean('apoc_am_vencido')) return
+  lzCmd(event.server, 'team modify apoc_lazaro prefix {"text":"[Lazarus] ","color":"gold"}')
 })

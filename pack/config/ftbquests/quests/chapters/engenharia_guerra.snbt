@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["119FF9194B6915F7"]
-			description: ["Ferramenta para montar as multiblocos do IE."]
+			description: ["The tool that builds the IE multiblocks."]
 			id: "C562038B93DFBD02"
 			rewards: [
 				{ id: "E0AB2C29AD19783E", type: "xp", xp: 50 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "immersiveengineering:hammer" }
 				type: "item"
 			}]
-			title: "Martelo de engenheiro"
+			title: "Engineer's Hammer"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["C562038B93DFBD02"]
-			description: ["Tijolos do forno de coque do IE (3x3x3)."]
+			description: ["IE coke oven bricks (3x3x3)."]
 			id: "028B8EBB6EDE721B"
 			rewards: [
 				{ id: "6822537AD762B7A6", type: "xp", xp: 60 }
@@ -39,13 +39,13 @@
 				item: { Count: 1b, id: "immersiveengineering:cokebrick" }
 				type: "item"
 			}]
-			title: "Forno de coque"
+			title: "Coke oven"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["028B8EBB6EDE721B"]
-			description: ["O forno de coque dá creosoto; creosoto trata a madeira."]
+			description: ["The coke oven gives creosote; creosote treats wood."]
 			id: "CB94EC9E65304C91"
 			rewards: [
 				{ id: "9DBF2F1254BFE3EC", type: "xp", xp: 60 }
@@ -62,13 +62,13 @@
 				item: { Count: 1b, id: "immersiveengineering:treated_wood_horizontal" }
 				type: "item"
 			}]
-			title: "Creosoto e madeira tratada"
+			title: "Creosote and treated wood"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["CB94EC9E65304C91"]
-			description: ["Tijolos do alto-forno do IE (3x3x3)."]
+			description: ["IE blast bricks (3x3x3)."]
 			id: "AC8F8BF98CFE009F"
 			rewards: [
 				{ id: "CF2A71437A14B833", type: "xp", xp: 60 }
@@ -79,13 +79,13 @@
 				item: { Count: 1b, id: "immersiveengineering:blastbrick" }
 				type: "item"
 			}]
-			title: "Alto-forno"
+			title: "Blast furnace"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["AC8F8BF98CFE009F"]
-			description: ["Chapas de aço (martelo ou prensa)."]
+			description: ["Steel plates (hammer or press)."]
 			id: "FDB4237AE79606DD"
 			rewards: [
 				{ id: "DD308A94C86EDA39", type: "xp", xp: 60 }
@@ -97,13 +97,13 @@
 				item: { Count: 1b, id: "immersiveengineering:plate_steel" }
 				type: "item"
 			}]
-			title: "Chapas de aço"
+			title: "Steel plates"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["FDB4237AE79606DD"]
-			description: ["Tijolo de alto-forno reforçado: 3 tijolos + 2 chapas de aço + Projeto: Alto-Forno Reforçado (não é gasto) = 3. O alto-forno avançado pede 27."]
+			description: ["Reinforced blast bricks: 3 bricks + 2 steel plates + Blueprint: Reinforced Blast Furnace (not consumed) = 3. The improved blast furnace takes 27."]
 			id: "AAF47C543F7F7F61"
 			rewards: [
 				{ id: "B940154204AF20CA", type: "xp", xp: 150 }
@@ -114,13 +114,13 @@
 				item: { Count: 1b, id: "immersiveengineering:blastbrick_reinforced" }
 				type: "item"
 			}]
-			title: "Alto-forno avançado"
+			title: "Improved blast furnace"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["AAF47C543F7F7F61"]
-			description: ["Componentes de ferro, de aço e eletrônicos."]
+			description: ["Iron, steel and electronic components."]
 			id: "33678CBEA0C618E6"
 			rewards: [
 				{ id: "F31486716208E657", type: "xp", xp: 100 }
@@ -144,13 +144,13 @@
 				item: { Count: 1b, id: "immersiveengineering:component_electronic" }
 				type: "item"
 			}]
-			title: "Componentes"
+			title: "Components"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["33678CBEA0C618E6"]
-			description: ["Peças de arma do IE: cano, cão e tambor."]
+			description: ["IE gun parts: barrel, hammer and drum."]
 			id: "490804A217F695C7"
 			rewards: [
 				{ id: "DBB69C61AEA76E75", type: "xp", xp: 120 }
@@ -173,13 +173,13 @@
 				item: { Count: 1b, id: "immersiveengineering:gunpart_drum" }
 				type: "item"
 			}]
-			title: "Cano de arma"
+			title: "Gun barrel"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["490804A217F695C7"]
-			description: ["Projeto: Armas Tier 3 + chapas de aço + componentes de aço + vara tratada = 2 kits."]
+			description: ["Blueprint: Tier 3 Guns + steel plates + steel components + treated stick = 2 kits."]
 			id: "4C7510C600DA5321"
 			rewards: [
 				{ id: "356E0C343D058D92", type: "xp", xp: 100 }
@@ -190,13 +190,13 @@
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t3" }
 				type: "item"
 			}]
-			title: "Kit de Armeiro T3"
+			title: "Tier 3 Gunsmith Kit"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4C7510C600DA5321"]
-			description: ["Tier 3 (fuzis de batalha, DMRs, snipers de ferrolho, escopetas automáticas, magnums, metralhadoras leves): aço + peças do IE + cano + Kit de Armeiro T3. Miras 4x-6x e supressores também pedem peças do IE. O ícone é a M700."]
+			description: ["Tier 3 (battle rifles, DMRs, bolt-action snipers, automatic shotguns, magnums, light machine guns): steel + IE parts + barrel + Tier 3 Gunsmith Kit. 4x-6x scopes and suppressors also need IE parts. The icon is the M700."]
 			id: "0F3C0D5E11E7DA17"
 			rewards: [
 				{ id: "B0AD5157C77FCFF9", type: "xp", xp: 400 }
@@ -213,13 +213,13 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Armas tier 3"
+			title: "Tier 3 guns"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["C562038B93DFBD02"]
-			description: ["Bobinas de fio de cobre e conectores de baixa tensão."]
+			description: ["Copper wire coils and low voltage connectors."]
 			id: "F8C66EF1C2D444F3"
 			rewards: [
 				{ id: "1BDDC31359D1AC31", type: "xp", xp: 50 }
@@ -236,13 +236,13 @@
 				item: { Count: 1b, id: "immersiveengineering:connector_lv" }
 				type: "item"
 			}]
-			title: "Fiação"
+			title: "Wiring"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["F8C66EF1C2D444F3"]
-			description: ["Capacitor de baixa tensão."]
+			description: ["A low voltage capacitor."]
 			id: "7D20EDC201528392"
 			rewards: [
 				{ id: "A3DFAAB0595731CB", type: "xp", xp: 50 }
@@ -259,7 +259,7 @@
 		}
 		{
 			dependencies: ["7D20EDC201528392"]
-			description: ["Moinho de vento e roda d'água do IE com dínamo cinético."]
+			description: ["IE windmill and water wheel with a kinetic dynamo."]
 			id: "F4B343026A13699E"
 			rewards: [
 				{ id: "4C321F26AE071FB7", type: "xp", xp: 80 }
@@ -276,13 +276,13 @@
 				item: { Count: 1b, id: "immersiveengineering:dynamo" }
 				type: "item"
 			}]
-			title: "Energia do vento e da água"
+			title: "Wind and water power"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["F4B343026A13699E"]
-			description: ["Fio de electrum, conectores e transformador."]
+			description: ["Electrum wire, connectors and a transformer."]
 			id: "F5F6B120806C596E"
 			rewards: [
 				{ id: "AA0DE1D54516B6D8", type: "xp", xp: 100 }
@@ -305,13 +305,13 @@
 				item: { Count: 1b, id: "immersiveengineering:transformer" }
 				type: "item"
 			}]
-			title: "Média tensão"
+			title: "Medium voltage"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["F5F6B120806C596E", "FDB4237AE79606DD"]
-			description: ["Fio de aço, conectores de alta tensão e capacitor HV."]
+			description: ["Steel wire, high voltage connectors and an HV capacitor."]
 			id: "7BECEE70C5D218FD"
 			rewards: [
 				{ id: "79E8392B59194B59", type: "xp", xp: 200 }
@@ -335,13 +335,13 @@
 				item: { Count: 1b, id: "immersiveengineering:capacitor_hv" }
 				type: "item"
 			}]
-			title: "Alta tensão"
+			title: "High voltage"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["FDB4237AE79606DD"]
-			description: ["Blocos de engenharia leve e pesada: a base das multiblocos."]
+			description: ["Light and heavy engineering blocks: the base of the multiblocks."]
 			id: "0F67B8E4FD772519"
 			rewards: [
 				{ id: "380BA3593FE8E776", type: "xp", xp: 100 }
@@ -358,13 +358,13 @@
 				item: { Count: 1b, id: "immersiveengineering:heavy_engineering" }
 				type: "item"
 			}]
-			title: "Blocos de engenharia"
+			title: "Engineering blocks"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["0F67B8E4FD772519"]
-			description: ["Moldes da prensa de metal (chapa e fio)."]
+			description: ["Metal press molds (plate and wire)."]
 			id: "8FCC168C0C031442"
 			rewards: [
 				{ id: "EB063071D1281607", type: "xp", xp: 80 }
@@ -381,13 +381,13 @@
 				item: { Count: 1b, id: "immersiveengineering:mold_wire" }
 				type: "item"
 			}]
-			title: "Prensa de metal"
+			title: "Metal press"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["8FCC168C0C031442"]
-			description: ["Eletrodos de grafite para o forno a arco."]
+			description: ["Graphite electrodes for the arc furnace."]
 			id: "5A2ACEF5FB0D4534"
 			optional: true
 			rewards: [
@@ -399,13 +399,13 @@
 				item: { Count: 1b, id: "immersiveengineering:graphite_electrode" }
 				type: "item"
 			}]
-			title: "Forno a arco"
+			title: "Arc furnace"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["5A2ACEF5FB0D4534"]
-			description: ["Sonda de amostra e uma amostra de veio mineral (para a escavadeira)."]
+			description: ["A core sample drill and a sample of a mineral vein (for the excavator)."]
 			id: "6A73AFCF090F0745"
 			rewards: [
 				{ id: "65FAF0455A32F440", type: "xp", xp: 100 }
@@ -423,13 +423,13 @@
 				item: { Count: 1b, id: "immersiveengineering:coresample" }
 				type: "item"
 			}]
-			title: "Sondagem"
+			title: "Core sampling"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["6A73AFCF090F0745"]
-			description: ["A Escavadeira do IE (com a roda de caçambas) minera os veios da sondagem sem parar. Só monta com o Projeto: Escavadeira no inventário na hora do martelo (não é gasto)."]
+			description: ["The IE Excavator (with its bucket wheel) mines the sampled veins nonstop. It only forms with the Blueprint: Excavator in your inventory when you use the hammer (not consumed)."]
 			id: "0263255F72772D02"
 			optional: true
 			rewards: [
@@ -439,16 +439,16 @@
 			tasks: [{
 				id: "35DA889CAA2B4E20"
 				stage: "escavadeira"
-				title: "Montar a Escavadeira"
+				title: "Build the Excavator"
 				type: "gamestage"
 			}]
-			title: "Escavadeira"
+			title: "Excavator"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["33678CBEA0C618E6"]
-			description: ["Torreta de tiro do IE: defesa automática da base."]
+			description: ["IE gun turret: automatic defense for your base."]
 			id: "C09E8527006E541E"
 			rewards: [
 				{ id: "1F87BAC486304E6A", type: "xp", xp: 200 }
@@ -459,13 +459,13 @@
 				item: { Count: 1b, id: "immersiveengineering:turret_gun" }
 				type: "item"
 			}]
-			title: "Torreta"
+			title: "Turret"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["C09E8527006E541E"]
-			description: ["Arame farpado segura zumbis no muro."]
+			description: ["Razor wire holds zombies at the wall."]
 			id: "4CF34C8C4071E478"
 			rewards: [
 				{ id: "F66B70C01C9063F9", type: "xp", xp: 60 }
@@ -476,13 +476,13 @@
 				item: { Count: 1b, id: "immersiveengineering:razor_wire" }
 				type: "item"
 			}]
-			title: "Arame farpado"
+			title: "Razor wire"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["4CF34C8C4071E478"]
-			description: ["Holofotes iluminam o perímetro (e chamam a atenção dos zumbis com o Mob Senses)."]
+			description: ["Floodlights light up the perimeter (and draw the zombies' attention, with Mob Senses)."]
 			id: "32241464CE452555"
 			rewards: [
 				{ id: "E91083D79A155568", type: "xp", xp: 60 }
@@ -493,13 +493,13 @@
 				item: { Count: 1b, id: "immersiveengineering:floodlight" }
 				type: "item"
 			}]
-			title: "Holofotes"
+			title: "Floodlights"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["32241464CE452555"]
-			description: ["Bobina de Tesla: descarga em tudo que chegar perto."]
+			description: ["Tesla coil: a discharge on anything that comes close."]
 			id: "CB1D6E8215E67BB7"
 			optional: true
 			rewards: [
@@ -511,11 +511,11 @@
 				item: { Count: 1b, id: "immersiveengineering:tesla_coil" }
 				type: "item"
 			}]
-			title: "Bobina de Tesla"
+			title: "Tesla coil"
 			x: 4.5d
 			y: 4.5d
 		}
 	]
-	subtitle: ["Immersive Engineering: alta tensão, indústria e armas tier 3"]
-	title: "5 · Engenharia de Guerra"
+	subtitle: ["Immersive Engineering: high voltage, industry and tier 3 guns"]
+	title: "5 · War Engineering"
 }
