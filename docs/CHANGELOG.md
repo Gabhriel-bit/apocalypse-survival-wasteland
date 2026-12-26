@@ -3,6 +3,11 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
+## 26.12.6.1 — beta (hotfix, em teste)
+
+O que faltou na 26.12.6.0: tudo o que o jogador vê em inglês, página do CurseForge atualizada e os fornos do Iron Furnaces
+testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam valendo.
+
 ## 26.12.6.0 — beta (25/12/2026)
 
 Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
