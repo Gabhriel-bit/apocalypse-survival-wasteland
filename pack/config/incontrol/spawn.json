@@ -86,7 +86,8 @@
       "mutantszombies:mutant_brute",
       "mutantszombies:rotten_mutant",
       "mutantmonsters:mutant_zombie",
-      "mutantmonsters:mutant_zombie_villager"
+      "mutantmonsters:mutant_zombie_villager",
+      "minecraft:wither"
     ],
     "result": "default"
   },
@@ -133,7 +134,8 @@
       "mutantszombies:mutant_brute",
       "mutantszombies:rotten_mutant",
       "mutantmonsters:mutant_zombie",
-      "mutantmonsters:mutant_zombie_villager"
+      "mutantmonsters:mutant_zombie_villager",
+      "minecraft:wither"
     ],
     "result": "default"
   },

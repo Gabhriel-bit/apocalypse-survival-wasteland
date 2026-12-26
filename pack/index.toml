@@ -142,7 +142,7 @@ hash = "c04560cf552fa97a8e6d4b54f06f4c814afa3e68997b676e9244f66045162709"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/laboratorio.snbt"
-hash = "8fe6a6e6fe0fe2ea6439e2b0ff36281de2d4c6ba9a40fc2e1338a5a13058e2ec"
+hash = "3347e3efd40290d38e000976397d1e49c194f404d85a91a1ec36dca05aeb672e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mineracao_infinita.snbt"
@@ -286,7 +286,7 @@ hash = "95c26a9a10f020cfe14ede9d9ac2bcce57774a161d8c846f1686f9c9297a3af7"
 
 [[files]]
 file = "config/incontrol/spawn.json"
-hash = "35ccdd549dffb47106a1cd7482a1645d62720d87be6e58d7e11e4c2debe93b06"
+hash = "af5239a9a7e98ea6ecf2bba6f35d9fb29333c1f7377f55da6d3718f1ea534944"
 
 [[files]]
 file = "config/incontrol/spawner.json"
@@ -346,7 +346,7 @@ hash = "f3829d6f3c6c483c852baa4aa548bc159fc2dbc6e94a41c1747c6cb1ab07c602"
 
 [[files]]
 file = "config/soundculling.json"
-hash = "c80fa9faf033932c6886a6cf9b60025d1bdf600ca90d140532f34fd36ae37d56"
+hash = "2fa9dbb0fdbbc79842260d2ac47265b969e6866ed78d14df24ab8a2df76c142f"
 
 [[files]]
 file = "config/xaerohud.txt"
@@ -449,6 +449,10 @@ file = "kubejs/assets/kubejs/models/block/torre_suporte.json"
 hash = "317909ae8254b62ee09414f04a43667d5f4ed61c177c398fe11368c2ade84c0e"
 
 [[files]]
+file = "kubejs/assets/kubejs/models/block/war_drone_core.json"
+hash = "e57cfabbeb11d11adaa7c7bf9f822f92986435c32f8b4a71e604907765d19702"
+
+[[files]]
 file = "kubejs/assets/kubejs/models/item/ammo_refill_card.json"
 hash = "86d2220733a8d307631f0119ed8f5349518512f3d1c3c15af79cbd311e19fe24"
 
@@ -523,6 +527,30 @@ hash = "ba6ae1cf674aedd7704fb38a5a7f173878e7e73aa020773328b684b03a9f5600"
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/torre_topo.png"
 hash = "522aa804c861261d3a3ba1103cf93d009fa694f018467032100422f4cb93ac1a"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/war_drone_core_baixo.png"
+hash = "9f389dd544e9abb9caf231b5eba405eec5a171ec73d3d8213a4707908448f43c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/war_drone_core_lado.png"
+hash = "ff46b8f9b506f2d3a8d002bd7614f20ea0ceb67709ad7a25ca9a4783b919e215"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/war_drone_core_topo.png"
+hash = "f32103f624af1d92086bcc74a899d71aff0e61141e74dc7d4f9a262cbb2d91bf"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/war_drone.png"
+hash = "365f2eb4d492ce2fb6ab79aeae19c992eb37d0c9f561a35cb0dde16d373b8f12"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/war_drone_glow.png"
+hash = "02839e16286dbe51c33bcd8b3c0624518ca06bb45c87d334185422482a400a25"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/entity/war_drone_shield.png"
+hash = "5af45ec8212c73ee575e2b964baf49817de12c3ad15992deda759e635aa5fbf5"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/font/ammo_refill_gui_fora.png"
@@ -911,6 +939,10 @@ hash = "3eea10862f45ddc8a3bc6efef42254f9ff46a0308000c95ec62919e42445a2d2"
 [[files]]
 file = "kubejs/client_scripts/cobblegen_jei.js"
 hash = "964f4ae32d8a62871542637e6dc2929e723408094154c82ed82592a389c98583"
+
+[[files]]
+file = "kubejs/client_scripts/drone_wither.js"
+hash = "311ce3d5253e8bfcd093bd5e990e68cf8fa0b0bd3fe29b84df393bb61a08c21d"
 
 [[files]]
 file = "kubejs/client_scripts/estatisticas.js"
@@ -1401,6 +1433,10 @@ file = "kubejs/data/lostcities/lostcities/conditions/hardmobs.json"
 hash = "0aeae7d43b51767528320fb5652353c3f1150bf07d9f33d0e82e70aca31dd6ad"
 
 [[files]]
+file = "kubejs/data/minecraft/loot_tables/entities/wither.json"
+hash = "232a5d20ad80dacf67d420a5f6e3403c9e268495f6751e98bc51d0ae63511cfd"
+
+[[files]]
 file = "kubejs/data/minecraft/loot_tables/entities/zombie.json"
 hash = "c35d6fce90addfe834b8decffd6cac856a93b06190440d473fd519268549bac3"
 
@@ -1889,6 +1925,10 @@ file = "kubejs/server_scripts/dificuldade.js"
 hash = "379bec8d561a4526ad6707be80202cafc753e55693d8a28c024c3e2b96906842"
 
 [[files]]
+file = "kubejs/server_scripts/drone_wither.js"
+hash = "e0150407886fac500dc4a20c22e4b8e8da63be05bcb898b32da69f33ff545107"
+
+[[files]]
 file = "kubejs/server_scripts/drops.js"
 hash = "d78cc96f73d747684b9b800ffb94f530963f62abb4030cc1c03cd87dd26c577c"
 
@@ -1987,6 +2027,14 @@ hash = "e18aa6f0a5477c6f8108d611073a5b4480430299e9a660dd737c11233f0d721a"
 [[files]]
 file = "kubejs/startup_scripts/cobblegen_itens.js"
 hash = "17bc78994b90e1c7a43a76bb06e177a31114a70c982a65c800d668dc42fb7cd0"
+
+[[files]]
+file = "kubejs/startup_scripts/drone_wither.js"
+hash = "88406db32bb7451a791e407e596cde6552473b0a5ed0cb77d4ac3f953e7d6f3d"
+
+[[files]]
+file = "kubejs/startup_scripts/drone_wither_modelo.js"
+hash = "315e99c7c36fa6f16adc8c2cd841fd818c65d03f92afa9ac44557f37b388166e"
 
 [[files]]
 file = "kubejs/startup_scripts/estatisticas.js"
@@ -2694,8 +2742,20 @@ file = "resourcepacks/Apocalypse Survival - Ambiente/assets/ambientsounds/basic/
 hash = "2572ee014bde8db4e93bdc592389bb7bb3ae4f954d930166ab0f8ec2dc9c55ae"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/lang/en_us.json"
+hash = "0df4c06d4c9eab1cf341031c95dc9a8a5d7abf199e4773421590a47122ca6568"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/lang/pt_br.json"
+hash = "0df4c06d4c9eab1cf341031c95dc9a8a5d7abf199e4773421590a47122ca6568"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/models/block/lily_pad.json"
 hash = "8167a89f34e72317d47e191d79db32eb33317a69b0b99fd87ad871464225c5f2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/sounds.json"
+hash = "2bee065d09db70cb2290afde26a629d1a4ab99a70f676bafddaf998541560927"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/colormap/foliage.png"
@@ -2704,6 +2764,18 @@ hash = "b4a4a1b1d55072275cc64a61a995835f97c7189d8cc22fb4b439c6d769fa5a7c"
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/colormap/grass.png"
 hash = "6e41c0619f09d2e98128d10786ccf83e878b62020e503136956409f0e1cac4d9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/entity/wither/wither.png"
+hash = "efd1d0fcdd934159d75e3ebacc68c7c53f72f7510eab7bedb54aa384b4f55995"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/entity/wither/wither_armor.png"
+hash = "5af45ec8212c73ee575e2b964baf49817de12c3ad15992deda759e635aa5fbf5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/entity/wither/wither_invulnerable.png"
+hash = "d2689170379a4340a30e5c8821a713a785ae1714d3c05f248a7f119df9a42521"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/minecraft/textures/gui/title/edition.png"

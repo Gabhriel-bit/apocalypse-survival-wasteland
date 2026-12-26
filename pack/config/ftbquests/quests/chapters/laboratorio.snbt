@@ -706,6 +706,45 @@
 			x: 4.5d
 			y: 6.0d
 		}
+		{
+			dependencies: ["EABDE58691280E1C", "A634792C67EDCB3B"]
+			description: ["The W.I.T.H.E.R. in this pack is a flying war machine. Its core takes an Elite Control Circuit, 2 Tier 4 Gunsmith Kits, 2 Mutant Cores, a TFMG Turbine Engine and a brain: an Ultimate Control Circuit or a Wither Skeleton Skull (Wither Skeletons spawn in Nether Fortresses)."]
+			id: "1978917B9536A284"
+			optional: true
+			rewards: [
+				{ id: "481B55945E1C6926", type: "xp", xp: 300 }
+				{ id: "4F7EB193A4107653", table_id: 425786934263314130L, type: "random" }
+			]
+			tasks: [{
+				count: 1L
+				id: "E6DB34C56331AEFF"
+				item: { Count: 1b, id: "kubejs:war_drone_core" }
+				type: "item"
+			}]
+			title: "War Drone Core"
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["1978917B9536A284"]
+			description: ["Lay the airframe flat on the ground, 3x3: Steel Casing in the center, a Block of Steel on each side and an Encased Fan on each corner. Place the core on top and run: it takes 11 seconds to start and then explodes. Fight it far from your base. It drops a Nether Star, elite and ultimate Mekanism parts, gunsmith kits and heavy ammo supplies."]
+			id: "FEDE759EACC7D40B"
+			optional: true
+			rewards: [
+				{ id: "C587E286A65B791B", type: "xp", xp: 1000 }
+				{ id: "86CA5BBEF59C7E26", table_id: 737384752242868572L, type: "random" }
+			]
+			shape: "hexagon"
+			tasks: [{
+				entity: "minecraft:wither"
+				id: "3B15E6990A613C01"
+				type: "kill"
+				value: 1L
+			}]
+			title: "Rotors Turning"
+			x: 1.5d
+			y: 7.5d
+		}
 	]
 	subtitle: ["Mekanism: processamento, química, energia e armas tier 4"]
 	title: "7 · Laboratório"

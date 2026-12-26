@@ -42,6 +42,19 @@ entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) ve
 - **Céu:** laranja mais forte no amanhecer e no entardecer (`ATM_MORNING` 1,10/0,85/0,60 → 1,50/0,75/0,50 e
   `LIGHT_MORNING` 1,00/0,90/0,75 → 1,10/0,80/0,60 no perfil do Complementary). Meio-dia, noite e biomas não mudaram.
 
+### W.I.T.H.E.R. War Drone (o Wither como robô voador)
+Documentação: `docs/DRONE_WITHER.md`. Sem mod novo.
+- **Wither liberado no Overworld** (exceção no In Control) e com invocação nova: **W.I.T.H.E.R. Drone Core** em cima de
+  uma célula 3x3 de Steel Casing, 4 blocos de aço e 4 Encased Fans. O jeito vanilla (areia das almas) foi desligado.
+- O núcleo pede chapas de aço, circuito elite, 2 Kits de Armeiro T4, 2 Núcleos Mutantes, Turbine Engine e um crânio de
+  Wither Skeleton **ou** um circuito ultimate.
+- **Wither Skeleton**: continua nascendo nas fortalezas do Nether (não estava bloqueado lá) e barrado no Overworld.
+- **Drops**: Nether Star + circuitos e ligas elite/ultimate, upgrades, Tier Installer, Kits de Armeiro T3/T4, peças de
+  arma do IE, pólvora, cápsulas e receitas do Round Assembler para calibres pesados; mais sorteios nos dias 100, 200 e 300.
+- **Luta**: vida e armadura pela curva por dia; blindagem reativa limita o dano a 15 por segundo.
+- **Visual**: modelo e textura próprios de drone militar enferrujado, nome e barra "W.I.T.H.E.R. War Drone", sons
+  mecânicos do jogo e dos mods do pack. Capítulo 7: 2 quests opcionais em inglês.
+
 ### Mapa e exploração, fase B (item 231, PR #33)
 
 No changelog do CurseForge da 26.12.6.0 (`docs/curseforge/changelogs/26.12.6.0.md`, seções do fim). Decisões do

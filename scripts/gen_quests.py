@@ -495,6 +495,11 @@ cap('laboratorio', '7 · Laboratório', 'mekanism:metallurgic_infuser', 'campanh
         ('jetpack', 'Jetpack', 'Voar sobre a horda.', [I('mekanism:jetpack')], [XP(200)], {'opcional': True}),
         ('teleporte', 'Teletransporte', 'Teletransportador e moldura.', [I('mekanism:teleporter'), I('mekanism:teleporter_frame', 9)], [XP(300)], {'opcional': True}),
     ]),
+    # W.I.T.H.E.R. War Drone: quests em inglês, como o resto do drone (pedido do dono)
+    ('atomica', [
+        ('drone_nucleo', 'War Drone Core', 'The W.I.T.H.E.R. in this pack is a flying war machine. Its core takes an Elite Control Circuit, 2 Tier 4 Gunsmith Kits, 2 Mutant Cores, a TFMG Turbine Engine and a brain: an Ultimate Control Circuit or a Wither Skeleton Skull (Wither Skeletons spawn in Nether Fortresses).', [I('kubejs:war_drone_core')], [XP(300), TAB('industria')], {'opcional': True, 'dep': ['kit4']}),
+        ('drone', 'Rotors Turning', 'Lay the airframe flat on the ground, 3x3: Steel Casing in the center, a Block of Steel on each side and an Encased Fan on each corner. Place the core on top and run: it takes 11 seconds to start and then explodes. Fight it far from your base. It drops a Nether Star, elite and ultimate Mekanism parts, gunsmith kits and heavy ammo supplies.', [K('minecraft:wither', 1)], [XP(1000), TAB('laboratorio')], {'opcional': True, 'forma': 'hexagon'}),
+    ]),
 ])
 
 # ---------------- 8. A Rede (AE2)
