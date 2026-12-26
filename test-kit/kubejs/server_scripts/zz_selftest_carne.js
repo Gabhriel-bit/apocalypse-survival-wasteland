@@ -159,8 +159,11 @@ function scAlimenta(server, level) {
   stCheck('carne: Coke Oven, Squeezer e Fermenter aceitam a entrada', r.every(v => v == 0), r.join(','))
   // o tanque da câmara guarda só 210 mB e cada carne usa 200: o gás vem de um tanque no slot dela, como no jogo
   var gas = ST_ItemStack.of(Java.loadClass('net.minecraft.nbt.TagParser').parseTag('{id:"mekanism:basic_chemical_tank",Count:1b,tag:{mekData:{GasTanks:[{Tank:0b,stored:{amount:10000L,gasName:"mekanism:hydrogen_chloride"}}]}}}'))
-  var inv = scBloco(level, 39, y, 43).getInventory()
-  for (var k = 0; k < inv.getSlots() && !gas.isEmpty(); k++) gas = inv.insertItem(k, gas, false)
+  // o slot de gás só abre por uma das faces da máquina
+  ;['up', 'down', 'north', 'south', 'east', 'west'].forEach(lado => {
+    var inv = scBloco(level, 39, y, 43).getInventory(lado)
+    for (var k = 0; inv != null && k < inv.getSlots() && !gas.isEmpty(); k++) gas = inv.insertItem(k, gas, false)
+  })
   stCheck('carne: Chemical Injection Chamber aceita o tanque de cloreto de hidrogênio', gas.isEmpty())
   r = [scPoe(level, 36, y, 43, SC_CARNE, 4), scPoe(level, 39, y, 43, SC_CARNE, 4)]
   stCheck('carne: Crusher e Chemical Injection Chamber aceitam a entrada', r.every(v => v == 0), r.join(','))
