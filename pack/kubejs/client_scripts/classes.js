@@ -362,3 +362,170 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
     else if (s.classe != '') CC.pendente = false
   } catch (e) { ccErro('resposta do servidor', e) }
 })
+
+// ---------- tela de atributos ----------
+global.clsPedeAtributos = () => { Client.player.sendData(global.CLASSES.CANAL, { a: 'atributos' }) }
+
+function ccNum(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }
+function ccPrecoAtual() { return global.CLS_CLI.comprados >= global.CLASSES.maxCompras ? null : global.CLASSES.preco(global.CLS_CLI.comprados + 1) }
+function ccProntoXp() { var p = ccPrecoAtual(); return p != null && global.CLS_CLI.dep_xp >= p.xp }
+function ccPronto() {
+  var p = ccPrecoAtual()
+  return ccProntoXp() && p.itens.every((n, i) => global.CLS_CLI.n[i] >= n)
+}
+
+// mesma fórmula do servidor, só para mostrar "level"
+function ccNivelDe(pontos) {
+  var n = 0, t = 0
+  while (n < 500) {
+    var c = n >= 30 ? 112 + (n - 30) * 9 : n >= 15 ? 37 + (n - 15) * 5 : 7 + n * 2
+    if (t + c > pontos) break
+    t += c
+    n++
+  }
+  return n
+}
+
+const CC_BOTOES = {
+  dep: ['Deposit', () => ccPrecoAtual() != null && !ccProntoXp() && global.CLS_CLI.xp > 0,
+    ['§6Deposit experience', '§fClick: 1 level', '§fShift + click: 10 levels', '§fCtrl + click: everything', '§7It never takes more than the price.']],
+  tir: ['Withdraw', () => global.CLS_CLI.dep_xp > 0,
+    ['§6Withdraw experience', '§fClick: 1 level', '§fShift + click: 10 levels', '§fCtrl + click: everything', '§7No fee: you get back exactly what you put in.']],
+  enc: ['Fill', () => ccPrecoAtual() != null && !ccPronto(),
+    ['§6Fill what is missing', '§fTakes only the experience and items still', '§fmissing from what you are carrying.']],
+  comprar: ['Buy point', () => ccPronto(),
+    ['§6Buy 1 attribute point', '§fNeeds the full price in the deposit.', '§7Bought points are never lost, not even on death.']]
+}
+
+function ccGastaPonto(e) {
+  if (e.custo > ccLivres()) return
+  if (CC.gastar != null && CC.gastar.id == e.id && Date.now() - CC.gastar.quando < CC_CONFIRMA) {
+    CC.gastar = null
+    Client.player.sendData(global.CLASSES.CANAL, { a: 'gastar', extra: e.id })
+  } else CC.gastar = { id: e.id, quando: Date.now() }
+}
+
+function ccListaExtras() {
+  var L = 131, H = 15
+  var lista = new $CcLista(12, 104, L, 110)
+  lista.setYScrollBarWidth(4)
+  lista.setYBarStyle(new $CcRet(CC_COR.trilho), new $CcRet(CC_COR.puxador))
+  global.CLASSES.EXTRAS.forEach((e, i) => {
+    var dica = { w: null }
+    dica.w = ccDesenho(0, H * i, L - 5, H, (g, mx, my, x, y, w, h) => {
+      var tem = global.CLS_CLI.extras.indexOf(e.id) >= 0
+      var pode = !tem && e.custo <= ccLivres()
+      var perto = CC.gastar != null && CC.gastar.id == e.id && Date.now() - CC.gastar.quando < CC_CONFIRMA
+      if (i % 2 == 1) ccRet(g, x, y, w, h, CC_COR.zebra)
+      if (ccDentro(mx, my, x, y, w, h)) ccRet(g, x, y, w, h, CC_COR.foco)
+      ccSelo(g, i, tem ? 1 : pode ? 0 : 2, x + 1, y)
+      ccTxt(g, perto ? 'Click again' : e.nome, x + 18, y + 1, 96, h, perto ? CC_COR.bom : tem ? CC_COR.titulo : pode ? CC_COR.texto : CC_COR.apagado)
+      ccDica(dica, ccDicaExtra(e, tem ? '§aYou have this extra.' : pode ? '§eClick + twice to spend ' + ccPontosTexto(e.custo) + '.' : '§8Not enough free points.'))
+    })
+    lista.addWidget(dica.w)
+    lista.addWidget(ccBotao(L - 17, H * i + 2, 11, 11, (g, sobre, x, y, w, h) => {
+      var tem = global.CLS_CLI.extras.indexOf(e.id) >= 0
+      ccPlaca(g, 'mais', tem ? 2 : e.custo > ccLivres() ? 3 : sobre ? 1 : 0, x, y)
+    }, cd => { if (global.CLS_CLI.extras.indexOf(e.id) < 0) ccGastaPonto(e) }))
+  })
+  return lista
+}
+
+// chamado por global.clsMonta, depois dos widgets que existem nos dois lados
+global.clsTelaDecora = (root, ref) => {
+  var G = global.CLASSES_GUI
+  CC.gastar = null
+  // os espaços já estão desenhados no fundo: tira o quadrado cinza padrão do LDLib
+  root.widgets.forEach(w => { if (w instanceof $CcEspaco) w.setBackgroundTexture(null) })
+  root.setBackground((g, mx, my, x, y, w, h) => {
+    try { ccFundoAtributos(g, mx, my, x, y, w, h) } catch (e) { ccErro('tela de atributos', e) }
+  })
+  Object.keys(CC_BOTOES).forEach(id => {
+    var b = CC_BOTOES[id]
+    ref.botoes[id].setBackground((g, mx, my, x, y, w, h) => {
+      try {
+        var l = b[1](), sobre = ccDentro(mx, my, x, y, w, h)
+        ccPlaca(g, id, l ? (sobre ? 1 : 0) : 3, x, y)
+        ccTxt(g, b[0], x, y + 1, w, h, l ? (sobre || id == 'comprar' ? CC_COR.titulo : CC_COR.texto) : CC_COR.apagado, 'NORMAL')
+      } catch (e) { ccErro('botão ' + id, e) }
+    })
+    ccPoeDica(ref.botoes[id], b[2])
+  })
+  root.addWidget(ccListaExtras().setClientSideWidget())
+  // dica da barra de XP
+  var dica = { w: null }
+  dica.w = ccDesenho(152, 34, 158, 19, (g, mx, my, x, y, w, h) => {
+    var p = ccPrecoAtual(), s = global.CLS_CLI
+    ccDica(dica, p == null ? [] : ['§6Experience', '§fIn the deposit: ' + ccNum(s.dep_xp) + ' §7(level ' + ccNivelDe(s.dep_xp) + ')',
+      '§fPrice: ' + ccNum(p.xp) + ' §7(level ' + ccNivelDe(p.xp) + ')', '§fYou have: ' + ccNum(s.xp) + ' §7(level ' + s.nivel + ')'])
+  })
+  dica.w.setClientSideWidget()
+  root.addWidget(dica.w)
+  global.CLASSES.PRECO_ITENS.forEach((it, i) => {
+    var d = { w: null }
+    d.w = ccDesenho(G.dep[i][0] - 14, G.dep[i][1] + 19, 46, 10, (g, mx, my, x, y, w, h) => {
+      var p = ccPrecoAtual(), n = p == null ? 0 : p.itens[i], t = global.CLS_CLI.n[i]
+      ccTxt(g, n == 0 ? '-' : t + ' / ' + n, x, y, w, h, n == 0 ? CC_COR.apagado : t >= n ? CC_COR.bom : CC_COR.texto, 'NORMAL')
+      ccDica(d, ['§6' + it[1], n == 0 ? '§7Not part of this price.' : '§fNeeded: ' + n])
+    })
+    d.w.setClientSideWidget()
+    root.addWidget(d.w)
+  })
+  var volta = ccBotao(300, 5, 11, 11, (g, sobre, x, y, w, h) => ccPlaca(g, 'volta', sobre ? 1 : 0, x, y), cd => {
+    Client.screen.onClose()   // fecha também no servidor, que devolve o depósito
+    Client.setScreen(new $CcInventario(Client.player))
+  })
+  ccPoeDica(volta, ['§fBack to inventory'])
+  volta.setClientSideWidget()
+  root.addWidget(volta)
+}
+
+function ccFundoAtributos(g, mx, my, x, y, w, h) {
+  var s = global.CLS_CLI, G = global.CLASSES_GUI, p = ccPrecoAtual()
+  var c = global.CLASSES.classe(s.classe)
+  ccArquivo('atributos_fundo').draw(g, mx, my, x, y, w, h)
+  ccTxt(g, 'Class and Attributes', x + 10, y + 6, 200, 10, CC_COR.titulo)
+  if (c != null) {
+    ccBrasao(g, ccIndice(c.id), true, x + 13, y + 24)
+    ccTxt(g, c.nome, x + 42, y + 31, 100, 10, CC_COR.titulo)
+    c.bonus.forEach((b, i) => ccTxt(g, b, x + 13, y + 51 + 11 * i, 130, 10, CC_COR.texto))
+  }
+  ccRet(g, x + 13, y + 87, 129, 1, CC_COR.regua)
+  ccTxt(g, 'Extras', x + 13, y + 91, 60, 10, CC_COR.titulo)
+  var livres = ccLivres()
+  ccTxt(g, livres + ' free', x + 60, y + 91, 80, 10, livres > 0 ? CC_COR.bom : CC_COR.fraco, 'RIGHT')
+
+  if (p == null) {
+    ccTxt(g, 'You bought every point.', x + 154, y + 24, 154, 10, CC_COR.bom)
+  } else {
+    ccTxt(g, 'Next point: #' + (s.comprados + 1), x + 154, y + 24, 154, 10, CC_COR.titulo)
+    ccTxt(g, 'XP', x + 154, y + 35, 30, 10, CC_COR.fraco)
+    ccTxt(g, ccNum(s.dep_xp) + ' / ' + ccNum(p.xp), x + 170, y + 35, 138, 10, ccProntoXp() ? CC_COR.bom : CC_COR.texto, 'RIGHT')
+    ccRet(g, x + 153, y + 46, 156, 6, CC_COR.borda)
+    ccRet(g, x + 154, y + 47, 154, 4, CC_COR.trilho)
+    ccRet(g, x + 154, y + 47, Math.round(154 * Math.min(1, s.dep_xp / p.xp)), 4, ccProntoXp() ? CC_COR.cheio : CC_COR.barra)
+  }
+  ccTxt(g, 'You: ' + ccNum(s.xp) + ' XP, level ' + s.nivel, x + 154, y + 105, 156, 10, CC_COR.fraco)
+  // item pedido, apagado, enquanto o espaço está vazio
+  global.CLASSES.PRECO_ITENS.forEach((it, i) => {
+    if (p == null || p.itens[i] == 0) { ccRet(g, x + G.dep[i][0] + 1, y + G.dep[i][1] + 1, 16, 16, 0x99000000 | 0); return }
+    if (s.n[i] > 0) return
+    g.renderItem(ccItem([it[0], 1]), x + G.dep[i][0] + 1, y + G.dep[i][1] + 1)
+    ccVeu(g, x + G.dep[i][0] + 1, y + G.dep[i][1] + 1)
+  })
+}
+
+// véu escuro por cima do item fantasma (os itens são desenhados mais perto da câmera)
+function ccVeu(g, x, y) {
+  var m = g.pose()
+  m.pushPose()
+  m.translate(0, 0, 180)
+  ccRet(g, x, y, 16, 16, 0xA0120C0A | 0)
+  m.popPose()
+}
+
+LDLibUI.block(global.CLASSES_GUI.UI, event => {
+  var root = null
+  try { root = global.clsMonta(event.getPlayer()) } catch (e) { ccErro('montagem da tela de atributos', e) }
+  if (root != null) event.success(root)
+})

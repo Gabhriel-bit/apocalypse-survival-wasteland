@@ -190,6 +190,12 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
       var erro = clsEscolhe(player, String(d.getString('classe')), extras)
       if (erro != null) clsEnvia(player, 'erro', { texto: erro })
       else clsEnvia(player, 'feito')
+    } else if (a == 'atributos') {
+      clsAbreAtributos(player)
+    } else if (a == 'gastar') {
+      var motivo = clsGasta(player, String(d.getString('extra')))
+      if (motivo != null) player.setStatusMessage(Text.of('§c' + motivo))
+      if (global.clsMem(player).dep) clsManda(player, global.clsMem(player))
     }
   } catch (e) { clsErro('pedido do cliente', e) }
 })
@@ -351,6 +357,7 @@ PlayerEvents.tick(event => {
     try { clsSegura(player, m) } catch (e) { clsErro('espera da escolha', e) }
     return
   }
+  if (m.dep) { try { clsVigia(player, m) } catch (e) { clsErro('tela de atributos', e) } }
   m.ciclo = (m.ciclo || 0) + 1
   if (m.ciclo % CLS_CICLO == 0) { try { clsAplica(player) } catch (e) { clsErro('atributos', e) } }
   if (m.extras.light_eater) { try { clsFome(player, m) } catch (e) { clsErro('fome', e) } }

@@ -261,6 +261,252 @@ function stcBau(server) {
 }
 
 // ---------- depósito e compra ----------
+function stcConta(f) {
+  var inv = f.getInventory(), t = {}
+  for (var i = 0; i < inv.getContainerSize(); i++) {
+    var s = inv.getItem(i)
+    if (!s.isEmpty()) t[String(s.getId())] = (t[String(s.getId())] || 0) + Number(s.getCount())
+  }
+  return t
+}
+
+function stcXpDe(f) { return Number(f.experienceLevel) + ':' + Math.round(Number(f.experienceProgress) * 1e5) }
+
+function stcAbre(server, xp, comprados) {
+  var f = stcNovo(server, 'miner', ['lucky', 'camel', 'brawler'], comprados || 0)
+  f.getInventory().clearContent()
+  clsPoeXp(f, xp)
+  clsAbreAtributos(f)
+  return f
+}
+
+function stcDeposito(server) {
+  var level = server.overworld()
+  var f = stcNovo(server, 'miner')
+  // a fórmula do nível é a do jogo e a ida e volta é exata
+  var ok = true, ruim = ''
+  for (var n = 0; n <= 120; n++) {
+    f.experienceLevel = n
+    if (Number(f.getXpNeededForNextLevel()) != clsXpDoNivel(n) || clsXpAte(n + 1) - clsXpAte(n) != clsXpDoNivel(n)) { ok = false; ruim += n + ' ' }
+  }
+  stCheck('depósito: fórmula do XP igual à do jogo (níveis 0 a 120)', ok, ruim)
+  ok = true; ruim = ''
+  for (var p = 0; p < 40000; p += 37) { clsPoeXp(f, p); if (clsXp(f) != p) { ok = false; ruim += p + ' ' } }
+  stCheck('depósito: pontos -> nível -> pontos sem perda (0 a 40.000)', ok, ruim)
+  f.experienceLevel = 0; f.experienceProgress = 0; f.giveExperiencePoints(1234)
+  stCheck('depósito: 1234 pontos dados pelo jogo são lidos como 1234', clsXp(f) == 1234, clsXp(f))
+
+  var d = stcAbre(server, 5000)
+  var m = clsMemDe(d)
+  stCheck('depósito: a tela abre com o contêiner do servidor', m.dep != null && m.dep.menu != null && d.containerMenu === m.dep.menu)
+  if (!m.dep) return
+  var B = (id, shift, ctrl) => global.clsSv.botao(d, clsMemDe(d).dep.caixa, id, shift === true, ctrl === true)
+
+  // clique = 1 nível: o primeiro zera a fração, os outros são níveis inteiros
+  clsPoeXp(d, clsXpAte(20) + 30)
+  B('dep'); var a1 = stcXpDe(d) + ' ' + clsDepXp(d)
+  B('dep'); var a2 = stcXpDe(d) + ' ' + clsDepXp(d)
+  stCheck('depósito: 1º nível leva a fração, 2º é um nível inteiro', a1 == '20:0 30' && a2 == '19:0 ' + (30 + clsXpDoNivel(19)), a1 + ' | ' + a2)
+  B('tir'); B('tir')
+  stCheck('depósito: retirar devolve igual', clsDepXp(d) == 0 && clsXp(d) == clsXpAte(20) + 30, stcXpDe(d))
+  // nunca acima do preço (300 na primeira compra)
+  clsPoeXp(d, 5000)
+  B('dep', false, true)
+  stCheck('depósito: Ctrl guarda tudo até o preço', clsDepXp(d) == 300 && clsXp(d) == 4700, clsDepXp(d) + ' ' + clsXp(d))
+  B('dep', true); B('dep')
+  stCheck('depósito: não passa do preço', clsDepXp(d) == 300 && clsXp(d) == 4700)
+  B('tir', false, true)
+  // 100 idas e voltas ao acaso, com fração no nível
+  clsPoeXp(d, 777)
+  var antes = stcXpDe(d), min = 777
+  for (var i = 0; i < 100; i++) {
+    B(Math.random() < 0.5 ? 'dep' : 'tir', Math.random() < 0.3, Math.random() < 0.2)
+    if (clsXp(d) + clsDepXp(d) != 777) min = clsXp(d) + clsDepXp(d)
+  }
+  stCheck('depósito: 100 depósitos e retiradas, soma sempre 777', min == 777, min)
+  d.closeMenu()
+  stCheck('depósito: fechar devolve tudo (nível e barra iguais)', stcXpDe(d) == antes && clsDepXp(d) == 0 && clsMemDe(d).dep == null, stcXpDe(d) + ' ' + antes)
+
+  // ---- espaços de item, com cliques de verdade no contêiner ----
+  var Clique = Java.loadClass('net.minecraft.world.inventory.ClickType')
+  d = stcAbre(server, 5000, 7)   // 8ª compra: 16 diamantes, 5 núcleos, 2 circuitos
+  var preco = clsPreco(d)
+  stCheck('depósito: preço da 8ª compra', preco.xp == 6788 && preco.itens.join(',') == '16,5,2', preco.xp + ' ' + preco.itens.join(','))
+  var menu = d.containerMenu, inv = d.getInventory(), caixa = clsMemDe(d).dep.caixa
+  var espaco = i => 3 + 27 + i                 // 3 do depósito, 27 da mochila, depois a barra
+  inv.setItem(0, Item.of('minecraft:diamond', 64)); inv.setItem(1, Item.of('kubejs:nucleo_mutante', 64)); inv.setItem(2, Item.of('minecraft:dirt', 64))
+  inv.setItem(3, Item.of('mekanism:advanced_control_circuit', 1))
+  for (var k = 0; k < 4; k++) menu.clicked(espaco(k), 0, Clique.QUICK_MOVE, d)
+  var c1 = [0, 1, 2].map(x => Number(caixa.getStackInSlot(x).getCount())).join(',')
+  stCheck('depósito: Shift+clique leva só o pedido, para o espaço certo', c1 == '16,5,1' && stcConta(d)['minecraft:diamond'] == 48 && stcConta(d)['minecraft:dirt'] == 64, c1 + ' ' + JSON.stringify(stcConta(d)))
+  // clique com o item errado na mão
+  menu.setCarried(Item.of('minecraft:dirt', 5))
+  menu.clicked(2, 0, Clique.PICKUP, d)
+  stCheck('depósito: espaço recusa outro item', String(menu.getCarried().getId()) == 'minecraft:dirt' && Number(menu.getCarried().getCount()) == 5 && Number(caixa.getStackInSlot(2).getCount()) == 1)
+  menu.setCarried(Item.of('mekanism:advanced_control_circuit', 10))
+  menu.clicked(2, 0, Clique.PICKUP, d)
+  stCheck('depósito: clique com 10 na mão deixa só os 2 pedidos', Number(menu.getCarried().getCount()) == 9 && Number(caixa.getStackInSlot(2).getCount()) == 2, menu.getCarried().getCount())
+  menu.setCarried(Item.empty)
+  // tecla de número (troca com a barra) não passa do limite
+  inv.setItem(5, Item.of('minecraft:diamond', 64))
+  menu.clicked(0, 5, Clique.SWAP, d)
+  stCheck('depósito: tecla de número não passa do limite', Number(caixa.getStackInSlot(0).getCount()) <= 16, caixa.getStackInSlot(0).getCount())
+  inv.setItem(5, Item.empty)
+
+  // compra: sem o XP completo não acontece nada
+  global.clsSv.botao(d, caixa, 'comprar', false, false)
+  stCheck('compra: recusada sem o XP completo', clsComprados(d) == 7)
+  clsPoeXp(d, 10000)
+  global.clsSv.botao(d, caixa, 'dep', false, true)
+  var tem = clsXp(d)
+  if (Number(caixa.getStackInSlot(0).getCount()) < 16) { inv.setItem(6, Item.of('minecraft:diamond', 64)); global.clsSv.botao(d, caixa, 'enc', false, false) }
+  for (var r = 0; r < 20; r++) global.clsSv.botao(d, caixa, 'comprar', false, false)
+  stCheck('compra: 20 pacotes seguidos compram 1 ponto e cobram 1 vez', clsComprados(d) == 8 && clsXp(d) == tem && clsDepXp(d) == 0 && caixa.getStackInSlot(0).isEmpty() &&
+    caixa.getStackInSlot(1).isEmpty() && caixa.getStackInSlot(2).isEmpty(), clsComprados(d) + ' ' + clsXp(d) + '/' + tem)
+  d.closeMenu()
+  stCheck('compra: depois de comprar, fechar não devolve o preço', clsXp(d) == tem)
+
+  // gastar um ponto com o depósito aberto não pode soltar o depósito
+  d = stcAbre(server, 9000, 7)
+  inv = d.getInventory()
+  inv.setItem(0, Item.of('minecraft:diamond', 16))
+  caixa = clsMemDe(d).dep.caixa
+  global.clsSv.botao(d, caixa, 'enc', false, false)
+  var gastou = clsGasta(d, 'critical_eye'), segue = clsMemDe(d).dep != null && clsMemDe(d).dep.caixa === caixa
+  global.clsSv.botao(d, caixa, 'tir', false, false); global.clsSv.botao(d, caixa, 'dep', false, true)
+  stCheck('gastar com o depósito aberto: a tela continua valendo', gastou == null && segue && clsDepXp(d) == 6788 && Number(caixa.getStackInSlot(0).getCount()) == 16, gastou + ' ' + segue + ' ' + clsDepXp(d))
+  d.closeMenu()
+  stCheck('gastar com o depósito aberto: fechar devolve tudo', clsXp(d) == 9000 && clsDepXp(d) == 0 && clsMemDe(d).dep == null && stcConta(d)['minecraft:diamond'] == 16, clsXp(d) + ' ' + JSON.stringify(stcConta(d)))
+
+  // itens postos com o mouse (Shift+clique e clique com o item na mão) voltam em todo jeito de fechar
+  var LDE = Java.loadClass('net.minecraftforge.event.entity.living.LivingDeathEvent')
+  var jeitos = {
+    'fechar': q => q.closeMenu(),
+    'outra tela por cima': q => { q.containerMenu = q.inventoryMenu; clsVigia(q, clsMemDe(q)) },
+    'outra dimensão': q => { clsMemDe(q).dep.dim = 'minecraft:the_nether'; clsVigia(q, clsMemDe(q)) },
+    'abrir de novo': q => clsAbreAtributos(q),
+    'morte': q => STC_ForgeBus.post(new LDE(q, q.damageSources().generic())),
+    'sair': q => clsDevolve(q),
+    'gastar um ponto e fechar': q => { clsGasta(q, 'critical_eye'); q.closeMenu() }
+  }
+  Object.keys(jeitos).forEach(nome => {
+    var q = stcAbre(server, 100, 7), i = q.getInventory(), mn = q.containerMenu
+    i.setItem(0, Item.of('minecraft:diamond', 64)); i.setItem(1, Item.of('kubejs:nucleo_mutante', 20))
+    mn.clicked(espaco(0), 0, Clique.QUICK_MOVE, q); mn.clicked(espaco(1), 0, Clique.QUICK_MOVE, q)
+    mn.setCarried(Item.of('mekanism:advanced_control_circuit', 2)); mn.clicked(2, 0, Clique.PICKUP, q)
+    var cx = clsMemDe(q).dep.caixa, no = [0, 1, 2].map(x => Number(cx.getStackInSlot(x).getCount())).join(',')
+    // o que iria para o arquivo se o jogo caísse agora
+    var nd = q.persistentData.getCompound('apoc_classes'), salvo = nd.contains('dep_itens') ? String(nd.get('dep_itens')) : 'nada'
+    jeitos[nome](q)
+    var c = stcConta(q)
+    stCheck('itens do mouse, ' + nome + ': tudo volta', no == '16,5,2' && c['minecraft:diamond'] == 64 && c['kubejs:nucleo_mutante'] == 20 && c['mekanism:advanced_control_circuit'] == 2, no + ' ' + JSON.stringify(c))
+    stCheck('itens do mouse, ' + nome + ': o arquivo tinha o depósito', salvo.indexOf('16b') > 0 && salvo.indexOf('5b') > 0 && salvo.indexOf('2b') > 0, salvo)
+    if (clsMemDe(q).dep) q.closeMenu()
+  })
+
+  // cada quantidade a menos impede a compra
+  var falta = (xp, a, b, c) => {
+    var q = stcAbre(server, 0, 7), cx = clsMemDe(q).dep.caixa
+    clsPoeXp(q, xp); global.clsSv.botao(q, cx, 'dep', false, true)
+    ;[a, b, c].forEach((v, x) => { if (v > 0) cx.setStackInSlot(x, Item.of(global.CLASSES.PRECO_ITENS[x][0], v)) })
+    global.clsSv.botao(q, cx, 'comprar', false, false)
+    var ok = clsComprados(q) == 8
+    q.closeMenu()
+    return ok
+  }
+  stCheck('compra: falta de 1 XP, 1 diamante, 1 núcleo ou 1 circuito impede', !falta(6787, 16, 5, 2) && !falta(6788, 15, 5, 2) && !falta(6788, 16, 4, 2) && !falta(6788, 16, 5, 1) && falta(6788, 16, 5, 2))
+
+  // botão Fill: só o que falta
+  d = stcAbre(server, 9000, 7)
+  inv = d.getInventory()
+  inv.setItem(10, Item.of('minecraft:diamond', 10)); inv.setItem(11, Item.of('minecraft:diamond', 10)); inv.setItem(12, Item.of('kubejs:nucleo_mutante', 3))
+  caixa = clsMemDe(d).dep.caixa
+  global.clsSv.botao(d, caixa, 'enc', false, false); global.clsSv.botao(d, caixa, 'enc', false, false)
+  stCheck('depósito: Fill leva só o que falta', clsDepXp(d) == 6788 && Number(caixa.getStackInSlot(0).getCount()) == 16 && Number(caixa.getStackInSlot(1).getCount()) == 3 &&
+    stcConta(d)['minecraft:diamond'] == 4, JSON.stringify(stcConta(d)))
+
+  // queda do jogo: o que vai para o arquivo tem o depósito junto com o inventário já sem ele
+  var nbt = d.nbt
+  var g = stFake(server)
+  g.nbt = nbt.copy()   // sem a cópia os dois dividem o mesmo persistentData
+  clsCarrega(g)
+  stCheck('queda: o arquivo guarda o depósito', clsDepXp(g) == 6788 && clsXp(g) == 9000 - 6788 && stcConta(g)['minecraft:diamond'] == 4)
+  var veio = clsDevolve(g), veio2 = clsDevolve(g)
+  stCheck('queda: a entrada devolve uma vez só', veio && !veio2 && clsXp(g) == 9000 && stcConta(g)['minecraft:diamond'] == 20 && stcConta(g)['kubejs:nucleo_mutante'] == 3, clsXp(g) + ' ' + JSON.stringify(stcConta(g)))
+
+  // morte: devolve no evento de morte, antes da perda
+  clsMemDe(d)
+  STC_ForgeBus.post(new (Java.loadClass('net.minecraftforge.event.entity.living.LivingDeathEvent'))(d, d.damageSources().generic()))
+  stCheck('morte: devolve antes da perda', clsXp(d) == 9000 && stcConta(d)['minecraft:diamond'] == 20 && clsDepXp(d) == 0, clsXp(d) + ' ' + JSON.stringify(stcConta(d)))
+  global.clsSv.botao(d, caixa, 'dep', false, true)
+  stCheck('morte: botões da tela velha não fazem mais nada', clsXp(d) == 9000 && clsDepXp(d) == 0)
+
+  // outra tela por cima e outra dimensão
+  d = stcAbre(server, 1000, 0)
+  global.clsSv.botao(d, clsMemDe(d).dep.caixa, 'dep', false, true)
+  clsAbreAtributos(d)
+  stCheck('abrir de novo devolve o depósito anterior', clsXp(d) == 1000 && clsDepXp(d) == 0 && clsMemDe(d).dep != null)
+  global.clsSv.botao(d, clsMemDe(d).dep.caixa, 'dep', false, true)
+  d.containerMenu = d.inventoryMenu
+  clsVigia(d, clsMemDe(d))
+  stCheck('outra tela por cima devolve', clsXp(d) == 1000 && clsMemDe(d).dep == null)
+  clsAbreAtributos(d)
+  global.clsSv.botao(d, clsMemDe(d).dep.caixa, 'dep', false, true)
+  clsMemDe(d).dep.dim = 'minecraft:the_nether'
+  clsVigia(d, clsMemDe(d))
+  stCheck('trocar de dimensão devolve e fecha', clsXp(d) == 1000 && clsMemDe(d).dep == null && d.containerMenu === d.inventoryMenu)
+
+  // inventário cheio: cai no chão
+  stcCaidos(level)
+  d = stcAbre(server, 0, 7)
+  caixa = clsMemDe(d).dep.caixa
+  caixa.setStackInSlot(0, Item.of('minecraft:diamond', 16))
+  clsGuardaItens(d, caixa)
+  for (var s = 0; s < 36; s++) d.getInventory().setItem(s, Item.of('minecraft:dirt', 64))
+  d.setPos(0.5, 200, 0.5)
+  d.closeMenu()
+  var chao = stcCaidos(level)
+  stCheck('inventário cheio: o item cai aos pés', chao['minecraft:diamond'] == 16 && !stcConta(d)['minecraft:diamond'], JSON.stringify(chao))
+
+  // a devolução não passa pelo bônus de XP
+  d = stcAbre(server, 1000, 0)
+  clsGrava(d, 'scavenger', [])
+  for (var z = 0; z < 50; z++) { global.clsSv.botao(d, clsMemDe(d).dep ? clsMemDe(d).dep.caixa : null, 'dep', false, true); clsAbreAtributos(d) }
+  d.closeMenu()
+  stCheck('devolução sem bônus de XP do Scavenger (50 vezes)', clsXp(d) == 1000, clsXp(d))
+
+  // dois jogadores ao mesmo tempo
+  var j1 = stcAbre(server, 1000, 0)
+  var UU = Java.loadClass('java.util.UUID')
+  var j2 = new ST_ServerPlayer(server, level, new ST_Profile(UU.fromString('5b1d7c2e-0000-4000-8000-00000000c231'), 'apoc_selftest2'))
+  new ST_Listener(server, new ST_Connection(ST_PacketFlow.SERVERBOUND), j2)
+  j2.setPos(4, 200, 4)
+  clsGrava(j2, 'medic', ['lucky'])
+  clsPoeXp(j2, 2000)
+  clsAbreAtributos(j2)
+  var so1 = 1000, so2 = 2000, errado = 0
+  for (var y = 0; y < 100; y++) {
+    var q1 = Math.random() < 0.5
+    var quem = q1 ? j1 : j2
+    global.clsSv.botao(quem, clsMemDe(quem).dep.caixa, Math.random() < 0.6 ? 'dep' : 'tir', Math.random() < 0.3, Math.random() < 0.2)
+    // o botão de um com a caixa do outro não vale
+    global.clsSv.botao(quem, clsMemDe(q1 ? j2 : j1).dep.caixa, 'dep', false, true)
+    if (clsXp(j1) + clsDepXp(j1) != so1 || clsXp(j2) + clsDepXp(j2) != so2) errado++
+  }
+  j1.closeMenu(); j2.closeMenu()
+  stCheck('dois jogadores ao mesmo tempo não se misturam', errado == 0 && clsXp(j1) == so1 && clsXp(j2) == so2, clsXp(j1) + ' ' + clsXp(j2))
+  stCheck('todas as compras: 16 e depois nenhuma', (() => {
+    var q = stcAbre(server, 0, 15), cx = clsMemDe(q).dep.caixa, pr = clsPreco(q)
+    clsPoeXp(q, pr.xp + 50)
+    pr.itens.forEach((v, x) => q.getInventory().setItem(x, Item.of(global.CLASSES.PRECO_ITENS[x][0], v)))
+    global.clsSv.botao(q, cx, 'enc', false, false); global.clsSv.botao(q, cx, 'comprar', false, false)
+    var fim = clsComprados(q) == 16 && clsPreco(q) == null && clsTotal(q) == 19 && clsXp(q) == 50
+    global.clsSv.botao(q, cx, 'dep', false, true); global.clsSv.botao(q, cx, 'comprar', false, false)
+    return fim && clsComprados(q) == 16 && clsDepXp(q) == 0 && global.clsSv.limite(q, 0) == 0
+  })())
+}
+
+// ---------- Retraining Manual ----------
 function stcRoda(server) {
   stOk = 0; stFalha = 0; stLinhas = []
   stTenta('classes: atributos', () => stcAtributos(server))
