@@ -1,3 +1,7 @@
 ["Horde Event"]
 	#How do players get notified of a horde event. 0: Off, 1: Chat, 2:Action Bar, 3:Title
 	eventNotifyMode = 3
+
+[Infection]
+	#Desligado: o visual da infecção é do pack (kubejs/startup_scripts/infeccao.js). O do mod tinge a tela inteira e pinta os outros seres vivos de vermelho.
+	playerInfectionVisuals = false
