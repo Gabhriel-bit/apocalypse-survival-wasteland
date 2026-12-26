@@ -11,5 +11,5 @@
 		{ item: { Count: 1b, id: "apotheosis:sigil_of_enhancement" } }
 		{ item: { Count: 1b, id: "apotheosis:epic_material" } }
 	]
-	title: "Relicário"
+	title: "Reliquary"
 }

@@ -25,7 +25,7 @@
 
 const TIER_DIAS_INICIO = [0, 30, 90, 180, 300]      // dia em que começa cada tier (1..5)
 const TIER_POR_CAPITULO = [[8, 5], [7, 4], [5, 3], [3, 2]]   // [capítulo concluído, tier]
-const TIER_NOMES = ['Refúgio', 'Fronteira', 'Ascensão', 'Cume', 'Pináculo', 'Abismo']
+const TIER_NOMES = ['Haven', 'Frontier', 'Ascent', 'Summit', 'Pinnacle', 'Abyss']
 const TIER_SORTE = [0, 2, 4, 6, 8, 10]   // tier 6 = NG+ (Protocolo Tier 6, lazaro.js)
 const TIER_MOD = 'apoc_tier_sorte'
 const $TierUUID = Java.loadClass('java.util.UUID')
@@ -88,11 +88,11 @@ function tierAtualiza(server, anunciar) {
     pd.putInt('apoc_tier', tier)
     if (anunciar && antes > 0) {
       let subiu = tier > antes
-      server.tell(Text.of((subiu ? '§6§l☣ O mundo ficou mais perigoso! ' : '§e☣ O tier do mundo baixou. ') +
-        '§r§dTier ' + tierTexto(tier) + '§7 — sorte +' + tierSorte(tier) +
-        ': afixos, gemas e chefes do Apotheosis mais raros.'))
+      server.tell(Text.of((subiu ? '§6§l☣ The world just got more dangerous! ' : '§e☣ The world tier dropped. ') +
+        '§r§dTier ' + tierTexto(tier) + '§7: luck +' + tierSorte(tier) +
+        (subiu ? ', with rarer Apotheosis affixes, gems and bosses.' : '.')))
       if (subiu) {
-        server.runCommandSilent('title @a subtitle {"text":"Tier do mundo ' + tierTexto(tier) + '","color":"light_purple"}')
+        server.runCommandSilent('title @a subtitle {"text":"World tier ' + tierTexto(tier) + '","color":"light_purple"}')
         server.runCommandSilent('title @a title {"text":"☣","color":"gold"}')
       }
     }
@@ -106,8 +106,8 @@ ServerEvents.loaded(event => { tierAtualiza(event.server, false) })
 
 PlayerEvents.loggedIn(event => {
   let tier = tierAtualiza(event.server, false)
-  event.player.tell(Text.of('§dTier do mundo ' + tierTexto(tier) + '§7 (sorte +' + tierSorte(tier) +
-    '). Sobe com os dias (30, 90, 180, 300) ou com o progresso no livro (capítulos 3, 5, 7 e 8).'))
+  event.player.tell(Text.of('§dWorld tier ' + tierTexto(tier) + '§7 (luck +' + tierSorte(tier) +
+    '). It goes up with the days (30, 90, 180, 300) or with your progress in the quest book (chapters 3, 5, 7 and 8).'))
 })
 
 PlayerEvents.respawned(event => { tierAplica(event.player, tierAtual(event.server)) })

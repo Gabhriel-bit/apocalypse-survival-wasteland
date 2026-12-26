@@ -114,10 +114,10 @@ function progPredios(server, player) {
   if (n <= visto) return
   pd.putInt('apoc_predios_visto', n)
   for (let i = visto; i < n; i++) {
-    if (Math.random() < PROG_PREDIO_CHANCE_PROJETO) progDaProjeto(player, 'Achado no prédio limpo')
+    if (Math.random() < PROG_PREDIO_CHANCE_PROJETO) progDaProjeto(player, 'Found in the cleared building')
   }
   PROG_PREDIOS.forEach(k => {
-    if (n >= k) progStage(player, 'predios_' + k, k + (k == 1 ? ' prédio limpo' : ' prédios limpos'))
+    if (n >= k) progStage(player, 'predios_' + k, k + (k == 1 ? ' building cleared' : ' buildings cleared'))
   })
 }
 
@@ -130,7 +130,7 @@ function progCidade(player) {
     let info = $ProgLostCities.lostCitiesImp.getLostInfo(player.level)
     if (info == null) return
     let c = info.getChunkInfo(Math.floor(player.x) >> 4, Math.floor(player.z) >> 4)
-    if (c != null && c.isCity()) progStage(player, 'cidade', 'Você chegou a uma cidade em ruínas')
+    if (c != null && c.isCity()) progStage(player, 'cidade', 'You reached a ruined city')
   } catch (e) {
     if (!progErroCidade) {
       console.error('[Apocalypse] progressão: falha ao consultar o Lost Cities: ' + e)
@@ -151,16 +151,16 @@ function progCiclo(server, player) {
     let dz = player.z - spawn.z
     let dist = Math.sqrt(dx * dx + dz * dz)
     PROG_EXPEDICAO.forEach(k => {
-      if (dist >= k) progStage(player, 'expedicao_' + k, 'Expedição: ' + k + ' blocos do spawn')
+      if (dist >= k) progStage(player, 'expedicao_' + k, 'Expedition: ' + k + ' blocks from spawn')
     })
   }
   let v = player.vehicle
   if (v != null) {
     let t = String(v.type)
-    if (t.indexOf('immersive_aircraft:') == 0) progStage(player, 'aviao', 'Primeiro voo')
-    if (t.indexOf('civilian_aviation:') == 0) progStage(player, 'aviao', 'Primeiro voo')
-    if (t.indexOf('civilian_aviation:bell') == 0) progStage(player, 'helicoptero', 'Primeiro voo de helicóptero')
-    if (t == 'car:car') progStage(player, 'veiculo', 'Pé na estrada')
+    if (t.indexOf('immersive_aircraft:') == 0) progStage(player, 'aviao', 'First flight')
+    if (t.indexOf('civilian_aviation:') == 0) progStage(player, 'aviao', 'First flight')
+    if (t.indexOf('civilian_aviation:bell') == 0) progStage(player, 'helicoptero', 'First helicopter flight')
+    if (t == 'car:car') progStage(player, 'veiculo', 'On the road')
   }
   // quest "Planta técnica": qualquer Projeto no inventário (o FTB Quests sem mod de filtro só aceita um item exato)
   if (!player.stages.has('projeto_1')) {
@@ -207,8 +207,8 @@ BlockEvents.rightClicked('radiotowers:radio_panel', event => {
   usados += k
   pd.putString('apoc_paineis', usados)
   let n = usados.split(';').length - 1
-  progStage(player, 'torre_1', 'Torre de rádio ativada (' + n + ')')
-  if (n >= 3) progStage(player, 'torre_3', '3 torres de rádio ativadas: o sinal pode ser triangulado')
+  progStage(player, 'torre_1', 'Radio tower activated (' + n + ')')
+  if (n >= 3) progStage(player, 'torre_3', '3 radio towers activated: the signal can be triangulated')
 })
 
 EntityEvents.spawned('radiotowers:airdropentity', event => {
@@ -219,7 +219,7 @@ EntityEvents.spawned('radiotowers:airdropentity', event => {
     if (p.level != e.level) return
     let dx = p.x - e.x
     let dz = p.z - e.z
-    if (dx * dx + dz * dz <= PROG_AIRDROP_RAIO * PROG_AIRDROP_RAIO) progStage(p, 'airdrop_1', 'Airdrop a caminho')
+    if (dx * dx + dz * dz <= PROG_AIRDROP_RAIO * PROG_AIRDROP_RAIO) progStage(p, 'airdrop_1', 'Airdrop on the way')
   })
 })
 
@@ -234,19 +234,19 @@ EntityEvents.death(event => {
 
 function progMorte(entity, player) {
   let tier = lootTierChampion(entity)
-  for (let t = 1; t <= tier && t <= 5; t++) progStage(player, 'elite_t' + t, t == tier ? 'Elite tier ' + t + ' abatida' : null)
+  for (let t = 1; t <= tier && t <= 5; t++) progStage(player, 'elite_t' + t, t == tier ? 'Tier ' + t + ' elite killed' : null)
   let fd = lootForgeData(entity)
   if (fd != null && fd.contains('apoth.boss')) {
-    progStage(player, 'apoth_boss', 'Boss do Apotheosis abatido')
+    progStage(player, 'apoth_boss', 'Apotheosis boss killed')
     progStage(player, 'apoth_miniboss', null)
     progStage(player, 'apoth_afixado', null)
-    progDaProjeto(player, 'Planta encontrada com o boss')
+    progDaProjeto(player, 'Blueprint found on the boss')
   } else if (fd != null && fd.contains('apoth.miniboss')) {
-    progStage(player, 'apoth_miniboss', 'Miniboss do Apotheosis abatido')
+    progStage(player, 'apoth_miniboss', 'Apotheosis miniboss killed')
     progStage(player, 'apoth_afixado', null)
-    if (Math.random() < PROG_MINIBOSS_CHANCE_PROJETO) progDaProjeto(player, 'Planta encontrada com o miniboss')
+    if (Math.random() < PROG_MINIBOSS_CHANCE_PROJETO) progDaProjeto(player, 'Blueprint found on the miniboss')
   } else if (lootTemAfixo(entity)) {
-    progStage(player, 'apoth_afixado', 'Mob afixado do Apotheosis abatido')
+    progStage(player, 'apoth_afixado', 'Mob with Apotheosis affix gear killed')
   }
 }
 

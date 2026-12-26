@@ -1,7 +1,7 @@
 {
   "weight": 100,
   "quality": 0,
-  "name": "Carniceiro",
+  "name": "Butcher",
   "chance": 0.01,
   "entities": [
     "minecraft:zombie",

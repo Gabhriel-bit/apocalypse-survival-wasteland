@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["6C2B196C54D7CF02"]
-			description: ["Forno de coque do TFMG: carvão vira coque."]
+			description: ["TFMG coke oven: coal becomes coke."]
 			id: "F955735BC77E8BB1"
 			rewards: [
 				{ id: "80504CF74E857F50", type: "xp", xp: 50 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "tfmg:coal_coke" }
 				type: "item"
 			}]
-			title: "Coque"
+			title: "Coke"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["F955735BC77E8BB1"]
-			description: ["Tijolos refratários para o alto-forno."]
+			description: ["Fireproof bricks for the blast furnace."]
 			id: "2D7F77F02BF5BA82"
 			rewards: [
 				{ id: "080961B44382E861", type: "xp", xp: 50 }
@@ -39,13 +39,13 @@
 				item: { Count: 1b, id: "tfmg:fireproof_bricks" }
 				type: "item"
 			}]
-			title: "Tijolos refratários"
+			title: "Fireproof bricks"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2D7F77F02BF5BA82"]
-			description: ["Saída e escotilha do alto-forno do TFMG."]
+			description: ["Output and hatch of the TFMG blast furnace."]
 			id: "0F008B8E59F1B01F"
 			rewards: [
 				{ id: "4573BEED87F84E58", type: "xp", xp: 80 }
@@ -62,13 +62,13 @@
 				item: { Count: 1b, id: "tfmg:blast_furnace_hatch" }
 				type: "item"
 			}]
-			title: "Alto-forno"
+			title: "Blast furnace"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0F008B8E59F1B01F"]
-			description: ["Aço do TFMG: munição pesada, máquinas e armas a partir do tier 2."]
+			description: ["TFMG steel: heavy ammo, machines and guns from tier 2 up."]
 			id: "36B89A8E1F62941E"
 			rewards: [
 				{ id: "9A7DD881C1ED2367", type: "xp", xp: 120 }
@@ -80,13 +80,13 @@
 				item: { Count: 1b, id: "tfmg:steel_ingot" }
 				type: "item"
 			}]
-			title: "Aço"
+			title: "Steel"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E"]
-			description: ["Bacia de fundição para moldar aço."]
+			description: ["A casting basin to shape steel."]
 			id: "931F78DF90ED3621"
 			rewards: [
 				{ id: "A66877A8D3EF2B86", type: "xp", xp: 60 }
@@ -97,13 +97,13 @@
 				item: { Count: 1b, id: "tfmg:casting_basin" }
 				type: "item"
 			}]
-			title: "Fundição"
+			title: "Casting"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["931F78DF90ED3621"]
-			description: ["Mecanismo de aço: peça das máquinas pesadas e das armas tier 2."]
+			description: ["Steel mechanism: a part of the heavy machines and of the tier 2 guns."]
 			id: "0A62710848F32148"
 			rewards: [
 				{ id: "3E2F87607A5CCF34", type: "xp", xp: 100 }
@@ -114,13 +114,13 @@
 				item: { Count: 1b, id: "tfmg:steel_mechanism" }
 				type: "item"
 			}]
-			title: "Mecanismo de aço"
+			title: "Steel mechanism"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0A62710848F32148"]
-			description: ["Projeto: Armas Tier 2 + aço + chapas de latão + liga de andesito na bancada = 2 kits. O Projeto não é gasto. Cada arma tier 2 gasta 1 kit na Gun Smith Table."]
+			description: ["Blueprint: Tier 2 Guns + steel + brass sheets + andesite alloy at the crafting table = 2 kits. The Blueprint is not consumed. Each tier 2 gun uses 1 kit at the Gun Smith Table."]
 			id: "008D3E3411C36628"
 			rewards: [
 				{ id: "DE4DC5F4A1CB39D7", type: "xp", xp: 80 }
@@ -131,13 +131,13 @@
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t2" }
 				type: "item"
 			}]
-			title: "Kit de Armeiro T2"
+			title: "Tier 2 Gunsmith Kit"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["008D3E3411C36628"]
-			description: ["Tier 2 (submetralhadoras e fuzis de assalto leves): aço + mecanismo de aço + mecanismo de precisão + chapa de latão + Kit de Armeiro T2. A tarefa aceita qualquer arma (o ícone é a AK-47)."]
+			description: ["Tier 2 (submachine guns and light assault rifles): steel + steel mechanism + precision mechanism + brass sheet + Tier 2 Gunsmith Kit. The task accepts any gun (the icon is the AK-47)."]
 			id: "119FF9194B6915F7"
 			rewards: [
 				{ id: "24AC77F96DC9AF71", type: "xp", xp: 250 }
@@ -155,13 +155,13 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Armas tier 2"
+			title: "Tier 2 guns"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E"]
-			description: ["O scanner de superfície acha jazidas de petróleo."]
+			description: ["The surface scanner finds oil deposits."]
 			id: "B17495DE6F139A5F"
 			rewards: [
 				{ id: "FC1F490EF179FFCC", type: "xp", xp: 60 }
@@ -172,13 +172,13 @@
 				item: { Count: 1b, id: "tfmg:surface_scanner" }
 				type: "item"
 			}]
-			title: "Prospecção"
+			title: "Prospecting"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["B17495DE6F139A5F"]
-			description: ["Base, manivela e martelo da bomba de petróleo."]
+			description: ["Base, crank and hammer of the pumpjack."]
 			id: "442277A38B96ED18"
 			rewards: [
 				{ id: "0CB5FF00D17D9E52", type: "xp", xp: 120 }
@@ -201,13 +201,13 @@
 				item: { Count: 1b, id: "tfmg:pumpjack_hammer" }
 				type: "item"
 			}]
-			title: "Cavalo de pau"
+			title: "Pumpjack"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["442277A38B96ED18"]
-			description: ["Um balde de petróleo cru."]
+			description: ["A bucket of crude oil."]
 			id: "179F08B3F62115CC"
 			rewards: [
 				{ id: "738886499EAA579C", type: "xp", xp: 80 }
@@ -219,13 +219,13 @@
 				item: { Count: 1b, id: "tfmg:crude_oil_bucket" }
 				type: "item"
 			}]
-			title: "Petróleo cru"
+			title: "Crude oil"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["179F08B3F62115CC"]
-			description: ["O controlador da torre de destilação pede o Projeto: Refinaria (não é gasto)."]
+			description: ["The distillation tower controller needs the Blueprint: Refinery (not consumed)."]
 			id: "AAE90DC635241530"
 			rewards: [
 				{ id: "6B5BC13A711D5812", type: "xp", xp: 200 }
@@ -242,13 +242,13 @@
 				item: { Count: 1b, id: "tfmg:steel_distillation_output" }
 				type: "item"
 			}]
-			title: "Refinaria"
+			title: "Refinery"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["AAE90DC635241530"]
-			description: ["Gasolina, diesel e querosene: carros, geradores e aviões."]
+			description: ["Gasoline, diesel and kerosene: cars, generators and planes."]
 			id: "161A725A5DEA5128"
 			rewards: [
 				{ id: "73687A28875C3276", type: "xp", xp: 150 }
@@ -273,13 +273,13 @@
 				item: { Count: 1b, id: "tfmg:kerosene_bucket" }
 				type: "item"
 			}]
-			title: "Combustíveis"
+			title: "Fuels"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["161A725A5DEA5128"]
-			description: ["Chapas de plástico (nafta + GLP)."]
+			description: ["Plastic sheets (naphtha + LPG)."]
 			id: "47D3E54D47FE5AE4"
 			rewards: [
 				{ id: "4E0DC54D34666E85", type: "xp", xp: 100 }
@@ -290,13 +290,13 @@
 				item: { Count: 1b, id: "tfmg:plastic_sheet" }
 				type: "item"
 			}]
-			title: "Plástico"
+			title: "Plastic"
 			x: 7.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E", "161A725A5DEA5128"]
-			description: ["Motor comum do TFMG: força rotacional a partir de combustível."]
+			description: ["TFMG regular engine: rotational force out of fuel."]
 			id: "07A309EC2739E02E"
 			rewards: [
 				{ id: "360FD31548F280DE", type: "xp", xp: 100 }
@@ -307,13 +307,13 @@
 				item: { Count: 1b, id: "tfmg:regular_engine" }
 				type: "item"
 			}]
-			title: "Motor a gasolina"
+			title: "Gasoline engine"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["07A309EC2739E02E"]
-			description: ["Mais força, mais consumo."]
+			description: ["More power, more fuel."]
 			id: "EDC802DDADF2AF98"
 			optional: true
 			rewards: [
@@ -325,13 +325,13 @@
 				item: { Count: 1b, id: "tfmg:radial_engine" }
 				type: "item"
 			}]
-			title: "Motor radial"
+			title: "Radial engine"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["EDC802DDADF2AF98"]
-			description: ["Motor de turbina a querosene."]
+			description: ["A turbine engine that runs on kerosene."]
 			id: "932A8BD585D350D2"
 			optional: true
 			rewards: [
@@ -343,13 +343,13 @@
 				item: { Count: 1b, id: "tfmg:turbine_engine" }
 				type: "item"
 			}]
-			title: "Turbina"
+			title: "Turbine"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["932A8BD585D350D2"]
-			description: ["Gerador do TFMG e motor elétrico."]
+			description: ["TFMG generator and electric motor."]
 			id: "1F1F22578D19CA4A"
 			rewards: [
 				{ id: "2DE436D06395392F", type: "xp", xp: 100 }
@@ -366,13 +366,13 @@
 				item: { Count: 1b, id: "tfmg:electric_motor" }
 				type: "item"
 			}]
-			title: "Gerador elétrico"
+			title: "Electric generator"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1F1F22578D19CA4A"]
-			description: ["Guarde a energia do gerador."]
+			description: ["Store the power of the generator."]
 			id: "906AB1ED9B0E2DA3"
 			optional: true
 			rewards: [
@@ -384,13 +384,13 @@
 				item: { Count: 1b, id: "tfmg:accumulator" }
 				type: "item"
 			}]
-			title: "Acumulador"
+			title: "Accumulator"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E"]
-			description: ["Lingotes de chumbo e de alumínio do TFMG."]
+			description: ["TFMG lead and aluminum ingots."]
 			id: "72EC36CD744C68DC"
 			rewards: [
 				{ id: "0C92C8A8EC5328D0", type: "xp", xp: 60 }
@@ -407,13 +407,13 @@
 				item: { Count: 1b, id: "tfmg:aluminum_ingot" }
 				type: "item"
 			}]
-			title: "Chumbo e alumínio"
+			title: "Lead and aluminum"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["72EC36CD744C68DC"]
-			description: ["Ferro fundido sem Blaze Burner: misturador (ferro + 2 carvões + areia) ou infusor metalúrgico."]
+			description: ["Cast iron without a Blaze Burner: mixer (iron + 2 coal + sand) or metallurgic infuser."]
 			id: "C9778266E10F2058"
 			rewards: [
 				{ id: "20C25A733BC76310", type: "xp", xp: 60 }
@@ -424,13 +424,13 @@
 				item: { Count: 1b, id: "tfmg:cast_iron_ingot" }
 				type: "item"
 			}]
-			title: "Ferro fundido"
+			title: "Cast iron"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["C9778266E10F2058"]
-			description: ["Concreto com vergalhão: a melhor muralha contra horda."]
+			description: ["Concrete with rebar: the best wall against a horde."]
 			id: "85BD40AB8117D258"
 			rewards: [
 				{ id: "93481DF23256D9A9", type: "xp", xp: 100 }
@@ -442,13 +442,13 @@
 				item: { Count: 1b, id: "tfmg:rebar_concrete" }
 				type: "item"
 			}]
-			title: "Concreto armado"
+			title: "Reinforced concrete"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["85BD40AB8117D258"]
-			description: ["Lítio para baterias e cargas."]
+			description: ["Lithium for batteries and charges."]
 			id: "6CA33D00DCFE939E"
 			optional: true
 			rewards: [
@@ -460,11 +460,11 @@
 				item: { Count: 1b, id: "tfmg:lithium_ingot" }
 				type: "item"
 			}]
-			title: "Lítio"
+			title: "Lithium"
 			x: 4.5d
 			y: 4.5d
 		}
 	]
-	subtitle: ["The Factory Must Grow: aço, petróleo e motores"]
-	title: "3 · Aço e Petróleo"
+	subtitle: ["The Factory Must Grow: steel, oil and engines"]
+	title: "3 · Steel and Oil"
 }

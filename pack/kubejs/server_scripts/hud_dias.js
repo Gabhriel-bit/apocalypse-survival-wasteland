@@ -101,7 +101,7 @@ function paintDay(player, day, efeitos) {
   player.paint({
     apoc_dia: {
       type: 'text',
-      text: '§eDia §f' + day,
+      text: '§eDay §f' + day,
       alignX: 'right',
       alignY: 'top',
       x: -6,
@@ -151,13 +151,13 @@ function hudLinhas(server) {
   const b = difBonusAtual(server)
   const tier = tierAtual(server)
   const lines = [
-    '§eDia §f' + day,
-    next == day ? '§4§lHORDA HOJE À NOITE!' : '§cPróxima horda: §fdia ' + next,
-    '§7Zumbis: §f+' + Math.round(b[0] * 100) + '% vida +' + Math.round(b[1] * 100) + '% dano'
+    '§eDay §f' + day,
+    next == day ? '§4§lHORDE TONIGHT!' : '§cNext horde: §fday ' + next,
+    '§7Zombies: §f+' + Math.round(b[0] * 100) + '% health +' + Math.round(b[1] * 100) + '% damage'
   ]
   const dif = hudDificuldadeIM(server)
-  if (dif != null) lines.push('§6Dificuldade: §f' + dif.toFixed(1))
-  lines.push('§dTier ' + tierTexto(tier) + ' §7(sorte +' + tierSorte(tier) + ')')
+  if (dif != null) lines.push('§6Difficulty: §f' + dif.toFixed(1))
+  lines.push('§dTier ' + tierTexto(tier) + ' §7(luck +' + tierSorte(tier) + ')')
   return { day: day, lines: lines }
 }
 

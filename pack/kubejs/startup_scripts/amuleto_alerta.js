@@ -19,15 +19,15 @@ const AMULETO_CATEGORIA = 'apocalypse:amuleto'
 
 StartupEvents.registry('item', event => {
   event.create('amuleto_alerta')
-    .displayName('Amuleto de Alerta')
+    .displayName('Caution Charm')
     .texture('kubejs:item/amuleto_alerta')
     .maxStackSize(1)
     .rarity('uncommon')
     .tag('curios:charm')
-    .tooltip('§7Microfone, fotocélula e uma válvula: sente o que os zumbis sentem.')
-    .tooltip('§bNo slot de Amuleto (Curios): §fmostra o painel Caution / Noise / Light.')
-    .tooltip('§8Sem ele equipado o painel fica escondido. Só 1 por jogador.')
-    .tooltip('§8Aceita raridade, afixos, sockets e gemas do Apotheosis (Mesa de Reforja).')
+    .tooltip('§7A microphone, a photocell and a tube: it senses what zombies sense.')
+    .tooltip('§bIn a Charm slot (Curios): §fshows the Caution / Noise / Light panel.')
+    .tooltip('§8The panel stays hidden without it. Only 1 per player.')
+    .tooltip('§8Takes Apotheosis rarity, affixes, sockets and gems (Reforging Table).')
 })
 
 const AM = {

@@ -1,7 +1,7 @@
 {
   "weight": 100,
   "quality": 0,
-  "name": "Alfa Mutante",
+  "name": "Mutant Alpha",
   "chance": 0.02,
   "entities": [
     "mutantszombies:zombie_brute",

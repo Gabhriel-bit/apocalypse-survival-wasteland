@@ -29,7 +29,7 @@ ForgeEvents.onEvent('blusunrize.immersiveengineering.api.multiblocks.MultiblockH
       }
     }
     event.setCanceled(true)
-    player.tell(Text.of('§cA Escavadeira precisa do Projeto: Escavadeira no inventário (não é gasto).'))
+    player.tell(Text.of('§cThe Excavator needs the Blueprint: Excavator in your inventory (not consumed).'))
   } catch (e) {
     console.error('[Apocalypse] gate da escavadeira: ' + e)
   }

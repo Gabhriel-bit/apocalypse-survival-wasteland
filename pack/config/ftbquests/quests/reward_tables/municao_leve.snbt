@@ -9,5 +9,5 @@
 		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:357mag" } }, count: 16 }
 		{ item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:556x45" } }, count: 30 }
 	]
-	title: "Caixa de munição leve"
+	title: "Light ammo crate"
 }

@@ -8,6 +8,23 @@
 O que faltou na 26.12.6.0: tudo o que o jogador vê em inglês, página do CurseForge atualizada e os fornos do Iron Furnaces
 testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam valendo.
 
+### Tudo o que o jogador vê em inglês
+- **Quests:** os 13 capítulos (279 quests), os títulos das tarefas e as tabelas de recompensa. As chaves do gerador, que dão
+  os IDs, não mudaram: o progresso dos mundos continua.
+- **Itens próprios:** nomes e dicas. Os principais: Amuleto de Alerta → **Caution Charm**, Núcleo Mutante → Mutant Core,
+  Projeto: X → Blueprint: X, Kit de Armeiro T2 → Tier 2 Gunsmith Kit, Kit de Coleta → Sampling Kit, Amostra-Mãe → Mother
+  Sample, Cura Definitiva → Definitive Cure, Sinalizador → Last Dawn Beacon, Bloco de Motor Sucateado → Scrapped Engine Block.
+- **Painel de dias:** "Day / Next horde / Zombies / Difficulty / Tier". Os tiers do mundo são Haven, Frontier, Ascent, Summit,
+  Pinnacle e Abyss.
+- **Chat, títulos, barra do chefe e telas:** progressão, tier do mundo, Projeto Lázaro (Patient Zero, The Last Dawn), Ammo
+  Refill Card, Player Statistics, JEI e os minibosses do Apotheosis (Butcher e Mutant Alpha).
+- **Lost Souls e Lost Cities:** mensagens dos prédios e descrição do perfil do mundo. Em mundo antigo, as mensagens que o pack
+  tinha gravado em português são trocadas ao carregar; o que o dono do servidor mudou fica como está.
+- Itens que já existiam com texto gravado neles (bússola do sinal, arma revestida) ficam com o texto antigo até serem usados
+  ou refeitos. O `pt_br.json` continua como tradução.
+- **Verificador:** `scripts/confere_ingles.py` lê o que aparece no jogo e falha se achar português (0 textos de 2.452; na
+  26.12.6.0 eram 888).
+
 ## 26.12.6.0 — beta (25/12/2026)
 
 Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
