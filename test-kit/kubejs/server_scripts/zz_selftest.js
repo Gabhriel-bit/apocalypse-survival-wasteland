@@ -529,6 +529,30 @@ function stFaseB(server, fake) {
   stCheck('fase B: as 4 peças-chave saem no loot (oficina, laboratório, militar, destroço, airdrop)', faltaPeca.length == 0, 'faltou: ' + faltaPeca.join(', '))
 }
 
+// ---------- estatísticas do jogador ----------
+// Todas as estatísticas da lista precisam de um valor válido (a tela mostraria "-" no lugar de uma que falhou).
+function stEstatisticas(server, fake) {
+  var r = estCalcula(fake, server)
+  var faltam = [], ruins = [], n = 0
+  global.ESTATISTICAS.GRUPOS.forEach(g => g.itens.forEach(it => {
+    if (it[2] == 'a') return
+    n++
+    var v = r[it[0]]
+    if (v === undefined) faltam.push(it[0])
+    else if (typeof v == 'number' ? !isFinite(v) : /NaN|undefined|null/.test(String(v))) ruins.push(it[0] + '=' + v)
+  }))
+  stCheck('estatísticas: as ' + n + ' do servidor têm valor', faltam.length == 0 && ruins.length == 0, 'faltam: ' + faltam.join(', ') + ' | ruins: ' + ruins.join(', '))
+  stCheck('estatísticas: valores de um jogador novo', Math.round(r.velocidade) == 100 && r.critico == 5 && r.dano_critico == 150 && r.cura == 100 && r.bala == 'No gun',
+    JSON.stringify([r.velocidade, r.critico, r.dano_critico, r.cura, r.bala]))
+  var arm = fake.getAttribute(ST_Attributes.ARMOR)
+  var antes = arm.getBaseValue()
+  arm.setBaseValue(10)
+  var r2 = estCalcula(fake, server)
+  arm.setBaseValue(antes)
+  stCheck('estatísticas: 10 de armadura barram 50% de um golpe de 10', Math.abs(r2.reducao - 50) < 0.1, 'deu ' + r2.reducao)
+  console.info('[SELFTEST] estatísticas: ' + JSON.stringify(r))
+}
+
 function stResumo(nome) {
   var total = stOk + stFalha
   if (stFalha == 0) console.info('SELFTEST OK ' + total + '/' + total + ' (' + nome + ')')
@@ -545,6 +569,7 @@ function stRodaTudo(server, nome) {
   stTenta('zonas', () => stZonas(server))
   stTenta('aeronaves', () => stAeronaves())
   stTenta('fase B', () => stFaseB(server, stFake(server)))
+  stTenta('estatísticas', () => stEstatisticas(server, stFake(server)))
   stResumo(nome)
 }
 

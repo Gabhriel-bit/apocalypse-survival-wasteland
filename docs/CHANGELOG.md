@@ -168,6 +168,26 @@ por dias não mudou.
 - Estruturas do Nolando só em chunks novos. Blocos reforçados que já existem continuam reforçados; o reforçador só
   não reforça mais paredes. O "Cozinha automática" (Slice & Dice) sumiu do livro; itens dos mods removidos somem.
 
+### Estatísticas do jogador: botão no inventário
+
+Pedido do dono: um botão no inventário com todas as estatísticas do jogador, cada linha no formato
+`[!] Nome da estatística  Valor` (com `%` quando for porcentagem), e o `[!]` explicando para que ela serve.
+- **Onde:** botão de gráfico (20x18) no inventário e na tela do Curios, no lugar do livro de receitas do vanilla (ou ao
+  lado dele, se estiver na tela). O inventário do criativo não tem o botão.
+- **O que mostra:** 74 estatísticas em 7 categorias (Combat, Ranged, Defense, Body, Survival, Utility, Progress), com
+  rolagem e um botão por categoria. Tudo em inglês. Valor verde = melhor que o valor base, vermelho = pior.
+- **Botão antigo:** o de atributos do Apothic Attributes (10x10, em cima do boneco) foi desligado em
+  `config/attributeslib.cfg` (`Enable Attributes GUI = false`), para não haver dois botões com a mesma função. Ele só
+  mostrava atributos, sem unidade e com nomes técnicos, e não dá para acrescentar temperatura, sede, abates etc. nele.
+  Os atributos dos mods continuam iguais: só a janela saiu. As fórmulas de combate do arquivo são as padrões do mod.
+- **Caution, Noise e Light** só têm valor com o Amuleto de Alerta equipado, a mesma regra do painel do Mob Senses.
+- **Days Survived** conta os dias do calendário desde a última morte (`apoc_vida` nos dados do servidor). Em mundos
+  que já existiam, o começo da vida atual é estimado pela estatística do vanilla.
+- **Como foi feito:** sem mod novo. `startup_scripts/estatisticas.js` (lista, textos e botão),
+  `server_scripts/estatisticas.js` (valores; o cliente não conhece alguns atributos, como dano e repulsão),
+  `client_scripts/estatisticas.js` (tela do LDLib), `scripts/gen_estatisticas_art.py` (texturas na paleta do pack
+  Interface, sem depender dele). O autoteste do servidor confere que todas têm valor.
+
 ### Torre de Monitoramento: defesa automática de base com as armas do TaCZ
 - **Máquina nova** `kubejs:torre_monitoramento`, **Monitoring Tower** (Multiblocked2 + KubeJS, sem jar novo;
   `docs/TORRE.md`): 4 suportes laterais (N, E, S, W), cada um com uma arma do TaCZ posta na GUI e desenhada no suporte (modelo 3D da própria
