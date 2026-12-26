@@ -2,9 +2,9 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "estradas_mortas"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "immersive_aircraft:biplane"
-	id: "A9575715E76C09D1"
+	id: "29575715E76C09D1"
 	order_index: 4
 	quest_links: [ ]
 	quests: [
@@ -18,13 +18,13 @@
 			shape: "gear"
 			tasks: [{
 				count: 1L
-				id: "98AD30EE3E7BA737"
+				id: "18AD30EE3E7BA737"
 				item: { Count: 1b, id: "car:car_workshop" }
 				type: "item"
 			},
 			{
 				count: 8L
-				id: "E780AE22C3E873E5"
+				id: "6780AE22C3E873E5"
 				item: { Count: 1b, id: "car:car_workshop_outter" }
 				type: "item"
 			}]
@@ -35,9 +35,9 @@
 		{
 			dependencies: ["1A6CA4D004AA5451"]
 			description: ["3-cylinder engine in the Mechanical Crafter: Scrapped Engine Block + 3 cylinders + 2 spark plugs + a TFMG crankshaft. The block has no recipe: look for it in workshops and factories, gas stations and city buildings."]
-			id: "D25B7F8925D31E01"
+			id: "525B7F8925D31E01"
 			rewards: [
-				{ id: "FA0279EB56D6CEDF", type: "xp", xp: 150 }
+				{ id: "7A0279EB56D6CEDF", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
@@ -50,16 +50,16 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["D25B7F8925D31E01"]
+			dependencies: ["525B7F8925D31E01"]
 			description: ["At the workshop: a body (the wooden one is the cheapest), its wheels (rubber + steel sheet, or a Used Tire), engine, tank and battery. Drive: Alt+R starts the engine, Alt+B honks, Alt+I opens the car (WASD to drive). A repair kit fixes it. The SUV only takes big wheels, which climb a full block."]
-			id: "BADD7A6FEF03121D"
+			id: "3ADD7A6FEF03121D"
 			rewards: [
-				{ id: "8BA08F54AE970586", type: "xp", xp: 250 }
+				{ id: "0BA08F54AE970586", type: "xp", xp: 250 }
 				{ id: "6C6CF4029C17F417", table_id: 425786934263314130L, type: "random" }
 			]
 			shape: "hexagon"
 			tasks: [{
-				id: "D8855D681D7BBA02"
+				id: "58855D681D7BBA02"
 				stage: "veiculo"
 				title: "Drive a car"
 				type: "gamestage"
@@ -69,11 +69,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["BADD7A6FEF03121D"]
+			dependencies: ["3ADD7A6FEF03121D"]
 			description: ["The UCM pump takes TFMG gasoline and diesel (pipe or bucket). The canister carries fuel to a car stranded far from the pump."]
-			id: "D17F12717E509B96"
+			id: "517F12717E509B96"
 			rewards: [
-				{ id: "BFAE8BD975654F11", type: "xp", xp: 100 }
+				{ id: "3FAE8BD975654F11", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
@@ -83,7 +83,7 @@
 			},
 			{
 				count: 1L
-				id: "CAA9F6E6E13DD94F"
+				id: "4AA9F6E6E13DD94F"
 				item: { Count: 1b, id: "car:canister" }
 				type: "item"
 			}]
@@ -92,16 +92,16 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["D17F12717E509B96"]
+			dependencies: ["517F12717E509B96"]
 			description: ["Two 3-cylinder engines + an Electronic Injection Module (loot only: laboratories, military base, factories) + a TFMG turbo, in the Mechanical Crafter. The truck engine uses an Engine Block, 4 diesel cylinders, a transmission and the module."]
-			id: "8E8A9C3702FA7D17"
+			id: "0E8A9C3702FA7D17"
 			optional: true
 			rewards: [
-				{ id: "80A1DEE831920EFA", type: "xp", xp: 200 }
+				{ id: "00A1DEE831920EFA", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
-				id: "FD93E038482D34E4"
+				id: "7D93E038482D34E4"
 				item: { Count: 1b, id: "car:engine_6_cylinder" }
 				type: "item"
 			}]
@@ -112,7 +112,7 @@
 		{
 			dependencies: ["161A725A5DEA5128"]
 			description: ["Immersive Aircraft parts. The engine needs a TFMG spark plug and cast iron."]
-			id: "A4B0493BB39AC196"
+			id: "24B0493BB39AC196"
 			rewards: [
 				{ id: "71679F8E794299B8", type: "xp", xp: 80 }
 			]
@@ -125,7 +125,7 @@
 			},
 			{
 				count: 1L
-				id: "8343DED1C2B745B4"
+				id: "0343DED1C2B745B4"
 				item: { Count: 1b, id: "immersive_aircraft:engine" }
 				type: "item"
 			}]
@@ -134,7 +134,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["A4B0493BB39AC196"]
+			dependencies: ["24B0493BB39AC196"]
 			description: ["A propeller and a sail."]
 			id: "78E36DB90C60C3EC"
 			rewards: [
@@ -161,7 +161,7 @@
 			description: ["A biplane to cross the map."]
 			id: "127F568D59F61225"
 			rewards: [
-				{ id: "D22CADFA3819413E", type: "xp", xp: 150 }
+				{ id: "522CADFA3819413E", type: "xp", xp: 150 }
 				{ id: "50D20BF2F36DD298", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
@@ -183,7 +183,7 @@
 				{ id: "1B494DC89AD3499C", table_id: 816122485026931955L, type: "random" }
 			]
 			tasks: [{
-				id: "A5B8E8B7F8F91C05"
+				id: "25B8E8B7F8F91C05"
 				stage: "aviao"
 				title: "Fly an aircraft"
 				type: "gamestage"
@@ -211,12 +211,12 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["7B5F55753E338E30", "FDB4237AE79606DD"]
+			dependencies: ["7B5F55753E338E30", "7DB4237AE79606DD"]
 			description: ["Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and IE steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house."]
 			id: "04CA06E8EB382387"
 			rewards: [
-				{ id: "E2F97860A9538A22", type: "xp", xp: 100 }
-				{ id: "9E0F8F2F759A61A3", item: { Count: 1b, id: "kubejs:kit_rotor_militar" }, type: "item" }
+				{ id: "62F97860A9538A22", type: "xp", xp: 100 }
+				{ id: "1E0F8F2F759A61A3", item: { Count: 1b, id: "kubejs:kit_rotor_militar" }, type: "item" }
 			]
 			tasks: [{
 				count: 2L
@@ -226,7 +226,7 @@
 			},
 			{
 				count: 1L
-				id: "F8D22AC5D8183BDE"
+				id: "78D22AC5D8183BDE"
 				item: { Count: 1b, id: "immersive_aircraft:sturdy_pipes" }
 				type: "item"
 			}]
@@ -240,11 +240,11 @@
 			id: "7119074A83B2E87E"
 			rewards: [
 				{ id: "651CA140674DDD38", type: "xp", xp: 300 }
-				{ id: "CB3024A4A13D3216", table_id: 816122485026931955L, type: "random" }
+				{ id: "4B3024A4A13D3216", table_id: 816122485026931955L, type: "random" }
 			]
 			shape: "hexagon"
 			tasks: [{
-				id: "A4EDF8F605DCA3C2"
+				id: "24EDF8F605DCA3C2"
 				stage: "helicoptero"
 				title: "Fly a helicopter"
 				type: "gamestage"
@@ -256,14 +256,14 @@
 		{
 			dependencies: ["7B5F55753E338E30"]
 			description: ["Go 2,000 blocks away from spawn."]
-			id: "8C8FFEAE5C47010F"
+			id: "0C8FFEAE5C47010F"
 			rewards: [
 				{ id: "581CA35E8AA8E3EC", type: "xp", xp: 250 }
-				{ id: "B85149AA636E51F1", table_id: 77074627911370346L, type: "random" }
+				{ id: "385149AA636E51F1", table_id: 77074627911370346L, type: "random" }
 			]
 			shape: "hexagon"
 			tasks: [{
-				id: "C3969EED6098B203"
+				id: "43969EED6098B203"
 				stage: "expedicao_2000"
 				title: "2,000 blocks from spawn"
 				type: "gamestage"

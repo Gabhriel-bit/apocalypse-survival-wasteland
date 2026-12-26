@@ -10,6 +10,20 @@ Arquivos:
 Todo o texto das quests está em inglês desde a 26.12.6.1 (`scripts/confere_ingles.py` confere). Os stages são do KubeJS (tags de entidade) e o FTB Quests lê os mesmos
 (o provedor padrão do FTB Library também usa tags de entidade), então as tarefas "gamestage" funcionam sem mod extra.
 
+## Atualizar um mundo para a 26.12.7.0 sem perder quests
+
+Até a 26.12.6.1 o FTB Quests sorteava 544 ids do livro, e os sorteados só existem no `config/ftbquests/quests` daquela
+instalação. Sem uma cópia dessa pasta, feita **antes** de atualizar, não dá para saber de que quest era cada id do mundo.
+
+1. Feche o jogo ou o servidor e faça backup do mundo.
+2. Copie `config/ftbquests/quests` da instalação (no servidor, a do servidor; num mundo local, a da instância) para fora dela.
+3. Atualize o pack **sem abrir o mundo**.
+4. Confira a conta, na pasta do repositório: `python -I scripts/migra_quests.py --livro-velho CÓPIA --livro-novo pack/config/ftbquests/quests --mundo PASTA_DO_MUNDO`
+5. Repita com `--grava`. O progresso original fica em `<mundo>/ftbquests-antes`; para desfazer, ponha essa pasta de volta como `ftbquests`.
+
+Uma vez por mundo: a segunda vez é recusada. Sem a migração o mundo abre normalmente, mas parte das quests concluídas volta
+ao começo e algumas recompensas podem ser pegas de novo.
+
 ## Capítulos
 
 | # | Capítulo | Quests (opcionais) | Horas estimadas | Conclusão |

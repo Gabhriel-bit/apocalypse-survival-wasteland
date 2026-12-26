@@ -106,63 +106,63 @@ hash = "9ca37fa86fd711731b51a80ff926f718f4777c98243a5578adefa01f6aa8703d"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "dad883f7014848c32c9375db653a9b883772fb474766dbefe4597d2c9ef0fd28"
+hash = "0800bc39112f98837fb83a5e55ec9e58f3e63ff52aca507f670a389160adc5c4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/a_rede.snbt"
-hash = "ceabdd3ce474bc89bedf22ba2d26e510244881cfabdbeb082b061d6f6b3a86e1"
+hash = "11aa0289ff3917a6d86801c82107e1ffbc44f5188f16bd7f6518d46499c0f426"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/aco_petroleo.snbt"
-hash = "4f6b3baf3d905e5dbe11c57a26d06283472e58098bda04ec3e8ee9f882d53f14"
+hash = "93eb48142017321c1e3ea9751521ef986e11235bd0d648ffde0bcf9ce619c6c6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/catadores.snbt"
-hash = "2587f76446957778bab66c8a3dc17cf7bc768af4ca2026ea654348f9f883afd7"
+hash = "016e5c2b5055f4152fd4be7ecbbedce8c336506d180b2aea127a3ca1832090ee"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/dia_zero.snbt"
-hash = "dff5bacd0ccf813cd735fb7e7c6a78a93b6303ab4958b0ab253d23ca78d21861"
+hash = "3ab75e504fb1c444c911c9c9181f8f8a56d158b1f5ec5a87194389b752984f0e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engenharia_guerra.snbt"
-hash = "7d290ec9b7cc3dd3ecd1455952f6ab09d85304c19cff465e5599c011b79fb29e"
+hash = "9327386426bb1f7332d5fd451975ee0782ab1ed52e5068eaaa2ab08eff3f8cd7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engrenagens.snbt"
-hash = "a86171b5d0b1def54156293ff050eff29ce6963ee85330ca1a1f7c2e5e24d5a6"
+hash = "37620eee0c93c9051fec2c95a2d64fd94c411d75b23125c1ec09bc15ac5ee42c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/estradas_mortas.snbt"
-hash = "fa68a455a98f68a5310d52dfcf836cc74337eb05b7ba082891f3004de2392b5f"
+hash = "0ab9eb52889cff3393e39bc1a4ba1efcb38f1cfd7f32bbac6ec6614a9d13c5a5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fortaleza.snbt"
-hash = "b812a687c3f0ea1e4002bce91c87636c0dfbc904c9823f74dbea5f6c3da849d1"
+hash = "5619f01c5d1fe9e2a8d321896e1af385ee96dc06b50ed43d1cbb90fa8b92fccc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/laboratorio.snbt"
-hash = "22401905e566a5e2d631b11efd4f96661b0059a2599b86660fbb52142abb9bf9"
+hash = "520ec689a5b00d949da1e52797118fa914cc2865ba7f39fda40047acd75968f0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mineracao_infinita.snbt"
-hash = "c441ff3067c10b0a8be4463ab1bf497ce1b02c84500ef749e8cea581af650c55"
+hash = "0e803435bca33f0cf4ed455d1eee57ae75574f3420afeb05d94fab9b454bd4a5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/paciente_zero.snbt"
-hash = "a328eb162183e58cd0707af2fc882e043fca73d637098857d5ce7e9a212fb4ce"
+hash = "cb8dc8361d541704a093c62075a32a1c38edc4a4f52f368898b6817465bde5f0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/projeto_lazaro.snbt"
-hash = "8502bc3b2b68e9f233cc984e8f37063433165af9a26588043709b70c69f600c4"
+hash = "53aed9353b3ba063d56e2cab24408e03f13e303b31a3dc08813826c9e2f896e6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/referencia.snbt"
-hash = "03c2263f6490430848dbcf4ed3e23b11458abaf6c0fddddf28fb785f8a16e356"
+hash = "3f46071143f54e7e6dfd880505639541bbf343b488102c870683dc57d2eb3acd"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
-hash = "ce4b803182e6cc1eadbff82f8cb5a760b05cdf299482d04beaac948edfd4ee08"
+hash = "e65fe1170eed3f2da2675fbb8b5dd529096760225a41895fb208c9c9652641d1"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/apotheosis.snbt"
