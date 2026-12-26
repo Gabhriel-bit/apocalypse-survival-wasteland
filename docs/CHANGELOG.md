@@ -5,7 +5,21 @@
 
 ## 26.12.7.0 — beta (em desenvolvimento)
 
-Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0. Ainda sem mudanças no pack.
+Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
+
+### Carne podre com 13 usos
+- **Fornalha** (e fornos do Iron Furnaces): 1 carne → 1 couro.
+- **Bancada:** 3 carnes → 2 farinhas de osso; 2 carnes + 1 linha → 2 velas; 1 carne + 1 graveto → 2 tochas.
+- **Create:** Millstone, 1 carne → 50% de 1 linha; Crushing Wheels, 1 carne → 1 farinha de osso + 25% de 1 osso; Mixer
+  aquecido, 4 carnes + 250 mB de água → 2 slimeballs; Mixer, 8 carnes + 1 carvão vegetal + 1 pó de enxofre (de qualquer
+  mod) → 2 pólvoras.
+- **Immersive Engineering:** Coke Oven, 4 carnes → 1 carvão vegetal + 250 mB de creosoto; Squeezer, 1 carne → 60 mB de óleo
+  vegetal; Fermenter, 1 carne → 60 mB de etanol.
+- **Mekanism:** Crusher, 1 carne → 2 Bio Fuel; Chemical Injection Chamber, 1 carne + cloreto de hidrogênio → 2 couros.
+- A farinha de osso só sai na bancada: o Mixer do Create também executa receitas sem forma, e com 3 carnes na bacia ela
+  passaria na frente do Spider Eye, da slimeball e da pólvora (`kubejs/server_scripts/carne_podre.js`).
+- Spider Eye (Create) e Cultura Viral (Lázaro) continuam iguais.
+- **Autoteste novo:** `apoc_selftest_carne` monta as máquinas, deixa rodar e conta a saída. Entrou na bateria.
 
 ## 26.12.6.1 — beta (26/12/2026)
 

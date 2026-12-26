@@ -23,6 +23,10 @@ log: SELFTEST (OK|FAIL) .*\(drone\) | 90
 kubejs custom_command apoc_selftest_fornos
 log: SELFTEST (OK|FAIL) .*\(fornos\) | 90
 
+# --- carne podre: as 13 receitas nas máquinas de verdade, chances em 512 repetições, Spider Eye e Cultura Viral (~58 s)
+kubejs custom_command apoc_selftest_carne
+log: SELFTEST (OK|FAIL) .*\(carne\) | 150
+
 # --- Iron Furnaces: o forno de ferro funde de verdade (160 ticks por item)
 setblock 4 -60 0 minecraft:air
 setblock 4 -60 0 ironfurnaces:iron_furnace => Changed the block
