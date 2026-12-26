@@ -106,59 +106,59 @@ hash = "9ca37fa86fd711731b51a80ff926f718f4777c98243a5578adefa01f6aa8703d"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "3d33b80f07381b3a49d469bc655158fc019cdcf538a167a7c785e21be5bfc558"
+hash = "dad883f7014848c32c9375db653a9b883772fb474766dbefe4597d2c9ef0fd28"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/a_rede.snbt"
-hash = "21dd134a3c59af9e8bfc533a16a968745ab7112fd1a87bfce622fbdc8c8759f6"
+hash = "ceabdd3ce474bc89bedf22ba2d26e510244881cfabdbeb082b061d6f6b3a86e1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/aco_petroleo.snbt"
-hash = "e1f162716a3b042c75845a7689920a69bf1be74c3d4738c5faf68ff475c0ec33"
+hash = "4f6b3baf3d905e5dbe11c57a26d06283472e58098bda04ec3e8ee9f882d53f14"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/catadores.snbt"
-hash = "2286d8d4811e2841c926cf6866a43f8d503b5f860c9b668eeb199d2bd3a892a2"
+hash = "2587f76446957778bab66c8a3dc17cf7bc768af4ca2026ea654348f9f883afd7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/dia_zero.snbt"
-hash = "5ed260225e37bd0de65303fb707815d3b08b86067548529d481e1d46634932fd"
+hash = "dff5bacd0ccf813cd735fb7e7c6a78a93b6303ab4958b0ab253d23ca78d21861"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engenharia_guerra.snbt"
-hash = "9b5a083c3457703a91aa52e7e023b0a65ebe76a0f90a558aa0d51ee7a5103d5a"
+hash = "7d290ec9b7cc3dd3ecd1455952f6ab09d85304c19cff465e5599c011b79fb29e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engrenagens.snbt"
-hash = "889c3a357894d06076580979b69d10eb342239964fcc7e70f9fa425262fbddb8"
+hash = "a86171b5d0b1def54156293ff050eff29ce6963ee85330ca1a1f7c2e5e24d5a6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/estradas_mortas.snbt"
-hash = "d4cc32b28b7a3783865565855c0fefeec9f45ac090a05516ca1762f22ed6461e"
+hash = "fa68a455a98f68a5310d52dfcf836cc74337eb05b7ba082891f3004de2392b5f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fortaleza.snbt"
-hash = "c04560cf552fa97a8e6d4b54f06f4c814afa3e68997b676e9244f66045162709"
+hash = "b812a687c3f0ea1e4002bce91c87636c0dfbc904c9823f74dbea5f6c3da849d1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/laboratorio.snbt"
-hash = "899de408a09de24b5286c14970e8307ed965f9a4aee9c9b1f73be87b54b72952"
+hash = "22401905e566a5e2d631b11efd4f96661b0059a2599b86660fbb52142abb9bf9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mineracao_infinita.snbt"
-hash = "d002b8a7742cca839588598d8aa5ec2ada75c10bbcfcc5410c1e267eca6c9a5a"
+hash = "c441ff3067c10b0a8be4463ab1bf497ce1b02c84500ef749e8cea581af650c55"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/paciente_zero.snbt"
-hash = "89b5b1dca5ff927c215e2a5dc949aef60dd2662545dc70d713f154bad5bf47bc"
+hash = "a328eb162183e58cd0707af2fc882e043fca73d637098857d5ce7e9a212fb4ce"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/projeto_lazaro.snbt"
-hash = "86ef173d7c48588d59a2c871fc5b9bbdbcc70416ca67599daaf853ba98e83533"
+hash = "8502bc3b2b68e9f233cc984e8f37063433165af9a26588043709b70c69f600c4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/referencia.snbt"
-hash = "341c4ba00a786fb2827e9b9e8a6c27868e71da80633aa3a831799e6e89585536"
+hash = "03c2263f6490430848dbcf4ed3e23b11458abaf6c0fddddf28fb785f8a16e356"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -166,35 +166,35 @@ hash = "ce4b803182e6cc1eadbff82f8cb5a760b05cdf299482d04beaac948edfd4ee08"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/apotheosis.snbt"
-hash = "d7abfc3cb9b49684b6cf169e9d6bca3c2d05eb550a6cad0bb5347c3f72e03857"
+hash = "d25599491c3f92659a3aad3b3cce11a0cbf3f512cabb2d5cc3a4a237d6073698"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/industria.snbt"
-hash = "993cb86c52b5158c140dde2fcbf6e94ce4d43da8c6e3fe0d1d87c8d9c26fc34d"
+hash = "c09107e45a4f11129839da4f68ccfc03e019949d00b8276987ac5897fabf3aa9"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/laboratorio.snbt"
-hash = "55779ff9e62673cadedd2c837f10fedf0a7128f270a7973c431391414205b74d"
+hash = "e325bd563183c8794fc8d804da943ece0dd9e719c3acdf53266d24165a0e4167"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/lazaro.snbt"
-hash = "39e7b64cff8ee5ac9a9accdeddb9d2be3e2c93d4c4003473a88364af535e7252"
+hash = "06d5f8eebab72eab2c86c7d1c8b10bd37fb1e6da4c41462549c9a6f6d2d83cf1"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/municao_leve.snbt"
-hash = "b725f2c92fae60be4491a312812c40d01bb59e5533285418d8f87d4062194126"
+hash = "bd7ab6a03667bad94bf850334005a955138173f2d40e1ff189208ee691dd6c52"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/oficina.snbt"
-hash = "71b6c9b2a150bf714aa32a76da82237595299f2fb888f4aef6cc682da02bbb4c"
+hash = "e167f1593158c127cce0fe9e166afdb67bfad90e36e5c714327c31e7515c5bfb"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/projetos.snbt"
-hash = "e6f529bea468bcbc953f6012d6ae1620c907f7279306c2bc813eb3213e8f2e8c"
+hash = "c76552e07916a9a812587c031ee45062d44c452f84e076f0e49e3b05bd93d1e9"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/sobrevivencia.snbt"
-hash = "33ceac328e59e5582981a501b73671d791c3d5f4184640def02471901afe2287"
+hash = "6534e1b5388ef6884c69a02633bea6dc30ccbd2cd1ca8250095e142cf5ae13d5"
 
 [[files]]
 file = "config/hordes-client.toml"
@@ -310,7 +310,7 @@ hash = "865c7ea2d2ba65ad63fc5db52b0f5ca59eb34f4f393b3df950df1e3204bbefa2"
 
 [[files]]
 file = "config/lostcities/profiles/apocalipse.json"
-hash = "e9c9f389de323663f06d07f354f7bac91ba835a54bacc473f3e762fbf68e91c7"
+hash = "8ab0f87b10d2dd0d790c1c1172b6f3208379cc6c76d339ce7a25c0f721993fe8"
 
 [[files]]
 file = "config/mobsenses-server.properties"
@@ -382,7 +382,7 @@ hash = "b60769f21d692c01abfe91ed335c6b824c8f67e2dfdc1eb6130ffdd60933b809"
 
 [[files]]
 file = "defaultconfigs/lostsouls-server.toml"
-hash = "2372e7cf7bc6bb53d19fef1875d94c7644e0ea9928d77b6729b248e87d6faa91"
+hash = "45b26c637831b4a903e3c54eec9caedd628a3782725c16f0cdee28feaf65c66c"
 
 [[files]]
 file = "defaultconfigs/mutantszombies-server.toml"
@@ -406,7 +406,7 @@ hash = "7270d0d7d2fc319a85e6d23b87b64a0ba5379e5d8f2928b40ee98ec34ceddfb7"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "436f92a905294e38ad9714236c4c64f1e1902ea5b1cab16de553e3d97eb0d0a4"
+hash = "0595e909fd7e7fc1de49be460a2d23dc081d770fe4e105766b679aab07787399"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
@@ -938,11 +938,11 @@ hash = "a07c82b87244bb3f30c71c4a73761880240ec93af9cfb754f3527f06b7adc2a6"
 
 [[files]]
 file = "kubejs/client_scripts/ammo_refill_jei.js"
-hash = "3eea10862f45ddc8a3bc6efef42254f9ff46a0308000c95ec62919e42445a2d2"
+hash = "d23bdaca99b7397f32a2fdc3565b1a8b71fcf1aa52059d5a23a4617e40e2efe7"
 
 [[files]]
 file = "kubejs/client_scripts/cobblegen_jei.js"
-hash = "964f4ae32d8a62871542637e6dc2929e723408094154c82ed82592a389c98583"
+hash = "a069b2feb1e6e7caa6fbd5a94789f64bab9a252c96e59de3edb85f13f15f4e08"
 
 [[files]]
 file = "kubejs/client_scripts/drone_wither.js"
@@ -950,7 +950,7 @@ hash = "311ce3d5253e8bfcd093bd5e990e68cf8fa0b0bd3fe29b84df393bb61a08c21d"
 
 [[files]]
 file = "kubejs/client_scripts/estatisticas.js"
-hash = "10b186ebdeb82084968940b9e25f5d13c4d2b7c985f8e22d3436cf2b89b71c6c"
+hash = "bce7f9259102e56b82c82092b38280ed7923f592a15aa5a72fd4f5f5d57b229f"
 
 [[files]]
 file = "kubejs/client_scripts/hud_dias_cliente.js"
@@ -1298,11 +1298,11 @@ hash = "d2da9872a7f45405d2d0792c84e78603d8ab5e9810137ccd0502e94ac380d7a9"
 
 [[files]]
 file = "kubejs/data/apotheosis/minibosses/overworld/alfa_mutante.json"
-hash = "e6fe98b152c6415a9ca9f1204fb57bd211ba8cb19b4469406548e05a90baac11"
+hash = "c281c666994e11e97a78a904d66e54380c3f33b67afc7b9fb1340f3e98decde3"
 
 [[files]]
 file = "kubejs/data/apotheosis/minibosses/overworld/carniceiro.json"
-hash = "a5d24002b845ef79a14e809537b6276773e740f514f56cb719fdd4795772a6ec"
+hash = "76cbb1835b58a160fb3c534c0ad7acffa510c3206295373bbc94806720d47786"
 
 [[files]]
 file = "kubejs/data/apotheosis/minibosses/overworld/craig.json"
@@ -1898,7 +1898,7 @@ hash = "d83e7b9b4ab13ee7e57e6c73a3e6dbcffc13ce722c8564f8e21e2767f0e3878a"
 
 [[files]]
 file = "kubejs/server_scripts/ambientacao.js"
-hash = "d5240396477a6cd04d28ae0e9492ebabbb85ff5cf3c3c538cfebeed6741cfe61"
+hash = "9bf83507c31d78c75081b60ec767584886eaeb8eb6d98a579df59fa802ddc7d5"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_box_receita.js"
@@ -1906,7 +1906,7 @@ hash = "c8c8d51b9602cd06fe0f8ba8c4d4125726f03111f1a1f06ed920d7383a66229b"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_maquina.js"
-hash = "c02c8a4b5d88efb1848e7ba87a8145a75f7f03635210389dd4e5144559ca8c13"
+hash = "c2343975b50a4b75680c0df7d477f57fd0406c671b02a6cff8b4c590727ebf8c"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_receitas.js"
@@ -1914,7 +1914,7 @@ hash = "93c552465d551b9ba3f4c2fadcb8e750e5220ccaaada98c7fc1f0745c208618c"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_refill.js"
-hash = "540052b11b5a99247c6e8322c50f457d788c5abb5ad7162ba8f941f00f0d9315"
+hash = "a1543cffe9ea937ac7d9a4327ac34ab57b46a49e16c1a7c87510abc6ccd67f05"
 
 [[files]]
 file = "kubejs/server_scripts/amuleto_alerta.js"
@@ -1950,7 +1950,7 @@ hash = "103a8254df5103e225f352f058e1336efc5f56c8638725297f7050f4f20b9857"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "1065fa993a5033aca59534ef54f6f0b49792a8557807fcf524b333d947402d71"
+hash = "970ddde3eeced9630bef6eb21f3607d852dc040146ae5a724582a114ab044002"
 
 [[files]]
 file = "kubejs/server_scripts/iron_furnaces.js"
@@ -1958,7 +1958,7 @@ hash = "fcc168e18df1e6a779f674c750a98a157823956d2268f70890007b2801c5580b"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro.js"
-hash = "2c19328ff44f90e4453327c3d5a31c8d19e3a8c180fa6412c2d5a8d58976ee6d"
+hash = "68b57c7dfe73f2c113e1e70929c179fd66d909d87b91d35c47efe59ab9dbcfab"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro_receitas.js"
@@ -1974,7 +1974,7 @@ hash = "c2ea60d0e288c6aceeabfd2a004482558f47b6c453a82195a3b32e571cc1706f"
 
 [[files]]
 file = "kubejs/server_scripts/progressao.js"
-hash = "327d2742bc6badb29b07d17aec3971d2084c547996a99b3a693cfcd9772d357c"
+hash = "d9ed3c4309c848c1dc529ad72cd1c5331d754cb4ac4db3aa5191ab048cac92ce"
 
 [[files]]
 file = "kubejs/server_scripts/projetos.js"
@@ -1982,7 +1982,7 @@ hash = "4428a725187139bfda0007530d40602f74cbaf19f04a31eef66d929ff04d7089"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"
-hash = "28a7b20b2a98ed721ff942b5a0975d657c1ae6cc152975fcbc72274816d2773a"
+hash = "a0c64fba3bc9ccf14569ec0a5d887d9f3c708b052442dc90ba99b31900826067"
 
 [[files]]
 file = "kubejs/server_scripts/receitas_ae2.js"
@@ -1998,7 +1998,7 @@ hash = "8304f13299b77fac8bc398f2bbfe9cbbee00028eb24676b9b3cbf7a3b5964f63"
 
 [[files]]
 file = "kubejs/server_scripts/tier_mundo.js"
-hash = "2b99068b6782d07606ae28868e223bce583ab4673832a175e9c5586916298f0c"
+hash = "c77ad1167fabe43a37715b9975f928d1ffac0f801aaf351fa0c8701fa4a08fc3"
 
 [[files]]
 file = "kubejs/server_scripts/tiers_armas.js"
@@ -2022,19 +2022,19 @@ hash = "9b993e107116ca36f04b41bf01ed7ed6fe6e61aab730f8903713907d9a00b6bc"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_refill.js"
-hash = "137dd38b8506c1e013e6cf2e6b393942b74644ff3858bd4cc1a7ef9c3c275eea"
+hash = "b8b9200f0b3d481f139ccf8ec01823b7a70558390385b20e37464827a96a2356"
 
 [[files]]
 file = "kubejs/startup_scripts/amuleto_alerta.js"
-hash = "7de74b9f3b038f17b63f3738d06969698539ca10d741a6ba15efe01143f056c7"
+hash = "70d0ae3b27253f09a6f43ecd835c65da235d405cf3e41d87158dfe92eb14b3c2"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
-hash = "e18aa6f0a5477c6f8108d611073a5b4480430299e9a660dd737c11233f0d721a"
+hash = "bbd15c5e702501366a5048b68dd220a14932652deda4334549e0c19d354c7fb0"
 
 [[files]]
 file = "kubejs/startup_scripts/cobblegen_itens.js"
-hash = "17bc78994b90e1c7a43a76bb06e177a31114a70c982a65c800d668dc42fb7cd0"
+hash = "8ee9b798cb918fb74f01d312ee43d1893c85b14d0d85e33532e31ff5e7c73f44"
 
 [[files]]
 file = "kubejs/startup_scripts/drone_wither.js"
@@ -2046,15 +2046,19 @@ hash = "315e99c7c36fa6f16adc8c2cd841fd818c65d03f92afa9ac44557f37b388166e"
 
 [[files]]
 file = "kubejs/startup_scripts/estatisticas.js"
-hash = "2df5321381c9c367464cff38648fa6e8d4a15f88d05a41ed7cbdee3a02d6d33a"
+hash = "ced958d0d3f4eb931d74dedbeae01d4716e1902ea1751ffcb0c4b45220cc41ba"
+
+[[files]]
+file = "kubejs/startup_scripts/iron_furnaces_upgrade.js"
+hash = "04633c9955692fac7bd2272db442ce72e3ce22473296807950b22ee76763f196"
 
 [[files]]
 file = "kubejs/startup_scripts/lazaro_eventos.js"
-hash = "d448e896eb226b662e5c38b4ffd50bc3ee32368b47a2167abe72b210514ef444"
+hash = "686555165ac7e881f1ef0181117bbdcca1a7c2ebc1eeb638f197a02a04984c39"
 
 [[files]]
 file = "kubejs/startup_scripts/lazaro_itens.js"
-hash = "385ddfdb179276d6590ee6faac7e976a880cd8f1b65a633fcbb8bf286e9aefc7"
+hash = "ae941d8b20de7ff34f7b7c40b061f8fc9eae4683924ba3bf373adc3a2867b81c"
 
 [[files]]
 file = "kubejs/startup_scripts/mob_senses_hud.js"
@@ -2066,7 +2070,7 @@ hash = "c10f7a6b8020a5ce7ffb92a71bde4b80dc42ef3a9a5b7402db3988252c73c8ca"
 
 [[files]]
 file = "kubejs/startup_scripts/progressao_itens.js"
-hash = "a36302e1e8eca6fef7bc75ac055ba0396abf8f734df92fd4d144c1421369858b"
+hash = "feeacdf93cd7a83bfe3789a52874a2af093df3f944fbce618e408198c790def8"
 
 [[files]]
 file = "kubejs/startup_scripts/securitycraft_reforcador.js"
@@ -2082,7 +2086,7 @@ hash = "cce6fa4b2457405bd46b044ad8e09dd64ceb284b8eb9d731f807d0643d3bfe3f"
 
 [[files]]
 file = "kubejs/startup_scripts/veiculos_itens.js"
-hash = "41ab4ad1993849c36d2bf6d74832ffe2016e22392b09768f8f1928e7b1b4605e"
+hash = "59c02e857bc1c1414910a6bdcaa5f7d2c0d152f14584d3a393f16c8e968e1166"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"

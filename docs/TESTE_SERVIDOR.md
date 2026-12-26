@@ -49,6 +49,8 @@ python -I scripts/teste_servidor.py --jars "D:/jars;D:/jars2" --pregen 0 --bater
    pregen curto com o Chunky (raio 400 por padrão), e a procura de spawners de novo em volta de 0,0 (cidade do LC).
    Antes disso, `apoc_selftest_drone` (~12 s) confere o W.I.T.H.E.R. War Drone: receitas, invocação nova e vanilla,
    escala, blindagem, drops, Nether Star, Wither Skeleton no Nether e os outros hostis barrados no Overworld.
+   E `apoc_selftest_fornos` (~22 s) põe um jogador falso para clicar nos fornos do Iron Furnaces: os 6 augments e as 13
+   trocas pelo Upgrade, sem perder itens, augments, energia, nome nem direção.
 4. **Logs**: `[ERROR]` do KubeJS fora da lista `CONHECIDOS` do `scripts/debug_instancia.py` = falha; o `latest.log` é
    separado em crash, dependência, mixin, loot, worldgen, Lost Cities, In Control, receita e desempenho.
 

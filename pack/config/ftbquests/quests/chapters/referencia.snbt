@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["Um dia do jogo leva 20 minutos (13 se dormir à noite). A horda vem a cada 7 dias à meia-noite, cresce 8 zumbis por semana até o dia 125 e depois 4 por semana até 300 no dia 370; nunca mais de 250 vivos ao mesmo tempo. O sidebar mostra o dia, a próxima horda, o bônus dos zumbis e o tier do mundo."]
+			description: ["A game day lasts 20 minutes (13 if you sleep at night). The horde comes every 7 days at midnight, grows by 8 zombies a week until day 125 and then by 4 a week up to 300 on day 370; never more than 250 alive at once. The panel on the right shows the day, the next horde, the zombie bonus and the world tier."]
 			id: "ADD1A5335DCDCCB9"
 			rewards: [
 				{ id: "3997D824811630B0", type: "xp", xp: 20 }
@@ -18,13 +18,13 @@
 				id: "3422E1D616713454"
 				type: "checkmark"
 			}]
-			title: "Dias e hordas"
+			title: "Days and hordes"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["ADD1A5335DCDCCB9"]
-			description: ["Todo zumbi que nasce ganha vida, dano e armadura pelo dia: até o dia 150, +10% de vida e +5% de dano a cada 10 dias; depois, +4% e +2% a cada 10 dias até o dia 400 (+250% de vida, +125% de dano, +12 de armadura). Elites do Champions ficam mais comuns e mais fortes com os dias (até 30% no dia 300). Piso por capítulo: depois do capítulo 2 os zumbis nascem no mínimo como no dia 20; 3 = dia 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250."]
+			description: ["Every zombie that spawns gains health, damage and armor from the day: until day 150, +10% health and +5% damage every 10 days; after that, +4% and +2% every 10 days until day 400 (+250% health, +125% damage, +12 armor). Champions elites get more common and stronger with the days (up to 30% on day 300). Floor per chapter: after chapter 2, zombies spawn at least as strong as on day 20; 3 = day 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250."]
 			id: "F560F3984D8838D9"
 			rewards: [
 				{ id: "D473F3DB1B21DB93", type: "xp", xp: 20 }
@@ -33,13 +33,13 @@
 				id: "CACF1041077C73CE"
 				type: "checkmark"
 			}]
-			title: "Dificuldade"
+			title: "Difficulty"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["F560F3984D8838D9"]
-			description: ["O tier do Apotheosis (sorte para afixos, gemas e bosses) é o maior entre o tier pelos dias (30, 90, 180, 300) e o tier pelo livro (capítulos 3, 5, 7 e 8 concluídos por qualquer jogador). Quem corre na tecnologia enfrenta tier alto mais cedo."]
+			description: ["The Apotheosis tier (luck for affixes, gems and bosses) is the higher of the tier from the days (30, 90, 180, 300) and the tier from this book (chapters 3, 5, 7 and 8 completed by any player). If you rush the tech, you face a high tier sooner."]
 			id: "46ACDE9344C1CBC6"
 			rewards: [
 				{ id: "652678C5EF72B411", type: "xp", xp: 20 }
@@ -48,13 +48,13 @@
 				id: "FE94344DD9A1DACD"
 				type: "checkmark"
 			}]
-			title: "Tier do mundo"
+			title: "World tier"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["46ACDE9344C1CBC6"]
-			description: ["T1 Create (ferro, latão) · T2 TFMG (aço, mecanismos) · T3 Immersive Engineering (chapas, componentes, cano) · T4 Mekanism (ligas, circuitos) + Núcleo Mutante. T2-T4 gastam um Kit de Armeiro, que pede o Projeto do tier."]
+			description: ["T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier."]
 			id: "245AA93C674AD10E"
 			rewards: [
 				{ id: "00C1BAC73FD9083D", type: "xp", xp: 20 }
@@ -63,13 +63,13 @@
 				id: "A10AB59191F24DD6"
 				type: "checkmark"
 			}]
-			title: "Tiers das armas"
+			title: "Gun tiers"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["245AA93C674AD10E"]
-			description: ["Projetos (blueprints) são catalisadores: voltam inteiros, também no autocraft do AE2. Origens: quests, prédios limpos (30%), airdrops, bosses (100%) e minibosses (35%) do Apotheosis. Sem sorte: redesenho na bancada (livro e pena + materiais do tier) e cópia (Projeto + papel + tinta + lápis = 2)."]
+			description: ["Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2)."]
 			id: "4583BE3A5658B671"
 			rewards: [
 				{ id: "C14F92BED3E530EE", type: "xp", xp: 20 }
@@ -78,13 +78,13 @@
 				id: "44A1171F12ADD894"
 				type: "checkmark"
 			}]
-			title: "Projetos"
+			title: "Blueprints"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4583BE3A5658B671"]
-			description: ["No Overworld só existem zumbis e mutantes. Qualquer outro hostil (de estrutura, de spawner ou de outro mod) é removido ao entrar no mundo. Mutantes começam no dia 20; mutantes grandes no 42; no 120 e no 200 a noite fica pior."]
+			description: ["In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse."]
 			id: "5DE6F3F535FE73BE"
 			rewards: [
 				{ id: "F38B26D52D6ED479", type: "xp", xp: 20 }
@@ -93,13 +93,13 @@
 				id: "8EF2D2621EBBA0E7"
 				type: "checkmark"
 			}]
-			title: "Só zumbis"
+			title: "Zombies only"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5DE6F3F535FE73BE"]
-			description: ["Tempestades e tornados (Weather2) são raros e não arrancam blocos. As estações do Serene Seasons mudam a temperatura do LSO e a colheita no inverno."]
+			description: ["Storms and tornadoes (Weather2) are rare and do not rip up blocks. Serene Seasons changes the LSO temperature and the winter harvest."]
 			id: "46A3ABEC38D15827"
 			rewards: [
 				{ id: "CF8E3271372896E0", type: "xp", xp: 20 }
@@ -108,13 +108,13 @@
 				id: "E3D50FE38CD4313D"
 				type: "checkmark"
 			}]
-			title: "Clima e estações"
+			title: "Weather and seasons"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["46A3ABEC38D15827"]
-			description: ["Zumbis ouvem e enxergam (Mob Senses): tiro sem supressor se ouve a 64 blocos, explosão a 48, quebrar bloco a 18; tocha na mão e lugares claros te entregam de longe; agachado no escuro você quase some. O painel Caution / Noise / Light não vem ligado: só aparece com o Amuleto de Alerta equipado no slot de Amuleto do Curios (capítulo 2)."]
+			description: ["Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. The Caution / Noise / Light panel is off by default: it only shows up with the Caution Charm equipped in the Curios Charm slot (chapter 2)."]
 			id: "20C2A4DCA9F11BBC"
 			rewards: [
 				{ id: "88B0C95EBA5A8225", type: "xp", xp: 20 }
@@ -123,11 +123,11 @@
 				id: "941CFE08A57E501F"
 				type: "checkmark"
 			}]
-			title: "Barulho e luz"
+			title: "Noise and light"
 			x: 10.5d
 			y: 0.0d
 		}
 	]
-	subtitle: ["Como o pack funciona (marque para ganhar XP)"]
-	title: "Manual de sobrevivência"
+	subtitle: ["How the pack works (check them off for XP)"]
+	title: "Survival Manual"
 }

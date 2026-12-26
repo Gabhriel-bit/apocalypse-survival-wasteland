@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0680C27200C825DD", "D44D1215D3E97240"]
-			description: ["Laboratório e rede prontos. Os mutantes carregam a resposta no próprio tecido: colete uma amostra de cada classe, decifre o vírus no Mekanism e siga o sinal até o laboratório de onde tudo começou."]
+			description: ["Laboratory and network ready. The mutants carry the answer in their own tissue: collect a sample from each class, crack the virus with Mekanism and follow the signal to the laboratory where it all began."]
 			id: "95528D66A403348B"
 			rewards: [
 				{ id: "A1CFC42169FB2028", type: "xp", xp: 500 }
@@ -21,16 +21,16 @@
 			tasks: [{
 				id: "199B267B0636AF1C"
 				stage: "lazaro_liberado"
-				title: "Capítulos 7 e 8 concluídos"
+				title: "Chapters 7 and 8 completed"
 				type: "gamestage"
 			}]
-			title: "Projeto Lázaro"
+			title: "Project Lazarus"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["95528D66A403348B"]
-			description: ["Com o Kit de Coleta no inventário, mutantes abatidos por você podem deixar uma amostra de tecido (gasta 1 de durabilidade). Receita: chapas de HDPE, tesoura, 2 frascos e um circuito básico."]
+			description: ["With the Sampling Kit in your inventory, mutants you kill can leave a tissue sample (uses 1 durability). Recipe: HDPE sheets, shears, 2 vials and a basic circuit."]
 			id: "1BA46D381BFD80B0"
 			rewards: [
 				{ id: "39ED8A7857B560ED", type: "xp", xp: 100 }
@@ -41,13 +41,13 @@
 				item: { Count: 1b, id: "kubejs:kit_coleta" }
 				type: "item"
 			}]
-			title: "Kit de Coleta"
+			title: "Sampling Kit"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1BA46D381BFD80B0", "985ACCCE0D65ABEA", "B2657295B7C86597", "D6D71D9169E72E37", "CDF65C8F3FD7F7F6", "DA947E938DD09725", "E3F3109BDCEF382C"]
-			description: ["Misturador do Create (bacia, sem calor): 2 amostras de cada uma das 6 classes + 1 chapa de HDPE + 2 frascos de vidro. Dá para automatizar com funis ou padrões de processamento do AE2."]
+			description: ["Create mixer (basin, no heat): 2 samples of each of the 6 classes + 1 HDPE sheet + 2 glass bottles. You can automate it with funnels or AE2 processing patterns."]
 			id: "CB8D13A5A73A8BDA"
 			rewards: [
 				{ id: "DF44DA53DC7EE52E", type: "xp", xp: 300 }
@@ -59,13 +59,13 @@
 				item: { Count: 1b, id: "kubejs:painel_amostras" }
 				type: "item"
 			}]
-			title: "Painel de Amostras"
+			title: "Sample Panel"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["CB8D13A5A73A8BDA"]
-			description: ["Câmara de Injeção Química: Painel de Amostras + cloreto de hidrogênio = 4 Soros Brutos. Cloreto de hidrogênio: Infusor Químico com hidrogênio + cloro; os dois saem do Separador Eletrolítico (água dá hidrogênio e oxigênio; salmoura da Planta de Evaporação Térmica dá cloro e sódio)."]
+			description: ["Chemical Injection Chamber: Sample Panel + hydrogen chloride = 4 Raw Serum. Hydrogen chloride: Chemical Infuser with hydrogen + chlorine; both come from the Electrolytic Separator (water gives hydrogen and oxygen; brine from the Thermal Evaporation Plant gives chlorine and sodium)."]
 			id: "E97B2816EB717849"
 			rewards: [
 				{ id: "2447ABA128189031", type: "xp", xp: 300 }
@@ -76,13 +76,13 @@
 				item: { Count: 1b, id: "kubejs:soro_bruto" }
 				type: "item"
 			}]
-			title: "Soro Bruto"
+			title: "Raw Serum"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["E97B2816EB717849"]
-			description: ["Câmara de Reação Pressurizada: Soro Bruto + água + oxigênio = Antígeno (sobra hidrogênio)."]
+			description: ["Pressurized Reaction Chamber: Raw Serum + water + oxygen = Antigen (with hydrogen left over)."]
 			id: "7F812148F3DAC5EB"
 			rewards: [
 				{ id: "117E3240CC1879F0", type: "xp", xp: 400 }
@@ -93,13 +93,13 @@
 				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
 				type: "item"
 			}]
-			title: "Antígeno Lázaro"
+			title: "Lazarus Antigen"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7F812148F3DAC5EB"]
-			description: ["Combinador: Antígeno + 2 frascos = 2 Vacinas. Clique direito com a vacina: cura a infecção do The Hordes e dá 20 minutos de imunidade."]
+			description: ["Combiner: Antigen + 2 vials = 2 Vaccines. Right-click with the vaccine: it cures the infection from The Hordes and gives 20 minutes of immunity."]
 			id: "2177BC9607C9FFE0"
 			rewards: [
 				{ id: "9897F4FD74A4DC54", type: "xp", xp: 500 }
@@ -111,13 +111,13 @@
 				item: { Count: 1b, id: "kubejs:vacina_prototipo" }
 				type: "item"
 			}]
-			title: "Vacina Protótipo"
+			title: "Prototype Vaccine"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2177BC9607C9FFE0"]
-			description: ["Use uma vacina (clique direito)."]
+			description: ["Use a vaccine (right-click)."]
 			id: "A4A3C843AD177A89"
 			rewards: [
 				{ id: "4DBBB5A06A5228C5", type: "xp", xp: 100 }
@@ -126,16 +126,16 @@
 			tasks: [{
 				id: "93CAC9C39F5A32F3"
 				stage: "vacina_usada"
-				title: "Usar uma Vacina Protótipo"
+				title: "Use a Prototype Vaccine"
 				type: "gamestage"
 			}]
-			title: "Primeira dose"
+			title: "First dose"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["A4A3C843AD177A89", "2177BC9607C9FFE0"]
-			description: ["Com 3 torres de rádio ativadas (capítulo 1: Usar 3 painéis de rádio) os sinais se cruzam num ponto: o laboratório onde o vírus nasceu. Completar esta quest entrega a bússola do sinal."]
+			description: ["With 3 radio towers activated (chapter 1: Use 3 radio panels) the signals cross at one point: the laboratory where the virus was born. Completing this quest gives you the signal compass."]
 			id: "64A404D4D2FB3959"
 			rewards: [
 				{ id: "E66F0F71F051E9A7", type: "xp", xp: 500 }
@@ -144,16 +144,16 @@
 			tasks: [{
 				id: "6B50EC79E765EC4C"
 				stage: "torre_3"
-				title: "Usar 3 painéis de rádio"
+				title: "Use 3 radio panels"
 				type: "gamestage"
 			}]
-			title: "Triangulação"
+			title: "Triangulation"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["64A404D4D2FB3959"]
-			description: ["A bússola do sinal aponta para o Laboratório Zero (entre 3.500 e 4.000 blocos do spawn: leve um avião e combustível). Leve armas tier 4, muita munição, vacinas e blocos."]
+			description: ["The signal compass points to Laboratory Zero (between 3,500 and 4,000 blocks from spawn: bring a plane and fuel). Bring tier 4 guns, plenty of ammo, vaccines and blocks."]
 			id: "87CE803280DF2DDE"
 			rewards: [
 				{ id: "F56B8598C893670F", type: "xp", xp: 1000 }
@@ -165,16 +165,16 @@
 			tasks: [{
 				id: "3598438FFBC6AC80"
 				stage: "lab_coordenadas"
-				title: "Receber as coordenadas"
+				title: "Receive the coordinates"
 				type: "gamestage"
 			}]
-			title: "O sinal do Laboratório Zero"
+			title: "The Laboratory Zero signal"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1BA46D381BFD80B0"]
-			description: ["Rastejantes (Crawler). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
+			description: ["Crawlers. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
 			id: "985ACCCE0D65ABEA"
 			rewards: [
 				{ id: "CFB0F848B94A4436", type: "xp", xp: 120 }
@@ -185,13 +185,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_rastejante" }
 				type: "item"
 			}]
-			title: "Amostra: Rastejante"
+			title: "Sample: Crawler"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["985ACCCE0D65ABEA"]
-			description: ["Cuspidores (Spitter). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
+			description: ["Spitters. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
 			id: "B2657295B7C86597"
 			rewards: [
 				{ id: "7756DEACC5BE5337", type: "xp", xp: 120 }
@@ -202,13 +202,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_cuspidor" }
 				type: "item"
 			}]
-			title: "Amostra: Cuspidor"
+			title: "Sample: Spitter"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["B2657295B7C86597"]
-			description: ["Zumbis bolhosos (Blister). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
+			description: ["Blister zombies. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
 			id: "D6D71D9169E72E37"
 			rewards: [
 				{ id: "F2C12BA68C71D357", type: "xp", xp: 120 }
@@ -219,13 +219,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_bolhoso" }
 				type: "item"
 			}]
-			title: "Amostra: Bolhoso"
+			title: "Sample: Blister"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["D6D71D9169E72E37"]
-			description: ["Zumbis de cabeça partida. Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
+			description: ["Split head zombies. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
 			id: "CDF65C8F3FD7F7F6"
 			rewards: [
 				{ id: "30BE6A317854395B", type: "xp", xp: 120 }
@@ -236,13 +236,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_cabeca_partida" }
 				type: "item"
 			}]
-			title: "Amostra: Cabeça Partida"
+			title: "Sample: Split Head"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["CDF65C8F3FD7F7F6"]
-			description: ["Brutamontes (25-60%). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
+			description: ["Zombie brutes (25-60%). They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
 			id: "DA947E938DD09725"
 			rewards: [
 				{ id: "88EF236EE4964F14", type: "xp", xp: 250 }
@@ -254,13 +254,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_brutamontes" }
 				type: "item"
 			}]
-			title: "Amostra: Brutamontes"
+			title: "Sample: Brute"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["DA947E938DD09725"]
-			description: ["Zumbis Mutantes e Rotten Mutants (60-100%). Chance de amostra com o kit no inventário. O Painel pede 2 de cada."]
+			description: ["Mutant Zombies and Rotten Mutants (60-100%). They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
 			id: "E3F3109BDCEF382C"
 			rewards: [
 				{ id: "D921A7CF7837B16B", type: "xp", xp: 250 }
@@ -272,13 +272,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_gigante" }
 				type: "item"
 			}]
-			title: "Amostra: Mutante Gigante"
+			title: "Sample: Giant Mutant"
 			x: 7.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["2177BC9607C9FFE0"]
-			description: ["Automatize a cadeia (padrões de processamento do AE2 nas máquinas do Mekanism)."]
+			description: ["Automate the chain (AE2 processing patterns in the Mekanism machines)."]
 			id: "E9EA25DB0101BC8E"
 			optional: true
 			rewards: [
@@ -291,13 +291,13 @@
 				item: { Count: 1b, id: "kubejs:vacina_prototipo" }
 				type: "item"
 			}]
-			title: "Vacinas em escala"
+			title: "Vaccines at scale"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["E9EA25DB0101BC8E"]
-			description: ["64 antígenos: a Síntese da Cura vai pedir 128."]
+			description: ["64 antigens: the Cure synthesis will take 128."]
 			id: "FBF22E39F0264DE0"
 			optional: true
 			rewards: [
@@ -310,13 +310,13 @@
 				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
 				type: "item"
 			}]
-			title: "Antígeno automatizado"
+			title: "Automated antigen"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["FBF22E39F0264DE0"]
-			description: ["Brutamontes mutantes dão amostras com mais frequência."]
+			description: ["Mutant brutes give samples more often."]
 			id: "2EFF680AFA0EE423"
 			optional: true
 			rewards: [
@@ -329,11 +329,11 @@
 				type: "kill"
 				value: 10L
 			}]
-			title: "Caçada de brutamontes"
+			title: "Brute hunt"
 			x: 3.0d
 			y: 3.0d
 		}
 	]
-	subtitle: ["A pesquisa da cura: amostras, vacina e o sinal do Laboratório Zero"]
-	title: "9 · Projeto Lázaro"
+	subtitle: ["Researching the cure: samples, vaccine and the Laboratory Zero signal"]
+	title: "9 · Project Lazarus"
 }

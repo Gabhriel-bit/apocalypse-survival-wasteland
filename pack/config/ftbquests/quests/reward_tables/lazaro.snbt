@@ -11,5 +11,5 @@
 		{ item: { Count: 1b, id: "legendarysurvivaloverhaul:medkit" }, count: 2, weight: 2.0f }
 		{ item: { Count: 1b, id: "apotheosis:epic_material" } }
 	]
-	title: "Suprimentos do Projeto Lázaro"
+	title: "Project Lazarus supplies"
 }

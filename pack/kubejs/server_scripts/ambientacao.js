@@ -31,8 +31,33 @@ function ambAtualiza(server, forcar) {
   }
 }
 
+// Mundos criados até a 26.12.6.0 guardam as mensagens do Lost Souls em português no serverconfig do mundo (o
+// defaultconfigs só vale para mundo novo): troca só os textos antigos do pack, sem mexer no que o dono do servidor mudou.
+const LS_TEXTOS = [
+  ['MESSAGE_UNSAFE_BUILDING', '§eO prédio ainda não está seguro!', '§eThe building is not safe yet!'],
+  ['MESSAGE_BUILDING_HAUNTED', '§eEste prédio está infestado. Cuidado!', '§eThis building is infested. Be careful!'],
+  ['MESSAGE_BUILDING_CLEARED', '§aO prédio parece bem mais seguro agora!', '§aThe building feels a lot safer now!'],
+  ['MESSAGE_BUILDING_HALFWAY', '§eMetade do caminho! Continue!', '§eHalfway there! Keep going!']
+]
+function lsTextosEmIngles() {
+  if (!Platform.isLoaded('lostsouls')) return
+  try {
+    var cfg = Java.loadClass('mcjty.lostsouls.setup.Config')
+    LS_TEXTOS.forEach(t => {
+      if (String(cfg[t[0]].get()) !== t[1]) return
+      cfg[t[0]].set(t[2])
+      console.info('[Apocalypse] Lost Souls: ' + t[0] + ' agora em inglês')
+    })
+  } catch (e) {
+    console.error('[Apocalypse] Lost Souls: mensagens antigas não trocadas: ' + e)
+  }
+}
+
 ServerEvents.loaded(event => {
-  event.server.runCommandSilent('scoreboard objectives add ' + PREDIOS_OBJ + ' dummy "Prédios limpos"')
+  lsTextosEmIngles()
+  // "add" não faz nada se o placar já existe; o "modify" troca o nome em português dos mundos até a 26.12.6.0
+  event.server.runCommandSilent('scoreboard objectives add ' + PREDIOS_OBJ + ' dummy "Cleared buildings"')
+  event.server.runCommandSilent('scoreboard objectives modify ' + PREDIOS_OBJ + ' displayname "Cleared buildings"')
   ambAtualiza(event.server, true)
 })
 

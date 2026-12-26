@@ -22,7 +22,7 @@ const AR_AE_RECARGA = 50
 const AR_DISPAROS = [10, 25, 50, 75]
 const AR_ENCHER = [50, 75, 100]
 const AR_RESERVAS = [0, 64, 256, 1024]
-const AR_MODOS = ['Inventário + hotbar', 'Só a hotbar', 'Só o calibre da arma na mão']
+const AR_MODOS = ['Inventory + hotbar', 'Hotbar only', 'Only the caliber of the gun in hand']
 const AR_MAX_CALIBRES = 6
 
 const AR_WTMH = Java.loadClass('appeng.helpers.WirelessTerminalMenuHost')
@@ -324,13 +324,13 @@ function arPedidosPendentes(server) {
       let plano = p.fut.get()
       let nome = arNomeCalibre(p.calibre)
       if (plano.simulation()) {
-        if (player) arMsg(player, Text.of('Ammo Refill: faltam materiais para craftar ').append(nome).red(), null)
+        if (player) arMsg(player, Text.of('Ammo Refill: missing materials to craft ').append(nome).red(), null)
         continue
       }
       let r = p.cs.submitJob(plano, null, null, false, p.src)
       if (player) {
-        if (r.successful()) arMsg(player, Text.of('Ammo Refill: autocraft de ' + p.n + ' ').append(nome).append(' pedido na rede ME').aqua(), null)
-        else arMsg(player, Text.of('Ammo Refill: autocraft recusado (' + r.errorCode() + ')').red(), null)
+        if (r.successful()) arMsg(player, Text.of('Ammo Refill: autocrafting of ' + p.n + ' ').append(nome).append(' requested from the ME network').aqua(), null)
+        else arMsg(player, Text.of('Ammo Refill: autocrafting refused (' + r.errorCode() + ')').red(), null)
       }
     } catch (e) {
       console.error('Ammo Refill: autocraft: ' + e)
@@ -356,7 +356,7 @@ function arCiclo(player) {
   let bateria = Number(term.getAECurrentPower(t.stack))
   if (bateria < AR_AE_RECARGA + 1) {
     r.estado = 'semenergia'
-    if (cfg.aviso) arAvisar(player, Text.of('Ammo Refill: terminal sem energia').red())
+    if (cfg.aviso) arAvisar(player, Text.of('Ammo Refill: the terminal is out of power').red())
     return r
   }
   r.estado = 'ok'
@@ -385,21 +385,21 @@ function arCiclo(player) {
   if (cals.length > 0) {
     let msg = Text.of('Ammo Refill: ').green()
     cals.forEach((c, i) => {
-      if (i > 0) msg.append(Text.of(i === cals.length - 1 ? ' e ' : ', ').green())
+      if (i > 0) msg.append(Text.of(i === cals.length - 1 ? ' and ' : ', ').green())
       msg.append(Text.of('+' + somas[c] + ' ').green()).append(arNomeCalibre(c))
     })
-    msg.append(Text.of(' (rede ME)').gray())
+    msg.append(Text.of(' (ME network)').gray())
     arMsg(player, msg, AR_SoundEvents.BUNDLE_INSERT)
   }
   if (r.faltou.length > 0) {
     if (cfg.craft) r.faltou.forEach(c => { if (arPedirCraft(player, rede, c, faltas[c]) === 'pedido') r.craft.push(c) })
     if (cfg.aviso && cals.length === 0) {
-      let msg = Text.of('Ammo Refill: sem ').red()
+      let msg = Text.of('Ammo Refill: no ').red()
       r.faltou.forEach((c, i) => {
         if (i > 0) msg.append(Text.of(', ').red())
         msg.append(arNomeCalibre(c))
       })
-      msg.append(Text.of(' na rede ME' + (r.craft.length > 0 ? ' (autocraft pedido)' : '')).red())
+      msg.append(Text.of(' in the ME network' + (r.craft.length > 0 ? ' (autocrafting requested)' : '')).red())
       arAvisar(player, msg)
     }
   }
@@ -490,12 +490,12 @@ function arDevolverInventario(player) {
 //   r5: calibres (c3..c8)    embaixo: cópia do inventário (clique numa bala, box ou arma = pôr o calibre na lista)
 const AR_TELA_MODOS = ['tudo', 'hotbar', 'arma']
 const AR_TELA_BARRAS = [
-  { r: 2, lista: AR_DISPAROS, campo: 'disparo', p: 't', nome: v => 'Recarregar abaixo de ' + v + '%',
-    desc: ['A box é recarregada quando cai abaixo', 'desta porcentagem da capacidade', '(evita puxar da rede a cada tiro).'] },
-  { r: 3, lista: AR_ENCHER, campo: 'encher', p: 'f', nome: v => 'Encher até ' + v + '%',
-    desc: ['Até quanto encher a box (ferro 3, ouro 6', 'e diamante 9 pilhas do calibre).'] },
-  { r: 4, lista: AR_RESERVAS, campo: 'reserva', p: 'r', nome: v => 'Reserva: ' + v + ' balas na rede',
-    desc: ['O card nunca deixa a rede com menos que isto', 'de cada calibre (sobra para torres e', 'outros jogadores).'] }
+  { r: 2, lista: AR_DISPAROS, campo: 'disparo', p: 't', nome: v => 'Refill below ' + v + '%',
+    desc: ['The box is refilled when it drops below', 'this percentage of its capacity', '(so it does not pull ammo on every shot).'] },
+  { r: 3, lista: AR_ENCHER, campo: 'encher', p: 'f', nome: v => 'Fill up to ' + v + '%',
+    desc: ['How much to fill the box (iron 3, gold 6', 'and diamond 9 stacks of the caliber).'] },
+  { r: 4, lista: AR_RESERVAS, campo: 'reserva', p: 'r', nome: v => 'Reserve: ' + v + ' rounds in the network',
+    desc: ['The card never leaves the network with less than', 'this of each caliber (so there is some left for', 'towers and other players).'] }
 ]
 
 function arTela(player, ctx) {
@@ -530,21 +530,21 @@ function arTela(player, ctx) {
     const ui = id => 'kubejs:ar_' + id
 
     // r0: botões do AE2 (liga/desliga, aviso, autocraft)
-    por(0, 0, arItemUi(ui(cfg.on ? 'power_on' : 'power_off'), arTxt(cfg.on ? 'Ligado' : 'Desligado', cfg.on ? 'green' : 'red'), [
-      arTxt('Recarrega as Ammo Boxes do inventário', 'gray'), arTxt('com munição da rede ME.', 'gray'),
-      arTxt('Clique: ' + (cfg.on ? 'desligar' : 'ligar'), 'dark_gray')]), mudar(c => { c.on = !c.on }))
-    por(1, 0, arItemUi(ui(cfg.aviso ? 'aviso_on' : 'aviso_off'), arTxt('Aviso sem munição: ' + (cfg.aviso ? 'ligado' : 'desligado'), cfg.aviso ? 'yellow' : 'gray'), [
-      arTxt('Sem munição na rede: aviso na barra de ação,', 'gray'), arTxt('com som, no máximo a cada 30 s.', 'gray'),
-      arTxt('Clique: ' + (cfg.aviso ? 'desligar' : 'ligar'), 'dark_gray')]), mudar(c => { c.aviso = !c.aviso }))
-    por(2, 0, arItemUi(ui(cfg.craft ? 'craft_on' : 'craft_off'), arTxt('Autocraft: ' + (cfg.craft ? 'ligado' : 'desligado'), cfg.craft ? 'aqua' : 'gray'), [
-      arTxt('Sem munição na rede: pede o craft se houver padrão', 'gray'), arTxt('(1 box de quantidade, no máximo a cada 60 s por calibre).', 'gray'),
-      arTxt('Clique: ' + (cfg.craft ? 'desligar' : 'ligar'), 'dark_gray')]), mudar(c => { c.craft = !c.craft }))
+    por(0, 0, arItemUi(ui(cfg.on ? 'power_on' : 'power_off'), arTxt(cfg.on ? 'On' : 'Off', cfg.on ? 'green' : 'red'), [
+      arTxt('Refills the Ammo Boxes in your inventory', 'gray'), arTxt('with ammo from the ME network.', 'gray'),
+      arTxt('Click: ' + (cfg.on ? 'turn off' : 'turn on'), 'dark_gray')]), mudar(c => { c.on = !c.on }))
+    por(1, 0, arItemUi(ui(cfg.aviso ? 'aviso_on' : 'aviso_off'), arTxt('No ammo warning: ' + (cfg.aviso ? 'on' : 'off'), cfg.aviso ? 'yellow' : 'gray'), [
+      arTxt('No ammo in the network: a warning on the action bar,', 'gray'), arTxt('with a sound, at most every 30 s.', 'gray'),
+      arTxt('Click: ' + (cfg.aviso ? 'turn off' : 'turn on'), 'dark_gray')]), mudar(c => { c.aviso = !c.aviso }))
+    por(2, 0, arItemUi(ui(cfg.craft ? 'craft_on' : 'craft_off'), arTxt('Autocrafting: ' + (cfg.craft ? 'on' : 'off'), cfg.craft ? 'aqua' : 'gray'), [
+      arTxt('No ammo in the network: requests the craft if there is a pattern', 'gray'), arTxt('(enough for 1 box, at most every 60 s per caliber).', 'gray'),
+      arTxt('Click: ' + (cfg.craft ? 'turn off' : 'turn on'), 'dark_gray')]), mudar(c => { c.craft = !c.craft }))
 
     // r0, c3..c8: selo do estado da rede (desenhado no fundo; aqui só o tooltip)
-    let st = estado === 'mao' ? ['Card fora do terminal', 'red', ['Ponha o card num slot de upgrade do', 'Wireless Terminal (ou Wireless Crafting Terminal).']] :
-      estado === 'sem' ? ['Sem rede', 'red', ['Terminal sem link com um Wireless Access Point,', 'ou a rede está desligada.']] :
-      estado === 'fora' ? ['Fora de alcance', 'gold', ['Chegue mais perto do Wireless Access Point', '(Wireless Booster, Infinity Booster Card).']] :
-      ['Rede OK', 'green', ['Bateria do terminal: ' + Math.floor(Number(alvo.stack.getItem().getAECurrentPower(alvo.stack))) + ' AE']]
+    let st = estado === 'mao' ? ['Card not in a terminal', 'red', ['Put the card in an upgrade slot of the', 'Wireless Terminal (or Wireless Crafting Terminal).']] :
+      estado === 'sem' ? ['No network', 'red', ['The terminal is not linked to a Wireless Access Point,', 'or the network is off.']] :
+      estado === 'fora' ? ['Out of range', 'gold', ['Get closer to the Wireless Access Point', '(Wireless Booster, Infinity Booster Card).']] :
+      ['Network OK', 'green', ['Terminal battery: ' + Math.floor(Number(alvo.stack.getItem().getAECurrentPower(alvo.stack))) + ' AE']]
     let selo = arItemUi(ui('vazio'), arTxt(st[0], st[1]), st[2].map(l => arTxt(l, 'gray')))
     for (let c = 3; c < 9; c++) por(c, 0, selo, null)
 
@@ -552,8 +552,8 @@ function arTela(player, ctx) {
     AR_TELA_MODOS.forEach((m, k) => {
       let sel = cfg.modo === k
       por(3 + k, 1, arItemUi(ui(sel ? 'modo_' + m : 'vazio'), arTxt('Boxes: ' + AR_MODOS[k], sel ? 'yellow' : 'white'), [
-        arTxt('Quais Ammo Boxes o card recarrega.', 'gray'), arTxt('Box vazia recebe o calibre da arma na mão.', 'gray'),
-        arTxt(sel ? 'Escolhido' : 'Clique: escolher', 'dark_gray')]), sel ? null : mudar(c => { c.modo = k }))
+        arTxt('Which Ammo Boxes the card refills.', 'gray'), arTxt('An empty box takes the caliber of the gun in your hand.', 'gray'),
+        arTxt(sel ? 'Selected' : 'Click: select', 'dark_gray')]), sel ? null : mudar(c => { c.modo = k }))
     })
 
     // r2..r4: barras com as paradas (nível em amarelo até a escolhida)
@@ -563,7 +563,7 @@ function arTela(player, ctx) {
         let sel = k === iSel
         let id = sel ? 'sel_' + b.p + v : k < iSel ? 'nivel' : 'vazio'
         por(3 + k, b.r, arItemUi(ui(id), arTxt(b.nome(v), sel ? 'yellow' : 'white'),
-          b.desc.map(l => arTxt(l, 'gray')).concat([arTxt(sel ? 'Escolhido' : 'Clique: escolher', 'dark_gray')])),
+          b.desc.map(l => arTxt(l, 'gray')).concat([arTxt(sel ? 'Selected' : 'Click: select', 'dark_gray')])),
           sel ? null : mudar(c => { c[b.campo] = v }))
       })
     })
@@ -572,15 +572,15 @@ function arTela(player, ctx) {
     for (let k = 0; k < AR_MAX_CALIBRES; k++) {
       let c = cfg.calibres[k]
       if (c) {
-        let lore = [arTxt(arContarBoxes(player, c) + ' box(es) no inventário', 'gray')]
-        if (estoque) lore.push(arTxt('Na rede ME: ' + arTotal(estoque, c), 'gray'))
-        lore.push(arTxt('Clique: tirar da lista', 'blue'))
+        let lore = [arTxt(arContarBoxes(player, c) + ' box(es) in your inventory', 'gray')]
+        if (estoque) lore.push(arTxt('In the ME network: ' + arTotal(estoque, c), 'gray'))
+        lore.push(arTxt('Click: remove from the list', 'blue'))
         por(3 + k, 5, arItemUi(arBala(c), Text.of('').append(arNomeCalibre(c)), lore),
           mudar((cf) => { cf.calibres = cf.calibres.filter(x => x !== c) }))
       } else {
-        por(3 + k, 5, arItemUi(ui('livre'), arTxt('Calibre livre', 'gray'), [
-          arTxt(cfg.calibres.length === 0 ? 'Lista vazia: o card cuida de todos os calibres.' : 'Só os calibres da lista são recarregados.', 'gray'),
-          arTxt('Para pôr: clique numa bala, box ou arma', 'blue'), arTxt('no inventário aqui embaixo.', 'blue')]), null)
+        por(3 + k, 5, arItemUi(ui('livre'), arTxt('Free slot', 'gray'), [
+          arTxt(cfg.calibres.length === 0 ? 'Empty list: the card handles every caliber.' : 'Only the calibers on the list are refilled.', 'gray'),
+          arTxt('To add one: click a round, box or gun', 'blue'), arTxt('in the inventory below.', 'blue')]), null)
       }
     }
 
@@ -594,7 +594,7 @@ function arTela(player, ctx) {
       let c = arCalibreDoItem(s)
       por(x, y, s.copy(), c ? mudar(cf => {
         if (cf.calibres.indexOf(c) >= 0) return
-        if (cf.calibres.length >= AR_MAX_CALIBRES) { arMsg(player, arTxt('Ammo Refill: a lista já tem ' + AR_MAX_CALIBRES + ' calibres', 'red'), null); return }
+        if (cf.calibres.length >= AR_MAX_CALIBRES) { arMsg(player, arTxt('Ammo Refill: the list already has ' + AR_MAX_CALIBRES + ' calibers', 'red'), null); return }
         cf.calibres.push(c)
       }) : null)
     }

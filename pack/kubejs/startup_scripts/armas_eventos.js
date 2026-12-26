@@ -5,11 +5,11 @@
 // com pouca chance, de qualquer zumbi morto por jogador numa noite de horda (server_scripts/drops.js).
 StartupEvents.registry('item', event => {
   event.create('nucleo_mutante')
-    .displayName('Núcleo Mutante')
+    .displayName('Mutant Core')
     .rarity('rare')
     .glow(true)
-    .tooltip('§7Tecido mutante ainda pulsando.')
-    .tooltip('§8Material das armas e miras de tier 4.')
+    .tooltip('§7Mutant tissue, still pulsing.')
+    .tooltip('§8Material for tier 4 guns and scopes.')
 })
 
 // ---------- Eventos de acerto das armas TaCZ ----------
@@ -37,7 +37,7 @@ function coatingLore(stack, potionId, shots) {
   const lore = new ListTag()
   if (shots > 0) {
     const name = String(potionId).replace('minecraft:', '').replace(/_/g, ' ')
-    lore.add(StringTag.valueOf(JSON.stringify({ text: 'Revestida: ' + name + ' (' + shots + ' tiros)', color: 'dark_purple', italic: false })))
+    lore.add(StringTag.valueOf(JSON.stringify({ text: 'Coated: ' + name + ' (' + shots + (shots == 1 ? ' round)' : ' rounds)'), color: 'dark_purple', italic: false })))
     display.put('Lore', lore)
   } else {
     display.remove('Lore')

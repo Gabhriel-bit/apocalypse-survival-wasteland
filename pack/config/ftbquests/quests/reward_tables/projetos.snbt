@@ -15,5 +15,5 @@
 		{ item: { Count: 1b, id: "kubejs:projeto_reforcador" } }
 		{ item: { Count: 1b, id: "kubejs:projeto_torre" }, weight: 2.0f }
 	]
-	title: "Planta aleatória"
+	title: "Random blueprint"
 }

@@ -1,6 +1,6 @@
 {
 	chapter_groups: [
-		{ id: "F7AD94C5C7373E89", title: "Campanha: Projeto Lázaro" }
-		{ id: "819C26385F35D040", title: "Referência" }
+		{ id: "F7AD94C5C7373E89", title: "Campaign: Project Lazarus" }
+		{ id: "819C26385F35D040", title: "Reference" }
 	]
 }

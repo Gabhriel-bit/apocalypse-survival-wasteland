@@ -111,7 +111,7 @@ ServerEvents.commandRegistry(event => {
           console.warn('[Round Assembler teste] ' + id + ' casa com: ' + ids.join(', '))
         }
       })
-      const msg = '[Round Assembler teste] receitas únicas: ' + ok + ' ok, ' + falhas + ' com conflito'
+      const msg = '[Round Assembler test] unique recipes: ' + ok + ' ok, ' + falhas + ' in conflict'
       console.info(msg)
       src.sendSuccess(Text.of(msg), false)
       return 1
@@ -123,20 +123,20 @@ ServerEvents.commandRegistry(event => {
       const pos = Arguments.BLOCK_POS.getResult(ctx, 'pos')
       const opt = IMachine.ofMachine(src.level, pos)
       if (!opt.isPresent()) {
-        src.sendFailure(Text.of('sem máquina MBD2 em ' + pos))
+        src.sendFailure(Text.of('no MBD2 machine at ' + pos))
         return 0
       }
       const m = opt.get()
       const logic = m.getRecipeLogic()
       const en = m.getTraitByName('energy').storage
       const speed = amUpgrades(m, 'upgrade_speed'), energy = amUpgrades(m, 'upgrade_energy')
-      let linha = '[Round Assembler] estado=' + m.getMachineState().name() + ' status=' + logic.getStatus() +
-        ' progresso=' + logic.getProgress() + '/' + logic.getDuration() +
+      let linha = '[Round Assembler] state=' + m.getMachineState().name() + ' status=' + logic.getStatus() +
+        ' progress=' + logic.getProgress() + '/' + logic.getDuration() +
         ' FE=' + en.getEnergyStored() + '/' + en.getMaxEnergyStored() + ' speed=' + speed + ' energy=' + energy
       const last = logic.getLastRecipe()
       if (last) {
         const fe = last.inputs.get(AM_FE_CAP)
-        linha += ' receita=' + last.id + ' duracao=' + last.duration + ' FE/t=' + (fe ? fe.get(0).content : '-')
+        linha += ' recipe=' + last.id + ' duration=' + last.duration + ' FE/t=' + (fe ? fe.get(0).content : '-')
       }
       console.info(linha)
       src.sendSuccess(Text.of(linha), false)
