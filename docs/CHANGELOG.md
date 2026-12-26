@@ -61,6 +61,8 @@ Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
 - **Class and Attributes:** botão novo no inventário, ao lado do de estatísticas. Mostra classe, bônus e extras e vende pontos
   por XP, diamantes, Mutant Cores e Advanced Control Circuits, com preço progressivo e depósito sem taxa. O depósito volta inteiro
   ao fechar, morrer, sair, trocar de dimensão ou se o jogo cair.
+- **Lista de extras só com linhas inteiras:** a oitava linha (Thick Skin) aparecia cortada embaixo. A lista agora mostra 8 linhas
+  completas em qualquer posição, com a roda do mouse ou arrastando a barra.
 - **Retraining Manual** (item novo): troca a classe ou só os extras, devolve todos os pontos, espera de 3 dias do jogo.
 - **Crowbar** (item novo): arma inicial do Scavenger, igual à espada de pedra.
 - Sem mod novo e sem ID mudado. `scripts/confere_ingles.py` ignora os textos das funções de log das classes.

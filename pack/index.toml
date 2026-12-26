@@ -1094,7 +1094,7 @@ hash = "d23bdaca99b7397f32a2fdc3565b1a8b71fcf1aa52059d5a23a4617e40e2efe7"
 
 [[files]]
 file = "kubejs/client_scripts/classes.js"
-hash = "e85a806fbda4c99275657574e0da937aaf284272ba12040e13ba4ea655de06ce"
+hash = "10b68e9714353fb219dbcabf5ea4b629627851caca226bffaab36a61e24ead38"
 
 [[files]]
 file = "kubejs/client_scripts/cobblegen_jei.js"
