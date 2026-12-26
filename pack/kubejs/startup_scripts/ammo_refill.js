@@ -18,7 +18,8 @@ StartupEvents.registry('item', event => {
 
   // Itens só de interface da tela de configuração (não aparecem no JEI nem no criativo). Mesma lista de
   // UI_ITENS em scripts/gen_ammo_refill_art.py (texturas) e AR_UI em server_scripts/ammo_refill.js.
-  const ui = (id) => event.create(id).texture('kubejs:item/' + id).maxStackSize(64).tag('kubejs:ammo_refill_ui')
+  // o nome só aparece se o item sair da tela por algum comando; sem ele o KubeJS monta um pelo ID ("Ar Vazio")
+  const ui = (id) => event.create(id).displayName('Ammo Refill Card').texture('kubejs:item/' + id).maxStackSize(64).tag('kubejs:ammo_refill_ui')
   ;['vazio', 'power_on', 'power_off', 'aviso_on', 'aviso_off', 'craft_on', 'craft_off',
     'modo_tudo', 'modo_hotbar', 'modo_arma', 'nivel', 'livre'].forEach(v => ui('ar_' + v))
   ;['t10', 't25', 't50', 't75', 'f50', 'f75', 'f100', 'r0', 'r64', 'r256', 'r1024'].forEach(v => ui('ar_sel_' + v))
