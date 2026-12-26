@@ -35,6 +35,15 @@ testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam
   fazem o que dizem. Não precisaram de correção.
 - **Autoteste novo:** `apoc_selftest_fornos` (171 conferências; sem a correção, 30 falham). Entrou na bateria.
 
+### Página do CurseForge
+- **Descrição reescrita** (`docs/curseforge/descricao.md`): dizia 88 mods e trazia números da 26.12.3.0. Agora são 130 mods, a
+  curva até o dia 400, a campanha, o War Drone, a Monitoring Tower, os fornos, as zonas de risco e o visual próprio do pack.
+- **`scripts/gen_curseforge.py`**: conta os mods, refaz a tabela de créditos e a lista de projetos relacionados
+  (`docs/curseforge/projetos-relacionados.md`), e compara a lista com a do formulário do arquivo.
+- **Projetos relacionados da 26.12.6.0:** o CurseForge refez a lista pelo `manifest.json` ao aprovar o arquivo. Os 137
+  projetos estão certos; não foi preciso mexer.
+- README e `docs/PROGRESSAO.md`: números de horda, dificuldade e tier que eram de versões antigas.
+
 ## 26.12.6.0 — beta (25/12/2026)
 
 Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
