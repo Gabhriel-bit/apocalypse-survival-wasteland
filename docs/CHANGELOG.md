@@ -3,7 +3,7 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
-## 26.12.6.0 — beta (em teste)
+## 26.12.6.0 — beta (25/12/2026)
 
 Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
 W.I.T.H.E.R. War Drone, visual "Cidade morta" (packs World e Interface), Round Assembler, Iron Furnaces e a **fase B do

@@ -6,7 +6,7 @@
 
 CurseForge: <https://www.curseforge.com/projects/1893414> · Releases com o zip de cada versão: <https://github.com/Gabhriel-bit/apocalypse-survival-wasteland/releases>
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.5.1 (histórico em `docs/CHANGELOG.md`).
+Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.6.0 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,
@@ -31,10 +31,10 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 # packwiz.exe em tools/ (https://nightly.link/packwiz/packwiz/workflows/go/main/Windows%2064-bit.zip)
 cd pack
 ../tools/packwiz.exe refresh
-../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.4.0.zip"
+../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.6.0.zip"
 cd ..
 # o packwiz sempre grava "projectID": 0; o CurseForge recusa se não for o ID do projeto
-python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.4.0.zip"
+python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.6.0.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
@@ -112,13 +112,13 @@ Cada versão nova entra em `main` por pull request:
 6. Enviar o mesmo zip ao CurseForge (`docs/curseforge/passo-a-passo.md`).
 
 ```sh
-git switch -c release/26.12.4.0 origin/main
+git switch -c release/26.12.6.0 origin/main
 # ... mudanças, commits ...
-git push -u origin release/26.12.4.0
-gh pr create --base main --title "26.12.4.0" --body-file descricao-da-pr.md
+git push -u origin release/26.12.6.0
+gh pr create --base main --title "26.12.6.0" --body-file descricao-da-pr.md
 gh pr merge --merge
-gh release create v26.12.4.0 --target main --title "26.12.4.0" --prerelease \
-  --notes-file docs/curseforge/changelogs/26.12.4.0.md "dist/Apocalypse Survival-26.12.4.0.zip"
+gh release create v26.12.6.0 --target main --title "26.12.6.0" --prerelease \
+  --notes-file docs/curseforge/changelogs/26.12.6.0.md "dist/Apocalypse Survival-26.12.6.0.zip"
 ```
 
 ## Licença
