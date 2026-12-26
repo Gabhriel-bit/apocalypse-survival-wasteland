@@ -52,8 +52,11 @@ def do_js(t):
         if s[0] == '/':
             continue
         ini = t.rfind('\n', 0, m.start()) + 1
-        if re.search(r'console\.\w+\(', t[ini:m.start()]) or ID.fullmatch(s[1:-1]):
+        # clsErro, clsStErro, clsBotaoErro e ccErro (classes*.js) só escrevem no log
+        if re.search(r'console\.\w+\(|\b(?:cls|cc)\w*Erro\(', t[ini:m.start()]) or ID.fullmatch(s[1:-1]):
             continue
+        if re.fullmatch(r'\w+\([\w.$,]*\)', s[1:-1]):
+            continue  # método Java com assinatura: obj['metodo(tipo,tipo)'](...)
         if re.match(r'\s*:(?!:)', t[m.end():m.end() + 3]) and re.fullmatch(r'\w+', s[1:-1]):
             continue  # chave de objeto
         yield t.count('\n', 0, m.start()) + 1, s[1:-1]

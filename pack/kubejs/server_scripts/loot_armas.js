@@ -184,8 +184,10 @@ function lootAoMorrer(entity) {
   if (c[0] == 0) return
   let drops = lootRola(c[0], c[1], lootMultDia(entity.server))
   if (lootDebug) console.info('[Apocalypse] loot: ' + entity.type + ' classe ' + c[0] + (c[1] ? ' (boss raro)' : '') + ' -> ' + JSON.stringify(drops))
+  // Scavenger: 10% de chance de dobrar os drops do zumbi (classes.js); o Núcleo Mutante nunca dobra
+  let vezes = d => clsDobra(entity) && d[0] != 'kubejs:nucleo_mutante' ? 2 : 1
   drops.forEach(d => {
-    entity.block.popItem(Item.of(d[0], d[1]))
+    for (let i = vezes(d); i > 0; i--) entity.block.popItem(Item.of(d[0], d[1]))
   })
 }
 
