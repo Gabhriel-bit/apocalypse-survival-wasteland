@@ -19,6 +19,10 @@ execute in minecraft:the_nether run forceload add 0 0 15 15 => (Marked|already)
 kubejs custom_command apoc_selftest_drone
 log: SELFTEST (OK|FAIL) .*\(drone\) | 90
 
+# --- Iron Furnaces: augments e troca pelo Upgrade, com um jogador falso clicando (~22 s)
+kubejs custom_command apoc_selftest_fornos
+log: SELFTEST (OK|FAIL) .*\(fornos\) | 90
+
 # --- Iron Furnaces: o forno de ferro funde de verdade (160 ticks por item)
 setblock 4 -60 0 minecraft:air
 setblock 4 -60 0 ironfurnaces:iron_furnace => Changed the block

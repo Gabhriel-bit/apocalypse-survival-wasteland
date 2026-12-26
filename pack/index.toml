@@ -2049,6 +2049,10 @@ file = "kubejs/startup_scripts/estatisticas.js"
 hash = "ced958d0d3f4eb931d74dedbeae01d4716e1902ea1751ffcb0c4b45220cc41ba"
 
 [[files]]
+file = "kubejs/startup_scripts/iron_furnaces_upgrade.js"
+hash = "04633c9955692fac7bd2272db442ce72e3ce22473296807950b22ee76763f196"
+
+[[files]]
 file = "kubejs/startup_scripts/lazaro_eventos.js"
 hash = "686555165ac7e881f1ef0181117bbdcca1a7c2ebc1eeb638f197a02a04984c39"
 

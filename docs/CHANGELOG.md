@@ -25,6 +25,16 @@ testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam
 - **Verificador:** `scripts/confere_ingles.py` lê o que aparece no jogo e falha se achar português (0 textos de 2.452; na
   26.12.6.0 eram 888).
 
+### Iron Furnaces: troca pelo Upgrade corrigida
+- **Defeito do mod:** agachar e clicar com o Upgrade num forno já colocado trocava o bloco, mas jogava no chão o que estava
+  dentro (com augment de fábrica ou gerador, tudo), virava o forno para o jogador e perdia nome, energia e XP guardado. Usar
+  o Upgrade em bloco sem conteúdo (pedra, terra) dava erro no servidor.
+- **Correção** (`kubejs/startup_scripts/iron_furnaces_upgrade.js`): a troca agora guarda itens, augments, energia, XP, nome
+  e direção, nos 13 Upgrades, e não derruba nada. Em bloco que não serve, não acontece nada. Os outros mods não mudam.
+- **Augments testados** com um jogador clicando no servidor: Speed, Fuel, Blasting, Smoking, Factory e Generator entram e
+  fazem o que dizem. Não precisaram de correção.
+- **Autoteste novo:** `apoc_selftest_fornos` (171 conferências; sem a correção, 30 falham). Entrou na bateria.
+
 ## 26.12.6.0 — beta (25/12/2026)
 
 Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
