@@ -1,0 +1,97 @@
+{
+  "entity.wither.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither.ambient",
+    "sounds": [
+      {
+        "name": "civilian_aviation:engine/enginepw610f_running_10000",
+        "volume": 0.9,
+        "pitch": 0.8,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "civilian_aviation:engine/enginepw610f_running_14000",
+        "volume": 0.8,
+        "pitch": 0.7,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "mekanism:tile/industrial_alarm",
+        "volume": 0.5,
+        "pitch": 0.7,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.wither.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither.hurt",
+    "sounds": [
+      {
+        "name": "mob/irongolem/hit1",
+        "volume": 1,
+        "pitch": 0.7
+      },
+      {
+        "name": "mob/irongolem/hit2",
+        "volume": 1,
+        "pitch": 0.7
+      },
+      {
+        "name": "mob/irongolem/hit3",
+        "volume": 1,
+        "pitch": 0.7
+      },
+      {
+        "name": "immersiveengineering:spark0",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.wither.death": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither.death",
+    "sounds": [
+      {
+        "name": "civilian_aviation:engine/enginepw610f_stopping",
+        "volume": 1,
+        "pitch": 0.8,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.wither.shoot": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither.shoot",
+    "sounds": [
+      {
+        "name": "createbigcannons:fire_autocannon",
+        "volume": 0.7,
+        "pitch": 1
+      },
+      {
+        "name": "createbigcannons:fire_autocannon",
+        "volume": 0.7,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "entity.wither.spawn": {
+    "replace": true,
+    "subtitle": "subtitles.entity.wither.spawn",
+    "sounds": [
+      {
+        "name": "createbigcannons:shell_explosion2",
+        "volume": 1,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "entity.wither.break_block": {
+    "replace": true,
+    "sounds": [
+      "mob/irongolem/death"
+    ]
+  }
+}

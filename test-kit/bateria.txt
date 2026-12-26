@@ -13,6 +13,12 @@ log: SELFTEST (OK|FAIL) .*\(comando\) | 180
 summon minecraft:skeleton 8 100 8
 execute if entity @e[type=minecraft:skeleton] => Test failed
 
+# --- War Drone (Wither): receita nova, vanilla desligada, drops, escala e Wither Skeleton no Nether (~12 s)
+execute in minecraft:the_nether run forceload add 0 0 15 15 => (Marked|already)
+~ 2
+kubejs custom_command apoc_selftest_drone
+log: SELFTEST (OK|FAIL) .*\(drone\) | 90
+
 # --- loot: baú de verdade com as tabelas novas e as sobrescritas
 setblock 0 -60 0 minecraft:air
 setblock 0 -60 0 minecraft:chest => Changed the block

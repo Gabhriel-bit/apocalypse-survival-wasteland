@@ -1,6 +1,6 @@
-// Apocalypse Survival - Ammo Matrix: receita da máquina, upgrades do Mekanism e comando de teste.
+// Apocalypse Survival - Round Assembler: receita da máquina, upgrades do Mekanism e comando de teste.
 // Máquina: ldlib/assets/mbd2/machine/ammo_matrix.sm (scripts/gen_ammo_matrix_sm.py). Receitas por munição e das
-// Ammo Matrix Recipes: ammo_matrix_receitas.js (scripts/gen_ammo_matrix.py). Documentação: docs/AMMO_MATRIX.md.
+// Round Assembler Recipes: ammo_matrix_receitas.js (scripts/gen_ammo_matrix.py). Documentação: docs/AMMO_MATRIX.md.
 
 const AM_ID = 'kubejs:ammo_matrix'
 const AM_FE_CAP = Java.loadClass('com.lowdragmc.mbd2.common.capability.recipe.ForgeEnergyRecipeCapability').CAP
@@ -65,13 +65,13 @@ MBDMachineEvents.onBeforeRecipeModify(AM_ID, e => {
 })
 
 // ---------- Comandos de teste (console/op) ----------
-// /ammomatrix_teste receitas: para cada Ammo Matrix Recipe, monta a grade da bancada e confere que só a receita
+// /ammomatrix_teste receitas: para cada Round Assembler Recipe, monta a grade da bancada e confere que só a receita
 //                             dela casa (nenhuma outra receita de crafting do pack, nem de outra munição).
 // /ammomatrix_maquina <x> <y> <z>: mostra estado, energia, upgrades e a receita modificada da máquina na posição.
 // Erros dentro do comando viram "An unexpected error" sem stack; aqui saem no log.
 function amSafe(ctx, fn) {
   try { return fn() } catch (err) {
-    console.error('[AmmoMatrix] erro no comando: ' + err)
+    console.error('[Round Assembler] erro no comando: ' + err)
     ctx.source.sendFailure(Text.of('erro: ' + err))
     return 0
   }
@@ -108,10 +108,10 @@ ServerEvents.commandRegistry(event => {
         if (ids.length == 1 && ids[0] == id) ok++
         else {
           falhas++
-          console.warn('[AmmoMatrix teste] ' + id + ' casa com: ' + ids.join(', '))
+          console.warn('[Round Assembler teste] ' + id + ' casa com: ' + ids.join(', '))
         }
       })
-      const msg = '[AmmoMatrix teste] receitas únicas: ' + ok + ' ok, ' + falhas + ' com conflito'
+      const msg = '[Round Assembler teste] receitas únicas: ' + ok + ' ok, ' + falhas + ' com conflito'
       console.info(msg)
       src.sendSuccess(Text.of(msg), false)
       return 1
@@ -130,7 +130,7 @@ ServerEvents.commandRegistry(event => {
       const logic = m.getRecipeLogic()
       const en = m.getTraitByName('energy').storage
       const speed = amUpgrades(m, 'upgrade_speed'), energy = amUpgrades(m, 'upgrade_energy')
-      let linha = '[AmmoMatrix] estado=' + m.getMachineState().name() + ' status=' + logic.getStatus() +
+      let linha = '[Round Assembler] estado=' + m.getMachineState().name() + ' status=' + logic.getStatus() +
         ' progresso=' + logic.getProgress() + '/' + logic.getDuration() +
         ' FE=' + en.getEnergyStored() + '/' + en.getMaxEnergyStored() + ' speed=' + speed + ' energy=' + energy
       const last = logic.getLastRecipe()
