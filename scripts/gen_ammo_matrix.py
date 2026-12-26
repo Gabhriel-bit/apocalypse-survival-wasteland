@@ -380,7 +380,7 @@ Máquina do pack (Multiblocked2) que fabrica munição com energia. Substitui a 
 
 - **Receita da máquina**: placa de aço ×4, processador de engenharia (AE2), Gun Smith Table, revestimento de aço
   (Mekanism), mecanismo de precisão (Create) e circuito básico (Mekanism).
-- **GUI** (estilo do Inscriber do AE2, preto e amarelo): grid 3x3 de materiais no centro, slot da Round Assembler
+- **GUI** (metal enferrujado e brasa, as mesmas peças do pack Interface): grid 3x3 de materiais no centro, slot da Round Assembler
   Recipe à esquerda, seta de progresso e saída à direita, barra de FE e, na aba da esquerda, os slots de Speed
   Upgrade (símbolo ">>" no fundo) e Energy Upgrade (símbolo de raio), que somem quando há upgrade no slot.
 - **Como usar**: Round Assembler Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em

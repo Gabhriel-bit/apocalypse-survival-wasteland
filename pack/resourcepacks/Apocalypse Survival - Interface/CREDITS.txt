@@ -11,6 +11,7 @@ Recolored from open-licensed projects. The modified files keep the license of th
 - Curios API (assets/curios): LGPL-3.0-or-later, C4 / TheIllusiveC4, https://github.com/TheIllusiveC4/Curios
 - Legendary Survival Overhaul (assets/legendarysurvivaloverhaul): GPL-3.0, sfiomn, https://github.com/sfiomn/LegendarySurvivalOverhaul
 - Immersive Aircraft (assets/immersive_aircraft): GPL-3.0, Luke100000, https://github.com/Luke100000/ImmersiveAircraft
+- Iron Furnaces (assets/ironfurnaces): GPL-3.0, Qelifern (pizzaatime), XenoMustache and BOLT_M4G1C, https://github.com/Qelifern/IronFurnaces
 
 MIT license text (applies to the MIT projects above):
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation

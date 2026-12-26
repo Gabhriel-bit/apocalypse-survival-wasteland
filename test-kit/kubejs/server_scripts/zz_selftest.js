@@ -114,7 +114,7 @@ function stNbtStr(stack, chave) {
 function stMods() {
   ;['tacz', 'daffas_arsenal', 'lrtactical', 'apotheosis', 'apotheosis_modern_ragnarok', 'lostcities', 'lcmt',
     'incontrol', 'immersive_aircraft', 'structory', 'big_lost_city', 'cinchsabandonedhouses', 'radiotowers',
-    'simple_hearts', 'lootr', 'legendarysurvivaloverhaul', 'tfmg', 'champions'].forEach(m => {
+    'simple_hearts', 'lootr', 'legendarysurvivaloverhaul', 'tfmg', 'champions', 'ironfurnaces'].forEach(m => {
     stCheck('mod carregado ' + m, Platform.isLoaded(m))
   })
   var faltam = []
@@ -553,6 +553,30 @@ function stEstatisticas(server, fake) {
   console.info('[SELFTEST] estatísticas: ' + JSON.stringify(r))
 }
 
+// ---------- Iron Furnaces: receitas na progressão, itens fora do pack e config lida pelo servidor ----------
+function stFornos(server) {
+  var todas = stReceitas(server)
+  var de = id => todas.filter(r => r[1] == 'ironfurnaces:' + id)
+  ;['copper_furnace', 'iron_furnace', 'silver_furnace', 'gold_furnace', 'emerald_furnace', 'upgrade_iron', 'augment_fuel',
+    'augment_blasting', 'heater'].forEach(id => stCheck('fornos: ' + id + ' tem receita', de(id).length > 0))
+  ;[['diamond_furnace', 'tfmg:steel_ingot'], ['upgrade_diamond', 'tfmg:steel_ingot'],
+    ['crystal_furnace', 'mekanism:alloy_infused'], ['upgrade_crystal', 'mekanism:alloy_infused'],
+    ['obsidian_furnace', 'immersiveengineering:component_steel'], ['upgrade_obsidian', 'immersiveengineering:component_steel'],
+    ['upgrade_obsidian2', 'immersiveengineering:component_steel'], ['netherite_furnace', 'mekanism:alloy_reinforced'],
+    ['upgrade_netherite', 'mekanism:alloy_reinforced'], ['augment_speed', 'create:precision_mechanism'],
+    ['augment_generator', 'immersiveengineering:dynamo'], ['augment_factory', 'mekanism:steel_casing']].forEach(t => {
+    var rs = de(t[0])
+    stCheck('fornos: ' + t[0] + ' pede ' + t[1], rs.length > 0 && rs.every(r => stPede(r[2], t[1])), rs.map(r => r[0]).join(', '))
+  })
+  stCheck('fornos: obsidiana sai do de esmeralda e do de cristal', ['emerald_furnace', 'crystal_furnace'].every(f =>
+    de('obsidian_furnace').some(r => stPede(r[2], 'ironfurnaces:' + f))))
+  ;['million_furnace', 'rainbow_core', 'rainbow_plating', 'allthemodium_furnace'].forEach(id =>
+    stCheck('fornos: ' + id + ' sem receita', de(id).length == 0))
+  var C = Java.loadClass('ironfurnaces.Config')
+  stCheck('fornos: config do pack lida', C.netheriteFurnaceSpeed.get() == 20 && C.netheriteFurnaceGeneration.get() == 500 &&
+    C.enableRainbowContent.get() == false && C.disableWebContent.get() == true)
+}
+
 function stResumo(nome) {
   var total = stOk + stFalha
   if (stFalha == 0) console.info('SELFTEST OK ' + total + '/' + total + ' (' + nome + ')')
@@ -570,6 +594,7 @@ function stRodaTudo(server, nome) {
   stTenta('aeronaves', () => stAeronaves())
   stTenta('fase B', () => stFaseB(server, stFake(server)))
   stTenta('estatísticas', () => stEstatisticas(server, stFake(server)))
+  stTenta('fornos', () => stFornos(server))
   stResumo(nome)
 }
 

@@ -5,15 +5,32 @@
 
 ## 26.12.6.0 — beta (em teste)
 
-Versão de teste local (branch `release/26.12.6.0`, ainda não publicada no CurseForge). Inclui tudo da 26.12.5.1
-(seção abaixo): Immersive Vehicles e os 3 content packs dele removidos, menu principal no estilo da capa e mapa e
-exploração, fase A. Com isso, mods 130 → 126 e o resource pack Apocalypse Survival - Menu entra no topo da lista.
+Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
+W.I.T.H.E.R. War Drone, visual "Cidade morta" (packs World e Interface), Round Assembler, Iron Furnaces e a **fase B do
+mapa e exploração** (item 231, PR #33): carros do Ultimate Car Mod, helicópteros do Civilian Aviation, comida do
+Rationcraft, barricadas, estruturas do Nolando Apocalypse e ambientação. Mods 124 → 130. Ordem dos resource packs, de
+baixo para cima: Better Leaves, World, Mekanism CTM, CMG, Tactical PDA, Ambiente, TZP, Interface, Menu.
 
-Inclui também a **fase B do mapa e exploração** (item 231, PR #33, que entrou primeiro na `hotfix/26.12.5.1`):
-carros do Ultimate Car Mod, helicópteros do Civilian Aviation, comida do Rationcraft, barricadas, estruturas do
-Nolando Apocalypse e ambientação (seção abaixo). Mods 127 → 129; os resource packs CMG: Parade Protocol e Tactical
-PDA entram logo acima do Mekanism CTM (ordem: Better Leaves, World, Mekanism CTM, CMG, Tactical PDA, Ambiente,
-TZP, Interface, Menu).
+### Iron Furnaces: fornos em níveis (pedido do dono)
+- **Mod novo:** Iron Furnaces 4.1.8 (Forge 1.20.1). Só pede Forge e Minecraft; nenhuma biblioteca a mais. Mods 129 → 130.
+- **Receitas** (`kubejs/server_scripts/iron_furnaces.js`): cobre, ferro, prata, ouro e esmeralda como no mod; diamante pede
+  aço, obsidiana o componente de aço do IE, cristal a liga infundida e netherite a liga reforçada do Mekanism. O forno e o
+  Upgrade do mesmo nível pedem as mesmas peças.
+- **Augments:** Speed pede mecanismo de precisão, Generator o dínamo do IE e Factory a Carcaça de Aço do Mekanism.
+- **Fora do pack:** Rainbow Furnace (gera 50.000 RF/t e passaria por cima dos geradores do pack) e os fornos do
+  Allthemodium (o mod não está no pack). Sem receita e escondidos no JEI.
+- **Config** (`config/ironfurnaces-client.toml`, que o servidor também lê): os fornos altos fundem em 60, 40 e 20 ticks por
+  item e geram menos RF que o padrão do mod, para não substituir as fábricas do Mekanism; o aviso de atualização e o
+  conteúdo baixado da internet ficam desligados.
+- **Telas** no estilo do pack Interface (`scripts/gen_interface.py`; a licença do mod, GPL-3, permite a recoloração).
+- Os outros fornos (vanilla, IE, TFMG e Mekanism) não mudaram. Sem loot e sem quest nova: é um atalho opcional.
+
+### Textos do JEI e tela do Round Assembler (teste do dono)
+- **JEI:** o texto da aba Information, o título da aba de tags e os números das receitas (XP, tempo, combustível) saíam
+  pretos no fundo escuro. Agora são cor de osso, pelo mapa de cores do próprio JEI (`assets/jei/gui/colors.json` no pack
+  Interface). O shader de texto não mudou, então livros e o nível de XP continuam como estavam.
+- **Round Assembler:** a tela e a categoria do JEI trocaram o preto e amarelo pelo metal enferrujado do pack Interface, e os
+  textos da máquina (slots, tags, página do JEI) agora estão em inglês. Slots, automação e receitas não mudaram.
 
 ### Blocos, itens, armaduras e baús no estilo da capa, entrega 2 (item 243)
 - **Resource pack novo: Apocalypse Survival - World** (`scripts/gen_mundo.py`), no lugar do **LAST DAYS, que sai**. Parte
