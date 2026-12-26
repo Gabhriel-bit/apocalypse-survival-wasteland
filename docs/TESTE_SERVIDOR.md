@@ -51,6 +51,9 @@ python -I scripts/teste_servidor.py --jars "D:/jars;D:/jars2" --pregen 0 --bater
    escala, blindagem, drops, Nether Star, Wither Skeleton no Nether e os outros hostis barrados no Overworld.
    E `apoc_selftest_fornos` (~22 s) põe um jogador falso para clicar nos fornos do Iron Furnaces: os 6 augments e as 13
    trocas pelo Upgrade, sem perder itens, augments, energia, nome nem direção.
+   E `apoc_selftest_carne` (~58 s) monta as máquinas das 13 receitas da carne podre (os multiblocos do IE se formam com o
+   martelo), põe a carne pela entrada e conta a saída: chances em 512 carnes, fluidos em mB, Spider Eye, Cultura Viral e o
+   Mixer só com carne, que não pode fazer nada.
    E `apoc_selftest_fornos_niveis` (~13 s) funde os minérios do vanilla, Create, IE, Mekanism e TFMG nos 9 níveis de forno,
    compara os lingotes e mede os ticks por item, com e sem o augment Speed.
 4. **Logs**: `[ERROR]` do KubeJS fora da lista `CONHECIDOS` do `scripts/debug_instancia.py` = falha; o `latest.log` é
