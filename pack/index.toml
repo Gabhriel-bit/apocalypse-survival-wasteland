@@ -1921,6 +1921,10 @@ file = "kubejs/server_scripts/amuleto_alerta.js"
 hash = "b41bd0fa0396e325fa27c4700cb9779f97dff306a580642325064b1b8baa5542"
 
 [[files]]
+file = "kubejs/server_scripts/carne_podre.js"
+hash = "d61bbf72f56da6421b23be061dea1440fae111c14365d963b93c7aea17f8633f"
+
+[[files]]
 file = "kubejs/server_scripts/cobblegen.js"
 hash = "03b186dd6f480829e562481a8f15d05bc3f013af7458a03e2b9df95a60fb6068"
 
