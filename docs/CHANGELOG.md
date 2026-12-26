@@ -16,6 +16,9 @@ Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
 - **Autoteste:** o `stFornos` confere a velocidade de todos os níveis com o padrão do mod. O novo `apoc_selftest_fornos_niveis`
   mede o tempo de cada nível, com e sem o augment Speed, e funde em cada um os minérios do vanilla, Create, IE, Mekanism e
   TFMG (bruto, moído, pó e bloco), conferindo que cada metal dá um lingote só. Entrou na bateria.
+- **Testado no servidor:** pack 139/139, fornos 42/42 e níveis 29/29. Cada nível levou o tempo padrão, e metade com Speed, e
+  fundiu os 95 minérios. No `apoc_selftest_fornos`, a conferência do Upgrade de netherite passou a contar crus + lingotes: o
+  forno agora funde o primeiro item antes da conferência.
 
 ## 26.12.6.1 — beta (26/12/2026)
 
