@@ -5,7 +5,20 @@
 
 ## 26.12.7.0 — beta (em desenvolvimento)
 
-Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0. Ainda sem mudanças no pack.
+Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
+
+### Iron Furnaces: velocidade de volta ao padrão do mod (pedido do dono)
+- As fornalhas do Iron Furnaces são a maneira principal de queimar minérios. A `speed` dos quatro fornos que a 26.12.6.0
+  tinha deixado mais lentos voltou ao padrão do 4.1.8, lido do código do mod (`config/ironfurnaces-client.toml`), em ticks
+  por item: **esmeralda e cristal 60 → 40, obsidiana 40 → 20 e netherite 20 → 5**. Os outros já estavam no padrão: cobre
+  180, ferro 160, prata 140, ouro 120 e diamante 80 (a fornalha comum leva 200).
+- **Não mudou:** receitas do pack, Rainbow Furnace fora do pack, geração de energia, nível (tier) e troca pelo Upgrade.
+- **Autoteste:** o `stFornos` confere a velocidade de todos os níveis com o padrão do mod. O novo `apoc_selftest_fornos_niveis`
+  mede o tempo de cada nível, com e sem o augment Speed, e funde em cada um os minérios do vanilla, Create, IE, Mekanism e
+  TFMG (bruto, moído, pó e bloco), conferindo que cada metal dá um lingote só. Entrou na bateria.
+- **Testado no servidor:** pack 139/139, fornos 42/42 e níveis 29/29. Cada nível levou o tempo padrão, e metade com Speed, e
+  fundiu os 95 minérios. No `apoc_selftest_fornos`, a conferência do Upgrade de netherite passou a contar crus + lingotes: o
+  forno agora funde o primeiro item antes da conferência.
 
 ## 26.12.6.1 — beta (26/12/2026)
 

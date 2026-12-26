@@ -51,6 +51,8 @@ python -I scripts/teste_servidor.py --jars "D:/jars;D:/jars2" --pregen 0 --bater
    escala, blindagem, drops, Nether Star, Wither Skeleton no Nether e os outros hostis barrados no Overworld.
    E `apoc_selftest_fornos` (~22 s) põe um jogador falso para clicar nos fornos do Iron Furnaces: os 6 augments e as 13
    trocas pelo Upgrade, sem perder itens, augments, energia, nome nem direção.
+   E `apoc_selftest_fornos_niveis` (~13 s) funde os minérios do vanilla, Create, IE, Mekanism e TFMG nos 9 níveis de forno,
+   compara os lingotes e mede os ticks por item, com e sem o augment Speed.
 4. **Logs**: `[ERROR]` do KubeJS fora da lista `CONHECIDOS` do `scripts/debug_instancia.py` = falha; o `latest.log` é
    separado em crash, dependência, mixin, loot, worldgen, Lost Cities, In Control, receita e desempenho.
 

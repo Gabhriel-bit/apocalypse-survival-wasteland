@@ -294,7 +294,7 @@ hash = "9adcaf4da8e73483d067615734c6656147378df860fddd5bf23f54c382274dcb"
 
 [[files]]
 file = "config/ironfurnaces-client.toml"
-hash = "e438e7bf84a1215fd587c1835dbdfebd6e9c6c6c98a66dc67c9a03b04410de2b"
+hash = "1c583f81b028038f76e3c93095ab11708e6868c13a8f9102d9c29e22ca20a874"
 
 [[files]]
 file = "config/just_barricades-common.toml"
