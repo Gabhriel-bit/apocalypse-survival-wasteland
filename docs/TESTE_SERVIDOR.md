@@ -56,6 +56,8 @@ python -I scripts/teste_servidor.py --jars "D:/jars;D:/jars2" --pregen 0 --bater
    Mixer só com carne, que não pode fazer nada.
    E `apoc_selftest_infeccao` (~1 s) mata um jogador infectado e um sem infecção: os itens têm de ficar no corpo do Corpse,
    sem zumbi. Depois liga a opção antiga na memória para provar que o teste enxerga o zumbi.
+   E `apoc_selftest_agua` (~32 s) põe 4 garrafas de água na fogueira comum e na de almas, com um jogador de teste clicando:
+   saem 4 purificadas depois de 30 s, e outra poção não entra.
    E `apoc_selftest_fornos_niveis` (~13 s) funde os minérios do vanilla, Create, IE, Mekanism e TFMG nos 9 níveis de forno,
    compara os lingotes e mede os ticks por item, com e sem o augment Speed.
 4. **Logs**: `[ERROR]` do KubeJS fora da lista `CONHECIDOS` do `scripts/debug_instancia.py` = falha; o `latest.log` é

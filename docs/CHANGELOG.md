@@ -21,6 +21,13 @@ Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
 - Spider Eye (Create) e Cultura Viral (Lázaro) continuam iguais.
 - **Autoteste novo:** `apoc_selftest_carne` monta as máquinas, deixa rodar e conta a saída. Entrou na bateria.
 
+### Água purificada na fogueira
+- **Defeito:** a quest *Purified water* (Day Zero) manda ferver a garrafa de água na fornalha ou na fogueira, mas o LSO só traz a
+  receita da fornalha. Na fogueira, a garrafa não entrava.
+- **Agora:** 1 garrafa de água → 1 garrafa de água purificada em 30 s, até 4 de uma vez, também na fogueira de almas. Outras
+  poções não entram. A fornalha continua igual (10 s). Receita em `kubejs/server_scripts/projetos.js`.
+- **Autoteste novo:** `apoc_selftest_agua`, na bateria.
+
 ### Iron Furnaces: velocidade de volta ao padrão do mod (pedido do dono)
 - As fornalhas do Iron Furnaces são a maneira principal de queimar minérios. A `speed` dos quatro fornos que a 26.12.6.0
   tinha deixado mais lentos voltou ao padrão do 4.1.8, lido do código do mod (`config/ironfurnaces-client.toml`), em ticks

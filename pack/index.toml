@@ -2154,7 +2154,7 @@ hash = "d9ed3c4309c848c1dc529ad72cd1c5331d754cb4ac4db3aa5191ab048cac92ce"
 
 [[files]]
 file = "kubejs/server_scripts/projetos.js"
-hash = "4428a725187139bfda0007530d40602f74cbaf19f04a31eef66d929ff04d7089"
+hash = "366464f9b84bfac02eb179d3268c83ccf6a544a4ad6131b85446b6e6467bb306"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"
