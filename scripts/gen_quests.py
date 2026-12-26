@@ -485,7 +485,7 @@ cap('laboratorio', '7 · Laboratório', 'mekanism:metallurgic_infuser', 'campanh
         ('minerador', 'Minerador digital', 'O minerador digital escava por você.', [I('mekanism:digital_miner')], [XP(250)], {'opcional': True}),
     ]),
     ('avancado', [
-        ('upgrades', 'Upgrades', 'Upgrades de velocidade e de energia (também servem na Ammo Matrix).', [I('mekanism:upgrade_speed', 4), I('mekanism:upgrade_energy', 4)], [XP(150)], {}),
+        ('upgrades', 'Upgrades', 'Upgrades de velocidade e de energia (também servem no Round Assembler).', [I('mekanism:upgrade_speed', 4), I('mekanism:upgrade_energy', 4)], [XP(150)], {}),
         ('fabrica', 'Fábrica', 'Fábrica de fundição básica: processa 3 itens de uma vez.', [I('mekanism:basic_smelting_factory')], [XP(100)], {}),
         ('elite', 'Fábrica elite', 'Fábricas e instaladores elite/ultimate pedem 2 Núcleos Mutantes.', [I('mekanism:elite_tier_installer')], [XP(250)], {}),
     ]),
@@ -503,7 +503,7 @@ cap('laboratorio', '7 · Laboratório', 'mekanism:metallurgic_infuser', 'campanh
 ])
 
 # ---------------- 8. A Rede (AE2)
-cap('a_rede', '8 · A Rede', 'ae2:controller', 'campanha', 'Applied Energistics 2: armazenamento, autocraft e Ammo Matrix', [
+cap('a_rede', '8 · A Rede', 'ae2:controller', 'campanha', 'Applied Energistics 2: armazenamento, autocraft e Round Assembler', [
     ('laboratorio/reforcada', [
         ('certus', 'Quartzo certus', 'Cristais de quartzo certus (meteoritos e geodos).', [I('ae2:certus_quartz_crystal', 16)], [XP(50)], {'forma': 'gear'}),
         ('carregador', 'Carregador', 'O carregador do AE2 carrega o quartzo.', [I('ae2:charger'), I('ae2:charged_certus_quartz_crystal', 4)], [XP(60)], {}),
@@ -517,7 +517,7 @@ cap('a_rede', '8 · A Rede', 'ae2:controller', 'campanha', 'Applied Energistics 
         ('padrao', 'Padrões', 'Terminal de codificação e padrões em branco.', [I('ae2:pattern_encoding_terminal'), I('ae2:blank_pattern', 8)], [XP(100)], {}),
         ('montadora', 'Autocraft', 'Pattern provider + molecular assembler: receitas sozinhas. Padrões com Projeto funcionam: o assembler devolve o Projeto para a rede.', [I('ae2:pattern_provider'), I('ae2:molecular_assembler')], [XP(200)], {}),
         ('cpu', 'CPU de crafting', 'Unidade de crafting, armazenamento e acelerador.', [I('ae2:crafting_unit', 2), I('ae2:1k_crafting_storage'), I('ae2:crafting_accelerator')], [XP(200), TAB('laboratorio')], {}),
-        ('ammo', 'Ammo Matrix', 'A máquina Ammo Matrix faz munição com energia. Alimente pelo pattern provider (padrão de processamento com 1 Ammo Matrix Recipe + materiais).', [I('kubejs:ammo_matrix'), I('kubejs:ammo_matrix_recipe_tacz_9mm', 4)], [XP(300), TAB('municao_leve')], {}),
+        ('ammo', 'Round Assembler', 'A máquina Round Assembler faz munição com energia. Alimente pelo pattern provider (padrão de processamento com 1 Round Assembler Recipe + materiais).', [I('kubejs:ammo_matrix'), I('kubejs:ammo_matrix_recipe_tacz_9mm', 4)], [XP(300), TAB('municao_leve')], {}),
         ('final', 'A Rede', 'Infinity Booster Card: rede sem limite de alcance. A base está pronta para o Projeto Lázaro.', [I('aeinfinitybooster:infinity_card')], [XP(1000), TAB('apotheosis'), STG('cap8_ok')], {'forma': 'hexagon', 'tamanho': 1.5}),
     ]),
     ('controlador', [

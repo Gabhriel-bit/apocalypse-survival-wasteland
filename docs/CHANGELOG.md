@@ -42,6 +42,13 @@ entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) ve
 - **Céu:** laranja mais forte no amanhecer e no entardecer (`ATM_MORNING` 1,10/0,85/0,60 → 1,50/0,75/0,50 e
   `LIGHT_MORNING` 1,00/0,90/0,75 → 1,10/0,80/0,60 no perfil do Complementary). Meio-dia, noite e biomas não mudaram.
 
+### Ammo Matrix agora se chama Round Assembler
+- O nome muda em tudo o que o jogador vê: bloco, título da GUI, categoria e páginas do JEI, itens de receita ("Round
+  Assembler Recipe: 9mm" etc.), tags, tooltips, quests dos capítulos 7 e 8 e mensagens dos comandos de teste.
+- **Os ids não mudam** (`kubejs:ammo_matrix`, `kubejs:ammo_matrix_recipe_*`, tags, texturas, scripts e os comandos
+  `/ammomatrix_*`): máquinas, itens e padrões do AE2 dos mundos existentes continuam valendo.
+- As seções das versões anteriores deste changelog mantêm o nome antigo.
+
 ### W.I.T.H.E.R. War Drone (o Wither como robô voador)
 Documentação: `docs/DRONE_WITHER.md`. Sem mod novo.
 - **Wither liberado no Overworld** (exceção no In Control) e com invocação nova: **W.I.T.H.E.R. Drone Core** em cima de

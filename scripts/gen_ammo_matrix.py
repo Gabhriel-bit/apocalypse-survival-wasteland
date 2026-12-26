@@ -1,21 +1,21 @@
-"""Gera a Ammo Matrix: receitas da máquina, itens Ammo Matrix Recipe e documentação.
+"""Gera o Round Assembler: receitas da máquina, itens Round Assembler Recipe e documentação.
 
 Uso:  python -I scripts/gen_ammo_matrix.py <pasta-com-os-jars>
       (ex.: tools/jarcache, onde scripts/fetch.py baixa os jars do pack)
 
 Saídas (geradas, não edite à mão):
-  pack/kubejs/startup_scripts/ammo_matrix_itens.js     um item "Ammo Matrix Recipe" por munição (4 visuais por nível)
-  pack/kubejs/server_scripts/ammo_matrix_receitas.js   receita de crafting de cada Ammo Matrix Recipe e receita da
+  pack/kubejs/startup_scripts/ammo_matrix_itens.js     um item "Round Assembler Recipe" por munição (4 visuais por nível)
+  pack/kubejs/server_scripts/ammo_matrix_receitas.js   receita de crafting de cada Round Assembler Recipe e receita da
                                                        máquina (tipo kubejs:ammo_matrix do Multiblocked2) por munição
   docs/AMMO_MATRIX.md                                  tabelas (níveis, ingredientes, materiais, energia)
 
 Cada munição da Gun Smith Table (TaCZ + Daffa's Arsenal; o LesRaisins não tem munição) ganha:
-- uma Ammo Matrix Recipe (kubejs:ammo_matrix_recipe_<pack>_<calibre>), feita na bancada com papel + botões de
+- uma Round Assembler Recipe (kubejs:ammo_matrix_recipe_<pack>_<calibre>), feita na bancada com papel + botões de
   madeira (nível 1), lixas do Create (nível 2), processador lógico do AE2 (nível 3) ou circuito avançado do
   Mekanism + processador de engenharia do AE2 (nível 4) e 1 corante no centro: o código de cor da munição dentro
   do nível, o que torna cada receita única (sem usar munição). O nível (1-4) é o tier da primeira arma que usa a
   munição (docs/TIERS.md);
-- uma receita na Ammo Matrix: a Ammo Matrix Recipe vai no slot de receita e é consumida a cada lote; os materiais
+- uma receita no Round Assembler: a Round Assembler Recipe vai no slot de receita e é consumida a cada lote; os materiais
   vão no grid em qualquer ordem. Os materiais são os mesmos da antiga Matriz de Munição: os da Gun Smith Table em
   escala, com lingotes/lapis/redstone em bloco (9) e pólvora em "large gunpowder pile" do Create: TaCZ Automation
   (6), no máximo 8 pilhas, sem sair mais barato que a Gun Smith Table (100% a 125%). Munições pesadas usam aço, como
@@ -60,7 +60,7 @@ PACKS = [
 # Munições sem arma no pack (não aparecem em docs/TIERS.md): nível pelo calibre
 NIVEL_SEM_ARMA = {'tacz:762x25': 1, 'tacz:68x51fury': 2}
 
-# Ingredientes das Ammo Matrix Recipes por nível (D = corante do código de cor da munição, no centro)
+# Ingredientes das Round Assembler Recipes por nível (D = corante do código de cor da munição, no centro)
 PADROES = {
     1: (['BPB', 'PDP', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper'}),
     2: (['BPB', 'SDS', 'BPB'], {'B': '#minecraft:wooden_buttons', 'P': 'minecraft:paper', 'S': 'create:sand_paper'}),
@@ -213,19 +213,19 @@ def melhor_receita(a):
 
 TIP = 'tooltip.kubejs.ammo_matrix_recipe.'
 LANG_DIR = os.path.join(ROOT, 'pack', 'kubejs', 'assets', 'kubejs', 'lang')
-# textos fixos do tooltip das Ammo Matrix Recipes (o resto das chaves de lang da Ammo Matrix é escrito à mão)
+# textos fixos do tooltip das Round Assembler Recipes (o resto das chaves de lang do Round Assembler é escrito à mão)
 LANG_TIP = {
     'pt_br': {'nivel': 'Nível %s · %s', 'material.1': 'Papel', 'material.2': 'Lixa', 'material.3': 'Lixa vermelha',
               'material.4': 'Lixa azul', 'produz': 'Produz %s por lote', 'cor': 'Código de cor: %s',
-              'uso': 'Vai no slot de receita da Ammo Matrix; é consumida a cada lote.'},
+              'uso': 'Vai no slot de receita do Round Assembler; é consumida a cada lote.'},
     'en_us': {'nivel': 'Tier %s · %s', 'material.1': 'Paper', 'material.2': 'Sandpaper', 'material.3': 'Red sandpaper',
               'material.4': 'Blue sandpaper', 'produz': 'Makes %s per batch', 'cor': 'Color code: %s',
-              'uso': 'Goes in the Ammo Matrix recipe slot; used up each batch.'},
+              'uso': 'Goes in the Round Assembler recipe slot; used up each batch.'},
 }
 
 
 def escrever_lang(nomes_itens):
-    """Atualiza as chaves geradas (nome e tooltip das Ammo Matrix Recipes) nos lang, sem mexer nas outras."""
+    """Atualiza as chaves geradas (nome e tooltip das Round Assembler Recipes) nos lang, sem mexer nas outras."""
     for lang, tips in LANG_TIP.items():
         path = os.path.join(LANG_DIR, lang + '.json')
         d = json.load(open(path, encoding='utf-8'))
@@ -253,7 +253,7 @@ def main():
         nome_item = a['item'].split(':')[1]
         r, partes, infl = melhor_receita(a)
         itens.append('  R(%s, %d, %s, %d, %s)' % (json.dumps(nome_item), n, json.dumps(a['titulo']), r, json.dumps(cor)))
-        nomes_itens['item.kubejs.' + nome_item] = 'Ammo Matrix Recipe: ' + a['titulo']
+        nomes_itens['item.kubejs.' + nome_item] = 'Round Assembler Recipe: ' + a['titulo']
         receitas.append('  P(%s, %d, %s, %s)' % (json.dumps(a['item']), n, json.dumps(aid),
                                                  json.dumps('minecraft:%s_dye' % cor)))
         ings = ['%dx %s' % (k, ing) for ing, k in partes]
@@ -276,7 +276,7 @@ def main():
         md_maq.append('| `%s` | %d | %s | %s | %s |' % (aid, r, nova, '%d ← %s' % (a['count'], orig), custo))
 
     js_itens = """// GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
-// Ammo Matrix Recipe: um item por munição (pattern da máquina Ammo Matrix). Nível 1 = papel; 2-4 = lixas.
+// Round Assembler Recipe: um item por munição (pattern da máquina Round Assembler). Nível 1 = papel; 2-4 = lixas.
 // Todos levam a tag kubejs:ammo_matrix_recipes (filtro do slot de receita da máquina) e a do nível
 // (kubejs:ammo_matrix_recipes/nivel_N); os nomes das tags no JEI estão em assets/kubejs/lang.
 
@@ -303,11 +303,11 @@ StartupEvents.registry('item', event => {
 })
 """ % '\n'.join(itens)
     js_rec = """// GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
-// Ammo Matrix (máquina do Multiblocked2, tipo de receita kubejs:ammo_matrix; ver ammo_matrix_maquina.js):
-// - P: receita de bancada de cada Ammo Matrix Recipe (papel + botões de madeira; níveis altos com lixas do Create,
+// Round Assembler (máquina do Multiblocked2, tipo de receita kubejs:ammo_matrix; ver ammo_matrix_maquina.js):
+// - P: receita de bancada de cada Round Assembler Recipe (papel + botões de madeira; níveis altos com lixas do Create,
 //   processadores do AE2 e circuito avançado do Mekanism) com 1 corante no centro: o código de cor da munição no
 //   nível, que torna cada receita única (teste: comando /ammomatrix_teste receitas). Nenhuma usa munição.
-// - M: receita da máquina. A Ammo Matrix Recipe é a 1ª entrada (slot de receita) e é consumida a cada lote; os
+// - M: receita da máquina. A Round Assembler Recipe é a 1ª entrada (slot de receita) e é consumida a cada lote; os
 //   materiais (os mesmos da antiga Matriz de Munição, 100-125%% da Gun Smith Table) entram no grid em qualquer ordem.
 //   Base: %d FE/t (Advanced Crushing Factory sem upgrades) por %d ticks (upgrades: ammo_matrix_maquina.js).
 // Tabelas em docs/AMMO_MATRIX.md.
@@ -323,7 +323,7 @@ ServerEvents.recipes(event => {
   const M = (ammo, item, count, ings) => {
     event.recipes.kubejs.ammo_matrix()
       .duration(%d)
-      // 1ª entrada = Ammo Matrix Recipe (slot de receita no JEI: @item_import_0), depois os materiais (@item_import_1..)
+      // 1ª entrada = Round Assembler Recipe (slot de receita no JEI: @item_import_0), depois os materiais (@item_import_1..)
       .inputItems(item)
       .inputItems(ings)
       .perTick(true).inputFE(%d).perTick(false)
@@ -335,7 +335,7 @@ ServerEvents.recipes(event => {
 %s
 
 %s
-  console.info('[Apocalypse] Ammo Matrix: %d Ammo Matrix Recipes e %d receitas da máquina')
+  console.info('[Apocalypse] Round Assembler: %d Round Assembler Recipes e %d receitas da máquina')
 })
 """ % (FE_POR_TICK, DURACAO, json.dumps({n: [s, k] for n, (s, k) in PADROES.items()}), DURACAO, FE_POR_TICK,
        '\n'.join(receitas), '\n'.join(maquina), len(receitas), len(maquina))
@@ -374,22 +374,22 @@ def tabela_upgrades():
     return '\n'.join(linhas)
 
 
-MD = """# Ammo Matrix (gerado por scripts/gen_ammo_matrix.py)
+MD = """# Round Assembler (gerado por scripts/gen_ammo_matrix.py)
 
 Máquina do pack (Multiblocked2) que fabrica munição com energia. Substitui a antiga Matriz de Munição (26.12.4.0).
 
 - **Receita da máquina**: placa de aço ×4, processador de engenharia (AE2), Gun Smith Table, revestimento de aço
   (Mekanism), mecanismo de precisão (Create) e circuito básico (Mekanism).
-- **GUI** (estilo do Inscriber do AE2, preto e amarelo): grid 3x3 de materiais no centro, slot da Ammo Matrix
+- **GUI** (estilo do Inscriber do AE2, preto e amarelo): grid 3x3 de materiais no centro, slot da Round Assembler
   Recipe à esquerda, seta de progresso e saída à direita, barra de FE e, na aba da esquerda, os slots de Speed
   Upgrade (símbolo ">>" no fundo) e Energy Upgrade (símbolo de raio), que somem quando há upgrade no slot.
-- **Como usar**: Ammo Matrix Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em
-  qualquer slot = lote de munição. **A Ammo Matrix Recipe é consumida a cada lote** (a máquina é reutilizável; a
+- **Como usar**: Round Assembler Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em
+  qualquer slot = lote de munição. **A Round Assembler Recipe é consumida a cada lote** (a máquina é reutilizável; a
   receita é um componente do craft). O slot de receita aceita até 16.
-- **JEI**: categoria própria "Ammo Matrix" (ícone e catalisador = a máquina), no mesmo layout da GUI: slot da
+- **JEI**: categoria própria "Round Assembler" (ícone e catalisador = a máquina), no mesmo layout da GUI: slot da
   receita (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote.
-- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
-  materiais) inserem por qualquer lado: a Ammo Matrix Recipe vai sozinha para o slot de receita (o grid recusa) e
+- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Round Assembler Recipe + os
+  materiais) inserem por qualquer lado: a Round Assembler Recipe vai sozinha para o slot de receita (o grid recusa) e
   os materiais para o grid. A saída ejeta sozinha **para baixo** a cada segundo (baú, pipe ou o Pattern Provider,
   que devolve a munição à rede) e também aceita extração por qualquer lado. Montagem típica com AE2: Pattern
   Provider embaixo da máquina (ele insere receita + materiais e recebe a munição de volta). Com funil: funil em
@@ -417,7 +417,7 @@ Mekanism (`maxUpgradeMultiplier` = 10):
 |---|---|---|---|---|
 %(upg)s
 
-## Ammo Matrix Recipes (%(n)d itens)
+## Round Assembler Recipes (%(n)d itens)
 
 Uma por munição (TaCZ e Daffa's Arsenal; o LesRaisins não adiciona munição). Nível = tier da primeira arma que usa a
 munição (`docs/TIERS.md`): nível 1 = papel (%(n1)d), 2 = lixa (%(n2)d), 3 = lixa vermelha (%(n3)d), 4 = lixa azul (%(n4)d).
@@ -434,9 +434,9 @@ munição dentro do nível) torna cada receita única; os outros ingredientes de
 
 ## Receitas da máquina
 
-Materiais no grid (qualquer ordem) além da Ammo Matrix Recipe (1 por lote, consumida). "Custo" é o material que
+Materiais no grid (qualquer ordem) além da Round Assembler Recipe (1 por lote, consumida). "Custo" é o material que
 mais encareceu em relação à Gun Smith Table (100%% = igual), o mesmo da antiga Matriz de Munição (sem contar a
-Ammo Matrix Recipe).
+Round Assembler Recipe).
 
 | Munição | Lote | Materiais | Gun Smith Table | Custo |
 |---|---|---|---|---|

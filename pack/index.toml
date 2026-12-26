@@ -110,7 +110,7 @@ hash = "3d33b80f07381b3a49d469bc655158fc019cdcf538a167a7c785e21be5bfc558"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/a_rede.snbt"
-hash = "326751f72dc93ebbdda4359a386293153362676f094a7c6a109e181e129c68f1"
+hash = "21dd134a3c59af9e8bfc533a16a968745ab7112fd1a87bfce622fbdc8c8759f6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/aco_petroleo.snbt"
@@ -142,7 +142,7 @@ hash = "c04560cf552fa97a8e6d4b54f06f4c814afa3e68997b676e9244f66045162709"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/laboratorio.snbt"
-hash = "3347e3efd40290d38e000976397d1e49c194f404d85a91a1ec36dca05aeb672e"
+hash = "899de408a09de24b5286c14970e8307ed965f9a4aee9c9b1f73be87b54b72952"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/mineracao_infinita.snbt"
@@ -402,11 +402,11 @@ hash = "7270d0d7d2fc319a85e6d23b87b64a0ba5379e5d8f2928b40ee98ec34ceddfb7"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "bad9fbd7d7a19df0a91e30449aa7d67523d07be6a83e96e70e79ef3a9188f918"
+hash = "b04b74d428451d33cd5123534e810fa1200fb6a83b3018acca9d087a14ce1d81"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "ac9c2c10f5cea087fa0366e30b4441b040cbde8ef94054bb07b417fe210340f0"
+hash = "f3967d6fe52d0990d26d60406ed2b9eb1760a5662632e890fee7e39b1b46b3b8"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -930,7 +930,7 @@ hash = "689c36d94218cb440c2187f3ba0c4886a0ffefec5a8f4f47d5de73104c823f62"
 
 [[files]]
 file = "kubejs/client_scripts/ammo_matrix_jei.js"
-hash = "603093816c71ace5c16f3a7a7c90127802249d1c26efad8a1e82433c260b7530"
+hash = "aee6ec27ac78af53c01f1ada51bc0adca8383e38ec572349f5c2082721d944f5"
 
 [[files]]
 file = "kubejs/client_scripts/ammo_refill_jei.js"
@@ -1902,11 +1902,11 @@ hash = "c8c8d51b9602cd06fe0f8ba8c4d4125726f03111f1a1f06ed920d7383a66229b"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_maquina.js"
-hash = "24bd615f534a26a03ba257d8dba01adb9495f24a73b35d2c9ffa63eddeb896c4"
+hash = "c02c8a4b5d88efb1848e7ba87a8145a75f7f03635210389dd4e5144559ca8c13"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_receitas.js"
-hash = "bbf386c913d20fd949a0ab5c25bb37de0d4db3d8392cc24232a797cd1c1390fc"
+hash = "93c552465d551b9ba3f4c2fadcb8e750e5220ccaaada98c7fc1f0745c208618c"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_refill.js"
@@ -1978,7 +1978,7 @@ hash = "28a7b20b2a98ed721ff942b5a0975d657c1ae6cc152975fcbc72274816d2773a"
 
 [[files]]
 file = "kubejs/server_scripts/receitas_ae2.js"
-hash = "1dc2a43b23b94a2e67ff5e6062e1ae28cae5ccf9be59afdd0e272a8fcffe9d90"
+hash = "93fe72564389507406960280c603b811d31c3a584589c566ca415505d778d045"
 
 [[files]]
 file = "kubejs/server_scripts/securitycraft_receitas.js"
@@ -2006,11 +2006,11 @@ hash = "e3599d261cba52339590bfaaed8266e3117a32dabc88e9ab1f0a2134d6f77685"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "7d125fe71d9760e47e9a37eb42110bfc14e9c78293cdc5dd46a9e8241c27ce5d"
+hash = "5bfd951e2a25c74f98a17aa9b7e5da928a170f694f45dda56902c9523c43ee2b"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
-hash = "8fe4cbe58d45fe7dc77315da8325d9044bd62d1eaced3b462ab58a7d8ed9612d"
+hash = "9b993e107116ca36f04b41bf01ed7ed6fe6e61aab730f8903713907d9a00b6bc"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_refill.js"

@@ -2,7 +2,7 @@
 // ExtendedAE fica com as receitas do mod (inscriber/processadores do AE2, já é tech de meio/fim).
 
 ServerEvents.recipes(event => {
-  // A antiga Matriz de Munição virou a máquina Ammo Matrix (ammo_matrix_maquina.js).
+  // A antiga Matriz de Munição virou a máquina Round Assembler (ammo_matrix_maquina.js).
 
   // ---------- AE Infinity Booster: cartões no tier 4 do pack ----------
   // Original: 3 wireless boosters + nether star + 3 netherite (cartão de alcance infinito) e
