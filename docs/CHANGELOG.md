@@ -20,6 +20,8 @@ testados em jogo. Sem mod novo e sem ID mudado: os mundos da 26.12.6.0 continuam
   Refill Card, Player Statistics, JEI e os minibosses do Apotheosis (Butcher e Mutant Alpha).
 - **Lost Souls e Lost Cities:** mensagens dos prédios e descrição do perfil do mundo. Em mundo antigo, as mensagens que o pack
   tinha gravado em português são trocadas ao carregar; o que o dono do servidor mudou fica como está.
+- Conferido também no jogo aberto: o cliente de teste leu nome e dica dos 157 itens do pack e do Iron Furnaces. Só 7 itens de
+  interface do Ammo Refill Card, que não saem da tela dele, montavam o nome pelo ID em português; agora têm nome em inglês.
 - Itens que já existiam com texto gravado neles (bússola do sinal, arma revestida) ficam com o texto antigo até serem usados
   ou refeitos. O `pt_br.json` continua como tradução.
 - **Verificador:** `scripts/confere_ingles.py` lê o que aparece no jogo e falha se achar português (0 textos de 2.452; na

@@ -1,7 +1,8 @@
 # Apocalypse Survival - Wasteland
 
-> **Beta.** Every 26.12.* version (26.12.0.0 onward) is a **beta**: the pack is still in development, and content,
-> recipes and balance may change between versions. Back up your worlds before updating.
+> **⚠️ Beta:** all versions in the 26.12.x series are beta releases. Expect bugs and balance changes, and back up your worlds before updating.
+
+> **⚠️ Beta:** todas as versões da série 26.12.x são versões beta. Podem ter bugs e mudanças de balanceamento; faça backup dos seus mundos antes de atualizar.
 
 **Minecraft 1.20.1 · Forge 47.4.32 · 130 mods**
 
@@ -270,8 +271,7 @@ All mods, resource packs and shaders are downloaded from CurseForge and belong t
 
 # Português (PT-BR)
 
-> **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
-> desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
+> **⚠️ Beta:** todas as versões da série 26.12.x são versões beta. Podem ter bugs e mudanças de balanceamento; faça backup dos seus mundos antes de atualizar.
 
 **Minecraft 1.20.1 · Forge 47.4.32 · 130 mods**
 

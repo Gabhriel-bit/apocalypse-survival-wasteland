@@ -2022,7 +2022,7 @@ hash = "9b993e107116ca36f04b41bf01ed7ed6fe6e61aab730f8903713907d9a00b6bc"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_refill.js"
-hash = "137dd38b8506c1e013e6cf2e6b393942b74644ff3858bd4cc1a7ef9c3c275eea"
+hash = "b8b9200f0b3d481f139ccf8ec01823b7a70558390385b20e37464827a96a2356"
 
 [[files]]
 file = "kubejs/startup_scripts/amuleto_alerta.js"
