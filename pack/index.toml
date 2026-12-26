@@ -77,6 +77,10 @@ file = "config/apotheosis_modern_ragnarok-common.toml"
 hash = "b95b45482c87b5564c28a0afbae9d546e87c5631f7bedffcbc5086dffc6d74e8"
 
 [[files]]
+file = "config/attributeslib.cfg"
+hash = "e0b46d00aeed7eb3a799c4e6b54128a8d156d99e22c1f982dbb937c05eecba00"
+
+[[files]]
 file = "config/chloride-client.toml"
 hash = "0bf8b3ead05bb13414ea1ce9852f5633779caf574bd1eaaf10b37f2c363a4846"
 
@@ -545,6 +549,14 @@ file = "kubejs/assets/kubejs/textures/gui/ammo_matrix_jei.png"
 hash = "804049a43c7ee88b7fa38bc4ed8b052b1c72720c4127ebef4f47c63f9e0d6f15"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/gui/estatisticas_fundo.png"
+hash = "91c8739bbf82ca91162611e511aee7e381f99d64ac64810dd38a4f1a893d0c0d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/estatisticas_icones.png"
+hash = "cd90eb22b48fd615e71f219c8620f9159017fe2ed50b0465ff5b405d8dc27e4c"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/gui/torre_icones.png"
 hash = "c84c9a54b9c31e6226795e94771ea3e5a788eef41e1419f0388e110ee85f06dc"
 
@@ -899,6 +911,10 @@ hash = "3eea10862f45ddc8a3bc6efef42254f9ff46a0308000c95ec62919e42445a2d2"
 [[files]]
 file = "kubejs/client_scripts/cobblegen_jei.js"
 hash = "964f4ae32d8a62871542637e6dc2929e723408094154c82ed82592a389c98583"
+
+[[files]]
+file = "kubejs/client_scripts/estatisticas.js"
+hash = "10b186ebdeb82084968940b9e25f5d13c4d2b7c985f8e22d3436cf2b89b71c6c"
 
 [[files]]
 file = "kubejs/client_scripts/hud_dias_cliente.js"
@@ -1877,6 +1893,10 @@ file = "kubejs/server_scripts/drops.js"
 hash = "d78cc96f73d747684b9b800ffb94f530963f62abb4030cc1c03cd87dd26c577c"
 
 [[files]]
+file = "kubejs/server_scripts/estatisticas.js"
+hash = "59f1badbca0ddde7cf602dd1d709e8b9c75bb823ccc86bd3f7719c53e3aa36cf"
+
+[[files]]
 file = "kubejs/server_scripts/ferro_fundido.js"
 hash = "69a27beb9e37a780a5b1d4dae0dee909b79d53ea746fcd0e6843ca230b9b49e8"
 
@@ -1967,6 +1987,10 @@ hash = "e18aa6f0a5477c6f8108d611073a5b4480430299e9a660dd737c11233f0d721a"
 [[files]]
 file = "kubejs/startup_scripts/cobblegen_itens.js"
 hash = "17bc78994b90e1c7a43a76bb06e177a31114a70c982a65c800d668dc42fb7cd0"
+
+[[files]]
+file = "kubejs/startup_scripts/estatisticas.js"
+hash = "2df5321381c9c367464cff38648fa6e8d4a15f88d05a41ed7cbdee3a02d6d33a"
 
 [[files]]
 file = "kubejs/startup_scripts/lazaro_eventos.js"
