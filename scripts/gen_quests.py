@@ -20,7 +20,9 @@ ids_json = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'tools', 'id
 
 
 def qid(s):
-    return hashlib.sha1(s.encode()).hexdigest()[:16].upper()
+    """O FTB Quests lê o id com Long.parseLong(id, 16): de 8000000000000000 em diante falha e ele sorteia outro, então o
+    bit mais alto sai. Os ids que já eram legíveis não mudam."""
+    return '%016X' % (int(hashlib.sha1(s.encode()).hexdigest()[:16], 16) & 0x7FFFFFFFFFFFFFFF)
 
 
 def lid(s):
@@ -729,14 +731,16 @@ def main():
         n_quests = 0
         n_opc = 0
         for li, (dep0, qs) in enumerate(trilhas):
-            ant = None
+            ant = ant_obr = None
             for j, (k, qt, desc, tasks, rewards, op) in enumerate(qs):
                 key = fn + '/' + k
                 deps = []
-                if j == 0 and dep0:
+                # cada quest depende da anterior da trilha; uma obrigatória pula as opcionais (opcional não trava a campanha)
+                anterior = ant if op.get('opcional') else ant_obr
+                if anterior:
+                    deps.append(anterior)
+                elif dep0:
                     deps.append(resolve(fn, dep0))
-                if ant:
-                    deps.append(ant)
                 for d in op.get('dep', []):
                     deps.append(resolve(fn, d))
                 ts = ',\n\t\t\t'.join(task_snbt(t, qid(key + '/t%d' % i)) for i, t in enumerate(tasks))
@@ -762,6 +766,8 @@ def main():
                 linhas.append('y: %.1fd' % (li * 1.5))
                 blocos.append('\t\t{\n\t\t\t' + '\n\t\t\t'.join(linhas) + '\n\t\t}')
                 ant = chave_id[key]
+                if not op.get('opcional'):
+                    ant_obr = ant
                 n_quests += 1
                 n_opc += 1 if op.get('opcional') else 0
         open(os.path.join(qdir, fn + '.snbt'), 'w', encoding='utf-8', newline='\n').write(f'''{{

@@ -2,19 +2,19 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "projeto_lazaro"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "kubejs:antigeno_lazaro"
 	id: "42C9E093F8779AA3"
 	order_index: 9
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["0680C27200C825DD", "D44D1215D3E97240"]
+			dependencies: ["0680C27200C825DD", "544D1215D3E97240"]
 			description: ["Laboratory and network ready. The mutants carry the answer in their own tissue: collect a sample from each class, crack the virus with Mekanism and follow the signal to the laboratory where it all began."]
-			id: "95528D66A403348B"
+			id: "15528D66A403348B"
 			rewards: [
-				{ id: "A1CFC42169FB2028", type: "xp", xp: 500 }
-				{ id: "E405B2AFDF8FBC2F", item: { Count: 1b, id: "kubejs:kit_coleta" }, type: "item" }
+				{ id: "21CFC42169FB2028", type: "xp", xp: 500 }
+				{ id: "6405B2AFDF8FBC2F", item: { Count: 1b, id: "kubejs:kit_coleta" }, type: "item" }
 			]
 			shape: "gear"
 			size: 1.5d
@@ -29,7 +29,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["95528D66A403348B"]
+			dependencies: ["15528D66A403348B"]
 			description: ["With the Sampling Kit in your inventory, mutants you kill can leave a tissue sample (uses 1 durability). Recipe: HDPE sheets, shears, 2 vials and a basic circuit."]
 			id: "1BA46D381BFD80B0"
 			rewards: [
@@ -37,7 +37,7 @@
 			]
 			tasks: [{
 				count: 1L
-				id: "AA64BBB44523000E"
+				id: "2A64BBB44523000E"
 				item: { Count: 1b, id: "kubejs:kit_coleta" }
 				type: "item"
 			}]
@@ -46,16 +46,16 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["1BA46D381BFD80B0", "985ACCCE0D65ABEA", "B2657295B7C86597", "D6D71D9169E72E37", "CDF65C8F3FD7F7F6", "DA947E938DD09725", "E3F3109BDCEF382C"]
+			dependencies: ["1BA46D381BFD80B0", "185ACCCE0D65ABEA", "32657295B7C86597", "56D71D9169E72E37", "4DF65C8F3FD7F7F6", "5A947E938DD09725", "63F3109BDCEF382C"]
 			description: ["Create mixer (basin, no heat): 2 samples of each of the 6 classes + 1 HDPE sheet + 2 glass bottles. You can automate it with funnels or AE2 processing patterns."]
-			id: "CB8D13A5A73A8BDA"
+			id: "4B8D13A5A73A8BDA"
 			rewards: [
-				{ id: "DF44DA53DC7EE52E", type: "xp", xp: 300 }
-				{ id: "EEFD7A337B9EBC2A", table_id: 884712955648925091L, type: "random" }
+				{ id: "5F44DA53DC7EE52E", type: "xp", xp: 300 }
+				{ id: "6EFD7A337B9EBC2A", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
 				count: 1L
-				id: "F8FC814D17D1AB68"
+				id: "78FC814D17D1AB68"
 				item: { Count: 1b, id: "kubejs:painel_amostras" }
 				type: "item"
 			}]
@@ -64,9 +64,9 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["CB8D13A5A73A8BDA"]
+			dependencies: ["4B8D13A5A73A8BDA"]
 			description: ["Chemical Injection Chamber: Sample Panel + hydrogen chloride = 4 Raw Serum. Hydrogen chloride: Chemical Infuser with hydrogen + chlorine; both come from the Electrolytic Separator (water gives hydrogen and oxygen; brine from the Thermal Evaporation Plant gives chlorine and sodium)."]
-			id: "E97B2816EB717849"
+			id: "697B2816EB717849"
 			rewards: [
 				{ id: "2447ABA128189031", type: "xp", xp: 300 }
 			]
@@ -81,7 +81,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["E97B2816EB717849"]
+			dependencies: ["697B2816EB717849"]
 			description: ["Pressurized Reaction Chamber: Raw Serum + water + oxygen = Antigen (with hydrogen left over)."]
 			id: "7F812148F3DAC5EB"
 			rewards: [
@@ -89,7 +89,7 @@
 			]
 			tasks: [{
 				count: 2L
-				id: "F1F082133AACB513"
+				id: "71F082133AACB513"
 				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
 				type: "item"
 			}]
@@ -102,7 +102,7 @@
 			description: ["Combiner: Antigen + 2 vials = 2 Vaccines. Right-click with the vaccine: it cures the infection from The Hordes and gives 20 minutes of immunity."]
 			id: "2177BC9607C9FFE0"
 			rewards: [
-				{ id: "9897F4FD74A4DC54", type: "xp", xp: 500 }
+				{ id: "1897F4FD74A4DC54", type: "xp", xp: 500 }
 				{ id: "38056766014CFB83", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
@@ -118,13 +118,13 @@
 		{
 			dependencies: ["2177BC9607C9FFE0"]
 			description: ["Use a vaccine (right-click)."]
-			id: "A4A3C843AD177A89"
+			id: "24A3C843AD177A89"
 			rewards: [
 				{ id: "4DBBB5A06A5228C5", type: "xp", xp: 100 }
 				{ id: "5E2722914A65EDED", count: 2, item: { Count: 1b, id: "kubejs:vacina_prototipo" }, type: "item" }
 			]
 			tasks: [{
-				id: "93CAC9C39F5A32F3"
+				id: "13CAC9C39F5A32F3"
 				stage: "vacina_usada"
 				title: "Use a Prototype Vaccine"
 				type: "gamestage"
@@ -134,11 +134,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["A4A3C843AD177A89", "2177BC9607C9FFE0"]
+			dependencies: ["24A3C843AD177A89", "2177BC9607C9FFE0"]
 			description: ["With 3 radio towers activated (chapter 1: Use 3 radio panels) the signals cross at one point: the laboratory where the virus was born. Completing this quest gives you the signal compass."]
 			id: "64A404D4D2FB3959"
 			rewards: [
-				{ id: "E66F0F71F051E9A7", type: "xp", xp: 500 }
+				{ id: "666F0F71F051E9A7", type: "xp", xp: 500 }
 				{ id: "5A941E33503F061C", stage: "lab_sinal", type: "gamestage" }
 			]
 			tasks: [{
@@ -154,11 +154,11 @@
 		{
 			dependencies: ["64A404D4D2FB3959"]
 			description: ["The signal compass points to Laboratory Zero (between 3,500 and 4,000 blocks from spawn: bring a plane and fuel). Bring tier 4 guns, plenty of ammo, vaccines and blocks."]
-			id: "87CE803280DF2DDE"
+			id: "07CE803280DF2DDE"
 			rewards: [
-				{ id: "F56B8598C893670F", type: "xp", xp: 1000 }
-				{ id: "E7D020581A3E2F32", table_id: 884712955648925091L, type: "random" }
-				{ id: "C1E7EBA6FAB8B191", stage: "cap9_ok", type: "gamestage" }
+				{ id: "756B8598C893670F", type: "xp", xp: 1000 }
+				{ id: "67D020581A3E2F32", table_id: 884712955648925091L, type: "random" }
+				{ id: "41E7EBA6FAB8B191", stage: "cap9_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
 			size: 1.5d
@@ -175,13 +175,13 @@
 		{
 			dependencies: ["1BA46D381BFD80B0"]
 			description: ["Crawlers. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
-			id: "985ACCCE0D65ABEA"
+			id: "185ACCCE0D65ABEA"
 			rewards: [
-				{ id: "CFB0F848B94A4436", type: "xp", xp: 120 }
+				{ id: "4FB0F848B94A4436", type: "xp", xp: 120 }
 			]
 			tasks: [{
 				count: 2L
-				id: "FDC325868F69B8A6"
+				id: "7DC325868F69B8A6"
 				item: { Count: 1b, id: "kubejs:amostra_rastejante" }
 				type: "item"
 			}]
@@ -190,9 +190,9 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["985ACCCE0D65ABEA"]
+			dependencies: ["185ACCCE0D65ABEA"]
 			description: ["Spitters. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
-			id: "B2657295B7C86597"
+			id: "32657295B7C86597"
 			rewards: [
 				{ id: "7756DEACC5BE5337", type: "xp", xp: 120 }
 			]
@@ -207,15 +207,15 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["B2657295B7C86597"]
+			dependencies: ["32657295B7C86597"]
 			description: ["Blister zombies. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
-			id: "D6D71D9169E72E37"
+			id: "56D71D9169E72E37"
 			rewards: [
-				{ id: "F2C12BA68C71D357", type: "xp", xp: 120 }
+				{ id: "72C12BA68C71D357", type: "xp", xp: 120 }
 			]
 			tasks: [{
 				count: 2L
-				id: "AA7867A333422EA6"
+				id: "2A7867A333422EA6"
 				item: { Count: 1b, id: "kubejs:amostra_bolhoso" }
 				type: "item"
 			}]
@@ -224,15 +224,15 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["D6D71D9169E72E37"]
+			dependencies: ["56D71D9169E72E37"]
 			description: ["Split head zombies. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
-			id: "CDF65C8F3FD7F7F6"
+			id: "4DF65C8F3FD7F7F6"
 			rewards: [
 				{ id: "30BE6A317854395B", type: "xp", xp: 120 }
 			]
 			tasks: [{
 				count: 2L
-				id: "BF90E46DFBC27CF6"
+				id: "3F90E46DFBC27CF6"
 				item: { Count: 1b, id: "kubejs:amostra_cabeca_partida" }
 				type: "item"
 			}]
@@ -241,11 +241,11 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["CDF65C8F3FD7F7F6"]
+			dependencies: ["4DF65C8F3FD7F7F6"]
 			description: ["Zombie brutes (25-60%). They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
-			id: "DA947E938DD09725"
+			id: "5A947E938DD09725"
 			rewards: [
-				{ id: "88EF236EE4964F14", type: "xp", xp: 250 }
+				{ id: "08EF236EE4964F14", type: "xp", xp: 250 }
 				{ id: "5F945BDD6689DB2F", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
@@ -259,16 +259,16 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["DA947E938DD09725"]
+			dependencies: ["5A947E938DD09725"]
 			description: ["Mutant Zombies and Rotten Mutants (60-100%). They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
-			id: "E3F3109BDCEF382C"
+			id: "63F3109BDCEF382C"
 			rewards: [
-				{ id: "D921A7CF7837B16B", type: "xp", xp: 250 }
+				{ id: "5921A7CF7837B16B", type: "xp", xp: 250 }
 				{ id: "37A5350D423E06A7", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
 				count: 2L
-				id: "F5C6B2C84452B32C"
+				id: "75C6B2C84452B32C"
 				item: { Count: 1b, id: "kubejs:amostra_gigante" }
 				type: "item"
 			}]
@@ -279,11 +279,11 @@
 		{
 			dependencies: ["2177BC9607C9FFE0"]
 			description: ["Automate the chain (AE2 processing patterns in the Mekanism machines)."]
-			id: "E9EA25DB0101BC8E"
+			id: "69EA25DB0101BC8E"
 			optional: true
 			rewards: [
-				{ id: "AFE050F3DD41FEB6", type: "xp", xp: 400 }
-				{ id: "BACE01DDF5EE9C8F", table_id: 884712955648925091L, type: "random" }
+				{ id: "2FE050F3DD41FEB6", type: "xp", xp: 400 }
+				{ id: "3ACE01DDF5EE9C8F", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
 				count: 16L
@@ -296,17 +296,17 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["E9EA25DB0101BC8E"]
+			dependencies: ["69EA25DB0101BC8E"]
 			description: ["64 antigens: the Cure synthesis will take 128."]
-			id: "FBF22E39F0264DE0"
+			id: "7BF22E39F0264DE0"
 			optional: true
 			rewards: [
-				{ id: "DC8390A7B674D88C", type: "xp", xp: 600 }
+				{ id: "5C8390A7B674D88C", type: "xp", xp: 600 }
 				{ id: "457543C3304C5B5B", table_id: 737384752242868572L, type: "random" }
 			]
 			tasks: [{
 				count: 64L
-				id: "F662D5BF6C02B870"
+				id: "7662D5BF6C02B870"
 				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
 				type: "item"
 			}]
@@ -315,17 +315,17 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["FBF22E39F0264DE0"]
+			dependencies: ["7BF22E39F0264DE0"]
 			description: ["Mutant brutes give samples more often."]
 			id: "2EFF680AFA0EE423"
 			optional: true
 			rewards: [
 				{ id: "53CDCB66A8A68AF2", type: "xp", xp: 400 }
-				{ id: "B58110CEB3D7DCFC", table_id: 816122485026931955L, type: "random" }
+				{ id: "358110CEB3D7DCFC", table_id: 816122485026931955L, type: "random" }
 			]
 			tasks: [{
 				entity: "mutantszombies:mutant_brute"
-				id: "A788E4D1743C268E"
+				id: "2788E4D1743C268E"
 				type: "kill"
 				value: 10L
 			}]

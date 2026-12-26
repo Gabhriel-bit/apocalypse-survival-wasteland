@@ -2,14 +2,14 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "mineracao_infinita"
-	group: "819C26385F35D040"
+	group: "019C26385F35D040"
 	icon: "create:crushing_wheel"
-	id: "96750FA6E65CB3D7"
+	id: "16750FA6E65CB3D7"
 	order_index: 12
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["B21767B7AE9DDBAD"]
+			dependencies: ["321767B7AE9DDBAD"]
 			description: ["Lava + water make cobblestone; a mechanical drill breaks it on its own. The block UNDER the generated block is the \"modifier\" (CobbleGen): it changes what comes out. No modifier: only cobblestone. JEI shows every generator."]
 			id: "0C55E2374EB07CA5"
 			optional: true
@@ -20,7 +20,7 @@
 			size: 1.2d
 			tasks: [{
 				count: 256L
-				id: "ECAC9CFBFFAF82FB"
+				id: "6CAC9CFBFFAF82FB"
 				item: { Count: 1b, id: "minecraft:cobblestone" }
 				type: "item"
 			}]
@@ -34,7 +34,7 @@
 			id: "5772F5F04B8B91CB"
 			optional: true
 			rewards: [
-				{ id: "B50DE3E403050DC7", type: "xp", xp: 80 }
+				{ id: "350DE3E403050DC7", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 64L
@@ -58,7 +58,7 @@
 			id: "6144A9B4C242877D"
 			optional: true
 			rewards: [
-				{ id: "F3AC0B9D5244FEEC", type: "xp", xp: 100 }
+				{ id: "73AC0B9D5244FEEC", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 64L
@@ -68,7 +68,7 @@
 			},
 			{
 				count: 64L
-				id: "AF5618CFF4A8B896"
+				id: "2F5618CFF4A8B896"
 				item: { Count: 1b, id: "minecraft:granite" }
 				type: "item"
 			}]
@@ -79,7 +79,7 @@
 		{
 			dependencies: ["6144A9B4C242877D", "2480B36C1B6A5F97"]
 			description: ["Block of brass underneath: + deepslate. Deepslate in the crushing wheels = Deep Gravel; washed, it gives redstone, coal, lapis and crushed iron, copper and zinc ore."]
-			id: "9C60DE45F955AD0D"
+			id: "1C60DE45F955AD0D"
 			optional: true
 			rewards: [
 				{ id: "3CBB4B91E6F64A53", type: "xp", xp: 150 }
@@ -95,16 +95,16 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["9C60DE45F955AD0D", "36B89A8E1F62941E"]
+			dependencies: ["1C60DE45F955AD0D", "36B89A8E1F62941E"]
 			description: ["TFMG block of steel underneath: + calcite. Calcite in the crushing wheels = Limestone Dust; washed, it gives crushed bauxite, lead, nickel, aluminum and lithium."]
 			id: "16B6B49EE3F331A2"
 			optional: true
 			rewards: [
-				{ id: "8568D67238AC98A2", type: "xp", xp: 200 }
+				{ id: "0568D67238AC98A2", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 64L
-				id: "B629DF96802B2B64"
+				id: "3629DF96802B2B64"
 				item: { Count: 1b, id: "kubejs:po_calcario" }
 				type: "item"
 			}]
@@ -113,7 +113,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["16B6B49EE3F331A2", "FDB4237AE79606DD"]
+			dependencies: ["16B6B49EE3F331A2", "7DB4237AE79606DD"]
 			description: ["Immersive Engineering block of steel underneath: + blackstone. Blackstone in the crushing wheels = Black Sand; washed, it gives glowstone, certus, quartz and crushed tin, silver and gold."]
 			id: "0910E075FBD23A90"
 			optional: true
@@ -131,16 +131,16 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0910E075FBD23A90", "F1E93FE1733EB7C0"]
+			dependencies: ["0910E075FBD23A90", "71E93FE1733EB7C0"]
 			description: ["Block of osmium underneath: + end stone. End stone in the crushing wheels = End Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald."]
-			id: "C6A3DE5C8DF12A15"
+			id: "46A3DE5C8DF12A15"
 			optional: true
 			rewards: [
-				{ id: "ABC0CF3BDDA062E1", type: "xp", xp: 300 }
+				{ id: "2BC0CF3BDDA062E1", type: "xp", xp: 300 }
 			]
 			tasks: [{
 				count: 64L
-				id: "BEB7895AAAD15AE4"
+				id: "3EB7895AAAD15AE4"
 				item: { Count: 1b, id: "kubejs:po_do_fim" }
 				type: "item"
 			}]
@@ -149,13 +149,13 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["C6A3DE5C8DF12A15"]
+			dependencies: ["46A3DE5C8DF12A15"]
 			description: ["A diamond out of the washing. From now on, your base never has to go out mining again."]
 			id: "24DB011576494068"
 			optional: true
 			rewards: [
-				{ id: "ED06F338D7714683", type: "xp", xp: 500 }
-				{ id: "A0F3E21A821B0102", table_id: 425786934263314130L, type: "random" }
+				{ id: "6D06F338D7714683", type: "xp", xp: 500 }
+				{ id: "20F3E21A821B0102", table_id: 425786934263314130L, type: "random" }
 			]
 			shape: "hexagon"
 			size: 1.2d
@@ -172,7 +172,7 @@
 		{
 			dependencies: ["5772F5F04B8B91CB"]
 			description: ["Basalt generator: lava touching blue ice, with soul soil underneath (or the modifier of the tier instead of the soul soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal."]
-			id: "811152DBECCF4CC3"
+			id: "011152DBECCF4CC3"
 			optional: true
 			rewards: [
 				{ id: "32E57C35A5009D08", type: "xp", xp: 120 }
@@ -188,9 +188,9 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["811152DBECCF4CC3"]
+			dependencies: ["011152DBECCF4CC3"]
 			description: ["Crushed ore washed again becomes nuggets; it can also go in the furnace or in Mekanism."]
-			id: "F9631047C3C23FD3"
+			id: "79631047C3C23FD3"
 			optional: true
 			rewards: [
 				{ id: "60D2BD123BDB14A4", type: "xp", xp: 80 }

@@ -2,9 +2,9 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "catadores"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "minecraft:compass"
-	id: "A2760932989C4F67"
+	id: "22760932989C4F67"
 	order_index: 1
 	quest_links: [ ]
 	quests: [
@@ -13,12 +13,12 @@
 			description: ["Find a Lost Cities city. Cities have loot, but also a lot of zombies."]
 			id: "38E6AD55C29BE099"
 			rewards: [
-				{ id: "E224E3AA709803E8", type: "xp", xp: 50 }
-				{ id: "E6EC739E7FF9C074", table_id: 904136410080452530L, type: "random" }
+				{ id: "6224E3AA709803E8", type: "xp", xp: 50 }
+				{ id: "66EC739E7FF9C074", table_id: 904136410080452530L, type: "random" }
 			]
 			shape: "gear"
 			tasks: [{
-				id: "E57D5C0D32BA3744"
+				id: "657D5C0D32BA3744"
 				stage: "cidade"
 				title: "Enter a city"
 				type: "gamestage"
@@ -33,7 +33,7 @@
 			id: "076B31F6190D5558"
 			rewards: [
 				{ id: "200957FEF9A9A11F", type: "xp", xp: 60 }
-				{ id: "B245DB0F86E070E2", table_id: 204245393018436448L, type: "random" }
+				{ id: "3245DB0F86E070E2", table_id: 204245393018436448L, type: "random" }
 			]
 			tasks: [{
 				id: "617C378C4390B96E"
@@ -51,7 +51,7 @@
 			id: "34F63130E28B6CAC"
 			rewards: [
 				{ id: "56C3547A939C2BD0", type: "xp", xp: 150 }
-				{ id: "9EECA728603672A6", table_id: 425786934263314130L, type: "random" }
+				{ id: "1EECA728603672A6", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				id: "753A43BE47EFD460"
@@ -68,7 +68,7 @@
 			description: ["Some buildings are infested (Lost Souls). Go in and kill everything until the game says the building is safer. Each cleared building has a 30% chance to give you a Blueprint."]
 			id: "01CCC7AB58951C17"
 			rewards: [
-				{ id: "A310D4B3C81FB5CA", type: "xp", xp: 80 }
+				{ id: "2310D4B3C81FB5CA", type: "xp", xp: 80 }
 				{ id: "71D08BA3CA2B6D54", table_id: 258325145009736252L, type: "random" }
 			]
 			tasks: [{
@@ -84,13 +84,13 @@
 		{
 			dependencies: ["01CCC7AB58951C17"]
 			description: ["Clear 5 haunted buildings."]
-			id: "C5A7106D4D94640F"
+			id: "45A7106D4D94640F"
 			rewards: [
-				{ id: "DAB36F422D522231", type: "xp", xp: 150 }
+				{ id: "5AB36F422D522231", type: "xp", xp: 150 }
 				{ id: "70D6669ED5E05C63", table_id: 77074627911370346L, type: "random" }
 			]
 			tasks: [{
-				id: "A33A94059D5CCAAF"
+				id: "233A94059D5CCAAF"
 				stage: "predios_5"
 				title: "Clear 5 buildings"
 				type: "gamestage"
@@ -100,16 +100,16 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["C5A7106D4D94640F"]
+			dependencies: ["45A7106D4D94640F"]
 			description: ["Clear 15 haunted buildings."]
-			id: "AB501F6FDB4F787F"
+			id: "2B501F6FDB4F787F"
 			rewards: [
 				{ id: "4D82011790411CD9", type: "xp", xp: 300 }
-				{ id: "B9E46CA9B49738CC", table_id: 816122485026931955L, type: "random" }
-				{ id: "EDDA63931570030E", table_id: 77074627911370346L, type: "random" }
+				{ id: "39E46CA9B49738CC", table_id: 816122485026931955L, type: "random" }
+				{ id: "6DDA63931570030E", table_id: 77074627911370346L, type: "random" }
 			]
 			tasks: [{
-				id: "FB9878A0DF117274"
+				id: "7B9878A0DF117274"
 				stage: "predios_15"
 				title: "Clear 15 buildings"
 				type: "gamestage"
@@ -119,13 +119,13 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["AB501F6FDB4F787F"]
+			dependencies: ["2B501F6FDB4F787F"]
 			description: ["Clear 30 haunted buildings."]
-			id: "A5DDC68470A00900"
+			id: "25DDC68470A00900"
 			rewards: [
 				{ id: "052D59AF732D9BE2", type: "xp", xp: 600 }
 				{ id: "0E263D7D043C74BB", table_id: 816122485026931955L, type: "random" }
-				{ id: "91329552A3903652", table_id: 77074627911370346L, type: "random" }
+				{ id: "11329552A3903652", table_id: 77074627911370346L, type: "random" }
 			]
 			shape: "hexagon"
 			tasks: [{
@@ -141,13 +141,13 @@
 		{
 			dependencies: ["38E6AD55C29BE099"]
 			description: ["Find a Big Lost City power plant."]
-			id: "CFA1722A457637A8"
+			id: "4FA1722A457637A8"
 			rewards: [
 				{ id: "1F03F5E83EAAE43F", type: "xp", xp: 80 }
-				{ id: "85D82B86B96686FD", table_id: 425786934263314130L, type: "random" }
+				{ id: "05D82B86B96686FD", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
-				id: "ECF757B8B61E53D5"
+				id: "6CF757B8B61E53D5"
 				structure: "big_lost_city:powerplant"
 				type: "structure"
 			}]
@@ -156,16 +156,16 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["CFA1722A457637A8"]
+			dependencies: ["4FA1722A457637A8"]
 			description: ["Enter a Big Lost City skyscraper."]
 			id: "1D02DA3675C6D602"
 			optional: true
 			rewards: [
-				{ id: "9611FEE47B34F592", type: "xp", xp: 80 }
+				{ id: "1611FEE47B34F592", type: "xp", xp: 80 }
 				{ id: "105E6CAB10F3DD80", table_id: 204245393018436448L, type: "random" }
 			]
 			tasks: [{
-				id: "C0EE2BF43FB2F091"
+				id: "40EE2BF43FB2F091"
 				structure: "big_lost_city:tallskyscraper"
 				type: "structure"
 			}]
@@ -179,8 +179,8 @@
 			id: "7D4EA0799FA51400"
 			optional: true
 			rewards: [
-				{ id: "CCD7A0198B71F7BA", type: "xp", xp: 60 }
-				{ id: "9244D0407E0F3E2B", table_id: 904136410080452530L, type: "random" }
+				{ id: "4CD7A0198B71F7BA", type: "xp", xp: 60 }
+				{ id: "1244D0407E0F3E2B", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
 				id: "24403C74D95900BA"
@@ -194,7 +194,7 @@
 		{
 			dependencies: ["7D4EA0799FA51400"]
 			description: ["Find a shipping container."]
-			id: "84997B3631E76968"
+			id: "04997B3631E76968"
 			optional: true
 			rewards: [
 				{ id: "2AA3D1149E76AAF1", type: "xp", xp: 60 }
@@ -212,7 +212,7 @@
 		{
 			dependencies: ["38E6AD55C29BE099"]
 			description: ["Find a radio tower (Radio Towers). There is always one near spawn."]
-			id: "94D7B900AD1E50D8"
+			id: "14D7B900AD1E50D8"
 			rewards: [
 				{ id: "431700BF59CE7937", type: "xp", xp: 60 }
 			]
@@ -226,15 +226,15 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["94D7B900AD1E50D8"]
+			dependencies: ["14D7B900AD1E50D8"]
 			description: ["Climb the tower and use the Radio Panel."]
 			id: "7A856D33D05B979C"
 			rewards: [
-				{ id: "BE95BC6283EB571D", type: "xp", xp: 100 }
-				{ id: "9637245274991589", table_id: 904136410080452530L, type: "random" }
+				{ id: "3E95BC6283EB571D", type: "xp", xp: 100 }
+				{ id: "1637245274991589", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
-				id: "D186E9B82466CFCD"
+				id: "5186E9B82466CFCD"
 				stage: "torre_1"
 				title: "Use a radio panel"
 				type: "gamestage"
@@ -249,7 +249,7 @@
 			id: "4C56CC73CE647349"
 			rewards: [
 				{ id: "3AA186B0B4314CB6", type: "xp", xp: 150 }
-				{ id: "E5C52BB826501E43", table_id: 425786934263314130L, type: "random" }
+				{ id: "65C52BB826501E43", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				id: "47B30A9BA05BBAF1"
@@ -271,7 +271,7 @@
 			]
 			shape: "hexagon"
 			tasks: [{
-				id: "8D02DE7FD40CC6F1"
+				id: "0D02DE7FD40CC6F1"
 				stage: "torre_3"
 				title: "Use 3 radio panels"
 				type: "gamestage"
@@ -286,10 +286,10 @@
 			id: "6F28B9B47089057C"
 			rewards: [
 				{ id: "5D47C4E2420A3B79", type: "xp", xp: 100 }
-				{ id: "9AF0279DDC628B9E", table_id: 904136410080452530L, type: "random" }
+				{ id: "1AF0279DDC628B9E", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
-				id: "B07F84D8CED8A452"
+				id: "307F84D8CED8A452"
 				stage: "expedicao_1000"
 				title: "1,000 blocks from spawn"
 				type: "gamestage"
@@ -306,7 +306,7 @@
 				{ id: "31AE10BCD00011AD", type: "xp", xp: 100 }
 			]
 			tasks: [{
-				id: "BD06EECD264AB989"
+				id: "3D06EECD264AB989"
 				stage: "projeto_1"
 				title: "Have a Blueprint in your inventory"
 				type: "gamestage"
