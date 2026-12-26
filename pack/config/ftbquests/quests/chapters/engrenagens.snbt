@@ -336,25 +336,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["8EEFCABAAA72EDD0"]
-			description: ["Slice & Dice: o fatiador usa facas e ferramentas em máquinas do Create."]
-			id: "D1A9289F3D44A2E3"
-			optional: true
-			rewards: [
-				{ id: "3FA1E2C949F49524", type: "xp", xp: 60 }
-			]
-			tasks: [{
-				count: 1L
-				id: "749F730B289B4891"
-				item: { Count: 1b, id: "sliceanddice:slicer" }
-				type: "item"
-			}]
-			title: "Cozinha automática"
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			dependencies: ["D1A9289F3D44A2E3", "06625E90D84E1BAF"]
+			dependencies: ["8EEFCABAAA72EDD0", "06625E90D84E1BAF"]
 			description: ["Misturador do Create: 250 mB de água + garrafa de vidro + carvão vegetal = água purificada (o carvão filtra). Automatize a água da base."]
 			id: "2647F1E8A7FD0210"
 			rewards: [
@@ -368,7 +350,7 @@
 				type: "item"
 			}]
 			title: "Água automática"
-			x: 4.5d
+			x: 3.0d
 			y: 3.0d
 		}
 		{
@@ -573,6 +555,23 @@
 			title: "Ammo Storage"
 			x: 4.5d
 			y: 7.5d
+		}
+		{
+			dependencies: ["0E0667FFAC60B6C9"]
+			description: ["Os zumbis ouvem e enxergam (Mob Senses): passos, tiros, portas e blocos quebrados fazem barulho; tocha na mão e lugares claros te entregam; agachado no escuro você some. O painel Caution / Noise / Light mostra o quanto você está chamando a atenção, mas ele não vem ligado: só aparece com o Amuleto de Alerta num slot de Amuleto do Curios (o pack tem 2; só 1 Amuleto de Alerta por jogador). Receita: 1 linha, 2 chapas de cobre, 1 válvula eletrônica e 1 redstone. Ele é um item do Apotheosis: na Mesa de Reforja ganha raridade e afixos (vida, armadura, velocidade, sorte, redução de dano, efeitos ao levar dano) e com o Sigilo de Socket aceita gemas."]
+			id: "EC9FA67DD85FD040"
+			rewards: [
+				{ id: "D129C358CD6DBE68", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "151B61A74CFED24A"
+				item: { Count: 1b, id: "kubejs:amuleto_alerta" }
+				type: "item"
+			}]
+			title: "Amuleto de Alerta"
+			x: 0.0d
+			y: 9.0d
 		}
 	]
 	subtitle: ["Create: as primeiras máquinas e as armas tier 1"]

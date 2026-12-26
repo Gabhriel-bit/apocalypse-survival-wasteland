@@ -1,0 +1,31 @@
+Apocalypse Survival - Interface
+================================
+
+Made for the Apocalypse Survival modpack by scripts/gen_interface.py.
+
+Recolored from open-licensed projects. The modified files keep the license of the original project:
+- Mekanism and Mekanism Generators (assets/mekanism, assets/mekanismgenerators): MIT, Copyright (c) Aidan C. Brady
+- SecurityCraft (assets/securitycraft): MIT, Copyright (c) The SecurityCraft development team
+- Apotheosis and Apothic Attributes (assets/apotheosis, assets/attributeslib): MIT, Copyright (c) Brennan Ward
+- Just Enough Items (assets/jei): MIT, Copyright (c) mezz
+- Curios API (assets/curios): LGPL-3.0-or-later, C4 / TheIllusiveC4, https://github.com/TheIllusiveC4/Curios
+- Legendary Survival Overhaul (assets/legendarysurvivaloverhaul): GPL-3.0, sfiomn, https://github.com/sfiomn/LegendarySurvivalOverhaul
+- Immersive Aircraft (assets/immersive_aircraft): GPL-3.0, Luke100000, https://github.com/Luke100000/ImmersiveAircraft
+- Iron Furnaces (assets/ironfurnaces): GPL-3.0, Qelifern (pizzaatime), XenoMustache and BOLT_M4G1C, https://github.com/Qelifern/IronFurnaces
+
+MIT license text (applies to the MIT projects above):
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice
+shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY
+OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+GPL-3.0 and LGPL-3.0: https://www.gnu.org/licenses/. The PNG files are the preferred form for making modifications.
+
+Original artwork (no pixels from the mods; only slot positions were measured):
+Sophisticated Core/Storage, Corpse, Ultimate Car Mod, Create player inventory, CoroUtil, Weather2, Mutant Monsters.
+
+Minecraft textures are based on the originals by Mojang Studios. NOT AN OFFICIAL MINECRAFT PRODUCT.

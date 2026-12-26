@@ -5,6 +5,7 @@ Uso:  python -I scripts/gen_projetos_art.py
 Saídas em pack/kubejs/assets/kubejs/textures/item/:
   projeto_<nome>.png   folha azul de planta com linhas brancas e um selo colorido no canto (cor do Projeto)
   kit_armeiro_t<N>.png caixa de ferramentas; a cor da tampa é a do tier (T2 verde, T3 azul, T4 roxo)
+  peças-chave de veículo (fase B do item 231): bloco de motor, módulo de injeção, kit de rotor, painéis, pneu
   itens do Projeto Lázaro (26.12.5.0, capítulos 9-10): kit de coleta, amostras, soro, antígeno, vacina,
   Amostra-Mãe, cultura, Cura Definitiva, sinalizador, troféu e Protocolo Tier 6 (startup_scripts/lazaro_itens.js)
 As cores precisam bater com PROJETOS/KITS em pack/kubejs/startup_scripts/progressao_itens.js (só visual).
@@ -26,6 +27,9 @@ PROJETOS = {
     'mekanism': ((60, 200, 210), 'engrenagem'),
     'rede_me': ((140, 110, 240), 'rede'),
     'escavadeira': ((230, 200, 60), 'roda'),
+    'torre': ((220, 60, 60), 'arma'),
+    'oficina': ((200, 120, 60), 'chave'),
+    'reforcador': ((160, 160, 175), 'escudo'),
 }
 KITS = {2: (80, 200, 90), 3: (70, 140, 240), 4: (190, 90, 230)}
 
@@ -81,6 +85,10 @@ ICONES = {
                    (4, 8), (6, 8), (9, 8), (11, 8), (6, 9), (7, 9), (8, 9), (9, 9), (5, 10), (10, 10), (7, 11), (8, 11)],
     'rede': [(5, 5), (6, 5), (9, 5), (10, 5), (5, 6), (6, 6), (9, 6), (10, 6), (7, 7), (8, 7), (7, 8), (8, 8),
              (5, 9), (6, 9), (9, 9), (10, 9), (5, 10), (6, 10), (9, 10), (10, 10)],
+    'chave': [(9, 4), (11, 4), (9, 5), (10, 5), (11, 5), (9, 6), (8, 7), (7, 8), (6, 9), (5, 10), (4, 11), (5, 11),
+              (4, 10)],
+    'escudo': [(5, 4), (6, 4), (7, 4), (8, 4), (9, 4), (10, 4), (5, 5), (10, 5), (5, 6), (7, 6), (8, 6), (10, 6),
+               (5, 7), (7, 7), (8, 7), (10, 7), (5, 8), (10, 8), (6, 9), (9, 9), (6, 10), (9, 10), (7, 11), (8, 11)],
 }
 
 
@@ -247,13 +255,79 @@ def lazaro():
     return len(AMOSTRAS) + 12
 
 
+# ------------------------------------------------------------------ peças-chave de veículo (fase B do item 231)
+def veiculos():
+    n = 0
+    # Bloco de Motor Sucateado: bloco cinza com cilindros e ferrugem
+    cv = Canvas()
+    aco, esc, ferr = (120, 120, 125), (60, 60, 65), (150, 80, 40)
+    cv.rect(2, 6, 12, 8, esc)
+    cv.rect(3, 7, 10, 6, aco)
+    for x in (4, 7, 10):
+        cv.rect(x, 3, 2, 4, esc)
+        cv.rect(x, 4, 2, 2, (165, 165, 170))
+    for (x, y) in [(4, 9), (5, 10), (9, 11), (11, 8), (6, 12), (12, 11)]:
+        cv.set(x, y, ferr)
+    cv.rect(7, 9, 2, 2, (40, 40, 45))
+    cv.save('bloco_motor_sucateado'); n += 1
+    # Módulo de Injeção Eletrônica: placa verde com chip e conector
+    cv = Canvas()
+    cv.rect(2, 4, 12, 9, (25, 90, 45))
+    cv.rect(3, 5, 10, 7, (40, 130, 60))
+    cv.rect(6, 6, 4, 4, (30, 30, 35))
+    for x in range(6, 10):
+        cv.set(x, 5, (200, 200, 205)); cv.set(x, 10, (200, 200, 205))
+    cv.rect(2, 13, 12, 1, (200, 170, 60))
+    for (x, y) in [(4, 7), (4, 9), (11, 7), (11, 9)]:
+        cv.set(x, y, (220, 180, 60))
+    cv.save('modulo_injecao'); n += 1
+    # Kit de Rotor Militar: caixa verde-oliva com a cruz do rotor
+    cv = Canvas()
+    oliva = (85, 95, 50)
+    cv.rect(2, 4, 12, 10, dark(oliva))
+    cv.rect(3, 5, 10, 8, oliva)
+    cv.rect(3, 8, 10, 1, (170, 170, 175))
+    cv.rect(7, 5, 2, 8, (170, 170, 175))
+    cv.rect(7, 8, 2, 1, (60, 60, 65))
+    cv.rect(2, 3, 3, 1, (230, 200, 60)); cv.rect(11, 3, 3, 1, (230, 200, 60))
+    cv.save('kit_rotor_militar'); n += 1
+    # Painel de Aviônica e Painel Danificado
+    for nome, quebrado in (('painel_avionica', False), ('painel_danificado', True)):
+        cv = Canvas()
+        cv.rect(1, 3, 14, 10, (35, 35, 40))
+        cv.rect(2, 4, 12, 8, (55, 55, 60))
+        telas = [(3, 5, (60, 200, 110)), (8, 5, (70, 160, 230)), (3, 9, (230, 180, 60)), (8, 9, (60, 200, 110))]
+        for (x, y, c) in telas:
+            cv.rect(x, y, 4, 2, dark(c, 0.35) if quebrado else c)
+        if quebrado:
+            for (x, y) in [(5, 4), (6, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (10, 11)]:
+                cv.set(x, y, (15, 15, 15))
+            cv.set(4, 10, (200, 60, 40)); cv.set(11, 6, (200, 60, 40))
+        cv.rect(4, 13, 2, 1, (35, 35, 40)); cv.rect(10, 13, 2, 1, (35, 35, 40))
+        cv.save(nome); n += 1
+    # Pneu Usado
+    cv = Canvas()
+    borr, gasto = (35, 35, 38), (60, 60, 62)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 3.2 <= d <= 6.8:
+                cv.set(x, y, gasto if (x + y) % 4 == 0 else borr)
+            elif d < 3.2:
+                cv.set(x, y, (150, 150, 155) if d < 2.2 else (100, 100, 105))
+    cv.set(7, 7, (50, 50, 55)); cv.set(8, 8, (50, 50, 55))
+    cv.save('pneu_usado'); n += 1
+    return n
+
+
 def main():
     for nome, (cor, icone) in PROJETOS.items():
         projeto(nome, cor, icone)
     for tier, cor in KITS.items():
         kit(tier, cor)
     n = lazaro()
-    print('ok:', len(PROJETOS), 'projetos,', len(KITS), 'kits,', n, 'itens do Projeto Lázaro ->', OUT)
+    v = veiculos()
+    print('ok:', len(PROJETOS), 'projetos,', len(KITS), 'kits,', n, 'itens do Projeto Lázaro,', v, 'peças de veículo ->', OUT)
 
 
 if __name__ == '__main__':

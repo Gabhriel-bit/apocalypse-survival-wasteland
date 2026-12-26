@@ -13,6 +13,21 @@ log: SELFTEST (OK|FAIL) .*\(comando\) | 180
 summon minecraft:skeleton 8 100 8
 execute if entity @e[type=minecraft:skeleton] => Test failed
 
+# --- War Drone (Wither): receita nova, vanilla desligada, drops, escala e Wither Skeleton no Nether (~12 s)
+execute in minecraft:the_nether run forceload add 0 0 15 15 => (Marked|already)
+~ 2
+kubejs custom_command apoc_selftest_drone
+log: SELFTEST (OK|FAIL) .*\(drone\) | 90
+
+# --- Iron Furnaces: o forno de ferro funde de verdade (160 ticks por item)
+setblock 4 -60 0 minecraft:air
+setblock 4 -60 0 ironfurnaces:iron_furnace => Changed the block
+item replace block 4 -60 0 container.0 with minecraft:raw_iron 2 => Replaced
+item replace block 4 -60 0 container.1 with minecraft:coal 1 => Replaced
+~ 20
+data get block 4 -60 0 Items => iron_ingot
+setblock 4 -60 0 minecraft:air
+
 # --- loot: baú de verdade com as tabelas novas e as sobrescritas
 setblock 0 -60 0 minecraft:air
 setblock 0 -60 0 minecraft:chest => Changed the block
@@ -37,6 +52,16 @@ setblock 0 -60 0 minecraft:air
 setblock 0 -60 0 minecraft:chest => Changed the block
 loot insert 0 -60 0 loot radiotowers:airdrop_loot_hard => Dropped
 setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot nolandoapocalypse:chests/prison_uncommon => Dropped
+data get block 0 -60 0 Items => (has the following|Items)
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot nolandoapocalypse:chests/crashedairplaneuncommon => Dropped
+setblock 0 -60 0 minecraft:air
+setblock 0 -60 0 minecraft:chest => Changed the block
+loot insert 0 -60 0 loot nolandoapocalypse:chests/stonebrookgunstore => Dropped
+setblock 0 -60 0 minecraft:air
 
 # --- estruturas: sem spawner de aranha/esqueleto e sem mob proibido
 forceload add -3072 -3072 -2929 -2929 => (Marked|already)
@@ -47,7 +72,25 @@ place structure structory:old_manor -3000 80 -3000 => Generated structure
 place structure structory:dense_forest_ruin -3000 80 -2600 => Generated structure
 place structure structory:outcast_villager_grassy -2600 80 -2600 => Generated structure
 place structure big_lost_city:warehouse -2600 80 -3000 => Generated structure
-~ 3
+# fase B: Nolando Apocalypse (prisão, escola, cidade grande, posto, avião caído, delegacia)
+forceload add -2272 -3072 -2129 -2929 => (Marked|already)
+forceload add -2272 -2672 -2129 -2529 => (Marked|already)
+# a vila de Westwood é jigsaw (até 96 blocos do centro): place structure pede tudo carregado; 4 blocos de 81
+# chunks porque o forceload gera os chunks no mesmo tick e 162 de uma vez estouram o watchdog de 60 s
+forceload add -1936 -3136 -1801 -3001 => (Marked|already)
+forceload add -1936 -3000 -1801 -2864 => (Marked|already)
+forceload add -1800 -3136 -1664 -3001 => (Marked|already)
+forceload add -1800 -3000 -1664 -2864 => (Marked|already)
+forceload add -1872 -2672 -1729 -2529 => (Marked|already)
+forceload add -1472 -3072 -1329 -2929 => (Marked|already)
+forceload add -1472 -2672 -1329 -2529 => (Marked|already)
+place structure nolandoapocalypse:prison -2200 80 -3000 => Generated structure
+place structure nolandoapocalypse:school -2200 80 -2600 => Generated structure
+place structure nolandoapocalypse:westwood -1800 80 -3000 => Generated structure
+place structure nolandoapocalypse:gas_station -1800 80 -2600 => Generated structure
+place structure nolandoapocalypse:crashed_airplane -1400 80 -3000 => Generated structure
+place structure nolandoapocalypse:police_station -1400 80 -2600 => Generated structure
+~ 5
 kubejs custom_command apoc_selftest_estruturas
 log: SELFTEST (OK|FAIL) .*\(estruturas\) | 120
 

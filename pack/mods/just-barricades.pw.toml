@@ -1,0 +1,13 @@
+name = "Just Barricades"
+filename = "just_barricades-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "54dbb1e42a84a6e3341f17d7e221bdcff62d6820"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6587146
+project-id = 1275383

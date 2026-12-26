@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:painel_avionica",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:painel_danificado",
+          "weight": 2
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:pools/avionica"
+}

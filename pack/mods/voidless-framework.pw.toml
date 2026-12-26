@@ -1,0 +1,13 @@
+name = "Voidless Framework"
+filename = "voidlessframework-1.3.4-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "06e54baf0a35008deaa979f8917399654ac1320c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6747066
+project-id = 1071808

@@ -416,7 +416,7 @@
       "entries": [
         {
           "type": "minecraft:empty",
-          "weight": 87
+          "weight": 85
         },
         {
           "type": "minecraft:item",
@@ -457,6 +457,45 @@
           "type": "minecraft:item",
           "name": "kubejs:projeto_escavadeira",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_torre",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_oficina",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:projeto_reforcador",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 79
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:kit_rotor_militar",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:painel_avionica",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "kubejs:painel_danificado",
+          "weight": 10
         }
       ]
     }

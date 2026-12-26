@@ -16,17 +16,17 @@ Todo o texto das quests está em português. Os stages são do KubeJS (tags de e
 |---|---|---|---|---|
 | 0 | Dia Zero | 19 (2) | 4–6 | `cap0_ok` (sobreviver à 1ª horda) |
 | 1 | Catadores (paralelo) | 17 (3) | 8–12 | — |
-| 2 | Engrenagens (Create) | 30 (3) | 17–22 | `cap2_ok` (armas T1) |
+| 2 | Engrenagens (Create) | 31 (3) | 17–22 | `cap2_ok` (armas T1) |
 | 3 | Aço e Petróleo (TFMG) | 23 (4) | 16–20 | `cap3_ok` (armas T2) |
 | 4 | Estradas Mortas (paralelo) | 6 (1) | 3–5 | — |
 | 5 | Engenharia de Guerra (IE) | 24 (3) | 15–19 | `cap5_ok` (armas T3) |
 | 6 | Fortaleza (paralelo, o jogo todo) | 37 (9) | 10–14 ativas | — |
-| 7 | Laboratório (Mekanism) | 32 (7) | 22–28 | `cap7_ok` |
+| 7 | Laboratório (Mekanism) | 35 (10) | 22–28 | `cap7_ok` |
 | 8 | A Rede (AE2) | 25 (3) | 15–19 | `cap8_ok` |
 | 9 | Projeto Lázaro | 18 (3) | 11–19 | `cap9_ok` (coordenadas do Laboratório Zero) |
 | 10 | Paciente Zero | 11 (1) | 13–21 | `cap10_ok` (O Último Amanhecer) |
-| — | Manual de sobrevivência (Referência) | 7 | — | — |
-| | **Total** | **249** | **133–185 h** | |
+| — | Manual de sobrevivência (Referência) | 8 | — | — |
+| | **Total** | **254** | **133–185 h** | |
 
 As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
 só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.
@@ -103,6 +103,7 @@ Itens `kubejs:projeto_*` (até 16 por pilha). Na receita o Projeto é **catalisa
 | Armas T4 | Kit de Armeiro T4 | Laboratório: Liga reforçada | `cap5_ok` |
 | Rede ME | Controlador ME | Laboratório: Liga reforçada | `cap5_ok` |
 | Escavadeira | montar a Escavadeira do IE (o Projeto fica no inventário, não é gasto) | Engenharia de Guerra: Sondagem | `cap3_ok` |
+| Torre | Monitoring Tower (26.12.6.0, `docs/TORRE.md`) | Fortaleza: Tower blueprint | `cap2_ok` |
 
 Rotas para ninguém travar:
 1. **Quest**: cada Projeto é recompensa garantida de uma quest anterior à que pede o item.
@@ -121,6 +122,10 @@ A mesa consome todos os materiais, por isso o Projeto vai no kit e não na arma.
 - Controlador ME pede circuito avançado (`#forge:circuits/advanced`).
 - Fábricas e instaladores Elite/Ultimate do Mekanism pedem 2 Núcleos Mutantes (no lugar do ouro/diamante;
   a fábrica mantém o conteúdo, receita `mekanism:mek_data`).
+- **Iron Furnaces** (26.12.6.0, `iron_furnaces.js`): cobre, ferro, prata, ouro e esmeralda com a receita do mod;
+  diamante pede aço (capítulo 3), obsidiana o componente de aço do IE (5), cristal a liga infundida e netherite a liga
+  reforçada do Mekanism (7). Augments: Speed = mecanismo de precisão, Generator = dínamo do IE, Factory = Carcaça de
+  Aço do Mekanism. Os Upgrades (trocam o forno já colocado) pedem as mesmas peças. O Rainbow Furnace saiu do pack.
 - Água purificada do LSO no misturador do Create (água + garrafa + carvão vegetal), para a quest "Água automática".
 
 Da proposta C.3 (26.12.5.0, `projetos.js`):

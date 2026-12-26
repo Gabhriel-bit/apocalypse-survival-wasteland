@@ -1,0 +1,9 @@
+{
+    "name": "cidade_morta",
+    "groups": [
+        "cidade_morta"
+    ],
+    "low-count": 60,
+    "low-weight": 0.5,
+    "high-weight": 0.8
+}

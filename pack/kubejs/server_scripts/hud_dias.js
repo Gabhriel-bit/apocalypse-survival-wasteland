@@ -7,18 +7,29 @@
 // Coerente com The Hordes (hordeSpawnDays=7, hordeSpawnVariation=0, hordeEventByPlayerTime=false):
 // o The Hordes conta o dia como floor(dayTime / 24000) e a horda começa às 18000 (meia-noite) do dia múltiplo de 7.
 // Contador de dias no canto superior direito, logo abaixo do minimapa do Xaero (Painter do KubeJS).
-// O Day Count (cliente) não tem âncora à direita (só coordenadas absolutas), por isso o overlay dele
-// fica desligado em config/daycount-client.toml e o número é desenhado aqui.
-// Premissa de posição: minimapa do Xaero com tamanho e escala automáticos (padrão). Nesse modo a altura
-// do minimapa em pixels de GUI é ~0,24 x altura da tela em qualquer escala de GUI (2, 3, 4/auto), e as
-// linhas de informação embaixo dele (coordenadas) ocupam ~0,04. O texto vai em y = 0,30 x altura.
+// O número do dia é desenhado aqui (o Day Count saiu do pack no item 231, fase B).
+// Premissa de posição: minimapa do Xaero com tamanho e escala automáticos (padrão). Nesse modo o minimapa e as
+// coordenadas embaixo dele terminam em ~0,29 x altura da tela em 1920x1080 e ~0,31 em 1280x720, em qualquer escala de
+// GUI. O "Dia X" vai em 0,325 x altura e o painel logo abaixo dele (26.12.6.0: antes o "Dia" ia em 0,30 e encostava nas
+// coordenadas em 720p, e o painel ia em 0,40 sem relação com o "Dia"). Com ícone de efeito no canto superior direito o
+// Xaero desce o minimapa uma fila de ícones (só efeitos bons ou só ruins) ou duas (bons e ruins); o "Dia" e o painel
+// descem junto (hudEfeitos, conferido a cada 2 s como o resto do HUD).
+// Fundo do painel (26.12.6.0): margem HUD_MARGEM igual nos 4 lados e largura pela maior linha. As larguras vêm da fonte
+// vanilla, que o resource pack Apocalypse Survival - Interface traz. Se o jogador usa outra fonte, client_scripts/hud_dias_cliente.js
+// mede as linhas com a fonte dele (canal apoc_hud) e corrige só a largura do fundo no próprio cliente.
+// Nada de variáveis do Painter ($x) nos objetos: variável que o cliente não definiu derruba o jogo ao desenhar.
 
 const HUD_OBJ = 'apoc_hud' // objetivo do scoreboard antigo (removido ao carregar o mundo)
 const HORDE_DAYS = 7
 const DAY_LENGTH = 24000
 const HUD_ESCALA = 0.7          // 30% menor que o texto normal (o sidebar antigo era escala 1)
 const HUD_LINHA = 10            // espaçamento das linhas em pixels de texto (antes da escala)
-const HUD_Y = '$screenH * 0.40' // onde ficava o sidebar (meio da tela, à direita)
+const HUD_MARGEM = 3            // margem do fundo em volta do texto, igual nos 4 lados (pixels de GUI)
+const HUD_BORDA = 2             // distância do fundo até a borda direita da tela (pixels de GUI)
+const HUD_DIA_ESCALA = 1.5
+const HUD_DIA_TOPO = 0.325      // "Dia X": fração da altura da tela, abaixo das coordenadas do minimapa
+const HUD_PAINEL_DESCE = 9 * HUD_DIA_ESCALA + 6 // painel logo abaixo do "Dia X" (linha de 9 px x 1,5 + 6 de folga)
+const HUD_FILA_EFEITO = 26      // uma fila de ícones de efeito do vanilla, em pixels de GUI
 const HUD_TITULO = '§c§l☣ Apocalypse Survival'
 const HUD_IM_DIFICULDADE = (() => {
   try { return Java.loadClass('io.github.flemmli97.improvedmobs.difficulty.DifficultyData') } catch (e) { return null }
@@ -26,30 +37,55 @@ const HUD_IM_DIFICULDADE = (() => {
 let hudTick = 0
 let hudLines = []
 let hudPaintedDay = -1
-const HUD_DAY_Y = '$screenH * 0.30'
+const hudEfeitosPintado = {} // uuid -> deslocamento dos efeitos com que o "Dia" e o painel foram desenhados
 
-// Largura dos caracteres na fonte padrão do Minecraft (px, já com o espaço entre letras); o resto = 6.
+// Largura dos caracteres na fonte vanilla (px, já com o 1 px vazio depois da letra; tirada dos arquivos da fonte do
+// 1.20.1, com o ☣ do unifont); o resto = 6. Negrito: +1 em todo caractere, espaço inclusive.
 const HUD_LARGURA = (() => {
   const m = {}
-  const grupos = { 2: "!',.:;i|", 3: '`lí', 4: ' "()*I[]t{}Í', 5: '<>fk', 7: '@~', 9: '☣' }
+  const grupos = {
+    2: "!',.:;i|", 3: '`lí', 4: ' "()*I[]t{}Í', 5: '<>fk', 7: '@~', 8: '☣'
+  }
   Object.keys(grupos).forEach(w => grupos[w].split('').forEach(c => { m[c] = Number(w) }))
   return m
 })()
 
 function hudLargura(texto) {
-  let w = 0
-  let negrito = false
-  for (let i = 0; i < texto.length; i++) {
-    let c = texto.charAt(i)
+  var w = 0
+  var negrito = false
+  for (var i = 0; i < texto.length; i++) {
+    var c = texto.charAt(i)
     if (c === '§' && i + 1 < texto.length) {
-      let f = texto.charAt(++i).toLowerCase()
+      var f = texto.charAt(++i).toLowerCase()
       if (f === 'l') negrito = true
       else if (f === 'r' || '0123456789abcdef'.indexOf(f) >= 0) negrito = false
       continue
     }
-    w += (HUD_LARGURA[c] || 6) + (negrito ? 1 : 0) // negrito: +1 em todo caractere, espaço inclusive
+    w += (HUD_LARGURA[c] || 6) + (negrito ? 1 : 0)
   }
   return w
+}
+
+// Quanto o Xaero desce o minimapa por causa dos ícones de efeito (pixels de GUI): fila dos bons e/ou dos ruins.
+function hudEfeitos(player) {
+  var bom = false
+  var ruim = false
+  try {
+    var it = player.getActiveEffects().iterator()
+    while (it.hasNext()) {
+      var e = it.next()
+      if (!e.showIcon()) continue
+      if (e.getEffect().isBeneficial()) bom = true
+      else ruim = true
+    }
+  } catch (err) {
+    return 0
+  }
+  return ((bom ? 1 : 0) + (ruim ? 1 : 0)) * HUD_FILA_EFEITO
+}
+
+function hudTopo(efeitos, desce) {
+  return '$screenH * ' + HUD_DIA_TOPO + ' + ' + (efeitos + desce)
 }
 
 function hudDificuldadeIM(server) {
@@ -61,7 +97,7 @@ function hudDificuldadeIM(server) {
   }
 }
 
-function paintDay(player, day) {
+function paintDay(player, day, efeitos) {
   player.paint({
     apoc_dia: {
       type: 'text',
@@ -69,8 +105,8 @@ function paintDay(player, day) {
       alignX: 'right',
       alignY: 'top',
       x: -6,
-      y: HUD_DAY_Y,
-      scale: 1.5,
+      y: hudTopo(efeitos, 0),
+      scale: HUD_DIA_ESCALA,
       shadow: true,
       draw: 'ingame'
     }
@@ -78,21 +114,30 @@ function paintDay(player, day) {
 }
 
 // Painel: fundo escuro translúcido (como o sidebar), faixa do título um pouco mais escura e as linhas por cima.
-function hudPaintPainel(player, lines) {
-  const todas = [HUD_TITULO].concat(lines)
-  let maior = 0
+// Medidas em pixels de GUI. A largura de cada letra já inclui 1 px vazio depois dela e a linha tem 8 px de altura
+// (7 + 1 da perna do g/p/y); com o texto em HUD_ESCALA a parte visível tem (maior - 1) x escala de largura e
+// (linhas - 1) x HUD_LINHA x escala + 8 x escala de altura. O fundo é essa caixa mais HUD_MARGEM de cada lado.
+function hudPaintPainel(player, lines, efeitos) {
+  var todas = [HUD_TITULO].concat(lines)
+  var maior = 0
   todas.forEach(l => { maior = Math.max(maior, hudLargura(l)) })
-  const w = Math.ceil(maior * HUD_ESCALA) + 5
-  const lh = HUD_LINHA * HUD_ESCALA
-  const h = Math.ceil(todas.length * lh) + 3
+  var lh = HUD_LINHA * HUD_ESCALA
+  var w = (maior - 1) * HUD_ESCALA + 2 * HUD_MARGEM
+  var h = (todas.length - 1) * lh + 8 * HUD_ESCALA + 2 * HUD_MARGEM
+  var y = hudTopo(efeitos, HUD_PAINEL_DESCE)
   player.paint({
-    apoc_hud_fundo: { type: 'rectangle', alignX: 'right', alignY: 'top', x: -1, y: HUD_Y, w: w, h: h, color: 0x4C000000, draw: 'ingame' },
-    apoc_hud_titulo: { type: 'rectangle', alignX: 'right', alignY: 'top', x: -1, y: HUD_Y, w: w, h: Math.ceil(lh) + 1, color: 0x33000000, draw: 'ingame' },
+    apoc_hud_fundo: { type: 'rectangle', alignX: 'right', alignY: 'top', x: -HUD_BORDA, y: y, w: w, h: h, color: 0x4C000000, draw: 'ingame' },
+    apoc_hud_titulo: {
+      type: 'rectangle', alignX: 'right', alignY: 'top', x: -HUD_BORDA, y: y, w: w,
+      h: HUD_MARGEM + (lh + 8 * HUD_ESCALA) / 2, color: 0x33000000, draw: 'ingame' // até o meio do vão entre o título e a 2ª linha
+    },
     apoc_hud: {
-      type: 'text', textLines: todas, alignX: 'right', alignY: 'top', x: -3, y: HUD_Y + ' + 2',
-      scale: HUD_ESCALA, lineSpacing: HUD_LINHA, shadow: false, draw: 'ingame'
+      type: 'text', textLines: todas, alignX: 'right', alignY: 'top', x: -(HUD_BORDA + HUD_MARGEM - HUD_ESCALA),
+      y: y + ' + ' + HUD_MARGEM, scale: HUD_ESCALA, lineSpacing: HUD_LINHA, shadow: false, draw: 'ingame'
     }
   })
+  // para o cliente conferir com a fonte que ele usa (hud_dias_cliente.js); sem o script do cliente, nada muda
+  player.sendData('apoc_hud', { linhas: todas, largura: maior, escala: HUD_ESCALA, margem: HUD_MARGEM })
 }
 
 function nextHordeDay(day) {
@@ -117,13 +162,18 @@ function hudLinhas(server) {
 }
 
 function updateHud(server) {
-  const r = hudLinhas(server)
-  if (r.day != hudPaintedDay) {
-    server.players.forEach(p => paintDay(p, r.day))
-    hudPaintedDay = r.day
-  }
-  if (String(r.lines) == String(hudLines)) return
-  server.players.forEach(p => hudPaintPainel(p, r.lines))
+  var r = hudLinhas(server)
+  var diaMudou = r.day != hudPaintedDay
+  var linhasMudaram = String(r.lines) != String(hudLines)
+  server.players.forEach(p => {
+    var ef = hudEfeitos(p)
+    var uuid = String(p.getUuid())
+    var efMudou = hudEfeitosPintado[uuid] !== ef
+    if (diaMudou || efMudou) paintDay(p, r.day, ef)
+    if (linhasMudaram || efMudou) hudPaintPainel(p, r.lines, ef)
+    hudEfeitosPintado[uuid] = ef
+  })
+  hudPaintedDay = r.day
   hudLines = r.lines
 }
 
@@ -144,9 +194,11 @@ ServerEvents.loaded(event => {
 })
 
 PlayerEvents.loggedIn(event => {
-  const r = hudLinhas(event.server)
-  paintDay(event.player, r.day)
-  hudPaintPainel(event.player, r.lines)
+  var r = hudLinhas(event.server)
+  var ef = hudEfeitos(event.player)
+  paintDay(event.player, r.day, ef)
+  hudPaintPainel(event.player, r.lines, ef)
+  hudEfeitosPintado[String(event.player.getUuid())] = ef
 })
 
 ServerEvents.tick(event => {

@@ -1,9 +1,9 @@
 // GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
-// Ammo Matrix (máquina do Multiblocked2, tipo de receita kubejs:ammo_matrix; ver ammo_matrix_maquina.js):
-// - P: receita de bancada de cada Ammo Matrix Recipe (papel + botões de madeira; níveis altos com lixas do Create,
+// Round Assembler (máquina do Multiblocked2, tipo de receita kubejs:ammo_matrix; ver ammo_matrix_maquina.js):
+// - P: receita de bancada de cada Round Assembler Recipe (papel + botões de madeira; níveis altos com lixas do Create,
 //   processadores do AE2 e circuito avançado do Mekanism) com 1 corante no centro: o código de cor da munição no
 //   nível, que torna cada receita única (teste: comando /ammomatrix_teste receitas). Nenhuma usa munição.
-// - M: receita da máquina. A Ammo Matrix Recipe é a 1ª entrada (slot de receita) e é consumida a cada lote; os
+// - M: receita da máquina. A Round Assembler Recipe é a 1ª entrada (slot de receita) e é consumida a cada lote; os
 //   materiais (os mesmos da antiga Matriz de Munição, 100-125% da Gun Smith Table) entram no grid em qualquer ordem.
 //   Base: 100 FE/t (Advanced Crushing Factory sem upgrades) por 333 ticks (upgrades: ammo_matrix_maquina.js).
 // Tabelas em docs/AMMO_MATRIX.md.
@@ -19,7 +19,7 @@ ServerEvents.recipes(event => {
   const M = (ammo, item, count, ings) => {
     event.recipes.kubejs.ammo_matrix()
       .duration(333)
-      // 1ª entrada = Ammo Matrix Recipe (slot de receita no JEI: @item_import_0), depois os materiais (@item_import_1..)
+      // 1ª entrada = Round Assembler Recipe (slot de receita no JEI: @item_import_0), depois os materiais (@item_import_1..)
       .inputItems(item)
       .inputItems(ings)
       .perTick(true).inputFE(100).perTick(false)
@@ -93,5 +93,5 @@ ServerEvents.recipes(event => {
   M("tacz:338", "kubejs:ammo_matrix_recipe_tacz_338", 15, ["1x #forge:storage_blocks/steel", "1x #forge:ingots/steel", "1x createtaczauto:large_gunpowder_pile", "1x #forge:gunpowder", "4x #forge:gems/lapis"])
   M("tacz:50bmg", "kubejs:ammo_matrix_recipe_tacz_50bmg", 7, ["2x #forge:storage_blocks/steel", "1x createtaczauto:large_gunpowder_pile", "4x #forge:gems/lapis", "1x #forge:rods/blaze"])
   M("tacz:rpg_rocket", "kubejs:ammo_matrix_recipe_tacz_rpg_rocket", 1, ["1x #forge:ingots/iron", "1x #forge:storage_blocks/copper", "1x #forge:ingots/copper", "4x #forge:gunpowder"])
-  console.info('[Apocalypse] Ammo Matrix: 32 Ammo Matrix Recipes e 32 receitas da máquina')
+  console.info('[Apocalypse] Round Assembler: 32 Round Assembler Recipes e 32 receitas da máquina')
 })

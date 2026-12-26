@@ -25,6 +25,18 @@ StartupEvents.registry('item', event => {
   P('mekanism', 'Maquinário Mekanism', 'rare', 'Infusor Metalúrgico (Mekanism)')
   P('rede_me', 'Rede ME', 'rare', 'Controlador ME (Applied Energistics 2)')
   P('escavadeira', 'Escavadeira', 'rare', 'montar a Escavadeira do Immersive Engineering (no inventário, ao bater o martelo)')
+  P('oficina', 'Oficina Mecânica', 'uncommon', 'Oficina do Ultimate Car Mod (bancada e moldura)')
+  P('reforcador', 'Reforçador', 'rare', 'Reforçador Universal do SecurityCraft (só portas, alçapões, portões e grades)')
+  // Projeto da torre em inglês (a torre inteira aparece em inglês, também com o jogo em pt_br)
+  event.create('projeto_torre')
+    .displayName('Blueprint: Monitoring Tower')
+    .texture('kubejs:item/projeto_torre')
+    .maxStackSize(16)
+    .rarity('uncommon')
+    .tag('kubejs:projetos')
+    .tooltip('§7Technical blueprint recovered from the ruins.')
+    .tooltip('§bUnlocks: §fMonitoring Tower (automatic base defense)')
+    .tooltip('§8Not consumed by the recipe (also in AE2 autocrafting).')
 
   const K = (tier, raridade) => {
     event.create('kit_armeiro_t' + tier)

@@ -6,7 +6,7 @@
 
 CurseForge: <https://www.curseforge.com/projects/1893414> · Releases com o zip de cada versão: <https://github.com/Gabhriel-bit/apocalypse-survival-wasteland/releases>
 
-Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.5.1 (histórico em `docs/CHANGELOG.md`).
+Modpack Minecraft 1.20.1 + Forge 47.4.32 (no CurseForge: "Apocalypse Survival - Wasteland", Project ID 1893414). Release 26.12.6.0 (histórico em `docs/CHANGELOG.md`).
 
 Sobrevivência pós-apocalíptica: cidades em ruínas (The Lost Cities, perfil `wasteland`), hordas a cada 7 dias
 (The Hordes), só zumbis e mutantes (In Control bloqueia os outros hostis no Overworld; Rotten Creatures,
@@ -19,7 +19,7 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 |---|---|
 | `pack/` | Projeto [packwiz](https://packwiz.infra.link/): `pack.toml`, `index.toml`, `mods/*.pw.toml` (projectID/fileID do CurseForge) |
 | `pack/config`, `pack/defaultconfigs`, `pack/kubejs`, `pack/ldlib` | Overrides do pack (`ldlib/` = projetos de máquina do Multiblocked2) (vão para `overrides/` no zip) |
-| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_ammo_matrix.py` as da Ammo Matrix (com `gen_ammo_matrix_sm.py`, máquina do MBD2, e `gen_ammo_matrix_art.py`, texturas) e `gen_quests.py` as quests; `debug_instancia.py` liga o modo debug da instância local e analisa os logs depois de jogar (`docs/DEBUG.md`) |
+| `scripts/` | Utilitários usados na montagem e no teste (Python); `gen_tiers.py` gera as receitas em tiers das armas, `gen_ammo_matrix.py` as do Round Assembler (com `gen_ammo_matrix_sm.py`, máquina do MBD2, e `gen_ammo_matrix_art.py`, texturas) e `gen_quests.py` as quests; `debug_instancia.py` liga o modo debug da instância local e analisa os logs depois de jogar (`docs/DEBUG.md`) |
 | `art/` | Capa do pack (1024×1024) e logo do CurseForge (`apocalypse-survival-logo-400.png`, 400×400) |
 | `docs/curseforge/` | Kit de publicação no CurseForge: resumo, descrição, passo a passo e changelogs por versão |
 | `docs/CHANGELOG.md`, `docs/TIERS.md`, `docs/LOOT.md`, `docs/AMMO_MATRIX.md`, `docs/RELATORIO-26.12.0.0.md` | Changelog e relatório da primeira release (mods, desvios, teste de servidor, licenças) |
@@ -31,10 +31,10 @@ Mutants and Zombies, Mutant Monsters, Improved Mobs, Champions), armas TaCZ depe
 # packwiz.exe em tools/ (https://nightly.link/packwiz/packwiz/workflows/go/main/Windows%2064-bit.zip)
 cd pack
 ../tools/packwiz.exe refresh
-../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.4.0.zip"
+../tools/packwiz.exe curseforge export -o "../dist/Apocalypse Survival-26.12.6.0.zip"
 cd ..
 # o packwiz sempre grava "projectID": 0; o CurseForge recusa se não for o ID do projeto
-python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.4.0.zip"
+python -I scripts/cf_manifest.py --project-id 1893414 --recommended-ram 8192 "dist/Apocalypse Survival-26.12.6.0.zip"
 ```
 
 O zip contém `manifest.json`, `modlist.html` e `overrides/` e pode ser importado no app CurseForge
@@ -52,7 +52,7 @@ python -I scripts/sync_server.py pack tools/jarcache test/server   # copia mods 
 ```
 
 Mods marcados `side = "client"` (não vão para o servidor): Embeddium, Oculus, ImmediatelyFast, Entity Culling,
-Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds, Controlling, Searchables.
+Xaero's Minimap, Xaero's World Map, AmbientSounds, Controlling, Searchables, Sound Culling.
 
 ## Progressão e regras principais
 
@@ -66,6 +66,8 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
     42+: rotten mutant e mutant zombie; 70+: mutant brute, immortal, dead beard.
 - Só zumbis: o In Control nega qualquer outro hostil no Overworld (Nether e End vanilla); mutantes grandes só a partir do dia 21; sem phantoms nem patrulhas.
 - HUD: minimapa do Xaero no canto superior direito, "Dia N" logo abaixo (KubeJS) e um painel à direita (KubeJS Painter, escala 0,7) com "Dia X" / "Próxima horda: dia Y" / bônus atual dos zumbis / dificuldade do Improved Mobs / tier do mundo.
+  O painel Caution / Noise / Light do Mob Senses (canto superior esquerdo, escala 0,6) só aparece com o
+  **Amuleto de Alerta** (`kubejs:amuleto_alerta`) num slot de Amuleto do Curios; o item aceita afixos e gemas do Apotheosis.
 - Tier do mundo (Apotheosis): sobe a cada 7 dias junto com as hordas (Refúgio, Fronteira, Ascensão, Cume, Pináculo no dia 28+);
   cada tier dá +2 de sorte a todos os jogadores, e a sorte puxa a raridade de afixos, gemas e bosses do Apotheosis 7.x
   (`kubejs/server_scripts/tier_mundo.js`; o Apotheosis 7.4.8 não tem World Tiers nativos).
@@ -75,8 +77,8 @@ Day Count (overlay desligado), Xaero's Minimap, Xaero's World Map, AmbientSounds
 - Gun Smith Table do TaCZ exige chapas de latão, engrenagens e mecanismo de precisão do Create.
 - Armas em 4 tiers (tabela em `docs/TIERS.md`): T1 ferro + latão, T2 aço do TFMG + mecanismos, T3 peças do Immersive Engineering, T4 Mekanism + Núcleo Mutante (drop de mutantes e de noites de horda). Miras fortes e supressores também.
 - Munição .308, .338, .50 BMG e .500 exige aço (unificado para o aço do TFMG pelo Almost Unified).
-- Munição com energia: a máquina **Ammo Matrix** (Multiblocked2) fabrica munição com FE a partir de uma
-  Ammo Matrix Recipe (uma por munição, consumida a cada lote) + materiais em qualquer ordem num grid 3x3; aceita Speed e
+- Munição com energia: a máquina **Round Assembler** (Multiblocked2) fabrica munição com FE a partir de uma
+  Round Assembler Recipe (uma por munição, consumida a cada lote) + materiais em qualquer ordem num grid 3x3; aceita Speed e
   Energy Upgrades do Mekanism e é automatizável por funis/pipes e pelo Pattern Provider do AE2. Receitas e conta de
   energia em `docs/AMMO_MATRIX.md` (geradas por `scripts/gen_ammo_matrix.py`). ExtendedAE e AE Infinity Booster (cartão de dimensão) no pack.
 - Apotheosis nas armas (Apotheosis Modern Ragnarok): afixos, sockets e gemas; Dano de projétil multiplica o tiro.
@@ -110,13 +112,13 @@ Cada versão nova entra em `main` por pull request:
 6. Enviar o mesmo zip ao CurseForge (`docs/curseforge/passo-a-passo.md`).
 
 ```sh
-git switch -c release/26.12.4.0 origin/main
+git switch -c release/26.12.6.0 origin/main
 # ... mudanças, commits ...
-git push -u origin release/26.12.4.0
-gh pr create --base main --title "26.12.4.0" --body-file descricao-da-pr.md
+git push -u origin release/26.12.6.0
+gh pr create --base main --title "26.12.6.0" --body-file descricao-da-pr.md
 gh pr merge --merge
-gh release create v26.12.4.0 --target main --title "26.12.4.0" --prerelease \
-  --notes-file docs/curseforge/changelogs/26.12.4.0.md "dist/Apocalypse Survival-26.12.4.0.zip"
+gh release create v26.12.6.0 --target main --title "26.12.6.0" --prerelease \
+  --notes-file docs/curseforge/changelogs/26.12.6.0.md "dist/Apocalypse Survival-26.12.6.0.zip"
 ```
 
 ## Licença

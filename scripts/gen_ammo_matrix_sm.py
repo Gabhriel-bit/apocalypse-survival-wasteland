@@ -1,4 +1,4 @@
-"""Gera o projeto do Multiblocked2 (MBD2) da máquina Ammo Matrix: pack/ldlib/assets/mbd2/machine/ammo_matrix.sm
+"""Gera o projeto do Multiblocked2 (MBD2) da máquina Round Assembler: pack/ldlib/assets/mbd2/machine/ammo_matrix.sm
 
 Uso:  python -I scripts/gen_ammo_matrix_sm.py
 
@@ -10,8 +10,8 @@ scripts/gen_ammo_matrix_art.py com o mesmo layout).
 
 Traits (nomes usados em kubejs/server_scripts/ammo_matrix_maquina.js):
   input           9 slots (grid 3x3), entrada de receita; funis/pipes/Pattern Provider inserem por qualquer lado;
-                  recusa Ammo Matrix Recipes
-  pattern         1 slot (até 16), só Ammo Matrix Recipes (tag kubejs:ammo_matrix_recipes); a receita é consumida a
+                  recusa Round Assembler Recipes
+  pattern         1 slot (até 16), só Round Assembler Recipes (tag kubejs:ammo_matrix_recipes); a receita é consumida a
                   cada lote, então também entra por funil/pipe/Pattern Provider
   output          1 slot de saída; ejeta sozinho para o inventário de baixo (auto-output) e aceita extração por
                   qualquer lado
@@ -208,7 +208,7 @@ def definition():
         'children': [working, {'name': 'suspend', 'children': []}],
     }
     traits = [
-        # grid: tudo menos Ammo Matrix Recipe (que vai só no slot de receita, também por funil/AE2)
+        # grid: tudo menos Round Assembler Recipe (que vai só no slot de receita, também por funil/AE2)
         item_trait('input', 9, 64, 'IN', 'BOTH', sides('IN'),
                    item_filter(tags=['kubejs:ammo_matrix_recipes'], whitelist=False), priority=0),
         # receita: é consumida a cada lote, então aceita uma pilha (16) e entra por automação
@@ -270,7 +270,7 @@ def slot(x, y, wid, tips=None, bg=None):
     return widget('item_slot', x, y, 18, 18, wid, **extra)
 
 
-def label(x, y, key, col=0xFFF2C21B):
+def label(x, y, key, col=0xFFE8DABE):   # osso, como os títulos do pack Interface
     return widget('label', x, y, 10, 10, '', lastTextValue=key, color=color(col), dropShadow=Byte(0))
 
 
@@ -279,7 +279,7 @@ def ui():
     W, H = g['size']
     ch = []
     ch.append(label(*g['title'], 'block.kubejs.ammo_matrix'))
-    ch.append(label(*g['inv_title'], 'container.inventory', 0xFFB0B0B0))
+    ch.append(label(*g['inv_title'], 'container.inventory'))
     # energia (vertical, de baixo para cima)
     ex, ey, ew, eh = g['energy_bar']
     fx, fy, fw, fh = g['tex_energy_full']

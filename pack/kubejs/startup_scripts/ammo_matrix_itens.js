@@ -1,5 +1,5 @@
 // GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
-// Ammo Matrix Recipe: um item por munição (pattern da máquina Ammo Matrix). Nível 1 = papel; 2-4 = lixas.
+// Round Assembler Recipe: um item por munição (pattern da máquina Round Assembler). Nível 1 = papel; 2-4 = lixas.
 // Todos levam a tag kubejs:ammo_matrix_recipes (filtro do slot de receita da máquina) e a do nível
 // (kubejs:ammo_matrix_recipes/nivel_N); os nomes das tags no JEI estão em assets/kubejs/lang.
 

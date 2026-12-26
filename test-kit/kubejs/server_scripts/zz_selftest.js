@@ -1,5 +1,5 @@
 // SÓ NO SERVIDOR DE TESTE: scripts/sync_server.py copia test-kit/ para o servidor; não vai para o pack.
-// Autoteste do pack (item 231, fase A). Roda sozinho 10 s depois do servidor carregar e pelo comando
+// Autoteste do pack (item 231, fases A e B). Roda sozinho 10 s depois do servidor carregar e pelo comando
 //   /kubejs custom_command apoc_selftest            (tudo, menos as estruturas)
 //   /kubejs custom_command apoc_selftest_estruturas (procura spawners e mobs proibidos perto das estruturas
 //                                                    que o driver colocou com /place; ver test-kit/bateria.txt)
@@ -30,10 +30,20 @@ const ST_ESTRUTURAS = [
   ['structory:old_manor', -3000, -3000],
   ['structory:dense_forest_ruin', -3000, -2600],
   ['structory:outcast_villager_grassy', -2600, -2600],
-  ['big_lost_city:warehouse', -2600, -3000]
+  ['big_lost_city:warehouse', -2600, -3000],
+  // fase B: Nolando Apocalypse
+  ['nolandoapocalypse:prison', -2200, -3000],
+  ['nolandoapocalypse:school', -2200, -2600],
+  ['nolandoapocalypse:westwood', -1800, -3000],
+  ['nolandoapocalypse:gas_station', -1800, -2600],
+  ['nolandoapocalypse:crashed_airplane', -1400, -3000],
+  ['nolandoapocalypse:police_station', -1400, -2600]
 ]
+// mobs que o structure_modifier do Nolando acrescentaria (mod nolandozombies, fora do pack) e outros fora da regra
+const ST_MOBS_NOLANDO = ['nolandozombies:spitter', 'nolandozombies:crawler', 'nolandozombies:bloater',
+  'nolandozombies:zombiebrute', 'nolandozombies:mutant_zombie', 'nolandozombies:undeadparty']
 const ST_MOBS_PROIBIDOS = ['minecraft:skeleton', 'minecraft:spider', 'minecraft:cave_spider', 'minecraft:creeper',
-  'minecraft:witch', 'minecraft:blaze', 'minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker']
+  'minecraft:witch', 'minecraft:blaze', 'minecraft:pillager', 'minecraft:vindicator', 'minecraft:evoker'].concat(ST_MOBS_NOLANDO)
 const ST_PROIBIDOS_LOOT = { 'minecraft:totem_of_undying': true, 'minecraft:enchanted_golden_apple': true, 'minecraft:diamond': true }
 
 let stOk = 0
@@ -104,7 +114,7 @@ function stNbtStr(stack, chave) {
 function stMods() {
   ;['tacz', 'daffas_arsenal', 'lrtactical', 'apotheosis', 'apotheosis_modern_ragnarok', 'lostcities', 'lcmt',
     'incontrol', 'immersive_aircraft', 'structory', 'big_lost_city', 'cinchsabandonedhouses', 'radiotowers',
-    'simple_hearts', 'lootr', 'legendarysurvivaloverhaul', 'tfmg', 'champions'].forEach(m => {
+    'simple_hearts', 'lootr', 'legendarysurvivaloverhaul', 'tfmg', 'champions', 'ironfurnaces'].forEach(m => {
     stCheck('mod carregado ' + m, Platform.isLoaded(m))
   })
   var faltam = []
@@ -125,8 +135,8 @@ function stTabelas(server, fake) {
   var proibidos = []
   var armasSemPortao = []
   var semItens = []
-  lista.filter(id => id.indexOf('apocalypse:chests/') == 0).forEach(id => {
-    var itens = stRola(server, fake, id, 60)
+  lista.filter(id => id.indexOf('apocalypse:chests/') == 0 || id.indexOf('nolandoapocalypse:chests/') == 0).forEach(id => {
+    var itens = stRola(server, fake, id, id.indexOf('nolandoapocalypse:') == 0 ? 30 : 60)
     if (itens.length == 0) semItens.push(id)
     itens.forEach(s => {
       var iid = String(s.getItem().id)
@@ -135,7 +145,7 @@ function stTabelas(server, fake) {
       if (gun && (global.SELFTEST_ARMAS_T1 || []).indexOf(gun) < 0) armasSemPortao.push(id + ':' + gun)
     })
   })
-  stCheck('todo tipo de baú dá algum item em 60 rolagens', semItens.length == 0, semItens.join(', '))
+  stCheck('todo tipo de baú (e tabela do Nolando) dá algum item', semItens.length == 0, semItens.join(', '))
   stCheck('sem totem, maçã encantada e diamante nos tipos', proibidos.length == 0, proibidos.slice(0, 10).join(', '))
   stCheck('jogador sem capítulo não acha arma T2+ em baú', armasSemPortao.length == 0, armasSemPortao.slice(0, 10).join(', '))
 
@@ -349,6 +359,224 @@ function stEstruturas(server) {
   })
 }
 
+// ------------------------------------------------------------------ item 231, fase B
+function stReceitas(server) {
+  var out = []
+  var ra = server.registryAccess()
+  server.getRecipeManager().getRecipes().forEach(r => {
+    var res = null
+    try { res = r.getResultItem(ra) } catch (e) { res = null }
+    out.push([String(r.getId()), res == null ? '' : String(ST_Items.ITEMS.getKey(res.getItem())), r])
+  })
+  return out
+}
+
+function stPede(r, itemId) {
+  var stack = Item.of(itemId)
+  var ings = r.getIngredients()
+  for (var i = 0; i < ings.size(); i++) if (ings.get(i).test(stack)) return true
+  return false
+}
+
+function stRolaBloco(server, fake, id, n) {
+  var level = server.overworld()
+  var Blocks = Java.loadClass('net.minecraft.world.level.block.Blocks')
+  var tabela = stTabela(server, id)
+  var out = []
+  for (var i = 0; i < n; i++) {
+    var params = new ST_LootParams(level)
+      .withParameter(ST_Params.ORIGIN, new ST_Vec3(0, 64, 0))
+      .withParameter(ST_Params.BLOCK_STATE, Blocks.STONE.defaultBlockState())
+      .withParameter(ST_Params.TOOL, ST_ItemStack.EMPTY)
+      .withOptionalParameter(ST_Params.THIS_ENTITY, fake)
+      .create(ST_ParamSets.BLOCK)
+    var lista = tabela.getRandomItems(params)
+    for (var j = 0; j < lista.size(); j++) out.push(lista.get(j))
+  }
+  return out
+}
+
+function stFaseB(server, fake) {
+  ;['car', 'civilian_aviation', 'snassets_particles', 'rationcraft', 'voidlessframework', 'just_barricades',
+    'nolandoapocalypse', 'ambience_mini'].forEach(m => stCheck('fase B: mod carregado ' + m, Platform.isLoaded(m)))
+  ;['daycount', 'taczjs', 'create_enchantment_industry', 'create_dragons_plus', 'sliceanddice', 'kotlinforforge',
+    'mm', 'geckolib'].forEach(m =>
+    stCheck('fase B: mod removido ' + m, !Platform.isLoaded(m)))
+  var pecas = ['kubejs:bloco_motor_sucateado', 'kubejs:modulo_injecao', 'kubejs:kit_rotor_militar', 'kubejs:painel_avionica',
+    'kubejs:painel_danificado', 'kubejs:pneu_usado', 'kubejs:projeto_oficina', 'kubejs:projeto_reforcador']
+  stCheck('fase B: itens novos registrados', pecas.every(id => stItemExiste(id)), pecas.filter(id => !stItemExiste(id)).join(', '))
+
+  var rec = stReceitas(server)
+  // as 4 peças-chave: nenhuma receita produz (o painel só pelo conserto do danificado)
+  var chave = { 'kubejs:bloco_motor_sucateado': 1, 'kubejs:modulo_injecao': 1, 'kubejs:kit_rotor_militar': 1, 'kubejs:painel_avionica': 1, 'kubejs:painel_danificado': 1 }
+  var furos = rec.filter(x => chave[x[1]] && x[0] != 'apocalypse:veiculos/conserto_painel').map(x => x[0] + '->' + x[1])
+  stCheck('fase B: peças-chave sem receita (só o conserto do painel)', furos.length == 0, furos.join(', '))
+  var conserto = rec.filter(x => x[0] == 'apocalypse:veiculos/conserto_painel')
+  stCheck('fase B: conserto do Painel Danificado existe', conserto.length == 1 && stPede(conserto[0][2], 'kubejs:painel_danificado'))
+  // helicópteros
+  var drag = rec.filter(x => x[1].indexOf('civilian_aviation:bell47g') == 0)
+  var dragSem = drag.filter(x => !stPede(x[2], 'kubejs:kit_rotor_militar')).map(x => x[0])
+  stCheck('fase B: Dragonfly (' + drag.length + ' receitas) pede o Kit de Rotor', drag.length == 4 && dragSem.length == 0, dragSem.join(', '))
+  var ranger = rec.filter(x => x[1].indexOf('civilian_aviation:bell206_') == 0)
+  var rangerSem = ranger.filter(x => !stPede(x[2], 'kubejs:painel_avionica')).map(x => x[0])
+  stCheck('fase B: Ranger (' + ranger.length + ' receitas) pede o Painel de Aviônica', ranger.length == 14 && rangerSem.length == 0, rangerSem.join(', '))
+  // carro
+  var motor3 = rec.filter(x => x[1] == 'car:engine_3_cylinder')
+  stCheck('fase B: motor 3 cilindros só com Bloco de Motor', motor3.length == 1 && stPede(motor3[0][2], 'kubejs:bloco_motor_sucateado'), motor3.map(x => x[0]).join(', '))
+  var motor6 = rec.filter(x => x[1] == 'car:engine_6_cylinder')
+  stCheck('fase B: motor 6 cilindros só com Módulo de Injeção', motor6.length == 1 && stPede(motor6[0][2], 'kubejs:modulo_injecao'), motor6.map(x => x[0]).join(', '))
+  var truck = rec.filter(x => x[1] == 'car:engine_truck')
+  stCheck('fase B: motor de caminhão com Bloco e Módulo', truck.length == 1 && stPede(truck[0][2], 'kubejs:bloco_motor_sucateado') && stPede(truck[0][2], 'kubejs:modulo_injecao'))
+  var oficina = rec.filter(x => x[1] == 'car:car_workshop')
+  stCheck('fase B: oficina do UCM pede o Projeto: Oficina', oficina.length == 1 && stPede(oficina[0][2], 'kubejs:projeto_oficina'))
+  var bio = rec.filter(x => /^car:(oilmill|backmix_reactor|blastfurnace|generator|split_tank|fluid_extractor|canola_oil|methanol)$/.test(x[1]))
+  stCheck('fase B: cadeia de biodiesel do UCM sem receita', bio.length == 0, bio.map(x => x[0]).join(', '))
+  // combustível: o Rhino não enxerga Main.FUEL_CONFIG no servidor dedicado (a classe tem campos KeyMapping, só do
+  // cliente), então monta um carro (sem pôr no mundo) e pergunta a ele quais fluidos aceita (usa o fuel.toml do serverconfig)
+  try {
+    // NBT só com "id" é o caminho do /summon: o UCM monta o carro com peças de uma receita qualquer
+    var nbt = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))()
+    nbt.putString('id', 'car:car')
+    var carro = Java.loadClass('net.minecraft.world.entity.EntityType').create(nbt, server.overworld()).orElse(null)
+    var efG = carro.getEfficiency(ST_Items.FLUIDS.getValue(new ST_RL('tfmg:gasoline')))
+    var efD = carro.getEfficiency(ST_Items.FLUIDS.getValue(new ST_RL('tfmg:diesel')))
+    var efA = carro.getEfficiency(ST_Items.FLUIDS.getValue(new ST_RL('minecraft:water')))
+    stCheck('fase B: UCM aceita gasolina e diesel do TFMG (fuel.toml)', efG > 0 && efD > 0 && efA <= 0, 'gasolina ' + efG + ', diesel ' + efD + ', água ' + efA + ', sem fluido ' + carro.getEfficiency(null))
+  } catch (e) { stCheck('fase B: config de combustível do UCM', false, 'exceção: ' + e) }
+  try {
+    var TagKey = Java.loadClass('net.minecraft.tags.TagKey')
+    var Registries = Java.loadClass('net.minecraft.core.registries.Registries')
+    var tag = TagKey.create(Registries.FLUID, new ST_RL('car:gas_station'))
+    var g = ST_Items.FLUIDS.getValue(new ST_RL('tfmg:gasoline'))
+    var d = ST_Items.FLUIDS.getValue(new ST_RL('tfmg:diesel'))
+    var tagSet = ST_Items.FLUIDS.tags().getTag(tag)
+    stCheck('fase B: bomba do UCM (#car:gas_station) com gasolina e diesel', tagSet.contains(g) && tagSet.contains(d))
+  } catch (e) { stCheck('fase B: tag #car:gas_station', false, 'exceção: ' + e) }
+
+  // SecurityCraft: reforçador só portas, alçapões, portões e grades; receitas que pediam bloco reforçado continuam
+  try {
+    var IRB = Java.loadClass('net.geforcemods.securitycraft.api.IReinforcedBlock')
+    var fora = []
+    var n = 0
+    IRB.VANILLA_TO_SECURITYCRAFT.keySet().forEach(b => {
+      n++
+      var id = String(ST_Items.BLOCKS.getKey(b))
+      if (!global.SC_REFORCO_PERMITIDO.test(id)) fora.push(id)
+    })
+    stCheck('fase B: reforçador só reforça portas/alçapões/portões/grades (' + n + ' blocos)', n > 0 && fora.length == 0, fora.slice(0, 10).join(', '))
+  } catch (e) { stCheck('fase B: mapa do reforçador', false, 'exceção: ' + e) }
+  var r1 = rec.filter(x => x[1] == 'securitycraft:universal_block_reinforcer_lvl1')
+  stCheck('fase B: reforçador nível 1 pede Projeto: Reforçador e aço do IE', r1.length == 1 && stPede(r1[0][2], 'kubejs:projeto_reforcador') && stPede(r1[0][2], 'immersiveengineering:component_steel'), r1.map(x => x[0]).join(', '))
+  var r2 = rec.filter(x => x[1] == 'securitycraft:universal_block_reinforcer_lvl2')
+  stCheck('fase B: reforçador nível 2 parte do nível 1', r2.length == 1 && stPede(r2[0][2], 'securitycraft:universal_block_reinforcer_lvl1'))
+  ;['securitycraft:sentry', 'securitycraft:security_camera', 'securitycraft:camera_monitor', 'securitycraft:keypad_item', 'securitycraft:ims'].forEach(id => {
+    var rs = rec.filter(x => x[1] == id)
+    var reforcado = rs.length > 0 && rs.every(x => {
+      var ings = x[2].getIngredients()
+      for (var i = 0; i < ings.size(); i++) {
+        var ok = true
+        ings.get(i).getItemIds().forEach(x => {
+          var iid = String(x)
+          if (iid.indexOf('securitycraft:reinforced_') == 0 && !/(door|trapdoor|fence_gate|iron_bars)$/.test(iid)) ok = false
+        })
+        if (!ok) return false
+      }
+      return true
+    })
+    stCheck('fase B: ' + id + ' tem receita sem bloco reforçado impossível', reforcado, rs.length + ' receitas')
+  })
+
+  // Rationcraft: sede do LSO
+  var rm = server.getResourceManager()
+  var sedes = ['water_cup', 'hot_tea', 'iced_tea', 'citrus_drink'].filter(n => !rm.getResource(new ST_RL('rationcraft', 'legendarysurvivaloverhaul/thirst/consumables/' + n + '.json')).isPresent())
+  stCheck('fase B: bebidas do Rationcraft com hidratação do LSO', sedes.length == 0, sedes.join(', '))
+
+  // Nolando: structure_modifier desligado, GLMs sem efeito, blocos com loot do pack
+  try {
+    var FKeys = Java.loadClass('net.minecraftforge.registries.ForgeRegistries$Keys')
+    var sm = server.registryAccess().registryOrThrow(FKeys.STRUCTURE_MODIFIERS).get(new ST_RL('nolandoapocalypse:modded_zombies'))
+    stCheck('fase B: structure_modifier do Nolando (mobs extras) desligado', sm != null && String(sm.getClass().getSimpleName()).indexOf('None') >= 0, sm == null ? 'null' : String(sm.getClass().getName()))
+  } catch (e) { stCheck('fase B: structure_modifier do Nolando', false, 'exceção: ' + e) }
+  // os GLMs globais do pack (gemas, afixos etc.) também rodam aqui; o que importa é não sair arma/munição/remédio
+  // do Nolando por fora dos tiers
+  var outrosGlm = {}
+  var vaziasComItem = (global.SELFTEST_LOOT_VAZIAS || []).filter(id => {
+    var ruim = false
+    stRola(server, fake, id, 10).forEach(st => {
+      var iid = String(st.getId())
+      if (/^(tacz|marbledsfirstaid):/.test(iid)) ruim = true
+      else outrosGlm[iid] = true
+    })
+    return ruim
+  })
+  if (Object.keys(outrosGlm).length) console.info('[SELFTEST] (info) tabelas vazias do Nolando: GLMs globais deram ' + Object.keys(outrosGlm).join(', '))
+  stCheck('fase B: tabelas dos GLMs do Nolando não dão arma, munição nem remédio (' + (global.SELFTEST_LOOT_VAZIAS || []).length + ')', vaziasComItem.length == 0, vaziasComItem.join(', '))
+  var crate = stRolaBloco(server, fake, 'nolandoapocalypse:blocks/weapon_crate', 40)
+  var crateRuim = crate.filter(st => { var g = stNbtStr(st, 'GunId'); return !g || (global.SELFTEST_ARMAS_T1 || []).indexOf(g) < 0 }).map(st => stNbtStr(st, 'GunId') || String(st.getItem().id))
+  stCheck('fase B: caixote de armas do Nolando só dá arma T1', crate.length > 0 && crateRuim.length == 0, crate.length + ' itens; ' + crateRuim.slice(0, 5).join(', '))
+  var ammo = stRolaBloco(server, fake, 'nolandoapocalypse:blocks/ammo_pile', 40)
+  var t1ammo = { 'tacz:9mm': 1, 'tacz:45acp': 1, 'tacz:12g': 1, 'tacz:22wmr': 1, 'tacz:762x25': 1 }
+  var ammoRuim = ammo.filter(st => !t1ammo[stNbtStr(st, 'AmmoId')]).map(st => stNbtStr(st, 'AmmoId'))
+  stCheck('fase B: pilha de munição do Nolando só dá munição T1', ammo.length > 0 && ammoRuim.length == 0, ammo.length + ' itens; ' + ammoRuim.slice(0, 5).join(', '))
+  var aid = stRolaBloco(server, fake, 'nolandoapocalypse:blocks/first_aid_box', 10)
+  stCheck('fase B: kit de primeiros socorros do Nolando dá item médico', aid.length > 0, aid.length + ' itens')
+  // peças-chave nos tipos certos
+  var achou = {}
+  ;['apocalypse:chests/oficina', 'apocalypse:chests/laboratorio', 'apocalypse:chests/militar', 'apocalypse:chests/destroco', 'radiotowers:chests/airdrop_loot'].forEach(id => {
+    stRola(server, fake, id, 150).forEach(st => { achou[String(st.getItem().id)] = true })
+  })
+  var faltaPeca = ['kubejs:bloco_motor_sucateado', 'kubejs:modulo_injecao', 'kubejs:kit_rotor_militar', 'kubejs:painel_avionica'].filter(i => !achou[i])
+  stCheck('fase B: as 4 peças-chave saem no loot (oficina, laboratório, militar, destroço, airdrop)', faltaPeca.length == 0, 'faltou: ' + faltaPeca.join(', '))
+}
+
+// ---------- estatísticas do jogador ----------
+// Todas as estatísticas da lista precisam de um valor válido (a tela mostraria "-" no lugar de uma que falhou).
+function stEstatisticas(server, fake) {
+  var r = estCalcula(fake, server)
+  var faltam = [], ruins = [], n = 0
+  global.ESTATISTICAS.GRUPOS.forEach(g => g.itens.forEach(it => {
+    if (it[2] == 'a') return
+    n++
+    var v = r[it[0]]
+    if (v === undefined) faltam.push(it[0])
+    else if (typeof v == 'number' ? !isFinite(v) : /NaN|undefined|null/.test(String(v))) ruins.push(it[0] + '=' + v)
+  }))
+  stCheck('estatísticas: as ' + n + ' do servidor têm valor', faltam.length == 0 && ruins.length == 0, 'faltam: ' + faltam.join(', ') + ' | ruins: ' + ruins.join(', '))
+  stCheck('estatísticas: valores de um jogador novo', Math.round(r.velocidade) == 100 && r.critico == 5 && r.dano_critico == 150 && r.cura == 100 && r.bala == 'No gun',
+    JSON.stringify([r.velocidade, r.critico, r.dano_critico, r.cura, r.bala]))
+  var arm = fake.getAttribute(ST_Attributes.ARMOR)
+  var antes = arm.getBaseValue()
+  arm.setBaseValue(10)
+  var r2 = estCalcula(fake, server)
+  arm.setBaseValue(antes)
+  stCheck('estatísticas: 10 de armadura barram 50% de um golpe de 10', Math.abs(r2.reducao - 50) < 0.1, 'deu ' + r2.reducao)
+  console.info('[SELFTEST] estatísticas: ' + JSON.stringify(r))
+}
+
+// ---------- Iron Furnaces: receitas na progressão, itens fora do pack e config lida pelo servidor ----------
+function stFornos(server) {
+  var todas = stReceitas(server)
+  var de = id => todas.filter(r => r[1] == 'ironfurnaces:' + id)
+  ;['copper_furnace', 'iron_furnace', 'silver_furnace', 'gold_furnace', 'emerald_furnace', 'upgrade_iron', 'augment_fuel',
+    'augment_blasting', 'heater'].forEach(id => stCheck('fornos: ' + id + ' tem receita', de(id).length > 0))
+  ;[['diamond_furnace', 'tfmg:steel_ingot'], ['upgrade_diamond', 'tfmg:steel_ingot'],
+    ['crystal_furnace', 'mekanism:alloy_infused'], ['upgrade_crystal', 'mekanism:alloy_infused'],
+    ['obsidian_furnace', 'immersiveengineering:component_steel'], ['upgrade_obsidian', 'immersiveengineering:component_steel'],
+    ['upgrade_obsidian2', 'immersiveengineering:component_steel'], ['netherite_furnace', 'mekanism:alloy_reinforced'],
+    ['upgrade_netherite', 'mekanism:alloy_reinforced'], ['augment_speed', 'create:precision_mechanism'],
+    ['augment_generator', 'immersiveengineering:dynamo'], ['augment_factory', 'mekanism:steel_casing']].forEach(t => {
+    var rs = de(t[0])
+    stCheck('fornos: ' + t[0] + ' pede ' + t[1], rs.length > 0 && rs.every(r => stPede(r[2], t[1])), rs.map(r => r[0]).join(', '))
+  })
+  stCheck('fornos: obsidiana sai do de esmeralda e do de cristal', ['emerald_furnace', 'crystal_furnace'].every(f =>
+    de('obsidian_furnace').some(r => stPede(r[2], 'ironfurnaces:' + f))))
+  ;['million_furnace', 'rainbow_core', 'rainbow_plating', 'allthemodium_furnace'].forEach(id =>
+    stCheck('fornos: ' + id + ' sem receita', de(id).length == 0))
+  var C = Java.loadClass('ironfurnaces.Config')
+  stCheck('fornos: config do pack lida', C.netheriteFurnaceSpeed.get() == 20 && C.netheriteFurnaceGeneration.get() == 500 &&
+    C.enableRainbowContent.get() == false && C.disableWebContent.get() == true)
+}
+
 function stResumo(nome) {
   var total = stOk + stFalha
   if (stFalha == 0) console.info('SELFTEST OK ' + total + '/' + total + ' (' + nome + ')')
@@ -364,6 +592,9 @@ function stRodaTudo(server, nome) {
   stTenta('revestimento de poção', () => stRevestimento(server, fake))
   stTenta('zonas', () => stZonas(server))
   stTenta('aeronaves', () => stAeronaves())
+  stTenta('fase B', () => stFaseB(server, stFake(server)))
+  stTenta('estatísticas', () => stEstatisticas(server, stFake(server)))
+  stTenta('fornos', () => stFornos(server))
   stResumo(nome)
 }
 

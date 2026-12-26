@@ -1,12 +1,12 @@
 name = "Apocalypse Survival"
 author = "Gabhriel_Silveira"
-version = "26.12.5.1"
+version = "26.12.6.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "92d30093c99cfdc1d91267acc572ce46be36b4d0c5052bbf01072a074998a1e1"
+hash = "ee0e5d64a6968fec2e9713eced19a0d529b6d56e50f67871ab84f79b30f06c07"
 
 [versions]
 forge = "47.4.32"

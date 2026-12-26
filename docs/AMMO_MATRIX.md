@@ -1,19 +1,19 @@
-# Ammo Matrix (gerado por scripts/gen_ammo_matrix.py)
+# Round Assembler (gerado por scripts/gen_ammo_matrix.py)
 
 Máquina do pack (Multiblocked2) que fabrica munição com energia. Substitui a antiga Matriz de Munição (26.12.4.0).
 
 - **Receita da máquina**: placa de aço ×4, processador de engenharia (AE2), Gun Smith Table, revestimento de aço
   (Mekanism), mecanismo de precisão (Create) e circuito básico (Mekanism).
-- **GUI** (estilo do Inscriber do AE2, preto e amarelo): grid 3x3 de materiais no centro, slot da Ammo Matrix
+- **GUI** (metal enferrujado e brasa, as mesmas peças do pack Interface): grid 3x3 de materiais no centro, slot da Round Assembler
   Recipe à esquerda, seta de progresso e saída à direita, barra de FE e, na aba da esquerda, os slots de Speed
   Upgrade (símbolo ">>" no fundo) e Energy Upgrade (símbolo de raio), que somem quando há upgrade no slot.
-- **Como usar**: Ammo Matrix Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em
-  qualquer slot = lote de munição. **A Ammo Matrix Recipe é consumida a cada lote** (a máquina é reutilizável; a
+- **Como usar**: Round Assembler Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em
+  qualquer slot = lote de munição. **A Round Assembler Recipe é consumida a cada lote** (a máquina é reutilizável; a
   receita é um componente do craft). O slot de receita aceita até 16.
-- **JEI**: categoria própria "Ammo Matrix" (ícone e catalisador = a máquina), no mesmo layout da GUI: slot da
+- **JEI**: categoria própria "Round Assembler" (ícone e catalisador = a máquina), no mesmo layout da GUI: slot da
   receita (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote.
-- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Ammo Matrix Recipe + os
-  materiais) inserem por qualquer lado: a Ammo Matrix Recipe vai sozinha para o slot de receita (o grid recusa) e
+- **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Round Assembler Recipe + os
+  materiais) inserem por qualquer lado: a Round Assembler Recipe vai sozinha para o slot de receita (o grid recusa) e
   os materiais para o grid. A saída ejeta sozinha **para baixo** a cada segundo (baú, pipe ou o Pattern Provider,
   que devolve a munição à rede) e também aceita extração por qualquer lado. Montagem típica com AE2: Pattern
   Provider embaixo da máquina (ele insere receita + materiais e recebe a munição de volta). Com funil: funil em
@@ -50,7 +50,7 @@ Mekanism (`maxUpgradeMultiplier` = 10):
 | 8 | 4 | 33 (1,65 s) | 3.162 | 104.346 |
 | 8 | 8 | 33 (1,65 s) | 1.000 | 33.000 |
 
-## Ammo Matrix Recipes (32 itens)
+## Round Assembler Recipes (32 itens)
 
 Uma por munição (TaCZ e Daffa's Arsenal; o LesRaisins não adiciona munição). Nível = tier da primeira arma que usa a
 munição (`docs/TIERS.md`): nível 1 = papel (5), 2 = lixa (12), 3 = lixa vermelha (11), 4 = lixa azul (4).
@@ -101,9 +101,9 @@ munição dentro do nível) torna cada receita única; os outros ingredientes de
 
 ## Receitas da máquina
 
-Materiais no grid (qualquer ordem) além da Ammo Matrix Recipe (1 por lote, consumida). "Custo" é o material que
+Materiais no grid (qualquer ordem) além da Round Assembler Recipe (1 por lote, consumida). "Custo" é o material que
 mais encareceu em relação à Gun Smith Table (100% = igual), o mesmo da antiga Matriz de Munição (sem contar a
-Ammo Matrix Recipe).
+Round Assembler Recipe).
 
 | Munição | Lote | Materiais | Gun Smith Table | Custo |
 |---|---|---|---|---|

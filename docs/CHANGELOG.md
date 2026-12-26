@@ -3,6 +3,391 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
+## 26.12.6.0 — beta (25/12/2026)
+
+Inclui tudo da 26.12.5.1 (seção abaixo). Novidades: amuleto de alerta, Torre de Monitoramento, estatísticas do jogador,
+W.I.T.H.E.R. War Drone, visual "Cidade morta" (packs World e Interface), Round Assembler, Iron Furnaces e a **fase B do
+mapa e exploração** (item 231, PR #33): carros do Ultimate Car Mod, helicópteros do Civilian Aviation, comida do
+Rationcraft, barricadas, estruturas do Nolando Apocalypse e ambientação. Mods 124 → 130. Ordem dos resource packs, de
+baixo para cima: Better Leaves, World, Mekanism CTM, CMG, Tactical PDA, Ambiente, TZP, Interface, Menu.
+
+### Iron Furnaces: fornos em níveis (pedido do dono)
+- **Mod novo:** Iron Furnaces 4.1.8 (Forge 1.20.1). Só pede Forge e Minecraft; nenhuma biblioteca a mais. Mods 129 → 130.
+- **Receitas** (`kubejs/server_scripts/iron_furnaces.js`): cobre, ferro, prata, ouro e esmeralda como no mod; diamante pede
+  aço, obsidiana o componente de aço do IE, cristal a liga infundida e netherite a liga reforçada do Mekanism. O forno e o
+  Upgrade do mesmo nível pedem as mesmas peças.
+- **Augments:** Speed pede mecanismo de precisão, Generator o dínamo do IE e Factory a Carcaça de Aço do Mekanism.
+- **Fora do pack:** Rainbow Furnace (gera 50.000 RF/t e passaria por cima dos geradores do pack) e os fornos do
+  Allthemodium (o mod não está no pack). Sem receita e escondidos no JEI.
+- **Config** (`config/ironfurnaces-client.toml`, que o servidor também lê): os fornos altos fundem em 60, 40 e 20 ticks por
+  item e geram menos RF que o padrão do mod, para não substituir as fábricas do Mekanism; o aviso de atualização e o
+  conteúdo baixado da internet ficam desligados.
+- **Telas** no estilo do pack Interface (`scripts/gen_interface.py`; a licença do mod, GPL-3, permite a recoloração).
+- Os outros fornos (vanilla, IE, TFMG e Mekanism) não mudaram. Sem loot e sem quest nova: é um atalho opcional.
+
+### Textos do JEI e tela do Round Assembler (teste do dono)
+- **JEI:** o texto da aba Information, o título da aba de tags e os números das receitas (XP, tempo, combustível) saíam
+  pretos no fundo escuro. Agora são cor de osso, pelo mapa de cores do próprio JEI (`assets/jei/gui/colors.json` no pack
+  Interface). O shader de texto não mudou, então livros e o nível de XP continuam como estavam.
+- **Round Assembler:** a tela e a categoria do JEI trocaram o preto e amarelo pelo metal enferrujado do pack Interface, e os
+  textos da máquina (slots, tags, página do JEI) agora estão em inglês. Slots, automação e receitas não mudaram.
+
+### Blocos, itens, armaduras e baús no estilo da capa, entrega 2 (item 243)
+- **Resource pack novo: Apocalypse Survival - World** (`scripts/gen_mundo.py`), no lugar do **LAST DAYS, que sai**. Parte
+  do desenho do vanilla 1.20.1, com cada material passando por uma receita: concreto descascado com cimento à mostra,
+  tijolo com fuligem, bloco de ferro como chapa parafusada, vidro sujo com moldura enferrujada, madeira queimada, metal
+  com ferrugem, neve cor de cinza. Cerca de 2.570 texturas: blocos em 32x, itens em 16x.
+  - **Variantes sorteadas** em 62 blocos comuns da cidade (concreto, terracota, tijolo, pedra, vidro, bloco de ferro):
+    rachado, mais sujo e, no concreto, um raro buraco com o vergalhão à mostra.
+  - **Também:** armaduras no corpo, escudo, baús, camas, placas, shulkers, barcos, vagonetes, quadros e a lua vermelha (a
+    lua só aparece sem shader: o Complementary desenha a dele). O baú de Natal do vanilla (24 a 26/12) usa o desenho
+    normal.
+  - **Mods recoloridos** (só licença MIT, créditos em `CREDITS.txt`): Mekanism, Generators, Tools, SecurityCraft e Lootr.
+  - **Ficam como estão:** Create (o CMG já dá a cara militar), TFMG, Immersive Engineering, AE2, Sophisticated, TaCZ,
+    Doomsday Decoration, Ultimate Car Mod, Rationcraft e os outros sem licença aberta.
+  - **Ficam com o desenho do vanilla:** água, rachaduras de quebrar bloco, ovos de spawn, relógio, bússola e estampas de estandarte no escudo.
+- **O que muda com a saída do LAST DAYS:** mobs, sons e música voltam ao vanilla (os zumbis continuam do Tissou's e a
+  trilha por situação é do Ambience Mini). O pack não tem mais nenhum resource pack de versão antiga, então
+  `incompatibleResourcePacks` fica vazio.
+- **Ambiente:** sai o `models/block/lily_pad.json`, que só consertava o modelo do LAST DAYS.
+
+### Interface no estilo da capa, entrega 1 (item 243)
+O dono escolheu a opção C da proposta: pack próprio completo no lugar do LAST DAYS e do Apocalypse Gui, em duas
+entregas. **Esta é a 1 (interface).** A 2 (blocos, itens, armaduras e baús) está na seção acima.
+
+- **Resource pack novo: Apocalypse Survival - Interface** (`scripts/gen_interface.py`), abaixo só do Menu: metal
+  escuro, ferrugem e brasa. Cobre botões, HUD (corações, fome, XP, hotbar), inventário, baús, bancadas, abas do
+  criativo, livro de receitas, conquistas, avisos e fundo das telas de opções.
+  - **Recoloridos** (licença aberta, créditos em `CREDITS.txt` dentro do pack): Mekanism e Generators, SecurityCraft,
+    Apotheosis, Apothic Attributes e JEI (MIT), Curios (LGPL), Legendary Survival Overhaul e Immersive Aircraft (GPL).
+  - **Redesenhados do zero** (a licença não deixa recolorir): Sophisticated Backpacks/Storage, Corpse, Ultimate Car
+    Mod, inventário do Create, Mutant Monsters, Weather2 e CoroUtil. O `scripts/interface_layouts.json` guarda só a
+    posição dos slots; nenhum pixel desses mods é usado.
+  - **Ficam como estão:** Immersive Engineering (pede permissão), AE2 (licença não comercial), telas próprias do
+    Create, TFMG, TaCZ, FTB Quests e as telas do Apotheosis que já eram escuras.
+- **Títulos das telas em cor de osso:** o jogo escreve em cinza escuro, que sumiria no metal. O shader de texto
+  `rendertype_text` troca só essa cor, só na GUI. No AE2, que continua claro, o texto continua escuro (paleta dele).
+- **Fonte:** volta a do vanilla. A do LAST DAYS tinha quase toda letra 1 px mais larga e cortava "Minecraft Realms".
+  A tabela de larguras do painel de dias (`hud_dias.js`) passou para a fonte vanilla.
+- **Sai o Apocalypse Gui.** O LAST DAYS sai na entrega 2.
+- **Menu principal:** o panorama não espelha mais o soldado e a lua. A câmera do 1.20.1 olha 10° para baixo, e o
+  `gen_menu.py` supunha 25°: a capa não enchia a tela e o resto era reflexo. Agora ela enche a altura, e em volta a
+  cidade continua com céu, ruínas, fumaça e entulho desenhados pelo script. As 25 frases (splash) e as descrições
+  dos packs passaram para o inglês, como todo texto que o jogador vê.
+- **Céu:** laranja mais forte no amanhecer e no entardecer (`ATM_MORNING` 1,10/0,85/0,60 → 1,50/0,75/0,50 e
+  `LIGHT_MORNING` 1,00/0,90/0,75 → 1,10/0,80/0,60 no perfil do Complementary). Meio-dia, noite e biomas não mudaram.
+
+### Ammo Matrix agora se chama Round Assembler
+- O nome muda em tudo o que o jogador vê: bloco, título da GUI, categoria e páginas do JEI, itens de receita ("Round
+  Assembler Recipe: 9mm" etc.), tags, tooltips, quests dos capítulos 7 e 8 e mensagens dos comandos de teste.
+- **Os ids não mudam** (`kubejs:ammo_matrix`, `kubejs:ammo_matrix_recipe_*`, tags, texturas, scripts e os comandos
+  `/ammomatrix_*`): máquinas, itens e padrões do AE2 dos mundos existentes continuam valendo.
+- As seções das versões anteriores deste changelog mantêm o nome antigo.
+
+### W.I.T.H.E.R. War Drone (o Wither como robô voador)
+Documentação: `docs/DRONE_WITHER.md`. Sem mod novo.
+- **Wither liberado no Overworld** (exceção no In Control) e com invocação nova: **W.I.T.H.E.R. Drone Core** em cima de
+  uma célula 3x3 de Steel Casing, 4 blocos de aço e 4 Encased Fans. O jeito vanilla (areia das almas) foi desligado.
+- O núcleo pede chapas de aço, circuito elite, 2 Kits de Armeiro T4, 2 Núcleos Mutantes, Turbine Engine e um crânio de
+  Wither Skeleton **ou** um circuito ultimate.
+- **Wither Skeleton**: continua nascendo nas fortalezas do Nether (não estava bloqueado lá) e barrado no Overworld.
+- **Drops**: Nether Star + circuitos e ligas elite/ultimate, upgrades, Tier Installer, Kits de Armeiro T3/T4, peças de
+  arma do IE, pólvora, cápsulas e receitas do Round Assembler para calibres pesados; mais sorteios nos dias 100, 200 e 300.
+- **Luta**: vida e armadura pela curva por dia; blindagem reativa limita o dano a 15 por segundo.
+- **Visual**: modelo e textura próprios de drone militar enferrujado, nome e barra "W.I.T.H.E.R. War Drone", sons
+  mecânicos do jogo e dos mods do pack. Capítulo 7: 2 quests opcionais em inglês.
+
+### Mapa e exploração, fase B (item 231, PR #33)
+
+No changelog do CurseForge da 26.12.6.0 (`docs/curseforge/changelogs/26.12.6.0.md`, seções do fim). Decisões do
+dono na proposta (`docs/proposta-item231-mapa-exploracao.md`). Nenhum mod novo adiciona mob hostil; a dificuldade
+por dias não mudou.
+
+#### Mods (127 → 129 na 26.12.6.0; 124 → 126 por cima da 26.12.5.1)
+- Entraram (CurseForge, 1.20.1 Forge, distribuição liberada):
+  - **Ultimate Car Mod** 1.0.45 (`car-forge-1.20.1-1.0.45.jar`);
+  - **Civilian Aviation** 1.0.3 e **SnAssets Library - Particles** 1.0.3 (helicópteros do Immersive Aircraft);
+  - **Rationcraft** 1.3.7 e **Voidless Framework** 1.3.4 (enlatados e rações);
+  - **Just Barricades** 1.0.0 (barricadas de madeira que os zumbis quebram);
+  - **Nolando Apocalypse** 1.1.4 (11 estruturas: cidades, escola, presídio, posto, delegacia, avião caído...);
+  - **Ambience Mini** 2.7.12 (trilha por situação);
+  - só no cliente: **Sound Culling** 2.1.0.
+- Resource packs (cliente): **CMG: Parade Protocol** 2.0.2 (build do Create 6) e **Tactical PDA** 1.3 (livro do FTB
+  Quests). Ordem no `defaultoptions` na 26.12.6.0: ... Mekanism CTM, CMG, Tactical PDA, Ambiente, TZP,
+  Interface, Menu (o Menu continua no topo).
+- Saíram: **Day Count** 1.6.2 (e `config/daycount-client.toml`; o "Dia N" é do `hud_dias.js`), **TaCZ JS** 1.5.0,
+  **Create: Enchantment Industry** 2.5.4b + **Create: Dragons Plus** 1.11.9 e **Create Slice & Dice** 3.6.0 +
+  **Kotlin for Forge** 4.13.0. Nenhum script ou receita do pack usava esses mods.
+- Saiu também o **TxniLib** 2.1.0 (cliente): nenhum mod o declara; o Modrinth o lista para o Sodium Dynamic Lights,
+  mas um cliente de teste sem ele, com tocha na mão de noite e 48 zumbis em volta, rodou sem erro.
+
+#### Carros (Ultimate Car Mod, `kubejs/server_scripts/veiculos.js`)
+- Oficina com **Projeto: Oficina Mecânica** (catalisador; recompensa garantida da quest Combustíveis, também no
+  sorteio e no airdrop) + aço e mecanismo de aço do TFMG.
+- Carrocerias de metal com chapa de aço (a SUV com chapa pesada do TFMG), rodas de borracha do TFMG ou **Pneu Usado**,
+  tanque com tanque de aço do TFMG, bateria de chumbo, capacitor e ácido sulfúrico.
+- Motores na Mechanical Crafter: **Bloco de Motor Sucateado** (3 cilindros e caminhão) e **Módulo de Injeção
+  Eletrônica** (6 cilindros e caminhão). As duas peças não têm receita: só loot.
+- Combustível: gasolina (eficiência 100) e diesel (120) do TFMG (`defaultconfigs/car/fuel.toml`, tag
+  `#car:gas_station`). A cadeia de biodiesel do UCM (prensa, reatores, gerador, cabos) saiu.
+- `defaultconfigs/car-server.toml`: buzina não espanta mob (`horn_flee = false`). Teclas sem conflito: Alt+R liga,
+  Alt+B buzina, Alt+I abre o carro.
+
+#### Helicópteros (Civilian Aviation)
+- **Dragonfly** (4 cores): Kit de Rotor Militar + motor + hélices + canos + casco + chapas de aço do IE.
+- **Ranger** (14 cores): Dragonfly + Painel de Aviônica + hélice reforçada + componentes de aço.
+- Removidas por regex as 18 receitas originais. O Painel Danificado conserta com circuito avançado + 2 componentes
+  eletrônicos. Kit de Rotor: torre de rádio e base militar, airdrop (6%), elites tier 3+ (2%), minibosses e bosses do
+  Apotheosis (15%) e 1 garantido na quest "Asas giratórias".
+- Peças do Immersive Aircraft: casco e hélice com chapa de alumínio do TFMG, canos reforçados com cano de aço,
+  hélice reforçada com componentes de aço do IE. Os aviões do Civilian Aviation ficam com as receitas dele.
+- Stages novos: `veiculo` (dirigir um carro) e `helicoptero` (pilotar o Dragonfly ou o Ranger).
+
+#### Comida (Rationcraft)
+- Latas no grupo `comida_enlatada` (mercado, casa, restaurante, porão) e ração militar (grupo novo `racao`: ração,
+  bolacha, salame, scho-ka-kola) na base militar e no esconderijo. As latas comem sem abridor.
+- Bebidas e latas com caldo com hidratação do LSO (`kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst`): copo
+  de água crua igual à garrafa vanilla, água quente, chás, suco cítrico, chocolate, café.
+
+#### Muralha e SecurityCraft
+- **Just Barricades**: 6 lajes = 4 barricadas, 4 camadas; um zumbi encostado tira uma camada (chance de 1% por tick,
+  era 2,5%); graveto conserta (25% de devolver). `config/just_barricades-common.toml`, nomes em pt-BR.
+- **Reforçador do SecurityCraft só para portas, alçapões, portões de cerca e grades de ferro**
+  (`startup_scripts/securitycraft_reforcador.js`: poda o mapa estático que as 3 rotas de reforço usam). Minas,
+  sentinela, câmeras e o resto do SecurityCraft continuam; as receitas que pediam blocos reforçados que não dá mais
+  para fazer (sentinela, câmera, teclado, IMS, lentes...) pedem o bloco comum (`server_scripts/securitycraft_receitas.js`).
+- Reforçador nível 1: chapa e componente de aço do IE + **Projeto: Reforçador** (recompensa da quest Chapas de aço);
+  níveis 2 e 3 partem do anterior.
+- Quests da Fortaleza: "Muralha" virou **Barricadas** (16 barricadas, sem prometer bloco inquebrável), o Reforçador
+  vem depois das chapas de aço do IE, e Minas e Artilharia passam a depender das barricadas. Quest nova: Portão
+  reforçado.
+
+#### Rejeitado no teste: Modern Mayhem
+- O **[MM] Modern Mayhem** (conferi as quatro versões mais novas, 1.1.4 a 2.0.1) derruba o cliente na abertura: o mixin
+  `GunHudOverlayMixin` procura `handleInventoryAmmo` no HUD do TaCZ, que não existe no TaCZ 1.2.0-hotfix2 do pack
+  (o servidor não carrega esse mixin, por isso o teste headless passou). Saiu com a GeckoLib, que só ele usava; o
+  grupo de loot `equip_militar` também saiu. O TaCZ não pode voltar para 1.1.x (o Apotheosis Modern Ragnarok é
+  feito para o 1.2.0).
+
+#### Rejeitados no teste de cliente: os três opcionais pesam na horda
+- **ExtraSounds Next** 1.5.6, **CameraOverhaul** 2.1.2 e **EnhancedVisuals** 1.8.36 eram opcionais "se não pesarem
+  nas hordas". Cliente de teste (1600x900, distância 10, noite na cidade do spawn, 48 zumbis em volta, uma rodada
+  de cada): com os três, 234 FPS de média e p10 172 na horda; sem eles, 289 de média e p10 248 (−19% na média,
+  −31% no p10). Parado na cidade não mudou (347 e 326). O servidor integrado ficou igual (20 TPS, mediana 14 ms).
+  Saíram os três; não deu para medir um por um (o jogo do dono abriu e os testes pararam).
+
+#### Nolando Apocalypse (3 consertos)
+1. `structure_modifier` dos mobs extras (do mod nolandozombies, que não está no pack) desligado (`forge:none`).
+2. As 8 tabelas que os GLMs dele acrescentam em todo baú (armas e munição do TaCZ de qualquer tier, itens de outro
+   mod) ficaram vazias; as 26 tabelas de baú apontam para os tipos do pack (casa, apartamento, cofre, escritório,
+   laboratório, esconderijo, posto e os novos `delegacia` e `destroco`). Os blocos de caixote de armas, pilha de
+   munição e kit de primeiros socorros soltam arma T1, munição T1 e item médico.
+3. As 11 estruturas entram no `avoidStructures` do Lost Cities (a cidade não corta a estrutura).
+- Espaçamento (chunks): cidades grandes 140/90, distrito 120/80, Mirazad 120/80, escola 130/80, presídio e roda-gigante
+  160/100; posto, delegacia, avião caído e estande de tiro mais comuns, 48/28. Spawners só de zumbi (55, já eram).
+
+#### Loot (`scripts/gen_loot_estruturas.py`)
+- Grupos novos: `bloco_motor`, `injecao`, `rotor`, `avionica`, `racao`; tipos novos: `oficina`
+  (`lcmt:chests/factory_maintenance_kit`, o melhor para o Bloco de Motor), `delegacia` e `destroco`. Pneu Usado, kit
+  de reparo e galão no grupo `veiculo`. Projetos Oficina e Reforçador no grupo `raro` (capítulo 3).
+- Airdrop: pool nova com Kit de Rotor (6%), Painel de Aviônica (5%) e Painel Danificado (10%).
+
+#### Ambientação
+- **Ambience Mini** (`ambience_music/`): explorar (dia e menu), noite, combate e horda, com prioridade para a horda.
+  Trilha CC0 do OpenGameArt, créditos em `ambience_music/CREDITOS_AUDIO.md`. A flag `horda` vem do
+  `server_scripts/ambientacao.js` (noite de horda, das 18000 às 24000 do dia múltiplo de 7), que também toca a
+  trombeta de invasão vanilla para todos no começo da horda.
+- **AmbientSounds**: região "cidade morta" no pack "Apocalypse Survival - Ambiente" (vento entre prédios, corvos de
+  dia e pássaros sinistros à noite perto de concreto, tijolo e vidro).
+- **Sound Culling** no preset Balanced, sem cortar TaCZ, AmbientSounds, música e a trombeta (`config/soundculling.json`).
+
+#### Correção no merge na 26.12.6.0
+- `server_scripts/ambientacao.js`: a reescrita da fase B tirou a criação do placar `apoc_predios` (Lost Souls →
+  stages `predios_1/5/15/30`). Em mundo novo o placar não existia e as quests de prédios limpos não andavam; voltou
+  junto com a flag da horda.
+
+#### Mundos existentes
+- Estruturas do Nolando só em chunks novos. Blocos reforçados que já existem continuam reforçados; o reforçador só
+  não reforça mais paredes. O "Cozinha automática" (Slice & Dice) sumiu do livro; itens dos mods removidos somem.
+
+### Estatísticas do jogador: botão no inventário
+
+Pedido do dono: um botão no inventário com todas as estatísticas do jogador, cada linha no formato
+`[!] Nome da estatística  Valor` (com `%` quando for porcentagem), e o `[!]` explicando para que ela serve.
+- **Onde:** botão de gráfico (20x18) no inventário e na tela do Curios, no lugar do livro de receitas do vanilla (ou ao
+  lado dele, se estiver na tela). O inventário do criativo não tem o botão.
+- **O que mostra:** 74 estatísticas em 7 categorias (Combat, Ranged, Defense, Body, Survival, Utility, Progress), com
+  rolagem e um botão por categoria. Tudo em inglês. Valor verde = melhor que o valor base, vermelho = pior.
+- **Botão antigo:** o de atributos do Apothic Attributes (10x10, em cima do boneco) foi desligado em
+  `config/attributeslib.cfg` (`Enable Attributes GUI = false`), para não haver dois botões com a mesma função. Ele só
+  mostrava atributos, sem unidade e com nomes técnicos, e não dá para acrescentar temperatura, sede, abates etc. nele.
+  Os atributos dos mods continuam iguais: só a janela saiu. As fórmulas de combate do arquivo são as padrões do mod.
+- **Caution, Noise e Light** só têm valor com o Amuleto de Alerta equipado, a mesma regra do painel do Mob Senses.
+- **Days Survived** conta os dias do calendário desde a última morte (`apoc_vida` nos dados do servidor). Em mundos
+  que já existiam, o começo da vida atual é estimado pela estatística do vanilla.
+- **Como foi feito:** sem mod novo. `startup_scripts/estatisticas.js` (lista, textos e botão),
+  `server_scripts/estatisticas.js` (valores; o cliente não conhece alguns atributos, como dano e repulsão),
+  `client_scripts/estatisticas.js` (tela do LDLib), `scripts/gen_estatisticas_art.py` (texturas na paleta do pack
+  Interface, sem depender dele). O autoteste do servidor confere que todas têm valor.
+
+### Torre de Monitoramento: defesa automática de base com as armas do TaCZ
+- **Máquina nova** `kubejs:torre_monitoramento`, **Monitoring Tower** (Multiblocked2 + KubeJS, sem jar novo;
+  `docs/TORRE.md`): 4 suportes laterais (N, E, S, W), cada um com uma arma do TaCZ posta na GUI e desenhada no suporte (modelo 3D da própria
+  arma), girando para o alvo, com recuo e som de tiro. Gasta FE o tempo todo (10 FE/t parada, 40 FE/t em combate,
+  100 FE por tiro; buffer de 100k) e a munição da arma (balas soltas ou Ammo Box nos 4 slots de até 3 pilhas). Energia e itens
+  entram só por cima e por baixo.
+- **Só hostis**: nunca atira em jogador, pet, aldeão ou passivo (nem com eles na linha de fogo), nem através de
+  blocos (raycast); face com bloco encostado fica "Obstructed". Varredura a cada 10 ticks.
+- **Tiro de verdade do TaCZ** por um atirador falso por face: dano da arma, afixos e gemas do Apotheosis Modern
+  Ragnarok (crítico, sangramento, fragilizar, ferida grave, dano de fogo...), revestimento de poção e durabilidade
+  (TACZ: Durability) como na mão do jogador. Respeita carregador, tempo de recarga e ferrolho. RPG e
+  lança-granadas não são aceitos na v1.
+- **Upgrades** (um slot de cada), chips de circuito 32x32 com cor por tipo e marca de nível: **Range I–III**
+  (+8/+16/+24 blocos, base 16), **Efficiency I–III** (15/30/45% das balas da recarga não saem do estoque) e **AI
+  Targeting** (capítulo 7: prioridade Nearest / Strongest / Fastest / Armored), feitos da **Tower Upgrade Board**.
+- **GUI** com estado de cada face, liga/desliga geral e por face no estilo do Ammo Refill Card (ícone de check /
+  proibido em 3D, tooltip On/Off), redstone (Any / High / Low) e filtros de alvo (Zombie, Mutant, Other, Named),
+  medida para a fonte do pack sem nada sobreposto.
+- **Toda em inglês**, também com o jogo em pt_br: itens, GUI, estados, tooltips, Projeto, quests e página do JEI.
+- **Dono**: só quem colocou e o time dele (FTB Teams) abrem e quebram (admin no criativo também).
+- **Progressão**: receita com o novo **Blueprint: Monitoring Tower** (Projeto, catalisador), da quest "Tower
+  blueprint" (Fortaleza, depois da 1ª arma; 4 quests novas), do sorteio de Projetos (`cap2_ok`) e do airdrop.
+- **Teste 3 do dono**: a arma emperrada (TACZ: Durability, ex.: MG338 em 1/75) agora é destravada e recarregada
+  sozinha (*Clearing jam*), e a torre faz recarga tática sem alvo; armas com superaquecimento não esquentam nem
+  travam montadas; os setores das faces passaram de ±45° para **±60°** (a diagonal entre duas faces era ponto cego,
+  agora as duas atiram); **Ammo** virou 4 slots verticais com até 3 pilhas cada e o total ao lado do slot; coluna
+  de **Upgrades** com 4 slots ao lado do Ammo; upgrade novo **Auto Repair** (capítulo 5: repara com FE só o
+  desgaste que a arma ganhou na torre, 100 FE por ponto, quest "Self-maintenance").
+- **Correção** (`armas_eventos.js`): a ponte "Dano de projétil" do Apotheosis e o revestimento de poção das armas
+  davam "redeclaration of var attacker" em todo acerto (`const` dentro do `try`) e nunca rodavam; agora usam `var`.
+- `pack/index.toml`: o hash de `mob_senses_hud.js` estava desatualizado desde o PR #22.
+
+### Amuleto de Alerta: o painel Caution / Noise / Light do Mob Senses não vem mais ligado
+- **Item novo** `kubejs:amuleto_alerta` ("Amuleto de Alerta", `startup_scripts/amuleto_alerta.js`, textura de
+  `scripts/gen_amuleto_art.py`): vai num slot de **Amuleto** (charm) do Curios (tag `curios:charm`). Só com ele
+  equipado o painel do Mob Senses aparece; sem ele o painel fica escondido desde o primeiro quadro (antes ele vinha
+  sempre). `mob_senses_hud.js` desliga o desenho do mod a cada quadro e só desenha o painel (escala 0,6, como na
+  26.12.5.0) com o amuleto num slot do Curios. Funciona em multiplayer sem pacote próprio: o Curios já sincroniza os
+  slots do jogador com o cliente dele. O `/mshud on|off`, o `enabled=` do cliente e o `allow_client_hud` do servidor
+  continuam valendo. Se o desenho em escala falhar, cai para o painel original do mod, ainda só com o amuleto.
+  Usa `var` dentro do evento (correção da 26.12.5.1, PR #19).
+- **Slots**: o LSO dá 1 slot de Amuleto ao jogador; o pack soma mais 1 (`data/apocalypse/curios/slots/charm.json`,
+  `operation: ADD`), para o amuleto não brigar com o Potion Charm do Apotheosis nem com o kit de primeiros socorros
+  do LSO. **Só 1 Amuleto de Alerta por jogador** (`CurioEquipEvent` recusa o segundo).
+- **Receita** (bancada, `server_scripts/amuleto_alerta.js`, id `apocalypse:amuleto_alerta`): 1 linha em cima,
+  chapa de cobre + válvula eletrônica + chapa de cobre no meio, 1 redstone embaixo. Pede a prensa e a lixa do
+  Create (capítulo 2): dá para ter antes ou logo depois da 1ª horda.
+- **Apotheosis 7.4.8** (sem mod novo): o mod só aplica afixos e gemas na armadura e nas mãos. O script registra a
+  categoria de saque `apocalypse:amuleto` (só este item, sem slot do vanilla: na mão não dá nada) e:
+  - **raridade e afixos** na Mesa de Reforja e no saque do Apotheosis: 17 afixos de armadura passam a aceitar o
+    amuleto (`scripts/gen_amuleto_apotheosis.py` grava as cópias em `kubejs/data/apotheosis/affixes/armor/`):
+    atributos Abençoado (vida), Afortunado (sorte), Ferroforjado (armadura), Espiritual (cura recebida), Robusto
+    (repulsão), Tocado pelo Aço (resistência) e Levado pelo Vento (velocidade); habilidades de redução de dano
+    (explosão, físico, fogo, queda, magia) e de efeito ao levar dano (cegueira em quem bateu, resistência,
+    vitalidade, velocidade, cura). Comum a mítico sem erro de "Failed to execute LootRule";
+  - **sockets e gemas**: 14 gemas ganham um bônus de classe "Amuleto" igual ao bônus de armadura delas
+    (`kubejs/data/apotheosis/gems/`); Terra, Realeza, Endersurge, Matamagos e Inferno (sem bônus de atributo) não
+    entram no amuleto;
+  - os atributos dos afixos e das gemas valem no slot do Curios (`CurioAttributeModifierEvent`, UUID estável por
+    slot, aparecem no tooltip "Quando usado como Amuleto" e no painel de atributos do Apothic Attributes); as
+    habilidades passam pelo `LivingHurtEvent` (o Apotheosis só lê armadura e mãos).
+- **Quests**: "Amuleto de Alerta" no capítulo 2 (depois de "Válvula eletrônica") e "Barulho e luz" no Manual de
+  sobrevivência explicam o painel, o slot, a receita e o Apotheosis (`scripts/gen_quests.py`; 267 quests).
+- **Prévias**: `scripts/preview_amuleto.py` (projeção a partir de um print: painel antes, sem e com o amuleto; item,
+  receita, slots e tooltip).
+- **Teste** novo `zz_teste_amuleto.js` (servidor de teste): 50 verificações, 0 falhas (item, tag, receita, 2 slots,
+  painel sem/com amuleto, 1 por jogador, categoria, afixos de comum a mítico, atributos entrando e saindo do slot sem
+  vazar, nada na mão, gema Guardião encaixada dando armadura, Bloqueador reduzindo golpe físico, Ligeiro dando
+  Velocidade). Suítes antigas sem falhas: progressão 136, Ammo Refill 123, CobbleGen 104, Lázaro 165; KubeJS 11/11
+  startup e 29/29 server sem erros, também depois de `/reload`.
+
+### Boneco de treino: MmmMmmMmmMmm (Target Dummy)
+- **Mod novo:** MmmMmmMmmMmm 1.20-2.0.12 (CurseForge 225738, arquivo 7963208, `dummmmmmy-1.20-2.0.12-forge.jar`,
+  CC0), `side = "both"`. Boneco de treino que se coloca no chão e mostra o dano de cada golpe e o DPS. Serve para
+  comparar armas do TaCZ, encantamentos e afixos do Apotheosis sem gastar zumbi. O boneco não morre nem dá saque.
+- **Dependência nova:** Moonlight Lib 1.20-2.16.40 (CurseForge 499980, arquivo 10493645,
+  `moonlight-1.20-2.16.40-forge.jar`), `side = "both"`. O MmmMmmMmmMmm pede `moonlight [1.20-2.16.19,]`.
+- **Receita** (a do mod, sem mudança): fardo de feno em cima de um suporte de armadura, na bancada.
+- Mods: 128 → 130. Sem config nem quest próprias nesta etapa. A config do Apotheosis Modern Ragnarok já trazia
+  `dummmmmmy:target_dummy` no `armor_squash_blacklist`.
+
+### Snad: areia que faz cana-de-açúcar e cacto crescerem mais rápido
+- **Mod novo:** Snad 20.1.0 (CurseForge 241344, arquivo 5432114, `Snad-20.1.0.jar`, de RoBrit / TheRoBrit, todos os
+  direitos reservados), `side = "both"`. O sha1 é o mesmo no CurseForge e no Modrinth. Sem dependências além do
+  Forge 47+ e do Minecraft 1.20.1. É a única versão Forge 1.20.1 do mod.
+- **Blocos:** Snad (2 areias), Snad Vermelha (2 areias vermelhas) e Snad das Almas ("Suol Snad", 2 areias das almas),
+  na bancada, sem forma. Cai como areia. A cada tick aleatório o bloco dá mais ticks de crescimento (`Growth Speed`
+  da config) à coluna de planta em cima dele: cana-de-açúcar, cacto, bambu e o que mais aceitar areia; a Snad das
+  Almas faz o mesmo com o fungo do Nether. Serve para fazenda de cana (papel do Ammo Matrix) e de cacto.
+- **Tradução:** `kubejs/assets/snad/lang/pt_br.json` (`scripts/gen_ptbr.py`), porque o mod só traz inglês, polonês e
+  chinês.
+- **Conflitos:** nenhuma outra receita sem forma de 2 areias, 2 areias vermelhas ou 2 areias das almas nos 126 jars do
+  pack, e nenhum script do KubeJS mexe em areia. As tags `*_plantable_on` do mod somam às do Immersive Engineering e do
+  SecurityCraft (sem `replace`). Não adiciona mobs.
+- Mods: 126 → 127. A config (`snad-common.toml`: `Growth Speed` e `Movement Speed` da Snad das Almas) fica no padrão
+  do mod.
+
+### Ajustes de HUD: Caution abaixo do FPS e fundo do painel de dias (teste do dono, 1920x1080)
+- **Caution / Noise / Light** (`startup_scripts/mob_senses_hud.js`): o painel ficava em cima do contador
+  "FPS | MIN | AVG" do Chloride. Agora desce para logo abaixo dele em qualquer escala de GUI, sem sair da borda
+  esquerda. O FPS do Chloride fica a 12 px reais do topo (`verticalMargin` do `[overlay.fps]`), com a altura de uma
+  linha de texto da GUI, e o painel começa 3 px de GUI abaixo.
+- **Painel de dias** (`server_scripts/hud_dias.js`): o texto passava do fundo pela esquerda porque a tabela de
+  larguras era a da fonte vanilla, e o LAST_DAYS (ligado por padrão) tem a fonte mais larga, com quase toda letra
+  1 px a mais. A tabela agora é a da fonte do LAST_DAYS, medida no jogo e conferida em 10 linhas. O fundo envolve
+  todas as linhas com a mesma margem (3 px de GUI) nos 4 lados, e a largura segue a linha mais longa. Se o jogador
+  usa outra fonte, `client_scripts/hud_dias_cliente.js` mede as linhas com a fonte dele (canal `apoc_hud`) e corrige
+  só a largura do fundo no cliente. Nada de variáveis do Painter: uma variável que o cliente não definiu derruba o
+  jogo ao desenhar.
+- **"Dia X" e o painel**: o "Dia X" ia em 0,30 da altura e encostava nas coordenadas do minimapa em 1280x720. Agora vai
+  em 0,325 da altura, e o painel fica logo abaixo dele. Os dois descem junto com o minimapa quando há ícone de efeito
+  no canto superior direito: o Xaero desce o minimapa 26 px de GUI por fila de efeitos (bons e ruins).
+- Testado em servidor dedicado + cliente em 1920x1080 e 1280x720, com escala de GUI 1, 2, 3, 4 e automática, com efeito
+  bom, com efeito bom e ruim, no dia 123 (linhas mais largas) e com o LAST_DAYS desligado.
+
+### Texturas "Cidade morta" no lugar do visual medieval — `docs/proposta-texturas-apocalipse.md`
+- **Por quê:** o Ashen 16x se descreve como "a medieval-fantasy take on Minecraft". Ele trocava 98% dos blocos e a GUI
+  (moldura de pedra entalhada), e o mundo ficava com cara de castelo, não de fim do mundo. O dono escolheu a opção A
+  da proposta (prévias e comparação em `dist/preview-texturas-apocalipse/`).
+- **Resource packs ligados por padrão** (`config/defaultoptions/options.txt`, só em instalação nova), de baixo para
+  cima:
+  1. Motschen's Better Leaves 9.6
+  2. **LAST DAYS 32x** (trocado depois pelo Apocalypse Survival - World, item 243, no começo desta versão; CurseForge 53922, arquivo 4629817, CC BY-NC-SA): pack pós-apocalíptico completo.
+     Concreto vira chapa rebitada, vidro ganha tela de arame, madeira escura e podre, pedra e terra sujas, mobs e
+     sons novos e trilha sonora própria (mantida a pedido do dono).
+  3. Mekanism CTM (Fusion) 1.1
+  4. **Apocalypse Gui 1.0.0** (trocado depois pelo Apocalypse Survival - Interface, item 243, no começo desta versão; CurseForge 1283450): GUI de concreto manchado de sangue e musgo, com telas do
+     vanilla, TaCZ, Legendary Survival Overhaul, Sophisticated e Curios.
+  5. Apocalypse Survival - Ambiente (grama e folhas secas)
+  6. Tissou's Zombie Pack 2.7 (os zumbis continuam dele, com textura e som)
+  7. Apocalypse Survival - Menu (da 26.12.5.1, no topo: só a tela de título, panorama, logo e frases)
+- **Saem:** Ashen 16x, Realistic Woods, Fusion Connected Glass, Fusion Connected Blocks e Fusion Block Transitions.
+  Os três do Fusion desenhavam vidro, blocos e grama no estilo vanilla limpo por cima do LAST DAYS. O mod Fusion fica,
+  por causa do Mekanism CTM. Resource packs: 9 → 6. Mods: sem mudança.
+- **Arquivo de 1.19:** o LAST DAYS só tem arquivo marcado para 1.19 (pack_format 9). Ele carrega normalmente na
+  1.20.1 e está em `incompatibleResourcePacks` no `options.txt`: sem isso, o Minecraft o tiraria da lista na
+  primeira abertura e mostraria o aviso de versão. O packwiz aceitou o arquivo, e o `manifest.json` do export do
+  CurseForge o referencia como os outros (arquivo aprovado no CF e com distribuição liberada).
+- **Shader, perfil "céu poluído"** (`shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`), valores conferidos contra as
+  listas do `lib/common.glsl` do r5.10.1:
+  - Neblina no máximo (`ATM_FOG_MULT` 0,80 → 0,95) e mais perto (`ATM_FOG_DISTANCE` 70 → 45).
+  - Cores lavadas: saturação 0,80 → 0,65 e vibração 0,85 → 0,70.
+  - Céu de dia amarelado de poeira (`ATM_NOON` 1,10/0,95/0,75), nascer do sol cor de ferrugem
+    (`ATM_MORNING` 1,10/0,85/0,60) e sol mais fraco (`LIGHT_NOON_I` 0,85 → 0,80).
+  - Nuvens cor de fuligem (`CLOUD_R/G/B` 75/75/80 → 85/80/65).
+  - Poças na chuva (`RAIN_PUDDLES=1`).
+- **Correção no Ambiente:** o modelo de vitória-régia do LAST DAYS aponta a partícula para uma textura que não existe
+  no pack (`item/custom_items/lily_pad`), e quebrar uma vitória-régia soltaria partículas roxas e pretas. O Ambiente,
+  que fica acima dele, traz `models/block/lily_pad.json` com o mesmo modelo e a partícula em `block/lily_pad`.
+- **Teste no jogo** (cliente de teste com o pack, Forge 47.4.32 e mundo de teste): os 6 packs carregam nessa ordem,
+  sem aviso de versão nem pack removido, e o shader compila. Prints reais da cidade do Lost Cities de dia, na chuva
+  (tempestade do Weather2) e à noite, do inventário e do HUD estão em `dist/preview-texturas-apocalipse/real/`.
+- **Desempenho:** blocos em 32x usam cerca de 4 vezes a memória de vídeo do atlas de blocos (+100 a 200 MB). Na
+  estimativa, o FPS fica de 0 a 5% abaixo da 26.12.5.0. A RAM sugerida continua 8 GB.
+- **Instalação existente:** como antes, o defaultoptions só vale em instância nova. Em instância já existente,
+  ligue os packs em Opções → Pacotes de recursos na ordem da lista no topo desta versão. O perfil novo do shader vem em `shaderpacks/ComplementaryUnbound_r5.10.1.zip.txt`; se o
+  visual continuar o antigo depois do update, confira esse arquivo e recarregue com F6.
+
 ## 26.12.5.1 — beta (24/12/2026)
 
 Hotfix (branch `hotfix/26.12.5.1`): Immersive Vehicles removido a pedido do dono (aviões continuam, Immersive Aircraft),
