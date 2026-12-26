@@ -47,6 +47,9 @@ Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
 - **Primeira pessoa:** o braço mostra as mesmas veias e feridas, também com as armas do TaCZ.
 - **Tela:** borda esverdeada só nas fases 3 e 4. O filtro do mod, que tingia a tela inteira e os outros seres vivos de
   vermelho, foi desligado.
+- **Quem morre infectado não vira mais um zumbi que leva os itens** (`infectionSpawnsZombiePlayers = false`): tudo fica no corpo,
+  como nas outras mortes. Antes, o zumbi andava com as coisas, sem cópia, e se ele caísse na lava tudo se perdia. Zumbis criados
+  antes da atualização continuam no mundo com os itens. **Autoteste novo:** `apoc_selftest_infeccao`, na bateria.
 - Some ao curar e ao morrer. Tempos, chances e cura não mudaram. Sem mod novo e sem ID mudado. Detalhes: `docs/INFECCAO.md`.
 - **Testes (26/12/2026):** no cliente, as 4 fases em três skins (clássica, com capuz e slim), com armadura de ferro e de aço,
   mão vazia e AK do TaCZ, com e sem shader, cura com maçã dourada e morte; dois clientes no mesmo mundo; servidor dedicado
