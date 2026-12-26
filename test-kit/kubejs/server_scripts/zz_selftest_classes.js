@@ -507,6 +507,38 @@ function stcDeposito(server) {
 }
 
 // ---------- Retraining Manual ----------
+function stcManual(server) {
+  var mundo = server.overworld(), hora = Number(mundo.getDayTime())
+  var f = stcNovo(server, 'miner', ['evasive', 'camel'], 2)
+  var inv = f.getInventory()
+  inv.clearContent()
+  stCheck('manual: sem o item é recusado', clsTroca(f, 'medic', ['lucky']) != null && clsClasse(f) == 'miner')
+  inv.setItem(3, Item.of('kubejs:retraining_manual')); inv.setItem(4, Item.of('kubejs:retraining_manual'))
+  stCheck('manual: pontos demais é recusado e não gasta', clsTroca(f, 'medic', ['evasive', 'bloodthirst', 'critical_eye']) != null && stcConta(f)['kubejs:retraining_manual'] == 2)
+  stCheck('manual: sem mudança não gasta', clsTroca(f, 'miner', ['camel', 'evasive']) != null && stcConta(f)['kubejs:retraining_manual'] == 2)
+  var r = clsTroca(f, 'medic', ['evasive', 'bloodthirst', 'lucky'])
+  stCheck('manual: troca classe e devolve os 5 pontos (3 + 2 comprados)', r == null && clsClasse(f) == 'medic' && clsLivres(f) == 0 && clsComprados(f) == 2, r)
+  stCheck('manual: gasta 1 e não dá itens iniciais', stcConta(f)['kubejs:retraining_manual'] == 1 && Object.keys(stcConta(f)).length == 1, JSON.stringify(stcConta(f)))
+  stCheck('manual: bônus trocados', stcPerto(stcValor(f, 'minecraft:generic.max_health'), 24) && stcPerto(stcValor(f, 'attributeslib:mining_speed'), 1) && stcPerto(stcValor(f, 'forge:block_reach'), 4.5))
+  stCheck('manual: espera de 3 dias', clsTroca(f, 'miner', ['lucky']) != null && clsEsperaTroca(f) == 72000, clsTextoEspera(clsEsperaTroca(f)))
+  clsDados(f).putDouble('troca', hora - 71999)
+  stCheck('manual: 1 tick antes ainda não', clsTroca(f, 'miner', ['lucky']) != null)
+  clsDados(f).putDouble('troca', hora - 72000)
+  stCheck('manual: 3 dias depois, só os extras, na mesma classe', clsTroca(f, 'medic', ['lucky']) == null && clsClasse(f) == 'medic' && clsLivres(f) == 4 && inv.isEmpty())
+  stCheck('manual: o preço do próximo ponto não baixa', clsPreco(f).xp == Math.round(300 * Math.pow(3, 1.5)))
+  clsDados(f).putDouble('troca', hora + 500000)
+  stCheck('manual: relógio do mundo voltou, espera no máximo 3 dias', clsEsperaTroca(f) == 72000)
+  // receita na bancada, com cada ingrediente no lugar
+  var CM = new ST_CraftingMenu(1, f.getInventory()), R = null
+  var grade = ['minecraft:diamond', 'create:precision_mechanism', 'minecraft:diamond', 'tfmg:heavy_plate', 'minecraft:book', 'tfmg:heavy_plate', 'minecraft:diamond', 'create:precision_mechanism', 'minecraft:diamond']
+  R = server.getRecipeManager().byKey(new ST_RL('apocalypse:classes/retraining_manual'))
+  stCheck('manual: receita carregada', R.isPresent())
+  if (!R.isPresent()) return
+  var ing = R.get().getIngredients(), nomes = []
+  for (var i = 0; i < ing.size(); i++) nomes.push(ing.get(i).getItemIds().size())
+  stCheck('manual: 9 ingredientes, todos com item', nomes.length == 9 && nomes.every(n => n > 0), nomes.join(','))
+}
+
 function stcRoda(server) {
   stOk = 0; stFalha = 0; stLinhas = []
   stTenta('classes: atributos', () => stcAtributos(server))

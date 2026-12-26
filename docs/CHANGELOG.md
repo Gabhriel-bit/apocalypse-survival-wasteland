@@ -5,7 +5,20 @@
 
 ## 26.12.7.0 — beta (em desenvolvimento)
 
-Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0. Ainda sem mudanças no pack.
+Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
+
+### Classes do jogador e pontos de atributo (docs/CLASSES.md)
+- **Cinco classes**, escolhidas na primeira entrada no mundo (em mundo antigo, no próximo login): Athlete, Marksman, Miner, Medic
+  e Scavenger. Só bônus, que continuam depois da morte, e itens iniciais uma vez só. Até confirmar, o jogador fica parado e não
+  toma dano.
+- **15 extras por pontos:** 3 pontos na criação, sem repetir. Os que os mods não oferecem têm lógica própria: Light Eater, Camel,
+  Quiet Steps (tiros incluídos) e Caretaker.
+- **Class and Attributes:** botão novo no inventário, ao lado do de estatísticas. Mostra classe, bônus e extras e vende pontos
+  por XP, diamantes, Mutant Cores e Advanced Control Circuits, com preço progressivo e depósito sem taxa. O depósito volta inteiro
+  ao fechar, morrer, sair, trocar de dimensão ou se o jogo cair.
+- **Retraining Manual** (item novo): troca a classe ou só os extras, devolve todos os pontos, espera de 3 dias do jogo.
+- **Crowbar** (item novo): arma inicial do Scavenger, igual à espada de pedra.
+- Sem mod novo e sem ID mudado. `scripts/confere_ingles.py` ignora os textos das funções de log das classes.
 
 ## 26.12.6.1 — beta (26/12/2026)
 

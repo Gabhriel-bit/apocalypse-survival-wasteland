@@ -170,6 +170,54 @@ function clsGasta(player, extra) {
   return null
 }
 
+// troca de classe com o Retraining Manual. Devolve null se deu certo ou o motivo
+function clsEsperaTroca(player) {
+  var d = clsDados(player)
+  if (!d.contains('troca')) return 0
+  var agora = Number(player.server.overworld().getDayTime())
+  // alguém voltou o relógio do mundo: a espera nunca passa de 3 dias
+  if (d.getDouble('troca') > agora) d.putDouble('troca', agora)
+  return Math.max(0, global.CLASSES.ESPERA - (agora - Number(d.getDouble('troca'))))
+}
+
+function clsTextoEspera(ticks) {
+  var h = Math.ceil(ticks / 1000)   // horas do jogo
+  var dias = Math.floor(h / 24)
+  h = h % 24
+  return (dias > 0 ? dias + (dias == 1 ? ' day' : ' days') : '') + (dias > 0 && h > 0 ? ' and ' : '') + (h > 0 ? h + (h == 1 ? ' hour' : ' hours') : '')
+}
+
+function clsAchaManual(player) {
+  var inv = player.getInventory()
+  for (var i = 0; i < inv.getContainerSize(); i++) if (String(inv.getItem(i).getId()) == global.CLASSES.MANUAL) return inv.getItem(i)
+  return null
+}
+
+function clsTroca(player, classe, extras) {
+  if (clsClasse(player) == '') return 'Pick a class first.'
+  var espera = clsEsperaTroca(player)
+  if (espera > 0) return 'You can retrain again in ' + clsTextoEspera(espera) + '.'
+  var manual = clsAchaManual(player)
+  if (manual == null) return 'You need a Retraining Manual.'
+  var erro = clsInvalida(classe, extras, clsTotal(player), false)
+  if (erro != null) return erro
+  if (classe == clsClasse(player) && extras.slice().sort().join(',') == clsExtras(player).sort().join(',')) return 'Nothing changed.'
+  if (!player.isCreative()) manual.shrink(1)
+  clsDados(player).putDouble('troca', Number(player.server.overworld().getDayTime()))
+  clsGrava(player, classe, extras)
+  player.tell(Text.of('§6Retraining complete: ' + global.CLASSES.classe(classe).nome + '.§7 You can retrain again in 3 days.'))
+  console.info('[Classes] ' + player.getUsername() + ' trocou para ' + classe + ' com ' + extras.join(', '))
+  return null
+}
+
+ItemEvents.rightClicked(global.CLASSES.MANUAL, event => {
+  var player = event.player
+  if (player.level.isClientSide() || clsClasse(player) == '') return
+  var espera = clsEsperaTroca(player)
+  if (espera > 0) player.setStatusMessage(Text.of('§eYou can retrain again in ' + clsTextoEspera(espera) + '.'))
+  else clsEnvia(player, 'escolher', { modo: 'troca' })
+})
+
 // ---------- mensagens ----------
 function clsEnvia(player, acao, mais) {
   var dados = { a: acao, classe: clsClasse(player), extras: clsExtras(player).join(','), comprados: clsComprados(player) }
@@ -187,7 +235,8 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
       if (clsMemDe(player).pendente) clsEnvia(player, 'escolher', { modo: 'novo' })
     } else if (a == 'escolher') {
       var extras = String(d.getString('extras')).split(',').filter(x => x != '')
-      var erro = clsEscolhe(player, String(d.getString('classe')), extras)
+      var modo = String(d.getString('modo'))
+      var erro = modo == 'troca' ? clsTroca(player, String(d.getString('classe')), extras) : clsEscolhe(player, String(d.getString('classe')), extras)
       if (erro != null) clsEnvia(player, 'erro', { texto: erro })
       else clsEnvia(player, 'feito')
     } else if (a == 'atributos') {
@@ -511,4 +560,17 @@ ServerEvents.loaded(event => {
   global.CLASSES.CLASSES.forEach(c => c.kit.forEach(k => {
     if (Item.of(k[0]).isEmpty()) console.error('Classes: item inicial inexistente: ' + k[0])
   }))
+})
+
+ServerEvents.recipes(event => {
+  event.shaped('kubejs:retraining_manual', [
+    'DPD',
+    'SBS',
+    'DPD'
+  ], {
+    D: 'minecraft:diamond',
+    P: 'create:precision_mechanism',
+    S: '#forge:plates/steel',
+    B: 'minecraft:book'
+  }).id('apocalypse:classes/retraining_manual')
 })

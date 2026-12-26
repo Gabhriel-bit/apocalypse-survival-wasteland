@@ -581,6 +581,22 @@ file = "kubejs/assets/kubejs/textures/gui/ammo_matrix_jei.png"
 hash = "7753e0c60d95bc2a8e9238a52f1b7fb5d5d239e869a265293afb6323080e3712"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/gui/atributos_fundo.png"
+hash = "3d042ab7f092cd94061cf3bdf2cc2897688c9b7e8604956aa7aab730e54ba3db"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/classes_fundo_1.png"
+hash = "8f41bad9be021bbfd92ca12760d9b148c3f89ce2bde531d20771a65cd505bebb"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/classes_fundo_2.png"
+hash = "0e633cc3976556f656e9875e62cbc1bde4352589fcccb017341ae2ea10a30976"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/gui/classes_icones.png"
+hash = "e814350e4fc3870e0e29d1047f1798b260e457fe9f9cd96e72e1f1a2dd033a15"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/gui/estatisticas_fundo.png"
 hash = "91c8739bbf82ca91162611e511aee7e381f99d64ac64810dd38a4f1a893d0c0d"
 
@@ -761,6 +777,10 @@ file = "kubejs/assets/kubejs/textures/item/cinza_basaltica.png"
 hash = "3a68581699d9d9b2d50ed6b469b891295f2acceb83313512f32b104c11c53d59"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/crowbar.png"
+hash = "a04add088650d0c915cf05269a6331db035fefd9a1810f6eb622ec0591bf73a3"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/cultura_viral.png"
 hash = "b62ed2839e97d49e60cc68bc742bc1c698bf7626bada9c29793afd0d79eb33b4"
 
@@ -873,6 +893,10 @@ file = "kubejs/assets/kubejs/textures/item/protocolo_tier6.png"
 hash = "8b1e397c61293120fcd0d65fdbd9d031d9458c8d922838740403aa7d6cbcfc13"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/retraining_manual.png"
+hash = "25441ba1902232793422fa71c19938f6cd4bfbc44fcf63d52d9c80216f73a311"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/sinalizador_amanhecer.png"
 hash = "813ac02ae28e12f14204e3731e12b3a3c110f6356f683723b29e3d74c71f6b04"
 
@@ -939,6 +963,10 @@ hash = "a07c82b87244bb3f30c71c4a73761880240ec93af9cfb754f3527f06b7adc2a6"
 [[files]]
 file = "kubejs/client_scripts/ammo_refill_jei.js"
 hash = "d23bdaca99b7397f32a2fdc3565b1a8b71fcf1aa52059d5a23a4617e40e2efe7"
+
+[[files]]
+file = "kubejs/client_scripts/classes.js"
+hash = "e85a806fbda4c99275657574e0da937aaf284272ba12040e13ba4ea655de06ce"
 
 [[files]]
 file = "kubejs/client_scripts/cobblegen_jei.js"
@@ -1921,6 +1949,14 @@ file = "kubejs/server_scripts/amuleto_alerta.js"
 hash = "b41bd0fa0396e325fa27c4700cb9779f97dff306a580642325064b1b8baa5542"
 
 [[files]]
+file = "kubejs/server_scripts/classes.js"
+hash = "377b2621af0fd3425a83b46fe2393c05941d71b13811af007010d25f7f1eb9b2"
+
+[[files]]
+file = "kubejs/server_scripts/classes_atributos.js"
+hash = "28f37d9cd9563879ab82632cfc5eba50a81f450b02ccf63bdfe861c6a5347a21"
+
+[[files]]
 file = "kubejs/server_scripts/cobblegen.js"
 hash = "03b186dd6f480829e562481a8f15d05bc3f013af7458a03e2b9df95a60fb6068"
 
@@ -1966,7 +2002,7 @@ hash = "f5983397c211bc389f6e871cc94148ba054333fbddb691de8da02d5973a2471b"
 
 [[files]]
 file = "kubejs/server_scripts/loot_armas.js"
-hash = "d02d13d6347dad5972c17880245b08174edc7a9ef502fa702fdbbabe39d1ca00"
+hash = "bc884c787cb11f9226b10177437dce2062a71e05a088e80f3d467cef46f76991"
 
 [[files]]
 file = "kubejs/server_scripts/polvora.js"
@@ -2031,6 +2067,14 @@ hash = "70d0ae3b27253f09a6f43ecd835c65da235d405cf3e41d87158dfe92eb14b3c2"
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
 hash = "bbd15c5e702501366a5048b68dd220a14932652deda4334549e0c19d354c7fb0"
+
+[[files]]
+file = "kubejs/startup_scripts/classes.js"
+hash = "42dbd1d5ae7ee9e555e320c930bc36c4a6a115e8a26a52102d013fdc22aea064"
+
+[[files]]
+file = "kubejs/startup_scripts/classes_tela.js"
+hash = "f0a185ed1b5555fecb344e04c33de9e300c191c48ef2cd7f9329674a77e47544"
 
 [[files]]
 file = "kubejs/startup_scripts/cobblegen_itens.js"

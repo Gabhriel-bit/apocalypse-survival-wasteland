@@ -114,6 +114,14 @@ StartupEvents.registry('item', event => {
     .displayName('Crowbar')
     .texture('kubejs:item/crowbar')
     .tooltip('§7Opens crates, doors and skulls.')
+  event.create('retraining_manual')
+    .displayName('Retraining Manual')
+    .texture('kubejs:item/retraining_manual')
+    .rarity('rare')
+    .maxStackSize(1)
+    .tooltip('§7Field manual for survivors starting over.')
+    .tooltip('§bUse: §fpick your class and extras again. All your points come back.')
+    .tooltip('§8No starter items. Used up when you confirm. 3 in-game days between uses.')
 })
 
 // ---------- estado em memória ----------
