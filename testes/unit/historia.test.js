@@ -89,3 +89,79 @@ describe('dónde queda cada lugar', () => {
   test('un lugar sin sitio en el valle queda siempre en el mismo punto', () => { const a = lugares(aceria()).de('mina'), b = lugares(aceria()).de('mina'); assert.deepEqual(a, b); assert.equal(a.hay, false); assert.ok(Math.abs(Math.hypot(a.x, a.z) - 420) < 2) })
   test('el laboratorio sale de su propio cálculo', () => { const r = lugares({}).de('lab'); assert.deepEqual([r.x, r.z, r.hay], [5000, 6000, true]) })
 })
+
+// la gente de pie: los datos contra los edificios del pack, y las funciones del juego contra un mundo mínimo
+const nunca = () => false, dePie = id => H.DE_PIE.find(G => G.id == id)
+describe('la gente de pie', () => {
+  for (const [id, n] of [['larkin', 'larkin_parada_0_1n'], ['mina', 'mina']]) test('los de ' + id + ' tienen piso, aire y su propio sitio', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+    const { B, w, d } = edificio(n), G = dePie(id), [b, ax, ay, az] = H.lugares[G.lugar].ancla, k = Object.keys(B).find(k => { const [x, , z] = k.split(',').map(Number); return igual(B[k], b) && ((x == ax && z == az) || (x == w - 1 - ax && z == d - 1 - az)) }).split(',').map(Number)
+    const g = k[0] != ax || k[2] != az, blando = v => !v || /(air|grass|carpet|grime|mat|rubble|low_)/.test(v), visto = new Set()
+    H.dePie(G, nunca).forEach(o => {
+      const [x, y, z] = [g ? w - 1 - o.en[0] : o.en[0], k[1] - ay + o.en[1], g ? d - 1 - o.en[2] : o.en[2]]
+      assert.ok(B[[x, y - 1, z]] && !blando(B[[x, y - 1, z]]), 'sin piso ' + o.n + ' en ' + o.en); assert.ok(blando(B[[x, y, z]]) && blando(B[[x, y + 1, z]]), 'tapado ' + o.n + ' en ' + o.en + ': ' + B[[x, y, z]])
+      assert.ok(!visto.has(o.en.join())); visto.add(o.en.join())
+    })
+  })
+  test('en Larkin son 47: el sitio del jugador queda libre, el pasillo de Toby también, y todos miran a la torre', () => {
+    const l = H.dePie(dePie('larkin'), nunca); assert.equal(l.length, 47)
+    assert.ok(!l.some(o => o.en[0] == 15 && o.en[2] == 14)); assert.ok(!l.some(o => o.en[2] > 10 && o.en[2] < 14)); assert.ok(l.every(o => Math.abs(o.giro + 101) < 9 && !o.pose && !o.se_va))
+    const ocupa = new Set(l.map(o => o.en[0] + ',' + o.en[2]))
+    Object.values(H.personas).forEach(p => p.esta.filter(e => e.lugar == 'parada' && e.en).forEach(e => assert.ok(!ocupa.has(e.en[0] + ',' + e.en[2]), p.id)))
+  })
+  test('la fila 5 queda en tres, el 16 mira al jugador, y después de la dosis no queda nadie', () => {
+    const G = dePie('larkin'), con = (...h) => H.dePie(G, s => h.includes(s.mundo)), f5 = l => l.filter(o => o.en[2] == 22)
+    assert.equal(f5(con('a8_fila5')).filter(o => o.se_va == 'solo').length, 5); assert.equal(f5(con('a8_fila5', 'a8_manana')).filter(o => o.se_va == 'ya').length, 5); assert.equal(con('a8_fila5', 'a8_manana').filter(o => !o.se_va).length, 42)
+    const at = con('a8_fila5', 'a8_manana').filter(o => o.pose == 'atento'); assert.equal(at.length, 1); assert.deepEqual([...at[0].en], [12, 2, 14])
+    assert.ok(con('a10_dosis').every(o => o.se_va == 'solo'))
+  })
+  test('en la mina once miran el teléfono y uno ya está acostado; relevados, se acuestan todos', () => {
+    const G = dePie('mina'), l = H.dePie(G, nunca); assert.equal(l.filter(o => !o.pose).length, 11); assert.equal(l.filter(o => o.pose == 'echado').length, 1)
+    assert.ok(l.every(o => Math.abs(o.giro) < 45)); assert.equal(H.dePie(G, s => s.mundo == 'a9_doce').filter(o => o.pose == 'echado').length, 12)
+  })
+  // hwDePie de verdad, con un mundo que solo entiende summon y discard
+  function mundo(lote) {
+    const t = fs.readFileSync(path.join(H.raiz, 'pack/kubejs/server_scripts/historia_mundo.js'), 'utf8'), W = { hechos: [], l: [], p: [], carga: true, cabe: true, orden: 0 }
+    const lv = { areEntitiesLoaded: () => W.carga, getEntitiesWithin: b => { const r = W.l.filter(e => e.x >= b.a[0] && e.x < b.a[3] && e.z >= b.a[2] && e.z < b.a[5]); return { size: () => r.length, get: i => r[i] } } }
+    const server = { overworld: () => lv, players: W.p, runCommandSilent: c => {
+      const m = /^summon minecraft:armor_stand (\S+) (\S+) (\S+) \{(.*)\}$/.exec(c); assert.ok(m, c); W.orden++
+      const tags = JSON.parse(/Tags:(\[[^\]]*\])/.exec(m[4])[1]), e = { x: +m[1], y: +m[2], z: +m[3], giro: +/Rotation:\[(-?\d+)f/.exec(m[4])[1], nombre: JSON.parse(/CustomName:'(.*)'/.exec(m[4])[1]), tags }
+      e.getTags = () => ({ contains: x => tags.includes(x), iterator: () => { let i = 0; return { hasNext: () => i < tags.length, next: () => tags[i++] } } }); e.discard = () => { W.l = W.l.filter(o => o != e) }; W.l.push(e)
+    } }
+    const s = { HWM: { DE_PIE: H.DE_PIE, dePie: H.dePie, lugares: H.lugares, SE_FUERON: H.SE_FUERON, cumple: (c, x) => W.hechos.includes(x.mundo || x.dato + '=' + x.es) }, HW: { CERCA: 72 }, HW_AABB: function (...a) { this.a = a }, HW_CP: { asLong: () => 0 }, hwBase: () => (lote ? { '@lote': lote } : {}), hwCtxMundo: () => 0, hwCabe: () => W.cabe, Math, Number, String }
+    s.global = s; s.histLugar = () => ({ x: 100, z: 100 }); vm.createContext(s)
+    for (const f of ['hwPieDe', 'hwDePie', 'hwSeFueron']) vm.runInContext(new RegExp('^function ' + f + '\\([\\s\\S]*?^}$', 'm').exec(t)[0], s)
+    W.jugador = (x, z) => { W.p.push({ level: Object.assign(lv, { dimension: 'minecraft:overworld' }), getX: () => x, getZ: () => z }) }
+    W.pasa = id => s.hwDePie(server, id); W.s = s; W.server = server; return W
+  }
+  test('se ponen una vez, con la etiqueta puesta, y la segunda vuelta no toca a nadie', () => {
+    const w = mundo([1000, 60, 2000, 0]); w.pasa('parada'); assert.equal(w.l.length, 47); assert.ok(w.l.every(e => e.tags.includes('apoc_standing') && /^de_pie:\d+::0$/.test(e.nombre.insertion) && e.y == 62)); w.pasa('parada'); assert.equal(w.orden, 47)
+  })
+  test('el lote girado los da vuelta a todos', () => {
+    const w = mundo([1000, 60, 2000, 1]); w.pasa('parada'); const e = w.l.find(e => e.tags.includes('pie.larkin.0')); assert.deepEqual([e.x, e.z], [1044.5, 2041.5]); assert.ok(Math.abs(e.giro - 79) < 9)
+  })
+  test('sin lote, o con el terreno a medio cargar, no aparece nadie', () => {
+    const a = mundo(null); a.pasa('parada'); const b = mundo([0, 60, 0, 0]); b.carga = false; b.pasa('parada'); const c = mundo([0, 60, 0, 0]); c.cabe = false; c.pasa('parada'); const d = mundo([0, 60, 0, 0]); d.pasa('aceria'); assert.deepEqual([a, b, c, d].map(w => w.l.length), [0, 0, 0, 0])
+  })
+  test('el que falta vuelve y el repetido se va', () => {
+    const w = mundo([0, 60, 0, 0]); w.pasa('parada'); w.l[5].discard(); w.pasa('parada'); assert.equal(w.l.length, 47)
+    const e = w.l[0]; w.l.push({ ...e, discard() { w.l = w.l.filter(o => o != this) } }); w.pasa('parada'); assert.equal(w.l.length, 47)
+  })
+  test('nadie desaparece delante de un jugador', () => {
+    const w = mundo([0, 60, 0, 0]); w.jugador(15, 14); w.pasa('parada'); w.hechos = ['a10_dosis']; w.pasa('parada'); assert.equal(w.l.length, 47); w.p.length = 0; w.jugador(300, 300); w.pasa('parada'); assert.equal(w.l.length, 0); w.pasa('parada'); assert.equal(w.l.length, 0)
+  })
+  test('en la mina se acuestan de a uno', () => {
+    const w = mundo([0, 20, 0, 0]), n = () => w.l.filter(e => e.tags.includes('pose.echado')).length; w.pasa('mina'); assert.deepEqual([w.l.length, n()], [12, 1]); assert.ok(w.l.every(e => e.nombre.insertion.endsWith(':1')))
+    w.hechos = ['a9_doce']; for (let i = 2; i <= 12; i++) { w.pasa('mina'); assert.deepEqual([w.l.length, n()], [12, i]) } w.pasa('mina'); assert.equal(n(), 12)
+  })
+  test('si Kovalik se fue, el que pasa lo anota en su mapa; sin el mapa nuevo no pasa nada', () => {
+    const w = mundo(null), l = []; w.jugador(110, 90); w.jugador(400, 90); w.hechos = ['horno=no']; w.s.hwSeFueron(w.server, 'aceria')
+    w.s.mapaAnota = (p, q, x, z, r) => { l.push([q, x, z, r].join()) }; w.s.hwSeFueron(w.server, 'aceria'); w.s.hwSeFueron(w.server, 'escuela'); w.hechos = []; w.s.hwSeFueron(w.server, 'aceria'); assert.deepEqual(l, ['moved,100,100,hist_aceria'])
+  })
+  test('el dibujo: seis figuras que existen, vecinos distintos, y mira a quien corresponde', () => {
+    const s = { Platform: { isClientEnvironment: () => false }, Math, Number }; s.global = s; vm.createContext(s); vm.runInContext(fs.readFileSync(path.join(H.raiz, 'pack/kubejs/startup_scripts/historia_de_pie.js'), 'utf8'), s)
+    for (let n = 0; n < 48; n++) { const f = s.dpFigura(n); assert.ok(fs.existsSync(path.join(H.raiz, 'pack/kubejs/assets/kubejs/cine/still_' + f + '.json')) && fs.existsSync(path.join(H.raiz, 'pack/kubejs/assets/kubejs/textures/cine/still_' + f + '.png'))); if (n % 8 < 7) assert.notEqual(f, s.dpFigura(n + 1)); assert.notEqual(f, s.dpFigura(n + 8)) }
+    assert.equal(s.dpCarbon(15 << 20 | 15 << 4), 7 << 20 | 7 << 4); assert.equal(s.dpCarbon(0), 0); assert.equal(s.dpGiro(170, -170, 0.5), 180); assert.equal(s.dpGiro(-170, 170, 1), -190)
+    s.cdMide = () => ({ real: true, filas: 18 }); assert.equal(s.dpTapa(1000), true); s.cdMide = () => ({ real: false, filas: 0 }); assert.equal(s.dpTapa(1100), true); assert.equal(s.dpTapa(1300), false)
+    const d = fs.readFileSync(path.join(H.raiz, 'pack/kubejs/client_scripts/cine_despertar.js'), 'utf8'); assert.match(d, /global\.cdMide = \(\) => \(\{ real: CDES\.real != null.*filas: CDES\.filas == null \? 0/)
+  })
+})

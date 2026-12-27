@@ -138,5 +138,26 @@ var HL = global.HIST
   { id: 'silla_june', lugar: 'lab', en_centro: [3, 0], cosa: 'apocalypse:story_tape', que: 'cambia', si: { mundo: 'a10_relevo' } }
 ].forEach(m => HL.marca(m))
 
-// La gente de pie de Larkin: seis filas de ocho, en el lote de la parada. La fila 5 pierde cinco en el acto 8; al final nadie sigue de pie.
-HL.FILAS = { lugar: 'parada', z: [6, 10, 14, 18, 22, 26], x: [3, 6, 9, 12, 15, 18, 21, 24], mio: [15, 14], pierde: { fila: 4, n: 5, si: { mundo: 'a8_fila5' } }, hasta: { mundo: 'a10_dosis' } }
+// La gente de pie. No pelean, no caminan y no son monstruos: cada uno es un soporte de armadura con la etiqueta apoc_standing, dibujado por historia_de_pie.js.
+// `en`: dónde va cada uno en el lote sin girar, y el orden es su número. `mira`: hacia dónde miran todos; `hacia`: el punto que miran.
+// `pierde`: esos números ya no están cuando se cumple `si`; `hasta`: ya no está nadie. Nadie desaparece a la vista: se espera a que no haya un jugador cerca, o a `ya`.
+// `atento`: cuándo ese número mira al jugador. `echados`: desde cuándo están acostados; `echado`: el que ya lo estaba. `carbon`: negros de carbón.
+HL.DE_PIE = [
+  // Larkin: seis filas de ocho mirando a la torre, menos el sitio de la fila 3 que es del jugador. La fila 5 pierde cinco en el acto 8
+  { id: 'larkin', lugar: 'parada', en: [], mira: [26, -5], pierde: { n: [33, 34, 36, 37, 38], si: { mundo: 'a8_fila5' }, ya: { mundo: 'a8_manana' } }, hasta: { mundo: 'a10_dosis' }, atento: { n: 19, si: { mundo: 'a8_manana' } } },
+  // la mina: once con el teléfono enfrente y el que Lund ya relevó, acostado
+  { id: 'mina', lugar: 'mina', en: [[8, 2, 9], [5, 2, 12], [8, 2, 12], [5, 2, 14], [8, 2, 14], [5, 2, 17], [8, 2, 17], [5, 2, 19], [8, 2, 19], [5, 2, 22], [8, 2, 22], [6, 2, 9]], hacia: [6, 27], carbon: true, echados: { mundo: 'a9_doce' }, echado: 11 }
+]
+;[6, 10, 14, 18, 22, 26].forEach(z => { [3, 6, 9, 12, 15, 18, 21, 24].forEach(x => { HL.DE_PIE[0].en.push(x == 15 && z == 14 ? null : [x, 2, z]) }) })
+// cómo está cada uno ahora -> [{ n, en, giro, pose, se_va }]. giro: el del juego, en el lote sin girar. se_va: false; 'solo': cuando nadie lo vea; 'ya'
+HL.dePie = (G, cumple) => {
+  var r = [], fin = G.hasta && cumple(G.hasta), pierde = G.pierde && cumple(G.pierde.si), ya = pierde && cumple(G.pierde.ya), at = G.atento && cumple(G.atento.si), ech = G.echados && cumple(G.echados)
+  G.en.forEach((q, n) => {
+    if (q == null) return
+    var d = G.mira || [G.hacia[0] - q[0], G.hacia[1] - q[2]], cae = pierde && G.pierde.n.indexOf(n) >= 0
+    r.push({ n: n, en: q, giro: Math.round(Math.atan2(-d[0], d[1]) * 57.2958 + (n * 7 % 11 - 5) * 1.4), pose: ech || n === G.echado ? 'echado' : at && n == G.atento.n ? 'atento' : '', se_va: cae && ya ? 'ya' : cae || fin ? 'solo' : false })
+  })
+  return r
+}
+// lugares de los que la gente se fue: quien pasa y lo ve lo anota en su mapa de papel (global.mapaAnota)
+HL.SE_FUERON = [{ lugar: 'aceria', si: { dato: 'horno', es: 'no' } }]
