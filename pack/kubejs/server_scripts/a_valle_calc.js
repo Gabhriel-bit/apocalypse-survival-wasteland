@@ -324,4 +324,4 @@ function vlSobreP(C, P, cam, g, fin) {
     })])
   }).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
 }
-if (typeof module !== 'undefined') module.exports = { vlArrima: vlArrima, vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
+if (typeof module !== 'undefined') module.exports = { vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
