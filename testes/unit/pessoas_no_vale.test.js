@@ -19,6 +19,10 @@ test('os três sítios da missão da estrada ficam separados, entre Larkin e Sto
 test('um encontro não acontece dentro de um povoado', () => {
   let n = 0; for (const c of s.v('VD.r').caminos.filter(c => c.t < 2)) for (const p of c.p) { const q = s.v(`EN.punto(null, { x: ${p[0]}, z: ${p[1]} }, 48, 76)`); if (!q) continue; n++; for (const k in P) as.ok(Math.abs(q.x - P[k][0]) >= 180 || Math.abs(q.z - P[k][1]) >= 180, k) } as.ok(n > 20, 'pontos ' + n)
 })
+test('enquanto o vale se calcula não há encontro: os lugares ainda não têm prédio e não daria para desviar deles', () => {
+  const c = s.v('VD.r').caminos.filter(c => c.t < 2).flatMap(c => c.p).find(p => s.v(`EN.punto(null, { x: ${p[0]}, z: ${p[1]} }, 48, 76)`)); as.ok(c)
+  s.v('VD.C = {}'); try { as.equal(s.v(`EN.punto(null, { x: ${c[0]}, z: ${c[1]} }, 48, 76)`), null) } finally { s.v('VD.C = null') }
+})
 
 // ---------- custo: o sec_road.js inteiro, batendo tick a tick como no jogo ----------
 const longe = q => { q.jugador(3000, -3000).isSpectator = () => false }, estrada = () => {
