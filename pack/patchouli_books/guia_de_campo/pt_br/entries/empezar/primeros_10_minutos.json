@@ -27,6 +27,21 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Como ver uma receita",
+      "text": "Aqui não tem livro de receitas. Abra o inventário e digite na caixa de baixo, à direita. Clique num item pra ver como se faz.$(br2)Ou passe o cursor sobre algo: $(l)R$() mostra a receita e $(l)U$(), pra que serve."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Onde achar pedra",
+      "text": "$(li)$(l)Faça primeiro uma picareta de madeira.$() Sem ela, a pedra quebra e não solta nada.$(li)$(l)Procure nos trilhos.$() O trem passa sobre pedra.$(li)$(l)Olhe as casas.$() Muitas têm pedregulho."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pra que serve o entulho",
+      "text": "Pra construir. Tampe portas, janelas e buracos com ele. Nenhuma receita usa entulho.$(li)Os blocos pedem picareta. Os montes saem na mão.$(li)Cada tamanho só se junta com os iguais."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(li)3. $(l)Vasculhe uma casa, não cinco.$() Abrir portas e quebrar blocos faz barulho: um bloco quebrado se ouve a 18 blocos.$(br2)$(4)Achou uma arma de fogo? Não atire ainda. Um tiro se ouve a 64 blocos.$()"
     },
     {
@@ -36,6 +51,11 @@
     {
       "type": "patchouli:text",
       "text": "$(li)2. $(l)Fabrique: Cantil.$() Faça assim que puder. Rende 10 goles."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Couro sem animais",
+      "text": "O cantil leva 1 lingote de ferro e 5 couros. Coloque carne podre na fornalha: cada uma vira couro em 10 segundos. Os zumbis soltam, e costuma ter nas geladeiras."
     },
     {
       "type": "patchouli:text",
