@@ -90,6 +90,23 @@ test('sem mapa de papel não há aba Map; com ele, a aba abre aquele mapa', () =
   p.clica(40, 128); assert.deepEqual(p.enviados, [['mapa']]); assert.equal(p.s.TBC.aba, 'now')
 })
 
+test('a tarefa de marcar é um botão na aba Now: manda o id uma vez e, feita, deixa de ser botão', () => {
+  for (const l of ['en_us', 'es_es', 'pt_br']) {
+    const rotulo = JSON.parse(fs.readFileSync(path.join(KUBE, 'assets/apocalypse/lang', l + '.json'), 'utf8'))['apocalypse.quest.dia_zero.inicio.task1']
+    const quests = [{ getCodeString: () => 'Q1', getTasks: () => [{ id: 77, getCodeString: () => 'M1', getTitle: () => ({ getString: () => rotulo }) }] }]
+    const obj = (tem, marca) => com({ obj: { id: 'Q1', t: 'The end of the world', desc: 'Here is your plan.', cap: 0, tarefas: [{ id: 'M1', t: '', tem, max: 1, marca }] } })
+    const p = tela(l, false, null, quests), r = p.quadro(obj(0, 1), 'now'), op = r.ops.find(o => o[0] === 't' && o[1] === rotulo)
+    assert.ok(op, l); assert.deepEqual(r.fora, [])
+    p.clica(op[2] + 2, op[3] + 4); p.clica(op[2] + 2, op[3] + 4)
+    assert.deepEqual(p.enviados.filter(e => e[0] === 'marca'), [['marca', 77]])
+    p.enviados.length = 0; p.quadro(obj(1, 1), 'now'); p.clica(op[2] + 2, op[3] + 4)
+    p.quadro(obj(0, 0), 'now'); p.clica(op[2] + 2, op[3] + 4)
+    assert.deepEqual(p.enviados.filter(e => e[0] === 'marca'), [])
+    const q = tela(l); q.quadro(obj(0, 1), 'now'); q.clica(op[2] + 2, op[3] + 4)      // livro ainda não chegou: não há o que mandar
+    assert.deepEqual(q.enviados.filter(e => e[0] === 'marca'), []); assert.deepEqual(q.erros.concat(p.erros), [])
+  }
+})
+
 test('quem entrou tarde marca o resumo como lido', () => {
   const p = tela('en_us')
   p.quadro(com({ novo: 1 }), 'now'); p.clica(300, 182)

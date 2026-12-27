@@ -78,6 +78,14 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Postes com fio e árvores secas com modelo próprio no lugar das cercas de madeira, nas ruas e nos prédios. As casas e lojas
   comuns têm paredes diferentes em cada região. Só em terreno novo (#139, #162).
 - Também há achados nas estradas de terra: viajantes, covas, fogueiras e acampamentos. Só em mundo novo (#158).
+- **As cinco cidades têm prédios próprios** no lugar de casas e lojas repetidas: fazenda, viveiro, serraria e ferragens em
+  Larkin; fundição, subestação e ferro-velho em Vandermark; motel e casa flutuante em Cutler's Landing; trailer e refúgio em
+  Cinder Gap; funerária e mansão em Stonebrook; e quarteirões de casas diferentes em cada uma. Só em mundo novo (#223, #230,
+  #235, #240, #242).
+- O aeródromo do ato 5 e a prisão agora têm lugar em todos os mundos. O aeródromo faltava em um de cada cinco. Só em mundo
+  novo (#244).
+- Ao renascer, um aviso diz a que distância e em que direção ficaram as suas coisas, e o lugar aparece no mapa de papel. A
+  tecla do cinto (N) mostra o aviso de novo (#206).
 
 ### Saque
 - Móveis, carros e corpos podem ser revistados, e o que sai depende do lugar e do cômodo (#84).
@@ -125,6 +133,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Entrar num grupo, sair dele ou ser expulso não apaga mais quests concluídas (#74).
 - O livro de missões abre no capítulo do objetivo atual, com as missões à vista. O capítulo da história não aparece mais
   vazio e tem título em português e espanhol (#212).
+- A primeira missão pode ser concluída no tablet, e os botões dizem o que está sendo marcado. A primeira abertura do jogo não
+  mostra a tela de acessibilidade, e o narrador vem desligado (#220).
 
 ### Defesa
 - Sacos de areia, Hesco, cavalo de frisa e arames: receita, desgaste pelos zumbis e conserto. Tranca de porta (#85).
@@ -159,6 +169,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Móveis, carros, enlatados, curativos e efeitos com nome em espanhol, e boa parte também em português. Escolher "Español
   (Argentina)" ou outro espanhol no menu não deixa mais o pack em inglês; em troca, mudar de idioma demora uma recarga
   (#209).
+- Em espanhol, o Apotheosis inteiro: prefixos do saque, gemas, raridades, mesas e o aviso de chefe por perto (521 textos). Em espanhol e
+  português, os botões das telas do FTB, como o "Fechar" dos prêmios.
 
 ### Correções
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
@@ -213,6 +225,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Ônibus: a câmera não atravessa mais o motorista, e o mundo não aparece por um instante antes da viagem (#198).
 - As peças de proteção com mais de um desenho aparecem no corpo, a cidade vista na abertura tem a luz certa, e um lugar da
   história que não coube no mapa ganha um ponto válido (#238).
+- O painel antigo do dia não pisca mais ao levar um golpe, e o aviso "Inventory isn't generated" não aparece mais ao olhar um
+  baú (#213, #220).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).

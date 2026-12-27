@@ -9,5 +9,11 @@
   "subtitles.mutantmonsters.entity.mutant_zombie.death": "Zombi Mutante muere",
   "subtitles.mutantmonsters.entity.mutant_zombie.grunt": "Gruñidos de Zombi Mutante",
   "subtitles.mutantmonsters.entity.mutant_zombie.hurt": "Zombi Mutante herido",
-  "subtitles.mutantmonsters.entity.mutant_zombie.roar": "Rugido de Zombi Mutante"
+  "subtitles.mutantmonsters.entity.mutant_zombie.roar": "Rugido de Zombi Mutante",
+  "advancements.mutantmonsters.burn_zombie_burn.title": "Arde, zombi, arde",
+  "advancements.mutantmonsters.burn_zombie_burn.description": "Prende fuego con un mechero a un Zombi Mutante cuando esté caído",
+  "advancements.mutantmonsters.gunpowder_spice.title": "Pólvora, especias...",
+  "advancements.mutantmonsters.gunpowder_spice.description": "...y muchas cosas bonitas. Consigue una poción de Sustancia X.",
+  "advancements.mutantmonsters.soul_catcher.title": "Atrapaalmas",
+  "advancements.mutantmonsters.soul_catcher.description": "Mata a un Enderman Mutante con un bloque que te haya lanzado"
 }
