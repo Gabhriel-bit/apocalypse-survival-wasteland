@@ -144,5 +144,13 @@
   "block.legendarysurvivaloverhaul.ice_fern_gold": "Helecho helado dorado",
   "block.legendarysurvivaloverhaul.water_plant_crop": "Planta de agua",
   "block.legendarysurvivaloverhaul.heater": "Caldera",
-  "block.legendarysurvivaloverhaul.cooler": "Caja de hielo"
+  "block.legendarysurvivaloverhaul.cooler": "Caja de hielo",
+  "item.legendarysurvivaloverhaul.snow_helmet": "Sombrero de nieve",
+  "item.legendarysurvivaloverhaul.snow_chestplate": "Túnica de nieve",
+  "item.legendarysurvivaloverhaul.snow_leggings": "Pantalones de nieve",
+  "item.legendarysurvivaloverhaul.snow_boots": "Botas de nieve",
+  "item.legendarysurvivaloverhaul.desert_helmet": "Sombrero del desierto",
+  "item.legendarysurvivaloverhaul.desert_chestplate": "Camisa del desierto",
+  "item.legendarysurvivaloverhaul.desert_leggings": "Túnica del desierto",
+  "item.legendarysurvivaloverhaul.desert_boots": "Sandalias del desierto"
 }
