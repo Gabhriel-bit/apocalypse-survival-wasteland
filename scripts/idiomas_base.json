@@ -1346,7 +1346,8 @@
   "apocalypse.torre.west_2": "d63eba28",
   "apocalypse.torre.works_only_with_a_signal": "1233b8c3",
   "apocalypse.torre.works_only_without_a_signal": "308ea81c",
-  "apocalypse.torre.zombie": "490b3246"
+  "apocalypse.torre.zombie": "490b3246",
+  "apocalypse.tala.arvore_inteira": "e993e33d"
  },
  "pt_br": {
   "apocalypse.avisos.3_radio_towers_activated_the_signal": "9abb7a2d",
@@ -2695,6 +2696,7 @@
   "apocalypse.torre.west_2": "d63eba28",
   "apocalypse.torre.works_only_with_a_signal": "1233b8c3",
   "apocalypse.torre.works_only_without_a_signal": "308ea81c",
-  "apocalypse.torre.zombie": "490b3246"
+  "apocalypse.torre.zombie": "490b3246",
+  "apocalypse.tala.arvore_inteira": "e993e33d"
  }
 }

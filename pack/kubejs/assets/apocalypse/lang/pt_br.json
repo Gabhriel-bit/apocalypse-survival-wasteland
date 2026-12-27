@@ -1345,5 +1345,6 @@
   "apocalypse.torre.west_2": "oeste",
   "apocalypse.torre.works_only_with_a_signal": "funciona só com sinal",
   "apocalypse.torre.works_only_without_a_signal": "funciona só sem sinal",
-  "apocalypse.torre.zombie": "Zumbi"
+  "apocalypse.torre.zombie": "Zumbi",
+  "apocalypse.tala.arvore_inteira": "O machado derruba a árvore inteira: continue batendo."
 }

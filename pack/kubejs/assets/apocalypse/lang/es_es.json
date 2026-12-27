@@ -1345,5 +1345,6 @@
   "apocalypse.torre.west_2": "oeste",
   "apocalypse.torre.works_only_with_a_signal": "funciona solo con señal",
   "apocalypse.torre.works_only_without_a_signal": "funciona solo sin señal",
-  "apocalypse.torre.zombie": "Zombi"
+  "apocalypse.torre.zombie": "Zombi",
+  "apocalypse.tala.arvore_inteira": "El hacha derriba el árbol entero: sigue golpeando."
 }

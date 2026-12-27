@@ -1345,5 +1345,6 @@
   "apocalypse.torre.west_2": "west",
   "apocalypse.torre.works_only_with_a_signal": "works only with a signal",
   "apocalypse.torre.works_only_without_a_signal": "works only without a signal",
-  "apocalypse.torre.zombie": "Zombie"
+  "apocalypse.torre.zombie": "Zombie",
+  "apocalypse.tala.arvore_inteira": "The axe fells the whole tree: keep chopping."
 }
