@@ -81,4 +81,12 @@ class AndarTest {
             for (int k = 0; k < para + 30; k++) { if (k >= para) vz *= .5; z += vz; an.tick(0, 0, z, 0, true, 0, 1, per.junta, LISO);
                 for (int l = 0; l < 2; l++) { an.pie[l].mira(0, a); if (antes[l] != null && k > 2) assertEquals(antes[l][4], a[4], 1.5, "a " + v + " m/s, frena en " + para + ", tick " + k + ", pie " + l); an.pie[l].mira(1, a); antes[l] = a.clone(); } } }
     }
+
+    /** En una curva cerrada el pie que pasa rodea al otro: sin abrir el paso, los de piernas gruesas metian un pie en la otra pantorrilla. */
+    @Test void enLaCurvaLosPiesNoSeCruzan() {
+        for (int lado : new int[]{1, -1}) for (double v : new double[]{1, 1.4}) { Andar an = new Andar(); an.mide(per, 1); double[] a = new double[5], b = new double[5]; double junto = 9;
+            for (int k = 0; k < 160; k++) { double g = k / 20. * v / 1.6; an.tick(lado * (1.6 * Math.cos(g) - 1.6), 0, 1.6 * Math.sin(g), (float) Math.toDegrees(lado * g), true, 0, 1, per.junta, LISO);
+                if (k > 30) for (float pt = 0; pt < 1; pt += .25f) { an.pie[0].mira(pt, a); an.pie[1].mira(pt, b); junto = Math.min(junto, Math.hypot(a[0] - b[0], a[2] - b[2])); } }
+            assertTrue(junto > .28, "a " + v + " m/s, lado " + lado + ": los tobillos pasan a " + junto); }
+    }
 }

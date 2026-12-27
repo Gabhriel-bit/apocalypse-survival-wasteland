@@ -210,9 +210,9 @@ public final class Pose {
     public void pierna(int lado, Datos.Persona per, float px, float py, float pz, float giro, float inc) { una(lado, per, px, py, pz, giro, inc); }
     /** suelo: altura del piso bajo ese pie. La pantorrilla de varios especiales es mas gruesa que el pie y entraba en el piso al inclinarse: levanta el talon lo justo, apoyado o en el aire, asi no salta al despegar. */
     public void pierna(int lado, Datos.Persona per, float px, float py, float pz, float giro, float inc, float suelo) {
-        una(lado, per, px, py, pz, giro, inc); float[] c = per.canilla(lado); if (c[0] > c[1] || !per.oficio.startsWith("_")) return; float d = entra(lado, c, suelo); if (d < .005f) return; float a = 0, b = 55; inc = Math.max(0, inc);
+        una(lado, per, px, py, pz, giro, inc); float[] c = per.canilla(lado); if (c[0] > c[1] || !per.oficio.startsWith("_")) return; float d = entra(lado, c, suelo); if (d < .005f) return; float a = 0, b = 55, era = inc; inc = Math.max(0, inc);
         for (int v = 0; v < 6; v++) { float k = v == 0 ? b : (a + b) / 2; una(lado, per, px, py, pz, giro, inc + k); if (entra(lado, c, suelo) < .005f) b = k; else if (v == 0) break; else a = k; }
-        float w = Math.min(1, (d - .005f) / .02f); una(lado, per, px, py, pz, giro, inc + b * w * w * (3 - 2 * w));   // de a poco: al dejar de hacer falta, la rodilla saltaba 20 grados en un cuadro
+        float w = Math.min(1, (d - .005f) / .02f); una(lado, per, px, py, pz, giro, era + (inc + b - era) * w * w * (3 - 2 * w));   // de a poco: al dejar de hacer falta, la rodilla saltaba 20 grados en un cuadro
     }
     private float entra(int lado, float[] c, float suelo) { int s = Datos.h(lado == 0 ? "calf_l" : "calf_r") * 12 + 4; float min = 9; for (int e = 0; e < 4; e++) min = Math.min(min, m[s] * c[e & 1] + m[s + 1] * c[2] + m[s + 2] * c[3 + (e >> 1)] + m[s + 3]); return suelo - min; }
     private void una(int lado, Datos.Persona per, float px, float py, float pz, float giro, float inc) {

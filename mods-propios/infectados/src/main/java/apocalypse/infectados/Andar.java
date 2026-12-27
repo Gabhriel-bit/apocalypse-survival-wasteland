@@ -52,7 +52,7 @@ public final class Andar {
 
     /** Punto del piso bajo el tobillo con la persona quieta. */
     private void reposo(int l, double x, double z, float giro, float[] j, float esc, float quieta, double[] r) {
-        int k = Datos.h(l == 0 ? "foot_l" : "foot_r") * 3; double a = Math.toRadians(giro), c = Math.cos(a), s = Math.sin(a), px = espejo * (j[k] + (l == 0 ? .01 + ancho : -.02 - ancho)) * esc, pz = (j[k + 2] + quieta * (l == 0 ? .07 : -.09)) * esc; r[0] = x + px * c - pz * s; r[1] = z + px * s + pz * c;
+        int k = Datos.h(l == 0 ? "foot_l" : "foot_r") * 3; double a = Math.toRadians(giro), c = Math.cos(a), s = Math.sin(a), px = espejo * (j[k] + (l == 0 ? .01 + ancho : -.02 - ancho) + (1 - Math.min(1, quieta)) * Math.min(9, Math.abs(curva)) * .03 * (l == 0 ? 1 : -1)) * esc, pz = (j[k + 2] + quieta * (l == 0 ? .07 : -.09)) * esc; r[0] = x + px * c - pz * s; r[1] = z + px * s + pz * c;
     }
 
     private final double[] t = new double[2];

@@ -86,7 +86,8 @@ class PosturaTest {
     /** Los de pantorrilla gruesa levantan el talon para no meterla en el piso; al dejar de hacer falta, el pie baja de a poco. */
     @Test void elTalonBajaDeAPoco() {
         for (Datos.Persona q : Datos.personas) { if (!q.nombre.matches("(spitter|undead_miner|patient_zero|zombie_brute|mutante)_1")) continue; int h = Datos.h("foot_r") * 12; float antes = 0;
-            for (int k = 0; k <= 200; k++) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .2f); p.raiz[1] -= .05f; p.resuelve(q.junta, q.rigida); p.pierna(1, q, -.1f, 0, -.5f + k * .004f, 0, 12, 0); float a = (float) Math.toDegrees(Math.atan2(p.m[h + 9], p.m[h + 10])); if (k > 0) assertTrue(Math.abs(a - antes) < 6, q.nombre + " paso " + k + ": de " + antes + " a " + a + " grados"); antes = a; } }
+            for (float inc : new float[]{12, 0, -14}) for (int d = inc < 0 ? 60 : 0, k = d; k <= 200; k++) {   // con la punta arriba, desde donde la pierna llega: antes de eso baja la cadera
+                Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .2f); p.raiz[1] -= .05f; p.resuelve(q.junta, q.rigida); p.pierna(1, q, -.1f, 0, -.5f + k * .004f, 0, inc, 0); float a = (float) Math.toDegrees(Math.atan2(p.m[h + 9], p.m[h + 10])); if (k > d) assertTrue(Math.abs(a - antes) < 6, q.nombre + " con " + inc + ", paso " + k + ": de " + antes + " a " + a + " grados"); antes = a; } }
     }
 
     /** La garra del Crawler sube en arco por delante del hombro: si pasa pegada, el codo se pliega y el antebrazo da media vuelta en dos cuadros. */
