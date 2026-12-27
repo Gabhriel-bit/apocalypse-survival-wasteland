@@ -1,6 +1,7 @@
 """O pátio de trens de Larkin: as duas vias principais atravessam a peça inteira, continuam nas mesmas colunas da peça de via do lado, e toda curva do Create tem as duas pontas."""
 import json
 import os
+import re
 import unittest
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'pack', 'kubejs')
@@ -42,15 +43,21 @@ class Patio(unittest.TestCase):
             self.assertEqual(falta, [], x)
 
     def test_toda_curva_tem_as_duas_pontas(self):
+        # em texto (SNBT), com o tipo de cada número: pelo JSON o Lost Cities guarda 0.0 como byte e o Create lê a curva toda em zero
+        def vai(tag):
+            return [tuple(int(b) - int(a) for a, b in zip(p[:3], p[3:])) for p in re.findall(r'Positions:\[\{X:(-?\d+),Y:(-?\d+),Z:(-?\d+)\},\{X:(-?\d+),Y:(-?\d+),Z:(-?\d+)\}\]', tag)]
         n = 0
         for (x, y, z), (bloco, tag) in self.b.items():
-            for c in (tag or {}).get('Connections', []):
-                a, b = c['Positions']
-                d = [b[k] - a[k] for k in 'XYZ']
+            if not bloco.startswith('create:track') or not tag:
+                continue
+            self.assertIsInstance(tag, str)
+            self.assertIn('turn=true', bloco)
+            for v in re.findall(r'V:\[([^\]]*)\]', tag):
+                self.assertRegex(v, r'^-?[\d.]+d,-?[\d.]+d,-?[\d.]+d$')
+            for d in vai(tag):
                 outra = self.b[x + d[0], y + d[1], z + d[2]]
                 self.assertTrue(outra[0].startswith('create:track'))
-                volta = [[q['Positions'][1][k] - q['Positions'][0][k] for k in 'XYZ'] for q in outra[1]['Connections']]
-                self.assertIn([-v for v in d], volta)
+                self.assertIn(tuple(-v for v in d), vai(outra[1]))
                 n += 1
         self.assertGreaterEqual(n, 12)
 
