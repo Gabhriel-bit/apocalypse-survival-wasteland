@@ -59,14 +59,14 @@ final class RenderInfectado {
         if (pu < .5f && viva && (vi.tipo == null || Tipos.golpe(vi.tipo.oficio()) == null)) { p.manotazo(ma[0], ma[1], !Datos.falta(falta, Datos.ANTE_D)); if (!suelo) p.raiz[2] -= .10f * ma[0]; }
         if (!suelo && viva) p.nivela(17, 34, 15);
         Cliente.Golpeado h = Cliente.GOLPES.get(e); if (h != null) { float t = (e.tickCount + pt - h.tick) / 20f; if (t >= 0 && t < h.clip.segundos) p.suma(h.clip, t / h.clip.segundos, 1); }
-        boolean grandes = !suelo && viva && Tipos.brazosGrandes(per.oficio); if (grandes) p.abreBrazos(20 * Math.min(1, Vida.mezcla(a.vueloA, a.vuelo, pt) / .3f));
+        boolean grandes = !suelo && viva && Tipos.brazosGrandes(per.oficio); float[] gg = grandes ? Estado.gesto(e, pt) : null; if (grandes) p.abreBrazos(Pose.abiertos(Vida.mezcla(a.vueloA, a.vuelo, pt), Math.max(ma[0], gg[1]), Tipos.separa(per.oficio)));
         float su = Vida.mezcla(vi.sustoA, vi.susto, pt); if (su > .02f) { p.gira(pecho, -12 * su, 0); p.gira(cuello, -10 * su, 0); }
         if (cae) { if (!suelo) { float w = Math.min(1, tc * 6); w = w * w * (3 - 2 * w); p.mezcla(caida, tc, w, -1); Tumba.pon(p, per, cual, tc, w); } }
         else { float yaw = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) - Vida.mezcla(vi.giraA, vi.gira, pt)), pitch = Mth.lerp(pt, e.xRotO, e.getXRot()), ay = Vida.mezcla(vi.yawA, vi.yaw, pt), ap = Vida.mezcla(vi.pitchA, vi.pitch, pt); if (Math.abs(ay) > Math.abs(yaw)) yaw = ay; pitch += ap; yaw = -vi.espejo * Mth.clamp(yaw, -75, 75); pitch = Mth.clamp(pitch, -40, 40); p.gira(pecho, 0, yaw * .15f); p.gira(cuello, pitch * .3f, yaw * .35f); p.gira(cabeza, pitch * .4f, yaw * .4f); }
         boolean pisa = !suelo && !cae, tumba = !suelo && cae; if (pisa || tumba) p.raiz[1] += (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc; p.resuelve(junta, per.rigida); if (patas) { float[] g = cae ? null : Estado.gesto(e, pt); p.apoya(per.nivel[1], true); p.manos(per, faseP, enc, vue, mue, g == null ? 0 : g[1], g == null ? 1 : g[2]); }
         if (tumba) a.cae(p, per, cual.equals("muere_frente"), tc - (cual.equals("muere_atras") ? .24f : .05f), Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt, vi.corre);
         if (pisa) a.piernas(p, per, Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt);
-        if (pisa && grandes) { float[] g = Estado.gesto(e, pt); if (g[0] == 1 && g[1] > 0) p.punos(per, (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc); } return p;
+        if (pisa && grandes && (per.oficio.equals("_mutante") || gg[0] == 1 && gg[1] > 0)) { p.punos(per, (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc); } return p;
     }
 
 

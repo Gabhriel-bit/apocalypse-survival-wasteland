@@ -102,4 +102,12 @@ class AndarTest {
             if (camino > .2) { pasos++; peor = Math.max(peor, arrastra); } }
         assertTrue(pasos > 10, "solo " + pasos); assertTrue(peor < .20, "arrastra el pie " + peor + " bloques");
     }
+
+    /** Arranca a correr de golpe, como el que recien ve al jugador: el pie que quedo atras no puede salir disparado del piso. */
+    @Test void alArrancarElPieDespegaDeAPoco() {
+        double peor = 0; for (double v : new double[]{1.8, 2.33, 2.8}) { Andar an = new Andar(); an.mide(per, 1); double z = 0, q = 0; double[] a = new double[5]; double[] y = {0, 0};
+            for (int k = 0; k < 40; k++) { q = k < 10 ? 0 : Math.min(v, q + v * .35); z += q / 20; an.tick(0, 0, z, 0, true, 0, 1, per.junta, LISO);
+                for (int s = 1; s <= 3; s++) for (int l = 0; l < 2; l++) { an.pie[l].mira(s / 3f, a); if (k > 10 && k < 20 && l == 0) peor = Math.max(peor, a[1] - y[l]); y[l] = a[1]; } } }
+        assertTrue(peor < .043, "sube " + peor + " en un sesentavo de segundo");
+    }
 }

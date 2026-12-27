@@ -116,4 +116,10 @@ class PosturaTest {
             assertTrue(Math.abs(x[2]) - Math.abs(x[0]) > .1 && Math.abs(x[3]) - Math.abs(x[1]) > .1, q.nombre + " " + java.util.Arrays.toString(x)); }
         assertFalse(Tipos.brazosGrandes("vecino"));
     }
+
+    /** Al pegar no se separan (el hombro iria a la cabeza), volando se separan del todo, y entre medio no hay saltos. */
+    @Test void losBrazosGrandesSeCierranParaPegar() {
+        assertEquals(5, Pose.abiertos(0, 0, 5), 1e-4); assertEquals(0, Pose.abiertos(0, 1, 5), 1e-4); for (float g = 0; g <= 1; g += .25f) { assertEquals(20, Pose.abiertos(.3f, g, 5), 1e-4); assertEquals(20, Pose.abiertos(1, g, 5), 1e-4); }
+        for (float v = 0; v < .3f; v += .01f) for (float g = 0; g < 1; g += .05f) { assertTrue(Pose.abiertos(v + .01f, g, 5) >= Pose.abiertos(v, g, 5)); assertEquals(Pose.abiertos(v, g, 5), Pose.abiertos(v + .01f, g + .05f, 5), 1.1); }
+    }
 }

@@ -142,7 +142,9 @@ public final class Pose {
     public float[] pies(Datos.Persona per, boolean punta) { float[] r = new float[4], j = per.junta; for (int l = 0; l < 2; l++) { int h = Datos.h(l == 0 ? "foot_l" : "foot_r"), s = h * 12; float x = j[h * 3], z = j[h * 3 + 2] + (punta ? per.punta : per.talon)[l]; r[l * 2] = m[s] * x + m[s + 2] * z + m[s + 3]; r[l * 2 + 1] = m[s + 8] * x + m[s + 10] * z + m[s + 11]; } return r; }
     /** Si algo quedo debajo de ese piso, sube todo lo justo. Va despues de resuelve. */
     public void noHunde(Datos.Malla[] cuerpo, float piso) { float min = 9; for (Datos.Malla k : cuerpo) for (int i = 0; i < k.nv; i++) { int s = k.h0[i] * 12 + 4, u = k.h1[i] * 12 + 4, j = i * 3; float w = k.peso[i], x = k.xyz[j], y = k.xyz[j + 1], z = k.xyz[j + 2]; min = Math.min(min, w * (m[s] * x + m[s + 1] * y + m[s + 2] * z + m[s + 3]) + (1 - w) * (m[u] * x + m[u + 1] * y + m[u + 2] * z + m[u + 3])); } if (min < piso) baja(min - piso); }
-    /** Separa los dos brazos del cuerpo, en grados: al volar por un golpe sube el muslo, y los brazos gigantes lo tenian adentro. */
+    /** Cuanto separa los brazos gigantes: siempre unos grados (fijo), para que el muslo no les entre al andar; mas al volar por un golpe, cuando el muslo sube; nada mientras pega. */
+    public static float abiertos(float vuelo, float pega, float fijo) { float v = Math.min(1, vuelo / .3f); return 20 * v + fijo * (1 - v) * (1 - Math.max(0, Math.min(1, pega))); }
+    /** Separa los dos brazos del cuerpo, en grados. */
     public void abreBrazos(float g) { if (g < .01f) return; busca(); ladea(brazoI, g); ladea(brazoD, -g); }
     /** Los brazos gigantes que pegan para abajo frenan en el piso: el brazo entero gira en el hombro, hacia adelante, lo justo. Con las piernas ya puestas. */
     public void punos(Datos.Persona per, float piso) {

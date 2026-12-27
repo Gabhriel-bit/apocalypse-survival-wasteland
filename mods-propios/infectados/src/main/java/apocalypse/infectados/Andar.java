@@ -93,7 +93,7 @@ public final class Andar {
 
     private float salida(int l, float giro) { return giro + espejo * (l == 0 ? -8 : 20); }
 
-    private void suelta(Pie p, float giro, float v) { if (p.vuela) return; p.vuela = true; p.u = p.ua = 0; p.sx = p.x; p.sy = p.y; p.sz = p.z; p.sg = p.giro; p.salio = DESPEGA[p.lado] * p.preA * p.preA * (3 - 2 * p.preA) - 14 * Math.max(0, 1 - p.apoyado / 2.5f); /* si recien apoyo, todavia tiene la punta arriba */ p.pre = p.preA = 0; p.suave = .8f + .22f * marcha(); p.abre = p.lado == 0 ? .012f : .05f; p.talon = p.lado == 0 ? 28 + 27 * marcha() : 20 + 25 * marcha(); }
+    private void suelta(Pie p, float giro, float v) { if (p.vuela) return; p.vuela = true; p.u = p.ua = 0; p.sx = p.x; p.sy = p.y; p.sz = p.z; p.sg = p.giro; p.salio = DESPEGA[p.lado] * p.preA * p.preA * (3 - 2 * p.preA) - 14 * Math.max(0, 1 - p.apoyado / 2.5f); /* si recien apoyo, todavia tiene la punta arriba */ p.pre = p.preA = 0; p.suave = Math.max(.8f + .22f * marcha(), .8f + .4f * Math.max(0, Math.min(1, acel / 6))); /* al arrancar, de a poco: la rodilla saltaba */ p.abre = p.lado == 0 ? .012f : .05f; p.talon = p.lado == 0 ? 28 + 27 * marcha() : 20 + 25 * marcha(); }
 
     /** Lleva el destino t al piso real. Si ahi hay pared o vacio, acorta el paso. */
     private void planta(Pie p, double y, Suelo s, float giro) {
