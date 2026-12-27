@@ -131,9 +131,10 @@ function vrColumna(tr, tipos, x, z, mas) {
 }
 // dónde cruza un camino los bloques del eje de la vía: { bloque: altura de la calzada en el medio del cruce }. Si el camino va a lo largo de la vía no es un cruce
 function vrCruces(l) {
-  var ix = vrIndice(VD.r.caminos), ti = VD.r.caminos.map(c => c.t), o = {}, de = -1, y = [], i, k, c, m, j
+  var ix = vrIndice(VD.r.caminos), ti = VD.r.caminos.map(c => c.t), o = {}, de = -1, y = [], i, k, c, m, j, ca = {}; vdViaCalles().forEach(q => { if (q[3]) ca[q[0] + ',' + q[1]] = vnPiso(q[2]) + 1 })
   for (i = 0; i <= l.length; i++) {
     m = null; if (i < l.length && ix[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)]) for (k = -2; k <= 2; k += 2) { c = ix[Math.floor((l[i][0] + k * l[i][3]) / 16) + ',' + Math.floor((l[i][1] + k * l[i][2]) / 16)]; c = c && vrColumna(c, ti, l[i][0] + k * l[i][3], l[i][1] + k * l[i][2]); if (c && c[1] <= VR_ANCHO[c[0]]) m = c }
+    if (i < l.length && !m) { k = ca[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)]; if (k !== undefined) m = [0, 0, k] }      // una calle de la ciudad que cruza
     if (m) { if (de < 0) de = i; y.push(Math.round(m[2]) - 1); continue }
     if (de >= 0 && y.length <= 24) for (j = de; j < i; j++) o[j] = y[y.length >> 1]
     de = -1; y = []
@@ -193,7 +194,7 @@ function vrBloque(id) {
 // ---------- la vía ----------
 // VR.via: por chunk, los bloques del eje que tiene cerca, [x, z, altura del balasto, recorrido, forma de la vía o null, dx, dz, recto, media losa]. VR.une: por bloque de vía, las curvas y rampas que empiezan o terminan ahí. VR.corr: los chunks de Larkin por donde pasa; 1 campo, 2 calle o avenida que cruza, 3 la punta de la pieza de arte-edificios
 function vrVia(via, k) {
-  VR.via = {}; VR.corr = {}; VR.une = {}
+  VR.via = {}; VR.corr = {}; VR.une = {}; VR.corrN = {}; if (via && via.calles) via.calles.forEach(q => { VR.corr[q[0] + ',' + q[1]] = q[3] ? 2 : 1; VR.corrN[q[0] + ',' + q[1]] = vnPiso(q[2]) })   // las manzanas de otra ciudad que cruza, cada una a su altura
   var mete = (l, ys) => { var tr = ys.rampas ? vvTramos(l, ys) : [], fo = vvForma(l, tr), lo = ys.losa || {}; tr.forEach(t => { var u = t.map(i => [l[i][0], ys[i] + 1, l[i][1], l[i][2], l[i][3], fo[i]]); u.forEach(e => { var q = e[0] + ',' + e[2]; (VR.une[q] = VR.une[q] || []).push(u) }) }); l.forEach((c, i) => { var e = [c[0], c[1], ys[i], i, fo[i], c[2], c[3], c[4], lo[i]], ya = {}, a, b, q; for (a = -3; a <= 3; a += 3) for (b = -3; b <= 3; b += 3) { q = Math.floor((c[0] + a) / 16) + ',' + Math.floor((c[1] + b) / 16); if (!ya[q]) { ya[q] = 1; (VR.via[q] = VR.via[q] || []).push(e) } } }) }
   if (via && via.h) { var l = vvCeldas(via.p); mete(l, vvAlturas(l, via.h, vrCruces(l))) }
   if (!k || !k.v || k.via === null || k.via === undefined || !k.m.some(m => m[3] == 'via')) return
@@ -227,14 +228,14 @@ function vrRieles(lv, rieles) {
     if (va.indexOf(u) >= 0) return; va.push(u); if (hay(u[0]) && hay(u[1])) u.forEach((e, i) => { lv.getServer().runCommandSilent('setblock ' + e.slice(0, 3).join(' ') + ' create:track[shape=' + e[5] + ',turn=true]' + vvUnion(u[0], u[1], i)) })
   }) })
 }
-// un chunk de Larkin por donde pasa la vía: en el campo, pasto crecido; en una calle o avenida solo se toca la franja de los rieles
+// un chunk de Larkin por donde pasa la vía: en el campo, pasto crecido; en una calle o avenida solo se toca la franja de los rieles. Si la vía pasa mucho más arriba o más abajo que la calle no es un cruce: va en puente o en zanja
 function vrCorredor(lv, k, cx, cz) {
-  var i = 0, l = VR.via[k] || [], campo = VR.corr[k] == 1, y = VR.corrY, rieles = []
+  var i = 0, l = VR.via[k] || [], campo = VR.corr[k] == 1, y = VR.corrN[k] === undefined ? VR.corrY : VR.corrN[k], rieles = []
   return () => {
     for (var m = 0; m < 8 && i < 256; m++, i++) {
       var x = cx * 16 + (i & 15), z = cz * 16 + (i >> 4), v = vrViaEn(l, x, z), a = Math.abs((x * 73856093) ^ (z * 19349663)) % 100, h, ys, r; if (!v && !campo) { m -= 0.8; continue }
       ys = Number(lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z)) - 1
-      if (v) { r = vrViaPone(lv, v, x, z, y - 1, false, VR.corr[k] == 2 ? 'minecraft:gray_concrete' : null, ys); if (r) rieles.push(r); continue }
+      if (v) { r = vrViaPone(lv, v, x, z, y - 1, false, VR.corr[k] == 2 && Math.abs(v[0][2] - y) < 2 ? 'minecraft:gray_concrete' : null, ys); if (r) rieles.push(r); continue }
       for (h = Math.min(ys, y + 24); h > y; h--) if (!lv.getBlockState(new VR_Pos(x, h, z)).isAir()) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:air'), 18)
       lv.setBlock(new VR_Pos(x, y, z), vrBloque(a < 62 ? 'minecraft:grass_block' : a < 84 ? 'minecraft:coarse_dirt' : 'minecraft:podzol'), 18); if (a % 9 < 2) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque(a % 9 ? 'minecraft:grass' : 'minecraft:dead_bush'), 18)
     }

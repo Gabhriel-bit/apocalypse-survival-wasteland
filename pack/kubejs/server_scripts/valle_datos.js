@@ -51,7 +51,7 @@ function vdEmpieza(server) {
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
     C.cuida('structures over buildings', () => { vdDespeja(C, lv) }),
     C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
-    () => { VD.fase = 'ferrocarril'; vdVia(C) },
+    () => { VD.fase = 'ferrocarril'; vdVia(C, inf) },
     () => { VD.fase = 'zonas'; vdZonas(C, lv, inf) },
     () => { VD.fase = 'perfil de los caminos'; C.luego(VD.r.caminos.concat(VD.r.via ? [VD.r.via] : []).map(c => () => { c.h = []; var q = c.via ? vvCeldas(c.p).filter((o, i) => i % 16 == 0) : vrMuestras(c.p, 16); C.luego([C.partes(q.length, 2, i => { c.h.push(mira.agua(q[i][0], q[i][1]) ? VR_MAR : mira.alto(q[i][0], q[i][1])) })]) })) },
     () => { vdGuarda(C, server, h) },
@@ -651,7 +651,7 @@ function vlResto(a, b) { return ((a % b) + b) % b }
 function vdSinVias(lv, k, lista) {
   try {
     var pv = vdPerfil(lv), pr = pv.getProfile(), dim = pv.getType(), l = k ? k.m.map(m => [m[1], m[2], m[5], m[6]]) : []
-    ;(lista || []).forEach(q => { var m = vdMulti(lv, q[0]); l.push([Number(q[1]), Number(q[2]), m ? Number(m.getDimX()) : 1, m ? Number(m.getDimZ()) : 1]) })
+    ;(lista || []).forEach(q => { var m = vdMulti(lv, q[0]); l.push([Number(q[1]), Number(q[2]), m ? Number(m.getDimX()) : 1, m ? Number(m.getDimZ()) : 1]) }); vdViaCalles().forEach(q => { l.push([q[0], q[1], 1, 1]) })
     VD.vias = vdViasFuera(k && k.f ? k.c : null, Number(global.CIUDAD_RADIO || 289), l, Number(pr.RAILWAY_SPACING_EAST_WEST) || 10, Number(pr.RAILWAY_SPACING_NORTH_SOUTH) || 10).map(q => new VD_CC(dim, q[0], q[1]))
     vdQuitaVias(lv)
   } catch (e) { console.error('[Apocalypse] Larkin: could not clear the Lost Cities railways. ' + e) }
@@ -661,19 +661,39 @@ function vdOlvida() { VD_City.cleanCache(); VD_Bloques.cleanCache(); VD_Info.cle
 // por dónde sale la vía del pueblo, al norte y al sur: sin edificios al azar en el camino
 function vdCorredor() { var o = [], x, z; for (x = -11; x <= -9; x++) for (z = 13; z <= 16; z++) { o.push([x, z]); o.push([x, -z]) } return o }
 // el trazado hasta Vandermark: por la punta que mira hacia allá y, si de ese lado no hay paso, por la otra
-function vdVia(C) {
-  var k = VD.r.larkin, m, x, va; if (!k || !k.v || k.via === null || k.via === undefined) return
-  m = VD.r.lugares.filter(l => l.q == 'mill' && l.f)[0]; m = m ? [m.x, m.z] : VD.r.pueblos.mills; if (!m || !m.length) return; x = (k.c[0] - 9) * 16
-  va = (s, otra) => {
-    if (!k.m.some(q => q[3] == 'via' && q[2] == k.c[1] + (s > 0 ? 9 : -11))) { if (otra) va(-s, false); return }
-    vlViaP(C, VD.g, [x, s > 0 ? (k.c[1] + 12) * 16 - 10 : (k.c[1] - 11) * 16 + 9], [x, s > 0 ? (k.c[1] + 17) * 16 : (k.c[1] - 16) * 16 - 1], s, m, VD.r.caminos, p => { if (p) VD.r.via = { via: 1, s: s, p: p }; else if (otra) va(-s, false); else console.warn('[Apocalypse] valle: la vía no encontró paso hasta Vandermark') })
+function vdVia(C, inf) {
+  var k = VD.r.larkin, m, x, va, s0; if (!k || !k.v || k.via === null || k.via === undefined) return
+  m = VD.r.lugares.filter(l => l.q == 'mill' && l.f)[0]; m = m ? [m.x, m.z] : VD.r.pueblos.mills; if (!m || !m.length) return; x = (k.c[0] - 9) * 16; s0 = m[1] >= k.c[1] * 16 ? 1 : -1
+  // un edificio fijo a menos de 5 bloques del eje. Las calles por las que pasa una ruta también están en VD.usados, y esas se pueden cruzar
+  var ruta = (VD.g && VD.g.usadas) || {}, tapado = (x0, z0, x1, z1) => {
+    for (var a = Math.floor((Math.min(x0, x1) - 5) / 16); a <= Math.floor((Math.max(x0, x1) + 5) / 16); a++) for (var b = Math.floor((Math.min(z0, z1) - 5) / 16); b <= Math.floor((Math.max(z0, z1) + 5) / 16); b++) if (VD.usados && VD.usados[a + ',' + b] && !ruta[a + ',' + b]) return true
+    return false
   }
-  va(m[1] >= k.c[1] * 16 ? 1 : -1, true)
+  // primero sin tocar ninguna ciudad, por las dos puntas; si no se puede, cruzando la que está pegada a Larkin
+  va = n => {
+    if (n > 3) { console.warn('[Apocalypse] valle: la vía no encontró paso hasta Vandermark'); return }
+    var s = n % 2 ? -s0 : s0
+    if (!k.m.some(q => q[3] == 'via' && q[2] == k.c[1] + (s > 0 ? 9 : -11))) { va(n + 1); return }
+    vlViaP(C, VD.g, [x, s > 0 ? (k.c[1] + 12) * 16 - 10 : (k.c[1] - 11) * 16 + 9], [x, s > 0 ? (k.c[1] + 17) * 16 : (k.c[1] - 16) * 16 - 1], s, m, VD.r.caminos, p => { if (!p) { va(n + 1); return } VD.r.via = { via: 1, s: s, p: p }; vdViaCiudad(C, inf) }, n > 1 ? tapado : null, n > 1)
+  }
+  va(0)
 }
+// los chunks de ciudad que pisa la vía fuera del corredor de Larkin, [cx, cz, nivel, calle]: quedan sin edificio (vdAplica), y la vía va ahí a la altura de la calle
+function vdViaCiudad(C, inf) {
+  var v = VD.r.via, c = VD.r.larkin.c, ya = {}, l = [], niv = {}, calle = (VD.g && VD.g.calle) || (() => 0); (VD.r.niv || []).forEach(q => { niv[q[0] + ',' + q[1]] = q[2] })
+  vvCeldas(v.p).forEach(q => { for (var a = -5; a <= 5; a += 5) for (var b = -5; b <= 5; b += 5) { var x = Math.floor((q[0] + a) / 16), z = Math.floor((q[1] + b) / 16), e = x + ',' + z; if (ya[e]) continue; ya[e] = 1; if (Math.abs(z - c[1]) > 16 || x - c[0] < -11 || x - c[0] > -9) l.push([x, z]) } })
+  v.calles = []; if (!inf) return
+  C.luego([C.partes(l.length, 4, i => {
+    var x = l[i][0], z = l[i][1], e = x + ',' + z, ci = vdInfo(inf, x, z), n; if (ci == null || !ci.isCity()) return
+    n = niv[e]; v.calles.push([x, z, n === undefined ? Number(ci.getCityLevel()) : n, calle(x, z) ? 1 : 0]); VD.usados[e] = 1      // ninguna pieza de las zonas se apoya ahí
+  }), () => { if (v.calles.length) console.info('[Apocalypse] valley railway: ' + v.calles.length + ' town chunks kept clear for the track') }])
+}
+function vdViaCalles() { return (VD.r && VD.r.via && VD.r.via.calles) || [] }
 // las alturas: adentro del pueblo, la del pueblo; donde cruza un camino, la del camino, para que el auto pase
 function vdViaAlto() {
   var v = VD.r.via, k = VD.r.larkin, l, ix, ti, fijo = {}, i, c; if (!v) return
   l = vvCeldas(v.p); ix = vrIndice(VD.r.caminos); ti = VD.r.caminos.map(q => q.t); for (i = 0; i <= 5; i++) fijo[i] = vnPiso(k.via) + 1
+  var ciu = {}; vdViaCalles().forEach(q => { ciu[q[0] + ',' + q[1]] = vnPiso(q[2]) + 1 }); l.forEach((q, n) => { var y = ciu[Math.floor(q[0] / 16) + ',' + Math.floor(q[1] / 16)]; if (y !== undefined) fijo[Math.round(n / 16)] = y })
   l.forEach((q, n) => { if (n < 96) return; c = ix[Math.floor(q[0] / 16) + ',' + Math.floor(q[1] / 16)]; c = c && vrColumna(c, ti, q[0], q[1]); if (c && c[1] < 1) fijo[Math.round(n / 16)] = c[2] })
   c = vdTren(l, v.h, ix, ti); if (c) for (i = Math.floor((c[0] - c[2] - VV_LUGAR) / 16); i <= Math.ceil((c[0] + VV_LUGAR) / 16); i++) fijo[i] = c[1] + 1
   v.h = vvPerfil(v.h, fijo); if (!c) return
@@ -697,7 +717,7 @@ function vdAplica(lv, lista, larkin) {                           // lista: [id, 
   var k = larkin || (VD.antes ? VD.antes.k : VD.r ? VD.r.larkin : null), li, todo = lista; VD.nivel = vdNivelTodo(lv, k); if (VD.nivel.length) { VD.nivelI = 0; vdNivela(true) } else VD.nivel = null
   vdSinVias(lv, k, lista)
   var pon = (c, x, z, l) => { c.clear(); l.forEach(q => { c.add(new VD_Fijo(q[0], q[1] - x, q[2] - z, true, q[3])) }) }
-  if (k && k.f) pon(vdFunda(lv, 'apocalypse:larkin', k.c[0], k.c[1], global.CIUDAD_RADIO || 289, 'apocalypse:larkin_center', k.v ? vdCorredor() : null), k.c[0], k.c[1], vdFijosLarkin(k)); else if (k) todo = vdFijosLarkin(k).concat(lista)
+  if (k && k.f) pon(vdFunda(lv, 'apocalypse:larkin', k.c[0], k.c[1], global.CIUDAD_RADIO || 289, 'apocalypse:larkin_center', k.v ? vdCorredor().concat(vdViaCalles().map(q => [q[0] - k.c[0], q[1] - k.c[1]])) : null), k.c[0], k.c[1], vdFijosLarkin(k)); else if (k) todo = vdFijosLarkin(k).concat(lista)
   ;(VD.r && VD.r.fijas || []).forEach(q => { vdFunda(lv, q[0], q[1], q[2], q[3], q[4]) })
   pon(vdFunda(lv, 'apocalypse:valle_fijos', VD_LEJOS, VD_LEJOS, 1, 'lcmt:citystyle_standard'), VD_LEJOS, VD_LEJOS, todo)
   VD_Reg.loadPredefinedStuff(lv); VD_Reg.PREDEFINED_CITIES.reset(); VD_Reg.PREDEFINED_CITIES.loadAll(lv); vdOlvida()
