@@ -28,6 +28,12 @@ describe('datos', () => {
     try { s.cuando = { usa: 'no_hay' }; assert.equal(H.revisa().length, 1); s.cuando = { rara: 1 }; assert.equal(H.revisa().length, 1) } finally { s.cuando = c }
     assert.equal(H.revisa().length, 0)
   })
+  test('lo que la historia entrega del pack está registrado, y alcanza para armar el navegador', () => {
+    const d = path.join(H.raiz, 'pack/kubejs/startup_scripts'), js = fs.readdirSync(d).map(f => fs.readFileSync(path.join(d, f), 'utf8')).join('\n')
+    const da = H.orden.flatMap(k => [...lista(H.pasos[k].da)]).map(q => q[0])
+    da.filter(x => x.startsWith('apocalypse:')).forEach(x => assert.ok(js.includes("create('" + x + "')"), x))
+    for (const x of ['valley_leaflet', 'road_map', 'army_sheet', 'army_gps', 'radio_battery', 'drone_board']) assert.equal(da.filter(y => y == 'apocalypse:' + x).length, 1, x)
+  })
   test('ninguna marca de un mismo lugar pisa a otra', () => {
     const v = {}; Object.values(H.marcas).filter(m => m.en && !m.si).forEach(m => { const k = m.lugar + ' ' + m.en.slice(0, 3); assert.ok(!v[k], v[k] + ' y ' + m.id); v[k] = m.id })
   })
