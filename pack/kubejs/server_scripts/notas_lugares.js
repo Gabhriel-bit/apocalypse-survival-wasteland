@@ -61,10 +61,18 @@ function notaPredio(level, x, z) {
   return lotes == null ? null : { lotes: lotes, x: (cx - Number(m.offsetX())) * 16, y: Number(info.getRealHeight(ci.getCityLevel())), z: (cz - Number(m.offsetZ())) * 16, giro: 0 }
 }
 
+// o posto de controle 3 também não é peça: quem o põe é valle_ruta.js, em volta do ponto que o vale guardou. Só a guarita tem móvel, então a lista vazia basta: o papel sai do que se revista
+function notaPosto(level, x, z) {
+  if (String(level.getDimension()) != 'minecraft:overworld' || typeof VD == 'undefined' || VD.r == null || !VD.r.sobre || !VD.r.sobre.controles) return null
+  var c = VD.r.sobre.controles[2]
+  if (c == null || Math.abs(x - Number(c[0])) > 10 || Math.abs(z - Number(c[1])) > 10) return null
+  return { lotes: [['checkpoint', 0, 0, 21, 21, []]], x: Number(c[0]) - 10, y: 0, z: Number(c[1]) - 10, giro: 0 }
+}
+
 // o livro do lugar deste móvel, ou null. Um erro aqui nunca corta o saque
 global.notaDoLugar = function (level, x, y, z, quem) {
   try {
-    var o = notaPredio(level, x, z) || notaRepresa(level)
+    var o = notaPredio(level, x, z) || notaRepresa(level) || notaPosto(level, x, z)
     if (o == null) return null
     var server = level.getServer(), g = notaGuarda(server), d = regGuarda(server), onde = String(level.getDimension()) + '|' + o.x + ',' + o.z + '|', aqui = notaDesgira(o.giro, x - o.x, z - o.z)
     var chave = notaEscolhe(o.lotes, aqui[0], y - o.y, aqui[1], k => g.contains(k),
