@@ -26,6 +26,13 @@ intSuite('calles', c => {
       c.igual('repetir não duplica', f.estende(c.level, pos(1026, 201, 1010)) + f.estende(c.level, pos(1042, 201, 1010)), 0)
       c.igual('poste fora da linha fica sem fio', f.estende(c.level, pos(1058, 201, 1012)), 0)
       c.igual('isolador sem braço (posto por jogador) não é tocado', f.estende(c.level, pos(1026, 201, 1026)), 0)
+      for (var y = 198; y < 203; y++) poe(1027, y, 1010, 'immersiveengineering:treated_post')
+      var antes = c.server.persistentData.getString('apoc_sirenes')
+      c.server.persistentData.putString('apoc_sirenes', '')
+      c.ok('sirene no alto do poste', f.sirene(c.level, pos(1026, 201, 1010)) && String(c.level.getBlock(1027, 203, 1010).id) == 'weather2:tornado_siren', c.level.getBlock(1027, 203, 1010).id)
+      c.igual('só uma sirene por perto', f.sirene(c.level, pos(1042, 201, 1010)), false)
+      c.server.persistentData.putString('apoc_sirenes', antes)
+      c.server.runCommandSilent('fill 1027 198 1010 1027 203 1010 air')
       c.server.runCommandSilent('fill 1026 200 1010 1058 201 1026 air')
       c.server.runCommandSilent('forceload remove 1000 1000 1070 1030')
     }]
