@@ -29,12 +29,13 @@ function clarPuesto(r, i) {
 }
 function clarEn(lv, esq) { return clarMira(esq, (x, y, z) => String(lv.getBlock(x, y, z).id), (x, z) => Number(lv.getHeight(CLAR.TIPO, x, z))) }
 function clarGuarda(server, r) { server.persistentData.putString(CLAR.PD, JSON.stringify(r)); console.info('[Cine] la parada de Larkin está en ' + r.x + ', ' + r.y + ', ' + r.z + ' (vista ' + r.v + ', ' + r.n + ' de 48 marcas)') }
-// o lote da parada no mapa do vale, em chunks: [x, z], ou null sem Larkin
+// o lote da parada, em chunks: [x, z], ou null sem Larkin. Larkin é reservada quando o mundo nasce (VD.antes, gravado); o mapa do vale leva
+// uns dois minutos a mais, e quem escolhe depressa desce do ônibus antes
 function clarLote() {
-  var v = null
-  try { v = global.valleLugares ? JSON.parse(String(global.valleLugares())) : null } catch (e) { console.warn('[Cine] no se pudo leer el valle: ' + e) }
-  if (!v || !v.k || !v.k.m) return null
-  var m = v.k.m.filter(q => q[3] == 'parada')[0]
+  var k = typeof VD != 'undefined' && VD.antes ? VD.antes.k : null, v = null
+  if (!k) { try { v = global.valleLugares ? JSON.parse(String(global.valleLugares())) : null } catch (e) { console.warn('[Cine] no se pudo leer el valle: ' + e) } k = v ? v.k : null }
+  if (!k || !k.m) return null
+  var m = k.m.filter(q => q[3] == 'parada')[0]
   return m ? [Number(m[1]), Number(m[2])] : null
 }
 // O jogo responde "altura -64" onde o terreno ainda não existe, e a parada fica a uns 200 blocos de onde se nasce: sem isto ela nunca
@@ -52,7 +53,7 @@ function clarDonde(server) {
   var g = String(server.persistentData.getString(CLAR.PD))
   if (g != '') return JSON.parse(g)
   var m = clarLote(), lv = server.overworld(), i, j
-  if (m == null) return null
+  if (m == null) { console.info('[Cine] este mundo no tiene la parada de Larkin: el despertar usa su decorado'); return null }
   for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) lv.getChunk(m[0] + i, m[1] + j)      // quase sempre já está; se não, espera por ele
   var r = clarEn(lv, [m[0] * 16, m[1] * 16])
   if (r == null) { console.warn('[Cine] la parada de Larkin no se reconoce en ' + m[0] * 16 + ', ' + m[1] * 16 + ': el despertar usa su decorado'); return null }
