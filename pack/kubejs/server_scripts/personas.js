@@ -339,11 +339,11 @@ ItemEvents.entityInteracted(event => {
 ServerEvents.loaded(event => { PS.d = null; PS.vivos = {}; PS.avisos = {}; PS.suelo = {}; psDatos(event.server) })
 ServerEvents.unloaded(event => { psGuarda(event.server) })
 ServerEvents.tick(event => {
-  var s = event.server, n = Number(s.getTickCount()), t0 = PS.mide ? Number(Java.loadClass('java.lang.System').nanoTime()) : 0
+  var s = event.server, n = Number(s.getTickCount()), t0 = PS.mide ? Number(Java.loadClass('net.minecraft.Util').getNanos()) : 0
   try {
     if (n % 20 == 5) psRonda(s)
     if (n % 5 == 2) Object.keys(PS.vivos).forEach((id, i) => { if ((n / 5 | 0) % 2 == i % 2) psPiensa(s, PS.vivos[id]) })
     if (n % 100 == 61 && PS.sucio) psGuarda(s)
-    if (PS.mide) { t0 = (Number(Java.loadClass('java.lang.System').nanoTime()) - t0) / 1000; PS.mide.n++; PS.mide.t += t0; PS.mide.max = Math.max(PS.mide.max, t0) }
+    if (PS.mide) { t0 = (Number(Java.loadClass('net.minecraft.Util').getNanos()) - t0) / 1000; PS.mide.n++; PS.mide.t += t0; PS.mide.max = Math.max(PS.mide.max, t0) }
   } catch (e) { if (!PS.queja || n - PS.queja > 1200) { PS.queja = n; console.error('[Personas] ' + e + (e.stack ? ' ' + e.stack : '')) } }
 })
