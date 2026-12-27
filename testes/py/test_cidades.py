@@ -42,7 +42,7 @@ class Cidades(unittest.TestCase):
                 if q['value'].startswith('apocalypse:'):
                     self.assertIn(q['value'], self.multi)
         # os que o vale coloca pelo nome
-        for n in ('puesto', 'escuela', 'tienda', 'comisaria', 'hospital', 'aceria', 'estacion_tren'):
+        for n in ('puesto', 'escuela', 'tienda', 'comisaria', 'hospital', 'aceria', 'estacion_tren', 'mina'):
             self.assertIn('apocalypse:' + n, self.multi)
 
     def test_partes_e_paletas_fecham(self):
