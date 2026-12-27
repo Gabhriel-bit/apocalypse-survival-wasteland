@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/fire_hydrant"},"transform":{"origin":"corner","translation":[0.2015,0.0,0.2015],"scale":[0.597,0.746,0.597]},"children":{"a":{"parent":"doomsday_decoration:block/fire_hydrant"}}}

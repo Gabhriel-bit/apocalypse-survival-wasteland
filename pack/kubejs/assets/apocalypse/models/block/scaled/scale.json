@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/scale"},"transform":{"origin":"corner","translation":[0.223,0.0,0.24],"scale":[0.554,0.534,0.52]},"children":{"a":{"parent":"doomsday_decoration:block/scale"}}}

@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/city/street_light_fallen/8"},"facing=east":{"model":"apocalypse:block/city/street_light_fallen/8","y":90},"facing=south":{"model":"apocalypse:block/city/street_light_fallen/8","y":180},"facing=west":{"model":"apocalypse:block/city/street_light_fallen/8","y":270}}}

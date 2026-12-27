@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/washing_machine"},"transform":{"origin":"corner","translation":[0.15,0.0,0.3],"scale":[0.7,0.8,0.7]},"children":{"a":{"parent":"doomsday_decoration:block/washingmachine"}}}

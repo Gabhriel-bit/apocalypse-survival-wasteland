@@ -1,0 +1,17 @@
+# Objetos de rua
+
+Contêineres, carretas, árvores secas, postes e placas quebrados, folhas, poças e marcas no asfalto. São blocos comuns, sem dados
+guardados e sem trabalho por tick, para as ruas das cidades não ficarem vazias.
+
+- Registro: `pack/kubejs/startup_scripts/objetos_de_rua.js`. Um objeto grande é cortado em blocos de 1 m; `part` diz qual pedaço é
+  e `facing`, para onde o objeto olha. Pedaços com a mesma colisão dividem o mesmo bloco.
+- Modelos e texturas: `pack/kubejs/assets/apocalypse/{blockstates,models/block/city,textures/block/city}`. Tudo desenhado por código
+  para este pack, sem arte de outros mods.
+- Medida: 1 bloco = 1 metro. O contêiner tem 2,4 x 3 x 6 m e a carreta, 2,6 x 4,2 x 12 m.
+- Loot: `pack/kubejs/data/apocalypse/loot_tables/blocks`. Soltam sucata, madeira ou nada.
+- Nomes em inglês, espanhol e português: `pack/kubejs/assets/apocalypse_objetos_de_rua/lang`.
+- As folhas contam como planta na cor de mapa. Com isso o Weather2, que já está no pack, faz voar folhas quando há vento. A opção
+  de partículas do jogo diminui ou desliga esse efeito.
+- Quem coloca os objetos no mundo são as peças de rua do Lost Cities.
+
+Testes: `testes/py/test_objetos_de_rua.py` e a suíte `rua` em `testes/integracao/kubejs/server_scripts/zz_int_66_rua.js`.

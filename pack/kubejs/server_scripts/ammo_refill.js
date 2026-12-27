@@ -324,13 +324,13 @@ function arPedidosPendentes(server) {
       let plano = p.fut.get()
       let nome = arNomeCalibre(p.calibre)
       if (plano.simulation()) {
-        if (player) arMsg(player, Text.of('Ammo Refill: missing materials to craft ').append(nome).red(), null)
+        if (player) arMsg(player, Text.of(Text.translate('apocalypse.recarga.ammo_refill_missing_materials_to_craft')).append(nome).red(), null)
         continue
       }
       let r = p.cs.submitJob(plano, null, null, false, p.src)
       if (player) {
-        if (r.successful()) arMsg(player, Text.of('Ammo Refill: autocrafting of ' + p.n + ' ').append(nome).append(' requested from the ME network').aqua(), null)
-        else arMsg(player, Text.of('Ammo Refill: autocrafting refused (' + r.errorCode() + ')').red(), null)
+        if (r.successful()) arMsg(player, Text.of(Text.translate('apocalypse.recarga.ammo_refill_autocrafting_of', global.TR(p.n))).append(nome).append(Text.translate('apocalypse.recarga.requested_from_the_me_network')).aqua(), null)
+        else arMsg(player, Text.of(Text.translate('apocalypse.recarga.ammo_refill_autocrafting_refused', global.TR(r.errorCode()))).red(), null)
       }
     } catch (e) {
       console.error('Ammo Refill: autocraft: ' + e)
@@ -356,7 +356,7 @@ function arCiclo(player) {
   let bateria = Number(term.getAECurrentPower(t.stack))
   if (bateria < AR_AE_RECARGA + 1) {
     r.estado = 'semenergia'
-    if (cfg.aviso) arAvisar(player, Text.of('Ammo Refill: the terminal is out of power').red())
+    if (cfg.aviso) arAvisar(player, Text.of(Text.translate('apocalypse.recarga.ammo_refill_the_terminal_is_out')).red())
     return r
   }
   r.estado = 'ok'
@@ -383,23 +383,23 @@ function arCiclo(player) {
   })
   let cals = Object.keys(somas)
   if (cals.length > 0) {
-    let msg = Text.of('Ammo Refill: ').green()
+    let msg = Text.of(Text.translate('apocalypse.recarga.ammo_refill')).green()
     cals.forEach((c, i) => {
-      if (i > 0) msg.append(Text.of(i === cals.length - 1 ? ' and ' : ', ').green())
+      if (i > 0) msg.append(Text.of(i === cals.length - 1 ? Text.translate('apocalypse.recarga.and') : ', ').green())
       msg.append(Text.of('+' + somas[c] + ' ').green()).append(arNomeCalibre(c))
     })
-    msg.append(Text.of(' (ME network)').gray())
+    msg.append(Text.of(Text.translate('apocalypse.recarga.me_network')).gray())
     arMsg(player, msg, AR_SoundEvents.BUNDLE_INSERT)
   }
   if (r.faltou.length > 0) {
     if (cfg.craft) r.faltou.forEach(c => { if (arPedirCraft(player, rede, c, faltas[c]) === 'pedido') r.craft.push(c) })
     if (cfg.aviso && cals.length === 0) {
-      let msg = Text.of('Ammo Refill: no ').red()
+      let msg = Text.of(Text.translate('apocalypse.recarga.ammo_refill_no')).red()
       r.faltou.forEach((c, i) => {
         if (i > 0) msg.append(Text.of(', ').red())
         msg.append(arNomeCalibre(c))
       })
-      msg.append(Text.of(' in the ME network' + (r.craft.length > 0 ? ' (autocrafting requested)' : '')).red())
+      msg.append(Text.of((r.craft.length > 0 ? Text.translate('apocalypse.recarga.in_the_me_network_autocrafting_requested') : Text.translate('apocalypse.recarga.in_the_me_network'))).red())
       arAvisar(player, msg)
     }
   }
@@ -446,7 +446,7 @@ function arAlvo(player, ctx) {
 
 const AR_CORES = { white: 'white', green: 'green', gray: 'gray', red: 'red', yellow: 'yellow', dark_gray: 'darkGray', blue: 'blue', aqua: 'aqua', gold: 'gold' }
 function arTxt(s, cor) {
-  return Text.of(s)[AR_CORES[cor || 'white']]().italic(false)
+  return Text.of(global.TR(s))[AR_CORES[cor || 'white']]().italic(false)
 }
 
 function arItemUi(item, nome, lore) {

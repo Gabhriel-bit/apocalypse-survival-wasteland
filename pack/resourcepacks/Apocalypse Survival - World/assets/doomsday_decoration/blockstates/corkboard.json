@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/corkboard"},"facing=east":{"model":"apocalypse:block/scaled/corkboard","y":90},"facing=south":{"model":"apocalypse:block/scaled/corkboard","y":180},"facing=west":{"model":"apocalypse:block/scaled/corkboard","y":270}}}

@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/microscope"},"transform":{"origin":"corner","translation":[0.286,0.0,0.286],"scale":[0.428,0.428,0.428]},"children":{"a":{"parent":"doomsday_decoration:block/microscope"}}}

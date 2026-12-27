@@ -3,10 +3,11 @@
 // Una línea a la vez, abajo, sin tapar la mira ni la barra. Con una cinemática o una pantalla abierta, espera.
 // Dentro de funciones es var (Rhino). drawString es ambiguo: se usa drawWordWrap, que tiene una sola versión.
 var HC = { fila: [], ahora: null, hasta: 0, desde: 0, preg: null, abre: null, cred: null, resto: 0, ult: 0, ANCHO: 260 }
-var HC_I18n = Java.loadClass('net.minecraft.client.resources.language.I18n')
+// Language y no I18n.get, que formatea sin valores y devuelve "Format error" si el texto tiene %s
+var HC_Lingua = Java.loadClass('net.minecraft.locale.Language')
 var HC_Libro = Java.loadClass('net.minecraft.client.gui.screens.inventory.BookViewScreen'), HC_Acceso = Java.loadClass('net.minecraft.client.gui.screens.inventory.BookViewScreen$WrittenBookAccess')
 
-function hcT(k, a) { var t = HC_I18n.exists(k) ? String(HC_I18n.get(k)) : k; return t.replace(/%(1\$)?s/g, a === undefined ? '' : a).replace(/%%/g, '%') }
+function hcT(k, a) { var t = String(HC_Lingua.getInstance().getOrDefault(k)); return t.replace(/%(1\$)?s/g, a === undefined ? '' : a).replace(/%%/g, '%') }
 // los textos de Odell vienen sin su nombre delante
 function hcVoz(k, n) { var t = hcT(k, n); return k.indexOf('apocalypse.story.odell.') == 0 && !/^[^:]{2,18}:/.test(t) ? 'ODELL: ' + t : t }
 function hcAncho(t) { return Number(Client.font.width(String(t))) }

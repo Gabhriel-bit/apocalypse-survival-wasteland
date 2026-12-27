@@ -23,12 +23,12 @@ StartupEvents.registry('block', event => {
     .item(item => {
       item.rarity('epic')
       item.maxStackSize(1)
-      item.tooltip('§7Weaponized Infantry-Tracking Heavy Extermination Rig.')
-      item.tooltip('§bLaunch: §fbuild the 3x3 airframe flat on the ground, then place the core on top.')
-      item.tooltip('§7Center: §fSteel Casing (Mekanism)')
-      item.tooltip('§7Sides: §f4 Blocks of Steel (any mod)')
-      item.tooltip('§7Corners: §f4 Encased Fans (Create)')
-      item.tooltip('§cIt explodes on startup and breaks blocks. Launch it away from your base.')
+      item.tooltip(Text.translate('apocalypse.avisos.weaponized_infantry_tracking_heavy_extermination_rig'))
+      item.tooltip(Text.translate('apocalypse.avisos.launch_build_the_3x3_airframe_flat'))
+      item.tooltip(Text.translate('apocalypse.avisos.center_steel_casing_mekanism'))
+      item.tooltip(Text.translate('apocalypse.avisos.sides_4_blocks_of_steel_any'))
+      item.tooltip(Text.translate('apocalypse.avisos.corners_4_encased_fans_create'))
+      item.tooltip(Text.translate('apocalypse.avisos.it_explodes_on_startup_and_breaks'))
     })
 })
 
