@@ -42,7 +42,7 @@ public final class Pose {
     /** vuelo: cae con los brazos abiertos, que buscan de donde agarrarse. agacha: toca el piso, dobla las rodillas y casi apoya las manos; las piernas las acomoda despues pierna(). */
     public void caida(float vuelo, float agacha, float tiempo) {
         busca(); if (vuelo > .02f) { float s = (float) Math.sin(tiempo * 11), c = (float) Math.cos(tiempo * 9); for (int l = 0; l < 2; l++) { int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; frena(b, vuelo); frena(b + 1, vuelo); gira(b, vuelo * (-38 + 16 * (l == 0 ? s : c)), 0); ladea(b, vuelo * g * (62 + 12 * (l == 0 ? c : s))); gira(b + 1, vuelo * (-26 + 10 * c), 0); } gira(pecho, 8 * vuelo, 0); gira(cuello, 10 * vuelo, 0); }
-        if (agacha > .02f) { raiz[1] -= .36f * agacha; raiz[2] -= .10f * agacha; gira(espina, 24 * agacha, 0); gira(pecho, 18 * agacha, 0); gira(cuello, -16 * agacha, 0); for (int l = 0; l < 2; l++) { int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; frena(b, agacha); frena(b + 1, agacha); gira(b, -46 * agacha, 0); ladea(b, g * 12 * agacha); gira(b + 1, -10 * agacha, 0); } }
+        if (agacha > .02f) { raiz[1] -= .28f * agacha; raiz[2] -= .10f * agacha; gira(espina, 17 * agacha, 0); gira(pecho, 13 * agacha, 0); gira(cuello, -16 * agacha, 0); for (int l = 0; l < 2; l++) { int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; frena(b, agacha); frena(b + 1, agacha); gira(b, -46 * agacha, 0); ladea(b, g * 26 * agacha); gira(b + 1, -10 * agacha, 0); } }
     }
 
     /** Metros que avanza en un ciclo el que anda en cuatro patas. */

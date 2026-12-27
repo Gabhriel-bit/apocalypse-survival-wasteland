@@ -45,8 +45,8 @@ public final class Andar {
 
     /** Cuanto dobla las rodillas al caer de esa altura. Bajar un escalon o un bloque no se nota. */
     public static float golpe(double caida) { return (float) Math.max(0, Math.min(1, (caida - 1.3) / 2.7)); }
-    /** Baja de golpe en dos ticks y se levanta en catorce. */
-    public static float resorte(int t) { if (t < 2) return (t + 1) / 2f; float u = Math.min(1, (t - 1) / 14f); return 1 - u * u * (3 - 2 * u); }
+    /** Baja de golpe en tres ticks y se levanta en catorce. */
+    public static float resorte(int t) { if (t < 3) { float q = (t + 1) / 3f; return q * q * (3 - 2 * q); } float u = Math.min(1, (t - 2) / 14f); return 1 - u * u * (3 - 2 * u); }
 
     public void olvida() { listo = false; }
 

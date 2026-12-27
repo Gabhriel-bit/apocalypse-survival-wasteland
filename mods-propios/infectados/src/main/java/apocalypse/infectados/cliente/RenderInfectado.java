@@ -54,7 +54,7 @@ final class RenderInfectado {
         if (!suelo && viva) { float ac = Mth.clamp(Vida.mezcla(a.acelA, a.acel, pt), -5, 5), cu = Mth.clamp(Vida.mezcla(a.curvaA, a.curva, pt), -9, 9); if (ac < 0) ac *= 1 - .8f * ma[0]; /* frenar lo echa para atras: con el brazo cargado le metia el antebrazo en la cara */ p.gira(espina, ac * 2.6f + agua * 7, -cu * .8f * vi.espejo); p.gira(pecho, ac * 1.6f, -cu * vi.espejo); p.gira(espina, Quien.rasgo(vi.semilla, 20, 9) - 3, Quien.rasgo(vi.semilla, 21, 11) - 5); p.ladea(cuello, (Quien.rasgo(vi.semilla, 22, 21) - 10) * .9f); p.gira(cabeza, Quien.rasgo(vi.semilla, 23, 15) - 7, 0); p.raiz[1] -= Math.max(0, -ac) * .008f; if (agua > .02f) { p.gira(brazoI, -34 * agua, 0); p.gira(brazoD, -40 * agua, 0); } }
         if (vi.tipo != null && !suelo && viva) porte(p, vi, e, tiempo, des);
         if (vi.tipo == null && !suelo && viva && vi.nivel < 3) Gestos.pon(p, per.oficio, tiempo, des, Vida.mezcla(vi.calmaA, vi.calma, pt));
-        if (!suelo && viva) p.caida(Vida.mezcla(a.vueloA, a.vuelo, pt), Vida.mezcla(a.agachaA, a.agacha, pt), tiempo + des);
+        if (!suelo && viva) p.caida(Vida.mezcla(a.vueloA, a.vuelo, pt), Tipos.amortigua(per.oficio) * Vida.mezcla(a.agachaA, a.agacha, pt), tiempo + des);
         float pu = Vida.mezcla(vi.puertaA, vi.puerta, pt); if (pu > .02f) p.mezcla(Datos.CLIPS.get("golpea"), tiempo / Datos.CLIPS.get("golpea").segundos + des, pu, torso);
         if (pu < .5f && viva && (vi.tipo == null || Tipos.golpe(vi.tipo.oficio()) == null)) { p.manotazo(ma[0], ma[1], !Datos.falta(falta, Datos.ANTE_D)); if (!suelo) p.raiz[2] -= .10f * ma[0]; }
         if (!suelo && viva) p.nivela(17, 34, 15);
