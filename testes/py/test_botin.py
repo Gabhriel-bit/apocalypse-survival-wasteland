@@ -22,14 +22,19 @@ _e.loader.exec_module(gb)
 G, R = gb.le_grupos(), gb.le_matriz()
 
 BELICO = {g for g in G if g.startswith(('arma_', 'bala'))} | {'explosivo', 'accesorio'}
-COMER = {'lata', 'seco', 'golosina', 'racion', 'huerta', 'bebida', 'agua', 'caliente'}
-MEDICO = {'cura', 'quirurgico', 'estimulante'}
+COMER = {'lata', 'seco', 'golosina', 'racion', 'huerta', 'bebida', 'agua', 'agua_sucia', 'caliente'}
+MEDICO = {'cura', 'venda', 'quirurgico', 'estimulante'}
 NUNCA = {'heladera': BELICO | {'metal', 'chatarra', 'herramienta', 'combustible', 'papel'}, 'horno': BELICO | MEDICO | {'herramienta', 'combustible', 'papel'},
          'botiquin': BELICO | COMER | {'metal', 'herramienta'}, 'lavarropas': BELICO | COMER | MEDICO, 'cafetera': BELICO | MEDICO,
          'biblioteca': BELICO | COMER, 'papeles': BELICO | COMER | MEDICO, 'tanque': BELICO | COMER | MEDICO, 'cajero': BELICO | COMER | MEDICO,
          'basura': BELICO | MEDICO | {'lata', 'valor', 'herramienta'}, 'computadora': BELICO | COMER | MEDICO, 'cochecito': BELICO, 'buzon': BELICO | COMER}
 VEDADO = re.compile(r'minecraft:(diamond$|totem_of_undying|enchanted_golden_apple|netherite|elytra|ender|blaze|nether_star)|apotheosis|irons_|botania')
 # item -> portões aceitos nas tabelas de baú, airdrop e móvel
+# comida estragada só onde houve comida
+COM_COMIDA = re.compile(r'(heladera|horno|basura|exhibidor|puesto_comida)\b|.*\|(tienda|supermercado)\b|.*\b(comedor|cocina)$')
+# o que tem de aparecer mais do que papel e linha em cada lugar
+PROPRIO = {'hospital': 'descartable venda ficha', 'clinica': 'descartable venda ficha', 'escuela': 'escolar golosina', 'aceria': 'ferreteria estopa chatarra metal',
+           'estacion': 'ferreteria estopa metal repuesto_auto', 'deposito': 'ferreteria estopa metal', 'comisaria': 'ficha bala_policia', 'supermercado': 'envase lata seco bebida'}
 PROJETO = {'alto_forno': 'cap2', 'torre': 'cap2', 'armas_t3': 'cap3', 'mekanism': 'cap3', 'escavadeira': 'cap3', 'oficina': 'cap3', 'reforcador': 'cap3',
            'armas_t4': 'cap5', 'rede_me': 'cap5'}
 
@@ -75,6 +80,61 @@ class Botin(unittest.TestCase):
 
     def test_nada_fora_de_lugar_nem_sem_portao(self):
         self.assertEqual(erros(G, R), [])
+
+    def test_cada_lugar_guarda_o_que_e_dele(self):
+        for lugar, seus in PROPRIO.items():
+            linhas = [v for k, v in R['TABLA'].items() if k.split('|')[-1].split('.')[0] == lugar and not k.startswith('inodoro|')]      # o vaso é igual em todo prédio
+            self.assertGreater(len(linhas), 5, lugar)
+            seu, geral = (sum(v.get(g, 0) for v in linhas for g in gs) for gs in (seus.split(), ('papel', 'trapo', 'chucheria')))
+            self.assertGreater(seu, geral, lugar)
+
+    def test_carne_podrida_so_onde_houve_comida(self):
+        self.assertEqual([k for k, v in R['TABLA'].items() if 'podrido' in v and not COM_COMIDA.match(k)], [])
+        self.assertEqual([g for g, cs in G.items() if g != 'podrido' and any(c['id'] in ('minecraft:rotten_flesh', 'minecraft:poisonous_potato') for c in cs)], [])
+
+    def test_estruturas_do_minecraft_dao_coisa_de_sobrevivente(self):
+        t = gb.tabelas(G, R)
+        self.assertGreater(len(R['BAUS']), 40)
+        for k, v in R['BAUS'].items():
+            alvo = t[k]['pools'][0]['entries'][0]['name']
+            self.assertIn(alvo, t, k)
+            if ':archaeology/' in k:      # o pincel tira uma coisa só, sem portão que a deixe vazia
+                self.assertEqual((v[0], t[k]['type'], len(t[alvo]['pools']), t[alvo]['pools'][0]['rolls']), ('@', 'minecraft:archaeology', 1, 1), k)
+                self.assertTrue(all(not c['portao'] for c in G[v[1:]]), k)
+        for k, v in R['TABLA'].items():      # os cofres novos não têm arma, bala nem remédio forte
+            if k in ('cofre|' + n for n in ('aldeia', 'oficio', 'oficina_de_papel', 'capela', 'navio', 'ruina')):
+                self.assertEqual(set(v) & (BELICO | MEDICO | {'bebida', 'agua', 'caliente'}), set(), k)
+
+    def test_fragmento_de_eco_sai_como_no_jogo(self):
+        # o jogo: 5 a 10 sorteios, peso 4 de 86, 1 a 3 fragmentos. Sem ele não há bússola de recuperação
+        p = gb.tabelas(G, R)['minecraft:chests/ancient_city']['pools'][1]
+        eco, nada = p['entries']
+        self.assertEqual((eco['name'], eco['weight'], nada['type'], nada['weight']), ('minecraft:echo_shard', 4, 'minecraft:empty', 82))
+        self.assertEqual([(x['min'], x['max']) for x in (p['rolls'], eco['functions'][0]['count'])], [(5, 10), (1, 3)])
+
+    def test_moveis_novos_nao_mexem_nos_totais(self):
+        # o que conta nos totais só sai da cama do dormitório (descontado da cômoda) e do vaso das casas (descontado da cozinha).
+        # os dois só nas linhas de 'casa': um prédio, com linhas próprias ou não, nunca as usa
+        contam = BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria', 'cambio', 'herramienta', 'golpe', 'electro', 'electrico', 'luz', 'campo', 'escolar'}
+        novos = set('inodoro lavabo banera cartelera diario colchon camilla balde peluche maniqui parrilla cortadora'.split())
+        self.assertLessEqual(novos, set(R['TIPO'].values()))
+        for k, v in R['TABLA'].items():
+            if k.split('|')[0] in novos:
+                self.assertEqual(set(v) & contam, {'colchon|casa.dormitorio': {'cura', 'golpe'}, 'inodoro|casa': {'agua_sucia'}}.get(k, set()), k)
+        self.assertEqual(R['TABLA']['inodoro|casa']['agua_sucia'], 50)
+        self.assertEqual({k: v['bebida'] for k, v in R['TABLA'].items() if k in ('heladera', 'alacena|cocina', 'escritorio', 'valija')},
+                         {'heladera': 92, 'alacena|cocina': 55, 'escritorio': 21, 'valija': 50})
+        self.assertLessEqual(R['TABLA']['cajonera|dormitorio']['cura'], 11)
+        self.assertLessEqual(R['TABLA']['colchon|casa.dormitorio']['cura'], 14)
+        self.assertEqual(sum(b.startswith('minecraft:') and b.endswith('_bed') for b in R['TIPO']), 16)
+
+    def test_bau_vazio_so_ganha_coisa_de_pouco_valor(self):
+        linhas = {k: v for k, v in R['TABLA'].items() if k.startswith('barril|')}
+        self.assertEqual(sorted(linhas), ['barril|aldeia', 'barril|casa', 'barril|deposito', 'barril|loja'])
+        for k, v in linhas.items():
+            self.assertEqual(set(v) - gb.COMUM, set(), k)
+            self.assertEqual(set(v) & (BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria'}), set(), k)      # nem peça
+            self.assertLess(sum(v.values()), 500, k)      # duas rolagens: uma coisa por barril, em média menos
 
     def test_a_revisao_pega_o_que_deve(self):
         for estraga, texto in ((lambda g, r: r['TABLA']['heladera'].update(arma_corta=5), 'fora de lugar'), (lambda g, r: g['arma_militar'][0].update(portao=''), 'sem portão'),

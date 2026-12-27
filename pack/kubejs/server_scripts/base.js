@@ -13,13 +13,15 @@ function bsClave(p) { return (typeof hwGrupo == 'function' && hwGrupo(p)) || Str
 // { k, x, y, z } de la base de este jugador, o null si no tiene cama en el mundo
 BS.de = p => { var r = p.getRespawnPosition(); return r == null || String(p.getRespawnDimension().location()) != 'minecraft:overworld' ? null : { k: bsClave(p), x: Number(r.getX()), y: Number(r.getY()), z: Number(r.getZ()) } }
 BS.gente = (s, k) => PS.orden.filter(id => { var q = PS.dato(s, id); return !q.m && (q.base == k || q.va_base == k) })
+// los pies de una cama, según hacia dónde mira. Por nombre: en un servidor los métodos de Direction no se ven desde KubeJS
+BS.PIES = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }
 // camas bajo techo cerca, sin contar las de los jugadores
 BS.camas = (s, b) => {
   var lv = s.overworld(), n = 0, x, y, z, p, t, f, suya = {}
   s.players.forEach(p => { var r = BS.de(p); if (r) suya[r.x + ',' + r.y + ',' + r.z] = 1 })
   for (x = -BS.R; x <= BS.R; x++) for (z = -BS.R; z <= BS.R; z++) for (y = -4; y <= 4; y++) {
     p = new PS_Pos(b.x + x, b.y + y, b.z + z); t = lv.getBlockState(p); if (!(t.getBlock() instanceof PS_Cama) || String(t.getValue(PS_Cama.PART)) != 'head' || lv.canSeeSky(p)) continue
-    f = t.getValue(PS_Cama.FACING); if (suya[(b.x + x) + ',' + (b.y + y) + ',' + (b.z + z)] || suya[(b.x + x - Number(f.getStepX())) + ',' + (b.y + y) + ',' + (b.z + z - Number(f.getStepZ()))]) continue
+    f = BS.PIES[String(t.getValue(PS_Cama.FACING))]; if (suya[(b.x + x) + ',' + (b.y + y) + ',' + (b.z + z)] || suya[(b.x + x - f[0]) + ',' + (b.y + y) + ',' + (b.z + z - f[1])]) continue
     n++
   }
   return n
@@ -44,7 +46,8 @@ Object.keys(BS.OFICIO).forEach(id => { SC.alHablar(id, (s, p, agachado) => {
   no = b ? BS.caben(s, b, id) : 'nobeds'
   if (no) { PS.dice(s, p, id, [BA + no]); return true }
   o = EN.pregunta(p, 'base_' + id, BA + 'ask', BA + 'come', BA + 'not_now', agachado); if (o !== 0) return true
-  ;[id, BS.CON[id]].forEach(x => { if (x && !PS.dato(s, x).m) { PS.dato(s, x).va_base = k; PS.dato(s, x).partio = PS.dia(s); PS.sigue(s, x, p) } })
+  // si estaba de visita, deja de estarlo: ahora viene a quedarse
+  ;[id, BS.CON[id]].forEach(x => { if (x && !PS.dato(s, x).m) { var n = PS.dato(s, x); n.va_base = k; n.partio = PS.dia(s); ['visita', 'v_dia', 'v_de', 'v_dio', 'sale'].forEach(c => { delete n[c] }); PS.sigue(s, x, p) } })
   PS.dice(s, p, id, [BA + 'go_' + id + '_1']); return true
 }) })
 SC.tick.base = (s, n) => {

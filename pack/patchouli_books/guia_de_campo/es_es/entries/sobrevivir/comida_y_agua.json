@@ -42,7 +42,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Mira la estación.$() Fuera de temporada, los cultivos crecen más lento. Pasa el cursor sobre las semillas para ver cuándo crecen mejor."
+      "text": "$(li)$(l)Mira la estación.$() Fuera de temporada, los cultivos crecen más lento. Pasa el cursor sobre las semillas para ver cuándo crecen mejor.$(li)$(l)Una estación dura 21 días:$() tres hordas.$(li)$(l)La lluvia te moja y te enfría.$() Bajo techo te secas."
     },
     {
       "type": "patchouli:text",

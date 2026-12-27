@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class GestosTest {
+    @org.junit.jupiter.api.BeforeAll static void abre() { Datos.carga(); }
     private static Pose quieto() { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .3f); return p; }
     private static float dif(Pose a, Pose b, int h) { float d = 0; for (int k = 0; k < 4; k++) d += a.q[h * 4 + k] * b.q[h * 4 + k]; return (float) Math.toDegrees(2 * Math.acos(Math.min(1, Math.abs(d)))); }
 

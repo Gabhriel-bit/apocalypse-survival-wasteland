@@ -216,7 +216,18 @@ function carrega(arquivos, opcoes) {
     // valor de qualquer nome do topo dos scripts (const e let também)
     v: nome => vm.runInContext(nome, contexto),
     roda: codigo => vm.runInContext(codigo, contexto),
-    dispara: (ev, evento, filtro) => (ouvintes[ev] || []).filter(o => o.filtro === null || filtro === undefined || o.filtro === filtro).forEach(o => o.fn(evento)),
+    // como no KubeJS: event.cancel() corta a função ali mesmo, e os outros ouvintes do evento não rodam
+    dispara: (ev, evento, filtro) => {
+      const cancela = evento && evento.cancel, SAIDA = {}
+      if (typeof cancela === 'function') evento.cancel = (...a) => { cancela.apply(evento, a); throw SAIDA }
+      try {
+        ;(ouvintes[ev] || []).filter(o => o.filtro === null || filtro === undefined || o.filtro === filtro).forEach(o => o.fn(evento))
+      } catch (e) {
+        if (e !== SAIDA) throw e
+      } finally {
+        if (typeof cancela === 'function') evento.cancel = cancela
+      }
+    },
     // Math.random devolve os números da lista, em ordem (o último se repete)
     sorteio: lista => {
       let i = 0

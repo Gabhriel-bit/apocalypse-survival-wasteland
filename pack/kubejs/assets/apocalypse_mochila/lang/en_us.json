@@ -15,6 +15,8 @@
  "hud.apocalypse.air": "Running out of air",
  "hud.apocalypse.air.sub": "Swim up",
  "key.apocalypse.belt": "Look at belt (tap: flashlight)",
+ "key.apocalypse.stats": "Player Statistics",
+ "key.apocalypse.attributes": "Class and Attributes",
  "key.categories.apocalypse": "Apocalypse Survival",
  "curios.identifier.tool_belt": "Tool Belt",
  "hud.apocalypse.flashlight": "Light draws eyes. Choose when.",

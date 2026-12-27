@@ -8,5 +8,5 @@ if (global.HIST) global.HIST.mision({ id: 'sec_polka', tipo: 'secundaria', titul
     elige: [{ texto: PK + 'play', pone: { polka: 'oye' }, dice: [PK + 'play_pickering_1', PK + 'play_pickering_2'] }, { texto: PK + 'wait', pone: { polka: 'espera' }, dice: [PK + 'wait_pickering_1'] }] },
   { id: 'polka_clicks', pide: 'polka_ask', si: { hecho: 'a2_clics' }, cuando: { habla: 'pickering' }, dice: [PK + 'clicks_pickering_1', PK + 'clicks_pickering_2'] },
   { id: 'polka_whole', pide: 'polka_ask', si: { hecho: 'a8_pickering' }, cuando: { habla: 'pickering' }, pregunta: PK + 'whole',
-    elige: [{ texto: PK + 'all', pone: { polka_fin: 'entera' }, dice: [PK + 'all_after', PK + 'all_pickering_1'] }, { texto: PK + 'enough', pone: { polka_fin: 'no' }, dice: [PK + 'enough_pickering_1'] }], da: [['kubejs:field_radio', 1]] }
+    elige: [{ texto: PK + 'all', pone: { polka_fin: 'entera' }, dice: [PK + 'all_after', PK + 'all_pickering_1'] }, { texto: PK + 'enough', pone: { polka_fin: 'no' }, dice: [PK + 'enough_pickering_1'] }], da: [['nolandoapocalypse:radio', 1]] }
 ] })

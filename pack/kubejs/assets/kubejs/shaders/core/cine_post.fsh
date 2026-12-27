@@ -7,8 +7,8 @@ uniform sampler2D Hud;   // o mundo com interface
 uniform vec4 Mezc;    // x peso da cena, y peso da interface, z escurecimento do mundo, w quanto entraram as faixas (0..1)
 uniform vec4 Pant;    // xy tamanho, z tempo, w fade (0 preto)
 uniform vec4 Acab;    // x brilho, y vinheta, z grão, w proporção das faixas (0 = sem faixas)
-uniform vec4 Ojos;    // x abertura das pálpebras (1 = sem pálpebras), y desfoque em pixels, z dessaturação, w 0
-uniform vec4 Papel;   // x quanto ficam os objetos da cena sobre o mundo, y desfoque do mundo em pixels, z quanto escurece, w 0
+uniform vec4 Ojos;    // x abertura das pálpebras (1 = sem pálpebras), y desfoque em pixels, z dessaturação, w quanto se desfoca o que não se olha (pixels; só se a cena guarda a distância na transparência)
+uniform vec4 Papel;   // x quanto ficam os objetos da cena sobre o mundo, y desfoque do mundo em pixels, z quanto escurece, w distância focada (10 m = 1)
 in vec2 uv;
 out vec4 fragColor;
 float azar(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -33,6 +33,11 @@ void main() {
     if (Ojos.y > 0.05) {
         vec3 s = c; float n = 1.0;
         for (int i = 0; i < 40; i++) { float a = float(i) * 2.39996, r = sqrt((float(i) + 0.5) / 40.0) * Ojos.y; s += im(uv + vec2(cos(a), sin(a)) * r * px).rgb; n += 1.0; }
+        c = s / n;
+    }
+    if (Ojos.w > 0.05) {       // foco: cada ponto junta os vizinhos que estão tão fora de foco que chegam até ele; assim o nítido não se derrama
+        float d0 = texture(Escena, uv).a, c0 = clamp(abs(d0 - Papel.w) / max(d0, 0.06) * 1.25 - 0.18, 0.0, 1.0); vec3 s = c; float n = 1.0;
+        for (int i = 0; i < 32; i++) { float a = float(i) * 2.39996, r = sqrt((float(i) + 0.5) / 32.0); vec4 q = texture(Escena, uv + vec2(cos(a), sin(a)) * r * Ojos.w * px); float k = clamp(abs(q.a - Papel.w) / max(q.a, 0.06) * 1.25 - 0.18, 0.0, 1.0); if (q.a > d0 + 0.01) k = min(k, c0); k = smoothstep(r - 0.15, r + 0.05, k); s += q.rgb * k; n += k; }
         c = s / n;
     }
     if (Acab.x > 0.0) {

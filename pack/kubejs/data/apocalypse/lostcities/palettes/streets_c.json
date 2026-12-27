@@ -1,5 +1,6 @@
 {
  "palette": [
+  {"char": "~", "block": "minecraft:structure_void"},
   {
    "char": "Ā",
    "block": "minecraft:cracked_stone_bricks"
@@ -30,7 +31,7 @@
   },
   {
    "char": "Ĉ",
-   "block": "minecraft:grass"
+   "block": "minecraft:grass[]"
   },
   {
    "char": "ĉ",

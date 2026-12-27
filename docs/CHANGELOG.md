@@ -3,6 +3,181 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
+## 26.12.8.0 — beta (em desenvolvimento)
+
+Branch `release/26.12.8.0`, aberta a partir da 26.12.7.0. Dois mods novos: playerAnimator e Not Enough
+Animations. Mais um feito para o pack: `infectados`.
+Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jogo nem em servidor está em cada PR.
+
+### Abertura e história
+- Nova abertura: você chega no ônibus da Route 9, escolhe quem é entre as pessoas a bordo e acorda em Larkin (#89, #90).
+- **A classe se escolhe uma vez só, no ônibus**; os 3 pontos de extras se gastam logo depois. Em mundo antigo, quem já tem
+  classe não é perguntado de novo.
+- *The Last Watch*, na primeira meia-noite, e *The Tone*, na primeira noite de horda de cada jogador (#89, #91).
+- História "The Seventh Night": dez atos com seis decisões, em grupo ou sozinho, com capítulo próprio no livro. Quem você ajuda
+  vem ajudar nas noites do Último Amanhecer (#60, #88).
+- Os pontos da história ficam no móvel certo dentro dos prédios novos (#123).
+- Oito missões secundárias, com capítulo próprio no livro. Os sobreviventes salvos podem morar na sua base, trabalhar e receber
+  visitas (#95, #96).
+- Os moradores do vale têm aparência própria, rotina de dia e de noite e se escondem na noite da horda (#56, #82).
+- Ônibus de abertura com mais vida: gente que reage, chuva, carros na estrada e coisas para descobrir. Em PC fraco passa sozinho a
+  uma versão leve (#128).
+- As filas de Larkin têm gente de pé, e elas mudam conforme a história (#133).
+- A classe e os 3 pontos de extras se escolhem só dentro do ônibus; a tela antiga não aparece mais ao entrar num mundo. Quem vem de um
+  mundo antigo sem classe escolhe e volta para onde estava (#163).
+- As pessoas da história passam de uma pose a outra sem saltos, não se assustam com quem está de pé e fogem de qualquer monstro,
+  não só de zumbis (#130, #134).
+
+### Mundo e mapa
+- Mundo novo: o vale Harrow Basin, com estradas, a cidade de Larkin, placas e som por lugar. Explosões e meteoritos ao acaso
+  não caem em Larkin. O que já foi gerado num mundo antigo não muda (#76).
+- Mapa de papel em três folhas e um GPS. O minimapa agora se conquista na história: GPS do exército no ato 6 e a placa de um drone
+  no ato 8. Quem já jogava continua com o dele. A pilha de rádio do GPS se faz
+  na bancada (#76, #101, #117).
+- Prédios em ruínas com paredes gastas, entulho, fios soltos e veículos queimados (#66).
+- Objetos de rua no tamanho real: contêineres, carretas, árvores secas, postes, placas, folhas e poças (#83).
+- Ruas das cidades com barricadas, contêineres, bloqueios do exército, postes com fio de verdade, placas, folhas e lixo. Um carro
+  ainda passa onde passava (#103).
+- Larkin virou uma cidade de verdade: ruas com nome, prédios com interior mobiliado, linha de trem e placas. A siderúrgica de
+  Vandermark e a estação de trem entram no mapa. As outras cidades são menos e maiores, com casas no campo, e cada cômodo tem
+  os seus móveis para saquear. Só em terreno novo (#113).
+- O mapa de papel segue as ruas de verdade dentro das cidades. Ruas e paredes com menos ferrugem e mais folhas, poças e papéis;
+  cada região com o seu chão. O cálculo do vale ao criar o mundo foi dividido em passos menores (#114).
+- Móveis e carros abandonados no tamanho real; as mesas dos prédios têm 75 cm (#65).
+- **A chuva agora vale de verdade:** molha, esfria, abafa o barulho para os zumbis e vira neve no inverno. Cada estação dura 21
+  dias, três hordas; o ano tem 84 dias (#122).
+- Dez cenas de estrada com seis variantes cada: carros parados, acampamentos, bloqueio do exército, covas. Só em mundo novo
+  (#116, #129).
+- O mapa de papel mostra prisão, escola, parque de diversões e bairros soltos onde eles nasceram, a Route 9 pelas ruas de Larkin, e
+  ganha notas à mão quando você vê uma ponte cortada, um prédio caído ou uma zona limpa. Só em mundo novo (#129).
+- Ruas, quintais e praças de Larkin sem os cubos de grama e de musgo que fechavam a passagem: agora é mato baixo. Só em terreno
+  novo (#180).
+- Larkin e os lugares marcados no mapa não aparecem mais engolidos por crateras. Só em terreno novo (#184).
+- Os nomes das ruas e dos prédios de Larkin não se cobrem mais no mapa de papel, e as abas não tapam o folheto (#177).
+- Sirenes nos postes das cidades avisam quando um tornado se forma por perto. Só em terreno novo (#124).
+- A mina No. 9 agora é um lugar de verdade, com torre, superfície e seis níveis embaixo da terra. Em mundos já explorados, só
+  aparece onde ninguém passou (#140).
+- O mundo novo começa na praça de Larkin, em chão firme e sem monstro ao lado. Quem renasce sem cama volta para lá, e a cidade tem
+  uma torre de rádio só (#144).
+- A beira das estradas muda com a região: horta em Larkin, escória em Vandermark, lama em Landing, carvão em Cinder Gap. Os postos
+  do exército têm placas próprias. Só em terreno novo (#136).
+
+### Saque
+- Móveis, carros e corpos podem ser revistados, e o que sai depende do lugar e do cômodo (#84).
+- Peças avançadas e Blueprints só saem dos baús quando o jogador chega ao capítulo delas; itens mágicos ficaram raros (#84).
+- Carros, motos e caminhonetes já revistados ficam com a porta, o capô ou o porta-malas aberto (#111).
+- Cada lugar guarda o que é dele: peças na oficina, curativos no hospital, livros na escola. O total por casa fica quase igual (#115).
+- Dá para revistar também vaso, pia, banheira, camas, quadros de aviso e outros móveis, e as mesas e aparelhos baixos dos prédios
+  novos (#135, #137).
+- Baús de minas, aldeias, naufrágios e outras estruturas do Minecraft dão coisa de sobrevivente, e não mais sela, esmeralda ou livro
+  encantado. Barris e baús vazios do mapa podem ter uma coisa pequena (#121).
+- O Eternal Heart sai em 10 de cada 100 baús da cabana abandonada; antes saía em todos (#125).
+
+### Armas e ferramentas
+- **26 armas repetidas ou fora de lugar saíram das receitas e do JEI.** Quem já tem uma fica com ela. A AK SOPMOD agora é feita a
+  partir da AK-47 do TaCZ (#105).
+- Três ferramentas novas: fita adesiva, extintor de mão e regador (#110).
+- Onze ferramentas e espadas do Minecraft com modelo 3D moderno: machado de bombeiro, facão, picareta de obra. Nome, dano e
+  receita iguais (#120).
+
+### Zumbis
+- Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
+  novos (#102).
+- **Cabeça, braços e pernas dos zumbis comuns reagem no lugar do tiro e podem cair.** Mirar na cabeça mata antes; sem uma perna
+  ele fica mais lento, e sem um antebraço bate mais fraco. O sangue se reduz ou desliga em `config/infectados-client.toml`, e o
+  servidor pode desligar a perda de partes em `config/infectados-common.toml` (#102).
+- War Drone: os rotores aceleram de verdade ao ligar, e o robô se inclina para onde voa (#131).
+- Prédio infestado: os avisos saem no idioma de cada jogador e dizem que é preciso limpar o prédio para abrir os baús. Ao clicar num
+  baú trancado aparece quantos infectados faltam.
+- Mirar na cara do zumbi conta como tiro na cabeça também com o corpo novo. Em troca, ele enxerga de um pouco mais baixo e pode
+  não ver por cima de algo de um metro e meio (#142).
+
+### Tablet, livro e grupo
+- Guia de campo: livro dentro do jogo com o básico para sobreviver, entregue pela primeira quest (#104).
+- Field Tablet: cada jogador começa com um, com o próximo objetivo, a história e a posição do grupo (#75).
+- Livro de quests com a tela do tablet, avanço do capítulo e legenda. O progresso não muda (#77).
+- Entrar num grupo, sair dele ou ser expulso não apaga mais quests concluídas (#74).
+
+### Defesa
+- Sacos de areia, Hesco, cavalo de frisa e arames: receita, desgaste pelos zumbis e conserto. Tranca de porta (#85).
+- **A sentinela do SecurityCraft agora gasta munição do TaCZ**, tirada do contêiner que está embaixo. Ninho de metralhadora com
+  a Browning e aviso de torreta sem munição ou sem energia (#86).
+- Drone de reconhecimento com câmera, bateria e barulho (#87).
+- Torre de Monitoramento: o filtro Mutant reconhece todos os mobs do Mutants & Zombies, e a mira não passa de um mundo para
+  outro (#68, #80).
+
+### Aparência
+- Armaduras com volume em sete níveis, de roupa remendada a traje antibomba, e nove escudos (#70).
+- Fornos, bancada, lampião, tocha e prensa de munição com modelo novo; cada Blueprint tem o próprio desenho (#71).
+- Comidas, bebidas, remédios, materiais, metais e ferramentas com modelo 3D próprio, no tamanho real (#63, #69, #72).
+- Em terceira pessoa dá para ver recarga, golpes, comida e mapa na mão, curativo, portas e móveis (#64, #78).
+- HUD no clima do pack: vida, água e comida são um coração, um cantil e um pedaço de carne. `/heartbeat off` tira o
+  movimento (#62, #67).
+- Inventário em forma de mochila, que muda com a que está nas costas, e baús e botões da mesma lona. Saem da tela o painel de
+  dias, as barras de armadura, ar e experiência e os indicadores de temperatura: viram avisos. A lista do JEI só aparece ao
+  buscar (#98).
+- Telas de personagem, extras, atributos e estatísticas na mesma lona (#100).
+- Tablet, livro e mochila se sujam de barro e sangue, e se limpam com água. `/grime` ajusta ou desliga (#107).
+- Cinto de aparelhos com rádio, Geiger, relógio, bússola, lanterna e amuleto (tecla N) (#98).
+- Telas do AE2, Create, TaCZ, caixas de loot e barris limitados no estilo do pack (#57).
+- As seis músicas tocam no mesmo volume (#73). Os sons de cada zona não estalam na repetição (#97).
+- Armas de golpe com som próprio para cada material, fornos com som de acender, trabalhar e apagar, e barulho ao quebrar móveis
+  (#106). Sons do ônibus de abertura com volume parelho e sem corte seco (#108).
+
+### Textos
+- Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
+  Monitoramento continua em inglês (#59, #93).
+- Itens do pack com nome em português e espanhol, e armaduras também nos outros países (#58, #61).
+
+### Correções
+- Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
+- Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).
+- Laboratório Zero: a arena não se perde mais quando o jogador chega antes do terreno; mundos com a arena perdida se consertam
+  sozinhos. Sair e voltar no meio da luta não cria um segundo Patient Zero (#79).
+- O jogo solta a memória do mundo anterior ao sair dele (#68).
+- O SecurityCraft não escreve mais um anúncio no chat ao entrar no mundo (#143).
+- O sinalizador da Última Aurora e o protocolo do nível 6 voltam a funcionar; antes o clique não fazia nada (#148).
+- Os 277 blocos de rua e da barraca militar (contêineres, postes, placas, luminárias) soltam material ao quebrar; antes não
+  soltavam nada (#152).
+- **A história volta a avançar sozinha:** com os dias, ao chegar aos lugares e com os eventos. O livro marca os passos feitos (#165).
+- O filtro de mutantes da torre de monitoramento mostra os mutantes (#147).
+- As armas de golpe voltam a ter som próprio ao acertar um corpo; antes todos os sons de arma se desligavam no terceiro golpe (#159).
+- Ao descer do ônibus o jogador acorda na parada de Larkin de verdade também em mundo novo, e o jogo volta a saber a altura do chão nas
+  cidades (#161, #183).
+- O jogo não trava mais por meio segundo a cada segundo por causa da missão da Route 9, e os três lugares dela ficam na estrada, não
+  no centro de Larkin. Eli Dace acha as paradas dele e os encontros não acontecem mais dentro dos povoados (#160).
+- A fita de polca dá o prêmio, os moradores conseguem se mudar para a sua base e o viajante do terraço não fica dentro da
+  caminhonete (#164).
+- A cena de abertura não começa no meio de uma luta, protege também quem está pegando fogo, e a tela de classe espera o ônibus
+  chegar. O extintor na mão volta a apagar o fogo do jogador (#153).
+- As pessoas do vale e as das filas de Larkin voltam a aparecer; os personagens olham para você, dormem na cama e reagem a golpes
+  (#167, #170).
+- O drone de reconhecimento decola, e a câmera segue o mouse (#171).
+- Os botões de estatísticas e de classe voltam a aparecer no inventário, e ganham tecla própria: Alt+L e Alt+K (#168).
+- Em mundo novo, o telefone, as pessoas e as marcas da história ficam na parada de Larkin, e não longe dela; o mesmo vale para a
+  escola, o hospital e os outros lugares. Mundos onde isso já tinha saído errado se corrigem, se ninguém jogou ali ainda (#179).
+- O nome do mod não sai mais em cima do nome do item nas receitas do Round Assembler (#169).
+- A tecla M sem mapa lido mostra um aviso em vez de uma tela preta (#144).
+- Em terreno novo não há mais lagos de lava no meio das ruas nem embaixo dos prédios, as rampas e pontes largas têm o mesmo asfalto
+  das ruas, e as avenidas não têm mais terra e grama por cima (#190, #191, #193).
+- Quem usa o painel de uma torre de rádio antes das missões anteriores não fica mais com a missão *Radio tower* presa. Quem já ficou
+  preso também a cumpre (#199).
+- Larkin nasce inteira em quase todos os mundos novos, com a praça e a parada, e cada quarteirão num nível só (#197).
+- Na parada e na praça de Larkin não nascem mais infectados ao seu lado: o jogo tratava os dois lugares como prédios
+  infestados (#217).
+- Um mundo criado logo depois de outro, sem fechar o jogo, não nasce mais com as ruas e as cidades do anterior (#216). Os que já
+  nasceram assim não se consertam.
+- Não há mais pedras flutuando sobre as ruas e a praça. Só em terreno novo (#215).
+- Nenhuma estação de trem nasce mais em cima da parada, da praça nem dos outros prédios de Larkin. Só em mundo novo (#219).
+- Ruínas, torres e prédios de outros mods não nascem mais em cima de Larkin (#219).
+- Não sobram mais blocos escuros soltos nas ruas em cima de poças, carros e parquímetros. Só em terreno novo (#219).
+- Em alguns mundos a mina do ato 9 ficava sem edifício (#219).
+- Corrigida a causa mais provável de uma queda rara ao entrar num mundo: os mods agora carregam um de cada vez (#222).
+- As ruas de Larkin não têm mais crateras em mundos de deserto, selva ou neve. Só em terreno novo (#228).
+
+### Para quem desenvolve
+- `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
+
 ## 26.12.7.0 — beta (em desenvolvimento)
 
 Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
