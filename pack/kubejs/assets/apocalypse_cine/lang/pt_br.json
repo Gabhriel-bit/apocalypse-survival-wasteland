@@ -1,0 +1,17 @@
+{
+ "cine.seventh_night.key_space": "ESPAÇO",
+ "cine.seventh_night.last_watch.ack": "> RECEBIDO.",
+ "cine.seventh_night.last_watch.call": "CHAMADA PRIORITÁRIA - AGUARDANDO RESPOSTA",
+ "cine.seventh_night.last_watch.june_1": "JUNE: Aqui é Larkin. Estou te ouvindo. Você não está só.",
+ "cine.seventh_night.last_watch.june_2": "JUNE: Foi a última vez. Você tem sete noites.",
+ "cine.seventh_night.last_watch.s_cloth": "[Casacos roçam, todos ao mesmo tempo]",
+ "cine.seventh_night.last_watch.s_cut": "[O tom para]",
+ "cine.seventh_night.last_watch.s_lamp": "[A lâmpada queima]",
+ "cine.seventh_night.last_watch.s_steps": "[Passos no cascalho]",
+ "cine.seventh_night.last_watch.s_tone": "[Três notas iguais e uma grave]",
+ "cine.seventh_night.paint.panel_name": "REDE DE ALERTA DE HARROW BASIN",
+ "cine.seventh_night.paint.panel_test": "TESTE A CADA 7ª NOITE, 00:00",
+ "cine.seventh_night.skip": "Segure %s para pular",
+ "cine.seventh_night.title": "HARROW BASIN",
+ "cine.seventh_night.title_day": "DIA 0   00:00"
+}
