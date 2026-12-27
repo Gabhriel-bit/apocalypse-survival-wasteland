@@ -90,11 +90,23 @@ class Arquivos(unittest.TestCase):
 
     def test_nomes_dos_mods_nos_dois_idiomas(self):
         """móveis e carros das ruas, enlatados e curativos: o que tem nome em português tem em espanhol, com os mesmos %s"""
-        for ns in ('doomsday_decoration', 'legendarysurvivaloverhaul', 'mutantszombies', 'rationcraft'):
+        for ns in ('doomsday_decoration', 'ftblibrary', 'legendarysurvivaloverhaul', 'mutantszombies', 'rationcraft'):
             es, pt = (json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json'))) for i in ('es_es', 'pt_br'))
             with self.subTest(ns):
                 self.assertEqual(sorted(set(es) ^ set(pt)), [])
                 self.assertEqual([k for k in es if not es[k].strip() or re.findall('%+s?', es[k]) != re.findall('%+s?', pt[k])], [])
+
+    def test_apotheosis_em_espanhol(self):
+        """prefixos do saque, gemas e avisos de chefe: o mod não tem espanhol; um "%" solto vira "Format error" """
+        es = json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', 'apotheosis', 'lang', 'es_es.json')))
+        for k in ('info.apotheosis.boss_spawn', 'affix.apotheosis:durable', 'affix.apotheosis:durable.suffix', 'rarity.apotheosis:mythic', 'socket.apotheosis.empty'):
+            self.assertTrue(es.get(k, '').strip(), k)
+        sufixos = [k for k in es if re.match(r'affix\.apotheosis:.*\.suffix$', k)]
+        self.assertTrue(sufixos)
+        self.assertEqual([k for k in sufixos if k[:-7] not in es], [])      # todo sufixo tem o prefixo do mesmo afixo
+        self.assertEqual([k for k, v in es.items() if not v.strip() or '%' in re.sub(r'%(?:\d+\$)?[sd]|%%', '', v)], [])
+        # o nome do objeto vem antes do prefixo: "Espada feroz", não "feroz Espada"
+        self.assertEqual(es['misc.apotheosis.affix_name.two'], '%2$s %1$s')
 
     def test_cada_infectado_tem_um_nome_so(self):
         """missão, história, amostra e aviso de morte dizem o mesmo nome que aparece em cima do infectado"""

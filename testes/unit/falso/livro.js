@@ -25,8 +25,18 @@ ForgeEvents = { onEvent: function (n, f) { if (n.indexOf('Render$Pre') > 0) PINT
 LAPIZ.drawWordWrap = function (f, t, x, y, w, c) { LLAM.push(['t', x, y, t.getString(), c]) }
 
 var CAPS = []
-function Capitulo(id, tit, qs) { this.id = id; this.tit = tit; this.qs = qs; CAPS.push(this) }
-var ARCHIVO = { selfTeamData: { isChapterPinned: function () { return FIJADA }, isCompleted: function (o) { return !!HECHAS[o.id] } }, getVisibleChapters: function () { return new Lista(CAPS) } }
+function Capitulo(id, tit, qs) { var c = this; this.id = id; this.tit = tit; this.qs = qs; CAPS.push(this); qs.forEach(function (q) { arma(q, c) }) }
+// quest do FTB: deps e etapa saem pelo NBT de writeData, como no mod; oculta = escondida até cumprir as dependências
+function arma(q, cap) {
+  q.getChapter = function () { return cap }; q.getCodeString = function () { return q.id }
+  q.getRewards = function () { return new Lista(q.etapa ? [{ writeData: function (t) { t.d.stage = q.etapa } }] : []) }
+  q.writeData = function (t) { t.d.dependencies = q.deps || [] }
+}
+function Etiqueta() { this.d = {} }
+Etiqueta.prototype = { getString: function (k) { return this.d[k] || '' }, getList: function (k) { var a = this.d[k] || []; return { size: function () { return a.length }, getString: function (i) { return a[i] } } } }
+CLASES['net.minecraft.nbt.CompoundTag'] = Etiqueta
+var FIJAS = [], ARCHIVO = { selfTeamData: { isChapterPinned: function () { return FIJADA }, isCompleted: function (o) { return !!HECHAS[o.id] }, canStartTasks: function (o) { return (o.deps || []).every(function (d) { return HECHAS[d] }) }, isQuestPinned: function (j, id) { return FIJAS.indexOf(id) >= 0 }, getPinnedQuestIds: function () { return { isEmpty: function () { return FIJAS.length == 0 } } } }, getAllChapters: function () { return new Lista(CAPS) }, getVisibleChapters: function () { return new Lista(CAPS) } }
+CLASES['dev.ftb.mods.ftbquests.client.ClientQuestFile'] = { INSTANCE: ARCHIVO }
 Capitulo.prototype = { getTitle: function () { return new Texto(this.tit) }, getQuests: function () { return new Lista(this.qs) }, getQuestFile: function () { return ARCHIVO } }
 function Libro(W, H, cap) {
   Wid.call(this, null, 'QuestScreen'); this.width = W; this.height = H; this.zoom = 16; this.cap = cap; this.vista = false
@@ -36,7 +46,7 @@ function Libro(W, H, cap) {
 }
 Libro.prototype = Object.create(Wid.prototype)
 Libro.prototype.titulos = function () { var i, w; this.lista.ws.a = []; for (i = -1; i < CAPS.length; i++) { w = new Wid(this.lista, 'ChapterButton'); w.t = new Texto(i < 0 ? 'Campaign: Project Lazarus' : CAPS[i].tit); this.lista.ws.a.push(w) } this.lista.setPosAndSize(FIJADA ? 0 : -150, 0, 150, this.height) }
-Libro.prototype.sel = function (cap) { var p = this.questPanel; this.cap = cap; p.ws.a = cap.qs.map(function (q) { var w = new Wid(p, 'QuestButton'); w.q = q; w.moveAndDeleteFocus = function () { return { getChapter: function () { return cap } } }; return w }); this.reset() }
+Libro.prototype.sel = function (cap) { var p = this.questPanel; this.cap = cap; p.ws.a = cap.qs.map(function (q) { var w = new Wid(p, 'QuestButton'); w.q = q; w.moveAndDeleteFocus = function () { return q }; w.shouldDraw = function () { return !q.oculta }; return w }); this.reset() }
 Libro.prototype.reset = function () { var s = this, p = this.questPanel, bs = this.zoom * 1.5, bp = bs * 0.35, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
   this.cap.qs.forEach(function (q) { x0 = Math.min(x0, q.x - .5); y0 = Math.min(y0, q.y - .5); x1 = Math.max(x1, q.x + .5); y1 = Math.max(y1, q.y + .5) }); x0 -= 40; y0 -= 30; x1 += 40; y1 += 30
   s.x0 = x0; s.y0 = y0; s.paso = bs + bp; p.ws.a.forEach(function (w) { w.setPosAndSize(Math.round((w.q.x - x0 - .5) * (bs + bp) + bp / 2), Math.round((w.q.y - y0 - .5) * (bs + bp) + bp / 2), Math.round(bs), Math.round(bs)) })
@@ -47,3 +57,4 @@ Libro.prototype.addZoom = function (u) { var z = Math.max(4, Math.min(28, this.z
 Libro.prototype.isViewingQuest = function () { return this.vista }
 Libro.prototype.updateGui = function () {}
 Libro.prototype.rehace = function () { this.ws.a = [this.questPanel, this.lista, new Wid(this, 'ExpandChaptersButton'), this.otherButtonsBottomPanel, this.otherButtonsTopPanel]; this.titulos() }
+Libro.prototype.open = function (cap) { this.abierto = cap.id; this.vista = false; if (this.cap != cap) this.sel(cap) }

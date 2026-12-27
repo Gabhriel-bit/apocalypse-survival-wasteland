@@ -24,7 +24,7 @@ const IDI = {
     'apocalypse_jei', 'apocalypse_livro', 'apocalypse_mapa', 'apocalypse_mochila', 'apocalypse_moveis', 'apocalypse_objetos_de_rua', 'apocalypse_recon', 'apocalypse_ruina', 'apocalypse_salvage', 'apocalypse_side',
     'apocalypse_salao', 'apocalypse_signs', 'apocalypse_sons', 'apocalypse_story', 'apocalypse_sujeira', 'apocalypse_tablet', 'apocalypse_tools', 'apocalypse_trem_de_carga', 'apocalypse_turrets', 'apocalypse_vehiculos',
     // mods cujos nomes o pack completa
-    'doomsday_decoration', 'legendarysurvivaloverhaul', 'mutantmonsters', 'mutantszombies', 'rationcraft']
+    'apotheosis', 'doomsday_decoration', 'ftblibrary', 'legendarysurvivaloverhaul', 'mutantmonsters', 'mutantszombies', 'rationcraft']
 }
 
 // o KubeJS recusa texto vazio com exceção, e alguns mods têm (ModernFix): esses ficam como estão
