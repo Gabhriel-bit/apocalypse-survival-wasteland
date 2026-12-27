@@ -38,6 +38,9 @@ log: SELFTEST (OK|FAIL) .*\(carne\) | 150
 # --- morte de quem está infectado: tudo no corpo do Corpse, sem zumbi levando os itens (~1 s)
 kubejs custom_command apoc_selftest_infeccao
 log: SELFTEST (OK|FAIL) .*\(infeccao\) | 60
+# --- água na fogueira: 4 garrafas de água em cada fogueira, 30 s de verdade, e nenhuma outra poção (~32 s)
+kubejs custom_command apoc_selftest_agua
+log: SELFTEST (OK|FAIL) .*\(agua\) | 90
 
 # --- Iron Furnaces: os 9 níveis fundindo os minérios do pack, com o tempo medido com e sem Speed (~13 s)
 kubejs custom_command apoc_selftest_fornos_niveis

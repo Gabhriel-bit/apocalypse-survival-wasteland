@@ -21,11 +21,11 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONTE = os.path.join(RAIZ, 'scripts', 'botin')
 A = 'apocalypse:registro/'
 CHAVE = {'tacz:ammo': 'AmmoId', 'tacz:modern_kinetic_gun': 'GunId', 'tacz:attachment': 'AttachmentId',
-         'lrtactical:consumable': 'ConsumableId', 'lrtactical:throwable': 'ThrowableId', 'lrtactical:melee': 'MeleeWeaponId'}
+         'lrtactical:consumable': 'ConsumableId', 'lrtactical:throwable': 'ThrowableId', 'lrtactical:melee': 'MeleeWeaponId', 'minecraft:potion': 'Potion'}
 ROLAGENS = {'cofre': 4, 'barril': 2}
 
 # grupos de pouco valor: o fim da casa não muda a chance deles. Todos os outros são "bons"
-COMUM = set('abrigo caliente cambio capilla carbon chatarra chucheria cocina construccion descartable disco electrico envase escolar estopa '
+COMUM = set('abrigo agua_sucia caliente cambio capilla carbon chatarra chucheria cocina construccion descartable disco electrico envase escolar estopa '
             'ferreteria ficha huesped juguete libro limpieza metal oficina papel podrido seco trabajo trapo vajilla'.split())
 # como a casa terminou -> por quanto se multiplica o que é bom ('todo') e cada grupo
 FINAL = {'caminaron': {'todo': 1.35}, 'saqueada': {'todo': .35}, 'evacuada': {'todo': .75, 'lata': .6, 'bebida': .6},

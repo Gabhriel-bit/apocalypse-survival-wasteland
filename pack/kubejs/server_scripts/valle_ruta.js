@@ -9,6 +9,22 @@ var VR_MAR = 68                                                  // a qué altur
 
 // los vidrios de la garita se unen con lo que tienen al lado: al ponerlos por código hay que pedírselo
 function vrUne(lv, l) { l.forEach(p => { var a = lv.getBlockState(p), b = VR_BL.updateFromNeighbourShapes(a, lv, p); if (a != b) lv.setBlock(p, b, 18) }) }
+// El agua pegada al puerto y a la isla de barcazas: Lost Cities levanta ahí el terreno. Donde antes había río se saca ese relleno hasta el fondo que tenía (vdRio). Lo construido no se toca
+var VR_NATURAL = /^minecraft:(grass_block|dirt|coarse_dirt|rooted_dirt|podzol|mud|clay|sand|red_sand|gravel|sandstone|stone|granite|diorite|andesite|tuff|moss_block|snow|snow_block|grass|tall_grass|fern|large_fern|dead_bush|sugar_cane|bamboo|vine|lily_pad|seagrass|tall_seagrass|kelp|kelp_plant|water|dandelion|poppy|[a-z_]*(leaves|log|sapling|tulip|orchid|mushroom))$/
+function vrCauce(lv, q) {                                        // q: [cx, cz, 16 alturas del fondo, una cada 4 bloques]
+  var i = 0, aire = vrBloque('minecraft:air'), agua = vrBloque('minecraft:water'), mira = true
+  return () => {
+    if (mira) { mira = false; if (Number(lv.getChunk(q[0], q[1]).getInhabitedTime()) > 2400) return true }   // alguien ya vivió ahí
+    for (var m = 0; m < 8 && i < 256; m++, i++) {
+      var a = i % 16, b = Math.floor(i / 16), f = q[2][Math.floor(b / 4) * 4 + Math.floor(a / 4)], x = q[0] * 16 + a, z = q[1] * 16 + b, y, h, s, ajeno = false; if (f >= 62) continue
+      f = Math.min(f, 59); y = Number(lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z)) - 1; if (y > 100) continue
+      for (h = y; h > f && !ajeno; h--) { s = lv.getBlockState(new VR_Pos(x, h, z)); if (!s.isAir() && !VR_NATURAL.test(String(s.getBlock().getId()))) ajeno = true }
+      if (ajeno) continue
+      for (h = y; h > f; h--) { s = h > 62 ? aire : agua; if (lv.getBlockState(new VR_Pos(x, h, z)) != s) lv.setBlock(new VR_Pos(x, h, z), s, 18) }
+    }
+    return i >= 256
+  }
+}
 // hacia dónde mira un objeto alargado para acompañar una línea que va en dx, dz
 function vrLargo(dx, dz) { return Math.abs(dx) >= Math.abs(dz) ? '[facing=north]' : '[facing=east]' }
 // El cordón, por donde la hoja del ejército lo dibuja: rollos de púas de a uno o de a dos, y un poste cada 7. Se corta en el agua, en las ciudades y donde pasa un camino; un año después faltan tramos
@@ -74,6 +90,7 @@ function vrVagon(lv, w, y) {
 function vrSobre(s, lv) {
   var o = VD.r.sobre, g, h, n; if (!o) return; g = String(s.persistentData.getString('apoc_sobre')); h = g ? g.split(';') : []; n = h.length
   var cerca = (c, id, f, R) => { R = R || 1; if (h.indexOf(id) >= 0 || !s.players.some(p => String(p.level.dimension) == 'minecraft:overworld' && Math.abs(p.x - c[0]) < 110 && Math.abs(p.z - c[1]) < 110)) return; for (var i = -R; i <= R; i++) for (var j = -R; j <= R; j++) { var k = (Math.floor(c[0] / 16) + i) + ',' + (Math.floor(c[1] / 16) + j), q = k.split(','); if (!lv.hasChunk(Number(q[0]), Number(q[1])) || (VR.cerca[k] && !VR.hechas[k]) || VR.cola.some(e => e[0] == k) || VR.k == k && VR.tarea) return } h.push(id); f() }
+  if (VD.r.rio) VD.r.rio.c.forEach(q => { cerca([q[0] * 16 + 8, q[1] * 16 + 8], 'r' + q[0] + '_' + q[1], () => { VR.obras.push(vrCauce(lv, q)) }) })
   o.controles.forEach((c, i) => { cerca(c, 'c' + i, () => vrPuesto(lv, c, i + 1)) })
   o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, 'evac_route') }) })
   ;(VD.r.hallazgos || []).forEach((q, i) => { cerca(vhEn(q, 8, 6), 'h' + i, () => { VR.obras.push(vrHallazgo(lv, q)) }, 2) })
@@ -145,6 +162,20 @@ function vrGasta(lv, cx, cz, nivel) {
   return () => {
     for (var m = 0; m < 24 && i < 256; m++, i++) { var x = cx * 16 + (i & 15), z = cz * 16 + (i >> 4), b = vgSuelo(vgCual(VD.r.pueblos, x, z), x, z, borde(x, z)), p, h; if (!b) continue; p = new VR_Pos(x, y, z); h = lv.getBlockState(p); if (!piso.some(q => q == h)) continue; p = new VR_Pos(x, y + 1, z); if (lv.getBlockState(p).isAir()) lv.setBlock(p, vrBloque('apocalypse:' + b), 18) }
     return i >= 256
+  }
+}
+// Las rampas de calle, otra vez enteras. Después de ponerlas, el paso de ruinas de Lost Cities las corta a la altura que le toca al azar y la calle termina en un muro de seis bloques.
+// Se rellena lo vacío y los hierros que deja la ruina; una rampa entera no cambia. sigue: lo que se hace después en ese chunk
+var VR_RAMPA = { calle: 'minecraft:gray_concrete', losa: 'tfmg:asphalt_slab', borde: 'minecraft:smooth_stone_slab[type=double]', borde_losa: 'minecraft:smooth_stone_slab', muro: 'minecraft:stone_bricks', reja: 'minecraft:iron_bars' }
+function vrRampa(lv, cx, cz, ci, sigue) {
+  var lado = null, l, i = 0, y, reja = []; try { lado = ci.getStreetSlopeDirection() } catch (e) { if (!VR.sinRampa) { VR.sinRampa = 1; console.error('ruta sin rampas: ' + e) } }
+  if (!lado) return sigue
+  l = vnCuna(String(lado)); y = vnPiso(Number(ci.getCityLevel()))
+  return () => {
+    for (var m = 0; m < 40 && i < l.length; m++, i++) { var c = l[i], h, p = new VR_Pos(cx * 16 + c[0], y + c[2], cz * 16 + c[1]); h = lv.getBlockState(p); if (!h.canBeReplaced() && (c[3] == 'reja' || String(h.getBlock().getId()) != 'minecraft:iron_bars')) continue; lv.setBlock(p, vrBloque(VR_RAMPA[c[3]]), 18); if (c[3] == 'reja') reja.push(p) }
+    if (i < l.length) return false
+    if (reja.length) { vrUne(lv, reja); reja = [] }
+    return sigue()
   }
 }
 // hojas, charcos y papeles sobre la ruta. Son bloques de ambiente-mundo: si no están instalados, la ruta va sin ellos
@@ -259,7 +290,7 @@ function vrFrutal(lv, x, y, z) {
 function vrChunk(lv, k) {
   var q = k.split(','), cx = Number(q[0]), cz = Number(q[1]), tr = VR.cerca[k], inf = VD_LC.lostCitiesImp.getLostInfo(lv), i = 0, aire = vrBloque('minecraft:air'), via = VR.via[k] || [], rieles = []
   if (VR.corr[k]) return Number(lv.getChunk(cx, cz).getInhabitedTime()) > 24000 ? null : vrCorredor(lv, k, cx, cz)   // Larkin es donde empieza la partida: hay que darle más tiempo
-  var ci = inf ? inf.getChunkInfo(cx, cz) : null; if (ci && ci.isCity()) return VR.calle[k] && Number(lv.getChunk(cx, cz).getInhabitedTime()) <= 24000 ? vrGasta(lv, cx, cz, Number(ci.getCityLevel())) : null   // dentro de la ciudad ya hay calles: solo se gastan
+  var ci = inf ? inf.getChunkInfo(cx, cz) : null; if (ci && ci.isCity()) return VR.calle[k] && Number(lv.getChunk(cx, cz).getInhabitedTime()) <= 24000 ? vrRampa(lv, cx, cz, ci, vrGasta(lv, cx, cz, Number(ci.getCityLevel()))) : null   // dentro de la ciudad ya hay calles: solo se gastan
   if (!tr.length && !via.length && !VR.valla[k]) return null
   if (Number(lv.getChunk(cx, cz).getInhabitedTime()) > 2400) return null
   return () => {

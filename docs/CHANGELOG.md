@@ -87,6 +87,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   ele fica mais lento, e sem um antebraço bate mais fraco. O sangue se reduz ou desliga em `config/infectados-client.toml`, e o
   servidor pode desligar a perda de partes em `config/infectados-common.toml` (#102).
 - War Drone: os rotores aceleram de verdade ao ligar, e o robô se inclina para onde voa (#131).
+- Prédio infestado: os avisos saem no idioma de cada jogador e dizem que é preciso limpar o prédio para abrir os baús. Ao clicar num
+  baú trancado aparece quantos infectados faltam.
 - Mirar na cara do zumbi conta como tiro na cabeça também com o corpo novo. Em troca, ele enxerga de um pouco mais baixo e pode
   não ver por cima de algo de um metro e meio (#142).
 
@@ -166,6 +168,14 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Um mundo criado logo depois de outro, sem fechar o jogo, não nasce mais com as ruas e as cidades do anterior (#216). Os que já
   nasceram assim não se consertam.
 - Não há mais pedras flutuando sobre as ruas e a praça. Só em terreno novo (#215).
+- Nenhuma estação de trem nasce mais em cima da parada, da praça nem dos outros prédios de Larkin. Só em mundo novo (#219).
+- Ruínas, torres e prédios de outros mods não nascem mais em cima de Larkin (#219).
+- Não sobram mais blocos escuros soltos nas ruas em cima de poças, carros e parquímetros. Só em terreno novo (#219).
+- Em alguns mundos a mina do ato 9 ficava sem edifício (#219).
+- Corrigida a causa mais provável de uma queda rara ao entrar num mundo: os mods agora carregam um de cada vez (#222).
+- As ruas de Larkin não têm mais crateras em mundos de deserto, selva ou neve. Só em terreno novo (#228).
+- A garrafa de água agora ferve também na fogueira e na fogueira das almas, como a missão *Purified water* pede: até 4 de uma vez,
+  em 30 s. Antes só a fornalha funcionava (#94).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
