@@ -126,8 +126,6 @@ def condicoes(portao):
 def entrada(c):
     i, _, v = c['id'].partition('|')
     e, f = {'type': 'minecraft:item', 'name': i, 'weight': c['peso']}, []
-    if c['max'] > 1:
-        f.append({'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': c['min'], 'max': c['max']}})
     if v:
         n = '%s:"%s"' % (CHAVE[i], v if ':' in v else 'lrtactical:' + v)
         if i == 'tacz:modern_kinetic_gun':          # descarregada
@@ -135,6 +133,8 @@ def entrada(c):
                 sys.exit('ERRO: arma sem modo de tiro: ' + v)
             n += ',GunFireMode:"%s",GunCurrentAmmoCount:0' % c['modo']
         f.append({'function': 'minecraft:set_nbt', 'tag': '{%s}' % n})
+    if c['max'] > 1:                                # depois do set_nbt: sem o tipo, a pilha de munição do TaCZ é de 1 e o jogo corta a quantidade
+        f.append({'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': c['min'], 'max': c['max']}})
     if c['gasta']:
         f.append({'function': 'minecraft:set_damage', 'damage': {'type': 'minecraft:uniform', 'min': .15, 'max': .55}})
     if f:

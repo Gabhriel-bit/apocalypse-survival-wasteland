@@ -132,6 +132,10 @@ intSuite('botin_portoes', c => {
       p = intBot(c.server, 'BotUm', 900, 200, 1); botLimpaTags(p); intDia(c.server, 1, 1000)
       var r = botRola('apocalypse:registro/grupo_arma_militar', p, 200)
       c.igual('dia 1, sem capítulo: nenhum fuzil', r.itens, 0)
+      // o TaCZ empilha pelo tipo: munição sem tipo tem pilha de 1, e a quantidade posta antes dele se perde
+      r = { achados: 0, balas: 0 }
+      for (var i = 0; i < 150; i++) Utils.rollChestLoot('apocalypse:registro/grupo_bala', p).forEach(s => { if (!s.isEmpty()) { r.achados++; r.balas += Number(s.count) } })
+      c.ok('a munição dos móveis sai em punhados', r.achados > 100 && r.balas > r.achados * 3, JSON.stringify(r))
       r = botRola('apocalypse:registro/grupo_quirurgico', p, 300)
       c.ok('dia 1: remédio sim, morfina e medkit não', r.itens > 0 && nenhum(r, ['legendarysurvivaloverhaul:morphine', 'legendarysurvivaloverhaul:medkit']), JSON.stringify(r))
       r = botRola('apocalypse:pools/pecas_t2', p, 300)
