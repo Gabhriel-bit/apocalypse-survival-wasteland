@@ -31,6 +31,17 @@ estão nos vagões 31 e 32, e o bilhete do maquinista, colado na cabine: clicar 
 
 Testes: `testes/py/test_trem_de_carga.py` e `testes/unit/nota_maquinista.test.js`.
 
+## Pátio de trens de Larkin
+
+A peça `apocalypse:larkin_patio` do Lost Cities, de 7 x 7 chunks, no lugar de `larkin_via_0_2` e dos dois lotes a oeste dela. As três
+linhas antigas continuam em `ciudad_datos.js`, logo depois: entram quando o lote grande não cabe (água ou borda da cidade).
+
+- Duas vias principais em x = 96 e 102 da peça, nas mesmas colunas das outras peças de via, e seis de manobra, com curvas do Create.
+- Uma paleta por chunk: cada vagão é cortado em centenas de blocos, e uma paleta só passava de 5.000 letras.
+- Blocos novos: `startup_scripts/patio_de_trens.js`. Os outros são os do trem de carga e dos objetos de rua.
+
+Teste: `testes/py/test_patio_de_trens.py`.
+
 ## Nas ruas
 
 As 208 peças retas do Lost Cities (`pack/kubejs/data/apocalypse/lostcities/parts/street/*_straight_*`) levam os objetos: um fechamento
