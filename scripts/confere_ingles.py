@@ -120,7 +120,11 @@ def textos():
         yield p, ((0, s.decode('utf-8', 'ignore')) for s in re.findall(rb'"text": ?"((?:[^"\\]|\\.)*)"', d))
 
 
+NOMES = re.compile(r'\b(Rosa|ROSA|Valparaíso)\b')                    # nomes próprios da história
+
+
 def palavras_do(texto):
+    texto = NOMES.sub(' ', texto)
     texto = re.sub(r'§.|\\u[0-9a-fA-F]{4}|\\.|%\d*\$?[a-z]|[\w.\-]+:[\w./\-]+|\w*_\w*', ' ', texto)
     return [w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]+(?:'[a-z]+)?", texto)]
 
