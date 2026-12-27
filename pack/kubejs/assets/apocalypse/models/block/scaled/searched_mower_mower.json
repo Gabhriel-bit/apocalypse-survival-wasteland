@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/mower"},"transform":{"origin":"corner","translation":[0.1585,0.0,0.1585],"scale":[0.683,0.683,0.683]},"children":{"a":{"parent":"doomsday_decoration:block/mower"}}}

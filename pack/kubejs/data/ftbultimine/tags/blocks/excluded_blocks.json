@@ -122,6 +122,10 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_bathtub",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_bed",
    "required": false
   },
@@ -202,11 +206,19 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_closestool",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_coffee_machine",
    "required": false
   },
   {
    "id": "apocalypse:searched_constanttemperatureincubator",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_corkboard",
    "required": false
   },
   {
@@ -534,6 +546,10 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_grill",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_hangingclothes",
    "required": false
   },
@@ -571,6 +587,46 @@
   },
   {
    "id": "apocalypse:searched_khakistationwagon",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_cashregister",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_centrifuge",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_classroomdesk",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_coffee_machine",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_desk",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_desk_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_desk_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_microwaveoven",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_recordingmachine",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_low_wireless",
    "required": false
   },
   {
@@ -615,6 +671,10 @@
   },
   {
    "id": "apocalypse:searched_motorcycle_7",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_mower",
    "required": false
   },
   {
@@ -686,6 +746,10 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_stretcher",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_stroller",
    "required": false
   },
@@ -718,6 +782,10 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_washbasin",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_washingmachine",
    "required": false
   },
@@ -727,6 +795,10 @@
   },
   {
    "id": "apocalypse:searched_weaponbox",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_wheelchair",
    "required": false
   },
   {
