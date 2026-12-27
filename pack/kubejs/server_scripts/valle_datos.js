@@ -21,7 +21,7 @@ function vdEmpieza(server) {
   var lv = server.overworld(), src = lv.getChunkSource(), gen = src.getGenerator(), rs = src.randomState(), bs = gen.getBiomeSource(), sam = rs.sampler(), inf = VD_LC.lostCitiesImp.getLostInfo(lv), C = vlCola(), mira = VD.mira = vdMira(lv)
   var N = VD.NX * VD.NZ, g = { nx: VD.NX, nz: VD.NZ, paso: VD.P, x0: -VD.X, z0: -VD.Z, agua: new Array(N), bosque: new Array(N), ciudad: new Array(N), casa: new Array(N), alto: new Array(N), mult: new Array(N), edif: [], hay: {}, lab: lzLab(server), haven: VD.antes ? VD.antes.haven : null, evita: VD.antes ? VD.antes.k.m.filter(m => m[3] == 'suelta').map(m => [m[1] * 16 + 16, m[2] * 16 + 16]) : [] }
   var tipos = {}, hx = 151, hz = 101, h = new Array(hx * hz), sp = lv.getSharedSpawnPos(), inicio = [sp.getX(), sp.getZ()], calc = null
-  g.calle = vdCalle(lv); VD.C = C; VD.g = g; VD.conEstacion = undefined; VD.t0 = Date.now(); VD.ticks = 0; VD.usoTotal = 0; VD.peor = 0; VD.va = 0; VD.tiempos = {}
+  g.calle = vdCalle(lv); VD.C = C; VD.g = g; VD.conEstacion = undefined; VD.conMuseo = undefined; VD.t0 = Date.now(); VD.ticks = 0; VD.usoTotal = 0; VD.peor = 0; VD.va = 0; VD.tiempos = {}
   C.luego([
     () => { VD.fase = 'biomas' },
     C.partes(N, 120, n => {
@@ -265,15 +265,16 @@ function vdReserva(lv, inf, l) {
   var ca = vdPerfil(lv).getStreetPlanner(), cabe = (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (!vdLibre(lv, inf, x + i, z + j)) return false; return true }
   if (l.q == 'harbor') { vdPuerto(lv, inf, ca, l, cabe); return }
   // la acería prefiere un sitio donde también entre la estación de tren, cruzando la calle; si no hay, va sola
-  if (l.q == 'mill' && ca && vdBusca(l, 8, (x, z) => { if (!vdManzana(ca, x, z, w, d) || !cabe(x, z, w, d)) return false; var e = vdEstacion(lv, ca, x, z, d, cabe); return e && [[id, x, z], e] }, w, d)) { vdOcupa(l.fs[1], 3, 3); return }
-  if (ca && vdBusca(l, 8, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d)) return
+  if (l.q == 'mill' && ca && vdBusca(l, 8, (x, z) => { if (!vdManzana(ca, x, z, w, d) || !cabe(x, z, w, d)) return false; var e = vdEstacion(lv, ca, x, z, d, cabe); return e && [[id, x, z], e] }, w, d)) { vdOcupa(l.fs[1], 3, 3); vdMuseo(lv, ca, l, w, d, cabe); return }
+  if (ca && vdBusca(l, 8, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d)) { if (l.q == 'mill') vdMuseo(lv, ca, l, w, d, cabe); return }
   if (w <= 3 && d <= 3 && vdBusca(l, 5, (x, z) => cabe(x, z, w, d) && [[id, x, z]], w, d)) return     // si tampoco entra, sigue como las grandes
   if (ca && vdCiudadChica(lv, ca, l, id, w, d) && l.q == 'mill') {   // en la ciudad recién fundada alcanza con que sea tierra sin generar
-    var e = vdEstacion(lv, ca, l.f[1], l.f[2], d, (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (VD.usados[(x + i) + ',' + (z + j)] || vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true })
-    if (e) { l.fs = [l.f, e]; vdOcupa(e, 3, 3) }
+    var seco = (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (VD.usados[(x + i) + ',' + (z + j)] || vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true }
+    var e = vdEstacion(lv, ca, l.f[1], l.f[2], d, seco); if (e) { l.fs = [l.f, e]; vdOcupa(e, 3, 3) }
+    vdMuseo(lv, ca, l, w, d, seco)
   }
   // tampoco hubo sitio para fundar una: una manzana libre un poco más lejos. En la sierra pasaba con la prisión
-  if (ca && !l.f) vdBusca(l, 16, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d, 9)
+  if (ca && !l.f && vdBusca(l, 16, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d, 9) && l.q == 'mill') vdMuseo(lv, ca, l, w, d, cabe)
   if (w <= 3 && d <= 3 && !l.f) vdBusca(l, 24, (x, z) => cabe(x, z, w, d) && [[id, x, z]], w, d, 6)
 }
 function vdPuerto(lv, inf, ca, l, cabe) {
@@ -335,6 +336,14 @@ function vdEstacion(lv, ca, x, z, d, cabe) {
   var id = 'apocalypse:estacion_tren', i, a; if (VD.conEstacion === undefined) VD.conEstacion = vdMulti(lv, id) != null; if (!VD.conEstacion) return null
   for (i = 0; i < 2; i++) { a = x + VD_FRENTE[i]; if (vdManzana(ca, a, z + d + 1, 3, 3) && cabe(a, z + d + 1, 3, 3)) return [id, a, z + d + 1] }
   return null
+}
+// el Museo de la Radio (2 x 2, el frente al sur, sobre la calle): en la manzana que la estación dejó libre; si no entra, en la más cercana a la acería
+function vdMuseo(lv, ca, l, w, d, cabe) {
+  var id = 'apocalypse:museo', x = l.f[1], z = l.f[2], q = null, r, i, j; if (VD.conMuseo === undefined) VD.conMuseo = vdMulti(lv, id) != null; if (!VD.conMuseo) return
+  var va = (a, b) => { if (!q && vdManzana(ca, a, b, 2, 2) && String(ca.getRoadType(a, b + 2)) != 'NONE' && String(ca.getRoadType(a + 1, b + 2)) != 'NONE' && cabe(a, b, 2, 2)) q = [id, a, b] }
+  for (i = 0; i < 2; i++) for (j = 1; j >= 0; j--) va(x + VD_FRENTE[i] + j, z + d + 2)
+  for (r = 1; r <= 12 && !q; r++) for (i = -r; i < w + r; i++) for (j = -r; j < d + r; j++) if (i == -r || j == -r || i == w + r - 1 || j == d + r - 1) va(x + i, z + j)
+  if (q) { l.fs = (l.fs || [l.f]).concat([q]); vdOcupa(q, 2, 2) }
 }
 function vdOcupa(f, w, d) { for (var i = -1; i <= w; i++) for (var j = -1; j <= d; j++) VD.usados[(f[1] + i) + ',' + (f[2] + j)] = 1 }
 // del sitio pedido hacia afuera, en anillos. prueba devuelve las piezas [id, cx, cz] o falso; la primera que sirve queda reservada
