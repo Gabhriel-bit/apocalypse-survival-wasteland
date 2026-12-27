@@ -672,8 +672,10 @@ describe('cine_larkin.js: o despertar na parada de verdade', () => {
     const b = gente(), mb = { nuevo: true }; assert.equal(G.cineBaja(b, mb), true); assert.equal(G.cineBaja(b, mb), false); assert.deepEqual([...mb.p], [b.x, b.y, b.z]); assert.equal(b.y, 72); assert.ok(b.dedo[0].de == 1 && b.dedo[0].no == 0 && b.dedo[0].i == 15 && b.dedo[0].j == 12 && b.dedo[0].fx > .9, 'el segundo que llega va al pasillo de al lado')
     G.cineVuelve(b, mb); assert.notEqual(b.x, 1); delete G.valleLugares
     // escolheu depressa: o vale ainda não está pronto (null), mas Larkin já foi reservada quando o mundo nasceu
+    // quem desce depressa: o lote é limpo de árvores com o terreno já pronto e antes de reconhecer as marcas; se a limpeza falha, desce igual
+    let limpou = 0; s.c.console = Object.assign({}, console, { info() {}, warn() {} }); G.valleParadaLimpia = (q, todo) => { limpou++; assert.ok(q === sv && todo === true && pronto.size == 9 && pd.getString('apoc_cine_larkin') == ''); throw new Error('falha') }
     pd.putString('apoc_cine_larkin', ''); G.valleLugares = () => 'null'; s.c.VD = { antes: { k: { m: [['larkin_parada_0_1n', 2, 3, 'parada']] } } }
-    assert.equal(G.cinePrepara(sv), true); assert.equal(G.cineBaja(gente(), { nuevo: true }), true); delete G.valleLugares; delete s.c.VD
+    assert.equal(G.cinePrepara(sv), true); assert.equal(G.cineBaja(gente(), { nuevo: true }), true); assert.equal(limpou, 1); delete G.valleParadaLimpia; delete G.valleLugares; delete s.c.VD
     const c = gente(), mc = { nuevo: false }; assert.equal(G.cineBaja(c, mc), true); assert.equal(c.dedo[0].i, 15); G.cineVuelve(c, mc); assert.deepEqual([c.x, c.y, c.z], [1, 2, 3])       // quedó guardada en el mundo
   })
 })

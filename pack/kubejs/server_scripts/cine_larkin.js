@@ -88,6 +88,8 @@ function clarDonde(server) {
   var m = clarLote(), lv = server.overworld(), i, j
   if (m == null) { console.info('[Cine] este mundo no tiene la parada de Larkin: el despertar usa su decorado'); return null }
   for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) lv.getChunk(m[0] + i, m[1] + j)      // quase sempre já está; se não, espera por ele
+  // as árvores que o terreno planta no lote saem antes (valle_parada.js); se alguém desceu depressa, termina agora. Se não puder, o lugar é escolhido entre elas
+  try { if (global.valleParadaLimpia) global.valleParadaLimpia(server, true) } catch (e) { console.warn('[Cine] no se pudo limpiar la parada: ' + e) }
   var r = clarEn(lv, [m[0] * 16, m[1] * 16])
   if (r == null) { console.warn('[Cine] la parada de Larkin no se reconoce en ' + m[0] * 16 + ', ' + m[1] * 16 + ': el despertar usa su decorado'); return null }
   clarGuarda(server, r)
