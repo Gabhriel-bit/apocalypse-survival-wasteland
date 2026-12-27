@@ -20,3 +20,13 @@ test('nenhum script usa um nome que o KubeJS trocou', () => {
   }
   assert.deepEqual(ruins, [])
 })
+
+// o filtro de classes do KubeJS recusa estas: o Java.loadClass dá erro, e num evento de tick isso se repete para sempre
+test('nenhum script carrega uma classe que o KubeJS recusa', () => {
+  const ruins = []
+  for (const d of ['startup_scripts', 'server_scripts', 'client_scripts']) for (const f of fs.readdirSync(path.join(RAIZ, d)).filter(f => f.endsWith('.js'))) {
+    const m = fs.readFileSync(path.join(RAIZ, d, f), 'utf8').match(/loadClass\('java\.(lang\.(System|Thread|Runtime|Process\w*|ClassLoader|reflect[\w.]*)|io|nio|net)\b[^']*'/g)
+    if (m) ruins.push(d + '/' + f + ' ' + m.join(' '))
+  }
+  assert.deepEqual(ruins, [])
+})
