@@ -89,4 +89,17 @@ class AndarTest {
                 if (k > 30) for (float pt = 0; pt < 1; pt += .25f) { an.pie[0].mira(pt, a); an.pie[1].mira(pt, b); junto = Math.min(junto, Math.hypot(a[0] - b[0], a[2] - b[2])); } }
             assertTrue(junto > .28, "a " + v + " m/s, lado " + lado + ": los tobillos pasan a " + junto); }
     }
+
+    /** Muere andando y sin empujon (casi todas las armas): el pie que quedo atras tiene que dar un paso, no volver arrastrado por el piso. */
+    @Test void alMorirAndandoElPieDaUnPaso() {
+        double peor = 0; int pasos = 0; for (String c : new String[]{"muere_atras", "muere_frente"}) for (double v : new double[]{.8, 1.4, 2.33}) for (int m = 40; m < 60; m += 2) {
+            Andar an = new Andar(); an.mide(per, 1); double z = 0; for (int k = 0; k < m; k++) { z += v / 20; an.tick(0, 0, z, 0, true, 0, 1, per.junta, LISO); } an.muerto = true;
+            float[] corre = {0, 0, -1}; double[] o = null; double arrastra = 0, camino = 0; float antes = c.equals("muere_atras") ? .24f : .05f;
+            for (int f = 0; f <= 13; f++) { float t = f / 60f, seg = t + antes; if (f % 3 == 0) an.tick(0, 0, z, 0, true, 0, 1, per.junta, LISO);
+                Pose p = new Pose(); p.pon(Datos.CLIPS.get(c), Math.max(0, seg) / Datos.CLIPS.get(c).segundos); p.resuelve(per.junta, per.rigida); an.cae(p, per, c.equals("muere_frente"), t, 0, 0, z, 0, 1, f % 3 / 3f, corre);
+                int l = 1 - (int) corre[2], h = Datos.h(l == 0 ? "foot_l" : "foot_r") * 12; double bajo = 9; for (int e = 0; e < 2; e++) bajo = Math.min(bajo, p.m[h + 4] * suela[l][e * 3] + p.m[h + 5] * suela[l][e * 3 + 1] + p.m[h + 6] * suela[l][e * 3 + 2] + p.m[h + 7]);
+                float[] q = p.pies(per, c.equals("muere_frente")); double[] w = {q[l * 2], q[l * 2 + 1]}; if (o != null) { double d = Math.hypot(w[0] - o[0], w[1] - o[1]); camino += d; if (bajo < .02) arrastra += d; } o = w; }
+            if (camino > .2) { pasos++; peor = Math.max(peor, arrastra); } }
+        assertTrue(pasos > 10, "solo " + pasos); assertTrue(peor < .20, "arrastra el pie " + peor + " bloques");
+    }
 }

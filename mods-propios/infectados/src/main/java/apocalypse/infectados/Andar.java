@@ -103,6 +103,26 @@ public final class Andar {
         p.x = t[0]; p.y = h; p.z = t[1]; p.giro = salida(p.lado, giro);
     }
 
+    /** Al morir andando, el pie que quedo lejos de donde lo pone la caida da un paso hasta ahi. dx, dz: lo que ya avanzo, en ejes del cuerpo; alto: cuanto sube; plano: 0 como estaba, 1 apoyado entero. */
+    public void paso(Pose p, Datos.Persona j, double cx, double cy, double cz, float giro, float esc, float pt, int lado, float dx, float dz, float alto, float plano) {
+        double a = Math.toRadians(giro), c = Math.cos(a), s = Math.sin(a); pie[lado].mira(pt, r); double x = (r[0] - cx) / esc, y = (r[1] - cy) / esc, z = (r[2] - cz) / esc;
+        p.pierna(lado, j, espejo * (float) (x * c + z * s) + dx, (float) y + alto, (float) (-x * s + z * c) + dz, espejo * dif(giro - r[3]) * (1 - plano), (float) r[4] * (1 - plano), (float) ((pie[lado].vuela ? Math.min(pie[lado].sy, pie[lado].y) : r[1]) - cy) / esc);
+    }
+
+    /** El que cae deja los pies clavados donde los tenia y los suelta de a poco; mientras, el cuerpo se corre hasta que los de la caida quedan en el mismo lugar. t: 0 cuando empieza a soltarlos. */
+    public void cae(Pose p, Datos.Persona per, boolean frente, float t, double cx, double cy, double cz, float giro, float esc, float pt, float[] corre) {
+        float k = 1 - Math.max(0, Math.min(1, t / .22f)); k = k * k * (3 - 2 * k); float u = Math.max(0, Math.min(1, t / .22f));
+        p.zona = .02f + .06f * Math.min(1, u * 4);
+        if (k > 0 || u < 1) {   // cuanto hay que correr el cuerpo para que sus pies caigan donde estan los de verdad; se corre de a poco mientras los suelta
+            float[] f = p.pies(per, frente); piernas(p, per, cx, cy, cz, giro, esc, pt); float[] g = p.pies(per, frente); if (t <= 0 || corre[2] < 0) corre[2] = Math.hypot(g[0] - f[0], g[1] - f[1]) <= Math.hypot(g[2] - f[2], g[3] - f[3]) ? 0 : 1; int s = (int) corre[2], o = 1 - s; if (k > 0) for (int c = 0; c < 2; c++) corre[c] = g[s * 2 + c] - f[s * 2 + c];
+            float dx = f[o * 2] + corre[0] - g[o * 2], dz = f[o * 2 + 1] + corre[1] - g[o * 2 + 1], le = (float) Math.min(1, Math.hypot(dx, dz) / .22), va = u * u * (3 - 2 * u); va = (float) Math.pow(va, .8);
+            float x = corre[0] * (1 - k), z = corre[1] * (1 - k); p.raiz[0] += x; p.raiz[2] += z; p.resuelve(per.junta, per.rigida); int pe = Datos.h("pelvis") * 12 + 7; float an = p.m[pe]; piernas(p, per, cx, cy, cz, giro, esc, pt); float w = Math.max(0, Math.min(1, (u - .45f) / .55f)), ko = 1 - w * w * (3 - 2 * w);
+            if (per.rigida) ko = k; else paso(p, per, cx, cy, cz, giro, esc, pt, o, dx * va, dz * va, .10f * le * (float) Math.pow(Math.sin(Math.PI * u), .7), va);
+            p.leePiernas(ko, ko); p.raiz[1] += (p.m[pe] - an) * k; p.raiz[0] -= x; p.raiz[2] -= z;
+        }
+        p.raiz[0] += corre[0] * (1 - k); p.raiz[2] += corre[1] * (1 - k); p.resuelve(per.junta, per.rigida); p.noHunde(per.nivel[1], (float) (pisoA + (piso - pisoA) * pt - cy) / esc - .01f); p.zona = .02f;
+    }
+
     public float velocidad(float pt) { return vA + (v - vA) * pt; }
     /** 0 = quieto, 1 = andando */
     public float andando(float pt) { float u = andaA + (anda - andaA) * pt; return u * u * (3 - 2 * u); }

@@ -63,20 +63,10 @@ final class RenderInfectado {
         if (cae) { if (!suelo) { float w = Math.min(1, tc * 6); w = w * w * (3 - 2 * w); p.mezcla(caida, tc, w, -1); Tumba.pon(p, per, cual, tc, w); } }
         else { float yaw = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) - Vida.mezcla(vi.giraA, vi.gira, pt)), pitch = Mth.lerp(pt, e.xRotO, e.getXRot()), ay = Vida.mezcla(vi.yawA, vi.yaw, pt), ap = Vida.mezcla(vi.pitchA, vi.pitch, pt); if (Math.abs(ay) > Math.abs(yaw)) yaw = ay; pitch += ap; yaw = -vi.espejo * Mth.clamp(yaw, -75, 75); pitch = Mth.clamp(pitch, -40, 40); p.gira(pecho, 0, yaw * .15f); p.gira(cuello, pitch * .3f, yaw * .35f); p.gira(cabeza, pitch * .4f, yaw * .4f); }
         boolean pisa = !suelo && !cae, tumba = !suelo && cae; if (pisa || tumba) p.raiz[1] += (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc; p.resuelve(junta, per.rigida); if (patas) { float[] g = cae ? null : Estado.gesto(e, pt); p.apoya(per.nivel[1], true); p.manos(per, faseP, enc, vue, mue, g == null ? 0 : g[1], g == null ? 1 : g[2]); }
-        if (tumba) planta(p, vi, per, cual.equals("muere_frente"), tc - (cual.equals("muere_atras") ? .24f : .05f), Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt);
+        if (tumba) a.cae(p, per, cual.equals("muere_frente"), tc - (cual.equals("muere_atras") ? .24f : .05f), Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt, vi.corre);
         if (pisa) a.piernas(p, per, Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt); return p;
     }
 
-    /** El que cae deja los pies clavados donde los tenia y los suelta de a poco; mientras, el cuerpo se corre hasta que los de la caida quedan en el mismo lugar. t: 0 cuando empieza a soltarlos. */
-    private static void planta(Pose p, Vida vi, Datos.Persona per, boolean frente, float t, double cx, double cy, double cz, float giro, float esc, float pt) {
-        Andar a = vi.andar; float[] corre = vi.corre;
-        float k = 1 - Math.max(0, Math.min(1, t / .22f)); k = k * k * (3 - 2 * k);
-        if (k > 0) {   // cuanto hay que correr el cuerpo para que sus pies caigan donde estan los de verdad; se corre de a poco mientras los suelta
-            float[] f = p.pies(per, frente); a.piernas(p, per, cx, cy, cz, giro, esc, pt); float[] g = p.pies(per, frente); if (k == 1) corre[2] = Math.hypot(g[0] - f[0], g[1] - f[1]) <= Math.hypot(g[2] - f[2], g[3] - f[3]) ? 0 : 1; int s = (int) corre[2], o = 1 - s; for (int c = 0; c < 2; c++) corre[c] = g[s * 2 + c] - f[s * 2 + c]; float le = (float) (Math.min(1, Math.hypot(g[o * 2] - f[o * 2] - corre[0], g[o * 2 + 1] - f[o * 2 + 1] - corre[1]) / .22) * Math.sin(Math.PI * k));
-            float x = corre[0] * (1 - k), z = corre[1] * (1 - k); p.raiz[0] += x; p.raiz[2] += z; p.resuelve(per.junta, per.rigida); int pe = Datos.h("pelvis") * 12 + 7; float an = p.m[pe]; a.piernas(p, per, cx, cy, cz, giro, esc, pt); p.leePiernas(k); { int mu = Datos.h(o == 0 ? "thigh_l" : "thigh_r"); p.gira(mu, -24 * le, 0); p.gira(mu + 1, 40 * le, 0); } p.raiz[1] += (p.m[pe] - an) * k; p.raiz[0] -= x; p.raiz[2] -= z;
-        }
-        p.raiz[0] += corre[0] * (1 - k); p.raiz[2] += corre[1] * (1 - k); p.resuelve(per.junta, per.rigida); p.noHunde(per.nivel[1], (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc - .01f);
-    }
 
     /** Que lo dibuje su render de siempre: opcion apagada, bebe, o para comparar. */
     static boolean deSuMod(Monster e) { return !Opciones.ACTIVO.get() || e.isBaby(); }
