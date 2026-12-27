@@ -1,0 +1,44 @@
+{
+  "name": "Firearms",
+  "icon": "minecraft:iron_sword",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)A gun kills fast and calls everyone nearby. Learn to use it before you need it.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The keys",
+      "text": "$(li)$(l)Left click$() shoots and $(l)right click$() aims.$(li)$(l)R$() reloads.$(li)$(l)G$() switches between single shots and automatic, if the gun has both.$(li)$(l)V$() hits with the gun without spending ammo."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Where to shoot",
+      "text": "$(li)$(l)The head$() kills sooner.$(li)$(l)A leg$() slows it down.$(li)$(l)An arm$() makes it hit softer.$(br2)An unsuppressed shot is heard 64 blocks away. More in $(l:patchouli:sobrevivir/ruido_y_luz)Noise and Light$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Attachments",
+      "text": "$(li)1. $(l)Make them$() at the Gun Smith Table, or find them.$(li)2. $(l)Hold the gun and press Z.$()$(li)3. $(l)Pick a slot$() and the attachment you carry. Each gun only shows what fits it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Muzzle:$() a suppressor cuts the noise to 16 blocks.$(li)$(l)Scope:$() helps you aim far away.$(li)$(l)Grip and stock:$() change how much the gun kicks.$(li)$(l)Extended mag:$() more shots before you reload."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "It wears out",
+      "text": "Every shot wears the gun. A worn gun does less damage and can jam.$(li)$(l)Jammed?$() It stops shooting. Press H to clear it.$(li)$(l)Do it behind cover:$() it takes a moment."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Repair it in an anvil.$() Pistols take copper ingots. Almost every other gun takes iron ingots. It costs some experience.$(li)$(l)Attachments wear out too,$() and are repaired the same way."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Check the gun before a horde night: repaired, loaded, and with spare ammo on you.$()"
+    }
+  ]
+}

@@ -15,20 +15,20 @@
     {
       "type": "patchouli:text",
       "title": "Cómo limpiarla",
-      "text": "$(li)1. $(l)Horno.$() Pon botellas de agua, o una cantimplora llena. El alto horno lo hace más rápido.$(br2)$(4)La fogata no sirve, aunque el libro de misiones diga que sí.$()"
+      "text": "$(li)1. $(l)Horno.$() Pon botellas de agua, o una cantimplora llena. El alto horno lo hace más rápido.$(br2)$(l)¿Todavía no tienes horno?$() Una fogata hierve hasta 4 botellas en 30 segundos. Las cantimploras, no."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)1. $(l)Water Purifier.$() Llévalo en el espacio de la cabeza de Curios (Alt + G). Mientras lo lleves, el agua sin tratar no te da más sed."
+      "text": "$(li)2. $(l)Purificador de agua.$() Llévalo en el espacio de la cabeza de Curios (Alt + G). Mientras lo lleves, el agua sin tratar no te da más sed."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Una mezcladora de Create$() convierte agua, una botella de vidrio y Carbón vegetal en agua limpia, sin que hagas nada.$(li)3. $(l)Encuéntrala.$() En cocinas, mercados y restaurantes todavía quedan botellas. Mira el botín por lugar."
+      "text": "$(li)3. $(l)Una mezcladora de Create$() convierte agua, una botella de vidrio y Carbón vegetal en agua limpia, sin que hagas nada.$(li)4. $(l)Encuéntrala.$() En cocinas, mercados y restaurantes todavía quedan botellas. Mira el botín por lugar."
     },
     {
       "type": "patchouli:text",
       "title": "Llévala contigo",
-      "text": "Cantimplora: 10 tragos. Large Canteen: 20. Llénala en cualquier agua y después límpiala entera en un horno."
+      "text": "Cantimplora: 10 tragos. Cantimplora grande: 20. Llénala en cualquier agua y después límpiala entera en un horno."
     },
     {
       "type": "patchouli:text",

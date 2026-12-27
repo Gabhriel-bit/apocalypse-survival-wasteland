@@ -289,7 +289,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
       JsonIO: { readString: f => { const q = P + String(f).replace('kubejs/', ''); return fs.existsSync(q) ? fs.readFileSync(q, 'utf8') : JSON.stringify(faltan) } }, Text: { of: x => ({ s: String(x), font() { return this }, getVisualOrderText() { return this.s }, getString() { return this.s } }), translate: k => ({ getString: () => { assert.ok(lang[k] !== undefined, 'falta el texto ' + k); return lang[k] } }) } }
     Object.assign(G, CLASES.global(idioma || 'en_us'))
     vm.createContext(c); c.__r = r; vm.runInContext('Date.now = () => __r.ahora', c)
-    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar', 'cine_tono', 'cine_roster'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
+    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar', 'cine_radio', 'cine_tono', 'cine_roster'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
       ;cineLargo = c => { __r.dichos.add(c.s); return c.s.length * 4.6 }; cineLetra = (g, c) => { __r.dichos.add(c.s); __r.letras.push([c.s, __r.esc() * 11]) }; this.__v = n => eval(n)`, c)
     const pinta = () => c.__v('cPinta')(g), tick = () => { r.ev['C.tick'].forEach(f => f({})) }
     return Object.assign(r, { c, v: n => c.__v(n), g, cl, G, dato: d => r.ev['N.dataReceived'].forEach(f => f({ data: { getString: k => d[k] || '', getDouble: k => d[k] || 0 } })), tecla: k => { G.cineTecla(k, true); G.cineTecla(k, false) },
@@ -553,6 +553,13 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     }
     const k = cliente(); k.dato({ a: 'abre', c: 'roster', t: 0, max: 10 }); k.pasa(2); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); k.pasa(1.5); assert.equal(k.G.CINE.activa, false); assert.equal(k.mandado.filter(d => d.a == 'fim')[0].modo, 'salta')
   })
+  test('despertar junto ao rádio: 6 s, diz o nome, a cidade e a hora, só a hora fora das cidades, e uma tecla a corta a partir do segundo 2', () => {
+    for (const [l, hora, noite] of [['en_us', '5:52 AM', 'The night'], ['es_es', '5:52', 'La noche'], ['pt_br', '5:52', 'A noite']]) for (const [lugar, diz] of [['Vandermark', 'VANDERMARK. ' + hora], ["Cutler's Landing", "CUTLER'S LANDING. " + hora], ['', hora]]) {
+      const k = cliente(l); k.dato({ a: 'radio', l: lugar }); k.dato({ a: 'abre', c: 'radio', t: 0, max: 10 }); k.pasa(5.8); assert.equal(k.G.CINE.activa, true); k.pasa(3); assert.equal(k.G.CINE.activa, false); assert.deepEqual(k.errores, [])
+      const d = [...k.dichos]; assert.ok(k.dichos.has('Jogador_1234567.'), d.join('|')); assert.ok(k.dichos.has(diz), d.join('|')); assert.ok(d.some(q => q.startsWith(noite)), d.join('|')); assert.ok(!d.some(q => q.includes('LARKIN')))
+    }
+    const k = cliente(); k.dato({ a: 'abre', c: 'radio', t: 0, max: 10 }); k.pasa(1.5); k.tecla(69); k.pasa(.3); assert.equal(k.G.CINE.activa, true); k.pasa(.6); k.tecla(69); k.pasa(1.6); assert.equal(k.G.CINE.activa, false)
+  })
   describe('Five-Thirty, o despertar', () => {
     const despierta = (o, q) => { const k = listo(o); if (q) k.tecla(256); escoge(k); k.pasa(10); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); assert.ok(k.G.cbMide().des >= 0 && k.G.cbMide().des < 1); return k }
     test('diz todos os textos nos três idiomas e nenhum passa rápido demais', () => { for (const l of ['en_us', 'es_es', 'pt_br']) { const k = despierta(l), F = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/five_thirty_textos.json', 'utf8')), L = JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8')); k.pasa(29.5)
@@ -639,6 +646,11 @@ describe('cine_tono.js: a primeira horda', () => {
 })
 
 // Nada maior do que na vida real. A tabela, com as fontes, está em apoio_cine/escala.json
+test('cine_radio.js: o servidor diz em que cidade acorda, a mais próxima, ou nenhuma', () => {
+  const s = carrega('server_scripts/cine_radio.js', { CINES: { SOLO: {}, ABRE: {} } }), P = { haven: [0, 0], mills: [900, 0], landing: [], gap: [150, 0] }, manda = (x, z, dim) => { let d; s.c.CINES.ABRE.radio({ level: { dimension: dim || 'minecraft:overworld' }, getX: () => x, getZ: () => z, sendData: (c, q) => { d = q } }); assert.equal(d.a, 'radio'); return d.l }
+  assert.equal(manda(0, 0), '', 'sem o mapa do vale não falha'); s.c.VD = { r: { pueblos: P } }
+  assert.deepEqual([manda(10, -20), manda(120, 5), manda(890, 150), manda(450, 450), manda(900, 0, 'minecraft:the_nether')], ['Larkin', 'Cinder Gap', 'Vandermark', '', '']); assert.equal(s.c.CINES.SOLO.radio, 7)
+})
 describe('cine_larkin.js: o despertar na parada de verdade', () => {
   const s = carrega('server_scripts/cine_larkin.js', { CINES: { ORDEN: {} }, Java: { loadClass: n => /Types$/.test(n) ? { MOTION_BLOCKING_NO_LEAVES: 1, MOTION_BLOCKING: 2 } : /TicketType$/.test(n) ? { PORTAL: 'P' } : class { constructor(x, y, z) { this.x = x; this.z = z === undefined ? y : z } } } }), C = s.v('CLAR')
   // o lote como é construído no mundo: 48 marcas, o caminho ao lado da quinta da fila 3 e terra grossa solta por todo lado
@@ -659,6 +671,11 @@ describe('cine_larkin.js: o despertar na parada de verdade', () => {
       }
     }
     assert.equal(s.v('clarMira')([0, 0], () => 'minecraft:coarse_dirt', () => 72), null)       // un campo de tierra no es la parada
+    // sin el bloque de camino bastan casi todas las marcas; con pocas, no
+    for (let v = 0; v < 8; v++) for (const faltan of [0, 6, 14]) {
+      const m = lote(v, 0, 0), g = (x, z) => s.v('clarGira')(v, x, z).join(); m.set(g(15, 15), 'minecraft:grass_block'); C.X.flatMap(x => C.Z.map(z => [x, z])).slice(0, faltan).forEach(p => m.set(g(...p), 'minecraft:podzol'))
+      const r = s.v('clarMira')([0, 0], (x, y, z) => m.get([x, z].join()), () => 72); if (faltan > 8) assert.equal(r, null); else assert.ok(r && r.v == v && r.n == 48 - faltan, `vista ${v}: ${JSON.stringify(r)}`)
+    }
   })
   // árvores: [x, z] do tronco no desenho do lote, com copa de 5 x 5 entre 2 e 5 blocos do chão, como as que o terreno planta em cima
   const bosque = (v, ts) => { const no = (x, z) => { const p = s.v('clarGira')(v, x, z); return p[0] + ',' + p[1] }, tr = new Set(), co = new Set(); ts.forEach(([x, z]) => { tr.add(no(x, z)); for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) co.add(no(x + i, z + j)) }); return { r: { x: 0, y: 72, z: 0, v, n: 48 }, tapa: (x, y, z) => y >= 72 && (y < 77 && tr.has(x + ',' + z) || y > 73 && y < 78 && co.has(x + ',' + z)), teto: (x, z) => co.has(x + ',' + z) ? 78 : 72 } }

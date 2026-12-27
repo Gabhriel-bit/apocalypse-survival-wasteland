@@ -40,9 +40,11 @@ EN.suma({
       p = psCerca(s, a.x, a.z, 40); if (p && !a.grito) { a.grito = ya; rfOyen(s, a, id, 'shout') }
       if (rfMuertos(s, a) == 0) a.fase = 1
       else if (a.grito && ya - a.grito > 4800) { rfOyen(s, a, id, 'late'); a.fase = 1; a.salto = true }      // cuatro minutos con alguien cerca que no hace nada
-      if (a.fase == 1) { delete q.quieta; delete q.alto; if (v) { v.e.setInvulnerable(false); v.meta = psPisoEn(s.overworld(), a.x + 2, a.y, a.z) || { x: a.x + 2, y: a.y, z: a.z }; v.hasta = ya + 600; v.tarea = 'idle' } q.c = [a.x + 2, a.y, a.z]; q.libre = 1; PS.sucio = true; if (!a.salto) rfOyen(s, a, id, 'thanks') }
+      if (a.fase == 1) { delete q.quieta; delete q.alto; a.baja = ya; if (v) { v.e.setInvulnerable(false); v.e.setNoAi(false); a.pie = psPisoEn(s.overworld(), a.x + 2, a.y, a.z); v.meta = a.pie || { x: a.x + 2, y: a.y, z: a.z }; v.hasta = ya + 600; v.tarea = 'idle' } q.c = [a.x + 2, a.y, a.z]; q.libre = 1; PS.sucio = true; if (!a.salto) rfOyen(s, a, id, 'thanks') }
       return ''
     }
+    // si a los cuatro segundos no encontró por dónde bajar, baja igual
+    if (a.baja && ya - a.baja > 80) { if (v && a.pie && Number(v.e.y) > a.y + 0.6) v.e.setPos(a.pie.x + 0.5, a.pie.y, a.pie.z + 0.5); a.baja = 0 }
     return q.decidio ? 'fin' : ''          // aunque venga caminando contigo: si lo dejas esperando, los demás encuentros siguen
   },
   termina: (s, a) => { var id = a.v.quien, q; if (!id) return; q = PS.dato(s, id); if (q.m || q.sigue || q.hogar || q.viene) return; delete q.quieta; delete q.alto; delete q.libre; delete q.c; PS.quita(s, id); PS.sucio = true }       // nadie ayudó: se fue por su cuenta
