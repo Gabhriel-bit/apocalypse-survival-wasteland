@@ -14,7 +14,8 @@ function jogo(guardado, jadeQuebra) {
     'net.minecraft.client.renderer.RenderType': { guiOverlay: () => 'por cima' }, 'net.minecraft.resources.ResourceLocation': function (a, b) { this.id = a + ':' + b },
     'snownee.jade.Jade': { CONFIG: { get: () => ({ getGeneral: () => ({ setItemModNameTooltip: nota('dica') }) }), save: () => {} } }, 'snownee.jade.impl.config.PluginConfig': { INSTANCE: { set: nota('plugin'), save: () => {} } },
     'snownee.jade.api.Identifiers': { UNIVERSAL_ITEM_STORAGE: 'jade:item_storage' },
-    'snownee.jade.impl.WailaClientRegistration': { INSTANCE: { addTooltipCollectedCallback: (n, f) => { if (jadeQuebra) throw 'mudou'; j.bauNovo = f }, tooltipCollectedCallback: { sort: () => { j.bau = (j.bau || []).concat(j.bauNovo) } } } }
+    'snownee.jade.impl.WailaClientRegistration': { INSTANCE: { addTooltipCollectedCallback: (n, f) => { if (jadeQuebra) throw 'mudou'; j.bauNovo = f }, tooltipCollectedCallback: { sort: () => { j.bau = (j.bau || []).concat(j.bauNovo) } },
+      addRayTraceCallback: (n, f) => { j.miraNova = f }, rayTraceCallback: { sort: () => { j.mira = (j.mira || []).concat(j.miraNova) } } } }
   }
   const c = vm.createContext({
     global: {}, console: { error: m => j.erros.push(m), warn: m => j.avisos.push(m) }, Date: { now: () => j.agora }, Platform: { isClientEnvironment: () => true, isLoaded: () => true },
@@ -60,6 +61,19 @@ test('baú de saque fechado: some só a linha do Jade sobre o conteúdo, registr
   const olha = loot => { const fora = []; j.bau[0]({ remove: i => fora.push(i) }, { getServerData: () => ({ getBoolean: k => k === 'Loot' && loot }) }); return fora }
   assert.deepStrictEqual([olha(true), olha(false)], [['jade:item_storage'], []])
   j.global.HUD_DETALHES = false; assert.deepStrictEqual(olha(true), [])
+})
+
+test('gente de pé da história não tem etiqueta; o resto continua tendo', () => {
+  const j = jogo()
+  j.quadro(); j.quadro()
+  assert.strictEqual(j.mira.length, 1)
+  const ente = s => ({ getTarget: () => ({ hasCustomName: () => s !== undefined, getCustomName: () => ({ getStyle: () => ({ getInsertion: () => s }) }) }) })
+  const olha = a => j.mira[0](null, a, a), ar = { getTarget: () => null }, bloco = { getTarget: () => ({}) }, comum = ente(), batizado = ente(null), outro = ente('Tester')
+  assert.strictEqual(olha(ente('de_pie:3:atento:0')), null)
+  for (const a of [null, ar, bloco, comum, batizado, outro]) assert.strictEqual(olha(a), a)
+  const fonte = fs.readFileSync(path.join(__dirname, '../../pack/kubejs/server_scripts/historia_mundo.js'), 'utf8')
+  assert.ok(/insertion[^\n]*de_pie:/.test(fonte), 'o servidor mudou a marca de quem está de pé')
+  assert.deepStrictEqual(j.erros, [])
 })
 
 test('nas telas, só espaços ativos, e trocar de tela atualiza na hora', () => {
