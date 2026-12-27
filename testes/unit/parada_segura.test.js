@@ -13,7 +13,7 @@ const java = {
 function novo(o) {
   o = Object.assign({ hora: 1000, larkin: true }, o); agora = { t: 1e6 }; bichos = []
   sv = { on: {}, hora: o.hora, persistentData: new Tag(), players: [], getAllLevels: () => [], getPlayerList: () => ({ getPlayer: u => sv.on[u] || null, getPlayers: () => Object.values(sv.on) }), overworld: () => sv.nivel }
-  sv.nivel = { dimension: 'minecraft:overworld', isClientSide: () => false, getDayTime: () => sv.hora, getChunkSource: () => ({ addRegionTicket() {} }), getEntitiesWithin: c => bichos.filter(b => b.vivo && b.level == sv.nivel && b.x >= c.a[0] && b.x <= c.a[3] && b.y >= c.a[1] && b.y <= c.a[4] && b.z >= c.a[2] && b.z <= c.a[5]) }
+  sv.nivel = { dimension: 'minecraft:overworld', isClientSide: () => false, getDayTime: () => sv.hora, getChunkSource: () => ({ addRegionTicket() {} }), getHeight: () => 72, getBlock: (x, y) => ({ blockState: { blocksMotion: () => y < 72 } }), getEntitiesWithin: c => bichos.filter(b => b.vivo && b.level == sv.nivel && b.x >= c.a[0] && b.x <= c.a[3] && b.y >= c.a[1] && b.y <= c.a[4] && b.z >= c.a[2] && b.z <= c.a[5]) }
   s = carrega(['startup_scripts/cine_motor.js', 'server_scripts/hordas_guarda.js', 'server_scripts/cine.js', 'server_scripts/cine_larkin.js', 'server_scripts/cine_omnibus.js', 'server_scripts/parada_segura.js'], { java, globais: { __r: agora, global: {} } })
   s.roda('Date.now = () => __r.t')
   if (o.minutos !== undefined) s.roda('PARADA.MINUTOS = ' + o.minutos)
