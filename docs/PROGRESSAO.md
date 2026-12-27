@@ -119,6 +119,11 @@ stages KubeJS ↔ FTB Quests, prédios, dias, expedição, cidade, painéis de r
 | `ng_plus` | ligar o NG+ com o Protocolo Tier 6 |
 | `cap9_ok`, `cap10_ok` | quests finais dos capítulos 9 e 10 |
 
+### Chefes e cenas
+
+Nenhum chefe nem minichefe nasce enquanto alguém vê uma cena nem nos 3 minutos seguintes, no servidor inteiro (`chefes_apos_cena.js`).
+Contam todas as cenas: a chegada, The Last Watch, o despertar junto ao rádio depois de morrer, The Roster e The Tone.
+
 ### Apotheosis no Overworld
 
 A regra `onjoin` do In Control só deixa zumbis/mutantes no Overworld. Dos bosses do Apotheosis 7.4.8 no Overworld
