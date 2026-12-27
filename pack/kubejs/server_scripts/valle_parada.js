@@ -47,6 +47,18 @@ function vpPaso(t) {
   }
   return true
 }
+// Los pinos gigantes de la taiga cambian por podzol el suelo a su alrededor, también las marcas de la fila: sin ellas nadie reconoce la parada, y quien despierta y la gente quedan en otro lado.
+// Vuelve la tierra gruesa en las 48 marcas (CLAR, de cine_larkin.js). Para qué lado mira el lote lo dicen el bloque de camino junto al lugar del jugador y las marcas que quedan. Devuelve cuántas repuso
+function vpMarcas(t) {
+  var l = t.l, h = n => Block.getBlock('minecraft:' + n).hashCode(), camino = h('dirt_path'), gruesa = h('coarse_dirt'), podzol = h('podzol'), me = null, v, a, c, n
+  var en = p => new VR_Pos(l[0] + p[0], l[4] - 1, l[1] + p[1]), id = p => t.lv.getBlockState(en(p)).getBlock().hashCode()
+  for (v = 0; v < 8; v++) {
+    if (id(clarGira(v, CLAR.YO[0], CLAR.YO[1] + 1)) != camino) continue
+    a = []; CLAR.X.forEach(x => { CLAR.Z.forEach(z => { a.push(clarGira(v, x, z)) }) })
+    c = a.filter(p => id(p) == podzol); n = a.filter(p => id(p) == gruesa).length + c.length * 0.9; if (n > 24 && (me == null || n > me.n)) me = { n: n, c: c }      // entre dos lados posibles gana el que conserva más tierra gruesa
+  }
+  if (me) me.c.forEach(p => { t.lv.setBlock(en(p), t.tierra, 18) }); return me ? me.c.length : 0
+}
 // Devuelve true si ya no hay nada que hacer. todo: termina ahora mismo, sin repartir en ticks
 global.valleParadaLimpia = (server, todo) => {
   if (VP.listo) return true
@@ -60,7 +72,8 @@ global.valleParadaLimpia = (server, todo) => {
     vpEmpieza(lv, l)
   }
   for (n = 0; todo || n < VP.POR_TICK; n++) if (!vpPaso(VP.t)) {
-    console.info('[Apocalypse] bus stop lot cleared: ' + VP.t.sacados + ' tree blocks'); VP.t = null; pd.putBoolean('apoc_parada_limpia', true); return VP.listo = true
+    try { i = vpMarcas(VP.t) } catch (e) { i = 0; console.error('[Apocalypse] bus stop marks: ' + e) }
+    console.info('[Apocalypse] bus stop lot cleared: ' + VP.t.sacados + ' tree blocks, ' + i + ' queue marks restored'); VP.t = null; pd.putBoolean('apoc_parada_limpia', true); return VP.listo = true
   }
   return false
 }

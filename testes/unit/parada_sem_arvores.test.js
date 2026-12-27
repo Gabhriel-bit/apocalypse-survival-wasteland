@@ -12,6 +12,7 @@ function mundo(blocos, o = {}) {
   }
   s.ctx.F = { K: o.k === undefined ? K : o.k, server: { overworld: () => lv, persistentData: { getBoolean: k => !!pd.get(k), putBoolean: (k, v) => pd.set(k, v) } } }
   s.ctx.Block = { getBlock: id => ({ hashCode: () => hash(id) }) }
+  s.v(lee('server_scripts/cine_larkin.js').split('\n').filter(l => /^const CLAR = /.test(l)).join('') + '\n' + /function clarGira[\s\S]*?\n}\n/.exec(lee('server_scripts/cine_larkin.js'))[0])
   s.v(lee('server_scripts/valle_parada.js') + '\nVD.antes = { k: F.K }; vrBloque = id => id')
   return { m, pd, puts: () => puts, limpa: (todo = true) => s.v('global.valleParadaLimpia(F.server, ' + todo + ')'), errores: s.errores }
 }
@@ -44,4 +45,14 @@ test('o desenho da parada não usa nenhum dos blocos que se tiram', () => {
   const d = path.join(B, 'data/apocalypse/lostcities/palettes'), f = fs.readdirSync(d).filter(n => /^larkin_parada/.test(n)); as.ok(f.length)
   const tira = /minecraft:((oak|spruce|birch|jungle|acacia|cherry|mangrove|dark_oak)_(log|leaves)|mushroom_stem|red_mushroom_block|brown_mushroom_block|bee_nest|melon|pumpkin|bamboo|cactus|cocoa|azalea_leaves|flowering_azalea_leaves|vine)(?![a-z_])/
   f.forEach(n => as.ok(!tira.test(fs.readFileSync(path.join(d, n), 'utf8')), n))
+})
+// o pinheiro gigante troca por podzol o chão em volta dele
+test('as marcas da fila que viraram podzol voltam, em qualquer posição do lote; o resto do podzol fica', () => {
+  const L = 48, gira = (v, x, z) => { if (v > 3) x = L - 1 - x; for (let i = 0; i < v % 4; i++) [x, z] = [L - 1 - z, x]; return [x, z] }
+  for (let v = 0; v < 8; v++) for (const raio of [0, 14, 60]) {
+    const o = {}, marcas = []; for (const x of [3, 6, 9, 12, 15, 18, 21, 24]) for (const z of [6, 10, 14, 18, 22, 26]) marcas.push(gira(v, x, z)); const c = gira(v, 15, 15), pe = (p, id) => { o[chave(X + p[0], P - 1, Z + p[1])] = 'minecraft:' + id }
+    for (let x = 0; x < L; x++) for (let z = 0; z < L; z++) if (Math.hypot(x - c[0], z - c[1]) < raio) pe([x, z], 'podzol'); marcas.forEach(p => pe(p, Math.hypot(p[0] - c[0], p[1] - c[1]) < raio && (raio < 60 || (p[0] + p[1]) % 5) ? 'podzol' : 'coarse_dirt')); pe(c, 'dirt_path')
+    const antes = Object.values(o).filter(b => /podzol/.test(b)).length, eram = marcas.filter(p => /podzol/.test(o[chave(X + p[0], P - 1, Z + p[1])])).length, w = mundo(o); as.equal(w.limpa(), true); as.deepEqual(w.errores, [])
+    marcas.forEach(p => as.equal(w.m.get(chave(X + p[0], P - 1, Z + p[1])), 'minecraft:coarse_dirt', 'lado ' + v + ', raio ' + raio)); as.equal([...w.m.values()].filter(b => /podzol/.test(b)).length, antes - eram); as.equal(w.puts(), eram)
+  }
 })
