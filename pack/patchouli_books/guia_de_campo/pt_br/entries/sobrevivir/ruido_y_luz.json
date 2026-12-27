@@ -1,0 +1,47 @@
+{
+  "name": "Barulho e luz",
+  "icon": "minecraft:bell",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Os zumbis te ouvem, te veem e sentem o cheiro do seu sangue. Quase sempre eles vêm por algo que você fez.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "O que eles ouvem",
+      "text": "Cada barulho tem um alcance. O zumbi que está dentro dele vem olhar, e traz os que estão do lado.$(li)$(l)As paredes abafam.$() Feche a porta antes de trabalhar."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)A chuva te encobre$(), e uma tempestade com raios mais ainda. É a melhor hora pra entrar num prédio.$(li)$(l)Um silenciador$() reduz um tiro de 64 blocos pra 16."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "O que eles veem",
+      "text": "Eles te veem a até 16 blocos. A luz muda isso.$(li)$(l)Uma tocha na mão$() te entrega de muito mais longe. Coloque no chão ou guarde.$(li)$(l)Se você se agacha no escuro$(), eles quase te perdem de vista."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Uma base iluminada tem dois lados: à noite aparecem mais zumbis no escuro, mas luz forte se vê de fora. Ilumine por dentro e tampe as janelas.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "O que eles farejam",
+      "text": "Com menos de 50% de vida você deixa um rastro de sangue, e eles sentem a 14 blocos. Primeiro se cure, depois ande."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Como usar a seu favor$()$(li)1. $(l)Agache.$() Você faz 75% menos barulho, e eles te veem a uma distância 40% menor.$(li)2. $(l)Jogue alguma coisa.$() Lance um item longe de você e eles vão olhar aquilo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Espere.$() Se não te acharem, eles param de procurar depois de alguns segundos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Veja quanta atenção você chama$()$(br2)O painel Caution / Noise / Light começa desligado. Amuleto de Alerta: use num espaço de amuleto do Curios (Alt + G) e o painel aparece. É uma das melhores coisas pra fabricar no começo."
+    }
+  ]
+}
