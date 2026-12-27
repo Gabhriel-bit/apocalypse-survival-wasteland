@@ -33,4 +33,4 @@ if (typeof module === 'undefined') {
     } catch (err) { TSN.erro = true; console.error('[Apocalypse] tala: ' + err) }
   })
 }
-if (typeof module !== 'undefined') module.exports = { tsnAvanza, TSN }
+if (typeof module !== 'undefined') module.exports = { tsnAvanza: tsnAvanza, TSN: TSN }
