@@ -1,11 +1,12 @@
 // Apocalypse Survival - sons das armas de golpe, pelo material do que está na mão. Nada roda por tick: só responde a golpes.
 //
 //   No ar                   o jogo não faz som: toca `swing`
-//   Num corpo               o jogo faz entity.player.attack.*: esse é cancelado e toca `hit_body` (ou `hit_block`, se o alvo não é um ser vivo)
+//   Num corpo               o jogo faz entity.player.attack.*: cada cliente o troca por `hit_body` (ou `hit_block`, se quem joga bateu no que não é um ser vivo)
 //   Num bloco que não cede  a primeira batida do jogo é calada por 0,4 s e toca `hit_block`. Ferramenta certa no bloco certo é mineração: fica o som do jogo
 //   A arma quebra           entity.item.break vira `break`
 //   Bastão, adaga e karambit do LesRaisins: o mod tem os próprios lugares de som (vazios, menos o crítico); aqui eles são preenchidos na memória
 //
+// NUNCA ouvir PlayLevelSoundEvent aqui: ele também dispara nos threads que geram o terreno, e o mundo trava ao ser criado.
 // Quem bate ouve na hora, no próprio cliente; os outros ouvem pelo servidor. Se algo falhar 3 vezes, tudo volta ao som do jogo.
 global.SONS_ARMA = {
   // material por item; o que não está aqui sai do fim do nome (FIM), e o resto não muda de som
@@ -21,7 +22,7 @@ global.SONS_ARMA = {
   FIM: [['_sword', 'blade'], ['_pickaxe', 'pipe'], ['_axe', 'blade'], ['_paxel', 'pipe'], ['_shovel', 'pipe'], ['_hoe', 'pipe'], ['wrench', 'pipe'], ['_knife', 'blade'], ['sword_steel', 'blade'], ['pickaxe_steel', 'pipe'], ['shovel_steel', 'pipe'], ['axe_steel', 'blade'], ['hoe_steel', 'pipe']],
   // armas do LesRaisins, pelo dado MeleeWeaponId
   LR: { 'lrtactical:baseball_bat': 'wood', 'lrtactical:dagger': 'blade', 'lrtactical:karambit': 'blade' },
-  cache: {}, golpe: false, mudo: 0, sopro: 0, erros: 0,
+  cache: {}, alvo: false, mudo: 0, sopro: 0, erros: 0,
   TOPE: 12, JANELA: 4, desde: -99, n: 0, quem: {}      // no máximo 12 sons a cada 4 ticks no servidor, e um a cada 3 ticks por jogador
 }
 
@@ -61,31 +62,6 @@ global.somArmaToca = (player, som, vol, longe, alcance) => {
   return true
 }
 
-// --- golpe em alguém (servidor). O jogo toca o som dentro do próprio golpe, logo depois deste evento e antes de qualquer outro golpe
-ForgeEvents.onEvent('net.minecraftforge.event.entity.player.AttackEntityEvent', event => {
-  var S = global.SONS_ARMA, p = event.getEntity()
-  if (S.erros > 2 || p.getLevel().isClientSide()) return
-  try {
-    var pilha = p.getMainHandItem(), m = sarLR(pilha) ? false : global.somArmaMaterial(pilha)
-    S.golpe = m ? { p: p, m: m, vivo: !!event.getTarget().isLiving(), tick: Number(p.getLevel().server.getTickCount()) } : false
-  } catch (e) { S.golpe = false; sarFalhou('golpe', e) }
-})
-const SAR_FORCA = { strong: 1, crit: 1, sweep: 1, weak: 0.7, nodamage: 0.5 }
-ForgeEvents.onEvent('net.minecraftforge.event.PlayLevelSoundEvent$AtPosition', event => {
-  var S = global.SONS_ARMA, g = S.golpe
-  if (!g) return                                         // o normal: ninguém está batendo
-  try {
-    if (Number(g.p.getLevel().server.getTickCount()) != g.tick) { S.golpe = false; return }
-    var h = event.getSound(), id = h ? String(h.value().getLocation()) : ''
-    if (id.indexOf('minecraft:entity.player.attack.') != 0) return
-    event.setCanceled(true)
-    var f = SAR_FORCA[id.substring(31)]
-    if (f === undefined) return                          // knockback: vem junto com outro, um só basta
-    S.golpe = false
-    global.somArmaToca(g.p, g.m + (g.vivo ? '.hit_body' : '.hit_block'), f, 0, 16)
-  } catch (e) { S.golpe = false; sarFalhou('troca', e) }
-})
-
 // --- golpe num bloco: os dois lados recebem o evento; o cliente também o recebe a cada tick enquanto segura (CLIENT_HOLD) e sai na primeira linha
 ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$LeftClickBlock', event => {
   if (String(event.getAction()) != 'START') return
@@ -101,6 +77,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.player.PlayerInteractEvent$
 })
 
 // --- só o cliente. const no topo: dentro do if o Rhino do cliente reclama
+const SAR_FORCA = { strong: 1, crit: 1, sweep: 1, weak: 0.7, nodamage: 0.5 }
 const SAR_FORNO = { 'block.furnace.fire_crackle': 1, 'block.blastfurnace.fire_crackle': 1, 'block.smoker.smoke': 1 }
 if (Platform.isClientEnvironment()) {
   global.SONS_CLI = { Som: Java.loadClass('net.minecraft.client.resources.sounds.SimpleSoundInstance'), At: Java.loadClass('net.minecraft.client.resources.sounds.SoundInstance$Attenuation'), Cat: Java.loadClass('net.minecraft.sounds.SoundSource'), Az: Java.loadClass('net.minecraft.util.RandomSource'), RL: Java.loadClass('net.minecraft.resources.ResourceLocation') }
@@ -119,6 +96,24 @@ if (Platform.isClientEnvironment()) {
     } catch (e) { sarFalhou('ar', e) }
   })
 
+  // em quem quem joga acabou de bater: o som chega logo depois, do servidor
+  ForgeEvents.onEvent('net.minecraftforge.event.entity.player.AttackEntityEvent', event => {
+    if (event.getEntity().getLevel().isClientSide()) global.SONS_ARMA.alvo = { vivo: !!event.getTarget().isLiving(), ate: Date.now() + 1000 }
+  })
+  // som do jogo para um golpe -> o da arma de quem está mais perto do ponto; undefined deixa o do jogo, null cala (o empurrão vem junto com outro som)
+  global.somArmaGolpe = (tipo, x, y, z) => {
+    var S = global.SONS_ARMA, quem = null, perto = 4, m, bloco
+    Client.level.players().forEach(p => {
+      var dx = p.getX() - x, dy = p.getY() - y, dz = p.getZ() - z, d = dx * dx + dy * dy + dz * dz
+      if (d < perto) { perto = d; quem = p }
+    })
+    m = quem ? global.somArmaMaterial(quem.getMainHandItem()) : false
+    if (!m) return undefined
+    if (SAR_FORCA[tipo] === undefined) return null
+    bloco = String(quem.getUuid()) == String(Client.player.getUuid()) && S.alvo && !S.alvo.vivo && Date.now() < S.alvo.ate
+    return global.somCliente('melee.' + m + (bloco ? '.hit_block' : '.hit_body'), 'PLAYERS', SAR_FORCA[tipo], sarTom(0.07), false, x, y, z)
+  }
+
   // de quem é a arma que acabou de quebrar neste ponto: o jogador ali com a arma no fim. Escudo e armadura usam o mesmo som do jogo e não contam
   global.somArmaQuebrou = (x, y, z) => {
     var achou = false
@@ -132,9 +127,15 @@ if (Platform.isClientEnvironment()) {
     var S = global.SONS_ARMA, n = String(event.getName()), s, m
     if (S.erros > 2) return
     if (S.mudo && n.endsWith('.hit') && n.indexOf('block.') == 0) { if (Date.now() < S.mudo) event.setSound(null); else S.mudo = 0; return }
-    if (n != 'entity.item.break' && !SAR_FORNO[n]) return
+    var golpe = n.indexOf('entity.player.attack.') == 0
+    if (n != 'entity.item.break' && !golpe && !SAR_FORNO[n]) return
     try {
       s = event.getOriginalSound()
+      if (golpe) {
+        m = Client.level ? global.somArmaGolpe(n.substring(21), Number(s.getX()), Number(s.getY()), Number(s.getZ())) : undefined
+        if (m !== undefined) event.setSound(m)
+        return
+      }
       if (SAR_FORNO[n]) { if (global.somFornoChia && global.somFornoChia(Number(s.getX()), Number(s.getY()), Number(s.getZ()))) event.setSound(null); return }
       m = Client.level ? global.somArmaQuebrou(Number(s.getX()), Number(s.getY()), Number(s.getZ())) : false
       if (m) event.setSound(global.somCliente('melee.' + m + '.break', 'PLAYERS', 1, sarTom(0.05), false, s.getX(), s.getY(), s.getZ()))
