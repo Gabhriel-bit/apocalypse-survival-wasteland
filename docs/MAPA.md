@@ -137,6 +137,19 @@ O trem de carga parado (`global.TREM_DE_CARGA`) ocupa um trecho reto da via, a m
 perto. A via fica a nível nesse trecho. O lugar sai em `VD.r.tren`: `x` e `z` do trilho sob a frente da locomotiva, `y` do trilho e `g`, para onde ela olha
 (0 norte, 1 leste, 2 sul, 3 oeste). Cada vagão entra quando alguém chega perto. Sem as peças, ou num mundo já criado, não há trem.
 
+A beira das estradas diz em que região se está, oito blocos para cada lado (`VG_ORILLA` em `a_valle_region.js`, colocada por `valle_ruta.js`):
+
+| Região | Chão | Plantas | Objetos |
+|---|---|---|---|
+| Larkin | terra de horta | capim alto, flores, fileiras de frutíferas | placa da Route 9, poste inclinado |
+| Vandermark | escória e cascalho | quase nada | árvores mortas, postes quebrados |
+| Landing | lama e areia da cheia | samambaias | postes e placas no chão |
+| Cinder Gap | pó de carvão e pedra partida | mato seco | tocos cortados, tocos de poste |
+| Ridge | gramado e musgo | cerca viva sem poda | placas de evacuação |
+
+Fora da pista, da água, das cidades e do que já foi construído. Os objetos são os de `objetos_de_rua.js`; a lista de pedaços em
+`a_objetos_partes.js` é gerada e um teste a compara com o registro.
+
 Teste sem abrir o jogo: `node --test testes/unit/mapa_e_mundo.test.js`.
 Para o trem: `node --test testes/unit/lugar_do_trem.test.js`.
 
