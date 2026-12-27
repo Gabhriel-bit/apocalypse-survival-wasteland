@@ -33,6 +33,9 @@ public final class Miembros {
     /** En el cliente: el estado que mando el servidor. */
     public static final Map<Entity, Integer> CLIENTE = new WeakHashMap<>();
 
+    /** Altura de los ojos. TaCZ cuenta como tiro a la cabeza 25 cm para arriba y para abajo de ellos, y este cuerpo va encorvado: con la de fabrica (1,74) apuntar a la cara no contaba. */
+    static final float DE_PIE = 1.74f, OJOS = 1.5f;
+
     public static boolean aplica(Entity e) { return e instanceof Zombie && e.getType() == net.minecraft.world.entity.EntityType.ZOMBIE; }   // por tipo: algun mod puede cambiar la clase
 
     public static int falta(Entity e) { if (e.level() != null && e.level().isClientSide) return CLIENTE.getOrDefault(e, 0); CompoundTag t = e.getPersistentData(); return t.getInt(FALTA); }
@@ -78,5 +81,8 @@ public final class Miembros {
     public void ve(PlayerEvent.StartTracking ev) { int f; if (Tipos.dibuja(ev.getTarget()) && ev.getTarget().getPersistentData().contains(Quien.GUARDADO) && ev.getEntity() instanceof ServerPlayer p) Red.CANAL.send(PacketDistributor.PLAYER.with(() -> p), new Red.Viste(ev.getTarget().getId(), Quien.persona(ev.getTarget()))); if (aplica(ev.getTarget()) && (f = falta(ev.getTarget())) != 0 && ev.getEntity() instanceof ServerPlayer p) Red.CANAL.send(PacketDistributor.PLAYER.with(() -> p), new Red.Corte(ev.getTarget().getId(), f, -1, 0, 0, 0)); }
 
     @SubscribeEvent
-    public void tamano(EntityEvent.Size ev) { if (aplica(ev.getEntity()) && Datos.sinPierna(falta(ev.getEntity()))) { ev.setNewSize(EntityDimensions.scalable(.8f, .6f)); ev.setNewEyeHeight(.38f); } }
+    public void tamano(EntityEvent.Size ev) {
+        if (!aplica(ev.getEntity())) return; if (Datos.sinPierna(falta(ev.getEntity()))) { ev.setNewSize(EntityDimensions.scalable(.8f, .6f)); ev.setNewEyeHeight(.38f); }
+        else if (Math.abs(ev.getNewEyeHeight() - DE_PIE) < .05f) ev.setNewEyeHeight(OJOS);   // los bebes y los que otro mod agranda quedan como estan
+    }
 }

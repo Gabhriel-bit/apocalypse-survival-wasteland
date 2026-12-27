@@ -19,6 +19,7 @@ Dez atos, 149 passos e seis decisões, por cima do que o pack já tem. **Revela 
 | `server_scripts/historia_libro.js` | Gerado: a quest de cada passo |
 | `server_scripts/historia_mundo.js` | Ponte com o jogo: onde fica cada coisa, cliques, sons, papéis, livro, comando `/historia` (operador) |
 | `client_scripts/historia_cliente.js` | Legendas, papéis, fitas, decisões e créditos |
+| `startup_scripts/historia_de_pie.js` | O desenho das pessoas de pé (`HL.DE_PIE` em `historia_lugares.js`): suporte de armadura com a etiqueta `apoc_standing` |
 | `startup_scripts/historia_itens.js` | A fita, o desenho das legendas e o corte das hordas depois do final |
 | `config/ftbquests/quests/chapters/historia.snbt` | Gerado: o capítulo |
 | `scripts/historia/dialogos.txt`, `misiones.txt` | Os textos nos três idiomas |

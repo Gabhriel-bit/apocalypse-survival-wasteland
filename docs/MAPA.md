@@ -119,3 +119,18 @@ bancada com circuito avançado + 2 componentes eletrônicos do IE.
 
 Just Barricades com `zombie_break_chance = 0.01` (um zumbi encostado tira uma camada a cada ~5 s; 4 camadas) e
 graveto para consertar. O reforçador do SecurityCraft só reforça portas, alçapões, portões de cerca e grades de ferro.
+
+## O papel e o mundo
+
+O papel do jogador só mostra o que existe. O que o próprio jogo espalha (prisão, escola, parque de diversões e bairros soltos do Nolando
+Apocalypse) é lido do mundo antes de ser impresso, em `valle_datos.js` (`VD_SUELTAS`).
+
+O papel muda quando alguém que leva uma folha vê a mudança de perto (`mapa_cambios.js`): ponte cortada, prédio ou posto caído, zona limpa
+(20 mortos e um minuto de calma; vence em três dias) e a própria cama. A história anota gente que se mudou com
+`global.mapaAnota(jogador, 'moved', x, z)`.
+
+Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com o resto do vale: sempre os mesmos para um mesmo mundo, um a cada
+120 a 420 blocos onde o terreno deixa. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
+o chão e coloca a estrutura quando alguém chega perto. Sem `global.ACHADOS_DE_ESTRADA`, nada é colocado.
+
+Teste sem abrir o jogo: `node --test testes/unit/mapa_e_mundo.test.js`.

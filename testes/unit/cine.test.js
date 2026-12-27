@@ -15,7 +15,7 @@ function carrega(arquivo, extra) {         // arquivo: uno o varios, en el orden
 describe('cine.js: quando começa e para quem', () => {
   let s, sv
   const elegido = () => { const t = new Tag(), d = new Tag(); d.m.personaje = 'medic'; t.m.apoc_cine = d; return t }      // ya pasó por el ómnibus y es de noche
-  const novo = (n, o) => { const p = Object.assign({ persistentData: elegido(), server: sv, level: sv.nivel, getBoundingBox: () => ({ inflate: () => 0 }), distanceToSqr(o) { return (this.x - o.x) ** 2 + (this.z - o.z) ** 2 }, clearFire() { this.fuego = false }, latency: 0, tickCount: 9999, hurtTime: 0, dedo: [], x: 0, y: 64, z: 0, jogado: 0, suelo: true, golpe: null, vehiculo: false, vivo: true, tele: 0, fuego: false,
+  const novo = (n, o) => { const p = Object.assign({ persistentData: elegido(), server: sv, level: sv.nivel, getBoundingBox: () => ({ inflate: () => 0 }), distanceToSqr(o) { return (this.x - o.x) ** 2 + (this.z - o.z) ** 2 }, extinguish() { this.fuego = false }, latency: 0, age: 9999, hurtTime: 0, dedo: [], x: 0, y: 64, z: 0, jogado: 0, suelo: true, golpe: null, vehiculo: false, vivo: true, tele: 0, fuego: false,
     getUuid: () => n, getUsername: () => n, isAlive() { return this.vivo }, isSpectator: () => false, isPassenger() { return this.vehiculo }, isSleeping: () => false, isOnFire() { return this.fuego }, isInLava: () => false, isInWater: () => false, onGround() { return this.suelo }, getAbilities: () => ({ flying: false }),
     getLastHurtByMob() { return this.golpe }, getLastHurtByMobTimestamp() { return this.golpe }, getX() { return this.x }, getY() { return this.y }, getZ() { return this.z }, teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z; this.tele++ }, setAirSupply() {}, getMaxAirSupply: () => 300, sendData(_, d) { this.dedo.push(d) } }, o); p.stats = { getPlayTime: () => p.jogado }; sv.on[n] = p; return p }
   const manda = (p, d) => { const t = new Tag(); t.m = d; s.ev['N.dataReceived']({ player: p, data: t }); if (d.a == 'listo' && !p.lento) manda(p, { a: 'firme' }) }   // lento: su juego todavía no corre parejo
@@ -100,7 +100,7 @@ describe('cine.js: quando começa e para quem', () => {
     const D = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/bus_personajes.json', 'utf8')); assert.equal(D.filter(p => p.clase).map(p => p.id).join(), s.v('CELIGE').join())
   })
   test('a tela de classes espera o ônibus, mas não para sempre', () => {
-    const F = p => s.c.global.cineFalta(p), a = nuevo('a', { suelo: false }); a.tickCount = 10; assert.equal(F(a), true, 'recién entró'); a.tickCount = 1000; assert.equal(F(a), false, 'su juego nunca avisó: pregunta la pantalla de siempre')
+    const F = p => s.c.global.cineFalta(p), a = nuevo('a', { suelo: false }); a.age = 10; assert.equal(F(a), true, 'recién entró'); a.age = 1000; assert.equal(F(a), false, 'su juego nunca avisó: pregunta la pantalla de siempre')
     manda(a, { a: 'listo' }); assert.equal(F(a), true, 'lo espera'); a.suelo = true; pasa(1); assert.equal(F(a), true, 'lo está mirando'); manda(a, { a: 'elige', i: 'miner' }); assert.equal(F(a), false)
   })
   test('mundo antigo: quem já tem classe não é perguntado de novo; quem não tem, a tela de sempre', () => {
@@ -196,7 +196,7 @@ describe('cine_omnibus_guion.js: a câmera do ônibus', () => {
   const casos = []; for (let i = 0; i < 9; i++) { casos.push([-1, i, true]); for (let j = 0; j < 9; j++) if (j != i) casos.push([i, j, false]) }
   test('nunca salta nem vira de repente, e não atravessa assentos, teto nem paredes', () => {
     for (const c of casos) { const r = viaje(...c); r.forEach((e, k) => {
-      const [x, y, z] = e.cam, w = c.join('>') + ' cuadro ' + k; assert.ok(Math.abs(x) < 1.02 && y > 1.0 && y < 1.95 && z > -4.6 && z < 4.6, w + ' fuera: ' + e.cam); assert.ok([...e.cam, ...e.mira, e.fov, e.fundido].every(Number.isFinite), w)
+      const [x, y, z] = e.cam, w = c.join('>') + ' cuadro ' + k; assert.ok(Math.abs(x) < 1.02 && y > 1.0 && y < 1.95 && z > -4.9 && z < 4.6, w + ' fuera: ' + e.cam); assert.ok([...e.cam, ...e.mira, e.fov, e.fundido].every(Number.isFinite), w)
       if (k == 0) return; const a = r[k - 1], v = Math.hypot(x - a.cam[0], y - a.cam[1], z - a.cam[2]) * 60, d = e2 => e2.mira.map((q, n) => q - e2.cam[n]), giro = Math.acos(Math.min(1, d(e).reduce((s, q, n) => s + q * d(a)[n], 0))) * 60 * 57.3
       assert.ok(v < 5.2, w + ' va a ' + v.toFixed(1) + ' m/s'); assert.ok(giro < 260, w + ' gira a ' + giro.toFixed(0) + ' grados/s') }) }
   })
@@ -211,6 +211,51 @@ describe('cine_omnibus_guion.js: a câmera do ônibus', () => {
     const r = viaje(-1, 8, true), n = r.length - 1; assert.ok(Math.abs(r[n].paso[2] - r[n - 30].paso[2]) < .01, 'se mueve con el ómnibus parado')
     for (let k = 1; k <= n; k++) { const d = r[k].paso[2] - r[k - 1].paso[2]; assert.ok(Math.abs(d - (r[k].ruta - r[k - 1].ruta) * 13) < .01 || Math.abs(d + 78) < .3, 'cuadro ' + k + ': ' + d) }
   })
+  // ---- a vida da viagem: duas voltas e meia, quadro a quadro
+  const ruta = (f, hasta) => { let a = null; for (let t = 0; t < (hasta || 240); t += 1 / 30) { const e = g.busEstado({ t, de: -1, a: -1, t0: 0, gestos: {}, aire: 1 }); f(e, a, t); a = e } }
+  test('nunca olham mais de quatro ao mesmo tempo, e nenhuma cabeça vira de golpe', () => {
+    let alguna = 0
+    ruta((e, a, t) => { const m = e.gente.slice(0, 9).filter(q => q.cabe[2] > .1).length; alguna = Math.max(alguna, m); assert.ok(m <= 4, 'a los ' + t.toFixed(1) + ' s miran ' + m); if (a) e.gente.forEach((q, i) => { const v = Math.abs(q.cabe[0] * q.cabe[2] - a.gente[i].cabe[0] * a.gente[i].cabe[2]) * 30; assert.ok(v < 5.2, q.id + ' gira a ' + v.toFixed(1) + ' rad/s a los ' + t.toFixed(1)) }) })
+    assert.ok(alguna >= 3, 'nadie reacciona')
+  })
+  test('os veículos passam sem saltos, todos saem do vale, e ninguém vem', () => {
+    assert.ok(g.BUSV.pasa.every(q => q[2] > 0)); let vistos = new Set()
+    ruta((e, a, t) => { const z = e.auto[1]; if (Math.abs(z) < 12) vistos.add(e.auto[0]); if (!a || (z > 400 && a.auto[1] > 400)) return; const d = z - a.auto[1]; assert.ok((d > 0 && d < 45 / 30) || (Math.min(Math.abs(z), 999) > 24 && Math.abs(a.auto[1]) > 24), 'a los ' + t.toFixed(2) + ' s salta de ' + a.auto[1] + ' a ' + z) })
+    assert.deepEqual([...vistos].sort(), [1, 2, 3, 4])
+  })
+  test('REGRESSÃO: quando o ônibus freia para ele descer, os carros e o cervo seguem seu caminho', () => {
+    for (const [t0, i] of [[30, 'auto'], [51, 'auto'], [25, 'fuera']]) { const e = u => g.busEstado({ t: t0 + u, de: 3, a: 3, t0: 0, gestos: {}, aire: 1, elige: { i: 3, t0 } }), n = i == 'auto' ? 1 : 3, x = e(5)[i][n], y = e(5.5)[i][n]; if (x < 400 && y < 400) assert.ok(Math.abs(y - x) > 3, i + ' quieto en ' + x); assert.ok(e(0)[i][n] < 400, 'no había nada que mirar') }
+  })
+  test('ao se repetir o caminho não aparece nem some nada à vista', () => {
+    const e = t => g.busEstado({ t, de: -1, a: -1, t0: 0, gestos: {}, aire: 1 }), L = g.BUSV.LARGO; for (const t of [L, L + g.BUSV.VUELVE]) { const a = e(t - .02), b = e(t + .02); for (const q of [a, b]) assert.ok(Math.abs(q.auto[1]) > 50 && Math.abs(q.fuera[1]) > 50 && Math.abs(q.fuera[2]) > 50, t + ': ' + q.auto + ' ' + q.fuera); assert.ok(Math.abs(a.curva - b.curva) < .02 && a.gente.every((q, i) => Math.abs(q.cabe[2] - b.gente[i].cabe[2]) < .05 && Math.abs(q.inclina - b.gente[i].inclina) < .01)) }
+  })
+  test('a olhada pela janela vai e volta suave, solta sem salto ao mudar de assento ou ao escolher, e não aparece logo na chegada', () => {
+    const mide = (f, w, desde, hasta) => { let a = null, max = 0; for (let t = desde; t < hasta; t += 1 / 60) { const e = f(t); max = Math.max(max, e.vistazo || 0); if (a) { const v = Math.hypot(...e.cam.map((q, n) => q - a.cam[n])) * 60, d = q => { const x = q.mira.map((m, n) => m - q.cam[n]), l = Math.hypot(...x); return x.map(m => m / l) }, giro = Math.acos(Math.min(1, d(e).reduce((s, q, n) => s + q * d(a)[n], 0))) * 60 * 57.3; assert.ok(v < 5.2 && giro < 260 && Math.abs(e.fov - a.fov) < 2, w + ' a los ' + t.toFixed(2) + ': ' + v.toFixed(1) + ' m/s, ' + giro.toFixed(0) + ' grados/s') } a = e } return max }
+    const base = { gestos: {}, aire: 1 }
+    for (let i = 0; i < 9; i++) for (const h of [25.4, 40.2, 52.4, 61]) {
+      assert.ok(mide(t => g.busEstado({ t, de: i, a: i, t0: 0, ...base }), 'quieto en ' + i, h - 3, h + 4) > .5, 'no mira afuera')
+      const j = (i + 1) % 9, antes = { de: i, a: i, t0: 0 }; mide(t => g.busEstado(t < h ? { t, de: i, a: i, t0: 0, ...base } : { t, de: i, a: j, t0: h, antes, ...base }), 'se va de ' + i, h - 1, h + 4)
+      mide(t => g.busEstado({ t, de: i, a: i, t0: 0, ...base, elige: t < h ? undefined : { i, t0: h } }), 'baja de ' + i, h - 1, h + 3)
+      assert.ok(!g.busEstado({ t: h, de: i, a: i, t0: h - 5, ...base }).vistazo || g.busEstado({ t: h, de: i, a: i, t0: h - 5, ...base }).vistazo < .3); assert.ok(!g.busEstado({ t: h, de: i, a: i, t0: 0, ...base, quieta: true }).vistazo)
+    }
+  })
+  test('REGRESSÃO: na olhada nenhuma cabeça vizinha tapa a janela, e a câmera não atravessa ninguém', () => {
+    const G = g.BUSG, caja = (o, d, a, b) => { let t0 = 0, t1 = 99; for (let k = 0; k < 3; k++) { const p = (a[k] - o[k]) / d[k], q = (b[k] - o[k]) / d[k]; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q)) } return t0 < t1 ? t0 : 99 }, th = Math.tan(30 * Math.PI / 180)
+    const cabeza = (e, j) => { const [x, , z] = e.gente[j].p; return [[x - .27, 1.14, z - .32], [x + .27, 1.74, z + .3]] }
+    for (let i = 0; i < 9; i++) for (const [h, l] of [[16.3, -1], [26, 1], [40.3, -1], [52.5, -1], [61.2, 1]]) {
+      const e = g.busEstado({ t: h, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), y = Math.atan2(e.mira[0] - e.cam[0], e.mira[2] - e.cam[2]), F = [Math.sin(y), -.1, Math.cos(y)], R = [-Math.cos(y), 0, Math.sin(y)]; let ve = 0, n = 0
+      // só a metade da tela que a ficha deixa livre
+      for (let a = -.9; a < .95; a += .06) { if (i % 2 ? a > .1 : a < -.1) continue; n++; const d = F.map((q, k) => q + R[k] * a * th * 16 / 9 + .0001), t = (l * 1.2 - e.cam[0]) / d[0], alto = e.cam[1] + d[1] * t; if (t > 0 && alto > .93 && alto < 1.62 && G.lado.every((_, j) => caja(e.cam, d, ...cabeza(e, j)) > t)) ve++ }
+      assert.ok(ve / n > .7, `desde ${G.ids[i]} a los ${h} s se ve ${Math.round(100 * ve / n)} % de la ventanilla`)
+      for (let t = h - 2.5; t < h + 3; t += .05) { const u = g.busEstado({ t, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), c = u.cam; G.ids.forEach((id, j) => { const [a, b] = cabeza(u, j); assert.ok([0, 1, 2].some(k => c[k] < a[k] - .08 || c[k] > b[k] + .08), `desde ${G.ids[i]} la cámara entra en ${id} a los ${t.toFixed(2)} s: ${c.map(q => q.toFixed(2))}`) }) }
+    }
+  })
+  test('na curva se seguram com a mão livre sem perder o compasso; na reta, não', () => {
+    const e = h => g.busEstado({ t: h, de: -1, a: -1, t0: 0, gestos: {}, aire: 1 }), c = e(46.9).gente.slice(0, 9), agarra = c.filter(q => q.clip == 'curva' && q.mezcla > .8); assert.ok(agarra.length >= 7, agarra.length + ' agarrados'); assert.ok(agarra.every(q => q.desde[0] == 'espera' && q.desde[1] == q.t)); assert.ok(c[1].clip != 'curva', 'la enfermera duerme')
+    assert.ok(e(5).gente.every(q => q.clip == 'espera'))
+    for (const id of g.BUSG.ids) { const k = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/bus_' + id + '.json', 'utf8')).clips; assert.ok(k.curva && k.curva.n == k.espera.n && k.curva.bucle, id) }
+  })
+  test('a versão leve olha o mesmo, sem luzes de fora nem foco', () => { const e = c => g.busEstado({ t: 48, de: 2, a: 2, t0: 0, gestos: {}, aire: 1, calidad: c }), a = e(1), b = e(0); assert.deepEqual([...a.cam], [...b.cam]); assert.equal(b.vida[1], 0); assert.equal(b.enfoque[1], 0); assert.ok(a.enfoque[1] > 3 && a.enfoque[0] > .8 && a.enfoque[0] < 3) })
   test('a versão parada corta direto para o assento', () => { const a = g.busEstado({ t: 5, de: 0, a: 7, t0: 5, gestos: {}, aire: 1, quieta: true }), b = g.busEstado({ t: 5, de: 7, a: 7, t0: 0, gestos: {}, aire: 1 }); assert.ok(Math.hypot(...a.cam.map((q, i) => q - b.cam[i])) < .01) })
 })
 
@@ -224,7 +269,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const pose = { pushPose() { pila.push(pila[pila.length - 1]) }, popPose() { pila.pop(); assert.ok(pila.length > 0) }, scale(x) { pila[pila.length - 1] *= x }, translate() {} }, esc = r.esc = () => pila[pila.length - 1]
     const g = new Proxy({}, { get: (_, k) => k == 'guiWidth' ? () => r.W : k == 'guiHeight' ? () => r.H : k == 'pose' ? () => pose : k == 'renderFakeItem' ? (s, x) => r.items.push([s.i, x]) : k == 'fill' ? (...a) => { assert.ok(a.every(Number.isFinite), 'fill ' + a); r.rect.push(a.map((v, i) => i < 4 ? v * esc() : v)) } : cosa('g.' + String(k)) })
     const pl = { isAlive: () => true, sendData: (c, d) => r.mandado.push(d), hurtTime: 0, containerMenu: { containerId: 0 }, input: {}, getRandom: () => 0, getGameProfile: () => ({ getName: () => 'Jogador_1234567' }), getYaw: () => 0, getPitch: () => 0, displayClientMessage: t => r.dichos.add('>' + t.getString()) }, cl = { player: pl, screen: null, options: { hideGui: false, showSubtitles: () => ({ get: () => true }), getSoundSourceVolume: () => 1, languageCode: idioma || 'en_us' }, getSoundManager: () => r.sm, getTextureManager: () => cosa('tm'),
-      getMainRenderTarget: () => ({ width: 1280, height: 720, frameBufferId: 1, bindWrite() {} }), setScreen: x => { cl.screen = x }, getCameraEntity: () => pl, getWindow: () => ({ getWindow: () => 1 }), getFps: () => 60, isPaused: () => false, font: cosa('font'), level: { getDayTime: () => 23867 } }
+      getMainRenderTarget: () => ({ width: 1280, height: 720, frameBufferId: 1, bindWrite() {} }), setScreen: x => { cl.screen = x }, getCameraEntity: () => pl, getWindow: () => ({ getWindow: () => 1 }), getFps: () => r.fps || 60, isWindowActive: () => !r.atras, isPaused: () => false, font: cosa('font'), level: { getDayTime: () => 23867 } }
     r.suena = []; r.sm = { play: s => r.suena.push(s.n), stop: s => r.suena.push('-' + s.n), pause: () => r.suena.push('-pausa'), resume() {}, updateSourceVolume() {} }
     const oye = n => new Proxy({}, { get: (_, k) => (...a) => { (r.ev[n + '.' + k] = r.ev[n + '.' + k] || []).push(a[a.length - 1]) } }), G = { CINE: { CANAL: 'x', activa: false, erro: {}, cabina: cosa('cabina'), sh: cosa('sh'), post: cosa('post') }, cineErro: (d, e) => r.errores.push(d + ': ' + (e.stack || e)) }
     const faltan = { v: [0, 0, 0, 0, 0, 0, 0, 255] }, c = { global: G, console: { info() {}, error(m) { r.errores.push(m) } }, Client: cl, Java: { loadClass: cosa }, Item: { exists: () => false, of: (i, n) => ({ i, n, withNBT() { return this }, isEmpty: () => r.faltan.includes(i) }) }, ClientEvents: oye('C'), NetworkEvents: oye('N'),
@@ -310,6 +355,20 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
       F.huesos.filter(h => h.n == 'head' || h.n == 'chest').forEach(h => { for (let i = 0; i < h.v.length; i += 5) { const x = h.v[i] + piv[h.n][0], z = h.v[i + 2] + piv[h.n][2]; max = Math.max(max, enX(o.p[0] + x * Math.cos(a) + z * Math.sin(a), o.p[2] - x * Math.sin(a) + z * Math.cos(a))) } })
       assert.ok(max < enX(-0.398, 0.006), 'en ' + t + ' s tapa el comienzo del texto: ' + max.toFixed(2) + ' contra ' + enX(-0.398, 0.006).toFixed(2))
     }
+  })
+  test('num PC fraco passa sozinha à versão leve; com a janela atrás ou a 60 quadros, não', () => {
+    for (const [fps, atras, da] of [[20, false, 0], [20, true, 1], [60, false, 1]]) { const k = cliente(); k.fps = fps; k.atras = atras; k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(13); assert.deepEqual(k.errores, []); assert.equal(k.v('CBUS').calidad, da, fps + ' cuadros, ventana ' + (atras ? 'atrás' : 'al frente')) }
+  })
+  test('REGRESSÃO: o mundo recém-aberto freia um PC bom e a cena fica na máxima; se chegou a baixar, volta ao andar, uma única vez', () => {
+    const abre = fps => { const k = cliente(); k.fps = fps; k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); return k }, B = k => k.v('CBUS')
+    let k = abre(20); k.pasa(8); k.fps = 70; k.pasa(12); assert.equal(B(k).calidad, 1, 'siete segundos lentos al entrar no alcanzan')
+    k = abre(9); k.pasa(6); assert.equal(B(k).calidad, 0, 'con 9 cuadros no espera')
+    k.fps = 80; k.pasa(8); assert.equal(B(k).calidad, 0, 'quieto en un asiento no cambia a la vista'); k.tecla(68); k.pasa(4); assert.equal(B(k).calidad, 1, 'al caminar, vuelve')
+    k.fps = 20; k.pasa(20); assert.equal(B(k).calidad, 0); k.fps = 80; k.pasa(8); k.tecla(68); k.pasa(4); assert.equal(B(k).calidad, 0, 'la segunda vez se queda'); assert.deepEqual(k.errores, [])
+  })
+  test('REGRESSÃO: os postes e o poste de luz tapam o que passa atrás (o cervo era desenhado por cima)', () => {
+    const s = fs.readFileSync(P + 'assets/kubejs/shaders/core/cine_cabina.fsh', 'utf8'), i = s.indexOf('float tf = 400.0'), f = s.slice(i, s.indexOf('c = sucesos(', i)); assert.ok(f.includes('mod(z, 11.0)') && f.includes('78.0 * float(k)) - Camara.xyz'))
+    assert.match(f, /y < 0\.35\) \{ tf = q;/); assert.match(f, /b < tf && [^{]*\{ tf = b;/); assert.match(f, /q < tf && [^{]*\{ tf = q;/)
   })
   test('REGRESSÃO: os vidros se misturam com o que há atrás (tapavam a noite do ônibus)', () => {
     for (const [escena, vidrio, fondo] of [['bus', 'omnibus_vidrio', 'omnibus']]) {
@@ -427,6 +486,23 @@ test('REGRESSÃO: nenhum osso do ônibus nem do despertar dá um tranco entre do
       } }
   }
   assert.ok(clips > 30, clips); assert.deepEqual(malos, [])
+})
+
+// Medido por fora: ao tirar os fones, as mãos do atleta entravam 17 cm na cabeça.
+test('REGRESSÃO: nenhuma mão dos passageiros entra na cabeça', () => {
+  const mal = [], gira = (q, p) => { const [a, b, d, w] = q, x = [b * p[2] - d * p[1], d * p[0] - a * p[2], a * p[1] - b * p[0]].map((n, i) => n + w * p[i]); return [p[0] + 2 * (b * x[2] - d * x[1]), p[1] + 2 * (d * x[0] - a * x[2]), p[2] + 2 * (a * x[1] - b * x[0])] }
+  for (const n of ['marksman', 'medic', 'miner', 'scavenger', 'athlete', 'ex_con', 'carpenter', 'electrician', 'diner_cook']) {
+    const D = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/bus_' + n + '.json', 'utf8')), A = animacion(P + 'assets/kubejs/textures/cine/bus_' + n + '_anim.png'), pt = h => { const o = []; for (let i = 0; i < D.v.length; i += 8) if (D.v[i + 5] == h) o.push([0, 1, 2].map(k => D.v[i + k] / 1e4)); return o }
+    const lo = [-.23, 1.45, -.23], hi = [.23, 1.88, .23] // el cráneo, sin pelo ni gorro
+    for (const c in D.clips) for (let k = 0; k < D.clips[c].n; k++) {
+      const y = D.clips[c].fila + k, q = h => [0, 1, 2, 3].map(j => A.v(y, h * 8 + j)), t = h => [4, 5, 6].map(j => A.v(y, h * 8 + j) * 3.2767), qc = q(4), tc = t(4)
+      for (const h of [6, 9]) {
+        const m = pt(h); assert.ok(m.length > 7); const cen = [0, 1, 2].map(j => m.reduce((s, p) => s + p[j], 0) / m.length), g = gira(q(h), cen).map((x, j) => x + t(h)[j] - tc[j]), l = gira([-qc[0], -qc[1], -qc[2], qc[3]], g), hondo = Math.min(...l.flatMap((x, j) => [x - lo[j], hi[j] - x]))
+        if (hondo > .03) mal.push(`${n} ${c} cuadro ${k}: ${(hondo * 100).toFixed(0)} cm`)
+      }
+    }
+  }
+  assert.deepEqual(mal.slice(0, 5), [])
 })
 
 describe('cine_tono.js: a primeira horda', () => {

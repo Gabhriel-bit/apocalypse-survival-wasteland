@@ -19,7 +19,7 @@ function liga(arquivo, mod, extra) {
 function servidor(mod) {
   const ev = liga('server_scripts/gestos_jogador.js', mod === undefined ? true : mod), todos = []
   const jogador = (uuid, x) => {
-    const p = { uuid, x, tickCount: 100, recebeu: [], agachado: false, espectador: false, isCrouching: () => p.agachado, isSpectator: () => p.espectador,
+    const p = { uuid, x, age: 100, recebeu: [], agachado: false, espectador: false, isCrouching: () => p.agachado, isSpectator: () => p.espectador,
       level: { players: todos }, distanceToEntitySqr: o => (p.x - o.x) ** 2, sendData: (c, d) => p.recebeu.push([c, d.q, d.g].join(' ')) }
     todos.push(p); return p
   }
@@ -35,8 +35,8 @@ function cliente(mod) {
     ModifierLayer: Capa, KeyframeAnimationPlayer: class { constructor(a) { this.nome = a.nome } }, AbstractFadeModifier: { standardFadeIn: nada }, Ease: {}, ResourceLocation: class { constructor(e, nome) { this.nome = nome } }
   }
   const ev = liga('client_scripts/gestos_jogador.js', mod === undefined ? true : mod, { Client: mundo, Java: { loadClass: n => { if (mod === false) throw new Error('sem o mod: ' + n); return java[n.split('.').pop()] } } })
-  const jogador = uuid => { const p = { uuid, tickCount: 100, capas: [], usa: null, isUsingItem: () => p.usa != null, getUseItem: () => ({ getId: () => p.usa[0], getDescriptionId: () => p.usa[1] }) }; mundo.level.players.push(p); return p }
-  return { ev, mundo, jogador, passa: n => { for (let i = 0; i < n; i++) { mundo.level.players.forEach(p => p.tickCount++); ev.tick({}) } }, avisa: (q, g) => ev['dataReceived:apoc_gesto']({ data: { getString: k => ({ q, g })[k] } }), viu: p => p.capas.flatMap(c => c.troca) }
+  const jogador = uuid => { const p = { uuid, age: 100, capas: [], usa: null, isUsingItem: () => p.usa != null, getUseItem: () => ({ getId: () => p.usa[0], getDescriptionId: () => p.usa[1] }) }; mundo.level.players.push(p); return p }
+  return { ev, mundo, jogador, passa: n => { for (let i = 0; i < n; i++) { mundo.level.players.forEach(p => p.age++); ev.tick({}) } }, avisa: (q, g) => ev['dataReceived:apoc_gesto']({ data: { getString: k => ({ q, g })[k] } }), viu: p => p.capas.flatMap(c => c.troca) }
 }
 
 describe('servidor avisa', () => {
@@ -53,12 +53,12 @@ describe('servidor avisa', () => {
   })
   test('móvel: começa ao abrir e termina ao fechar', () => {
     const s = servidor(), a = s.jogador('a', 0)
-    s.toca(a, { itens: true }); a.tickCount++; s.ev.inventoryOpened({ player: a }); s.ev.inventoryClosed({ player: a }); s.ev.inventoryClosed({ player: a })
+    s.toca(a, { itens: true }); a.age++; s.ev.inventoryOpened({ player: a }); s.ev.inventoryClosed({ player: a }); s.ev.inventoryClosed({ player: a })
     assert.deepEqual(a.recebeu, ['apoc_gesto a search', 'apoc_gesto a '])
   })
   test('tela que não veio de um móvel não vira gesto', () => {
     const s = servidor(), a = s.jogador('a', 0)
-    s.ev.inventoryOpened({ player: a }); s.toca(a, { itens: true }); a.tickCount += 20; s.ev.inventoryOpened({ player: a }); s.ev.inventoryClosed({ player: a })
+    s.ev.inventoryOpened({ player: a }); s.toca(a, { itens: true }); a.age += 20; s.ev.inventoryOpened({ player: a }); s.ev.inventoryClosed({ player: a })
     assert.equal(a.recebeu.length, 0)
   })
   test('quem se afastou no meio também recebe o fim', () => {
@@ -90,7 +90,7 @@ describe('cliente mostra', () => {
     const c = cliente(), p = c.jogador('a'); c.avisa('a', 'search'); c.passa(300); assert.deepEqual(c.viu(p), ['search']); c.avisa('a', ''); c.passa(1); assert.deepEqual(c.viu(p), ['search', null])
   })
   test('quem morre e volta não fica preso no gesto', () => {
-    const c = cliente(), p = c.jogador('a'); c.avisa('a', 'search'); c.passa(5); c.mundo.level.players.length = 0; const novo = c.jogador('a'); novo.tickCount = 0; c.passa(5); assert.equal(c.viu(novo).filter(Boolean).length, 0)
+    const c = cliente(), p = c.jogador('a'); c.avisa('a', 'search'); c.passa(5); c.mundo.level.players.length = 0; const novo = c.jogador('a'); novo.age = 0; c.passa(5); assert.equal(c.viu(novo).filter(Boolean).length, 0)
   })
   test('sair do mundo limpa tudo', () => {
     const c = cliente(), nivel = c.mundo.level; const p = c.jogador('a'); c.avisa('a', 'search'); c.passa(2); c.mundo.level = null; c.ev.tick({}); c.mundo.level = nivel; p.capas.length = 0; c.passa(3); assert.equal(p.capas.length, 0)
