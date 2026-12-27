@@ -23,13 +23,28 @@ test('bonos cortos, textos sueltos y nombres de objeto que ya tienen clave', () 
   assert.deepStrictEqual(Object.keys(t).sort(), ['%1$s free', '+15%% speed', '+2 hearts', 'Field Tablet']); assert.strictEqual(t['Field Tablet'], 'item.kubejs.tablet'); assert.ok(!Object.values(k).includes('Field Tablet'))
 })
 test('un archivo con sus tres idiomas se saltea', () => { assert.ok(TRILINGUE("const Z = { en: 'A', es: 'Rueda', pt: 'Uma boia' }")); assert.ok(!TRILINGUE("const Z = { en: 'A' }")) })
+// como en el juego: I18n.get formatea aunque no le pasen valores, y con un %1$s o un % suelto devuelve "Format error: ..."
+const I18n = L => ({ exists: k => k in L, get: k => { const t = k in L ? L[k] : k; return /%(?!%)/.test(t.replace(/%%/g, '')) ? 'Format error: ' + t : t.replace(/%%/g, '%') } })
 function juego(T, L) {
-  const c = { global: { TXT_CLAVES: T }, Text: { of: s => ({ s: String(s), append(o) { this.s += o.s; return this } }), translate: (k, a) => ({ s: '<' + k + (a ? ':' + a.map(x => x.s || x).join(',') : '') + '>' }) }, Client: { options: { languageCode: 'es_es' } }, Java: { loadClass: () => ({ exists: k => k in L, get: k => L[k] }) } }
+  const c = { global: { TXT_CLAVES: T }, Text: { of: s => ({ s: String(s), append(o) { this.s += o.s; return this } }), translate: (k, a) => ({ s: '<' + k + (a ? ':' + a.map(x => x.s || x).join(',') : '') + '>' }) }, Client: { options: { languageCode: 'es_es' } }, Java: { loadClass: n => n.endsWith('.Language') ? { getInstance: () => ({ getOrDefault: k => k in L ? L[k] : k }) } : I18n(L) } }
   vm.createContext(c); for (const f of ['startup', 'client']) vm.runInContext(fs.readFileSync(path.join(PACK, f + '_scripts/textos.js'), 'utf8'), c); return c.global
 }
 test('TS traduce exacto, con molde, anidado y deja lo desconocido', () => {
   const g = juego({ 'Attack Damage': 'a', '+15%% reload speed': 'b', '%1$s: On': 'c', 'Zombies': 'd' }, { a: 'Daño', b: '+15%% al recargar', c: '%1$s: activado', d: 'Zombis' })
   assert.strictEqual(g.TS('§6Attack Damage'), '§6Daño'); assert.strictEqual(g.TS('+15% reload speed'), '+15% al recargar'); assert.strictEqual(g.TS('§aZombies: On'), '§aZombis: activado'); assert.strictEqual(g.TS('Glock 17'), 'Glock 17'); assert.strictEqual(g.TS(12), '12')
+})
+test('ningun texto con porcentaje o con valores sale como Format error, en ningun idioma', () => {
+  const T = {}, D = path.join(PACK, 'assets/apocalypse/lang'); let n = 0
+  vm.runInNewContext(fs.readFileSync(path.join(PACK, 'startup_scripts/textos_claves.js'), 'utf8'), { global: T })
+  for (const f of fs.readdirSync(D)) {
+    const L = JSON.parse(fs.readFileSync(path.join(D, f), 'utf8')), g = juego(T.TXT_CLAVES, L)
+    for (const [ingles, k] of Object.entries(T.TXT_CLAVES)) {
+      if (!ingles.includes('%') || !(k in L)) continue
+      const x = g.TS(ingles.replace(/%\d\$s/g, '7').replace(/%%/g, '%')); n++
+      assert.ok(!/Format error|%%|%\d\$s/.test(x), f + ' ' + k + ': ' + x)
+    }
+  }
+  assert.ok(n > 40, 'solo ' + n)
 })
 test('la espera de dos dias y tres horas se traduce entera', () => { const g = juego({ '%1$s days': 'a', '%1$s hours': 'b', '%1$s days and %2$s hours': 'c' }, { a: '%1$s días', b: '%1$s horas', c: '%1$s días y %2$s horas' }); assert.strictEqual(g.TS('2 days and 3 hours'), '2 días y 3 horas'); assert.strictEqual(g.TS('3 hours'), '3 horas') })
 test('el estado de la torre se traduce entero, tambien con la reparacion al lado', () => {
