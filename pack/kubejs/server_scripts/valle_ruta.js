@@ -45,10 +45,11 @@ function vrPuesto(lv, c, n) {
   for (j = -4; j <= 0; j++) { pon(-5, j, 1, 'minecraft:light_gray_concrete'); pon(5, -j, 1, 'minecraft:light_gray_concrete') }
   for (i = -2; i <= 2; i++) for (j = 6; j <= 9; j++) { piso(i, j, 'minecraft:gray_concrete'); pon(i, j, 4, 'minecraft:gray_concrete'); if (i > -2 && i < 2 && j > 6 && j < 9) continue; for (h = 1; h < 4; h++) { if (j == 6 && i == 0 && h < 3) continue; pon(i, j, h, h == 2 && (i == 0 || j == 7 || j == 8) ? (i < 0 ? 'minecraft:air' : 'minecraft:glass_pane') : 'minecraft:green_terracotta') } }
   for (i = -4; i <= 4; i += 2) { pon(i, -6, 1, '@bolsas_arena' + la); if (i % 4) pon(i, -6, 2, '@bolsas_arena' + la) }   // cada una ocupa dos de largo
-  pon(4, 5, 1, '@barrera' + at); pon(4, 4, 1, '@brazo_barrera' + at); pon(4, 3, 1, '@brazo_barrera' + at); pon(-5, 6, 1, '@reflector' + la); pon(5, -8, 1, '@reflector' + la)
-  vrUne(lv, l); vrLetrero(lv, en(-5, 5, 1), ex ? 4 : 8, ['CHECKPOINT ' + n, 'STOP. ENGINE OFF.', 'HANDS WHERE', 'WE SEE THEM'])
+  pon(4, 5, 1, '@barrera' + at); pon(4, 4, 1, '@brazo_barrera' + at); pon(4, 3, 1, '@brazo_barrera' + at); pon(-5, 10, 1, '@reflector' + la); pon(5, -8, 1, '@reflector' + la)
+  vrUne(lv, l); vrLetrero(lv, en(-5, 7, 2), ex ? 4 : 8, 'checkpoint_' + Math.min(n, 6))
 }
-function vrLetrero(lv, p, giro, t) { lv.getServer().runCommandSilent('setblock ' + p.getX() + ' ' + p.getY() + ' ' + p.getZ() + ' ' + APO_OBJETOS.cartel_ruta + '[rotation=' + giro + "]{front_text:{color:\"white\",messages:[" + t.map(s => "'{\"text\":\"" + s + "\"}'").join(',') + ']}}') }
+// un tablero propio (carteles_lugar.js), de 3 x 2 bloques y con patas de uno. giro: el de los letreros del juego, 0 a 15
+function vrLetrero(lv, p, giro, id) { try { lv.setBlock(p, vrBloque('apocalypse:board_' + id + '[facing=' + ['south', 'west', 'north', 'east'][Math.round(giro / 4) % 4] + ']'), 3) } catch (e) { console.warn('[Apocalypse] road board missing: ' + id) } }
 // Un hallazgo: se empareja el suelo a la altura de la ruta, con la orilla en rampa, y se pone la plantilla. La calzada queda como está, salvo un escalón. De a pocas columnas por vez
 function vrHallazgo(lv, q) {
   var i = 0, n = 22 * 19, y = q[5], tierra = ['grass_block', 'podzol', 'coarse_dirt', 'dirt', 'moss_block'].map(b => vrBloque('minecraft:' + b)), aire = vrBloque('minecraft:air'), ruta = VR_PISO.concat(['coarse_dirt', 'yellow_terracotta']).map(b => vrBloque('minecraft:' + b)), mira = true
@@ -74,7 +75,7 @@ function vrSobre(s, lv) {
   var cerca = (c, id, f, R) => { R = R || 1; if (h.indexOf(id) >= 0 || !s.players.some(p => String(p.level.dimension) == 'minecraft:overworld' && Math.abs(p.x - c[0]) < 110 && Math.abs(p.z - c[1]) < 110)) return; for (var i = -R; i <= R; i++) for (var j = -R; j <= R; j++) { var k = (Math.floor(c[0] / 16) + i) + ',' + (Math.floor(c[1] / 16) + j), q = k.split(','); if (!lv.hasChunk(Number(q[0]), Number(q[1])) || (VR.cerca[k] && !VR.hechas[k]) || VR.cola.some(e => e[0] == k) || VR.k == k && VR.tarea) return } h.push(id); f() }
   if (VD.r.rio) VD.r.rio.c.forEach(q => { cerca([q[0] * 16 + 8, q[1] * 16 + 8], 'r' + q[0] + '_' + q[1], () => { VR.obras.push(vrCauce(lv, q)) }) })
   o.controles.forEach((c, i) => { cerca(c, 'c' + i, () => vrPuesto(lv, c, i + 1)) })
-  o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); lv.setBlock(new VR_Pos(x, y, z), vrBloque('@poste_cartel[facing=north]'), 3); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, ['EVAC ROUTE', 'CINDER GAP', 'KEEP MOVING', 'DO NOT STOP']) }) })
+  o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, 'evac_route') }) })
   ;(VD.r.hallazgos || []).forEach((q, i) => { cerca(vhEn(q, 8, 6), 'h' + i, () => { VR.obras.push(vrHallazgo(lv, q)) }, 2) })
   if (h.length != n) s.persistentData.putString('apoc_sobre', h.join(';'))
 }
@@ -91,9 +92,9 @@ function vrPerfil(h) {
   return o.map(v => Math.round(v * 10) / 10)
 }
 // índice por chunk: qué tramos de 16 bloques pasan por ahí
-function vrIndice(cam) {
+function vrIndice(cam, mas) {
   var o = {}
-  cam.forEach((c, n) => { if (!c.h) return; var q = vrMuestras(c.p, 16); for (var i = 0; i < q.length - 1; i++) { var a = q[i], b = q[i + 1], m = 5, s = [n, i, a[0], a[1], b[0], b[1], c.h[i], c.h[i + 1] === undefined ? c.h[i] : c.h[i + 1]]
+  cam.forEach((c, n) => { if (!c.h) return; var q = vrMuestras(c.p, 16); for (var i = 0; i < q.length - 1; i++) { var a = q[i], b = q[i + 1], m = mas && c.t < 2 ? mas : 5, s = [n, i, a[0], a[1], b[0], b[1], c.h[i], c.h[i + 1] === undefined ? c.h[i] : c.h[i + 1]]
     for (var x = Math.floor((Math.min(a[0], b[0]) - m) / 16); x <= Math.floor((Math.max(a[0], b[0]) + m) / 16); x++) for (var z = Math.floor((Math.min(a[1], b[1]) - m) / 16); z <= Math.floor((Math.max(a[1], b[1]) + m) / 16); z++) (o[x + ',' + z] = o[x + ',' + z] || []).push(s) } })
   return o
 }
@@ -104,15 +105,15 @@ function vrLinea(tr, cx, cz) {
   return o
 }
 // el camino más importante que pisa (x, z): [tipo, distancia al eje, altura, recorrido, y desde el eje hasta ahí en x y en z] o null
-function vrColumna(tr, tipos, x, z) {
+function vrColumna(tr, tipos, x, z, mas) {
   var r = null, i, s, dx, dz, L, t, d, ti
   for (i = 0; i < tr.length; i++) { s = tr[i]; ti = tipos[s[0]]; dx = s[4] - s[2]; dz = s[5] - s[3]; L = dx * dx + dz * dz || 1; t = Math.max(0, Math.min(1, ((x - s[2]) * dx + (z - s[3]) * dz) / L)); dx = x - s[2] - dx * t; dz = z - s[3] - dz * t; d = Math.sqrt(dx * dx + dz * dz)
-    if (d <= VR_PUENTE[ti] && (!r || ti < r[0] || (ti == r[0] && d < r[1]))) r = [ti, d, s[6] + (s[7] - s[6]) * t, (s[1] + t) * 16, dx, dz] }
+    if (mas ? ti < 2 && d <= VR_ANCHO[ti] + mas && (!r || d - VR_ANCHO[ti] < r[1] - VR_ANCHO[r[0]]) : d <= VR_PUENTE[ti] && (!r || ti < r[0] || (ti == r[0] && d < r[1]))) r = [ti, d, s[6] + (s[7] - s[6]) * t, (s[1] + t) * 16, dx, dz] }
   return r
 }
 function vrPrepara() {
   if (!VD.r) return
-  VR.cerca = vrIndice(VD.r.caminos); VR.valla = VD.r.sobre ? vrIndice([{ p: VD.r.sobre.cordon, h: [] }]) : {}; for (var kv in VR.valla) if (!VR.cerca[kv]) VR.cerca[kv] = []
+  VR.cerca = vrIndice(VD.r.caminos, VR_ORILLA + 5); VR.valla = VD.r.sobre ? vrIndice([{ p: VD.r.sobre.cordon, h: [] }]) : {}; for (var kv in VR.valla) if (!VR.cerca[kv]) VR.cerca[kv] = []
   vrVia(VD.r.via, VD.r.larkin); [VR.via, VR.corr].forEach(o => { for (var kv in o) if (!VR.cerca[kv]) VR.cerca[kv] = [] })
   vrCalles(); VR.tipos = VD.r.caminos.map(c => c.t); VR.hechas = {}; VR.cola = []; VR.obras = []; VR.tarea = null
   var s = vrLeeHechas(Utils.server.persistentData); if (s) s.split(';').forEach(k => { VR.hechas[k] = 1 }); VR.hechos = s ? s.split(';').length : 0
@@ -189,6 +190,51 @@ function vrCorredor(lv, k, cx, cz) {
     rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) }); return true
   }
 }
+// ---------- la orilla ----------
+var VR_ORILLA = 8, VR_SUELOS = ['grass_block', 'dirt', 'coarse_dirt', 'podzol', 'sand', 'gravel', 'moss_block', 'mud', 'rooted_dirt', 'stone', 'red_sand', 'snow_block'], VR_ALTAS = { tall_grass: 1, large_fern: 1 }, VR_HOR = ['north', 'east', 'south', 'west']
+function vrSuelo(lv, x, z, ref) {                                 // la altura del suelo natural en esa columna, o null: agua, tronco, algo construido o muy lejos de la altura de la ruta
+  var y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1, s; if (Math.abs(y - ref) > 6) return null; s = lv.getBlockState(new VR_Pos(x, y, z)); if (!VR.suelos) VR.suelos = VR_SUELOS.map(b => vrBloque('minecraft:' + b)); return VR.suelos.some(q => q == s) ? y : null
+}
+function vrOrilla(lv, x, z, c) {
+  var reg = vgCual(VD.r.pueblos, x, z), o = VG_ORILLA[reg], d = c[1] - VR_ANCHO[c[0]], y = vrSuelo(lv, x, z, c[2]), b, p, arriba, q; if (y === null) return
+  p = new VR_Pos(x, y + 1, z); arriba = lv.getBlockState(p); if (!arriba.getFluidState().isEmpty()) return
+  b = vgTierra(reg, x, z, d); if (b) lv.setBlock(new VR_Pos(x, y, z), vrBloque('minecraft:' + b), 18)
+  // setos sin podar: una línea a cinco bloques, con huecos; a la altura de la cintura o de la cara
+  if (o.fila == 'seto' && d > 4.6 && d <= 6 && vgRuido(x, z, 11, 127) > 0.33) { for (q = 1; q <= (vgRuido(x, z, 5, 131) > 0.5 ? 2 : 1); q++) lv.setBlock(new VR_Pos(x, y + q, z), vrBloque('minecraft:azalea_leaves[persistent=true]'), 18); return }
+  b = b && /gravel|tuff|sand|powder|deepslate/.test(b) ? (vgAzar(x, z, 137) < 0.04 && b != 'gravel' && b != 'tuff' && b != 'cobbled_deepslate' && b != 'black_concrete_powder' ? 'dead_bush' : null) : vgPlanta(reg, x, z, d)   // en la piedra y en la arena no crece pasto
+  if (VR_ALTAS[b]) { q = new VR_Pos(x, y + 2, z); if (!lv.getBlockState(q).isAir()) b = 'grass'; else { lv.setBlock(p, vrBloque('minecraft:' + b + '[half=lower]'), 18); lv.setBlock(q, vrBloque('minecraft:' + b + '[half=upper]'), 18); return } }
+  if (!b && o.mancha && vgRuido(x, z, 4.2, 139) > 0.72) { try { lv.setBlock(p, vrBloque('apocalypse:ground_' + o.mancha + (vgRuido(x, z, 4.2, 139) > 0.8 ? '' : '_thin')), 18) } catch (e) {} return }
+  lv.setBlock(p, vrBloque(b ? 'minecraft:' + b : 'minecraft:air'), 18)
+}
+// un objeto de varias partes, girado. Solo si entra entero en el aire
+function vrObjeto(lv, id, x, y, z, giro) {
+  var l = APO_PARTES[id], q = l.map(e => { var a = e[0], c = e[2], g, t; for (g = 0; g < giro; g++) { t = a; a = -c; c = t } return [new VR_Pos(x + a, y + e[1], z + c), e] }), i, p; if (VR.sinCosas) return false
+  for (i = 0; i < q.length; i++) { p = q[i][0]; if (!lv.hasChunk(Math.floor(p.getX() / 16), Math.floor(p.getZ() / 16))) return false; if (q[i][1][1] > 0 && !lv.getBlockState(p).isAir()) return false }
+  try { q = q.filter(e => e[1][1] >= 0).map(e => [e[0], vrBloque('apocalypse:' + e[1][3] + '[facing=' + VR_HOR[giro] + (e[1][4] >= 0 ? ',part=' + e[1][4] : '') + ']')]) } catch (e) { VR.sinCosas = 1; console.warn('[Apocalypse] road side objects missing: ' + e); return false }
+  q.forEach(e => { lv.setBlock(e[0], e[1], 18) }); return true
+}
+// lo que va de a uno: el objeto de la región y, si tiene, la fila de frutales o de tocones. Cada tramo lo pone el chunk donde cae
+function vrCosas(lv, cx, cz, tr) {
+  tr.forEach(s => {
+    if (VR.tipos[s[0]] > 1) return; var dx = s[4] - s[2], dz = s[5] - s[3], L = Math.sqrt(dx * dx + dz * dz), lado, u; if (L < 8) return
+    var en = (t, d) => [Math.round(s[2] + dx * t - dz / L * d), Math.round(s[3] + dz * t + dx / L * d)], mio = p => Math.floor(p[0] / 16) == cx && Math.floor(p[1] / 16) == cz, an = VR_ANCHO[VR.tipos[s[0]]], limpio = p => !vrColumna(tr, VR.tipos, p[0], p[1]) && !(VR.via[cx + ',' + cz] && vrViaEn(VR.via[cx + ',' + cz], p[0], p[1]))
+    for (lado = -1; lado <= 1; lado += 2) {
+      var p = en(0.5, lado * (an + 4)), reg = vgCual(VD.r.pueblos, p[0], p[1]), o = VG_ORILLA[reg], y, c = vgCosa(reg, s[0], s[1], lado), f
+      if (c) { p = en(c[1], lado * (an + c[2])); if (mio(p) && limpio(p)) { y = vrSuelo(lv, p[0], p[1], s[6]); if (y !== null && !vrColumna(tr, VR.tipos, p[0], p[1])) vrObjeto(lv, c[0], p[0], y + 1, p[1], /sign/.test(c[0]) ? (Math.abs(dx) > Math.abs(dz) ? (dx * lado > 0 ? 3 : 1) : dz * lado > 0 ? 0 : 2) : c[3]) } }
+      if (o.fila != 'frutal' && o.fila != 'tocon') continue
+      for (u = 0.25; u < 1; u += 0.5) {
+        if (o.fila == 'frutal' && u > 0.5) continue; f = en(u + (lado > 0 ? 0.4 : 0), lado * (an + 6.2 + vgAzar(s[1], s[0], 163 + lado))); if (!mio(f) || !limpio(f) || vgRuido(f[0], f[1], 60, 149) < 0.45 || vgAzar(f[0], f[1], 151) < 0.2) continue; y = vrSuelo(lv, f[0], f[1], s[6]); if (y === null) continue
+        if (o.fila == 'tocon') { if (vgAzar(f[0], f[1], 157) < 0.6) lv.setBlock(new VR_Pos(f[0], y + 1, f[1]), vrBloque('minecraft:spruce_log'), 18) } else vrFrutal(lv, f[0], y + 1, f[1])
+      }
+    }
+  })
+}
+// un frutal bajo y sin podar: tronco de tres, copa de tres de ancho
+function vrFrutal(lv, x, y, z) {
+  var a, b, h, p; if (!lv.hasChunk(Math.floor((x - 1) / 16), Math.floor((z - 1) / 16)) || !lv.hasChunk(Math.floor((x + 1) / 16), Math.floor((z + 1) / 16))) return; for (h = 0; h < 5; h++) if (h && !lv.getBlockState(new VR_Pos(x, y + h, z)).isAir()) return
+  for (h = 2; h <= 4; h++) for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) { if (h == 4 && a && b) continue; if (a && b && vgAzar(x + a, z + b, 161 + h) < 0.35) continue; p = new VR_Pos(x + a, y + h, z + b); if (lv.getBlockState(p).isAir()) lv.setBlock(p, vrBloque('minecraft:oak_leaves[persistent=true]'), 18) }
+  for (h = 0; h < 3; h++) lv.setBlock(new VR_Pos(x, y + h, z), vrBloque('minecraft:oak_log'), 18)
+}
 function vrChunk(lv, k) {
   var q = k.split(','), cx = Number(q[0]), cz = Number(q[1]), tr = VR.cerca[k], inf = VD_LC.lostCitiesImp.getLostInfo(lv), i = 0, aire = vrBloque('minecraft:air'), via = VR.via[k] || [], rieles = []
   if (VR.corr[k]) return Number(lv.getChunk(cx, cz).getInhabitedTime()) > 24000 ? null : vrCorredor(lv, k, cx, cz)   // Larkin es donde empieza la partida: hay que darle más tiempo
@@ -197,7 +243,7 @@ function vrChunk(lv, k) {
   if (Number(lv.getChunk(cx, cz).getInhabitedTime()) > 2400) return null
   return () => {
     for (var m = 0; m < 6 && i < 256; m++, i++) {
-      var x = cx * 16 + (i & 15), z = cz * 16 + (i >> 4), c = vrColumna(tr, VR.tipos, x, z), v = via.length ? vrViaEn(via, x, z) : null, ri; if (c && c[1] > VR_ANCHO[c[0]] && v) c = null; if (!c && !v) { m -= 0.8; continue }
+      var x = cx * 16 + (i & 15), z = cz * 16 + (i >> 4), c = vrColumna(tr, VR.tipos, x, z), v = via.length ? vrViaEn(via, x, z) : null, ri; if (c && c[1] > VR_ANCHO[c[0]] && v) c = null; if (!c && !v) { c = vrColumna(tr, VR.tipos, x, z, VR_ORILLA); if (c) { vrOrilla(lv, x, z, c); m -= 0.5 } else m -= 0.8; continue }
       if (v) { var yv = lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z) - 1, av = !lv.getBlockState(new VR_Pos(x, yv, z)).getFluidState().isEmpty(); ri = vrViaPone(lv, v, x, z, av ? lv.getHeight(VR_Tipo.OCEAN_FLOOR, x, z) - 1 : yv, av, c ? 'minecraft:gray_concrete' : null, yv); if (ri) rieles.push(ri); continue }
       var y = Math.round(c[2]) - 1, ys = lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z) - 1, a = Math.abs((x * 73856093) ^ (z * 19349663)) % 100, b, h, agua = !lv.getBlockState(new VR_Pos(x, ys, z)).getFluidState().isEmpty(), puente = agua || ys < y - 5
       if (agua) { y = Math.max(y, ys + 1); ys = lv.getHeight(VR_Tipo.OCEAN_FLOOR, x, z) - 1 }   // sobre agua siempre es puente, con pilares hasta el fondo: rellenar cortaba el río
@@ -210,7 +256,7 @@ function vrChunk(lv, k) {
       lv.setBlock(new VR_Pos(x, y, z), vrBloque('minecraft:' + b), 18); if (reg) vrEncima(lv, x, y + 1, z, reg, bo)
     }
     if (i < 256) return false
-    rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) }); if (VR.valla[k]) vrValla(lv, k, tr); return true
+    rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) }); vrCosas(lv, cx, cz, tr); if (VR.valla[k]) vrValla(lv, k, tr); return true
   }
 }
 ServerEvents.tick(event => {
