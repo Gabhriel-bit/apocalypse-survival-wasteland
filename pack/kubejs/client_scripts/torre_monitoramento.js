@@ -21,7 +21,14 @@ const $CSound = Java.loadClass('com.tacz.guns.client.sound.SoundPlayManager')
 const TMC_ARMA = { rotY: 90, escala: 0.75, dy: 0.0, dz: 0.12, recuo: 0.07 }
 const TMC_LUZ_LED = 15728880
 
-const TMC_EST = { torres: {}, pecas: null, erro: false }
+const TMC_EST = { torres: {}, nivel: null, pecas: null, erro: false }
+
+// Ao sair do mundo solta tudo: o ouvinte do som guarda o mundo do cliente inteiro, e uma torre nas mesmas coordenadas
+// de outro mundo herdava a mira desta
+ClientEvents.loggedOut(event => {
+  TMC_EST.torres = {}
+  TMC_EST.nivel = null
+})
 
 function tmcPecas() {
   if (TMC_EST.pecas) return TMC_EST.pecas
@@ -77,6 +84,10 @@ function tmcSt(m) {
 function tmcSom(m, t, i, gun) {
   try {
     var lvl = Client.level
+    if (TMC_EST.nivel != lvl) {      // trocou de dimensão: os ouvintes são do mundo anterior
+      TMC_EST.nivel = lvl
+      Object.keys(TMC_EST.torres).forEach(k => { TMC_EST.torres[k].ouvinte = null })
+    }
     var p = m.getPos()
     var fc = TMC.FACES[i]
     var x = p.getX() + 0.5 + fc.dx * TMC.PIVO, y = p.getY() + TMC.PIVO_Y, z = p.getZ() + 0.5 + fc.dz * TMC.PIVO

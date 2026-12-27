@@ -27,6 +27,12 @@ const EST_COR = { nome: 0xFFE8DABE | 0, titulo: 0xFFFFC454 | 0, valor: 0xFFFFFFF
   fraco: 0xFFA8927A | 0, zebra: 0x22FFC890 | 0, foco: 0x40F08222 | 0, regua: 0xFF86401C | 0, barra: 0xFF1A100C | 0, puxador: 0xFFC06024 | 0 }
 const ESTC = { dados: null, pedido: 0, lista: null, inicio: [], total: 0, ret: {}, erro: false, mobSenses: null }
 
+// a lista aponta para a tela, o jogador e o mundo: sem isto o mundo ficava na memória depois de sair dele
+ClientEvents.loggedOut(event => {
+  ESTC.lista = null
+  ESTC.dados = null
+})
+
 function estcErro(onde, e) {
   if (ESTC.erro) return
   ESTC.erro = true
