@@ -7,7 +7,7 @@ StartupEvents.registry('item', event => {
       .texture('kubejs:item/' + id)
       .tag('kubejs:sedimentos')
       .tooltip('§7' + origem)
-      .tooltip('§bWashing (fan + water): §f' + sai)
+      .tooltip(Text.translate('apocalypse.objetos.washing_fan_water', global.TR(sai)))
   }
   S('cinza_basaltica', 'Basaltic Ash', 'Basalt in the crushing wheels.', 'sulfur, nitrate, coal, iron')
   S('cascalho_profundo', 'Deep Gravel', 'Deepslate in the crushing wheels.', 'redstone, coal, lapis, crushed iron/copper/zinc')

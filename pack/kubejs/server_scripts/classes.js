@@ -168,7 +168,7 @@ function clsEscolhe(player, classe, extras) {
   clsGrava(player, classe, extras)
   clsKit(player, classe)
   player.setHealth(player.getMaxHealth())
-  player.tell(Text.of('§6You are now a ' + global.CLASSES.classe(classe).nome + '.§7 Open the attribute screen from your inventory to buy more points.'))
+  player.tell(Text.of(Text.translate('apocalypse.clases.you_are_now_a_open_the', global.TR(global.CLASSES.classe(classe).nome))))
   console.info('[Classes] ' + player.getUsername() + ' escolheu ' + classe + ' com ' + extras.join(', '))
   return null
 }
@@ -218,7 +218,7 @@ function clsTroca(player, classe, extras) {
   if (!player.isCreative()) manual.shrink(1)
   clsDados(player).putDouble('troca', Number(player.server.overworld().getDayTime()))
   clsGrava(player, classe, extras)
-  player.tell(Text.of('§6Retraining complete: ' + global.CLASSES.classe(classe).nome + '.§7 You can retrain again in 3 days.'))
+  player.tell(Text.of(Text.translate('apocalypse.clases.retraining_complete_you_can_retrain_again', global.TR(global.CLASSES.classe(classe).nome))))
   console.info('[Classes] ' + player.getUsername() + ' trocou para ' + classe + ' com ' + extras.join(', '))
   return null
 }
@@ -227,7 +227,7 @@ ItemEvents.rightClicked(global.CLASSES.MANUAL, event => {
   var player = event.player
   if (player.level.isClientSide() || clsClasse(player) == '') return
   var espera = clsEsperaTroca(player)
-  if (espera > 0) player.setStatusMessage(Text.of('§eYou can retrain again in ' + clsTextoEspera(espera) + '.'))
+  if (espera > 0) player.setStatusMessage(Text.of(Text.translate('apocalypse.clases.you_can_retrain_again_in', global.TR(clsTextoEspera(espera)))))
   else clsEnvia(player, 'escolher', { modo: 'troca' })
 })
 
@@ -566,7 +566,7 @@ PlayerEvents.inventoryOpened(event => {
     var item = clsRolaTabela(player, b.tabela)
     if (item == null) return
     clsPoeNoBau(player, event.getInventoryContainer(), item)
-    player.setStatusMessage(Text.of('§6Scavenger: §fyou found something extra.'))
+    player.setStatusMessage(Text.of(Text.translate('apocalypse.clases.scavenger_you_found_something_extra')))
   } catch (e) { clsErro('item extra do baú', e) }
 })
 

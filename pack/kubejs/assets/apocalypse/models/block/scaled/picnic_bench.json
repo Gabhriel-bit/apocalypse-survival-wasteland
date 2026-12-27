@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/picnic_bench"},"transform":{"origin":"corner","translation":[0.195,0.0,0.236],"scale":[0.61,0.66,0.528]},"children":{"a":{"parent":"doomsday_decoration:block/picnic_bench"}}}

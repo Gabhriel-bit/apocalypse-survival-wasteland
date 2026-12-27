@@ -1,0 +1,282 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 8
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:308\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 7
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:357mag\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 6
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:30_06\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:50ae\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:45_70\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 6
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:762x54\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 3,
+        "max": 6
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:792x57\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+       }
+      },
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:500mag\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap5_ok\"]}"
+       }
+      },
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 4320000
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

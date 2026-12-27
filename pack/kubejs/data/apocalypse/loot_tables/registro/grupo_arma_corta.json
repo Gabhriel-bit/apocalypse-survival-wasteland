@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "tacz:modern_kinetic_gun",
+     "weight": 4,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{GunId:\"tacz:taurus943\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:modern_kinetic_gun",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{GunId:\"tacz:m1911\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:0}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:modern_kinetic_gun",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{GunId:\"tacz:cz75\",GunFireMode:\"AUTO\",GunCurrentAmmoCount:0}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

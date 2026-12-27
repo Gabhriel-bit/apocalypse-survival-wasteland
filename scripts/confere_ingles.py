@@ -30,12 +30,17 @@ ACENTO = re.compile('[áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]')
 EXCECOES = [
     ('hud_dias.js', r"^`lí$|^ \"\(\)\*I\[\]t\{\}Í$"),                # tabela de largura das letras da fonte
     ('cobblegen.js', r'.*'),                                       # tabela gerada: IDs e nomes para a documentação
+    ('registro_datos.js', r'.*'),                                  # tabela gerada: móvel, lugar e grupo de saque, tudo ID
     ('dificuldade.js', r'^Z\d |^fora das zonas$'),                 # nome da zona guardado no NBT do mob (autoteste)
     ('ambientacao.js', r'^§[ea](O prédio|Este prédio|Metade)'),    # textos antigos, procurados para trocar
     ('estatisticas.js', r'^(botão do inventário|posição do botão|o jogador não tem o atributo |resistência )$'),  # log de erro
     ('torre_monitoramento.js', r'^(disparo (cancelado|recusado)|erro no tick da torre)'),  # log de erro
     ('.js', r'^(Modo|Mundo|Papel)$'),                              # nomes dos uniforms dos shaders das cinemáticas
     ('cine_motor.js', r'^\(net\.minecraft\.'),                     # assinatura de um construtor
+    ('historia_libro.js', r'^[0-9A-F]{16}$'),                      # IDs das quests
+    ('a_mapa_ref.js', r'.*'),                                      # rótulos do mapa de papel, gerados em inglês, espanhol e português
+    ('valle_datos.js', r'^( de |plano de Larkin|perfil de los caminos|comparación: ciudad igual en |en un mundo ya empezado|al nacer el mundo)$'),  # log
+    ('mapa_jugador.js', r'^\(net\.minecraft\.'),                   # assinatura de método
 ]
 
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`"""
@@ -68,7 +73,8 @@ def do_snbt(t):
     for n, l in enumerate(t.split('\n'), 1):
         for m in re.finditer(r'\b(?:title|subtitle|description|name): \[?((?:"(?:\\.|[^"\\])*"(?:, ?)?)+)', l):
             for s in re.findall(r'"((?:\\.|[^"\\])*)"', m.group(1)):
-                yield n, s
+                if not re.fullmatch(r'\{[\w.]+\}', s):  # chave de idioma: o texto está no en_us.json, lido à parte
+                    yield n, s
 
 
 def do_json(t, chaves=None):
@@ -122,7 +128,11 @@ def textos():
         yield p, ((0, s.decode('utf-8', 'ignore')) for s in re.findall(rb'"text": ?"((?:[^"\\]|\\.)*)"', d))
 
 
+NOMES = re.compile(r'\b(Rosa|ROSA|Valparaíso)\b')                    # nomes próprios da história
+
+
 def palavras_do(texto):
+    texto = NOMES.sub(' ', texto)
     texto = re.sub(r'§.|\\u[0-9a-fA-F]{4}|\\.|%\d*\$?[a-z]|[\w.\-]+:[\w./\-]+|\w*_\w*', ' ', texto)
     return [w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]+(?:'[a-z]+)?", texto)]
 

@@ -1,0 +1,55 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:hardtack",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:dry_sausage",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:salted_pork",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:ration_pack",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:scho_ka_kola",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:milk_scho_ka_kola",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:corned_beef",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:package_of_hardtack",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:roasted_sausage",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

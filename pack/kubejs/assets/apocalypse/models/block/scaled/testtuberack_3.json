@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/test_tube_rack3"},"transform":{"origin":"corner","translation":[0.264,0.0,0.264],"scale":[0.472,0.472,0.472]},"children":{"a":{"parent":"doomsday_decoration:block/testtuberack_3"}}}

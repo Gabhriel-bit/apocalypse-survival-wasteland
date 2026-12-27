@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/classroom_chairs"},"transform":{"origin":"corner","translation":[0.22,-0.25,0.1505],"scale":[0.56,0.57,0.699]},"children":{"a":{"parent":"doomsday_decoration:block/classroomchairs"}}}
