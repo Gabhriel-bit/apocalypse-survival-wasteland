@@ -130,8 +130,21 @@ O papel muda quando alguém que leva uma folha vê a mudança de perto (`mapa_ca
 `global.mapaAnota(jogador, 'moved', x, z)`.
 
 Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com o resto do vale: sempre os mesmos para um mesmo mundo, um a cada
-120 a 420 blocos onde o terreno deixa. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
+120 a 420 blocos onde o terreno deixa. Nas estradas de terra ficam um a cada 160 a 460 blocos, e só os que cabem no campo ao lado. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
 o chão e coloca a estrutura quando alguém chega perto. Sem `global.ACHADOS_DE_ESTRADA`, nada é colocado.
+
+A beira das estradas diz em que região se está, oito blocos para cada lado (`VG_ORILLA` em `a_valle_region.js`, colocada por `valle_ruta.js`):
+
+| Região | Chão | Plantas | Objetos |
+|---|---|---|---|
+| Larkin | terra de horta | capim alto, flores, fileiras de frutíferas | placa da Route 9, poste inclinado |
+| Vandermark | escória e cascalho | quase nada | árvores mortas, postes quebrados |
+| Landing | lama e areia da cheia | samambaias | postes e placas no chão |
+| Cinder Gap | pó de carvão e pedra partida | mato seco | tocos cortados, tocos de poste |
+| Ridge | gramado e musgo | cerca viva sem poda | placas de evacuação |
+
+Fora da pista, da água, das cidades e do que já foi construído. Os objetos são os de `objetos_de_rua.js`; a lista de pedaços em
+`a_objetos_partes.js` é gerada e um teste a compara com o registro.
 
 Teste sem abrir o jogo: `node --test testes/unit/mapa_e_mundo.test.js`.
 

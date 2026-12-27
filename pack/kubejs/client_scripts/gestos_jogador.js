@@ -1,5 +1,5 @@
-// Gestos do jogador em terceira pessoa: enfaixar o braço, abrir uma porta e revistar um móvel.
-// O curativo sai do item que cada jogador está usando; os outros dois o servidor avisa (gestos_jogador.js em server_scripts).
+// Gestos do jogador em terceira pessoa: enfaixar o braço, abrir uma porta, revistar um móvel e desmontar com cada ferramenta.
+// O curativo sai do item que cada jogador está usando; os outros o servidor avisa (gestos_jogador.js em server_scripts).
 // Movimentos: assets/apocalypse/player_animation/gestos.json. Sem o Player Animator não faz nada e fica a pose de sempre.
 const GJ_CURATIVO = { 'legendarysurvivaloverhaul:bandage': 'bandage_30', 'legendarysurvivaloverhaul:medkit': 'bandage_50' }
 // Os três do LRTactical que tratam feridas levam de 6 a 13 segundos: gesto em ciclo. Comprimidos e pomadas ficam com a pose do mod.
@@ -36,8 +36,10 @@ if (GJ != null) ClientEvents.tick(event => {
     var id = String(p.uuid), d = GJ.de[id], quiere = p.isUsingItem() ? gjCurativo(p.getUseItem()) : null
     if (quiere === undefined) quiere = null
     if (quiere == null && GJ.gesto[id]) {
-      quiere = GJ.gesto[id].g
-      if (quiere == 'open_door' && p.age - GJ.gesto[id].t > 14 || p.age < GJ.gesto[id].t) { delete GJ.gesto[id]; quiere = null }
+      var o = GJ.gesto[id]
+      quiere = o.g
+      if (o.dura > 0 && p.age - o.t > o.dura || p.age < o.t) { delete GJ.gesto[id]; quiere = null }
+      else if (quiere.indexOf('work_') == 0 && p.isCrouching()) quiere = null   // agachado o quadril fica em outro lugar: vale a pose do jogo
     }
     if (d == null || d.p != p) {
       if (quiere == null) return
@@ -50,11 +52,11 @@ if (GJ != null) ClientEvents.tick(event => {
 })
 
 if (GJ != null) NetworkEvents.dataReceived('apoc_gesto', event => {
-  var q = String(event.data.getString('q')), g = String(event.data.getString('g'))
+  var q = String(event.data.getString('q')), g = String(event.data.getString('g')), dura = g == 'open_door' ? 14 : event.data.getInt('t')   // 0: até o aviso de fim
   if (g == '') { delete GJ.gesto[q]; return }
   Client.level.players.forEach(p => {
     if (String(p.uuid) != q) return
-    GJ.gesto[q] = { g: g, t: p.age }
+    GJ.gesto[q] = { g: g, t: p.age, dura: dura }
     if (g == 'open_door' && GJ.de[q] && GJ.de[q].ahora == g) GJ.de[q].ahora = null
   })
 })

@@ -11,6 +11,7 @@ intSuite('tono', c => {
       intDia(S, 6, 17000)
       c.v.a = intBot(S, 'BotTom', X, Y, Z); c.v.b = intBot(S, 'BotMorto', X + 6, Y, Z)
       c.v.a.setOnGround(true)
+      clsMemDe(c.v.a).pendente = false          // quem não escolheu a classe não é alvo de mob: na noite da horda todos já escolheram
     }],
     [30, () => { intDia(S, 6, 18000) }],
     [30, () => {
