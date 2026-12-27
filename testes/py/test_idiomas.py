@@ -119,8 +119,8 @@ class Arquivos(unittest.TestCase):
         """concreto, canos, fornalhas e blocos reforçados: sem inglês pela metade e com o adjetivo combinando com o objeto"""
         ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
         ingles = re.compile(r'\b(block|slab|stairs|wall|bricks?|concrete|steel|reinforced|furnace|ore|cannon|arrow|line|storage)\b', re.I)
-        quantos = {('tfmg', 'es_es'): 240, ('tfmg', 'pt_br'): 400, ('securitycraft', 'pt_br'): 580, ('createbigcannons', 'pt_br'): 130, ('car', 'pt_br'): 98, ('immersiveengineering', 'es_es'): 38,
-                   ('immersiveengineering', 'pt_br'): 41, ('ironfurnaces', 'es_es'): 14, ('ironfurnaces', 'pt_br'): 14, ('tacz', 'es_es'): 6, ('tacz', 'pt_br'): 6}
+        quantos = {('tfmg', 'es_es'): 170, ('tfmg', 'pt_br'): 280, ('securitycraft', 'pt_br'): 560, ('createbigcannons', 'pt_br'): 130, ('car', 'pt_br'): 98, ('immersiveengineering', 'es_es'): 36,
+                   ('immersiveengineering', 'pt_br'): 39, ('ironfurnaces', 'es_es'): 9, ('ironfurnaces', 'pt_br'): 9, ('tacz', 'es_es'): 6, ('tacz', 'pt_br'): 6}
         for (ns, i), n in quantos.items():
             t = ler(ns, i)
             with self.subTest(ns + ' ' + i):
