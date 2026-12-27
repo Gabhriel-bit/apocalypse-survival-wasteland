@@ -202,7 +202,7 @@ function mtGarraTick(server, u) {
   g.z = g.z.filter(z => z.isAlive() && !z.isRemoved() && mtDist2(z, g.x, g.y, g.zz) < 16)       // un compañero lo mató, o desapareció: libre en el acto
   if (g.z.length == 0) return mtLibre(u, true)
   if (mtDist2(p, g.x, g.y, g.zz) > 0.09) p.teleportTo(g.x, g.y, g.zz)
-  g.z.forEach((z, i) => { var a = (Number(p.getYaw()) + (i ? 150 : 0)) * 0.0174532925; z.getNavigation().stop(); z.teleportTo(g.x - Math.sin(a) * 0.8, g.y, g.zz + Math.cos(a) * 0.8); z.getLookControl().setLookAt(p, 90, 90) })
+  g.z.forEach((z, i) => { var a = (Number(p.getYaw()) + (i ? 150 : 0)) * 0.0174532925; z.getNavigation().stop(); z.teleportTo(g.x - Math.sin(a) * 0.8, g.y, g.zz + Math.cos(a) * 0.8); z.getLookControl().setLookAt(Number(p.getX()), Number(p.getEyeY()), Number(p.getZ()), 90, 90) })        // con la entidad, KubeJS no sabe cuál de las formas elegir
   if (MTR.suelta(g, 2)) return mtLibre(u, true)
   if (MT.tick % 4 == 0) mtDebajo(p, mtTx1('grab.free', Text.keybind('key.jump')).append(mtBarra(g.toques / g.precisa)))
   if (MT.tick < g.fim) return
@@ -490,7 +490,7 @@ ItemEvents.foodEaten(event => { if (event.player != null && !event.player.level.
 ServerEvents.tick(event => {
   MT.tick++
   var s = event.server
-  for (var u in MT.garras) try { mtGarraTick(s, u) } catch (e) { mtErro('agarre', e); delete MT.garras[u] }
+  for (var u in MT.garras) try { mtGarraTick(s, u) } catch (e) { mtErro('agarre', e); mtLibre(u, false) }      // pase lo que pase, nadie queda clavado en el piso
   for (var c in MT.caidos) try { mtCaidoTick(s, c) } catch (e) { mtErro('caido', e) }
   if (MT.tick % 20 == 0) mtBultos(s)
   if (MT.tick % 100 == 70) mtLista(s).forEach(p => { if (p.isAlive()) try { mtDonde(p, false) } catch (e) { mtErro('aviso', e) } })      // el muerto que lo llevaba cayó en otro lado
