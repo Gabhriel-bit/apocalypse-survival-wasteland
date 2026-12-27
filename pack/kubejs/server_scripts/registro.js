@@ -28,8 +28,18 @@ function regGuarda(server) {
   if (!d.contains('registro')) d.put('registro', {})
   return d.getCompound('registro')
 }
+// Carros e móveis grandes: o mod põe o bloco num lugar só e enche o resto do desenho com celdas invisíveis, que são o que se toca quase sempre.
+// O próprio mod diz de quem é a celda (onde dois se encostam, o que a pessoa está mirando); o que se revista, se anota e se quebra é sempre o dono.
+const REG_CELDA = 'doomsday_decoration:vehicle_collision'
+var REG_DONOS = null
+try { REG_DONOS = Java.loadClass('com.raiiiden.doomsday_decoration.block.CollisionHelpers') } catch (e) { console.warn('[registro] sem as celdas dos móveis grandes: ' + e) }
 // a cama do jogo são dois blocos: a cabeceira vale pelo pé, que é o bloco que fica anotado
-function regPe(b) {
+function regPe(b, quem) {
+  if (String(b.id) == REG_CELDA) {
+    var o = null
+    try { if (REG_DONOS) o = REG_DONOS.pickOwner(b.level, b.pos, quem || null) } catch (e) { console.error('[registro] celda: ' + e) }
+    return o ? b.level.getBlock(o.getX(), o.getY(), o.getZ()) : b
+  }
   if (!REG_CAMA.test(String(b.id)) || String(b.properties.get('part')) != 'head') return b
   var l = REG_LADO[String(b.properties.get('facing'))], pe = b.level.getBlock(b.x - l[0], b.y, b.z - l[1])
   return String(pe.id) == String(b.id) ? pe : b
@@ -47,7 +57,8 @@ function regFactor(R, fin, g) {
 }
 // tabela de um móvel, da mais precisa à mais geral. `lugar` vazio = uma casa
 function regTabla(R, tipo, lugar, cuarto) {
-  return lugar && (R.TABLA[tipo + '|' + lugar + '.' + cuarto] || R.TABLA[tipo + '|' + lugar]) || R.TABLA[tipo + '|' + cuarto] || R.TABLA[tipo]
+  lugar = lugar || 'casa'
+  return R.TABLA[tipo + '|' + lugar + '.' + cuarto] || R.TABLA[tipo + '|' + lugar] || R.TABLA[tipo + '|' + cuarto] || R.TABLA[tipo]
 }
 function regElige(R, tipo, cuarto, fin, azar, lugar) {
   var t = regTabla(R, tipo, lugar, cuarto), x = azar() * 1000
@@ -185,7 +196,7 @@ function regPasso(server, uuid) {
   var s = global.REG.buscas[uuid]
   if (!s) return
   var p = s.player, b = s.level.getBlock(s.x, s.y, s.z), m = global.REGISTRO.MODO[s.tipo]
-  var dx = p.x - s.x - 0.5, dy = p.y + 1 - s.y, dz = p.z - s.z - 0.5
+  var dx = p.x - s.cx - 0.5, dy = p.y + 1 - s.cy, dz = p.z - s.cz - 0.5      // da celda tocada: a outra ponta de um carro fica longe
   // a marca é olhada de novo: se dois revistam o mesmo carro, o segundo a terminar não leva outra vez
   var marca = regMarca(s.tipo, s.id, regChave(s.level, s.x, s.y, s.z), uuid)
   if (!p.isAlive() || p.getLevel() != s.level || dx * dx + dy * dy + dz * dz > REG_LEJOS * REG_LEJOS || p.hurtTime > 0 || String(b.id) != s.id || marca && regGuarda(server).contains(marca)) {
@@ -203,7 +214,7 @@ function regBarra(p, f) { var n = Math.round(f * 10); p.displayClientMessage(reg
 
 BlockEvents.rightClicked(e => {
   if (String(e.hand) != 'MAIN_HAND' || e.player.isFake()) return
-  var b = regPe(e.block), id = String(b.id), tipo = global.REGISTRO.TIPO[id], u = String(e.player.uuid), cama = REG_CAMA.test(id)
+  var b = regPe(e.block, e.player), id = String(b.id), tipo = global.REGISTRO.TIPO[id], u = String(e.player.uuid), cama = REG_CAMA.test(id)
   if (cama && regHoraDeDormir(b.level)) return
   if (!tipo) {                                                        // já aberto: só responde se alguém deixou algo
     if (global.REG_ABIERTO[id] && !e.player.shiftKeyDown) {
@@ -213,6 +224,13 @@ BlockEvents.rightClicked(e => {
     return
   }
   if (e.player.shiftKeyDown && tipo != 'pista') return
+  var k = regChave(b.level, b.x, b.y, b.z)
+  if (global.REGISTRO.ABRE[id] && regGuarda(e.server).contains('v' + k)) {   // revistado numa versão em que ainda não tinha a forma aberta: ganha a forma, não dá outra vez
+    regGuarda(e.server).remove('v' + k); regAbre(b.level, b)
+    var resto = regCaja(b.level, b.x, b.y, b.z, null)
+    if (resto) regMostra(e.player, resto, regTx('done')); else e.player.displayClientMessage(regTx('again').gray(), true)
+    return e.cancel()
+  }
   var marca = regMarca(tipo, id, regChave(b.level, b.x, b.y, b.z), u)
   if (marca && regGuarda(e.server).contains(marca)) {                 // já revistado, com o mesmo aspecto
     var sobra = regCaja(b.level, b.x, b.y, b.z, null, tipo == 'pista' ? '#' + u : '')
@@ -223,7 +241,7 @@ BlockEvents.rightClicked(e => {
   }
   if (e.player.shiftKeyDown || regEhDeJogador(b.level, b.x, b.y, b.z, id)) return
   if (!global.REG.buscas[u]) {
-    global.REG.buscas[u] = { player: e.player, level: b.level, x: b.x, y: b.y, z: b.z, id: id, tipo: tipo, t: 0 }
+    global.REG.buscas[u] = { player: e.player, level: b.level, x: b.x, y: b.y, z: b.z, cx: e.block.x, cy: e.block.y, cz: e.block.z, id: id, tipo: tipo, t: 0 }
     regSom(b.level, b.x, b.y, b.z, global.REGISTRO.MODO[tipo].s, 0.6, 0.85)
     regBarra(e.player, 0)
     e.server.scheduleInTicks(REG_PASO, () => regPasso(e.server, u))
@@ -250,7 +268,7 @@ function regVacia(b, server, player) {
   l.forEach(s => b.popItem(s))
 }
 BlockEvents.broken(e => {
-  var id = String(e.block.id)
-  if (global.REGISTRO.TIPO[id] || global.REG_ABIERTO[id] || global.DES_MUEBLE && global.DES_MUEBLE[id]) regVacia(regPe(e.block), e.server, e.player)
+  var b = regPe(e.block, e.player), id = String(b.id)
+  if (global.REGISTRO.TIPO[id] || global.REG_ABIERTO[id] || global.DES_MUEBLE && global.DES_MUEBLE[id]) regVacia(b, e.server, e.player)
 })
 PlayerEvents.loggedOut(e => { delete global.REG.buscas[String(e.player.uuid)] })

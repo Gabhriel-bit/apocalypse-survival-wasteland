@@ -221,7 +221,7 @@ function mjMarca(g, m, parte) {
   if (m.t) mjTexto(g, mjMano(m.t), x + 22 * k, y, k * MJ_LAPIZ, 0xE82C2A2C)
 }
 // Lo que cambió en el mundo desde que se imprimió la hoja (server_scripts/mapa_cambios.js), escrito con la misma mano que las marcas. El texto va del lado donde no tapa un nombre impreso
-var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota' }
+var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota', body: 'nota' }
 function mjCambios(L, e, n) {
   var k = 'c' + e + '|' + n + '|' + mjIdioma(); if (MJ.lotes[k]) return MJ.lotes[k]
   var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h])
@@ -417,7 +417,9 @@ function mjAbre(n, corta) {
     Client.setScreen(new $MjTela(ui, Client.player.containerMenu.containerId)); global.mapaAbierto = true
   } catch (e) { console.error('Mapa: no se abrió: ' + e) }
 }
-global.mapaPorTecla = function () { if (MJ.d.hojas.length > 0) mjAbre(MJ.d.hojas.indexOf(MJ.hoja) >= 0 ? MJ.hoja : MJ.d.hojas[MJ.d.hojas.length - 1], true) }
+global.mapaPorTecla = function () { if (MJ.d.hojas.length > 0) mjAbre(MJ.d.hojas.indexOf(MJ.hoja) >= 0 ? MJ.hoja : MJ.d.hojas[MJ.d.hojas.length - 1], true); else Client.gui.setOverlayMessage(mjTxt('ui.none'), false) }
+// Xaero lee su tecla por su cuenta y abriría una pantalla negra («disabled with a potion effect»). Con el papel en uso, su mapa grande no se abre nunca, haya o no una hoja leída
+global.mapaAlAbrir = function (e) { var s = e.getNewScreen(); if (global.mapaPapel && s != null && String(s.getClass().getName()) == 'xaero.map.gui.GuiMap') e.setCanceled(true) }
 global.mapaPrueba = function (x, z, zoom) { if (zoom) { var p = mrHoja(MAPA_REF, MJ_HOJAS[MJ.hoja].e, x, z); MJ.z = zoom; MJ.r = mjMedidas(); MJ.cx = p[0]; MJ.cy = p[1]; mjTope() } return JSON.stringify({ z: MJ.z, cx: MJ.cx, cy: MJ.cy, tex: MJ.tex, tardo: MJ.tardo || 0, faltan: MJ.cola ? MJ.cola.quedan() : 0, marcas: MJ.d.marcas, pos: MJ.pos, erro: MJ.erro, mugre: MJ.mugre, shader: !!global.papelShader, vistos: MJ.d.vistos }) }
 NetworkEvents.dataReceived('apoc_mapa', event => {
   try {

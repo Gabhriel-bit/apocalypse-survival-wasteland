@@ -84,6 +84,9 @@ legendarysurvivaloverhaul:melon_juice 1
 rationcraft:citrus_drink 1
 rationcraft:iced_tea 1
 
+[agua_sucia] bebida | poco común | inodoro de una casa
+minecraft:potion|minecraft:water 1
+
 [agua] bebida | poco común | dispensador de agua, planta de agua, supermercado
 legendarysurvivaloverhaul:purified_water_bottle 1
 

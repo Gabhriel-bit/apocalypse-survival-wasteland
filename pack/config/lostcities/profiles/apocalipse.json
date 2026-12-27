@@ -41,7 +41,7 @@
     "miniExplosionMaxHeight": 100,
     "miniExplosionMaxRadius": 12,
     "debrisToNearbyChunkFactor": 200,
-    "explosionChance": 0.006,
+    "explosionChance": 0.0,
     "explosionMaxHeight": 90,
     "miniExplosionMinRadius": 5,
     "explosionsInCitiesOnly": true,

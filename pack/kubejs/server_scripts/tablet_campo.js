@@ -66,7 +66,7 @@ function tabQuest(d, q, cap) {
   var ts = []
   q.getTasks().forEach(t => {
     var max = Number(t.getMaxProgress())
-    ts.push({ id: String(t.getCodeString()), t: tabNome(t), tem: Math.min(max, Number(d.getProgress(t))), max: max })
+    ts.push({ id: String(t.getCodeString()), t: tabNome(t), tem: Math.min(max, Number(d.getProgress(t))), max: max, marca: String(t.getType().getTypeId()) == 'ftbquests:checkmark' ? 1 : 0 })      // marca: a que o próprio jogador assinala
   })
   var desc = q.getRawDescription()
   return { id: String(q.getCodeString()), t: String(q.getRawTitle()), desc: desc.size() > 0 ? String(desc.get(0)).replace(/[&§][0-9a-fk-or]/g, '') : '', cap: cap, tarefas: ts.slice(0, 4), mais: Math.max(0, ts.length - 4) }

@@ -50,6 +50,13 @@ class RuasVestidas(unittest.TestCase):
             novos = {b.split('[')[0] for fatia in p['slices'][1:] for linha in fatia for c in linha for b in self.blocos.get(c, [])}
             self.assertTrue(any(b.startswith(('apocalypse:', 'doomsday_decoration:', 'immersiveengineering:')) for b in novos), nome)
 
+    def test_nenhum_cabo_pendurado(self):
+        # uma explosão do Lost Cities corta o poste, o cabo fica solto no ar e o entulho do vizinho cai em cima dele
+        for nome, p in self.pecas.items():
+            blocos = {e['char']: json.dumps(e) for e in le(f"{LC}/palettes/{p['refpalette'].split(':')[1]}.json")['palette']}
+            for y, fatia in enumerate(p['slices']):
+                self.assertFalse([c for linha in fatia for c in linha if 'minecraft:chain' in blocos.get(c, '')], f'{nome} y={y}')
+
     def test_nenhuma_reta_igual_a_outra(self):
         formas = [json.dumps(p['slices']) for p in self.retas.values()]
         self.assertEqual(len(formas), len(set(formas)))

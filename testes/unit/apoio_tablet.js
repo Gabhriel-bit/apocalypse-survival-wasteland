@@ -6,7 +6,7 @@ const LARGURAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'dados/larguras
 const largura = t => [...String(t)].reduce((a, c) => a + (LARGURAS[c] || LARGURAS[c.normalize('NFD')[0]] || 6), 0)
 const lang = l => JSON.parse(fs.readFileSync(path.join(KUBE, 'assets/apocalypse_tablet/lang', l + '.json'), 'utf8'))
 
-function tela(idioma, mapa, livro) {
+function tela(idioma, mapa, livro, quests) {
   const textos = Object.assign({}, lang('en_us'), lang(idioma)), enviados = [], erros = []
   const g = { ops: [], fora: [], cor: null, pilha: [], m: [0, 0, 1],
     pose() { return this }, pushPose() { this.pilha.push(this.m.slice()) }, popPose() { this.m = this.pilha.pop() },
@@ -26,7 +26,8 @@ function tela(idioma, mapa, livro) {
     'net.minecraft.locale.Language': { getInstance: () => ({ getOrDefault: k => (livro && livro[k]) || k }) },
     'net.minecraft.resources.ResourceLocation': function (n) { this.toString = () => n },
     'com.mojang.blaze3d.systems.RenderSystem': { enableBlend() {} },
-    'dev.ftb.mods.ftbquests.client.ClientQuestFile': { INSTANCE: null, openGui: () => enviados.push(['livro']) }
+    'dev.ftb.mods.ftbquests.net.SubmitTaskMessage': function (id) { this.sendToServer = () => enviados.push(['marca', id]) },
+    'dev.ftb.mods.ftbquests.client.ClientQuestFile': { INSTANCE: quests ? { forAllQuests: fn => quests.forEach(fn) } : null, openGui: () => enviados.push(['livro']) }
   }
   const s = vm.createContext({
     global: {}, Java: { loadClass: n => { if (!java[n]) throw new Error('classe inesperada ' + n); return java[n] } }, console: { info() {}, error: m => erros.push(m) },
