@@ -3,7 +3,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm')
 const R = process.env.APOC_RAIZ || path.join(__dirname, '..', '..'), P = [path.join(R, 'pack')].find(d => fs.existsSync(path.join(d, 'kubejs/server_scripts/personas.js')))
 const D = path.join(P, 'kubejs/server_scripts'), A = path.join(P, 'kubejs/assets'), lee = f => fs.readFileSync(f, 'utf8'), json = f => JSON.parse(lee(f))
-const MIAS = /^(personas\w*|sec_\w+|historia_sec_\w+|encuentros\w*|base|base_visitas)\.js$/
+const MIAS = /^(personas\w*|sec_\w+|historia_sec_\w+|encuentros\w*|base|base_visitas|acertijos)\.js$/
 
 function comodin(n) {        // acepta cualquier lectura, llamada o new
   return new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive || k === 'toString' ? () => n : k === 'prototype' ? t.prototype : k in t ? t[k] : (t[k] = comodin(n + '.' + String(k))), apply: () => comodin(n + '()'), construct: () => comodin('new ' + n) })
@@ -43,5 +43,9 @@ if (SC) {
 if (BS) test('la base tiene un tope de gente y pide una cama por persona', () => {
   let gente = [], camas = 9; BS.gente = () => gente; BS.camas = () => camas; PS.dato = () => ({})
   assert.equal(BS.caben({}, { k: 'x' }, 'pete'), ''); gente = Array(BS.TOPE); assert.equal(BS.caben({}, { k: 'x' }, 'pete'), 'full'); gente = Array(BS.TOPE - 1); assert.equal(BS.caben({}, { k: 'x' }, 'ruth'), 'full', 'Ruth viene con Caleb'); assert.equal(BS.caben({}, { k: 'x' }, 'pete'), ''); camas = 2; assert.equal(BS.caben({}, { k: 'x' }, 'pete'), 'nobeds'); assert.ok(BS.MAX_NOCHE <= 3)
+})
+if (base.ACER) test('los códigos: cuatro cifras distintas, iguales en el mismo mundo, distintas en otro, y ninguna se lee igual al revés', () => {
+  const AC = base.ACER, l = new Set(); for (let s = -500; s < 1500; s++) { const n = AC.cifras(s * 7919, 'dunn', 4); assert.match(n, /^[1-9]{4}$/); assert.equal(new Set(n).size, 4); assert.notEqual(AC.reves(n), n); assert.equal(AC.cifras(s * 7919, 'dunn', 4), n); l.add(n) }
+  assert.ok(l.size > 900, 'solo ' + l.size + ' códigos en 2000 mundos'); assert.equal(AC.reves('1234'), '4321'); AC.pistas.forEach(q => assert.ok(T.en_us[q.k], q.k))
 })
 test('nada interno en los archivos que se instalan', () => scripts.forEach(q => assert.doesNotMatch(q[2], /[A-Z]:\/|orca\/|@\w+\.\w+/, q[1])))
