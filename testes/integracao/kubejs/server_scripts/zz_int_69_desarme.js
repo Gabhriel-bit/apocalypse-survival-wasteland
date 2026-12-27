@@ -74,7 +74,7 @@ intSuite('desarme', c => [
     c.igual('agachado leva a mesa inteira', dsmId(c, 20), 'minecraft:air')
     // a chave de fenda do Immersive Engineering não tem durabilidade: o gasto se vê no machado
     c.ok('a ferramenta gastou', Number(c.v.p.getMainHandItem().getDamageValue()) > 0, c.v.p.getMainHandItem().getDamageValue())
-    c.igual('e só ela', JSON.stringify(dsmChao(c, 20)), '{"doomsday_decoration:table":1}')
+    c.igual('e só ela', dsmSo(dsmChao(c, 20), ['doomsday_decoration:table']) + Number(dsmChao(c, 20)['doomsday_decoration:table']).toFixed(0), '1')
     intLimpa(c.level, DSM.x + 20, DSM.y, DSM.z, 5)
     // vidro: no golpe vira resto; com Toque Suave sai inteiro
     dsmMao(c.v.p, 'minecraft:iron_axe'); dsmQuebra(c, c.v.p, 30)
@@ -108,7 +108,7 @@ intSuite('desarme', c => [
   }],
   [200, () => {
     var o = dsmChao(c, 0)
-    c.igual('a geladeira rende uma vez só', dsmId(c, 0) + ' ' + (o['create:iron_sheet'] || 0), 'apocalypse:wrecked_fridge 1')
+    c.igual('a geladeira rende uma vez só', dsmId(c, 0) + ' ' + Number(o['create:iron_sheet'] || 0).toFixed(0), 'apocalypse:wrecked_fridge 1')
     c.igual('e o segundo para sem nada', Object.keys(global.DES.obras).length, 0)
     intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
     // placa: sai do lugar. Carro: agachado também desmonta, não vai inteiro. Cama do mapa: revistada, some a cama toda
