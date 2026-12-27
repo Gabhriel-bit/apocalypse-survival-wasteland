@@ -34,6 +34,8 @@ EXCECOES = [
     ('ambientacao.js', r'^§[ea](O prédio|Este prédio|Metade)'),    # textos antigos, procurados para trocar
     ('estatisticas.js', r'^(botão do inventário|posição do botão|o jogador não tem o atributo |resistência )$'),  # log de erro
     ('torre_monitoramento.js', r'^(disparo (cancelado|recusado)|erro no tick da torre)'),  # log de erro
+    ('.js', r'^(Modo|Mundo|Papel)$'),                              # nomes dos uniforms dos shaders das cinemáticas
+    ('cine_motor.js', r'^\(net\.minecraft\.'),                     # assinatura de um construtor
 ]
 
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`"""

@@ -1,0 +1,34 @@
+{
+ "cine.last_watch_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_1",
+    "stream": true
+   }
+  ]
+ },
+ "cine.last_watch_2": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_2",
+    "stream": true
+   }
+  ]
+ },
+ "cine.last_watch_3": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_3",
+    "stream": true
+   }
+  ]
+ },
+ "cine.last_watch_4": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_4",
+    "stream": true
+   }
+  ]
+ }
+}
