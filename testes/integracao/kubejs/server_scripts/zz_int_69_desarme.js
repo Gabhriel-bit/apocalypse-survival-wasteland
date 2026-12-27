@@ -13,6 +13,12 @@ function dsmClica(c, p, i) {
 }
 function dsmQuebra(c, p, i) { dsmPerto(p, i); p.gameMode.destroyBlock(new INT_BlockPos(DSM.x + i, DSM.y, DSM.z)) }
 function dsmChao(c, i) { return intItensNoChao(c.level, DSM.x + i, DSM.y, DSM.z, 3) }
+// o que rolou até os pés do jogador foi parar no bolso dele: também caiu
+function dsmCaiu(c, i, p) {
+  var o = dsmChao(c, i)
+  p.getInventory().items.forEach(s => { if (!s.isEmpty() && s != p.getMainHandItem()) o[String(s.id)] = (o[String(s.id)] || 0) + Number(s.count) })
+  return o
+}
 function dsmSo(o, ids) { return Object.keys(o).filter(k => ids.indexOf(k) < 0).join(',') }
 
 intSuite('desarme', c => [
@@ -49,7 +55,7 @@ intSuite('desarme', c => [
   [140, () => {
     c.igual('acabou e ficou o resto', dsmId(c, 0), 'apocalypse:wrecked_fridge')
     c.igual('virado para o mesmo lado', String(c.level.getBlock(DSM.x, DSM.y, DSM.z).properties.get('facing')), 'east')
-    var o = dsmChao(c, 0)
+    var o = dsmCaiu(c, 0, c.v.p)
     c.ok('caiu a chapa e o fio', o['create:iron_sheet'] >= 1 && o['createaddition:copper_wire'] >= 1, JSON.stringify(o))
     intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
     dsmClica(c, c.v.p, 0)
@@ -101,14 +107,15 @@ intSuite('desarme', c => [
     c.ok('no golpe só caem pregos', o['minecraft:iron_nugget'] >= 1 && dsmSo(o, ['minecraft:iron_nugget']) == '', JSON.stringify(o))
     // dois jogadores na mesma geladeira: só um leva o material
     intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
-    dsmPoe(c, 0, 'doomsday_decoration:fridge_2')
+    dsmPoe(c, 0, 'doomsday_decoration:fridge_2'); [c.v.p, c.v.q].forEach(p => { p.getInventory().clearContent() })
     dsmMao(c.v.p, 'immersiveengineering:screwdriver'); dsmMao(c.v.q, 'immersiveengineering:screwdriver')
     dsmClica(c, c.v.p, 0); dsmClica(c, c.v.q, 0)
     c.igual('os dois começam', Object.keys(global.DES.obras).length, 2)
   }],
   [200, () => {
-    var o = dsmChao(c, 0)
-    c.igual('a geladeira rende uma vez só', dsmId(c, 0) + ' ' + Number(o['create:iron_sheet'] || 0).toFixed(0), 'apocalypse:wrecked_fridge 1')
+    var o = dsmCaiu(c, 0, c.v.p), dele = 0
+    c.v.q.getInventory().items.forEach(s => { if (String(s.id) == 'create:iron_sheet') dele += Number(s.count) })     // também conta o que foi para o bolso do vizinho
+    c.igual('a geladeira rende uma vez só', dsmId(c, 0) + ' ' + (Number(o['create:iron_sheet'] || 0) + dele).toFixed(0), 'apocalypse:wrecked_fridge 1')
     c.igual('e o segundo para sem nada', Object.keys(global.DES.obras).length, 0)
     intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
     // placa: sai do lugar. Carro: agachado também desmonta, não vai inteiro. Cama do mapa: revistada, some a cama toda
