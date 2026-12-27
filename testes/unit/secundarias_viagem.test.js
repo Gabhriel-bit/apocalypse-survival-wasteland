@@ -116,3 +116,13 @@ test('nenhum passo da história espera por esta missão, e cada texto existe nas
   const usa = new Set([...(le('historia_sec_trip.js') + le('personas_trip.js')).matchAll(/T[PD] \+ '(\w+)'/g)].map(m => m[1])); [...le('sec_trip.js').matchAll(/TR\.oye\(s, p, \['(\w+)'\]/g)].forEach(m => usa.add(m[1])); as.ok(usa.size > 25)
   for (const l of ['en_us', 'es_es', 'pt_br']) { const t = JSON.parse(fs.readFileSync(path.join(T, l + '.json'), 'utf8')); usa.forEach(k => as.ok(t[D + k], l + ' ' + k)); as.equal(Object.keys(t).filter(k => k.startsWith(D)).length, usa.size, l + ': nenhum sobra') }
 })
+test('a peça de verdade da ilha tem cada coisa onde a missão procura, nos quatro giros', t => {
+  const P = path.join(R, 'pack/kubejs/data/apocalypse/lostcities'), J = f => JSON.parse(fs.readFileSync(path.join(P, f), 'utf8')); if (!fs.existsSync(path.join(P, 'palettes/barcaza_isla_e.json'))) return t.skip('sem a peça nesta versão')
+  const w = mundo()
+  for (const g of GIROS) {
+    const pal = {}, b = {}; J('palettes/barcaza_isla_' + g + '.json').palette.forEach(q => { pal[q.char] = q.block || (q.blocks && q.blocks[0].block) || '?' })
+    for (const x0 of [0, 1]) for (const z0 of [0, 1]) for (const [s, y0] of [['s2', 1], ['s1', 7]]) { const f = `parts/barcaza_isla_${g}_${x0}_${z0}_${s}.json`; if (fs.existsSync(path.join(P, f))) J(f).slices.forEach((c, y) => c.forEach((r, z) => [...r].forEach((k, x) => { b[[x0 * 16 + x, y0 + y, z0 * 16 + z]] = k == ' ' ? '' : pal[k] || '' }))) }
+    const m = w.TR.M[g], q = (p, dy = 0) => b[[p[0], p[1] + dy, p[2]]] || ''
+    m.camas.forEach(c => as.match(q(c), /_bed\[/, g + ' cama ' + c)); as.match(q(m.mesa), /table/, g); as.match(q(m.silla), /chair/, g); as.ok(q(m.tablones, -1), g + ': o convés'); as.equal(q(m.tablones) + q(m.tablones, 1), '', g + ': livre para passar'); const L = w.TR.LADO[g]; as.equal(q([m.tablones[0] + L[0], m.tablones[1], m.tablones[2] + L[1]], -1), '', g + ': depois da beirada é água')
+  }
+})
