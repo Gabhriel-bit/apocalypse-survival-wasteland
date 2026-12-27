@@ -51,4 +51,28 @@ class SaltosTest {
     @Test void elGolpePesadoLlegaConElDano() {
         for (String o : new String[]{"_zombie_brute", "_mutant_brute", "_rotten_mutant"}) { int[] g = Tipos.golpe(o); assertEquals(-1, Tipos.golpe(g, g[0] / (float) g[1])[1], .01f, o); assertTrue(Tipos.golpe(g, (g[0] - 1f) / g[1])[1] > -.2f, o + " se ve llegar antes del daño"); assertEquals(1, Tipos.golpe(g, (g[0] - 4.1f) / g[1])[1], .01f, o + " empieza a bajar demasiado pronto"); }
     }
+
+    /** Borde del puno que apoya, del que se arrastra a esa fase, con el avance sumado. */
+    private static double[] puno(Pose p, Datos.Persona per, float fase, int falta, float golpe, char lado) {
+        p.gatea(fase, 0, falta, golpe, 1, 0); p.raiz[1] += per.alza("gatea", 0); p.resuelve(per.junta, per.rigida); p.tira(per, fase, falta, golpe, 1, 0);
+        int h = Datos.h("farm_" + lado), s = h * 12; double u = .9375 / 16, x = per.junta[h * 3], y = per.junta[h * 3 + 1] - 6 * u, z = per.junta[h * 3 + 2] - 2 * u; double[] r = new double[3]; for (int i = 0; i < 3; i++) r[i] = p.m[s + i * 4] * x + p.m[s + i * 4 + 1] * y + p.m[s + i * 4 + 2] * z + p.m[s + i * 4 + 3]; r[2] += fase * Pose.CICLO_GATEA; return r;
+    }
+
+    /** Sin una pierna avanza porque tira con las manos: antes pasaban a 19 cm del piso. */
+    @Test void elQueSeArrastraClavaLaManoEnElPiso() {
+        for (int n = 0; n < 6; n++) { Datos.Persona per = Datos.personas[Quien.PRIMERA + n * 9]; Pose p = new Pose(); double[] a = null; for (float f = .04f; f < .47f; f += .02f) { double[] b = puno(p, per, f, 1 << Datos.PANT_I, 0, 'l'); assertTrue(Math.abs(b[1]) < .02, per.oficio + ": la mano queda a " + b[1] + " en " + f); if (a != null) assertTrue(Math.hypot(b[0] - a[0], b[2] - a[2]) < .006, per.oficio + ": la mano apoyada se corre en " + f); a = b; } }
+    }
+
+    /** Pega con el brazo que le queda y el otro sigue apoyado. */
+    @Test void elQueSeArrastraPegaConElBrazoQueTiene() {
+        Datos.Persona per = Datos.personas[Quien.PRIMERA]; int pierna = 1 << Datos.PANT_I, brazo = 1 << Datos.BRAZO_D | 1 << Datos.ANTE_D; Pose p = new Pose();
+        assertTrue(puno(p, per, .25f, pierna, 1, 'r')[1] > .4, "la derecha sube"); assertTrue(Math.abs(puno(p, per, .25f, pierna, 1, 'l')[1]) < .02, "la izquierda sigue apoyada"); assertTrue(puno(p, per, .25f, pierna | brazo, 1, 'l')[1] > .4, "sin la derecha pega con la izquierda");
+    }
+
+    /** La zona de impacto usa la misma pose que se dibuja: un tiro al puno apoyado tiene que darle al antebrazo. */
+    @Test void elTiroALaManoApoyadaLeDaAlBrazo() {
+        int bien = 0, n = 0; for (int q = 0; q < 6; q++) { Datos.Persona per = Datos.personas[Quien.PRIMERA + q * 9]; double[] b = puno(new Pose(), per, .25f, 1 << Datos.PANT_I, 0, 'l'); double z = b[2] - .25 * Pose.CICLO_GATEA;
+            for (double x = -.08; x < .09; x += .04) for (double y = .02; y < .15; y += .04) { n++; if (Zonas.busca(per, 1, net.minecraft.world.phys.Vec3.ZERO, 0, 1, 1 << Datos.PANT_I, new net.minecraft.world.phys.Vec3(b[0] + x, y, z + 2), new net.minecraft.world.phys.Vec3(0, 0, -1)) == Datos.ANTE_I) bien++; } }
+        assertTrue(bien > n * .85, bien + " de " + n);
+    }
 }
