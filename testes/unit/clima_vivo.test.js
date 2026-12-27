@@ -22,6 +22,10 @@ test('a cinza some com a distância, sem degrau', () => {
   assert.equal(c.cvCeniza(0), 1); assert.equal(c.cvCeniza(420), 0); let a = 1
   for (let d = 0; d < 500; d += 5) { const b = c.cvCeniza(d); assert.ok(b <= a && a - b < 0.03); a = b }
 })
+test('cada estação põe algo no ar, e a chuva limpa', () => {
+  for (const e of ['SPRING', 'SUMMER', 'AUTUMN', 'WINTER']) { assert.ok(c.cvEpoca(e, false, true) > 0); assert.ok(c.cvEpoca(e, false, true) <= 1.5); assert.equal(c.cvEpoca(e, true, true), 0) }
+  assert.equal(c.cvEpoca('SUMMER', false, false), 0); assert.ok(c.cvEpoca('AUTUMN', false, false) > 0); assert.equal(c.cvEpoca('', false, true), 0)
+})
 test('avisa só quando falta pouco e ainda não chove', () => {
   const f = s().cavAviso
   assert.equal(f(true, 900, false, 9000), null); assert.equal(f(false, 5000, false, 9000), null); assert.equal(f(false, 0, false, 9000), null)

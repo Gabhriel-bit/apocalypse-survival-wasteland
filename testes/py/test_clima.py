@@ -1,4 +1,6 @@
 """Clima: a chuva vale no servidor, a estação acompanha a horda e a frequência de chuva é a combinada."""
+import colorsys
+import json
 import os
 import re
 import tomllib
@@ -63,6 +65,39 @@ class Clima(unittest.TestCase):
         self.assertLess(a.getextrema()[1], 200)
         for n in range(4):
             self.assertEqual(alfa('minecraft/textures/particle/splash_%d' % n)[0], (8, 8))
+
+    def test_estacao_se_reconhece_pela_cor(self):
+        """o meio de cada estação tem uma cor de folha bem diferente das outras três, já misturada com a do bioma"""
+        def mistura(u, o):
+            return 2 * u * o / 255 if u < 128 else 255 - 2 * (255 - u) * (255 - o) / 255
+
+        def folha(p):
+            c = [mistura(u, p['foliage_colour'] >> b & 255) / 255 for u, b in zip((127, 120, 75), (16, 8, 0))]
+            h, s, v = colorsys.rgb_to_hsv(*c)
+            return [q * 255 for q in colorsys.hsv_to_rgb(h, s * (p['foliage_saturation'] if p['foliage_saturation'] >= 0 else 1), v)]
+        e = {p['season']: folha(p) for p in self.s['season_properties'] if p['season'].startswith('MID_')}
+        self.assertEqual(len(e), 4)
+        for a in e:
+            for b in e:
+                if a < b:
+                    self.assertGreater(sum((x - y) ** 2 for x, y in zip(e[a], e[b])) ** .5, 45, (a, b))
+
+    def test_folhas_e_brotos_tomam_a_cor_da_estacao(self):
+        k = os.path.join(RAIZ, 'pack', 'kubejs')
+        with open(os.path.join(k, 'startup_scripts', 'objetos_de_rua.js'), encoding='utf-8') as f:
+            self.assertIn("b.color(0, 'foliage')", f.read())
+        m = os.path.join(k, 'assets', 'apocalypse', 'models', 'block', 'city')
+        for d in ('leaf_litter', 'leaf_litter_thin', 'leaf_litter_thick', 'dead_tree_1', 'dead_tree_2', 'dead_tree_3'):
+            n = 0
+            for a in os.listdir(os.path.join(m, d)):
+                with open(os.path.join(m, d, a), encoding='utf-8') as f:
+                    q = json.load(f)
+                for el in q['elements']:
+                    for face in el['faces'].values():
+                        cinza = re.search(r'/(hojarasca|brote)_', q['textures'][face['texture'][1:]]) is not None
+                        self.assertEqual(cinza, 'tintindex' in face, (d, a))
+                        n += cinza
+            self.assertGreater(n, 0, d)
 
 
 if __name__ == '__main__':
