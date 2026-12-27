@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/greywagon"},"facing=east":{"model":"apocalypse:block/scaled/greywagon","y":90},"facing=south":{"model":"apocalypse:block/scaled/greywagon","y":180},"facing=west":{"model":"apocalypse:block/scaled/greywagon","y":270}}}

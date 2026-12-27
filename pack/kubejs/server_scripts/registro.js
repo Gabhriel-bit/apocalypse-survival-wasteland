@@ -217,6 +217,8 @@ BlockEvents.rightClicked(e => {
   }
   e.cancel()
 })
+// carro que o arranque não conseguiu registrar (startup_scripts/registro_autos.js): sem versão aberta, o jogo guarda que já foi revistado
+if (global.AUTOS_REVISADOS) global.AUTOS_REVISADOS.forEach(n => { if (!global.AUTOS_OK[n]) delete global.REGISTRO.ABRE['doomsday_decoration:' + n] })
 global.REG_ABIERTO = {}
 for (var regId in global.REGISTRO.ABRE) global.REG_ABIERTO[global.REGISTRO.ABRE[regId]] = 1
 

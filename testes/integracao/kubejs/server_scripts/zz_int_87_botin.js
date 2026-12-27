@@ -53,9 +53,10 @@ intSuite('botin_dois', c => {
       c.igual('o primeiro revista os ' + BOT_N * 3 + ' móveis', global.REG.conta.abre - c.v.abre0, BOT_N * 3)
       c.ok('e acha coisa em alguns', c.v.menus > 0, c.v.menus + ' com algo dentro')
       c.igual('o freezer muda para a versão aberta', botId(c, X, Y, Z) + ' ' + botProp(c, X, Y, Z, 'facing'), 'apocalypse:searched_freezer north')
-      c.igual('a van fica igual', botId(c, X, Y, Z + 4), FILAS[1][0])
+      c.igual('a van fica aberta', botId(c, X, Y, Z + 4) + ' ' + botProp(c, X, Y, Z + 4, 'facing'), 'apocalypse:searched_discardblackvan_1 north')
+      c.igual('todos os carros foram registrados', global.AUTOS_REVISADOS.filter(n => !global.AUTOS_OK[n]).join(' '), '')
       c.igual('o sedã fica com a porta aberta', botId(c, X, Y, Z + 8) + ' ' + botProp(c, X, Y, Z + 8, 'parts') + ' ' + botProp(c, X, Y, Z + 8, 'facing'), FILAS[2][0] + ' 1 north')
-      c.igual('o jogo guarda os que não mudam de bloco', Object.keys(botMarcas(c.server)).length, BOT_N * 2)
+      c.igual('o jogo guarda os que não mudam de bloco', Object.keys(botMarcas(c.server)).length, BOT_N)
       c.v.abre1 = global.REG.conta.abre
       // o segundo passa por todos, dentro do mesmo tick
       for (var k = 0; k < BOT_N * 3; k++) mira('BotDois', k)
