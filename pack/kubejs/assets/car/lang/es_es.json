@@ -8,5 +8,8 @@
  "item.car.big_warped_body": "Carrocería grande de madera verde",
  "item.car.warped_bumper": "Parachoques de madera verde",
  "car_variant.crimson": "Bordó",
- "car_variant.warped": "Verde"
+ "car_variant.warped": "Verde",
+ "item.car.hammer": "Martillo de mecánico",
+ "item.car.screw_driver": "Destornillador de mecánico",
+ "item.car.wrench": "Llave combinada"
 }

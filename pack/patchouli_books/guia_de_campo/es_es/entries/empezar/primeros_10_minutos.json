@@ -23,7 +23,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Consigue algo con que defenderte$()$(li)1. $(l)Junta madera$() y fabrica una mesa de trabajo.$(li)2. $(l)Haz un hacha y un pico de piedra.$() Con el hacha, cortar un tronco derriba el árbol entero."
+      "text": "$(l)Consigue algo con que defenderte$()$(li)1. $(l)Junta madera$() y fabrica una mesa de trabajo.$(li)2. $(l)Haz un Hacha de leña mellada y un Pico oxidado,$() con adoquín. Con el hacha, cortar un tronco derriba el árbol entero."
     },
     {
       "type": "patchouli:text",
@@ -33,7 +33,7 @@
     {
       "type": "patchouli:text",
       "title": "Dónde conseguir piedra",
-      "text": "$(li)$(l)Haz primero un pico de madera.$() Sin pico, la piedra se rompe y no suelta nada.$(li)$(l)Busca junto a las vías.$() El tren pasa sobre piedra.$(li)$(l)Mira las casas.$() Muchas tienen adoquín."
+      "text": "$(li)$(l)Haz primero una Piqueta de albañil gastada,$() con tablones. Sin ella, la piedra se rompe y no suelta nada.$(li)$(l)Busca junto a las vías.$() El tren pasa sobre piedra.$(li)$(l)Mira las casas.$() Muchas tienen adoquín."
     },
     {
       "type": "patchouli:text",

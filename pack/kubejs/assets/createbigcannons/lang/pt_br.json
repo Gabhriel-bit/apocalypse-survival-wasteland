@@ -138,7 +138,7 @@
  "item.createbigcannons.autocannon_cartridge": "Cartucho de Canhão Automático",
  "item.createbigcannons.autocannon_cartridge_sheet": "Chapa de Cartucho de Canhão Automático",
  "item.createbigcannons.big_cartridge_sheet": "Chapa de Cartucho Grande",
- "item.createbigcannons.block_armor_inspection_tool": "Inspetor de Blindagem de Blocos",
+ "item.createbigcannons.block_armor_inspection_tool": "Medidor de espessura",
  "item.createbigcannons.bronze_autocannon_breech_extractor": "Extrator de Culatra de Canhão Automático de Bronze",
  "item.createbigcannons.bronze_ingot": "Barra de Bronze",
  "item.createbigcannons.bronze_scrap": "Sucata de Bronze",
@@ -197,5 +197,5 @@
  "item.createbigcannons.timed_fuze": "Espoleta de Tempo",
  "item.createbigcannons.tracer_tip": "Ponta Traçante",
  "item.createbigcannons.wired_fuze": "Espoleta com Fio",
- "item.createbigcannons.worm": "Saca-Trapo"
+ "item.createbigcannons.worm": "Extrator de canhão"
 }

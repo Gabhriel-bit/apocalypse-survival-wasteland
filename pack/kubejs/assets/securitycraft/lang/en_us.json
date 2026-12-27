@@ -84,5 +84,9 @@
  "block.securitycraft.secret_sign_standing": "Secret Oak Sign",
  "block.securitycraft.secret_sign_wall": "Secret Oak Sign",
  "block.securitycraft.secret_spruce_sign_standing": "Secret Spruce Sign",
- "block.securitycraft.secret_spruce_sign_wall": "Secret Spruce Sign"
+ "block.securitycraft.secret_spruce_sign_wall": "Secret Spruce Sign",
+ "item.securitycraft.wire_cutters": "Cable Cutters",
+ "item.securitycraft.universal_block_remover": "Cordless Screwdriver",
+ "item.securitycraft.universal_block_modifier": "Lock Programmer",
+ "item.securitycraft.codebreaker": "Handheld Code Reader"
 }

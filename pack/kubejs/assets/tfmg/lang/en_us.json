@@ -1,5 +1,9 @@
 {
  "block.tfmg.blue_fire": "Blue Fire",
  "block.tfmg.green_fire": "Green Fire",
- "block.tfmg.lithium_fire": "Lithium Fire"
+ "block.tfmg.lithium_fire": "Lithium Fire",
+ "item.tfmg.oil_hammer": "Demolition Sledgehammer",
+ "item.tfmg.screwdriver": "Red-Handled Screwdriver",
+ "item.tfmg.electricians_wrench": "Water Pump Pliers",
+ "item.tfmg.multimeter": "Digital Multimeter"
 }

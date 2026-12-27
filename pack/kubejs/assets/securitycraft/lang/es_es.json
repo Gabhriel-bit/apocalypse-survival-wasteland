@@ -86,5 +86,9 @@
  "block.securitycraft.secret_sign_standing": "Cartel de roble secreto",
  "block.securitycraft.secret_sign_wall": "Cartel de roble secreto",
  "block.securitycraft.secret_spruce_sign_standing": "Cartel de abeto secreto",
- "block.securitycraft.secret_spruce_sign_wall": "Cartel de abeto secreto"
+ "block.securitycraft.secret_spruce_sign_wall": "Cartel de abeto secreto",
+ "item.securitycraft.wire_cutters": "Cortacables",
+ "item.securitycraft.universal_block_remover": "Atornillador a batería",
+ "item.securitycraft.universal_block_modifier": "Programador de cerraduras",
+ "item.securitycraft.codebreaker": "Lector de códigos portátil"
 }

@@ -23,7 +23,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Arrume algo pra se defender$()$(li)1. $(l)Junte madeira$() e faça uma bancada de trabalho.$(li)2. $(l)Faça um machado e uma picareta de pedra.$() Com o machado, cortar um tronco derruba a árvore inteira."
+      "text": "$(l)Arrume algo pra se defender$()$(li)1. $(l)Junte madeira$() e faça uma bancada de trabalho.$(li)2. $(l)Faça um Machado de lenha lascado e uma Picareta enferrujada,$() com pedregulho. Com o machado, cortar um tronco derruba a árvore inteira."
     },
     {
       "type": "patchouli:text",
@@ -33,7 +33,7 @@
     {
       "type": "patchouli:text",
       "title": "Onde achar pedra",
-      "text": "$(li)$(l)Faça primeiro uma picareta de madeira.$() Sem ela, a pedra quebra e não solta nada.$(li)$(l)Procure nos trilhos.$() O trem passa sobre pedra.$(li)$(l)Olhe as casas.$() Muitas têm pedregulho."
+      "text": "$(li)$(l)Faça primeiro um Martelo de pedreiro gasto,$() com tábuas. Sem ele, a pedra quebra e não solta nada.$(li)$(l)Procure nos trilhos.$() O trem passa sobre pedra.$(li)$(l)Olhe as casas.$() Muitas têm pedregulho."
     },
     {
       "type": "patchouli:text",

@@ -12,5 +12,15 @@
  "block.immersiveengineering.herbicide_fluid_block": "Herbicide",
  "block.immersiveengineering.phenolic_resin_fluid_block": "Phenolic Resin",
  "block.immersiveengineering.plantoil_fluid_block": "Plant Oil",
- "block.immersiveengineering.redstone_acid_fluid_block": "Redstone Acid"
+ "block.immersiveengineering.redstone_acid_fluid_block": "Redstone Acid",
+ "item.immersiveengineering.axe_steel": "Fiberglass Axe",
+ "item.immersiveengineering.sword_steel": "Military Bayonet",
+ "item.immersiveengineering.pickaxe_steel": "Fiberglass Pickaxe",
+ "item.immersiveengineering.shovel_steel": "Wide Shovel",
+ "item.immersiveengineering.hoe_steel": "Fiberglass Hoe",
+ "item.immersiveengineering.voltmeter": "Analog Multimeter",
+ "item.immersiveengineering.wirecutter": "Lineman's Pliers",
+ "item.immersiveengineering.maintenance_kit": "Tool Roll",
+ "item.immersiveengineering.survey_tools": "Rock Sampling Bag",
+ "item.immersiveengineering.skyhook": "Zipline Pulley"
 }

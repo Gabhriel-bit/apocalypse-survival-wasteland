@@ -213,7 +213,7 @@
  "item.tfmg.debug_cinderblock": "Ladrillo de cemento de depuración",
  "item.tfmg.deposit_item": "Objeto de depósito",
  "item.tfmg.diesel_engine_cylinder": "Cilindro de motor diésel",
- "item.tfmg.electricians_wrench": "Llave de configuración",
+ "item.tfmg.electricians_wrench": "Pinza pico de loro",
  "item.tfmg.electromagnetic_coil": "Bobina electromagnética",
  "item.tfmg.empty_circuit_board": "Placa de circuito vacía",
  "item.tfmg.empty_spool": "Bobina vacía",
@@ -254,7 +254,7 @@
  "item.tfmg.magnetic_alloy_ingot": "Lingote de aleación magnética",
  "item.tfmg.mixer_blade": "Aspa de mezcladora",
  "item.tfmg.molten_plastic_bucket": "Cubo de plástico fundido",
- "item.tfmg.multimeter": "Multímetro",
+ "item.tfmg.multimeter": "Multímetro digital",
  "item.tfmg.n_semiconductor": "Semiconductor N",
  "item.tfmg.napalm_potato": "Patata de napalm",
  "item.tfmg.neon_bucket": "Tanque de neón",
@@ -262,7 +262,7 @@
  "item.tfmg.nickel_nugget": "Pepita de níquel",
  "item.tfmg.nickel_sheet": "Lámina de níquel",
  "item.tfmg.oil_can": "Aceitera",
- "item.tfmg.oil_hammer": "Martillo de petróleo",
+ "item.tfmg.oil_hammer": "Maza de demolición",
  "item.tfmg.orange_multimeter": "Multímetro naranja",
  "item.tfmg.p_semiconductor": "Semiconductor P",
  "item.tfmg.pink_multimeter": "Multímetro rosa",
@@ -309,5 +309,6 @@
  "item.tfmg.zinc_electrode": "Electrodo de zinc",
  "block.tfmg.blue_fire": "Fuego azul",
  "block.tfmg.green_fire": "Fuego verde",
- "block.tfmg.lithium_fire": "Fuego de litio"
+ "block.tfmg.lithium_fire": "Fuego de litio",
+ "item.tfmg.screwdriver": "Destornillador de mango rojo"
 }

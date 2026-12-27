@@ -78,5 +78,15 @@
  "block.immersiveengineering.herbicide_fluid_block": "Herbicida",
  "block.immersiveengineering.phenolic_resin_fluid_block": "Resina Fenólica",
  "block.immersiveengineering.plantoil_fluid_block": "Óleo Vegetal",
- "block.immersiveengineering.redstone_acid_fluid_block": "Ácido de Redstone"
+ "block.immersiveengineering.redstone_acid_fluid_block": "Ácido de Redstone",
+ "item.immersiveengineering.axe_steel": "Machado com cabo de fibra",
+ "item.immersiveengineering.sword_steel": "Baioneta militar",
+ "item.immersiveengineering.pickaxe_steel": "Picareta com cabo de fibra",
+ "item.immersiveengineering.shovel_steel": "Pá larga",
+ "item.immersiveengineering.hoe_steel": "Enxada com cabo de fibra",
+ "item.immersiveengineering.voltmeter": "Multímetro de ponteiro",
+ "item.immersiveengineering.wirecutter": "Alicate de eletricista",
+ "item.immersiveengineering.maintenance_kit": "Rolo de ferramentas",
+ "item.immersiveengineering.survey_tools": "Bolsa de amostras de rocha",
+ "item.immersiveengineering.skyhook": "Roldana de tirolesa"
 }

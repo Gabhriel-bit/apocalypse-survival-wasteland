@@ -50,5 +50,9 @@
  "item.ae2.white_covered_dense_cable": "Cable ME denso revestido blanco",
  "item.ae2.wireless_crafting_terminal": "Terminal de fabricación inalámbrica",
  "item.ae2.wrapped_generic_stack": "Pila genérica envuelta",
- "item.ae2.yellow_covered_dense_cable": "Cable ME denso revestido amarillo"
+ "item.ae2.yellow_covered_dense_cable": "Cable ME denso revestido amarillo",
+ "item.ae2.certus_quartz_cutting_knife": "Cúter",
+ "item.ae2.certus_quartz_wrench": "Llave ajustable",
+ "item.ae2.color_applicator": "Pistola de pintar",
+ "item.ae2.network_tool": "Probador de cables de red"
 }
