@@ -42,7 +42,7 @@ public final class Tumba {
         fija(pel, 1, 0, 0, g);
         // 2: cada miembro, del cuerpo hacia la punta, baja o sube hasta tocar
         for (int i = 1; i < mueve.length; i++) {
-            int h = mueve[i]; if (per.rigida && (i == 4 || i == 6 || i == 8 || i == 10)) continue; long grupo = hijos(h); float tope = i == 1 ? 45 : i == 2 ? 35 : i == 3 || i == 5 ? 80 : i == 4 || i == 6 ? 100 : i == 7 || i == 9 ? 60 : 40;
+            int h = mueve[i]; if (per.rigida && (i == 4 || i == 6 || i == 8 || i == 10)) continue; long grupo = hijos(i == 7 || i == 9 ? h + 1 : h); /* el muslo se apoya por la pantorrilla: la tela que nace en la cadera no sube al girarlo y lo levantaba hasta el tope */ float tope = i == 1 ? 45 : i == 2 ? 35 : i == 3 || i == 5 ? 80 : i == 4 || i == 6 ? 100 : i == 7 || i == 9 ? 60 : 40;
             reposa(); p.resuelve(per.junta, per.rigida); float piso = bajo(tronco) + .003f, b0 = bajo(grupo) - piso; if (Math.abs(b0) < .012f) continue; if (i < 3 && b0 > 0) tope *= 1 - per.ancho()[2] * .9f;   // la cabeza sube del piso lo que haga falta, pero no se deja caer entre los hombros: se metia en el brazo
             float[] v = centro(grupo), j = lugar(h); float dx = v[0] - j[0], dz = v[2] - j[2], n = (float) Math.sqrt(dx * dx + dz * dz); if (n < .02f) { dx = 0; dz = 1; n = 1; } float ex = -dz / n, ez = dx / n, s = b0 > 0 ? -1 : 1, a = 0;
             while (a < tope) { a += 2; reposa(); eje(h, ex, 0, ez, a * s); p.resuelve(per.junta, per.rigida); float b = bajo(grupo) - piso; if (b0 > 0 ? b <= 0 : b >= -.004f) break; }

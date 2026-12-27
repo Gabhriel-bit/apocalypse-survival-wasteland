@@ -27,4 +27,19 @@ class TumbaTest {
 
     /** De un cuadro al otro el cuerpo no salta. */
     @Test void laCaidaNoPegaSaltos() { for (int i = Quien.PRIMERA; i < Quien.comunes(); i += 17) for (String c : new String[]{"muere_atras", "muere_frente"}) { Datos.Persona q = Datos.personas[i]; Pose p = new Pose(); float s = Datos.CLIPS.get(c).segundos; float[] a = null; for (int k = 0; k <= 60 * s; k++) { p.pon(Datos.CLIPS.get(c), k / (60 * s)); Tumba.pon(p, q, c, k / (60 * s), 1); p.resuelve(q.junta, q.rigida); float[] b = new float[3]; p.punto(Datos.h("pelvis"), q.junta, Datos.h("pelvis"), b); if (a != null) assertTrue(Math.hypot(Math.hypot(b[0] - a[0], b[1] - a[1]), b[2] - a[2]) < .13, q.nombre + " " + c + " cuadro " + k); a = b; } } }
+
+    /** Lo mas bajo de esas partes del cuerpo en el momento k de la caida, en metros. */
+    static float bajo(Datos.Persona q, String clip, float k, String... partes) {
+        Pose p = new Pose(); p.pon(Datos.CLIPS.get(clip), k); Tumba.pon(p, q, clip, k, 1); p.resuelve(q.junta, q.rigida); float a = 9;
+        for (String parte : partes) { int h = Datos.h(parte), s = h * 12 + 4; for (Datos.Malla m : q.nivel[1]) for (int i = 0; i < m.nv; i++) if (m.h0[i] == h) { int j = i * 3; a = Math.min(a, p.m[s] * m.xyz[j] + p.m[s + 1] * m.xyz[j + 1] + p.m[s + 2] * m.xyz[j + 2] + p.m[s + 3]); } }
+        return a;
+    }
+
+    /** Boca abajo no queda como un bote: con la caida casi terminada, y antes del humo, el pecho y las piernas ya estan en el piso. */
+    @Test void bocaAbajoLlegaEnteroAlPiso() throws Exception {
+        List<Float> pies = new ArrayList<>(), pecho = new ArrayList<>(); StringBuilder altos = new StringBuilder();
+        for (int i = Quien.PRIMERA; i < Quien.comunes(); i += 3) { Datos.Persona q = Datos.personas[i]; float a = Math.max(bajo(q, "muere_frente", .84f, "calf_l", "foot_l"), bajo(q, "muere_frente", .84f, "calf_r", "foot_r")), b = bajo(q, "muere_frente", .84f, "chest"); pies.add(a); pecho.add(b); if (a > .08f || b > .08f) altos.append(q.nombre).append(" pies ").append(Math.round(a * 100)).append(" pecho ").append(Math.round(b * 100)).append("; "); }
+        Collections.sort(pies); Collections.sort(pecho); int n = pies.size(); String r = n + " personas; mitad, 9 de cada 10 y la peor: pies " + pies.get(n / 2) + " " + pies.get(n * 9 / 10) + " " + pies.get(n - 1) + ", pecho " + pecho.get(n / 2) + " " + pecho.get(n * 9 / 10) + " " + pecho.get(n - 1) + "; altos: " + altos;
+        java.nio.file.Files.writeString(java.nio.file.Path.of("build/boca_abajo.txt"), r); assertTrue(pies.get(n * 9 / 10) < .10f && pecho.get(n * 9 / 10) < .10f, r);
+    }
 }
