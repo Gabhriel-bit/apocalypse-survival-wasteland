@@ -507,12 +507,65 @@ cajon|bomberos  construccion 170 metal 130 trapo 54 estopa 36 papel 24 ficha 36 
 papeles|hotel  papel 276 huesped 184 oficina 30 libro 20
 papeles|iglesia  papel 230 capilla 230 oficina 30 libro 20
 perchero|iglesia  trapo 132 capilla 88 abrigo 90 cambio 40 costurero 8
+# baús das estruturas do Minecraft: 4 rolagens cada
+cofre|aldeia  vajilla 170 trapo 130 chucheria 130 lata 70 huerta 60 abrigo 60 bebida 40 cura 30 herramienta 30
+cofre|oficio  estopa 240 metal 160 ferreteria 90 herramienta 60 trapo 90 carbon 40
+cofre|oficina_de_papel  ficha 330 papel 120 chucheria 120 libro 60 campo 30
+cofre|capela  capilla 330 trapo 130 papel 90 cura 40
+cofre|navio  trapo 180 construccion 170 chucheria 110 lata 60 luz 60 bebida 40 campo 30 abrigo 40
+cofre|ruina  construccion 170 chucheria 170 metal 110 vajilla 110 luz 50 carbon 40 herramienta 25
+# barris e baús que a geração do mapa deixa vazios (startup_scripts/saque_vazios.js): 2 rolagens, só coisa de pouco valor
+barril|casa  vajilla 160 chucheria 120 envase 100 trapo 80
+barril|loja  envase 260 chucheria 100 trapo 60
+barril|deposito  estopa 200 construccion 90 envase 90 ferreteria 50
+barril|aldeia  trapo 150 vajilla 150 chucheria 80 capilla 50
 
 [baus]
-# baús do mapa que trocam de tabela: tabela original = cofre
+# baús do mapa que trocam de tabela: tabela original = cofre, ou @grupo para um achado só (areia de escovar)
 minecraft:chests/simple_dungeon = sotano
 apotheosis:chests/chest_valuable = refugio
 apotheosis:chests/spawner_brutal = sotano
 apotheosis:chests/spawner_brutal_rotate = sotano
 apotheosis:chests/spawner_swarm = sotano
 apotheosis:chests/tome_tower = refugio
+minecraft:chests/abandoned_mineshaft = sotano
+minecraft:chests/ancient_city = sotano
+minecraft:chests/ancient_city_ice_box = navio
+minecraft:chests/stronghold_corridor = sotano
+minecraft:chests/stronghold_crossing = sotano
+minecraft:chests/stronghold_library = oficina_de_papel
+minecraft:chests/pillager_outpost = sotano
+minecraft:chests/igloo_chest = sotano
+minecraft:chests/woodland_mansion = aldeia
+minecraft:chests/buried_treasure = ruina
+minecraft:chests/desert_pyramid = ruina
+minecraft:chests/jungle_temple = ruina
+minecraft:chests/ruined_portal = ruina
+minecraft:chests/underwater_ruin_big = ruina
+minecraft:chests/underwater_ruin_small = ruina
+minecraft:chests/shipwreck_map = oficina_de_papel
+minecraft:chests/shipwreck_supply = navio
+minecraft:chests/shipwreck_treasure = navio
+immersiveengineering:chests/engineers_house = oficio
+minecraft:chests/village/village_desert_house = aldeia
+minecraft:chests/village/village_plains_house = aldeia
+minecraft:chests/village/village_savanna_house = aldeia
+minecraft:chests/village/village_snowy_house = aldeia
+minecraft:chests/village/village_taiga_house = aldeia
+minecraft:chests/village/village_armorer = oficio
+minecraft:chests/village/village_fletcher = oficio
+minecraft:chests/village/village_mason = oficio
+minecraft:chests/village/village_tannery = oficio
+minecraft:chests/village/village_toolsmith = oficio
+minecraft:chests/village/village_weaponsmith = oficio
+minecraft:chests/village/village_shepherd = oficio
+minecraft:chests/village/village_butcher = aldeia
+minecraft:chests/village/village_fisher = aldeia
+minecraft:chests/village/village_cartographer = oficina_de_papel
+minecraft:chests/village/village_temple = capela
+minecraft:archaeology/desert_pyramid = @chucheria
+minecraft:archaeology/desert_well = @chucheria
+minecraft:archaeology/ocean_ruin_cold = @chucheria
+minecraft:archaeology/ocean_ruin_warm = @chucheria
+minecraft:archaeology/trail_ruins_common = @chucheria
+minecraft:archaeology/trail_ruins_rare = @cambio

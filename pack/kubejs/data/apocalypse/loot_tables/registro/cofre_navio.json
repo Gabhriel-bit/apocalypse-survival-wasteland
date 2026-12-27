@@ -1,0 +1,54 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 4,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_trapo",
+     "weight": 180
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_construccion",
+     "weight": 170
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_chucheria",
+     "weight": 110
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_lata",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_luz",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_bebida",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_campo",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_abrigo",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 310
+    }
+   ]
+  }
+ ]
+}

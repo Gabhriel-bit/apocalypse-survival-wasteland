@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 2,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_estopa",
+     "weight": 200
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_construccion",
+     "weight": 90
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_envase",
+     "weight": 90
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_ferreteria",
+     "weight": 50
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 570
+    }
+   ]
+  }
+ ]
+}

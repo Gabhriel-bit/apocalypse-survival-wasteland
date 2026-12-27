@@ -92,6 +92,27 @@ class Botin(unittest.TestCase):
         self.assertEqual([k for k, v in R['TABLA'].items() if 'podrido' in v and not COM_COMIDA.match(k)], [])
         self.assertEqual([g for g, cs in G.items() if g != 'podrido' and any(c['id'] in ('minecraft:rotten_flesh', 'minecraft:poisonous_potato') for c in cs)], [])
 
+    def test_estruturas_do_minecraft_dao_coisa_de_sobrevivente(self):
+        t = gb.tabelas(G, R)
+        self.assertGreater(len(R['BAUS']), 40)
+        for k, v in R['BAUS'].items():
+            alvo = t[k]['pools'][0]['entries'][0]['name']
+            self.assertIn(alvo, t, k)
+            if ':archaeology/' in k:      # o pincel tira uma coisa só, sem portão que a deixe vazia
+                self.assertEqual((v[0], t[k]['type'], len(t[alvo]['pools']), t[alvo]['pools'][0]['rolls']), ('@', 'minecraft:archaeology', 1, 1), k)
+                self.assertTrue(all(not c['portao'] for c in G[v[1:]]), k)
+        for k, v in R['TABLA'].items():      # os cofres novos não têm arma, bala nem remédio forte
+            if k in ('cofre|' + n for n in ('aldeia', 'oficio', 'oficina_de_papel', 'capela', 'navio', 'ruina')):
+                self.assertEqual(set(v) & (BELICO | {'quirurgico', 'estimulante'}), set(), k)
+
+    def test_bau_vazio_so_ganha_coisa_de_pouco_valor(self):
+        linhas = {k: v for k, v in R['TABLA'].items() if k.startswith('barril|')}
+        self.assertEqual(sorted(linhas), ['barril|aldeia', 'barril|casa', 'barril|deposito', 'barril|loja'])
+        for k, v in linhas.items():
+            self.assertEqual(set(v) - gb.COMUM, set(), k)
+            self.assertEqual(set(v) & (BELICO | COMER | MEDICO), set(), k)
+            self.assertLess(sum(v.values()), 500, k)      # duas rolagens: uma coisa por barril, em média menos
+
     def test_a_revisao_pega_o_que_deve(self):
         for estraga, texto in ((lambda g, r: r['TABLA']['heladera'].update(arma_corta=5), 'fora de lugar'), (lambda g, r: g['arma_militar'][0].update(portao=''), 'sem portão'),
                                (lambda g, r: g['valor'].append(dict(g['valor'][0], id='minecraft:diamond')), 'proibido'), (lambda g, r: r['TABLA']['caja'].update(papel=900), 'quase nunca vazio')):
