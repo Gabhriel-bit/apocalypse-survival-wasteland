@@ -18,6 +18,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Nova abertura: você chega no ônibus da Route 9, escolhe quem é entre as pessoas a bordo e acorda em Larkin (#89, #90).
 - **A classe se escolhe uma vez só, no ônibus**; os 3 pontos de extras se gastam logo depois. Em mundo antigo, quem já tem
   classe não é perguntado de novo.
+- Athlete, Marksman e Medic também começam com 8 tochas. O Miner segue com 32 e o Scavenger com 8.
 - *The Last Watch*, na primeira meia-noite, e *The Tone*, na primeira noite de horda de cada jogador (#89, #91).
 - História "The Seventh Night": dez atos com seis decisões, em grupo ou sozinho, com capítulo próprio no livro. Quem você ajuda
   vem ajudar nas noites do Último Amanhecer (#60, #88).
