@@ -1,0 +1,45 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "immersiveengineering:hemp_fiber",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "create:sand_paper",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:empty_spool",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "create:cardboard",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glass_bottle",
+     "weight": 2
+    }
+   ]
+  }
+ ]
+}

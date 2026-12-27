@@ -1426,7 +1426,7 @@
 },
 {
 "char": "乫",
-"block": "immersiveengineering:treated_post[horizontal_offset=none,post=0]"
+"block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=0]"
 },
 {
 "char": "乬",
@@ -1506,7 +1506,7 @@
 },
 {
 "char": "乿",
-"block": "immersiveengineering:treated_post[horizontal_offset=none,post=1]"
+"block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=1]"
 },
 {
 "char": "亀",
@@ -1534,7 +1534,7 @@
 },
 {
 "char": "了",
-"block": "immersiveengineering:treated_post[horizontal_offset=none,post=2]"
+"block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=2]"
 },
 {
 "char": "亇",
@@ -1554,7 +1554,7 @@
 },
 {
 "char": "事",
-"block": "immersiveengineering:treated_post[horizontal_offset=none,post=3]"
+"block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=3]"
 },
 {
 "char": "二",

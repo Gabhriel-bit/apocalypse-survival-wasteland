@@ -696,7 +696,7 @@ def main():
 ''' % qid("file"))
     grupos = [('campanha', 'Campaign: Project Lazarus'), ('referencia', 'Reference')]
     open(os.path.join(out, 'chapter_groups.snbt'), 'w', encoding='utf-8', newline='\n').write(
-        '{\n\tchapter_groups: [\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
+        '{\n\tchapter_groups: [\n\t\t{ id: "5E7E57A9C41D2068", title: "Story" }\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
 
     # tabelas de recompensa
     for i, (nome, (titulo, itens)) in enumerate(TABELAS.items()):
