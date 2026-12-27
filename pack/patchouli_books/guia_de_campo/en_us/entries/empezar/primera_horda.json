@@ -41,7 +41,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)If you're playing with friends$()$(br2)Each player brings a horde, but every wave shrinks by 25% for each friend nearby. Together is safer than apart. More in Playing Together."
+      "text": "$(l)If you're playing with friends$()$(br2)Each player brings a horde, but every wave shrinks by 25%% for each friend nearby. Together is safer than apart. More in Playing Together."
     },
     {
       "type": "patchouli:text",

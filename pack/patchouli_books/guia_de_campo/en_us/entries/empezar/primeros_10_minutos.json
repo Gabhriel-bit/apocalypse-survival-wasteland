@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Open the quest book$() from your inventory. The first quest gives you 6 loaves of bread and 16 torches just for reading it.$(li)3. $(l)Crouch whenever you can.$() You make 75% less noise, and they see you from 40% less distance."
+      "text": "$(li)2. $(l)Open the quest book$() from your inventory. The first quest gives you 6 loaves of bread and 16 torches just for reading it.$(li)3. $(l)Crouch whenever you can.$() You make 75%% less noise, and they see you from 40%% less distance."
     },
     {
       "type": "patchouli:text",
@@ -51,7 +51,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Water comes before food$()$(br2)Thirst kills faster than hunger, and raw water makes you sick.$(li)1. $(l)Boil it.$() Put water bottles in a furnace to purify them.$(li)2. $(l)Make a Canteen$() as soon as you can. It holds 10 drinks."
+      "text": "$(l)Water comes before food$()$(br2)Thirst kills faster than hunger, and raw water makes you sick.$(li)1. $(l)Boil it.$() Put water bottles in a furnace, or over a campfire, to purify them.$(li)2. $(l)Make a Canteen$() as soon as you can. It holds 10 drinks."
     },
     {
       "type": "patchouli:text",
