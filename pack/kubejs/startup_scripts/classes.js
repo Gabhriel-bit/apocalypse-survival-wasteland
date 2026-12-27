@@ -34,7 +34,7 @@ global.CLASSES = {
       bonus: ['-20% gun recoil', '+15% reload speed', '+20% headshot damage'],
       attrs: [[3, 'gunsmithlib:vert_recoil', 'vezes', -0.20], [4, 'gunsmithlib:horz_recoil', 'vezes', -0.20],
         [5, 'gunsmithlib:reload_speed', 'soma', 0.15], [6, 'gunsmithlib:headshot_multiplier', 'vezes', 0.20]],
-      kit: [['tacz:modern_kinetic_gun', 1, '{GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:0}'],
+      kit: [['tacz:modern_kinetic_gun', 1, '{GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:17}'],
         ['tacz:ammo', 60, '{AmmoId:"tacz:9mm"}'], ['minecraft:stone_sword', 1], ['minecraft:bread', 4]] },
     { id: 'miner', nome: 'Miner', papel: 'Digs in and digs deep',
       bonus: ['+25% mining speed', '+1 block reach', '10% extra ore chance'],
