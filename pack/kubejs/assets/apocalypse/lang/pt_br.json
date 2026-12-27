@@ -1286,7 +1286,7 @@
   "apocalypse.torre.closest_target_first": "primeiro o alvo mais próximo",
   "apocalypse.torre.detection_and_firing_radius_blocks_base": "Raio de detecção e de tiro: §f%1$s blocos §7(base 16).",
   "apocalypse.torre.each_ammo_slot_holds_up_to": "Cada espaço de munição guarda até 3 pilhas (192 balas soltas); o número ao lado do espaço é o total.",
-  "apocalypse.torre.each_face_covers_120_horizontally_neighbor": "Cada face cobre 120° na horizontal (as faces vizinhas se cruzam nas diagonais); um bloco encostado numa face a tapa. Ela nunca atira através de blocos.",
+  "apocalypse.torre.each_face_covers_120_horizontally_neighbor": "Cada face cobre 120° na horizontal (as faces vizinhas se cruzam nas diagonais); um bloco encostado numa face bloqueia essa face. Ela nunca atira através de blocos.",
   "apocalypse.torre.each_gun_remembers_how_much_durability": "Cada arma lembra quanta durabilidade perdeu montada numa torre, e a melhoria nunca conserta mais que isso: o desgaste do seu próprio uso não é consertado.",
   "apocalypse.torre.east": "Leste",
   "apocalypse.torre.east_2": "leste",

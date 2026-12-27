@@ -1309,7 +1309,7 @@
   "apocalypse.torre.it_keeps_2_000_fe_in": "Deja 2.000 FE en la torre para disparar. Se desbloquea en el capítulo 5 (Immersive Engineering).",
   "apocalypse.torre.it_never_aims_at_players_pets": "Nunca apunta a jugadores, mascotas ni animales. Solo quien la puso y su equipo pueden abrir o romper la torre.",
   "apocalypse.torre.jammed": "Trabada",
-  "apocalypse.torre.jammed_guns_are_cleared_and_reloaded": "Las armas trabadas se destraban y se recargan solas, y las que se recalientan no toman calor mientras están montadas.",
+  "apocalypse.torre.jammed_guns_are_cleared_and_reloaded": "Las armas trabadas se destraban y se recargan solas, y las que sufren recalentamiento no se calientan mientras están montadas.",
   "apocalypse.torre.keeps_2_000_fe_in_reserve": "Deja 2.000 FE en reserva para disparar.",
   "apocalypse.torre.letter_east": "E",
   "apocalypse.torre.letter_north": "N",
