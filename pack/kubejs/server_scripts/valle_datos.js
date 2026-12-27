@@ -267,7 +267,10 @@ function vdReserva(lv, inf, l) {
   if (l.q == 'mill' && ca && vdBusca(l, 8, (x, z) => { if (!vdManzana(ca, x, z, w, d) || !cabe(x, z, w, d)) return false; var e = vdEstacion(lv, ca, x, z, d, cabe); return e && [[id, x, z], e] }, w, d)) { vdOcupa(l.fs[1], 3, 3); return }
   if (ca && vdBusca(l, 8, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d)) return
   if (w <= 3 && d <= 3) { vdBusca(l, 5, (x, z) => cabe(x, z, w, d) && [[id, x, z]], w, d); return }
-  if (ca && vdCiudadChica(lv, ca, l, id, w, d) && l.q == 'mill') {   // en la ciudad recién fundada alcanza con que sea tierra sin generar
+  var chica = ca && vdCiudadChica(lv, ca, l, id, w, d)
+  // tampoco hay sitio para fundar una: una manzana libre un poco más lejos. En la sierra pasaba con la prisión
+  if (ca && !chica) { if (vdBusca(l, 16, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d, 9) && l.q == 'mill') vdMuseo(lv, ca, l, w, d, cabe); return }
+  if (chica && l.q == 'mill') {   // en la ciudad recién fundada alcanza con que sea tierra sin generar
     var e = vdEstacion(lv, ca, l.f[1], l.f[2], d, (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (VD.usados[(x + i) + ',' + (z + j)] || vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true })
     if (e) { l.fs = [l.f, e]; vdOcupa(e, 3, 3) }
   }
@@ -439,13 +442,33 @@ function vdNivela(todo) { var i, l = VD.nivel; if (!l) return; for (i = 0; VD.ni
 // Las calles por donde pasa una ruta, en las demás ciudades: sin cortes y con rampa en cada cambio de nivel (vnRuta). Se guarda solo lo que cambia: [x, z, nivel]
 function vdCallesParejas(C, lv, usadas) {
   if (!usadas || !VD.g.calle) return
-  var pv = vdPerfil(lv), dim = pv.getType(), l = Object.keys(usadas), n = {}, f = {}, k = VD.antes ? VD.antes.k : VD.r.larkin, R = Math.ceil((global.CIUDAD_RADIO || 289) / 16)
+  var pv = vdPerfil(lv), dim = pv.getType(), as = vdAsientos(lv), n = {}, f = {}, k = VD.antes ? VD.antes.k : VD.r.larkin, R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), ya = {}, l, o = [], de = (t, x, z) => { var v = t[x + ',' + z]; return v === undefined ? null : v }
+  Object.keys(usadas).forEach(q => { ya[q] = 1 }); as.forEach(a => { a.lote.concat(a.borde).forEach(q => { ya[q[0] + ',' + q[1]] = 1 }) }); l = Object.keys(ya)
   C.luego([C.partes(l.length, 2, i => {                           // la altura de un grupo de 3 x 3 cuesta cerca de 1 ms la primera vez
     var q = l[i].split(','), x = Number(q[0]), z = Number(q[1]), h = Number(pv.getHeightmap(new VD_CC(dim, x, z)).getHeight()), a = k && k.c ? [x - k.c[0], z - k.c[1]] : null
     n[l[i]] = h < 50 || h > 150 ? null : Math.max(0, Math.floor((h - 67) / 8)); f[l[i]] = (a && k.v && a[0] * a[0] + a[1] * a[1] <= R * R + 40) || vdHecho(lv, x, z) ? n[l[i]] : null   // Larkin ya está pareja, y lo construido no se mueve
-  }), () => { VD.r.niv = vnRuta(usadas, VD.g.calle, (x, z) => { var v = n[x + ',' + z]; return v === undefined ? null : v }, (x, z) => { var v = f[x + ',' + z]; return v === undefined ? null : v }) }])
+  }), () => {
+    as.forEach(a => {                                              // primero los edificios: el lote y sus calles van todos al mismo nivel
+      var N = a.n, s = 0, c = 0, todo = a.lote.concat(a.borde); if (a.lote.some(q => de(f, q[0], q[1]) !== null)) return
+      if (N === null) a.borde.forEach(q => { var v = de(f, q[0], q[1]); if (N === null && v !== null) N = v })     // comparte la calle con algo que ya tiene nivel
+      if (N === null) { todo.forEach(q => { var v = de(n, q[0], q[1]); if (v !== null) { s += v; c++ } }); if (!c) return; N = Math.min(8, Math.round(s / c)) }
+      todo.forEach(q => { var c = q[0] + ',' + q[1]; if (de(f, q[0], q[1]) !== null) return; if (n[c] !== N) o.push([q[0], q[1], N]); n[c] = N; f[c] = N })
+    })
+    VD.r.niv = o.concat(vnRuta(usadas, VD.g.calle, (x, z) => de(n, x, z), (x, z) => de(f, x, z)))
+  }])
 }
-// Todo lo que se empareja: Larkin, el río del puerto y las calles con ruta. Cuando a Lost Cities le falta la altura de un solo chunk, la lee otra vez y reescribe los nueve de su grupo de 3 x 3, también los que ya tenían la nuestra.
+// Los edificios impresos en las demás ciudades y las calles que los rodean. Lost Cities pone un edificio de varios chunks al nivel promedio de su terreno, y cada calle de al lado al suyo: la entrada podía quedar 6 o 12 bloques arriba o abajo de la vereda.
+// El puerto ya tiene su nivel, el del río (vdNivelRio): acá van solo sus calles. La mina y el aeródromo están en el campo
+function vdAsientos(lv) {
+  var o = []; VD.r.lugares.forEach(l => {
+    if (!l.f || l.q == 'mine' || l.q == 'airfield') return
+    var a = { n: l.q == 'harbor' ? 0 : null, lote: [], borde: [] }, ya = {}, ps = (l.fs || [l.f]).filter(q => !/barcaza_isla/.test(String(q[0]))).map(q => { var m = vdMulti(lv, String(q[0])); return m == null ? null : [q[1], q[2], Number(m.getDimX()), Number(m.getDimZ())] }).filter(q => q)
+    ps.forEach(q => { var i, j; for (i = 0; i < q[2]; i++) for (j = 0; j < q[3]; j++) { ya[(q[0] + i) + ',' + (q[1] + j)] = 1; if (a.n === null) a.lote.push([q[0] + i, q[1] + j]) } })
+    ps.forEach(q => { var i, j, c; for (i = -1; i <= q[2]; i++) for (j = -1; j <= q[3]; j++) { c = (q[0] + i) + ',' + (q[1] + j); if (ya[c]) continue; ya[c] = 1; if (VD.g.calle(q[0] + i, q[1] + j) && !vdMoja(q[0] + i, q[1] + j)) a.borde.push([q[0] + i, q[1] + j]) } })
+    if (a.borde.length) o.push(a)
+  }); return o
+}
+// Todo lo que se empareja: Larkin, el río del puerto y los edificios y calles con ruta. Cuando a Lost Cities le falta la altura de un solo chunk, la lee otra vez y reescribe los nueve de su grupo de 3 x 3, también los que ya tenían la nuestra.
 // Por eso van primero los grupos enteros, sin altura (null): solo leerlos ya evita que venzan
 function vdNivelTodo(lv, k) {
   var l = (k && k.v ? vdNivelLista(lv, k) : []).concat(vdNivelRio(lv)), dim = vdPerfil(lv).getType(), ya = {}, o = [], g = n => { var s = n < 0 ? -1 : 1, b = Math.floor(Math.abs(n) / 3) * 3; return [0, 1, 2].map(i => (b + i) * s) }
