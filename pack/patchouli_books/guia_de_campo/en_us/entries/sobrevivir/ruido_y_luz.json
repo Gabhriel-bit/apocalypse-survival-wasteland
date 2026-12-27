@@ -29,12 +29,12 @@
     {
       "type": "patchouli:text",
       "title": "What they smell",
-      "text": "Below 50% health you leave a blood trail, and they pick it up from 14 blocks. Heal first, then move."
+      "text": "Below 50%% health you leave a blood trail, and they pick it up from 14 blocks. Heal first, then move."
     },
     {
       "type": "patchouli:text",
       "title": "How to use it",
-      "text": "$(li)1. $(l)Crouch.$() You make 75% less noise, and they see you from 40% less distance.$(li)2. $(l)Throw something.$() Drop an item far from you and they'll go look at it instead."
+      "text": "$(li)1. $(l)Crouch.$() You make 75%% less noise, and they see you from 40%% less distance.$(li)2. $(l)Throw something.$() Drop an item far from you and they'll go look at it instead."
     },
     {
       "type": "patchouli:text",

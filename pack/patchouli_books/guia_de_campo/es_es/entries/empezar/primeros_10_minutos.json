@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Abre el libro de misiones$() desde tu inventario. La primera te da 6 panes y 16 antorchas solo por leerla.$(li)3. $(l)Agáchate siempre que puedas.$() Haces 75 % menos de ruido, y te ven desde una distancia 40 % menor."
+      "text": "$(li)2. $(l)Abre el libro de misiones$() desde tu inventario. La primera te da 6 panes y 16 antorchas solo por leerla.$(li)3. $(l)Agáchate siempre que puedas.$() Haces 75 %% menos de ruido, y te ven desde una distancia 40 %% menor."
     },
     {
       "type": "patchouli:text",
