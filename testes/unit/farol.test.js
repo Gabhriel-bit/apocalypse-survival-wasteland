@@ -33,6 +33,12 @@ test('mede o que mede um lampião a querosene, igual na mão e no chão', () => 
   const m = le(`${A}/models/block/sock_lantern.json`), L = [0, 2].map(i => Math.max(...m.elements.map(e => e.to[i])) - Math.min(...m.elements.map(e => e.from[i]))); assert.ok(altura(m) / 16 >= .27 && altura(m) / 16 <= .47, String(altura(m) / 16)); assert.ok(Math.max(...L) / 16 <= .45, String(L))
   const d = le(`${A}/models/item/sock_lantern.json`).display; assert.ok(Math.abs(d.thirdperson_righthand.scale[0] * .9375 - 1) < .02)
 })
+test('o pé da meia mede uns 0,29 m e não tapa a luz nem a alça', () => {
+  for (const [q, y] of [['sock_lantern', 0], ['sock_lantern_hanging', 1], ['sock_lantern_off', 0], ['sock_lantern_hanging_off', 1]]) {
+    const E = le(`${A}/models/block/${q}.json`).elements, [dobra, ponta] = E.slice(-2), pe = ((dobra.to[2] - dobra.from[2]) - (ponta.to[2] - ponta.from[2]) / 2 + (dobra.to[1] + dobra.from[1]) / 2 - ponta.from[1]) / 16
+    assert.ok(pe >= .25 && pe <= .30, q + ' ' + pe); assert.ok(ponta.from[1] >= y + 3.4, 'fica acima do punho'); if (!y) assert.ok(dobra.to[1] <= 6.8, 'cabe a mão debaixo da alça')
+  }
+})
 test('quebrado, devolve o lampião; e tem nome nos três idiomas', () => {
   for (const id of ID) assert.equal(le(`${K}/data/apocalypse/loot_tables/blocks/${id}.json`).pools[0].entries[0].name, 'apocalypse:sock_lantern')
   const n = ['en_us', 'es_es', 'pt_br'].map(l => le(`${K}/assets/apocalypse_farol/lang/${l}.json`)); for (const id of ID) assert.equal(new Set(n.map(x => x['block.apocalypse.' + id])).size, 3)
