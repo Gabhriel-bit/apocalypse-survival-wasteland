@@ -57,7 +57,7 @@ def erros(G, R):
         for g in v:
             if g in NUNCA.get(k.split('|')[0], ()):
                 r.append('fora de lugar: %s em %s' % (g, k))
-        if not k.startswith('cofre|') and sum(v.values()) > 950:
+        if not k.startswith(('cofre|', 'premio|')) and sum(v.values()) > 950:
             r.append('quase nunca vazio: ' + k)
     return r
 
@@ -138,6 +138,13 @@ class Botin(unittest.TestCase):
             self.assertEqual(set(v) - gb.COMUM, set(), k)
             self.assertEqual(set(v) & (BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria'}), set(), k)      # nem peça
             self.assertLess(sum(v.values()), 500, k)      # duas rolagens: uma coisa por barril, em média menos
+
+    def test_premio_por_limpar_nao_da_arma_de_fogo_municao_nem_peca_adiantada(self):
+        linhas = {k: v for k, v in R['TABLA'].items() if k.startswith('premio|')}
+        self.assertEqual(sorted(k[7:] for k in linhas), ['aceria', 'bomberos', 'deposito', 'escuela', 'estacion_tren', 'gasolinera', 'iglesia', 'mina'])
+        for k, v in linhas.items():
+            self.assertEqual(sum(v.values()), 1000, k)      # nunca vazio
+            self.assertEqual(set(v) & (BELICO | {'plano', 'mecanismo', 'motor', 'injecao', 'estimulante', 'quirurgico', 'proteccion'}), set(), k)
 
     def test_a_revisao_pega_o_que_deve(self):
         for estraga, texto in ((lambda g, r: r['TABLA']['heladera'].update(arma_corta=5), 'fora de lugar'), (lambda g, r: g['arma_militar'][0].update(portao=''), 'sem portão'),
