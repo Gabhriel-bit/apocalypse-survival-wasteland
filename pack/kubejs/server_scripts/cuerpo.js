@@ -3,6 +3,7 @@
 // ao renascer (startup_scripts/cuerpo_aviso.js) e para a nota no mapa de papel (mapa_cambios.js). O histórico do Corpse mostra
 // coordenadas e nada diz que ele existe; as marcas de morte do Xaero estão apagadas de propósito, porque o mapa é de papel.
 // player.persistentData.apoc_cuerpos: [{ u: uuid do corpo, x, y, z, d: dimensão }], o último é o mais novo. Sobrevive à morte.
+// m: 1 = casaco e mochila da morte com resgate (muerte.js), que não deixa corpo do Corpse. Quem sabe se ainda estão lá é muerte.js: aqui não se procura nada.
 const CUERPO = { MAX: 5, ESPERA: 5, CERCA: 40, FALTA: 3, pend: {}, falta: {}, AABB: Java.loadClass('net.minecraft.world.phys.AABB') }
 
 function cuerpoLee(p) { try { return JSON.parse(String(p.persistentData.getString('apoc_cuerpos')) || '[]') } catch (e) { return [] } }
@@ -40,10 +41,20 @@ function cuerpoAnota(p, m) {
   if (p.isAlive()) cuerpoManda(p, true)      // já renasceu
 }
 
+// l: [[id, x, y, z, dimensão]], do mais velho ao mais novo: tudo o que o jogador tem no chão agora. Sem mudança não manda nada
+global.cuerpoPone = (p, l, avisa) => {
+  var tem = cuerpoLee(p), velhos = tem.filter(c => c.m), novos = l.slice(-CUERPO.MAX).map(q => ({ u: q[0], x: q[1], y: q[2], z: q[3], d: q[4], m: 1 }))
+  var igual = velhos.length == novos.length && velhos.every((c, i) => c.u == novos[i].u && c.x == novos[i].x && c.y == novos[i].y && c.z == novos[i].z && c.d == novos[i].d)
+  if (igual && !(avisa && novos.length)) return
+  if (global.mapaBorra) velhos.forEach(c => { if (!novos.some(n => n.u == c.u)) global.mapaBorra(p, 'body', c.u) })
+  cuerpoGuarda(p, tem.filter(c => !c.m).concat(novos))
+  cuerpoManda(p, avisa === true && novos.length > 0)
+}
+
 // Recuperado: esvaziou o corpo, ou ele não está mais onde ficou (três olhadas seguidas de perto, para não confundir com terreno que ainda carrega)
 function cuerpoMira(p) {
   cuerpoLee(p).forEach(c => {
-    if (String(p.level.dimension) != c.d) return
+    if (c.m || String(p.level.dimension) != c.d) return
     if (Math.abs(p.x - c.x) > CUERPO.CERCA || Math.abs(p.z - c.z) > CUERPO.CERCA) { delete CUERPO.falta[c.u]; return }
     var e = cuerpoBusca(p.level, c.x, c.y, c.z, 24).filter(q => String(q.getUuid()) == c.u)[0]
     if (e) { delete CUERPO.falta[c.u]; if (e.isEmpty()) cuerpoSaca(p, c.u); return }

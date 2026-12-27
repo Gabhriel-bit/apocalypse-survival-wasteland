@@ -23,7 +23,6 @@ test('agarre: 12 toques sueltan; un programa que pulsa en cada tick no gana ante
   while (!R.suelta(g, 1)) R.toque(g, t++)
   assert.ok(t >= 20 && t <= 60, t); eq(R.suelta({ toques: 0, precisa: 12, mantiene: true }, 0.79), true); eq(R.suelta({ toques: 0, precisa: 12, mantiene: true }, 0.81), false)
 })
-test('rumbo: norte es -z', () => eq([[0, -9], [9, -9], [9, 0], [0, 9], [-9, 0], [-9, -9]].map(p => R.rumbo(...p)), ['N', 'NE', 'E', 'S', 'W', 'NW']))
 test('despierta: radio lista, si no cama, si no Larkin; en Story no pide fusible', () => {
   eq(R.despierta('lista', true, true), 'radio'); eq(R.despierta('sin_fusible', true, true), 'cama'); eq(R.despierta('sin_fusible', true, false), 'larkin')
   eq(R.despierta('sin_fusible', false, false), 'radio'); eq(R.despierta('rota', true, true), 'cama'); eq(R.despierta('nada', true, false), 'larkin')

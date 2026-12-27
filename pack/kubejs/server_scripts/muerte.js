@@ -355,6 +355,14 @@ function mtBulto(server, id, b) {
     for (var i = 0, n = 2 + Math.floor(Math.random() * 2); i < n; i++) { var q = mtLugar(l, x + (i ? 3 : -3), y, z + i * 2 - 2); if (q) { var g = l.createEntity('minecraft:zombie'); g.setPosition(q[0] + 0.5, q[1], q[2] + 0.5); g.spawn() } }
   }
 }
+// dónde quedó lo suyo. El aviso al despertar y la nota en el mapa de papel son de cuerpo.js
+function mtDonde(p, avisa) {
+  if (!global.cuerpoPone) return
+  var l = mtRaiz(p.server).getCompound('bultos'), r = []
+  l.getAllKeys().forEach(k => { var b = l.getCompound(k); if (String(b.getString('dueno')) == mtU(p) && !b.getBoolean('guarda') && b.contains('dim')) r.push([String(k), Number(b.getInt('x')), Number(b.getInt('y')), Number(b.getInt('z')), String(b.getString('dim'))]) })
+  r.sort((a, b) => Number(a[0].slice(1)) - Number(b[0].slice(1)))
+  global.cuerpoPone(p, r, avisa)
+}
 // primero se borra la anotación, después se entrega. Lo que no entra queda anotado
 function mtEntrega(p, id) {
   var l = mtRaiz(p.server).getCompound('bultos'), b = l.getCompound(id), m = MT_Death.fromNBT(b.getCompound('cosas')), v = p.getInventory(), sobra = [], faltan = []
@@ -371,6 +379,7 @@ function mtEntrega(p, id) {
   }
   p.inventoryMenu.broadcastChanges()
   mtDebajo(p, mtTx('pack.back').green())
+  mtDonde(p, false)
   console.info('[muerte] ' + p.username + ' recupera ' + id + (faltan.length ? ', quedan ' + faltan.length : ''))
   return faltan.length
 }
@@ -443,8 +452,7 @@ function mtDespierta(p) {
   var l = mtRaiz(s).getCompound('bultos'), mios = []
   l.getAllKeys().forEach(k => { if (String(l.getCompound(k).getString('dueno')) == u) mios.push(String(k)) })
   mios.forEach(id => { if (l.getCompound(id).getBoolean('guarda')) mtEntrega(p, id) })
-  var b = mios.length ? l.getCompound(mios[mios.length - 1]) : null
-  if (b && !b.getBoolean('guarda') && b.contains('dim') && String(b.getString('dim')) == mtDim(p.level)) { var dx = b.getInt('x') - Number(p.getX()), dz = b.getInt('z') - Number(p.getZ()); p.tell(mtTx2('pack.where', String(Math.round(Math.sqrt(dx * dx + dz * dz))), MTR.rumbo(dx, dz))) }
+  mtDonde(p, true)
   if (m.definitiva) mtOtra(p)
   console.info('[muerte] ' + p.username + ' despierta en ' + donde)
   return donde
@@ -485,6 +493,7 @@ ServerEvents.tick(event => {
   for (var u in MT.garras) try { mtGarraTick(s, u) } catch (e) { mtErro('agarre', e); delete MT.garras[u] }
   for (var c in MT.caidos) try { mtCaidoTick(s, c) } catch (e) { mtErro('caido', e) }
   if (MT.tick % 20 == 0) mtBultos(s)
+  if (MT.tick % 100 == 70) mtLista(s).forEach(p => { if (p.isAlive()) try { mtDonde(p, false) } catch (e) { mtErro('aviso', e) } })      // el muerto que lo llevaba cayó en otro lado
   if (MT.tick % 100 == 50) mtLista(s).forEach(p => { if (p.persistentData.getInt('apoc_debil') > 0) mtDebilBaja(p, mtAbrigo(p) ? 200 : 100) })
 })
 PlayerEvents.loggedOut(event => {

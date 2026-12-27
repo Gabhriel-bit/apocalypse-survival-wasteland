@@ -10,6 +10,7 @@ function servidor() {
     EntityEvents: { death: (t, f) => h.muere.push(f) }, ServerEvents: { tick: f => h.tick.push(f), loaded() {} }, PlayerEvents: { respawned: f => h.respawned.push(f), loggedIn: f => h.loggedIn.push(f) } })
   vm.runInContext(le('server_scripts/cuerpo.js'), c)
   const server = { getTickCount: () => S.n, get players() { return S.players } }
+  S.pone = (p, l, avisa) => c.global.cuerpoPone(p, l, avisa)
   S.tick = n => { while (n--) { S.n++; h.tick.forEach(f => f({ server })) } }
   S.jugador = (nome, x, z, d = 'minecraft:overworld') => { const m = new Map(), p = { nome, x, y: 70, z, vivo: true, folha: true, rede: [], level: nivel(d), getUuid: () => nome, isAlive: () => p.vivo, persistentData: { getString: k => m.get(k) || '', putString: (k, v) => m.set(k, v) }, sendData: (q, v) => p.rede.push(v) }; S.players.push(p); return p }
   S.cadaver = (dono, x, y, z, vazio = false, d = 'minecraft:overworld') => { const e = { type: 'corpse:corpse', x, y, z, vazio, id: 'c' + S.mundo[d].length + d, getUuid: () => e.id, getCorpseUUID: () => ({ isPresent: () => true, get: () => dono }), isEmpty: () => e.vazio }; S.mundo[d].push(e); return e }
@@ -43,6 +44,19 @@ test('outra dimensão: avisa, mas o mapa do vale não recebe nota. Renascer na h
 test('no máximo cinco corpos, e o mais velho sai também do mapa', () => {
   const s = servidor(), p = s.jugador('a', 0, 0); for (let i = 0; i < 7; i++) { p.x = i * 100; s.morre(p); s.renasce(p, i * 100, 500); s.tick(110) }
   assert.equal(JSON.parse(p.persistentData.getString('apoc_cuerpos')).length, 5); assert.equal(Object.keys(s.notas).length, 5)
+})
+test('casaco e mochila da morte com resgate: avisa, marca no mapa, segue a mudança de lugar e apaga ao recuperar', () => {
+  const s = servidor(), p = s.jugador('a', 0, 0), O = 'minecraft:overworld', b = ['b1', 200, 70, 0, O]
+  s.pone(p, [b], true); assert.equal(p.rede.at(-1).avisa, true); assert.equal(JSON.parse(p.rede.at(-1).d).x, 200)
+  p.x = 199; s.tick(400); assert.deepEqual(Object.values(s.notas), [[200, 0]], 'de perto e sem corpo do Corpse, continua')
+  const n = p.rede.length; s.pone(p, [b], false); assert.equal(p.rede.length, n, 'sem mudança não manda nada')
+  s.pone(p, [['b1', 210, 70, 5, O]], false); s.tick(100); assert.deepEqual(Object.values(s.notas), [[210, 5]]); assert.equal(p.rede.at(-1).avisa, false)
+  s.pone(p, [], false); assert.deepEqual(s.notas, {}); assert.equal(p.rede.at(-1).d, ''); assert.deepEqual(s.erros, [])
+})
+test('o corpo de antes da morte com resgate não se perde quando chega ou sai um casaco', () => {
+  const s = servidor(), p = s.jugador('a', 300, 0), e = s.morre(p); s.renasce(p, 0, 0)
+  s.pone(p, [['b1', 50, 70, 0, 'minecraft:overworld']], true); s.pone(p, [], true)
+  assert.equal(JSON.parse(p.persistentData.getString('apoc_cuerpos'))[0].u, e.id); assert.equal(p.rede.at(-1).avisa, false)
 })
 
 function cliente(l) {

@@ -35,7 +35,6 @@ MTR.reloj = (b, pasa, espera) => {
 MTR.suelta = (g, azar) => g.toques >= g.precisa || (g.mantiene && azar < MTR.MANTIENE)
 // el servidor acepta un toque cada CADA ticks: ni la demora de la red ni un programa que pulsa solo cambian el resultado
 MTR.toque = (g, tick) => { if (tick - g.ult < MTR.CADA) return false; g.ult = tick; g.toques++; return true }
-MTR.rumbo = (dx, dz) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][(Math.round(Math.atan2(dx, -dz) * 4 / 3.141592653589793) + 8) % 8]
 MTR.barra = (parte, n) => { var k = Math.max(0, Math.min(n, Math.round(parte * n))); return ['|'.repeat(k), '|'.repeat(n - k)] }
 // dónde se despierta: radio con fusible, cama, Larkin
 MTR.despierta = (radio, usaFusible, cama) => radio == 'lista' || (radio == 'sin_fusible' && !usaFusible) ? 'radio' : cama ? 'cama' : 'larkin'

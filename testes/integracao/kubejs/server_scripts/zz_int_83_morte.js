@@ -47,6 +47,7 @@ intSuite('muerte', c => {
       v.a = renace('BotAna'); intLeva(v.a, X, Y, Z + 3)
     }],
     [30, () => {
+      c.ok('sabe donde quedaron sus cosas', cuerpoLee(v.a).some(q => q.m && Math.abs(q.x - X) < 6 && Math.abs(q.z - Z) < 6), String(v.a.persistentData.getString('apoc_cuerpos')))
       c.ok('despierta debil: vida maxima 14', Number(v.a.getMaxHealth()) <= 14.01, v.a.getMaxHealth()); c.ok('con media vida', Number(v.a.getHealth()) <= 11, v.a.getHealth()); c.ok('con hambre', Number(v.a.getFoodLevel()) <= 14, v.a.getFoodLevel())
       intLeva(v.a, X, Y, Z + 3); v.caja = cosa('minecraft:interaction'); c.igual('el abrigo y la mochila estan en el piso', v.caja.length + '/' + cosa('minecraft:item_display').length, '1/2')
       v.b.interactOn(v.caja[0], MTI_Mano.MAIN_HAND); c.igual('otro no puede abrirlo', mtiEnBultos(s, 'minecraft:diamond') + '/' + intConta(v.b, 'minecraft:diamond'), '5/0')
@@ -55,7 +56,7 @@ intSuite('muerte', c => {
       c.igual('la armadura vuelve a su lugar', String(v.a.getItemBySlot('head').getId()) + ' ' + String(v.a.getItemBySlot('offhand').getId()), 'minecraft:iron_helmet minecraft:shield'); c.igual('y la experiencia', v.a.getXpLevel(), 7)
     }],
     // ---- el que se pone tu abrigo
-    [2, () => { c.igual('el bulto desaparece', cosa('minecraft:interaction').length, 0); v.a.persistentData.putInt('apoc_debil', 100); mtDebilBaja(v.a, 100); c.ok('la debilidad se va', Number(v.a.getMaxHealth()) > 14.1, v.a.getMaxHealth()); limpio(v.a); INT.bots.BotAna.kill() }],
+    [2, () => { c.igual('el bulto desaparece', cosa('minecraft:interaction').length, 0); c.igual('y el aviso se borra', cuerpoLee(v.a).filter(q => q.m).length, 0); v.a.persistentData.putInt('apoc_debil', 100); mtDebilBaja(v.a, 100); c.ok('la debilidad se va', Number(v.a.getMaxHealth()) > 14.1, v.a.getMaxHealth()); limpio(v.a); INT.bots.BotAna.kill() }],
     [2, () => { v.a = renace('BotAna') }],
     [5, () => { intLeva(v.a, X, Y, Z + 8); v.a.setGameMode('creative'); v.b.setGameMode('creative'); vence(301) }],
     [40, () => {
