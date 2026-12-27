@@ -50,7 +50,7 @@ const igual = (v, n) => v == n || v == n.replace('doomsday_decoration:', 'apocal
 const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', n + '.json'))
 describe('las marcas y los edificios del pack', () => {
   const con = hayPieza('larkin_parada_0_1n') && hayPieza('estacion_tren')
-  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina'], ['museo', 'museo']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
     const { B, w, d } = edificio(n), L = H.lugares[lugar], [b, ax, ay, az] = L.ancla, lotes = []
     assert.deepEqual([w, d], [...L.lote])
     for (const k in B) if (igual(B[k], b)) { const [x, y, z] = k.split(',').map(Number); if (x == ax && z == az) lotes.push([y - ay, 0]); if (x == w - 1 - ax && z == d - 1 - az) lotes.push([y - ay, 1]) }
@@ -84,6 +84,10 @@ describe('dónde queda cada lugar', () => {
     assert.deepEqual([r.x, r.z, r.hay, r.zf], [88, 88, true, 68]); assert.equal(l.g['l:tren'], '88,88,1,68')
   })
   test('si el mapa no la pudo poner, hay un marcador al sur de la acería', () => { const r = lugares(aceria()).de('tren'); assert.deepEqual([r.x, r.z, r.hay], [56, 96, false]) })
+  test('el museo también va donde el mapa lo puso; si no lo puso, al este de la acería', () => {
+    const r = lugares(aceria([['apocalypse:aceria', 0, 0], ['apocalypse:museo', 9, 4]])).de('museo'); assert.deepEqual([r.x, r.z, r.hay], [160, 80, true])
+    const s = lugares(aceria()).de('museo'); assert.deepEqual([s.x, s.z, s.hay], [156, 24, false])
+  })
   test('con el valle sin calcular espera, y no guarda un sitio equivocado', () => { const l = lugares({}, { 'l:aceria': '56,24,1,50' }); assert.equal(l.de('tren'), null); assert.equal(l.g['l:tren'], undefined) })
   test('lo guardado no se muda aunque el valle cambie', () => { const r = lugares(aceria([['apocalypse:estacion_tren', 90, 90]]), { 'l:tren': '88,88,1,68' }).de('tren'); assert.deepEqual([r.x, r.z], [88, 88]) })
   test('un lugar sin sitio en el valle queda siempre en el mismo punto', () => { const a = lugares(aceria()).de('mina'), b = lugares(aceria()).de('mina'); assert.deepEqual(a, b); assert.equal(a.hay, false); assert.ok(Math.abs(Math.hypot(a.x, a.z) - 420) < 2) })
