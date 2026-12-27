@@ -37,7 +37,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Prototype Vaccine.$() Ya avanzado el juego. Te protege 20 minutos.$(br2)$(2)¿Dudas de un objeto? Si al pasar el cursor dice $(l)Cura la infección$()$(2), sirve.$()"
+      "text": "$(li)$(l)Vacuna prototipo.$() Ya avanzado el juego. Te protege 20 minutos.$(br2)$(2)¿Dudas de un objeto? Si al pasar el cursor dice $(l)Cura la infección$()$(2), sirve.$()"
     },
     {
       "type": "patchouli:text",
