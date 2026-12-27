@@ -190,6 +190,7 @@ function progMundoAtualiza(server, player) {
 }
 
 // ---------- Radio Towers: painel de rádio ----------
+const PROG_TAREFA_TORRE = '398E570D9EA839F9'          // catadores.snbt
 BlockEvents.placed('radiotowers:radio_panel', event => {
   let pd = event.server.persistentData
   let k = event.block.dimension + '@' + event.block.x + ',' + event.block.y + ',' + event.block.z + ';'
@@ -207,6 +208,8 @@ BlockEvents.rightClicked('radiotowers:radio_panel', event => {
   usados += k
   pd.putString('apoc_paineis', usados)
   let n = usados.split(';').length - 1
+  // a missão "Torre de rádio" olha a estrutura radiotowers:radiotower: a torre do início e a do segundo modelo não são essa estrutura, e o painel vale igual
+  if (n == 1 && player.server) player.server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + PROG_TAREFA_TORRE)
   progStage(player, 'torre_1', 'Radio tower activated (' + n + ')')
   if (n >= 3) progStage(player, 'torre_3', '3 radio towers activated: the signal can be triangulated')
 })
