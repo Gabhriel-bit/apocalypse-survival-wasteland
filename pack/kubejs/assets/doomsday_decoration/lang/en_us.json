@@ -1,0 +1,12 @@
+{
+  "block.doomsday_decoration.sandbag": "Sandbag Wall, 2 m",
+  "block.doomsday_decoration.sandbag_2": "Sandbag Wall, 1 m",
+  "block.doomsday_decoration.sandbag_3": "Sandbag Wall, 0.5 m high",
+  "block.doomsday_decoration.sandbag_4": "Sandbag Wall, 0.75 m high",
+  "block.doomsday_decoration.sandbag_5": "Sandbag",
+  "block.doomsday_decoration.hesco": "Hesco Barrier",
+  "block.doomsday_decoration.wiremesh": "Wire Barricade",
+  "block.doomsday_decoration.wiremesh_2": "Wire Mesh",
+  "block.doomsday_decoration.wiremesh_3": "Low Wire Mesh",
+  "block.doomsday_decoration.cornerwiremesh": "Corner Wire Mesh"
+}
