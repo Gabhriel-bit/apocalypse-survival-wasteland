@@ -230,7 +230,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const faltan = { v: [0, 0, 0, 0, 0, 0, 0, 255] }, c = { global: G, console: { info() {}, error(m) { r.errores.push(m) } }, Client: cl, Java: { loadClass: cosa }, Item: { exists: () => false, of: (i, n) => ({ i, n, withNBT() { return this }, isEmpty: () => r.faltan.includes(i) }) }, ClientEvents: oye('C'), NetworkEvents: oye('N'),
       JsonIO: { readString: f => { const q = P + String(f).replace('kubejs/', ''); return fs.existsSync(q) ? fs.readFileSync(q, 'utf8') : JSON.stringify(faltan) } }, Text: { of: x => ({ s: String(x), font() { return this }, getVisualOrderText() { return this.s }, getString() { return this.s } }), translate: k => ({ getString: () => { assert.ok(lang[k] !== undefined, 'falta el texto ' + k); return lang[k] } }) } }
     vm.createContext(c); c.__r = r; vm.runInContext('Date.now = () => __r.ahora', c)
-    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
+    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar', 'cine_tono'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
       ;cineLargo = c => { __r.dichos.add(c.s); return c.s.length * 4.6 }; cineLetra = (g, c) => { __r.dichos.add(c.s); __r.letras.push([c.s, __r.esc() * 11]) }; this.__v = n => eval(n)`, c)
     const pinta = () => c.__v('cPinta')(g), tick = () => { r.ev['C.tick'].forEach(f => f({})) }
     return Object.assign(r, { c, v: n => c.__v(n), g, cl, G, dato: d => r.ev['N.dataReceived'].forEach(f => f({ data: { getString: k => d[k] || '', getDouble: k => d[k] || 0 } })), tecla: k => { G.cineTecla(k, true); G.cineTecla(k, false) },
@@ -291,6 +291,14 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
       const m = W(E.mira), v = [m[0] - c[0], m[1] - c[1], m[2] - c[2]], n = Math.hypot(...v), y = c[3] * Math.PI / 180, p = c[4] * Math.PI / 180, z = [-Math.sin(y) * Math.cos(p), -Math.sin(p), Math.cos(y) * Math.cos(p)]; [0, 1, 2].forEach(i => assert.ok(Math.abs(v[i] / n - z[i]) < 1e-5, 'la mirada del juego y la de la escena no coinciden'))
       const F = k.v('cdFilas')(); assert.equal(F.length, 18); F.forEach(q => assert.ok(Math.hypot(q[0], q[1] + 1.55) > 1 && Math.hypot(q[0] + 1.45, q[1] + 2) > .95 && Math.hypot(q[0], q[1]) > 1, 'alguien de pie encima de June, de Odell o del jugador: ' + q))
       D.real.de = 5; assert.equal(k.v('cdEstado')().objetos.length, 0); D.real = null; const V = k.v('cdEstado')(); assert.ok(!V.real && V.cielo && V.lote == 'larkin' && V.objetos.length == 18); assert.notEqual(k.v('cdFilas')(), F, 'las filas del decorado no son las del mundo'); assert.deepEqual(k.errores, [])
+    }
+  })
+  test('The Tone: não abre tela nem tira o controle, cala o mundo e o devolve, nos três idiomas e escalas', () => {
+    for (const l of ['en_us', 'es_es', 'pt_br']) for (const [w, h] of [[960, 540], [640, 360], [480, 270]]) {
+      const k = cliente(l); k.W = w; k.H = h; k.dato({ a: 'tono' }); assert.ok(k.G.CINE.tono && !k.G.CINE.activa)
+      let callado = 0
+      for (let i = 0; i < 170; i++) { k.pasa(.05); k.rect = []; k.letras = []; if (k.G.CINE.tono) k.G.cineTonoPinta({ getGuiGraphics: () => k.g }); callado += k.G.CINE.muda ? 1 : 0; assert.equal(k.cl.screen, null); k.rect.forEach(q => assert.ok(q[0] >= 0 && q[1] >= 0 && q[2] <= w && q[3] <= h, q)); k.letras.forEach(([s, a]) => assert.ok(s.length * 4.6 * a / 11 <= w, s)) }
+      assert.ok(!k.G.CINE.tono && !k.G.CINE.muda && callado > 90 && callado < 110, callado); assert.ok(k.suena.some(s => String(s).includes('-pausa'))); assert.equal(k.dichos.size > 3, true); assert.deepEqual(k.errores, [])
     }
   })
   test('REGRESSÃO: quem cuida do painel não tapa a tela (a cabeça de caixas tapava o aviso)', () => {
@@ -410,6 +418,36 @@ test('REGRESSÃO: nenhum osso do ônibus nem do despertar dá um tranco entre do
   assert.ok(clips > 30, clips); assert.deepEqual(malos, [])
 })
 
+describe('cine_tono.js: a primeira horda', () => {
+  const mundo = o => {
+    const w = Object.assign({ hora: 7 * 24000 + 17900, bichos: [], on: {} }, o), nivel = { dimension: 'minecraft:overworld', getEntitiesWithin: () => w.bichos }
+    const sv = { overworld: () => ({ getDayTime: () => w.hora }), getPlayerList: () => ({ getPlayer: u => w.on[u] || null, getPlayers: () => Object.values(w.on) }) }
+    const s = carrega('server_scripts/cine_tono.js', { cineDados: p => p.d, CINES: { s: {}, LIBRE: {}, ORDEN: {} }, $CineUUID: { fromString: u => u } }); s.c.global.cineOcupado = p => p.ocupado
+    const gente = (n, q) => w.on[n] = Object.assign({ d: new Tag(), dedo: [], x: 0, z: 0, vivo: true, crea: false, level: nivel, getUuid: () => n, getUsername: () => n, isAlive() { return this.vivo }, isCreative() { return this.crea }, isSpectator: () => false, getX() { return this.x }, getZ() { return this.z }, getBoundingBox: () => ({ inflate: () => 0 }), sendData(c, d) { this.dedo.push(d) } }, q)
+    const bicho = (x, z, q) => { const b = Object.assign({ x, z, yaw: 0, frena: 0, alvo: null, level: nivel, tags: [], isLiving: () => true, isMonster: () => true, isAlive: () => true, isPassenger: () => false, getTags() { return { contains: t => this.tags.includes(t) } }, getX() { return this.x }, getZ() { return this.z }, getYaw() { return this.yaw }, setYaw(v) { this.yaw = v }, setYBodyRot() {}, setYHeadRot(v) { this.cab = v }, setTarget(p) { this.alvo = p }, getNavigation() { return { stop: () => this.frena++ } } }, q); w.bichos.push(b); return b }
+    return Object.assign(w, { s, gente, bicho, pasa: n => { for (let i = 0; i < n; i++) { w.hora++; s.ev['S.tick']({ server: sv }) } } })
+  }
+  test('toca uma vez só, às 18000 de um dia de horda, para todos os do Overworld', () => {
+    const w = mundo(), a = w.gente('a'), b = w.gente('b'), nether = w.gente('n', { level: { dimension: 'minecraft:the_nether' } })
+    w.pasa(80); assert.equal(a.dedo.length, 0); w.pasa(40); assert.deepEqual([a, b, nether].map(p => p.dedo.length), [1, 1, 0]); assert.equal(a.dedo[0].a, 'tono')
+    w.pasa(5900); w.hora = 14 * 24000 + 17900; w.pasa(200); assert.deepEqual([a, b, nether].map(p => p.dedo.length), [1, 1, 0])
+    for (const h of [17900, 8 * 24000 + 17900]) { const o = mundo({ hora: h }), c = o.gente('c'); o.pasa(300); assert.equal(c.dedo.length, 0, h) }
+  })
+  test('quem está em outra cena não a gasta, e reiniciar o servidor no meio da noite não a dispara', () => {
+    const w = mundo(), a = w.gente('a', { ocupado: true }); w.s.v('CINES').s.a = {}; w.pasa(200); assert.equal(a.dedo.length, 0); assert.equal(a.d.getInt('tone'), 0)
+    const o = mundo({ hora: 7 * 24000 + 20000 }), c = o.gente('c'); o.pasa(200); assert.equal(c.dedo.length, 0)
+  })
+  test('na nota grave os infectados freiam, viram juntos para o jogador e o buscam; os Standing não se mexem', () => {
+    const w = mundo(), a = w.gente('a'), n = w.bicho(0, 10), e = w.bicho(10, 0), st = w.bicho(3, 3, { tags: ['apoc_standing'] }); w.pasa(105)
+    w.pasa(35); assert.equal(n.frena, 0); w.pasa(20); assert.ok(n.frena > 5); assert.ok(Math.abs(Math.abs(n.yaw) - 180) < 1, n.yaw); assert.ok(Math.abs(e.yaw - 90) < 1, e.yaw)
+    w.pasa(30); assert.ok(n.alvo === a && e.alvo === a); assert.deepEqual([st.frena, st.yaw, st.alvo], [0, 0, null]); const f = n.frena; w.pasa(50); assert.equal(n.frena, f)
+  })
+  test('a história pode pedir: não a repete nem a perde, peça antes ou depois da hora', () => {
+    const w = mundo(), a = w.gente('a'); assert.equal(w.s.v('CINES').LIBRE.tone(a), true); assert.equal(w.s.v('CINES').LIBRE.tone(a), true); w.pasa(200); assert.equal(a.dedo.length, 1)
+    const o = mundo(), b = o.gente('b', { vivo: false }); assert.equal(o.s.v('CINES').LIBRE.tone(b), false)
+  })
+  test('no criativo viram mas não atacam', () => { const w = mundo(), a = w.gente('a', { crea: true }), n = w.bicho(0, 10); w.pasa(200); assert.ok(a.dedo.length == 1 && n.frena > 5 && n.alvo === null) })
+})
 
 // Nada maior do que na vida real. A tabela, com as fontes, está em apoio_cine/escala.json
 describe('cine_larkin.js: o despertar na parada de verdade', () => {
