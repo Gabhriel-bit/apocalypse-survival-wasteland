@@ -27,3 +27,24 @@ global.TR = x => {
   return r[0] ? Text.of(r[0]).append(c) : c
 }
 global.TS = x => String(x)       // el cliente la reemplaza (client_scripts/textos.js)
+// Traduce una cadena entera. da(clave) devuelve el texto en el idioma que toca, o null si no lo tiene
+TXT.arma = (s, da) => {
+  s = String(s)
+  var r = TXT.busca(s), t = r == null ? null : da(r[1])
+  if (t != null) { t = String(t); r[2].forEach((a, i) => { t = t.split('%' + (i + 1) + '$s').join(TXT.arma(a, da)) }); return r[0] + t.replace(/%%/g, '%') }
+  var i = r == null ? s.indexOf(' §8· ', 1) : -1       // un renglon armado de partes: cada una tiene su clave
+  return i > 0 ? TXT.arma(s.substring(0, i), da) + TXT.arma(s.substring(i), da) : s
+}
+// TL(jugador, x) y TK(jugador, clave): lo mismo desde el servidor, en el idioma de ese jugador. Hace falta cuando el servidor manda
+// la cadena ya escrita (las etiquetas de la torre): en un servidor dedicado global.TS no traduce.
+TXT.idiomas = {}
+TXT.tabla = l => {
+  l = String(l).toLowerCase(); l = l.indexOf('es_') == 0 ? 'es_es' : l.indexOf('pt_') == 0 ? 'pt_br' : 'en_us'
+  if (TXT.idiomas[l] === undefined) {
+    try { TXT.idiomas[l] = JSON.parse(String(JsonIO.readString('kubejs/assets/apocalypse/lang/' + l + '.json'))) } catch (e) { TXT.idiomas[l] = {}; console.error('[Apocalypse] textos: ' + l + ': ' + e) }
+  }
+  return TXT.idiomas[l]
+}
+TXT.lengua = jugador => jugador && jugador.getLanguage ? jugador.getLanguage() : 'en_us'
+global.TK = (jugador, clave) => { var t = TXT.tabla(TXT.lengua(jugador))[clave]; return t === undefined ? null : t }
+global.TL = (jugador, x) => TXT.arma(x, k => global.TK(jugador, k))

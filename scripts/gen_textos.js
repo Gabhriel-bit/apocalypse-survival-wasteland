@@ -11,7 +11,8 @@ const PARTE = [[/_jei\.js$/, 'jei'], [/classes/, 'clases'], [/estatisticas/, 'es
 // palabras que en el pack solo aparecen en textos internos en portugues o español
 const OTRA = /\b(das|dos|de|los|las|una|uma|em|con|sem|para|fora|zona|vermelha|negra|areia|cascalho|fundo|profundo|mundo|respuesta|hilo|perfil|plano|valle|nacer|rueda|toca)\b/i
 // textos cortos o armados de a pedazos que ninguna regla general distingue de un dato interno
-const SUELTOS = { 'client_scripts/classes.js': ['%1$s free'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE'],
+const SUELTOS = { 'client_scripts/classes.js': ['%1$s free'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE', 'No FE', ' §8· saves %1$s%%'],
+  'startup_scripts/torre_monitoramento.js': ['AI: §f%1$s', 'AI: §8locked', 'RS: §f%1$s', '%1$s: On', 'north', 'east', 'south', 'west'],
   'server_scripts/classes.js': ['%1$s day', '%1$s days', '%1$s hour', '%1$s hours', '%1$s day and %2$s hour', '%1$s day and %2$s hours', '%1$s days and %2$s hour', '%1$s days and %2$s hours'] }
 // un archivo que ya trae sus textos en tres idiomas se resuelve solo
 const TRILINGUE = c => /\bes(_es)?['"]?\s*:\s*[\[{'"]/.test(c) && /\bpt(_br)?['"]?\s*:\s*[\[{'"]/.test(c)
@@ -20,7 +21,7 @@ const parteDe = f => PARTE.find(p => p[0].test(f))[1]
 const EMBUDO = { 'client_scripts/estatisticas.js': [['function estTxt(o, texto, cor) {', '$&\n  texto = global.TS(texto)'], ['function estQuebra(texto) {', '$&\n  texto = global.TS(texto)'], ['lista.add(Text.of(t))', 'lista.add(Text.of(global.TS(t)))']],
   'client_scripts/classes.js': [['function ccTxt(g, texto, x, y, w, h, cor, tipo, larg) {', '$&\n  texto = global.TS(texto)'], ['function ccQuebra(texto) {', '$&\n  texto = global.TS(texto)'], ['l.add(Text.of(t))', 'l.add(Text.of(global.TS(t)))']],
   'server_scripts/ammo_refill.js': [['return Text.of(s)[AR_CORES', 'return Text.of(global.TR(s))[AR_CORES']],
-  'startup_scripts/torre_monitoramento.js': [['setSupplier(() => String(fn()))', 'setSupplier(() => global.TS(fn()))'], ['lista.add(Text.of(String(t)))', 'lista.add(Text.of(global.TS(t)))'], ['? String(global.torreTexto(machine, chave))', '? global.TS(global.torreTexto(machine, chave))'], ['l.setTextSupplier(() => t)', 'l.setTextSupplier(() => global.TS(t))']] }
+  'startup_scripts/torre_monitoramento.js': [['setSupplier(() => String(fn()))', 'setSupplier(() => global.TS(fn()))'], ['lista.add(Text.of(String(t)))', 'lista.add(Text.of(global.TS(t)))']] }
 function convierte(codigo, parte, claves, tabla, extra) {
   tabla = tabla || {}
   const sueltos = (extra && extra.sueltos) || [], nombres = (extra && extra.nombres) || {}, previas = (extra && extra.previas) || {}, ya = {}
