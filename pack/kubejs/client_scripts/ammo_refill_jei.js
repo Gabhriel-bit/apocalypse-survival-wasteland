@@ -10,23 +10,23 @@ JEIEvents.removeRecipes(event => {
 
 JEIEvents.information(event => {
   event.addItem('tacz:ammo_box', [
-    'Reloading at the table: put the Ammo Box and 1 or more stacks of ammo of the same caliber in the 2x2 inventory grid or in a crafting table, in any position. You get the same box back with the rounds added.',
-    'An empty box takes the caliber of the rounds. With a caliber different from the one in the box, or two calibers mixed, the recipe does not show up.',
-    'Capacity: the caliber\'s stack size × 3 (iron), × 6 (gold), × 9 (diamond). Whatever does not fit stays in the crafting slot; no round is lost. Creative boxes do not work.',
-    'You can also right-click a stack of ammo in your inventory with the box (from TaCZ itself), or use the TaCZ Ammo Storage.'
+    Text.translate('apocalypse.jei.reloading_at_the_table_put_the'),
+    Text.translate('apocalypse.jei.an_empty_box_takes_the_caliber'),
+    Text.translate('apocalypse.jei.capacity_the_caliber_s_stack_size'),
+    Text.translate('apocalypse.jei.you_can_also_right_click_a')
   ])
   event.addItem('kubejs:ammo_refill_card', [
-    'Ammo Refill Card: an upgrade for the AE2 Wireless Terminal and Wireless Crafting Terminal (1 per terminal).',
-    'With the terminal in your inventory and in range of the Wireless Access Point, it refills the Ammo Boxes in your inventory with ammo from the ME network, every 2 s.',
-    'Settings: Shift + right-click with the terminal, or right-click with the card in your hand. Choose which boxes, when to refill, up to how much, the reserve that stays in the network, the calibers and the warning/autocrafting when ammo runs out.',
-    'It uses network power (normal extraction) and the terminal battery: 50 AE per refill + 1 AE per round. The range is the range of the terminal: Wireless Booster, Infinity Booster Card and Dimension Card all count.'
+    Text.translate('apocalypse.jei.ammo_refill_card_an_upgrade_for'),
+    Text.translate('apocalypse.jei.with_the_terminal_in_your_inventory'),
+    Text.translate('apocalypse.jei.settings_shift_right_click_with_the'),
+    Text.translate('apocalypse.jei.it_uses_network_power_normal_extraction')
   ])
 })
 
 ItemEvents.tooltip(event => {
   event.add('kubejs:ammo_refill_card', [
-    Text.gray('Refills the Ammo Boxes in your inventory with ammo from the ME network.'),
-    Text.darkGray('Shift + right-click with the terminal: settings.')
+    Text.gray(Text.translate('apocalypse.jei.refills_the_ammo_boxes_in_your')),
+    Text.darkGray(Text.translate('apocalypse.jei.shift_right_click_with_the_terminal'))
   ])
 })
 

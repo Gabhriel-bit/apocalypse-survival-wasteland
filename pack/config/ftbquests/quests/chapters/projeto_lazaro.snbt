@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["0680C27200C825DD", "544D1215D3E97240"]
-			description: ["Laboratory and network ready. The mutants carry the answer in their own tissue: collect a sample from each class, crack the virus with Mekanism and follow the signal to the laboratory where it all began."]
+			description: ["{apocalypse.quest.projeto_lazaro.inicio.desc}"]
 			id: "15528D66A403348B"
 			rewards: [
 				{ id: "21CFC42169FB2028", type: "xp", xp: 500 }
@@ -21,16 +21,16 @@
 			tasks: [{
 				id: "199B267B0636AF1C"
 				stage: "lazaro_liberado"
-				title: "Chapters 7 and 8 completed"
+				title: "{apocalypse.quest.projeto_lazaro.inicio.task1}"
 				type: "gamestage"
 			}]
-			title: "Project Lazarus"
+			title: "{apocalypse.quest.projeto_lazaro.inicio.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["15528D66A403348B"]
-			description: ["With the Sampling Kit in your inventory, mutants you kill can leave a tissue sample (uses 1 durability). Recipe: HDPE sheets, shears, 2 vials and a basic circuit."]
+			description: ["{apocalypse.quest.projeto_lazaro.kit.desc}"]
 			id: "1BA46D381BFD80B0"
 			rewards: [
 				{ id: "39ED8A7857B560ED", type: "xp", xp: 100 }
@@ -41,13 +41,13 @@
 				item: { Count: 1b, id: "kubejs:kit_coleta" }
 				type: "item"
 			}]
-			title: "Sampling Kit"
+			title: "{apocalypse.quest.projeto_lazaro.kit.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1BA46D381BFD80B0", "185ACCCE0D65ABEA", "32657295B7C86597", "56D71D9169E72E37", "4DF65C8F3FD7F7F6", "5A947E938DD09725", "63F3109BDCEF382C"]
-			description: ["Create mixer (basin, no heat): 2 samples of each of the 6 classes + 1 HDPE sheet + 2 glass bottles. You can automate it with funnels or AE2 processing patterns."]
+			description: ["{apocalypse.quest.projeto_lazaro.painel.desc}"]
 			id: "4B8D13A5A73A8BDA"
 			rewards: [
 				{ id: "5F44DA53DC7EE52E", type: "xp", xp: 300 }
@@ -59,13 +59,13 @@
 				item: { Count: 1b, id: "kubejs:painel_amostras" }
 				type: "item"
 			}]
-			title: "Sample Panel"
+			title: "{apocalypse.quest.projeto_lazaro.painel.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4B8D13A5A73A8BDA"]
-			description: ["Chemical Injection Chamber: Sample Panel + hydrogen chloride = 4 Raw Serum. Hydrogen chloride: Chemical Infuser with hydrogen + chlorine; both come from the Electrolytic Separator (water gives hydrogen and oxygen; brine from the Thermal Evaporation Plant gives chlorine and sodium)."]
+			description: ["{apocalypse.quest.projeto_lazaro.soro.desc}"]
 			id: "697B2816EB717849"
 			rewards: [
 				{ id: "2447ABA128189031", type: "xp", xp: 300 }
@@ -76,13 +76,13 @@
 				item: { Count: 1b, id: "kubejs:soro_bruto" }
 				type: "item"
 			}]
-			title: "Raw Serum"
+			title: "{apocalypse.quest.projeto_lazaro.soro.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["697B2816EB717849"]
-			description: ["Pressurized Reaction Chamber: Raw Serum + water + oxygen = Antigen (with hydrogen left over)."]
+			description: ["{apocalypse.quest.projeto_lazaro.antigeno.desc}"]
 			id: "7F812148F3DAC5EB"
 			rewards: [
 				{ id: "117E3240CC1879F0", type: "xp", xp: 400 }
@@ -93,13 +93,13 @@
 				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
 				type: "item"
 			}]
-			title: "Lazarus Antigen"
+			title: "{apocalypse.quest.projeto_lazaro.antigeno.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7F812148F3DAC5EB"]
-			description: ["Combiner: Antigen + 2 vials = 2 Vaccines. Right-click with the vaccine: it cures the infection from The Hordes and gives 20 minutes of immunity."]
+			description: ["{apocalypse.quest.projeto_lazaro.vacina.desc}"]
 			id: "2177BC9607C9FFE0"
 			rewards: [
 				{ id: "1897F4FD74A4DC54", type: "xp", xp: 500 }
@@ -111,13 +111,13 @@
 				item: { Count: 1b, id: "kubejs:vacina_prototipo" }
 				type: "item"
 			}]
-			title: "Prototype Vaccine"
+			title: "{apocalypse.quest.projeto_lazaro.vacina.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2177BC9607C9FFE0"]
-			description: ["Use a vaccine (right-click)."]
+			description: ["{apocalypse.quest.projeto_lazaro.dose.desc}"]
 			id: "24A3C843AD177A89"
 			rewards: [
 				{ id: "4DBBB5A06A5228C5", type: "xp", xp: 100 }
@@ -126,16 +126,16 @@
 			tasks: [{
 				id: "13CAC9C39F5A32F3"
 				stage: "vacina_usada"
-				title: "Use a Prototype Vaccine"
+				title: "{apocalypse.quest.projeto_lazaro.dose.task1}"
 				type: "gamestage"
 			}]
-			title: "First dose"
+			title: "{apocalypse.quest.projeto_lazaro.dose.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["24A3C843AD177A89", "2177BC9607C9FFE0"]
-			description: ["With 3 radio towers activated (chapter 1: Use 3 radio panels) the signals cross at one point: the laboratory where the virus was born. Completing this quest gives you the signal compass."]
+			description: ["{apocalypse.quest.projeto_lazaro.sinal.desc}"]
 			id: "64A404D4D2FB3959"
 			rewards: [
 				{ id: "666F0F71F051E9A7", type: "xp", xp: 500 }
@@ -144,16 +144,16 @@
 			tasks: [{
 				id: "6B50EC79E765EC4C"
 				stage: "torre_3"
-				title: "Use 3 radio panels"
+				title: "{apocalypse.quest.projeto_lazaro.sinal.task1}"
 				type: "gamestage"
 			}]
-			title: "Triangulation"
+			title: "{apocalypse.quest.projeto_lazaro.sinal.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["64A404D4D2FB3959"]
-			description: ["The signal compass points to Laboratory Zero (between 3,500 and 4,000 blocks from spawn: bring a plane and fuel). Bring tier 4 guns, plenty of ammo, vaccines and blocks."]
+			description: ["{apocalypse.quest.projeto_lazaro.coordenadas.desc}"]
 			id: "07CE803280DF2DDE"
 			rewards: [
 				{ id: "756B8598C893670F", type: "xp", xp: 1000 }
@@ -165,16 +165,16 @@
 			tasks: [{
 				id: "3598438FFBC6AC80"
 				stage: "lab_coordenadas"
-				title: "Receive the coordinates"
+				title: "{apocalypse.quest.projeto_lazaro.coordenadas.task1}"
 				type: "gamestage"
 			}]
-			title: "The Laboratory Zero signal"
+			title: "{apocalypse.quest.projeto_lazaro.coordenadas.title}"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1BA46D381BFD80B0"]
-			description: ["Crawlers. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
+			description: ["{apocalypse.quest.projeto_lazaro.amostra_rastejante.desc}"]
 			id: "185ACCCE0D65ABEA"
 			rewards: [
 				{ id: "4FB0F848B94A4436", type: "xp", xp: 120 }
@@ -185,13 +185,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_rastejante" }
 				type: "item"
 			}]
-			title: "Sample: Crawler"
+			title: "{apocalypse.quest.projeto_lazaro.amostra_rastejante.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["185ACCCE0D65ABEA"]
-			description: ["Spitters. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
+			description: ["{apocalypse.quest.projeto_lazaro.amostra_cuspidor.desc}"]
 			id: "32657295B7C86597"
 			rewards: [
 				{ id: "7756DEACC5BE5337", type: "xp", xp: 120 }
@@ -202,13 +202,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_cuspidor" }
 				type: "item"
 			}]
-			title: "Sample: Spitter"
+			title: "{apocalypse.quest.projeto_lazaro.amostra_cuspidor.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["32657295B7C86597"]
-			description: ["Blister zombies. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
+			description: ["{apocalypse.quest.projeto_lazaro.amostra_bolhoso.desc}"]
 			id: "56D71D9169E72E37"
 			rewards: [
 				{ id: "72C12BA68C71D357", type: "xp", xp: 120 }
@@ -219,13 +219,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_bolhoso" }
 				type: "item"
 			}]
-			title: "Sample: Blister"
+			title: "{apocalypse.quest.projeto_lazaro.amostra_bolhoso.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["56D71D9169E72E37"]
-			description: ["Split head zombies. They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
+			description: ["{apocalypse.quest.projeto_lazaro.amostra_cabeca_partida.desc}"]
 			id: "4DF65C8F3FD7F7F6"
 			rewards: [
 				{ id: "30BE6A317854395B", type: "xp", xp: 120 }
@@ -236,13 +236,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_cabeca_partida" }
 				type: "item"
 			}]
-			title: "Sample: Split Head"
+			title: "{apocalypse.quest.projeto_lazaro.amostra_cabeca_partida.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["4DF65C8F3FD7F7F6"]
-			description: ["Zombie brutes (25-60%). They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
+			description: ["{apocalypse.quest.projeto_lazaro.amostra_brutamontes.desc}"]
 			id: "5A947E938DD09725"
 			rewards: [
 				{ id: "08EF236EE4964F14", type: "xp", xp: 250 }
@@ -254,13 +254,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_brutamontes" }
 				type: "item"
 			}]
-			title: "Sample: Brute"
+			title: "{apocalypse.quest.projeto_lazaro.amostra_brutamontes.title}"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["5A947E938DD09725"]
-			description: ["Mutant Zombies and Rotten Mutants (60-100%). They can leave a sample while the kit is in your inventory. The Panel takes 2 of each."]
+			description: ["{apocalypse.quest.projeto_lazaro.amostra_gigante.desc}"]
 			id: "63F3109BDCEF382C"
 			rewards: [
 				{ id: "5921A7CF7837B16B", type: "xp", xp: 250 }
@@ -272,13 +272,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_gigante" }
 				type: "item"
 			}]
-			title: "Sample: Giant Mutant"
+			title: "{apocalypse.quest.projeto_lazaro.amostra_gigante.title}"
 			x: 7.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["2177BC9607C9FFE0"]
-			description: ["Automate the chain (AE2 processing patterns in the Mekanism machines)."]
+			description: ["{apocalypse.quest.projeto_lazaro.vacinas.desc}"]
 			id: "69EA25DB0101BC8E"
 			optional: true
 			rewards: [
@@ -291,13 +291,13 @@
 				item: { Count: 1b, id: "kubejs:vacina_prototipo" }
 				type: "item"
 			}]
-			title: "Vaccines at scale"
+			title: "{apocalypse.quest.projeto_lazaro.vacinas.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["69EA25DB0101BC8E"]
-			description: ["64 antigens: the Cure synthesis will take 128."]
+			description: ["{apocalypse.quest.projeto_lazaro.antigenos.desc}"]
 			id: "7BF22E39F0264DE0"
 			optional: true
 			rewards: [
@@ -310,13 +310,13 @@
 				item: { Count: 1b, id: "kubejs:antigeno_lazaro" }
 				type: "item"
 			}]
-			title: "Automated antigen"
+			title: "{apocalypse.quest.projeto_lazaro.antigenos.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["7BF22E39F0264DE0"]
-			description: ["Mutant brutes give samples more often."]
+			description: ["{apocalypse.quest.projeto_lazaro.caca.desc}"]
 			id: "2EFF680AFA0EE423"
 			optional: true
 			rewards: [
@@ -329,11 +329,11 @@
 				type: "kill"
 				value: 10L
 			}]
-			title: "Brute hunt"
+			title: "{apocalypse.quest.projeto_lazaro.caca.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 	]
-	subtitle: ["Researching the cure: samples, vaccine and the Laboratory Zero signal"]
-	title: "9 · Project Lazarus"
+	subtitle: ["{apocalypse.quest.projeto_lazaro.subtitle}"]
+	title: "{apocalypse.quest.projeto_lazaro.title}"
 }

@@ -66,7 +66,8 @@ def do_snbt(t):
     for n, l in enumerate(t.split('\n'), 1):
         for m in re.finditer(r'\b(?:title|subtitle|description|name): \[?((?:"(?:\\.|[^"\\])*"(?:, ?)?)+)', l):
             for s in re.findall(r'"((?:\\.|[^"\\])*)"', m.group(1)):
-                yield n, s
+                if not re.fullmatch(r'\{[\w.]+\}', s):  # chave de idioma: o texto está no en_us.json, lido à parte
+                    yield n, s
 
 
 def do_json(t, chaves=None):

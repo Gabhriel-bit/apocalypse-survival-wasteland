@@ -225,17 +225,17 @@ MBDMachineEvents.onRegisterCustomRenderers(event => {
 // ---------- JEI: explicação da torre (em inglês, como o resto da torre) ----------
 JEIEvents.information(event => {
   event.addItem(TMC.ID, [
-    'Monitoring Tower: defends your base on its own against zombies and mutants.',
-    'Insert up to 4 TaCZ guns (one per face: N, E, S, W), ammo for those guns, and power (FE) from the top or the bottom.',
-    'Each face covers 120° horizontally (neighbor faces overlap on the diagonals); a block placed against a face obstructs it. It never shoots through blocks.',
-    'It never aims at players, pets or animals. Only the owner and their team can open or break the tower.',
-    'Each ammo slot holds up to 3 stacks (192 loose rounds); the number next to the slot is the total.',
-    'Jammed guns are cleared and reloaded automatically, and guns with overheat do not heat up while mounted.',
-    'Upgrades: AI Targeting (target priority), Range (24/32/40 blocks), Efficiency (saves bullets) and Auto Repair (fixes the wear taken in the tower with FE).'
+    Text.translate('apocalypse.torre.monitoring_tower_defends_your_base_on'),
+    Text.translate('apocalypse.torre.insert_up_to_4_tacz_guns'),
+    Text.translate('apocalypse.torre.each_face_covers_120_horizontally_neighbor'),
+    Text.translate('apocalypse.torre.it_never_aims_at_players_pets'),
+    Text.translate('apocalypse.torre.each_ammo_slot_holds_up_to'),
+    Text.translate('apocalypse.torre.jammed_guns_are_cleared_and_reloaded'),
+    Text.translate('apocalypse.torre.upgrades_ai_targeting_target_priority_range')
   ])
   event.addItem('kubejs:upgrade_torre_reparo', [
-    'Auto Repair: repairs the guns mounted in the Monitoring Tower with power, 1 durability point every 5 ticks per gun (4 points/s), 100 FE per point.',
-    'Each gun remembers how much durability it lost while mounted in a tower, and the upgrade never repairs more than that: wear from your own use is not repaired.',
-    'It keeps 2,000 FE in the tower for firing. Unlocked in chapter 5 (Immersive Engineering).'
+    Text.translate('apocalypse.torre.auto_repair_repairs_the_guns_mounted'),
+    Text.translate('apocalypse.torre.each_gun_remembers_how_much_durability'),
+    Text.translate('apocalypse.torre.it_keeps_2_000_fe_in')
   ])
 })

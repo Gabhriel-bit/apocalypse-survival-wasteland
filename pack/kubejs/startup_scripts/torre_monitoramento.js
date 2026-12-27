@@ -227,7 +227,7 @@ function tmFundo(g, x, y, w, h, hover) {
 function tmTexto(fn) {
   // setSupplier, não o construtor: o Rhino escolheria TextTexture(String) para uma função. String(): o texto
   // montado com + é ConsString no Rhino, e o LDLib espera java.lang.String.
-  return new TM_TextTexture('').setSupplier(() => String(fn())).setColor(0xFFF2C21B | 0).setDropShadow(false)
+  return new TM_TextTexture('').setSupplier(() => global.TS(fn())).setColor(0xFFF2C21B | 0).setDropShadow(false)
 }
 
 // Botão com desenho próprio e tooltip que muda com o estado. desenho(g, mx, my, x, y, w, h, hover);
@@ -247,7 +247,7 @@ function tmBotao(x, y, w, h, desenho, linhas, aoClicar) {
     // tudo numa linha só
     var lista = b.getTooltipTexts()
     lista.clear()
-    l.forEach(t => lista.add(Text.of(String(t))))
+    l.forEach(t => lista.add(Text.of(global.TS(t))))
   }
   b = new TM_ButtonWidget(x, y, w, h, tex, cd => {
     if (cd.isRemote) return
@@ -301,7 +301,7 @@ function tmLabel(x, y, machine, chave) {
   var l = new TM_LabelWidget()
   l.setSelfPosition(x, y)
   l.setTextSupplier(() => {
-    try { return global.torreTexto ? String(global.torreTexto(machine, chave)) : '' } catch (err) { return '§c?' }
+    try { return global.torreTexto ? global.TS(global.torreTexto(machine, chave)) : '' } catch (err) { return '§c?' }
   })
   l.setDropShadow(false)
   return l
@@ -311,7 +311,7 @@ function tmLabelFixo(x, y, texto) {
   var l = new TM_LabelWidget()
   l.setSelfPosition(x, y)
   var t = String(texto)
-  l.setTextSupplier(() => t)
+  l.setTextSupplier(() => global.TS(t))
   l.setDropShadow(false)
   return l
 }
