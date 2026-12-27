@@ -40,8 +40,12 @@ intSuite('infectados', c => {
     [5, () => {
       var z = c.v.z[0], v0 = vel(z), alto = Number(z.getBbHeight())
       c.igual('zumbi inteiro ao nascer', falta(z), 0)
+      // o TaCZ conta como tiro na cabeça 25 cm para cima e para baixo dos olhos: eles têm de estar onde a cara é desenhada
+      c.ok('os olhos ficam na altura da cara desenhada', perto(z.getEyeHeight(), 1.5), String(z.getEyeHeight()))
+      c.ok('os do bebê não mudam', perto(c.v.bebe.getEyeHeight(), 0.93), String(c.v.bebe.getEyeHeight()))
       corta(z, 7)
       c.ok('sem uma perna anda na metade da velocidade', perto(vel(z) / v0, 0.5), v0 + ' -> ' + vel(z))
+      c.ok('sem uma perna os olhos descem com ele', perto(z.getEyeHeight(), 0.38), String(z.getEyeHeight()))
       c.ok('sem uma perna fica baixo', Number(z.getBbHeight()) < 0.8 && alto > 1.8, alto + ' -> ' + z.getBbHeight())
       corta(z, 9)
       c.ok('sem as duas pernas perde 62 % da velocidade', perto(vel(z) / v0, 0.38), v0 + ' -> ' + vel(z))
