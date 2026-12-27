@@ -6,7 +6,7 @@ function ibaPrepara(c, quien) {
   c.server.runCommandSilent('spawnpoint ' + quien + ' ' + (IPX + 3) + ' ' + IPY + ' ' + (IPZ + 4)); c.server.runCommandSilent('setblock ' + IPX + ' ' + IPY + ' ' + (IPZ - 5) + ' barrel')
   PS.vive(c.server, 'marisol', IPX + 26, IPY, IPZ + 26); PS.dato(c.server, 'marisol').pueblo = 'larkin'; intLeva(c.v.a, IPX + 22, IPY, IPZ + 12)
 }
-function ibaPide(c, id, cual) { PS.habla(c.server, c.v.a, id, true); var k = String(c.v.a.uuid); if (EN.preg[k]) { EN.preg[k].t -= 2000; PS.habla(c.server, c.v.a, id, cual == 1) } }
+function ibaPide(c, id, cual) { ismHabla(c, c.v.a, id, true); var k = String(c.v.a.uuid); if (EN.preg[k]) { EN.preg[k].t -= 2000; ismHabla(c, c.v.a, id, cual == 1) } }
 function ibaBarril(c, t) { c.server.runCommandSilent('data merge block ' + IPX + ' ' + IPY + ' ' + (IPZ - 5) + ' {Items:[' + t + ']}') }
 function ibaPan(c) { var i = c.level.getBlock(IPX, IPY, IPZ - 5).getInventory(), n = 0, k; for (k = 0; k < i.getSlots(); k++) n += Number(i.getStackInSlot(k).getCount()); return n }
 function ibaFin(c, n) { c.server.persistentData.remove('apoc_base'); BS.d = null; EN.apagado = false; ismFin(c, n) }

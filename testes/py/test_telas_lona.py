@@ -9,7 +9,7 @@ from PIL import Image
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUI = os.path.join(RAIZ, 'pack', 'kubejs', 'assets', 'kubejs', 'textures', 'gui')
 JS = os.path.join(RAIZ, 'pack', 'kubejs', 'client_scripts')
-FOLHAS = {'classes_fundo_1': (636, 452), 'classes_fundo_2': (636, 452), 'atributos_fundo': (636, 452), 'classes_icones': (1024, 512),
+FOLHAS = {'atributos_fundo': (636, 452), 'classes_icones': (1024, 512),
           'estatisticas_fundo': (580, 424), 'estatisticas_icones': (256, 128)}
 
 
@@ -45,16 +45,16 @@ class TelasDeLona(unittest.TestCase):
             self.assertTrue(np.array_equal(a, np.repeat(np.repeat(a[::2, ::2], 2, 0), 2, 1)), n)
 
     def test_fundos_sem_ferrugem(self):
-        for n in ('classes_fundo_1', 'classes_fundo_2', 'atributos_fundo', 'estatisticas_fundo'):
+        for n in ('atributos_fundo', 'estatisticas_fundo'):
             a = abre(n)
             self.assertLess((a[..., 0] - a[..., 1]).max(), 20, n)
 
     def test_texto_se_le(self):
         _, c = cores('classes.js')
         _, e = cores('estatisticas.js')
-        f1, f2, est, ico = abre('classes_fundo_1'), abre('classes_fundo_2'), abre('estatisticas_fundo'), abre('classes_icones')
-        casos = {'título': (c['titulo'], f1[12:34, 20:300]), 'ficha': (c['texto'], f1[60:380, 250:600]), 'nota': (c['fraco'], f1[60:380, 250:600]),
-                 'pontos': (c['titulo'], f2[414:438, 20:230]), 'ajuda': (e['fraco'], est[324:392, 18:158]), 'lista': (e['nome'], est[60:380, 190:540]),
+        f1, est, ico = abre('atributos_fundo'), abre('estatisticas_fundo'), abre('classes_icones')
+        casos = {'título': (c['titulo'], f1[12:34, 20:300]), 'ficha': (c['texto'], f1[60:420, 30:280]), 'nota': (c['fraco'], f1[60:420, 30:280]),
+                 'ajuda': (e['fraco'], est[324:392, 18:158]), 'lista': (e['nome'], est[60:380, 190:540]),
                  'botão': (c['texto'], ico[10:22, 410:560]), 'botão com o mouse': (c['titulo'], ico[42:54, 410:560])}
         for n, (t, f) in casos.items():
             self.assertGreater(contraste(t, f[..., :3]), 3, n)

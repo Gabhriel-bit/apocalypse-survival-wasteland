@@ -14,7 +14,7 @@ function vdEstado() { return VD.fase + ' | ticks ' + VD.ticks + ' | hilo ' + Mat
 // las pruebas del cliente leen esto sin pasar por el chat
 global.valleEstado = vdEstado; global.valleLugares = () => JSON.stringify(VD.r ? { l: VD.r.lugares, p: VD.r.pueblos, k: VD.r.larkin, nace: VD.nace, v: VD.r.via } : null)
 // alguien abrió el mapa y todavía no hay qué dibujar: el cálculo pasa a usar más de cada tick, y se le dice cuánto va. Fase: [desde, cuánto], de 100
-var VD_VA = { biomas: [0, 10], alturas: [10, 4], ciudades: [14, 27], 'pueblos y caminos': [41, 11], 'plano de Larkin': [52, 0], edificios: [52, 17], ferrocarril: [69, 3], 'zonas': [72, 0], 'perfil de los caminos': [72, 27] }
+var VD_VA = { biomas: [0, 10], alturas: [10, 4], ciudades: [14, 27], 'pueblos y caminos': [41, 11], 'plano de Larkin': [52, 0], edificios: [52, 14], estructuras: [66, 3], ferrocarril: [69, 3], 'zonas': [72, 0], 'perfil de los caminos': [72, 27] }
 function vdApura(server) { if (!VD.C) return VD.r ? 100 : 0; VD.apuro = server.getTickCount() + 60; var f = VD_VA[VD.fase]; return VD.va = Math.max(VD.va || 0, f ? Math.round(f[0] + f[1] * VD.C.va()) : 0) }   // una fase puede tener varias partes: la barra nunca retrocede
 function vdNanos() { return Number(VD_Util.getNanos()) }
 function vdEmpieza(server) {
@@ -44,6 +44,7 @@ function vdEmpieza(server) {
     () => { VD.usados = VD.usados || {}; for (var cu in (g.usadas || {})) VD.usados[cu] = VD.usados[cu] || 1;   // ninguna pieza grande se apoya en una calle por la que pasa una ruta impresa
       VD.fase = 'plano de Larkin'; vdLarkin(C, lv, inf) },
     () => { VD.fase = 'edificios'; C.luego(VD.r.lugares.map(l => () => vdReserva(lv, inf, l))) },
+    C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
     () => { VD.fase = 'ferrocarril'; vdVia(C) },
     () => { VD.fase = 'zonas'; vdZonas(C, lv, inf) },
     () => { VD.fase = 'perfil de los caminos'; C.luego(VD.r.caminos.concat(VD.r.via ? [VD.r.via] : []).map(c => () => { c.h = []; var q = c.via ? vvCeldas(c.p).filter((o, i) => i % 16 == 0) : vrMuestras(c.p, 16); C.luego([C.partes(q.length, 2, i => { c.h.push(mira.agua(q[i][0], q[i][1]) ? VR_MAR : mira.alto(q[i][0], q[i][1])) })]) })) },
@@ -176,13 +177,15 @@ function vdLarkin(C, lv, inf) {
 }
 // Cuando el mundo nace. El juego genera el terreno del punto de inicio antes de que este script pueda mirar el valle entero, y Larkin está ahí:
 // por eso el pueblo se elige y se reserva primero, en unos segundos, antes de que exista un solo chunk. Lo llama startup_scripts/valle_nace.js.
-var VD_INICIO_EN_LARKIN = false                                  // true: el mundo empieza en la plaza de Larkin. Espera decisión; las pruebas lo encienden
+var VD_INICIO_EN_LARKIN = true                                   // el mundo nuevo empieza en la plaza de Larkin. Si no hay plaza, empieza donde elija el juego (inicio_seguro.js corrige el punto en los dos casos)
 // Lost Cities lee una sola altura por cada grupo de 3 x 3 chunks (heightSampleSize = 3), la del chunk del medio, y si está fuera de 50 a 150 todo el grupo deja de ser ciudad: la boca de una cueva se lleva dos manzanas.
 function vdMuestra(n) { return (n < 0 ? Math.ceil(n / 3) : Math.floor(n / 3)) * 3 + (n < 0 ? -1 : 1) }
 function vdHondo(t, cx, cz) { var h = t.fondo(vdMuestra(cx) * 16 + 8, vdMuestra(cz) * 16 + 8); return h < 50 || h > 150 }
+// Por dónde pasan las autopistas de Lost Cities, que unen las ciudades naturales: sale de la semilla y no de dónde esté Larkin. Un lote con una autopista encima se pierde, y si era el de la plaza, el pueblo queda sin ella.
+function vdAutopista(lv) { var pl; try { pl = vdPerfil(lv).getHighwayPlanningService() } catch (e) { pl = null } return pl ? (cx, cz) => !!pl.getHighwayInfo(cx, cz).hasHighway() : () => false }
 // De los mejores sitios, el cruce donde caben más manzanas en seco. Si no entra la mayor parte del plano no se funda: un pueblo sin centro es peor que buscarlo después.
-function vdElige(lv, t, lejos) {
-  var av = global.ciudadAvenidas(lv), me = null, mv = 0, can = []
+function vdElige(lv, t, lejos, r, cuantos) {
+  var av = global.ciudadAvenidas(lv), me = null, mv = 0, can = [], pasa = vdAutopista(lv)
   var cuenta = (c, sirve) => {
     var n = 0, hay = {}, l = global.ciudadManzanas(c); l.forEach(m => {
       var w = Number(m.w || 3), d = Number(m.d || 3), i; for (i = 0; i < w * d; i++) if (!sirve(m.cx + i % w, m.cz + Math.floor(i / w))) return
@@ -192,11 +195,13 @@ function vdElige(lv, t, lejos) {
     n /= l.length; l.forEach(m => { if ((m.uso == 'plaza' || m.uso == 'parada') && !hay[m.uso]) n = 0 })   // la historia empieza en la parada y pasa por la plaza: sin una de las dos, otro cruce
     return n < 0.7 ? 0 : n + (hay.comisaria ? 0.06 : 0) + (hay.tienda ? 0.04 : 0) + (hay.via ? 0.02 : 0)
   }
-  vlSitios((x, z) => t.agua(x, z) ? VL_MAR : t.casi(x, z), lejos, 288, 24).forEach((p, i) => { var c = [0, 1].map(j => Math.round((p[j] / 16 - Number(av[j])) / 8) * 8 + Number(av[j])), n = cuenta(c, t.seco); if (n) can.push([n, i, c]) })
-  // con las alturas de Lost Cities la cuenta solo puede bajar: se miran de mayor a menor y se deja de mirar cuando ninguno puede ganar
-  can.sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(q => { if (q[0] <= mv) return; var n = cuenta(q[2], (cx, cz) => t.seco(cx, cz) && !vdHondo(t, cx, cz)); if (n > mv) { mv = n; me = q[2] } })
+  vlSitios((x, z) => t.agua(x, z) ? VL_MAR : t.casi(x, z), lejos, r || 288, cuantos || 24).forEach((p, i) => { var c = [0, 1].map(j => Math.round((p[j] / 16 - Number(av[j])) / 8) * 8 + Number(av[j])), n = cuenta(c, t.seco); if (n) can.push([n, i, c]) })
+  // con las autopistas y las alturas de Lost Cities la cuenta solo puede bajar: se miran de mayor a menor y se deja de mirar cuando ninguno puede ganar
+  can.sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(q => { if (q[0] <= mv) return; var n = cuenta(q[2], (cx, cz) => t.seco(cx, cz) && !pasa(cx, cz) && !vdHondo(t, cx, cz)); if (n > mv) { mv = n; me = q[2] } })
   return me
 }
+// cerca del 0, 0; si ahí es todo mar, más lejos. Un círculo entero de 288 sin agua no existe en 4 de cada 100 mundos: por último se miran muchos sitios con uno más chico, y la cuenta de manzanas decide igual
+function vdSitio(lv, t) { return vdElige(lv, t, 640) || vdElige(lv, t, 1536) || vdElige(lv, t, 640, 192, 200) || vdElige(lv, t, 1536, 192, 200) }
 // en el registro, separado: cuántas manzanas del centro entraron y cuántas casas sueltas. Sin manzanas, es un error
 function vdCuenta(k, cuando) {
   var s = k.m.filter(m => m[3] == 'suelta').length, n = k.m.length - s, t = global.CIUDAD.length; k.n = [n, t, s]
@@ -209,14 +214,14 @@ function vdNace(lv) {
   if (!global.CIUDAD || String(lv.dimension) != 'minecraft:overworld') return null
   VD_Mundo.initializeNewWorld(lv)                                 // Lost Cities lo hace en este mismo evento, pero después: sin esto elegiría el trazado de calles de los mundos viejos
   var t0 = vdNanos(), inf = VD_LC.lostCitiesImp.getLostInfo(lv); if (!inf) return null
-  var t = vdMira(lv), k = { c: null, m: [], s: [] }, me = vdElige(lv, t, 640) || vdElige(lv, t, 1536)   // cerca del 0, 0; si ahí es todo mar, más lejos
+  var t = vdMira(lv), k = { c: null, m: [], s: [] }, me = vdSitio(lv, t)
   if (!me) { console.warn('[Apocalypse] Larkin: no hay tierra seca y pareja cerca del centro; el valle la busca después'); return null }
   k.c = me; k.f = 1; try { vdNiveles(lv, k) } catch (e) { console.error('[Apocalypse] Larkin: no se pudieron emparejar los niveles. ' + e) }
   vdAplica(lv, [], k)
   vdPiezas(lv, inf, k.c, k, (a, b, r) => vdLote(t, a, b, r), t.seco).forEach(f => { while (f() === false); })
   vdCuenta(k, 'al nacer el mundo')
   if (!k.m.length) return null
-  VD.antes = { haven: [k.c[0] * 16 + 8, k.c[1] * 16 + 8], k: k }; vdAplica(lv, []); vdSinMeteoro(lv, k); VD.nace = Math.round((vdNanos() - t0) / 1e6)
+  VD.antes = { haven: [k.c[0] * 16 + 8, k.c[1] * 16 + 8], k: k }; vdAplica(lv, []); vdSinMeteoro(lv, k); vdSinTorres(lv, k); vdSinEvitadas(lv, k); VD.nace = Math.round((vdNanos() - t0) / 1e6)
   console.info('[Apocalypse] Larkin reservada al nacer el mundo: ' + k.m.length + ' piezas, ' + VD.nace + ' ms, cruce en ' + VD.antes.haven.join(','))
   var pl = k.m.filter(m => m[3] == 'plaza')[0]; return VD_INICIO_EN_LARKIN && pl ? [pl[1] * 16 + 8, 90, pl[2] * 16 + 44] : null
 }
@@ -317,6 +322,26 @@ function vdCiudadChica(lv, ca, l, id, w, d, orilla) {        // orilla: el lado 
   for (n = 0; n < g.ciudad.length; n++) { x = (n % g.nx) * g.paso + g.x0; z = Math.floor(n / g.nx) * g.paso + g.z0; if (!g.agua[n] && vlDist([x, z], [q[1] * 16 + 8, q[2] * 16 + 8]) < R * 0.92) g.ciudad[n] = 1 }   // el papel también la muestra
   return true
 }
+// ---------- lo grande que el juego pone al azar ----------
+// Prisiones, escuelas, norias y barrios chicos de otros mods salen donde sortea la semilla. No se mueven: se le pregunta al mundo si ese comienzo existe y se imprime ahí.
+// Preguntar no genera terreno: solo decide el comienzo de la estructura en ese chunk, igual que haría el juego al llegar. [reparto, estructura, ícono o '' si son casitas]
+var VD_SUELTAS = [['nolandoapocalypse:prison', 'nolandoapocalypse:prison', 'prison'], ['nolandoapocalypse:school', 'nolandoapocalypse:school', 'school'], ['nolandoapocalypse:ferris_wheel', 'nolandoapocalypse:ferris_wheel', 'fair'],
+  ['nolandoapocalypse:commondistrict', 'nolandoapocalypse:commondistrict', ''], ['nolandoapocalypse:mirazad', 'nolandoapocalypse:mirazad', ''], ['nolandoapocalypse:stonecities', 'nolandoapocalypse:stonebrook', ''], ['nolandoapocalypse:stonecities', 'nolandoapocalypse:westwood', '']]
+function vdSueltas(C, lv) {
+  var ra = lv.registryAccess(), src = lv.getChunkSource(), sem = src.getGeneratorState().getLevelSeed(), l = [], n = 0, v = 0, falla = 0
+  VD_SUELTAS.forEach(e => {
+    var ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(e[0])), que = ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e[1])), pl, sp, a, b, p; if (ser == null || que == null) return
+    pl = ser.placement(); sp = Number(pl.spacing())
+    for (a = Math.floor(-VD.X / 16 / sp) * sp; a <= VD.X / 16; a += sp) for (b = Math.floor(-VD.Z / 16 / sp) * sp; b <= VD.Z / 16; b += sp) { p = pl.getPotentialStructureChunk(sem, a, b); if (Math.abs(p.x * 16) < VD.X - 100 && Math.abs(p.z * 16) < VD.Z - 100) l.push([que, e[2], Number(p.x), Number(p.z)]) }
+  })
+  C.luego([C.partes(l.length, 1, i => {                           // un comienzo por paso: armarlo cuesta unos milisegundos
+    var q = l[i], c, s, k, x, z, m; try { c = src.getChunk(q[2], q[3], VD_Est.STRUCTURE_STARTS, true); s = c == null ? null : c.getStartForStructure(q[0]) } catch (e) { if (!falla++) console.error('[Apocalypse] valle: no se pudo leer una estructura. ' + e); return }
+    if (s == null || !s.isValid()) return
+    k = s.getBoundingBox()
+    if (q[1]) { x = Math.round((Number(k.minX()) + Number(k.maxX())) / 2); z = Math.round((Number(k.minZ()) + Number(k.maxZ())) / 2); if (VD.r.lugares.some(o => o.q == q[1] && vlHay(o) && Math.abs(o.x - x) < 160 && Math.abs(o.z - z) < 160)) return; VD.r.lugares.push({ q: q[1], x: x, z: z, id: 's' + (n++), n: 1, real: 1, b: Number(k.maxZ()) }); return }
+    v++; s.getPieces().forEach(o => { var u = o.getBoundingBox(); for (x = Number(u.minX()) + 4; x < Number(u.maxX()); x += 16) for (z = Number(u.minZ()) + 4; z < Number(u.maxZ()); z += 16) if (Math.abs(x) < VD.X && Math.abs(z) < VD.Z) { m = vlIndice(VD.g, x, z); if (!VD.g.agua[m]) VD.g.casa[m] = true } })
+  }, () => { console.info('[Apocalypse] valle: ' + n + ' lugares y ' + v + ' barrios sueltos leídos del mundo, de ' + l.length + ' sorteos') })])
+}
 // ---------- ciudades por zona (a_valle_zona.js) ----------
 var VD_ZONAS = []                                                // qué ciudades se arman pieza por pieza: ['mills'] es Vandermark. Apagado hasta medir lo que cuesta; las pruebas lo encienden
 global.valleZonas = l => { VD_ZONAS = l; return 1 }
@@ -355,6 +380,10 @@ function vdNivelLista(lv, k) {                                   // [chunk, altu
 }
 // Lost Cities olvida a los 5 minutos lo que nadie usa: se repasa cada 100 segundos, de a 80 chunks por tick
 function vdNivela(todo) { var i, l = VD.nivel; if (!l) return; for (i = 0; VD.nivelI < l.length && (todo || i < 80); i++, VD.nivelI++) VD.nivelP.getHeightmap(l[VD.nivelI][0]).setHeight(l[VD.nivelI][1] | 0); if (VD.nivelI >= l.length) { VD.nivelI = 0; VD.nivelT = Date.now() } }
+// Lost Cities tira toda su memoria, con las alturas que se le pusieron, al elegir el punto de inicio de un mundo nuevo y cuando alguien sale de una partida en red local. Lo que construya después sale con la altura natural:
+// las manzanas del borde quedan partidas en dos niveles. Si los datos ya no son los que se llenaron, se llenan los nuevos. Las cuentas hechas en el medio se borran aparte, con 'limpia'.
+function vdRenivela(lv) { if (!VD.nivel || VD.nivelP == vdPerfil(lv)) return false; var k = VD.antes ? VD.antes.k : VD.r && VD.r.larkin; if (!k || !k.v) return false; VD.nivel = vdNivelLista(lv, k); VD.nivelI = 0; vdNivela(true); return true }
+function vdOlvida() { VD_City.cleanCache(); VD_Bloques.cleanCache(); VD_Info.cleanCache() }
 // por dónde sale la vía del pueblo, al norte y al sur: sin edificios al azar en el camino
 function vdCorredor() { var o = [], x, z; for (x = -11; x <= -9; x++) for (z = 13; z <= 16; z++) { o.push([x, z]); o.push([x, -z]) } return o }
 // el trazado hasta Vandermark: por la punta que mira hacia allá y, si de ese lado no hay paso, por la otra
@@ -382,7 +411,7 @@ function vdAplica(lv, lista, larkin) {                           // lista: [id, 
   if (k && k.f) pon(vdFunda(lv, 'apocalypse:larkin', k.c[0], k.c[1], global.CIUDAD_RADIO || 289, 'apocalypse:larkin_center', k.v ? vdCorredor() : null), k.c[0], k.c[1], vdFijosLarkin(k)); else if (k) todo = vdFijosLarkin(k).concat(lista)
   ;(VD.r && VD.r.fijas || []).forEach(q => { vdFunda(lv, q[0], q[1], q[2], q[3], q[4]) })
   pon(vdFunda(lv, 'apocalypse:valle_fijos', VD_LEJOS, VD_LEJOS, 1, 'lcmt:citystyle_standard'), VD_LEJOS, VD_LEJOS, todo)
-  VD_Reg.loadPredefinedStuff(lv); VD_Reg.PREDEFINED_CITIES.reset(); VD_Reg.PREDEFINED_CITIES.loadAll(lv); VD_City.cleanCache(); VD_Bloques.cleanCache(); VD_Info.cleanCache()
+  VD_Reg.loadPredefinedStuff(lv); VD_Reg.PREDEFINED_CITIES.reset(); VD_Reg.PREDEFINED_CITIES.loadAll(lv); vdOlvida()
   VD.fijos = todo.length + (k && k.f ? k.m.length : 0); vdCalma(lv, k); vdCalla(lv, true); vdRevisa(lv)
 }
 // Las piezas de Larkin tienen que estar en la lista que Lost Cities usa de verdad. Si falta una, se dice en el registro
@@ -432,24 +461,50 @@ function vdPorNacer(server, d) {
 }
 // Los meteoritos de Applied Energistics caen uno por cuadro de 32 x 32 chunks, en un chunk que sale de la semilla. Si ese chunk está en Larkin o a menos de 5, se anula ahí su comienzo, antes de que nadie lo construya.
 function vdSinMeteoro(lv, k) { if (!VD_LARKIN_EN_CALMA) return 0; try { return vdSinMeteoros(lv, k) } catch (e) { console.error('[Apocalypse] Larkin: no se pudieron anular los meteoritos. ' + e); return 0 } }   // un pueblo con un cráter es mejor que un mundo sin pueblo
-function vdSinMeteoros(lv, k) {
-  var ra = lv.registryAccess(), id = new VD_RL('ae2:meteorite'), ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(id), que = ra.registryOrThrow(VD_Regs.STRUCTURE).get(id), src = lv.getChunkSource(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16) + 5, ya = {}
-  if (ser == null || que == null) return 0
+function vdSinMeteoros(lv, k) { var n = vdAnula(lv, k, 'ae2:meteorite', ['ae2:meteorite'], 5); if (n) console.info('[Apocalypse] Larkin: ' + n + ' meteorito(s) anulado(s)'); return n }
+// Una torre de radio natural caería atravesando los edificios de Larkin. La del pueblo va en un baldío, siempre (inicio_seguro.js)
+function vdSinTorres(lv, k) { try { var n = vdAnula(lv, k, 'radiotowers:radiotower', ['radiotowers:radiotower', 'radiotowers:radiotower_2'], 0); if (n) console.info('[Apocalypse] Larkin: ' + n + ' natural radio tower spot(s) cleared'); return n } catch (e) { console.error('[Apocalypse] Larkin, radio towers: ' + e); return 0 } }
+// Donde cae una aldea o una de las estructuras de avoidStructures (defaultconfigs/lostcities-server.toml), Lost Cities deja el terreno natural y borra la manzana, aunque esté reservada. Se anulan solo las que tocan Larkin. conjunto: [estructuras]
+var VD_EVITA = {
+  'minecraft:villages': ['minecraft:village_plains', 'minecraft:village_desert', 'minecraft:village_savanna', 'minecraft:village_snowy', 'minecraft:village_taiga'], 'minecraft:pillager_outposts': ['minecraft:pillager_outpost'],
+  'minecraft:desert_pyramids': ['minecraft:desert_pyramid'], 'minecraft:igloos': ['minecraft:igloo'], 'minecraft:jungle_temples': ['minecraft:jungle_pyramid'], 'minecraft:woodland_mansions': ['minecraft:mansion'],
+  'nolandoapocalypse:generic_structures': ['nolandoapocalypse:gas_station', 'nolandoapocalypse:crashed_airplane', 'nolandoapocalypse:shootingrange', 'nolandoapocalypse:police_station'], 'nolandoapocalypse:commondistrict': ['nolandoapocalypse:commondistrict'],
+  'nolandoapocalypse:ferris_wheel': ['nolandoapocalypse:ferris_wheel'], 'nolandoapocalypse:mirazad': ['nolandoapocalypse:mirazad'], 'nolandoapocalypse:prison': ['nolandoapocalypse:prison'], 'nolandoapocalypse:school': ['nolandoapocalypse:school'], 'nolandoapocalypse:stonecities': ['nolandoapocalypse:stonebrook', 'nolandoapocalypse:westwood']
+}
+// ¿la caja de la estructura pisa el círculo del pueblo o una casa suelta? Con un chunk de margen: ahí Lost Cities tampoco empareja el terreno
+function vdPisa(k, s) {
+  if (s == null || !s.isValid()) return false
+  var q = s.getBoundingBox(), x0 = Number(q.minX()) - 16, x1 = Number(q.maxX()) + 16, z0 = Number(q.minZ()) - 16, z1 = Number(q.maxZ()) + 16, cx = k.c[0] * 16 + 8, cz = k.c[1] * 16 + 8, R = Number(global.CIUDAD_RADIO || 289), dx = Math.max(x0 - cx, 0, cx - x1), dz = Math.max(z0 - cz, 0, cz - z1)
+  return dx * dx + dz * dz <= R * R || k.m.some(m => x0 < (m[1] + m[5]) * 16 && x1 >= m[1] * 16 && z0 < (m[2] + m[6]) * 16 && z1 >= m[2] * 16)
+}
+function vdSinEvitadas(lv, k) {
+  var o = [], conj; for (conj in VD_EVITA) { try { var n = vdAnula(lv, k, conj, VD_EVITA[conj], 8, s => vdPisa(k, s)); if (n) o.push(conj + ' ' + n) } catch (e) { console.error('[Apocalypse] Larkin, ' + conj + ': ' + e) } }   // una estructura mide hasta 8 chunks desde donde empieza
+  if (o.length) console.info('[Apocalypse] Larkin: structures cleared: ' + o.join(', ')); return o.length
+}
+// anula los comienzos de una estructura en Larkin y hasta `mas` chunks afuera, antes de que nadie los construya. toca(comienzo): cuáles; sin eso, todos
+function vdAnula(lv, k, conj, ests, mas, toca) {
+  var ra = lv.registryAccess(), ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(conj)), que = ests.map(e => ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e))).filter(e => e != null), src = lv.getChunkSource(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16) + mas, ya = {}
+  if (ser == null || !que.length) return 0
   var gs = src.getGeneratorState(), pl = ser.placement(), a, b, p, c, n = 0
   for (a = -R; a <= R; a += Math.min(16, R)) for (b = -R; b <= R; b += Math.min(16, R)) {
     p = pl.getPotentialStructureChunk(gs.getLevelSeed(), k.c[0] + a, k.c[1] + b); if (ya[p.x + ',' + p.z]) continue; ya[p.x + ',' + p.z] = 1
     if (Math.max(Math.abs(p.x - k.c[0]), Math.abs(p.z - k.c[1])) > R) continue
     if (vdHecho(lv, p.x, p.z)) continue
     c = src.getChunk(p.x, p.z, VD_Est.STRUCTURE_STARTS, true); if (c == null || c.getStatus().isOrAfter(VD_Est.FEATURES)) continue
-    c.setStartForStructure(que, VD_Inicio.INVALID_START); n++
+    var van = que.filter(e => !toca || toca(c.getStartForStructure(e))); van.forEach(e => { c.setStartForStructure(e, VD_Inicio.INVALID_START) }); if (van.length) n++
   }
-  if (n) console.info('[Apocalypse] Larkin: ' + n + ' meteorito(s) anulado(s)'); return n
+  return n
 }
 function vdAplicaTodo(server) { var o = []; VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(f => { o.push([f[0], f[1], f[2], true]) }) }); var z = VD.r.zonas, k; for (k in z) z[k].m.forEach(q => { o.push(['apocalypse:' + VZ_PIEZAS[q[0]][0], q[1], q[2], true]) }); vdAplica(server.overworld(), o) }
 // ---------- guardar, leer, mandar ----------
+// los hallazgos de ruta (a_valle_hallazgos.js), si están instalados: su lista la define a_achados_datos.js
+function vdHallazgos(C, lv) {
+  if (!global.ACHADOS_DE_ESTRADA) return
+  vhPlanP(C, VD.r, VD.g, (Math.abs(Number(vdPerfil(lv).getSeed())) % 1000003) + 977, global.ACHADOS_DE_ESTRADA, (x, z) => VD.mira.alto(x, z), l => { VD.r.hallazgos = l; console.info('[Apocalypse] valle: ' + l.length + ' hallazgos de ruta') })
+}
 function vdGuarda(C, server, h) {
   var pd = server.persistentData, g = VD.g, s = '', a = '', t
-  C.luego([C.partes(g.nz, 4, j => { s += vcFila(g, j) }), C.partes(h.length, 200, i => { a += vcAlto(h[i]) }), C.partes(VD.r.caminos.length, 2, i => { var c = VD.r.caminos[i]; c.h = vrPerfil(c.h) }), () => { vdViaAlto() }, () => {
+  C.luego([C.partes(g.nz, 4, j => { s += vcFila(g, j) }), C.partes(h.length, 200, i => { a += vcAlto(h[i]) }), C.partes(VD.r.caminos.length, 2, i => { var c = VD.r.caminos[i]; c.h = vrPerfil(c.h) }), () => { vdViaAlto() }, C.cuida('road finds', () => { vdHallazgos(C, server.overworld()) }), () => {
   t = vcParte(s, 30000).map(q => ['c', q]).concat(vcParte(a, 30000).map(q => ['a', q]), vcParte(JSON.stringify(VD.r), 30000).map(q => ['j', q]))
   pd.putInt('apoc_valle_v', VD.V); pd.putInt('apoc_valle_n', t.length); t.forEach((q, i) => { pd.putString('apoc_valle_' + i, q[0] + q[1]) }); VD.textos = t.map(q => q[0] + q[1])
   }])
@@ -469,19 +524,21 @@ function vdRecuerda(server) {
 }
 function vdManda(p) { if (VD.textos) VD.textos.forEach((s, i) => { p.sendData('apoc_valle', { i: i, n: VD.textos.length, s: s }) }) }
 
-ServerEvents.loaded(event => { VD.C = null; VD.falta = 0; VD.calma = null; VD.nivel = null; VD.mundo = null; VD.otra = false; VD.viejo = false; VD.rotos = null; VD.r = null; VD.usados = {}; try { VD.naciendo = false; vdRecuerda(event.server); if (vdLee(event.server)) vdAplicaTodo(event.server); else { if (VD.antes) vdAplica(event.server.overworld(), []); vdEmpieza(event.server) }; vrPrepara() } catch (e) { console.error('valle: ' + e + ' ' + (e.stack || '')); VD.C = null } })
+ServerEvents.loaded(event => { VD.C = null; VD.falta = 0; VD.calma = null; VD.nivel = null; VD.limpia = 0; VD.mundo = null; VD.otra = false; VD.viejo = false; VD.rotos = null; VD.r = null; VD.usados = {}; try { VD.naciendo = false; vdRecuerda(event.server); if (vdLee(event.server)) vdAplicaTodo(event.server); else { if (VD.antes) vdAplica(event.server.overworld(), []); vdEmpieza(event.server) }; vrPrepara() } catch (e) { console.error('valle: ' + e + ' ' + (e.stack || '')); VD.C = null } })
 PlayerEvents.loggedIn(event => { vdManda(event.player) })
 // Al terminar el valle entran los demás edificios fijos, y Lost Cities tiene que olvidar lo que ya había calculado. Se espera un momento sin chunks de Larkin a medio generar; a los 30 segundos alcanza con los que están a la vista
 function vdVigila(server) {
   var n = server.getTickCount(), lv = server.overworld()
   if (VD.falta && (VD.falta == 1 || n % 20 == 0) && VD.r) { if (!vdPorNacer(server, VD.falta < 30 ? 2 : 1) || VD.falta > 300) { VD.falta = 0; vdAplicaTodo(server) } else VD.falta++ }
+  if (n % 20 == 0 && vdRenivela(lv)) VD.limpia = 1
+  if (VD.limpia && n % 20 == 0) { if (!vdPorNacer(server, 2) || VD.limpia > 30) { VD.limpia = 0; vdOlvida(); vdCalla(lv, true) } else VD.limpia++ }
   if (VD.nivel && (VD.nivelI > 0 || Date.now() - VD.nivelT > VD_CADA)) vdNivela(Date.now() - VD.nivelT > 2.5 * VD_CADA)
   if (!VD.calma || !VD.calma.length) return
   if (Date.now() - VD.calmaT > 2.5 * VD_CADA) vdCalla(lv, true)       // el juego estuvo en pausa: lo calculado ya venció
   else if (VD.calmaI > 0 || Date.now() - VD.calmaT > VD_CADA) vdCalla(lv, false)
 }
-// Al nacer, Lost Cities puede limpiar su memoria después de nuestro turno. Las otras dimensiones se cargan enseguida, antes del primer chunk: es el momento de vaciar las explosiones otra vez. Lo llama startup_scripts/valle_nace.js
-global.valleOtra = () => { if (VD.naciendo && VD.antes && VD.mundo) { vdCalla(VD.mundo, true); vdRevisa(VD.mundo) } }
+// Al nacer, Lost Cities puede limpiar su memoria después de nuestro turno. Las otras dimensiones se cargan enseguida, antes del primer chunk: es el momento de emparejar las alturas y vaciar las explosiones otra vez. Lo llama startup_scripts/valle_nace.js
+global.valleOtra = () => { if (VD.naciendo && VD.antes && VD.mundo) { if (vdRenivela(VD.mundo)) vdOlvida(); vdCalla(VD.mundo, true); vdRevisa(VD.mundo) } }
 ServerEvents.tick(event => {
   try { vdVigila(event.server) } catch (e) { if (!VD.queja) { VD.queja = 1; console.error('valle, Larkin en calma: ' + e + ' ' + (e.stack || '')) } }
   if (!VD.C) return

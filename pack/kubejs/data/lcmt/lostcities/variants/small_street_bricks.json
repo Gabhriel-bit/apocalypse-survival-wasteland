@@ -1,11 +1,11 @@
 {
  "blocks": [
   {
-   "random": 26,
+   "random": 5,
    "block": "minecraft:gravel"
   },
   {
-   "random": 40,
+   "random": 10,
    "block": "minecraft:black_concrete"
   },
   {

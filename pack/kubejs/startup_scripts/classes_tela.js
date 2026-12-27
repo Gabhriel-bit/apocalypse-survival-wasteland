@@ -17,7 +17,6 @@ global.CLASSES_GUI = {
 }
 // último estado recebido do servidor (só no cliente)
 global.CLS_CLI = { classe: '', extras: [], comprados: 0, dep_xp: 0, xp: 0, nivel: 0, n: [0, 0, 0] }
-global.CLS_ESC = 0   // relógio do último Esc apertado numa tela (só no cliente)
 
 const CLS_TELA = { J: null, tela: null, botao: null, avisou: false }
 
@@ -125,7 +124,7 @@ function clsBotaoInit(event) {
     var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
     var b = new Botao(tela.getGuiLeft() + 126, tela.getGuiTop() + 61, 20, 18, 446, 0, 18, new RL('kubejs:textures/gui/classes_icones.png'), 512, 256,
       () => { if (global.clsPedeAtributos) global.clsPedeAtributos() })
-    b.setTooltip(Dica.create(Text.of(Text.translate('apocalypse.clases.class_and_attributes'))))
+    b.setTooltip(Dica.create(global.atalhoDica('attributes')))
     event.addListener(b)
     CLS_TELA.tela = tela
     CLS_TELA.botao = b
@@ -140,5 +139,4 @@ function clsBotaoPosicao(event) {
 if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Init$Post', event => clsBotaoInit(event))
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Render$Pre', event => clsBotaoPosicao(event))
-  ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$KeyPressed$Pre', event => { if (event.getKeyCode() == 256) global.CLS_ESC = Date.now() })
 }

@@ -40,7 +40,7 @@ SC.tick.lights = (server, n) => {
   meta = como == 'campo' ? s[s.length - 1] : [l.x, l.z]
   var i, e, L = lv.getEntitiesWithin(new PS_AABB(l.x - 64, -64, l.z - 64, l.x + 64, 320, l.z + 64)), k = 0
   for (i = 0; i < L.size() && k < 24; i++) {
-    e = L.get(i); if (!e.isMonster() || !e.isAlive() || e.getTarget() != null) continue
+    e = L.get(i); if (!psEnemigo(e) || e.getTarget() != null) continue
     if (Math.pow(Number(e.x) - meta[0], 2) + Math.pow(Number(e.z) - meta[1], 2) < 36) continue
     k++; e.getNavigation().moveTo(meta[0] + (k % 5) - 2, Number(lv.getHeight(PS_Alto.MOTION_BLOCKING_NO_LEAVES, meta[0], meta[1])), meta[1] + (k % 3) - 1, 0.9)
   }
