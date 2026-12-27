@@ -17,10 +17,12 @@ global.valleEstado = vdEstado; global.valleLugares = () => JSON.stringify(VD.r ?
 var VD_VA = { biomas: [0, 10], alturas: [10, 4], ciudades: [14, 27], 'pueblos y caminos': [41, 11], 'plano de Larkin': [52, 0], edificios: [52, 14], estructuras: [66, 3], ferrocarril: [69, 3], 'zonas': [72, 0], 'perfil de los caminos': [72, 27] }
 function vdApura(server) { if (!VD.C) return VD.r ? 100 : 0; VD.apuro = server.getTickCount() + 60; var f = VD_VA[VD.fase]; return VD.va = Math.max(VD.va || 0, f ? Math.round(f[0] + f[1] * VD.C.va()) : 0) }   // una fase puede tener varias partes: la barra nunca retrocede
 function vdNanos() { return Number(VD_Util.getNanos()) }
+var VD_VEREDA = 10                                               // lo que se separa el medio de una ruta de una casa suelta
 function vdEmpieza(server) {
   var lv = server.overworld(), src = lv.getChunkSource(), gen = src.getGenerator(), rs = src.randomState(), bs = gen.getBiomeSource(), sam = rs.sampler(), inf = VD_LC.lostCitiesImp.getLostInfo(lv), C = vlCola(), mira = VD.mira = vdMira(lv)
   var N = VD.NX * VD.NZ, g = { nx: VD.NX, nz: VD.NZ, paso: VD.P, x0: -VD.X, z0: -VD.Z, agua: new Array(N), bosque: new Array(N), ciudad: new Array(N), casa: new Array(N), alto: new Array(N), mult: new Array(N), edif: [], hay: {}, lab: lzLab(server), haven: VD.antes ? VD.antes.haven : null, evita: VD.antes ? VD.antes.k.m.filter(m => m[3] == 'suelta').map(m => [m[1] * 16 + 16, m[2] * 16 + 16]) : [] }
   var tipos = {}, hx = 151, hz = 101, h = new Array(hx * hz), sp = lv.getSharedSpawnPos(), inicio = [sp.getX(), sp.getZ()], calc = null
+  g.lote = {}; g.cajas = []; if (VD.antes) VD.antes.k.m.forEach(m => { for (var a = 0; a < m[5]; a++) for (var b = 0; b < m[6]; b++) g.lote[(m[1] + a) + ',' + (m[2] + b)] = 1; var v = m[3] == 'suelta' ? VD_VEREDA : 5; g.cajas.push([m[1] * 16 - v, m[2] * 16 - v, (m[1] + m[5]) * 16 + v, (m[2] + m[6]) * 16 + v]) })
   g.calle = vdCalle(lv); VD.C = C; VD.g = g; VD.conEstacion = undefined; VD.conMuseo = undefined; VD.t0 = Date.now(); VD.ticks = 0; VD.usoTotal = 0; VD.peor = 0; VD.va = 0; VD.tiempos = {}
   C.luego([
     () => { VD.fase = 'biomas' },
@@ -41,8 +43,8 @@ function vdEmpieza(server) {
     () => { VD.fase = 'pueblos y caminos'; calc = vlHaz(g, inicio, VALLE_REF.historia, VALLE_REF.menores.length) },
     () => { calc.paso(); return calc.r != null },
     () => { VD.r = calc.r; vlSobreP(C, VD.r.pueblos, VD.r.caminos, VD.g, o => { VD.r.sobre = o }) },
-    () => { VD.usados = VD.usados || {}; for (var cu in (g.usadas || {})) VD.usados[cu] = VD.usados[cu] || 1;   // ninguna pieza grande se apoya en una calle por la que pasa una ruta impresa
-      VD.fase = 'plano de Larkin'; vdLarkin(C, lv, inf) },
+    () => { VD.usados = VD.usados || {}; for (var cu in (g.usadas || {})) VD.usados[cu] = 1; vdPasan(C) },   // ninguna pieza se apoya por donde pasa una ruta impresa: ni en su calle ni en el campo
+    () => { VD.fase = 'plano de Larkin'; vdLarkin(C, lv, inf) },
     () => { VD.fase = 'edificios'; C.luego(VD.r.lugares.map(l => () => vdReserva(lv, inf, l))) },
     () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && !l.f && !l.real && !l.p && inf) C.luego(vdPuertoLejos(lv, l)) }) },
     () => { VD.r.lugares.forEach(l => { if (!l.f && !l.real && !l.p && inf && (l.q == 'airfield' || l.q == 'prison')) C.luego(l.q == 'airfield' ? vdAerodromoLejos(lv, inf, l) : vdPrisionLejos(lv, inf, l)) }) },
@@ -273,6 +275,10 @@ function vdManzana(ca, x, z, w, d, orilla) {
   if (orilla) { var g = orilla == 'e' || orilla == 'o', p, q, li; for (p = 0; p < (g ? d : w); p++) { li = false; for (q = 0; q < (g ? w : d); q++) { var y = String(ca.getRoadType(g ? x + q : x + p, g ? z + p : z + q)); if (y == 'PRIMARY') return false; if (y == 'NONE') li = true } if (!li && p != 3) return false } return true }
   var i, j, t; for (i = 0; i < w; i++) for (j = 0; j < d; j++) { t = String(ca.getRoadType(x + i, z + j)); if (t != 'NONE' && (t == 'PRIMARY' || !((w > 3 && i == 3) || (d > 3 && j == 3)))) return false }
   return true
+}
+// los chunks que pisa una ruta: se marcan antes de elegir el sitio de los lugares
+function vdPasan(C) {
+  C.luego([C.partes(VD.r.caminos.length, 1, i => { vrMuestras(VD.r.caminos[i].p, 8).forEach(q => { for (var a = -4; a <= 4; a += 8) for (var b = -4; b <= 4; b += 8) { VD.usados[Math.floor((q[0] + a) / 16) + ',' + Math.floor((q[1] + b) / 16)] = 1 } }) })])
 }
 function vdReserva(lv, inf, l) {
   VD.usados = VD.usados || {}
