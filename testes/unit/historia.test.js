@@ -39,6 +39,36 @@ describe('datos', () => {
   })
 })
 
+// Los edificios propios contra las marcas: si uno cambia un mueble por otro, la historia quedaría en fila frente a la puerta sin avisar
+const LC = path.join(process.env.HIST_LC || path.join(H.raiz, 'pack/kubejs/data/apocalypse'), 'lostcities'), lc = (d, n) => JSON.parse(fs.readFileSync(path.join(LC, d, String(n).replace(/^.*:/, '') + '.json'), 'utf8'))
+function edificio(n) {
+  const B = {}, pal = {}, m = lc('multibuildings', n); lc('palettes', n).palette.forEach(e => { pal[e.char] = String(e.block || JSON.stringify(e.blocks)).split('[')[0] })
+  m.buildings.forEach((f, a) => f.forEach((id, b) => { let y0 = 0; lc('buildings', id).parts.forEach(p => { const s = lc('parts', p.part).slices; s.forEach((c, y) => c.forEach((l, z) => [...l].forEach((ch, x) => { const v = pal[ch]; if (v && v != 'minecraft:air') B[[a * 16 + x, y0 + y, b * 16 + z]] = v }))); y0 += s.length }) }))
+  return { B, w: m.buildings.length * 16, d: m.buildings[0].length * 16 }
+}
+const igual = (v, n) => v == n || v == n.replace('doomsday_decoration:', 'apocalypse:low_')
+const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', n + '.json'))
+describe('las marcas y los edificios del pack', () => {
+  const con = hayPieza('larkin_parada_0_1n') && hayPieza('estacion_tren')
+  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['mina', 'mina']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+    const { B, w, d } = edificio(n), L = H.lugares[lugar], [b, ax, ay, az] = L.ancla, lotes = []
+    assert.deepEqual([w, d], [...L.lote])
+    for (const k in B) if (igual(B[k], b)) { const [x, y, z] = k.split(',').map(Number); if (x == ax && z == az) lotes.push([y - ay, 0]); if (x == w - 1 - ax && z == d - 1 - az) lotes.push([y - ay, 1]) }
+    assert.equal(lotes.length, 1, 'referencia ' + b + ': ' + lotes.length)
+    const [y0, g] = lotes[0], en = q => [g ? w - 1 - Math.floor(q[0]) : Math.floor(q[0]), y0 + Math.floor(q[1]), g ? d - 1 - Math.floor(q[2]) : Math.floor(q[2])]
+    const macizo = v => v && !/(air|grass|carpet|grime|slab|sign|vine|mat|low_|rubble|phone|radio)/.test(v)
+    Object.values(H.marcas).filter(m => m.lugar == lugar && m.en).forEach(m => { const q = en(m.en); if (m.en[3]) assert.ok(B[q], m.id + ': no hay mueble en ' + q); assert.ok(!macizo(B[[q[0], q[1] + 1, q[2]]]), m.id + ': tapada en ' + q) })
+    Object.values(H.personas).forEach(p => p.esta.filter(e => e.lugar == lugar && e.en).forEach(e => { const q = en(e.en); assert.ok(!macizo(B[q]) && !macizo(B[[q[0], q[1] + 1, q[2]]]), p.id + ': dentro de una pared en ' + q); assert.ok(B[[q[0], q[1] - 1, q[2]]], p.id + ': sin piso en ' + q) }))
+    ;[...lista(L.puertas)].forEach(p => assert.equal(B[en(p.en)], 'minecraft:iron_door'))
+  })
+  for (const [lugar, n] of [['aceria', 'aceria'], ['hospital', 'hospital'], ['escuela', 'escuela'], ['puesto', 'puesto'], ['base', 'puesto'], ['gasolinera', 'pueblo_estacion_0_2n']]) test('cada marca de ' + lugar + ' encuentra su mueble', { skip: !(con && hayPieza(n)) && 'el edificio no está en el pack' }, () => {
+    const { B, w, d } = edificio(n), hay = new Set()
+    for (const k in B) { const [x, , z] = k.split(',').map(Number); if (Math.abs(x - w / 2) <= 26 && Math.abs(z - d / 2) <= 26) hay.add(B[k]) }
+    const falta = Object.values(H.marcas).filter(m => m.lugar == lugar && m.busca && ![...m.busca].some(b => [...hay].some(v => igual(v, b)))).map(m => m.id)
+    assert.deepEqual(falta, [])
+  })
+})
+
 // global.histLugar, sacada del archivo del juego y con lo mínimo alrededor
 function lugares(VD, guardado) {
   const f = path.join(H.raiz, 'pack/kubejs/server_scripts/historia_mundo.js')

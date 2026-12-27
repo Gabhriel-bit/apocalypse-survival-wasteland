@@ -29,6 +29,17 @@ mais 5 segundos. Zumbis que chegam perto somem, menos os que têm nome, os que n
 luta. A cena só começa com ele no chão, fora de luta, de veículo e de fogo. Se o cliente não responde, o servidor o solta sozinho.
 Nada do inventário nem do modo de jogo muda; se o jogo fechar no meio, não há o que restaurar.
 
+## A viagem de ônibus
+
+Os nove respiram, piscam, se olham e se seguram com a mão livre na curva; papéis, correias e malas acompanham as curvas e os buracos.
+Lá fora chove e a estrada enche aos poucos: carros e duas ambulâncias que saem do vale, placas, uma entrada com cancela e um cervo. Quem
+fica uns segundos quieto diante de alguém vê a câmera dar uma olhada pela janela; qualquer tecla a solta. O relógio dessa viagem está em
+`BUSV` (`cine_omnibus_guion.js`), e quem olha o quê, em `BUSM`: nunca mais de quatro cabeças ao mesmo tempo.
+
+Há duas qualidades. A máxima tem foco, poeira, reflexos e a luz de fora entrando pelas janelas. Se com a janela do jogo na frente a imagem
+fica abaixo de 28 quadros por segundo, passa sozinha à leve, com as mesmas pessoas e os mesmos acontecimentos.
+Malas, mochila, urso, jornal, rádio e xícara são os modelos dos mods instalados (`bus_cosas.json`); o que não existir não se desenha.
+
 ## The Tone
 
 O mundo se cala, tocam quatro notas e aparece o aviso da rede. Na nota grave os infectados a menos de 28 blocos freiam 1 segundo, viram
