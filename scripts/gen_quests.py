@@ -662,7 +662,7 @@ def main():
     qdir = os.path.join(out, 'chapters')
     os.makedirs(qdir, exist_ok=True)
     for f in os.listdir(qdir):
-        if f.endswith('.snbt'):
+        if f.endswith('.snbt') and f not in ('historia.snbt', 'secundarias.snbt'):      # esse sai de scripts/historia/genera.js
             os.remove(os.path.join(qdir, f))
     rdir = os.path.join(out, 'reward_tables')
     os.makedirs(rdir, exist_ok=True)

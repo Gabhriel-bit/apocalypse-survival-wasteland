@@ -2,7 +2,8 @@
 
 Na primeira entrada no mundo, cada jogador escolhe uma classe e gasta 3 pontos em extras. Os bônus são permanentes
 (continuam depois da morte), só ajudam (não há penalidade) e os itens iniciais saem uma vez só. Num mundo que já existia, quem
-não tem classe vê a tela no próximo login. Todo texto do jogo é em inglês.
+não tem classe vê a tela no próximo login. A partir da 26.12.8.0 a classe se escolhe no ônibus de abertura (docs/CINEMATICAS.md): a
+tela daqui abre depois dele, direto nos extras. Todo texto do jogo é em inglês.
 
 ## Classes
 

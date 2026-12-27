@@ -13,9 +13,9 @@ StartupEvents.registry('item', event => {
       .maxStackSize(16)
       .rarity(raridade)
       .tag('kubejs:projetos')
-      .tooltip('§7Technical blueprint recovered from the ruins.')
-      .tooltip('§bUnlocks: §f' + libera)
-      .tooltip('§8Not consumed by the recipe (also in AE2 autocrafting).')
+      .tooltip(Text.translate('apocalypse.objetos.technical_blueprint_recovered_from_the_ruins'))
+      .tooltip(Text.translate('apocalypse.objetos.unlocks', global.TR(libera)))
+      .tooltip(Text.translate('apocalypse.objetos.not_consumed_by_the_recipe_also'))
   }
   P('armas_t2', 'Tier 2 Guns', 'uncommon', 'Tier 2 Gunsmith Kit (tier 2 guns)')
   P('armas_t3', 'Tier 3 Guns', 'rare', 'Tier 3 Gunsmith Kit (tier 3 guns)')
@@ -33,9 +33,9 @@ StartupEvents.registry('item', event => {
     .maxStackSize(16)
     .rarity('uncommon')
     .tag('kubejs:projetos')
-    .tooltip('§7Technical blueprint recovered from the ruins.')
-    .tooltip('§bUnlocks: §fMonitoring Tower (automatic base defense)')
-    .tooltip('§8Not consumed by the recipe (also in AE2 autocrafting).')
+    .tooltip(Text.translate('apocalypse.objetos.technical_blueprint_recovered_from_the_ruins'))
+    .tooltip(Text.translate('apocalypse.objetos.unlocks_monitoring_tower_automatic_base_defense'))
+    .tooltip(Text.translate('apocalypse.objetos.not_consumed_by_the_recipe_also'))
 
   const K = (tier, raridade) => {
     event.create('kit_armeiro_t' + tier)
@@ -44,8 +44,8 @@ StartupEvents.registry('item', event => {
       .maxStackSize(64)
       .rarity(raridade)
       .tag('kubejs:kits_armeiro')
-      .tooltip('§7Jigs, springs and precision tools.')
-      .tooltip('§8Consumed: 1 per tier ' + tier + ' gun at the Gun Smith Table.')
+      .tooltip(Text.translate('apocalypse.objetos.jigs_springs_and_precision_tools'))
+      .tooltip(Text.translate('apocalypse.objetos.consumed_1_per_tier_gun_at', global.TR(tier)))
   }
   K(2, 'uncommon')
   K(3, 'rare')
