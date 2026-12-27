@@ -34,4 +34,19 @@ function vgEncima(k, x, z, borde) {
   if (vgAzar(x, z, 31) * 100 < g.papeles * 0.4) return vgAzar(x, z, 37) < 0.5 ? '@papeles[facing=north]' : '@volantes[facing=east]'
   return null
 }
-if (typeof module !== 'undefined') module.exports = { VG_REGION: VG_REGION, vgRuido: vgRuido, vgCual: vgCual, vgSuelo: vgSuelo, vgEncima: vgEncima }
+// ---------- la orilla de las rutas ----------
+// Una franja a cada lado, para saber en qué región se está sin mirar el mapa. Terreno y plantas del juego; los objetos son los de calle del pack
+// suelo: [bloque, desde qué valor del ruido, tamaño de la mancha]; plantas: [planta, cada cien]; cosas: [objeto, cada cien tramos de 16 bloques por lado]
+var VG_ORILLA = {
+  haven: { suelo: [['rooted_dirt', 0.62, 7], ['coarse_dirt', 0.7, 5]], plantas: [['tall_grass', 26], ['grass', 24], ['cornflower', 2], ['oxeye_daisy', 3]], cosas: [['sign_route_9', 5], ['power_pole_leaning', 3]], fila: 'frutal' },              // huertas abandonadas: frutales en fila y pasto alto
+  mills: { suelo: [['gravel', 0.42, 6], ['tuff', 0.5, 5], ['coarse_dirt', 0, 9]], plantas: [['dead_bush', 5]], cosas: [['dead_tree_1', 9], ['dead_tree_2', 7], ['dead_tree_3', 8], ['power_pole_damaged', 5], ['sign_route_9_bent', 3]], mancha: 'rust' },     // escoria y árboles muertos: no crece nada
+  landing: { suelo: [['mud', 0.34, 8], ['sand', 0.6, 7], ['packed_mud', 0.3, 5]], plantas: [['large_fern', 9], ['tall_grass', 3], ['fern', 5]], cosas: [['power_pole_fallen', 5], ['sign_route_9_fallen', 5], ['dead_tree_1', 3]], mancha: 'mud' },          // la creciente: barro, arena y matas altas
+  gap: { suelo: [['black_concrete_powder', 0.4, 6], ['cobbled_deepslate', 0.55, 4], ['gravel', 0.58, 7], ['coarse_dirt', 0.2, 9]], plantas: [['dead_bush', 3], ['fern', 4]], cosas: [['power_pole_stump', 5], ['sign_evacuation_bent', 4]], fila: 'tocon', mancha: 'coal' },  // carbón, piedra partida y tocones
+  ridge: { suelo: [['moss_block', 0.6, 5]], plantas: [['grass', 34], ['fern', 5], ['azure_bluet', 4]], cosas: [['sign_evacuation', 8], ['sign_route_9', 3]], fila: 'seto' }                                                              // jardines: césped crecido y setos sin podar
+}
+// el suelo de la orilla, o null si queda el que había. d: distancia al borde de la calzada; se deshace hacia afuera
+function vgTierra(k, x, z, d) { var l = VG_ORILLA[k].suelo, i, b = Math.max(0, d - 4) * 0.09; for (i = 0; i < l.length; i++) if (vgRuido(x, z, l[i][2], 91 + i) - b + (vgAzar(x, z, 97) - 0.5) * 0.12 > l[i][1]) return l[i][0]; return null }
+function vgPlanta(k, x, z, d) { var l = VG_ORILLA[k].plantas, n = vgAzar(x, z, 101) * 100 / (d > 5 ? 1.15 - (d - 5) * 0.3 : 1), i; for (i = 0; i < l.length; i++) { n -= l[i][1]; if (n < 0) return l[i][0] } return null }
+// el objeto de un tramo de ruta de un lado, o null: [objeto, dónde a lo largo (0 a 1), cuánto se aparta del borde, hacia dónde mira]
+function vgCosa(k, tramo, i, lado) { var l = VG_ORILLA[k].cosas, n = vgAzar(tramo * 7 + (lado > 0 ? 3 : 0), i, 103) * 100, j; for (j = 0; j < l.length; j++) { n -= l[j][1]; if (n < 0) return [l[j][0], vgAzar(i, tramo, 107 + lado), 2.5 + 3 * vgAzar(i, tramo, 109 + lado), Math.floor(vgAzar(i, tramo, 113 + lado) * 4)] } return null }
+if (typeof module !== 'undefined') module.exports = { VG_ORILLA: VG_ORILLA, vgTierra: vgTierra, vgPlanta: vgPlanta, vgCosa: vgCosa, VG_REGION: VG_REGION, vgRuido: vgRuido, vgCual: vgCual, vgSuelo: vgSuelo, vgEncima: vgEncima }
