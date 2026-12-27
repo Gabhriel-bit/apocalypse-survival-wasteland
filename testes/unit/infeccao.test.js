@@ -107,8 +107,8 @@ describe('startup_scripts/infeccao.js: lista no cliente', () => {
 })
 
 describe('startup_scripts/infeccao.js: espirais em primeira pessoa', () => {
-  const INFECTADO = 0x440002, VENENO = 0x4E9331, MISTURA = 0x496B19
-  const efeito = (id, cor) => ({ cor, getDescriptionId: () => id })
+  const INFECTADO = 0x440002, VENENO = 0x87A363, MISTURA = 0x655132      // os três medidos no jogo
+  const efeito = (id, cor, nivel, visivel) => ({ getDescriptionId: () => id, getEffect: () => ({ getColor: () => cor }), getAmplifier: () => nivel || 0, isVisible: () => visivel !== false })
   const INF = efeito('effect.hordes.infected', INFECTADO), VEN = efeito('effect.minecraft.poison', VENENO)
   const lista = l => ({ l, size: () => l.length, get: i => l[i], isEmpty: () => !l.length, add: e => l.push(e), iterator: () => { let i = 0; return { hasNext: () => i < l.length, next: () => l[i++] } } })
   // o jogador com os dados sincronizados: 1 é o ar (outro número), 10 a cor
@@ -124,7 +124,6 @@ describe('startup_scripts/infeccao.js: espirais em primeira pessoa', () => {
     m.servidor = real
     const J = {
       mc: { player: p, options: { getCameraType: () => ({ isFirstPerson: () => m.primeira }) }, getCameraEntity: () => m.camera || p },
-      Pocao: { getColor: c => (c.l.length > 1 ? MISTURA : c.l.length ? c.l[0].cor : assert.fail('a cor de uma lista vazia é azul no jogo')) },
       Lista: function () { return lista([]) }, Inteiro: { valueOf: n => ({ inteiro: n, valueOf: () => n }) }, Dado: function (id, serializer) { this.id = id; this.serializer = serializer }, Tipos: { INT: 'int' }
     }
     m.chega = cor => { m.dados[10] = m.servidor = cor }
@@ -143,6 +142,15 @@ describe('startup_scripts/infeccao.js: espirais em primeira pessoa', () => {
     const m = monta([INF, VEN], MISTURA)
     m.passa()
     assert.equal(m.dados[10], VENENO)
+  })
+  test('a conta da cor é a do jogo: o nível pesa e efeito sem partícula não entra', () => {
+    const cor = l => monta([], 0).s.infCorDe(lista(l))
+    assert.deepEqual([cor([]), cor([INF]), cor([INF, VEN]), cor([INF, efeito('x', 0x00FF00, 0, false)])], [0, INFECTADO, MISTURA, INFECTADO])
+    assert.equal(cor([efeito('a', 0xFF0000, 2), efeito('b', 0x0000FF, 0)]), 0xBF003F)
+  })
+  test('não chama PotionUtils.getColor: o KubeJS não sabe escolher entre as três e a correção não fazia nada no jogo', () => {
+    const t = require('fs').readFileSync(require('path').join(require('./ambiente').RAIZ, 'startup_scripts/infeccao.js'), 'utf8').replace(/\/\/.*/g, '')
+    assert.ok(!/PotionUtils|alchemy/.test(t))
   })
   test('sem infecção não toca em nada', () => {
     const m = monta([VEN], VENENO)

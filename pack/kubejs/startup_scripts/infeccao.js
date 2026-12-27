@@ -384,13 +384,25 @@ function infEspClasses() {
   if (INF.esp.j) return INF.esp.j
   INF.esp.j = {
     mc: Java.loadClass('net.minecraft.client.Minecraft').getInstance(),
-    Pocao: Java.loadClass('net.minecraft.world.item.alchemy.PotionUtils'),
     Lista: Java.loadClass('java.util.ArrayList'),
     Inteiro: Java.loadClass('java.lang.Integer'),
     Dado: Java.loadClass('net.minecraft.network.syncher.EntityDataAccessor'),
     Tipos: Java.loadClass('net.minecraft.network.syncher.EntityDataSerializers')
   }
   return INF.esp.j
+}
+
+// A cor das espirais, com a conta do próprio jogo: média dos efeitos visíveis, cada um valendo o seu nível; 0 = nenhuma.
+// PotionUtils.getColor não serve: existe para item, poção e lista, e o KubeJS recusa a chamada por não saber escolher
+function infCorDe(efeitos) {
+  var it = efeitos.iterator(), r = 0, g = 0, b = 0, n = 0
+  while (it.hasNext()) {
+    var e = it.next()
+    if (!e.isVisible()) continue
+    var c = Number(e.getEffect().getColor()), k = Number(e.getAmplifier()) + 1
+    r += k * (c >> 16 & 255); g += k * (c >> 8 & 255); b += k * (c & 255); n += k
+  }
+  return n == 0 ? 0 : Math.floor(r / n) << 16 | Math.floor(g / n) << 8 | Math.floor(b / n)
 }
 
 // a mesma cor, com folga de 1 por canal: o servidor soma os efeitos em outra ordem e pode arredondar diferente
@@ -418,12 +430,12 @@ function infEspirais(J) {
   if (!primeira && E.posta == null) return
   var dados = p.getEntityData(), outros = new J.Lista(), it = p.getActiveEffects().iterator(), e
   while (it.hasNext()) { e = it.next(); if (String(e.getDescriptionId()) != INF_EFEITO) outros.add(e) }
-  if (E.dado == null) E.dado = infDadoDaCor(J, dados, Number(J.Pocao.getColor(p.getActiveEffects())))
+  if (E.dado == null) E.dado = infDadoDaCor(J, dados, infCorDe(p.getActiveEffects()))
   if (E.dado == null) return
   var agora = dados.get(E.dado)
   if (E.posta == null || Number(agora) != E.posta) E.real = agora        // veio do servidor
   // Integer.valueOf: um número solto do Rhino chegaria como Double, e o jogo fecharia ao ler o dado
-  var sem = outros.isEmpty() ? 0 : Number(J.Pocao.getColor(outros))
+  var sem = infCorDe(outros)
   var quer = primeira ? J.Inteiro.valueOf(sem) : E.real
   E.posta = primeira ? sem : null
   if (Number(agora) != Number(quer)) dados.set(E.dado, quer)
