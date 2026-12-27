@@ -26,7 +26,7 @@ intSuite('gestos', c => [
     c.server.runCommandSilent('setblock -2 200 0 crafting_table')
     // anota o gesto e manda o pacote do mesmo jeito
     IG.original = gjsAvisa
-    gjsAvisa = (p, g) => { IG.visto.push(g == '' ? 'fim' : g); IG.original(p, g) }
+    gjsAvisa = (p, g, t) => { IG.visto.push(g == '' ? 'fim' : g); IG.original(p, g, t) }
   }],
   [10, () => { igToca(c, 0, 2); c.igual('porta avisa', igViu(c), 'open_door'); c.igual('e a porta abre', igAberto(c, 0, 2), 'true') }],
   [10, () => { igToca(c, 2, 2); c.igual('portão avisa', igViu(c), 'open_door'); c.igual('e o portão abre', igAberto(c, 2, 2), 'true') }],
@@ -36,6 +36,7 @@ intSuite('gestos', c => [
   [10, () => { igToca(c, -2, 0) }],
   [5, () => { c.v.p.closeContainer() }],
   [5, () => { c.igual('bancada não é móvel com itens', igViu(c), '') }],
+  [0, () => { global.herramientaMano(c.v.p, 'palanca', 100); c.igual('desmontar avisa quem olha', igViu(c), 'work_palanca'); global.herramientaMano(c.v.p, 'palanca', 0); c.igual('parar no meio avisa o fim', igViu(c), 'fim') }],
   [0, () => { igToca(c, -2, 2) }],
   [5, () => { c.igual('revista de novo', igViu(c), 'search'); c.v.n = intRenasce(c.server, 'BotGesto') }],
   [10, () => { c.igual('morrer com o baú aberto avisa o fim', igViu(c), 'fim') }],
