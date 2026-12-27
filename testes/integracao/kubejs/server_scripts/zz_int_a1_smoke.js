@@ -1,0 +1,66 @@
+// priority: -11
+// SÓ NO SERVIDOR DE TESTE. R1 Smoke Off Route 9 por todas sus salidas, sobre una casa y una parada de mentira.
+function ismPrepara(c, quien) {
+  ipCasa(c); ipLimpio(c); PS.fingeHorda = false
+  c.v.hl = global.histLugar; global.histLugar = (s, id) => id == 'parada' ? { x: IPX + 26, z: IPZ + 26, hay: true, zf: IPZ + 30 } : c.v.hl(s, id)
+  PS.finge = q => q == 'casa' ? { id: 'casa', x: IPX, z: IPZ } : null
+  c.v.lug = { odell: [PS.gente.odell.lugar], ruth: [PS.gente.ruth.lugar], dace: [PS.gente.dace.lugar] }; PS.gente.odell.lugar = []; PS.gente.dace.lugar = []; PS.gente.ruth.lugar = ['casa']
+  // techo sobre la parada de mentira, para que haya dónde poner las camas
+  c.server.runCommandSilent('fill ' + (IPX + 20) + ' ' + (IPY + 4) + ' ' + (IPZ + 20) + ' ' + (IPX + 32) + ' ' + (IPY + 4) + ' ' + (IPZ + 32) + ' oak_planks')
+  c.server.runCommandSilent('fill ' + (IPX - 6) + ' ' + (IPY + 1) + ' ' + (IPZ - 6) + ' ' + (IPX + 6) + ' ' + (IPY + 1) + ' ' + (IPZ - 6) + ' glass_pane')
+  intDia(c.server, 2, 2000)
+  ismCero(c); c.v.a = intBot(c.server, quien, IPX + 14, IPY, IPZ - 10); ismOlvida(c, c.v.a)
+}
+function ismCero(c) { hwPD(c.server).remove('m'); delete HW.mem.m }
+function ismOlvida(c, p) { var x = hwCtx(p); ['j:' + x.uuid, 'g:' + x.g].forEach(k => { hwPD(c.server).remove(k); delete HW.mem[k] }) }
+function ismFin(c, nombres) { global.histLugar = c.v.hl; ipDevuelve(c); nombres.forEach(n => intSai(c.server, n)); ismCero(c) }
+function ismHabla(c, p, id, agachado) { PS.habla(c.server, p, id, !!agachado); var v = PS.vivos[id]; if (v && v.habla) v.habla.t0 -= 100 }
+function ismHecho(p, k) { return SC.hecho(p, k) }
+function ismRuth(c) { return PS.dato(c.server, 'ruth') }
+function ismCura(c, p) { ismHabla(c, p, 'ruth'); p.give(Item.of('legendarysurvivaloverhaul:plaster')); ismHabla(c, p, 'ruth') }
+function ismElige(c, p, cual) { ismHabla(c, p, 'ruth'); hwCtx(p).pregunto -= 5000; ismHabla(c, p, 'ruth', cual == 1) }
+
+intSuite('smoke_larkin', c => [
+  [0, () => { ismPrepara(c, 'isma') }],
+  [70, () => { c.ok('ve el humo', ismHecho(c.v.a, 'smoke_see')); c.igual('Ruth está herida', ipPose('ruth'), 'hurt') }],
+  [5, () => { ismHabla(c, c.v.a, 'ruth'); c.ok('habla con Ruth', ismHecho(c.v.a, 'smoke_ruth')); ismHabla(c, c.v.a, 'ruth'); c.ok('sin férula no avanza', !ismHecho(c.v.a, 'smoke_splint')) }],
+  [5, () => { c.v.a.give(Item.of('legendarysurvivaloverhaul:plaster')); ismHabla(c, c.v.a, 'ruth'); c.ok('entablillada', ismHecho(c.v.a, 'smoke_splint')); c.igual('se lleva la férula', intConta(c.v.a, 'legendarysurvivaloverhaul:plaster'), 0) }],
+  [5, () => { ismElige(c, c.v.a, 0); c.igual('elige Larkin', SC.dato(c.v.a, 'smoke'), 'larkin') }],
+  [40, () => { c.igual('Ruth va con el jugador', ismRuth(c).sigue, String(c.v.a.uuid)); intLeva(c.v.a, IPX + 26, IPY, IPZ + 26) }],
+  // se corta a la mitad: el jugador sale y vuelve
+  [30, () => { intSai(c.server, 'isma'); c.v.a = intBot(c.server, 'isma', IPX + 26, IPY, IPZ + 26) }],
+  [500, () => {
+    c.ok('llegan aunque el jugador se desconecte', ismHecho(c.v.a, 'smoke_walk'), JSON.stringify(ismRuth(c))); c.igual('viven ahí', ismRuth(c).l, 'hogar'); c.igual('Caleb también', PS.dato(c.server, 'caleb').l, 'hogar')
+    var n = 0, x, z; for (x = 18; x <= 34; x++) for (z = 18; z <= 34; z++) if (String(c.level.getBlockState(new INT_BlockPos(IPX + x, IPY, IPZ + z)).getBlock().getId()) == 'minecraft:gray_bed') n++
+    c.igual('dos camas a la vista', n, 4); c.ok('premio una vez', intConta(c.v.a, 'minecraft:white_wool') == 6, intConta(c.v.a, 'minecraft:white_wool'))
+  }],
+  [0, () => { intDia(c.server, 3, 15000) }],
+  [420, () => { c.ok('duermen en sus camas', ipPose('ruth') == 'sleep' && ipPose('caleb') == 'sleep', ipPose('ruth') + ' ' + ipPose('caleb')) }],
+  [0, () => { ismFin(c, ['isma']) }]
+])
+intSuite('smoke_casa', c => [
+  [0, () => { ismPrepara(c, 'ismb') }],
+  [70, () => { ismCura(c, c.v.a) }],
+  [5, () => { ismElige(c, c.v.a, 1); c.igual('elige la casa', SC.dato(c.v.a, 'smoke'), 'casa'); ismHabla(c, c.v.a, 'ruth'); c.ok('sin tablas no', !ismHecho(c.v.a, 'smoke_fix')); c.v.a.give(Item.of('minecraft:oak_planks', 7)); c.v.a.give(Item.of('minecraft:birch_planks', 6)); ismHabla(c, c.v.a, 'ruth') }],
+  [40, () => {
+    c.ok('casa asegurada, con maderas mezcladas', ismHecho(c.v.a, 'smoke_fix')); c.igual('usa doce tablas', intConta(c.v.a, 'minecraft:oak_planks') + intConta(c.v.a, 'minecraft:birch_planks'), 1)
+    var n = 0, x; for (x = -6; x <= 6; x++) if (String(c.level.getBlockState(new INT_BlockPos(IPX + x, IPY + 1, IPZ - 6)).getBlock().getId()) == 'just_barricades:spruce_barricade') n++
+    c.igual('ventanas con barricada', n, 8); c.ok('Ruth se queda', ismRuth(c).l == 'casa' && !ismRuth(c).sigue && !ismRuth(c).herida)
+  }],
+  // un segundo jugador, solo, encuentra la casa ya cerrada
+  [0, () => { c.v.b = intBot(c.server, 'ismc', IPX + 10, IPY, IPZ - 12); ismOlvida(c, c.v.b) }],
+  [40, () => { ismHabla(c, c.v.b, 'ruth'); c.ok('el segundo jugador puede hablar con ella', ismHecho(c.v.b, 'smoke_ruth')); c.igual('una sola Ruth', ipCuerpos(c, 'ruth').length, 1) }],
+  [0, () => { ismFin(c, ['ismb', 'ismc']) }]
+])
+intSuite('smoke_abandono', c => [
+  [0, () => { ismPrepara(c, 'ismd') }],
+  [70, () => { ismCura(c, c.v.a); ismElige(c, c.v.a, 0) }],
+  [40, () => { c.ok('salen', !!ismRuth(c).sigue); intDia(c.server, 6, 2000) }],
+  [60, () => { c.ok('a los tres días vuelven a su casa', !ismRuth(c).sigue && ismRuth(c).l == 'casa', JSON.stringify(ismRuth(c))); c.ok('vivos los dos', !ismRuth(c).m && !PS.dato(c.server, 'caleb').m); ismHabla(c, c.v.a, 'ruth') }],
+  [40, () => { c.ok('y se puede retomar', !!ismRuth(c).sigue) ; PS.vivos.ruth.e.attack(c.v.a.damageSources().generic(), 90) }],
+  [30, () => { c.ok('Ruth muere', !!ismRuth(c).m); ismHabla(c, c.v.a, 'caleb'); intLeva(c.v.a, IPX + 26, IPY, IPZ + 26) }],
+  [400, () => { c.igual('Caleb llega solo a Larkin', PS.dato(c.server, 'caleb').l, 'hogar'); c.ok('sin premio por Ruth', intConta(c.v.a, 'minecraft:white_wool') == 0); ismFin(c, ['ismd']) }],
+  // nadie fue nunca
+  [20, () => { ismPrepara(c, 'isme'); intLeva(c.v.a, IPX + 600, IPY + 20, IPZ); intDia(c.server, 28, 2000) }],
+  [60, () => { c.ok('el día 28 ya no están, y no murió nadie', ismRuth(c).ida == 1 && ismRuth(c).por == 'se fueron'); c.ok('no se ofrece', !PS.hay(c.server, 'ruth')); c.ok('ni aparece en el libro', !ismHecho(c.v.a, 'smoke_see')); intDia(c.server, 1, 2000); ismFin(c, ['isme']) }]
+])

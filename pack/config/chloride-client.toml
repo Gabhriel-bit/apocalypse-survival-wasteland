@@ -135,8 +135,8 @@ lockedOptions = []
 [interface]
   # Interface and HUD tweaks
   # Hides the JEI/REI/EMI ingredient overlay until the search field is focused
-  hideJREMI = false
-  hideJREMIHint = false
+  hideJREMI = true
+  hideJREMIHint = true
   fontShadows = true
   fastLanguageReload = true
 
