@@ -5,8 +5,8 @@
 
 const CDES = {
   DUR: 30.3, on: false, t0: 0, textos: null, FOV: 58,
-  // Larkin de verdade: o servidor manda (cine_larkin.js). x, y, z: onde senta; g: para onde olha; e: -1 se o lote está espelhado; i: o lugar na fila; de: quantas pessoas de pé já existem no mundo
-  real: null, sabe: false, llego: 0, ESPERA: 8, FILAS: { X: [3, 6, 9, 12, 15, 18, 21, 24], Z: [6, 10, 14, 18, 22, 26], FRENTE: [26, -5], YO: 14, MAX: 18 }, filas: null,
+  // Larkin de verdade: o servidor manda (cine_larkin.js). x, y, z: onde senta; g: para onde olha; e: -1 se o lote está espelhado; i, j: onde senta, no desenho do lote; fx, fz: para onde olha, visto no desenho do lote; de: quantas pessoas de pé já existem no mundo
+  real: null, sabe: false, llego: 0, ESPERA: 8, FILAS: { X: [3, 6, 9, 12, 15, 18, 21, 24], Z: [6, 10, 14, 18, 22, 26], MAX: 18 }, filas: null,
   O: [7, 0, 12],                     // onde está sentado, na Larkin de The Last Watch. Só para os mundos em que esse lugar não existe
   GENTE: [['june', 0, -1.55, 0, 'escena'], ['odell', -1.45, -2.0, 14, 'pie'], ['abrigo', 0, 0, 180, 'escena']],      // quem, x, z, giro e animação
   // quem entra no mundo depois do primeiro dia não vê a June: Odell dá a água, e mais ninguém. O olhar não vai procurá-lo de pé
@@ -63,11 +63,11 @@ function cdFilas() {
   if (CDES.filas != null && CDES.filasDe == CDES.real) return CDES.filas
   CDES.filasDe = CDES.real
   var F = CDES.FILAS, r = CDES.real
-  if (r == null) { r = { i: 15, e: 1 }; F = { X: F.X, Z: F.Z, YO: F.YO, MAX: F.MAX, FRENTE: [1, 0] } }      // no cenário olha reto, sem virar para a torre
-  var n = Math.sqrt(F.FRENTE[0] * F.FRENTE[0] + F.FRENTE[1] * F.FRENTE[1]), fx = F.FRENTE[0] / n, fz = F.FRENTE[1] / n, l = []
+  if (r == null) r = { i: 15, j: 14, e: 1, fx: 1, fz: 0 }      // no cenário olha reto, sem virar para a torre
+  var fx = r.fx, fz = r.fz, l = []
   F.X.forEach(x => F.Z.forEach(z => {
-    var dx = x - r.i, dz = z - F.YO, a = (-dx * fz + dz * fx) * r.e, b = -(dx * fx + dz * fz)
-    if ((dx == 0 && dz == 0) || b > 1 || Math.pow(a, 2) + Math.pow(b + 1.55, 2) < 1.2 || Math.pow(a + 1.45, 2) + Math.pow(b + 2, 2) < 1) return
+    var dx = x - r.i, dz = z - r.j, a = (-dx * fz + dz * fx) * r.e, b = -(dx * fx + dz * fz)
+    if ((x == 15 && z == 14) || b > 1 || Math.pow(a, 2) + Math.pow(b + 1.55, 2) < 1.2 || Math.pow(a + 1.45, 2) + Math.pow(b + 2, 2) < 1) return
     var k = (x * 7 + z * 3) % 11
     l.push([a, b, (k - 5) * 1.4, 0.97 + 0.01 * (k % 7), k % 3, a * a + b * b])
   }))

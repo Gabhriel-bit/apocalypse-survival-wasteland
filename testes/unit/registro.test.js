@@ -114,6 +114,9 @@ test('prédio público: manda o cômodo do lugar, depois o lugar, e sem a funç�
   const T = C.regTabla
   assert.equal(T(R, 'cajonera', 'hospital', 'farmacia'), R.TABLA['cajonera|hospital.farmacia']); assert.equal(T(R, 'cajonera', 'hospital', 'rayos'), R.TABLA['cajonera|hospital'])
   assert.equal(T(R, 'alacena', 'comisaria', 'cocina'), R.TABLA['alacena|comisaria']); assert.equal(T(R, 'cajonera', '', 'dormitorio'), R.TABLA['cajonera|dormitorio'])
+  // só uma casa usa as linhas de 'casa': água do vaso e remédio da cama não saem num prédio, conhecido ou não
+  assert.equal(T(R, 'inodoro', '', 'bano'), R.TABLA['inodoro|casa']); assert.equal(T(R, 'colchon', '', 'dormitorio'), R.TABLA['colchon|casa.dormitorio'])
+  for (const l of ['hotel', 'bomberos', 'puerto', 'banco', 'lugar_novo']) { assert.ok(!('agua_sucia' in T(R, 'inodoro', l, 'bano'))); assert.ok(!('cura' in T(R, 'colchon', l, 'dormitorio'))) }
   const c = carrega(), visto = []; c.global.REG = { conta: { abre: 0, vacio: 0, celdas: 0 } }; c.Utils = { rollChestLoot: () => [] }; c.regElige = (a, tipo, cuarto, fin, azar, lugar) => { visto.push([lugar, cuarto, fin]); return null }
   c.regFinDe = () => 'saqueada'; c.regCuarto = () => 'cocina'
   c.regSaca({}, 0, 0, 0, 'cajonera')
@@ -142,7 +145,7 @@ function jogo(blocos, opc = {}) {
   const clica = n => { let parou = false; c.ev.clic({ hand: 'MAIN_HAND', player: p[n], server: srv, block: bloco(0, 0, 0), cancel: () => { parou = true } }); return parou }
   const clicaEm = (n, x, y, z) => { let parou = false; c.ev.clic({ hand: 'MAIN_HAND', player: p[n], server: srv, block: bloco(x, y, z), cancel: () => { parou = true } }); return parou }
   const passa = () => { let n = 0; while (fila.length && n++ < 200) fila.shift()() }
-  return { c, M, tag, sons, p, clica, clicaEm, passa, solto, quebra: n => c.ev.rompe({ block: bloco(0, 0, 0), server: srv, player: p[n] }), poe: n => c.ev.pone({ block: bloco(0, 0, 0), level, entity: p[n], server: srv }) }
+  return { bloco, srv, c, M, tag, sons, p, clica, clicaEm, passa, solto, quebra: n => c.ev.rompe({ block: bloco(0, 0, 0), server: srv, player: p[n] }), poe: n => c.ev.pone({ block: bloco(0, 0, 0), level, entity: p[n], server: srv }) }
 }
 const VAN = { '0,0,0': { id: 'doomsday_decoration:discardblackvan_1', p: { facing: 'north' } } }
 const CORPO = { '0,0,0': { id: 'doomsday_decoration:bodybag', p: { facing: 'north' } } }
@@ -184,6 +187,40 @@ test('móvel de jogador não dá saque, nem ao quebrar', () => {
   j.poe('A'); assert.equal(j.clica('B'), false); j.passa(); j.quebra('B')
   assert.equal(j.p.B.rolou.length, 0)
 })
+// ---- carros e móveis de mais de um bloco: o clique chega numa celda invisível do mod
+const CELDA = { id: 'doomsday_decoration:vehicle_collision' }, CELDAS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1], [1, 1, 2]]
+function grande(id, opc) {
+  const m = { '0,0,0': { id, p: { facing: 'north' } } }
+  for (const q of CELDAS) m[q.join(',')] = CELDA
+  const j = jogo(m, opc)
+  j.c.REG_DONOS = { pickOwner: (level, pos, quem) => { assert.ok(quem); return { getX: () => 0, getY: () => 0, getZ: () => 0 } } }
+  j.quebraEm = (n, x, y, z) => j.c.ev.rompe({ block: j.bloco(x, y, z), server: j.srv, player: j.p[n] })
+  return j
+}
+test('cada bloco revistável responde por qualquer celda, e só uma vez entre todas', () => {
+  const ids = Object.keys(R.TIPO).filter(i => R.TIPO[i] !== 'pista' && !i.endsWith('_bed'))
+  assert.ok(ids.length > 330)
+  ids.forEach((id, i) => {
+    const q = CELDAS[i % CELDAS.length], j = grande(id); j.p.A.x = q[0] + .5; j.p.A.z = q[2] + 2; j.p.A.y = q[1]      // ao lado da celda, às vezes longe do dono
+    assert.ok(j.clicaEm('A', ...q), id); j.passa(); assert.equal(j.p.A.abriu.length, 1, id + ' pela celda ' + q); j.p.A.abriu[0].tira()
+    const n = j.p.A.rolou.length
+    for (const o of [[0, 0, 0], ...CELDAS]) { j.p.B.x = o[0] + .5; j.p.B.y = o[1]; j.p.B.z = o[2] + 1; j.clicaEm('B', ...o); j.passa() }
+    assert.equal(j.p.B.rolou.length, 0, id); assert.equal(j.p.A.rolou.length, n)
+  })
+})
+test('dois na mesma hora, cada um numa ponta do carro: só um leva', () => {
+  const j = grande('doomsday_decoration:discardblackvan_1'); j.clicaEm('A', 1, 0, 0); j.clicaEm('B', -1, 0, 0); j.passa()
+  assert.equal(j.p.A.rolou.length + j.p.B.rolou.length, j.p.A.rolou.length || j.p.B.rolou.length); assert.equal(j.p.A.abriu.length + j.p.B.abriu.length, 1)
+})
+test('quebrar por uma celda dá o que havia, uma vez; o de um jogador, nada', () => {
+  let j = grande('doomsday_decoration:trashcan_4'); j.quebraEm('A', 1, 0, 0); assert.ok(j.solto.length > 0)
+  j = grande('doomsday_decoration:trashcan_4'); j.clicaEm('A', 1, 0, 0); j.passa(); j.p.A.abriu[0].tira(); const n = j.p.A.rolou.length; j.quebraEm('A', 0, 1, 0); assert.equal(j.p.A.rolou.length, n); assert.equal(j.solto.length, 0)
+  j = grande('doomsday_decoration:trashcan_4'); j.poe('A'); j.clicaEm('B', 1, 0, 0); j.passa(); j.quebraEm('B', 0, 1, 0); assert.equal(j.p.B.rolou.length, 0)
+})
+test('celda sem dono, ou de um bloco que não se revista: o clique segue para o jogo', () => {
+  const j = grande('doomsday_decoration:sandbag'); assert.equal(j.clicaEm('A', 1, 0, 0), false)
+  j.c.REG_DONOS = { pickOwner: () => null }; assert.equal(j.clicaEm('A', 1, 0, 0), false); j.quebraEm('A', 1, 0, 0); j.passa(); assert.equal(j.p.A.rolou.length, 0)
+})
 // ---- camas do jogo
 const CAMA = { '0,0,0': { id: 'minecraft:red_bed', p: { facing: 'east', part: 'foot', occupied: 'false' } }, '1,0,0': { id: 'minecraft:red_bed', p: { facing: 'east', part: 'head', occupied: 'false' } } }
 test('cama: as duas metades são uma só, não muda de bloco e o clique segue para o jogo', () => {
@@ -222,4 +259,13 @@ test('o que alguém deixa num móvel volta igual depois de reiniciar', () => {
   vm.runInContext('regNuevaCaja = () => CAJA', Object.assign(c, { CAJA: { setItem: (i, s) => { puso[i] = s }, addListener() { } } }))
   c.regCaja({ getServer: () => ({}) }, 1, 2, 3, null)
   assert.deepEqual(JSON.parse(JSON.stringify(puso)), [{ id: 'minecraft:bread', n: 3 }, { id: 'minecraft:iron_sword', n: 1, t: { Damage: 7 } }])
+})
+test('revistado quando ainda não tinha versão aberta: na versão nova não dá outra vez, só muda de aspecto', () => {
+  for (const sobra of [false, true]) {
+    const j = jogo({ '0,0,0': { id: 'doomsday_decoration:freezer', p: { facing: 'east' } } }); j.tag['vd|0,0,0'] = true
+    if (sobra) j.tag['d|0,0,0'] = [{ id: 'minecraft:bread', isEmpty: () => false }]
+    assert.ok(j.clica('A')); j.passa()
+    assert.equal(j.p.A.rolou.length, 0); assert.equal(j.p.A.abriu.length, sobra ? 1 : 0, 'o que ficou dentro continua lá')
+    assert.equal(j.M['0,0,0'].id, 'apocalypse:searched_freezer'); assert.equal('vd|0,0,0' in j.tag, false)
+  }
 })
