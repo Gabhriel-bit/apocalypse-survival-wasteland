@@ -47,7 +47,8 @@ function regFactor(R, fin, g) {
 }
 // tabela de um móvel, da mais precisa à mais geral. `lugar` vazio = uma casa
 function regTabla(R, tipo, lugar, cuarto) {
-  return lugar && (R.TABLA[tipo + '|' + lugar + '.' + cuarto] || R.TABLA[tipo + '|' + lugar]) || R.TABLA[tipo + '|' + cuarto] || R.TABLA[tipo]
+  lugar = lugar || 'casa'
+  return R.TABLA[tipo + '|' + lugar + '.' + cuarto] || R.TABLA[tipo + '|' + lugar] || R.TABLA[tipo + '|' + cuarto] || R.TABLA[tipo]
 }
 function regElige(R, tipo, cuarto, fin, azar, lugar) {
   var t = regTabla(R, tipo, lugar, cuarto), x = azar() * 1000

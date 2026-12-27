@@ -101,11 +101,9 @@ def le_matriz():
                 r['ABRE'][bloco(b)] = bloco(aberto)
     for l in s['tabela']:
         k, *v = l.split()
-        tipo, _, lugares = k.partition('|')      # tipo|a,b,c = a mesma linha para vários lugares
-        for k in ('%s|%s' % (tipo, x) for x in lugares.split(',')) if lugares else (tipo,):
-            if k in r['TABLA']:
-                sys.exit('ERRO: linha repetida: ' + k)
-            r['TABLA'][k] = {g: int(p) for g, p in zip(v[::2], v[1::2])}
+        if k in r['TABLA']:
+            sys.exit('ERRO: linha repetida: ' + k)
+        r['TABLA'][k] = {g: int(p) for g, p in zip(v[::2], v[1::2])}
     for l in s['baus']:
         k, _, v = l.partition(' = ')
         r['BAUS'][k] = v

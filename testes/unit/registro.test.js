@@ -114,6 +114,9 @@ test('prédio público: manda o cômodo do lugar, depois o lugar, e sem a funç�
   const T = C.regTabla
   assert.equal(T(R, 'cajonera', 'hospital', 'farmacia'), R.TABLA['cajonera|hospital.farmacia']); assert.equal(T(R, 'cajonera', 'hospital', 'rayos'), R.TABLA['cajonera|hospital'])
   assert.equal(T(R, 'alacena', 'comisaria', 'cocina'), R.TABLA['alacena|comisaria']); assert.equal(T(R, 'cajonera', '', 'dormitorio'), R.TABLA['cajonera|dormitorio'])
+  // só uma casa usa as linhas de 'casa': água do vaso e remédio da cama não saem num prédio, conhecido ou não
+  assert.equal(T(R, 'inodoro', '', 'bano'), R.TABLA['inodoro|casa']); assert.equal(T(R, 'colchon', '', 'dormitorio'), R.TABLA['colchon|casa.dormitorio'])
+  for (const l of ['hotel', 'bomberos', 'puerto', 'banco', 'lugar_novo']) { assert.ok(!('agua_sucia' in T(R, 'inodoro', l, 'bano'))); assert.ok(!('cura' in T(R, 'colchon', l, 'dormitorio'))) }
   const c = carrega(), visto = []; c.global.REG = { conta: { abre: 0, vacio: 0, celdas: 0 } }; c.Utils = { rollChestLoot: () => [] }; c.regElige = (a, tipo, cuarto, fin, azar, lugar) => { visto.push([lugar, cuarto, fin]); return null }
   c.regFinDe = () => 'saqueada'; c.regCuarto = () => 'cocina'
   c.regSaca({}, 0, 0, 0, 'cajonera')

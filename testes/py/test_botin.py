@@ -113,21 +113,19 @@ class Botin(unittest.TestCase):
         self.assertEqual([(x['min'], x['max']) for x in (p['rolls'], eco['functions'][0]['count'])], [(5, 10), (1, 3)])
 
     def test_moveis_novos_nao_mexem_nos_totais(self):
-        # o que conta nos totais só sai da cama do dormitório (descontado da cômoda) e do vaso das casas (descontado da cozinha)
+        # o que conta nos totais só sai da cama do dormitório (descontado da cômoda) e do vaso das casas (descontado da cozinha).
+        # os dois só nas linhas de 'casa': um prédio, com linhas próprias ou não, nunca as usa
         contam = BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria', 'cambio', 'herramienta', 'golpe', 'electro', 'electrico', 'luz', 'campo', 'escolar'}
         novos = set('inodoro lavabo banera cartelera diario colchon camilla balde peluche maniqui parrilla cortadora'.split())
         self.assertLessEqual(novos, set(R['TIPO'].values()))
         for k, v in R['TABLA'].items():
             if k.split('|')[0] in novos:
-                self.assertEqual(set(v) & contam, {'colchon|dormitorio': {'cura', 'golpe'}, 'inodoro': {'agua_sucia'}}.get(k, set()), k)
-        self.assertEqual(R['TABLA']['inodoro']['agua_sucia'], 50)
+                self.assertEqual(set(v) & contam, {'colchon|casa.dormitorio': {'cura', 'golpe'}, 'inodoro|casa': {'agua_sucia'}}.get(k, set()), k)
+        self.assertEqual(R['TABLA']['inodoro|casa']['agua_sucia'], 50)
         self.assertEqual({k: v['bebida'] for k, v in R['TABLA'].items() if k in ('heladera', 'alacena|cocina', 'escritorio', 'valija')},
                          {'heladera': 92, 'alacena|cocina': 55, 'escritorio': 21, 'valija': 50})
-        lugares = {k.split('|')[1].split('.')[0] for k in R['TABLA'] if re.match(r'(?!cofre|barril)\w+\|', k)} - set(gb.PISTA.values()) - {'dormitorio', 'lavadero'}
-        self.assertEqual([x for x in lugares if 'inodoro|' + x not in R['TABLA']], [])      # um prédio sem linha própria daria água
-        self.assertIn('colchon|bomberos', R['TABLA'])      # o dormitório dos bombeiros não tem a cômoda de onde se descontou
         self.assertLessEqual(R['TABLA']['cajonera|dormitorio']['cura'], 11)
-        self.assertLessEqual(R['TABLA']['colchon|dormitorio']['cura'], 14)
+        self.assertLessEqual(R['TABLA']['colchon|casa.dormitorio']['cura'], 14)
         self.assertEqual(sum(b.startswith('minecraft:') and b.endswith('_bed') for b in R['TIPO']), 16)
 
     def test_bau_vazio_so_ganha_coisa_de_pouco_valor(self):

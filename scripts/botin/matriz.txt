@@ -77,7 +77,8 @@ cortadora 28 7 block.iron_trapdoor.open 1 = mower
 
 [tabela]
 # cofre|x não é móvel: vira a tabela apocalypse:registro/cofre_x, de 4 rolagens (cofre|pista é a mochila pronta)
-# tipo[|lugar[.cômodo]]  grupo peso ...   pesos sobre 1000: o que falta é VAZIO. O jogo procura do mais preciso ao mais geral
+# tipo[|lugar[.cômodo]]  grupo peso ...   pesos sobre 1000: o que falta é VAZIO. O jogo procura do mais preciso ao mais geral;
+# o lugar "casa" é qualquer moradia: um prédio sem linha própria nunca a usa
 heladera  podrido 470 vajilla 60 bebida 92 lata 70
 alacena|cocina  vajilla 230 seco 100 lata 150 bebida 55 podrido 60
 alacena|dormitorio  papel 170 chucheria 190 trapo 230 abrigo 85 costurero 20 bala 23 arma_larga 9
@@ -521,8 +522,8 @@ papeles|iglesia  papel 230 capilla 230 oficina 30 libro 20
 perchero|iglesia  trapo 132 capilla 88 abrigo 90 cambio 40 costurero 8
 # móveis somados depois: o que conta nos totais aprovados (comida, bebida, cura, ferramenta, peça, bala, arma) foi descontado de outro móvel
 # a água suja do vaso só sai nas casas, e foi descontada da geladeira, do armário da cozinha, da mala e da escrivaninha
-inodoro  papel 140 limpieza 120 envase 40 agua_sucia 50
-inodoro|aceria,bomberos,clinica,comisaria,cuartel,deposito,escuela,estacion,estacion_tren,hospital,hotel,iglesia,laboratorio,local,puesto,supermercado,tienda  papel 140 limpieza 120 envase 40
+inodoro  papel 140 limpieza 120 envase 40
+inodoro|casa  papel 140 limpieza 120 envase 40 agua_sucia 50
 lavabo  limpieza 150 trapo 100 envase 50
 lavabo|hospital  descartable 190 limpieza 80 trapo 40
 lavabo|clinica  descartable 190 limpieza 80 trapo 40
@@ -532,8 +533,7 @@ cartelera  papel 260 ficha 160
 cartelera|escuela  papel 420
 diario  papel 480
 colchon  papel 110 trapo 100 monedas 30 pila 6
-colchon|dormitorio  papel 110 trapo 90 monedas 35 libro 20 pila 8 cura 14 golpe 3
-colchon|bomberos  papel 110 trapo 100 monedas 30 pila 6
+colchon|casa.dormitorio  papel 110 trapo 90 monedas 35 libro 20 pila 8 cura 14 golpe 3
 camilla  trapo 120 descartable 170 ficha 50
 balde  trapo 120 limpieza 110
 peluche  trapo 170
