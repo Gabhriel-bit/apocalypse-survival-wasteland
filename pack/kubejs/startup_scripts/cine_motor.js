@@ -39,7 +39,7 @@ if (Platform.isClientEnvironment()) {
   ForgeModEvents.onEvent('net.minecraftforge.client.event.RegisterShadersEvent', event => {
     try { cineShaders(event) } catch (e) { global.cineErro('shaders', e) }
   })
-  // com a cena aberta nenhuma outra tela a tapa (a escolha de classe de classes.js é pedida de novo sozinha)
+  // com a cena aberta nenhuma outra tela a tapa
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Opening', event => {
     try { if (global.cineAoAbrir) global.cineAoAbrir(event) } catch (e) { global.cineErro('abrir', e) }
   })
