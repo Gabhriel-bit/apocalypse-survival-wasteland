@@ -22,7 +22,7 @@ _e.loader.exec_module(gb)
 G, R = gb.le_grupos(), gb.le_matriz()
 
 BELICO = {g for g in G if g.startswith(('arma_', 'bala'))} | {'explosivo', 'accesorio'}
-COMER = {'lata', 'seco', 'golosina', 'racion', 'huerta', 'bebida', 'agua', 'caliente'}
+COMER = {'lata', 'seco', 'golosina', 'racion', 'huerta', 'bebida', 'agua', 'agua_sucia', 'caliente'}
 MEDICO = {'cura', 'venda', 'quirurgico', 'estimulante'}
 NUNCA = {'heladera': BELICO | {'metal', 'chatarra', 'herramienta', 'combustible', 'papel'}, 'horno': BELICO | MEDICO | {'herramienta', 'combustible', 'papel'},
          'botiquin': BELICO | COMER | {'metal', 'herramienta'}, 'lavarropas': BELICO | COMER | MEDICO, 'cafetera': BELICO | MEDICO,
@@ -83,7 +83,7 @@ class Botin(unittest.TestCase):
 
     def test_cada_lugar_guarda_o_que_e_dele(self):
         for lugar, seus in PROPRIO.items():
-            linhas = [v for k, v in R['TABLA'].items() if k.split('|')[-1].split('.')[0] == lugar]
+            linhas = [v for k, v in R['TABLA'].items() if k.split('|')[-1].split('.')[0] == lugar and not k.startswith('inodoro|')]      # o vaso é igual em todo prédio
             self.assertGreater(len(linhas), 5, lugar)
             seu, geral = (sum(v.get(g, 0) for v in linhas for g in gs) for gs in (seus.split(), ('papel', 'trapo', 'chucheria')))
             self.assertGreater(seu, geral, lugar)
@@ -113,13 +113,18 @@ class Botin(unittest.TestCase):
         self.assertEqual([(x['min'], x['max']) for x in (p['rolls'], eco['functions'][0]['count'])], [(5, 10), (1, 3)])
 
     def test_moveis_novos_nao_mexem_nos_totais(self):
-        # banheiro, camas, quadros e o resto: o que conta nos totais só sai da cama do dormitório, e foi descontado da cômoda
+        # o que conta nos totais só sai da cama do dormitório (descontado da cômoda) e do vaso das casas (descontado da cozinha)
         contam = BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria', 'cambio', 'herramienta', 'golpe', 'electro', 'electrico', 'luz', 'campo', 'escolar'}
         novos = set('inodoro lavabo banera cartelera diario colchon camilla balde peluche maniqui parrilla cortadora'.split())
         self.assertLessEqual(novos, set(R['TIPO'].values()))
         for k, v in R['TABLA'].items():
             if k.split('|')[0] in novos:
-                self.assertEqual(set(v) & contam, {'cura', 'golpe'} if k == 'colchon|dormitorio' else set(), k)
+                self.assertEqual(set(v) & contam, {'colchon|dormitorio': {'cura', 'golpe'}, 'inodoro': {'agua_sucia'}}.get(k, set()), k)
+        self.assertEqual(R['TABLA']['inodoro']['agua_sucia'], 50)
+        self.assertEqual({k: v['bebida'] for k, v in R['TABLA'].items() if k in ('heladera', 'alacena|cocina', 'escritorio', 'valija')},
+                         {'heladera': 92, 'alacena|cocina': 55, 'escritorio': 21, 'valija': 50})
+        lugares = {k.split('|')[1].split('.')[0] for k in R['TABLA'] if re.match(r'(?!cofre|barril)\w+\|', k)} - set(gb.PISTA.values()) - {'dormitorio', 'lavadero'}
+        self.assertEqual([x for x in lugares if 'inodoro|' + x not in R['TABLA']], [])      # um prédio sem linha própria daria água
         self.assertIn('colchon|bomberos', R['TABLA'])      # o dormitório dos bombeiros não tem a cômoda de onde se descontou
         self.assertLessEqual(R['TABLA']['cajonera|dormitorio']['cura'], 11)
         self.assertLessEqual(R['TABLA']['colchon|dormitorio']['cura'], 14)
