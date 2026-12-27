@@ -1,0 +1,30 @@
+{
+  "name": "Guardar suas coisas",
+  "icon": "minecraft:chest",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Uma base arrumada salva sua vida: quando o alarme toca, você sabe onde está a munição.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "No começo",
+      "text": "$(li)$(l)Um baú pra cada coisa:$() comida, remédios, armas, materiais.$(li)$(l)O que você usa com pressa,$() perto da saída: munição, bandagens e água."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tudo num lugar só",
+      "text": "O Controlador de Armazenamento, do Sophisticated Storage, junta baús e barris desse mod.$(li)1. $(l)Coloque um ao lado do outro,$() encostados.$(li)2. $(l)Ponha o controlador$() encostado em um deles."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Botão direito com um item$() e ele vai pro lugar certo.$(li)$(l)Dois cliques do botão direito$() guardam tudo o que você carrega e já está guardado ali.$(br2)Baús e barris comuns não se conectam."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Cuidado com os dois cliques: se houver uma arma guardada, a que você carrega também entra.$()"
+    }
+  ]
+}
