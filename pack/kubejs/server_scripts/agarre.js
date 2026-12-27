@@ -2,9 +2,10 @@
 // Agarre con mordida, de frente: un infectado común, en vez de pegar, agarra. Números en agarre_regla.js; dibujo en client_scripts/agarre_cliente.js.
 // Después de muerte.js (prioridad 1000), que decide quién está en el piso. Los dos se hablan por global y cada uno funciona sin el otro.
 // No se le cambia nada al jugador (ni velocidad ni efectos): si algo falla, no queda nada que deshacer. Sin nadie agarrado no hay trabajo por tick.
-const AGA = { de: {}, zombi: {}, libre: {}, prot: {}, pantalla: {}, tick: 0, morde: false, azar: () => Math.random() }
+const AGA = { de: {}, zombi: {}, sale: [], libre: {}, prot: {}, pantalla: {}, tick: 0, morde: false, azar: () => Math.random() }
 global.AGA = AGA
 const AGA_QUIEN = { 'minecraft:zombie': 1, 'minecraft:zombie_villager': 1, 'minecraft:husk': 1, 'hordes:zombie_player': 1, 'hordes:husk_player': 1 }
+const AGA_Vec = Java.loadClass('net.minecraft.world.phys.Vec3')
 const AGA_Inf = Platform.isLoaded('infectados') ? { M: Java.loadClass('apocalypse.infectados.Miembros'), D: Java.loadClass('apocalypse.infectados.Datos') } : null
 
 function agaU(p) { return String(p.getUuid()) }
@@ -63,8 +64,9 @@ function agaFin(u, como) {
   agaAvisa(g, como)
   if (como == 'suelta') {
     g.z.potionEffects.add('minecraft:slowness', AGR.ATURDE, 9, false, false); g.z.setTarget(null)
-    g.z.knockback(0.35, -g.dx, -g.dz)
+    AGA.sale.push({ z: g.z, dx: g.dx, dz: g.dz, t: 0 })
   }
+  if (como == 'mordido' && g.z.isAlive()) g.z.potionEffects.add('minecraft:slowness', 10, 9, false, false)       // termina de tragar antes de volver a andar
   if (como == 'suelta' || como == 'mate') { AGA.prot[u] = AGA.tick + AGR.ATURDE; g.p.displayClientMessage(agaTx('loose').green(), true) }
 }
 function agaPaso(u) {
@@ -74,7 +76,7 @@ function agaPaso(u) {
   x = Number(p.getX()) - g.x; zz = Number(p.getZ()) - g.zz; d = x * x + zz * zz
   if (d > AGR.LEJOS * AGR.LEJOS || Math.abs(Number(p.getY()) - g.y) > AGR.LEJOS) return agaFin(u, 'corta')       // lo movió otra cosa: un comando, una explosión, una caída
   if (d > 0.09) p.teleportTo(g.x, Number(p.getY()), g.zz)
-  w = Math.min(1, (AGA.tick - g.ini) / AGR.LLEGA); d = g.d + (AGR.DIST - g.d) * w * w * (3 - 2 * w)
+  d = g.d + (AGR.DIST - g.d) * AGR.curva((AGA.tick - g.ini) / AGR.LLEGA)
   z.getNavigation().stop(); z.teleportTo(g.x + g.dx * d, Number(p.getY()), g.zz + g.dz * d)
   z.getLookControl().setLookAt(Number(p.getX()), Number(p.getEyeY()), Number(p.getZ()), 90, 90)        // con la entidad, KubeJS no sabe cuál de las formas elegir
   if (g.muerde >= 0) {
@@ -88,6 +90,14 @@ function agaPaso(u) {
   if (w == 'muerde') { g.muerde = AGA.tick; agaAvisa(g, 'muerde'); return }
   if (AGA.tick % 4 == 0) { d = AGR.barra(Math.max(g.toques / AGR.TOQUES, g.aperta ? g.sosten / AGR.SOSTIENE : 0), 20); p.displayClientMessage(agaTx1('free', Text.keybind('key.jump')).append(' ').append(Text.yellow(d[0])).append(Text.darkGray(d[1])), true) }
 }
+// el empujón: con move() se frena en las paredes
+function agaSale(s) {
+  var d = AGR.EMPUJA * (AGR.curva((s.t + 1) / AGR.SALE) - AGR.curva(s.t / AGR.SALE))
+  s.t++
+  if (!s.z.isAlive() || s.z.isRemoved()) return false
+  s.z.move('self', new AGA_Vec(s.dx * d, 0, s.dz * d))
+  return s.t < AGR.SALE
+}
 // la mordida es un golpe del zombi: The Hordes hace la misma tirada de infección que con cualquier otro
 function agaMuerde(g) {
   g.mordio = true; agaSuena(g, 'minecraft:entity.generic.eat', 0.6)
@@ -96,6 +106,7 @@ function agaMuerde(g) {
 }
 ServerEvents.tick(event => {
   AGA.tick++
+  if (AGA.sale.length) try { AGA.sale = AGA.sale.filter(agaSale) } catch (e) { AGA.sale = []; console.error('[agarre] empujón: ' + e) }
   for (var u in AGA.de) {
     try { agaPaso(u) } catch (e) { console.error('[agarre] ' + e); try { agaFin(u, 'corta') } catch (x) { delete AGA.de[u]; AGA.zombi = {} } }        // pase lo que pase, queda libre
   }

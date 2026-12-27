@@ -8,14 +8,14 @@ function mundo(extra) {
   const srv = { players: [], sons: [], runCommandSilent: c => srv.sons.push(c), getTickCount: () => w.t, overworld: () => ({ getDayTime: () => hora }) }
   const nivel = d => ({ d, isClientSide: () => false, getDimension: () => d }), over = nivel('minecraft:overworld'), nether = nivel('minecraft:the_nether')
   const ser = o => Object.assign({ _id: id++, level: over, x: 0, y: 64, z: 0, vivo: true, fora: false, server: srv, getId() { return this._id }, getX() { return this.x }, getY() { return this.y }, getZ() { return this.z }, isAlive() { return this.vivo }, isRemoved() { return this.fora },
-    teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z }, isPassenger: () => false, isLiving: () => true, distanceToEntitySqr(q) { return (this.x - q.x) ** 2 + (this.y - q.y) ** 2 + (this.z - q.z) ** 2 } }, o)
+    teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z }, move(m, v) { if (this.parede && this.z + v.z > this.parede) return; this.x += v.x; this.z += v.z }, isPassenger: () => false, isLiving: () => true, distanceToEntitySqr(q) { return (this.x - q.x) ** 2 + (this.y - q.y) ** 2 + (this.z - q.z) ** 2 } }, o)
   const zumbi = (x, z, o) => ser(Object.assign({ x, z, type: 'minecraft:zombie', alvo: 1, lento: 0, isPlayer: () => false, isBaby: () => false, persistentData: { contains: () => false }, getNavigation: () => ({ stop() {} }), getLookControl: () => ({ setLookAt() {} }), setTarget(a) { this.alvo = a }, knockback() { this.empurrao = true }, potionEffects: null }, o))
   const jogador = (nome, x, z, o) => {
     const p = ser(Object.assign({ x, z, username: nome, yaw: 0, vida: 20, msgs: [], invulnerableTime: 0, containerMenu: 1, inventoryMenu: 1, getUuid: () => nome, isPlayer: () => true, isCreative: () => false, isSpectator: () => false, isSleeping: () => false, isBlocking: () => false, isInWater: () => false, onGround: () => true, getYaw() { return this.yaw }, getEyeY() { return this.y + 1.6 },
       sendData(c, d) { this.msgs.push(d.a) }, displayClientMessage() {}, damageSources: () => ({ mobAttack: z => fonte(z) }), attack(f, n) { if (!golpe(this, f)) { this.vida -= n; if (this.vida <= 0) this.vivo = false } } }, o)); srv.players.push(p); return p
   }
   const fonte = z => ({ getActual: () => z, getImmediate: () => z })
-  const ctx = Object.assign({ console: { error: e => erros.push(String(e)), log() {} }, global: {}, Platform: { isLoaded: () => false }, NBT: { i: n => n }, Text: { translate: txt, keybind: txt, yellow: txt, darkGray: txt }, Java: { loadClass: () => ({}) } }, extra)
+  const ctx = Object.assign({ console: { error: e => erros.push(String(e)), log() {} }, global: {}, Platform: { isLoaded: () => false }, NBT: { i: n => n }, Text: { translate: txt, keybind: txt, yellow: txt, darkGray: txt }, Java: { loadClass: () => class { constructor(x, y, z) { Object.assign(this, { x, y, z }) } } } }, extra)
   ;['ServerEvents', 'EntityEvents', 'NetworkEvents', 'ItemEvents', 'BlockEvents', 'PlayerEvents'].forEach(g => { ctx[g] = ouve(g) })
   vm.createContext(ctx); vm.runInContext(le('server_scripts/agarre_regla.js') + '\n' + le('server_scripts/agarre.js') + '\nthis.PUEDE = agaPuede', ctx)
   const AGA = ctx.global.AGA, AGR = ctx.global.AGR; AGA.azar = () => 0
@@ -52,6 +52,9 @@ test('nem em cena, nem com tela aberta, nem no chão, nem antes do primeiro enco
   for (const [n, x] of Object.entries(casos)) { const w = mundo(x); assert.equal(w.ctx.PUEDE(w.jogador('ana', 0, 0), w.zumbi(0, 1.4)), false, n) }
   const w = mundo({ penFalta: () => false, PEN: { ate: { ana: 20 } } }), p = w.jogador('ana', 0, 0), z = w.zumbi(0, 1.4); w.t = 20; assert.ok(w.ctx.PUEDE(p, z), 'passado o segundo de espera, sim')
   w.tecla(p, true, 'pantalla'); assert.equal(w.ctx.PUEDE(p, z), false, 'com tela'); w.tecla(p, false, 'pantalla'); assert.ok(w.ctx.PUEDE(p, z))
+})
+test('ao soltar, o zumbi sai empurrado 38 cm em 7 ticks e para na parede', () => {
+  for (const parede of [0, 0.8]) { const { w, p, z } = agarrado(); z.parede = parede; w.passa(20); assert.ok(Math.abs(z.z - 0.68) < 1e-9); w.ctx.global.agaDe(p); for (let i = 0; i < 12; i++) { w.tecla(p, true); w.tecla(p, false); w.passa(2) } w.passa(12); livre(w, p); assert.ok(parede ? z.z <= parede && z.z > 0.68 : Math.abs(z.z - 1.06) < 1e-9, String(z.z)); assert.equal(w.AGA.sale.length, 0) }
 })
 test('12 toques soltam sem dano, o zumbi fica tonto e há 20 s de descanso', () => {
   const { w, p, z } = agarrado(); for (let i = 0; i < 12; i++) { assert.ok(w.ctx.global.agaDe(p)); w.tecla(p, true); w.tecla(p, false); w.passa(3) }

@@ -8,6 +8,7 @@ import apocalypse.infectados.Miembros;
 import apocalypse.infectados.Pose;
 import apocalypse.infectados.Quien;
 import apocalypse.infectados.Tipos;
+import apocalypse.infectados.Toma;
 import apocalypse.infectados.Tumba;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -61,11 +62,13 @@ final class RenderInfectado {
         Cliente.Golpeado h = Cliente.GOLPES.get(e); if (h != null) { float t = (e.tickCount + pt - h.tick) / 20f; if (t >= 0 && t < h.clip.segundos) p.suma(h.clip, t / h.clip.segundos, 1); }
         boolean grandes = !suelo && viva && Tipos.brazosGrandes(per.oficio); float[] gg = grandes ? Estado.gesto(e, pt) : null; if (grandes) p.abreBrazos(Pose.abiertos(Vida.mezcla(a.vueloA, a.vuelo, pt), Math.max(ma[0], gg[1]), Tipos.separa(per.oficio)));
         float su = Vida.mezcla(vi.sustoA, vi.susto, pt); if (su > .02f) { p.gira(pecho, -12 * su, 0); p.gira(cuello, -10 * su, 0); }
+        Toma to = suelo ? null : Agarre.de(e); float ag = to == null ? 0 : to.pon(p, e.tickCount + pt);
         if (cae) { if (!suelo) { float w = Math.min(1, tc * 6); w = w * w * (3 - 2 * w); p.mezcla(caida, tc, w, -1); Tumba.pon(p, per, cual, tc, w); } }
-        else { float yaw = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) - Vida.mezcla(vi.giraA, vi.gira, pt)), pitch = Mth.lerp(pt, e.xRotO, e.getXRot()), ay = Vida.mezcla(vi.yawA, vi.yaw, pt), ap = Vida.mezcla(vi.pitchA, vi.pitch, pt); if (Math.abs(ay) > Math.abs(yaw)) yaw = ay; pitch += ap; yaw = -vi.espejo * Mth.clamp(yaw, -75, 75); pitch = Mth.clamp(pitch, -40, 40); p.gira(pecho, 0, yaw * .15f); p.gira(cuello, pitch * .3f, yaw * .35f); p.gira(cabeza, pitch * .4f, yaw * .4f); }
+        else { float yaw = Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) - Vida.mezcla(vi.giraA, vi.gira, pt)), pitch = Mth.lerp(pt, e.xRotO, e.getXRot()), ay = Vida.mezcla(vi.yawA, vi.yaw, pt), ap = Vida.mezcla(vi.pitchA, vi.pitch, pt); if (Math.abs(ay) > Math.abs(yaw)) yaw = ay; pitch += ap; yaw = -vi.espejo * Mth.clamp(yaw, -75, 75) * (1 - ag); pitch = Mth.clamp(pitch, -40, 40) * (1 - ag); p.gira(pecho, 0, yaw * .15f); p.gira(cuello, pitch * .3f, yaw * .35f); p.gira(cabeza, pitch * .4f, yaw * .4f); }
         boolean pisa = !suelo && !cae, tumba = !suelo && cae; if (pisa || tumba) p.raiz[1] += (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc; p.resuelve(junta, per.rigida); if (patas) { float[] g = cae ? null : Estado.gesto(e, pt); p.apoya(per.nivel[1], true); p.manos(per, faseP, enc, vue, mue, g == null ? 0 : g[1], g == null ? 1 : g[2]); }
         if (tumba) a.cae(p, per, cual.equals("muere_frente"), tc - (cual.equals("muere_atras") ? .24f : .05f), Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt, vi.corre);
-        if (pisa) a.piernas(p, per, Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt);
+        float cad = ag > 0 ? p.m[7] : 0; if (pisa) a.piernas(p, per, Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt);
+        if (pisa && ag > 0) Toma.piernas(p, per, ag, cad);
         if (pisa && grandes && (per.oficio.equals("_mutante") || gg[0] == 1 && gg[1] > 0)) { p.punos(per, (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc); } return p;
     }
 
