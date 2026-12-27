@@ -16,8 +16,14 @@ function notaGuarda(server) {
   if (!d.contains('notas')) d.put('notas', {})
   return d.getCompound('notas')
 }
+// uma página por chave: <chave>.note.p1, p2... (startup_scripts/notas_paginas.js conta quantas). Se a conta falhar, o texto inteiro numa página só, como antes
+function notaChaves(chave) {
+  var k = 'apocalypse.place.' + chave + '.note', p = null
+  try { p = global.notaPaginas(chave) } catch (e) { console.error('[notas] páginas de ' + chave + ': ' + e) }
+  return p == null ? [k] : p.en_us.map((x, i) => k + '.p' + (i + 1))
+}
 function notaLivro(chave) {
-  return Item.of('minecraft:written_book', '{apoc_nota:"' + chave + '",title:"Note",author:"",resolved:1b,pages:[\'{"translate":"apocalypse.place.' + chave + '.note"}\'],display:{Name:\'{"translate":"apocalypse.place.' + chave + '.title","italic":false}\'}}')
+  return Item.of('minecraft:written_book', '{apoc_nota:"' + chave + '",title:"Note",author:"",resolved:1b,pages:[' + notaChaves(chave).map(k => '\'{"translate":"' + k + '"}\'').join(',') + '],display:{Name:\'{"translate":"apocalypse.place.' + chave + '.title","italic":false}\'}}')
 }
 // só conta, testado sem o jogo: que papel sai do móvel (x, y, z), já em coordenadas da peça. dado(chave) e inteiro(x, y, z) perguntam ao mundo; conta(chave) soma um e devolve quantos já foram
 function notaEscolhe(lotes, x, y, z, dado, inteiro, conta) {
