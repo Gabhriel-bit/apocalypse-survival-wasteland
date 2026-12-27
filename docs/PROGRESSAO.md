@@ -218,6 +218,35 @@ Fases novas `apoc_dia120` e `apoc_dia200`:
 - dia 120+: brute, rotten mutant, spitter, blister e zombie_player à noite (0,12/s, até 24, 8 por jogador);
 - dia 200+: mutantes grandes e Immortal (0,04/s, até 6, 2 por jogador). Teto de hostis 190.
 
+O Zombie Brute só nasce fora da horda desde o dia 21, o mesmo dia em que entra nela (`spawn.json`; o In Control nega
+enquanto o dia é menor que `maxdaycount`).
+
+### Armas dos infectados (`armas_dos_infectados.js`)
+
+Quem sai armado continua sendo decidido pelo Improved Mobs (metade dos infectados) e, nos prédios infestados, também pelo
+Lost Souls. O script troca só o que eles levam, na rua e nos prédios, conforme o dia. Em % dos armados:
+
+| Desde o dia | Na mão | Dano que a arma soma, em média |
+|---|---|---|
+| 0 | nada (o Undead Miner conserva a picareta) | — |
+| 2 | pá de madeira 25, pá de pedra 30, pé de cabra 30, machado de madeira 15 | 3,2 |
+| 10 | pá de pedra 20, pé de cabra 30, machado de madeira 15, machado de pedra 10, pá de ferro 15, picareta de ferro 10 | 4,2 |
+| 21 | pé de cabra 25, machado de pedra 15, pá de ferro 20, picareta de ferro 10, faca 15, machado de ferro 15 | 5,3 |
+| 42 | pé de cabra 15, pá de ferro 15, picareta de ferro 5, faca 25, machado de ferro 35, pá de diamante 5 | 5,8 |
+| 70 | pé de cabra 10, pá de ferro 15, faca 25, machado de ferro 35, pá de diamante 8, machado de diamante 7 | 6,1 |
+| 120 | pé de cabra 8, pá de ferro 10, faca 25, machado de ferro 30, pá de diamante 9, machado de diamante 14, pá de netherite 4 | 6,3 |
+| 200 | pé de cabra 5, pá de ferro 10, faca 20, machado de ferro 25, pá de diamante 10, machado de diamante 20, pá de netherite 5, machado de netherite 5 | 6,5 |
+
+Antes, o Improved Mobs somava uns 6 em todos os dias, com espadas de diamante e machados de netherite desde o dia 0. No alto
+do script ficam a tabela (`ARM_DIAS`), os ataques à distância (`ARM_DISTANCIA_DIA`) e a outra mão (`ARM_OUTRA_MAO_DIA`).
+Não se troca o que o infectado recolheu do chão, o que leva um jogador transformado nem, desde o dia 2, a arma dos minibosses
+do Apotheosis.
+
+### Primeiro encontro (`primeiro_encontro.js`)
+
+Uma vez por jogador em cada mundo: o primeiro infectado que o persegue a até 7 blocos rosna, e por um segundo nenhum infectado
+o fere. Um golpe que chegue antes do rosnado não conta. Fica guardado em `apoc_primeiro` (persistentData do servidor).
+
 ## Tier do mundo (`tier_mundo.js`)
 
 `tier = max(tier pelo dia, tier pelo progresso)`.
