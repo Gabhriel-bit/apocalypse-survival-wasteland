@@ -162,14 +162,14 @@ function vrRampa(lv, cx, cz, ci, sigue) {
   var lado = null, l, i = 0, y, reja = []; try { lado = ci.getStreetSlopeDirection() } catch (e) { if (!VR.sinRampa) { VR.sinRampa = 1; console.error('ruta sin rampas: ' + e) } }
   if (!lado) return sigue
   l = vnCuna(String(lado)); y = vnPiso(Number(ci.getCityLevel()))
-  var alto = {}, col = [], ancho = String(lado).charAt(0) == 'X' ? 1 : 0, a, b, n = 0; l.forEach(c => { alto[c[0] + ',' + c[1]] = Math.max(alto[c[0] + ',' + c[1]] || 0, c[2]) })
+  var alto = {}, col = [], ancho = String(lado).charAt(0) == 'X' ? 1 : 0, a, b, n = 0, m, q, v, k, g, z; l.forEach(c => { alto[c[0] + ',' + c[1]] = Math.max(alto[c[0] + ',' + c[1]] || 0, c[2]) })
   for (a = 0; a < 16; a++) for (b = 3; b <= 12; b++) col.push(ancho ? [a, b] : [b, a])
   return () => {
-    for (var m = 0; m < 40 && i < l.length; m++, i++) { var c = l[i], h, p = new VR_Pos(cx * 16 + c[0], y + c[2], cz * 16 + c[1]); h = lv.getBlockState(p); var ar = vrArbol(h); if (!ar && !h.canBeReplaced() && (c[3] == 'reja' || String(h.getBlock().getId()) != 'minecraft:iron_bars')) continue; lv.setBlock(p, vrBloque(VR_RAMPA[c[3]]), ar ? 3 : 18); if (c[3] == 'reja') reja.push(p) }
+    for (m = 0; m < 40 && i < l.length; m++, i++) { var c = l[i], h, p = new VR_Pos(cx * 16 + c[0], y + c[2], cz * 16 + c[1]); h = lv.getBlockState(p); var ar = vrArbol(h); if (!ar && !h.canBeReplaced() && (c[3] == 'reja' || String(h.getBlock().getId()) != 'minecraft:iron_bars')) continue; lv.setBlock(p, vrBloque(VR_RAMPA[c[3]]), ar ? 3 : 18); if (c[3] == 'reja') reja.push(p) }
     if (i < l.length) return false
     // y el paso libre por encima: cuatro bloques, o el tronco entero. Avisa a los vecinos: así el resto de la copa se seca sola
     for (m = 0; m < 12 && n < col.length; m++, n++) {
-      var q = col[n], v = y + (alto[q[0] + ',' + q[1]] || 0) + 1, k, g, z; for (k = 0; k < 30; k++) { z = new VR_Pos(cx * 16 + q[0], v + k, cz * 16 + q[1]); g = lv.getBlockState(z); a = vrArbol(g); if (k >= 4 && !(a && /_log$/.test(String(g.getBlock().getId())))) break; if (a) lv.setBlock(z, vrBloque('minecraft:air'), 3) }
+      q = col[n]; v = y + (alto[q[0] + ',' + q[1]] || 0) + 1; for (k = 0; k < 30; k++) { z = new VR_Pos(cx * 16 + q[0], v + k, cz * 16 + q[1]); g = lv.getBlockState(z); a = vrArbol(g); if (k >= 4 && !(a && /_log$/.test(String(g.getBlock().getId())))) break; if (a) lv.setBlock(z, vrBloque('minecraft:air'), 3) }
     }
     if (n < col.length) return false
     if (reja.length) { vrUne(lv, reja); reja = [] }
