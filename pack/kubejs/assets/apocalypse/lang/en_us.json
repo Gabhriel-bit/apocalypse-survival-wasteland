@@ -1134,7 +1134,7 @@
   "apocalypse.quest.projeto_lazaro.vacinas.title": "Vaccines at scale",
   "apocalypse.quest.referencia.armas.desc": "T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier.",
   "apocalypse.quest.referencia.armas.title": "Gun tiers",
-  "apocalypse.quest.referencia.clima.desc": "Each season lasts 21 days: three hordes. It changes the temperature and the harvest. Rain soaks and chills you, but zombies hear 25% less, and 45% less in a thunderstorm. In winter it snows. Tornadoes are rare and do not rip up blocks.",
+  "apocalypse.quest.referencia.clima.desc": "Each season lasts 21 days: three hordes. It changes the temperature and the harvest. Rain soaks and chills you, but zombies hear 25%% less, and 45%% less in a thunderstorm. In winter it snows. Tornadoes are rare and do not rip up blocks.",
   "apocalypse.quest.referencia.clima.title": "Weather and seasons",
   "apocalypse.quest.referencia.curva.desc": "Every zombie that spawns gains health, damage and armor from the day: until day 150, +10%% health and +5%% damage every 10 days; after that, +4%% and +2%% every 10 days until day 400 (+250%% health, +125%% damage, +12 armor). Champions elites get more common and stronger with the days (up to 30%% on day 300). Floor per chapter: after chapter 2, zombies spawn at least as strong as on day 20; 3 = day 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.",
   "apocalypse.quest.referencia.curva.title": "Difficulty",
