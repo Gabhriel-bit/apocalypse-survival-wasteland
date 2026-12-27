@@ -177,6 +177,8 @@ S.mira.furnace_left|[Cold. Swept one last time. The broom is gone.]|[Frío. Barr
 S.mira.anvil_1|[A rag over the anvil, so it won't ring.]|[Un trapo sobre el yunque, para que no suene.]|[Um pano sobre a bigorna, pra não fazer barulho.]
 S.mira.anvil_2|[Your nail is still here. Somebody hung it on the wall.]|[Tu clavo sigue aquí. Alguien lo colgó en la pared.]|[Seu prego continua aqui. Alguém pendurou na parede.]
 S.mira.clock|[The station clock. Three minutes past midnight.]|[El reloj de la estación. Tres minutos pasada la medianoche.]|[O relógio da estação. Meia-noite e três.]
+S.mira.lund_door|[Iron door, locked. Captain Lund kept the key. She also kept a diary.]|[Puerta de hierro, con llave. La llave la tenía la capitana Lund. También llevaba un diario.]|[Porta de ferro, trancada. A chave ficava com a capitã Lund. Ela também tinha um diário.]
+S.mira.lund_key|[The key was in the diary, marking her page.]|[La llave estaba en el diario, marcando la página.]|[A chave estava no diário, marcando a página.]
 S.mira.platform_1|[Reflective vests, in formation, facing the door.]|[Chalecos reflectantes, en formación, mirando a la puerta.]|[Coletes refletivos, em formação, virados para a porta.]
 S.mira.platform_2|[Twelve vests, folded. You didn't fold them.]|[Doce chalecos, doblados. No los doblaste tú.]|[Doze coletes, dobrados. Não foi você quem dobrou.]
 S.mira.mics_2|[One microphone faces the room now.]|[Ahora hay un micrófono que mira hacia la sala.]|[Agora um microfone está virado para a sala.]

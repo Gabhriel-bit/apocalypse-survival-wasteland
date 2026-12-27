@@ -42,7 +42,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Olhe a estação.$() Fora de época, as plantações crescem mais devagar. Passe o cursor sobre as sementes pra ver quando crescem melhor."
+      "text": "$(li)$(l)Olhe a estação.$() Fora de época, as plantações crescem mais devagar. Passe o cursor sobre as sementes pra ver quando crescem melhor.$(li)$(l)Uma estação dura 21 dias:$() três hordas.$(li)$(l)A chuva te molha e te esfria.$() Debaixo de um teto você seca."
     },
     {
       "type": "patchouli:text",
