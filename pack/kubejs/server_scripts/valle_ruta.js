@@ -131,10 +131,11 @@ function vrColumna(tr, tipos, x, z, mas) {
 }
 // dónde cruza un camino los bloques del eje de la vía: { bloque: altura de la calzada en el medio del cruce }. Si el camino va a lo largo de la vía no es un cruce
 function vrCruces(l) {
-  var ix = vrIndice(VD.r.caminos), ti = VD.r.caminos.map(c => c.t), o = {}, de = -1, y = [], i, k, c, m, j, ca = {}; vdViaCalles().forEach(q => { if (q[3]) ca[q[0] + ',' + q[1]] = vnPiso(q[2]) + 1 })
+  var ix = vrIndice(VD.r.caminos), ti = VD.r.caminos.map(c => c.t), o = {}, de = -1, y = [], i, k, c, m, j, ca = {}; vdViaCalles().forEach(q => { ca[q[0] + ',' + q[1]] = q[3] ? vnPiso(q[2]) + 1 : null })
   for (i = 0; i <= l.length; i++) {
-    m = null; if (i < l.length && ix[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)]) for (k = -2; k <= 2; k += 2) { c = ix[Math.floor((l[i][0] + k * l[i][3]) / 16) + ',' + Math.floor((l[i][1] + k * l[i][2]) / 16)]; c = c && vrColumna(c, ti, l[i][0] + k * l[i][3], l[i][1] + k * l[i][2]); if (c && c[1] <= VR_ANCHO[c[0]]) m = c }
-    if (i < l.length && !m) { k = ca[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)]; if (k !== undefined) m = [0, 0, k] }      // una calle de la ciudad que cruza
+    m = null; var cu = i < l.length ? ca[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)] : null      // en una ciudad la ruta no se construye: lo que se cruza es la calle
+    if (i < l.length && cu === undefined && ix[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)]) for (k = -2; k <= 2; k += 2) { c = ix[Math.floor((l[i][0] + k * l[i][3]) / 16) + ',' + Math.floor((l[i][1] + k * l[i][2]) / 16)]; c = c && vrColumna(c, ti, l[i][0] + k * l[i][3], l[i][1] + k * l[i][2]); if (c && c[1] <= VR_ANCHO[c[0]]) m = c }
+    if (cu) m = [0, 0, cu]
     if (m) { if (de < 0) de = i; y.push(Math.round(m[2]) - 1); continue }
     if (de >= 0 && y.length <= 24) for (j = de; j < i; j++) o[j] = y[y.length >> 1]
     de = -1; y = []

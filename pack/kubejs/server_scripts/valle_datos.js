@@ -694,7 +694,7 @@ function vdViaAlto() {
   var v = VD.r.via, k = VD.r.larkin, l, ix, ti, fijo = {}, i, c; if (!v) return
   l = vvCeldas(v.p); ix = vrIndice(VD.r.caminos); ti = VD.r.caminos.map(q => q.t); for (i = 0; i <= 5; i++) fijo[i] = vnPiso(k.via) + 1
   var ciu = {}; vdViaCalles().forEach(q => { ciu[q[0] + ',' + q[1]] = vnPiso(q[2]) + 1 }); l.forEach((q, n) => { var y = ciu[Math.floor(q[0] / 16) + ',' + Math.floor(q[1] / 16)]; if (y !== undefined) fijo[Math.round(n / 16)] = y })
-  l.forEach((q, n) => { if (n < 96) return; c = ix[Math.floor(q[0] / 16) + ',' + Math.floor(q[1] / 16)]; c = c && vrColumna(c, ti, q[0], q[1]); if (c && c[1] < 1) fijo[Math.round(n / 16)] = c[2] })
+  l.forEach((q, n) => { if (n < 96 || ciu[Math.floor(q[0] / 16) + ',' + Math.floor(q[1] / 16)] !== undefined) return; c = ix[Math.floor(q[0] / 16) + ',' + Math.floor(q[1] / 16)]; c = c && vrColumna(c, ti, q[0], q[1]); if (c && c[1] < 1) fijo[Math.round(n / 16)] = c[2] })
   // el tren: el primer lugar donde el piso queda parejo de punta a punta, que un vagón no puede ir en una cuesta
   var cruda = v.h, cruces = vrCruces(l), ys; v.h = vvPerfil(cruda, fijo); c = vdTren(l, v.h, ix, ti, cruda); if (!c) return
   for (var n = 0; n < c.length; n++) {
