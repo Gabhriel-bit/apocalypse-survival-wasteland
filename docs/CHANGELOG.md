@@ -87,6 +87,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   ele fica mais lento, e sem um antebraço bate mais fraco. O sangue se reduz ou desliga em `config/infectados-client.toml`, e o
   servidor pode desligar a perda de partes em `config/infectados-common.toml` (#102).
 - War Drone: os rotores aceleram de verdade ao ligar, e o robô se inclina para onde voa (#131).
+- Prédio infestado: os avisos saem no idioma de cada jogador e dizem que é preciso limpar o prédio para abrir os baús. Ao clicar num
+  baú trancado aparece quantos infectados faltam.
 - Mirar na cara do zumbi conta como tiro na cabeça também com o corpo novo. Em troca, ele enxerga de um pouco mais baixo e pode
   não ver por cima de algo de um metro e meio (#142).
 
