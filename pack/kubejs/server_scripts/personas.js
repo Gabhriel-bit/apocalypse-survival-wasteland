@@ -39,7 +39,7 @@ PS.lugar = (server, cual, pueblo) => {
   if (PS.finge) return PS.finge(cual)              // solo las pruebas
   if (typeof VD == 'undefined' || !VD.r) return null
   var l = null, c = String(cual), p = pueblo ? VD.r.pueblos[pueblo] : null, m = 1e18
-  if (c.charAt(0) == '@') { l = VD.r.pueblos[c.substring(1)]; return l ? { id: c, x: Math.round(l.x), z: Math.round(l.z) } : null }
+  if (c.charAt(0) == '@') { l = VD.r.pueblos[c.substring(1)]; return l ? { id: c, x: Math.round(l[0]), z: Math.round(l[1]) } : null }   // los pueblos son [x, z]
   if (c.charAt(0) == '#') {                      // '#uso:n': la pieza n de ese uso en el plano de Larkin
     if (!VD.r.larkin) return null
     p = c.substring(1).split(':'); l = VD.r.larkin.m.filter(q => q[3] == p[0])[Number(p[1] || 0)]
@@ -50,7 +50,7 @@ PS.lugar = (server, cual, pueblo) => {
     if (!vlHay(q)) return
     if (c.charAt(0) != '?') { if (q.id == c) l = q; return }
     if (q.q != c.substring(1)) return
-    e = p ? Math.pow(q.x - p.x, 2) + Math.pow(q.z - p.z, 2) : 0; if (e < m) { m = e; l = q }
+    e = p ? Math.pow(q.x - p[0], 2) + Math.pow(q.z - p[1], 2) : 0; if (e < m) { m = e; l = q }
   })
   return l ? { id: String(l.id), x: Math.round(l.x), z: Math.round(l.z) } : null
 }
