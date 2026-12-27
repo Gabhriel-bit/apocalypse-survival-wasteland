@@ -223,3 +223,12 @@ test('o que alguém deixa num móvel volta igual depois de reiniciar', () => {
   c.regCaja({ getServer: () => ({}) }, 1, 2, 3, null)
   assert.deepEqual(JSON.parse(JSON.stringify(puso)), [{ id: 'minecraft:bread', n: 3 }, { id: 'minecraft:iron_sword', n: 1, t: { Damage: 7 } }])
 })
+test('revistado quando ainda não tinha versão aberta: na versão nova não dá outra vez, só muda de aspecto', () => {
+  for (const sobra of [false, true]) {
+    const j = jogo({ '0,0,0': { id: 'doomsday_decoration:freezer', p: { facing: 'east' } } }); j.tag['vd|0,0,0'] = true
+    if (sobra) j.tag['d|0,0,0'] = [{ id: 'minecraft:bread', isEmpty: () => false }]
+    assert.ok(j.clica('A')); j.passa()
+    assert.equal(j.p.A.rolou.length, 0); assert.equal(j.p.A.abriu.length, sobra ? 1 : 0, 'o que ficou dentro continua lá')
+    assert.equal(j.M['0,0,0'].id, 'apocalypse:searched_freezer'); assert.equal('vd|0,0,0' in j.tag, false)
+  }
+})
