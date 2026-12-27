@@ -44,4 +44,13 @@ function vnRuta(usa, calle, natural, fijo) {
   l.forEach(d => { var a = g[d], n = Math.floor((a.hi + a.lo + 1) / 2); n = a.f !== null ? a.f : Math.max(0, Math.min(8, a.fh, Math.max(a.fl, n))); a.m.forEach(m => { if (m[3] === null && m[2] != n) o.push([m[0], m[1], n]) }) })
   return o
 }
-if (typeof module !== 'undefined') module.exports = { vnRuta: vnRuta, vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }
+// Lo mismo para las calles de Larkin. vnReparte deja un nivel de diferencia entre manzanas vecinas, pero el cambio caía en el cruce, donde no hay rampa: quedaba un escalón de 6 bloques. Las calles que cruzan la vía no se tocan.
+// v: el nivel de cada manzana, 'a,b'; piezas: [x, z, ancho, fondo] en chunks desde el centro; entra(x, z): dentro de la ciudad. Devuelve { 'x,z': nivel } de las calles que cambian
+function vnLarkin(v, piezas, R, entra, via) {
+  var usa = {}, lote = {}, o = {}, x, z, n = (a, b) => { var h = v[Math.floor(a / 4) + ',' + Math.floor(b / 4)]; return h === undefined ? null : h }
+  piezas.forEach(p => { for (var i = 0; i < p[2]; i++) for (var j = 0; j < p[3]; j++) lote[(p[0] + i) + ',' + (p[1] + j)] = 1 })
+  for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) if ((x % 4 == 0 || z % 4 == 0) && entra(x, z) && !lote[x + ',' + z]) usa[x + ',' + z] = 1
+  vnRuta(usa, (a, b) => usa[a + ',' + b] === 1, n, (a, b) => via && a == 4 * VN_VIA + 3 && b % 4 == 0 ? n(a, b) : null).forEach(q => { o[q[0] + ',' + q[1]] = q[2] })
+  return o
+}
+if (typeof module !== 'undefined') module.exports = { vnRuta: vnRuta, vnLarkin: vnLarkin, vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }

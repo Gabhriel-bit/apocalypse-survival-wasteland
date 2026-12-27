@@ -1,5 +1,5 @@
 // A rota impressa dentro das cidades: sem degraus de 12 blocos ou mais, num vale de mentira (apoio_mapa.js)
-const { test } = require('node:test'), as = require('node:assert/strict'), { servidor } = require('./apoio_mapa.js')
+const { test } = require('node:test'), as = require('node:assert/strict'), { servidor, lee } = require('./apoio_mapa.js')
 test('a rua por onde passa a rota não tem degraus, e cada mudança de nível cai onde o Lost Cities põe uma rampa', () => {
   const { vnRuta } = require('../../pack/kubejs/server_scripts/a_valle_nivel.js'), calle = (x, z) => !(x & 3) || !(z & 3)
   // regras do Lost Cities: um nível, em linha reta, sem cruzamento em nenhum dos dois chunks e com outro igual de cada lado
@@ -32,4 +32,14 @@ test('cada prédio impresso das outras cidades fica no nível das ruas em volta,
   const antes = desnivel(servidor({ relieve: lomas, edificios })), hoy = desnivel(s); as.ok(antes.filter(q => q[1].length > 1).length > 3, 'o terreno do teste é plano'); as.deepEqual(hoy.filter(q => q[1].length != 1), []); console.log('# prédios no nível ' + hoy.length + ', antes em outro nível ' + antes.filter(q => q[1].length > 1).length + ', chunks ' + r.niv.length + ', ' + JSON.stringify(r.niv).length + ' letras')
   const cortes = q => { const inf = q.getLostInfo(), n = k => inf.getChunkInfo(...k).getCityLevel(); let m = 0; for (const k in usa) { const [x, z] = k.split(',').map(Number); for (const b of [[x + 1, z], [x, z + 1]]) if (usa[b.join()] && Math.abs(n([x, z]) - n(b)) > 1) m++ } return m }
   as.equal(cortes(s), 0); as.equal(new Set(r.niv.map(q => q[0] + ',' + q[1])).size, r.niv.length, 'um chunk com dois níveis'); const o = servidor({ relieve: lomas, edificios, pd: s.pd }); o.da('carga', {}); o.tick(5); as.deepEqual(o.errores, []); as.deepEqual(desnivel(o), hoy); as.equal(cortes(o), 0)
+})
+test('as ruas de Larkin sobem e descem por rampas no meio do quarteirão, as que cruzam a via não mudam, e um mundo antigo continua como nasceu', () => {
+  const o = { ciudad: ['ciudad_datos', 'ciudad'].map(n => lee(`server_scripts/${n}.js`)).concat('global.ciudadAvenidas = () => [3, 5]'), edificios: new Proxy({}, { get: () => [3, 3] }), solaEnElCampo: true, avenidas: [3, 5], relieve: (x, z) => 10 + 20 * Math.sin(x / 90) + 14 * Math.cos(z / 70) }, s = servidor(o); s.v('vdNace(Utils.server.overworld())'); const k = s.v('VD.antes.k'); as.ok(k.v && k.rampas == 1)
+  const [cx, cz] = k.c, lote = {}, usa = {}; k.m.forEach(m => { for (let i = 0; i < m[5]; i++) for (let j = 0; j < m[6]; j++) lote[(m[1] + i) + ',' + (m[2] + j)] = 1 })
+  for (let x = cx - 19; x <= cx + 19; x++) for (let z = cz - 19; z <= cz + 19; z++) if ((x - cx) ** 2 + (z - cz) ** 2 <= 19 * 19 + 40 && (!((x - cx) & 3) || !((z - cz) & 3)) && !lote[x + ',' + z]) usa[x + ',' + z] = 1
+  const inf = s.getLostInfo(), n = (x, z) => inf.getChunkInfo(x, z).getCityLevel(), viejo = (x, z) => k.v[Math.floor((x - cx) / 4) + ',' + Math.floor((z - cz) / 4)], cr = (x, z) => !((x - cx) & 3) && !((z - cz) & 3)
+  const mira = f => { let c = 0, sin = 0; for (const q in usa) { const [x, z] = q.split(',').map(Number); for (const [a, b] of [[1, 0], [0, 1]]) { if (!usa[(x + a) + ',' + (z + b)]) continue; const p = f(x, z), h = f(x + a, z + b); if (p == h) continue; c++; as.ok(Math.abs(p - h) < 2, 'degrau em ' + q); if (cr(x, z) || cr(x + a, z + b) || !usa[(x - a) + ',' + (z - b)] || !usa[(x + 2 * a) + ',' + (z + 2 * b)] || f(x - a, z - b) != p || f(x + 2 * a, z + 2 * b) != h) sin++ } } return [c, sin] }
+  const a = mira(viejo), h = mira(n); console.log('# Larkin, mudanças de nível e quantas sem rampa: antes ' + a + ', agora ' + h); as.ok(a[1] > 30 && h[1] < a[1] / 5)
+  for (let b = -4; b <= 4; b++) as.equal(n(cx - 9, cz + 4 * b), k.v['-3,' + b], 'cruzamento da via ' + b); for (const m of k.m) if (m[3] != 'suelta') as.equal(n(m[1] + 1, m[2] + 1), viejo(m[1] + 1, m[2] + 1), m[0])
+  s.v('VD.antes.k.rampas = 0'); const l = s.v('vdNivelLista(Utils.server.overworld(), VD.antes.k)'); l.forEach(q => as.equal(q[1], 71 + 8 * viejo(q[0].x, q[0].z)))
 })

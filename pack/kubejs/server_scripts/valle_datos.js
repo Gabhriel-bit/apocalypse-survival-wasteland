@@ -429,11 +429,12 @@ function vdZonas(C, lv, inf) {
 function vdNiveles(lv, k) {
   var pv = vdPerfil(lv), dim = pv.getType(), n = Math.ceil((global.CIUDAD_RADIO || 289) / 64), r
   r = vnReparte(global.ciudadManzanas(k.c).map(m => [Number(m.a), Number(m.b), Number(m.w || 3), Number(m.d || 3), String(m.uso)]), -n, n - 1, (a, b) => { var s = 0, i, j; for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) s += Number(pv.getHeightmap(new VD_CC(dim, k.c[0] + 4 * a + i, k.c[1] + 4 * b + j)).getHeight()); return s / 16 })
-  k.v = r.m; k.via = r.via
+  k.v = r.m; k.via = r.via; k.rampas = 1
 }
 function vdNivelLista(lv, k) {                                   // [chunk, altura] de todo el círculo de la ciudad
-  var dim = vdPerfil(lv).getType(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), o = [], x, z, n
-  for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { n = k.v[Math.floor(x / 4) + ',' + Math.floor(z / 4)]; if (n !== undefined && x * x + z * z <= R * R + 40) o.push([new VD_CC(dim, k.c[0] + x, k.c[1] + z), vnAlto(n)]) }
+  var dim = vdPerfil(lv).getType(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), o = [], x, z, n, entra = (a, b) => a * a + b * b <= R * R + 40
+  var ca = k.rampas ? vnLarkin(k.v, k.m.map(m => [m[1] - k.c[0], m[2] - k.c[1], m[5], m[6]]), R, entra, k.via !== null && k.via !== undefined) : {}   // un mundo de antes sigue como nació
+  for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { n = ca[x + ',' + z]; if (n === undefined) n = k.v[Math.floor(x / 4) + ',' + Math.floor(z / 4)]; if (n !== undefined && entra(x, z)) o.push([new VD_CC(dim, k.c[0] + x, k.c[1] + z), vnAlto(n)]) }
   VD.nivelP = vdPerfil(lv); return o
 }
 // Lost Cities olvida a los 5 minutos lo que nadie usa: se repasa cada 100 segundos, de a 80 chunks por tick
