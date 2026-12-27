@@ -51,7 +51,6 @@ intSuite('desarme', c => [
     c.igual('virado para o mesmo lado', String(c.level.getBlock(DSM.x, DSM.y, DSM.z).properties.get('facing')), 'east')
     var o = dsmChao(c, 0)
     c.ok('caiu a chapa e o fio', o['create:iron_sheet'] >= 1 && o['createaddition:copper_wire'] >= 1, JSON.stringify(o))
-    c.ok('a ferramenta gastou', Number(c.v.p.getMainHandItem().getDamageValue()) > 0, c.v.p.getMainHandItem().getDamageValue())
     intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
     dsmClica(c, c.v.p, 0)
     c.igual('o resto não se desmonta', Object.keys(global.DES.obras).length, 0)
@@ -73,6 +72,8 @@ intSuite('desarme', c => [
   [160, () => {
     c.v.p.setShiftKeyDown(false)
     c.igual('agachado leva a mesa inteira', dsmId(c, 20), 'minecraft:air')
+    // a chave de fenda do Immersive Engineering não tem durabilidade: o gasto se vê no machado
+    c.ok('a ferramenta gastou', Number(c.v.p.getMainHandItem().getDamageValue()) > 0, c.v.p.getMainHandItem().getDamageValue())
     c.igual('e só ela', JSON.stringify(dsmChao(c, 20)), '{"doomsday_decoration:table":1}')
     intLimpa(c.level, DSM.x + 20, DSM.y, DSM.z, 5)
     // vidro: no golpe vira resto; com Toque Suave sai inteiro
