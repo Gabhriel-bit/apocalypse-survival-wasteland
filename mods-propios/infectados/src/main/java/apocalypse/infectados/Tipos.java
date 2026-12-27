@@ -68,9 +68,9 @@ public final class Tipos {
 
     /** Golpe que se ve venir: {cuanto pesa el gesto 0..1, 1 = brazos arriba a -1 = abajo}. Sube hasta t1, baja hasta t2, se queda hasta t3 y vuelve en t4. */
     public static float[] golpazo(float t, float t1, float t2, float t3, float t4) { if (t < 0 || t >= t4) return new float[]{0, 1}; float w = t < t1 ? suave(t / t1) : t < t3 ? 1 : 1 - suave((t - t3) / (t4 - t3)), u = (t - t1) / (t2 - t1), g = t < t1 ? 1 : t < t2 ? 1 - 2 * u * u : -1; return new float[]{w, g}; }
-    /** Manotazo de un zombi. t: ticks desde que pego; carga: cuanto tiene ya levantado el brazo esperando el proximo. El daño del juego cae en t=0, por eso la carga va antes. */
+    /** Manotazo de un zombi. t: ticks desde que pego; carga: cuanto tiene ya levantado el brazo esperando el proximo. El daño del juego cae en t=0, por eso la carga va antes. Despues el golpe se apaga mientras entra la carga del proximo: elegir el mayor de los dos daba un tiron. */
     public static float[] manotazo(float t, float carga) {
-        if (t >= 0 && t < 11) { float w = t < 6 ? Math.max(carga, Math.min(1, t / 1.5f)) : 1 - suave((t - 6) / 5), g = t < 2f ? 1 - 2 * suave(t / 2f) : -1; if (t >= 6 && carga > w) return new float[]{carga, g + (1 - g) * suave((t - 6) / 5)}; return new float[]{w, g}; } return new float[]{carga, 1};
+        if (t >= 0 && t < 11) { float s = t < 6 ? 0 : suave((t - 6) / 5), w = t < 6 ? Math.max(carga, Math.min(1, t / 1.5f)) : 1 - s, g = t < 2f ? 1 - 2 * suave(t / 2f) : -1, c = carga * s, n = w + c; return new float[]{n, n < 1e-4f ? 1 : (w * g + c) / n}; } return new float[]{carga, 1};
     }
     /**
      * Cuanto hay que girar el cuerpo dibujado para que quede de frente a quien ataca. El juego deja el torso hasta 75 grados torcido cuando el zombi se para, y el brazo pegaba para otro lado.

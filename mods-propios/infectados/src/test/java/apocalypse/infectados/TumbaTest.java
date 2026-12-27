@@ -62,4 +62,10 @@ class TumbaTest {
         assertTrue(h == 0, h + " de " + n + ": " + mal);
     }
     static float fondo(Pose p, Datos.Persona q) { float a = 9; for (Datos.Malla m : q.nivel[0]) for (int i = 0; i < m.nv; i++) { int s = m.h0[i] * 12 + 4, t = m.h1[i] * 12 + 4, j = i * 3; float w = m.peso[i], x = m.xyz[j], y = m.xyz[j + 1], z = m.xyz[j + 2]; a = Math.min(a, w * (p.m[s] * x + p.m[s + 1] * y + p.m[s + 2] * z + p.m[s + 3]) + (1 - w) * (p.m[t] * x + p.m[t + 1] * y + p.m[t + 2] * z + p.m[t + 3])); } return a; }
+
+    /** Cayendo de espaldas la pierna deja de llegar al pie clavado: el pie se estira con ella, no salta a pararse en la punta. */
+    @Test void elPieNoSaltaCuandoLaPiernaNoLlega() {
+        for (String n : new String[]{"vecino_1", "granjero_1", "zombie_brute_1"}) for (int l = 0; l < 2; l++) for (float fase : new float[]{.3f, .42f, .5f}) { Datos.Persona q = de(n); int h = Datos.h(l == 0 ? "foot_l" : "foot_r") * 12; float antes = 0;
+            for (int k = 0; k <= 160; k++) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("muere_atras"), fase); p.resuelve(q.junta, q.rigida); p.pierna(l, q, l == 0 ? .1f : -.1f, 0, k * .005f, 0, 0, 0); float a = (float) Math.toDegrees(Math.atan2(p.m[h + 9], p.m[h + 10])); if (k > 0) assertTrue(Math.abs(a - antes) < 14, n + " pierna " + l + " fase " + fase + " a " + k * .5f + " cm: de " + antes + " a " + a + " grados"); antes = a; } }
+    }
 }

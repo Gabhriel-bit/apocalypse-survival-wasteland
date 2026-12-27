@@ -20,26 +20,31 @@ public final class Tumba {
         String o = per.oficio; if (o.equals("_mutant_zombie") || o.equals("_mutant_brute")) return "muere_atras";
         if (o.equals("_split_head_zombie")) return per.nombre.endsWith("_1") || per.nombre.endsWith("_2") ? "muere_frente" : "muere_atras";
         return azar < .5f ? "muere_atras" : "muere_frente"; }
-    private static Tumba de(Datos.Persona per, String clip) { return HECHAS.computeIfAbsent(per, k -> new java.util.concurrent.ConcurrentHashMap<>()).computeIfAbsent(clip, k -> new Tumba(per, Datos.CLIPS.get(k))); }
+    private static Tumba de(Datos.Persona per, String clip) { return HECHAS.computeIfAbsent(per, k -> new java.util.concurrent.ConcurrentHashMap<>()).computeIfAbsent(clip, k -> new Tumba(per, Datos.CLIPS.get(k), k.equals("muere_atras"))); }
     /** Deja hechas sus dos caidas en otro hilo, para que matar a muchos de golpe no trabe el juego. Se llama cuando aparece; si muere antes, se calcula en el momento. */
     public static void prepara(Datos.Persona per) { if (PEDIDAS.add(per)) APARTE.execute(() -> { de(per, "muere_atras"); de(per, "muere_frente"); }); }
 
     /** peso: cuanto entro ya la caida; 0 es la postura que tenia vivo. */
     public static void pon(Pose p, Datos.Persona per, String clip, float fase, float peso) {
-        Tumba t = de(per, clip); p.abre(per, fase, peso);
+        Tumba t = de(per, clip); abre(p, per, clip.equals("muere_atras"), fase, peso);
         float f = Math.max(0, Math.min(1, fase)); t.afloja(p, f); float u = f * N; int k = Math.min(N - 1, (int) u); u -= k;
         p.raiz[0] += (t.x[k] + (t.x[k + 1] - t.x[k]) * u) * peso; p.raiz[1] += (t.y[k] + (t.y[k + 1] - t.y[k]) * u) * peso; p.raiz[2] += (t.z[k] + (t.z[k + 1] - t.z[k]) * u) * peso;
     }
 
+    /** Lo que el clip no sabe de cada cuerpo. De espaldas, el brazo derecho de las personas comunes se abre al tocar el piso: el pelo largo y los sombreros caian encima del antebrazo. A los especiales no, porque sus brazos los levantarian. */
+    private static void abre(Pose p, Datos.Persona per, boolean atras, float fase, float peso) {
+        p.abre(per, fase, peso); if (!atras || per.oficio.startsWith("_")) return;
+        float k = Math.max(0, Math.min(1, (fase - 0.55f) / 0.35f)); if (k > 0) p.ladea(Datos.h("uarm_r"), -38 * k * k * (3 - 2 * k) * peso);
+    }
     private void afloja(Pose p, float fase) {
         for (int i = 0; i < mueve.length; i++) { float d = i >= 3 && i <= 6 ? BRAZOS : DESDE, k = Math.min(1, (fase - d) / (HASTA - DESDE)); if (k <= 0) continue; k = k * k * (3 - 2 * k); int o = mueve[i] * 4; float a = giro[o] * k, b = giro[o + 1] * k, c = giro[o + 2] * k, w = 1 + (giro[o + 3] - 1) * k, n = 1 / (float) Math.sqrt(a * a + b * b + c * c + w * w); antes(p.q, o, a * n, b * n, c * n, w * n); }
     }
     /** q = r por q: gira el hueso en los ejes de su padre. */
     private static void antes(float[] q, int o, float x, float y, float z, float w) { float a = q[o], b = q[o + 1], c = q[o + 2], d = q[o + 3]; q[o] = w * a + x * d + y * c - z * b; q[o + 1] = w * b - x * c + y * d + z * a; q[o + 2] = w * c + x * b - y * a + z * d; q[o + 3] = w * d - x * a - y * b - z * c; }
 
-    private final Datos.Persona per; private final Datos.Clip c; private final Pose p = new Pose();
-    private Tumba(Datos.Persona per, Datos.Clip c) {
-        this.per = per; this.c = c; for (int i = 0; i < Datos.nh; i++) giro[i * 4 + 3] = 1;
+    private final Datos.Persona per; private final Datos.Clip c; private final Pose p = new Pose(); private final boolean atras;
+    private Tumba(Datos.Persona per, Datos.Clip c, boolean atras) {
+        this.per = per; this.atras = atras; this.c = c; for (int i = 0; i < Datos.nh; i++) giro[i * 4 + 3] = 1;
         int pel = Datos.h("pelvis"); mueve = new int[]{pel, Datos.h("neck"), Datos.h("head"), Datos.h("uarm_l"), Datos.h("farm_l"), Datos.h("uarm_r"), Datos.h("farm_r"), Datos.h("thigh_l"), Datos.h("calf_l"), Datos.h("thigh_r"), Datos.h("calf_r")};
         long cad = 1L << pel, pecho = 1L << Datos.h("chest"), tronco = cad | pecho | 1L << Datos.h("spine");
         // 1: la cadera y el pecho a la misma altura
@@ -55,7 +60,7 @@ public final class Tumba {
         }
         // 3: altura en cada instante, y corrimiento para que lo apoyado no patine
         long apoyo = hijos(Datos.h("thigh_l")) | hijos(Datos.h("thigh_r")) | cad; float[] antes = null; for (int f = 0; f <= N; f++) {
-            float fase = f / (float) N; p.pon(c, fase); p.abre(per, fase, 1); afloja(p, fase); p.resuelve(per.junta, per.rigida); y[f] = PISO - bajo(-1L, 0); float[] w = puntos(y[f], apoyo);
+            float fase = f / (float) N; p.pon(c, fase); abre(p, per, atras, fase, 1); afloja(p, fase); p.resuelve(per.junta, per.rigida); y[f] = PISO - bajo(-1L, 0); float[] w = puntos(y[f], apoyo);
             if (f > 0) { float d = 9, mx = 0, mz = 0; for (int i = 0; i < w.length; i += 3) if (w[i + 1] < .035f && antes[i + 1] < .035f) { float a = w[i] - antes[i], b = w[i + 2] - antes[i + 2], q = a * a + b * b; if (q < d) { d = q; mx = a; mz = b; } } x[f] = x[f - 1] - mx; z[f] = z[f - 1] - mz; }
             antes = w;
         }
@@ -66,7 +71,7 @@ public final class Tumba {
         for (int a = 4; a <= 120; a += 4) for (int s = 1; s >= -1; s -= 2) { reposa(); eje(h, 0, 1, 0, a * s); p.resuelve(per.junta, per.rigida); if (lejos(centro(cab), ante) < .32f || lejos(centro(cad), ante) < d) continue; fija(h, 0, 1, 0, a * s); return; }
     }
     private float lejos(float[] c, long grupo) { float r = 9; for (Datos.Malla k : per.nivel[1]) for (int i = 0; i < k.nv; i++) if ((grupo >> k.h0[i] & 1) != 0 && k.peso[i] > .9f) { float a = punto(k, i, 0) - c[0], b = punto(k, i, 2) - c[2]; r = Math.min(r, a * a + b * b); } return (float) Math.sqrt(r); }
-    private void reposa() { p.pon(c, 1); p.abre(per, 1, 1); afloja(p, 1); }
+    private void reposa() { p.pon(c, 1); abre(p, per, atras, 1, 1); afloja(p, 1); }
     /** Giro en ejes del mundo, sobre la pose ya aflojada. */
     private float[] eje(int h, float ex, float ey, float ez, float grados) {
         int d = Datos.padre[h]; float a = ex, b = ey, e = ez; if (d >= 0) { p.resuelve(per.junta, per.rigida); float[] m = p.m; int s = d * 12; a = m[s] * ex + m[s + 4] * ey + m[s + 8] * ez; b = m[s + 1] * ex + m[s + 5] * ey + m[s + 9] * ez; e = m[s + 2] * ex + m[s + 6] * ey + m[s + 10] * ez; }

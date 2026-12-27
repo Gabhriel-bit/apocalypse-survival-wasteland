@@ -78,4 +78,14 @@ class PosturaTest {
         for (double h : new double[]{1, 4}) { Andar a = new Andar(); float max = 0, vu = 0; double y = h, v = 0; for (int t = 0; t < 60; t++) { boolean piso = t < 5 || y <= 0; if (!piso) { v += .08; y = Math.max(0, y - v); } a.tick(0, t < 5 ? h : y, 0, 0, piso, 0, 1, Datos.junta, (x, z, yy) -> yy > h - .1 && t0(yy, h) ? h : 0); max = Math.max(max, a.agacha); vu = Math.max(vu, a.vuelo); } if (h < 2) assertEquals(0, max); else { assertTrue(max > .8, "agacha " + max); assertTrue(vu > .5, "vuelo " + vu); assertEquals(0, a.agacha, .01); } }
     }
     private static boolean t0(double y, double h) { return y >= h; }
+
+    /** Despues de pegar, el brazo vuelve a cargarse sin tirones, tenga la carga que tenga: a 60 cuadros la mano no salta. */
+    @Test void elBrazoVuelveACargarseSinSaltos() {
+        for (float c : new float[]{0, .2f, .3f, .55f, .8f, 1}) { float[] a = null; for (float t = 5; t < 13; t += 1 / 3f) { float[] b = mano(t, c); if (a != null) assertTrue(Math.hypot(Math.hypot(b[0] - a[0], b[1] - a[1]), b[2] - a[2]) < .16, "carga " + c + " a los " + t + " ticks"); a = b; } }
+    }
+    /** Los de pantorrilla gruesa levantan el talon para no meterla en el piso; al dejar de hacer falta, el pie baja de a poco. */
+    @Test void elTalonBajaDeAPoco() {
+        for (Datos.Persona q : Datos.personas) { if (!q.nombre.matches("(spitter|undead_miner|patient_zero|zombie_brute|mutante)_1")) continue; int h = Datos.h("foot_r") * 12; float antes = 0;
+            for (int k = 0; k <= 200; k++) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .2f); p.raiz[1] -= .05f; p.resuelve(q.junta, q.rigida); p.pierna(1, q, -.1f, 0, -.5f + k * .004f, 0, 12, 0); float a = (float) Math.toDegrees(Math.atan2(p.m[h + 9], p.m[h + 10])); if (k > 0) assertTrue(Math.abs(a - antes) < 6, q.nombre + " paso " + k + ": de " + antes + " a " + a + " grados"); antes = a; } }
+    }
 }
