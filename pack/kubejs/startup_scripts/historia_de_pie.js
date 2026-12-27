@@ -30,7 +30,7 @@ if (Platform.isClientEnvironment()) {
       dx = Number(yo.getX()) - Number(e.getX()); dz = Number(yo.getZ()) - Number(e.getZ()); d = Math.sqrt(dx * dx + dz * dz)
       ya = Date.now()
       if (d > D.LEJOS || d < 0.75 || global.dpTapa(ya)) return                    // tampoco si uno está parado en el mismo lugar
-      n = Number(p[1]); t = ya % 3600000 / 1000; giro = Number(e.getYRot()); luz = Number(event.getPackedLight()); ps = event.getPoseStack(); Eje = c3J().Axis
+      n = Number(p[1]); t = ya % 3600000 / 1000; giro = Number(e.getYaw()); luz = Number(event.getPackedLight()); ps = event.getPoseStack(); Eje = c3J().Axis
       if (p[2] == 'atento') {
         k = 'e' + e.getId(); o = D.ojo[k] || (D.ojo[k] = { g: giro, t: ya })
         o.g = global.dpGiro(o.g, d < D.MIRA && d > 0.6 ? Math.atan2(-dx, dz) * 57.2958 : giro, Math.min(1, (ya - o.t) / 1000 * 1.4)); o.t = ya; giro = o.g
