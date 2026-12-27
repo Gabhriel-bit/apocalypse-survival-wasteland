@@ -174,6 +174,7 @@ function progCiclo(server, player) {
     progStage(player, 'lazaro_liberado', null)
   }
   progMundoAtualiza(server, player)
+  progTorre(player)
 }
 
 // Progresso do MUNDO (usado pelo tier_mundo.js): o maior capítulo concluído por qualquer jogador. Nunca desce.
@@ -191,6 +192,21 @@ function progMundoAtualiza(server, player) {
 
 // ---------- Radio Towers: painel de rádio ----------
 const PROG_TAREFA_TORRE = '398E570D9EA839F9'          // catadores.snbt
+const PROG_Quests = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
+
+// Quem usa o painel antes de fazer as missões anteriores fica com o avanço guardado, mas no modo "linear" do livro o FTB Quests
+// nunca o revê: a missão ficava em 1 de 1, aberta para sempre, e nem outra torre a fechava. Aqui ela se cumpre quando chega a vez.
+function progTorre(player) {
+  if (!player.stages.has('torre_1')) return
+  let q = PROG_Quests.INSTANCE
+  if (q == null) return
+  let t = q.get(q.parseCodeString(PROG_TAREFA_TORRE))
+  if (t == null) return
+  let d = q['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](player)
+  if (d.isCompleted(t) || Number(d.getProgress(t)) < Number(t.getMaxProgress()) || !d.areDependenciesComplete(t.getQuest())) return
+  d.markTaskCompleted(t)
+}
+
 BlockEvents.placed('radiotowers:radio_panel', event => {
   let pd = event.server.persistentData
   let k = event.block.dimension + '@' + event.block.x + ',' + event.block.y + ',' + event.block.z + ';'
