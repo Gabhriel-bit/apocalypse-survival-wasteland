@@ -3,6 +3,11 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
+## 26.12.6.2 — beta (hotfix, em teste)
+
+Conserto do fim da campanha: a última missão não começava e o NG+ não ligava. Sem mod novo, sem ID mudado e sem mexer em
+dificuldade ou receita: os mundos da 26.12.6.1 continuam valendo.
+
 ## 26.12.6.1 — beta (26/12/2026)
 
 O que faltou na 26.12.6.0: tudo o que o jogador vê em inglês, página do CurseForge atualizada e os fornos do Iron Furnaces
