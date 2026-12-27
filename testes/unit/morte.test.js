@@ -1,4 +1,4 @@
-// node --test docs/arte/mods/prototipos/muerte/pruebas/regla.test.js
+// node --test testes/unit/morte.test.js
 const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm')
 const c = { global: {} }; vm.createContext(c)
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../../pack/kubejs/server_scripts/muerte_regla.js'), 'utf8'), c)
@@ -41,4 +41,18 @@ test('radio y fogata apagadas cuentan como apagadas: para el Rhino del pack un j
   const estado = v => ({ getValue: () => ({ toString: () => v }) })
   eq([x.mtLuce(estado('false')), x.mtLuce(estado('true'))], [false, true])
   assert.strictEqual(src.split('getValue(MT_Prop.LIT)').length, 2, 'LIT se lee solo en mtLuce')
+})
+
+test('os textos da morte existem nas tres linguas e nenhum esta em dois arquivos', () => {
+  const fs = require('fs'), path = require('path'), A = path.join(__dirname, '../../pack/kubejs/assets')
+  const le = (ns, l) => { const f = path.join(A, ns, 'lang', l + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')) : {} }
+  const usadas = new Set(), src = fs.readFileSync(path.join(A, '../server_scripts/muerte.js'), 'utf8') + fs.readFileSync(path.join(A, '../client_scripts/muerte_cliente.js'), 'utf8')
+  for (const m of src.matchAll(/'((?:all|down|final|fuse|grab|left|mode|opt|pack|roll|set|wake)\.[a-z_]+)'/g)) usadas.add('apocalypse.death.' + m[1])
+  assert.ok(usadas.size > 5, 'nao achou textos em muerte.js')
+  for (const l of ['en_us', 'es_es', 'pt_br']) {
+    const meus = le('apocalypse_death', l), todos = {}
+    for (const ns of fs.readdirSync(A)) if (ns != 'apocalypse_death') Object.assign(todos, le(ns, l))
+    assert.deepStrictEqual(Object.keys(meus).filter(k => k in todos), [], l + ': repetidos')
+    assert.deepStrictEqual([...usadas].filter(k => !(k in meus) && !(k in todos)), [], l + ': faltam')
+  }
 })
