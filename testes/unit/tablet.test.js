@@ -66,7 +66,7 @@ test('as chaves do livro viram texto no idioma do jogador; texto escrito fica ig
 test('um objetivo só, com as contas do livro', () => {
   const t = tela('en_us').quadro(DADOS, 'now').textos
   assert.equal(t.filter(x => x === 'First steel').length, 1)
-  for (const x of ['12/12', '5/16', '6/20', 'Chapter 3: Steel and Oil', '3 rewards waiting']) assert.ok(t.includes(x), x)
+  for (const x of ['12/12', '5/16', '6/20', 'Chapter 3: Steel and Oil', 'Take 3 rewards']) assert.ok(t.includes(x), x)
 })
 
 test('"Done" aparece só com o capítulo inteiro, e todo nome de capítulo fica à vista', () => {
@@ -107,6 +107,31 @@ test('a tarefa de marcar é um botão na aba Now: manda o id uma vez e, feita, d
   }
 })
 
+test('os prêmios se pegam com um clique; se a conta não baixa, o clique seguinte abre o livro', () => {
+  const p = tela('en_us'), clica = n => { const r = p.quadro(com({ premios: n }), 'now'), op = r.ops.find(o => o[0] === 't' && /^Take /.test(o[1])); if (op) p.clica(op[2] + 2, op[3] + 4); return !!op }
+  const passa = () => { p.s.TBC.premio = 0 }
+  clica(3); assert.equal(p.s.TBC.pedido, 0); clica(3)
+  assert.deepEqual(p.enviados, [['premios']], 'dois cliques seguidos mandam um pedido')
+  passa(); clica(3); assert.deepEqual(p.enviados, [['premios'], ['livro']])
+  passa(); clica(3); assert.deepEqual(p.enviados.at(-1), ['premios'])
+  assert.equal(clica(0), false, 'sem prêmio não há botão')
+  passa(); p.enviados.length = 0; clica(3); assert.deepEqual(p.enviados, [['premios']], 'prêmio novo, com a mesma conta de antes')
+  assert.deepEqual(p.erros, [])
+})
+
+test('as primeiras tarefas cabem inteiras na aba Now, com as tarefas embaixo', () => {
+  for (const l of IDIOMAS) {
+    const t = JSON.parse(fs.readFileSync(path.join(KUBE, 'assets/apocalypse/lang', l + '.json'), 'utf8')), p = tela(l)
+    for (const k of ['bancada', 'pedra', 'ferro', 'ferramentas', 'armadura', 'escudo', 'abrigo', 'bandagem', 'cantil', 'agua']) {
+      const desc = t['apocalypse.quest.dia_zero.' + k + '.desc']
+      const r = p.quadro(com({ obj: { id: 'A', t: t['apocalypse.quest.dia_zero.' + k + '.title'], desc, cap: 0, tarefas: [1, 2].map(i => ({ id: 'T' + i, t: 'Tarefa ' + i, tem: 0, max: 1 })) } }), 'now')
+      assert.deepEqual(r.fora, [], l + ' ' + k)
+      assert.ok(r.textos.join(' ').includes(desc), l + ' ' + k + ': texto cortado')
+      assert.ok(r.textos.includes('Tarefa 2'), l + ' ' + k + ': tarefa fora da tela')
+    }
+  }
+})
+
 test('quem entrou tarde marca o resumo como lido', () => {
   const p = tela('en_us')
   p.quadro(com({ novo: 1 }), 'now'); p.clica(300, 182)
@@ -128,4 +153,31 @@ test('os scripts não usam chamadas que o Rhino não resolve no jogo', () => {
     const s = fs.readFileSync(path.join(KUBE, f), 'utf8').replace(/\/\/.*$/gm, '')
     for (const mal of [/\bget[XY]Rot\(/, /\.drawString\(/, /java\.lang\.System/, /Math\.PI\b/]) assert.ok(!mal.test(s), f + ': ' + mal)
   }
+})
+
+// conta da primeira pessoa do jogo (o desenho ocupa de 1 a 15): FOV 70 da mão e braço direito em 0.56, -0.52, -0.72; confere com uma captura de 1920 x 1061
+function naMao(d, W, H) {
+  const g = Math.PI / 180, [a, b, c] = d.rotation.map(v => v * g), f = H / 2 / Math.tan(35 * g), r = [1e9, 1e9, -1e9, -1e9]
+  for (const X of [1, 15]) for (const Y of [1, 15]) for (const Z of [7.5, 8.5]) {
+    let [x, y, z] = [X, Y, Z].map((v, i) => (v / 16 - 0.5) * d.scale[i])
+    ;[x, y] = [x * Math.cos(c) - y * Math.sin(c), x * Math.sin(c) + y * Math.cos(c)]
+    ;[x, z] = [x * Math.cos(b) + z * Math.sin(b), z * Math.cos(b) - x * Math.sin(b)]
+    ;[y, z] = [y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)]
+    x += d.translation[0] / 16 + 0.56; y += d.translation[1] / 16 - 0.52; z += d.translation[2] / 16 - 0.72
+    const px = W / 2 - x / z * f, py = H / 2 + y / z * f
+    r[0] = Math.min(r[0], px); r[1] = Math.min(r[1], py); r[2] = Math.max(r[2], px); r[3] = Math.max(r[3], py)
+  }
+  return r
+}
+
+test('na mão o tablet fica no canto, sem tapar a vista nem a barra, e a tela dele tem luz própria', () => {
+  const PADRAO = { rotation: [0, -90, 25], translation: [1.13, 3.2, 1.13], scale: [0.68, 0.68, 0.68] }      // item/generated
+  const W = 1920, H = 1061, cabe = d => { const [x0, y0, x1, y1] = naMao(d, W, H); return x0 > W * 0.73 && y0 > H * 0.62 && x1 < W && y1 < H * 1.03 }
+  const arq = path.join(KUBE, 'assets/kubejs/models/item/field_tablet.json')
+  const m = fs.existsSync(arq) ? JSON.parse(fs.readFileSync(arq, 'utf8')) : {}
+  assert.ok(!cabe(PADRAO), 'a posição comum tapa a vista')
+  assert.ok(cabe((m.display || {}).firstperson_righthand || PADRAO), 'na mão: ' + naMao((m.display || {}).firstperson_righthand || PADRAO, W, H).map(Math.round))
+  assert.equal(m.loader, 'forge:item_layers')
+  assert.deepEqual(m.forge_data.layers['1'], { block_light: 15, sky_light: 15 })
+  for (const t of Object.values(m.textures)) assert.ok(fs.existsSync(path.join(KUBE, 'assets/kubejs/textures', t.replace('kubejs:', '') + '.png')), t)
 })

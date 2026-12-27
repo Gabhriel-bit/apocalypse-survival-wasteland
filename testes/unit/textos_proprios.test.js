@@ -27,8 +27,8 @@ const podeIgual = t => IGUAIS.has(t) || /^Round Assembler Recipe: /.test(t)
 // objetos que o jogador não vê como objeto: ícones da tela do Ammo Refill e peças do modelo da torre (sem item, invisíveis)
 const SEM_NOME = /^item\.kubejs\.ar_|^block\.kubejs\.torre_peca_/
 
-// ---------- os espaços do pack ----------
-const PASTAS = fs.readdirSync(path.join(K, 'assets')).filter(n => /^apocalypse|^kubejs$/.test(n)).map(n => [n, path.join(K, 'assets', n, 'lang')])
+// ---------- os espaços do pack; apocalypse_nombres guarda nomes de outros mods e tem a sua prova ----------
+const PASTAS = fs.readdirSync(path.join(K, 'assets')).filter(n => /^apocalypse|^kubejs$/.test(n) && n != 'apocalypse_nombres').map(n => [n, path.join(K, 'assets', n, 'lang')])
 for (const p of fs.readdirSync(path.join(PACK, 'resourcepacks'))) if (/^Apocalypse Survival - /.test(p) && fs.existsSync(path.join(PACK, 'resourcepacks', p, 'assets'))) for (const n of fs.readdirSync(path.join(PACK, 'resourcepacks', p, 'assets'))) PASTAS.push([p + '/' + n, path.join(PACK, 'resourcepacks', p, 'assets', n, 'lang')])
 const LANG = PASTAS.filter(([, d]) => fs.existsSync(d)).map(([n, d]) => ({ n, en: le(path.join(d, 'en_us.json')), es_es: le(path.join(d, 'es_es.json')), pt_br: le(path.join(d, 'pt_br.json')) }))
 const TUDO = Object.fromEntries(['en', ...IDIOMAS].map(i => [i, Object.assign({}, ...LANG.map(l => l[i]))]))

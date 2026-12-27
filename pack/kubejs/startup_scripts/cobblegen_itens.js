@@ -13,5 +13,5 @@ StartupEvents.registry('item', event => {
   S('cascalho_profundo', 'Deep Gravel', 'apocalypse.objetos.deepslate_in_the_crushing_wheels', 'redstone, coal, lapis, crushed iron/copper/zinc')
   S('po_calcario', 'Limestone Dust', 'apocalypse.objetos.calcite_in_the_crushing_wheels', 'bone meal, bauxite, lead, nickel, aluminum, lithium')
   S('areia_negra', 'Black Sand', 'apocalypse.objetos.blackstone_in_the_crushing_wheels', 'glowstone, certus, quartz, tin, silver, gold')
-  S('po_do_fim', 'End Stone Dust', 'apocalypse.objetos.end_stone_in_the_crushing_wheels', 'osmium, lapis, certus, uranium; rare: diamond and emerald')
+  S('po_do_fim', 'Pale Stone Dust', 'apocalypse.objetos.end_stone_in_the_crushing_wheels', 'osmium, lapis, certus, uranium; rare: diamond and emerald')
 })
