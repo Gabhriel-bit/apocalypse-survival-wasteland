@@ -141,5 +141,4 @@ Num mundo novo, `inicio_seguro.js` troca o ponto do jogo pelo chão firme mais p
 `spawnRadius` em 0. Vale também para renascer sem cama, e para o início em Larkin, se um dia for ligado. Quem chega pela primeira vez ou
 renasce sem cama não encontra um monstro ao lado; chefes e gente da história não são tocados.
 
-A torre extra que o Radio Towers punha perto do início fica desligada (`guaranteeSpawnTower`), e as torres do Apotheosis ficam a mais de
-8 chunks de uma torre de rádio.
+As torres do Apotheosis ficam a mais de 8 chunks de uma torre de rádio.

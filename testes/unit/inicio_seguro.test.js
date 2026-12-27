@@ -44,7 +44,7 @@ test('a tecla do mapa: com o papel em uso o mapa grande do Xaero nunca abre, e s
   as.match(lee('kubejs/startup_scripts/mapa_jugador.js'), /ScreenEvent\$Opening'.*global\.mapaAlAbrir\(e\)/)
   for (const f of fs.readdirSync(path.join(PACK, 'kubejs/assets/apocalypse_mapa/lang'))) as.ok(JSON.parse(lee('kubejs/assets/apocalypse_mapa/lang/' + f))['apocalypse.map.ui.none'], f)
 })
-test('uma torre de rádio só: a do mod junto ao início fica desligada e as do Apotheosis guardam distância', () => {
-  as.match(lee('config/radiotowers-common.toml'), /^\s*guaranteeSpawnTower = false$/m)
+test('a missão promete uma torre de rádio perto do início: a do mod continua ligada, e as do Apotheosis guardam distância', () => {
+  as.match(lee('config/radiotowers-common.toml'), /^\s*guaranteeSpawnTower = true$/m)
   for (const n of ['leaf', 'main', 'sand', 'spruce']) { const z = JSON.parse(lee(`kubejs/data/apotheosis/worldgen/structure_set/tower_${n}.json`)).placement.exclusion_zone; as.equal(z.other_set, 'radiotowers:radiotower'); as.ok(z.chunk_count >= 4 && z.chunk_count <= 16) }
 })
