@@ -13,6 +13,12 @@ function dsmClica(c, p, i) {
 }
 function dsmQuebra(c, p, i) { dsmPerto(p, i); p.gameMode.destroyBlock(new INT_BlockPos(DSM.x + i, DSM.y, DSM.z)) }
 function dsmChao(c, i) { return intItensNoChao(c.level, DSM.x + i, DSM.y, DSM.z, 3) }
+// o que rolou até os pés do jogador foi parar no bolso dele: também caiu
+function dsmCaiu(c, i, p) {
+  var o = dsmChao(c, i)
+  p.getInventory().items.forEach(s => { if (!s.isEmpty() && s != p.getMainHandItem()) o[String(s.id)] = (o[String(s.id)] || 0) + Number(s.count) })
+  return o
+}
 function dsmSo(o, ids) { return Object.keys(o).filter(k => ids.indexOf(k) < 0).join(',') }
 
 intSuite('desarme', c => [
@@ -49,7 +55,7 @@ intSuite('desarme', c => [
   [140, () => {
     c.igual('acabou e ficou o resto', dsmId(c, 0), 'apocalypse:wrecked_fridge')
     c.igual('virado para o mesmo lado', String(c.level.getBlock(DSM.x, DSM.y, DSM.z).properties.get('facing')), 'east')
-    var o = dsmChao(c, 0)
+    var o = dsmCaiu(c, 0, c.v.p)
     c.ok('caiu a chapa e o fio', o['create:iron_sheet'] >= 1 && o['createaddition:copper_wire'] >= 1, JSON.stringify(o))
     intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
     dsmClica(c, c.v.p, 0)
