@@ -1,5 +1,5 @@
 // SÓ NO SERVIDOR DE TESTE. Integração: a curva e a rampa da via do vale, com o Create de verdade. O Create confere cada união de tempos em tempos
-// e apaga a que não fecha; aqui se espera essa conferência e se olha se a outra ponta foi completada por ele.
+// e apaga a que não fecha; aqui se espera essa conferência e se olha se as duas pontas continuam unidas e fazem parte da mesma linha.
 
 intSuite('via', c => {
   var X = 4000, Y = 200, Z = 4000, cmd = q => c.server.runCommandSilent(q), L = vvCeldas([[X, Z], [X, Z + 40], [X + 24, Z + 64], [X + 60, Z + 64]]), H = [], i, YS, T, F, U
@@ -18,7 +18,7 @@ intSuite('via', c => {
     [300, () => {
       limpa(); L.forEach((q, i) => { cmd('fill ' + (q[0] - 2) + ' ' + YS[i] + ' ' + (q[1] - 2) + ' ' + (q[0] + 2) + ' ' + YS[i] + ' ' + (q[1] + 2) + ' gravel keep') })
       L.forEach((q, i) => { if (F[i]) cmd('setblock ' + q[0] + ' ' + (YS[i] + 1) + ' ' + q[1] + ' create:track[shape=' + F[i] + ']') })
-      T.forEach(t => { var u = t.map(i => [L[i][0], YS[i] + 1, L[i][1], L[i][2], L[i][3]]); cmd('setblock ' + u[0].slice(0, 3).join(' ') + ' create:track[shape=' + F[t[0]] + ',turn=true]' + vvUnion(u[0], u[1])) })
+      T.forEach(t => { var u = t.map(i => [L[i][0], YS[i] + 1, L[i][1], L[i][2], L[i][3]]); t.forEach((n, k) => { cmd('setblock ' + u[k].slice(0, 3).join(' ') + ' create:track[shape=' + F[n] + ',turn=true]' + vvUnion(u[0], u[1], k)) }) })
     }],
     [100, () => { c.ok('há uma curva e pelo menos duas rampas', T.length >= 3, T.length); var t = T[T.length - 1]; c.ok('a curva tem as pontas em chunks diferentes', L[t[0]][0] >> 4 != L[t[1]][0] >> 4 && L[t[0]][1] >> 4 != L[t[1]][1] >> 4); confere('') }],
     // fora da área do nascimento, que nunca sai da memória. Longe e de volta: os chunks saem da memória, vão para o disco e são lidos de novo, como ao reabrir o mundo

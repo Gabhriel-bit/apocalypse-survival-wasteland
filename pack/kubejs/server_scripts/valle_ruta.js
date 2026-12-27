@@ -224,7 +224,7 @@ function vrRieles(lv, rieles) {
   rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) })
   var va = []; rieles.forEach(r => { (VR.une[r[2]] || []).forEach(u => {
     var hay = e => { var k = Math.floor(e[0] / 16) + ',' + Math.floor(e[2] / 16); return !!VR.hechas[k] && String(lv.getBlockState(new VR_Pos(e[0], e[1], e[2])).toString()).indexOf('create:track') >= 0 }
-    if (va.indexOf(u) >= 0) return; va.push(u); if (hay(u[0]) && hay(u[1])) lv.getServer().runCommandSilent('setblock ' + u[0].slice(0, 3).join(' ') + ' create:track[shape=' + u[0][5] + ',turn=true]' + vvUnion(u[0], u[1]))
+    if (va.indexOf(u) >= 0) return; va.push(u); if (hay(u[0]) && hay(u[1])) u.forEach((e, i) => { lv.getServer().runCommandSilent('setblock ' + e.slice(0, 3).join(' ') + ' create:track[shape=' + e[5] + ',turn=true]' + vvUnion(u[0], u[1], i)) })
   }) })
 }
 // un chunk de Larkin por donde pasa la vía: en el campo, pasto crecido; en una calle o avenida solo se toca la franja de los rieles

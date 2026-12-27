@@ -19,6 +19,8 @@ test('a união começa e termina na borda do bloco, de frente uma para a outra',
     const l = linha(u, v), ys = V.vvAlturas(l, Array(12).fill(64)), t = V.vvTramos(l, ys); as.equal(t.length, 1)
     const [a, b] = pontos(l, ys, t[0]), q = dados(V.vvUnion(a, b)); as.deepEqual(q.p, [[0, 0, 0], [b[0] - a[0], 0, b[2] - a[2]]])
     as.deepEqual(q.s[0], [.5 + u[0] / 2, 0, .5 + u[1] / 2]); as.deepEqual(q.s[1], [b[0] - a[0] + .5 - v[0] / 2, 0, b[2] - a[2] + .5 - v[1] / 2]); as.deepEqual(q.a.map(e => e.map(n => n + 0)), [[u[0], 0, u[1]], [-v[0] + 0, 0, -v[1] + 0]])
+    // a outra ponta guarda o mesmo trecho visto do outro lado, no mesmo lugar do mundo
+    const w = dados(V.vvUnion(a, b, 1)), abs = (e, p) => e.map((n, i) => n + p[i]); as.deepEqual(w.a.map(e => e.map(n => n + 0)), [q.a[1], q.a[0]].map(e => e.map(n => n + 0))); as.deepEqual(w.s.map(e => abs(e, b)), [q.s[1], q.s[0]].map(e => abs(e, a))); as.match(V.vvUnion(a, b, 1), /Primary:0b/); as.match(V.vvUnion(a, b), /Primary:1b/)
     const f = V.vvForma(l, t); f.forEach((e, k) => as.equal(e, k > t[0][0] && k < t[0][1] ? null : l[k][2] ? 'xo' : 'zo'))
   }
 })
@@ -50,6 +52,6 @@ test('no mundo: cada curva e cada rampa é unida uma vez, com as duas pontas já
     let sem = 0
     l.forEach((c, i) => { const b = String(q.bloques.get([c[0], ys[i] + 1, c[1]].join())); if (f[i]) { if (!/create:track/.test(b)) sem++ } else as.ok(!/create:track/.test(b), 'via no meio de um trecho') })
     as.ok(sem < 40, 'faltam ' + sem + ' blocos de via fora da cidade'); const postas = t.filter(e => e.every(i => /create:track/.test(String(q.bloques.get([l[i][0], ys[i] + 1, l[i][1]].join())))))
-    as.ok(postas.length >= t.length - 1); for (const [a] of postas) as.equal(unidos.get([l[a][0], ys[a] + 1, l[a][1]].join()), 1, 'trecho em ' + l[a])
+    as.ok(postas.length >= t.length - 1); for (const e of postas) for (const a of e) as.equal(unidos.get([l[a][0], ys[a] + 1, l[a][1]].join()), 1, 'trecho em ' + l[a])
   }
 })

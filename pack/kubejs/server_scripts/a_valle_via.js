@@ -106,9 +106,10 @@ function vvTramos(l, ys) {
 }
 // el bloque de vía de cada bloque del eje, o null en medio de una curva o de una rampa
 function vvForma(l, tramos) { var o = l.map(c => c[2] ? 'xo' : 'zo'); tramos.forEach(t => { for (var i = t[0] + 1; i < t[1]; i++) o[i] = null }); return o }
-// lo que guarda el primer bloque para que Create dibuje el tramo hasta el último. a, b: [x, y, z, dx, dz]. La otra punta la completa Create
-function vvUnion(a, b) {
+// lo que guarda el primer bloque del tramo que va de a hasta b: [x, y, z, dx, dz]. Con vuelta, lo que guarda el último: sin eso Create lo dibuja, pero un tren no lo encuentra viniendo del otro lado
+function vvUnion(a, b, vuelta) {
+  if (vuelta) { var q = a; a = [b[0], b[1], b[2], -b[3], -b[4]]; b = [q[0], q[1], q[2], -q[3], -q[4]] }
   var v = (x, y, z) => '{V:[' + [x, y, z].map(n => n.toFixed(1) + 'd').join(',') + ']}', x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2]
-  return '{Connections:[{Positions:[{X:0,Y:0,Z:0},{X:' + x + ',Y:' + y + ',Z:' + z + '}],Starts:[' + v(0.5 + a[3] / 2, 0, 0.5 + a[4] / 2) + ',' + v(x + 0.5 - b[3] / 2, y, z + 0.5 - b[4] / 2) + '],Axes:[' + v(a[3], 0, a[4]) + ',' + v(-b[3], 0, -b[4]) + '],Normals:[' + v(0, 1, 0) + ',' + v(0, 1, 0) + '],Primary:1b,Girder:0b}]}'
+  return '{Connections:[{Positions:[{X:0,Y:0,Z:0},{X:' + x + ',Y:' + y + ',Z:' + z + '}],Starts:[' + v(0.5 + a[3] / 2, 0, 0.5 + a[4] / 2) + ',' + v(x + 0.5 - b[3] / 2, y, z + 0.5 - b[4] / 2) + '],Axes:[' + v(a[3], 0, a[4]) + ',' + v(-b[3], 0, -b[4]) + '],Normals:[' + v(0, 1, 0) + ',' + v(0, 1, 0) + '],Primary:' + (vuelta ? 0 : 1) + 'b,Girder:0b}]}'
 }
 if (typeof module !== 'undefined') module.exports = { vlViaP: vlViaP, vvCeldas: vvCeldas, vvPerfil: vvPerfil, vvAlturas: vvAlturas, vvForma: vvForma, vvTramos: vvTramos, vvUnion: vvUnion, vvTren: vvTren, vvVagones: vvVagones }
