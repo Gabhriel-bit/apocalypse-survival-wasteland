@@ -1,0 +1,14 @@
+{
+ "apocalypse.salvage.doing": "Desarmando",
+ "apocalypse.salvage.moving": "Soltándolo",
+ "apocalypse.salvage.stopped": "Lo dejaste a medias.",
+ "apocalypse.salvage.owned": "Eso no es tuyo.",
+ "apocalypse.salvage.story": "Este lugar se deja como está.",
+ "apocalypse.salvage.cut": "Te cortaste.",
+ "apocalypse.salvage.need.palanca": "Hace falta una barreta.",
+ "apocalypse.salvage.need.sierra": "Hace falta un hacha o una sierra.",
+ "apocalypse.salvage.need.tijera": "Hace falta una tijera.",
+ "apocalypse.salvage.need.destornillador": "Hace falta un destornillador.",
+ "apocalypse.salvage.need.martillo": "Hace falta un martillo.",
+ "apocalypse.salvage.need.llave": "Hace falta una llave."
+}

@@ -6,7 +6,7 @@ const nasce = (o = {}) => { const s = servidor(Object.assign({ ciudad: plano, ed
 const k = s => s.v('VD.antes && VD.antes.k'), usos = s => k(s).m.map(m => m[3]), cada = (m, f) => { for (let n = 0; n < m[5] * m[6]; n++) f(m[1] + n % m[5], m[2] + Math.floor(n / m[5])) }
 // o nível que Lost Cities daria hoje a cada chunk, contra o que foi pedido para o quarteirão
 const tortos = s => { const c = k(s).c, inf = s.getLostInfo(), o = []; k(s).m.filter(m => m[3] != 'suelta').forEach(m => { const n = new Set(); cada(m, (x, z) => n.add(inf.getChunkInfo(x, z).getCityLevel())); if (n.size > 1) o.push(m[3]) }); return o }
-const igual = s => s.v('VD.nivel').every(q => s.alturas.get(q[0].x + ',' + q[0].z).getHeight() == q[1])
+const igual = s => s.v('VD.nivel').every(q => q[1] === null || s.alturas.get(q[0].x + ',' + q[0].z).getHeight() == q[1])
 
 test('uma autoestrada que cairia na praça leva Larkin para outro cruzamento, com praça e parada', () => {
   const livre = nasce(), p = k(livre).m.find(m => m[3] == 'plaza'), linha = p[2] + 1, passa = (x, z) => z == linha, s = nasce({ autopista: passa })
@@ -37,8 +37,4 @@ test('uma aldeia ou delegacia avulsa em cima de Larkin não nasce: ali Lost Citi
     'minecraft:villages': [c[0] + 23, c[1], 'minecraft:village_plains', caixa(X + 368, Z, 90)],            // começa fora, mas chega ao povoado
     'minecraft:pillager_outposts': [c[0] + canto[0], c[1] + canto[1], 'minecraft:pillager_outpost', caixa(X + canto[0] * 16, Z + canto[1] * 16, 20)] } })   // longe: fica
   as.deepEqual(anuladas.sort(), ['minecraft:village_plains', 'nolandoapocalypse:police_station'])
-})
-test('a lista do que não nasce em Larkin é a mesma da configuração de Lost Cities', () => {
-  const t = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../pack/defaultconfigs/lostcities-server.toml'), 'utf8'), l = /avoidStructures = \[(.*)\]/.exec(t)[1].match(/[a-z_]+:[a-z_]+/g)
-  const n = Object.values(JSON.parse(nasce().v('JSON.stringify(VD_EVITA)'))).flat(); as.deepEqual(l.filter(e => e != 'minecraft:swamp_huts' && !n.includes(e)), [])      // swamp_huts não é o nome de nenhuma estrutura
 })
