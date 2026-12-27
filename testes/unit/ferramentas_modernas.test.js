@@ -17,6 +17,12 @@ function larguraNoInventario(m) {
 }
 const LUGARES = ['thirdperson_righthand', 'thirdperson_lefthand', 'firstperson_righthand', 'firstperson_lefthand', 'ground', 'gui', 'fixed']
 
+// estes dois mods trocam de modelo por código quando o item está na mão: sem o segundo arquivo o desenho velho volta
+test('modelos na mão', () => {
+  for (const [id, pai] of [['mutantmonsters:hulk_hammer_in_hand', 'mutantmonsters:item/hulk_hammer'], ['rottencreatures:spear_in_hand', 'rottencreatures:item/apoc/spear']]) if (META[id.replace('_in_hand', '')]) assert.equal(modelo(id).parent, pai)
+})
+// variantes: cada estado aponta para um modelo que existe
+test('estados', () => { for (const id of Object.keys(META)) for (const o of modelo(id).overrides || []) assert.ok(modelo(o.model.replace(':item/', ':')).elements, o.model) })
 test('há peças na tabela', () => assert.ok(Object.keys(META).length >= 11))
 function confere(m) {
   for (const t of Object.values(m.textures)) {
@@ -35,6 +41,6 @@ for (const id of Object.keys(META)) test(id, () => {
   if (m.loader == 'forge:separate_transforms') { gui = modelo(m.perspectives.gui.parent.replace(':item/', ':')); m = modelo(m.base.parent.replace(':item/', ':')); confere(gui) }
   confere(m)
   const w = larguraNoInventario(gui); assert.ok(w <= 16.05, `no inventário ocupa ${w.toFixed(2)} px de 16`); assert.ok(w >= 14, 'pequeno demais no inventário')
-  const y = m.elements.flatMap(e => [e.from[1], e.to[1]]), mao = (Math.max(...y) - Math.min(...y)) / 16 * m.display.thirdperson_righthand.scale[1] * .9375
+  const lado = i => Math.max(...m.elements.map(e => e.to[i])) - Math.min(...m.elements.map(e => e.from[i])), mao = Math.max(lado(0), lado(1), lado(2)) / 16 * m.display.thirdperson_righthand.scale[1] * .9375
   assert.ok(Math.abs(mao / META[id] - 1) <= .1, `na mão mede ${mao.toFixed(2)} m; a meta é ${META[id]} m`)
 })
