@@ -241,7 +241,7 @@ function hwCabe(lv, x, y, z) { return hwDuro(lv, x, y - 1, z) && !hwDuro(lv, x, 
 // Devuelve false si todavía no se puede (faltan trozos por cargar). En un terreno muy desparejo, o donde ya hubo gente 20 minutos, no se pone nada: queda el marcador simple.
 function hwObra(server, id, l) {
   var L = HWM.lugares[id], lv = server.overworld(), hs = [], quieto = true, i, o, x, z, y, a, t = Number(Date.now()), t0 = hwLee(server, 'o:' + id)
-  if (!L.obra || l.hay || t0 != '') { if (t0 != '' && t0 != 'no') { a = t0.split(','); l.obra = { x: Number(a[0]), y: Number(a[1]), z: Number(a[2]), g: false } } return true }
+  if (!L.obra || l.hay || t0 != '') { if (t0 != '' && t0 != 'no') { a = t0.split(','); l.obra = { x: Number(a[0]), y: Number(a[1]), z: Number(a[2]), g: 0 } } return true }
   for (i = 0; i < L.obra.length; i++) {
     o = L.obra[i]
     for (x = l.x + o.en[0]; x < l.x + o.en[0] + o.mide[0] + 15; x += 16) for (z = l.z + o.en[1]; z < l.z + o.en[1] + o.mide[1] + (i == 0 ? 32 : 15); z += 16) if (!lv.hasChunk(Math.floor(x / 16), Math.floor(z / 16))) return false
@@ -252,7 +252,7 @@ function hwObra(server, id, l) {
   hs.sort((p, q) => p - q); y = hs[Math.floor(hs.length / 2)]
   if (!quieto || hs[hs.length - 1] - hs[0] > 14) { hwGuarda(server, 'o:' + id, 'no'); console.info('[Historia] ' + id + ': sin edificio provisorio (' + (quieto ? 'desnivel de ' + (hs[hs.length - 1] - hs[0]) : 'ya hubo gente') + ')'); return true }
   L.obra.forEach((q, n) => { var yy = n == 0 ? y : hwSuelo(lv, l.x + q.en[0] + Math.floor(q.mide[0] / 2), l.z + q.en[1] + Math.floor(q.mide[1] / 2)); server.runCommandSilent('place template ' + q.de + ' ' + (l.x + q.en[0]) + ' ' + (yy - 1) + ' ' + (l.z + q.en[1])) })
-  l.obra = { x: l.x + o.en[0], y: y - 1, z: l.z + o.en[1], g: false }
+  l.obra = { x: l.x + o.en[0], y: y - 1, z: l.z + o.en[1], g: 0 }
   hwGuarda(server, 'o:' + id, l.obra.x + ',' + l.obra.y + ',' + l.obra.z)
   console.info('[Historia] ' + id + ': edificio provisorio en ' + l.obra.x + ' ' + l.obra.y + ' ' + l.obra.z + ', desnivel ' + (hs[hs.length - 1] - hs[0]) + ', ' + (Number(Date.now()) - t) + ' ms')
   return true
@@ -285,25 +285,25 @@ function hwMideSigue(server) {
   if (m.i >= t) { for (b in m.tapa) m.vi[b] = (m.vi[b] || []).concat(m.tapa[b]); HW.mide = null; hwReparte(server, m) }
 }
 // reparte lo encontrado. Primero el sitio exacto del lote; después el mueble; y si no hay, una fila frente al lugar
+// un punto del lote dibujado, en la pieza ya girada. g: 0 sin girar, 1 media vuelta, 2 un cuarto, 3 tres cuartos (0 y 1 son los que ya están guardados en los mundos)
+function hwGira(W, g, x, z) { return g == 1 ? [W[0] - 1 - x, W[1] - 1 - z] : g == 2 ? [W[1] - 1 - z, x] : g == 3 ? [z, W[0] - 1 - x] : [x, z] }
 function hwReparte(server, m) {
   var lv = server.overworld(), id = m.id, L = HWM.lugares[id], l = global.histLugar(server, id), r = hwBase(server, id) || {}, lote = null, usado = {}, fila = 0, todo = hwDelLugar(id), k
   if (L.ancla && m.vi[L.ancla[0]]) m.vi[L.ancla[0]].forEach(q => {
-    var ax = L.ancla[1], az = L.ancla[3]
-    if (lote) return
-    if (((q[0] - ax) % 16 + 16) % 16 == 0 && ((q[2] - az) % 16 + 16) % 16 == 0) lote = { x: q[0] - ax, y: q[1] - L.ancla[2], z: q[2] - az, g: false }
-    else { ax = L.lote[0] - 1 - ax; az = L.lote[1] - 1 - az; if (((q[0] - ax) % 16 + 16) % 16 == 0 && ((q[2] - az) % 16 + 16) % 16 == 0) lote = { x: q[0] - ax, y: q[1] - L.ancla[2], z: q[2] - az, g: true } }
+    var g, a
+    for (g = 0; !lote && g < (L.giros || 2); g++) { a = hwGira(L.lote, g, L.ancla[1], L.ancla[3]); if (((q[0] - a[0]) % 16 + 16) % 16 == 0 && ((q[2] - a[1]) % 16 + 16) % 16 == 0) lote = { x: q[0] - a[0], y: q[1] - L.ancla[2], z: q[2] - a[1], g: g } }
   })
   if (!lote && l.obra) lote = l.obra
-  if (lote) r['@lote'] = [lote.x, lote.y, lote.z, lote.g ? 1 : 0]
+  if (lote) r['@lote'] = [lote.x, lote.y, lote.z, Number(lote.g)]
   else if (L.ancla) r['@lote'] = null                                               // ya se buscó y no está: no se vuelve a buscar
   for (k in r) if (r[k]) usado[r[k].join()] = 1
   todo.forEach(o => {
-    var n = o[0], d = o[1], persona = n.charAt(0) == 'p', q = null, i, j, v, c, y
+    var n = o[0], d = o[1], persona = n.charAt(0) == 'p', q = null, i, j, v, c, y, en = lote && lote === l.obra && d.en_obra || d.en
     if (r[n] !== undefined) return
-    if (d.en && lote) {
-      q = [lote.x + (lote.g ? L.lote[0] - 1 - d.en[0] : d.en[0]), lote.y + d.en[1], lote.z + (lote.g ? L.lote[1] - 1 - d.en[2] : d.en[2])]
-      if (d.en[1] < 0) q[1] = hwSuelo(lv, q[0], q[2])              // al aire libre: sobre el terreno que haya
-      if (d.en[3]) q.push(1)                                        // sobre una mesa
+    if (en && lote) {
+      v = hwGira(L.lote, Number(lote.g), en[0], en[2]); q = [lote.x + v[0], lote.y + en[1], lote.z + v[1]]
+      if (en[1] < 0) q[1] = hwSuelo(lv, q[0], q[2])                // al aire libre: sobre el terreno que haya
+      if (en[3]) q.push(1)                                          // sobre una mesa
     }
     for (i = 0; q == null && d.busca && i < d.busca.length; i++) {
       v = m.vi[d.busca[i]] || []
@@ -370,6 +370,7 @@ function hwPone(server, k, m, q) {
   var x = q[0] + 0.5, z = q[2] + 0.5, y = q[1], cosa = hwCosa(server, m), tag = 'Tags:["apoc_hist","hist.' + k + '","cosa.' + cosa + '"]', alto = 0, f = v => Number(v).toFixed(3), st
   if (q[3] == 1) { try { st = server.overworld().getBlockState(new HW_BP(q[0], q[1], q[2])); alto = Number(st.getShape(server.overworld(), new HW_BP(q[0], q[1], q[2])).bounds().maxY) } catch (e) { alto = 1 } }
   if (q[3] == 2 && !cosa) cosa = 'minecraft:paper'
+  if (cosa && String(server.overworld().getBlockState(new HW_BP(q[0], q[1], q[2])).getBlock().getId()) == cosa) cosa = ''      // el edificio ya trae el objeto de verdad (el farol del puerto)
   server.runCommandSilent('summon minecraft:interaction ' + f(x) + ' ' + f(y - 0.05) + ' ' + f(z) + ' {width:1.12f,height:' + f(Math.max(1.1, alto + 0.2)) + 'f,response:1b,' + tag + '}')
   if (cosa && q[3] == 1 && hwDuro(server.overworld(), q[0], q[1] + 1, q[2])) { st = hwLado(server.overworld(), q[0], q[1], q[2]); if (st) { x += st[0] * 0.8; z += st[1] * 0.8; alto = 0 } }      // con algo encima, la cosa va al costado
   if (cosa) server.runCommandSilent('summon minecraft:item_display ' + f(x) + ' ' + f(y + alto + (HW_ECHADO.test(cosa) ? 0.03 : 0.3)) + ' ' + f(z) + ' {item:{id:"' + cosa + '",Count:1b},item_display:"fixed",transformation:{translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f],left_rotation:' + (HW_ECHADO.test(cosa) ? '[0.7071068f,0f,0f,0.7071068f]' : '[0f,0f,0f,1f]') + ',right_rotation:[0f,0f,0f,1f]},' + tag + '}')

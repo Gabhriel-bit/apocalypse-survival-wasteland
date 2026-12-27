@@ -4,6 +4,7 @@
 // `pieza` [lugar del valle, edificio, ancho y largo en chunks]: el que el mapa puso junto a otro; si no está, vale `cerca_de`.
 // `puertas`: puertas de hierro del lote que se abren con la mano cuando se cumple `si`; `cerrada` y `abre` son lo que se lee.
 // cuenta: qué dice una marca cuando no hay un paso para hacer, según lo que ya pasó en el mundo. `cosa` también puede ser una lista con `si`.
+// giros: 4 si el mapa puede poner la pieza hacia los cuatro lados (el puerto mira al agua). `en_obra`: el punto cuando en vez del lote hay un edificio provisorio.
 // marca: `en` [x, y, z] en bloques del lote sin girar (solo la parada); `busca`: muebles donde se apoya. `que`: mira, usa, lee, cambia.
 
 var HL = global.HIST
@@ -14,7 +15,7 @@ var HL = global.HIST
   { id: 'tren', pieza: ['aceria', 'apocalypse:estacion_tren', 3, 3], lote: [48, 48], ancla: ['immersiveengineering:breaker_switch', 12, 4, 12], cerca_de: 'aceria', dx: 0, dz: 72, cartel: 'mill' },
   { id: 'museo', pieza: ['aceria', 'apocalypse:museo', 2, 2], lote: [32, 32], ancla: ['immersiveengineering:breaker_switch', 14, 4, 6], cerca_de: 'aceria', dx: 100, dz: 0, cartel: 'radio' },
   { id: 'gasolinera', valle: 'estacion' },
-  { id: 'puerto', valle: 'puerto', cartel: 'harbor', obra: [{ de: 'big_lost_city:warehouse', en: [-24, -18], mide: [48, 37] }, { de: 'big_lost_city:small_shipping_container', en: [28, -6], mide: [18, 13] }, { de: 'big_lost_city:big_shipping_container', en: [-48, -10], mide: [21, 21] }] },
+  { id: 'puerto', valle: 'puerto', lote: [112, 48], giros: 4, ancla: ['doomsday_decoration:microphone', 36, 12, 31], cartel: 'harbor', obra: [{ de: 'big_lost_city:warehouse', en: [-24, -18], mide: [48, 37] }, { de: 'big_lost_city:small_shipping_container', en: [28, -6], mide: [18, 13] }, { de: 'big_lost_city:big_shipping_container', en: [-48, -10], mide: [21, 21] }] },
   { id: 'aerodromo', valle: 'aerodromo', cartel: 'airfield', obra: [{ de: 'nolandoapocalypse:crashed_airplane/buildings/crashed_airplane', en: [-24, -18], mide: [48, 37] }] },
   { id: 'puesto', valle: 'puesto' },
   { id: 'prision', valle: 'prision', cartel: 'prison', obra: [{ de: 'nolandoapocalypse:prison/mainbuilding/prison', en: [-24, -24], mide: [48, 48] }] },
@@ -38,8 +39,8 @@ var HL = global.HIST
   { id: 'farrow', figura: 5, nombre: 'Imelda Farrow', esta: [{ lugar: 'escuela', busca: ['doomsday_decoration:mat', 'doomsday_decoration:blackboard'] }] },
   { id: 'kovalik', figura: 6, nombre: 'Stan Kovalik', esta: [{ lugar: 'parada', en: [29, 2, 32], si: { dato: 'horno', es: 'no' } }, { lugar: 'aceria' }] },
   { id: 'pickering', figura: 7, nombre: 'Hal Pickering', esta: [{ lugar: 'museo', en: [18, 3, 15] }] },
-  { id: 'deegan', figura: 8, nombre: 'Walter Deegan', esta: [{ lugar: 'muro', puesto: 3, si: [{ dato: 'muro', es: 'si' }, { mundo: 'a4_deegan' }] }, { lugar: 'puerto', en: [21, -1, 42] }] },
-  { id: 'tully', figura: 9, nombre: 'Joan', esta: [{ lugar: 'puerto', en: [27, -1, 42] }] },
+  { id: 'deegan', figura: 8, nombre: 'Walter Deegan', esta: [{ lugar: 'muro', puesto: 3, si: [{ dato: 'muro', es: 'si' }, { mundo: 'a4_deegan' }] }, { lugar: 'puerto', en: [37, 12, 32], en_obra: [21, -1, 42] }] },
+  { id: 'tully', figura: 9, nombre: 'Joan', esta: [{ lugar: 'puerto', en: [39, 6, 33], en_obra: [27, -1, 42] }] },
   { id: 'arlo', figura: 10, nombre: 'Arlo Kessinger', esta: [{ lugar: 'muro', puesto: 5, si: [{ dato: 'muro', es: 'si' }, { mundo: 'a5_arlo' }] }, { lugar: 'aerodromo', en: [20, -1, 33] }] },
   { id: 'ana', figura: 11, nombre: 'Ana Reyes', esta: [{ lugar: 'aerodromo', en: [25, -1, 33] }] },
   { id: 'boyle', figura: 12, nombre: 'Dot Boyle', esta: [{ lugar: 'muro', puesto: 1, si: [{ dato: 'muro', es: 'si' }, { dato: 'sayre', es: 'juzga' }] }, { lugar: 'prision', en: [25, -1, 62] }] },
@@ -87,10 +88,10 @@ var HL = global.HIST
   { id: 'lista_61', lugar: 'gasolinera', busca: ['doomsday_decoration:desk', 'doomsday_decoration:officedrawers_1'], cosa: 'minecraft:paper', que: 'lee' },
   { id: 'quemaduras', lugar: 'gasolinera', que: 'mira' },
   { id: 'surtidor', lugar: 'gasolinera', que: 'cambia', cuenta: [{ si: { mundo: 'a4_omnibus' }, dice: ['apocalypse.story.mira.pump_2'] }, { dice: ['apocalypse.story.mira.pump_1'] }] },
-  { id: 'lancha', lugar: 'puerto', en: [16, -1, 42], que: 'usa' },
-  { id: 'carta_corvane', lugar: 'puerto', en: [19, -1, 40], cosa: 'minecraft:paper', que: 'lee' },
-  { id: 'telon', lugar: 'puerto', en: [24, -1, 41], que: 'cambia', cuenta: [{ si: { mundo: 'a4_dron' }, dice: ['apocalypse.story.mira.curtain_2'] }, { dice: ['apocalypse.story.mira.curtain_1'] }] },
-  { id: 'faroles', lugar: 'puerto', en: [31, -1, 40], cosa: 'immersiveengineering:lantern', que: 'mira', cuenta: [{ dice: ['apocalypse.story.mira.lanterns'] }] },
+  { id: 'lancha', lugar: 'puerto', en: [22, 5, 43], en_obra: [16, -1, 42], que: 'usa' },
+  { id: 'carta_corvane', lugar: 'puerto', en: [69, 14, 9, 1], en_obra: [19, -1, 40], cosa: 'minecraft:paper', que: 'lee' },
+  { id: 'telon', lugar: 'puerto', en: [26, 16, 34], en_obra: [24, -1, 41], que: 'cambia', cuenta: [{ si: { mundo: 'a4_dron' }, dice: ['apocalypse.story.mira.curtain_2'] }, { dice: ['apocalypse.story.mira.curtain_1'] }] },
+  { id: 'faroles', lugar: 'puerto', en: [12, 7, 24], en_obra: [31, -1, 40], cosa: 'immersiveengineering:lantern', que: 'mira', cuenta: [{ dice: ['apocalypse.story.mira.lanterns'] }] },
   // Tamarack
   { id: 'carita', lugar: 'aerodromo', en: [16, -1, 31], que: 'mira' },
   { id: 'correo', lugar: 'aerodromo', en: [12, -1, 32], que: 'cambia', cosa: [{ si: { mundo: 'a5_cajones' }, cosa: 'minecraft:paper' }, { cosa: 'minecraft:bowl' }], cuenta: [{ si: { mundo: 'a5_cajones' }, dice: ['apocalypse.story.mira.mail_2'] }, { dice: ['apocalypse.story.mira.mail_1'] }] },
