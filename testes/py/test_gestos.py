@@ -40,6 +40,14 @@ class Gestos(unittest.TestCase):
         self.assertIn("dataReceived('apoc_gesto'", CLIENTE)
         self.assertIn("sendData('apoc_gesto'", SERVIDOR)
 
+    def test_itens_na_frente(self):
+        """Lanterna, rádio e medidores são segurados na frente do corpo (Not Enough Animations)."""
+        c = json.loads((K.parent / 'config/notenoughanimations.json').read_text(encoding='utf-8'))
+        cinto = (K / 'startup_scripts/cinturon.js').read_text(encoding='utf-8')
+        for item in ('kubejs:flashlight', 'mekanism:geiger_counter', 'nolandoapocalypse:radio', 'legendarysurvivaloverhaul:thermometer'):
+            self.assertIn(item, c['holdingItems'])
+            self.assertIn(item, cinto)
+
 
 if __name__ == '__main__':
     unittest.main()

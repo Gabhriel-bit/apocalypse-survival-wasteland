@@ -52,6 +52,14 @@ function pjPostura(d, ag) {
   d.post.replaceAnimationWithFade(PJ.Funde.standardFadeIn(3, PJ.Ease.INOUTSINE), null)
 }
 
+// Ao levar um golpe o corpo quebra na cintura para onde foi empurrado. Vale para qualquer coisa na mão: não toca em braços nem em pernas.
+function pjGolpe(d, frente, lado, av) {
+  var q = av < 0.03 ? 'atras' : Math.abs(lado) > Math.abs(frente) ? (lado > 0 ? 'izq' : 'der') : frente > 0 ? 'frente' : 'atras', a = PJ.Lista.getAnimation(new PJ.RL('apocalypse', 'paso_golpe_' + q))
+  if (a == null) return
+  if (d.dor == null) { d.dor = new PJ.Capa(); PJ.Acceso.getPlayerAnimLayer(d.p).addAnimLayer(52, d.dor) }
+  d.dor.replaceAnimationWithFade(PJ.Funde.standardFadeIn(2, PJ.Ease.INOUTSINE), new PJ.Toca(a, 0), true)
+}
+
 function pjMarcha(d, v) {
   var i = d.i
   while (i < 3 && v > PJ_LIMITE[i] + 0.15) i++
@@ -60,23 +68,36 @@ function pjMarcha(d, v) {
   return PJ_MARCHA[i]
 }
 
+// Troca o balanço que o jogo acabou de calcular neste tick: antes, posição de antes e quanto balança agora.
+function pjBalanco(w, antes, de, r) {
+  var falta = (de + r - Number(w.position())) % PJ_VOLTA
+  if (falta > PJ_VOLTA / 2) falta -= PJ_VOLTA
+  if (falta < -PJ_VOLTA / 2) falta += PJ_VOLTA
+  w.setSpeed(antes); w.update(falta, 1); w.setSpeed(r)
+}
+
 function pjTick(p, d) {
-  var x = Number(p.getX()), z = Number(p.getZ()), dx = x - d.x, dz = z - d.z, av = Math.sqrt(dx * dx + dz * dz), chao = p.onGround(), ag = p.isCrouching()
+  var x = Number(p.getX()), z = Number(p.getZ()), dx = x - d.x, dz = z - d.z, av = Math.sqrt(dx * dx + dz * dz), chao = p.onGround(), ag = p.isCrouching(), ferida = Number(p.hurtTime)
   d.x = x; d.z = z; d.troca++
   if (av > 2) av = 0                                                                          // teleporte
+  // para onde vai o corpo em relação a onde ele olha: frente ou costas, e de que lado
+  var g = Number(p.yBodyRot) * 0.01745329, frente = Math.cos(g) * dz - Math.sin(g) * dx, lado = Math.cos(g) * dx + Math.sin(g) * dz
+  if (ferida > d.ferida) d.empurra = 2                                                        // o empurrão chega um tick depois do golpe
+  if (d.empurra > 0 && --d.empurra == 0 && p.isAlive() && !p.isPassenger() && !p.isSleeping()) pjGolpe(d, frente, lado, av)
+  d.ferida = ferida
   if (d.anda) d.f = (d.f + d.c / 20) % 1
   d.ar = chao ? 0 : d.ar + 1
   if (!pjPode(p) || d.ar > 15) { d.anda = false; d.ag = ag; if (d.nome != '') pjPoe(d, '', 4); return }
   var anda = d.anda ? av > 0.01 || d.ar > 0 : chao && av > 0.016
   if (ag != d.ag) pjPostura(d, ag)
   if (!anda) {
-    var parado = ag ? 'agachado_quieto' : d.nome == '' || d.nome == 'quieto' && d.troca > 6 ? '' : 'quieto'
+    var solto = !chao && av > 0.03, parado = ag ? 'agachado_quieto' : solto ? 'quieto' : d.nome == '' || d.nome == 'quieto' && d.troca > 6 ? '' : 'quieto'
+    if (solto || ferida > 0) pjBalanco(p.walkAnimation, d.r, d.pos, Math.min(0.2, Number(p.walkAnimation.speed())))                     // empurrado: sem pedalar no ar
     if (d.nome != parado) { d.anda = false; pjPoe(d, parado, parado == '' ? 0 : ag != d.ag ? 3 : 4) }
     d.anda = false; d.ag = ag; d.v = 0
     return
   }
-  // para onde vai o corpo em relação a onde ele olha: frente ou costas, e de que lado
-  var g = Number(p.yBodyRot) * 0.01745329, frente = Math.cos(g) * dz - Math.sin(g) * dx, lado = Math.cos(g) * dx + Math.sin(g) * dz, novo = !d.anda, v = av * 20
+  var novo = !d.anda, v = av * 20
   if (d.ar == 0 && av > 0) {
     d.v = novo ? v : d.v + (v - d.v) * 0.4
     if (novo || d.troca > 3 || ag != d.ag) {
@@ -93,10 +114,7 @@ function pjTick(p, d) {
   if (d.nome != d.quer) pjPoe(d, d.quer, ag != d.ag ? 3 : novo ? 2 : 4)
   d.vel.speed = Math.max(0.02, d.c); d.ag = ag
   // braços no compasso das pernas: a posição do jogo segue a fase do clipe
-  var w = p.walkAnimation, r = d.c / 20 * PJ_VOLTA, falta = (d.f * PJ_VOLTA + r - Number(w.position())) % PJ_VOLTA
-  if (falta > PJ_VOLTA / 2) falta -= PJ_VOLTA
-  if (falta < -PJ_VOLTA / 2) falta += PJ_VOLTA
-  w.setSpeed(novo ? Number(w.speed()) : d.r); w.update(falta, 1); w.setSpeed(r); d.r = r
+  pjBalanco(p.walkAnimation, d.r, d.f * PJ_VOLTA, d.c / 20 * PJ_VOLTA)
 }
 
 if (PJ != null) ClientEvents.tick(event => {
@@ -106,11 +124,11 @@ if (PJ != null) ClientEvents.tick(event => {
     var agora = {}, eu = Client.player
     Client.level.players.forEach(p => {
       var id = String(p.uuid), d = PJ.de[id], ex = Number(p.getX()) - Number(eu.getX()), ez = Number(p.getZ()) - Number(eu.getZ())
-      if (d == null || d.p != p) d = { p: p, capa: null, post: null, vel: null, nome: '', quer: '', passada: 1, anda: false, f: 0, c: 0, r: 0, v: 0, i: 1, ar: 0, ag: false, troca: 0, idade: -1, x: Number(p.getX()), z: Number(p.getZ()) }
+      if (d == null || d.p != p) d = { p: p, capa: null, post: null, dor: null, ferida: 0, empurra: 0, vel: null, nome: '', quer: '', passada: 1, anda: false, f: 0, c: 0, r: 0, pos: 0, v: 0, i: 1, ar: 0, ag: false, troca: 0, idade: -1, x: Number(p.getX()), z: Number(p.getZ()) }
       agora[id] = d
       if (d.idade == p.age) return                                                            // jogo em pausa
       d.idade = p.age
-      if (ex * ex + ez * ez < PJ_LONGE) pjTick(p, d)
+      if (ex * ex + ez * ez < PJ_LONGE) { pjTick(p, d); d.r = Number(p.walkAnimation.speed()); d.pos = Number(p.walkAnimation.position()) }
       else if (d.nome != '') { d.anda = false; pjPoe(d, '', 0) }
     })
     PJ.de = agora

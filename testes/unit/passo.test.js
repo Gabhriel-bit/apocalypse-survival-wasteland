@@ -19,7 +19,7 @@ function cliente(mod) {
   vm.runInNewContext(FONTE, { Platform: { isLoaded: () => mod !== false }, Client: mundo, console: { error: e => erros.push(e) }, ClientEvents: { tick: f => { ev.tick = f } }, Java: { loadClass: n => java[n.split('.').pop()] } })
   const jogador = (uuid, x) => {
     const w = { s: 0, p: 0, speed: () => w.s, setSpeed: v => { w.s = v }, update: (v, f) => { w.s += (v - w.s) * f; w.p += w.s }, position: () => w.p }
-    const p = { uuid, age: 0, x: x || 0, z: 0, yBodyRot: 0, chao: true, ag: false, capas: {}, mainHandItem: { id: 'minecraft:air' }, walkAnimation: w, getX: () => p.x, getZ: () => p.z, onGround: () => p.chao, isCrouching: () => p.ag, isAlive: () => true }
+    const p = { uuid, age: 0, x: x || 0, z: 0, yBodyRot: 0, chao: true, ag: false, hurtTime: 0, capas: {}, mainHandItem: { id: 'minecraft:air' }, walkAnimation: w, getX: () => p.x, getZ: () => p.z, onGround: () => p.chao, isCrouching: () => p.ag, isAlive: () => true }
     for (const f of ['isSpectator', 'isPassenger', 'isSleeping', 'isFallFlying', 'isVisuallySwimming', 'isInWater', 'onClimbable']) p[f] = () => p[f + 'V'] === true
     mundo.level.players.push(p); if (!mundo.player) mundo.player = p
     p.clipe = () => { const c = p.capas[50]; return c && c.a ? c.a.nome : '' }; return p
@@ -42,7 +42,7 @@ describe('clipes', () => {
     assert.ok(apoiados >= 8, 'quase nunca apoia: ' + apoiados)
   })
   test('ciclo de 20 chaves, em laço, sem mexer nos braços nem na cabeça', () => {
-    for (const [n, c] of Object.entries(CLIPES)) { if (/quieto|de_/.test(n)) continue; assert.equal(c.loop, true); assert.equal(c.animation_length, 0.95); assert.deepEqual(Object.keys(c.bones).sort(), ['body', 'left_leg', 'right_leg'], n); assert.equal(Object.keys(c.bones.right_leg.rotation).length, 20) }
+    for (const [n, c] of Object.entries(CLIPES)) { if (/quieto|de_|golpe/.test(n)) continue; assert.equal(c.loop, true); assert.equal(c.animation_length, 0.95); assert.deepEqual(Object.keys(c.bones).sort(), ['body', 'left_leg', 'right_leg'], n); assert.equal(Object.keys(c.bones.right_leg.rotation).length, 20) }
   })
 })
 
@@ -67,6 +67,12 @@ describe('script', () => {
   })
   test('pulo: mantém o clipe e para com as pernas abertas; queda longa solta', () => {
     const c = cliente(), p = c.jogador('a'); c.anda(13, 4.317); p.chao = false; c.anda(11, 4.317); assert.equal(p.clipe(), 'paso_camina'); assert.ok(p.capas[50].vel.speed < 0.3); c.anda(6, 4.317); assert.equal(p.clipe(), '')
+  })
+  test('golpe: o corpo quebra para onde foi empurrado, sem pedalar no ar, com qualquer coisa na mão', () => {
+    for (const [f, l, q] of [[-8, 0, 'atras'], [8, 0, 'frente'], [0, 8, 'izq'], [0, -8, 'der'], [0, 0, 'atras']]) for (const mao of ['minecraft:air', 'tacz:modern_kinetic_gun']) {
+      const c = cliente(), p = c.jogador('a'); p.mainHandItem.id = mao; c.anda(3); p.hurtTime = 10; p.walkAnimation.s = 1.5; p.chao = false; c.anda(1, f, l); if (mao == 'minecraft:air') assert.ok(p.walkAnimation.s <= 0.2)
+      p.hurtTime = 9; c.anda(4, f, l); assert.deepEqual(p.capas[52].trocas, [['paso_golpe_' + q, 2]]); assert.deepEqual(Object.keys(CLIPES['paso_golpe_' + q].bones), ['body'])
+    }
   })
   test('teleporte e jogador longe não mexem', () => { const c = cliente(), p = c.jogador('a'), q = c.jogador('b', 200); c.anda(1); p.x += 500; q.x += 500; c.anda(1); assert.equal(p.clipe(), ''); c.anda(10, 4.3); assert.equal(q.clipe(), '') })
 })

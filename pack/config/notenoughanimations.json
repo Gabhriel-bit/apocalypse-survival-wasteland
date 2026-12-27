@@ -1,0 +1,16 @@
+{
+  "configVersion": 12,
+  "holdingItems": [
+    "minecraft:clock",
+    "minecraft:compass",
+    "minecraft:recovery_compass",
+    "minecraft:torch",
+    "minecraft:soul_torch",
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "kubejs:flashlight",
+    "mekanism:geiger_counter",
+    "nolandoapocalypse:radio",
+    "legendarysurvivaloverhaul:thermometer"
+  ]
+}
