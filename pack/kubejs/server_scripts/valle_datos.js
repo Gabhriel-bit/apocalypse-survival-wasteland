@@ -6,7 +6,7 @@ var VD_Util = Java.loadClass('net.minecraft.Util'), VD_LC = Java.loadClass('mcjt
 var VD_City = Java.loadClass('mcjty.lostcities.worldgen.lost.City'), VD_Info = Java.loadClass('mcjty.lostcities.worldgen.lost.BuildingInfo'), VD_Fijo = Java.loadClass('mcjty.lostcities.worldgen.lost.regassets.data.PredefinedBuilding'), VD_Calle = Java.loadClass('mcjty.lostcities.worldgen.lost.regassets.data.PredefinedStreet')
 var VD_HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types'), VD_Est = Java.loadClass('net.minecraft.world.level.chunk.ChunkStatus'), VD_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 var VD_CR = Java.loadClass('mcjty.lostcities.setup.CustomRegistries'), VD_Ciudad = Java.loadClass('mcjty.lostcities.worldgen.lost.regassets.PredefinedCityRE'), VD_Opt = Java.loadClass('java.util.Optional')
-var VD_Mundo = Java.loadClass('mcjty.lostcities.worldgen.LostCityWorldGenData'), VD_CC = Java.loadClass('mcjty.lostcities.varia.ChunkCoord'), VD_Bloques = Java.loadClass('mcjty.lostcities.worldgen.lost.MultiChunk'), VD_Lista = Java.loadClass('java.util.ArrayList'), VD_Azar = Java.loadClass('java.util.Random'), VD_Entero = Java.loadClass('java.math.BigInteger'), VD_Inicio = Java.loadClass('net.minecraft.world.level.levelgen.structure.StructureStart')
+var VD_Mundo = Java.loadClass('mcjty.lostcities.worldgen.LostCityWorldGenData'), VD_CC = Java.loadClass('mcjty.lostcities.varia.ChunkCoord'), VD_Bloques = Java.loadClass('mcjty.lostcities.worldgen.lost.MultiChunk'), VD_Vias = Java.loadClass('mcjty.lostcities.worldgen.lost.Railway'), VD_Lista = Java.loadClass('java.util.ArrayList'), VD_Azar = Java.loadClass('java.util.Random'), VD_Entero = Java.loadClass('java.math.BigInteger'), VD_Inicio = Java.loadClass('net.minecraft.world.level.levelgen.structure.StructureStart')
 var VD_RK = Java.loadClass('net.minecraft.resources.ResourceKey'), VD_Regs = Java.loadClass('net.minecraft.core.registries.Registries')
 
 function vdTiempos() { var s = [], k; for (k in VD.tiempos) s.push(k + ' ' + Math.round(VD.tiempos[k]) + ' ms'); return s.join(', ') }
@@ -210,7 +210,7 @@ function vdCuenta(k, cuando) {
   else if (n >= t / 2) console.info(a); else if (k.f) console.error(a + '. Falta la mayor parte del pueblo'); else console.warn(a)   // en un mundo ya empezado es normal que entren pocas
 }
 function vdNace(lv) {
-  VD.antes = null; VD.g = null; VD.usados = {}; VD.calma = null; VD.nivel = null; VD.mundo = lv; VD.naciendo = true          // todavía no hay chunks: preguntar por uno lo crearía
+  VD.antes = null; VD.g = null; VD.usados = {}; VD.calma = null; VD.nivel = null; VD.vias = null; VD.mundo = lv; VD.naciendo = true          // todavía no hay chunks: preguntar por uno lo crearía
   if (!global.CIUDAD || String(lv.dimension) != 'minecraft:overworld') return null
   VD_Mundo.initializeNewWorld(lv)                                 // Lost Cities lo hace en este mismo evento, pero después: sin esto elegiría el trazado de calles de los mundos viejos
   var t0 = vdNanos(), inf = VD_LC.lostCitiesImp.getLostInfo(lv); if (!inf) return null
@@ -256,7 +256,8 @@ function vdReserva(lv, inf, l) {
   var id = VALLE_REF.edificios[l.q], m = id && inf ? vdMulti(lv, id) : null, w, d
   if (m == null || l.real || l.p) return
   w = m.getDimX(); d = m.getDimZ()
-  if (l.q == 'mine') { vdBusca(l, 10, (x, z) => vdAfuera(lv, inf, x, z, 2, 2, true) && [[id, x, z]], 2, 2); return }
+  // la mina va en el campo: si cerca es todo ciudad o agua, se busca hasta 480 bloques. La grilla descarta sin costo; solo se le pregunta a Lost Cities por lo que queda
+  if (l.q == 'mine') { vdBusca(l, 30, (x, z) => !vdCelda('ciudad', x, z) && !vdCelda('agua', x, z) && vdAfuera(lv, inf, x, z, 2, 2, true) && [[id, x, z]], 2, 2); return }
   if (l.q == 'airfield') { vdAerodromo(lv, inf, l); return }
   // primero dentro de una manzana; si no hay lugar cerca, una pieza chica entra donde haya ciudad libre
   var ca = vdPerfil(lv).getStreetPlanner(), cabe = (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (!vdLibre(lv, inf, x + i, z + j)) return false; return true }
@@ -382,7 +383,31 @@ function vdNivelLista(lv, k) {                                   // [chunk, altu
 function vdNivela(todo) { var i, l = VD.nivel; if (!l) return; for (i = 0; VD.nivelI < l.length && (todo || i < 80); i++, VD.nivelI++) VD.nivelP.getHeightmap(l[VD.nivelI][0]).setHeight(l[VD.nivelI][1] | 0); if (VD.nivelI >= l.length) { VD.nivelI = 0; VD.nivelT = Date.now() } }
 // Lost Cities tira toda su memoria, con las alturas que se le pusieron, al elegir el punto de inicio de un mundo nuevo y cuando alguien sale de una partida en red local. Lo que construya después sale con la altura natural:
 // las manzanas del borde quedan partidas en dos niveles. Si los datos ya no son los que se llenaron, se llenan los nuevos. Las cuentas hechas en el medio se borran aparte, con 'limpia'.
-function vdRenivela(lv) { if (!VD.nivel || VD.nivelP == vdPerfil(lv)) return false; var k = VD.antes ? VD.antes.k : VD.r && VD.r.larkin; if (!k || !k.v) return false; VD.nivel = vdNivelLista(lv, k); VD.nivelI = 0; vdNivela(true); return true }
+function vdRenivela(lv) { var otra = VD.vias && VD.viasP != vdPerfil(lv); if (otra) vdQuitaVias(lv); return vdRenivelaYa(lv) || !!otra }   // las vías quitadas se pierden igual que las alturas, en el mismo momento
+function vdRenivelaYa(lv) { if (!VD.nivel || VD.nivelP == vdPerfil(lv)) return false; var k = VD.antes ? VD.antes.k : VD.r && VD.r.larkin; if (!k || !k.v) return false; VD.nivel = vdNivelLista(lv, k); VD.nivelI = 0; vdNivela(true); return true }
+// ---------- sin las vías de Lost Cities ----------
+// Lost Cities reparte sus estaciones en una grilla fija de todo el mundo y las dibuja después de los edificios, aunque el lote esté reservado: la de superficie vacía todo lo que tiene encima y la subterránea sube una escalera hasta la calle.
+// Se le dice, chunk por chunk y antes de que construya, que ahí no hay vía: en todo el círculo de Larkin, en las casas sueltas y en los demás edificios fijos. Una estación de afuera cuyo andén o bajada entraría se quita entera; el túnel que llega termina en el borde.
+// La vía de Larkin (a_valle_via.js) no es de Lost Cities y no cambia. lotes: [cx, cz, ancho, fondo]
+function vdViasFuera(c, radio, lotes, sx, sz) {
+  var si = {}, o = [], R = Math.ceil(radio / 16) + 1, p = (x, z) => { if (!si[x + ',' + z]) { si[x + ',' + z] = 1; o.push([x, z]) } }, x, z, i, n, h = Math.floor(sx / 2) - 1
+  if (c) for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) if (x * x + z * z <= R * R) p(Number(c[0]) + x, Number(c[1]) + z)
+  lotes.forEach(l => { var a, b; for (a = -1; a <= l[2]; a++) for (b = -1; b <= l[3]; b++) p(l[0] + a, l[1] + b) })
+  // cada estación ocupa su chunk y hasta `h` a cada lado, de este a oeste
+  for (i = 0, n = o.length; i < n; i++) { z = o[i][1]; if (vlResto(z + 1, sz) != 0) continue; for (x = o[i][0] - h; x <= o[i][0] + h; x++) if (vlResto(x + 1, sx) == 0) vdFila(p, x, z, h) }
+  return o
+}
+function vdFila(p, x, z, h) { for (var i = -h; i <= h; i++) p(x + i, z) }
+function vlResto(a, b) { return ((a % b) + b) % b }
+function vdSinVias(lv, k, lista) {
+  try {
+    var pv = vdPerfil(lv), pr = pv.getProfile(), dim = pv.getType(), l = k ? k.m.map(m => [m[1], m[2], m[5], m[6]]) : []
+    ;(lista || []).forEach(q => { var m = vdMulti(lv, q[0]); l.push([Number(q[1]), Number(q[2]), m ? Number(m.getDimX()) : 1, m ? Number(m.getDimZ()) : 1]) })
+    VD.vias = vdViasFuera(k && k.f ? k.c : null, Number(global.CIUDAD_RADIO || 289), l, Number(pr.RAILWAY_SPACING_EAST_WEST) || 10, Number(pr.RAILWAY_SPACING_NORTH_SOUTH) || 10).map(q => new VD_CC(dim, q[0], q[1]))
+    vdQuitaVias(lv)
+  } catch (e) { console.error('[Apocalypse] Larkin: could not clear the Lost Cities railways. ' + e) }
+}
+function vdQuitaVias(lv) { VD.viasP = vdPerfil(lv); (VD.vias || []).forEach(c => { VD_Vias.removeRailChunkType(c) }) }
 function vdOlvida() { VD_City.cleanCache(); VD_Bloques.cleanCache(); VD_Info.cleanCache() }
 // por dónde sale la vía del pueblo, al norte y al sur: sin edificios al azar en el camino
 function vdCorredor() { var o = [], x, z; for (x = -11; x <= -9; x++) for (z = 13; z <= 16; z++) { o.push([x, z]); o.push([x, -z]) } return o }
@@ -407,6 +432,7 @@ var VD_LEJOS = 1800000                                           // la ciudad qu
 function vdAplica(lv, lista, larkin) {                           // lista: [id, cx, cz, no arruinar], sin Larkin, que entra sola
   VD_LC.lostCitiesImp.getLostInfo(lv)                            // si Lost Cities tiene pendiente su limpieza de apertura, que sea ahora y no después de llenar las listas
   var k = larkin || (VD.antes ? VD.antes.k : VD.r ? VD.r.larkin : null), li, todo = lista; if (k && k.v) { VD.nivel = vdNivelLista(lv, k); VD.nivelI = 0; vdNivela(true) }
+  vdSinVias(lv, k, lista)
   var pon = (c, x, z, l) => { c.clear(); l.forEach(q => { c.add(new VD_Fijo(q[0], q[1] - x, q[2] - z, true, q[3])) }) }
   if (k && k.f) pon(vdFunda(lv, 'apocalypse:larkin', k.c[0], k.c[1], global.CIUDAD_RADIO || 289, 'apocalypse:larkin_center', k.v ? vdCorredor() : null), k.c[0], k.c[1], vdFijosLarkin(k)); else if (k) todo = vdFijosLarkin(k).concat(lista)
   ;(VD.r && VD.r.fijas || []).forEach(q => { vdFunda(lv, q[0], q[1], q[2], q[3], q[4]) })
@@ -464,12 +490,13 @@ function vdSinMeteoro(lv, k) { if (!VD_LARKIN_EN_CALMA) return 0; try { return v
 function vdSinMeteoros(lv, k) { var n = vdAnula(lv, k, 'ae2:meteorite', ['ae2:meteorite'], 5); if (n) console.info('[Apocalypse] Larkin: ' + n + ' meteorito(s) anulado(s)'); return n }
 // Una torre de radio natural caería atravesando los edificios de Larkin. La del pueblo va en un baldío, siempre (inicio_seguro.js)
 function vdSinTorres(lv, k) { try { var n = vdAnula(lv, k, 'radiotowers:radiotower', ['radiotowers:radiotower', 'radiotowers:radiotower_2'], 0); if (n) console.info('[Apocalypse] Larkin: ' + n + ' natural radio tower spot(s) cleared'); return n } catch (e) { console.error('[Apocalypse] Larkin, radio towers: ' + e); return 0 } }
-// Donde cae una aldea o una de las estructuras de avoidStructures (defaultconfigs/lostcities-server.toml), Lost Cities deja el terreno natural y borra la manzana, aunque esté reservada. Se anulan solo las que tocan Larkin. conjunto: [estructuras]
-var VD_EVITA = {
-  'minecraft:villages': ['minecraft:village_plains', 'minecraft:village_desert', 'minecraft:village_savanna', 'minecraft:village_snowy', 'minecraft:village_taiga'], 'minecraft:pillager_outposts': ['minecraft:pillager_outpost'],
-  'minecraft:desert_pyramids': ['minecraft:desert_pyramid'], 'minecraft:igloos': ['minecraft:igloo'], 'minecraft:jungle_temples': ['minecraft:jungle_pyramid'], 'minecraft:woodland_mansions': ['minecraft:mansion'],
-  'nolandoapocalypse:generic_structures': ['nolandoapocalypse:gas_station', 'nolandoapocalypse:crashed_airplane', 'nolandoapocalypse:shootingrange', 'nolandoapocalypse:police_station'], 'nolandoapocalypse:commondistrict': ['nolandoapocalypse:commondistrict'],
-  'nolandoapocalypse:ferris_wheel': ['nolandoapocalypse:ferris_wheel'], 'nolandoapocalypse:mirazad': ['nolandoapocalypse:mirazad'], 'nolandoapocalypse:prison': ['nolandoapocalypse:prison'], 'nolandoapocalypse:school': ['nolandoapocalypse:school'], 'nolandoapocalypse:stonecities': ['nolandoapocalypse:stonebrook', 'nolandoapocalypse:westwood']
+// Las estructuras de Minecraft y de otros mods (rascacielos, torres, ruinas, casas, autos) se construyen después que la ciudad, encima de los edificios. Y donde cae una aldea o una de avoidStructures (defaultconfigs/lostcities-server.toml),
+// Lost Cities deja el terreno natural y borra la manzana, aunque esté reservada. Se anulan todas las que salen a la superficie y tocan Larkin; las de bajo tierra (minas, ruinas enterradas) quedan
+function vdDeArriba(e) { var p = String(e.step()).toUpperCase(); return p.indexOf('UNDERGROUND') < 0 && p.indexOf('STRONGHOLDS') < 0 }
+function vdConjuntos(lv) {                                        // { conjunto: [estructuras de superficie] }
+  var ra = lv.registryAccess(), cs = ra.registryOrThrow(VD_Regs.STRUCTURE_SET), es = ra.registryOrThrow(VD_Regs.STRUCTURE), o = {}
+  cs.keySet().forEach(id => { var l = []; cs.get(id).structures().forEach(q => { var e = q.structure().value(); if (vdDeArriba(e)) l.push(String(es.getKey(e))) }); if (l.length) o[String(id)] = l })
+  return o
 }
 // ¿la caja de la estructura pisa el círculo del pueblo o una casa suelta? Con un chunk de margen: ahí Lost Cities tampoco empareja el terreno
 function vdPisa(k, s) {
@@ -478,15 +505,16 @@ function vdPisa(k, s) {
   return dx * dx + dz * dz <= R * R || k.m.some(m => x0 < (m[1] + m[5]) * 16 && x1 >= m[1] * 16 && z0 < (m[2] + m[6]) * 16 && z1 >= m[2] * 16)
 }
 function vdSinEvitadas(lv, k) {
-  var o = [], conj; for (conj in VD_EVITA) { try { var n = vdAnula(lv, k, conj, VD_EVITA[conj], 8, s => vdPisa(k, s)); if (n) o.push(conj + ' ' + n) } catch (e) { console.error('[Apocalypse] Larkin, ' + conj + ': ' + e) } }   // una estructura mide hasta 8 chunks desde donde empieza
+  var o = [], conj, todas = vdConjuntos(lv); for (conj in todas) { try { var n = vdAnula(lv, k, conj, todas[conj], 8, s => vdPisa(k, s)); if (n) o.push(conj + ' ' + n) } catch (e) { console.error('[Apocalypse] Larkin, ' + conj + ': ' + e) } }   // una estructura mide hasta 8 chunks desde donde empieza
   if (o.length) console.info('[Apocalypse] Larkin: structures cleared: ' + o.join(', ')); return o.length
 }
 // anula los comienzos de una estructura en Larkin y hasta `mas` chunks afuera, antes de que nadie los construya. toca(comienzo): cuáles; sin eso, todos
 function vdAnula(lv, k, conj, ests, mas, toca) {
   var ra = lv.registryAccess(), ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(conj)), que = ests.map(e => ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e))).filter(e => e != null), src = lv.getChunkSource(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16) + mas, ya = {}
   if (ser == null || !que.length) return 0
-  var gs = src.getGeneratorState(), pl = ser.placement(), a, b, p, c, n = 0
-  for (a = -R; a <= R; a += Math.min(16, R)) for (b = -R; b <= R; b += Math.min(16, R)) {
+  var gs = src.getGeneratorState(), pl = ser.placement(), a, b, p, c, n = 0, S; if (!pl.getPotentialStructureChunk) return 0   // las fortalezas van en anillos, bajo tierra
+  S = Math.max(4, Math.min(16, Number(pl.spacing())))              // de a un cuadro, sin saltarse ninguno, y también el borde
+  for (a = -R; a < R + S; a += S) for (b = -R; b < R + S; b += S) {
     p = pl.getPotentialStructureChunk(gs.getLevelSeed(), k.c[0] + a, k.c[1] + b); if (ya[p.x + ',' + p.z]) continue; ya[p.x + ',' + p.z] = 1
     if (Math.max(Math.abs(p.x - k.c[0]), Math.abs(p.z - k.c[1])) > R) continue
     if (vdHecho(lv, p.x, p.z)) continue
@@ -524,7 +552,7 @@ function vdRecuerda(server) {
 }
 function vdManda(p) { if (VD.textos) VD.textos.forEach((s, i) => { p.sendData('apoc_valle', { i: i, n: VD.textos.length, s: s }) }) }
 
-ServerEvents.loaded(event => { VD.C = null; VD.falta = 0; VD.calma = null; VD.nivel = null; VD.limpia = 0; VD.mundo = null; VD.otra = false; VD.viejo = false; VD.rotos = null; VD.r = null; VD.usados = {}; try { VD.naciendo = false; vdRecuerda(event.server); if (vdLee(event.server)) vdAplicaTodo(event.server); else { if (VD.antes) vdAplica(event.server.overworld(), []); vdEmpieza(event.server) }; vrPrepara() } catch (e) { console.error('valle: ' + e + ' ' + (e.stack || '')); VD.C = null } })
+ServerEvents.loaded(event => { VD.C = null; VD.falta = 0; VD.calma = null; VD.nivel = null; VD.vias = null; VD.limpia = 0; VD.mundo = null; VD.otra = false; VD.viejo = false; VD.rotos = null; VD.r = null; VD.usados = {}; try { VD.naciendo = false; vdRecuerda(event.server); if (vdLee(event.server)) vdAplicaTodo(event.server); else { if (VD.antes) vdAplica(event.server.overworld(), []); vdEmpieza(event.server) }; vrPrepara() } catch (e) { console.error('valle: ' + e + ' ' + (e.stack || '')); VD.C = null } })
 PlayerEvents.loggedIn(event => { vdManda(event.player) })
 // Al terminar el valle entran los demás edificios fijos, y Lost Cities tiene que olvidar lo que ya había calculado. Se espera un momento sin chunks de Larkin a medio generar; a los 30 segundos alcanza con los que están a la vista
 function vdVigila(server) {
