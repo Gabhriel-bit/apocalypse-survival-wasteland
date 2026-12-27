@@ -4,6 +4,7 @@
 
 const VH_Hordas = Java.loadClass('net.smileycorp.hordes.hordeevent.capability.HordeSavedData')
 const VH_Persegue = Java.loadClass('net.smileycorp.hordes.common.ai.HordeTrackPlayerGoal')
+const VH_Altura = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const VH_Olha = Java.loadClass('net.minecraft.world.entity.ai.goal.RandomLookAroundGoal')
 
 intSuite('volta_na_horda', c => {
@@ -11,7 +12,7 @@ intSuite('volta_na_horda', c => {
   var dados = () => VH_Hordas.getData(L)['getEvent(net.minecraft.server.level.ServerPlayer)'](INT.bots.BotVolta)
   var perto = () => intPerto(L, X, Y, Z, 160).filter(e => e.isLiving() && !e.isPlayer() && e.isAlive())
   var persegue = e => { var n = 0; e.goalSelector.getAvailableGoals().forEach(w => { if (w.getGoal() instanceof VH_Persegue) n++ }); return n }
-  var entra = () => { var p = intBot(c.server, 'BotVolta', X, Y, Z); p.setGameMode('creative'); return p }
+  var entra = y => { var p = intBot(c.server, 'BotVolta', X, y || Y, Z); p.setGameMode('creative'); return p }
   return [
     [0, () => {
       intPlataforma(c.server, X, Y, Z, 40)
@@ -34,7 +35,8 @@ intSuite('volta_na_horda', c => {
       c.ok('os mobs continuam carregados', c.v.vivos.length > 0, c.v.vivos.length)
       c.igual('sem o dono nenhum o persegue', c.v.vivos.filter(e => persegue(e) > 0).length, 0)
       var erro = ''
-      try { entra() } catch (x) { erro = String(x) }
+      // volta ao chão, perto deles: na plataforma, a mais de 128 blocos, o jogo apaga no mesmo tick os mobs que já não têm dono
+      try { entra(Number(L.getHeight(VH_Altura.MOTION_BLOCKING, X, Z)) + 1) } catch (x) { erro = String(x) }
       c.ok('quem volta no meio da horda consegue entrar', erro == '', erro || 'sem erro')
     }],
     [10, () => {
