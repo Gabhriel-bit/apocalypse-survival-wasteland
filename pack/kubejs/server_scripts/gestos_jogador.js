@@ -1,4 +1,5 @@
 // Avisa quem está a até 48 blocos que alguém abriu uma porta ou está revistando um móvel. O gesto é de cada cliente (gestos_jogador.js em client_scripts).
+// O fim do gesto vai para todos da dimensão: quem se afastou no meio não pode ficar vendo o gesto para sempre.
 // Sem o Player Animator no servidor não manda nada.
 const GJS = { toco: {}, revisa: {} }
 const GJS_LIGADO = Platform.isLoaded('playeranimator')
@@ -6,7 +7,7 @@ const GJS_LIGADO = Platform.isLoaded('playeranimator')
 function gjsAvisa(p, gesto) {
   if (!GJS_LIGADO || p.isSpectator()) return
   var lejos = 48 * 48, d = { q: String(p.uuid), g: gesto }
-  p.level.players.forEach(o => { if (o.distanceToEntitySqr(p) < lejos) o.sendData('apoc_gesto', d) })
+  p.level.players.forEach(o => { if (gesto == '' || o.distanceToEntitySqr(p) < lejos) o.sendData('apoc_gesto', d) })
 }
 
 BlockEvents.rightClicked(event => {
