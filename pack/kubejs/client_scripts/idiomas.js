@@ -20,7 +20,7 @@ const IDI = {
     pt_pt: ['pt_br']
   },
   // espaços do próprio pack: o repositório de pacotes não os mostra. testes/py/test_idiomas.py reprova se faltar algum
-  PACK: ['apocalypse', 'kubejs', 'apocalypse_botin', 'apocalypse_breaking', 'apocalypse_cine', 'apocalypse_death', 'apocalypse_defense', 'apocalypse_historia', 'apocalypse_livro',
+  PACK: ['apocalypse', 'kubejs', 'apocalypse_botin', 'apocalypse_breaking', 'apocalypse_cine', 'apocalypse_death', 'apocalypse_defense', 'apocalypse_historia', 'apocalypse_livro', 'apocalypse_mochila',
     'apocalypse_mapa', 'apocalypse_moveis', 'apocalypse_objetos_de_rua', 'apocalypse_recon', 'apocalypse_ruina', 'apocalypse_salvage', 'apocalypse_side', 'apocalypse_signs', 'apocalypse_story',
     'apocalypse_tablet', 'apocalypse_turrets', 'apocalypse_vehiculos']
 }

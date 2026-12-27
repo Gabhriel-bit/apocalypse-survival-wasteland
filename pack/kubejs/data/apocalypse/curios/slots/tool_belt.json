@@ -1,0 +1,6 @@
+{
+  "size": 4,
+  "operation": "SET",
+  "order": 60,
+  "icon": "kubejs:slot/tool_belt"
+}

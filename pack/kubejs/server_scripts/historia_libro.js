@@ -104,6 +104,7 @@ global.HIST.libro = {
   "a8_mira":"7A741BE4696F2B33",
   "a8_nadine":"28B11C7ED7293CB3",
   "a8_pickering":"58EAE9B98D059628",
+  "a8_tully":"20FB003CDC9BF46A",
   "a8_llega":"27C51AB498B70580",
   "a8_comedor":"3B9C500C99878D98",
   "a8_sayre":"1F196061DD71DA2B",
