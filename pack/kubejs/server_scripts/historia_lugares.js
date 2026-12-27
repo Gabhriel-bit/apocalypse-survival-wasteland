@@ -2,6 +2,7 @@
 // Lugares, personas y marcas de la historia. Solo datos (docs/HISTORIA.md). Los usan los diez actos y las secundarias.
 // lugar: `valle` es el id en a_lugares.js; `cerca_de` + dx, dz para lo que todavía no tiene sitio propio; `falta`: quién debe el arte.
 // `pieza` [lugar del valle, edificio, ancho y largo en chunks]: el que el mapa puso junto a otro; si no está, vale `cerca_de`.
+// `puertas`: puertas de hierro del lote que se abren con la mano cuando se cumple `si`; `cerrada` y `abre` son lo que se lee.
 // cuenta: qué dice una marca cuando no hay un paso para hacer, según lo que ya pasó en el mundo. `cosa` también puede ser una lista con `si`.
 // marca: `en` [x, y, z] en bloques del lote sin girar (solo la parada); `busca`: muebles donde se apoya. `que`: mira, usa, lee, cambia.
 
@@ -19,7 +20,8 @@ var HL = global.HIST
   { id: 'prision', valle: 'prision', cartel: 'prison', obra: [{ de: 'nolandoapocalypse:prison/mainbuilding/prison', en: [-24, -24], mide: [48, 48] }] },
   { id: 'hospital', valle: 'hospital' },
   { id: 'base', valle: 'base' },
-  { id: 'mina', valle: 'mina', cartel: 'mine' },
+  { id: 'mina', valle: 'mina', cartel: 'mine', lote: [32, 32], ancla: ['apocalypse:time_rack_empty', 7, 39, 17],
+    puertas: [{ en: [25, 8, 19], si: { mundo: 'a9_lund' }, cerrada: 'apocalypse.story.mira.lund_door', abre: 'apocalypse.story.mira.lund_key' }] },
   { id: 'lab', lab: true, radio: 48 },
   // donde se encendió la señal del Último Amanecer: existe mientras hay gente que vino a ayudar
   { id: 'muro', muro: true, radio: 48 }
@@ -68,7 +70,7 @@ var HL = global.HIST
   { id: 'grafico', lugar: 'escuela', busca: ['doomsday_decoration:blackboard'], que: 'cambia', cosa: [{ si: { mundo: 'a2_piano' }, cosa: 'minecraft:filled_map' }], cuenta: [{ si: { mundo: 'a2_piano' }, dice: ['apocalypse.story.mira.chart_1', 'apocalypse.story.mira.chart_2'] }, { dice: ['apocalypse.story.mira.board'] }] },
   // Vandermark
   { id: 'fichero', lugar: 'aceria', busca: ['doomsday_decoration:officedrawers_1', 'doomsday_decoration:lockers'], que: 'mira' },
-  { id: 'horno', lugar: 'aceria', busca: ['minecraft:blast_furnace', 'immersiveengineering:blastbrick'], que: 'cambia', cosa: [{ si: { dato: 'horno', es: 'si' }, cosa: 'minecraft:campfire' }], cuenta: [{ si: { dato: 'horno', es: 'si' }, dice: ['apocalypse.story.mira.furnace_lit'] }, { si: { dato: 'horno', es: 'no' }, dice: ['apocalypse.story.mira.furnace_left'] }, { dice: ['apocalypse.story.mira.furnace'] }] },
+  { id: 'horno', lugar: 'aceria', busca: ['minecraft:blast_furnace', 'immersiveengineering:blastbrick', 'immersiveengineering:cokebrick'], que: 'cambia', cosa: [{ si: { dato: 'horno', es: 'si' }, cosa: 'minecraft:campfire' }], cuenta: [{ si: { dato: 'horno', es: 'si' }, dice: ['apocalypse.story.mira.furnace_lit'] }, { si: { dato: 'horno', es: 'no' }, dice: ['apocalypse.story.mira.furnace_left'] }, { dice: ['apocalypse.story.mira.furnace'] }] },
   { id: 'yunque', lugar: 'aceria', busca: ['minecraft:anvil', 'minecraft:chipped_anvil', 'doomsday_decoration:toolbox'], que: 'usa', cuenta: [{ si: { mundo: 'a3_oficio' }, dice: ['apocalypse.story.mira.anvil_2'] }, { dice: ['apocalypse.story.mira.anvil_1'] }] },
   { id: 'factura', lugar: 'aceria', busca: ['doomsday_decoration:desk_3', 'doomsday_decoration:desk'], cosa: 'minecraft:paper', que: 'lee' },
   { id: 'focos', lugar: 'tren', en: [12, 4, 12], que: 'usa' },
@@ -105,7 +107,7 @@ var HL = global.HIST
   { id: 'registro_boyle', lugar: 'prision', en: [29, -1, 60], cosa: 'minecraft:writable_book', que: 'lee', cuenta: [{ si: { mundo: 'a6_reese_muere' }, dice: ['apocalypse.story.mira.log_2'] }, { dice: ['apocalypse.story.mira.log_1'] }] },
   { id: 'carta_lonnie', lugar: 'prision', en: [14, -1, 61], cosa: 'minecraft:paper', que: 'cambia', si: { mundo: 'a6_reese_muere' } },
   // hospital
-  { id: 'triaje', lugar: 'hospital', busca: ['apocalypse:waiting_chair', 'doomsday_decoration:classroomchairs'], que: 'mira' },
+  { id: 'triaje', lugar: 'hospital', busca: ['apocalypse:waiting_chair', 'doomsday_decoration:classroomchairs', 'doomsday_decoration:bench', 'doomsday_decoration:chair'], que: 'mira' },
   { id: 'farmacia', lugar: 'hospital', busca: ['doomsday_decoration:insulationcabinet', 'doomsday_decoration:shelf'], que: 'mira' },
   { id: 'cama_12', lugar: 'hospital', busca: ['doomsday_decoration:medical_bed'], que: 'usa' },
   { id: 'fichas_ostrow', lugar: 'hospital', busca: ['minecraft:chiseled_bookshelf', 'doomsday_decoration:desk_3'], cosa: 'minecraft:paper', que: 'lee' },
@@ -114,15 +116,15 @@ var HL = global.HIST
   { id: 'microscopio', lugar: 'hospital', busca: ['doomsday_decoration:microscope', 'doomsday_decoration:centrifuge'], que: 'usa' },
   { id: 'silla_radiologia', lugar: 'hospital', busca: ['doomsday_decoration:theserver'], que: 'cambia', cuenta: [{ si: { mundo: 'a7_rosa_vuelve' }, dice: ['apocalypse.story.mira.chair_2'] }, { dice: ['apocalypse.story.mira.chair_1'] }] },
   // Camp Ellery
-  { id: 'comedor', lugar: 'base', busca: ['doomsday_decoration:table', 'doomsday_decoration:chair'], que: 'mira' },
+  { id: 'comedor', lugar: 'base', busca: ['doomsday_decoration:table', 'doomsday_decoration:chair', 'doomsday_decoration:foldingchair'], que: 'mira' },
   { id: 'terminal', lugar: 'base', busca: ['doomsday_decoration:theserver', 'doomsday_decoration:broadcaster'], que: 'usa' },
   { id: 'directiva', lugar: 'base', busca: ['doomsday_decoration:corkboard', 'doomsday_decoration:desk'], cosa: 'minecraft:paper', que: 'lee' },
   { id: 'porton', lugar: 'base', que: 'cambia', cuenta: [{ si: { mundo: 'a9_decide_sayre' }, dice: ['apocalypse.story.mira.gate_2'] }, { dice: ['apocalypse.story.mira.gate_1'] }] },
   // la mina
-  { id: 'telefono_1951', lugar: 'mina', que: 'usa' },
-  { id: 'diario_lund', lugar: 'mina', cosa: 'minecraft:writable_book', que: 'lee' },
-  { id: 'los_doce', lugar: 'mina', que: 'cambia' },
-  { id: 'casco', lugar: 'mina', cosa: 'minecraft:iron_helmet', que: 'mira' },
+  { id: 'telefono_1951', lugar: 'mina', en: [6, 3, 27, 1], que: 'usa' },
+  { id: 'diario_lund', lugar: 'mina', en: [20, 8, 25, 1], cosa: 'minecraft:writable_book', que: 'lee' },
+  { id: 'los_doce', lugar: 'mina', en: [7, 2, 21], que: 'cambia' },
+  { id: 'casco', lugar: 'mina', en: [9, 38, 23, 1], cosa: 'minecraft:iron_helmet', que: 'mira' },
   // Laboratory Zero, en el orden de las salas
   { id: 'lab_72', lugar: 'lab', busca: ['doomsday_decoration:calendar', 'doomsday_decoration:classroomchairs'], que: 'mira' },
   { id: 'lab_frio', lugar: 'lab', busca: ['doomsday_decoration:freezer', 'doomsday_decoration:jar'], que: 'mira' },

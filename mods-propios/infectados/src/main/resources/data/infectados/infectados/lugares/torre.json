@@ -1,0 +1,13 @@
+{
+  "estructuras": [
+    "radiotowers:radiotower",
+    "radiotowers:radiotower_2",
+    "radiotowers:airdrop"
+  ],
+  "oficios": {
+    "soldado": 5,
+    "obrero": 2,
+    "cazador": 1
+  },
+  "resto": 0.4
+}

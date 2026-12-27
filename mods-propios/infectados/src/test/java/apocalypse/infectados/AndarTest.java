@@ -1,0 +1,58 @@
+package apocalypse.infectados;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+/** Patinaje medido sobre la suela real de la malla: cuanto se mueve en el mundo mientras esta a menos de 2,5 cm del piso. */
+class AndarTest {
+    static float[][] suela = new float[2][6]; static Datos.Persona per; static final StringBuilder TABLA = new StringBuilder();
+    interface Ruta { double[] en(int tick); }   // x, y, z, giro
+    record Res(double patina, double apoyado, double maximo, double hunde, double ciclos, double noLlega) {}
+
+    @BeforeAll static void abre() {
+        Datos.carga(); usa(1);
+    }
+
+    static String[] pieDe = {"foot_l", "foot_r"};
+    /** Mide sobre la suela de esa persona. La de seis cajas no tiene pie: la suela es la base de la pierna. */
+    static void usa(int n) {
+        per = Datos.personas[n]; pieDe = per.rigida ? new String[]{"thigh_l", "thigh_r"} : new String[]{"foot_l", "foot_r"};
+        for (int l = 0; l < 2; l++) { int h = Datos.h(pieDe[l]); float min = 9, a = 9, b = -9; for (Datos.Malla m : per.nivel[0]) for (int i = 0; i < m.nv; i++) if (m.h0[i] == h) min = Math.min(min, m.xyz[i * 3 + 1]); for (Datos.Malla m : per.nivel[0]) for (int i = 0; i < m.nv; i++) if (m.h0[i] == h && m.xyz[i * 3 + 1] < min + .02f) { float z = m.xyz[i * 3 + 2]; if (z < a) { a = z; System.arraycopy(m.xyz, i * 3, suela[l], 0, 3); } if (z > b) { b = z; System.arraycopy(m.xyz, i * 3, suela[l], 3, 3); } } }
+    }
+
+    static Res corre(String nombre, Ruta ruta, Andar.Suelo suelo, int ticks, boolean viejo) {
+        Andar an = new Andar(); an.mide(per, 1); Pose p = new Pose(); double[] a = ruta.en(0); an.tick(a[0], a[1], a[2], (float) a[3], true, 0, 1, per.junta, suelo); double[][] ant = new double[4][]; double pat = 0, api = 0, max = 0, hunde = 0, camino = 0, noLlega = 0; int SUB = 4; float pos = 0, vel = 0; double f0 = an.fase;
+        for (int t = 1; t <= ticks; t++) {
+            double[] b = ruta.en(t); boolean piso = Math.abs(b[1] - suelo.altura(b[0], b[2], b[1])) < .01; an.tick(b[0], b[1], b[2], (float) b[3], piso, 0, 1, per.junta, suelo); double d = Math.hypot(b[0] - a[0], b[2] - a[2]); camino += d; vel += (Math.min(1, (float) d * 4) - vel) * .4f; pos += vel;
+            for (int s = 1; s <= SUB; s++) {
+                float pt = s / (float) SUB; double cx = a[0] + (b[0] - a[0]) * pt, cy = a[1] + (b[1] - a[1]) * pt, cz = a[2] + (b[2] - a[2]) * pt; float g = (float) (a[3] + Andar.dif(b[3] - a[3]) * pt);
+                if (viejo) { p.pon(Datos.CLIPS.get("arrastra"), (pos - vel * (1 - pt)) / 4f / .30f); p.resuelve(per.junta, per.rigida); }   // reloj equivocado a proposito
+                else { p.marcha(an.v, an.faseA + (an.fase - an.faseA) * pt); p.raiz[1] += an.pisoA + (an.piso - an.pisoA) * pt - cy; p.resuelve(per.junta, per.rigida); an.piernas(p, per, cx, cy, cz, g, 1, pt); }
+                double A = Math.toRadians(g), c = Math.cos(A), q = Math.sin(A);
+                for (int l = 0; l < 2; l++) { int h = Datos.h(pieDe[l]) * 12; double menor = 9; for (int e = 0; e < 2; e++) {
+                    float x = suela[l][e * 3], y = suela[l][e * 3 + 1], z = suela[l][e * 3 + 2]; double X = p.m[h] * x + p.m[h + 1] * y + p.m[h + 2] * z + p.m[h + 3], Y = p.m[h + 4] * x + p.m[h + 5] * y + p.m[h + 6] * z + p.m[h + 7], Z = p.m[h + 8] * x + p.m[h + 9] * y + p.m[h + 10] * z + p.m[h + 11];
+                    double[] w = {cx + X * c - Z * q, cy + Y, cz + X * q + Z * c, 0}; double su = suelo.altura(w[0], w[2], w[1] + .1); w[3] = Double.isNaN(su) ? 9 : w[1] - su; double[] o = ant[l * 2 + e]; if (w[3] < .025) hunde = Math.max(hunde, -w[3]); menor = Math.min(menor, o != null && w[3] < .025 && o[3] < .025 ? Math.hypot(w[0] - o[0], w[2] - o[2]) : 9); ant[l * 2 + e] = w; }
+                    if (menor < 9) { pat += menor; if (!viejo && !an.pie[l].vuela && an.pie[l].apoyado > 0) api = Math.max(api, menor * 20 * SUB); /* el tick en que toca el piso solo cuenta para el total */ max = Math.max(max, menor * 20 * SUB); } if (!viejo && !an.pie[l].vuela) { int k = h; float[] j = per.junta; int n = h / 12 * 3; double tx = p.m[k] * j[n] + p.m[k + 1] * j[n + 1] + p.m[k + 2] * j[n + 2] + p.m[k + 3]; /* tobillo */ if (Double.isNaN(tx)) noLlega++; } }
+            }
+            a = b;
+        }
+        Res r = new Res(100 * pat / Math.max(.5, camino), api * 100, max * 100, hunde * 100, (an.fase - f0) / (ticks / 20.), noLlega); TABLA.append(String.format(java.util.Locale.ROOT, "%-24s patina %5.1f cm/m  apoyado %5.1f cm/s  pico %4.0f cm/s  hunde %4.1f cm  %.2f ciclos/s%n", nombre, r.patina, r.apoyado, r.maximo, r.hunde, r.ciclos)); return r;
+    }
+
+    static final Andar.Suelo LISO = (x, z, y) -> 0; static Ruta recta(double v) { return t -> new double[]{0, 0, v * t / 20, 0}; }
+    static void bien(Res r, double lim) { assertTrue(r.patina < lim, r + "\n" + TABLA); assertTrue(r.apoyado < 110, r + "\n" + TABLA); assertTrue(r.hunde < 6, r + "\n" + TABLA); assertTrue(r.ciclos < 2, r.toString()); }
+
+    @Test void ningunaVelocidadPatina() { for (double v : new double[]{.3, .45, .8, 1, 1.5, 2.33, 3}) bien(corre("recta " + v + " m/s", recta(v), LISO, 200, false), 4.5); }
+    @Test void laDeSeisCajasTampocoPatina() { usa(0); try { for (double v : new double[]{.45, 1, 2.33}) { Res r = corre("seis cajas " + v + " m/s", recta(v), LISO, 200, false); assertTrue(r.patina < 12 && r.hunde < 6, r + "\n" + TABLA); } } finally { usa(1); } }
+    /** Control: si el paso no sigue a los metros recorridos, el medidor tiene que notarlo. */
+    @Test void elMedidorDetectaElPatinaje() { assertTrue(corre("control, reloj mal", recta(1), LISO, 200, true).patina > 25); }
+    @Test void arrancaYFrena() { bien(corre("arranca y frena", t -> { double z = 0; for (int i = 0; i < t; i++) z += i % 60 < 35 ? 2.33 / 20 : 0; return new double[]{0, 0, z, 0}; }, LISO, 300, false), 3); }
+    @Test void giraCaminando() { bien(corre("circulo de 2 m", t -> { double a = t / 20. * 1.0 / 2; return new double[]{2 * Math.cos(a), 0, 2 * Math.sin(a), Math.toDegrees(a)}; }, LISO, 300, false), 4); }
+    @Test void giraEnElLugar() { Res r = corre("gira en el lugar", t -> new double[]{0, 0, 0, Math.min(180, t * 3)}, LISO, 120, false); assertTrue(r.patina < 45 && r.apoyado < 15, r + "\n" + TABLA); }
+    @Test void subeEscalera() { Andar.Suelo s = (x, z, y) -> Math.max(0, Math.min(8, Math.floor(z) * .5)); bien(corre("escalera de medio bloque", t -> { double z = -2 + 1.5 * t / 20; return new double[]{0, s.altura(0, z, 0), z, 0}; }, s, 240, false), 4); }
+    @Test void bajaEscalera() { Andar.Suelo s = (x, z, y) -> -Math.max(0, Math.min(8, Math.floor(z) * .5)); bien(corre("baja escalera", t -> { double z = -2 + 1.5 * t / 20; return new double[]{0, s.altura(0, z, 0), z, 0}; }, s, 240, false), 4); }
+    @Test void subeUnBloque() { Andar.Suelo s = (x, z, y) -> z >= 3 ? 1 : 0; bien(corre("sube un bloque", t -> { double z = 1.5 * t / 20, y = z < 2.3 ? 0 : z < 3.2 ? Math.min(1.2, (z - 2.3) * 2.6) : 1; return new double[]{0, y, z, 0}; }, s, 100, false), 4); }
+    @org.junit.jupiter.api.AfterAll static void escribe() throws java.io.IOException { java.nio.file.Files.writeString(java.nio.file.Path.of("build/patinaje.txt"), TABLA); }
+}

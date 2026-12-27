@@ -14,6 +14,7 @@
 			rewards: [
 				{ id: "4605C95FBE8F9A73", count: 6, item: { Count: 1b, id: "minecraft:bread" }, type: "item" }
 				{ id: "6D9D29156B26622C", count: 16, item: { Count: 1b, id: "minecraft:torch" }, type: "item" }
+				{ id: "1AE312F465909DAB", item: { Count: 1b, id: "patchouli:guide_book", tag: { "patchouli:book": "patchouli:guia_de_campo" } }, type: "item" }
 			]
 			shape: "gear"
 			size: 1.5d

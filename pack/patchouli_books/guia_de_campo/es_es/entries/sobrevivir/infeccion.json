@@ -1,0 +1,69 @@
+{
+  "name": "Infección y heridas",
+  "icon": "minecraft:golden_apple",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Un golpe puede poner en marcha un reloj. Aprende qué lo detiene antes de necesitarlo.$()$(br2)$(4)Desde que te contagias, tienes 20 minutos. Cuando se acaba el tiempo, mueres.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cómo te contagias",
+      "text": "Cada golpe que te hace daño puede contagiarte. Si el golpe no te quita vida, no te contagia. Por eso importan tanto la armadura y el escudo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Solo lo llevan los muertos comunes: zombis, disecados, ahogados y los que parecen jugadores. Los mutantes grandes pegan mucho más fuerte, pero no contagian."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué vas a ver y sentir",
+      "text": "Avanza en 4 etapas de 5 minutos. Tu cuerpo muestra en cuál estás, y los demás jugadores también lo ven.$(li)$(l)Primera:$() una mordida y venas hinchadas en un brazo. Por ahora, nada más."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Segunda:$() las venas llegan a los dos brazos y al cuello, y la piel se pone verdosa. Desde aquí te mueves más lento y tienes más hambre.$(li)$(l)Tercera:$() cortes abiertos, costillas a la vista y un borde verdoso en la pantalla."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Cuarta:$() piel podrida y ojos que brillan en la oscuridad. Cuando termina, mueres."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué la cura",
+      "text": "$(li)$(l)Manzana dorada.$() La que puedes fabricar desde el primer día. Llévala siempre.$(li)$(l)Manzana dorada encantada.$() Te cura y te protege 2,5 minutos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Prototype Vaccine.$() Ya avanzado el juego. Te protege 20 minutos.$(br2)$(2)¿Dudas de un objeto? Si al pasar el cursor dice $(l)Cures infection$()$(2), sirve.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Cada cura hace que la próxima infección sea un poco más rápida: 5 % menos de tiempo por etapa. La mejor cura sigue siendo que no te peguen.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Si mueres con la infección$()$(br2)No pierdes tus cosas. Quedan en tu cuerpo, donde caíste, como en cualquier otra muerte. Mira cómo recuperarlas en $(l:patchouli:sobrevivir/muerte_y_radios)Muerte y radios$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Baja tus probabilidades$()$(br2)Tú ya resistes 25 % sin nada puesto. La armadura suma, y cuanto mejor es, más suma."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Heridas",
+      "text": "Cada parte del cuerpo tiene su propia vida. Pulsa Alt + H para verla.$(li)$(l)Cabeza:$() de a ratos te quedas sin ver.$(li)$(l)Brazos:$() trabajas más lento. Con los dos heridos, pegas más débil."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Pecho:$() todo te hace más daño.$(li)$(l)Piernas:$() las caídas duelen más. $(l)Pies:$() caminas más lento."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué usar",
+      "text": "$(2)Con la vida llena, el cuerpo se cura solo, despacio. Una venda solo lo adelanta.$()"
+    }
+  ]
+}
