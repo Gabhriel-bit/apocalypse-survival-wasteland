@@ -76,5 +76,13 @@
     "stream": true
    }
   ]
+ },
+ "cine.the_tone_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/the_tone_1",
+    "stream": true
+   }
+  ]
  }
 }
