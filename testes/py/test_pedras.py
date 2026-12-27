@@ -66,6 +66,20 @@ class Pedras(unittest.TestCase):
             luz = [sum(map(sum, pixels(m))) / 768 for c, m in self.t.items() if '/natural/' + p in c]
             self.assertLess(max(luz) - min(luz), 9, p)
 
+    def test_as_quatro_naturais_emendam_entre_si(self):
+        """o jogo mistura as quatro. Compara faixas de 3 pixels, que é o que se vê de longe: entre dois blocos o salto de luz não passa de 1,5 vez o de dentro"""
+        for p in g.PEDRAS:
+            v = []
+            for c, m in self.t.items():
+                if '/natural/' + p in c:
+                    q = [sum(x) / 3 for x in pixels(m)]
+                    v.append([q[i:i + 16] for i in range(0, 256, 16)])
+            for lado, w in (('lado', v), ('cima', [[list(l) for l in zip(*a)] for a in v])):
+                faixa = lambda l, x: sum(l[x:x + 3]) / 3
+                dentro = [abs(faixa(l, x) - faixa(l, x + 3)) for a in w for l in a for x in range(11)]
+                borda = [abs(faixa(a[y], 13) - faixa(b[y], 0)) for a in w for b in w if a is not b for y in range(16)]
+                self.assertLess(sum(borda) / len(borda) / (sum(dentro) / len(dentro)), 1.5, p + ' de ' + lado)
+
     def test_moldura_so_onde_acaba_o_conjunto(self):
         for p in g.PEDRAS:
             for faz, cheio in ((g.tampa, g.oito(54)), (g.camadas, g.dois(1)), (g.pilar, g.quatro(6))):

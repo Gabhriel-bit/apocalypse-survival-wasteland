@@ -52,10 +52,20 @@ class Tela:
         return m
 
 
-def ruido(r, n, forca, alonga=1):
-    """ruído que emenda nas quatro bordas; alonga estica na horizontal"""
-    g = [[r.uniform(-1, 1) for _ in range(max(1, n // alonga))] for _ in range(n)]
-    k = len(g[0])
+def ruido(r, n, forca, alonga=1, borda=None, k=None):
+    """ruído que emenda nas quatro bordas; alonga (ou k colunas) estica na horizontal. Com borda, sorteio comum às variantes: elas emendam também entre si"""
+    k = k or max(1, n // alonga)
+    g = [[r.uniform(-1, 1) for _ in range(k)] for _ in range(n)]
+    if borda:
+        for j in range(n):
+            for i in range(k):
+                if not i or not j:
+                    g[j][i] = borda.uniform(-0.8, 0.8)
+        # a mesma luz em todas, mexendo só no miolo
+        sobra = sum(map(sum, g)) / ((n - 1) * (k - 1))
+        for j in range(1, n):
+            for i in range(1, k):
+                g[j][i] -= sobra
 
     def em(x, y):
         fx, fy = x * k / N, y * n / N
@@ -66,11 +76,13 @@ def ruido(r, n, forca, alonga=1):
     return em
 
 
-def grao(p, r, t, forca=1.0):
+def grao(p, r, t, forca=1.0, borda=None):
     """o desenho próprio de cada pedra, em cima de uma tela lisa"""
     fino = [[r.uniform(-0.45, 0.45) for _ in range(t.w)] for _ in range(t.h)]
     largo = {'asurine': ruido(r, 8, 1.3, 4), 'crimsite': ruido(r, 5, 1.7), 'ochrum': ruido(r, 4, 0.7), 'veridium': ruido(r, 4, 0.9), 'galena': ruido(r, 4, 0.6)}[p]
-    meio = sum(largo(x, y) for x in range(N) for y in range(N)) / (N * N)      # as quatro variantes naturais têm a mesma luz: no terreno não formam xadrez
+    if borda:
+        largo = ruido(r, 8, 1.5, borda=borda, k=3)
+    meio = 0 if borda else sum(largo(x, y) for x in range(N) for y in range(N)) / (N * N)      # as quatro variantes naturais têm a mesma luz: no terreno não formam xadrez
     for y in range(t.h):
         for x in range(t.w):
             t.soma(x, y, forca * (largo(x % N, y % N) - meio + fino[y][x]))
@@ -79,6 +91,8 @@ def grao(p, r, t, forca=1.0):
     if p == 'asurine':
         for _ in vezes(5):                       # fendas entre lâminas
             x, y, n = r.randrange(t.w), r.randrange(t.h), r.randint(4, 8)
+            if borda:
+                x, y = 1 + x % (t.w - n - 1), y % (t.h - 1)
             for i in range(n):
                 t.soma(x + i, y, -1.3 * forca)
                 t.soma(x + i, y + 1, 0.6 * forca)
@@ -121,7 +135,8 @@ def lados(t, x0, y0, w, h, cima=True, baixo=True, esq=True, dir=True, luz=0.9, s
 
 
 def natural(p, r):
-    return grao(p, r, Tela())
+    # o jogo mistura as quatro naturais: nesta, de bandas largas, a emenda entre blocos aparecia numa parede
+    return grao(p, r, Tela(), borda=sorte(p, 'borda') if p == 'asurine' else None)
 
 
 def cortada(p, r):
