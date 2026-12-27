@@ -98,6 +98,11 @@ class TremDeCarga(unittest.TestCase):
         for n, bloco in ((2, b'woodencrate'), (6, b'knapsack'), (11, b'toolbox')):
             self.assertIn(b'doomsday_decoration:' + bloco, self.nbt[f'car_{n}'])
 
+    def test_quebrar_solta_o_que_a_tabela_diz(self):
+        # no KubeJS, noItem() registra o bloco com a tabela vazia; lootTable = null, depois dele, desfaz isso
+        s = le('startup_scripts', 'trem_de_carga.js')
+        self.assertGreater(s.find('b.lootTable = null'), s.find('.noItem()'))
+
     def test_blocos_com_modelo_textura_loot_e_nome(self):
         usados = {b.decode() for d in self.nbt.values() for b in re.findall(rb'apocalypse:([a-z0-9_]+)', d)}
         registrados = set(self.ids) | set(re.findall(r"^  c\('(\w+)'", le('startup_scripts', 'objetos_de_rua.js'), re.M))

@@ -9,6 +9,7 @@ StartupEvents.registry('block', event => {
   const c = (id, som, dureza, partes, caixas, luz) => {
     const b = event.create('apocalypse:' + id, 'cardinal')
     b.soundType(som).hardness(dureza).notSolid().noItem().displayName(CARGA_NOMES.find(q => id.indexOf(q[0]) == 0)[1])
+    b.lootTable = null   // noItem() também registra o bloco sem loot; assim vale a tabela de data/apocalypse/loot_tables/blocks
     if (id.indexOf('leaf_litter') == 0) b.mapColor('plant')   // o Weather2 levanta folhas ao vento a partir do que é planta
     if (partes > 1) b.property($CARGAParte.create('part', 0, partes - 1))
     if (!caixas.length) b.noCollision()
