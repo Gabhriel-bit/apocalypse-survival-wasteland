@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/ambar"},"transform":{"origin":"corner","translation":[0.206,0.0,0.188],"scale":[0.588,0.52,0.624]},"children":{"a":{"parent":"apocalypse:block/searched/book"}}}

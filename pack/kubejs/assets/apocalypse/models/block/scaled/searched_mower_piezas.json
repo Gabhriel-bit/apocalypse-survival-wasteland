@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/aceite"},"transform":{"origin":"corner","translation":[0.1585,0.0,0.1585],"scale":[0.683,0.683,0.683]},"children":{"a":{"parent":"apocalypse:block/searched/mower"}}}

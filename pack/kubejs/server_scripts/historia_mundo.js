@@ -204,8 +204,8 @@ function hwMideEmpieza(server, id) {
   ;[[-r, -r], [r, -r], [-r, r], [r, r]].forEach(o => { y = Math.min(y, hwSuelo(lv, l.x + o[0], l.z + o[1])) })
   hwDelLugar(id).forEach(o => { (o[1].busca || []).forEach(n => { q[n] = 1 }) })
   if (L.ancla) q[L.ancla[0]] = 1
-  // un mueble apoyado sobre otro es otro bloque, apocalypse:low_<nombre>: vale lo mismo
-  for (b in q) [b, b.replace('doomsday_decoration:', 'apocalypse:low_')].forEach(n => { try { var o = Block.getBlock(n); if (o != null && String(o.getId()) == n) hay[o.hashCode()] = b } catch (e) { hwErr('block ' + n, e) } })
+  // un mueble apoyado sobre otro es otro bloque, apocalypse:low_<nombre>, y el que ya revisaron también (searched_): valen lo mismo
+  for (b in q) [b].concat(['low_', 'searched_', 'searched_low_'].map(k => b.replace('doomsday_decoration:', 'apocalypse:' + k))).forEach(n => { try { var o = Block.getBlock(n); if (o != null && String(o.getId()) == n) hay[o.hashCode()] = b } catch (e) { hwErr('block ' + n, e) } })
   HW.mide = { id: id, i: 0, n: 2 * r + 1, x0: l.x - r, z0: l.z - r, y0: L.lab ? Number(server.persistentData.getInt('apoc_lab_y')) - 3 : y - 12, ny: L.lab ? 20 : l.hay || L.ancla ? 40 : 0, suelo: L.lab ? Number(server.persistentData.getInt('apoc_lab_y')) : y, busca: hay, vi: {}, tapa: {} }
 }
 function hwMideSigue(server) {
