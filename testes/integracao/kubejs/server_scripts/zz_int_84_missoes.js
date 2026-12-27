@@ -6,7 +6,8 @@ intSuite('missoes', ctx => {
   var tarefas = f => { livro.forAllQuests(q => { q.getTasks().forEach(t => { if (String(t.getType().getTypeId()) == 'ftbquests:item') f(q, t, String(t.getItemStack().getId())) }) }) }
   var quest = id => { var r = null; livro.forAllQuests(q => { if (String(q.getCodeString()) == id) r = q }); return r }
   var dados = p => livro['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](p)
-  var abre = (d, q, visto) => { q.streamDependencies().forEach(x => { var k = String(x.getCodeString()); if (visto[k]) return; visto[k] = 1; var y = quest(k); if (y == null) return; abre(d, y, visto); y.getTasks().forEach(t => { d.setProgress(t, t.getMaxProgress()) }) }) }
+  // completa tudo o que vem antes da quest. Sem streamDependencies: o Rhino não consegue chamar os métodos de um Stream de Java
+  var abre = (d, q, visto) => { livro.forAllQuests(y => { var k = String(y.getCodeString()); if (visto[k] || !q.hasDependency(y)) return; visto[k] = 1; abre(d, y, visto); y.getTasks().forEach(t => { d.setProgress(t, t.getMaxProgress()) }) }) }
   var chapa = q => { var r = null; q.getTasks().forEach(t => { if (/plate/.test(String(t.getItemStack().getId()))) r = t }); return r }
   var da = r => { var l = [String(r.getResultItem(ctx.server.registryAccess()).getId())]; if (r.getRollableResultsAsItemStacks) r.getRollableResultsAsItemStacks().forEach(s => { l.push(String(s.getId())) }); return l.filter(i => i != 'minecraft:air') }
   var liga = n => { if (typeof QEQ != 'undefined') QEQ.TICKS = n }
