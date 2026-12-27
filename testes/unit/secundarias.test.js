@@ -19,6 +19,11 @@ const lista = x => x === undefined || x === null ? [] : Array.isArray(x) ? x : [
 
 test('los scripts cargan y nadie está repetido', () => { assert.deepEqual(errores, []); assert.ok(PS.orden.length >= 18); assert.equal(new Set(PS.orden).size, PS.orden.length) })
 test('cada persona tiene su figura y su textura', () => PS.orden.forEach(id => { const f = json(path.join(A, 'kubejs/cine/p_' + id + '.json')); assert.ok(f.huesos.length > 5, id); assert.ok(fs.existsSync(path.join(A, 'kubejs/textures/cine/p_' + id + '.png')), id) }))
+test('la gente de pie no cuenta como enemiga, y nadie mira monstruos por su cuenta', () => {
+  const b = (tags, m = true, v = true) => ({ isMonster: () => m, isAlive: () => v, getTags: () => ({ contains: k => tags.includes(k) }) })
+  assert.equal(base.psEnemigo(b([])), true); assert.equal(base.psEnemigo(b(['apoc_standing'])), false); assert.equal(base.psEnemigo(b([], false)), false); assert.equal(base.psEnemigo(b([], true, false)), false)
+  assert.equal(txt.split('isMonster()').length - 1, 1)
+})
 test('quien la historia necesita no puede morir por un golpe', () => ['odell', 'toby', 'june', 'ana', 'rosa', 'pickering', 'sayre'].forEach(id => assert.ok(PS.gente[id].fijo, id)))
 test('los tres idiomas tienen los mismos textos, sin vacíos y con los mismos %s', () => IDI.forEach(i => {
   assert.deepEqual(Object.keys(T[i]).sort(), Object.keys(T.en_us).sort()); for (const k in T[i]) { assert.ok(T[i][k].trim(), i + ' ' + k); assert.equal((T[i][k].match(/%s/g) || []).length, (T.en_us[k].match(/%s/g) || []).length, i + ' ' + k) }

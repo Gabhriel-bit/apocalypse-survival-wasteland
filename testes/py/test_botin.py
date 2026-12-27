@@ -112,6 +112,19 @@ class Botin(unittest.TestCase):
         self.assertEqual((eco['name'], eco['weight'], nada['type'], nada['weight']), ('minecraft:echo_shard', 4, 'minecraft:empty', 82))
         self.assertEqual([(x['min'], x['max']) for x in (p['rolls'], eco['functions'][0]['count'])], [(5, 10), (1, 3)])
 
+    def test_moveis_novos_nao_mexem_nos_totais(self):
+        # banheiro, camas, quadros e o resto: o que conta nos totais só sai da cama do dormitório, e foi descontado da cômoda
+        contam = BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria', 'cambio', 'herramienta', 'golpe', 'electro', 'electrico', 'luz', 'campo', 'escolar'}
+        novos = set('inodoro lavabo banera cartelera diario colchon camilla balde peluche maniqui parrilla cortadora'.split())
+        self.assertLessEqual(novos, set(R['TIPO'].values()))
+        for k, v in R['TABLA'].items():
+            if k.split('|')[0] in novos:
+                self.assertEqual(set(v) & contam, {'cura', 'golpe'} if k == 'colchon|dormitorio' else set(), k)
+        self.assertIn('colchon|bomberos', R['TABLA'])      # o dormitório dos bombeiros não tem a cômoda de onde se descontou
+        self.assertLessEqual(R['TABLA']['cajonera|dormitorio']['cura'], 11)
+        self.assertLessEqual(R['TABLA']['colchon|dormitorio']['cura'], 14)
+        self.assertEqual(sum(b.startswith('minecraft:') and b.endswith('_bed') for b in R['TIPO']), 16)
+
     def test_bau_vazio_so_ganha_coisa_de_pouco_valor(self):
         linhas = {k: v for k, v in R['TABLA'].items() if k.startswith('barril|')}
         self.assertEqual(sorted(linhas), ['barril|aldeia', 'barril|casa', 'barril|deposito', 'barril|loja'])

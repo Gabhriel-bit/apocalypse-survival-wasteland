@@ -6,7 +6,7 @@ function itePrepara(c, quien) {
   c.v.x = IPX + 12; c.v.z = IPZ - 16; c.server.runCommandSilent('setblock ' + c.v.x + ' ' + IPY + ' ' + c.v.z + ' air'); EN.finge = () => ({ x: c.v.x, y: IPY, z: c.v.z }); c.v.a.setGameMode('creative'); intLeva(c.v.a, IPX + 12, IPY, IPZ + 6)
 }
 function iteMata(c) { intPerto(c.level, c.v.x, IPY, c.v.z, 18).forEach(e => { if (e.isMonster()) e.discard() }) }
-function iteElige(c, id, cual) { PS.habla(c.server, c.v.a, id, false); var k = String(c.v.a.uuid); if (EN.preg[k]) EN.preg[k].t -= 2000; PS.habla(c.server, c.v.a, id, cual == 1) }
+function iteElige(c, id, cual) { ismHabla(c, c.v.a, id, false); var k = String(c.v.a.uuid); if (EN.preg[k]) EN.preg[k].t -= 2000; ismHabla(c, c.v.a, id, cual == 1) }
 function iteFin(c, n) { EN.a = null; EN.finge = null; EN.apagado = false; c.server.persistentData.remove('apoc_encuentros'); EN.d = null; ismFin(c, n) }
 
 intSuite('techo_larkin', c => [
