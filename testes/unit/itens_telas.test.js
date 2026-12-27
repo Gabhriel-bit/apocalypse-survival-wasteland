@@ -187,5 +187,10 @@ describe('hud_dias_cliente.js', () => {
     for (let i = 0; i < 40; i++) s.dispara('ClientEvents.tick', {})
     assert.equal(pintou.length, 1)
     assert.equal(pintou[0].apoc_hud_fundo.w, 41 + 8)
+    s.global.CINTURON = true      // com o cinto o servidor não desenha o fundo: não há o que corrigir
+    letra = 8
+    for (let i = 0; i < 40; i++) s.dispara('ClientEvents.tick', {})
+    s.dispara('NetworkEvents.dataReceived', { data: dados })
+    assert.equal(pintou.length, 1)
   })
 })
