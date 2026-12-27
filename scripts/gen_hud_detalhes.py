@@ -1,13 +1,15 @@
 """Detalhes do HUD: etiqueta do que se olha (Jade), barras de chefe, avisos, moldura dos efeitos e botões do FTB no inventário.
-Desenho próprio, sem nenhum pixel de mod; um pixel de textura = um pixel de interface.
+Desenho próprio, sem abrir nenhuma imagem do jogo nem de mod: os números são os lugares que o código usa.
 
-  python scripts/gen_hud_detalhes.py      precisa das telas do gen_interface.py já geradas (que também chama este no fim)
+  python scripts/gen_hud_detalhes.py      o gen_interface.py também chama este no fim
 """
 import json
 import os
 
 import numpy as np
 from PIL import Image
+
+import gen_interface as G
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KJS = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
@@ -16,6 +18,7 @@ O = (16, 14, 12)      # contorno
 ACO = [(30, 31, 28), (46, 47, 42), (64, 65, 57), (88, 88, 77), (118, 116, 100)]
 LATAO, FERRUGEM = (128, 88, 34), (134, 60, 24)
 CLARO, SOMBRA = (176, 168, 134), (104, 98, 74)
+TINTA, PANO = (52, 44, 32), (190, 180, 146)      # ícones dos avisos claros
 # rosa, azul, vermelho, verde, amarelo, violeta e branco, sem neon
 CHEFE = [(122, 58, 74), (74, 98, 112), (158, 30, 24), (92, 112, 52), (206, 152, 36), (96, 72, 104), (196, 188, 172)]
 # estêncil 12x12: # claro, + sombra
@@ -167,22 +170,78 @@ def texto(d, base, rel):
         f.write('\n')
 
 
-def cola(a, rel, u, v):
-    """troca um pedaço da textura que o pack já tem e deixa o resto igual"""
-    p = os.path.join(TELAS, rel)
-    t = Image.open(p).convert('RGBA')
-    k = t.width // 256
-    t.paste(Image.fromarray(a).resize((a.shape[1] * k, a.shape[0] * k), 0), (u * k, v * k))
-    t.save(p, optimize=True)
+def inventario():
+    """inventário inteiro: painel, espaços, vão do jogador, seta e, embaixo, o que o jogo usa para os efeitos"""
+    t = G.Tela(256, 'hud/inventario')
+    t.painel([[0, 0, 176, 166]])
+    for x, y, n, m in ((7, 7, 1, 4), (76, 61, 1, 1), (97, 17, 2, 2), (153, 27, 1, 1), (7, 83, 9, 3), (7, 141, 9, 1)):
+        for i in range(n * m):
+            t.poco(x + i % n * 18, y + i // n * 18, 18, 18)
+    t.poco(25, 7, 51, 72, G.C(14, 8, 6))
+    t.seta(135, 29, 16, 13, G.C(176, 152, 124))
+    f, k = np.zeros((256, 256, 4), 'uint8'), t.k
+    f[166:230, :120], f[166:190, 141:189] = efeitos(), marco()
+    a = t.a.clip(0, 255).round().astype('uint8')
+    f = np.kron(f, np.ones((k, k, 1), 'uint8'))
+    return np.where(f[..., 3:] > 0, f, a)
+
+
+def rato(a, x, y, direito):
+    r(a, x + 3, y, x + 11, y + 16, TINTA)
+    r(a, x + 2, y + 1, x + 12, y + 15, TINTA)
+    r(a, x + 3, y + 7, x + 11, y + 14, PANO)
+    r(a, x + 3, y + 1, x + 6, y + 6, PANO)
+    r(a, x + 8, y + 1, x + 11, y + 6, FERRUGEM if direito else PANO)
+
+
+def dicas():
+    """oito ícones do tutorial, 20x20, em tinta de estêncil sobre a lona clara: teclas, mouse, árvore, caixa rachada; prancheta, tábuas, rádio, botão direito"""
+    a = novo(80, 40)
+    for x, y in ((7, 3), (1, 10), (7, 10), (13, 10)):
+        r(a, x, y, x + 6, y + 6, TINTA)
+        r(a, x + 1, y + 1, x + 5, y + 4, PANO)
+    rato(a, 23, 2, False)
+    for i, w in enumerate((1, 2, 3, 2, 4, 5, 3, 5, 7)):      # pinheiro seco
+        r(a, 50 - w, 2 + i, 50 + w, 3 + i, TINTA)
+    r(a, 49, 11, 51, 18, TINTA)
+    r(a, 62, 3, 77, 18, TINTA)      # caixa rachada
+    r(a, 64, 5, 75, 16, PANO)
+    for i, x in enumerate((70, 70, 69, 68, 69, 70, 71, 70, 69, 68, 68)):
+        r(a, x, 5 + i, x + 2, 6 + i, FERRUGEM)
+    r(a, 4, 23, 17, 38, TINTA)      # prancheta com lista
+    r(a, 5, 25, 16, 37, PANO)
+    r(a, 8, 21, 13, 25, TINTA)
+    for y in (27, 30, 33):
+        r(a, 6, y, 8, y + 2, FERRUGEM)
+        r(a, 9, y, 15, y + 1, TINTA)
+    for y, x in ((22, 21), (27, 23), (32, 21)):      # três tábuas pregadas, desalinhadas
+        r(a, x, y, x + 16, y + 5, TINTA)
+        r(a, x + 1, y + 1, x + 15, y + 4, PANO)
+        r(a, x + 2, y + 2, x + 3, y + 3, TINTA)
+        r(a, x + 13, y + 2, x + 14, y + 3, TINTA)
+    r(a, 46, 25, 54, 38, TINTA)      # rádio de mão falando
+    r(a, 47, 20, 49, 25, TINTA)
+    r(a, 47, 27, 53, 30, PANO)
+    for y in (32, 34, 36):
+        r(a, 48, y, 52, y + 1, PANO)
+    for x, y, h in ((55, 24, 3), (57, 22, 7)):
+        r(a, x, y, x + 1, y + h, FERRUGEM)
+    rato(a, 63, 22, True)
+    return a
+
+
+def folha_avisos():
+    a = novo(256, 256)
+    a[:128, :160], a[:40, 176:] = avisos(), dicas()
+    return a
 
 
 def tudo():
     salva(cartel(), KJS, 'apocalypse/textures/gui/cartel.png')
     texto(JADE, KJS, 'jade/jade_themes/apocalypse.json')
     salva(barras(), TELAS, 'minecraft/textures/gui/bars.png')
-    cola(avisos(), 'minecraft/textures/gui/toasts.png', 0, 0)
-    cola(marco(), 'minecraft/textures/gui/container/inventory.png', 141, 166)
-    cola(efeitos(), 'minecraft/textures/gui/container/inventory.png', 0, 166)
+    salva(folha_avisos(), TELAS, 'minecraft/textures/gui/toasts.png')
+    salva(inventario(), TELAS, 'minecraft/textures/gui/container/inventory.png')
     salva(desenho(botao(), 'gente'), TELAS, 'ftbteams/textures/teams.png', True)
     salva(botao(), TELAS, 'ftblibrary/textures/icons/blue_button.png', True)
     for f, n in (('toggle_gamemode', 'modo'), ('toggle_rain', 'chuva'), ('toggle_day', 'dia'), ('toggle_night', 'noite')):

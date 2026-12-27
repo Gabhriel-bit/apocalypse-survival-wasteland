@@ -13,6 +13,9 @@ Recolored from open-licensed projects. The modified files keep the license of th
 - Immersive Aircraft (assets/immersive_aircraft): GPL-3.0, Luke100000, https://github.com/Luke100000/ImmersiveAircraft
 - Iron Furnaces (assets/ironfurnaces): GPL-3.0, Qelifern (pizzaatime), XenoMustache and BOLT_M4G1C, https://github.com/Qelifern/IronFurnaces
 
+Drawn from scratch by scripts/gen_hud_detalhes.py (no pixel of the game or of a mod is used):
+- assets/minecraft/textures/gui/bars.png, toasts.png and container/inventory.png, assets/ftblibrary, assets/ftbteams
+
 MIT license text (applies to the MIT projects above):
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
 files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
