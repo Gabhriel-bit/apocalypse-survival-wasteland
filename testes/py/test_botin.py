@@ -211,6 +211,23 @@ class Botin(unittest.TestCase):
         """`a|x,a|y  grupos` viraria uma chave que nenhum móvel procura, sem erro nenhum"""
         self.assertEqual([k for k in R['TABLA'] if not re.fullmatch(r'\w+(\|\w+(\.\w+)?)?', k)], [])
 
+    def test_municao_ganha_o_tipo_antes_da_quantidade(self):
+        """o set_count corta na pilha máxima do item, e munição do TaCZ sem tipo empilha 1: saía sempre uma bala só"""
+        def olha(o, onde):
+            if isinstance(o, dict):
+                f = [x['function'].split(':')[-1] for x in o.get('functions', []) if 'function' in x]
+                if str(o.get('name', '')).startswith('tacz:') and 'set_count' in f and 'set_nbt' in f[f.index('set_count'):]:
+                    ruins.append(onde)
+                o = list(o.values())
+            if isinstance(o, list):
+                for v in o:
+                    olha(v, onde)
+        ruins = []
+        for p in glob.glob(os.path.join(DADOS, '*', 'loot_tables', '**', '*.json'), recursive=True):
+            with open(p, encoding='utf-8') as arq:
+                olha(json.load(arq), os.path.relpath(p, DADOS))
+        self.assertEqual(sorted(set(ruins)), [])
+
     def test_parede_de_espelhos_da_academia_nao_cura_como_um_hospital(self):
         """são nove espelhos juntos e cada um conta como armário de remédio: os nove valem um"""
         T = R['TABLA']

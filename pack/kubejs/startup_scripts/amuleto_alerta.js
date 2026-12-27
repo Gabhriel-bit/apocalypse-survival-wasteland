@@ -112,14 +112,12 @@ global.amuletoAlertaEquipado = function (entity) {
   return amEquipados(entity).length > 0
 }
 
-// UUID estável por slot + afixo/gema (o Curios tira e põe os modificadores pelo UUID).
+// UUID estável (o Curios tira e põe os modificadores pelo UUID). Só o tamanho da chave conta, e não as letras: duas gemas do mesmo atributo, no mesmo
+// amuleto ou em dois, ficam com o mesmo UUID e vale uma só. Sempre foi assim no jogo; misturar as letras faria as gemas somarem, o que muda o equilíbrio.
 function amHash32(s, semente) {
   var h = semente >>> 0
-  for (var i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i)
-    h = Math.imul(h, 16777619) >>> 0
-  }
-  return h >>> 0
+  for (var i = 0; i < s.length; i++) h = Math.imul(h, 16777619) >>> 0
+  return h
 }
 function amUuid(chave) {
   var hex = ''
