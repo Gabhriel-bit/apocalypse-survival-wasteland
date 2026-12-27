@@ -21,7 +21,7 @@ global.cineFalta = p => {
   if (String(d.getString('personaje')) != '' || Number(d.getInt('opening')) != 0) return false
   return (m !== undefined && m.cena == 'bus') || (e !== undefined && e.cena == 'bus') || Number(p.age) < 400
 }
-CINES.ABRE.bus = p => p.sendData(global.CINE.CANAL, { a: 'tomados', l: cineTomados(p.server, String(p.getUuid())) })
+CINES.ABRE.bus = p => { if (global.cinePrepara) global.cinePrepara(p.server); p.sendData(global.CINE.CANAL, { a: 'tomados', l: cineTomados(p.server, String(p.getUuid())) }) }
 CINES.RECIBE.elige = (p, dados) => cineElige(p, String(dados.getString('i')))
 CINES.RECIBE.baja = p => { var m = CINES.s[String(p.getUuid())]; if (m !== undefined && m.cena == 'bus' && !m.fin && global.cineBaja) global.cineBaja(p, m) }
 
@@ -50,6 +50,7 @@ function cineElige(p, id) {
   cineElegidos(p.server).putString(u, id + '|' + p.getUsername())
   cineAvisaTomados(p.server)
   if (global.clsPergunta) global.clsPergunta(p)
+  if (global.cinePrepara) global.cinePrepara(p.server)
   console.info('[Cine] ' + p.getUsername() + ' eligio ' + id)
   return true
 }
