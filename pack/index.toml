@@ -30062,7 +30062,7 @@ hash = "b98c138e11e7bff6d30161ddc90c73c63d8afe89d172367705c6d22fccd8e107"
 
 [[files]]
 file = "kubejs/data/lcmt/lostcities/citystyles/citystyle_common.json"
-hash = "cb3f303b533add94fd10a1db1ca1fa49536bfb62f42f6fb33f71e3bce0fd3ce7"
+hash = "6a45a8bd9f6d4ef62e208f3083785906ba504379fbc20d868604b6dd45075f67"
 
 [[files]]
 file = "kubejs/data/lcmt/lostcities/palettes/streets_large.json"
