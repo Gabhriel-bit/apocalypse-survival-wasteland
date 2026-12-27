@@ -21,7 +21,7 @@ intSuite('nine_libro', c => [
   [5, () => { inElige(c, c.v.a, 0); c.igual('le cuenta cómo es', SC.dato(c.v.a, 'nine'), 'oye'); inHaz(c.v.a, 'a8_fila5') }],
   [5, () => { ismHabla(c, c.v.a, 'toby'); c.ok('casi la pierde', ismHecho(c.v.a, 'nine_lost')); inHaz(c.v.a, 'a9_lista') }],
   [5, () => { inElige(c, c.v.a, 1); c.igual('la verdad', SC.dato(c.v.a, 'nine_fin'), 'quiza'); c.igual('la mochila, una vez', intConta(c.v.a, 'sophisticatedbackpacks:backpack'), 1); ismHabla(c, c.v.a, 'toby') }],
-  [50, () => { c.igual('no se repite el premio', intConta(c.v.a, 'sophisticatedbackpacks:backpack'), 1); c.igual('ocho asientos y pilas', inSillas(c), 8); NQ.hay = {}; HW.mem = {}; HW.ctx = {} }],
+  [50, () => { c.igual('no se repite el premio', intConta(c.v.a, 'sophisticatedbackpacks:backpack'), 1); c.igual('ocho asientos y pilas', inSillas(c), 8); NQ.hay = {}; ismReinicia() }],
   [50, () => { c.igual('tras un reinicio, los mismos', inSillas(c), 8); inFin(c, ['inaa']) }]
 ])
 intSuite('nine_lee', c => [
