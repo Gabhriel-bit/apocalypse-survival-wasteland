@@ -36,7 +36,7 @@ EXCECOES = [
     ('estatisticas.js', r'^(botão do inventário|posição do botão|o jogador não tem o atributo |resistência )$'),  # log de erro
     ('torre_monitoramento.js', r'^(disparo (cancelado|recusado)|erro no tick da torre)'),  # log de erro
     ('historia_sec_libro.js', r'^[0-9A-F]{16}$'),
-    ('.js', r'^(Modo|Mundo|Papel)$'),                              # nomes dos uniforms dos shaders das cinemáticas
+    ('.js', r'^(Modo|Mundo|Papel|Vida)$'),                              # nomes dos uniforms dos shaders das cinemáticas
     ('cine_motor.js', r'^\(net\.minecraft\.'),                     # assinatura de um construtor
     ('historia_libro.js', r'^[0-9A-F]{16}$'),                      # IDs das quests
     ('a_mapa_ref.js', r'.*'),                                      # rótulos do mapa de papel, gerados em inglês, espanhol e português

@@ -44,7 +44,8 @@ const s = carrega(['startup_scripts/torre_monitoramento.js', 'server_scripts/tor
   'net.minecraft.world.entity.OwnableEntity': ComDono,
   'net.minecraft.world.entity.monster.Enemy': Inimigo,
   'net.minecraft.world.entity.monster.Zombie': Zumbi,
-  'net.minecraftforge.registries.ForgeRegistries': { ENTITY_TYPES: { getKey: t => ({ getNamespace: () => t.split(':')[0], getPath: () => t.split(':')[1] }) } },
+  // como no jogo: e.getType() do KubeJS é texto, e o registro não acha nada com ele
+  'net.minecraftforge.registries.ForgeRegistries': { ENTITY_TYPES: { getKey: () => null } },
   'com.tacz.guns.api.item.IAmmo': Bala,
   'com.tacz.guns.api.item.IAmmoBox': CaixaBala,
   'net.minecraft.world.item.ItemStack': Pilha,

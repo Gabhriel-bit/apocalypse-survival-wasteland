@@ -19,12 +19,85 @@ function busPlano(i, aire) {
   var s = busSilla(i), l = BUSG.lado[i], cerca = BUSG.asiento[i] < 0.7
   return { cam: [BUSG.LADO * l * (cerca ? -0.6 : 1), 1.55, s[2] - (i == 0 ? BUSG.PRIMERO : BUSG.LEJOS)], mira: [s[0] * 0.98, 1.10, s[2] - 0.10], fov: BUSG.CAMPO, aire: aire * 0.36 }
 }
-const BUS_ENTRADA = { cam: [0.08, 1.80, -4.50], mira: [0.0, 1.02, 0.4], fov: 66, aire: 0 }
+const BUS_ENTRADA = { cam: [0.16, 1.92, -4.75], mira: [-0.05, 1.12, 1.2], fov: 58, aire: 0 }       // alta e contra o para-brisa: mais perto, a primeira cabeça tapava meia imagem
+// ---------- a vida da viagem ----------
+// Segundos de estrada. pasa: [quando cruza com o ônibus, tipo, velocidade própria em m/s]. Tipos: 1 carro, 2 ambulância, 3 caminhonete com um colchão no teto, 4 caminhão.
+// Começa tranquilo e se junta aos poucos: são cada vez mais os que saem do vale, e ninguém vem. Passado o fim, o último trecho se repete.
+const BUSV = {
+  RUTA: 13, LARGO: 124, VUELVE: 37.5, CARRIL: -3.8,
+  pasa: [[9, 1, 14], [31, 3, 15], [52, 2, 24], [66, 1, 18], [74, 4, 15], [84, 1, 21], [90, 3, 20], [96, 1, 23], [101, 1, 24], [106, 4, 19], [112, 2, 27], [117, 1, 25], [121, 1, 26]],
+  carteles: [[16, 0], [40, 2], [70, 3], [100, 1]],                     // quando passam e qual de omnibus_carteles.png
+  garita: 61, ciervo: [22, 30],
+  curvas: [[12, 5, 1], [26, 4, -0.8], [44, 6, 1.1], [57, 4, -1], [79, 5, 1.2], [93, 5, -1.2], [108, 5, 1]],      // quando, quanto dura e para onde
+  baches: [6.2, 14.8, 21.4, 33.7, 38.1, 47.9, 55.5, 63.2, 71.8, 82.4, 87.6, 95.3, 99.9, 104.2, 110.7, 115.1, 119.6]
+}
+// Quem olha o quê e quando: [hora, quanto dura, quem, o quê]. Um número é outra pessoa; os demais, o que passa lá fora. Cada um chega com seu atraso.
+// Nunca mais de quatro ao mesmo tempo: todos virarem a cabeça juntos é o gesto dos Standing.
+const BUSM = [[9, 1.8, 6, 'auto'], [13.2, 2.2, 1, 0], [16.4, 1.9, 4, 'auto'], [23.6, 4.4, 5, 'ciervo'], [24.7, 3.0, 3, 'ciervo'], [29.4, 2.2, 5, 4], [30.6, 1.9, 6, 'auto'], [31.0, 1.7, 4, 'auto'], [35, 2.2, 7, 6], [40, 1.8, 2, 'auto'], [45.4, 2.2, 8, 7],
+  [51.3, 2.2, 0, 'auto'], [51.6, 2.1, 2, 'auto'], [52.0, 3.0, 1, 'auto'], [52.1, 2.0, 6, 'auto'], [54.6, 2.2, 2, 1], [59.6, 2.6, 5, 'garita'], [60.0, 2.2, 3, 'garita'], [60.4, 2.0, 7, 'garita'], [65.6, 1.8, 4, 'auto'], [69.8, 2, 8, 'auto'], [70.4, 1.8, 0, 'auto'], [73.6, 2, 6, 'auto'], [74.0, 1.8, 2, 'auto'],
+  [77, 2.2, 5, 4], [80.6, 2.2, 7, 6], [83.6, 1.8, 4, 'auto'], [87, 2.4, 2, 1], [91.4, 2.2, 8, 7], [94.4, 2.4, 4, 3], [98, 2.2, 6, 5], [100.6, 1.8, 0, 'auto'], [105.6, 2, 2, 'auto'], [106.1, 1.8, 6, 'auto'], [111.3, 2.2, 0, 'auto'], [111.6, 3.2, 1, 'auto'], [111.8, 2, 8, 'auto'], [112.2, 2, 4, 'auto'], [116.4, 2.4, 5, 4], [120.2, 2.2, 3, 2]]
+const BUS_EXTRA = [-1, -1, -1, -1, 21, -1, 25, -1, -1]                  // o objeto que cada um leva na cabeça
+function busTope(x, a, b) { return Math.min(b, Math.max(a, x)) }
+// para onde vira a cabeça de i: [giro, altura, quanto]. No assento olham para -Z: a esquerda de cada um é -X e dá giro positivo
+function busMira(i, h) {
+  var r = [0, 0, 0]
+  BUSM.forEach(q => {
+    var u = (h - q[0]) / q[1]; if (q[2] != i || u <= 0 || u >= 1) return
+    var w = busSuave(Math.min(u, 1 - u) * q[1] / 0.55), g, a = 0.02
+    if (typeof q[3] == 'number') { var p = busSilla(i), o = busSilla(q[3]); g = busTope(Math.atan2(p[0] - o[0], p[2] - o[2]), -1.1, 1.1) }
+    else if (q[3] == 'auto') g = 0.45 + 0.65 * busSuave(u); else if (q[3] == 'ciervo') g = -0.80 - 0.25 * Math.sin(u * 5); else g = -0.50 - 0.60 * busSuave(u)
+    if (q[3] == 'ciervo') a = -0.12
+    r = [g, a, w]
+  })
+  return r
+}
+// quanto se segura: um pouco antes de a curva empurrar, e solta depois
+function busAgarra(i, h) { var d = 0.25 * busAzar(i + 31), m = Math.max(Math.abs(busCurva(h + 0.35 - d)), Math.abs(busCurva(h - d)), Math.abs(busCurva(h - 0.3 - d))); return busSuave((m - 0.30) / 0.45) }
+// a enfermeira dorme: só a ambulância lhe abre os olhos
+const BUS_DESPIERTA = [[51.9, 55.4], [111.5, 115.2]]
+// A olhada pela janela: quem fica parado olhando alguém vê também o que acontece lá fora. A câmera vira para a janela e volta; no primeiro passo, solta.
+// [quando, quanto dura, lado da estrada (-1 esquerda, o da outra pista; 1 direita), de e até que giro em relação ao que cabe a esse assento]
+const BUS_VISTAZOS = [[15.0, 2.6, -1, 0.15, -0.25], [23.9, 4.2, 1, 0.05, -0.05], [39.0, 2.6, -1, 0.15, -0.25], [51.0, 3.0, -1, 0.25, -0.40], [59.6, 3.2, 1, 0.25, -0.35], [69.0, 2.6, -1, 0.15, -0.25], [88.6, 2.6, -1, 0.15, -0.35], [99.0, 2.6, -1, 0.15, -0.25], [111.0, 3.0, -1, 0.25, -0.40]]
+const BUS_QUIETO = 4.2                                                  // segundos no assento antes da primeira olhada: primeiro o gesto e a ficha
+function busVistazo(e, h) {
+  var t = e.t, r = null; if (e.quieta || e.a < 0) return null
+  if (e.elige !== undefined) { t = e.elige.t0; h = busHora(t) }      // a descida começa de onde estava olhando: fica fixo, e daí se vira
+  BUS_VISTAZOS.forEach(q => { var u = (h - q[0]) / q[1]; if (u > 0 && u < 1) r = [q[2], q[3] + (q[4] - q[3]) * busSuave(u), busSuave(Math.min(u, 1 - u) * q[1] / 1.15)] })
+  if (r == null) return null
+  var llega = e.t0 + busDura(e.de, e.a), p = e.antes, w = busSuave((t - llega - BUS_QUIETO) / 0.9), i = e.a
+  if (p && t < llega) { w = busSuave((e.t0 - p.t0 - busDura(p.de, p.a) - BUS_QUIETO) / 0.9) * (1 - busSuave((t - e.t0) / 0.8)); i = p.a }      // saiu no meio de uma olhada
+  if (i < 0 || w * r[2] < 0.0005) return null
+  // se aproxima dessa janela, do vão entre duas cabeças: do corredor, no jogo, uma cabeça vizinha tapava quase tudo
+  var m = i == 0 ? [0.35, 0, r[0] < 0 ? 0.80 : 1.15] : BUSG.lado[i] == r[0] ? [0.30, 0.45, 0.95] : [0.42, -0.40, 1.40]
+  return { w: w * r[2], lado: r[0], x: r[0] * m[0], z: m[1], giro: r[0] * (m[2] + r[1]) }
+}
+function busHora(r) { return r < BUSV.LARGO ? r : BUSV.LARGO - BUSV.VUELVE + (r - BUSV.LARGO) % BUSV.VUELVE }
+// para onde a curva empurra, de -1 a 1
+function busCurva(h) { var c = 0; BUSV.curvas.forEach(q => { var u = (h - q[0]) / q[1]; if (u > 0 && u < 1) c += q[2] * Math.sin(3.141592653589793 * u) * Math.min(1, Math.min(u, 1 - u) * 4) }); return c }
+// o golpe de um buraco e o que demora em se acalmar, em metros. Cada fila o recebe um pouco depois: primeiro o eixo da frente
+function busBache(h, tarde) { var s = 0; BUSV.baches.forEach((b, i) => { var u = h - b - (tarde || 0); if (u > 0 && u < 1.2) s += (0.016 + 0.012 * busAzar(i + 3)) * Math.exp(-u * 4.2) * Math.sin(u * 21) }); return s }
+// r: segundos de estrada; t: relógio; anda: 1 em marcha, 0 parado. O que se move sozinho segue andando quando o ônibus freia
+function busVida(r, t, anda, calidad) {
+  var h = busHora(r), o = { vida: [Math.min(1, Math.max(0, (h - 18) / 30)) * (0.75 + 0.25 * Math.sin(t * 0.13)), calidad === undefined ? 1 : calidad, t, busBache(h, 0) * anda], auto: [0, 999, BUSV.CARRIL, t], fuera: [-1, 999, 999, 999], curva: busCurva(h) * anda }
+  BUSV.pasa.forEach(q => { var z = (h - q[0]) * (BUSV.RUTA + q[2]) + q[2] * Math.max(0, t - r); if (z > -190 && z < 60 && (o.auto[0] == 0 || Math.abs(z) < Math.abs(o.auto[1]))) { o.auto[0] = q[1]; o.auto[1] = z } })
+  BUSV.carteles.forEach(q => { var z = (h - q[0]) * BUSV.RUTA; if (z > -60 && z < 90) { o.fuera[0] = q[1]; o.fuera[1] = z } })
+  var g = (h - BUSV.garita) * BUSV.RUTA; if (g > -150 && g < 60) o.fuera[2] = g
+  // o cervo aparece adiante, o ônibus o alcança, correm um tempo lado a lado e ele fica para trás
+  var c = BUSV.ciervo, u = (h - c[0]) / (c[1] - c[0]); if (u > 0 && u < 1) o.fuera[3] = -31.5 + 35.6 * busSuave(u / 0.40) + 2.5 * Math.sin((u - 0.4) * 9) * busSuave((u - 0.4) / 0.2) + 46 * busSuave((u - 0.74) / 0.26) - 11 * Math.max(0, t - r)
+  // os tubos falham mais à medida que a viagem avança, e um golpe do buraco os apaga um instante
+  var falla = busAzar(Math.floor(t * 11)) < 0.02 + 0.10 * Math.max(0, h - 60) / 64 ? 0.35 : 0, golpe = Math.min(0.5, Math.abs(busBache(h, 0.05)) * 26 * Math.max(0, h - 40) / 84)
+  o.tubos = 1 - Math.max(falla, golpe) * anda
+  return o
+}
+// quanto cada pessoa se inclina à altura da cabeça: a curva, com seu atraso e seu peso, e o tremor do motor
+function busInclina(i, r, t, anda) { var h = busHora(r), d = 0.10 + 0.22 * busAzar(i + 11); return (0.085 * (0.7 + 0.6 * busAzar(i + 5)) * busCurva(h - d) - 0.012 * busCurva(h - d - 0.55) + 0.55 * busBache(h, 0.06 * i) * (busAzar(i + 21) - 0.5)) * anda + 0.0028 * Math.sin(t * (0.7 + 0.3 * busAzar(i)) + i * 2) }
+// o que pende: segue a curva com atraso, passa do ponto e volta. [para o lado, para a frente e para trás]
+function busCuelga(r, anda) { var h = busHora(r); return [(1.25 * busCurva(h - 0.45) - 0.45 * busCurva(h - 1.05) + 0.2 * busCurva(h - 1.7) + 6 * busBache(h, 0.1)) * anda, 5 * busBache(h, 0.25) * anda + 0.5 * (1 - anda)] }
 function busDura(a, b) { return a < 0 || b < 0 ? 2.8 : 0.9 + 0.82 * Math.abs(b - a) / BUSG.PASO }
 
 // e: {t: relógio da viagem, de, a: índices (-1 = a entrada), t0: quando começou a andar, gestos: {i: {t0, fin}}, aire, sujetaLuz: segundo em que ficou fixa, elige: {i, t0}}
 global.busEstado = e => {
-  if (e.quieta) e = { t: e.t, de: e.a, a: e.a, t0: 0, gestos: e.gestos, aire: e.aire, sujetaLuz: 0, elige: e.elige }     // versão parada: sem caminhada
+  if (e.quieta) e = { t: e.t, de: e.a, a: e.a, t0: 0, gestos: e.gestos, aire: e.aire, sujetaLuz: 0, elige: e.elige, quieta: true, calidad: e.calidad, fija: e.fija }     // versão parada: sem caminhada
   var t = e.t, A = e.de < 0 ? BUS_ENTRADA : busPlano(e.de, e.aire), B = e.a < 0 ? BUS_ENTRADA : busPlano(e.a, e.aire), d = busDura(e.de, e.a), k = busSuave((t - e.t0) / d), v = k * (1 - k) * 4
   if (e.de == e.a) { k = 1; v = 0 }
   var mez = (x, y) => x + (y - x) * k, cam = [0, 1, 2].map(j => mez(A.cam[j], B.cam[j])), dir = (P) => { var x = P.mira[0] - P.cam[0], y = P.mira[1] - P.cam[1], z = P.mira[2] - P.cam[2], h = Math.sqrt(x * x + z * z); return [Math.atan2(x, z), Math.atan2(y, h)] }
@@ -59,6 +132,29 @@ global.busEstado = e => {
   })
   o.gente.push({ id: 'odell', p: [-0.70, 0, -4.42], giro: 180, clip: 'espera', t: t % 6 })
   o.ruta = busRuta(t, e.elige === undefined ? undefined : e.elige.t0)
+  // o que acontece na viagem. fija: hora posta à mão, para imagens e provas
+  var tf = e.elige === undefined ? undefined : e.elige.t0, anda = tf === undefined || t < tf ? 1 : Math.max(0, 1 - (t - tf) / 4.5), hora = e.fija === undefined ? o.ruta : e.fija, V = busVida(hora, e.fija === undefined ? t : hora, anda, e.calidad)
+  o.vida = V.vida; o.auto = V.auto; o.fuera = V.fuera; o.tubos *= V.tubos; o.curva = V.curva; o.cuelga = busCuelga(hora, anda)
+  var hh = busHora(hora)
+  o.gente.forEach((q, i) => {
+    q.inclina = busInclina(i, hora, t, anda); q.cabe = [0, 0, 0, i < 9 ? BUS_EXTRA[i] : -1]
+    if (i > 8 || q.clip != 'espera' || q.desde || e.a == i || q.giro != 180) return          // a quem se olha de perto, seu gesto próprio
+    var m = busMira(i, hh), g = busAgarra(i, hh) * anda; q.cabe[0] = m[0]; q.cabe[1] = m[1]; q.cabe[2] = m[2] * anda
+    if (i == 1) BUS_DESPIERTA.forEach(d => { var w = busSuave(Math.min(hh - d[0], d[1] - hh) / 0.45); if (w > 0) { q.desde = ['espera', q.t]; q.clip = 'gesto'; q.t = 0.3; q.mezcla = w } })
+    else if (g > 0.001) { q.desde = ['espera', q.t]; q.clip = 'curva'; q.mezcla = g }
+  })
+  // o cervo corre ao lado da câmera, seja qual for o assento
+  if (o.fuera[3] < 400) o.fuera[3] += o.cam[2]
+  var vi = busVistazo(e, busHora(hora))
+  if (vi != null) {
+    var W = vi.w, dx = o.mira[0] - o.cam[0], dy = o.mira[1] - o.cam[1], dz = o.mira[2] - o.cam[2], gg = Math.atan2(dx, dz), pp = Math.asin(Math.min(1, Math.max(-1, dy))); gg += (vi.giro - gg) * W; pp += (-0.10 - pp) * W
+    o.cam[0] += (vi.x - o.cam[0]) * W * W; o.cam[1] += (1.44 - o.cam[1]) * W; o.cam[2] += vi.z * W * (2 - W); o.fov += (60 - o.fov) * W; o.mira = [o.cam[0] + Math.sin(gg) * Math.cos(pp), o.cam[1] + Math.sin(pp), o.cam[2] + Math.cos(gg) * Math.cos(pp)]; o.vistazo = W
+  }
+  // foco: na pessoa que se olha; ao andar e na entrada, quase tudo nítido
+  var ca = i => { var s = busSilla(i); return Math.sqrt(Math.pow(s[0] - o.cam[0], 2) + Math.pow(1.2 - o.cam[1], 2) + Math.pow(s[2] - o.cam[2], 2)) }
+  o.enfoque = [e.a < 0 ? 4.5 : ca(e.a), (e.calidad === 0 ? 0 : 1) * (e.a < 0 ? 1.5 : 1.5 + 5 * busSuave((t - e.t0 - d * 0.7) / 0.9)) * (e.elige === undefined ? 1 : 1 - busSuave((t - e.elige.t0) / 0.8))]
+  if (o.vistazo) { o.enfoque[0] += (6 - o.enfoque[0]) * o.vistazo; o.enfoque[1] *= 1 - 0.6 * o.vistazo }
+  if (e.elige === undefined) { var sube = busBache(busHora(hora), 0.1) * 0.7; o.cam[1] += sube; o.mira[1] += sube * 0.5; o.cam[0] += V.curva * 0.028; o.mira[0] += V.curva * 0.045 }
   return e.elige === undefined ? o : busBaja(o, e.elige.i, t - e.elige.t0, { cam: o.cam, mira: o.mira, fov: o.fov })
 }
 // A descida, vista dos olhos de quem foi escolhido. u: segundos desde que disse "desço aqui". O ônibus freia enquanto anda.
@@ -82,6 +178,6 @@ function busBaja(o, i, u, v0) {
 }
 // Quanto o ônibus andou (em segundos na velocidade de estrada): freia desde tf e para 4,5 segundos depois
 function busRuta(t, tf) { if (tf === undefined || t < tf) return t; var u = Math.min(4.5, t - tf); return tf + u - u * u / 9 }
-global.busBaja = busBaja; global.busRuta = busRuta; global.BUSB = BUSB
+global.busVida = busVida; global.BUSV = BUSV; global.busBaja = busBaja; global.busRuta = busRuta; global.BUSB = BUSB
 global.busDura = busDura
 global.BUSG = BUSG

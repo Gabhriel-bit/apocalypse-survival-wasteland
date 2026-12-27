@@ -38,7 +38,7 @@ if (GJ != null) ClientEvents.tick(event => {
     if (quiere == null && GJ.gesto[id]) {
       var o = GJ.gesto[id]
       quiere = o.g
-      if (o.dura > 0 && p.tickCount - o.t > o.dura || p.tickCount < o.t) { delete GJ.gesto[id]; quiere = null }
+      if (o.dura > 0 && p.age - o.t > o.dura || p.age < o.t) { delete GJ.gesto[id]; quiere = null }
       else if (quiere.indexOf('work_') == 0 && p.isCrouching()) quiere = null   // agachado o quadril fica em outro lugar: vale a pose do jogo
     }
     if (d == null || d.p != p) {
@@ -56,7 +56,7 @@ if (GJ != null) NetworkEvents.dataReceived('apoc_gesto', event => {
   if (g == '') { delete GJ.gesto[q]; return }
   Client.level.players.forEach(p => {
     if (String(p.uuid) != q) return
-    GJ.gesto[q] = { g: g, t: p.tickCount, dura: dura }
+    GJ.gesto[q] = { g: g, t: p.age, dura: dura }
     if (g == 'open_door' && GJ.de[q] && GJ.de[q].ahora == g) GJ.de[q].ahora = null
   })
 })

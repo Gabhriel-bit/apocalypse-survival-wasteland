@@ -18,7 +18,7 @@ intSuite('moveis', c => [
     c.server.runCommandSilent('setblock 4 200 0 doomsday_decoration:table')
   }],
   [2, () => {
-    c.igual('a mesa dos prédios tem 75 cm', movAlto(c, 0, 200, 0), 0.75)
+    c.ok('a mesa dos prédios tem 75 cm', Math.abs(movAlto(c, 0, 200, 0) - 0.75) < 0.01, movAlto(c, 0, 200, 0))      // um décimo de pixel a mais, para o tampo não piscar
     c.igual('a mesa que o jogador coloca continua com 1 m', movAlto(c, 4, 200, 0), 1)
     c.ok('o copo desce até a mesa', movAlto(c, 0, 201, 0) < 0.3, movAlto(c, 0, 201, 0))
     intLimpa(c.level, 0, 200, 0, 14)

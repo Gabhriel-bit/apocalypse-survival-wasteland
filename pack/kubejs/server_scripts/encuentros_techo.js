@@ -6,7 +6,7 @@ var RF = 'apocalypse.side.roof.'
   PS.persona({ id: q[0], nombre: q[1], lugar: [], radio: 9, tarea: q[3], deja: q[2], dice: [{ t: ['apocalypse.side.' + q[0] + '.a1'] }, { t: ['apocalypse.side.' + q[0] + '.a2'] }] })
   SC.alHablar(q[0], (s, p, agachado) => rfHabla(s, p, q[0], agachado))
 })
-function rfMuertos(s, a) { var l = s.overworld().getEntitiesWithin(new PS_AABB(a.x - 16, a.y - 8, a.z - 16, a.x + 17, a.y + 9, a.z + 17)), n = 0, i; for (i = 0; i < l.size(); i++) if (l.get(i).isMonster() && l.get(i).isAlive()) n++; return n }
+function rfMuertos(s, a) { var l = s.overworld().getEntitiesWithin(new PS_AABB(a.x - 16, a.y - 8, a.z - 16, a.x + 17, a.y + 9, a.z + 17)), n = 0, i; for (i = 0; i < l.size(); i++) if (psEnemigo(l.get(i))) n++; return n }
 function rfOyen(s, a, id, k) { s.players.forEach(p => { if (SC.dist(p, a) < 60) PS.dice(s, p, id, [RF + k + '_' + id + '_1']) }) }
 EN.suma({
   id: 'roof', dias: [1, 9999], versiones: [{ id: 'marisol', quien: 'marisol' }, { id: 'pete', quien: 'pete' }, { id: 'nota' }],
