@@ -27,7 +27,11 @@ global.cineOnibus = p => {
 CINES.JA.bus = p => { if (!celigeFalta(p) || !p.isAlive()) return false; if (p.isPassenger()) p.stopRiding(); return true }
 CINES.FICA.bus = p => celigeFalta(p)
 // m: 'novo', 'viejo' (já jogava: escolhe e volta para onde estava, sem prólogo nem Larkin) ou 'ver' (já tem classe, só olha)
-CINES.ABRE.bus = p => p.sendData(global.CINE.CANAL, { a: 'tomados', l: cineTomados(p.server, String(p.getUuid())), m: !celigeFalta(p) ? 'ver' : cineViejo(p) ? 'viejo' : 'novo' })
+CINES.ABRE.bus = p => {
+  var modo = !celigeFalta(p) ? 'ver' : cineViejo(p) ? 'viejo' : 'novo'
+  if (modo == 'novo' && global.cinePrepara) global.cinePrepara(p.server)       // só ele desce em Larkin sem poder esperar
+  p.sendData(global.CINE.CANAL, { a: 'tomados', l: cineTomados(p.server, String(p.getUuid())), m: modo })
+}
 function cineViejo(p) { var d = cineDados(p); return Number(d.getInt('opening')) == 1 && Number(d.getInt('novo')) == 0 }
 CINES.RECIBE.elige = (p, dados) => cineElige(p, String(dados.getString('i')), String(dados.getString('x')).split(',').filter(x => x != ''))
 CINES.RECIBE.baja = p => { var m = CINES.s[String(p.getUuid())]; if (m !== undefined && m.cena == 'bus' && !m.fin && global.cineBaja && !(m.nuevo && cineViejo(p))) global.cineBaja(p, m) }
@@ -63,6 +67,7 @@ function cineElige(p, id, extras) {
   d.putString('personaje', id)
   cineElegidos(p.server).putString(u, id + '|' + p.getUsername())
   cineAvisaTomados(p.server)
+  if (!cineViejo(p) && global.cinePrepara) global.cinePrepara(p.server)
   p.sendData(global.CINE.CANAL, { a: 'elegido', i: id })
   console.info('[Cine] ' + p.getUsername() + ' eligio ' + id)
   return true

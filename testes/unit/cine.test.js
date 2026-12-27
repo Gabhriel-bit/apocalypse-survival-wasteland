@@ -589,7 +589,7 @@ describe('cine_tono.js: a primeira horda', () => {
 
 // Nada maior do que na vida real. A tabela, com as fontes, está em apoio_cine/escala.json
 describe('cine_larkin.js: o despertar na parada de verdade', () => {
-  const s = carrega('server_scripts/cine_larkin.js', { CINES: { ORDEN: {} }, Java: { loadClass: () => ({ MOTION_BLOCKING_NO_LEAVES: 1 }) } }), C = s.v('CLAR')
+  const s = carrega('server_scripts/cine_larkin.js', { CINES: { ORDEN: {} }, Java: { loadClass: n => /Types$/.test(n) ? { MOTION_BLOCKING_NO_LEAVES: 1 } : /TicketType$/.test(n) ? { PORTAL: 'P' } : class { constructor(x, y, z) { this.x = x; this.z = z === undefined ? y : z } } } }), C = s.v('CLAR')
   // o lote como é construído no mundo: 48 marcas, o caminho ao lado da quinta da fila 3 e terra grossa solta por todo lado
   const lote = (v, x0, z0) => {
     const m = new Map(), pon = (x, z, b) => { const p = s.v('clarGira')(v, x, z); m.set([x0 + p[0], z0 + p[1]].join(), b) }
@@ -607,13 +607,19 @@ describe('cine_larkin.js: o despertar na parada de verdade', () => {
     assert.equal(s.v('clarMira')([0, 0], () => 'minecraft:coarse_dirt', () => 72), null)       // un campo de tierra no es la parada
   })
   test('sem Larkin responde que não; com Larkin o leva, cuida dele ali e, se era uma repetição, o devolve', () => {
-    const m = lote(3, 32, 48), pd = new Tag(), nivel = { dimension: 'minecraft:overworld', getHeight: () => 72, getBlock: (x, y, z) => ({ id: m.get([x, z].join()) || 'minecraft:stone' }), getEntitiesWithin: () => [{ getTags: () => ({ contains: k => k == 'apoc_standing' }) }] }
+    // como o jogo: a altura de um chunk que ninguém pediu é -64
+    const pronto = new Set(), pedido = []
+    const m = lote(3, 32, 48), pd = new Tag(), nivel = { dimension: 'minecraft:overworld', getChunk: (x, z) => { pronto.add(x + ',' + z) }, getChunkSource: () => ({ addRegionTicket: (t, c, raio) => pedido.push([t, c.x, c.z, raio]) }), getHeight: (t, x, z) => pronto.has(Math.floor(x / 16) + ',' + Math.floor(z / 16)) ? 72 : -64, getBlock: (x, y, z) => ({ id: m.get([x, z].join()) || 'minecraft:stone' }), getEntitiesWithin: () => [{ getTags: () => ({ contains: k => k == 'apoc_standing' }) }] }
     const sv = { persistentData: pd, overworld: () => nivel }, G = s.c.global; s.c.cineTomados = () => '{"miner":"Ana"}'
     const gente = () => { const p = { x: 1, y: 2, z: 3, dedo: [], server: sv, level: nivel, getUuid: () => 'a', getX: () => p.x, getY: () => p.y, getZ: () => p.z, getYaw: () => 40, getBoundingBox: () => ({ inflate: () => 0 }), connection: { teleport(x, y, z) { p.x = x; p.y = y; p.z = z } }, sendData: (_, d) => p.dedo.push(d) }; return p }
-    const a = gente(), ma = { nuevo: true }; assert.equal(G.cineBaja(a, ma), false); assert.equal(a.dedo[0].no, 1); assert.equal(a.x, 1)
+    const a = gente(), ma = { nuevo: true }; assert.equal(G.cinePrepara(sv), false); assert.equal(G.cineBaja(a, ma), false); assert.equal(a.dedo[0].no, 1); assert.equal(a.x, 1)
     G.valleLugares = () => JSON.stringify({ k: { m: [['larkin_plaza', 9, 9, 'plaza'], ['larkin_parada_0_1n', 2, 3, 'parada']] } })
+    assert.equal(G.cinePrepara(sv), true); assert.deepEqual(pedido, [['P', 3, 4, 4]]); assert.equal(pronto.size, 0)      // pede sem esperar
     const b = gente(), mb = { nuevo: true }; assert.equal(G.cineBaja(b, mb), true); assert.equal(G.cineBaja(b, mb), false); assert.deepEqual([...mb.p], [b.x, b.y, b.z]); assert.equal(b.y, 72); assert.ok(b.dedo[0].de == 1 && b.dedo[0].no == 0 && b.dedo[0].i == 12, 'el segundo que llega va a otro lugar de la fila')
     G.cineVuelve(b, mb); assert.notEqual(b.x, 1); delete G.valleLugares
+    // escolheu depressa: o vale ainda não está pronto (null), mas Larkin já foi reservada quando o mundo nasceu
+    pd.putString('apoc_cine_larkin', ''); G.valleLugares = () => 'null'; s.c.VD = { antes: { k: { m: [['larkin_parada_0_1n', 2, 3, 'parada']] } } }
+    assert.equal(G.cinePrepara(sv), true); assert.equal(G.cineBaja(gente(), { nuevo: true }), true); delete G.valleLugares; delete s.c.VD
     const c = gente(), mc = { nuevo: false }; assert.equal(G.cineBaja(c, mc), true); assert.equal(c.dedo[0].i, 15); G.cineVuelve(c, mc); assert.deepEqual([c.x, c.y, c.z], [1, 2, 3])       // quedó guardada en el mundo
   })
 })

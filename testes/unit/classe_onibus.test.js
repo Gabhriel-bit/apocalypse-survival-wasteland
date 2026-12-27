@@ -89,6 +89,10 @@ describe('a classe se escolhe só no ônibus', () => {
   test('caindo, dentro de um carro ou como espectador, sem classe vê o ônibus igual', () => {
     const p = entra('a', { chao: false }); let carro = true; p.isPassenger = () => carro; p.stopRiding = () => { carro = false }; carregou(p); passa(1); certo(p); assert.equal(carro, false); const q = entra('b'); q.isSpectator = () => true; carregou(q); passa(1); certo(q)
   })
+  test('a parada de Larkin se prepara ao abrir e ao escolher, só para quem vai descer nela', () => {
+    let n = 0; s.roda('global').cinePrepara = () => { n++ }; const p = entra('a'); carregou(p); passa(1); assert.equal(n, 1); escolhe(p, 'medic', 'lucky'); assert.equal(n, 1); escolhe(p, 'medic'); assert.equal(n, 2)
+    const v = entra('v', { jogado: 90000 }); carregou(v); passa(1); escolhe(v, 'miner'); assert.equal(classe(v), 'miner'); assert.equal(n, 2)
+  })
   test('quem já tem classe não vê o ônibus ao entrar nem ao renascer', () => {
     let p = entra('a'); carregou(p); passa(2); escolhe(p, 'medic'); manda(p, CINE, { a: 'fim', modo: 'vista' }); p = volta(p); passa(30); assert.equal(onibus(p), 0); s.dispara('PlayerEvents.respawned', { player: p, server: sv, getKeepData: () => false }); passa(30); assert.equal(onibus(p), 0); assert.equal(velha(p), 0)
   })
