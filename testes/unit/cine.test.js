@@ -15,7 +15,7 @@ function carrega(arquivo, extra) {         // arquivo: uno o varios, en el orden
 describe('cine.js: quando começa e para quem', () => {
   let s, sv
   const elegido = () => { const t = new Tag(), d = new Tag(); d.m.personaje = 'medic'; t.m.apoc_cine = d; return t }      // ya pasó por el ómnibus y es de noche
-  const novo = (n, o) => { const p = Object.assign({ persistentData: elegido(), server: sv, level: sv.nivel, getBoundingBox: () => ({ inflate: () => 0 }), distanceToSqr(o) { return (this.x - o.x) ** 2 + (this.z - o.z) ** 2 }, clearFire() { this.fuego = false }, latency: 0, tickCount: 9999, hurtTime: 0, dedo: [], x: 0, y: 64, z: 0, jogado: 0, suelo: true, golpe: null, vehiculo: false, vivo: true, tele: 0, fuego: false,
+  const novo = (n, o) => { const p = Object.assign({ persistentData: elegido(), server: sv, level: sv.nivel, getBoundingBox: () => ({ inflate: () => 0 }), distanceToSqr(o) { return (this.x - o.x) ** 2 + (this.z - o.z) ** 2 }, extinguish() { this.fuego = false }, latency: 0, age: 9999, hurtTime: 0, dedo: [], x: 0, y: 64, z: 0, jogado: 0, suelo: true, golpe: null, vehiculo: false, vivo: true, tele: 0, fuego: false,
     getUuid: () => n, getUsername: () => n, isAlive() { return this.vivo }, isSpectator: () => false, isPassenger() { return this.vehiculo }, isSleeping: () => false, isOnFire() { return this.fuego }, isInLava: () => false, isInWater: () => false, onGround() { return this.suelo }, getAbilities: () => ({ flying: false }),
     getLastHurtByMob() { return this.golpe }, getLastHurtByMobTimestamp() { return this.golpe }, getX() { return this.x }, getY() { return this.y }, getZ() { return this.z }, teleportTo(x, y, z) { this.x = x; this.y = y; this.z = z; this.tele++ }, setAirSupply() {}, getMaxAirSupply: () => 300, sendData(_, d) { this.dedo.push(d) } }, o); p.stats = { getPlayTime: () => p.jogado }; sv.on[n] = p; return p }
   const manda = (p, d) => { const t = new Tag(); t.m = d; s.ev['N.dataReceived']({ player: p, data: t }); if (d.a == 'listo' && !p.lento) manda(p, { a: 'firme' }) }   // lento: su juego todavía no corre parejo
@@ -100,7 +100,7 @@ describe('cine.js: quando começa e para quem', () => {
     const D = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/bus_personajes.json', 'utf8')); assert.equal(D.filter(p => p.clase).map(p => p.id).join(), s.v('CELIGE').join())
   })
   test('a tela de classes espera o ônibus, mas não para sempre', () => {
-    const F = p => s.c.global.cineFalta(p), a = nuevo('a', { suelo: false }); a.tickCount = 10; assert.equal(F(a), true, 'recién entró'); a.tickCount = 1000; assert.equal(F(a), false, 'su juego nunca avisó: pregunta la pantalla de siempre')
+    const F = p => s.c.global.cineFalta(p), a = nuevo('a', { suelo: false }); a.age = 10; assert.equal(F(a), true, 'recién entró'); a.age = 1000; assert.equal(F(a), false, 'su juego nunca avisó: pregunta la pantalla de siempre')
     manda(a, { a: 'listo' }); assert.equal(F(a), true, 'lo espera'); a.suelo = true; pasa(1); assert.equal(F(a), true, 'lo está mirando'); manda(a, { a: 'elige', i: 'miner' }); assert.equal(F(a), false)
   })
   test('mundo antigo: quem já tem classe não é perguntado de novo; quem não tem, a tela de sempre', () => {

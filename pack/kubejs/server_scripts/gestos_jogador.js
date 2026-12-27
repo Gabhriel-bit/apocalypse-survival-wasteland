@@ -14,14 +14,14 @@ BlockEvents.rightClicked(event => {
   if (String(event.hand) != 'MAIN_HAND') return
   var p = event.player, id = String(p.uuid)
   if (p.isCrouching()) return
-  GJS.toco[id] = event.block.entity != null && event.block.inventory != null ? p.tickCount : -99
+  GJS.toco[id] = event.block.entity != null && event.block.inventory != null ? p.age : -99
   if (event.block.hasTag('minecraft:doors') || event.block.hasTag('minecraft:fence_gates')) gjsAvisa(p, 'open_door')
 })
 
 // tela aberta pelo servidor logo depois de tocar um bloco com itens dentro
 PlayerEvents.inventoryOpened(event => {
   var p = event.player, id = String(p.uuid)
-  if (p.tickCount - (GJS.toco[id] === undefined ? -99 : GJS.toco[id]) > 5) return
+  if (p.age - (GJS.toco[id] === undefined ? -99 : GJS.toco[id]) > 5) return
   GJS.revisa[id] = true
   gjsAvisa(p, 'search')
 })

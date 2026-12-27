@@ -92,7 +92,7 @@ function wdModelo() {
 // Estado de voo de cada drone, somado quadro a quadro: girar por relógio x velocidade faz o ângulo saltar quando a velocidade muda.
 // rotor e luz: ângulos já andados. frente e lado: inclinação, que segue a velocidade com atraso
 function wdVoo(e, agora, corpo, giro, pisca, morto) {
-  var id = String(e.getId()), v = WD.voo[id], tick = Number(e.tickCount), x = Number(e.getX()), z = Number(e.getZ())
+  var id = String(e.getId()), v = WD.voo[id], tick = Number(e.age), x = Number(e.getX()), z = Number(e.getZ())
   if (!v || tick < v.tick) {
     if (Object.keys(WD.voo).length > 16) WD.voo = {}       // drones que já se foram
     v = WD.voo[id] = { t: agora, tick: tick, x: x, z: z, vx: 0, vz: 0, rotor: 0, luz: 0, frente: 0, lado: 0 }
