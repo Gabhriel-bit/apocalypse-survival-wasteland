@@ -1,0 +1,13 @@
+{
+  "estructuras": [
+    "nolandoapocalypse:police_station"
+  ],
+  "edificios": [
+    "apocalypse:comisaria"
+  ],
+  "oficios": {
+    "policia": 7,
+    "vecino": 1
+  },
+  "resto": 0.3
+}

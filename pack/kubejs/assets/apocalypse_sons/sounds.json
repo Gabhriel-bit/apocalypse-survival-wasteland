@@ -1,0 +1,1236 @@
+{
+ "melee.wood.swing": {
+  "subtitle": "subtitles.apocalypse_sons.melee.wood.swing",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/wood/swing_1",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/swing_2",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/swing_3",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "melee.wood.hit_body": {
+  "subtitle": "subtitles.apocalypse_sons.melee.wood.hit_body",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/wood/hit_body_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/hit_body_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/hit_body_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.wood.hit_block": {
+  "subtitle": "subtitles.apocalypse_sons.melee.wood.hit_block",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/wood/hit_block_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/hit_block_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/hit_block_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.wood.break": {
+  "subtitle": "subtitles.apocalypse_sons.melee.wood.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/wood/break_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/break_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/wood/break_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.pipe.swing": {
+  "subtitle": "subtitles.apocalypse_sons.melee.pipe.swing",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/pipe/swing_1",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/swing_2",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/swing_3",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "melee.pipe.hit_body": {
+  "subtitle": "subtitles.apocalypse_sons.melee.pipe.hit_body",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/pipe/hit_body_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/hit_body_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/hit_body_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.pipe.hit_block": {
+  "subtitle": "subtitles.apocalypse_sons.melee.pipe.hit_block",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/pipe/hit_block_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/hit_block_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/hit_block_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.pipe.break": {
+  "subtitle": "subtitles.apocalypse_sons.melee.pipe.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/pipe/break_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/break_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/pipe/break_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.chain.swing": {
+  "subtitle": "subtitles.apocalypse_sons.melee.chain.swing",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/chain/swing_1",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/swing_2",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/swing_3",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "melee.chain.hit_body": {
+  "subtitle": "subtitles.apocalypse_sons.melee.chain.hit_body",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/chain/hit_body_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/hit_body_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/hit_body_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.chain.hit_block": {
+  "subtitle": "subtitles.apocalypse_sons.melee.chain.hit_block",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/chain/hit_block_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/hit_block_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/hit_block_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.chain.break": {
+  "subtitle": "subtitles.apocalypse_sons.melee.chain.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/chain/break_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/break_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/chain/break_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.saw.swing": {
+  "subtitle": "subtitles.apocalypse_sons.melee.saw.swing",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/saw/swing_1",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/swing_2",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/swing_3",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "melee.saw.hit_body": {
+  "subtitle": "subtitles.apocalypse_sons.melee.saw.hit_body",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/saw/hit_body_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/hit_body_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/hit_body_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.saw.hit_block": {
+  "subtitle": "subtitles.apocalypse_sons.melee.saw.hit_block",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/saw/hit_block_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/hit_block_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/hit_block_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.saw.break": {
+  "subtitle": "subtitles.apocalypse_sons.melee.saw.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/saw/break_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/break_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/saw/break_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.blade.swing": {
+  "subtitle": "subtitles.apocalypse_sons.melee.blade.swing",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/blade/swing_1",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/swing_2",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/swing_3",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "melee.blade.hit_body": {
+  "subtitle": "subtitles.apocalypse_sons.melee.blade.hit_body",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/blade/hit_body_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/hit_body_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/hit_body_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.blade.hit_block": {
+  "subtitle": "subtitles.apocalypse_sons.melee.blade.hit_block",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/blade/hit_block_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/hit_block_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/hit_block_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.blade.break": {
+  "subtitle": "subtitles.apocalypse_sons.melee.blade.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/blade/break_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/break_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/blade/break_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.brick.swing": {
+  "subtitle": "subtitles.apocalypse_sons.melee.brick.swing",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/brick/swing_1",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/swing_2",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/swing_3",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "melee.brick.hit_body": {
+  "subtitle": "subtitles.apocalypse_sons.melee.brick.hit_body",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/brick/hit_body_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/hit_body_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/hit_body_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.brick.hit_block": {
+  "subtitle": "subtitles.apocalypse_sons.melee.brick.hit_block",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/brick/hit_block_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/hit_block_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/hit_block_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.brick.break": {
+  "subtitle": "subtitles.apocalypse_sons.melee.brick.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/brick/break_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/break_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/brick/break_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.concrete.swing": {
+  "subtitle": "subtitles.apocalypse_sons.melee.concrete.swing",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/concrete/swing_1",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/swing_2",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/swing_3",
+    "attenuation_distance": 8,
+    "volume": 0.6
+   }
+  ]
+ },
+ "melee.concrete.hit_body": {
+  "subtitle": "subtitles.apocalypse_sons.melee.concrete.hit_body",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/concrete/hit_body_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/hit_body_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/hit_body_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.concrete.hit_block": {
+  "subtitle": "subtitles.apocalypse_sons.melee.concrete.hit_block",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/concrete/hit_block_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/hit_block_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/hit_block_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "melee.concrete.break": {
+  "subtitle": "subtitles.apocalypse_sons.melee.concrete.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:melee/concrete/break_1",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/break_2",
+    "attenuation_distance": 16
+   },
+   {
+    "name": "apocalypse_sons:melee/concrete/break_3",
+    "attenuation_distance": 16
+   }
+  ]
+ },
+ "furnace.firebrick.ignite": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.firebrick.ignite",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/firebrick/ignite",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.firebrick.work": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.firebrick.work",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/firebrick/work",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "furnace.firebrick.shutdown": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.firebrick.shutdown",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/firebrick/shutdown",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.foundry.ignite": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.foundry.ignite",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/foundry/ignite",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.foundry.work": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.foundry.work",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/foundry/work",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "furnace.foundry.shutdown": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.foundry.shutdown",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/foundry/shutdown",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.gas.ignite": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.gas.ignite",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/gas/ignite",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.gas.work": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.gas.work",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/gas/work",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "furnace.gas.shutdown": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.gas.shutdown",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/gas/shutdown",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.resistance.ignite": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.resistance.ignite",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/resistance/ignite",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.resistance.work": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.resistance.work",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/resistance/work",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "furnace.resistance.shutdown": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.resistance.shutdown",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/resistance/shutdown",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.arc.ignite": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.arc.ignite",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/arc/ignite",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "furnace.arc.work": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.arc.work",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/arc/work",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "furnace.arc.shutdown": {
+  "subtitle": "subtitles.apocalypse_sons.furnace.arc.shutdown",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:furnace/arc/shutdown",
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "breaking.wood.hit": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.wood.hit",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/wood/hit_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/hit_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/hit_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.wood.crack": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.wood.crack",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/wood/crack_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/crack_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/crack_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.wood.break": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.wood.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/wood/break_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/break_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/break_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.wood.fall": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.wood.fall",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/wood/fall_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/fall_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/wood/fall_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.glass.hit": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.glass.hit",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/glass/hit_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/hit_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/hit_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.glass.crack": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.glass.crack",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/glass/crack_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/crack_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/crack_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.glass.break": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.glass.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/glass/break_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/break_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/break_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.glass.fall": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.glass.fall",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/glass/fall_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/fall_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/glass/fall_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cloth.hit": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cloth.hit",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cloth/hit_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/hit_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/hit_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cloth.crack": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cloth.crack",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cloth/crack_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/crack_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/crack_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cloth.break": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cloth.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cloth/break_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/break_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/break_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cloth.fall": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cloth.fall",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cloth/fall_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/fall_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cloth/fall_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.metal.hit": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.metal.hit",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/metal/hit_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/hit_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/hit_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.metal.crack": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.metal.crack",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/metal/crack_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/crack_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/crack_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.metal.break": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.metal.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/metal/break_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/break_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/break_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.metal.fall": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.metal.fall",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/metal/fall_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/fall_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/metal/fall_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.device.hit": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.device.hit",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/device/hit_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/hit_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/hit_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.device.crack": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.device.crack",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/device/crack_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/crack_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/crack_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.device.break": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.device.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/device/break_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/break_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/break_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.device.fall": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.device.fall",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/device/fall_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/fall_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/device/fall_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.ceramic.hit": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.ceramic.hit",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/ceramic/hit_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/hit_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/hit_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.ceramic.crack": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.ceramic.crack",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/ceramic/crack_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/crack_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/crack_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.ceramic.break": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.ceramic.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/ceramic/break_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/break_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/break_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.ceramic.fall": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.ceramic.fall",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/ceramic/fall_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/fall_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/ceramic/fall_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cardboard.hit": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cardboard.hit",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cardboard/hit_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/hit_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/hit_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cardboard.crack": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cardboard.crack",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cardboard/crack_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/crack_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/crack_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cardboard.break": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cardboard.break",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cardboard/break_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/break_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/break_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "breaking.cardboard.fall": {
+  "subtitle": "subtitles.apocalypse_sons.breaking.cardboard.fall",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:breaking/cardboard/fall_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/fall_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:breaking/cardboard/fall_3",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "tool.crowbar": {
+  "subtitle": "subtitles.apocalypse_sons.tool.crowbar",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:tool/crowbar_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/crowbar_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/crowbar_3",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/crowbar_4",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "tool.hammer": {
+  "subtitle": "subtitles.apocalypse_sons.tool.hammer",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:tool/hammer_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/hammer_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/hammer_3",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/hammer_4",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "tool.saw": {
+  "subtitle": "subtitles.apocalypse_sons.tool.saw",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:tool/saw_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/saw_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/saw_3",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/saw_4",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "tool.screwdriver": {
+  "subtitle": "subtitles.apocalypse_sons.tool.screwdriver",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:tool/screwdriver_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/screwdriver_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/screwdriver_3",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/screwdriver_4",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "tool.wrench": {
+  "subtitle": "subtitles.apocalypse_sons.tool.wrench",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:tool/wrench_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/wrench_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/wrench_3",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/wrench_4",
+    "attenuation_distance": 8
+   }
+  ]
+ },
+ "tool.scissors": {
+  "subtitle": "subtitles.apocalypse_sons.tool.scissors",
+  "sounds": [
+   {
+    "name": "apocalypse_sons:tool/scissors_1",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/scissors_2",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/scissors_3",
+    "attenuation_distance": 8
+   },
+   {
+    "name": "apocalypse_sons:tool/scissors_4",
+    "attenuation_distance": 8
+   }
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 # ruas, solo e paredes do vale, desenhados por arte-mapa
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/bricks.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/coarse_dirt.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/cyan_terracotta.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/dirt.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/glass.json
@@ -16,6 +17,7 @@ pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/ston
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/stone_bricks.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/blockstates/white_concrete.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/bricks.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/coarse_dirt.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/cyan_terracotta.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/dirt.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/glass.json
@@ -45,6 +47,8 @@ pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/sto
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/white_concrete.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/bricks.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/bricks.png.mcmeta
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/coarse_dirt.png
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/coarse_dirt.png.mcmeta
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/cyan_terracotta.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/cyan_terracotta.png.mcmeta
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/dirt.png

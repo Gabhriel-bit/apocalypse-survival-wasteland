@@ -49,3 +49,11 @@ test('a revisão pega o erro, na cadeia e pela variável, e aceita a forma certa
   assert.deepEqual(erros("let q = event.create('a')\nq.hardness(1).lootTable(l => {})"), ['2: lootTable'])
   assert.deepEqual(erros("const q = event.create('a').box(1); q.lootTable = l => l.addPool(p => {}) // .lootTable(x)\nq.noCollision(); outro.id(3)"), [])
 })
+
+test('ninguém pede getGameTime() direto ao mundo: o Rhino não acha e o evento inteiro se perde', () => {
+  const K = path.join(D, '..')
+  for (const d of ['startup_scripts', 'server_scripts', 'client_scripts']) for (const a of fs.readdirSync(path.join(K, d)).filter(a => a.endsWith('.js'))) {
+    const s = fs.readFileSync(path.join(K, d, a), 'utf8').replace(/\/\*[^]*?\*\/|\/\/[^\n]*/g, '')
+    assert.doesNotMatch(s.replace(/getLevelData\(\)\.getGameTime\(/g, ''), /\.getGameTime\(/, d + '/' + a)
+  }
+})

@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 4,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_ficha",
+     "weight": 330
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_papel",
+     "weight": 120
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_chucheria",
+     "weight": 120
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_libro",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_campo",
+     "weight": 30
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 340
+    }
+   ]
+  }
+ ]
+}

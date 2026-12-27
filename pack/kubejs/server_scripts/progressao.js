@@ -256,4 +256,5 @@ ServerEvents.tick(event => {
   progTick++
   if (progTick % 40 != 0) return
   event.server.players.forEach(p => progCiclo(event.server, p))
+  event.server.players.forEach(p => sucControla(p))       // sujeira_servidor.js
 })

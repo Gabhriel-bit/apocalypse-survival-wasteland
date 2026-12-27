@@ -84,5 +84,13 @@
     "stream": true
    }
   ]
+ },
+ "cine.roster_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/roster_1",
+    "stream": true
+   }
+  ]
  }
 }

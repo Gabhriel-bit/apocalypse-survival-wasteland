@@ -18,6 +18,6 @@ actos.forEach((m, n) => {
   y += Math.ceil(l.length / POR_FILA) * 1.5 + 1
 })
 const ids = q.join('\n').match(/\bid: "([0-9A-F]{16})"/g); if (new Set(ids).size != ids.length) throw new Error('id repetido')
-fs.writeFileSync(path.join(doc, 'pack/config/ftbquests/quests/chapters/historia.snbt'), `{\n\tdefault_hide_dependency_lines: false\n\tdefault_quest_shape: ""\n\tfilename: "historia"\n\tgroup: ""\n\ticon: "apocalypse:story_tape"\n\tid: "${id('capitulo')}"\n\torder_index: 0\n\tquest_links: [ ]\n\tquests: [\n${q.join('\n')}\n\t]\n\ttitle: "{cine.seventh_night.end.title}"\n}\n`)
+fs.writeFileSync(path.join(doc, 'pack/config/ftbquests/quests/chapters/historia.snbt'), `{\n\tdefault_hide_dependency_lines: false\n\tdefault_quest_shape: ""\n\tfilename: "historia"\n\tgroup: "5E7E57A9C41D2068"\n\ticon: "apocalypse:story_tape"\n\tid: "${id('capitulo')}"\n\torder_index: 0\n\tquest_links: [ ]\n\tquests: [\n${q.join('\n')}\n\t]\n\ttitle: "{cine.seventh_night.end.title}"\n}\n`)
 fs.writeFileSync(path.join(doc, 'pack/kubejs/server_scripts/historia_libro.js'), '// priority: 45\n// Hecho por scripts/historia/genera.js: a qué quest del libro corresponde cada paso. No se edita a mano.\nglobal.HIST.libro = ' + JSON.stringify(libro).replace(/,/g, ',\n  ').replace('{', '{\n  ').replace('}', '\n}') + '\n')
 console.log(ids.length + ' ids en el capítulo')

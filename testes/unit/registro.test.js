@@ -29,6 +29,12 @@ test('nenhuma tabela passa de 1000 com nenhum fim de casa, e cada grupo tem o se
     }
   }
 })
+test('os móveis baixos dos prédios (moveis_medida.js) se revistam como os do mod', () => {
+  const s = fs.readFileSync(path.join(D, 'startup_scripts/moveis_medida.js'), 'utf8'), baixos = [...s.matchAll(/^  b\('(\w+)'/gm)].map(m => m[1])
+  assert.ok(baixos.length > 40)
+  for (const b of baixos) assert.equal(R.TIPO['apocalypse:low_' + b], R.TIPO['doomsday_decoration:' + b], b)
+  assert.equal(R.TIPO['apocalypse:low_desk'], 'escritorio')
+})
 test('uma casa saqueada dá menos, e a de um doente dá mais ataduras', () => {
   assert.ok(conta('heladera', '', '', 'saqueada', 'lata') < conta('heladera', '', '', 'caminaron', 'lata') / 2)
   assert.ok(conta('botiquin', '', '', 'enfermo', 'cura') > conta('botiquin', '', '', 'evacuada', 'cura') * 1.8)
@@ -120,7 +126,7 @@ function jogo(blocos, opc = {}) {
   const c = carrega(), M = { ...blocos }, tag = {}, sons = [], fila = [], solto = []
   const prop = p => p && Object.assign(new Map(Object.entries(p)), { containsKey: k => k in p, get: k => p[k], forEach: f => Object.entries(p).forEach(([a, b]) => f(a, b)) })
   const comp = { contains: k => k in tag, getString: k => tag[k] || '', putString: (k, v) => { tag[k] = v }, putBoolean: (k, v) => { tag[k] = v }, remove: k => { delete tag[k] }, put: (k, v) => { tag[k] = v } }
-  const srv = { persistentData: { contains: () => true, getCompound: () => comp }, scheduleInTicks: (n, f) => fila.push(f), overworld: () => ({ getGameTime: () => opc.idade || 0 }) }
+  const srv = { persistentData: { contains: () => true, getCompound: () => comp }, scheduleInTicks: (n, f) => fila.push(f), overworld: () => ({ getLevelData: () => ({ getGameTime: () => opc.idade || 0 }) }) }
   const level = { getDimension: () => 'd', getServer: () => srv, runCommandSilent: s => sons.push(s), getChunk: () => ({ getInhabitedTime: () => opc.habitado || 0 }), getBlock: (x, y, z) => bloco(x, y, z) }
   const bloco = (x, y, z) => { const q = M[x + ',' + y + ',' + z] || { id: 'minecraft:air' }; return { id: q.id, x, y, z, level, properties: prop(q.p), set: (id, p) => { M[x + ',' + y + ',' + z] = { id, p } }, popItem: s => solto.push(s) } }
   const txt = k => { const t = { k, gray: () => t, append: () => t }; return t }
