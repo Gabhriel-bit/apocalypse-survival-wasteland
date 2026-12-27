@@ -131,6 +131,32 @@ class Arquivos(unittest.TestCase):
                 self.assertIn(t[('mutantszombies', 'entity.mutantszombies.' + mob)], t[('kubejs', 'item.kubejs.amostra_' + amostra)])
         self.assertEqual(ler('es_es')[('mutantmonsters', 'entity.mutantmonsters.mutant_zombie')], ler('es_es')[('mutantszombies', 'entity.mutantszombies.mutant_zombie')])
 
+    def test_objeto_tem_o_nome_que_os_textos_usam(self):
+        """o item do Lázaro aparece no inventário com o nome que as dicas e as missões já traduzem"""
+        a = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
+        itens = re.findall(r"(?m)^\s*S\('(\w+)', '([^']+)'", le(os.path.join(RAIZ, 'pack', 'kubejs', 'startup_scripts', 'lazaro_itens.js')))
+        chaves = {EN[k]: k for k in EN if k.startswith('apocalypse.objetos.')}
+        self.assertTrue({'soro_bruto', 'antigeno_lazaro', 'vacina_prototipo'} <= {i for i, _ in itens})
+        for idioma in ('es_es', 'pt_br'):
+            nomes, textos = (json.loads(le(os.path.join(a, n, 'lang', idioma + '.json'))) for n in ('kubejs', 'apocalypse'))
+            self.assertEqual([i for i, _ in itens if not nomes.get('item.kubejs.' + i, '').strip()], [], idioma)
+            for i, ingles in itens:
+                if ingles in chaves:
+                    self.assertEqual(nomes['item.kubejs.' + i], textos[chaves[ingles]], '%s %s' % (idioma, i))
+
+    def test_amuleto_se_le_no_cinto(self):
+        """com o cinto ligado, mob_senses_hud.js não desenha o painel antigo: nenhum texto pode mandar procurar por ele"""
+        k = os.path.join(RAIZ, 'pack', 'kubejs')
+        self.assertIn('global.CINTURON = true', le(os.path.join(k, 'startup_scripts', 'cinturon.js')))
+        self.assertIn('if (global.CINTURON) return', le(os.path.join(k, 'startup_scripts', 'mob_senses_hud.js')))
+        self.assertIn('kubejs:amuleto_alerta', le(os.path.join(k, 'data', 'curios', 'tags', 'items', 'tool_belt.json')))
+        for idioma, cinto in (('en_us', 'belt'), ('es_es', 'cinturón'), ('pt_br', 'cinto')):
+            t = json.loads(le(os.path.join(k, 'assets', 'apocalypse', 'lang', idioma + '.json')))
+            self.assertEqual([c for c, v in t.items() if re.search(r'Caution / Noise|Alerta / (?:Ruido|Barulho)', v)], [], idioma)
+            for c in ('apocalypse.quest.engrenagens.amuleto.desc', 'apocalypse.quest.referencia.furtividade.desc'):
+                self.assertRegex(t[c], r'\bN\b', idioma + ' ' + c)
+                self.assertIn(cinto, t[c], idioma + ' ' + c)
+
     def test_conferidor_dispara_cada_aviso(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(conf.autoteste(), 0)
