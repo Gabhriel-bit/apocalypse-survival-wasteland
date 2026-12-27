@@ -791,6 +791,8 @@
   "apocalypse.quest.engrenagens.braco.title": "Mechanical arm",
   "apocalypse.quest.engrenagens.colheita.desc": "A mechanical harvester on a contraption: the base of the automatic farm.",
   "apocalypse.quest.engrenagens.colheita.title": "Harvester",
+  "apocalypse.quest.engrenagens.controlador.desc": "Storage Controller (Sophisticated Storage): place it touching chests and barrels from that mod, set side by side. Right-click it with an item to put it away. Double right-click puts away everything you carry that is already stored in one of them, so watch out: with a gun in storage, the one you carry goes in too. Regular chests and barrels do not connect.",
+  "apocalypse.quest.engrenagens.controlador.title": "Put it all away",
   "apocalypse.quest.engrenagens.eixos.desc": "Transmission of rotational force.",
   "apocalypse.quest.engrenagens.eixos.title": "Shafts and cogwheels",
   "apocalypse.quest.engrenagens.esteira.desc": "Belts and depots move items between machines.",

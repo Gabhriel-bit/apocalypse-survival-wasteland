@@ -289,6 +289,10 @@ cap('engrenagens', '2 · Cogs', 'create:cogwheel', 'campanha', 'Create: the firs
     ('tubo', [
         ('amuleto', 'Caution Charm', 'Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution / Noise / Light panel shows how much attention you are drawing, but it is off by default: it only shows up with the Caution Charm in a Curios Charm slot (the pack has 2; only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems.', [I('kubejs:amuleto_alerta')], [XP(60)], {}),
     ]),
+    # sem ninguém depender dela: o comparador da receita pede quartzo, como a válvula
+    ('tubo', [
+        ('controlador', 'Put it all away', 'Storage Controller (Sophisticated Storage): place it touching chests and barrels from that mod, set side by side. Right-click it with an item to put it away. Double right-click puts away everything you carry that is already stored in one of them, so watch out: with a gun in storage, the one you carry goes in too. Regular chests and barrels do not connect.', [I('sophisticatedstorage:controller')], [XP(60)], {'opcional': True}),
+    ]),
 ])
 
 # ---------------- 3. Aço e Petróleo (TFMG)

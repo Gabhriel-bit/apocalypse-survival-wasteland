@@ -791,6 +791,8 @@
   "apocalypse.quest.engrenagens.braco.title": "Brazo mecánico",
   "apocalypse.quest.engrenagens.colheita.desc": "Una cosechadora mecánica en un artefacto animado: la base de la granja automática.",
   "apocalypse.quest.engrenagens.colheita.title": "Cosechadora",
+  "apocalypse.quest.engrenagens.controlador.desc": "Controlador de almacenamiento (Sophisticated Storage): colócalo tocando cofres y barriles de ese mod, puestos uno al lado del otro. Haz clic derecho con un objeto para guardarlo. Con doble clic derecho guardas todo lo que llevas y ya está en alguno de ellos. Cuidado: si hay un arma guardada, la que llevas también se guarda. Los cofres y barriles comunes no se conectan.",
+  "apocalypse.quest.engrenagens.controlador.title": "Todo en su lugar",
   "apocalypse.quest.engrenagens.eixos.desc": "Transmiten la fuerza de rotación.",
   "apocalypse.quest.engrenagens.eixos.title": "Ejes y engranajes",
   "apocalypse.quest.engrenagens.esteira.desc": "Las cintas y los depósitos mueven objetos entre máquinas.",

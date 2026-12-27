@@ -134,6 +134,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Field Tablet: cada jogador começa com um, com o próximo objetivo, a história e a posição do grupo (#75).
 - Livro de quests com a tela do tablet, avanço do capítulo e legenda. O progresso não muda (#77).
 - Entrar num grupo, sair dele ou ser expulso não apaga mais quests concluídas (#74).
+- Missão opcional *Put it all away*: o Storage Controller guarda tudo num só bloco. Nenhuma outra depende dela.
 - O livro de missões abre no capítulo do objetivo atual, com as missões à vista. O capítulo da história não aparece mais
   vazio e tem título em português e espanhol (#212).
 - A primeira missão pode ser concluída no tablet, e os botões dizem o que está sendo marcado. A primeira abertura do jogo não

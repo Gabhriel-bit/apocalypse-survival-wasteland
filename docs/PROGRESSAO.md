@@ -30,7 +30,7 @@ ao começo e algumas recompensas podem ser pegas de novo.
 |---|---|---|---|---|
 | 0 | Dia Zero | 19 (2) | 4–6 | `cap0_ok` (sobreviver à 1ª horda) |
 | 1 | Catadores (paralelo) | 17 (3) | 8–12 | — |
-| 2 | Engrenagens (Create) | 31 (3) | 17–22 | `cap2_ok` (armas T1) |
+| 2 | Engrenagens (Create) | 32 (4) | 17–22 | `cap2_ok` (armas T1) |
 | 3 | Aço e Petróleo (TFMG) | 23 (4) | 16–20 | `cap3_ok` (armas T2) |
 | 4 | Estradas Mortas (paralelo) | 6 (1) | 3–5 | — |
 | 5 | Engenharia de Guerra (IE) | 24 (3) | 15–19 | `cap5_ok` (armas T3) |
@@ -40,7 +40,7 @@ ao começo e algumas recompensas podem ser pegas de novo.
 | 9 | Projeto Lázaro | 18 (3) | 11–19 | `cap9_ok` (coordenadas do Laboratório Zero) |
 | 10 | Paciente Zero | 11 (1) | 13–21 | `cap10_ok` (O Último Amanhecer) |
 | — | Manual de sobrevivência (Referência) | 8 | — | — |
-| | **Total** | **254** | **133–185 h** | |
+| | **Total** | **255** | **133–185 h** | |
 
 As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
 só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.
