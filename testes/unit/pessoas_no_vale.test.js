@@ -19,6 +19,10 @@ test('os três sítios da missão da estrada ficam separados, entre Larkin e Sto
 test('um encontro não acontece dentro de um povoado', () => {
   let n = 0; for (const c of s.v('VD.r').caminos.filter(c => c.t < 2)) for (const p of c.p) { const q = s.v(`EN.punto(null, { x: ${p[0]}, z: ${p[1]} }, 48, 76)`); if (!q) continue; n++; for (const k in P) as.ok(Math.abs(q.x - P[k][0]) >= 180 || Math.abs(q.z - P[k][1]) >= 180, k) } as.ok(n > 20, 'pontos ' + n)
 })
+test('enquanto o vale se calcula não há encontro: os lugares ainda não têm prédio e não daria para desviar deles', () => {
+  const c = s.v('VD.r').caminos.filter(c => c.t < 2).flatMap(c => c.p).find(p => s.v(`EN.punto(null, { x: ${p[0]}, z: ${p[1]} }, 48, 76)`)); as.ok(c)
+  s.v('VD.C = {}'); try { as.equal(s.v(`EN.punto(null, { x: ${c[0]}, z: ${c[1]} }, 48, 76)`), null) } finally { s.v('VD.C = null') }
+})
 
 // ---------- custo: o sec_road.js inteiro, batendo tick a tick como no jogo ----------
 const longe = q => { q.jugador(3000, -3000).isSpectator = () => false }, estrada = () => {
@@ -35,4 +39,11 @@ test('com um povoado mal lido não há pontos, em vez de uma lista de NaN', () =
 test('custo com o vale calculado: a primeira vez cabe num instante e dez minutos de jogo depois não pesam', t => {
   const q = estrada(); longe(q); const mede = n => { const a = performance.now(); q.v(`roda(${n})`); return performance.now() - a }, uma = mede(20), resto = mede(12000)
   t.diagnostic(`primeira vez ${uma.toFixed(1)} ms; 12000 ticks ${resto.toFixed(1)} ms`); as.ok(uma < 400, 'primeira ' + uma); as.ok(resto < 600, 'dez minutos ' + resto)
+})
+
+// Os lugares aparecem na lista antes de ter prédio: quem pergunta nesse meio tempo iria para o segundo da lista e ficaria lá gravado
+test('enquanto o vale se calcula ninguém recebe lugar', () => {
+  const q = servidor(); q.v('PS = {}'); q.v(corta('personas.js', 'PS.lugar = (', 'PS.lugares = (')); q.da('carga', {}); let meias = 0
+  for (let i = 0; i < 40000 && q.v('VD.C != null'); i++) { if (q.v('!!VD.r')) { meias++; as.equal(q.v("PS.lugar(null, '?gas') || PS.lugar(null, '@mills')"), null) } q.tick(1) }
+  as.ok(meias > 0); as.ok(q.v("PS.lugar(null, '@mills')"))
 })

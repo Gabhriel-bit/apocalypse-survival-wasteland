@@ -5,10 +5,10 @@ ClientEvents.tick(event => {
   var D = global.DRONE_R, mc = Client, o, p = mc.player
   if (!D.id || p == null) return
   o = mc.options
-  if (mc.screen != null) { p.sendData(D.CANAL, { f: 0, l: 0, u: 0, y: p.getYRot(), x: p.getXRot(), fin: false }); return }
+  if (mc.screen != null) { p.sendData(D.CANAL, { f: 0, l: 0, u: 0, y: p.getYaw(), x: p.getPitch(), fin: false }); return }
   p.sendData(D.CANAL, {
     f: (o.keyUp.isDown() ? 1 : 0) - (o.keyDown.isDown() ? 1 : 0), l: (o.keyLeft.isDown() ? 1 : 0) - (o.keyRight.isDown() ? 1 : 0),
-    u: (o.keyJump.isDown() ? 1 : 0) - (o.keySprint.isDown() ? 1 : 0), y: p.getYRot(), x: p.getXRot(), fin: o.keyShift.isDown()
+    u: (o.keyJump.isDown() ? 1 : 0) - (o.keySprint.isDown() ? 1 : 0), y: p.getYaw(), x: p.getPitch(), fin: o.keyShift.isDown()
   })
 })
 ClientEvents.loggedOut(event => { global.DRONE_R.id = 0 })
