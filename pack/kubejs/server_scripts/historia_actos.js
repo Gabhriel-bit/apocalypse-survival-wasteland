@@ -138,7 +138,7 @@ HA.mision({ id: 'acto_8', tipo: 'acto', n: 8, titulo: 'apocalypse.act.8', lugar:
   { id: 'a8_sayre', cuando: { habla: 'sayre' }, dice: [HAS + 'sayre.hi_1', HAS + 'sayre.hi_2'] },
   { id: 'a8_terminal', cuando: { usa: 'terminal' }, son: 'apocalypse:historia.click', dice: [HAS + 'ellery.terminal'] },
   { id: 'a8_directiva', cuando: { usa: 'directiva' }, papel: HAS + 'key.directive' },
-  { id: 'a8_nomina', pide: ['a8_terminal', 'a8_manana'], cuando: { etapa: 'cap8_ok' }, son: 'apocalypse:historia.click', cartel: [HAC + 'roster.desk', HAC + 'roster.duty', HAC + 'roster.signed', HAC + 'roster.action', HAC + 'roster.bearers'] },
+  { id: 'a8_nomina', pide: ['a8_terminal', 'a8_manana'], cuando: { etapa: 'cap8_ok' }, cine: 'roster', son: 'apocalypse:historia.click', cartel: [HAC + 'roster.desk', HAC + 'roster.duty', HAC + 'roster.signed', HAC + 'roster.action', HAC + 'roster.bearers'] },
   { id: 'a8_cierre', pide: ['a8_nomina', 'a8_sayre'], cuando: { usa: 'microfono' }, cartel: [HAS + 'net.rejected'], dice: [HAS + 'net.signature'] }
 ] })
 
