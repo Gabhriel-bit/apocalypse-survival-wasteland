@@ -88,4 +88,11 @@ class PosturaTest {
         for (Datos.Persona q : Datos.personas) { if (!q.nombre.matches("(spitter|undead_miner|patient_zero|zombie_brute|mutante)_1")) continue; int h = Datos.h("foot_r") * 12; float antes = 0;
             for (int k = 0; k <= 200; k++) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .2f); p.raiz[1] -= .05f; p.resuelve(q.junta, q.rigida); p.pierna(1, q, -.1f, 0, -.5f + k * .004f, 0, 12, 0); float a = (float) Math.toDegrees(Math.atan2(p.m[h + 9], p.m[h + 10])); if (k > 0) assertTrue(Math.abs(a - antes) < 6, q.nombre + " paso " + k + ": de " + antes + " a " + a + " grados"); antes = a; } }
     }
+
+    /** La garra del Crawler sube en arco por delante del hombro: si pasa pegada, el codo se pliega y el antebrazo da media vuelta en dos cuadros. */
+    @Test void laGarraDelCrawlerNoSePliega() {
+        int[] g = Tipos.golpe("_crawler"); int h = Datos.h("farm_r") * 12; for (Datos.Persona q : Datos.personas) { if (!q.oficio.equals("_crawler")) continue; float[] a = null;
+            for (float t = 0; t <= g[0] * .6f; t += 1 / 3f) { float[] w = Tipos.golpe(g, t / g[1]); Pose p = new Pose(); p.cuatro(.2f, 1, 0, 0, 0); p.resuelve(q.junta, q.rigida); p.apoya(q.nivel[1], true); p.manos(q, .2f, 0, 0, 0, w[0], w[1]); float[] b = {p.m[h + 1], p.m[h + 5], p.m[h + 9]};
+                if (a != null) { double giro = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])))); assertTrue(giro < 33, q.nombre + " a los " + t + " ticks: " + giro + " grados en un cuadro"); } a = b; } }
+    }
 }

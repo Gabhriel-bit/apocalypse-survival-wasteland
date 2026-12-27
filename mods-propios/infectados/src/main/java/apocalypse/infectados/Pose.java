@@ -69,7 +69,7 @@ public final class Pose {
             int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; float f = fase + (l == 0 ? 0 : .5f); f -= (float) Math.floor(f); float medio = CICLO_CUATRO / 4, v = f < .5f ? 0 : (f - .5f) * 2, z = f < .5f ? medio - f * CICLO_CUATRO : -medio + 2 * medio * (v * v * (3 - 2 * v)) - CICLO_CUATRO / 2 * v * (1 - v) * (1 - 2 * v), y = (float) Math.sin(v * Math.PI) * .17f;
             float[] j = per.junta; float ax = j[b * 3], ay = j[b * 3 + 1], az = j[b * 3 + 2]; int pc = pecho * 12; float hx = m[pc] * ax + m[pc + 1] * ay + m[pc + 2] * az + m[pc + 3], hy = m[pc + 4] * ax + m[pc + 5] * ay + m[pc + 6] * az + m[pc + 7], hz = m[pc + 8] * ax + m[pc + 9] * ay + m[pc + 10] * az + m[pc + 11];
             double tx = mx + g * (Math.abs(per.junta[b * 3]) + .13), ty = y + .015, tz = mz + .16 + z; tx = mez(tx, hx + g * .1, encoge); tz = mez(tz, hz - .04, encoge); tx = mez(tx, hx - g * .04, vuela); ty = mez(ty, hy + .2, vuela); tz = mez(tz, hz + .75, vuela); tx = mez(tx, hx + g * .25, cae); ty = mez(ty, .12, cae); tz = mez(tz, hz + .3, cae);
-            if (l == 1 && zarpa > 0) { double u = (1 - alto) / 2; tx = mez(tx, hx + .02 + .22 * u, zarpa); ty = mez(ty, hy + .55 - .55 * u, zarpa); tz = mez(tz, hz + .38 + .38 * u, zarpa); }
+            if (l == 1 && zarpa > 0) { double u = (1 - alto) / 2, arco = 4 * zarpa * (1 - zarpa); tx = mez(tx, hx - 0.3 + 0.54 * u, zarpa) - 0.2 * arco; ty = mez(ty, hy + .55 - .55 * u, zarpa); tz = mez(tz, hz + .38 + .38 * u, zarpa) + 0.25 * arco; }
             brazo(b, j, hx, hy, hz, tx, ty, tz, per.punta(b + 1), new double[]{g * .8, .1, -1});
         }
     }
