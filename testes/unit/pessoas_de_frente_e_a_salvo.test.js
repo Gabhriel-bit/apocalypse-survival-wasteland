@@ -72,4 +72,14 @@ test('a história principal não depende de ninguém que possa morrer', () => {
   const atos = lee(path.join(D, 'historia_actos.js')), usa = [...atos.matchAll(/(?:habla|a): '(\w+)'/g)].map(m => m[1]); assert.ok(usa.length > 20)
   assert.deepEqual(morre.filter(id => usa.includes(id)), []); fs.readdirSync(D).filter(f => /^historia_/.test(f)).forEach(f => assert.doesNotMatch(lee(path.join(D, f)), /'dace'/, f))
 })
+test('duas camas encostadas: quem ficou sem passagem deita na sua mesmo com alguém olhando', () => {
+  const noite = (x, z, anda) => {      // as medidas da corrida na selva: Ruth parada a 1,6 bloco da cama, porque Caleb já dorme na do lado
+    const w = mundo(), e = w.persona('ruth'), ctx = ctxDe.get(w.PS); w.jugador('a', 6, 0); w.server.overworld().getDayTime = () => 15000; ctx.camaDeTeste = { x: 0.6, y: 64.1, z: 0.5, giro: 0, k: '0,64,0' }
+    vm.runInContext('psCama = () => camaDeTeste', ctx); e.x = x; e.y = 64.6; e.z = z; e.setPos = (a, b, c) => { e.x = a; e.y = b; e.z = c }; const passos = []
+    for (let i = 0; i < 40; i++) { if (anda) anda(e, i); w.tick(10); passos.push(e.persistentData.getString('apoc_pose')) } return { e, passos }
+  }
+  let r = noite(0.6, 2.1); assert.equal(r.passos[39], 'sleep', 'ficou de pé'); assert.deepEqual([r.e.x, r.e.z], [0.6, 0.5]); assert.notEqual(r.passos[5], 'sleep', 'não deu tempo de chegar andando')
+  assert.ok(!noite(0.6, 9).passos.includes('sleep'), 'longe da cama, ninguém pula para ela à vista')
+  assert.ok(!noite(0.6, 2.1, (e, i) => { e.x = 0.6 + (i % 2 ? 1 : -1) }).passos.includes('sleep'), 'quem ainda está andando não pula')
+})
 test('o capítulo das secundárias não se anuncia como completo: todas são opcionais', () => assert.match(lee(path.join(R, 'pack/config/ftbquests/quests/chapters/secundarias.snbt')).slice(0, 300), /\n\tdisable_toast: true/))
