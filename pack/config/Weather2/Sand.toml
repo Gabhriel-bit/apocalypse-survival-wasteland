@@ -29,5 +29,5 @@
 	#Range: -1.7976931348623157E308 ~ 1.7976931348623157E308
 	Sandstorm_Particle_Debris_effect_rate = 0.6
 	#-
-	Sandstorm_Siren_PleaseNoDarude = false
+	Sandstorm_Siren_PleaseNoDarude = true
 

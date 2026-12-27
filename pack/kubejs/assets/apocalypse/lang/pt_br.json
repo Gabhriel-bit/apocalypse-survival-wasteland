@@ -1134,7 +1134,7 @@
   "apocalypse.quest.projeto_lazaro.vacinas.title": "Vacinas em série",
   "apocalypse.quest.referencia.armas.desc": "T1 Create (ferro, latão) · T2 TFMG (aço, mecanismos) · T3 Immersive Engineering (folhas, componentes, cano) · T4 Mekanism (ligas, circuitos) + núcleo mutante. T2-T4 usam um kit de armeiro, que precisa do Blueprint daquele nível.",
   "apocalypse.quest.referencia.armas.title": "Níveis das armas",
-  "apocalypse.quest.referencia.clima.desc": "Tempestades e tornados (Weather2) são raros e não arrancam blocos. O Serene Seasons muda a temperatura do LSO e a colheita de inverno.",
+  "apocalypse.quest.referencia.clima.desc": "Cada estação dura 21 dias: três hordas. Muda a temperatura e a colheita. A chuva molha e esfria, mas os zumbis ouvem 25%% menos, e 45%% menos com tempestade. No inverno neva. Os tornados são raros e não arrancam blocos.",
   "apocalypse.quest.referencia.clima.title": "Clima e estações",
   "apocalypse.quest.referencia.curva.desc": "Cada zumbi que aparece ganha vida, dano e armadura conforme o dia: até o dia 150, +10%% de vida e +5%% de dano a cada 10 dias; depois, +4%% e +2%% a cada 10 dias até o dia 400 (+250%% de vida, +125%% de dano, +12 de armadura). Os elites do Champions ficam mais comuns e mais fortes com os dias (até 30%% no dia 300). Mínimo por capítulo: depois do capítulo 2, os zumbis aparecem pelo menos tão fortes quanto no dia 20; 3 = dia 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.",
   "apocalypse.quest.referencia.curva.title": "Dificuldade",

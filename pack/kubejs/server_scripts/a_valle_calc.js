@@ -17,6 +17,8 @@ function vlSuave(a, nx, nz, r) {
 // cola de tareas: una tarea devuelve false si le falta; 'luego' mete tareas justo después de la actual
 function vlCola() {
   var q = [], va = 0, c = { va: () => va, luego: l => { q = l.concat(q) }, quedan: () => q.length, paso: () => { if (!q.length) return false; var f = q.shift(); if (f() === false) q.unshift(f); return true } }
+  // para lo que suma pero no es imprescindible: si algo falla se avisa y se sigue sin eso. Cuida también las tareas que esa tarea agregue
+  c.cuida = (que, f) => () => { var de = c.luego, r; c.luego = l => { de(l.map(q => c.cuida(que, q))) }; try { r = f() } catch (e) { r = true; console.error('[Apocalypse] valle: ' + que + ' falló y se saltea. ' + e) } finally { c.luego = de } return r }
   c.partes = (n, trozo, f, fin) => { var i = 0; return () => { var h = Math.min(n, i + trozo); for (; i < h; i++) f(i); va = i / n; if (i < n) return false; if (fin) fin(); return true } }
   return c
 }

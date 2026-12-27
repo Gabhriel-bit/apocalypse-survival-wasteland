@@ -6,7 +6,7 @@ Fontes, editadas à mão:
   scripts/botin/grupos.txt    o que sai junto, com peso, quantidade e portão de dia ou capítulo
   scripts/botin/matriz.txt    que móvel é cada bloco, o que ele guarda em cada lugar e que baús do mapa trocam de tabela
 Saídas, sobrescritas a cada execução:
-  kubejs/data/apocalypse/loot_tables/registro/{grupo,cofre}_*.json    um achado de cada grupo; baús individuais
+  kubejs/data/apocalypse/loot_tables/registro/{grupo,cofre,barril}_*.json    um achado de cada grupo; baús individuais; barris e baús que o mapa deixa vazios
   kubejs/data/<mod>/loot_tables/...                                   os baús da seção [baus]
   kubejs/server_scripts/registro_datos.js                             global.REGISTRO, lido pelo registro.js
 
@@ -22,11 +22,11 @@ FONTE = os.path.join(RAIZ, 'scripts', 'botin')
 A = 'apocalypse:registro/'
 CHAVE = {'tacz:ammo': 'AmmoId', 'tacz:modern_kinetic_gun': 'GunId', 'tacz:attachment': 'AttachmentId',
          'lrtactical:consumable': 'ConsumableId', 'lrtactical:throwable': 'ThrowableId', 'lrtactical:melee': 'MeleeWeaponId'}
-COFRE_ROLAGENS = 4
+ROLAGENS = {'cofre': 4, 'barril': 2}
 
 # grupos de pouco valor: o fim da casa não muda a chance deles. Todos os outros são "bons"
-COMUM = set('abrigo caliente cambio carbon chatarra chucheria cocina construccion disco electrico juguete libro '
-            'limpieza metal oficina papel podrido seco trabajo trapo vajilla'.split())
+COMUM = set('abrigo caliente cambio capilla carbon chatarra chucheria cocina construccion descartable disco electrico envase escolar estopa '
+            'ferreteria ficha huesped juguete libro limpieza metal oficina papel podrido seco trabajo trapo vajilla'.split())
 # como a casa terminou -> por quanto se multiplica o que é bom ('todo') e cada grupo
 FINAL = {'caminaron': {'todo': 1.35}, 'saqueada': {'todo': .35}, 'evacuada': {'todo': .75, 'lata': .6, 'bebida': .6},
          'atrincherada': {'todo': 1.0, 'lata': 1.6, 'bebida': 1.4, 'herramienta': 1.5},
@@ -148,22 +148,31 @@ def tabelas(G, R):
     """{id da tabela: json}"""
     t = {A + 'grupo_' + g: {'type': 'minecraft:chest', 'pools': [{'rolls': 1, 'entries': [entrada(c) for c in cs]}]} for g, cs in G.items()}
     for k, v in R['TABLA'].items():
-        if k.startswith('cofre|'):
+        tipo, _, nome = k.partition('|')
+        if tipo in ROLAGENS:
             es = [{'type': 'minecraft:loot_table', 'name': A + 'grupo_' + g, 'weight': p} for g, p in v.items()]
             if sum(v.values()) < 1000:
                 es.append({'type': 'minecraft:empty', 'weight': 1000 - sum(v.values())})
-            t[A + 'cofre_' + k[6:]] = {'type': 'minecraft:chest', 'pools': [{'rolls': COFRE_ROLAGENS, 'entries': es}]}
+            t[A + tipo + '_' + nome] = {'type': 'minecraft:chest', 'pools': [{'rolls': ROLAGENS[tipo], 'entries': es}]}
     for k, v in R['BAUS'].items():
-        if A + 'cofre_' + v not in t:
-            sys.exit('ERRO: %s pede um cofre que não existe: %s' % (k, v))
-        t[k] = {'type': 'minecraft:chest', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'name': A + 'cofre_' + v}]}]}
+        v, _, fica = v.partition(' + ')
+        alvo = A + ('grupo_' + v[1:] if v[0] == '@' else 'cofre_' + v)
+        if alvo not in t:
+            sys.exit('ERRO: %s pede uma tabela que não existe: %s' % (k, v))
+        t[k] = {'type': 'minecraft:archaeology' if ':archaeology/' in k else 'minecraft:chest', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'name': alvo}]}]}
+        if fica:
+            i, chance, *vezes = fica.split()
+            peso, total = map(int, chance.split('/'))
+            quantos, sorteios = ({'type': 'minecraft:uniform', 'min': int(a), 'max': int(b)} for a, b in (x.split('-') for x in vezes))
+            t[k]['pools'].append({'rolls': sorteios, 'entries': [{'type': 'minecraft:item', 'name': i, 'weight': peso, 'functions': [{'function': 'minecraft:set_count', 'count': quantos}]},
+                                                                 {'type': 'minecraft:empty', 'weight': total - peso}]})
     return t
 
 
 def dados(G, R):
     """global.REGISTRO"""
     return dict(TIPO=R['TIPO'], ABRE=R['ABRE'], MODO=R['MODO'], TIRADAS=R['TIRADAS'],
-                TABLA={k: v for k, v in R['TABLA'].items() if not k.startswith('cofre|')},
+                TABLA={k: v for k, v in R['TABLA'].items() if k.split('|')[0] not in ROLAGENS},
                 BUENO=sorted(set(G) - COMUM), FINAL=FINAL, SENAL=SENAL, PISTA=PISTA)
 
 
