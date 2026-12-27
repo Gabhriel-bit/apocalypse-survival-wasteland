@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["119FF9194B6915F7"]
-			description: ["The tool that builds the IE multiblocks."]
+			description: ["{apocalypse.quest.engenharia_guerra.martelo.desc}"]
 			id: "4562038B93DFBD02"
 			rewards: [
 				{ id: "60AB2C29AD19783E", type: "xp", xp: 50 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "immersiveengineering:hammer" }
 				type: "item"
 			}]
-			title: "Engineer's Hammer"
+			title: "{apocalypse.quest.engenharia_guerra.martelo.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4562038B93DFBD02"]
-			description: ["IE coke oven bricks (3x3x3)."]
+			description: ["{apocalypse.quest.engenharia_guerra.coqueira.desc}"]
 			id: "028B8EBB6EDE721B"
 			rewards: [
 				{ id: "6822537AD762B7A6", type: "xp", xp: 60 }
@@ -39,13 +39,13 @@
 				item: { Count: 1b, id: "immersiveengineering:cokebrick" }
 				type: "item"
 			}]
-			title: "Coke oven"
+			title: "{apocalypse.quest.engenharia_guerra.coqueira.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["028B8EBB6EDE721B"]
-			description: ["The coke oven gives creosote; creosote treats wood."]
+			description: ["{apocalypse.quest.engenharia_guerra.creosoto.desc}"]
 			id: "4B94EC9E65304C91"
 			rewards: [
 				{ id: "1DBF2F1254BFE3EC", type: "xp", xp: 60 }
@@ -62,13 +62,13 @@
 				item: { Count: 1b, id: "immersiveengineering:treated_wood_horizontal" }
 				type: "item"
 			}]
-			title: "Creosote and treated wood"
+			title: "{apocalypse.quest.engenharia_guerra.creosoto.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4B94EC9E65304C91"]
-			description: ["IE blast bricks (3x3x3)."]
+			description: ["{apocalypse.quest.engenharia_guerra.altoforno.desc}"]
 			id: "2C8F8BF98CFE009F"
 			rewards: [
 				{ id: "4F2A71437A14B833", type: "xp", xp: 60 }
@@ -79,13 +79,13 @@
 				item: { Count: 1b, id: "immersiveengineering:blastbrick" }
 				type: "item"
 			}]
-			title: "Blast furnace"
+			title: "{apocalypse.quest.engenharia_guerra.altoforno.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2C8F8BF98CFE009F"]
-			description: ["Steel plates (hammer or press)."]
+			description: ["{apocalypse.quest.engenharia_guerra.chapas.desc}"]
 			id: "7DB4237AE79606DD"
 			rewards: [
 				{ id: "5D308A94C86EDA39", type: "xp", xp: 60 }
@@ -97,13 +97,13 @@
 				item: { Count: 1b, id: "immersiveengineering:plate_steel" }
 				type: "item"
 			}]
-			title: "Steel plates"
+			title: "{apocalypse.quest.engenharia_guerra.chapas.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7DB4237AE79606DD"]
-			description: ["Reinforced blast bricks: 3 bricks + 2 steel plates + Blueprint: Reinforced Blast Furnace (not consumed) = 3. The improved blast furnace takes 27."]
+			description: ["{apocalypse.quest.engenharia_guerra.reforcado.desc}"]
 			id: "2AF47C543F7F7F61"
 			rewards: [
 				{ id: "3940154204AF20CA", type: "xp", xp: 150 }
@@ -114,13 +114,13 @@
 				item: { Count: 1b, id: "immersiveengineering:blastbrick_reinforced" }
 				type: "item"
 			}]
-			title: "Improved blast furnace"
+			title: "{apocalypse.quest.engenharia_guerra.reforcado.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2AF47C543F7F7F61"]
-			description: ["Iron, steel and electronic components."]
+			description: ["{apocalypse.quest.engenharia_guerra.componentes.desc}"]
 			id: "33678CBEA0C618E6"
 			rewards: [
 				{ id: "731486716208E657", type: "xp", xp: 100 }
@@ -144,13 +144,13 @@
 				item: { Count: 1b, id: "immersiveengineering:component_electronic" }
 				type: "item"
 			}]
-			title: "Components"
+			title: "{apocalypse.quest.engenharia_guerra.componentes.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["33678CBEA0C618E6"]
-			description: ["IE gun parts: barrel, hammer and drum."]
+			description: ["{apocalypse.quest.engenharia_guerra.cano.desc}"]
 			id: "490804A217F695C7"
 			rewards: [
 				{ id: "5BB69C61AEA76E75", type: "xp", xp: 120 }
@@ -173,13 +173,13 @@
 				item: { Count: 1b, id: "immersiveengineering:gunpart_drum" }
 				type: "item"
 			}]
-			title: "Gun barrel"
+			title: "{apocalypse.quest.engenharia_guerra.cano.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["490804A217F695C7"]
-			description: ["Blueprint: Tier 3 Guns + steel plates + steel components + treated stick = 2 kits."]
+			description: ["{apocalypse.quest.engenharia_guerra.kit3.desc}"]
 			id: "4C7510C600DA5321"
 			rewards: [
 				{ id: "356E0C343D058D92", type: "xp", xp: 100 }
@@ -190,13 +190,13 @@
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t3" }
 				type: "item"
 			}]
-			title: "Tier 3 Gunsmith Kit"
+			title: "{apocalypse.quest.engenharia_guerra.kit3.title}"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4C7510C600DA5321"]
-			description: ["Tier 3 (battle rifles, DMRs, bolt-action snipers, automatic shotguns, magnums, light machine guns): steel + IE parts + barrel + Tier 3 Gunsmith Kit. 4x-6x scopes and suppressors also need IE parts. The icon is the M700."]
+			description: ["{apocalypse.quest.engenharia_guerra.arma3.desc}"]
 			id: "0F3C0D5E11E7DA17"
 			rewards: [
 				{ id: "30AD5157C77FCFF9", type: "xp", xp: 400 }
@@ -213,13 +213,13 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Tier 3 guns"
+			title: "{apocalypse.quest.engenharia_guerra.arma3.title}"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4562038B93DFBD02"]
-			description: ["Copper wire coils and low voltage connectors."]
+			description: ["{apocalypse.quest.engenharia_guerra.fio.desc}"]
 			id: "78C66EF1C2D444F3"
 			rewards: [
 				{ id: "1BDDC31359D1AC31", type: "xp", xp: 50 }
@@ -236,13 +236,13 @@
 				item: { Count: 1b, id: "immersiveengineering:connector_lv" }
 				type: "item"
 			}]
-			title: "Wiring"
+			title: "{apocalypse.quest.engenharia_guerra.fio.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["78C66EF1C2D444F3"]
-			description: ["A low voltage capacitor."]
+			description: ["{apocalypse.quest.engenharia_guerra.capacitor.desc}"]
 			id: "7D20EDC201528392"
 			rewards: [
 				{ id: "23DFAAB0595731CB", type: "xp", xp: 50 }
@@ -253,13 +253,13 @@
 				item: { Count: 1b, id: "immersiveengineering:capacitor_lv" }
 				type: "item"
 			}]
-			title: "Capacitor"
+			title: "{apocalypse.quest.engenharia_guerra.capacitor.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["7D20EDC201528392"]
-			description: ["IE windmill and water wheel with a kinetic dynamo."]
+			description: ["{apocalypse.quest.engenharia_guerra.moinho.desc}"]
 			id: "74B343026A13699E"
 			rewards: [
 				{ id: "4C321F26AE071FB7", type: "xp", xp: 80 }
@@ -276,13 +276,13 @@
 				item: { Count: 1b, id: "immersiveengineering:dynamo" }
 				type: "item"
 			}]
-			title: "Wind and water power"
+			title: "{apocalypse.quest.engenharia_guerra.moinho.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["74B343026A13699E"]
-			description: ["Electrum wire, connectors and a transformer."]
+			description: ["{apocalypse.quest.engenharia_guerra.mv.desc}"]
 			id: "75F6B120806C596E"
 			rewards: [
 				{ id: "2A0DE1D54516B6D8", type: "xp", xp: 100 }
@@ -305,13 +305,13 @@
 				item: { Count: 1b, id: "immersiveengineering:transformer" }
 				type: "item"
 			}]
-			title: "Medium voltage"
+			title: "{apocalypse.quest.engenharia_guerra.mv.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["75F6B120806C596E", "7DB4237AE79606DD"]
-			description: ["Steel wire, high voltage connectors and an HV capacitor."]
+			description: ["{apocalypse.quest.engenharia_guerra.hv.desc}"]
 			id: "7BECEE70C5D218FD"
 			rewards: [
 				{ id: "79E8392B59194B59", type: "xp", xp: 200 }
@@ -335,13 +335,13 @@
 				item: { Count: 1b, id: "immersiveengineering:capacitor_hv" }
 				type: "item"
 			}]
-			title: "High voltage"
+			title: "{apocalypse.quest.engenharia_guerra.hv.title}"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["7DB4237AE79606DD"]
-			description: ["Light and heavy engineering blocks: the base of the multiblocks."]
+			description: ["{apocalypse.quest.engenharia_guerra.engenharia.desc}"]
 			id: "0F67B8E4FD772519"
 			rewards: [
 				{ id: "380BA3593FE8E776", type: "xp", xp: 100 }
@@ -358,13 +358,13 @@
 				item: { Count: 1b, id: "immersiveengineering:heavy_engineering" }
 				type: "item"
 			}]
-			title: "Engineering blocks"
+			title: "{apocalypse.quest.engenharia_guerra.engenharia.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["0F67B8E4FD772519"]
-			description: ["Metal press molds (plate and wire)."]
+			description: ["{apocalypse.quest.engenharia_guerra.moldes.desc}"]
 			id: "0FCC168C0C031442"
 			rewards: [
 				{ id: "6B063071D1281607", type: "xp", xp: 80 }
@@ -381,13 +381,13 @@
 				item: { Count: 1b, id: "immersiveengineering:mold_wire" }
 				type: "item"
 			}]
-			title: "Metal press"
+			title: "{apocalypse.quest.engenharia_guerra.moldes.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["0FCC168C0C031442"]
-			description: ["Graphite electrodes for the arc furnace."]
+			description: ["{apocalypse.quest.engenharia_guerra.eletrodo.desc}"]
 			id: "5A2ACEF5FB0D4534"
 			optional: true
 			rewards: [
@@ -399,13 +399,13 @@
 				item: { Count: 1b, id: "immersiveengineering:graphite_electrode" }
 				type: "item"
 			}]
-			title: "Arc furnace"
+			title: "{apocalypse.quest.engenharia_guerra.eletrodo.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["0FCC168C0C031442"]
-			description: ["A core sample drill and a sample of a mineral vein (for the excavator)."]
+			description: ["{apocalypse.quest.engenharia_guerra.amostra.desc}"]
 			id: "6A73AFCF090F0745"
 			rewards: [
 				{ id: "65FAF0455A32F440", type: "xp", xp: 100 }
@@ -423,13 +423,13 @@
 				item: { Count: 1b, id: "immersiveengineering:coresample" }
 				type: "item"
 			}]
-			title: "Core sampling"
+			title: "{apocalypse.quest.engenharia_guerra.amostra.title}"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["6A73AFCF090F0745"]
-			description: ["The IE Excavator (with its bucket wheel) mines the sampled veins nonstop. It only forms with the Blueprint: Excavator in your inventory when you use the hammer (not consumed)."]
+			description: ["{apocalypse.quest.engenharia_guerra.escavadeira.desc}"]
 			id: "0263255F72772D02"
 			optional: true
 			rewards: [
@@ -439,16 +439,16 @@
 			tasks: [{
 				id: "35DA889CAA2B4E20"
 				stage: "escavadeira"
-				title: "Build the Excavator"
+				title: "{apocalypse.quest.engenharia_guerra.escavadeira.task1}"
 				type: "gamestage"
 			}]
-			title: "Excavator"
+			title: "{apocalypse.quest.engenharia_guerra.escavadeira.title}"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["33678CBEA0C618E6"]
-			description: ["IE gun turret: automatic defense for your base."]
+			description: ["{apocalypse.quest.engenharia_guerra.torreta.desc}"]
 			id: "409E8527006E541E"
 			rewards: [
 				{ id: "1F87BAC486304E6A", type: "xp", xp: 200 }
@@ -459,13 +459,13 @@
 				item: { Count: 1b, id: "immersiveengineering:turret_gun" }
 				type: "item"
 			}]
-			title: "Turret"
+			title: "{apocalypse.quest.engenharia_guerra.torreta.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["409E8527006E541E"]
-			description: ["Razor wire holds zombies at the wall."]
+			description: ["{apocalypse.quest.engenharia_guerra.arame.desc}"]
 			id: "4CF34C8C4071E478"
 			rewards: [
 				{ id: "766B70C01C9063F9", type: "xp", xp: 60 }
@@ -476,13 +476,13 @@
 				item: { Count: 1b, id: "immersiveengineering:razor_wire" }
 				type: "item"
 			}]
-			title: "Razor wire"
+			title: "{apocalypse.quest.engenharia_guerra.arame.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["4CF34C8C4071E478"]
-			description: ["Floodlights light up the perimeter (and draw the zombies' attention, with Mob Senses)."]
+			description: ["{apocalypse.quest.engenharia_guerra.holofote.desc}"]
 			id: "32241464CE452555"
 			rewards: [
 				{ id: "691083D79A155568", type: "xp", xp: 60 }
@@ -493,13 +493,13 @@
 				item: { Count: 1b, id: "immersiveengineering:floodlight" }
 				type: "item"
 			}]
-			title: "Floodlights"
+			title: "{apocalypse.quest.engenharia_guerra.holofote.title}"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["32241464CE452555"]
-			description: ["Tesla coil: a discharge on anything that comes close."]
+			description: ["{apocalypse.quest.engenharia_guerra.tesla.desc}"]
 			id: "4B1D6E8215E67BB7"
 			optional: true
 			rewards: [
@@ -511,11 +511,11 @@
 				item: { Count: 1b, id: "immersiveengineering:tesla_coil" }
 				type: "item"
 			}]
-			title: "Tesla coil"
+			title: "{apocalypse.quest.engenharia_guerra.tesla.title}"
 			x: 4.5d
 			y: 4.5d
 		}
 	]
-	subtitle: ["Immersive Engineering: high voltage, industry and tier 3 guns"]
-	title: "5 · War Engineering"
+	subtitle: ["{apocalypse.quest.engenharia_guerra.subtitle}"]
+	title: "{apocalypse.quest.engenharia_guerra.title}"
 }

@@ -137,7 +137,7 @@ function lzAmostra(e, player) {
   kit.setDamageValue(kit.getDamageValue() + 1)
   if (kit.getDamageValue() >= kit.getMaxDamage()) {
     kit.shrink(1)
-    player.tell(Text.of('§7The Sampling Kit is used up.'))
+    player.tell(Text.of(Text.translate('apocalypse.avisos.the_sampling_kit_is_used_up')))
   }
   lzStage(player, 'amostra_' + c[0], null)
 }
@@ -153,7 +153,7 @@ function lzUsaVacina(p, item, ticks, stage) {
   lzImuniza(p, ticks)
   if (!p.isCreative()) item.shrink(1)
   p.addItemCooldown(item.getItem(), 40)
-  p.tell(Text.of('§bThe infection recedes. Immunity for ' + Math.round(ticks / 1200) + ' minutes.'))
+  p.tell(Text.of(Text.translate('apocalypse.avisos.the_infection_recedes_immunity_for_minutes', String(Math.round(ticks / 1200)))))
   lzStage(p, stage, null)
 }
 ItemEvents.rightClicked('kubejs:vacina_prototipo', event => lzVacina(event, VAC_IMUNIDADE, 'vacina_usada'))
@@ -303,8 +303,8 @@ function lzSpawnChefe(server, level) {
   server.persistentData.putLong('apoc_pz_nasceu', lzAgora(level))
   lzJogadores(server).forEach(p => {
     if (lzDist2(p.x, p.z, c[0], c[1]) < 80 * 80) {
-      lzCmd(server, 'title ' + p.username + ' title {"text":"Patient Zero","color":"dark_red","bold":true}')
-      lzCmd(server, 'title ' + p.username + ' subtitle {"text":"the origin of it all has awakened","color":"gray"}')
+      lzCmd(server, 'title ' + p.username + ' title {"translate":"apocalypse.avisos.patient_zero","color":"dark_red","bold":true}')
+      lzCmd(server, 'title ' + p.username + ' subtitle {"translate":"apocalypse.avisos.the_origin_of_it_all_has","color":"gray"}')
     }
   })
   console.info('[Apocalypse] lázaro: Paciente Zero nasceu (vida real ' + e.getMaxHealth() + ', virtual ' + PZ_VIDA + ')')
@@ -313,7 +313,7 @@ function lzSpawnChefe(server, level) {
 
 function lzObtemBarra(server) {
   if (lzBarra == null) {
-    lzBarra = new LZ_BossEvent(Text.of('Patient Zero'), LZ_BarColor.RED, LZ_BarOverlay.NOTCHED_10)
+    lzBarra = new LZ_BossEvent(Text.of(Text.translate('apocalypse.avisos.patient_zero')), LZ_BarColor.RED, LZ_BarOverlay.NOTCHED_10)
     lzBarra.setDarkenScreen(true)
   }
   return lzBarra
@@ -330,7 +330,7 @@ function lzAtualizaBarra(server, chefe) {
   barra.setProgress(frac)
   let fase = pd.getInt('pz_fase')
   let protegido = fase == 2 && pd.getInt('pz_pustulas_vivas') > 0
-  barra.setName(Text.of('Patient Zero: phase ' + fase + (protegido ? ' (shielded by the pustules)' : '')))
+  barra.setName(Text.of((protegido ? Text.translate('apocalypse.avisos.patient_zero_phase_shielded_by_the', global.TR(fase)) : Text.translate('apocalypse.avisos.patient_zero_phase', global.TR(fase)))))
   barra.setColor(fase == 3 ? LZ_BarColor.PURPLE : (protegido ? LZ_BarColor.YELLOW : LZ_BarColor.RED))
   lzJogadores(server).forEach(p => {
     if (p.level == chefe.level && lzDist2(p.x, p.z, chefe.x, chefe.z) < 80 * 80) barra.addPlayer(p)
@@ -440,7 +440,7 @@ EntityEvents.death(event => {
   quem.forEach(p => {
     p.give(Item.of('kubejs:amostra_mae'))
     lzStage(p, 'paciente_zero', '§4Patient Zero is down. §fYou collected the Mother Sample.')
-    lzCmd(server, 'title ' + p.username + ' title {"text":"Mother Sample","color":"dark_red"}')
+    lzCmd(server, 'title ' + p.username + ' title {"translate":"apocalypse.avisos.mother_sample","color":"dark_red"}')
   })
   lzAtualizaBarra(server, null)
 })
@@ -455,11 +455,11 @@ ItemEvents.rightClicked('kubejs:sinalizador_amanhecer', event => {
 function amComeca(p) {
   let pd = p.server.persistentData
   if (pd.getBoolean('apoc_am_ativo')) {
-    p.tell(Text.of('§eThe Last Dawn is already under way.'))
+    p.tell(Text.of(Text.translate('apocalypse.avisos.the_last_dawn_is_already_under')))
     return false
   }
   if (String(p.level.dimension) != 'minecraft:overworld') {
-    p.tell(Text.of('§cOnly in the Overworld.'))
+    p.tell(Text.of(Text.translate('apocalypse.avisos.only_in_the_overworld')))
     return false
   }
   pd.putBoolean('apoc_am_ativo', true)
@@ -470,7 +470,7 @@ function amComeca(p) {
   pd.putInt('apoc_am_noite', -1)
   pd.putBoolean('apoc_am_falhou', false)
   lzStage(p, 'amanhecer_inicio', null)
-  p.server.tell(Text.of('§6' + p.username + ' started broadcasting the formula of the Cure. §cThe Last Dawn: 3 nights in a row of the biggest horde.'))
+  p.server.tell(Text.of(Text.translate('apocalypse.avisos.started_broadcasting_the_formula_of_the', global.TR(p.username))))
   return true
 }
 
@@ -499,7 +499,7 @@ function amFalha(server, motivo) {
   if (pd.getBoolean('apoc_am_falhou')) return
   pd.putBoolean('apoc_am_falhou', true)
   pd.putInt('apoc_am_noites', 0)
-  server.tell(Text.of('§cThe broadcast went down (' + motivo + '). The Last Dawn count goes back to zero; it starts again next night.'))
+  server.tell(Text.of(Text.translate('apocalypse.avisos.the_broadcast_went_down_the_last', global.TR(motivo))))
 }
 
 function amCiclo(server, t) {
@@ -519,7 +519,7 @@ function amCiclo(server, t) {
     pd.putBoolean('apoc_am_falhou', false)
     pd.putInt('apoc_am_onda', 0)
     noite = dia
-    server.tell(Text.of('§4Night ' + (pd.getInt('apoc_am_noites') + 1) + ' of 3 of the Last Dawn.'))
+    server.tell(Text.of(Text.translate('apocalypse.avisos.night_of_3_of_the_last', global.TR(pd.getInt('apoc_am_noites') + 1))))
     if (p != null) {
       let h = amHorda(p)
       if (!h.isActive()) h.tryStartEvent(p, 10000, true)
@@ -556,7 +556,7 @@ function amCiclo(server, t) {
     let n = pd.getInt('apoc_am_noites') + 1
     pd.putInt('apoc_am_noites', n)
     amTodos(server, p).forEach(q => lzStage(q, 'amanhecer_' + n, null))
-    server.tell(Text.of('§6Dawn breaks. Night ' + n + ' of 3 of the Last Dawn is won.'))
+    server.tell(Text.of(Text.translate('apocalypse.avisos.dawn_breaks_night_of_3_of', global.TR(n))))
     if (n >= 3) amVitoria(server, nome, p)
   }
 }
@@ -575,17 +575,17 @@ function amVitoria(server, nome, dono) {
     p.give(Item.of('kubejs:trofeu_lazaro'))
     p.give(Item.of('kubejs:protocolo_tier6'))
     lzCmd(server, 'team join apoc_lazaro ' + p.username)
-    lzCmd(server, 'title ' + p.username + ' title {"text":"The Last Dawn","color":"gold"}')
-    lzCmd(server, 'title ' + p.username + ' subtitle {"text":"the cure exists","color":"white"}')
+    lzCmd(server, 'title ' + p.username + ' title {"translate":"apocalypse.avisos.the_last_dawn","color":"gold"}')
+    lzCmd(server, 'title ' + p.username + ' subtitle {"translate":"apocalypse.avisos.the_cure_exists","color":"white"}')
   })
-  server.tell(Text.of('§6§lThe Last Dawn has come. The Definitive Cure is on the air.'))
+  server.tell(Text.of(Text.translate('apocalypse.avisos.the_last_dawn_has_come_the')))
 }
 
 // sem dormir durante o evento (pularia a noite)
 BlockEvents.rightClicked(event => {
   if (!event.server || !event.server.persistentData.getBoolean('apoc_am_ativo')) return
   if (String(event.block.id).indexOf('_bed') < 0) return
-  event.player.tell(Text.of('§cYou can\'t sleep during the Last Dawn.'))
+  event.player.tell(Text.of(Text.translate('apocalypse.avisos.you_can_t_sleep_during_the')))
   event.cancel()
 })
 
@@ -595,7 +595,7 @@ ItemEvents.rightClicked('kubejs:protocolo_tier6', event => {
   if (event.level.isClientSide()) return
   event.cancel()
   if (!p.isShiftKeyDown()) {
-    p.tell(Text.of('§7Crouch and click again to turn on NG+ (tier 6) in this world. There is no going back.'))
+    p.tell(Text.of(Text.translate('apocalypse.avisos.crouch_and_click_again_to_turn')))
     return
   }
   if (lzNgPlus(p) && !p.isCreative()) event.item.shrink(1)
@@ -604,12 +604,12 @@ ItemEvents.rightClicked('kubejs:protocolo_tier6', event => {
 function lzNgPlus(p) {
   let pd = p.server.persistentData
   if (pd.getBoolean('apoc_ng_plus')) {
-    p.tell(Text.of('§7NG+ is already on.'))
+    p.tell(Text.of(Text.translate('apocalypse.avisos.ng_is_already_on')))
     return false
   }
   pd.putBoolean('apoc_ng_plus', true)
   lzStage(p, 'ng_plus', null)
-  p.server.tell(Text.of('§4§lNG+ turned on by ' + p.username + ': tier 6. Stronger hordes and elites.'))
+  p.server.tell(Text.of(Text.translate('apocalypse.avisos.ng_turned_on_by_tier_6', global.TR(p.username))))
   console.info('[Apocalypse] lázaro: NG+ ligado por ' + p.username)
   return true
 }

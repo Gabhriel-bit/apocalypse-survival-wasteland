@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Just Barricades: 6 wooden slabs = 4 barricades (the task asks for oak ones; any wood works on the wall). No wall holds zombies forever: they break one layer at a time and, after 4, the barricade falls. Repair it with a stick (right-click) before that."]
+			description: ["{apocalypse.quest.fortaleza.muralha.desc}"]
 			id: "0F7871BC82ECE8F1"
 			rewards: [
 				{ id: "430B823F1FC6C6BE", type: "xp", xp: 100 }
@@ -22,13 +22,13 @@
 				item: { Count: 1b, id: "just_barricades:oak_barricade" }
 				type: "item"
 			}]
-			title: "Barricades"
+			title: "{apocalypse.quest.fortaleza.muralha.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0F7871BC82ECE8F1"]
-			description: ["A door with a keypad."]
+			description: ["{apocalypse.quest.fortaleza.teclado.desc}"]
 			id: "08A910BA6A7B7493"
 			rewards: [
 				{ id: "404C9FFB645A47B6", type: "xp", xp: 60 }
@@ -39,13 +39,13 @@
 				item: { Count: 1b, id: "securitycraft:keypad_door_item" }
 				type: "item"
 			}]
-			title: "Door with a passcode"
+			title: "{apocalypse.quest.fortaleza.teclado.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["08A910BA6A7B7493"]
-			description: ["Security cameras and a monitor."]
+			description: ["{apocalypse.quest.fortaleza.cameras.desc}"]
 			id: "7680D74411A26A13"
 			rewards: [
 				{ id: "6F1C88E90E9AC1FD", type: "xp", xp: 80 }
@@ -62,13 +62,13 @@
 				item: { Count: 1b, id: "securitycraft:camera_monitor" }
 				type: "item"
 			}]
-			title: "Cameras"
+			title: "{apocalypse.quest.fortaleza.cameras.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7680D74411A26A13"]
-			description: ["The sentry shoots everything hostile."]
+			description: ["{apocalypse.quest.fortaleza.sentinela.desc}"]
 			id: "6B658CAEF05D9741"
 			rewards: [
 				{ id: "6457EA6A5A380268", type: "xp", xp: 200 }
@@ -80,13 +80,13 @@
 				item: { Count: 1b, id: "securitycraft:sentry" }
 				type: "item"
 			}]
-			title: "Sentry"
+			title: "{apocalypse.quest.fortaleza.sentinela.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["6C2B196C54D7CF02"]
-			description: ["With steel you can build an automatic defense. Craft a Steel Mechanism (TFMG): the reward is the Blueprint: Monitoring Tower."]
+			description: ["{apocalypse.quest.fortaleza.planta_torre.desc}"]
 			id: "60366242667051D5"
 			rewards: [
 				{ id: "0F650B1160BD82F2", type: "xp", xp: 80 }
@@ -98,13 +98,13 @@
 				item: { Count: 1b, id: "tfmg:steel_mechanism" }
 				type: "item"
 			}]
-			title: "Tower blueprint"
+			title: "{apocalypse.quest.fortaleza.planta_torre.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["60366242667051D5"]
-			description: ["The tower shoots zombies and mutants on its own with the TaCZ guns you put in it (one per face: N, E, S, W). It needs power (FE) and ammo for the guns, from the top or the bottom; a block placed against a face obstructs it. It never aims at players, pets or animals."]
+			description: ["{apocalypse.quest.fortaleza.torre.desc}"]
 			id: "38712D5305C1600A"
 			rewards: [
 				{ id: "32DE5EC5401FD2F2", type: "xp", xp: 200 }
@@ -117,13 +117,13 @@
 				item: { Count: 1b, id: "kubejs:torre_monitoramento" }
 				type: "item"
 			}]
-			title: "Monitoring Tower"
+			title: "{apocalypse.quest.fortaleza.torre.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["38712D5305C1600A"]
-			description: ["Range Upgrade I: the tower radius goes from 16 to 24 blocks (II and III: 32 and 40)."]
+			description: ["{apocalypse.quest.fortaleza.torre_alcance.desc}"]
 			id: "6AA340296AD41728"
 			rewards: [
 				{ id: "51AA13A86A4B9C97", type: "xp", xp: 100 }
@@ -134,13 +134,13 @@
 				item: { Count: 1b, id: "kubejs:upgrade_torre_alcance_1" }
 				type: "item"
 			}]
-			title: "Reach further"
+			title: "{apocalypse.quest.fortaleza.torre_alcance.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["6AA340296AD41728"]
-			description: ["Efficiency Upgrade I: the tower saves 15% of the bullets when reloading (II and III: 30% and 45%)."]
+			description: ["{apocalypse.quest.fortaleza.torre_eficiencia.desc}"]
 			id: "4684000AF2CA7B03"
 			optional: true
 			rewards: [
@@ -152,13 +152,13 @@
 				item: { Count: 1b, id: "kubejs:upgrade_torre_eficiencia_1" }
 				type: "item"
 			}]
-			title: "Every bullet counts"
+			title: "{apocalypse.quest.fortaleza.torre_eficiencia.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["4684000AF2CA7B03", "498F0DC9C409EC6D"]
-			description: ["AI Targeting Upgrade, from the Laboratory: choose in the tower screen whether it aims at the nearest, the strongest (most health), the fastest or the most armored target."]
+			description: ["{apocalypse.quest.fortaleza.torre_ia.desc}"]
 			id: "06913DEA1F3CA8AC"
 			optional: true
 			rewards: [
@@ -171,13 +171,13 @@
 				item: { Count: 1b, id: "kubejs:upgrade_torre_ia" }
 				type: "item"
 			}]
-			title: "Eyes in the dark"
+			title: "{apocalypse.quest.fortaleza.torre_ia.title}"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["06913DEA1F3CA8AC", "33678CBEA0C618E6"]
-			description: ["Auto Repair Upgrade (chapter 5, Immersive Engineering): the tower repairs its guns with power, 100 FE per durability point, but only the wear they took while mounted in the tower."]
+			description: ["{apocalypse.quest.fortaleza.torre_reparo.desc}"]
 			id: "3A0D84F75DA0B444"
 			optional: true
 			rewards: [
@@ -189,13 +189,13 @@
 				item: { Count: 1b, id: "kubejs:upgrade_torre_reparo" }
 				type: "item"
 			}]
-			title: "Self-maintenance"
+			title: "{apocalypse.quest.fortaleza.torre_reparo.title}"
 			x: 7.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["0F7871BC82ECE8F1", "7DB4237AE79606DD"]
-			description: ["The SecurityCraft universal block reinforcer only reinforces doors, trapdoors, fence gates and iron bars. The recipe needs an IE steel plate and steel component + Blueprint: Block Reinforcer (you got it with the steel plates; not consumed). Reinforced gates and bars do not break, but the wall around them is still barricades."]
+			description: ["{apocalypse.quest.fortaleza.reforcador.desc}"]
 			id: "3BEC6DC11D1C9BEA"
 			rewards: [
 				{ id: "5BB66861C8AD37A1", type: "xp", xp: 100 }
@@ -206,13 +206,13 @@
 				item: { Count: 1b, id: "securitycraft:universal_block_reinforcer_lvl1" }
 				type: "item"
 			}]
-			title: "Block reinforcer"
+			title: "{apocalypse.quest.fortaleza.reforcador.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["3BEC6DC11D1C9BEA"]
-			description: ["Reinforced iron bars and fence gates: the entrance to your base."]
+			description: ["{apocalypse.quest.fortaleza.portao.desc}"]
 			id: "49ECD56FBE4C7E12"
 			rewards: [
 				{ id: "1EB315ED2F2AD474", type: "xp", xp: 100 }
@@ -229,13 +229,13 @@
 				item: { Count: 1b, id: "securitycraft:reinforced_oak_fence_gate" }
 				type: "item"
 			}]
-			title: "Reinforced gate"
+			title: "{apocalypse.quest.fortaleza.portao.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["0F7871BC82ECE8F1"]
-			description: ["Mines and Bouncing Betties."]
+			description: ["{apocalypse.quest.fortaleza.minas.desc}"]
 			id: "45791255E5B90F86"
 			rewards: [
 				{ id: "7175319DF3FCF620", type: "xp", xp: 80 }
@@ -252,13 +252,13 @@
 				item: { Count: 1b, id: "securitycraft:bouncing_betty" }
 				type: "item"
 			}]
-			title: "Minefield"
+			title: "{apocalypse.quest.fortaleza.minas.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["45791255E5B90F86"]
-			description: ["Claymores at the entrances."]
+			description: ["{apocalypse.quest.fortaleza.claymore.desc}"]
 			id: "092632E780973F1F"
 			rewards: [
 				{ id: "4A3C9489963EA648", type: "xp", xp: 60 }
@@ -269,13 +269,13 @@
 				item: { Count: 1b, id: "securitycraft:claymore" }
 				type: "item"
 			}]
-			title: "Claymores"
+			title: "{apocalypse.quest.fortaleza.claymore.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["092632E780973F1F"]
-			description: ["A laser fence and an alarm."]
+			description: ["{apocalypse.quest.fortaleza.laser.desc}"]
 			id: "3B0A63EB1768346C"
 			optional: true
 			rewards: [
@@ -293,13 +293,13 @@
 				item: { Count: 1b, id: "securitycraft:alarm" }
 				type: "item"
 			}]
-			title: "Laser"
+			title: "{apocalypse.quest.fortaleza.laser.title}"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["3B0A63EB1768346C"]
-			description: ["Intelligent Munition System: launches bombs at anyone who gets close."]
+			description: ["{apocalypse.quest.fortaleza.ims.desc}"]
 			id: "1E9D3E61068559EB"
 			optional: true
 			rewards: [
@@ -311,13 +311,13 @@
 				item: { Count: 1b, id: "securitycraft:ims" }
 				type: "item"
 			}]
-			title: "IMS"
+			title: "{apocalypse.quest.fortaleza.ims.title}"
 			x: 4.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["0F7871BC82ECE8F1", "3FFDFC066D000020"]
-			description: ["Create Big Cannons: the cannon mount."]
+			description: ["{apocalypse.quest.fortaleza.reparo.desc}"]
 			id: "6368DDF24488280B"
 			rewards: [
 				{ id: "497C13FC1103AC4D", type: "xp", xp: 100 }
@@ -328,13 +328,13 @@
 				item: { Count: 1b, id: "createbigcannons:cannon_mount" }
 				type: "item"
 			}]
-			title: "Artillery"
+			title: "{apocalypse.quest.fortaleza.reparo.title}"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["6368DDF24488280B"]
-			description: ["Cast iron chamber and barrels."]
+			description: ["{apocalypse.quest.fortaleza.canhao.desc}"]
 			id: "2A1BCF311BC9208E"
 			rewards: [
 				{ id: "36624D9FE841538F", type: "xp", xp: 150 }
@@ -351,13 +351,13 @@
 				item: { Count: 1b, id: "createbigcannons:cast_iron_cannon_barrel" }
 				type: "item"
 			}]
-			title: "Cannon"
+			title: "{apocalypse.quest.fortaleza.canhao.title}"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["2A1BCF311BC9208E"]
-			description: ["Solid shot, high explosive shells and powder charges."]
+			description: ["{apocalypse.quest.fortaleza.projeteis.desc}"]
 			id: "066CE6BA459D0963"
 			rewards: [
 				{ id: "2F3EE08A2675CFD3", type: "xp", xp: 150 }
@@ -381,13 +381,13 @@
 				item: { Count: 1b, id: "createbigcannons:powder_charge" }
 				type: "item"
 			}]
-			title: "Projectiles"
+			title: "{apocalypse.quest.fortaleza.projeteis.title}"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["066CE6BA459D0963"]
-			description: ["Autocannon barrel and breech: rapid fire against the horde."]
+			description: ["{apocalypse.quest.fortaleza.autocanhao.desc}"]
 			id: "6C61630243D04230"
 			rewards: [
 				{ id: "2080DBD966EC8B8A", type: "xp", xp: 200 }
@@ -404,13 +404,13 @@
 				item: { Count: 1b, id: "createbigcannons:cast_iron_autocannon_breech" }
 				type: "item"
 			}]
-			title: "Autocannon"
+			title: "{apocalypse.quest.fortaleza.autocanhao.title}"
 			x: 4.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["6C61630243D04230"]
-			description: ["Flak rounds for the autocannon."]
+			description: ["{apocalypse.quest.fortaleza.flak.desc}"]
 			id: "4D1623FD1593E9AC"
 			optional: true
 			rewards: [
@@ -422,13 +422,13 @@
 				item: { Count: 1b, id: "createbigcannons:flak_autocannon_round" }
 				type: "item"
 			}]
-			title: "Anti-air"
+			title: "{apocalypse.quest.fortaleza.flak.title}"
 			x: 6.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Reach day 14."]
+			description: ["{apocalypse.quest.fortaleza.dia14.desc}"]
 			id: "1DA14FF9B5036AAE"
 			rewards: [
 				{ id: "7C2CCAD5DF580D9F", type: "xp", xp: 100 }
@@ -437,16 +437,16 @@
 			tasks: [{
 				id: "216473CE65A05C8D"
 				stage: "dia_14"
-				title: "Day 14"
+				title: "{apocalypse.quest.fortaleza.dia14.task1}"
 				type: "gamestage"
 			}]
-			title: "Second week"
+			title: "{apocalypse.quest.fortaleza.dia14.title}"
 			x: 0.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["1DA14FF9B5036AAE"]
-			description: ["Reach day 28."]
+			description: ["{apocalypse.quest.fortaleza.dia28.desc}"]
 			id: "2ED876695561E540"
 			rewards: [
 				{ id: "28C7381CCBBCFB2E", type: "xp", xp: 150 }
@@ -455,16 +455,16 @@
 			tasks: [{
 				id: "67CD4A92BE2453DE"
 				stage: "dia_28"
-				title: "Day 28"
+				title: "{apocalypse.quest.fortaleza.dia28.task1}"
 				type: "gamestage"
 			}]
-			title: "One month"
+			title: "{apocalypse.quest.fortaleza.dia28.title}"
 			x: 1.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["2ED876695561E540"]
-			description: ["Reach day 49."]
+			description: ["{apocalypse.quest.fortaleza.dia49.desc}"]
 			id: "689200A8EA86F7F1"
 			rewards: [
 				{ id: "6DA5BD30D18EB38B", type: "xp", xp: 200 }
@@ -473,16 +473,16 @@
 			tasks: [{
 				id: "72C7D55EAE48EB82"
 				stage: "dia_49"
-				title: "Day 49"
+				title: "{apocalypse.quest.fortaleza.dia49.task1}"
 				type: "gamestage"
 			}]
-			title: "Seven hordes"
+			title: "{apocalypse.quest.fortaleza.dia49.title}"
 			x: 3.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["689200A8EA86F7F1"]
-			description: ["Big mutants, Immortal and Dead Beard now show up in the hordes."]
+			description: ["{apocalypse.quest.fortaleza.dia70.desc}"]
 			id: "514BA94FE28A2FA9"
 			rewards: [
 				{ id: "1BBB11A0B817CBED", type: "xp", xp: 300 }
@@ -491,16 +491,16 @@
 			tasks: [{
 				id: "754C32362E6E2CDD"
 				stage: "dia_70"
-				title: "Day 70"
+				title: "{apocalypse.quest.fortaleza.dia70.task1}"
 				type: "gamestage"
 			}]
-			title: "Day 70"
+			title: "{apocalypse.quest.fortaleza.dia70.title}"
 			x: 4.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["514BA94FE28A2FA9"]
-			description: ["Reach day 100."]
+			description: ["{apocalypse.quest.fortaleza.dia100.desc}"]
 			id: "4286DABAC28AB300"
 			rewards: [
 				{ id: "71B601D3551C79C9", type: "xp", xp: 400 }
@@ -509,16 +509,16 @@
 			tasks: [{
 				id: "5BCCCC88445B52C6"
 				stage: "dia_100"
-				title: "Day 100"
+				title: "{apocalypse.quest.fortaleza.dia100.task1}"
 				type: "gamestage"
 			}]
-			title: "One hundred days"
+			title: "{apocalypse.quest.fortaleza.dia100.title}"
 			x: 6.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["4286DABAC28AB300"]
-			description: ["Zombies already have +150% health, and it keeps rising until day 400."]
+			description: ["{apocalypse.quest.fortaleza.dia150.desc}"]
 			id: "2A2D03EC93C9FEF6"
 			rewards: [
 				{ id: "4E1FFFFA11074B8E", type: "xp", xp: 500 }
@@ -527,16 +527,16 @@
 			tasks: [{
 				id: "2C4F162E1C7C4461"
 				stage: "dia_150"
-				title: "Day 150"
+				title: "{apocalypse.quest.fortaleza.dia150.task1}"
 				type: "gamestage"
 			}]
-			title: "Day 150"
+			title: "{apocalypse.quest.fortaleza.dia150.title}"
 			x: 7.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["2A2D03EC93C9FEF6"]
-			description: ["More big mutants in the hordes and at night."]
+			description: ["{apocalypse.quest.fortaleza.dia200.desc}"]
 			id: "3ED67E629EC567FE"
 			rewards: [
 				{ id: "527D330949AA104F", type: "xp", xp: 600 }
@@ -545,16 +545,16 @@
 			tasks: [{
 				id: "4B476408455757EE"
 				stage: "dia_200"
-				title: "Day 200"
+				title: "{apocalypse.quest.fortaleza.dia200.task1}"
 				type: "gamestage"
 			}]
-			title: "Day 200"
+			title: "{apocalypse.quest.fortaleza.dia200.title}"
 			x: 9.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["3ED67E629EC567FE"]
-			description: ["World tier 5, guaranteed by the days."]
+			description: ["{apocalypse.quest.fortaleza.dia300.desc}"]
 			id: "29A85337A61CBC03"
 			rewards: [
 				{ id: "38C367CEC16CDF6B", type: "xp", xp: 800 }
@@ -563,16 +563,16 @@
 			tasks: [{
 				id: "6232B21A9A497C9A"
 				stage: "dia_300"
-				title: "Day 300"
+				title: "{apocalypse.quest.fortaleza.dia300.task1}"
 				type: "gamestage"
 			}]
-			title: "Day 300"
+			title: "{apocalypse.quest.fortaleza.dia300.title}"
 			x: 10.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["29A85337A61CBC03"]
-			description: ["The cap: zombies with +250% health and +125% damage."]
+			description: ["{apocalypse.quest.fortaleza.dia400.desc}"]
 			id: "325C423449BE294B"
 			rewards: [
 				{ id: "175CB2865AE304D2", type: "xp", xp: 1000 }
@@ -583,16 +583,16 @@
 			tasks: [{
 				id: "1255A73F3B81A1A4"
 				stage: "dia_400"
-				title: "Day 400"
+				title: "{apocalypse.quest.fortaleza.dia400.task1}"
 				type: "gamestage"
 			}]
-			title: "Day 400"
+			title: "{apocalypse.quest.fortaleza.dia400.title}"
 			x: 12.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Kill 10 crawlers."]
+			description: ["{apocalypse.quest.fortaleza.crawler.desc}"]
 			id: "65F8FA0BFBCCDFE0"
 			rewards: [
 				{ id: "4275B4CD69E9805C", type: "xp", xp: 60 }
@@ -603,13 +603,13 @@
 				type: "kill"
 				value: 10L
 			}]
-			title: "Crawlers"
+			title: "{apocalypse.quest.fortaleza.crawler.title}"
 			x: 0.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["65F8FA0BFBCCDFE0"]
-			description: ["Kill 5 zombie brutes."]
+			description: ["{apocalypse.quest.fortaleza.brute.desc}"]
 			id: "2D1649EBDB45D027"
 			rewards: [
 				{ id: "0E3BDAF644147D51", type: "xp", xp: 120 }
@@ -621,13 +621,13 @@
 				type: "kill"
 				value: 5L
 			}]
-			title: "Brutes"
+			title: "{apocalypse.quest.fortaleza.brute.title}"
 			x: 1.5d
 			y: 9.0d
 		}
 		{
 			dependencies: ["2D1649EBDB45D027"]
-			description: ["Kill a Mutant Zombie (Mutant Monsters, the giant that leaps and smashes the ground). Mutants always drop a Mutant Core."]
+			description: ["{apocalypse.quest.fortaleza.mutante.desc}"]
 			id: "5D4E939300F20A1F"
 			optional: true
 			rewards: [
@@ -640,13 +640,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "Mutant"
+			title: "{apocalypse.quest.fortaleza.mutante.title}"
 			x: 3.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["5D4E939300F20A1F"]
-			description: ["Kill a mutant brute."]
+			description: ["{apocalypse.quest.fortaleza.mutbrute.desc}"]
 			id: "2138ED8C95F596A3"
 			optional: true
 			rewards: [
@@ -659,13 +659,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "Mutant brute"
+			title: "{apocalypse.quest.fortaleza.mutbrute.title}"
 			x: 4.5d
 			y: 9.0d
 		}
 		{
 			dependencies: ["2138ED8C95F596A3"]
-			description: ["Kill the Immortal (Rotten Creatures)."]
+			description: ["{apocalypse.quest.fortaleza.immortal.desc}"]
 			id: "2207D008A6521271"
 			optional: true
 			rewards: [
@@ -678,13 +678,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "The Immortal"
+			title: "{apocalypse.quest.fortaleza.immortal.title}"
 			x: 6.0d
 			y: 9.0d
 		}
 		{
 			dependencies: ["2207D008A6521271"]
-			description: ["Kill Dead Beard (Rotten Creatures)."]
+			description: ["{apocalypse.quest.fortaleza.deadbeard.desc}"]
 			id: "5A1A741F48A530D3"
 			optional: true
 			rewards: [
@@ -697,13 +697,13 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "Dead Beard"
+			title: "{apocalypse.quest.fortaleza.deadbeard.title}"
 			x: 7.5d
 			y: 9.0d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Champions elites have affixes and glow. Kill an elite of tier 1 or higher."]
+			description: ["{apocalypse.quest.fortaleza.elite1.desc}"]
 			id: "284A698E2BADF6A1"
 			rewards: [
 				{ id: "7439691BD530789C", type: "xp", xp: 80 }
@@ -711,16 +711,16 @@
 			tasks: [{
 				id: "397DDC14E621A0CC"
 				stage: "elite_t1"
-				title: "Kill an elite"
+				title: "{apocalypse.quest.fortaleza.elite1.task1}"
 				type: "gamestage"
 			}]
-			title: "Elite"
+			title: "{apocalypse.quest.fortaleza.elite1.title}"
 			x: 0.0d
 			y: 10.5d
 		}
 		{
 			dependencies: ["284A698E2BADF6A1"]
-			description: ["Kill an elite of tier 2 or higher (from day 30)."]
+			description: ["{apocalypse.quest.fortaleza.elite2.desc}"]
 			id: "267C573F9F4C2DBB"
 			rewards: [
 				{ id: "38429581BFD891AE", type: "xp", xp: 150 }
@@ -729,16 +729,16 @@
 			tasks: [{
 				id: "7FCE64CFEF4EAAFE"
 				stage: "elite_t2"
-				title: "Tier 2+ elite"
+				title: "{apocalypse.quest.fortaleza.elite2.task1}"
 				type: "gamestage"
 			}]
-			title: "Tier 2 elite"
+			title: "{apocalypse.quest.fortaleza.elite2.title}"
 			x: 1.5d
 			y: 10.5d
 		}
 		{
 			dependencies: ["267C573F9F4C2DBB"]
-			description: ["Kill an elite of tier 3 or higher (from day 60)."]
+			description: ["{apocalypse.quest.fortaleza.elite3.desc}"]
 			id: "4276D344F8C39939"
 			rewards: [
 				{ id: "04EF5E578E0F544C", type: "xp", xp: 250 }
@@ -747,16 +747,16 @@
 			tasks: [{
 				id: "0B8881F71DA79000"
 				stage: "elite_t3"
-				title: "Tier 3+ elite"
+				title: "{apocalypse.quest.fortaleza.elite3.task1}"
 				type: "gamestage"
 			}]
-			title: "Tier 3 elite"
+			title: "{apocalypse.quest.fortaleza.elite3.title}"
 			x: 3.0d
 			y: 10.5d
 		}
 		{
 			dependencies: ["4276D344F8C39939"]
-			description: ["Kill an elite of tier 4 or higher (from day 90)."]
+			description: ["{apocalypse.quest.fortaleza.elite4.desc}"]
 			id: "1E03361EB5CCCB03"
 			rewards: [
 				{ id: "0AD118255570C5EB", type: "xp", xp: 400 }
@@ -765,36 +765,36 @@
 			tasks: [{
 				id: "04BF5524D6FBB3F0"
 				stage: "elite_t4"
-				title: "Tier 4+ elite"
+				title: "{apocalypse.quest.fortaleza.elite4.task1}"
 				type: "gamestage"
 			}]
-			title: "Tier 4 elite"
+			title: "{apocalypse.quest.fortaleza.elite4.title}"
 			x: 4.5d
 			y: 10.5d
 		}
 		{
 			dependencies: ["1E03361EB5CCCB03"]
-			description: ["Kill a tier 5 elite (from day 120; more common after day 200)."]
+			description: ["{apocalypse.quest.fortaleza.elite5.desc}"]
 			id: "3A91347D4AC738C6"
 			optional: true
 			rewards: [
 				{ id: "331890E32B72F50C", type: "xp", xp: 600 }
 				{ id: "195A823E3598C505", table_id: 816122485026931955L, type: "random" }
-				{ id: "2DBA63B8ABB92460", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "2DBA63B8ABB92460", silent: true, title: "Random blueprint", type: "command" }
 			]
 			tasks: [{
 				id: "1BC0D642F53B9516"
 				stage: "elite_t5"
-				title: "Tier 5 elite"
+				title: "{apocalypse.quest.fortaleza.elite5.task1}"
 				type: "gamestage"
 			}]
-			title: "Tier 5 elite"
+			title: "{apocalypse.quest.fortaleza.elite5.title}"
 			x: 6.0d
 			y: 10.5d
 		}
 		{
 			dependencies: ["4FE3B7ECC91B0C99"]
-			description: ["Kill a zombie carrying an Apotheosis affix item (the item glows and has a colored name)."]
+			description: ["{apocalypse.quest.fortaleza.afixado.desc}"]
 			id: "2B1314180773B33C"
 			rewards: [
 				{ id: "349FDF19EA41C659", type: "xp", xp: 80 }
@@ -803,16 +803,16 @@
 			tasks: [{
 				id: "0AEFA7EAA9417653"
 				stage: "apoth_afixado"
-				title: "Mob with affix gear"
+				title: "{apocalypse.quest.fortaleza.afixado.task1}"
 				type: "gamestage"
 			}]
-			title: "Geared up"
+			title: "{apocalypse.quest.fortaleza.afixado.title}"
 			x: 0.0d
 			y: 12.0d
 		}
 		{
 			dependencies: ["2B1314180773B33C"]
-			description: ["Apotheosis zombie minibosses (\"Butcher\", \"Mutant Alpha\") sometimes show up among the zombies and brutes. Kill one."]
+			description: ["{apocalypse.quest.fortaleza.miniboss.desc}"]
 			id: "2D96ADE7977C5206"
 			rewards: [
 				{ id: "5A52399569BA2660", type: "xp", xp: 250 }
@@ -821,16 +821,16 @@
 			tasks: [{
 				id: "7CC790EF3995FB23"
 				stage: "apoth_miniboss"
-				title: "Apotheosis miniboss"
+				title: "{apocalypse.quest.fortaleza.miniboss.task1}"
 				type: "gamestage"
 			}]
-			title: "Miniboss"
+			title: "{apocalypse.quest.fortaleza.miniboss.title}"
 			x: 1.5d
 			y: 12.0d
 		}
 		{
 			dependencies: ["2D96ADE7977C5206"]
-			description: ["In the Overworld, Apotheosis bosses are giant zombies and husks with rare gear. Kill one: it always gives a Blueprint."]
+			description: ["{apocalypse.quest.fortaleza.boss.desc}"]
 			id: "351B82052EB35E0C"
 			optional: true
 			rewards: [
@@ -840,14 +840,14 @@
 			tasks: [{
 				id: "26C5CC33830D271A"
 				stage: "apoth_boss"
-				title: "Apotheosis boss"
+				title: "{apocalypse.quest.fortaleza.boss.task1}"
 				type: "gamestage"
 			}]
-			title: "Boss"
+			title: "{apocalypse.quest.fortaleza.boss.title}"
 			x: 3.0d
 			y: 12.0d
 		}
 	]
-	subtitle: ["Base defense, hordes and hunts (the whole game)"]
-	title: "6 · Fortress"
+	subtitle: ["{apocalypse.quest.fortaleza.subtitle}"]
+	title: "{apocalypse.quest.fortaleza.title}"
 }

@@ -1,0 +1,10 @@
+{
+ "loader": "fusion:model",
+ "type": "base",
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "apocalypse:block/place/enamel_red",
+  "side": "apocalypse:block/place/enamel_red",
+  "bottom": "apocalypse:block/place/enamel_red"
+ }
+}
