@@ -42,15 +42,19 @@ describe('datos', () => {
 // Los edificios propios contra las marcas: si uno cambia un mueble por otro, la historia quedaría en fila frente a la puerta sin avisar
 const LC = path.join(process.env.HIST_LC || path.join(H.raiz, 'pack/kubejs/data/apocalypse'), 'lostcities'), lc = (d, n) => JSON.parse(fs.readFileSync(path.join(LC, d, String(n).replace(/^.*:/, '') + '.json'), 'utf8'))
 function edificio(n) {
+  if (n == 'aerodromo') {      // ocho piezas de 32x32 que el mapa pone juntas
+    const B = {}; for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) { const q = edificio('aerodromo_' + i + '_' + j).B; for (const k in q) { const [x, y, z] = k.split(',').map(Number); B[[x + 32 * i, y, z + 32 * j]] = q[k] } }
+    return { B, w: 64, d: 128 }
+  }
   const B = {}, pal = {}, m = lc('multibuildings', n); lc('palettes', n).palette.forEach(e => { pal[e.char] = String(e.block || JSON.stringify(e.blocks)).split('[')[0] })
   m.buildings.forEach((f, a) => f.forEach((id, b) => { let y0 = 0; lc('buildings', id).parts.forEach(p => { const s = lc('parts', p.part).slices; s.forEach((c, y) => c.forEach((l, z) => [...l].forEach((ch, x) => { const v = pal[ch]; if (v && v != 'minecraft:air') B[[a * 16 + x, y0 + y, b * 16 + z]] = v }))); y0 += s.length }) }))
   return { B, w: m.buildings.length * 16, d: m.buildings[0].length * 16 }
 }
 const igual = (v, n) => v == n || v == n.replace('doomsday_decoration:', 'apocalypse:low_')
-const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', n + '.json'))
+const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', (n == 'aerodromo' ? 'aerodromo_1_3' : n) + '.json'))
 describe('las marcas y los edificios del pack', () => {
   const con = hayPieza('larkin_parada_0_1n') && hayPieza('estacion_tren')
-  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina'], ['museo', 'museo'], ['prision', 'prision']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina'], ['museo', 'museo'], ['prision', 'prision'], ['aerodromo', 'aerodromo']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
     const { B, w, d } = edificio(n), L = H.lugares[lugar], [b, ax, ay, az] = L.ancla, lotes = []
     assert.deepEqual([w, d], [...L.lote])
     for (const k in B) if (igual(B[k], b)) { const [x, y, z] = k.split(',').map(Number); if (x == ax && z == az) lotes.push([y - ay, 0]); if (x == w - 1 - ax && z == d - 1 - az) lotes.push([y - ay, 1]) }
