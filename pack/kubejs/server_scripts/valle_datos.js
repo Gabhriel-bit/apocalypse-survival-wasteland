@@ -45,7 +45,9 @@ function vdEmpieza(server) {
       VD.fase = 'plano de Larkin'; vdLarkin(C, lv, inf) },
     () => { VD.fase = 'edificios'; C.luego(VD.r.lugares.map(l => () => vdReserva(lv, inf, l))) },
     () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && !l.f && !l.real && !l.p && inf) C.luego(vdPuertoLejos(lv, l)) }) },
+    () => { VD.r.lugares.forEach(l => { if (!l.f && !l.real && !l.p && inf && (l.q == 'airfield' || l.q == 'prison')) C.luego(l.q == 'airfield' ? vdAerodromoLejos(lv, inf, l) : vdPrisionLejos(lv, inf, l)) }) },
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
+    C.cuida('town buildings', () => { vdPropias(C, lv, inf) }),
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
     C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
     () => { VD.fase = 'ferrocarril'; vdVia(C) },
@@ -153,21 +155,38 @@ function vdPiezas(lv, inf, cr, k, sirveCampo, seco) {                 // una tar
     for (n = 0; n < w * d; n++) VD.usados[(m.cx + n % w) + ',' + (m.cz + Math.floor(n / w))] = 1
     k.m.push([m.id, m.cx, m.cz, m.uso, m.ruina, w, d]); return true
   }
-  var l = global.ciudadManzanas(cr).map(m => () => { pon(m, (x, z) => seco(x, z) && vdLibre(lv, inf, x, z)) })
-  // las casas sueltas: su posición en el plano es una idea, el terreno manda. Si ahí hay agua, barranco u otra ciudad, se busca alrededor, hasta 7 chunks, sin pegarse a otra casa
+  var fuera = [], l = global.ciudadManzanas(cr).map(m => () => { if (!pon(m, (x, z) => seco(x, z) && vdLibre(lv, inf, x, z)) && m.unica) fuera.push(m) })
+  // las casas sueltas: su posición en el plano es una idea, el terreno manda. Si ahí hay agua, barranco u otra ciudad, se busca alrededor, hasta 'busca' chunks, sin pegarse a otra casa
   if (global.ciudadSueltas) global.ciudadSueltas(cr).forEach(m => {
-    var o = vlAnillos(7), i = 0
+    var o = null, i = 0
     l.push(() => {
+      if (!o) o = vlAnillos(m.busca || 7)
       for (var n = 0; n < 4 && i < o.length; n++, i++) {
         var q = { id: m.id, uso: m.uso, ruina: m.ruina, w: m.w, d: m.d, cx: m.cx + o[i][0], cz: m.cz + o[i][1] }
         if (k.m.some(e => e[3] == 'suelta' && Math.abs(e[1] - q.cx) < 5 && Math.abs(e[2] - q.cz) < 5)) continue
-        if (sirveCampo(q.cx * 16 + q.w * 8, q.cz * 16 + q.d * 8, q.w * 8) && pon(q, (x, z) => vdCampo(lv, inf, x, z))) return true
+        if (sirveCampo(q.cx * 16 + q.w * 8, q.cz * 16 + q.d * 8, q.w * 8) && pon(q, (x, z) => vdCampo(lv, inf, x, z) && (!m.sotano || vdSinTren(vdInfo(inf, x, z))))) return true
       }
-      return i >= o.length
+      if (i >= o.length && m.unica) fuera.push(m); return i >= o.length
     })
   })
+  l.push(() => { vdUnicas(lv, inf, k, fuera) })
   if (global.ciudadCalles) global.ciudadCalles(cr).forEach(c => { k.s.push([String(c.nombre), c.eje == 'x' ? 1 : 0, Number(c.en), c.ancha ? 1 : 0]) })
   return l
+}
+// Los edificios que hay una sola vez en Larkin no pueden faltar porque su lote cayó en agua o en una autopista: ocupan el de una casa común, que ya está reservado. Primero las repetidas, de las últimas a las primeras.
+// En el campo no se tocan las dos primeras casas sueltas: ahí vive gente de la historia (personas_smoke.js)
+function vdUnicas(lv, inf, k, fuera) {
+  fuera.forEach(m => {
+    if (vdMulti(lv, m.id) == null) return
+    var n = {}, i, q, mejor = null, campo = m.uso == 'suelta', libres = k.m.filter(e => e[3] == 'suelta').slice(2)
+    k.m.forEach(e => { n[e[0]] = (n[e[0]] || 0) + 1 })
+    for (i = k.m.length - 1; i >= 0; i--) {
+      q = k.m[i]; if (q[0].indexOf('apocalypse:pueblo_') != 0 || q[5] < m.w || q[6] < m.d || (campo ? libres.indexOf(q) < 0 : (q[3] != 'casas' && q[3] != 'ralo') || q[5] != m.w || q[6] != m.d)) continue
+      if (m.sotano && ![0, 1, 2, 3].every(j => vdSinTren(vdInfo(inf, q[1] + j % 2, q[2] + (j >> 1))))) continue
+      if (!mejor || n[q[0]] > n[mejor[0]]) mejor = q
+    }
+    if (mejor) { mejor[0] = m.id; mejor[3] = m.uso; mejor[4] = m.ruina; mejor[5] = m.w; mejor[6] = m.d }
+  })
 }
 // en un mundo que ya existe: se busca el cruce cerca del pueblo elegido y entra lo que todavía no se generó
 function vdLarkin(C, lv, inf) {
@@ -291,7 +310,7 @@ function vdPuertoLejos(lv, l) {
 // El río del puerto. Lost Cities hace dos cosas que lo estropean: cuenta como ciudad el cauce que no baja de 50, y levanta el terreno pegado a cada pieza, que en el agua deja un terraplén de cuatro o cinco bloques.
 // Contra lo primero va la altura que lee Lost Cities, chunk por chunk (vdNivelRio); contra lo segundo, el fondo de antes en los chunks de agua vecinos, que vrCauce vuelve a poner al acercarse alguien.
 var VD_RIO = 12                                                  // chunks alrededor del puerto: hasta ahí llega su ciudad chica
-function vdLado(q) { var m = q[0].split('_'), k = m[m.length - 1]; return /barcaza/.test(q[0]) ? [2, 2, k] : k == 'e' || k == 'o' ? [3, 7, k] : [7, 3, k] }
+function vdLado(q) { var m = q[0].split('_'), k = m[m.length - 1]; return /barcaza|cutler_/.test(q[0]) ? [2, 2, k] : k == 'e' || k == 'o' ? [3, 7, k] : [7, 3, k] }
 function vdRio(l) {
   var x0 = Math.floor(l.x / 16) - VD_RIO, z0 = Math.floor(l.z / 16) - VD_RIO, n = 2 * VD_RIO + 1, f = [], i, j, b, ya = {}, c = [], ps = l.fs || [l.f]
   for (j = 0; j < n; j++) { b = 0; for (i = 0; i < n; i++) if (vdMoja(x0 + i, z0 + j)) b += Math.pow(2, i); f.push(b) }
@@ -331,11 +350,58 @@ function vdIslaPrueba(lv, inf, l, q) {
   for (t = 11; t <= 20; t += 9) { r = 0; for (i = 4; i <= 16 && !r; i += 2) { y = F(s == 'e' ? X + 25 + i : s == 'o' ? X + 6 - i : X + t, s == 's' ? Z + 25 + i : s == 'n' ? Z + 6 - i : Z + t); if (y >= 63) r = i } if (r < 8) return false }
   for (a = 0; a < 4; a++) for (b = 0; b < 4; b++) if (F(X + 2 + a * 9, Z + 2 + b * 9) > 61) return false                       // la isla entera en el agua
   for (o = q[4]; o; o = o[2]) if (F(o[0] * 16 + 8, o[1] * 16 + 8) > 62) return false                                          // y el camino en bote hasta el puerto
-  l.fs = (l.fs || [l.f]).concat([['apocalypse:barcaza_isla_' + s, x, z]]); vdOcupa([0, x, z], 2, 2); return true
+  l.fs = (l.fs || [l.f]).concat([['apocalypse:barcaza_isla_' + s, x, z]]); vdOcupa([0, x, z], 2, 2); VD.enBote = {}; for (o = q[4]; o; o = o[2]) VD.enBote[o[0] + ',' + o[1]] = 1; return true
 }
 function vdAgua(C, lv, inf, l) {
   var q = vdIslaSitios(lv, l), i = 0
-  C.luego([() => i >= q.length || vdIslaPrueba(lv, inf, l, q[i++]), () => { vdRio(l); C.luego([C.partes(VD.r.rio.c.length * 16, 2, vdRioHondo)]) }])
+  VD.enBote = {}; C.luego([() => i >= q.length || vdIslaPrueba(lv, inf, l, q[i++]), vdChalet(lv, inf, l), vdFlotante(lv, inf, l), () => { vdRio(l); C.luego([C.partes(VD.r.rio.c.length * 16, 2, vdRioHondo)]) }])
+}
+// El chalet del lago (2 x 2) va sobre la orilla, cerca del puerto, que es donde el río ya se cuida (vdRio). La letra es el lado del agua: 15 bloques de tierra a la altura de la calle, 9 de barranca y 8 de agua con su muelle
+function vdChalet(lv, inf, l) {
+  var o = [], bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16), n = 0, F = VD.mira.fondo, D = { s: [0, 1], n: [0, -1], e: [1, 0], o: [-1, 0] }, listo = false
+  return () => {
+    if (!listo) {                                                   // primero lo barato, chunk por chunk
+      listo = true
+      for (var a = -14; a <= 14; a++) for (var b = -14; b <= 14; b++) ['s', 'e', 'n', 'o'].forEach(k => {
+        var x = bx + a, z = bz + b, v = D[k], i, q, h, t; if (Math.max(Math.abs(a), Math.abs(b)) < 4 || Math.abs(x) > 290 || Math.abs(z) > 190) return
+        for (i = 0; i < 2; i++) for (t = -1; t < 3; t++) {          // t: -1 la fila de tierra, 0 la de la orilla, 1 y 2 el agua de enfrente
+          q = v[0] ? [x + (v[0] > 0 ? 1 : 0) + v[0] * t, z + i] : [x + i, z + (v[1] > 0 ? 1 : 0) + v[1] * t]
+          if (t > 0) { if (!vdMoja(q[0], q[1])) return; continue }
+          if (VD.usados[q[0] + ',' + q[1]] || (VD.g.calle && vdCelda('ciudad', q[0], q[1]) && VD.g.calle(q[0], q[1]))) return
+          if (t < 0) { h = VD.mira.crudo(q[0] * 16 + 8, q[1] * 16 + 8); if (vdMoja(q[0], q[1]) || h < 62 || h > 80) return }
+        }
+        o.push([a * a + b * b, x, z, k])
+      })
+      o.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]); return false
+    }
+    if (n >= o.length || vdMulti(lv, 'apocalypse:cutler_chalet_s') == null) return true
+    var q = o[n++], x = q[1], z = q[2], k = q[3], en = (d, w) => k == 's' ? F(x * 16 + w, z * 16 + 31 - d) : k == 'n' ? F(x * 16 + w, z * 16 + d) : k == 'e' ? F(x * 16 + 31 - d, z * 16 + w) : F(x * 16 + d, z * 16 + w), i, c      // d: a cuántos bloques del borde del agua
+    if (![7, 24].every(w => en(1, w) <= 62 && en(20, w) >= 62) || !vlLejos(VD.r.caminos, x * 16 + 16, z * 16 + 16, 20)) return false      // la línea de agua del mundo cae adentro de la pieza
+    for (i = 0; i < 4; i++) { c = vdInfo(inf, x + i % 2, z + (i >> 1)); if (c == null || !vdSinTren(c) || !vdSinGenerar(lv, x + i % 2, z + (i >> 1))) return false }
+    vdSumaAgua(l, ['apocalypse:cutler_chalet_' + k, x, z]); return true
+  }
+}
+function vdSumaAgua(l, f) { l.fs = (l.fs || [l.f]).concat([f]); vdOcupa(f, 2, 2); var i, n; for (i = 0; i < 4; i++) { n = vlIndice(VD.g, (f[1] + i % 2) * 16 + 8, (f[2] + (i >> 1)) * 16 + 8); if (!VD.g.agua[n]) VD.g.casa[n] = true } }
+// La casa flotante (2 x 2, toda en el agua), después de la isla de barcazas: lejos de ella y fuera del camino en bote que lleva hasta ahí. Mira hacia el lado con más agua
+function vdFlotante(lv, inf, l) {
+  var o = null, n = 0, F = VD.mira.fondo, D = { s: [[0, 2], [1, 2], [0, 3]], e: [[2, 0], [2, 1], [3, 0]], n: [[0, -1], [1, -1], [0, -2]], o: [[-1, 0], [-1, 1], [-2, 0]] }
+  return () => {
+    if (!o) {
+      o = []; var bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16), isla = (l.fs || []).filter(f => /barcaza_isla/.test(String(f[0])))[0]
+      for (var a = -16; a <= 16; a++) for (var b = -16; b <= 16; b++) {
+        var x = bx + a, z = bz + b, i, t, w, m = -1, k = 's', bien = Math.max(Math.abs(a), Math.abs(b)) >= 4 && Math.abs(x) < 290 && Math.abs(z) < 190 && !(isla && Math.max(Math.abs(isla[1] - x), Math.abs(isla[2] - z)) < 4)
+        for (i = 0; i < 4 && bien; i++) { t = (x + i % 2) + ',' + (z + (i >> 1)); if (VD.usados[t] || VD.enBote[t] || !vdMoja(x + i % 2, z + (i >> 1))) bien = false }
+        if (!bien) continue
+        for (t in D) { w = 0; for (i = 0; i < 3; i++) if (vdMoja(x + D[t][i][0], z + D[t][i][1])) w++; if (w > m) { m = w; k = t } }
+        if (m > 1) o.push([a * a + b * b, x, z, k])
+      }
+      o.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]); return false
+    }
+    if (n >= o.length || vdMulti(lv, 'apocalypse:cutler_flotante_s') == null) return true
+    var q = o[n++], j, c; for (j = 0; j < 9; j++) if (F(q[1] * 16 + 2 + (j % 3) * 14, q[2] * 16 + 2 + Math.floor(j / 3) * 14) > 61) return false      // sin tocar tierra
+    for (j = 0; j < 4; j++) { c = vdInfo(inf, q[1] + j % 2, q[2] + (j >> 1)); if (c == null || !vdSinTren(c) || !vdSinGenerar(lv, q[1] + j % 2, q[2] + (j >> 1))) return false }
+    vdSumaAgua(l, ['apocalypse:cutler_flotante_' + q[3], q[1], q[2]]); return true
+  }
 }
 // la estación de tren (3 x 3, el frente al norte) va del otro lado de la calle del portón de la acería, que está al sur. Primero frente al portón; si no, en la otra manzana
 var VD_FRENTE = [4, 0]                                          // el portón de camiones está en la mitad este de la pieza (bloques 81 a 85 de 112)
@@ -355,14 +421,31 @@ function vdMuseo(lv, ca, l, w, d, cabe) {
 function vdOcupa(f, w, d) { for (var i = -1; i <= w; i++) for (var j = -1; j <= d; j++) VD.usados[(f[1] + i) + ',' + (f[2] + j)] = 1 }
 // del sitio pedido hacia afuera, en anillos. prueba devuelve las piezas [id, cx, cz] o falso; la primera que sirve queda reservada
 function vdBusca(l, R, prueba, w, d, desde) {                    // desde: los anillos de más adentro ya se miraron
-  var bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16), r, a, b, f, i, j
+  var bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16), r, a, b, f
   for (r = desde || 0; r <= R; r++) for (a = -r; a <= r; a++) for (b = -r; b <= r; b++) {
     if (Math.max(Math.abs(a), Math.abs(b)) != r) continue
     f = prueba(bx + a, bz + b); if (!f) continue
-    for (i = -1; i <= w; i++) for (j = -1; j <= d; j++) VD.usados[(bx + a + i) + ',' + (bz + b + j)] = 1
-    l.f = f[0]; if (f.length > 1) l.fs = f; l.x = (bx + a) * 16 + w * 8; l.z = (bz + b) * 16 + d * 8; return true
+    vdToma(l, f, bx + a, bz + b, w, d); return true
   }
   return false
+}
+function vdToma(l, f, x, z, w, d) {
+  for (var i = -1; i <= w; i++) for (var j = -1; j <= d; j++) VD.usados[(x + i) + ',' + (z + j)] = 1
+  l.f = f[0]; if (f.length > 1) l.fs = f; l.x = x * 16 + w * 8; l.z = z * 16 + d * 8
+}
+// lo mismo para buscar lejos, de a 4 ms por paso: son miles de sitios y en uno solo trabaría el juego. Nunca fuera del valle dibujado en el papel
+function vdBuscaLejos(l, desde, R, prueba, w, d) {
+  var r = desde, a = -r, b = -r, bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16)
+  return () => {
+    var t = vdNanos(), f, x, z; if (l.f) return true
+    while (r <= R) {
+      x = bx + a; z = bz + b; f = Math.max(Math.abs(x), Math.abs(x + w)) <= 292 && Math.max(Math.abs(z), Math.abs(z + d)) <= 192 && prueba(x, z); if (f) { vdToma(l, f, x, z, w, d); return true }
+      if (b >= r) { b = -r; a++ } else b = Math.abs(a) == r ? b + 1 : r
+      if (a > r) { r++; a = -r; b = -r }
+      if (vdNanos() - t > 4e6) return false
+    }
+    return true
+  }
 }
 function vdCelda(k, cx, cz) { return VD.g ? VD.g[k][vlIndice(VD.g, cx * 16 + 8, cz * 16 + 8)] : 0 }
 // un tren o una autopista por debajo recorta los sótanos
@@ -386,14 +469,24 @@ function vdOrilla(x, z, w, d, k) {
   return true
 }
 // el aeródromo son ocho piezas de 2 x 2 al mismo nivel. La grilla de alturas descarta lo quebrado antes de preguntar chunk por chunk
-function vdAerodromo(lv, inf, l) {
-  var f = [], i, j; for (i = 0; i < 2; i++) for (j = 0; j < 4; j++) { f.push(['apocalypse:aerodromo_' + i + '_' + j, i * 2, j * 2]); if (vdMulti(lv, f[f.length - 1][0]) == null) return }
-  vdBusca(l, 16, (x, z) => { var lo = 999, hi = 0, a; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) { a = vdCelda('alto', x + i, z + j); lo = Math.min(lo, a); hi = Math.max(hi, a) } return hi - lo < 7 && vdAfuera(lv, inf, x, z, 4, 8, false) && vdParejo(inf, x, z, 4, 8, null, false) && f.map(q => [q[0], x + q[1], z + q[2]]) }, 4, 8)
+function vdAerodromo(lv, inf, l) { var f = vdPista(lv, inf, 7); if (f) vdBusca(l, 16, f, 4, 8) }
+function vdPista(lv, inf, tope) {                                // tope: cuánto puede variar la grilla. El nivel de los 32 chunks siempre es uno solo, y ningún camino cruza la pista
+  var f = [], i, j; for (i = 0; i < 2; i++) for (j = 0; j < 4; j++) { f.push(['apocalypse:aerodromo_' + i + '_' + j, i * 2, j * 2]); if (vdMulti(lv, f[f.length - 1][0]) == null) return null }
+  return (x, z) => { var lo = 999, hi = 0, a; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) { a = vdCelda('alto', x + i, z + j); lo = Math.min(lo, a); hi = Math.max(hi, a); if (hi - lo >= tope) return false } return vdAfuera(lv, inf, x, z, 4, 8, false) && vdParejo(inf, x, z, 4, 8, null, false) && [32, 96].every(q => vlLejos(VD.r.caminos, x * 16 + 32, z * 16 + q, 50)) && f.map(q => [q[0], x + q[1], z + q[2]]) }
+}
+// Sin sitio a 16 chunks se busca hasta 70 igual de parejo, y después hasta 130 con más desnivel en la grilla
+function vdAerodromoLejos(lv, inf, l) { var a = vdPista(lv, inf, 7), b = vdPista(lv, inf, 12); return a ? [vdBuscaLejos(l, 17, 70, a, 4, 8), vdBuscaLejos(l, 0, 130, b, 4, 8)] : [] }
+// La prisión necesita una manzana doble de ciudad. Sin ella a 16 chunks: una libre hasta 60, y si no hay, se funda una ciudad chica, también hasta 60
+function vdPrisionLejos(lv, inf, l) {
+  var ca = vdPerfil(lv).getStreetPlanner(), id = VALLE_REF.edificios[l.q], m = vdMulti(lv, id), o = [], w, d, r; if (!ca || m == null) return o
+  w = m.getDimX(); d = m.getDimZ(); o.push(vdBuscaLejos(l, 17, 60, (x, z) => { if (!vdManzana(ca, x, z, w, d)) return false; for (var i = 0; i < w; i++) for (var j = 0; j < d; j++) if (!vdLibre(lv, inf, x + i, z + j)) return false; return [[id, x, z]] }, w, d))
+  for (r = 17; r <= 60; r++) (r0 => { o.push(() => { if (!l.f) vdCiudadChica(lv, ca, l, id, w, d, null, r0, null, r0) }) })(r)
+  return o
 }
 // una pieza grande que no entra en la ciudad natural: se funda una ciudad fija chica en el sitio seco más cercano. Va guardada en el valle, porque el registro se arma de nuevo en cada apertura
-function vdCiudadChica(lv, ca, l, id, w, d, orilla, desde, tope) {  // orilla: el lado del puerto que mira al agua, medida chunk por chunk porque la grilla del papel es más gruesa que la costa; ahí la calle tiene que ser la del nivel 0
-  var R = 192, m = orilla ? 0 : 3, seco = (x, z) => { var i, j, a; if (orilla && (Math.max(Math.abs(x), Math.abs(x + w)) > 292 || Math.max(Math.abs(z), Math.abs(z + d)) > 192 || !vdOrilla(x, z, w, d, orilla))) return false; for (i = -m; i < w + m; i++) for (j = -m; j < d + m; j++) { a = orilla ? VD.mira.crudo((x + i) * 16 + 8, (z + j) * 16 + 8) : vdCelda('alto', x + i, z + j); if ((!orilla && vdCelda('agua', x + i, z + j)) || a < 60 || a > (orilla ? tope || 74 : 130) || VD.usados[(x + i) + ',' + (z + j)]) return false } for (i = 0; i < w; i++) for (j = 0; j < d; j++) if (vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true }
-  if (!VD.g || !vdBusca(l, orilla ? desde + 8 : 16, (x, z) => vdManzana(ca, x, z, w, d, orilla) && seco(x, z) && [[id, x, z]], w, d, desde)) return false
+function vdCiudadChica(lv, ca, l, id, w, d, orilla, desde, tope, hasta) {  // orilla: el lado del puerto que mira al agua, medida chunk por chunk porque la grilla del papel es más gruesa que la costa; ahí la calle tiene que ser la del nivel 0
+  var R = 192, m = orilla ? 0 : 3, seco = (x, z) => { var i, j, a; if ((orilla || hasta) && (Math.max(Math.abs(x), Math.abs(x + w)) > 292 || Math.max(Math.abs(z), Math.abs(z + d)) > 192 || orilla && !vdOrilla(x, z, w, d, orilla))) return false; for (i = -m; i < w + m; i++) for (j = -m; j < d + m; j++) { a = orilla ? VD.mira.crudo((x + i) * 16 + 8, (z + j) * 16 + 8) : vdCelda('alto', x + i, z + j); if ((!orilla && vdCelda('agua', x + i, z + j)) || a < 60 || a > (orilla ? tope || 74 : 130) || VD.usados[(x + i) + ',' + (z + j)]) return false } for (i = 0; i < w; i++) for (j = 0; j < d; j++) if (vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true }
+  if (!VD.g || !vdBusca(l, hasta || (orilla ? desde + 8 : 16), (x, z) => vdManzana(ca, x, z, w, d, orilla) && seco(x, z) && [[id, x, z]], w, d, desde)) return false
   var q = [ 'apocalypse:valle_' + l.id, l.f[1] + (w >> 1), l.f[2] + (d >> 1), R, 'apocalypse:larkin_suburb'], g = VD.g, n, x, z; VD.r.fijas = (VD.r.fijas || []).concat([q])
   for (n = 0; n < g.ciudad.length; n++) { x = (n % g.nx) * g.paso + g.x0; z = Math.floor(n / g.nx) * g.paso + g.z0; if (!g.agua[n] && vlDist([x, z], [q[1] * 16 + 8, q[2] * 16 + 8]) < R * 0.92) g.ciudad[n] = 1 }   // el papel también la muestra
   return true
@@ -421,8 +514,49 @@ function vdSueltas(C, lv) {
 // ---------- ciudades por zona (a_valle_zona.js) ----------
 var VD_ZONAS = []                                                // qué ciudades se arman pieza por pieza: ['mills'] es Vandermark. Apagado hasta medir lo que cuesta; las pruebas lo encienden
 global.valleZonas = l => { VD_ZONAS = l; return 1 }
+// Los edificios propios de las cuatro ciudades que no son Larkin (VZ_PROPIAS). Van después de los lugares de la historia, en lo que ellos dejaron libre, y antes de emparejar las calles, para que cada uno quede al nivel de las suyas
+function vdPropias(C, lv, inf) {
+  VD.r.zonas = {}; if (!inf || !global.ciudadAvenidas) return
+  var av = global.ciudadAvenidas(lv), g = VD.g, R = 8, ciu = (x, z) => g.ciudad[vlIndice(g, x * 16 + 8, z * 16 + 8)] > 0, hay = id => vdMulti(lv, 'apocalypse:' + id) != null
+  C.luego(Object.keys(VZ_PROPIAS).map(k => () => {
+    var p = VD.r.pueblos[k], c, ms = [], li = [], a, b, z = { c: null, m: [] }; if (!p || !p.length) return
+    c = [0, 1].map(i => Math.round((p[i] / 16 - Number(av[i])) / 8) * 8 + Number(av[i])); z.c = c
+    for (a = -R; a < R; a++) for (b = -R; b < R; b++) if ([[0, 0], [2, 0], [0, 2], [2, 2]].every(e => ciu(c[0] + 4 * a + 1 + e[0], c[1] + 4 * b + 1 + e[1]))) ms.push([a, b])
+    var sub = VZ_PROPIAS[k].some(q => q[1] == 'subsuelo')
+    var cerca = q => { var l = VD.r.lugares.filter(l => l.q == q && l.f && vlDist([l.x, l.z], p) < 1100)[0]; return l ? (m => Math.max(Math.abs((l.x / 16 - c[0] - 2) / 4 - m[0]), Math.abs((l.z / 16 - c[1] - 2) / 4 - m[1]))) : () => null }, fa = cerca('mill'), cu = cerca('army')
+    var pon = (i, x, z0, sub) => { var t = VZ_PIEZAS[i], n, e, h; z.m.push([i, x, z0, sub]); for (n = 0; n < t[2]; n++) for (e = 0; e < t[3]; e++) { h = vlIndice(g, (x + n) * 16 + 8, (z0 + e) * 16 + 8); if (!g.agua[h]) g.casa[h] = true } vdOcupa([0, x, z0], t[2], t[3]) }
+    C.luego([C.partes(ms.length, 1, i => {
+      var m = ms[i], x0 = c[0] + 4 * m[0] + 1, z0 = c[1] + 4 * m[1] + 1, x, z, n = null, v, pa = 1, ru = 0, ag = 9, tr = 0
+      for (x = 0; x < 3; x++) for (z = 0; z < 3; z++) { if (vdMoja(x0 + x, z0 + z) || !vdLibre(lv, inf, x0 + x, z0 + z)) return; v = Number(vdInfo(inf, x0 + x, z0 + z).getCityLevel()); if (n !== null && v != n) pa = 0; n = v }
+      if (g.usadas) for (x = -1; x < 4; x++) for (z = -1; z < 4; z++) if (g.usadas[(x0 + x) + ',' + (z0 + z)]) ru = 1
+      if (sub) {                                                  // solo donde hace falta: el tren por abajo y el agua a seis chunks o menos, de a dos, que es el paso de la grilla
+        for (x = 0; x < 3; x++) for (z = 0; z < 3; z++) if (!vdSinTren(vdInfo(inf, x0 + x, z0 + z))) tr = 1
+        for (x = -6; x < 10; x += 2) for (z = -6; z < 10; z += 2) if (vdCelda('agua', x0 + x, z0 + z)) ag = Math.min(ag, Math.max(-x, x - 2, -z, z - 2, 0))
+      }
+      li.push({ a: m[0], b: m[1], ag: ag, tr: tr, pa: pa, ru: ru, bo: [[-5, 1], [7, 1], [1, -5], [1, 7]].some(e => !ciu(x0 + e[0], z0 + e[1])) ? 1 : 0, fa: fa(m), cu: cu(m) })
+    }), () => {
+      var az = vzAzar((Math.abs(Number(vdPerfil(lv).getSeed())) % 1000003) + c[0] * 31 + c[1] * 7), fuera = []
+      vzPropias(li, VZ_PROPIAS[k], hay, az, fuera).forEach(q => { pon(q[0], c[0] + 4 * q[1] + 1 + q[3], c[1] + 4 * q[2] + 1 + q[4], 'p') })
+      VD.r.zonas[k] = z; C.luego(VZ_PROPIAS[k].filter(q => q[1] == 'campo' && hay(q[0])).map(q => vdCampoLibre(lv, inf, c, vzIndice(q[0]), z.m, (i, x, z0) => { if (i < 0) fuera.push(q[0]); else pon(i, x, z0, 'c') })).concat([() => { console.info('[Apocalypse] valle, ' + k + ': ' + z.m.length + ' edificios propios en ' + li.length + ' manzanas libres de ' + ms.length + (fuera.length ? '. Sin sitio: ' + fuera.join(', ') : '')) }]))
+    }])
+  }))
+}
+// Una pieza de 2 x 2 en el campo, lo más cerca posible del pueblo: seco, parejo, lejos de los caminos y a 6 chunks de la anterior. Hasta 40 chunks, de a pocos sitios por paso
+function vdCampoLibre(lv, inf, c, i, otras, fin) {
+  var r = 7, n = 0, l = null, mi = VD.mira
+  return () => {
+    for (var m = 0; m < 24; m++) {
+      if (!l || n >= l.length) { r++; if (r > 40) { fin(-1); return true } l = []; n = 0; for (var t = -r; t <= r; t++) { l.push([t, -r], [t, r]); if (Math.abs(t) < r) l.push([-r, t], [r, t]) } l.sort((a, b) => a[0] * a[0] + a[1] * a[1] - b[0] * b[0] - b[1] * b[1] || a[0] - b[0] || a[1] - b[1]) }
+      var x = c[0] + l[n][0], z = c[1] + l[n][1], j, k, bien = Math.abs(x) < 285 && Math.abs(z) < 185 && !otras.some(e => Math.max(Math.abs(e[1] - x), Math.abs(e[2] - z)) < 6); n++
+      for (j = 0; j < 4 && bien; j++) { k = [x + j % 2, z + (j >> 1)]; if (vdCelda('ciudad', k[0], k[1]) || vdCelda('agua', k[0], k[1]) || VD.usados[k[0] + ',' + k[1]] || vdMoja(k[0], k[1])) bien = false }
+      if (!bien || !vlLejos(VD.r.caminos, x * 16 + 16, z * 16 + 16, 24) || !vdLote(mi, x * 16 + 16, z * 16 + 16, 16) || !vdAfuera(lv, inf, x, z, 2, 2, false)) continue
+      fin(i, x, z); return true
+    }
+    return false
+  }
+}
 function vdZonas(C, lv, inf) {
-  VD.r.zonas = {}; if (!inf || !VD_ZONAS.length || !global.ciudadAvenidas) return
+  VD.r.zonas = VD.r.zonas || {}; if (!inf || !VD_ZONAS.length || !global.ciudadAvenidas) return
   var av = global.ciudadAvenidas(lv), g = VD.g
   C.luego(VD_ZONAS.map(k => () => {
     var p = VD.r.pueblos[k], c, ms = [], ya = {}, hay = {}, a, b, R = 6; if (!p || !p.length) return
@@ -434,7 +568,7 @@ function vdZonas(C, lv, inf) {
       var en = q => [(q[0] / 16 - c[0] - 2) / 4, (q[1] / 16 - c[1] - 2) / 4], l = VD.r.lugares.filter(l => l.q == 'mill' && l.f)[0], v = VD.r.via, az = vzAzar((Math.abs(Number(vdPerfil(lv).getSeed())) % 1000003) + c[0] * 31 + c[1] * 7)
       var li = ms.filter(m => hay[m[0] + ',' + m[1]]), piezas = VZ_PIEZAS.map(q => vdMulti(lv, 'apocalypse:' + q[0]) == null ? [q[0], q[1], q[2], q[3], 0, {}] : q)
       var sub = vzSubzonas(li, l && k == 'mills' ? en([l.x, l.z]) : null, v && k == 'mills' ? en(v.p[v.p.length - 1]) : null, az), o = vzElige(li, sub, piezas, az)
-      VD.r.zonas[k] = { c: c, m: o.map(q => [q[0], c[0] + 4 * q[1] + 1, c[1] + 4 * q[2] + 1, sub[q[1] + ',' + q[2]].charAt(0)]) }
+      VD.r.zonas[k] = { c: c, m: (VD.r.zonas[k] ? VD.r.zonas[k].m : []).concat(o.map(q => [q[0], c[0] + 4 * q[1] + 1, c[1] + 4 * q[2] + 1, sub[q[1] + ',' + q[2]].charAt(0)])) }
       VD.r.zonas[k].m.forEach(q => {
         var t = VZ_PIEZAS[q[0]], x, z, n; for (x = 0; x < t[2]; x++) for (z = 0; z < t[3]; z++) { VD.usados[(q[1] + x) + ',' + (q[2] + z)] = 1; n = vlIndice(g, (q[1] + x) * 16 + 8, (q[2] + z) * 16 + 8); g.casa[n] = !VZ_VACIO[t[1]] }
       })
@@ -478,9 +612,10 @@ function vdCallesParejas(C, lv, usadas) {
 // Los edificios impresos en las demás ciudades y las calles que los rodean. Lost Cities pone un edificio de varios chunks al nivel promedio de su terreno, y cada calle de al lado al suyo: la entrada podía quedar 6 o 12 bloques arriba o abajo de la vereda.
 // El puerto ya tiene su nivel, el del río (vdNivelRio): acá van solo sus calles. La mina y el aeródromo están en el campo
 function vdAsientos(lv) {
-  var o = []; VD.r.lugares.forEach(l => {
-    if (!l.f || l.q == 'mine' || l.q == 'airfield') return
-    var a = { n: l.q == 'harbor' ? 0 : null, lote: [], borde: [] }, ya = {}, ps = (l.fs || [l.f]).filter(q => !/barcaza_isla/.test(String(q[0]))).map(q => { var m = vdMulti(lv, String(q[0])); return m == null ? null : [q[1], q[2], Number(m.getDimX()), Number(m.getDimZ())] }).filter(q => q)
+  var o = [], l = VD.r.lugares.filter(l => l.f && l.q != 'mine' && l.q != 'airfield').map(l => [l.q == 'harbor' ? 0 : null, (l.fs || [l.f]).filter(q => !/barcaza_isla|cutler_/.test(String(q[0])))]), k
+  for (k in (VD.r.zonas || {})) VD.r.zonas[k].m.forEach(q => { if (q[3] == 'p') l.push([null, [['apocalypse:' + VZ_PIEZAS[q[0]][0], q[1], q[2]]]]) })      // los edificios propios de cada ciudad, después de los de la historia
+  l.forEach(e => {
+    var a = { n: e[0], lote: [], borde: [] }, ya = {}, ps = e[1].map(q => { var m = vdMulti(lv, String(q[0])); return m == null ? null : [q[1], q[2], Number(m.getDimX()), Number(m.getDimZ())] }).filter(q => q)
     ps.forEach(q => { var i, j; for (i = 0; i < q[2]; i++) for (j = 0; j < q[3]; j++) { ya[(q[0] + i) + ',' + (q[1] + j)] = 1; if (a.n === null) a.lote.push([q[0] + i, q[1] + j]) } })
     ps.forEach(q => { var i, j, c; for (i = -1; i <= q[2]; i++) for (j = -1; j <= q[3]; j++) { c = (q[0] + i) + ',' + (q[1] + j); if (ya[c]) continue; ya[c] = 1; if (VD.g.calle(q[0] + i, q[1] + j) && !vdMoja(q[0] + i, q[1] + j)) a.borde.push([q[0] + i, q[1] + j]) } })
     if (a.borde.length) o.push(a)
