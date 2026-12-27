@@ -1,0 +1,12 @@
+{
+  "edificios": [
+    "apocalypse:laboratorio"
+  ],
+  "oficios": {
+    "sujeto": 6,
+    "soldado": 4,
+    "medico": 2,
+    "traje": 4
+  },
+  "resto": 0.05
+}

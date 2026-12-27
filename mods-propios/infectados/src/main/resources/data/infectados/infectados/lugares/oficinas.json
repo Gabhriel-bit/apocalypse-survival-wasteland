@@ -1,0 +1,18 @@
+{
+  "estructuras": [
+    "big_lost_city:blackskyscraper",
+    "big_lost_city:redskyscraper",
+    "big_lost_city:ruindedredskyscraper",
+    "big_lost_city:ruinedblackskyscraper",
+    "big_lost_city:ruinedskyscraper",
+    "big_lost_city:tallskyscraper"
+  ],
+  "oficios": {
+    "oficina": 8,
+    "cocina": 1,
+    "obrero": 1,
+    "bombero": 1,
+    "repartidor": 1
+  },
+  "resto": 0.3
+}

@@ -1,0 +1,21 @@
+{
+ "item.kubejs.duct_tape": "Fita adesiva",
+ "item.kubejs.hand_extinguisher": "Extintor",
+ "item.kubejs.watering_can": "Regador",
+ "apocalypse_tools.duct_tape.tip": "Segura o fim do mundo no lugar.",
+ "apocalypse_tools.duct_tape.use": "Conserta a ferramenta da outra mão, até três vezes cada uma.",
+ "apocalypse_tools.hand_extinguisher.tip": "A última inspeção foi antes de tudo isso.",
+ "apocalypse_tools.hand_extinguisher.use": "Apaga o fogo e atrasa os mortos. Segure para borrifar.",
+ "apocalypse_tools.watering_can.tip": "Ainda segura água. Quase toda.",
+ "apocalypse_tools.watering_can.use": "Encha na água. Rega 3x3 de terra arada.",
+ "apocalypse_tools.tape.empty": "Segure o que quer consertar na outra mão.",
+ "apocalypse_tools.tape.useless": "Fita não conserta isso.",
+ "apocalypse_tools.tape.whole": "Não está quebrado.",
+ "apocalypse_tools.tape.limit": "Já tem fita demais. Precisa de uma oficina.",
+ "apocalypse_tools.extinguisher.empty": "Vazio. Recarrega com quatro farinhas de osso.",
+ "apocalypse_tools.can.empty": "Vazio. Encha com água.",
+ "apocalypse_tools.can.rusted": "O fundo enferrujou de vez.",
+ "subtitles.apocalypse_tools.tape": "Fita rasgando",
+ "subtitles.apocalypse_tools.extinguisher": "Extintor",
+ "subtitles.apocalypse_tools.watering_can": "Água caindo"
+}
