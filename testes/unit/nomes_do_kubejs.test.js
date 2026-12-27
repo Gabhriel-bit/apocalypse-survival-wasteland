@@ -17,7 +17,7 @@ const PODE = {
   getGameTime: [/getLevelData\(\)$/],                                    // LevelData. No level é getTime()
   level: [/amuleto_alerta\.js .*\binst$/, /loot_armas\.js .*\.tier\(\)$/],  // gema do Apotheosis e nível da arma. Na entidade é .level, sem parênteses
   getTag: [/ammo_refill\.js .*\bkey$/],                                  // chave do AE2. No item é getNbt()
-  getDirection: [/cine_dibujo\.js .*\bq$/],                              // face de um modelo. Na entidade é getHorizontalFacing()
+  getDirection: [/cine_dibujo\.js .*\bq$/, /tala_se_nota\.js .*\bh$/],     // face de um modelo e do bloco mirado. Na entidade é getHorizontalFacing()
   distanceTo: [/cinturon_corpo\.js .*\bo$/],                             // dois pontos. Entre entidades é distanceToEntity()
   hurt: [/EntityEvents$/]                                                // o evento do KubeJS
 }

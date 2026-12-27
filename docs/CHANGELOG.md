@@ -79,6 +79,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Três ferramentas novas: fita adesiva, extintor de mão e regador (#110).
 - Onze ferramentas e espadas do Minecraft com modelo 3D moderno: machado de bombeiro, facão, picareta de obra. Nome, dano e
   receita iguais (#120).
+- Cortar uma árvore com machado agora se nota: lascas e um estalo a cada avanço, e um aviso, uma vez só, de que cai a árvore inteira.
+  O tempo de corte não mudou.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
