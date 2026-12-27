@@ -1,0 +1,13 @@
+{
+  "edificios": [
+    "apocalypse:puesto"
+  ],
+  "oficios": {
+    "soldado": 8,
+    "camillero": 2,
+    "medico": 1,
+    "traje": 3,
+    "evacuado": 2
+  },
+  "resto": 0.1
+}
