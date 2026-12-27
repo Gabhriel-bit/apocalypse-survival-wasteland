@@ -165,15 +165,24 @@ function vrGasta(lv, cx, cz, nivel) {
   }
 }
 // Las rampas de calle, otra vez enteras. Después de ponerlas, el paso de ruinas de Lost Cities las corta a la altura que le toca al azar y la calle termina en un muro de seis bloques.
-// Se rellena lo vacío y los hierros que deja la ruina; una rampa entera no cambia. sigue: lo que se hace después en ese chunk
+// Se rellena lo vacío, los hierros que deja la ruina y los árboles que el terreno plantó encima; una rampa entera no cambia. sigue: lo que se hace después en ese chunk
 var VR_RAMPA = { calle: 'minecraft:gray_concrete', losa: 'tfmg:asphalt_slab', borde: 'minecraft:smooth_stone_slab[type=double]', borde_losa: 'minecraft:smooth_stone_slab', muro: 'minecraft:stone_bricks', reja: 'minecraft:iron_bars' }
+// un árbol del bioma: tronco, hojas y lo que cuelga. Las hojas puestas a mano (persistent) son un seto y quedan
+function vrArbol(h) { return /:(?!stripped_)\w+_(log|leaves)$|:(vine|bee_nest|mushroom_stem|(red|brown)_mushroom_block)$/.test(String(h.getBlock().getId())) && String(h).indexOf('persistent=true') < 0 }
 function vrRampa(lv, cx, cz, ci, sigue) {
   var lado = null, l, i = 0, y, reja = []; try { lado = ci.getStreetSlopeDirection() } catch (e) { if (!VR.sinRampa) { VR.sinRampa = 1; console.error('ruta sin rampas: ' + e) } }
   if (!lado) return sigue
   l = vnCuna(String(lado)); y = vnPiso(Number(ci.getCityLevel()))
+  var alto = {}, col = [], ancho = String(lado).charAt(0) == 'X' ? 1 : 0, a, b, n = 0, m, q, v, k, g, z; l.forEach(c => { alto[c[0] + ',' + c[1]] = Math.max(alto[c[0] + ',' + c[1]] || 0, c[2]) })
+  for (a = 0; a < 16; a++) for (b = 3; b <= 12; b++) col.push(ancho ? [a, b] : [b, a])
   return () => {
-    for (var m = 0; m < 40 && i < l.length; m++, i++) { var c = l[i], h, p = new VR_Pos(cx * 16 + c[0], y + c[2], cz * 16 + c[1]); h = lv.getBlockState(p); if (!h.canBeReplaced() && (c[3] == 'reja' || String(h.getBlock().getId()) != 'minecraft:iron_bars')) continue; lv.setBlock(p, vrBloque(VR_RAMPA[c[3]]), 18); if (c[3] == 'reja') reja.push(p) }
+    for (m = 0; m < 40 && i < l.length; m++, i++) { var c = l[i], h, p = new VR_Pos(cx * 16 + c[0], y + c[2], cz * 16 + c[1]); h = lv.getBlockState(p); var ar = vrArbol(h); if (!ar && !h.canBeReplaced() && (c[3] == 'reja' || String(h.getBlock().getId()) != 'minecraft:iron_bars')) continue; lv.setBlock(p, vrBloque(VR_RAMPA[c[3]]), ar ? 3 : 18); if (c[3] == 'reja') reja.push(p) }
     if (i < l.length) return false
+    // y el paso libre por encima: cuatro bloques, o el tronco entero. Avisa a los vecinos: así el resto de la copa se seca sola
+    for (m = 0; m < 12 && n < col.length; m++, n++) {
+      q = col[n]; v = y + (alto[q[0] + ',' + q[1]] || 0) + 1; for (k = 0; k < 30; k++) { z = new VR_Pos(cx * 16 + q[0], v + k, cz * 16 + q[1]); g = lv.getBlockState(z); a = vrArbol(g); if (k >= 4 && !(a && /_log$/.test(String(g.getBlock().getId())))) break; if (a) lv.setBlock(z, vrBloque('minecraft:air'), 3) }
+    }
+    if (n < col.length) return false
     if (reja.length) { vrUne(lv, reja); reja = [] }
     return sigue()
   }
