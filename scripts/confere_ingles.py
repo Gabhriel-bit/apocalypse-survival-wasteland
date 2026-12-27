@@ -7,7 +7,7 @@ O que é lido em pack/:
 - config/ftbquests: títulos, subtítulos e descrições; tabelas de recompensa;
 - kubejs/assets/*/lang/en_us.json e os en_us.json dos resource packs (o pt_br.json é a tradução e não é conferido);
 - kubejs/data: "name", "text", "description", set_name e set_lore;
-- config/ e defaultconfigs/: valores entre aspas dos .toml e .json (comentários ficam de fora);
+- config/ e defaultconfigs/: valores entre aspas dos .toml e .json (comentários e traduções em lang/ ficam de fora);
 - textos do menu (splashes), pack.mcmeta e os projetos de máquina do MBD2.
 
 Português = letra acentuada do português ou uma palavra de scripts/palavras_pt.txt (vocabulário tirado dos textos da
@@ -30,10 +30,14 @@ ACENTO = re.compile('[áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]')
 EXCECOES = [
     ('hud_dias.js', r"^`lí$|^ \"\(\)\*I\[\]t\{\}Í$"),                # tabela de largura das letras da fonte
     ('cobblegen.js', r'.*'),                                       # tabela gerada: IDs e nomes para a documentação
+    ('registro_datos.js', r'.*'),                                  # tabela gerada: móvel, lugar e grupo de saque, tudo ID
     ('dificuldade.js', r'^Z\d |^fora das zonas$'),                 # nome da zona guardado no NBT do mob (autoteste)
     ('ambientacao.js', r'^§[ea](O prédio|Este prédio|Metade)'),    # textos antigos, procurados para trocar
     ('estatisticas.js', r'^(botão do inventário|posição do botão|o jogador não tem o atributo |resistência )$'),  # log de erro
     ('torre_monitoramento.js', r'^(disparo (cancelado|recusado)|erro no tick da torre)'),  # log de erro
+    ('a_mapa_ref.js', r'.*'),                                      # rótulos do mapa de papel, gerados em inglês, espanhol e português
+    ('valle_datos.js', r'^( de |plano de Larkin|perfil de los caminos|comparación: ciudad igual en |en un mundo ya empezado|al nacer el mundo)$'),  # log
+    ('mapa_jugador.js', r'^\(net\.minecraft\.'),                   # assinatura de método
 ]
 
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`"""
@@ -66,7 +70,8 @@ def do_snbt(t):
     for n, l in enumerate(t.split('\n'), 1):
         for m in re.finditer(r'\b(?:title|subtitle|description|name): \[?((?:"(?:\\.|[^"\\])*"(?:, ?)?)+)', l):
             for s in re.findall(r'"((?:\\.|[^"\\])*)"', m.group(1)):
-                yield n, s
+                if not re.fullmatch(r'\{[\w.]+\}', s):  # chave de idioma: o texto está no en_us.json, lido à parte
+                    yield n, s
 
 
 def do_json(t, chaves=None):
@@ -108,7 +113,8 @@ def textos():
     for p in acha('config/**/*.toml', 'defaultconfigs/**/*.toml', 'config/**/*.properties'):
         yield p, do_toml(le(p))
     for p in acha('config/**/*.json', 'config/**/*.json5', 'config/**/pack.mcmeta'):
-        yield p, do_json(le(p))
+        if not re.search(r'[\\/]lang[\\/](?!en_us)\w+\.json$', p):      # traduções
+            yield p, do_json(le(p))
     for p in acha('resourcepacks/*/assets/*/texts/*.txt'):
         yield p, enumerate(le(p).split('\n'), 1)
     for p in acha('ldlib/assets/mbd2/machine/*.sm'):

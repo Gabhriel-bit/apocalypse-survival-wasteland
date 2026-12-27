@@ -24,10 +24,10 @@ StartupEvents.registry('item', event => {
     .maxStackSize(1)
     .rarity('uncommon')
     .tag('curios:charm')
-    .tooltip('§7A microphone, a photocell and a tube: it senses what zombies sense.')
-    .tooltip('§bIn a Charm slot (Curios): §fshows the Caution / Noise / Light panel.')
-    .tooltip('§8The panel stays hidden without it. Only 1 per player.')
-    .tooltip('§8Takes Apotheosis rarity, affixes, sockets and gems (Reforging Table).')
+    .tooltip(Text.translate('apocalypse.objetos.a_microphone_a_photocell_and_a'))
+    .tooltip(Text.translate('apocalypse.objetos.in_a_charm_slot_curios_shows'))
+    .tooltip(Text.translate('apocalypse.objetos.the_panel_stays_hidden_without_it'))
+    .tooltip(Text.translate('apocalypse.objetos.takes_apotheosis_rarity_affixes_sockets_and'))
 })
 
 const AM = {

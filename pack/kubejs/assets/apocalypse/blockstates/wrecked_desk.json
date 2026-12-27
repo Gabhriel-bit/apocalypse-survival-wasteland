@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/wrecked/wrecked_desk"},"facing=east":{"model":"apocalypse:block/wrecked/wrecked_desk","y":90},"facing=south":{"model":"apocalypse:block/wrecked/wrecked_desk","y":180},"facing=west":{"model":"apocalypse:block/wrecked/wrecked_desk","y":270}}}

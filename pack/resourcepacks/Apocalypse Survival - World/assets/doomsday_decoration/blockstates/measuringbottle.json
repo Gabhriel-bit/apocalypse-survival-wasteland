@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/measuringbottle"},"facing=east":{"model":"apocalypse:block/scaled/measuringbottle","y":90},"facing=south":{"model":"apocalypse:block/scaled/measuringbottle","y":180},"facing=west":{"model":"apocalypse:block/scaled/measuringbottle","y":270}}}

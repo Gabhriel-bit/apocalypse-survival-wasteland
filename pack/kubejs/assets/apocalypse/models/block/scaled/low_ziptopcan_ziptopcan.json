@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/zip-top_can"},"transform":{"origin":"corner","translation":[0.313,-0.25,0.313],"scale":[0.374,0.374,0.374]},"children":{"a":{"parent":"doomsday_decoration:block/ziptopcan"}}}

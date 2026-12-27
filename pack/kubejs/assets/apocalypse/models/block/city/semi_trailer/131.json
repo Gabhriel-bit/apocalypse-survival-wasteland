@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/chapa_gris","particle":"apocalypse:block/city/chapa_gris"},"elements":[{"from":[0.0,0.0,15.0],"to":[16.0,16.0,16.0],"faces":{"north":{"uv":[4.952,0.653,11.048,5.878],"texture":"#0"}}}]}

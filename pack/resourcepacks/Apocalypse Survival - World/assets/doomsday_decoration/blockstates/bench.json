@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/bench"},"facing=east":{"model":"apocalypse:block/scaled/bench","y":90},"facing=south":{"model":"apocalypse:block/scaled/bench","y":180},"facing=west":{"model":"apocalypse:block/scaled/bench","y":270}}}

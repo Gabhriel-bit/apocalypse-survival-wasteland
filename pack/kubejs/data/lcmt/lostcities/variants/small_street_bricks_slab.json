@@ -1,0 +1,16 @@
+{
+ "blocks": [
+  {
+   "random": 26,
+   "block": "minecraft:polished_blackstone_slab[type=bottom,waterlogged=false]"
+  },
+  {
+   "random": 40,
+   "block": "minecraft:polished_blackstone_slab[type=bottom,waterlogged=false]"
+  },
+  {
+   "random": 1000,
+   "block": "minecraft:polished_deepslate_slab[type=bottom,waterlogged=false]"
+  }
+ ]
+}

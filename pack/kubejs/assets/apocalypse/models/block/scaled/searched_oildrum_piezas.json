@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/aceite"},"transform":{"origin":"corner","translation":[0.1645,0.0,0.1645],"scale":[0.671,0.839,0.671]},"children":{"a":{"parent":"apocalypse:block/searched/oildrum"}}}

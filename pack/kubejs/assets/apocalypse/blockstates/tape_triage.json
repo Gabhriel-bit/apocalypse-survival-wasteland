@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "apocalypse:block/tape_triage",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "apocalypse:block/tape_triage",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "apocalypse:block/tape_triage",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "apocalypse:block/tape_triage",
+   "y": 270
+  }
+ }
+}
