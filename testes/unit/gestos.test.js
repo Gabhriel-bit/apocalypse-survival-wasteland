@@ -16,8 +16,8 @@ function liga(arquivo, mod, extra) {
   return ev
 }
 
-function servidor(mod) {
-  const ev = liga('server_scripts/gestos_jogador.js', mod === undefined ? true : mod), todos = []
+function servidor(mod, global) {
+  const ev = liga('server_scripts/gestos_jogador.js', mod === undefined ? true : mod, { global: global || {} }), todos = []
   const jogador = (uuid, x) => {
     const p = { uuid, x, age: 100, recebeu: [], agachado: false, espectador: false, isCrouching: () => p.agachado, isSpectator: () => p.espectador,
       level: { players: todos }, distanceToEntitySqr: o => (p.x - o.x) ** 2, sendData: (c, d) => p.recebeu.push([c, d.q, d.g].join(' ')) }
@@ -35,8 +35,8 @@ function cliente(mod) {
     ModifierLayer: Capa, KeyframeAnimationPlayer: class { constructor(a) { this.nome = a.nome } }, AbstractFadeModifier: { standardFadeIn: nada }, Ease: {}, ResourceLocation: class { constructor(e, nome) { this.nome = nome } }
   }
   const ev = liga('client_scripts/gestos_jogador.js', mod === undefined ? true : mod, { Client: mundo, Java: { loadClass: n => { if (mod === false) throw new Error('sem o mod: ' + n); return java[n.split('.').pop()] } } })
-  const jogador = uuid => { const p = { uuid, age: 100, capas: [], usa: null, isUsingItem: () => p.usa != null, getUseItem: () => ({ getId: () => p.usa[0], getDescriptionId: () => p.usa[1] }) }; mundo.level.players.push(p); return p }
-  return { ev, mundo, jogador, passa: n => { for (let i = 0; i < n; i++) { mundo.level.players.forEach(p => p.age++); ev.tick({}) } }, avisa: (q, g) => ev['dataReceived:apoc_gesto']({ data: { getString: k => ({ q, g })[k] } }), viu: p => p.capas.flatMap(c => c.troca) }
+  const jogador = uuid => { const p = { uuid, age: 100, capas: [], usa: null, isUsingItem: () => p.usa != null, agachado: false, isCrouching: () => p.agachado, getUseItem: () => ({ getId: () => p.usa[0], getDescriptionId: () => p.usa[1] }) }; mundo.level.players.push(p); return p }
+  return { ev, mundo, jogador, passa: n => { for (let i = 0; i < n; i++) { mundo.level.players.forEach(p => p.age++); ev.tick({}) } }, avisa: (q, g, t) => ev['dataReceived:apoc_gesto']({ data: { getString: k => ({ q, g })[k], getInt: () => t || 0 } }), viu: p => p.capas.flatMap(c => c.troca) }
 }
 
 describe('servidor avisa', () => {
@@ -66,6 +66,17 @@ describe('servidor avisa', () => {
     s.toca(a, { itens: true }); s.ev.inventoryOpened({ player: a }); b.x = 70; s.ev.inventoryClosed({ player: a })
     assert.deepEqual(b.recebeu, ['apoc_gesto a search', 'apoc_gesto a '])
   })
+  test('desmontar: a primeira pessoa segue igual e quem olha recebe o gesto, a duração e o fim', () => {
+    const mao = [], g = { herramientaMano: (p, h, t) => mao.push([p.uuid, h, t].join(' ')) }, s = servidor(true, g), a = s.jogador('a', 0), b = s.jogador('b', 10), dados = []
+    b.sendData = (c, d) => dados.push([d.g, d.t].join(' '))
+    g.herramientaMano(a, 'palanca', 120); g.herramientaMano(a, 'palanca', 0); g.herramientaMano(a, 'mano', 20); g.herramientaMano(a, 'outra', 20)
+    assert.deepEqual(mao, ['a palanca 120', 'a palanca 0', 'a mano 20', 'a outra 20']); assert.deepEqual(dados, ['work_palanca 120', ' 0', 'search 20'])
+  })
+  test('recarregar os scripts não duplica o aviso', () => {
+    let n = 0; const g = { herramientaMano: () => n++ }; servidor(true, g); servidor(true, g); const s = servidor(true, g), a = s.jogador('a', 0)
+    g.herramientaMano(a, 'llave', 100); assert.equal(n, 1); assert.equal(a.recebeu.length, 1)
+  })
+  test('sem o Player Animator o desmonte fica como era', () => { const f = () => null, g = { herramientaMano: f }; servidor(false, g); assert.equal(g.herramientaMano, f) })
   test('sem o Player Animator não manda nada', () => {
     const s = servidor(false), a = s.jogador('a', 0); s.toca(a, { tag: 'minecraft:doors' }); assert.equal(a.recebeu.length, 0)
   })
@@ -88,6 +99,13 @@ describe('cliente mostra', () => {
   })
   test('revistar continua até o aviso de fim', () => {
     const c = cliente(), p = c.jogador('a'); c.avisa('a', 'search'); c.passa(300); assert.deepEqual(c.viu(p), ['search']); c.avisa('a', ''); c.passa(1); assert.deepEqual(c.viu(p), ['search', null])
+  })
+  test('desmontar dura o que o servidor disse, ou para no corte', () => {
+    const c = cliente(), p = c.jogador('a'); c.avisa('a', 'work_palanca', 120); c.passa(119); assert.deepEqual(c.viu(p), ['work_palanca']); c.passa(5); assert.deepEqual(c.viu(p), ['work_palanca', null])
+    c.avisa('a', 'work_llave', 320); c.passa(40); c.avisa('a', ''); c.passa(1); assert.deepEqual(c.viu(p).slice(2), ['work_llave', null])
+  })
+  test('agachado no meio do desmonte volta à pose do jogo, e em pé o gesto segue', () => {
+    const c = cliente(), p = c.jogador('a'); c.avisa('a', 'work_sierra', 200); c.passa(5); p.agachado = true; c.passa(5); p.agachado = false; c.passa(5); assert.deepEqual(c.viu(p), ['work_sierra', null, 'work_sierra'])
   })
   test('quem morre e volta não fica preso no gesto', () => {
     const c = cliente(), p = c.jogador('a'); c.avisa('a', 'search'); c.passa(5); c.mundo.level.players.length = 0; const novo = c.jogador('a'); novo.age = 0; c.passa(5); assert.equal(c.viu(novo).filter(Boolean).length, 0)

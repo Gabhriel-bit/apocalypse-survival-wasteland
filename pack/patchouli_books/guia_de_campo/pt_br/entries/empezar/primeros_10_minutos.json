@@ -11,7 +11,7 @@
     {
       "type": "patchouli:text",
       "title": "Antes de sair andando",
-      "text": "$(li)1. $(l)Escolha a sua classe.$() A tela abre sozinha na primeira vez que você entra, e nada te machuca enquanto você decide. Na dúvida, veja Classes e atributos."
+      "text": "$(li)1. $(l)Confira a sua classe.$() Você escolheu no ônibus, junto com os extras. Aperte Alt + K pra ver. Pra trocar depois, você precisa de um Manual de Retreinamento."
     },
     {
       "type": "patchouli:text",

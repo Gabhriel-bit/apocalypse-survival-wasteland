@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/wheelchair"},"transform":{"origin":"corner","translation":[0.16,0.0,0.16],"scale":[0.68,0.68,0.68]},"children":{"a":{"parent":"doomsday_decoration:block/wheelchair"}}}

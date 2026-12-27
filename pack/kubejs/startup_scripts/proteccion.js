@@ -68,7 +68,7 @@ function proItem(id) {
 // Versão (0, 1 ou 2) por pessoa e parte: estável entre sessões, sem gravar nada no item
 function proVersao(uuid, parte) {
   var h = 7 + parte * 101
-  for (var i = 0; i < uuid.length; i++) h = (h * 31 + uuid.charCodeAt(i)) % 1000003
+  for (var i = 0; i < uuid.length; i++) h = (h * 31 + uuid.codePointAt(i)) % 1000003
   return h % 3
 }
 

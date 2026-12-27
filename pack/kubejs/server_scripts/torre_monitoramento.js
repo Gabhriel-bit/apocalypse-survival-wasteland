@@ -150,8 +150,8 @@ function tmsFake(m, rt, i) {
   if (f.fp && f.fp.getLevel() == lvl) return f.fp
   var p = m.getPos()
   var dim = String(lvl.getDimension())
-  var h = 0
-  for (var k = 0; k < dim.length; k++) h = (h * 31 + dim.charCodeAt(k)) & 0x3fff
+  var h = 0   // fica 0 na superfície: é a identidade que as torres já postas sempre tiveram
+  if (dim != 'minecraft:overworld') for (var k = 0; k < dim.length; k++) h = (h * 31 + dim.codePointAt(k)) & 0x3fff
   var uuid = $TUUID.fromString(tmsHex(p.getX(), 8) + '-' + tmsHex(p.getY(), 4) + '-4' + tmsHex(i, 3) + '-' +
     tmsHex(0x8000 | h, 4) + '-7e44' + tmsHex(p.getZ(), 8))
   f.fp = $TFakeFactory.get(lvl, new $TGameProfile(uuid, TMS.FAKE_NOME))

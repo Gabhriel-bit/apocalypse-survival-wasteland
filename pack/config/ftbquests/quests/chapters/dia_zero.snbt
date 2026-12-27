@@ -20,6 +20,7 @@
 			size: 1.5d
 			tasks: [{
 				id: "6CC653617B6EB41C"
+				title: "{apocalypse.quest.dia_zero.inicio.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.dia_zero.inicio.title}"
@@ -358,6 +359,7 @@
 			]
 			tasks: [{
 				id: "00BD383815D40417"
+				title: "{apocalypse.quest.dia_zero.cama.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.dia_zero.cama.title}"
