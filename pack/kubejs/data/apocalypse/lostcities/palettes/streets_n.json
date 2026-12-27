@@ -34,7 +34,7 @@
     },
     {
       "char": "Ĉ",
-      "block": "minecraft:grass"
+      "block": "minecraft:grass[]"
     },
     {
       "char": "ĉ",
