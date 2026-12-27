@@ -161,6 +161,11 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Quem usa o painel de uma torre de rádio antes das missões anteriores não fica mais com a missão *Radio tower* presa. Quem já ficou
   preso também a cumpre (#199).
 - Larkin nasce inteira em quase todos os mundos novos, com a praça e a parada, e cada quarteirão num nível só (#197).
+- Na parada e na praça de Larkin não nascem mais infectados ao seu lado: o jogo tratava os dois lugares como prédios
+  infestados (#217).
+- Um mundo criado logo depois de outro, sem fechar o jogo, não nasce mais com as ruas e as cidades do anterior (#216). Os que já
+  nasceram assim não se consertam.
+- Não há mais pedras flutuando sobre as ruas e a praça. Só em terreno novo (#215).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
