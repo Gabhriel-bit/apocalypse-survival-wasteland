@@ -10,7 +10,8 @@ const pai = p => modelo(p.parent.replace(':item/', ':'))
 // o que passa do quadrado de 16 px pisa o vizinho no inventário: gira cada canto como o jogo (X, depois Y, depois Z)
 function larguraNoInventario(m) {
   const { rotation: r, translation: t, scale: s } = m.display.gui, [a, b, c] = r.map(v => v * Math.PI / 180), P = []
-  for (const e of m.elements) for (const x of [e.from[0], e.to[0]]) for (const y of [e.from[1], e.to[1]]) for (const z of [e.from[2], e.to[2]]) {
+  // a peça só com frente e verso é recortada por transparência: os cantos dela não se veem, quem marca o limite são as bordas
+  for (const e of m.elements.filter(e => Object.keys(e.faces).some(f => f != 'south' && f != 'north'))) for (const x of [e.from[0], e.to[0]]) for (const y of [e.from[1], e.to[1]]) for (const z of [e.from[2], e.to[2]]) {
     let p = [(x - 8) * s[0], (y - 8) * s[1], (z - 8) * s[2]]
     p = [p[0] * Math.cos(c) - p[1] * Math.sin(c), p[0] * Math.sin(c) + p[1] * Math.cos(c), p[2]]
     p = [p[0] * Math.cos(b) + p[2] * Math.sin(b), p[1], -p[0] * Math.sin(b) + p[2] * Math.cos(b)]
