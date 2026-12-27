@@ -20,7 +20,8 @@ intSuite('receitas', ctx => {
       ;[1, 2, 3].forEach(k => { i.getSlot(k).set(Item.of('minecraft:air')) })
       F.forEach(f => {
         var b = ctx.level.getBlock(f[0], 150, 3300)
-        ctx.ok(f[2] + ' e carvão entram em ' + f[1], b.getInventory('up').insertItem(0, Item.of(f[2]), false).isEmpty() && b.getInventory('north').insertItem(0, Item.of('minecraft:coal'), false).isEmpty())
+        s.runCommandSilent('item replace block ' + f[0] + ' 150 3300 container.1 with minecraft:coal 2')      // o lado do combustível muda de um forno para outro
+        ctx.ok(f[2] + ' entra em ' + f[1], b.getInventory('up').insertItem(0, Item.of(f[2]), false).isEmpty())
       })
       v.t0 = Number(s.getTickCount()); v.fim = {}
     }]
