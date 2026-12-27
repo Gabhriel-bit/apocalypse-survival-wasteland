@@ -44,6 +44,16 @@ function mdTrazo(C, p, baja, W, H, T, x0, z0) {
         ex = x0 + (x + 0.5) * T; ez = z0 + (z + 0.5) * T; t = Math.max(0, Math.min(1, ((ex - a[0]) * dx + (ez - a[1]) * dz) / L)); ex -= a[0] + t * dx; ez -= a[1] + t * dz; v = Math.round(Math.sqrt(ex * ex + ez * ez) * 4); if (v < 255) baja(x, z, v) }
   })])
 }
+// las rutas dentro del plano de Larkin: tramos derechos, solo donde el plano pinta calle. En bloques desde el centro del pueblo: [x0, z0, x1, z1, tipo de camino]
+function mdEnPlano(cam, k) {
+  var ox = k.c[0] * 16 + 8, oz = k.c[1] * 16 + 8, z = k.m.filter(m => m[3] != 'suelta').map(m => [(m[1] - k.c[0]) * 16 - 20, (m[2] - k.c[1]) * 16 - 20, (m[1] - k.c[0]) * 16 + m[5] * 16 + 4, (m[2] - k.c[1]) * 16 + m[6] * 16 + 4]), o = []
+  var hay = (x, y) => z.some(q => x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3])
+  cam.forEach(c => { var p = mdTramos(c.p), i, j, n, a, b, x, y, u, v, s; for (i = 1; i < p.length; i++) {
+    a = p[i - 1]; b = p[i]; u = b[0] - a[0]; v = b[1] - a[1]; if (Math.min(Math.abs(u), Math.abs(v)) > 2) continue; n = Math.max(1, Math.round(Math.max(Math.abs(u), Math.abs(v)) / 4)); s = null
+    for (j = 0; j <= n; j++) { x = a[0] + u * j / n - ox; y = a[1] + v * j / n - oz; if (hay(x, y)) { if (s) { s[2] = x; s[3] = y } else o.push(s = [x, y, x, y, c.t]) } else s = null }
+  } })
+  return o.map(q => [Math.round(Math.min(q[0], q[2])), Math.round(Math.min(q[1], q[3])), Math.round(Math.max(q[0], q[2])), Math.round(Math.max(q[1], q[3])), q[4]])
+}
 // lo que repasó Odell: la ruta 9 que sale de Larkin, corrida para no taparla. Lo del ejército lo calcula el servidor, porque también lo construye (a_valle_calc.js, vlSobre)
 function mdAzul(cam) { return cam.filter(q => q.t == 0 && q.a == 'haven').map(q => { var o = [], n = q.p.length, i, a, b, g; for (i = 0; i < n; i += 3) { a = q.p[Math.max(0, i - 4)]; b = q.p[Math.min(n - 1, i + 4)]; g = Math.atan2(b[1] - a[1], b[0] - a[0]); o.push([q.p[i][0] - 40 * Math.sin(g), q.p[i][1] + 40 * Math.cos(g)]) } return o }) }
 // las casitas del folleto: cada una es un edificio verdadero del mundo (el servidor preguntó por ese chunk). Una por cuadro de 4 x 4 celdas, para que no se tapen. Devuelve [x, z] en bloques
@@ -75,4 +85,26 @@ function mdCorta(g, l) {
 }
 // los tramos de la vía ya en la pantalla: [x, y, giro, largo]. en(x, z): del mundo a la pantalla
 function mdVia(p, en) { var o = [], i, a, b, dx, dy, L; for (i = 1; i < p.length; i++) { a = en(p[i - 1][0], p[i - 1][1]); b = en(p[i][0], p[i][1]); dx = b[0] - a[0]; dy = b[1] - a[1]; L = Math.sqrt(dx * dx + dy * dy); if (L > 0.5) o.push([a[0], a[1], Math.atan2(dy, dx), L]) } return o }
-if (typeof module !== 'undefined') module.exports = { mdVia: mdVia, mdMugre: mdMugre, mdColor: mdColor, mdCola: mdCola, mdJunta: mdJunta, mdAbre: mdAbre, mdMundo: mdMundo, mdTrazo: mdTrazo, mdAzul: mdAzul, mdCasas: mdCasas, mdLomas: mdLomas, mdCorta: mdCorta }
+// dónde escribir al lado de una marca, sin tapar lo impreso ni salir de la hoja. p: la marca; w, h: el texto; d: cuánto se aparta; cajas: [x, y, ancho, alto]. Devuelve [dx, dy] hasta el comienzo y el medio del texto
+function mdHueco(p, w, h, d, cajas, dentro) {
+  var m = 1e9, b = null; [[d, -h / 2], [-d - w, -h / 2], [-w / 2, d], [-w / 2, -d - h], [d, d * 0.8], [d, -d * 0.8 - h]].forEach((o, i) => {
+    var x = p[0] + o[0], y = p[1] + o[1], v = i; cajas.forEach(r => { if (x < r[0] + r[2] && x + w > r[0] && y < r[1] + r[3] && y + h > r[1]) v += 10 }); if (!dentro(x, y) || !dentro(x + w, y + h)) v += 100
+    if (v < m) { m = v; b = [o[0], o[1] + h / 2] }
+  }); return b
+}
+// Dónde va cada nombre del plano de Larkin, sin pisar un rótulo, un ícono, una nota ni otro nombre. Todo en medidas de la hoja.
+// k: el pueblo; o: su centro en la hoja; K: hoja por bloque; h: alto de una línea; cajas: lo que ya está impreso, [x, y, w, h]
+// calles: [ancho, de oeste a este, bloque]. Van a la izquierda del pueblo o arriba y giradas; si ahí no entran, del otro lado. edificios: [ancho, x, z, alto]. El que no entra no se dibuja
+// devuelve [calles, edificios], cada uno con [x, y] del comienzo y la mitad de la línea, o null
+function mdPlano(k, o, K, h, cajas, calles, edificios) {
+  var x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, us = cajas.slice(), a = 16 * K, libre = b => { if (us.some(r => b[0] < r[0] + r[2] && b[0] + b[2] > r[0] && b[1] < r[1] + r[3] && b[1] + b[3] > r[1])) return false; us.push(b); return true }
+  k.m.forEach(m => { if (m[3] == 'suelta') return; var x = (m[1] - k.c[0]) * 16 - 8, z = (m[2] - k.c[1]) * 16 - 8; x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x + m[5] * 16); z1 = Math.max(z1, z + m[6] * 16) })
+  x0 = o[0] + x0 * K; x1 = o[0] + x1 * K; z0 = o[1] + z0 * K; z1 = o[1] + z1 * K
+  var c = calles.map(s => {
+    var w = s[0], y = o[1] + s[2] * K, x = o[0] + s[2] * K
+    if (s[1]) { if (y < z0 - 20 * K || y > z1 + 20 * K) return null; return libre([x0 - a - w, y - h / 2, w, h]) ? [x0 - a - w, y] : libre([x1 + a, y - h / 2, w, h]) ? [x1 + a, y] : null }
+    if (x < x0 - 20 * K || x > x1 + 20 * K) return null; return libre([x - h / 2, z0 - a - w, h, w]) ? [x, z0 - a] : libre([x - h / 2, z1 + a, h, w]) ? [x, z1 + a + w] : null
+  })
+  return [c, edificios.map(s => { var x = o[0] + s[1] * K - s[0] / 2, y = o[1] + s[2] * K, r = null; [0, s[3], -s[3], 2 * s[3], -2 * s[3]].forEach(d => { if (!r && libre([x, y + d - s[3] / 2, s[0], s[3]])) r = [x, y + d] }); return r })]
+}
+if (typeof module !== 'undefined') module.exports = { mdPlano: mdPlano, mdVia: mdVia, mdMugre: mdMugre, mdColor: mdColor, mdCola: mdCola, mdJunta: mdJunta, mdAbre: mdAbre, mdMundo: mdMundo, mdTrazo: mdTrazo, mdAzul: mdAzul, mdCasas: mdCasas, mdLomas: mdLomas, mdCorta: mdCorta }

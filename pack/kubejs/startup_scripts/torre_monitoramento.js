@@ -94,7 +94,6 @@ const TM_LivingEntity = Java.loadClass('net.minecraft.world.entity.LivingEntity'
 const TM_OwnableEntity = Java.loadClass('net.minecraft.world.entity.OwnableEntity')
 const TM_Zombie = Java.loadClass('net.minecraft.world.entity.monster.Zombie')
 const TM_FakePlayer = Java.loadClass('net.minecraftforge.common.util.FakePlayer')
-const TM_ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 
 // Mutantes do pack: Mutant Monsters, Mutants & Zombies e qualquer entidade com "mutant" no id
 const TM_MUTANTES = ['mutantmonsters', 'mutantszombies']   // namespaces dos dois mods
@@ -108,9 +107,8 @@ global.torreCategoria = function (e) {
   if (!(e instanceof TM_LivingEntity) || !e.isAlive() || e instanceof TM_Player) return 0
   if (!(e instanceof TM_Enemy)) return 0
   if (e instanceof TM_OwnableEntity && e.getOwnerUUID() != null) return 0
-  var key = TM_ForgeRegistries.ENTITY_TYPES.getKey(e.getType())
-  var ns = key ? String(key.getNamespace()) : ''
-  var path = key ? String(key.getPath()) : ''
+  // no KubeJS getType() já devolve o id em texto; procurar no registro com ele dá vazio e nenhum mutante é reconhecido
+  var id = String(e.getType()).split(':'), ns = id[0], path = id[1] || ''
   if (TM_MUTANTES.indexOf(ns) >= 0 || path.indexOf('mutant') >= 0) return 2
   if (e instanceof TM_Zombie || path.indexOf('zombie') >= 0 || path.indexOf('husk') >= 0 || path.indexOf('drowned') >= 0) return 1
   return 4

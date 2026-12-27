@@ -21,6 +21,8 @@ intSuite('armas_retiradas', ctx => [
     var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
     ;['potion', 'splash', 'lingering'].forEach(p => ['', 'retiradas_'].forEach(q => ctx.ok('revestimento ' + q + p, ctx.server.getRecipeManager().byKey(new RL('apocalypse:revestimento/' + q + p)).isPresent())))
     var r = ctx.server.getRecipeManager().byKey(new RL('apocalypse:revestimento/retiradas_potion')).get()
-    ctx.ok('a poção aceita uma arma retirada', r.getIngredients().get(0).test(Item.of('tacz:modern_kinetic_gun', { GunId: 'tacz:deagle_golden' })))
+    // o NBT de um objeto do KubeJS não é um CompoundTag puro e a receita não o reconhece; o de um texto é
+    var arma = Item.of('tacz:modern_kinetic_gun', '{GunId:"tacz:deagle_golden"}')
+    ctx.ok('a poção aceita uma arma retirada', [0, 1, 2].some(i => i < r.getIngredients().size() && r.getIngredients().get(i).test(arma)))
   }]
 ])

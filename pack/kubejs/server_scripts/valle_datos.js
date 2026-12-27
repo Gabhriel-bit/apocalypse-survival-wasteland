@@ -14,7 +14,7 @@ function vdEstado() { return VD.fase + ' | ticks ' + VD.ticks + ' | hilo ' + Mat
 // las pruebas del cliente leen esto sin pasar por el chat
 global.valleEstado = vdEstado; global.valleLugares = () => JSON.stringify(VD.r ? { l: VD.r.lugares, p: VD.r.pueblos, k: VD.r.larkin, nace: VD.nace, v: VD.r.via } : null)
 // alguien abrió el mapa y todavía no hay qué dibujar: el cálculo pasa a usar más de cada tick, y se le dice cuánto va. Fase: [desde, cuánto], de 100
-var VD_VA = { biomas: [0, 10], alturas: [10, 4], ciudades: [14, 27], 'pueblos y caminos': [41, 11], 'plano de Larkin': [52, 0], edificios: [52, 17], ferrocarril: [69, 3], 'zonas': [72, 0], 'perfil de los caminos': [72, 27] }
+var VD_VA = { biomas: [0, 10], alturas: [10, 4], ciudades: [14, 27], 'pueblos y caminos': [41, 11], 'plano de Larkin': [52, 0], edificios: [52, 14], estructuras: [66, 3], ferrocarril: [69, 3], 'zonas': [72, 0], 'perfil de los caminos': [72, 27] }
 function vdApura(server) { if (!VD.C) return VD.r ? 100 : 0; VD.apuro = server.getTickCount() + 60; var f = VD_VA[VD.fase]; return VD.va = Math.max(VD.va || 0, f ? Math.round(f[0] + f[1] * VD.C.va()) : 0) }   // una fase puede tener varias partes: la barra nunca retrocede
 function vdNanos() { return Number(VD_Util.getNanos()) }
 function vdEmpieza(server) {
@@ -44,6 +44,7 @@ function vdEmpieza(server) {
     () => { VD.usados = VD.usados || {}; for (var cu in (g.usadas || {})) VD.usados[cu] = VD.usados[cu] || 1;   // ninguna pieza grande se apoya en una calle por la que pasa una ruta impresa
       VD.fase = 'plano de Larkin'; vdLarkin(C, lv, inf) },
     () => { VD.fase = 'edificios'; C.luego(VD.r.lugares.map(l => () => vdReserva(lv, inf, l))) },
+    C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
     () => { VD.fase = 'ferrocarril'; vdVia(C) },
     () => { VD.fase = 'zonas'; vdZonas(C, lv, inf) },
     () => { VD.fase = 'perfil de los caminos'; C.luego(VD.r.caminos.concat(VD.r.via ? [VD.r.via] : []).map(c => () => { c.h = []; var q = c.via ? vvCeldas(c.p).filter((o, i) => i % 16 == 0) : vrMuestras(c.p, 16); C.luego([C.partes(q.length, 2, i => { c.h.push(mira.agua(q[i][0], q[i][1]) ? VR_MAR : mira.alto(q[i][0], q[i][1])) })]) })) },
@@ -317,6 +318,26 @@ function vdCiudadChica(lv, ca, l, id, w, d, orilla) {        // orilla: el lado 
   for (n = 0; n < g.ciudad.length; n++) { x = (n % g.nx) * g.paso + g.x0; z = Math.floor(n / g.nx) * g.paso + g.z0; if (!g.agua[n] && vlDist([x, z], [q[1] * 16 + 8, q[2] * 16 + 8]) < R * 0.92) g.ciudad[n] = 1 }   // el papel también la muestra
   return true
 }
+// ---------- lo grande que el juego pone al azar ----------
+// Prisiones, escuelas, norias y barrios chicos de otros mods salen donde sortea la semilla. No se mueven: se le pregunta al mundo si ese comienzo existe y se imprime ahí.
+// Preguntar no genera terreno: solo decide el comienzo de la estructura en ese chunk, igual que haría el juego al llegar. [reparto, estructura, ícono o '' si son casitas]
+var VD_SUELTAS = [['nolandoapocalypse:prison', 'nolandoapocalypse:prison', 'prison'], ['nolandoapocalypse:school', 'nolandoapocalypse:school', 'school'], ['nolandoapocalypse:ferris_wheel', 'nolandoapocalypse:ferris_wheel', 'fair'],
+  ['nolandoapocalypse:commondistrict', 'nolandoapocalypse:commondistrict', ''], ['nolandoapocalypse:mirazad', 'nolandoapocalypse:mirazad', ''], ['nolandoapocalypse:stonecities', 'nolandoapocalypse:stonebrook', ''], ['nolandoapocalypse:stonecities', 'nolandoapocalypse:westwood', '']]
+function vdSueltas(C, lv) {
+  var ra = lv.registryAccess(), src = lv.getChunkSource(), sem = src.getGeneratorState().getLevelSeed(), l = [], n = 0, v = 0, falla = 0
+  VD_SUELTAS.forEach(e => {
+    var ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(e[0])), que = ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e[1])), pl, sp, a, b, p; if (ser == null || que == null) return
+    pl = ser.placement(); sp = Number(pl.spacing())
+    for (a = Math.floor(-VD.X / 16 / sp) * sp; a <= VD.X / 16; a += sp) for (b = Math.floor(-VD.Z / 16 / sp) * sp; b <= VD.Z / 16; b += sp) { p = pl.getPotentialStructureChunk(sem, a, b); if (Math.abs(p.x * 16) < VD.X - 100 && Math.abs(p.z * 16) < VD.Z - 100) l.push([que, e[2], Number(p.x), Number(p.z)]) }
+  })
+  C.luego([C.partes(l.length, 1, i => {                           // un comienzo por paso: armarlo cuesta unos milisegundos
+    var q = l[i], c, s, k, x, z, m; try { c = src.getChunk(q[2], q[3], VD_Est.STRUCTURE_STARTS, true); s = c == null ? null : c.getStartForStructure(q[0]) } catch (e) { if (!falla++) console.error('[Apocalypse] valle: no se pudo leer una estructura. ' + e); return }
+    if (s == null || !s.isValid()) return
+    k = s.getBoundingBox()
+    if (q[1]) { x = Math.round((Number(k.minX()) + Number(k.maxX())) / 2); z = Math.round((Number(k.minZ()) + Number(k.maxZ())) / 2); if (VD.r.lugares.some(o => o.q == q[1] && vlHay(o) && Math.abs(o.x - x) < 160 && Math.abs(o.z - z) < 160)) return; VD.r.lugares.push({ q: q[1], x: x, z: z, id: 's' + (n++), n: 1, real: 1, b: Number(k.maxZ()) }); return }
+    v++; s.getPieces().forEach(o => { var u = o.getBoundingBox(); for (x = Number(u.minX()) + 4; x < Number(u.maxX()); x += 16) for (z = Number(u.minZ()) + 4; z < Number(u.maxZ()); z += 16) if (Math.abs(x) < VD.X && Math.abs(z) < VD.Z) { m = vlIndice(VD.g, x, z); if (!VD.g.agua[m]) VD.g.casa[m] = true } })
+  }, () => { console.info('[Apocalypse] valle: ' + n + ' lugares y ' + v + ' barrios sueltos leídos del mundo, de ' + l.length + ' sorteos') })])
+}
 // ---------- ciudades por zona (a_valle_zona.js) ----------
 var VD_ZONAS = []                                                // qué ciudades se arman pieza por pieza: ['mills'] es Vandermark. Apagado hasta medir lo que cuesta; las pruebas lo encienden
 global.valleZonas = l => { VD_ZONAS = l; return 1 }
@@ -447,9 +468,14 @@ function vdSinMeteoros(lv, k) {
 }
 function vdAplicaTodo(server) { var o = []; VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(f => { o.push([f[0], f[1], f[2], true]) }) }); var z = VD.r.zonas, k; for (k in z) z[k].m.forEach(q => { o.push(['apocalypse:' + VZ_PIEZAS[q[0]][0], q[1], q[2], true]) }); vdAplica(server.overworld(), o) }
 // ---------- guardar, leer, mandar ----------
+// los hallazgos de ruta (a_valle_hallazgos.js), si están instalados: su lista la define a_achados_datos.js
+function vdHallazgos(C, lv) {
+  if (!global.ACHADOS_DE_ESTRADA) return
+  vhPlanP(C, VD.r, VD.g, (Math.abs(Number(vdPerfil(lv).getSeed())) % 1000003) + 977, global.ACHADOS_DE_ESTRADA, (x, z) => VD.mira.alto(x, z), l => { VD.r.hallazgos = l; console.info('[Apocalypse] valle: ' + l.length + ' hallazgos de ruta') })
+}
 function vdGuarda(C, server, h) {
   var pd = server.persistentData, g = VD.g, s = '', a = '', t
-  C.luego([C.partes(g.nz, 4, j => { s += vcFila(g, j) }), C.partes(h.length, 200, i => { a += vcAlto(h[i]) }), C.partes(VD.r.caminos.length, 2, i => { var c = VD.r.caminos[i]; c.h = vrPerfil(c.h) }), () => { vdViaAlto() }, () => {
+  C.luego([C.partes(g.nz, 4, j => { s += vcFila(g, j) }), C.partes(h.length, 200, i => { a += vcAlto(h[i]) }), C.partes(VD.r.caminos.length, 2, i => { var c = VD.r.caminos[i]; c.h = vrPerfil(c.h) }), () => { vdViaAlto() }, C.cuida('road finds', () => { vdHallazgos(C, server.overworld()) }), () => {
   t = vcParte(s, 30000).map(q => ['c', q]).concat(vcParte(a, 30000).map(q => ['a', q]), vcParte(JSON.stringify(VD.r), 30000).map(q => ['j', q]))
   pd.putInt('apoc_valle_v', VD.V); pd.putInt('apoc_valle_n', t.length); t.forEach((q, i) => { pd.putString('apoc_valle_' + i, q[0] + q[1]) }); VD.textos = t.map(q => q[0] + q[1])
   }])

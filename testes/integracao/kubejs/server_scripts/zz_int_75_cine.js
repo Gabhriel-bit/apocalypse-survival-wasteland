@@ -29,7 +29,7 @@ intSuite('cine', c => {
       c.v.a.setOnGround(false)
     }],
     [90, () => {
-      c.ok('quem está caindo não perde o controle', icCena(c.v.a) === undefined && icEspera(c.v.a) !== undefined)
+      c.ok('quem está caindo não perde o controle', icCena(c.v.a) === undefined && icEspera(c.v.a) !== undefined, 'cena ' + (icCena(c.v.a) !== undefined) + ', espera ' + (icEspera(c.v.a) !== undefined) + ', no chão ' + c.v.a.onGround() + ', hora ' + c.level.getDayTime())
       c.v.a.setOnGround(true); c.v.b.setOnGround(true)
     }],
     [170, () => {
