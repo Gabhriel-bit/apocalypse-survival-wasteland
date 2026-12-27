@@ -3,7 +3,7 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
-## 26.12.6.2 — beta (hotfix, em teste)
+## 26.12.6.2 — beta (27/12/2026)
 
 Conserto do fim da campanha: a última missão não começava e o NG+ não ligava. Sem mod novo, sem ID mudado e sem mexer em
 dificuldade ou receita: os mundos da 26.12.6.1 continuam valendo.
@@ -17,6 +17,15 @@ dificuldade ou receita: os mundos da 26.12.6.1 continuam valendo.
 - O mesmo erro foi procurado em todos os scripts do pack: não há outro caso.
 - **Provas novas** em `testes/unit` (`node --test testes/unit/lazaro_drone.test.js testes/unit/lazaro_luta.test.js`): 24, sem
   abrir o jogo. O ambiente delas corta a função no `cancel()`, como o KubeJS; com o código antigo, as dos dois itens falham.
+
+### Testes
+Servidor dedicado, com jogadores de teste clicando de verdade:
+- 26.12.6.1 em mundo novo: falham só os dois cliques.
+- O mesmo mundo aberto na 26.12.6.2: itens e avanço guardados, o sinalizador começa a missão e é gasto, e o protocolo liga o
+  NG+ só agachado (11/11).
+- Mundo novo na 26.12.6.2: dois jogadores fazem as 3 noites com 10 ondas cada e os dois recebem troféu e protocolo (28/28).
+  Autoteste do pack 138/138 e War Drone 22/22.
+- Não rodaram: o cliente, e os fornos e as estruturas da bateria geral. Nenhum arquivo deles mudou desde a 26.12.6.1.
 
 ## 26.12.6.1 — beta (26/12/2026)
 
