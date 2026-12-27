@@ -24,7 +24,7 @@ const $EstInventario = Java.loadClass('net.minecraft.client.gui.screens.inventor
 const EST_PEDIR = 500        // ms entre os pedidos de valores
 const EST_TIP_LARGURA = 190  // largura das linhas do tooltip, em pixels de GUI
 const EST_COR = { nome: 0xFFE8DABE | 0, titulo: 0xFFFFC454 | 0, valor: 0xFFFFFFFF | 0, bom: 0xFF8FD468 | 0, ruim: 0xFFFF7A5C | 0,
-  fraco: 0xFFA8927A | 0, zebra: 0x22FFC890 | 0, foco: 0x40F08222 | 0, regua: 0xFF86401C | 0, barra: 0xFF1A100C | 0, puxador: 0xFFC06024 | 0 }
+  fraco: 0xFFB4AC8C | 0, zebra: 0x22D8D0A6 | 0, foco: 0x40E89430 | 0, regua: 0xFF7A7652 | 0, barra: 0xFF16160F | 0, puxador: 0xFF9A9468 | 0 }
 const ESTC = { dados: null, pedido: 0, lista: null, inicio: [], total: 0, ret: {}, erro: false, mobSenses: null }
 
 // a lista aponta para a tela, o jogador e o mundo: sem isto o mundo ficava na memória depois de sair dele
