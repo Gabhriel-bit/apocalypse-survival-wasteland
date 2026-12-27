@@ -24,8 +24,8 @@ const $CcPausa = Java.loadClass('net.minecraft.client.gui.screens.PauseScreen')
 const CC_DICA = 180            // largura das linhas do tooltip, em pixels de GUI
 const CC_CONFIRMA = 3000       // ms para o segundo clique ao gastar um ponto
 const CC_COR = { texto: 0xFFE8DABE | 0, titulo: 0xFFFFC454 | 0, branco: 0xFFFFFFFF | 0, bom: 0xFF8FD468 | 0, ruim: 0xFFFF7A5C | 0,
-  fraco: 0xFFA8927A | 0, apagado: 0xFF6E5E52 | 0, regua: 0xFF86401C | 0, zebra: 0x18FFC890 | 0, foco: 0x40F08222 | 0,
-  trilho: 0xFF120B08 | 0, barra: 0xFFF08222 | 0, cheio: 0xFF8FD468 | 0, puxador: 0xFFC06024 | 0, espaco: 0xFF120C0A | 0, borda: 0xFF684228 | 0 }
+  fraco: 0xFFB4AC8C | 0, apagado: 0xFF747058 | 0, regua: 0xFF7A7652 | 0, zebra: 0x18D8D0A6 | 0, foco: 0x40E89430 | 0,
+  trilho: 0xFF12120D | 0, barra: 0xFFE89430 | 0, cheio: 0xFF8FD468 | 0, puxador: 0xFF9A9468 | 0, espaco: 0xFF14140F | 0, borda: 0xFF7A7652 | 0 }
 // posições na folha classes_icones.png (scripts/gen_classes_art.py): x, y, largura, altura, um estado embaixo do outro
 const CC_PLACA = { nav: [0, 0, 100, 34], carta: [100, 0, 98, 34], acao: [198, 0, 90, 16], comprar: [288, 0, 158, 16], dep: [198, 64, 58, 14],
   tir: [256, 64, 62, 14], enc: [318, 64, 36, 14], mais: [466, 0, 11, 11], volta: [477, 0, 11, 11] }
@@ -536,7 +536,7 @@ function ccVeu(g, x, y) {
   var m = g.pose()
   m.pushPose()
   m.translate(0, 0, 180)
-  ccRet(g, x, y, 16, 16, 0xA0120C0A | 0)
+  ccRet(g, x, y, 16, 16, 0xA014140F | 0)
   m.popPose()
 }
 
