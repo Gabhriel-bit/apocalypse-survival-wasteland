@@ -224,9 +224,9 @@ function mjMarca(g, m, parte) {
 var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota', body: 'nota', safe: 'visto' }
 function mjCambios(L, e, n) {
   var k = 'c' + e + '|' + n + '|' + mjIdioma(); if (MJ.lotes[k]) return MJ.lotes[k]
-  var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h]), sel = [], l = 34 * s, en = (x, y) => mrDentro(MAPA_REF, e, x, y), todas = (MJ.d.cambios || []).filter(c => MJ_CAMBIO[c[0]]), casa = c => c[0] == 'safe'
-  // los edificios limpios van al final: el visto se corre si cae sobre un nombre o sobre otra nota, y de lejos no dice nada
-  return MJ.lotes[k] = todas.filter(c => !casa(c)).concat(todas.filter(casa)).map(c => {
+  var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h]), sel = [], l = 34 * s, en = (x, y) => mrDentro(MAPA_REF, e, x, y), todas = (MJ.d.cambios || []).filter(c => MJ_CAMBIO[c[0]]), casa = c => c[0] == 'safe', juntos = []
+  // los edificios limpios van al final: el visto se corre si cae sobre un nombre o sobre otra nota, y de lejos no dice nada y uno solo vale por los vecinos
+  return MJ.lotes[k] = todas.filter(c => !casa(c)).concat(todas.filter(c => { if (!casa(c)) return false; if (n > 2) return true; var p = mrHoja(MAPA_REF, e, c[1], c[2]); if (juntos.some(q => Math.abs(q[0] - p[0]) < l * 1.5 && Math.abs(q[1] - p[1]) < l * 1.5)) return false; juntos.push(p); return true })).map(c => {
     var p = mrHoja(MAPA_REF, e, c[1], c[2]), ocup = casa(c) ? cajas.concat(sel) : cajas, t = null, b = [0, 0], w, h = 22 * s
     if (casa(c)) p = mdCorre(p, l, ocup, en)
     if (!casa(c) || n > 2) { t = mjTxt('hand.' + c[0]).font('apocalypse:mano'); w = mjAncho(t) * MJ_LAPIZ * s; b = mdHueco(p, w, h, h, ocup, en); cajas.push([p[0] + b[0], p[1] + b[1] - h / 2, w, h]) }
