@@ -18,7 +18,7 @@ intSuite('notas', c => {
   var L = c.level, passos = [[0, () => {
     c.v.p = intBot(c.server, 'BotNotas', 0, 200, 0)
     c.server.persistentData.remove('notas'); global.NOTAS.buscas = {}
-    c.v.acha = intNotasAcha(L)
+    c.v.acha = intNotasAcha(L); c.v.saiu = {}; c.v.pag = {}      // contadas por texto na suíte toda: a igreja e o cemitério dividem os mesmos móveis, e o papel de um sai na vez do outro
     var todas = {}, faltam = []
     for (var id in global.NOTAS_SITIO) global.NOTAS_SITIO[id].forEach(q => { todas[q[0]] = 1 })
     for (var k in todas) if (!c.v.acha[k]) faltam.push(k)
@@ -27,19 +27,22 @@ intSuite('notas', c => {
     c.ok('há textos no mapa', Object.keys(c.v.acha).length > 0)
     Object.keys(c.v.acha).forEach(k => {
       passos.push([1, () => {
-        var a = c.v.acha[k], n = 0, sai = [], pes = 0, pag = 0
+        var a = c.v.acha[k], pes = 0
         a.q[5].forEach(p => { L.getChunk((a.x + p[0]) >> 4, (a.z + p[2]) >> 4) })
         a.q[5].forEach(p => {
           var x = a.x + p[0], y = a.y + p[1], z = a.z + p[2], tipo = global.REGISTRO.TIPO[String(L.getBlock(x, y, z).id)]
           if (!tipo) return
           pes++
-          regSaca(L, x, y, z, tipo, c.v.p).forEach(s => { if (s.nbt != null && String(s.nbt.getString('apoc_nota')) == k) { n++; pag = Number(s.nbt.getList('pages', 8).size()); sai.push(x + ',' + y + ',' + z) } })
+          regSaca(L, x, y, z, tipo, c.v.p).forEach(s => { var q = s.nbt == null ? '' : String(s.nbt.getString('apoc_nota')); if (q) { c.v.saiu[q] = (c.v.saiu[q] || 0) + 1; c.v.pag[q] = Number(s.nbt.getList('pages', 8).size()) } })
         })
         c.ok(k + ' em ' + a.id + ': algum móvel escolhido está de pé', pes > 0, pes + ' de ' + a.q[5].length + ' em ' + a.x + ',' + a.y + ',' + a.z)
-        if (pes) { c.igual(k + ' sai uma vez só', n, 1); c.igual(k + ' tem todas as suas páginas', pag, global.notaPaginas(k).en_us.length); c.ok(k + ' fica guardado para o diário', String(notaGuarda(c.server).getString(k)).indexOf('|') > 0) }
+        if (pes) { c.igual(k + ' sai uma vez só', c.v.saiu[k] || 0, 1); c.igual(k + ' tem todas as suas páginas', c.v.pag[k] || 0, global.notaPaginas(k).en_us.length); c.ok(k + ' fica guardado para o diário', String(notaGuarda(c.server).getString(k)).indexOf('|') > 0) }
       }])
     })
-    passos.push([1, () => intSai(c.server, 'BotNotas')])
+    passos.push([1, () => {
+      c.igual('nenhum papel sai de novo quando se revista outro lugar', Object.keys(c.v.saiu).filter(k => c.v.saiu[k] != 1).join(' '), '')
+      intSai(c.server, 'BotNotas')
+    }])
   }]]
   c.folga = 1500000
   return passos
