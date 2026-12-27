@@ -9,13 +9,32 @@ function veiClases() {
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
   VEI.j = {
     RL: RL, mc: Java.loadClass('net.minecraft.client.Minecraft').getInstance(), Modelo: Java.loadClass('net.minecraft.client.renderer.block.model.BlockModel'),
-    Horno: Java.loadClass('net.minecraft.client.renderer.block.model.FaceBakery'), Giro: Java.loadClass('net.minecraft.client.resources.model.BlockModelRotation').X0_Y0,
+    Cara: Java.loadClass('net.minecraft.client.renderer.block.model.BlockElementFace'), Horno: Java.loadClass('net.minecraft.client.renderer.block.model.FaceBakery'), Giro: Java.loadClass('net.minecraft.client.resources.model.BlockModelRotation').X0_Y0,
     Hecho: Java.loadClass('net.minecraft.client.resources.model.SimpleBakedModel'), Trans: Java.loadClass('net.minecraft.client.renderer.block.model.ItemTransforms').NO_TRANSFORMS, Sobre: Java.loadClass('net.minecraft.client.renderer.block.model.ItemOverrides').EMPTY,
     lados: Java.loadClass('net.minecraft.core.Direction').values(), Mapa: Java.loadClass('java.util.HashMap'), Lista: Java.loadClass('java.util.ArrayList'), Eje: Java.loadClass('com.mojang.math.Axis'), Luz: Java.loadClass('net.minecraft.client.renderer.LevelRenderer'),
     atlas: Java.loadClass('net.minecraft.world.inventory.InventoryMenu').BLOCK_ATLAS, ejes: Java.loadClass('net.minecraft.core.Direction$Axis'), capa: null
   }
   VEI.j.capa = Java.loadClass('net.minecraft.client.renderer.RenderType').entityCutout(VEI.j.atlas)
   return VEI.j
+}
+
+// Una cara con chapa y vidrio juntos se parte en rectangulos, para tenir solo la chapa. Cada pedazo es la misma cara horneada de nuevo con las esquinas corridas:
+// 8 enteros por vertice, posicion en 0-2 y textura en 4-5. La esquina se reconoce por su lugar en la textura, no por el orden.
+function veiCorta(rs, de, lista) {
+  var F = Java.loadClass('java.lang.Float'), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
+  rs.forEach(function (g) { x0 = Math.min(x0, g[0]); y0 = Math.min(y0, g[1]); x1 = Math.max(x1, g[2]); y1 = Math.max(y1, g[3]) })
+  rs.forEach(function (g) {
+    var q = de(g[4] == 1), v = q.getVertices(), esq = [], punta = {}, i, j, n = [0, 1, 2, 4, 5]
+    for (i = 0; i < 4; i++) { esq.push(n.map(function (k) { return Number(F.intBitsToFloat(v[i * 8 + k])) })) }
+    var um = Math.min(esq[0][3], esq[1][3], esq[2][3], esq[3][3]), ux = Math.max(esq[0][3], esq[1][3], esq[2][3], esq[3][3]), vm = Math.min(esq[0][4], esq[1][4], esq[2][4], esq[3][4]), vx = Math.max(esq[0][4], esq[1][4], esq[2][4], esq[3][4])
+    var lado = esq.map(function (p) { return [p[3] - um > ux - p[3] ? 1 : 0, p[4] - vm > vx - p[4] ? 1 : 0] })
+    for (i = 0; i < 4; i++) punta[lado[i][0] + '' + lado[i][1]] = esq[i]
+    for (i = 0; i < 4; i++) {
+      var a = (g[lado[i][0] == 1 ? 2 : 0] - x0) / (x1 - x0), b = (g[lado[i][1] == 1 ? 3 : 1] - y0) / (y1 - y0)
+      for (j = 0; j < 5; j++) v[i * 8 + n[j]] = F.floatToRawIntBits(F.valueOf(String((punta['00'][j] * (1 - a) + punta['10'][j] * a) * (1 - b) + (punta['01'][j] * (1 - a) + punta['11'][j] * a) * b)))
+    }
+    lista.add(q)
+  })
 }
 
 // Un modelo chico por cada grupo que se mueve, mas el resto. Se hace una vez por vehiculo.
@@ -34,7 +53,10 @@ function veiHornea(id, cor) {
       for (g = 0; g < m.grupos.length; g++) if (i >= m.grupos[g][1] && i <= m.grupos[g][2]) c = g + 1
       for (k = 0; k < J.lados.length; k++) {
         f = e.faces.get(J.lados[k])
-        if (f != null) listas[c].add(horno.bakeQuad(e.from, e.to, f, sp, J.lados[k], J.Giro, e.rotation, true, nombre))
+        if (f == null) continue
+        var de = function (tinte) { return horno.bakeQuad(e.from, e.to, tinte ? new J.Cara(f.cullForDirection, 0, f.texture, f.uv) : f, sp, J.lados[k], J.Giro, e.rotation, true, nombre) }      // el juego solo tine las caras marcadas
+        var mezcla = m.mixtas ? m.mixtas[String(i * 6 + k)] : null
+        if (mezcla) veiCorta(mezcla, de, listas[c]); else listas[c].add(de(m.chapa != null && m.chapa.indexOf(i * 6 + k) >= 0))
       }
     }
     for (g = 0; g < listas.length; g++) {
@@ -87,7 +109,7 @@ function veiCual(ent) {
 }
 
 function veiUno(ev, ent, q, buf, vc, cx, cy, cz, pt) {
-  var J = VEI.j, id = q[0], cor = q[1], T = global.VEHICULOS_INSTALADOS[id], t = T.tinte, r = q[2] ? t[0] * q[2][1] : t[0], g = q[2] ? t[1] * q[2][2] : t[1], b = q[2] ? t[2] * q[2][3] : t[2], P = veiHornea(id, cor), n = Number(ent.getId()), E = J.Eje, ps = ev.getPoseStack()
+  var J = VEI.j, id = q[0], cor = q[1], T = global.VEHICULOS_INSTALADOS[id], r = q[2] ? q[2][1] : 1, g = q[2] ? q[2][2] : 1, b = q[2] ? q[2][3] : 1, P = veiHornea(id, cor), n = Number(ent.getId()), E = J.Eje, ps = ev.getPoseStack()
   var x = Number(ent.xo) + (Number(ent.getX()) - Number(ent.xo)) * pt, y = Number(ent.yo) + (Number(ent.getY()) - Number(ent.yo)) * pt, z = Number(ent.zo) + (Number(ent.getZ()) - Number(ent.zo)) * pt
   if ((x - cx) * (x - cx) + (z - cz) * (z - cz) > 25600) return
   var yaw = Number(ent.getViewYRot(pt)), rad = yaw * 0.0174532925, w = VEI.rueda[n]
@@ -114,7 +136,7 @@ function veiUno(ev, ent, q, buf, vc, cx, cy, cz, pt) {
       else { if (p.tipo == 'rueda_dir' && !T.dos_ruedas) ps.mulPose(E.YP.rotationDegrees(-w.dir)); ps.mulPose(E.XP.rotationDegrees(p.vuelta ? -w.giro : w.giro)) }
       ps.translate(-e[0] / 16, -e[1] / 16, -e[2] / 16)
     }
-    J.mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), vc, null, p.modelo, Math.min(1, r), Math.min(1, g), Math.min(1, b), luz, 655360)
+    J.mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), vc, null, p.modelo, r, g, b, luz, 655360)
     ps.popPose()
   }
   ps.popPose()

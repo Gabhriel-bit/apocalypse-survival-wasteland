@@ -42,3 +42,18 @@ test('no arranque ninguém chama console.error nem o getTag dos itens', () => {
   // um console.error no arranque impede o jogo de abrir; e o KubeJS troca o nome de ItemStack.getTag para getNbt
   for (const f of ['vehiculos_instalados.js', 'vehiculos_trompa.js', 'vehiculos_moto.js', 'aeronaves_escala.js']) { const t = le('startup_scripts/' + f); assert.ok(!/console\.error/.test(t), f); assert.ok(!/\.getTag\(/.test(t), f) }
 })
+test('a parede de frente para o carro; só um canto encostado o deixa devagar, para terminar a curva', () => {
+  const anda = (parede, v) => {
+    const c = carrega(['startup_scripts/vehiculos_instalados_tabla.js', 'startup_scripts/vehiculos_trompa.js'], { 'net.minecraft.core.BlockPos': function (x, y, z) { this.x = x; this.y = y; this.z = z } })
+    c.G.veiCarroceria = () => ['car:suv']; const a = { v, golpes: 0, getSpeed: () => a.v, setSpeed: x => { a.v = x }, getYaw: () => 0, getX: () => 0.5, getY: () => 64, getZ: () => 0.5, onCollision() { a.golpes++ }, setForward() {}, setBackward() {},
+      getPartInventory: () => ({ getContainerSize: () => 1, getItem: () => ({ isEmpty: () => false }) }), level: { isClientSide: () => true, getBlockState: p => ({ isAir: () => !(p.y < 64 || parede(p.x, p.z)), getCollisionShape: () => ({ isEmpty: () => false }) }) } }
+    c.c.vtrFrena(a); return [a.v, a.golpes]
+  }
+  assert.deepEqual(anda((x, z) => z >= 3, 0.5), [0, 1]); assert.deepEqual(anda((x, z) => z >= 3 && x >= 1, 0.5), [0.12, 0]); assert.deepEqual(anda((x, z) => z >= 3 && x >= 1, 0.08), [0.08, 0]); assert.deepEqual(anda(() => false, 0.5), [0.5, 0])
+})
+test('cada cor tingida é clara o bastante e só a lataria é tingida', () => {
+  for (const k of ['car:suv', 'car:sport', 'car:transporter']) {
+    const T = V.G.VEHICULOS_INSTALADOS[k]; for (const c in T.colores) if (typeof T.colores[c] != 'string') { const [, r, g, b] = T.colores[c]; assert.ok(Math.max(r, g, b) <= 1 && Math.max(r, g, b) >= 0.45, k + ' ' + c) }
+    for (const m of T.mitades) { assert.ok(m.chapa.length > 20, m.modelo); for (const f in m.mixtas) { assert.ok(!m.chapa.includes(Number(f)), m.modelo + ' ' + f); assert.ok(new Set(m.mixtas[f].map(g => g[4])).size === 2, m.modelo + ' ' + f) } }
+  }
+})

@@ -29,10 +29,13 @@ function vtrFrena(auto) {
   if (Math.abs(v) < 0.005) return false
   var m = vtrMide(auto)
   if (m == null) return false
-  var BP = Java.loadClass('net.minecraft.core.BlockPos'), L = auto.level, s = v > 0 ? 1 : -1, r = Number(auto.getYRot()) * 0.0174532925, fx = -Math.sin(r) * s, fz = Math.cos(r) * s, i, a, d = -1
+  var BP = Java.loadClass('net.minecraft.core.BlockPos'), L = auto.level, s = v > 0 ? 1 : -1, r = Number(auto.getYaw()) * 0.0174532925, fx = -Math.sin(r) * s, fz = Math.cos(r) * s
   var solido = function (x, y, z) { var p = new BP(x, y, z), b = L.getBlockState(p); return !b.isAir() && !b.getCollisionShape(L, p).isEmpty() }
-  for (i = -1; i <= 1 && d < 0; i++) { a = i * m[0] * 0.95; d = vtrPared(solido, Number(auto.getX()) - fz * a, Number(auto.getY()), Number(auto.getZ()) + fx * a, fx, fz, m[1] + Math.abs(v) + 0.05) }
-  if (d < 0) return false
+  var mira = function (a) { return vtrPared(solido, Number(auto.getX()) - fz * a, Number(auto.getY()), Number(auto.getZ()) + fx * a, fx, fz, m[1] + Math.abs(v) + 0.05) }
+  if (mira(0) < 0) {      // solo roza una esquina: sigue despacio, para poder terminar de doblar en vez de quedar clavado
+    if (Math.abs(v) > 0.12 && (mira(-m[0] * 0.95) >= 0 || mira(m[0] * 0.95) >= 0)) auto.setSpeed(0.12 * s)
+    return false
+  }
   if (L.isClientSide() && Math.abs(v) > 0.1) auto.onCollision(v)      // el golpe, el ruido y el dano son los del mod
   auto.setSpeed(0)
   if (s > 0) auto.setForward(false); else auto.setBackward(false)     // si no, el motor lo sigue empujando de a poco. Hay que volver a apretar la tecla
