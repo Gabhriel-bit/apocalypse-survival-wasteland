@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Abra o livro de missões$() pelo seu inventário. A primeira te dá 6 pães e 16 tochas só por ler.$(li)3. $(l)Se agache sempre que der.$() Você faz 75% menos barulho, e eles te veem a uma distância 40% menor."
+      "text": "$(li)2. $(l)Abra o livro de missões$() pelo seu inventário. A primeira te dá 6 pães e 16 tochas só por ler.$(li)3. $(l)Se agache sempre que der.$() Você faz 75%% menos barulho, e eles te veem a uma distância 40%% menor."
     },
     {
       "type": "patchouli:text",

@@ -9,6 +9,7 @@ O que não tiver tradução aparece em inglês, nunca como chave.
 | Chat, avisos, descrição de item, JEI | O script usa `Text.translate('apocalypse.<parte>.<chave>')`. |
 | Texto que sai de uma tabela do script | Passa por `global.TR(texto)`, que devolve um componente com a chave. |
 | Telas próprias (classes, estatísticas, torre) | Passam por `global.TS(texto)`, que devolve o texto no idioma do jogador. |
+| Rótulos que o servidor manda já escritos (torre) | Passam por `global.TL(jogador, texto)`: num servidor dedicado `global.TS` não traduz. |
 
 ## Ordem para gerar
 
