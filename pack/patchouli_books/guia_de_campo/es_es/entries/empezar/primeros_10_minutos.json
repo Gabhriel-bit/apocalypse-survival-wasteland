@@ -11,7 +11,7 @@
     {
       "type": "patchouli:text",
       "title": "Antes de moverte",
-      "text": "$(li)1. $(l)Elige tu clase.$() La pantalla se abre sola la primera vez que entras, y nada te hace daño mientras decides. ¿Tienes dudas? Mira Clases y atributos."
+      "text": "$(li)1. $(l)Repasa tu clase.$() La elegiste en el autobús, con tus extras. Pulsa Alt + K para verla. Para cambiarla más adelante necesitas un Manual de reentrenamiento."
     },
     {
       "type": "patchouli:text",

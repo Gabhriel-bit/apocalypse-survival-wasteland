@@ -11,7 +11,7 @@
     {
       "type": "patchouli:text",
       "title": "Before you move",
-      "text": "$(li)1. $(l)Choose your class.$() The screen opens on its own the first time you enter, and nothing can hurt you while you decide. Not sure? See Classes and Attributes."
+      "text": "$(li)1. $(l)Look over your class.$() You picked it on the bus, extras and all. Press Alt + K to see it. Changing it later takes a Retraining Manual."
     },
     {
       "type": "patchouli:text",
