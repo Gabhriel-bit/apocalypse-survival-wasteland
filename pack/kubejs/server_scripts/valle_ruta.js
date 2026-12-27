@@ -29,10 +29,11 @@ function vrPuesto(lv, c, n) {
   for (j = -4; j <= 0; j++) { pon(-5, j, 1, 'minecraft:light_gray_concrete'); pon(5, -j, 1, 'minecraft:light_gray_concrete') }
   for (i = -2; i <= 2; i++) for (j = 6; j <= 9; j++) { piso(i, j, 'minecraft:gray_concrete'); pon(i, j, 4, 'minecraft:gray_concrete'); if (i > -2 && i < 2 && j > 6 && j < 9) continue; for (h = 1; h < 4; h++) { if (j == 6 && i == 0 && h < 3) continue; pon(i, j, h, h == 2 && (i == 0 || j == 7 || j == 8) ? (i < 0 ? 'minecraft:air' : 'minecraft:glass_pane') : 'minecraft:green_terracotta') } }
   for (i = -4; i <= 4; i += 2) { pon(i, -6, 1, '@bolsas_arena' + la); if (i % 4) pon(i, -6, 2, '@bolsas_arena' + la) }   // cada una ocupa dos de largo
-  pon(4, 5, 1, '@barrera' + at); pon(4, 4, 1, '@brazo_barrera' + at); pon(4, 3, 1, '@brazo_barrera' + at); pon(-5, 6, 1, '@reflector' + la); pon(5, -8, 1, '@reflector' + la)
-  vrUne(lv, l); vrLetrero(lv, en(-5, 5, 1), ex ? 4 : 8, ['CHECKPOINT ' + n, 'STOP. ENGINE OFF.', 'HANDS WHERE', 'WE SEE THEM'])
+  pon(4, 5, 1, '@barrera' + at); pon(4, 4, 1, '@brazo_barrera' + at); pon(4, 3, 1, '@brazo_barrera' + at); pon(-5, 10, 1, '@reflector' + la); pon(5, -8, 1, '@reflector' + la)
+  vrUne(lv, l); vrLetrero(lv, en(-5, 7, 2), ex ? 4 : 8, 'checkpoint_' + Math.min(n, 6))
 }
-function vrLetrero(lv, p, giro, t) { lv.getServer().runCommandSilent('setblock ' + p.getX() + ' ' + p.getY() + ' ' + p.getZ() + ' ' + APO_OBJETOS.cartel_ruta + '[rotation=' + giro + "]{front_text:{color:\"white\",messages:[" + t.map(s => "'{\"text\":\"" + s + "\"}'").join(',') + ']}}') }
+// un tablero propio (carteles_lugar.js), de 3 x 2 bloques y con patas de uno. giro: el de los letreros del juego, 0 a 15
+function vrLetrero(lv, p, giro, id) { try { lv.setBlock(p, vrBloque('apocalypse:board_' + id + '[facing=' + ['south', 'west', 'north', 'east'][Math.round(giro / 4) % 4] + ']'), 3) } catch (e) { console.warn('[Apocalypse] road board missing: ' + id) } }
 // Un hallazgo: se empareja el suelo a la altura de la ruta, con la orilla en rampa, y se pone la plantilla. La calzada queda como está, salvo un escalón. De a pocas columnas por vez
 function vrHallazgo(lv, q) {
   var i = 0, n = 22 * 19, y = q[5], tierra = ['grass_block', 'podzol', 'coarse_dirt', 'dirt', 'moss_block'].map(b => vrBloque('minecraft:' + b)), aire = vrBloque('minecraft:air'), ruta = VR_PISO.concat(['coarse_dirt', 'yellow_terracotta']).map(b => vrBloque('minecraft:' + b)), mira = true
@@ -57,7 +58,7 @@ function vrSobre(s, lv) {
   var o = VD.r.sobre, g, h, n; if (!o) return; g = String(s.persistentData.getString('apoc_sobre')); h = g ? g.split(';') : []; n = h.length
   var cerca = (c, id, f, R) => { R = R || 1; if (h.indexOf(id) >= 0 || !s.players.some(p => String(p.level.dimension) == 'minecraft:overworld' && Math.abs(p.x - c[0]) < 110 && Math.abs(p.z - c[1]) < 110)) return; for (var i = -R; i <= R; i++) for (var j = -R; j <= R; j++) { var k = (Math.floor(c[0] / 16) + i) + ',' + (Math.floor(c[1] / 16) + j), q = k.split(','); if (!lv.hasChunk(Number(q[0]), Number(q[1])) || (VR.cerca[k] && !VR.hechas[k]) || VR.cola.some(e => e[0] == k) || VR.k == k && VR.tarea) return } h.push(id); f() }
   o.controles.forEach((c, i) => { cerca(c, 'c' + i, () => vrPuesto(lv, c, i + 1)) })
-  o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); lv.setBlock(new VR_Pos(x, y, z), vrBloque('@poste_cartel[facing=north]'), 3); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, ['EVAC ROUTE', 'CINDER GAP', 'KEEP MOVING', 'DO NOT STOP']) }) })
+  o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, 'evac_route') }) })
   ;(VD.r.hallazgos || []).forEach((q, i) => { cerca(vhEn(q, 8, 6), 'h' + i, () => { VR.obras.push(vrHallazgo(lv, q)) }, 2) })
   if (h.length != n) s.persistentData.putString('apoc_sobre', h.join(';'))
 }
