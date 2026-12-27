@@ -258,8 +258,8 @@ function vdReserva(lv, inf, l) {
   var id = VALLE_REF.edificios[l.q], m = id && inf ? vdMulti(lv, id) : null, w, d
   if (m == null || l.real || l.p) return
   w = m.getDimX(); d = m.getDimZ()
-  // la mina va en el campo: si cerca es todo ciudad o agua, se busca hasta 480 bloques. La grilla descarta sin costo; solo se le pregunta a Lost Cities por lo que queda
-  if (l.q == 'mine') { vdBusca(l, 30, (x, z) => !vdCelda('ciudad', x, z) && !vdCelda('agua', x, z) && vdAfuera(lv, inf, x, z, 2, 2, true) && [[id, x, z]], 2, 2); return }
+  // la mina va en el campo: si cerca es todo ciudad o agua, se busca hasta 720 bloques. La grilla descarta sin costo; solo se le pregunta a Lost Cities por lo que queda
+  if (l.q == 'mine') { vdBusca(l, 45, (x, z) => !vdCelda('ciudad', x, z) && !vdCelda('agua', x, z) && vdAfuera(lv, inf, x, z, 2, 2, true) && [[id, x, z]], 2, 2); return }
   if (l.q == 'airfield') { vdAerodromo(lv, inf, l); return }
   // primero dentro de una manzana; si no hay lugar cerca, una pieza chica entra donde haya ciudad libre
   var ca = vdPerfil(lv).getStreetPlanner(), cabe = (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (!vdLibre(lv, inf, x + i, z + j)) return false; return true }
@@ -267,13 +267,14 @@ function vdReserva(lv, inf, l) {
   // la acería prefiere un sitio donde también entre la estación de tren, cruzando la calle; si no hay, va sola
   if (l.q == 'mill' && ca && vdBusca(l, 8, (x, z) => { if (!vdManzana(ca, x, z, w, d) || !cabe(x, z, w, d)) return false; var e = vdEstacion(lv, ca, x, z, d, cabe); return e && [[id, x, z], e] }, w, d)) { vdOcupa(l.fs[1], 3, 3); return }
   if (ca && vdBusca(l, 8, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d)) return
-  if (w <= 3 && d <= 3) { vdBusca(l, 5, (x, z) => cabe(x, z, w, d) && [[id, x, z]], w, d); return }
+  if (w <= 3 && d <= 3 && vdBusca(l, 5, (x, z) => cabe(x, z, w, d) && [[id, x, z]], w, d)) return     // si tampoco entra, sigue como las grandes
   if (ca && vdCiudadChica(lv, ca, l, id, w, d) && l.q == 'mill') {   // en la ciudad recién fundada alcanza con que sea tierra sin generar
     var e = vdEstacion(lv, ca, l.f[1], l.f[2], d, (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (VD.usados[(x + i) + ',' + (z + j)] || vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true })
     if (e) { l.fs = [l.f, e]; vdOcupa(e, 3, 3) }
   }
   // tampoco hubo sitio para fundar una: una manzana libre un poco más lejos. En la sierra pasaba con la prisión
   if (ca && !l.f) vdBusca(l, 16, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d, 9)
+  if (w <= 3 && d <= 3 && !l.f) vdBusca(l, 24, (x, z) => cabe(x, z, w, d) && [[id, x, z]], w, d, 6)
 }
 function vdPuerto(lv, inf, ca, l, cabe) {
   var lados = f => ['s', 'e', 'n', 'o'].some(k => { var g = k == 'e' || k == 'o', p = g ? 3 : 7, q = g ? 7 : 3, n = 'apocalypse:puerto_' + k; return vdMulti(lv, n) != null && f(n, p, q, k) })
@@ -434,7 +435,7 @@ function vdNiveles(lv, k) {
 }
 function vdNivelLista(lv, k) {                                   // [chunk, altura] de todo el círculo de la ciudad
   var dim = vdPerfil(lv).getType(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), o = [], x, z, n, entra = (a, b) => a * a + b * b <= R * R + 40
-  var ca = k.rampas ? vnLarkin(k.v, k.m.map(m => [m[1] - k.c[0], m[2] - k.c[1], m[5], m[6]]), R, entra, k.via !== null && k.via !== undefined) : {}   // un mundo de antes sigue como nació
+  var ca = k.rampas ? vnLarkin(k.v, k.m.map(m => [m[1] - k.c[0], m[2] - k.c[1], m[5], m[6], String(m[3])]), R, entra, k.via !== null && k.via !== undefined) : {}   // un mundo de antes sigue como nació
   for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { n = ca[x + ',' + z]; if (n === undefined) n = k.v[Math.floor(x / 4) + ',' + Math.floor(z / 4)]; if (n !== undefined && entra(x, z)) o.push([new VD_CC(dim, k.c[0] + x, k.c[1] + z), vnAlto(n)]) }
   VD.nivelP = vdPerfil(lv); return o
 }
