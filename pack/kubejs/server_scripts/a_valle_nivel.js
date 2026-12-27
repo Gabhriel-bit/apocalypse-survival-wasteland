@@ -65,4 +65,13 @@ function vnLlano(v, piezas) {
   for (a = x0; a <= x1; a++) if (v[a + ',' + b] !== n) return null
   return v[Math.floor(pl[0] / 4) + ',' + Math.floor(pl[1] / 4)] === n ? [4 * x0, 4 * x1 + 3, 4 * b] : null
 }
-if (typeof module !== 'undefined') module.exports = { vnRuta: vnRuta, vnLarkin: vnLarkin, vnLlano: vnLlano, vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }
+// La rampa de calle de Lost Cities Modern Tweaks (lcmt:street/street_stair), bloque por bloque: seis escalones de losa entre dos muros bajos. lado: hacia dónde sube.
+// Devuelve [x, z, alto sobre el asfalto de abajo, tipo], con los tipos calle, losa, borde, borde_losa, muro y reja, de abajo hacia arriba
+function vnCuna(lado) {
+  var o = [], k, t, w, f, en = (t, w) => lado == 'XMAX' ? [15 - t, w] : lado == 'XMIN' ? [t, w] : lado == 'ZMAX' ? [w, 15 - t] : [w, t]
+  for (k = 1; k <= 6; k++) { f = 15 - 2 * k; for (t = 0; t <= f + 2; t++) for (w = 3; w <= 12; w++) {
+    var c = w == 3 || w == 12 ? (t <= f ? 'muro' : 'reja') : t > f ? '' : w == 4 || w == 11 ? (t < f ? 'borde' : 'borde_losa') : t < f ? 'calle' : 'losa'; if (c) o.push(en(t, w).concat([k, c]))
+  } }
+  return o
+}
+if (typeof module !== 'undefined') module.exports = { vnRuta: vnRuta, vnLarkin: vnLarkin, vnLlano: vnLlano, vnCuna: vnCuna, vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }
