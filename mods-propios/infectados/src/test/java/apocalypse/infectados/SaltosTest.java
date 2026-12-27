@@ -75,4 +75,12 @@ class SaltosTest {
             for (double x = -.08; x < .09; x += .04) for (double y = .02; y < .15; y += .04) { n++; if (Zonas.busca(per, 1, net.minecraft.world.phys.Vec3.ZERO, 0, 1, 1 << Datos.PANT_I, new net.minecraft.world.phys.Vec3(b[0] + x, y, z + 2), new net.minecraft.world.phys.Vec3(0, 0, -1)) == Datos.ANTE_I) bien++; } }
         assertTrue(bien > n * .85, bien + " de " + n);
     }
+
+    /** Al frenar, el pie que quedo adelante se acomoda: el talon no puede levantarse de golpe. */
+    @Test void alFrenarElTalonSubeDeAPoco() {
+        Andar a = new Andar(); Datos.Persona per = Datos.personas[Quien.PRIMERA]; double z = 0, q = 1.6; a.tick(0, 0, 0, 0, true, 0, 1, per.junta, AndarTest.LISO); double[] r = new double[5]; double peor = 0; int pasos = 0;
+        for (int t = 0; t < 90; t++) { if (t >= 50) q *= .55; z += q / 20; a.tick(0, 0, z, 0, true, 0, 1, per.junta, AndarTest.LISO); for (int l = 0; l < 2; l++) { Andar.Pie k = a.pie[l]; if (t < 52 || !k.vuela || k.ua > 0 || k.suave < 1.2f) continue; k.mira(0, r); double i = r[4]; k.mira(1 / 3f, r); peor = Math.max(peor, Math.abs(r[4] - i)); pasos++; } }
+        assertTrue(pasos > 0, "no dio ningun paso al frenar");
+        assertTrue(peor < 3, "el pie gira " + peor + " grados en un cuadro");
+    }
 }

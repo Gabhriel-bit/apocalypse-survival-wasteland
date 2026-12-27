@@ -16,13 +16,16 @@ public final class Andar {
         double sx, sy, sz, ox, oy, oz; float sg, og; public float u; float ua, alza, talon, /** talon arriba con la punta todavia en el piso, 0 a 1 */ pre, preA, salio, /** cuanto se abre hacia afuera en el aire, metros */ abre, /** despacio despega rapido, para no rozar; corriendo, de a poco */ suave = .8f; public int apoyado = 9; boolean hecho; /** en el aire con el cuerpo: no busca el piso */ boolean cuelga; float inc, incA, /** cuanto del paso hace por tick, como minimo */ prisa;
         final int lado; Pie(int l) { lado = l; }
 
+        /** El que frena o arranca levanta el talon de a poco: de golpe, la punta empujaba el tobillo 5 cm en un cuadro. A paso parejo (suave = .8) no cambia nada. */
+        private double talonDeAPoco(double f) { double q = Math.min(1, f / Math.max(1e-6, .6 * (suave - .8))); return q * q * (3 - 2 * q); }
+
         /** x, y, z del apoyo, giro, inclinacion del pie (+ = talon arriba) */
         void mira(float pt, double[] r) {
             if (cuelga) { r[0] = ox + (x - ox) * pt; r[1] = oy + (y - oy) * pt; r[2] = oz + (z - oz) * pt; r[3] = og + dif(giro - og) * pt; r[4] = incA + (inc - incA) * pt; return; }
             if (!vuela) { r[0] = x; r[1] = y; r[2] = z; r[3] = giro; double w = preA + (pre - preA) * pt; r[4] = -14 * Math.max(0, 1 - (apoyado + pt) / 2.5) + DESPEGA[lado] * w * w * (3 - 2 * w); return; }
             if (prisa > 0) { double f = ua + (u - ua) * pt, q = f * f * (3 - 2 * f); r[0] = sx + (ox + (x - ox) * pt - sx) * q; r[1] = sy + (oy + (y - oy) * pt - sy) * Math.min(1, f * 1.15); r[2] = sz + (oz + (z - oz) * pt - sz) * q; r[3] = sg + dif(og + dif(giro - og) * pt - sg) * q; r[4] = salio * (1 - q); return; }   // aterriza
             boolean sube = y > sy + .2, cae = y < sy - .2; double f = ua + (u - ua) * pt, fh = sube ? Math.max(0, (f - .22) / .78) : cae ? Math.min(1, f / .72) : Math.max(0, Math.min(1, (f - .10f) / .88f)), q = fh * fh * fh * (10 - 15 * fh + 6 * fh * fh), tx = ox + (x - ox) * pt, ty = oy + (y - oy) * pt, tz = oz + (z - oz) * pt, h = sube ? Math.min(1, f * 2.2) : cae ? Math.max(0, (f - .30) / .70) : f; h = h * h * (3 - 2 * h);
-            r[0] = sx + (tx - sx) * q; r[2] = sz + (tz - sz) * q; r[1] = sy + (ty - sy) * h + alza * (cae ? .5 : 1) * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(f, .8))), suave); r[3] = sg + dif(og + dif(giro - og) * pt - sg) * Math.min(1, f * 1.3); r[4] = salio * (1 - f) * (1 - f) * (1 - f) + talon * 6.75 * f * (1 - f) * (1 - f) - 14 * f * f * f;
+            r[0] = sx + (tx - sx) * q; r[2] = sz + (tz - sz) * q; r[1] = sy + (ty - sy) * h + alza * (cae ? .5 : 1) * Math.pow(Math.max(0, Math.sin(Math.PI * Math.pow(f, .8))), suave); r[3] = sg + dif(og + dif(giro - og) * pt - sg) * Math.min(1, f * 1.3); r[4] = salio * (1 - f) * (1 - f) * (1 - f) + talon * 6.75 * f * (1 - f) * (1 - f) * talonDeAPoco(f) - 14 * f * f * f;
             double g = Math.toRadians(r[3]), b = abre * Math.pow(Math.sin(Math.PI * f), 4) * (lado == 0 ? 1 : -1); r[0] += b * Math.cos(g); r[2] += b * Math.sin(g);
         }
     }
