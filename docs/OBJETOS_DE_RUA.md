@@ -22,3 +22,5 @@ As 208 peças retas do Lost Cities (`pack/kubejs/data/apocalypse/lostcities/part
 em mais da metade delas (barricada dos vizinhos, contêineres ou bloqueio do exército), postes, luminárias, placas, folhas e lixo.
 Um carro continua passando em todas onde passava antes. Os fios entre os postes são estendidos por
 `pack/kubejs/startup_scripts/fios_das_ruas.js`, só quando o chunk nasce, porque as peças do Lost Cities não guardam ligações.
+O mesmo script põe a sirene de tornado do Weather2 no alto de um poste, uma a cada 160 blocos ou mais. Ela toca quando um tornado se
+forma a menos de 256 blocos. O desenho da sirene é do pack; o bloco, o som e a regra são do mod.
