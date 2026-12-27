@@ -10,6 +10,9 @@ function vnReparte(piezas, a0, a1, natural) {
   var padre = {}, k = (a, b) => a + ',' + b, raiz = c => { while (padre[c] != c) c = padre[c]; return c }, une = (p, q) => { p = raiz(p); q = raiz(q); if (p != q) padre[q] = p }, a, b, i, j, g = {}, l = [], via = null
   for (a = a0; a <= a1; a++) for (b = a0; b <= a1; b++) padre[k(a, b)] = k(a, b)
   piezas.forEach(p => { for (i = 0; i * 4 < p[2]; i++) for (j = 0; j * 4 < p[3]; j++) if (padre[k(p[0] + i, p[1] + j)]) une(k(p[0], p[1]), k(p[0] + i, p[1] + j)) })
+  // de la plaza, donde se reaparece, a la parada, donde empieza la historia: la avenida que las une y las dos manzanas, al mismo nivel. Así siempre hay un camino llano: una rampa puede salir cortada por las ruinas
+  var pl = piezas.filter(p => p[4] == 'plaza')[0], pa = piezas.filter(p => p[4] == 'parada')[0]
+  if (pl && pa) { for (i = Math.min(pl[0], pa[0]); i <= Math.max(pl[0], pa[0]); i++) une(k(pa[0], pa[1]), k(i, pa[1])); une(k(pa[0], pa[1]), k(pl[0], pl[1])) }
   if (piezas.some(p => p[4] == 'via')) { for (b = a0; b < a1; b++) une(k(VN_VIA, b), k(VN_VIA, b + 1)); via = raiz(k(VN_VIA, 0)) }
   for (a = a0; a <= a1; a++) for (b = a0; b <= a1; b++) { i = raiz(k(a, b)); if (!g[i]) { g[i] = { s: 0, n: 0, v: {} }; l.push(i) } g[i].s += natural(a, b); g[i].n++ }
   for (a = a0; a <= a1; a++) for (b = a0; b <= a1; b++) [[1, 0], [0, 1]].forEach(d => { if (a + d[0] > a1 || b + d[1] > a1) return; i = raiz(k(a, b)); j = raiz(k(a + d[0], b + d[1])); if (i != j) { g[i].v[j] = 1; g[j].v[i] = 1 } })
@@ -46,11 +49,20 @@ function vnRuta(usa, calle, natural, fijo) {
 }
 // Lo mismo para las calles de Larkin. vnReparte deja un nivel de diferencia entre manzanas vecinas, pero el cambio caía en el cruce, donde no hay rampa: quedaba un escalón de 6 bloques. Las calles que cruzan la vía no se tocan.
 // v: el nivel de cada manzana, 'a,b'; piezas: [x, z, ancho, fondo] en chunks desde el centro; entra(x, z): dentro de la ciudad. Devuelve { 'x,z': nivel } de las calles que cambian
+// piezas trae también el uso: la avenida de la plaza a la parada queda llana, sin rampas (vnLlano)
 function vnLarkin(v, piezas, R, entra, via) {
+  var ll = vnLlano(v, piezas)
   var usa = {}, lote = {}, o = {}, x, z, n = (a, b) => { var h = v[Math.floor(a / 4) + ',' + Math.floor(b / 4)]; return h === undefined ? null : h }
   piezas.forEach(p => { for (var i = 0; i < p[2]; i++) for (var j = 0; j < p[3]; j++) lote[(p[0] + i) + ',' + (p[1] + j)] = 1 })
   for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) if ((x % 4 == 0 || z % 4 == 0) && entra(x, z) && !lote[x + ',' + z]) usa[x + ',' + z] = 1
-  vnRuta(usa, (a, b) => usa[a + ',' + b] === 1, n, (a, b) => via && a == 4 * VN_VIA + 3 && b % 4 == 0 ? n(a, b) : null).forEach(q => { o[q[0] + ',' + q[1]] = q[2] })
+  vnRuta(usa, (a, b) => usa[a + ',' + b] === 1, n, (a, b) => (via && a == 4 * VN_VIA + 3 && b % 4 == 0) || (ll && b == ll[2] && a >= ll[0] && a <= ll[1]) ? n(a, b) : null).forEach(q => { o[q[0] + ',' + q[1]] = q[2] })
   return o
 }
-if (typeof module !== 'undefined') module.exports = { vnRuta: vnRuta, vnLarkin: vnLarkin, vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }
+// [desde, hasta, z] de la avenida entre la plaza y la parada, en chunks desde el centro; null si el mundo es de antes y no nació a un solo nivel
+function vnLlano(v, piezas) {
+  var pl = piezas.filter(p => p[4] == 'plaza')[0], pa = piezas.filter(p => p[4] == 'parada')[0], a, b, x0, x1, n; if (!pl || !pa) return null
+  b = Math.floor(pa[1] / 4); x0 = Math.min(Math.floor(pl[0] / 4), Math.floor(pa[0] / 4)); x1 = Math.max(Math.floor(pl[0] / 4), Math.floor(pa[0] / 4)); n = v[x0 + ',' + b]
+  for (a = x0; a <= x1; a++) if (v[a + ',' + b] !== n) return null
+  return v[Math.floor(pl[0] / 4) + ',' + Math.floor(pl[1] / 4)] === n ? [4 * x0, 4 * x1 + 3, 4 * b] : null
+}
+if (typeof module !== 'undefined') module.exports = { vnRuta: vnRuta, vnLarkin: vnLarkin, vnLlano: vnLlano, vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }

@@ -433,7 +433,7 @@ function vdNiveles(lv, k) {
 }
 function vdNivelLista(lv, k) {                                   // [chunk, altura] de todo el círculo de la ciudad
   var dim = vdPerfil(lv).getType(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), o = [], x, z, n, entra = (a, b) => a * a + b * b <= R * R + 40
-  var ca = k.rampas ? vnLarkin(k.v, k.m.map(m => [m[1] - k.c[0], m[2] - k.c[1], m[5], m[6]]), R, entra, k.via !== null && k.via !== undefined) : {}   // un mundo de antes sigue como nació
+  var ca = k.rampas ? vnLarkin(k.v, k.m.map(m => [m[1] - k.c[0], m[2] - k.c[1], m[5], m[6], String(m[3])]), R, entra, k.via !== null && k.via !== undefined) : {}   // un mundo de antes sigue como nació
   for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { n = ca[x + ',' + z]; if (n === undefined) n = k.v[Math.floor(x / 4) + ',' + Math.floor(z / 4)]; if (n !== undefined && entra(x, z)) o.push([new VD_CC(dim, k.c[0] + x, k.c[1] + z), vnAlto(n)]) }
   VD.nivelP = vdPerfil(lv); return o
 }
