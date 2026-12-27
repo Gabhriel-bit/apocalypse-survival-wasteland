@@ -9,6 +9,10 @@ Branch `release/26.12.8.0`, aberta a partir da 26.12.7.0. Dois mods novos: playe
 Animations. Mais um feito para o pack: `infectados`.
 Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jogo nem em servidor está em cada PR.
 
+### Ferro e pedra
+- Uma chapa de ferro no forno volta a ser um lingote.
+- Quatro entulhos de qualquer tamanho dão dois pedregulhos.
+
 ### Abertura e história
 - Nova abertura: você chega no ônibus da Route 9, escolhe quem é entre as pessoas a bordo e acorda em Larkin (#89, #90).
 - **A classe se escolhe uma vez só, no ônibus**; os 3 pontos de extras se gastam logo depois. Em mundo antigo, quem já tem
