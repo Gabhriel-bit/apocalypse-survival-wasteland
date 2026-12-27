@@ -96,6 +96,42 @@ class Arquivos(unittest.TestCase):
                 self.assertEqual(sorted(set(es) ^ set(pt)), [])
                 self.assertEqual([k for k in es if not es[k].strip() or re.findall('%+s?', es[k]) != re.findall('%+s?', pt[k])], [])
 
+    def test_blocos_do_pack_tem_nome_nos_tres_idiomas(self):
+        """bloco registrado sem nome aparece como "Place Mine" ao olhar para ele, em qualquer idioma"""
+        a, reg = os.path.join(RAIZ, 'pack', 'kubejs', 'assets'), os.path.join(RAIZ, 'pack', 'kubejs', 'startup_scripts')
+        blocos = set()
+        for n in os.listdir(reg):
+            # só o que está dentro de um registro de blocos; os itens usam outra chave
+            for parte in re.split(r"(?=StartupEvents\.registry\()", le(os.path.join(reg, n)))[1:] if n.endswith('.js') else []:
+                if re.match(r"StartupEvents\.registry\(['\"]block['\"]", parte):
+                    blocos |= set(re.findall(r"event\.create\(['\"]apocalypse:(\w+)['\"]", parte))
+                    for lista, prefixo in re.findall(r"\[([^\]]*)\]\.forEach\(n => .*?event\.create\('apocalypse:(ground_)' \+ n", parte):
+                        blocos |= {prefixo + n + k for n in re.findall(r"'(\w+)'", lista) for k in ('', '_thin')}
+        blocos = {b for b in blocos if not b.endswith('_')}      # prefixo de nome montado em laço
+        self.assertGreater(len(blocos), 56)
+        self.assertIn('ground_coal_thin', blocos)
+        for i in ('en_us', 'es_es', 'pt_br'):
+            tem = {k for ns in os.listdir(a) if os.path.exists(os.path.join(a, ns, 'lang', i + '.json')) for k in json.loads(le(os.path.join(a, ns, 'lang', i + '.json')))}
+            with self.subTest(i):
+                self.assertEqual(sorted(b for b in blocos if 'block.apocalypse.' + b not in tem), [])
+
+    def test_nomes_de_blocos_dos_mods(self):
+        """concreto, canos, fornalhas e blocos reforçados: sem inglês pela metade e com o adjetivo combinando com o objeto"""
+        ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
+        ingles = re.compile(r'\b(block|slab|stairs|wall|bricks?|concrete|steel|reinforced|furnace|ore|cannon|arrow|line|storage)\b', re.I)
+        quantos = {('tfmg', 'es_es'): 240, ('tfmg', 'pt_br'): 400, ('securitycraft', 'pt_br'): 580, ('createbigcannons', 'pt_br'): 130, ('car', 'pt_br'): 98, ('immersiveengineering', 'es_es'): 38,
+                   ('immersiveengineering', 'pt_br'): 41, ('ironfurnaces', 'es_es'): 14, ('ironfurnaces', 'pt_br'): 14, ('tacz', 'es_es'): 6, ('tacz', 'pt_br'): 6}
+        for (ns, i), n in quantos.items():
+            t = ler(ns, i)
+            with self.subTest(ns + ' ' + i):
+                self.assertGreaterEqual(len(t), n)
+                self.assertEqual([k for k, v in t.items() if not v.strip() or v != v.strip() or '  ' in v or '%' in v or ingles.search(v) or not v[0].isupper()], [])
+        fem = ('Laje', 'Cerca', 'Placa', 'Madeira', 'Terracota', 'Pedra', 'Areia', 'Terra', 'Obsidiana', 'Ardosiabissal')
+        fim = {**{p: 'Reforçada' for p in fem}, 'Escadas': 'Reforçadas', 'Tábuas': 'Reforçadas', 'Tijolos': 'Reforçados', 'Bloco': 'Reforçado', 'Muro': 'Reforçado', 'Tronco': 'Reforçado', 'Concreto': 'Reforçado'}
+        sc = [v for v in ler('securitycraft', 'pt_br').values() if re.search(r'Reforçad[oa]s?$', v)]
+        self.assertGreater(len(sc), 400)
+        self.assertEqual([v for v in sc if v.split()[0] in fim and v.split()[-1] != fim[v.split()[0]]], [])
+
     def test_apotheosis_em_espanhol(self):
         """prefixos do saque, gemas e avisos de chefe: o mod não tem espanhol; um "%" solto vira "Format error" """
         es = json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', 'apotheosis', 'lang', 'es_es.json')))

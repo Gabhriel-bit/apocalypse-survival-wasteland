@@ -142,5 +142,7 @@
   "block.legendarysurvivaloverhaul.ice_fern_crop": "Helecho helado",
   "block.legendarysurvivaloverhaul.sun_fern_gold": "Helecho solar dorado",
   "block.legendarysurvivaloverhaul.ice_fern_gold": "Helecho helado dorado",
-  "block.legendarysurvivaloverhaul.water_plant_crop": "Planta de agua"
+  "block.legendarysurvivaloverhaul.water_plant_crop": "Planta de agua",
+  "block.legendarysurvivaloverhaul.heater": "Caldera",
+  "block.legendarysurvivaloverhaul.cooler": "Caja de hielo"
 }
