@@ -7,7 +7,7 @@
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_trapo",
-     "weight": 180
+     "weight": 220
     },
     {
      "type": "minecraft:loot_table",
@@ -28,11 +28,6 @@
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_luz",
      "weight": 60
-    },
-    {
-     "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_bebida",
-     "weight": 40
     },
     {
      "type": "minecraft:loot_table",

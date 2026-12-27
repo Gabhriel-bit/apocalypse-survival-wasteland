@@ -7,22 +7,17 @@
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_trapo",
-     "weight": 150
+     "weight": 180
     },
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_vajilla",
-     "weight": 150
-    },
-    {
-     "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_chucheria",
-     "weight": 80
+     "weight": 180
     },
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_capilla",
-     "weight": 50
+     "weight": 70
     },
     {
      "type": "minecraft:empty",

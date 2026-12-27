@@ -103,14 +103,21 @@ class Botin(unittest.TestCase):
                 self.assertTrue(all(not c['portao'] for c in G[v[1:]]), k)
         for k, v in R['TABLA'].items():      # os cofres novos não têm arma, bala nem remédio forte
             if k in ('cofre|' + n for n in ('aldeia', 'oficio', 'oficina_de_papel', 'capela', 'navio', 'ruina')):
-                self.assertEqual(set(v) & (BELICO | {'quirurgico', 'estimulante'}), set(), k)
+                self.assertEqual(set(v) & (BELICO | MEDICO | {'bebida', 'agua', 'caliente'}), set(), k)
+
+    def test_fragmento_de_eco_sai_como_no_jogo(self):
+        # o jogo: 5 a 10 sorteios, peso 4 de 86, 1 a 3 fragmentos. Sem ele não há bússola de recuperação
+        p = gb.tabelas(G, R)['minecraft:chests/ancient_city']['pools'][1]
+        eco, nada = p['entries']
+        self.assertEqual((eco['name'], eco['weight'], nada['type'], nada['weight']), ('minecraft:echo_shard', 4, 'minecraft:empty', 82))
+        self.assertEqual([(x['min'], x['max']) for x in (p['rolls'], eco['functions'][0]['count'])], [(5, 10), (1, 3)])
 
     def test_bau_vazio_so_ganha_coisa_de_pouco_valor(self):
         linhas = {k: v for k, v in R['TABLA'].items() if k.startswith('barril|')}
         self.assertEqual(sorted(linhas), ['barril|aldeia', 'barril|casa', 'barril|deposito', 'barril|loja'])
         for k, v in linhas.items():
             self.assertEqual(set(v) - gb.COMUM, set(), k)
-            self.assertEqual(set(v) & (BELICO | COMER | MEDICO), set(), k)
+            self.assertEqual(set(v) & (BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria'}), set(), k)      # nem peça
             self.assertLess(sum(v.values()), 500, k)      # duas rolagens: uma coisa por barril, em média menos
 
     def test_a_revisao_pega_o_que_deve(self):

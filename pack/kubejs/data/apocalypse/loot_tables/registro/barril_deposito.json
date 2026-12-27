@@ -7,21 +7,16 @@
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_estopa",
-     "weight": 200
-    },
-    {
-     "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_construccion",
-     "weight": 90
+     "weight": 240
     },
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_envase",
-     "weight": 90
+     "weight": 140
     },
     {
      "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_ferreteria",
+     "name": "apocalypse:registro/grupo_trapo",
      "weight": 50
     },
     {

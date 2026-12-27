@@ -155,10 +155,17 @@ def tabelas(G, R):
                 es.append({'type': 'minecraft:empty', 'weight': 1000 - sum(v.values())})
             t[A + tipo + '_' + nome] = {'type': 'minecraft:chest', 'pools': [{'rolls': ROLAGENS[tipo], 'entries': es}]}
     for k, v in R['BAUS'].items():
+        v, _, fica = v.partition(' + ')
         alvo = A + ('grupo_' + v[1:] if v[0] == '@' else 'cofre_' + v)
         if alvo not in t:
             sys.exit('ERRO: %s pede uma tabela que não existe: %s' % (k, v))
         t[k] = {'type': 'minecraft:archaeology' if ':archaeology/' in k else 'minecraft:chest', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:loot_table', 'name': alvo}]}]}
+        if fica:
+            i, chance, *vezes = fica.split()
+            peso, total = map(int, chance.split('/'))
+            quantos, sorteios = ({'type': 'minecraft:uniform', 'min': int(a), 'max': int(b)} for a, b in (x.split('-') for x in vezes))
+            t[k]['pools'].append({'rolls': sorteios, 'entries': [{'type': 'minecraft:item', 'name': i, 'weight': peso, 'functions': [{'function': 'minecraft:set_count', 'count': quantos}]},
+                                                                 {'type': 'minecraft:empty', 'weight': total - peso}]})
     return t
 
 

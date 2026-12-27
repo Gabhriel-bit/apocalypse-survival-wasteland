@@ -7,12 +7,12 @@
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_vajilla",
-     "weight": 170
+     "weight": 210
     },
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_trapo",
-     "weight": 130
+     "weight": 160
     },
     {
      "type": "minecraft:loot_table",
@@ -33,16 +33,6 @@
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_abrigo",
      "weight": 60
-    },
-    {
-     "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_bebida",
-     "weight": 40
-    },
-    {
-     "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_cura",
-     "weight": 30
     },
     {
      "type": "minecraft:loot_table",

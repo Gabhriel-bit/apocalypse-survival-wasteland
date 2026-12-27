@@ -6,23 +6,23 @@
    "entries": [
     {
      "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_construccion",
+     "name": "apocalypse:registro/grupo_vajilla",
+     "weight": 250
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_trapo",
      "weight": 170
     },
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_chucheria",
-     "weight": 170
-    },
-    {
-     "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_metal",
      "weight": 110
     },
     {
      "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_vajilla",
-     "weight": 110
+     "name": "apocalypse:registro/grupo_construccion",
+     "weight": 50
     },
     {
      "type": "minecraft:loot_table",
@@ -41,7 +41,7 @@
     },
     {
      "type": "minecraft:empty",
-     "weight": 325
+     "weight": 305
     }
    ]
   }

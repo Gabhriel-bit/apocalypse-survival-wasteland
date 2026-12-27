@@ -12,17 +12,12 @@
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_trapo",
-     "weight": 130
+     "weight": 150
     },
     {
      "type": "minecraft:loot_table",
      "name": "apocalypse:registro/grupo_papel",
-     "weight": 90
-    },
-    {
-     "type": "minecraft:loot_table",
-     "name": "apocalypse:registro/grupo_cura",
-     "weight": 40
+     "weight": 110
     },
     {
      "type": "minecraft:empty",

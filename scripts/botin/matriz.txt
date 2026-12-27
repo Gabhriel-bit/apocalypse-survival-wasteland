@@ -508,20 +508,21 @@ papeles|hotel  papel 276 huesped 184 oficina 30 libro 20
 papeles|iglesia  papel 230 capilla 230 oficina 30 libro 20
 perchero|iglesia  trapo 132 capilla 88 abrigo 90 cambio 40 costurero 8
 # baús das estruturas do Minecraft: 4 rolagens cada
-cofre|aldeia  vajilla 170 trapo 130 chucheria 130 lata 70 huerta 60 abrigo 60 bebida 40 cura 30 herramienta 30
+cofre|aldeia  vajilla 210 trapo 160 chucheria 130 lata 70 huerta 60 abrigo 60 herramienta 30
 cofre|oficio  estopa 240 metal 160 ferreteria 90 herramienta 60 trapo 90 carbon 40
 cofre|oficina_de_papel  ficha 330 papel 120 chucheria 120 libro 60 campo 30
-cofre|capela  capilla 330 trapo 130 papel 90 cura 40
-cofre|navio  trapo 180 construccion 170 chucheria 110 lata 60 luz 60 bebida 40 campo 30 abrigo 40
-cofre|ruina  construccion 170 chucheria 170 metal 110 vajilla 110 luz 50 carbon 40 herramienta 25
+cofre|capela  capilla 330 trapo 150 papel 110
+cofre|navio  trapo 220 construccion 170 chucheria 110 lata 60 luz 60 campo 30 abrigo 40
+cofre|ruina  vajilla 250 trapo 170 chucheria 110 construccion 50 luz 50 carbon 40 herramienta 25
 # barris e baús que a geração do mapa deixa vazios (startup_scripts/saque_vazios.js): 2 rolagens, só coisa de pouco valor
-barril|casa  vajilla 160 chucheria 120 envase 100 trapo 80
-barril|loja  envase 260 chucheria 100 trapo 60
-barril|deposito  estopa 200 construccion 90 envase 90 ferreteria 50
-barril|aldeia  trapo 150 vajilla 150 chucheria 80 capilla 50
+barril|casa  vajilla 200 envase 140 trapo 120
+barril|loja  envase 300 trapo 120
+barril|deposito  estopa 240 envase 140 trapo 50
+barril|aldeia  trapo 180 vajilla 180 capilla 70
 
 [baus]
 # baús do mapa que trocam de tabela: tabela original = cofre, ou @grupo para um achado só (areia de escovar)
+# + item peso/total quantidade sorteios: o que continua saindo do baú original, com a frequência do jogo
 minecraft:chests/simple_dungeon = sotano
 apotheosis:chests/chest_valuable = refugio
 apotheosis:chests/spawner_brutal = sotano
@@ -529,7 +530,7 @@ apotheosis:chests/spawner_brutal_rotate = sotano
 apotheosis:chests/spawner_swarm = sotano
 apotheosis:chests/tome_tower = refugio
 minecraft:chests/abandoned_mineshaft = sotano
-minecraft:chests/ancient_city = sotano
+minecraft:chests/ancient_city = sotano + minecraft:echo_shard 4/86 1-3 5-10
 minecraft:chests/ancient_city_ice_box = navio
 minecraft:chests/stronghold_corridor = sotano
 minecraft:chests/stronghold_crossing = sotano
