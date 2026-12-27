@@ -16,7 +16,7 @@ const letras = t => /[A-Za-z]{3}/.test(String(t).replace(/§.|%\d?\$?s/g, ''))
 const IGUAIS = new Set([
   // nomes do pack e dos mods que o glossário deixa em inglês
   'Extras', 'Normal', '☣ Apocalypse Survival', 'Apocalypse Survival', 'Round Assembler', 'Ammo Refill: ', 'Ammo Refill Card', 'Ammo Refill Card (interface)', 'Monitoring Tower', 'Laboratory Zero', 'Project Lazarus', '9 · Project Lazarus',
-  'Blueprints', 'Blueprint: Monitoring Tower', 'ExtendedAE', 'Fluix', 'Dragonfly', 'IMS', 'Ranger', 'Claymores', '§7Weaponized Infantry-Tracking Heavy Extermination', '§7Weaponized Infantry-Tracking Heavy Extermination Rig.', '.22 Winchester Magnum', "Daffa's Phone Battery", 'Patient Zero',
+  'Blueprints', 'Blueprint: Monitoring Tower', 'ExtendedAE', 'Fluix', 'Dragonfly', 'IMS', 'Ranger', 'Claymores', '§7Weaponized Infantry-Tracking Heavy Extermination', '§7Weaponized Infantry-Tracking Heavy Extermination Rig.', '.22 Winchester Magnum', "Daffa's Phone Battery",
   // a mesma palavra no outro idioma
   'Buses', 'Cables', 'Jetpack', 'Interface', 'Circuit Slicer', 'Capacitor', 'Elite', 'Laser', 'Hotel', 'Radio', 'HOSPITAL', 'DIESEL', 'METAL', 'NADINE: Oh.',
   // pessoas, lugares e indicativos da história; placas pintadas no cenário

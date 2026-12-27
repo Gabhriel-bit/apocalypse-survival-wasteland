@@ -6,8 +6,8 @@
   "subtitles.entity.wither.hurt": "A blindagem do drone de guerra ressoa",
   "subtitles.entity.wither.shoot": "O drone de guerra atira",
   "subtitles.entity.wither.spawn": "O drone de guerra liga",
-  "death.attack.witherSkull": "Uma ogiva de %2$s atingiu %1$s",
-  "death.attack.witherSkull.item": "Uma ogiva de %2$s atingiu %1$s com %3$s",
+  "death.attack.witherSkull": "%2$s atingiu %1$s com uma ogiva",
+  "death.attack.witherSkull.item": "%2$s atingiu %1$s com uma ogiva enquanto usava %3$s",
   "advancements.nether.summon_wither.title": "Rotores girando",
   "advancements.nether.summon_wither.description": "Ligue o drone de guerra W.I.T.H.E.R."
 }
