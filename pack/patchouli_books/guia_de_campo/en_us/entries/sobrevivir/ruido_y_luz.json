@@ -42,7 +42,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)See how much attention you're drawing$()$(br2)The Caution / Noise / Light panel is off at first. Caution Charm: wear it in a Curios charm slot (Alt + G) and the panel shows up. It's one of the best things you can make early on."
+      "text": "$(l)See how much attention you're drawing$()$(br2)Caution Charm: hold it, crouch and right-click to hang it on your belt. Then hold N: its bars show your noise and your light. It's one of the best things you can make early on."
     }
   ]
 }
