@@ -27,6 +27,13 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   mundo antigo sem classe escolhe e volta para onde estava (#163).
 - As pessoas da história passam de uma pose a outra sem saltos, não se assustam com quem está de pé e fogem de qualquer monstro,
   não só de zumbis (#130, #134).
+- Os lugares da história são prédios de verdade, com interior mobiliado, no lugar das ruínas provisórias: o Museu do Rádio de
+  Vandermark (atos 3 e 8), o porto de Cutler's Landing (ato 4), o aeródromo Tamarack (ato 5) e a prisão de Cinder Gap (ato
+  6). As pessoas e as pistas ficam dentro deles. Em mundo antigo, só onde ninguém passou (#141, #146, #173, #202, #208).
+- Três missões secundárias novas: *Joan and the Drones* (ato 4 ao 9), *The Last Trip* (ato 4), com uma ilha de barcaças no
+  rio, e *Twelve Names*, na mina No. 9 (#192, #194, #195, #200).
+- Ao acordar na parada de Larkin a vista fica livre, e não mais num tronco debaixo de uma árvore. Quem chega depois não
+  acorda em cima de outra pessoa (#214, #227).
 
 ### Mundo e mapa
 - Mundo novo: o vale Harrow Basin, com estradas, a cidade de Larkin, placas e som por lugar. Explosões e meteoritos ao acaso
@@ -61,6 +68,24 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   uma torre de rádio só (#144).
 - A beira das estradas muda com a região: horta em Larkin, escória em Vandermark, lama em Landing, carvão em Cinder Gap. Os postos
   do exército têm placas próprias. Só em terreno novo (#136).
+- Um trem de carga parado na via, antes de Vandermark: locomotiva, dez vagões para revistar e o bilhete do maquinista na
+  cabine (#138, #151).
+- O porto aparece em quase todos os mundos, na margem mais próxima, e o rio chega até o cais. Só em mundo novo (#176, #237).
+- A rota de evacuação sobe e desce por rampas dentro das cidades, sem degraus altos, e a entrada dos prédios marcados fica no
+  nível da rua. Só em mundo novo (#201).
+- Da praça de Larkin até a parada de ônibus sempre dá para ir a pé pela avenida, com seis cartazes que mostram o caminho. Só
+  em mundo novo (#231).
+- Postes com fio e árvores secas com modelo próprio no lugar das cercas de madeira, nas ruas e nos prédios. As casas e lojas
+  comuns têm paredes diferentes em cada região. Só em terreno novo (#139, #162).
+- Também há achados nas estradas de terra: viajantes, covas, fogueiras e acampamentos. Só em mundo novo (#158).
+- **As cinco cidades têm prédios próprios** no lugar de casas e lojas repetidas: fazenda, viveiro, serraria e ferragens em
+  Larkin; fundição, subestação e ferro-velho em Vandermark; motel e casa flutuante em Cutler's Landing; trailer e refúgio em
+  Cinder Gap; funerária e mansão em Stonebrook; e quarteirões de casas diferentes em cada uma. Só em mundo novo (#223, #230,
+  #235, #240, #242).
+- O aeródromo do ato 5 e a prisão agora têm lugar em todos os mundos. O aeródromo faltava em um de cada cinco. Só em mundo
+  novo (#244).
+- Ao renascer, um aviso diz a que distância e em que direção ficaram as suas coisas, e o lugar aparece no mapa de papel. A
+  tecla do cinto (N) mostra o aviso de novo (#206).
 
 ### Saque
 - Móveis, carros e corpos podem ser revistados, e o que sai depende do lugar e do cômodo (#84).
@@ -72,6 +97,14 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Baús de minas, aldeias, naufrágios e outras estruturas do Minecraft dão coisa de sobrevivente, e não mais sela, esmeralda ou livro
   encantado. Barris e baús vazios do mapa podem ter uma coisa pequena (#121).
 - O Eternal Heart sai em 10 de cada 100 baús da cabana abandonada; antes saía em todos (#125).
+- **Todo móvel do mapa rende material** depois de revistado. Com a ferramenta certa ele se desmonta com calma; no golpe
+  quebra na hora, com muito barulho e pouco material. Agachado com a ferramenta, você leva o móvel inteiro. Os outros
+  jogadores veem o movimento de cada ferramenta (#99, #127).
+- Carros, motos, contêineres e móveis grandes se revistam por qualquer lado (#211).
+- Mais 36 móveis mostram que já foram revistados, e um móvel já revistado não dá saque outra vez ao atualizar o pack (#149,
+  #150).
+- A mina, o museu, o porto, a prisão e o aeródromo têm saque próprio (#175).
+- O vaso sanitário das casas às vezes tem água suja. O total de bebida por casa não sobe (#145).
 
 ### Armas e ferramentas
 - **26 armas repetidas ou fora de lugar saíram das receitas e do JEI.** Quem já tem uma fica com ela. A AK SOPMOD agora é feita a
@@ -91,6 +124,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   baú trancado aparece quantos infectados faltam.
 - Mirar na cara do zumbi conta como tiro na cabeça também com o corpo novo. Em troca, ele enxerga de um pouco mais baixo e pode
   não ver por cima de algo de um metro e meio (#142).
+- Os infectados apanham, caem, morrem e batem com animações mais fluidas. Vida, dano e alcance não mudam (#174).
 
 ### Tablet, livro e grupo
 - Guia de campo: livro dentro do jogo com o básico para sobreviver, entregue pela primeira quest (#104).
@@ -98,6 +132,10 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Field Tablet: cada jogador começa com um, com o próximo objetivo, a história e a posição do grupo (#75).
 - Livro de quests com a tela do tablet, avanço do capítulo e legenda. O progresso não muda (#77).
 - Entrar num grupo, sair dele ou ser expulso não apaga mais quests concluídas (#74).
+- O livro de missões abre no capítulo do objetivo atual, com as missões à vista. O capítulo da história não aparece mais
+  vazio e tem título em português e espanhol (#212).
+- A primeira missão pode ser concluída no tablet, e os botões dizem o que está sendo marcado. A primeira abertura do jogo não
+  mostra a tela de acessibilidade, e o narrador vem desligado (#220).
 
 ### Defesa
 - Sacos de areia, Hesco, cavalo de frisa e arames: receita, desgaste pelos zumbis e conserto. Tranca de porta (#85).
@@ -129,6 +167,9 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
   Monitoramento continua em inglês (#59, #93).
 - Itens do pack com nome em português e espanhol, e armaduras também nos outros países (#58, #61).
+- Móveis, carros, enlatados, curativos e efeitos com nome em espanhol, e boa parte também em português. Escolher "Español
+  (Argentina)" ou outro espanhol no menu não deixa mais o pack em inglês; em troca, mudar de idioma demora uma recarga
+  (#209).
 - Em espanhol, o Apotheosis inteiro: prefixos do saque, gemas, raridades, mesas e o aviso de chefe por perto (521 textos). Em espanhol e
   português, os botões das telas do FTB, como o "Fechar" dos prêmios.
 
@@ -179,6 +220,14 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - As ruas de Larkin não têm mais crateras em mundos de deserto, selva ou neve. Só em terreno novo (#228).
 - A garrafa de água agora ferve também na fogueira e na fogueira das almas, como a missão *Purified water* pede: até 4 de uma vez,
   em 30 s. Antes só a fornalha funcionava (#94).
+- A munição achada em móveis e carros sai em punhados. Saía sempre uma bala só (#236).
+- Marisol e Pete se mudam mesmo para a sua base, quem está de visita pode ficar para morar, e quem espera em cima de um carro
+  não cai mais (#196).
+- Ônibus: a câmera não atravessa mais o motorista, e o mundo não aparece por um instante antes da viagem (#198).
+- As peças de proteção com mais de um desenho aparecem no corpo, a cidade vista na abertura tem a luz certa, e um lugar da
+  história que não coube no mapa ganha um ponto válido (#238).
+- O painel antigo do dia não pisca mais ao levar um golpe, e o aviso "Inventory isn't generated" não aparece mais ao olhar um
+  baú (#213, #220).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
