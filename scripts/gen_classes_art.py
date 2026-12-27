@@ -1,8 +1,6 @@
 """Texturas das classes do jogador (26.12.7.0). Uso: python scripts/gen_classes_art.py  (Pillow e numpy)
 
 Grava em pack/kubejs/assets/kubejs/textures/ (GUI em 2 pixels de textura por pixel de GUI):
-  gui/classes_fundo_1.png    318x226: etapa da classe (lista à esquerda, ficha à direita)
-  gui/classes_fundo_2.png    318x226: etapa dos extras e resumo (um poço só)
   gui/atributos_fundo.png    318x226: tela de atributos (ficha, compra do ponto e inventário)
   gui/classes_icones.png     512x256 px de GUI: placas, brasões das classes e ícones dos extras (posições em FOLHA)
   item/crowbar.png, item/retraining_manual.png   16x16
@@ -311,8 +309,6 @@ def grava(a, *nome):
 
 
 if __name__ == '__main__':
-    grava(painel([(114, 21, 196, 180)]), 'gui', 'classes_fundo_1.png')
-    grava(painel([(9, 21, 301, 180)], etiquetas=[(7, 205, 114, 16)]), 'gui', 'classes_fundo_2.png')
     inv = [(150 + 18 * c, 142 + 18 * l + (3 if l == 3 else 0)) for l in range(4) for c in range(9)]
     dep = [(167 + 52 * i, 74) for i in range(3)]
     grava(painel([(9, 21, 137, 196), (150, 21, 161, 116)], inv + dep), 'gui', 'atributos_fundo.png')
