@@ -20,6 +20,8 @@ public final class Agarre {
     /** Devuelve si este infectado va en espejo: la victima tiene que usar entonces la otra animacion. */
     public static boolean empieza(Entity z, Entity v) { if (!(z instanceof Monster m) || !(v instanceof LivingEntity w)) return false; TODOS.put(z, new Par(new Toma(z.tickCount), w)); return Vida.de(m).espejo < 0; }
     public static void pasa(Entity z, String como) { Par p = TODOS.get(z); if (p != null) p.toma.pasa(como, z.tickCount); }
+    /** Sangre en el hombro mordido. Respeta la opcion de sangre del mod. */
+    public static void sangra(Entity z, Entity v) { if (!(z instanceof Monster m) || !(v.level() instanceof net.minecraft.client.multiplayer.ClientLevel l)) return; double a = Math.toRadians(((LivingEntity) v).yBodyRot), k = .33 * Vida.de(m).espejo; Cliente.gotas(l, v.position().add(k * Math.cos(a), 1.38, k * Math.sin(a)), new net.minecraft.world.phys.Vec3(-Math.sin(a) * .06, .02, Math.cos(a) * .06), 14); }
     static Toma de(Entity z) { if (TODOS.isEmpty()) return null; Par p = TODOS.get(z); return p == null ? null : p.toma; }
     static void olvida() { TODOS.clear(); }
 

@@ -89,3 +89,30 @@ test('dois jogadores: um zumbi agarra um só, um companheiro o solta, e o outro 
 test('fica no lugar, com o zumbi colado na frente', () => {
   const { w, p, z } = agarrado(); w.passa(10); assert.ok(Math.abs(z.z - w.AGR.DIST) < 1e-6 && Math.abs(z.x) < 1e-6); p.x = 0.8; w.passa(1); assert.equal(p.x, 0)
 })
+
+// ---- cliente: controles, tela e avisos
+function tela(op) {
+  const ev = {}, nat = {}, mandou = [], erros = [], mod = [], clips = []; let guardado = op || null
+  const p = { uuid: 'ana', x: 0, z: 0, xo: 0, zo: 0, yaw: 90, pitch: 40, vivo: true, isPlayer: () => true, isRemoved: () => false, isAlive() { return this.vivo }, getX() { return this.x }, getZ() { return this.z }, getYaw() { return this.yaw }, getPitch() { return this.pitch }, setYaw(v) { this.yaw = v }, setPitch(v) { this.pitch = v }, sendData: (c, d) => mandou.push(d), level: { isClientSide: () => true } }
+  const z = { fora: false, isRemoved() { return this.fora }, getX: () => 0, getZ: () => 1 }, nomes = {}
+  const cls = n => n.endsWith('cliente.Agarre') ? { empieza: () => { mod.push('ini'); return true }, pasa: (_, a) => mod.push(a), sangra: () => mod.push('sangue') } : class {}
+  const ctx = { console: { error: e => erros.push(String(e)), warn: e => erros.push(String(e)) }, global: {}, Platform: { isLoaded: () => true, isClientEnvironment: () => true }, Java: { loadClass: cls }, JsonIO: { read: () => guardado, write: (_, v) => { guardado = v } },
+    ForgeEvents: { onEvent: (n, f) => { (nat[n.split(/[.$]/).pop()] ||= []).push(f) } }, ClientEvents: { tick: f => { ev.tick = f } }, NetworkEvents: { dataReceived: (_, f) => { ev.dado = f } }, Client: { player: p, screen: null, level: { getEntity: i => i == 1 ? z : i == 2 ? p : null } },
+    GJ: { Capa: class { replaceAnimationWithFade(f, a) { clips.push(a && a.n) } }, Acceso: { getPlayerAnimLayer: () => ({ addAnimLayer() {} }) }, Lista: { getAnimation: r => r.n }, RL: class { constructor(a, n) { this.n = n } }, Toca: class { constructor(n) { this.n = n } }, Funde: { standardFadeIn: () => 0 }, Ease: {} } }
+  vm.createContext(ctx); vm.runInContext(le('startup_scripts/agarre_inicio.js'), ctx); vm.runInContext(le('client_scripts/agarre_cliente.js'), ctx)
+  return { ctx, C: ctx.global.AGC, p, z, mandou, erros, mod, clips, avisa: a => ev.dado({ data: { getString: () => a, getInt: k => k == 'z' ? 1 : 2 } }), tick: n => { for (let i = 0; i < (n || 1); i++) ev.tick({}) },
+    anda: pulo => { const i = { forwardImpulse: 1, jumping: pulo, up: true }; nat.MovementInputUpdateEvent.forEach(f => f({ getInput: () => i })); return i } }
+}
+test('agarrado não anda nem pula, e a tecla vai ao servidor só quando muda', () => {
+  const t = tela(); assert.equal(t.anda(true).forwardImpulse, 1, 'livre, anda'); t.avisa('ini'); let i = t.anda(true); assert.deepEqual([i.forwardImpulse, i.jumping, i.up], [0, false, false]); t.tick(5); t.anda(false); t.tick(3); t.anda(true); t.tick()
+  assert.deepEqual(t.mandou.map(d => [d.a, d.v]), [['tecla', true], ['tecla', false], ['tecla', true]]); assert.ok(Math.abs(t.p.yaw) < 5, 'olha pro zumbi'); assert.deepEqual(t.erros, [])
+})
+test('os controles sempre voltam', () => {
+  const volta = { suelta: t => t.avisa('suelta'), mordido: t => { t.avisa('muerde'); t.avisa('mordido') }, mate: t => t.avisa('mate'), corta: t => t.avisa('corta'), 'aviso perdido': t => t.tick(116), 'morreu': t => { t.p.vivo = false; t.tick() }, 'zumbi sumiu': t => { t.z.fora = true; t.tick() }, 'saiu do mundo': t => { t.ctx.Client.level = null; t.tick() } }
+  for (const [n, f] of Object.entries(volta)) { const t = tela(); t.avisa('ini'); t.tick(4); assert.ok(t.C.yo); f(t); assert.equal(t.C.yo, null, n); assert.equal(t.anda(true).jumping, true, n); assert.deepEqual(t.erros, [], n) }
+})
+test('as três opções', () => {
+  let t = tela(); t.avisa('ini'); t.tick(60); t.avisa('muerde'); t.tick(4); assert.ok(!t.mod.includes('sangue')); t.tick(); assert.ok(t.mod.includes('sangue'), 'no momento do dano'); assert.deepEqual(t.clips, ['grab_m', 'grab_bite_m']); t.tick(30); assert.equal(t.clips.pop(), null, 'a animação sai')
+  t = tela({ blood: false, camera: false, scene: true }); t.avisa('ini'); t.tick(10); t.avisa('muerde'); t.tick(10); assert.ok(!t.mod.includes('sangue')); assert.equal(t.p.yaw, 90, 'a câmera não se mexe')
+  t = tela({ blood: true, camera: true, scene: false }); t.avisa('ini'); t.tick(3); assert.deepEqual([t.mod, t.clips], [[], []]); assert.equal(t.anda(true).jumping, false, 'o esforço continua')
+})

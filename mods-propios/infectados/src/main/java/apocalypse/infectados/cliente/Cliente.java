@@ -88,7 +88,7 @@ public final class Cliente {
     /** La misma rotacion vista en el espejo izquierda-derecha. */
     private static Quaternionf espeja(Quaternionf q, int espejo) { if (espejo < 0) { q.y = -q.y; q.z = -q.z; } return q; }
 
-    private static void gotas(ClientLevel l, Vec3 p, Vec3 v, int n) {
+    static void gotas(ClientLevel l, Vec3 p, Vec3 v, int n) {
         Opciones.Sangre s = Opciones.SANGRE.get(); if (s == Opciones.Sangre.OFF) return; if (s == Opciones.Sangre.LOW) n = (n + 2) / 3; RandomSource r = l.random; BlockParticleOption b = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.NETHER_WART_BLOCK.defaultBlockState());
         for (int i = 0; i < n; i++) l.addParticle(b, p.x + r.nextGaussian() * .05, p.y + r.nextGaussian() * .05, p.z + r.nextGaussian() * .05, v.x + r.nextGaussian() * .08, v.y + .05 + r.nextDouble() * .1, v.z + r.nextGaussian() * .08);
         for (int i = 0; i < 1 + n / 8; i++) mancha(l, p.add(v.scale(2 + i)).add(r.nextGaussian() * .2, 0, r.nextGaussian() * .2), .18f + r.nextFloat() * (n > 10 ? .45f : .2f));
