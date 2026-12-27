@@ -52090,7 +52090,7 @@ hash = "446119fb6be0126d0da334f72bc8eecf10375eb8adbafc0fc2cb147ce634b8de"
 
 [[files]]
 file = "kubejs/server_scripts/cine_larkin.js"
-hash = "a55b504c19b66d5601bddfb9905c2e8f1eb5a2185f41740953669137fbc7860f"
+hash = "01725a36208c93114dccefd6c51980ce96e9aae3fe06db47875022218444463b"
 
 [[files]]
 file = "kubejs/server_scripts/cine_omnibus.js"
@@ -52454,15 +52454,15 @@ hash = "bfbe6d3cd81f61d9e96ba6565cd2a2fc6d3dbdaaada6316c36e4467c02c9efb1"
 
 [[files]]
 file = "kubejs/server_scripts/valle_datos.js"
-hash = "a5a31cee219c20d73162ce3cb5afb97926231e8dd937830f70406a32e88edf26"
+hash = "2e81fed7759b7ec36b3897bf002e5c5ba3010ac68928614b5ff9482bf9ff5c0f"
 
 [[files]]
 file = "kubejs/server_scripts/valle_parada.js"
-hash = "b6b2eb25a049e1cccb316c265ea941192ac33584102a5cfd628c7f3b03ee5b89"
+hash = "13f615e40285add7806034d19c24ec63e0e92b2d540be1aabbf0931c904c3cf6"
 
 [[files]]
 file = "kubejs/server_scripts/valle_ruta.js"
-hash = "9e524baef767169f4ac32425080f3a86eb9565ad7d0c4fd5e5571cfd5c2f42e4"
+hash = "2d86124380c939725b0e04956a3a3da5726bc7be71b10d04721e002eee939e7b"
 
 [[files]]
 file = "kubejs/server_scripts/veiculos.js"
