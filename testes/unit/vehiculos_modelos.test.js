@@ -1,4 +1,4 @@
-// Carros, moto e helicópteros: tabela de modelos, frente contra a parede, escala e receita da moto. Sem abrir o jogo.  node --test testes/unit/vehiculos_modelos.test.js
+// Carros e moto: tabela de modelos, frente contra a parede e receita da moto. Sem abrir o jogo.  node --test testes/unit/vehiculos_modelos.test.js
 const { test } = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path'), vm = require('vm')
 const P = path.join(__dirname, '../../pack/kubejs'), le = f => fs.readFileSync(path.join(P, f), 'utf8')
 function carrega(fs_, java) {
@@ -32,15 +32,6 @@ test('a frente para antes da parede, e um degrau de um bloco passa', () => {
   assert.equal(olha((x, z) => z >= 2 ? 65 : 64), -1); assert.equal(olha((x, z) => 64 + Math.max(0, z)), -1); assert.notEqual(olha((x, z) => z >= 2 ? 66 : 64), -1)
   assert.equal(olha((x, z) => 64 - Math.max(0, z)), -1); assert.notEqual(V.c.vtrPared((x, y, z) => y < 64 || y === 65 && z === 2, 0.5, 64, 0.5, 0, 1, 2.8), -1)
 })
-test('helicópteros a 0,87 uma vez só; as outras aeronaves ficam iguais', () => {
-  const lista = l => ({ l, size() { return l.length }, get: i => l[i], set(i, v) { l[i] = v } }), rec = (...k) => function (...v) { k.forEach((n, i) => { this[n] = () => v[i] }) }
-  const Pos = rec('x', 'y', 'z', 'yaw', 'pitch', 'roll'), Caj = rec('width', 'height', 'x', 'y', 'z'), nave = () => { const a = lista([lista([new Pos(0, 0.925, 1.55, 0, 0, 0)])]), c = lista([new Caj(2, 2, 0, 1.6, -8)]); return { a, c, getPassengerPositions: () => a, getBoundingBoxes: () => c, getTrails: () => lista([]), getWeaponMounts: () => new Map() } }
-  const R = new Map(['bell206_olive', 'bell47g', 'comanche_red', 'skyhawk_blue'].map(n => ['civilian_aviation:' + n, nave()])), m = 'immersive_aircraft.entity.misc.'
-  const h = carrega(['startup_scripts/aeronaves_escala.js'], { 'immersive_aircraft.data.VehicleDataLoader': { REGISTRY: { forEach: f => R.forEach((d, id) => f(id, d)) } }, 'java.util.WeakHashMap': function () { const q = new Map(); return { containsKey: k => q.has(k), put: (k, v) => q.set(k, v) } }, [m + 'PositionDescriptor']: Pos, [m + 'BoundingBoxDescriptor']: Caj })
-  h.dispara('net.minecraftforge.event.TagsUpdatedEvent'); h.dispara('net.minecraftforge.event.TagsUpdatedEvent'); assert.deepEqual(h.log, [])
-  const y = n => R.get('civilian_aviation:' + n).a.get(0).get(0).y(); assert.deepEqual(['bell206_olive', 'bell47g', 'comanche_red', 'skyhawk_blue'].map(y), [0.598, 0.782, 0.755, 0.925])
-  assert.ok(Math.abs(R.get('civilian_aviation:bell47g').c.get(0).z() + 6.96) < 1e-9)
-})
 test('a moto tem receita nas sete cores, sem repetir nenhuma', () => {
   const r = carrega(['server_scripts/veiculos_moto.js'], {}).receitas; assert.equal(r.length, 7); assert.equal(new Set(r.map(x => x.k.D)).size, 7); assert.equal(new Set(r.map(x => x.i)).size, 7)
   assert.deepEqual(r.map(x => typeof x.r === 'string' ? '' : x.r.nbt.match(/"(\d)"/)[1]).sort(), ['', '2', '3', '4', '5', '6', '7'])
@@ -48,7 +39,7 @@ test('a moto tem receita nas sete cores, sem repetir nenhuma', () => {
 test('nomes nos três idiomas com as mesmas chaves', () => { const k = l => Object.keys(JSON.parse(le(`assets/apocalypse_vehiculos/lang/${l}.json`))).sort(); assert.deepEqual(k('es_es'), k('en_us')); assert.deepEqual(k('pt_br'), k('en_us')) })
 test('no arranque ninguém chama console.error nem o getTag dos itens', () => {
   // um console.error no arranque impede o jogo de abrir; e o KubeJS troca o nome de ItemStack.getTag para getNbt
-  for (const f of ['vehiculos_instalados.js', 'vehiculos_trompa.js', 'vehiculos_moto.js', 'aeronaves_escala.js']) { const t = le('startup_scripts/' + f); assert.ok(!/console\.error/.test(t), f); assert.ok(!/\.getTag\(/.test(t), f) }
+  for (const f of ['vehiculos_instalados.js', 'vehiculos_trompa.js', 'vehiculos_moto.js']) { const t = le('startup_scripts/' + f); assert.ok(!/console\.error/.test(t), f); assert.ok(!/\.getTag\(/.test(t), f) }
 })
 test('a parede de frente para o carro; só um canto encostado o deixa devagar, para terminar a curva', () => {
   const anda = (parede, v) => {
