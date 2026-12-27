@@ -221,11 +221,13 @@ All mods, resource packs and shaders are downloaded from CurseForge and belong t
 | [Mutant Monsters](https://www.curseforge.com/minecraft/mc-mods/mutant-monsters) | Fuzs | both |
 | [Mutants and Zombies](https://www.curseforge.com/minecraft/mc-mods/mutants-and-zombies) | MCModsPete | both |
 | [Nolando Apocalypse](https://www.curseforge.com/minecraft/mc-mods/nolando-apocalypse) | nolandooo | both |
+| [Not Enough Animations](https://www.curseforge.com/minecraft/mc-mods/not-enough-animations) | tr7zw | client |
 | [Oculus](https://www.curseforge.com/minecraft/mc-mods/oculus) | Asek3 | client |
 | [Packet Fixer](https://www.curseforge.com/minecraft/mc-mods/packet-fixer) | TonimatasDEV | both |
 | [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) | Vazkii | both |
 | [Placebo](https://www.curseforge.com/minecraft/mc-mods/placebo) | Shadows_of_Fire | both |
 | [Platform](https://www.curseforge.com/minecraft/mc-mods/platform) | BlackGear | both |
+| [playerAnimator](https://www.curseforge.com/minecraft/mc-mods/playeranimator) | KosmX | both |
 | [Presence Footsteps (Forge)](https://www.curseforge.com/minecraft/mc-mods/presence-footsteps-forge) | Paint_Ninja | client |
 | [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Fuzs | both |
 | [Rationcraft](https://www.curseforge.com/minecraft/mc-mods/rationcraft) | Squeekblach | both |

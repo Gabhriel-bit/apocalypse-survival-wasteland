@@ -103,6 +103,7 @@ a8_manana|Three of Eight|Tres de ocho|Três de oito|See who's left in row 5.|Mir
 a8_mira|Number Sixteen|Número dieciséis|Número dezesseis|Go back to your place in row 3.|Vuelve a tu lugar de la fila 3.|Volte ao seu lugar na fila 3.
 a8_nadine|Toast|Tostadas|Torradas|Talk to Nadine at Larkin.|Habla con Nadine en Larkin.|Fale com a Nadine em Larkin.
 a8_pickering|Eleven Seconds|Once segundos|Onze segundos|Play the recording for Pickering.|Pásale la grabación a Pickering.|Toque a gravação para o Pickering.
+a8_tully|Every Road It Followed|Cada camino que siguió|Cada estrada que seguiu|Talk to Joan again at Cutler's Landing. What she has goes with the Army GPS.|Habla otra vez con Joan en Cutler's Landing. Lo que tiene va con el GPS del ejército.|Fale de novo com a Joan em Cutler's Landing. O que ela tem vai com o GPS do exército.
 a8_llega|Camp Ellery|Camp Ellery|Camp Ellery|Go to the army base.|Ve a la base del ejército.|Vá até a base do exército.
 a8_comedor|Places for a Hundred|Mesa para cien|Mesa para cem|Look at the mess hall.|Mira el comedor.|Olhe o refeitório.
 a8_sayre|No Visitors from Larkin|Sin visitas de Larkin|Sem visitas de Larkin|Talk to Colonel Sayre.|Habla con la coronel Sayre.|Fale com a coronel Sayre.
