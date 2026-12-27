@@ -57,7 +57,10 @@ function cdReal() {
   var x = e.cam[0] - O[0], z = e.cam[2] - O[2], dx = e.mira[0] - e.cam[0], dy = e.mira[1] - e.cam[1], dz = e.mira[2] - e.cam[2], wx = -c * dx + s * dz, wz = -s * dx - c * dz
   return [r.x - c * x + s * z, r.y + e.cam[1] - O[1], r.z - s * x - c * z, Math.atan2(-wx, wz) / CINE_RAD, -Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)) / CINE_RAD, CDES.FOV]
 }
-global.cdMide = () => ({ real: CDES.real != null, sabe: CDES.sabe, t: cdTempo(), x: Math.round(Number(Client.player.getX())), z: Math.round(Number(Client.player.getZ())), g: CDES.real == null ? 0 : Math.round(CDES.real.g), filas: CDES.filas == null ? 0 : CDES.filas.length })
+// a cena está desenhando as pessoas dela? historia_de_pie.js esconde as do mundo enquanto isto diz que sim. Com os olhos já fechados do fim (30 s) diz que não:
+// senão as 47 pessoas de pé de Larkin ficavam invisíveis até fechar o jogo
+function cdViva() { return global.CINE.activa === true && CDES.on && CINEA.sai == 0 && cdTempo() < 30 }
+global.cdMide = () => ({ real: CDES.real != null && cdViva(), sabe: CDES.sabe, t: cdTempo(), x: Math.round(Number(Client.player.getX())), z: Math.round(Number(Client.player.getZ())), g: CDES.real == null ? 0 : Math.round(CDES.real.g), filas: CDES.filas == null ? 0 : CDES.filas.length })
 // quem espera, cada um na sua marca do chão. Ficam livres os lugares da June, do Odell e de quem acorda
 function cdFilas() {
   if (CDES.filas != null && CDES.filasDe == CDES.real) return CDES.filas
