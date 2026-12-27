@@ -470,12 +470,12 @@ function vdOrilla(x, z, w, d, k) {
 }
 // el aeródromo son ocho piezas de 2 x 2 al mismo nivel. La grilla de alturas descarta lo quebrado antes de preguntar chunk por chunk
 function vdAerodromo(lv, inf, l) { var f = vdPista(lv, inf, 7); if (f) vdBusca(l, 16, f, 4, 8) }
-function vdPista(lv, inf, tope) {                                // tope: cuánto puede variar la grilla. El nivel de los 32 chunks siempre es uno solo
+function vdPista(lv, inf, tope) {                                // tope: cuánto puede variar la grilla. El nivel de los 32 chunks siempre es uno solo, y ningún camino cruza la pista
   var f = [], i, j; for (i = 0; i < 2; i++) for (j = 0; j < 4; j++) { f.push(['apocalypse:aerodromo_' + i + '_' + j, i * 2, j * 2]); if (vdMulti(lv, f[f.length - 1][0]) == null) return null }
-  return (x, z) => { var lo = 999, hi = 0, a; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) { a = vdCelda('alto', x + i, z + j); lo = Math.min(lo, a); hi = Math.max(hi, a); if (hi - lo >= tope) return false } return vdAfuera(lv, inf, x, z, 4, 8, false) && vdParejo(inf, x, z, 4, 8, null, false) && f.map(q => [q[0], x + q[1], z + q[2]]) }
+  return (x, z) => { var lo = 999, hi = 0, a; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) { a = vdCelda('alto', x + i, z + j); lo = Math.min(lo, a); hi = Math.max(hi, a); if (hi - lo >= tope) return false } return vdAfuera(lv, inf, x, z, 4, 8, false) && vdParejo(inf, x, z, 4, 8, null, false) && [32, 96].every(q => vlLejos(VD.r.caminos, x * 16 + 32, z * 16 + q, 50)) && f.map(q => [q[0], x + q[1], z + q[2]]) }
 }
-// Sin sitio a 16 chunks se busca hasta 70: primero tan parejo como cerca, después con más desnivel en la grilla
-function vdAerodromoLejos(lv, inf, l) { var a = vdPista(lv, inf, 7), b = vdPista(lv, inf, 12); return a ? [vdBuscaLejos(l, 17, 70, a, 4, 8), vdBuscaLejos(l, 0, 70, b, 4, 8)] : [] }
+// Sin sitio a 16 chunks se busca hasta 70 igual de parejo, y después hasta 130 con más desnivel en la grilla
+function vdAerodromoLejos(lv, inf, l) { var a = vdPista(lv, inf, 7), b = vdPista(lv, inf, 12); return a ? [vdBuscaLejos(l, 17, 70, a, 4, 8), vdBuscaLejos(l, 0, 130, b, 4, 8)] : [] }
 // La prisión necesita una manzana doble de ciudad. Sin ella a 16 chunks: una libre hasta 60, y si no hay, se funda una ciudad chica, también hasta 60
 function vdPrisionLejos(lv, inf, l) {
   var ca = vdPerfil(lv).getStreetPlanner(), id = VALLE_REF.edificios[l.q], m = vdMulti(lv, id), o = [], w, d, r; if (!ca || m == null) return o
