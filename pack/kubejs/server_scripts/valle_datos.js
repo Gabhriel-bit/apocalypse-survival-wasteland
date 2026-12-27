@@ -45,6 +45,7 @@ function vdEmpieza(server) {
       VD.fase = 'plano de Larkin'; vdLarkin(C, lv, inf) },
     () => { VD.fase = 'edificios'; C.luego(VD.r.lugares.map(l => () => vdReserva(lv, inf, l))) },
     () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && !l.f && !l.real && !l.p && inf) C.luego(vdPuertoLejos(lv, l)) }) },
+    () => { VD.r.lugares.forEach(l => { if (!l.f && !l.real && !l.p && inf && (l.q == 'airfield' || l.q == 'prison')) C.luego(l.q == 'airfield' ? vdAerodromoLejos(lv, inf, l) : vdPrisionLejos(lv, inf, l)) }) },
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
     C.cuida('town buildings', () => { vdPropias(C, lv, inf) }),
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
@@ -420,14 +421,31 @@ function vdMuseo(lv, ca, l, w, d, cabe) {
 function vdOcupa(f, w, d) { for (var i = -1; i <= w; i++) for (var j = -1; j <= d; j++) VD.usados[(f[1] + i) + ',' + (f[2] + j)] = 1 }
 // del sitio pedido hacia afuera, en anillos. prueba devuelve las piezas [id, cx, cz] o falso; la primera que sirve queda reservada
 function vdBusca(l, R, prueba, w, d, desde) {                    // desde: los anillos de más adentro ya se miraron
-  var bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16), r, a, b, f, i, j
+  var bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16), r, a, b, f
   for (r = desde || 0; r <= R; r++) for (a = -r; a <= r; a++) for (b = -r; b <= r; b++) {
     if (Math.max(Math.abs(a), Math.abs(b)) != r) continue
     f = prueba(bx + a, bz + b); if (!f) continue
-    for (i = -1; i <= w; i++) for (j = -1; j <= d; j++) VD.usados[(bx + a + i) + ',' + (bz + b + j)] = 1
-    l.f = f[0]; if (f.length > 1) l.fs = f; l.x = (bx + a) * 16 + w * 8; l.z = (bz + b) * 16 + d * 8; return true
+    vdToma(l, f, bx + a, bz + b, w, d); return true
   }
   return false
+}
+function vdToma(l, f, x, z, w, d) {
+  for (var i = -1; i <= w; i++) for (var j = -1; j <= d; j++) VD.usados[(x + i) + ',' + (z + j)] = 1
+  l.f = f[0]; if (f.length > 1) l.fs = f; l.x = x * 16 + w * 8; l.z = z * 16 + d * 8
+}
+// lo mismo para buscar lejos, de a 4 ms por paso: son miles de sitios y en uno solo trabaría el juego. Nunca fuera del valle dibujado en el papel
+function vdBuscaLejos(l, desde, R, prueba, w, d) {
+  var r = desde, a = -r, b = -r, bx = Math.floor(l.x / 16), bz = Math.floor(l.z / 16)
+  return () => {
+    var t = vdNanos(), f, x, z; if (l.f) return true
+    while (r <= R) {
+      x = bx + a; z = bz + b; f = Math.max(Math.abs(x), Math.abs(x + w)) <= 292 && Math.max(Math.abs(z), Math.abs(z + d)) <= 192 && prueba(x, z); if (f) { vdToma(l, f, x, z, w, d); return true }
+      if (b >= r) { b = -r; a++ } else b = Math.abs(a) == r ? b + 1 : r
+      if (a > r) { r++; a = -r; b = -r }
+      if (vdNanos() - t > 4e6) return false
+    }
+    return true
+  }
 }
 function vdCelda(k, cx, cz) { return VD.g ? VD.g[k][vlIndice(VD.g, cx * 16 + 8, cz * 16 + 8)] : 0 }
 // un tren o una autopista por debajo recorta los sótanos
@@ -451,14 +469,24 @@ function vdOrilla(x, z, w, d, k) {
   return true
 }
 // el aeródromo son ocho piezas de 2 x 2 al mismo nivel. La grilla de alturas descarta lo quebrado antes de preguntar chunk por chunk
-function vdAerodromo(lv, inf, l) {
-  var f = [], i, j; for (i = 0; i < 2; i++) for (j = 0; j < 4; j++) { f.push(['apocalypse:aerodromo_' + i + '_' + j, i * 2, j * 2]); if (vdMulti(lv, f[f.length - 1][0]) == null) return }
-  vdBusca(l, 16, (x, z) => { var lo = 999, hi = 0, a; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) { a = vdCelda('alto', x + i, z + j); lo = Math.min(lo, a); hi = Math.max(hi, a) } return hi - lo < 7 && vdAfuera(lv, inf, x, z, 4, 8, false) && vdParejo(inf, x, z, 4, 8, null, false) && f.map(q => [q[0], x + q[1], z + q[2]]) }, 4, 8)
+function vdAerodromo(lv, inf, l) { var f = vdPista(lv, inf, 7); if (f) vdBusca(l, 16, f, 4, 8) }
+function vdPista(lv, inf, tope) {                                // tope: cuánto puede variar la grilla. El nivel de los 32 chunks siempre es uno solo, y ningún camino cruza la pista
+  var f = [], i, j; for (i = 0; i < 2; i++) for (j = 0; j < 4; j++) { f.push(['apocalypse:aerodromo_' + i + '_' + j, i * 2, j * 2]); if (vdMulti(lv, f[f.length - 1][0]) == null) return null }
+  return (x, z) => { var lo = 999, hi = 0, a; for (i = 0; i < 4; i++) for (j = 0; j < 8; j++) { a = vdCelda('alto', x + i, z + j); lo = Math.min(lo, a); hi = Math.max(hi, a); if (hi - lo >= tope) return false } return vdAfuera(lv, inf, x, z, 4, 8, false) && vdParejo(inf, x, z, 4, 8, null, false) && [32, 96].every(q => vlLejos(VD.r.caminos, x * 16 + 32, z * 16 + q, 50)) && f.map(q => [q[0], x + q[1], z + q[2]]) }
+}
+// Sin sitio a 16 chunks se busca hasta 70 igual de parejo, y después hasta 130 con más desnivel en la grilla
+function vdAerodromoLejos(lv, inf, l) { var a = vdPista(lv, inf, 7), b = vdPista(lv, inf, 12); return a ? [vdBuscaLejos(l, 17, 70, a, 4, 8), vdBuscaLejos(l, 0, 130, b, 4, 8)] : [] }
+// La prisión necesita una manzana doble de ciudad. Sin ella a 16 chunks: una libre hasta 60, y si no hay, se funda una ciudad chica, también hasta 60
+function vdPrisionLejos(lv, inf, l) {
+  var ca = vdPerfil(lv).getStreetPlanner(), id = VALLE_REF.edificios[l.q], m = vdMulti(lv, id), o = [], w, d, r; if (!ca || m == null) return o
+  w = m.getDimX(); d = m.getDimZ(); o.push(vdBuscaLejos(l, 17, 60, (x, z) => { if (!vdManzana(ca, x, z, w, d)) return false; for (var i = 0; i < w; i++) for (var j = 0; j < d; j++) if (!vdLibre(lv, inf, x + i, z + j)) return false; return [[id, x, z]] }, w, d))
+  for (r = 17; r <= 60; r++) (r0 => { o.push(() => { if (!l.f) vdCiudadChica(lv, ca, l, id, w, d, null, r0, null, r0) }) })(r)
+  return o
 }
 // una pieza grande que no entra en la ciudad natural: se funda una ciudad fija chica en el sitio seco más cercano. Va guardada en el valle, porque el registro se arma de nuevo en cada apertura
-function vdCiudadChica(lv, ca, l, id, w, d, orilla, desde, tope) {  // orilla: el lado del puerto que mira al agua, medida chunk por chunk porque la grilla del papel es más gruesa que la costa; ahí la calle tiene que ser la del nivel 0
-  var R = 192, m = orilla ? 0 : 3, seco = (x, z) => { var i, j, a; if (orilla && (Math.max(Math.abs(x), Math.abs(x + w)) > 292 || Math.max(Math.abs(z), Math.abs(z + d)) > 192 || !vdOrilla(x, z, w, d, orilla))) return false; for (i = -m; i < w + m; i++) for (j = -m; j < d + m; j++) { a = orilla ? VD.mira.crudo((x + i) * 16 + 8, (z + j) * 16 + 8) : vdCelda('alto', x + i, z + j); if ((!orilla && vdCelda('agua', x + i, z + j)) || a < 60 || a > (orilla ? tope || 74 : 130) || VD.usados[(x + i) + ',' + (z + j)]) return false } for (i = 0; i < w; i++) for (j = 0; j < d; j++) if (vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true }
-  if (!VD.g || !vdBusca(l, orilla ? desde + 8 : 16, (x, z) => vdManzana(ca, x, z, w, d, orilla) && seco(x, z) && [[id, x, z]], w, d, desde)) return false
+function vdCiudadChica(lv, ca, l, id, w, d, orilla, desde, tope, hasta) {  // orilla: el lado del puerto que mira al agua, medida chunk por chunk porque la grilla del papel es más gruesa que la costa; ahí la calle tiene que ser la del nivel 0
+  var R = 192, m = orilla ? 0 : 3, seco = (x, z) => { var i, j, a; if ((orilla || hasta) && (Math.max(Math.abs(x), Math.abs(x + w)) > 292 || Math.max(Math.abs(z), Math.abs(z + d)) > 192 || orilla && !vdOrilla(x, z, w, d, orilla))) return false; for (i = -m; i < w + m; i++) for (j = -m; j < d + m; j++) { a = orilla ? VD.mira.crudo((x + i) * 16 + 8, (z + j) * 16 + 8) : vdCelda('alto', x + i, z + j); if ((!orilla && vdCelda('agua', x + i, z + j)) || a < 60 || a > (orilla ? tope || 74 : 130) || VD.usados[(x + i) + ',' + (z + j)]) return false } for (i = 0; i < w; i++) for (j = 0; j < d; j++) if (vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true }
+  if (!VD.g || !vdBusca(l, hasta || (orilla ? desde + 8 : 16), (x, z) => vdManzana(ca, x, z, w, d, orilla) && seco(x, z) && [[id, x, z]], w, d, desde)) return false
   var q = [ 'apocalypse:valle_' + l.id, l.f[1] + (w >> 1), l.f[2] + (d >> 1), R, 'apocalypse:larkin_suburb'], g = VD.g, n, x, z; VD.r.fijas = (VD.r.fijas || []).concat([q])
   for (n = 0; n < g.ciudad.length; n++) { x = (n % g.nx) * g.paso + g.x0; z = Math.floor(n / g.nx) * g.paso + g.z0; if (!g.agua[n] && vlDist([x, z], [q[1] * 16 + 8, q[2] * 16 + 8]) < R * 0.92) g.ciudad[n] = 1 }   // el papel también la muestra
   return true
