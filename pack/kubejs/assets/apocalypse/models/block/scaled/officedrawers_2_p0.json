@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/office_drawers1"},"transform":{"origin":"corner","translation":[0.2265,0.0,0.317],"scale":[0.547,0.683,0.683]},"children":{"a":{"parent":"doomsday_decoration:block/parts/officedrawers_2_p0"}}}

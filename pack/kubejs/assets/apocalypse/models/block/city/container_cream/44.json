@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/chapa_crema","1":"apocalypse:block/city/cont_puerta_0","particle":"apocalypse:block/city/chapa_crema"},"elements":[{"from":[0.0,0.0,15.6],"to":[11.5,16.0,16.0],"faces":{"north":{"uv":[0,4.966,4.718,10.483],"texture":"#1"},"east":{"uv":[12.0,4.966,16,10.483],"texture":"#0"}}}]}

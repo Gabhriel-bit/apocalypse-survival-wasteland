@@ -123,7 +123,7 @@ ServerEvents.commandRegistry(event => {
       const pos = Arguments.BLOCK_POS.getResult(ctx, 'pos')
       const opt = IMachine.ofMachine(src.level, pos)
       if (!opt.isPresent()) {
-        src.sendFailure(Text.of('no MBD2 machine at ' + pos))
+        src.sendFailure(Text.of(Text.translate('apocalypse.avisos.no_mbd2_machine_at', global.TR(pos))))
         return 0
       }
       const m = opt.get()

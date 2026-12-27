@@ -1,0 +1,11 @@
+{
+ "parent": "kubejs:item/shield/riot_round",
+ "overrides": [
+  {
+   "predicate": {
+    "mekanismtools:blocking": 1
+   },
+   "model": "kubejs:item/shield/riot_round_blocking"
+  }
+ ]
+}

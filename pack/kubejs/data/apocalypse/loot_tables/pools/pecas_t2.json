@@ -17,17 +17,77 @@
                 "max": 3
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:time_check",
+                  "value": {
+                    "min": 336000
+                  }
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "nbt": "{Tags:[\"cap2_ok\"]}"
+                  }
+                }
+              ]
+            }
           ]
         },
         {
           "type": "minecraft:item",
           "name": "tfmg:steel_mechanism",
-          "weight": 2
+          "weight": 2,
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:time_check",
+                  "value": {
+                    "min": 960000
+                  }
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "nbt": "{Tags:[\"cap2_ok\"]}"
+                  }
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "minecraft:item",
           "name": "create:precision_mechanism",
-          "weight": 2
+          "weight": 2,
+          "conditions": [
+            {
+              "condition": "minecraft:any_of",
+              "terms": [
+                {
+                  "condition": "minecraft:time_check",
+                  "value": {
+                    "min": 960000
+                  }
+                },
+                {
+                  "condition": "minecraft:entity_properties",
+                  "entity": "this",
+                  "predicate": {
+                    "nbt": "{Tags:[\"cap2_ok\"]}"
+                  }
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "minecraft:item",

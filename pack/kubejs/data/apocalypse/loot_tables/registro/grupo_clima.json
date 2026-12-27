@@ -1,0 +1,140 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:snow_boots",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:snow_chestplate",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:snow_helmet",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:snow_leggings",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:desert_boots",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:desert_chestplate",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:desert_helmet",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:desert_leggings",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:heating_coat_1",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:cooling_coat_1",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

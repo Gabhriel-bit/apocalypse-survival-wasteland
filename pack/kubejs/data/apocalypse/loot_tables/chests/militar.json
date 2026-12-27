@@ -107,8 +107,13 @@
           "weight": 1
         },
         {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/radio",
+          "weight": 1
+        },
+        {
           "type": "minecraft:empty",
-          "weight": 10
+          "weight": 9
         }
       ]
     }

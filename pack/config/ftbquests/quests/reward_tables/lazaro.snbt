@@ -1,7 +1,7 @@
 {
 	id: "0C4721BEE9A3DDA3"
 	loot_size: 1
-	order_index: 7
+	order_index: 6
 	rewards: [
 		{ item: { Count: 1b, id: "kubejs:vacina_prototipo" }, count: 2, weight: 3.0f }
 		{ item: { Count: 1b, id: "kubejs:antigeno_lazaro" }, count: 4, weight: 3.0f }
@@ -11,5 +11,5 @@
 		{ item: { Count: 1b, id: "legendarysurvivaloverhaul:medkit" }, count: 2, weight: 2.0f }
 		{ item: { Count: 1b, id: "apotheosis:epic_material" } }
 	]
-	title: "Project Lazarus supplies"
+	title: "{apocalypse.quest.reward.lazaro.title}"
 }

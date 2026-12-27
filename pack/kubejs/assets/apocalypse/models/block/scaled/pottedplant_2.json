@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/potted_plant2"},"transform":{"origin":"corner","translation":[0.164,0.0,0.1575],"scale":[0.672,0.667,0.685]},"children":{"a":{"parent":"doomsday_decoration:block/pottedplant_2"}}}

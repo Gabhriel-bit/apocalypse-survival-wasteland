@@ -1,0 +1,45 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bowl",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glass_bottle",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:stick",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "voidlessframework:used_can",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "voidlessframework:empty_can",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:iron_cup",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:flower_pot",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

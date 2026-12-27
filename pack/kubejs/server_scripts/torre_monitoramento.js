@@ -920,14 +920,14 @@ MBDMachineEvents.onOpenUI(TMS.ID, e => {
   var ev = e.getEvent()
   if (tmsPode(ev.machine, ev.player)) return
   ev.setCanceled(true)
-  ev.player.tell(Text.of('§cThis tower belongs to ' + tmsDonoNome(ev.machine) + ' (only the owner and their team can open it).'))
+  ev.player.tell(Text.of(Text.translate('apocalypse.torre.this_tower_belongs_to_only_the', global.TR(tmsDonoNome(ev.machine)))))
 })
 
 BlockEvents.broken(TMS.ID, e => {
   var opt = $TIMachine.ofMachine(e.level, e.block.pos)
   if (!opt.isPresent()) return
   if (tmsPode(opt.get(), e.player)) return
-  e.player.tell(Text.of('§cThis tower belongs to ' + tmsDonoNome(opt.get()) + ' (only the owner and their team can break it).'))
+  e.player.tell(Text.of(Text.translate('apocalypse.torre.this_tower_belongs_to_only_the_2', global.TR(tmsDonoNome(opt.get())))))
   e.cancel()
 })
 
@@ -1087,7 +1087,7 @@ ServerEvents.commandRegistry(event => {
         var src = ctx.source
         var pos = Arguments.BLOCK_POS.getResult(ctx, 'pos')
         var opt = $TIMachine.ofMachine(src.level, pos)
-        if (!opt.isPresent()) { src.sendFailure(Text.of('no tower at ' + pos)); return 0 }
+        if (!opt.isPresent()) { src.sendFailure(Text.of(Text.translate('apocalypse.torre.no_tower_at', global.TR(pos)))); return 0 }
         var m = opt.get()
         var rt = tmsRt(m)
         var cfg = tmsCfg(m)

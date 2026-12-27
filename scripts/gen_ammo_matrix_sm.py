@@ -230,7 +230,7 @@ def definition():
     return {
         'id': MACHINE_ID,
         'blockProperties': {
-            'rotationState': 'NON_Y_AXIS', 'useAO': Byte(1), 'hasCollision': Byte(1), 'canOcclude': Byte(1),
+            'rotationState': 'NON_Y_AXIS', 'useAO': Byte(1), 'hasCollision': Byte(1), 'canOcclude': Byte(0),
             'destroyTime': Float(3.5), 'explosionResistance': Float(6.0),
         },
         'itemProperties': {},

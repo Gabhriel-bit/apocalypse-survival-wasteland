@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/carton"},"transform":{"origin":"corner","translation":[0.2,0.0,0.22],"scale":[0.6,0.64,0.56]},"children":{"a":{"parent":"apocalypse:block/searched/plasticbox_4"}}}

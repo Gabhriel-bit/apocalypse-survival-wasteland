@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/espuma"},"transform":{"origin":"corner","translation":[0.1415,0.0,0.113],"scale":[0.717,0.71,0.887]},"children":{"a":{"parent":"apocalypse:block/searched/sofa_2"}}}

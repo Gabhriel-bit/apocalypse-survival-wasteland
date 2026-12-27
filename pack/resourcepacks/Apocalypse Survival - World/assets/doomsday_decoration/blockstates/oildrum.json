@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/oildrum"},"facing=east":{"model":"apocalypse:block/scaled/oildrum","y":90},"facing=south":{"model":"apocalypse:block/scaled/oildrum","y":180},"facing=west":{"model":"apocalypse:block/scaled/oildrum","y":270}}}
