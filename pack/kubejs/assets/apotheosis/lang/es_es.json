@@ -519,5 +519,9 @@
   "itemGroup.apotheosis.ench": "Apotheosis: módulo de encantamientos",
   "config.jade.plugin_apotheosis.spawner": "Apotheosis: módulo de generadores",
   "config.jade.plugin_apotheosis.ench": "Apotheosis: módulo de encantamientos",
-  "config.jade.plugin_apotheosis.adventure": "Apotheosis: módulo de aventura"
+  "config.jade.plugin_apotheosis.adventure": "Apotheosis: módulo de aventura",
+  "advancements.apotheosis.enchantment.desc": "Consigue un banco de electrónica y comienza a revelar el misterio.",
+  "advancements.apotheosis.infuse_seashelf.desc": "Consigue una Librería Oceánica Infundida en el Banco de Electrónica.",
+  "advancements.apotheosis.infuse_hellshelf.desc": "Consigue una Librería Infernal Infundida en el Banco de Electrónica.",
+  "info.apotheosis.enchanting": "Los bancos de electrónica ahora pueden superar el nivel 30. Algunos encantamientos solo pueden aparecer después del nivel 30."
 }

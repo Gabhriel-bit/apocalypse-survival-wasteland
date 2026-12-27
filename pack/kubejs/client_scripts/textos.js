@@ -7,8 +7,5 @@ global.TS = x => {
   if (l != TXTC.idioma || TXTC.n > 3000) { TXTC.idioma = l; TXTC.cache = {}; TXTC.n = 0 }
   if (TXTC.cache[s] !== undefined) return TXTC.cache[s]
   TXTC.n++
-  var r = global.TXT.busca(s), t = s
-  if (r != null && TXTC.I18n.exists(r[1])) { t = String(TXTC.Lingua.getInstance().getOrDefault(r[1])); r[2].forEach((a, i) => { t = t.split('%' + (i + 1) + '$s').join(global.TS(a)) }); t = r[0] + t.replace(/%%/g, '%') }
-  else if (r == null && s.indexOf(' §8· ') > 0) { var i = s.indexOf(' §8· '); t = global.TS(s.substring(0, i)) + global.TS(s.substring(i)) }      // un renglon armado de partes: cada una tiene su clave
-  return TXTC.cache[s] = t
+  return TXTC.cache[s] = String(global.TXT.arma(s, k => TXTC.I18n.exists(k) ? TXTC.Lingua.getInstance().getOrDefault(k) : null))      // String(): lo armado con + es ConsString y el LDLib espera String
 }

@@ -39,7 +39,7 @@ intSuite('smoke_larkin', c => [
     c.igual('dos camas a la vista', n, 4); c.ok('premio una vez', intConta(c.v.a, 'minecraft:white_wool') == 6, intConta(c.v.a, 'minecraft:white_wool'))
   }],
   [0, () => { intDia(c.server, 3, 15000) }],
-  [420, () => { c.ok('duermen en sus camas', ipPose('ruth') == 'sleep' && ipPose('caleb') == 'sleep', ipPose('ruth') + ' ' + ipPose('caleb')) }],
+  [420, () => { c.ok('duermen en sus camas', ipPose('ruth') == 'sleep' && ipPose('caleb') == 'sleep', ipPose('ruth') + ' ' + ipPose('caleb') + ' ' + ['ruth', 'caleb'].map(k => { var v = PS.vivos[k], q = PS.dato(c.server, k); return k + ' en ' + (v ? [v.e.x, v.e.y, v.e.z].map(n => Number(n).toFixed(1)).join(',') : '-') + ' cama ' + q.cama + ' lugar ' + q.c }).join(' | ')) }],
   [0, () => { ismFin(c, ['isma']) }]
 ])
 intSuite('smoke_casa', c => [
