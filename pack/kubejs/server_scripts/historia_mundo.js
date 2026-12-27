@@ -155,7 +155,7 @@ function hwMira(server, id) {
   }
   if (q) return { x: Math.round(q.x), z: Math.round(q.z), hay: !!q.f, zf: q.f ? Math.round(q.f[2] * 16 + (q.z - q.f[2] * 16) * 2 + 2) : 0 }
   // el valle no le encontró sitio: va en un anillo alrededor del inicio, siempre el mismo
-  sp = server.overworld().getSharedSpawnPos(); a = 0; for (i = 0; i < id.length; i++) a = (a * 31 + id.charCodeAt(i)) % 360
+  sp = server.overworld().getSharedSpawnPos(); a = 0; for (i = 0; i < id.length; i++) a = (a * 31 + id.codePointAt(i)) % 360
   r = { x: Math.round(Number(sp.getX()) + 420 * Math.cos(a / 57.2958)), z: Math.round(Number(sp.getZ()) + 420 * Math.sin(a / 57.2958)), hay: false }
   console.warn('[Historia] el valle no tiene sitio para ' + id + ': marcador simple en ' + r.x + ', ' + r.z)
   return r
@@ -165,7 +165,7 @@ global.histLugar = (server, id) => {
   var l = HWM.lugares[id], t = hwLee(server, 'l:' + id), q, r
   if (!l) return null
   if (l.muro) return String(HWM.mundo(hwCtxMundo(server)).d.muro) == 'si' ? { x: Number(server.persistentData.getInt('apoc_am_x')), z: Number(server.persistentData.getInt('apoc_am_z')), hay: true } : null
-  if (t != '') {
+  if (t != '' && t.indexOf('NaN') < 0) {                                            // hubo mundos que guardaron 'NaN,NaN': se calcula de nuevo
     q = t.split(','); r = { x: Number(q[0]), z: Number(q[1]), hay: q[2] == '1', zf: Number(q[3]) }
     if (!r.hay && typeof VD != 'undefined' && VD.C) return null                    // sin edificio, y el valle se está calculando: puede que sí lo tenga
     if (r.hay || !hwCorrige(server, id, r)) return HW.luz[id] = r
