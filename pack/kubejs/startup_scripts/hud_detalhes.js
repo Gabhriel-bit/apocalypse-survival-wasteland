@@ -61,7 +61,7 @@ function rstEtiqueta() {      // baú de saque ainda fechado: o Jade avisa "Inve
   R = Java.loadClass('snownee.jade.impl.WailaClientRegistration').INSTANCE; I = Java.loadClass('snownee.jade.api.Identifiers').UNIVERSAL_ITEM_STORAGE
   R.addTooltipCollectedCallback(0, (caixa, alvo) => { if (global.HUD_DETALHES && alvo.getServerData().getBoolean('Loot')) caixa.remove(I) })
   R.addRayTraceCallback(0, (mira, alvo, original) => {
-    try { if (global.HUD_DETALHES && alvo != null && rstDePe(alvo.getTarget())) return null } catch (e) { rstErro('gente de pe', e) }
+    try { if (global.HUD_DETALHES && alvo != null && rstDePe(alvo.getTarget())) return null } catch (e) { rstErro('standing people', e) }
     return alvo
   })
   R.tooltipCollectedCallback.sort(); R.rayTraceCallback.sort()      // o Jade fecha as listas ao carregar: sem isto o que entra depois não vale
