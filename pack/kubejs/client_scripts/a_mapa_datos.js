@@ -92,4 +92,19 @@ function mdHueco(p, w, h, d, cajas, dentro) {
     if (v < m) { m = v; b = [o[0], o[1] + h / 2] }
   }); return b
 }
-if (typeof module !== 'undefined') module.exports = { mdVia: mdVia, mdMugre: mdMugre, mdColor: mdColor, mdCola: mdCola, mdJunta: mdJunta, mdAbre: mdAbre, mdMundo: mdMundo, mdTrazo: mdTrazo, mdAzul: mdAzul, mdCasas: mdCasas, mdLomas: mdLomas, mdCorta: mdCorta }
+// Dónde va cada nombre del plano de Larkin, sin pisar un rótulo, un ícono, una nota ni otro nombre. Todo en medidas de la hoja.
+// k: el pueblo; o: su centro en la hoja; K: hoja por bloque; h: alto de una línea; cajas: lo que ya está impreso, [x, y, w, h]
+// calles: [ancho, de oeste a este, bloque]. Van a la izquierda del pueblo o arriba y giradas; si ahí no entran, del otro lado. edificios: [ancho, x, z, alto]. El que no entra no se dibuja
+// devuelve [calles, edificios], cada uno con [x, y] del comienzo y la mitad de la línea, o null
+function mdPlano(k, o, K, h, cajas, calles, edificios) {
+  var x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, us = cajas.slice(), a = 16 * K, libre = b => { if (us.some(r => b[0] < r[0] + r[2] && b[0] + b[2] > r[0] && b[1] < r[1] + r[3] && b[1] + b[3] > r[1])) return false; us.push(b); return true }
+  k.m.forEach(m => { if (m[3] == 'suelta') return; var x = (m[1] - k.c[0]) * 16 - 8, z = (m[2] - k.c[1]) * 16 - 8; x0 = Math.min(x0, x); z0 = Math.min(z0, z); x1 = Math.max(x1, x + m[5] * 16); z1 = Math.max(z1, z + m[6] * 16) })
+  x0 = o[0] + x0 * K; x1 = o[0] + x1 * K; z0 = o[1] + z0 * K; z1 = o[1] + z1 * K
+  var c = calles.map(s => {
+    var w = s[0], y = o[1] + s[2] * K, x = o[0] + s[2] * K
+    if (s[1]) { if (y < z0 - 20 * K || y > z1 + 20 * K) return null; return libre([x0 - a - w, y - h / 2, w, h]) ? [x0 - a - w, y] : libre([x1 + a, y - h / 2, w, h]) ? [x1 + a, y] : null }
+    if (x < x0 - 20 * K || x > x1 + 20 * K) return null; return libre([x - h / 2, z0 - a - w, h, w]) ? [x, z0 - a] : libre([x - h / 2, z1 + a, h, w]) ? [x, z1 + a + w] : null
+  })
+  return [c, edificios.map(s => { var x = o[0] + s[1] * K - s[0] / 2, y = o[1] + s[2] * K, r = null; [0, s[3], -s[3], 2 * s[3], -2 * s[3]].forEach(d => { if (!r && libre([x, y + d - s[3] / 2, s[0], s[3]])) r = [x, y + d] }); return r })]
+}
+if (typeof module !== 'undefined') module.exports = { mdPlano: mdPlano, mdVia: mdVia, mdMugre: mdMugre, mdColor: mdColor, mdCola: mdCola, mdJunta: mdJunta, mdAbre: mdAbre, mdMundo: mdMundo, mdTrazo: mdTrazo, mdAzul: mdAzul, mdCasas: mdCasas, mdLomas: mdLomas, mdCorta: mdCorta }
