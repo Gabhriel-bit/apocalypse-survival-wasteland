@@ -48,3 +48,19 @@ test('a armadilha em forma de forno fica igual ao forno apagado que imita', () =
 test('o véu translúcido não vai em paredes inteiras', () => {
   for (const f of WORN.filter(f => /^(planking|wallpaper|blackandwhite)/.test(f))) assert.ok(!fs.readFileSync(`${K}/models/block/worn/${f}`, 'utf8').includes('translucent'), f)
 })
+// as nossas texturas saem sem filtro de linha: dá para ler os pontos direto
+const pontos = f => { const b = fs.readFileSync(f), l = b.readUInt32BE(16), p = []; let i = 8, d = []; while (i < b.length) { const n = b.readUInt32BE(i); if (b.toString('latin1', i + 4, i + 8) === 'IDAT') d.push(b.subarray(i + 8, i + 8 + n)); i += n + 12 } const r = require('zlib').inflateSync(Buffer.concat(d)); for (let y = 0; y < l; y++) for (let x = 0; x < l; x++) { const o = y * (l * 4 + 1) + 1 + x * 4; p.push((.2126 * r[o] + .7152 * r[o + 1] + .0722 * r[o + 2]) / 255) } return p }
+const media = v => v.reduce((a, b) => a + b, 0) / v.length
+test('as paredes gastas não escurecem o cômodo: luz perto da original e tábua branca com pouca tinta caída, em seis desenhos', () => {
+  const T = `${K}/textures/block/worn`, orig = { paper_wall_stripe: .712, paper_wall_lozenge: .546, paper_wall_sprig: .756 }
+  for (const [n, o] of Object.entries(orig)) { const m = media([1, 2, 3, 4, 5, 6].map(i => media(pontos(`${T}/${n}_${i}.png`)))); assert.ok(m > o * .75, `${n}: ${m.toFixed(3)} de ${o}`) }
+  const P = [1, 2, 3, 4, 5, 6].map(i => pontos(`${T}/siding_white_${i}.png`)); assert.ok(media(P.map(media)) > .53)
+  assert.equal(new Set(P.map(p => p.join())).size, 6)
+  // fora da sombra entre tábuas (última linha de cada 8), ponto escuro é madeira à vista
+  const caida = P.map(p => media(p.filter((_, i) => (i >> 5) % 8 !== 7).map(v => +(v < .47)))); assert.ok(media(caida) > .06 && media(caida) < .17, caida.map(x => x.toFixed(2)).join())
+  for (const b of ['planking_0', 'planking_02', 'planking_1', 'planking_12', 'planking_22']) assert.equal(lista(Object.values(le(`${D}/${b}.json`).variants)[0]).length, 6, b)
+})
+test('a lixeira revistada continua azul e o sofá claro não leva a mancha dura', () => {
+  for (const m of lista(Object.values(le(`${K}/blockstates/searched_indoorgarbagebin.json`).variants)[0])) assert.match(JSON.stringify(modelo(m.model)), /worn\/bin_piece/, m.model)
+  for (const f of [`${D}/sofa.json`, `${D}/sofa_2.json`, `${K}/blockstates/searched_sofa.json`, `${K}/blockstates/searched_sofa_2.json`]) { const s = JSON.stringify(modelo(lista(Object.values(le(f).variants)[0])[2].model)); assert.match(s, /soil_light/, f); assert.ok(!/grime/.test(s), f) }
+})
