@@ -203,10 +203,6 @@ class Botin(unittest.TestCase):
             with open(os.path.join(DADOS, 'apocalypse', 'loot_tables', 'chests', tipo + '.json'), encoding='utf-8') as f:
                 self.assertIn('apocalypse:pools/radio', f.read())
 
-
-if __name__ == '__main__':
-    unittest.main()
-
     def test_predio_com_nome_de_comodo_so_tem_linha_por_comodo(self):
         """a linha geral de um prédio valeria também para o cômodo de mesmo nome nos outros prédios"""
         self.assertEqual([k for k in R['TABLA'] if k.split('|')[-1] in DOIS_SENTIDOS], [])
@@ -219,3 +215,7 @@ if __name__ == '__main__':
         """são nove espelhos juntos e cada um conta como armário de remédio: os nove valem um"""
         T = R['TABLA']
         self.assertLessEqual(T['botiquin|gimnasio.gimnasio']['cura'] * 9, T['botiquin']['cura'] * 1.1)
+
+
+if __name__ == '__main__':
+    unittest.main()
