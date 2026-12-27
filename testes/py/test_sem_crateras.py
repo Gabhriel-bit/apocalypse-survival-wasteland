@@ -21,6 +21,19 @@ class SemCrateras(unittest.TestCase):
         for n in ('larkin_center', 'larkin_suburb'):
             self.assertEqual(le('kubejs', 'data', 'apocalypse', 'lostcities', 'citystyles', n + '.json').get('explosionchance'), 0, n)
 
+    def test_nenhum_bioma_devolve_as_explosoes(self):
+        # no deserto, na selva e na neve o Lost Cities troca o estilo de cada chunk, também dentro de Larkin. Os estilos do lcmt herdam do comum
+        comum = le('kubejs', 'data', 'lcmt', 'lostcities', 'citystyles', 'citystyle_common.json')
+        self.assertEqual(comum.get('explosionchance'), 0)
+        mundo = le('kubejs', 'data', 'lostcities', 'lostcities', 'worldstyles', 'standard.json')
+        for n in [e['citystyle'] for e in mundo['citystyles']]:
+            dono, nome = n.split(':')
+            f = os.path.join(PACK, 'kubejs', 'data', dono, 'lostcities', 'citystyles', nome + '.json')
+            if os.path.exists(f):
+                self.assertEqual(le('kubejs', 'data', dono, 'lostcities', 'citystyles', nome + '.json').get('explosionchance'), 0, n)
+            else:
+                self.assertEqual(dono, 'lcmt', n + ': estilo de outro mod, sem saber se desliga as explosões')
+
 
 if __name__ == '__main__':
     unittest.main()
