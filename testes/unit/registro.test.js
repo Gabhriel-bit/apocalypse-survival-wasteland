@@ -29,6 +29,12 @@ test('nenhuma tabela passa de 1000 com nenhum fim de casa, e cada grupo tem o se
     }
   }
 })
+test('os móveis baixos dos prédios (moveis_medida.js) se revistam como os do mod', () => {
+  const s = fs.readFileSync(path.join(D, 'startup_scripts/moveis_medida.js'), 'utf8'), baixos = [...s.matchAll(/^  b\('(\w+)'/gm)].map(m => m[1])
+  assert.ok(baixos.length > 40)
+  for (const b of baixos) assert.equal(R.TIPO['apocalypse:low_' + b], R.TIPO['doomsday_decoration:' + b], b)
+  assert.equal(R.TIPO['apocalypse:low_desk'], 'escritorio')
+})
 test('uma casa saqueada dá menos, e a de um doente dá mais ataduras', () => {
   assert.ok(conta('heladera', '', '', 'saqueada', 'lata') < conta('heladera', '', '', 'caminaron', 'lata') / 2)
   assert.ok(conta('botiquin', '', '', 'enfermo', 'cura') > conta('botiquin', '', '', 'evacuada', 'cura') * 1.8)
