@@ -5,7 +5,8 @@ const DSM = { x: 1200, y: 200, z: 0 }
 function dsmId(c, i) { return String(c.level.getBlock(DSM.x + i, DSM.y, DSM.z).id) }
 function dsmPoe(c, i, id) { c.server.runCommandSilent('setblock ' + (DSM.x + i) + ' ' + DSM.y + ' ' + DSM.z + ' ' + id) }
 function dsmMao(p, id) { p.setItemInHand(INT_Mao.MAIN_HAND, Item.of(id)) }
-function dsmPerto(p, i) { intLeva(p, DSM.x + i, DSM.y, DSM.z + 2) }
+// a três blocos: alcança o móvel e não recolhe o que cai
+function dsmPerto(p, i) { intLeva(p, DSM.x + i, DSM.y, DSM.z + 3) }
 function dsmClica(c, p, i) {
   dsmPerto(p, i)
   p.gameMode.useItemOn(p, c.level, p.getMainHandItem(), INT_Mao.MAIN_HAND, new INT_Toque(new INT_Vec3(DSM.x + i + 0.5, DSM.y + 0.5, DSM.z + 1), INT_Dir.SOUTH, new INT_BlockPos(DSM.x + i, DSM.y, DSM.z), false))
@@ -58,8 +59,9 @@ intSuite('desarme', c => [
   }],
   [5, () => {
     c.igual('e quebrar o resto não dá nada', JSON.stringify(dsmChao(c, 0)), '{}')
-    // sair de perto corta
-    dsmClica(c, c.v.p, 10); c.igual('a mesa dos prédios começa', Object.keys(global.DES.obras).length, global.REGISTRO.TIPO['apocalypse:low_desk'] ? 0 : 1)
+    // sair de perto corta. A mesa dos prédios se revista: conta como já revistada
+    regGuarda(c.server).putBoolean('v' + regChave(c.level, DSM.x + 10, DSM.y, DSM.z), true)
+    dsmClica(c, c.v.p, 10); c.igual('a mesa dos prédios começa', Object.keys(global.DES.obras).length, 1)
     dsmPerto(c.v.p, 18)
   }],
   [20, () => {
@@ -96,7 +98,46 @@ intSuite('desarme', c => [
   [5, () => {
     var o = dsmChao(c, 0)
     c.ok('no golpe só caem pregos', o['minecraft:iron_nugget'] >= 1 && dsmSo(o, ['minecraft:iron_nugget']) == '', JSON.stringify(o))
-
+    // dois jogadores na mesma geladeira: só um leva o material
+    intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
+    dsmPoe(c, 0, 'doomsday_decoration:fridge_2')
+    dsmMao(c.v.p, 'immersiveengineering:screwdriver'); dsmMao(c.v.q, 'immersiveengineering:screwdriver')
+    dsmClica(c, c.v.p, 0); dsmClica(c, c.v.q, 0)
+    c.igual('os dois começam', Object.keys(global.DES.obras).length, 2)
+  }],
+  [200, () => {
+    var o = dsmChao(c, 0)
+    c.igual('a geladeira rende uma vez só', dsmId(c, 0) + ' ' + (o['create:iron_sheet'] || 0), 'apocalypse:wrecked_fridge 1')
+    c.igual('e o segundo para sem nada', Object.keys(global.DES.obras).length, 0)
+    intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
+    // placa: sai do lugar. Carro: agachado também desmonta, não vai inteiro. Cama do mapa: revistada, some a cama toda
+    dsmPoe(c, 0, 'doomsday_decoration:stop'); dsmClica(c, c.v.p, 0)
+    dsmPoe(c, 10, 'doomsday_decoration:discardredcar_2[facing=west]'); regGuarda(c.server).putBoolean('v' + regChave(c.level, DSM.x + 10, DSM.y, DSM.z), true)
+    dsmMao(c.v.q, 'create:wrench'); c.v.q.setShiftKeyDown(true); dsmClica(c, c.v.q, 10)
+  }],
+  [90, () => {
+    c.igual('a placa sai sem deixar resto', dsmId(c, 0), 'minecraft:air')
+    c.ok('e dá pregos', dsmChao(c, 0)['minecraft:iron_nugget'] >= 1, JSON.stringify(dsmChao(c, 0)))
+    intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
+    intDia(c.server, 1, 1000)
+    c.server.runCommandSilent('setblock ' + DSM.x + ' ' + DSM.y + ' ' + DSM.z + ' minecraft:red_bed[facing=north,part=foot]')
+    c.server.runCommandSilent('setblock ' + DSM.x + ' ' + DSM.y + ' ' + (DSM.z - 1) + ' minecraft:red_bed[facing=north,part=head]')
+    regGuarda(c.server).putBoolean('v' + regChave(c.level, DSM.x, DSM.y, DSM.z), true)
+    dsmMao(c.v.p, 'minecraft:shears'); dsmClica(c, c.v.p, 0)
+  }],
+  [260, () => {
+    c.v.q.setShiftKeyDown(false)
+    c.igual('o carro vira carcaça', dsmId(c, 10), 'apocalypse:stripped_car_2')
+    c.ok('e ninguém leva o carro no bolso', !dsmChao(c, 10)['doomsday_decoration:discardredcar_2'], JSON.stringify(dsmChao(c, 10)))
+    c.igual('a cama some inteira', dsmId(c, 0) + ' ' + String(c.level.getBlock(DSM.x, DSM.y, DSM.z - 1).id), 'apocalypse:wrecked_bed apocalypse:wrecked_bed')
+    c.igual('uma cama dá tábua e lã uma vez', dsmChao(c, 0)['minecraft:red_wool'] >= 1 && dsmChao(c, 0)['minecraft:red_wool'] <= 2, true)
+    // mão vazia no vidro: um terço das vezes corta. Vinte vidros
+    c.v.p.setHealth(20); c.v.vida = 20; c.v.cortes = 0
+    dsmMao(c.v.p, 'minecraft:air')
+    for (var i = 0; i < 20; i++) { dsmPoe(c, 30, 'minecraft:glass_pane'); c.v.p.setHealth(20); c.v.p.invulnerableTime = 0; dsmQuebra(c, c.v.p, 30); if (Number(c.v.p.getHealth()) < 20) c.v.cortes++ }
+    c.ok('quebrar vidro com a mão às vezes corta', c.v.cortes > 0 && c.v.cortes < 20, c.v.cortes + ' de 20')
+  }],
+  [5, () => {
     c.igual('nenhuma obra ficou presa', Object.keys(global.DES.obras).length, 0)
     intSai(c.server, 'BotDesmonta'); intSai(c.server, 'BotVizinho')
     intLimpa(c.level, DSM.x + 25, DSM.y, DSM.z, 40)

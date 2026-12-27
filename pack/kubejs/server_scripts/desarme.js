@@ -10,15 +10,18 @@
 (() => {
   const D = global.DESARME, RO = global.ROTO, ABRE = global.REGISTRO && global.REGISTRO.ABRE
   if (!RO || !ABRE) { console.warn('[desarme] falta ' + (RO ? 'registro_datos.js' : 'ruina_moveis.js') + ': móveis quebram como antes'); return }
-  // o que se revista e não está na lista dos restos usa o do seu tipo: carros, geladeiras de loja, máquinas
-  for (var idRev in global.REGISTRO.TIPO) if (!RO.DE[idRev] && D.TIPO[global.REGISTRO.TIPO[idRev]]) RO.DE[idRev] = D.TIPO[global.REGISTRO.TIPO[idRev]]
+  // o que não está na lista dos restos usa o do seu tipo (carros, máquinas) ou o da tabela RUA. SEM: os que não deixam resto
+  const SEM = {}
+  function liga(i, r) { if (RO.DE[i] || SEM[i]) return; if (D.DA[r].mat) SEM[i] = r; else RO.DE[i] = r }
+  for (var idRua in D.RUA) liga(idRua, D.RUA[idRua])
+  for (var idRev in global.REGISTRO.TIPO) if (D.TIPO[global.REGISTRO.TIPO[idRev]]) liga(idRev, D.TIPO[global.REGISTRO.TIPO[idRev]])
   // o móvel revistado deixa o mesmo resto que o fechado
-  Object.keys(RO.DE).forEach(i => { if (ABRE[i] && !RO.DE[ABRE[i]]) RO.DE[ABRE[i]] = RO.DE[i] })
+  ;[RO.DE, SEM].forEach(m => Object.keys(m).forEach(i => { if (ABRE[i] && !m[ABRE[i]]) m[ABRE[i]] = m[i] }))
   const TFTB = (() => { try { return Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI') } catch (e) { return null } })()
   const UUIDJ = Java.loadClass('java.util.UUID'), POS = Java.loadClass('net.minecraft.core.BlockPos'), REGS = Java.loadClass('net.minecraft.core.registries.Registries')
   const DES = global.DES = { obras: {}, rotos: 0 }, PASO = 5
 
-  DES.resto = id => RO.DE[id] || null
+  DES.resto = id => RO.DE[id] || SEM[id] || null
   // revistado (searched_) ou na altura dos prédios (low_) -> o bloco do mod
   DES.original = id => id.startsWith('apocalypse:') ? 'doomsday_decoration:' + id.slice(11).replace(/^searched_/, '').replace(/^low_/, '') : id
   DES.herramienta = id => id == 'minecraft:air' ? 'mano' : D.HERR[id] || null
@@ -61,10 +64,13 @@
   }
   // animação, partículas, som e troca pelo resto: global.rotura (ruina_quebra.js). Sem ela só troca o bloco
   // o último dado é a quantos blocos os zumbis ouvem: o som chega à mesma distância
-  function paso(b, n, resto, ruido) { return !!(global.rotura && global.rotura.paso(b.level, b.x, b.y, b.z, n, RO.MATERIAL[resto], D.RUIDO[ruido].r)) }
+  function paso(b, n, resto, ruido) {
+    if (D.DA[resto].mat) { if (global.roturaSonido) global.roturaSonido(b.level, b.x, b.y, b.z, n, D.DA[resto].mat, D.RUIDO[ruido].r); return false }
+    return !!(global.rotura && global.rotura.paso(b.level, b.x, b.y, b.z, n, RO.MATERIAL[resto], D.RUIDO[ruido].r))
+  }
   DES.deja = (b, resto, ruido) => {
     var p = b.properties, f = p && p.containsKey('facing') ? String(p.get('facing')) : 'north'
-    if (!paso(b, 3, resto, ruido)) b.set('apocalypse:' + resto, { facing: f }, 18)
+    if (!paso(b, 3, resto, ruido)) D.DA[resto].mat ? b.set('minecraft:air') : b.set('apocalypse:' + resto, { facing: f }, 18)
     DES.rotos++
   }
   // a ferramenta gasta conforme o tempo: um ponto a cada dois segundos
@@ -105,11 +111,13 @@
   }
   function toca(e) {
     if (String(e.hand) != 'MAIN_HAND' || e.player.isFake()) return
-    var b = e.block, id = String(b.id), resto = DES.resto(id), item = String(e.player.mainHandItem.id), h = DES.herramienta(item), u = String(e.player.uuid), g = regGuarda(e.server), k = regChave(b.level, b.x, b.y, b.z)
+    var b = regPe(e.block), id = String(b.id), resto = DES.resto(id), item = String(e.player.mainHandItem.id), h = DES.herramienta(item), u = String(e.player.uuid), g = regGuarda(e.server), k = regChave(b.level, b.x, b.y, b.z)
     if (!h || h == 'mano' && D.DA[resto].h.indexOf('mano') < 0) return
     if (global.REGISTRO.TIPO[id] && !g.contains('p' + k) && !g.contains('v' + k)) return   // primeiro se revista: quem atende é registro.js
+    // cama, estante e vidro de um jogador, e qualquer cama de noite: o clique é o do Minecraft
+    if (id.startsWith('minecraft:') && (regEhDeJogador(b.level, b.x, b.y, b.z, id) || REG_CAMA.test(id) && regHoraDeDormir(b.level))) return
     if (regCaja(b.level, b.x, b.y, b.z, null)) return                                  // ainda tem coisa dentro
-    var leva = e.player.shiftKeyDown && DES.original(id).startsWith('doomsday_decoration:'), pl = DES.plan(resto, h, DES.nivel(e.player, D.DA[resto].of))
+    var leva = e.player.shiftKeyDown && DES.original(id).startsWith('doomsday_decoration:') && D.PESADO.indexOf(resto) < 0, pl = DES.plan(resto, h, DES.nivel(e.player, D.DA[resto].of))
     if (!pl) { e.player.displayClientMessage(tx('need.' + D.DA[resto].h[0]).gray(), true); return }
     if (DES.obras[u]) return e.cancel()
     var no = DES.impede(e.player, b)
@@ -132,7 +140,7 @@
     else gasta(p, 40)
   }
   function rompe(e) {
-    var p = e.player, b = e.block, id = String(b.id), resto = DES.resto(id)
+    var p = e.player, b = regPe(e.block), id = String(b.id), resto = DES.resto(id)
     if (!p || p.isFake() || p.isCreative()) return
     var no = DES.impede(p, b)
     if (no) { p.displayClientMessage(tx(no).red(), true); return e.cancel() }
@@ -141,7 +149,7 @@
     DES.golpe(p, b, resto); e.cancel()
   }
   global.DES_MUEBLE = {}
-  var ids = Object.keys(RO.DE)
+  var ids = DES.ids = Object.keys(RO.DE).concat(Object.keys(SEM))
   ids.forEach(i => { global.DES_MUEBLE[i] = 1; BlockEvents.rightClicked(i, toca); BlockEvents.broken(i, rompe) })
   PlayerEvents.loggedOut(e => { delete DES.obras[String(e.player.uuid)] })
 })()

@@ -18,7 +18,7 @@ function mundo(op = {}) {
   for (const f of ARQ) vm.runInContext(LE(f), c)
   const server = { persistentData: comp(datos), scheduleInTicks: (n, f) => reloj.push(f) }
   datos.registro = {}
-  const level = { getDimension: () => 'd', getServer: () => server, getMinBuildHeight: () => 0, getBlock: (x, y, z) => bloco(x, y, z), // como en el juego: con (jugador, evento, posición) KubeJS no sabe elegir y falla
+  const level = { getDimension: () => 'd', getServer: () => server, getMinBuildHeight: () => 0, getLevelData: () => ({ getDayTime: () => op.hora || 1000 }), isThundering: () => false, getBlock: (x, y, z) => bloco(x, y, z), // como en el juego: con (jugador, evento, posición) KubeJS no sabe elegir y falla
     gameEvent: () => { throw Error('is ambiguous') },   // con posición, KubeJS no sabe cuál es: ver registro/Sobrecargas.java
     registryAccess: () => ({ registryOrThrow: () => ({ getKey: s => s }) }), structureManager: () => ({ getAllStructuresAt: () => ({ keySet: () => op.zona ? [op.zona] : [] }) }) }
   function bloco(x, y, z) { const k = [x, y, z].join(); return { x, y, z, level, get id() { return blocos[k] || 'minecraft:air' }, properties: { containsKey: q => q === 'facing', get: () => 'east' }, set: (i) => { blocos[k] = i }, popItem: i => caidos.push(i) } }
@@ -81,7 +81,7 @@ test('oficio: cada nivel tarda menos, nunca hace más ruido, y los saltos son ch
 })
 test('todo mueble tiene tabla, y cada herramienta pedida tiene aviso en los tres idiomas', o, () => {
   const m = mundo(), k = new Set(['doing', 'moving', 'stopped', 'owned', 'story', 'cut'])
-  for (const i in m.g.ROTO.DE) { const d = m.g.DESARME.DA[m.g.ROTO.DE[i]]; assert.ok(d, i); assert.ok(d.h.every(h => h === 'mano' || Object.values(m.g.DESARME.HERR).includes(h)), i); k.add('need.' + d.h[0]) }
+  for (const i of m.g.DES.ids) { const d = m.g.DESARME.DA[m.g.DES.resto(i)]; assert.ok(d, i); assert.ok(d.h.every(h => h === 'mano' || Object.values(m.g.DESARME.HERR).includes(h)), i); k.add('need.' + d.h[0]) }
   for (const l of ['en_us', 'es_es', 'pt_br']) { const j = JSON.parse(LE(path.join(D, 'assets/apocalypse_salvage/lang', l + '.json'))); for (const x of k) assert.ok(j['apocalypse.salvage.' + x], l + ' ' + x) }
 })
 // lo que oye el jugador y lo que atrae zombis es la misma distancia
@@ -113,11 +113,24 @@ test('móvel já revistado que não muda de aspecto também se desmonta; sem rev
 })
 test('todo móvel fica fora da quebra em cadeia', o, () => {
   const l = new Set(JSON.parse(LE(path.join(D, 'data/ftbultimine/tags/blocks/excluded_blocks.json'))).values.map(v => v.id))
-  for (const i in mundo().g.ROTO.DE) if (!i.startsWith('minecraft:')) assert.ok(l.has(i), i)
+  for (const i of mundo().g.DES.ids) if (!i.startsWith('minecraft:')) assert.ok(l.has(i), i)
 })
 test('carros, máquinas e geladeiras de loja também se desmontam, cada metade com o seu resto', o, () => {
   const g = mundo().g
   assert.deepEqual(['blue_jeep_1', 'blue_jeep_2', 'policecar_1', 'freezer', 'vendingmachine', 'goodsshelves_3', 'atm'].map(i => g.DES.resto(DD + i)), ['stripped_car_1', 'stripped_car_2', 'stripped_car_1', 'wrecked_fridge', 'wrecked_fridge', 'wrecked_shelf', 'wrecked_machine'])
-  for (const t in g.DESARME.TIPO) assert.ok(g.DESARME.DA[g.DESARME.TIPO[t]], t)
+  for (const t in g.DESARME.TIPO) { assert.ok(g.DESARME.DA[g.DESARME.TIPO[t]], t); assert.ok(Object.values(g.REGISTRO.TIPO).includes(t), t) }
+  const m = mundo(); m.pon(DD + 'discardredcar_2'); m.g.REGISTRO.TIPO = {}; m.mano.id = 'create:wrench'; m.player.shiftKeyDown = true; m.clic(); m.corre(999); assert.equal(m.blocos['0,0,0'], 'apocalypse:stripped_car_2', 'carro não vai inteiro para a mochila')
   for (const i of ['bodybag', 'safe', 'packed_bag']) assert.equal(g.DES.resto(DD + i) || g.DES.resto('apocalypse:' + i), null, i)
+})
+test('placa, semáforo e lousa saem do lugar sem deixar resto, e soam', o, () => {
+  for (const [i, h, mat] of [[DD + 'stop', 'immersiveengineering:screwdriver', 'chapa'], [DD + 'trafficlight', 'create:wrench', 'aparato'], [DD + 'blackboard', 'kubejs:crowbar', 'madera']]) for (const golpe of [false, true]) {
+    const m = mundo(), sons = []; m.g.roturaSonido = (l, x, y, z, n, q) => { sons.push(n + q) }; m.g.REGISTRO.TIPO = {}; m.pon(i); m.mano.id = h
+    if (golpe) assert.equal(m.rompe().cancelado, true); else { m.clic(); m.corre(999); assert.ok(m.caidos.length > 0, i) }
+    assert.equal(m.blocos['0,0,0'], 'minecraft:air', i); assert.ok(sons.includes('3' + mat), sons.join()); assert.deepEqual(m.pasos, [], 'não procura um bloco de resto que não existe')
+    const n = m.caidos.length; m.corre(999); assert.equal(m.caidos.length, n)
+  }
+})
+test('cama: de noite o clique é para dormir; a do jogador nunca se desmonta por engano', o, () => {
+  const cama = (op, dono) => { const m = mundo(op); m.pon('minecraft:red_bed'); m.datos.registro['vd|0,0,0'] = true; if (dono) { delete m.datos.registro['vd|0,0,0']; m.datos.registro['pd|0,0,0'] = 'yo' } m.mano.id = 'minecraft:shears'; const c = m.clic().cancelado; m.corre(999); return [c, m.blocos['0,0,0']] }
+  assert.deepEqual(cama({}), [true, 'apocalypse:wrecked_bed']); assert.deepEqual(cama({ hora: 14000 }), [false, 'minecraft:red_bed']); assert.deepEqual(cama({}, true), [false, 'minecraft:red_bed'])
 })
