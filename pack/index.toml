@@ -138,7 +138,7 @@ hash = "78a5d38193ccbdfaf61be6f7e9f71522e199d76a1a2e2b719e45f90fe0cdcbdf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engenharia_guerra.snbt"
-hash = "bc83131586dda45d4d142afefa0edc9fed47694c60374cebeb6a55e7b0dfcd28"
+hash = "4133567b335e28bf076189576c3b39abbea30377ce80585d0a0b2b6148d45d72"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engrenagens.snbt"
@@ -146,7 +146,7 @@ hash = "e1f672c6359959f9551f0ae6a82120d513527d6e12172f29489157befd7ba038"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/estradas_mortas.snbt"
-hash = "30be80fde090e0eaa59ee815ed83fb37a6e36c434276acd4bae0770a8a158f41"
+hash = "3829f43d3153e140d52668b6883b8da449ea26ac1e3dc83442853d539bb87885"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/fortaleza.snbt"
@@ -190,7 +190,7 @@ hash = "d50bbeed1dad9919d48308f90d311e3ebb06a152b16b38e59d783fa18b7c3d4d"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/industria.snbt"
-hash = "14ba42547dd217f5dea1163b16229666546fc354d848995e221fd464b617dee3"
+hash = "0fdfff0ba2ebd521bde83e088f445b7cf0c5c587daacb0ac772ab31c815f9e04"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/laboratorio.snbt"
@@ -4358,15 +4358,15 @@ hash = "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "56caab5cdb1fda510072d04f5ec38ff5cfc447c14b56223b0f5c63233e106f81"
+hash = "98abf40ba821d9833f0c6d40ce7a6f464d537c80659fb93fd6a366b24783d0c7"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "8bbc2a3279a154d8d873d5a7f166efa1b3fb4b2f9c34857acc4f056b530bef77"
+hash = "fd0b8fd5b80b2753e7635b20c300853a0251087c5f9ef08e1628077e4c9c43d4"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "584bb9ee1eb9e5d1c677a0f29dd61476c0d143c74f083327dfd29898c206fcd1"
+hash = "31cd27202c76544331a2e7795b7644f0588a559c96b0f3b76c0e84471099509e"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -52351,6 +52351,10 @@ hash = "4d1249700f34d9429c0046de0df3025aaf1a987e5e113bdd8345fe5e5cb06724"
 [[files]]
 file = "kubejs/server_scripts/projetos.js"
 hash = "366464f9b84bfac02eb179d3268c83ccf6a544a4ad6131b85446b6e6467bb306"
+
+[[files]]
+file = "kubejs/server_scripts/quests_equivalentes.js"
+hash = "e612c5db71f78e1b64f27c0b33b9d79315d52a7f964527199a3ee9c8ab58fce0"
 
 [[files]]
 file = "kubejs/server_scripts/receitas.js"
