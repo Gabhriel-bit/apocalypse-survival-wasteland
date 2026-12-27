@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/city/container_fallen/60"},"facing=east":{"model":"apocalypse:block/city/container_fallen/60","y":90},"facing=south":{"model":"apocalypse:block/city/container_fallen/60","y":180},"facing=west":{"model":"apocalypse:block/city/container_fallen/60","y":270}}}
