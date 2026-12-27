@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:white_wool",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:candle",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glass_bottle",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:string",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:iron_cup",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:book",
+     "weight": 2
+    }
+   ]
+  }
+ ]
+}
