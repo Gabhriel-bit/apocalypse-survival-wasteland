@@ -37,7 +37,7 @@ if (Platform.isClientEnvironment()) {
       }
       ps.pushPose()
       if (p[2] == 'echado') {
-        k = Math.min(1, (Number(e.tickCount) + Number(event.getPartialTick())) / D.CAE); k = k * k * (3 - 2 * k)
+        k = Math.min(1, (Number(e.age) + Number(event.getPartialTick())) / D.CAE); k = k * k * (3 - 2 * k)
         ps.translate(0, 0.3 * k, 0); ps.mulPose(Eje.YP.rotationDegrees(180 - giro)); ps.mulPose(Eje.XP.rotationDegrees(90 * k)); ps.translate(0, -0.95 * k, 0)
       } else {
         ps.mulPose(Eje.YP.rotationDegrees(180 - giro)); ps.mulPose(Eje.ZP.rotationDegrees(0.45 * Math.sin(t * 0.6 + n * 1.7)))       // apenas se balancea: está vivo
