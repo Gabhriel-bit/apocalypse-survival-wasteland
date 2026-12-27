@@ -161,6 +161,7 @@ function mjPapel(g, r, t) {
 // Larkin pieza por pieza: las mismas que puso el servidor (VD.r.larkin). Aparece al acercarse; de lejos serían manchas.
 // una unidad de dibujo = un bloque. Colores por hoja: calle, vía, casa, edificio, tinta de los nombres
 var MJ_TRAMA = [[0xE9D8A8, 0x4A2A22, 0xC79A4A, 0xB4552F, 0x4A2A22], [0xF1E7CB, 0x3A3732, 0x8C8778, 0x55524A, 0x2A2826], [0xE9E0C6, 0x1F1B18, 0x4A423A, 0x1F1B18, 0x1E1A1A]]
+var MJ_RUTA = [0xC4452E, 0xB32A20, 0x2A2622]                     // la ruta 9 sobre el plano, del color de cada hoja
 var MJ_CASAS = { casas: [[3, 4], [18, 4], [33, 4], [3, 31], [18, 31], [33, 31]], ralo: [[5, 6], [30, 9], [14, 32]], baldio: [], suelta: [[10, 9]], barrio: [[4, 8], [22, 5], [41, 4], [60, 5], [80, 7], [97, 14], [98, 33], [99, 53], [97, 73], [94, 93], [76, 98], [57, 99], [38, 98], [19, 95], [5, 80], [4, 61], [3, 42], [4, 25], [32, 34], [51, 31], [68, 38], [66, 58], [48, 66], [31, 58]] }
 var MJ_CON_NOMBRE = ['clinica', 'iglesia', 'hotel', 'bomberos', 'plaza', 'departamentos']
 // El ferrocarril: los mismos puntos con los que el servidor lo construye. El folleto es de turismo y no lo trae; el mapa de ruta y la hoja del ejército, sí. Una raya y un durmiente cada tanto
@@ -178,6 +179,8 @@ function mjLarkin(g, e, r, a) {
   var al = n => ((Math.round(n * v) << 24) | 0), lx = m => (m[1] - k.c[0]) * 16 - 8, lz = m => (m[2] - k.c[1]) * 16 - 8, x0 = 1e9, z0 = 1e9, z1 = -1e9
   o = mrHoja(MAPA_REF, e, k.c[0] * 16 + 8, k.c[1] * 16 + 8); p.pushPose(); p.translate(mjX(o[0]), mjY(o[1]), 0); p.scale(K, K, 1)
   k.m.forEach(m => { if (m[3] == 'suelta') return; var x = lx(m), z = lz(m); x0 = Math.min(x0, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z + m[6] * 16); g.fill(x - 12, z - 12, x + m[5] * 16 + 12, z + m[6] * 16 + 12, al(235) | c[0]) })
+  if (MJ.rutasEn !== k) { MJ.rutasEn = k; MJ.rutas = mdEnPlano(MJ.valle.caminos, k) }   // la ruta pasa por esas calles: sin esto el plano la tapaba al acercar
+  MJ.rutas.forEach(q => { var b = q[4] == 0 ? 5 : 3; g.fill(q[0] - b, q[1] - b, q[2] + b, q[3] + b, al(235) | (q[4] == 0 ? MJ_RUTA[e] : c[1])) })
   k.m.forEach(m => {
     var x = lx(m), z = lz(m), w = m[5] * 16, d = m[6] * 16, l = MJ_CASAS[m[3]], i
     if (l) { l.forEach(q => { g.fill(x + q[0], z + q[1], x + q[0] + 11, z + q[1] + 13, al(225) | c[2]) }); return }
@@ -214,6 +217,21 @@ function mjMarca(g, m, parte) {
   if (!mjDentro(x, y, -200, -40, MJ.r.W + 220, MJ.r.H + 80)) return
   mjPinta(g, 'sello_' + m.s, x - l / 2, y - l / 2, l * q / 96, l, 0, 0, q, 96, 96, 96)
   if (m.t) mjTexto(g, mjMano(m.t), x + 22 * k, y, k * MJ_LAPIZ, 0xE82C2A2C)
+}
+// Lo que cambió en el mundo desde que se imprimió la hoja (server_scripts/mapa_cambios.js), escrito con la misma mano que las marcas. El texto va del lado donde no tapa un nombre impreso
+var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota' }
+function mjCambios(L, e, n) {
+  var k = 'c' + e + '|' + n + '|' + mjIdioma(); if (MJ.lotes[k]) return MJ.lotes[k]
+  var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h])
+  return MJ.lotes[k] = (MJ.d.cambios || []).filter(c => MJ_CAMBIO[c[0]]).map(c => {
+    var p = mrHoja(MAPA_REF, e, c[1], c[2]), t = mjTxt('hand.' + c[0]).font('apocalypse:mano'), w = mjAncho(t) * MJ_LAPIZ * s, h = 22 * s, d = 22 * s, b
+    b = mdHueco(p, w, h, d, cajas, (x, y) => mrDentro(MAPA_REF, e, x, y)); cajas.push([p[0] + b[0], p[1] + b[1] - h / 2, w, h]); return { k: MJ_CAMBIO[c[0]], x: p[0], y: p[1], t: t, dx: b[0] / s, dy: b[1] / s }
+  })
+}
+function mjCambio(g, q) {
+  var x = mjX(q.x), y = mjY(q.y), k = mjEscala(), l = 34 * k; if (!mjDentro(x, y, -300, -60, MJ.r.W + 400, MJ.r.H + 120)) return
+  if (q.k == 'visto') mjPinta(g, 'visto', x - l / 2, y - l / 2, l, l, 0, 0, 48, 48, 48, 48); else mjPinta(g, 'sello_' + q.k, x - l / 2, y - l / 2, l, l, 0, 0, 96, 96, 96, 96)
+  mjTexto(g, q.t, x + q.dx * k, y + q.dy * k, k * MJ_LAPIZ, 0xE82C2A2C)
 }
 function mjCerca(mx, my) {
   var b = null, bd = 22 * mjEscala()
@@ -307,7 +325,7 @@ function mjDibuja(g, mx, my) {
   })
   if (e == 0) { x = mjToby(); mjPinta(g, 'filas', mjX(x[0]), mjY(x[1]), x[2] * r.S, x[3] * r.S, 0, 0, 200, 124, 200, 124) }
   L.d.ic.forEach(i => { if (i.v) { x = i.s * 1.3 * r.S; mjPinta(g, 'visto', mjX(i.x + i.s * 0.35), mjY(i.y - i.s * 1.35), x, x, 0, 0, 48, 48, 48, 48) } })
-  mjPosicion(g); MJ.d.marcas.forEach(q => { mjMarca(g, q, 1) })
+  mjCambios(L, e, n).forEach(q => { mjCambio(g, q) }); mjPosicion(g); MJ.d.marcas.forEach(q => { mjMarca(g, q, 1) })
   if (mjAhora() - MJ.pide > 2000) { MJ.pide = mjAhora(); mjMugre(); Client.player.sendData('apoc_mapa', { op: 'donde' }) }
   var ocup = mjCostado(g, r, mx, my), q = MJ.nueva, px = mx, py = my, k = mjEscala()
   if (!ocup && !q && !MJ.sello && !MJ.arr) {                                             // al pasar por un ícono dice qué es y en qué pueblo
@@ -402,8 +420,8 @@ global.mapaPrueba = function (x, z, zoom) { if (zoom) { var p = mrHoja(MAPA_REF,
 NetworkEvents.dataReceived('apoc_mapa', event => {
   try {
     global.mapaPapel = event.data.getBoolean('papel') === true      // false: ya jugaba este mundo y conserva el mapa de Xaero en su tecla
-    var v = JSON.stringify(MJ.d.vistos), ac = MJ.acto; MJ.d = JSON.parse(String(event.data.getString('datos'))); MJ.d.vistos = MJ.d.vistos || []; MJ.acto = MJ.d.acto || 1
-    if (v != JSON.stringify(MJ.d.vistos) || ac != MJ.acto) MJ.lotes = {}
+    var v = JSON.stringify([MJ.d.vistos, MJ.d.cambios]), ac = MJ.acto; MJ.d = JSON.parse(String(event.data.getString('datos'))); MJ.d.vistos = MJ.d.vistos || []; MJ.acto = MJ.d.acto || 1
+    if (v != JSON.stringify([MJ.d.vistos, MJ.d.cambios]) || ac != MJ.acto) MJ.lotes = {}
     var a = String(event.data.getString('abre')); if (a != '') mjAbre(a.replace('!', ''), a.indexOf('!') < 0)
   } catch (e) { mjErr('datos', e) }
 })
@@ -411,6 +429,7 @@ NetworkEvents.dataReceived('apoc_valle', event => {
   try { var i = Number(event.data.getInt('i')), n = Number(event.data.getInt('n')), j, ok = true; if (i == 0) MJ.partes = []; MJ.partes[i] = String(event.data.getString('s')); for (j = 0; j < n; j++) if (MJ.partes[j] === undefined) ok = false; if (ok) mjPrepara(MJ.partes) } catch (e) { mjErr('valle', e) }
 })
 NetworkEvents.dataReceived('apoc_nav', event => { var k = String(event.data.getString('k')); mjSuena(k == 'on' ? 'minecraft:block.note_block.bit' : 'minecraft:block.lever.click', 0.35, k == 'on' ? 1.6 : 0.9); Client.gui.setOverlayMessage(mjTxt('nav.' + k), false) })
+NetworkEvents.dataReceived('apoc_anota', event => { mjSuena('minecraft:item.book.page_turn', 0.35, 1.5); Client.gui.setOverlayMessage(mjTxt('hand.' + String(event.data.getString('k'))).font('apocalypse:mano'), false) })
 NetworkEvents.dataReceived('apoc_va', event => { MJ.va = Number(event.data.getInt('v')) })
 NetworkEvents.dataReceived('apoc_donde', event => { try { MJ.pos = JSON.parse(String(event.data.getString('d'))) } catch (e) { mjErr('posicion', e) } })
 NetworkEvents.dataReceived('apoc_llega', event => {

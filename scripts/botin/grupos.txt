@@ -557,3 +557,10 @@ minecraft:candle 6 1-2
 minecraft:book 3
 minecraft:flower_pot 2
 minecraft:paper 1
+
+[monedas] valor | poco común | colchón
+minecraft:gold_nugget 5 1-2
+minecraft:paper 2
+
+[pila] electrónica | raro | colchón
+apocalypse:radio_battery 1
