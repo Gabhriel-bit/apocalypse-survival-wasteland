@@ -26,7 +26,7 @@ intSuite('onibus', c => {
       intLimpa(L, X, Y, Z, 34)
       S.persistentData.remove(CLAR.PD)
       // sem Larkin até a suíte construir a sua: nem o mapa do vale nem a reserva de quando o mundo nasceu
-      c.v.valle = global.valleLugares; global.valleLugares = null
+      c.v.valle = global.valleLugares; global.valleLugares = () => 'null'       // com null em global o KubeJS dá NullPointerException ao ler
       c.v.antes = VD.antes; VD.antes = null
       c.v.a = entra('BotNovoA', 0); c.v.b = entra('BotNovoB', 4)
       c.ok('entram sem classe', clsClasse(c.v.a) == '' && clsClasse(c.v.b) == '')

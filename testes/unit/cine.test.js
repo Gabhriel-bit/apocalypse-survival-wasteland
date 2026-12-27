@@ -240,15 +240,22 @@ describe('cine_omnibus_guion.js: a câmera do ônibus', () => {
     }
   })
   test('REGRESSÃO: na olhada nenhuma cabeça vizinha tapa a janela, e a câmera não atravessa ninguém', () => {
-    const G = g.BUSG, caja = (o, d, a, b) => { let t0 = 0, t1 = 99; for (let k = 0; k < 3; k++) { const p = (a[k] - o[k]) / d[k], q = (b[k] - o[k]) / d[k]; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q)) } return t0 < t1 ? t0 : 99 }, th = Math.tan(30 * Math.PI / 180)
+    const G = g.BUSG, caja = (o, d, a, b) => { let t0 = 0, t1 = 99; for (let k = 0; k < 3; k++) { const p = (a[k] - o[k]) / d[k], q = (b[k] - o[k]) / d[k]; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q)) } return t0 < t1 ? t0 : 99 }, th = Math.tan(30 * Math.PI / 180), SENT = [...G.ids.keys(), 9]       // o 9 é o motorista: a câmera entrava nele a partir dos dois assentos da frente
+    const cuerpo = (e, j) => { const [x, , z] = e.gente[j].p; return [[x - .42, .4, z - .3], [x + .42, 1.2, z + .3]] }
     const cabeza = (e, j) => { const [x, , z] = e.gente[j].p; return [[x - .27, 1.14, z - .32], [x + .27, 1.74, z + .3]] }
     for (let i = 0; i < 9; i++) for (const [h, l] of [[16.3, -1], [26, 1], [40.3, -1], [52.5, -1], [61.2, 1]]) {
       const e = g.busEstado({ t: h, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), y = Math.atan2(e.mira[0] - e.cam[0], e.mira[2] - e.cam[2]), F = [Math.sin(y), -.1, Math.cos(y)], R = [-Math.cos(y), 0, Math.sin(y)]; let ve = 0, n = 0
       // só a metade da tela que a ficha deixa livre
-      for (let a = -.9; a < .95; a += .06) { if (i % 2 ? a > .1 : a < -.1) continue; n++; const d = F.map((q, k) => q + R[k] * a * th * 16 / 9 + .0001), t = (l * 1.2 - e.cam[0]) / d[0], alto = e.cam[1] + d[1] * t; if (t > 0 && alto > .93 && alto < 1.62 && G.lado.every((_, j) => caja(e.cam, d, ...cabeza(e, j)) > t)) ve++ }
+      for (let a = -.9; a < .95; a += .06) { if (i % 2 ? a > .1 : a < -.1) continue; n++; const d = F.map((q, k) => q + R[k] * a * th * 16 / 9 + .0001), t = (l * 1.2 - e.cam[0]) / d[0], alto = e.cam[1] + d[1] * t; if (t > 0 && alto > .93 && alto < 1.62 && SENT.every(j => caja(e.cam, d, ...cabeza(e, j)) > t)) ve++ }
       assert.ok(ve / n > .7, `desde ${G.ids[i]} a los ${h} s se ve ${Math.round(100 * ve / n)} % de la ventanilla`)
-      for (let t = h - 2.5; t < h + 3; t += .05) { const u = g.busEstado({ t, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), c = u.cam; G.ids.forEach((id, j) => { const [a, b] = cabeza(u, j); assert.ok([0, 1, 2].some(k => c[k] < a[k] - .08 || c[k] > b[k] + .08), `desde ${G.ids[i]} la cámara entra en ${id} a los ${t.toFixed(2)} s: ${c.map(q => q.toFixed(2))}`) }) }
+      for (let t = h - 2.5; t < h + 3; t += .05) { const u = g.busEstado({ t, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), c = u.cam; SENT.forEach(j => { for (const [a, b] of [cabeza(u, j), cuerpo(u, j)]) assert.ok([0, 1, 2].some(k => c[k] < a[k] - .08 || c[k] > b[k] + .08), `desde ${G.ids[i]} la cámara entra en ${u.gente[j].id} a los ${t.toFixed(2)} s: ${c.map(q => q.toFixed(2))}`) }) }
     }
+  })
+  test('REGRESSÃO: em nenhum caminho a câmera se enfia na roupa, no braço ou na cabeça de alguém', () => {
+    const { tapa, caminhos } = require('./apoio_onibus')(P, g, g.BUS_VISTAZOS), mal = []; assert.ok(caminhos.length > 400, caminhos.length)
+    // ao descer a câmera vai aos olhos do escolhido: o rosto dele enche parte da tela antes de sumir. Os outros, nunca
+    for (const [nome, f, de, ate] of caminhos) { let pior = [0]; const desce = /^desce/.test(nome); for (let t = de; t < ate; t += .16) { const e = f(t), r = tapa(e); if (r[0] > pior[0]) pior = [r[0], r[1], t.toFixed(2)] } if (pior[0] > (desce ? .3 : .2)) mal.push(`${nome}: ${pior[1]} tapa ${Math.round(pior[0] * 100)} % aos ${pior[2]} s`) }
+    assert.deepEqual(mal.slice(0, 12), [], mal.length + ' caminhos')
   })
   test('na curva se seguram com a mão livre sem perder o compasso; na reta, não', () => {
     const e = h => g.busEstado({ t: h, de: -1, a: -1, t0: 0, gestos: {}, aire: 1 }), c = e(46.9).gente.slice(0, 9), agarra = c.filter(q => q.clip == 'curva' && q.mezcla > .8); assert.ok(agarra.length >= 7, agarra.length + ' agarrados'); assert.ok(agarra.every(q => q.desde[0] == 'espera' && q.desde[1] == q.t)); assert.ok(c[1].clip != 'curva', 'la enfermera duerme')
@@ -293,6 +300,13 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
   const marca = (k, l) => l.forEach(id => k.v('cbMarca')(k.G.CLASSES.EXTRAS.findIndex(e => e.id == id))), responde = k => k.dato({ a: 'elegido', i: k.mandado.filter(d => d.a == 'elige').pop().i })
   const escoge = k => { k.tecla(257); marca(k, k.v('CBUS').extras.length ? [] : ['critical_eye', 'lucky']); k.tecla(257); responde(k) }
 
+  test('REGRESSÃO: entre a carga e o ônibus não se vê o mundo, e quem não tem cena não fica no preto', () => {
+    const negro = k => { const n = k.rect.length; if (k.G.CINE.tapa) k.G.cineTapaPinta(k.g); return k.rect.length > n && k.rect[n].slice(0, 4).join() == '0,0,640,360' }, entra = () => { const k = cliente(); k.ev['C.loggedIn'].forEach(f => f({})); assert.equal(k.mandado.pop().a, 'listo'); assert.ok(negro(k)); return k }
+    let k = entra(); k.pasa(2); assert.ok(negro(k)); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); assert.ok(negro(k)); k.pasa(.1); assert.ok(k.G.CINE.activa && !k.G.CINE.tapa)
+    for (const a of ['nada', 'espera']) { k = entra(); k.dato({ a }); assert.ok(!negro(k), a) }
+    k = entra(); k.pasa(5.1); assert.ok(!negro(k), 'sem resposta não descobre'); k = entra(); k.ev['C.loggedOut'].forEach(f => f({})); assert.ok(!negro(k)); assert.deepEqual(k.errores, [])
+    const motor = fs.readFileSync(P + 'startup_scripts/cine_motor.js', 'utf8'); assert.match(motor, /RenderGuiEvent\$Post', event => \{\s+if \(!global\.CINE\.tapa \|\| global\.CINE\.activa\) return/)
+  })
   test('abre, anda até o primeiro, mostra a ficha e avança com as teclas', () => {
     const k = listo(); assert.equal(k.G.cbMide().a, 0); assert.ok(k.dichos.has('Deputy') && k.dichos.has('"Off duty. Mostly."')); k.tecla(68); k.pasa(6); assert.equal(k.G.cbMide().a, 1); assert.ok(k.dichos.has('Nurse')); k.tecla(65); k.tecla(65); k.pasa(12); assert.equal(k.G.cbMide().a, 8); assert.deepEqual(k.errores, [])
   })
@@ -599,7 +613,7 @@ describe('cine_tono.js: a primeira horda', () => {
     const sv = { overworld: () => ({ getDayTime: () => w.hora }), getPlayerList: () => ({ getPlayer: u => w.on[u] || null, getPlayers: () => Object.values(w.on) }) }
     const s = carrega('server_scripts/cine_tono.js', { cineDados: p => p.d, CINES: { s: {}, LIBRE: {}, ORDEN: {} }, $CineUUID: { fromString: u => u } }); s.c.global.cineOcupado = p => p.ocupado
     const gente = (n, q) => w.on[n] = Object.assign({ d: new Tag(), dedo: [], x: 0, z: 0, vivo: true, crea: false, level: nivel, getUuid: () => n, getUsername: () => n, isAlive() { return this.vivo }, isCreative() { return this.crea }, isSpectator: () => false, getX() { return this.x }, getZ() { return this.z }, getBoundingBox: () => ({ inflate: () => 0 }), sendData(c, d) { this.dedo.push(d) } }, q)
-    const bicho = (x, z, q) => { const b = Object.assign({ x, z, yaw: 0, frena: 0, alvo: null, level: nivel, tags: [], isLiving: () => true, isMonster: () => true, isAlive: () => true, isPassenger: () => false, getTags() { return { contains: t => this.tags.includes(t) } }, getX() { return this.x }, getZ() { return this.z }, getYaw() { return this.yaw }, setYaw(v) { this.yaw = v }, setYBodyRot() {}, setYHeadRot(v) { this.cab = v }, setTarget(p) { this.alvo = p }, getNavigation() { return { stop: () => this.frena++ } } }, q); w.bichos.push(b); return b }
+    const bicho = (x, z, q) => { const b = Object.assign({ x, z, yaw: 0, frena: 0, alvo: null, level: nivel, tags: [], isLiving: () => true, isMonster: () => true, isAlive: () => true, isPassenger: () => false, getTags() { return { contains: t => this.tags.includes(t) } }, getX() { return this.x }, getZ() { return this.z }, getYaw() { return this.yaw }, setYaw(v) { this.yaw = v }, setYBodyRot() {}, setYHeadRot(v) { this.cab = v }, golpe: null, setLastHurtByMob(p) { this.golpe = p }, setTarget(p) { if (p == null || this.golpe === p) this.alvo = p }, getNavigation() { return { stop: () => this.frena++ } } }, q); w.bichos.push(b); return b }
     return Object.assign(w, { s, gente, bicho, pasa: n => { for (let i = 0; i < n; i++) { w.hora++; s.ev['S.tick']({ server: sv }) } } })
   }
   test('toca uma vez só, às 18000 de um dia de horda, para todos os do Overworld', () => {
