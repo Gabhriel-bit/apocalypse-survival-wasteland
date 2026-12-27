@@ -97,7 +97,7 @@ const TM_FakePlayer = Java.loadClass('net.minecraftforge.common.util.FakePlayer'
 const TM_ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 
 // Mutantes do pack: Mutant Monsters, Mutants & Zombies e qualquer entidade com "mutant" no id
-const TM_MUTANTES = ['mutantmonsters', 'mutantsandzombies', 'mutants_zombies']
+const TM_MUTANTES = ['mutantmonsters', 'mutantszombies']   // namespaces dos dois mods
 
 global.torreEhFake = function (e) {
   return e instanceof TM_FakePlayer && String(e.getGameProfile().getName()) == global.TORRE.FAKE_NOME
