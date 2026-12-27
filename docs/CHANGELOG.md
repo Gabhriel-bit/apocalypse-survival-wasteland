@@ -174,6 +174,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Em alguns mundos a mina do ato 9 ficava sem edifício (#219).
 - Corrigida a causa mais provável de uma queda rara ao entrar num mundo: os mods agora carregam um de cada vez (#222).
 - As ruas de Larkin não têm mais crateras em mundos de deserto, selva ou neve. Só em terreno novo (#228).
+- A garrafa de água agora ferve também na fogueira e na fogueira das almas, como a missão *Purified water* pede: até 4 de uma vez,
+  em 30 s. Antes só a fornalha funcionava (#94).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
