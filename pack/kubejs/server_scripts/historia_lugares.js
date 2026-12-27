@@ -91,7 +91,7 @@ var HL = global.HIST
   { id: 'lancha', lugar: 'puerto', en: [22, 5, 43], en_obra: [16, -1, 42], que: 'usa' },
   { id: 'carta_corvane', lugar: 'puerto', en: [69, 14, 9, 1], en_obra: [19, -1, 40], cosa: 'minecraft:paper', que: 'lee' },
   { id: 'telon', lugar: 'puerto', en: [26, 16, 34], en_obra: [24, -1, 41], que: 'cambia', cuenta: [{ si: { mundo: 'a4_dron' }, dice: ['apocalypse.story.mira.curtain_2'] }, { dice: ['apocalypse.story.mira.curtain_1'] }] },
-  { id: 'faroles', lugar: 'puerto', en: [12, 7, 24], en_obra: [31, -1, 40], cosa: 'immersiveengineering:lantern', que: 'mira', cuenta: [{ dice: ['apocalypse.story.mira.lanterns'] }] },
+  { id: 'faroles', lugar: 'puerto', en: [12, 7, 24], en_obra: [31, -1, 40], cosa: 'apocalypse:sock_lantern', que: 'mira', cuenta: [{ dice: ['apocalypse.story.mira.lanterns'] }] },
   // Tamarack
   { id: 'carita', lugar: 'aerodromo', en: [16, -1, 31], que: 'mira' },
   { id: 'correo', lugar: 'aerodromo', en: [12, -1, 32], que: 'cambia', cosa: [{ si: { mundo: 'a5_cajones' }, cosa: 'minecraft:paper' }, { cosa: 'minecraft:bowl' }], cuenta: [{ si: { mundo: 'a5_cajones' }, dice: ['apocalypse.story.mira.mail_2'] }, { dice: ['apocalypse.story.mira.mail_1'] }] },
