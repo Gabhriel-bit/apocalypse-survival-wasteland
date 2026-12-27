@@ -6,8 +6,8 @@ com tradução para espanhol e português conforme o idioma do jogo.
 | Cena | Quando | Duração |
 |---|---|---|
 | Ônibus | primeira entrada num mundo; cada jogador escolhe um entre nove personagens | a que ele quiser |
-| Thursday | ao descer do ônibus, sobre preto | 42 s |
-| *Five-Thirty* | em seguida: acorda sentado na grama de Larkin | 30 s |
+| Thursday | ao descer do ônibus, diante do painel da rádio | 24 s |
+| *Five-Thirty* | em seguida: acorda sentado na grama de Larkin | 33 s |
 | *The Last Watch* | na primeira meia-noite, para todos ao mesmo tempo | 36 s |
 | *The Tone* | na primeira noite de horda de cada um, às 18000; não tira o controle | 8 s |
 | *The Roster* | quando a história pede, no ato 8 | 16 s |
@@ -19,7 +19,9 @@ com tradução para espanhol e português conforme o idioma do jogo.
   bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam ali mesmo, numa segunda passagem, antes de descer: a classe
   e os pontos são gravados juntos, ou nada é gravado. Nenhuma outra tela pergunta a classe.
 - O Retraining Manual abre a mesma passagem, sem a viagem (`CINE_BOLETO`): classe, extras e confirmar. ESC fecha sem gastá-lo.
-- Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos.
+- Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos: a ficha diz que a classe não está pronta e que nada no
+  jogo a libera.
+- Conquistas, missões e receitas que chegam durante uma cena ficam guardadas e aparecem um segundo e meio depois dela (`cAvisos`).
 - Dois jogadores podem escolher a mesma pessoa. Quem sai ou morre antes de confirmar vê o ônibus de novo. Escolher não tem limite de
   tempo: enquanto isso ele não leva dano nem sente fome ou sede, e os outros jogadores do servidor seguem jogando.
 - ESC pula a caminhada e deixa nos assentos; apertado outra vez abre o menu do jogo, e ao fechá-lo o ônibus continua no mesmo assento.
@@ -44,6 +46,17 @@ fica uns segundos quieto diante de alguém vê a câmera dar uma olhada pela jan
 Há duas qualidades. A máxima tem foco, poeira, reflexos e a luz de fora entrando pelas janelas. Se com a janela do jogo na frente a imagem
 fica abaixo de 28 quadros por segundo, passa sozinha à leve, com as mesmas pessoas e os mesmos acontecimentos.
 Malas, mochila, urso, jornal, rádio e xícara são os modelos dos mods instalados (`bus_cosas.json`); o que não existir não se desenha.
+
+## Thursday e Five-Thirty
+
+Quem joga é o operador de plantão: vê o painel da rádio com os próprios olhos, e a história sai escrita na tela dele. O painel é o de
+*The Last Watch* sem o papel das semanas nem o microfone (`CPRO_FORA`). A regra é não passar 3 segundos sem algo que se mova ou se leia,
+e que se entenda sem som: por isso ali o que se ouve está sempre escrito, mesmo com as legendas do jogo desligadas. Se o lugar do
+despertar ainda não carregou, a espera acontece aos 19,4 s, com o painel à vista e o cursor piscando, no máximo 12 segundos.
+Sem shaders ficam os mesmos textos sobre preto, com a luz que pisca.
+
+O despertar termina de olhos fechados: June e Odell se afastam, e ao abrir os olhos já é o mundo. Enquanto a cena desenha as pessoas de
+pé, as do mundo esperam escondidas (`global.cdMide`, lido por `historia_de_pie.js`); isso acaba quando os olhos se fecham.
 
 ## The Tone
 

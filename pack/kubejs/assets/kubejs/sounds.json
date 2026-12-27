@@ -184,6 +184,22 @@
    }
   ]
  },
+ "cine.thursday_2": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/thursday_2",
+    "stream": true
+   }
+  ]
+ },
+ "cine.five_thirty_2": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/five_thirty_2",
+    "stream": true
+   }
+  ]
+ },
  "cine.thursday_1": {
   "sounds": [
    {
