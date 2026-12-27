@@ -27,6 +27,8 @@ intSuite('infectados', c => {
     p.setPositionAndRotation(e.getX(), e.getY(), e.getZ() + 2, 180, Math.atan2(1.62 - altura, 2) * 180 / Math.PI)
     p.setYaw(180); p.setPitch(Math.atan2(1.62 - altura, 2) * 180 / Math.PI)      // a linha de cima só leva a posição: sem esta o bot olha reto e acerta a cabeça
     e.invulnerableTime = 0
+    var o = p.getEyePosition(), d = p.getLookAngle()
+    c.v.mira = 'olho ' + (Number(o.y()) - Number(e.getY())).toFixed(2) + ', direção ' + [d.x(), d.y(), d.z()].map(n => Number(n).toFixed(2)).join(' ') + ', distância ' + (Number(o.z()) - Number(e.getZ())).toFixed(2) + ', corpo a ' + Number(e.yBodyRot).toFixed(0) + '°, ' + oficio(e)
     e.attack(c.level.damageSources().playerAttack(p), Number(e.getMaxHealth()) * parte)
   }
   return [
@@ -76,7 +78,7 @@ intSuite('infectados', c => {
       z = c.v.z[3]; vida = Number(z.getHealth())
       // a 2 blocos, mirar em 1,15 passa pelo queixo antes de chegar ao peito, porque o zumbi anda curvado; 0,90 dá sempre no tronco
       bate(z, 0.9, 0.6)
-      c.ok('o mesmo golpe no peito não mata', z.isAlive() && Number(z.getHealth()) > 0 && Number(z.getHealth()) < vida, vida + ' -> ' + z.getHealth())
+      c.ok('o mesmo golpe no peito não mata', z.isAlive() && Number(z.getHealth()) > 0 && Number(z.getHealth()) < vida, vida + ' -> ' + z.getHealth() + ' (' + c.v.mira + ')')
       c.igual('e nada cai', falta(z), 0)
     }],
     [1, () => {
