@@ -434,10 +434,17 @@ function vdNivelLista(lv, k) {                                   // [chunk, altu
   VD.nivelP = vdPerfil(lv); return o
 }
 // Lost Cities olvida a los 5 minutos lo que nadie usa: se repasa cada 100 segundos, de a 80 chunks por tick
-function vdNivela(todo) { var i, l = VD.nivel; if (!l) return; for (i = 0; VD.nivelI < l.length && (todo || i < 80); i++, VD.nivelI++) VD.nivelP.getHeightmap(l[VD.nivelI][0]).setHeight(l[VD.nivelI][1] | 0); if (VD.nivelI >= l.length) { VD.nivelI = 0; VD.nivelT = Date.now() } }
+function vdNivela(todo) { var i, l = VD.nivel; if (!l) return; for (i = 0; VD.nivelI < l.length && (todo || i < 80); i++, VD.nivelI++) { var h = VD.nivelP.getHeightmap(l[VD.nivelI][0]); if (l[VD.nivelI][1] !== null) h.setHeight(l[VD.nivelI][1] | 0) } if (VD.nivelI >= l.length) { VD.nivelI = 0; VD.nivelT = Date.now() } }
+// Todo lo que se empareja: Larkin y el río del puerto. Cuando a Lost Cities le falta la altura de un solo chunk, la lee otra vez y reescribe los nueve de su grupo de 3 x 3, también los que ya tenían la nuestra.
+// Por eso van primero los grupos enteros, sin altura (null): solo leerlos ya evita que venzan
+function vdNivelTodo(lv, k) {
+  var l = (k && k.v ? vdNivelLista(lv, k) : []).concat(vdNivelRio(lv)), dim = vdPerfil(lv).getType(), ya = {}, o = [], g = n => { var s = n < 0 ? -1 : 1, b = Math.floor(Math.abs(n) / 3) * 3; return [0, 1, 2].map(i => (b + i) * s) }
+  l.forEach(q => { var x = g(Number(q[0].chunkX())), z = g(Number(q[0].chunkZ())), c = x[1] + ',' + z[1]; if (ya[c]) return; ya[c] = 1; x.forEach(a => { z.forEach(b => { o.push([new VD_CC(dim, a, b), null]) }) }) })
+  return o.concat(l)
+}
 // Lost Cities tira toda su memoria, con las alturas que se le pusieron, al elegir el punto de inicio de un mundo nuevo y cuando alguien sale de una partida en red local. Lo que construya después sale con la altura natural:
 // las manzanas del borde quedan partidas en dos niveles. Si los datos ya no son los que se llenaron, se llenan los nuevos. Las cuentas hechas en el medio se borran aparte, con 'limpia'.
-function vdRenivela(lv) { if (!VD.nivel || VD.nivelP == vdPerfil(lv)) return false; var k = VD.antes ? VD.antes.k : VD.r && VD.r.larkin; if (!k || !k.v) return false; VD.nivel = vdNivelLista(lv, k); VD.nivelI = 0; vdNivela(true); return true }
+function vdRenivela(lv) { if (!VD.nivel || VD.nivelP == vdPerfil(lv)) return false; var k = VD.antes ? VD.antes.k : VD.r && VD.r.larkin; VD.nivel = vdNivelTodo(lv, k); if (!VD.nivel.length) return false; VD.nivelI = 0; vdNivela(true); return true }
 function vdOlvida() { VD_City.cleanCache(); VD_Bloques.cleanCache(); VD_Info.cleanCache() }
 // por dónde sale la vía del pueblo, al norte y al sur: sin edificios al azar en el camino
 function vdCorredor() { var o = [], x, z; for (x = -11; x <= -9; x++) for (z = 13; z <= 16; z++) { o.push([x, z]); o.push([x, -z]) } return o }
@@ -461,7 +468,7 @@ function vdViaAlto() {
 var VD_LEJOS = 1800000                                           // la ciudad que solo lleva la lista de los demás edificios fijos: fuera de todo, radio 1
 function vdAplica(lv, lista, larkin) {                           // lista: [id, cx, cz, no arruinar], sin Larkin, que entra sola
   VD_LC.lostCitiesImp.getLostInfo(lv)                            // si Lost Cities tiene pendiente su limpieza de apertura, que sea ahora y no después de llenar las listas
-  var k = larkin || (VD.antes ? VD.antes.k : VD.r ? VD.r.larkin : null), li, todo = lista; VD.nivel = (k && k.v ? vdNivelLista(lv, k) : []).concat(vdNivelRio(lv)); if (VD.nivel.length) { VD.nivelI = 0; vdNivela(true) } else VD.nivel = null
+  var k = larkin || (VD.antes ? VD.antes.k : VD.r ? VD.r.larkin : null), li, todo = lista; VD.nivel = vdNivelTodo(lv, k); if (VD.nivel.length) { VD.nivelI = 0; vdNivela(true) } else VD.nivel = null
   var pon = (c, x, z, l) => { c.clear(); l.forEach(q => { c.add(new VD_Fijo(q[0], q[1] - x, q[2] - z, true, q[3])) }) }
   if (k && k.f) pon(vdFunda(lv, 'apocalypse:larkin', k.c[0], k.c[1], global.CIUDAD_RADIO || 289, 'apocalypse:larkin_center', k.v ? vdCorredor() : null), k.c[0], k.c[1], vdFijosLarkin(k)); else if (k) todo = vdFijosLarkin(k).concat(lista)
   ;(VD.r && VD.r.fijas || []).forEach(q => { vdFunda(lv, q[0], q[1], q[2], q[3], q[4]) })

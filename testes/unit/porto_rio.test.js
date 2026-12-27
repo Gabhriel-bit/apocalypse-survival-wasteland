@@ -27,3 +27,13 @@ test('a água junto do porto volta ao fundo que tinha e o que foi construído fi
   const s = servidor(); s.ctx.lvR = lv; const F = Array.from({ length: 16 }, (_, i) => i % 4 == 3 ? 66 : 55); s.ctx.qR = [0, 0, F]; const t = s.v('vrCauce(lvR, qR)'); let n = 0; while (!t()) as.ok(n++ < 100)
   as.equal(de(0, 64, 0), 'minecraft:air'); as.equal(de(0, 62, 0), 'minecraft:water'); as.equal(de(0, 56, 0), 'minecraft:water'); as.equal(de(0, 55, 0), 'minecraft:dirt'); as.equal(de(3, 64, 3), 'minecraft:oak_planks'); as.equal(de(13, 54, 0), 'minecraft:dirt')
 })
+test('um vizinho vencido na memória de Lost Cities não desfaz a altura do rio nem a do porto', () => {
+  const T = { 'apocalypse:puerto_s': [7, 3] }, agua = (x, z) => z > -400 && z < -200, q = servidor({ edificios: T, terreno: (x, z) => ({ agua: agua(x, z), ciudad: false, bosque: false, alto: agua(x, z) ? 52 : 78 }) }); q.v('vdEmpieza(Utils.server)'); q.ctx.ag = agua
+  q.v('VD.r = { lugares: [], caminos: [], pueblos: {} }; VD.usados = {}; VD.antes = null; L1 = { q: "harbor", id: "puerto", x: 840, z: -424, f: ["apocalypse:puerto_s", 49, -28] }; vdRio(L1); VD.nivel = vdNivelTodo(Utils.server.overworld(), null); VD.nivelI = 0; vdNivela(true)')
+  const l = q.v('VD.nivel').map(e => [e[0].x + ',' + e[0].z, e[1]]), pide = l.filter(e => e[1] !== null), igual = () => pide.every(([c, h], i) => pide.slice(i + 1).some(e => e[0] == c) || q.alturas.get(c).getHeight() == h)
+  as.ok(pide.length > 50 && igual()); const n = new Set(l.map(e => e[0])); for (const [c] of l) { const [x, z] = c.split(',').map(Number); as.ok(Math.abs(x) > 2 || Math.abs(z) > 2 || n.has(c)) }
+  // vence qualquer um dos chunks lidos: na passada seguinte tudo volta a ficar como foi pedido
+  for (const c of [...n].filter((_, i) => i % 7 == 0)) { q.alturas.delete(c); q.v('VD.nivelI = 0; vdNivela(true)'); as.ok(igual(), c) }
+  // e quem pergunta por um vizinho de fora da lista de alturas não faz Lost Cities ler o grupo outra vez, porque ele também é lido
+  const de = new Set(pide.map(e => e[0])), fora = [...n].filter(c => !de.has(c)); as.ok(fora.length); for (const c of fora) as.ok(q.alturas.has(c))
+})
