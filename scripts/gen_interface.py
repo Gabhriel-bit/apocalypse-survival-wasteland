@@ -1009,6 +1009,8 @@ def main():
     Saida.texto('{\n  "pack": {\n    "pack_format": 15,\n    "description": "Apocalypse Survival: rusted metal interface"\n  }\n}\n', 'pack.mcmeta')
     capa = Image.open(os.path.join(ROOT, 'art', 'apocalypse-survival-cover.png')).convert('RGB')
     capa.resize((128, 128), Image.LANCZOS).save(os.path.join(RP, 'pack.png'), optimize=True)
+    import gen_hud_detalhes      # muda avisos, efeitos e barras de chefe por cima do que saiu daqui
+    gen_hud_detalhes.tudo()
     print('texturas:', Saida.n, '->', RP)
 
 

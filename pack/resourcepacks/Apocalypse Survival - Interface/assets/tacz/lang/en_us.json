@@ -1,0 +1,5 @@
+{
+ "gui.tacz.interact_key.text.desc": "§7[%s§7] Interact",
+ "gui.tacz.gun_smith_table.filter.hand.empty": "§fNo matching recipes\n§7Held item filter is on",
+ "gui.tacz.gun_smith_table.filter.hand.clear": "Clear held filter"
+}
