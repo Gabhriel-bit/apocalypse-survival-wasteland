@@ -48,16 +48,19 @@ function vpPaso(t) {
   return true
 }
 // Los pinos gigantes de la taiga cambian por podzol el suelo a su alrededor, también las marcas de la fila: y una roca puede quedar hundida justo en una marca: sin ellas nadie reconoce la parada, y quien despierta y la gente quedan en otro lado.
-// Vuelve la tierra gruesa en las 48 marcas (CLAR, de cine_larkin.js). Para qué lado mira el lote lo dicen el bloque de camino junto al lugar del jugador y las marcas que quedan. Devuelve cuántas repuso
+// Vuelve la tierra gruesa en las 48 marcas (CLAR, de cine_larkin.js). Para qué lado mira el lote lo dicen el bloque de camino junto al lugar del jugador y las marcas que quedan.
+// El camino también se pierde (algo sólido encima lo vuelve tierra, y después pasto): entonces deciden las marcas solas, con más exigencia, y el camino vuelve. Devuelve cuántos bloques repuso
 function vpMarcas(t) {
-  var l = t.l, h = n => Block.getBlock('minecraft:' + n).hashCode(), camino = h('dirt_path'), gruesa = h('coarse_dirt'), otro = [h('podzol'), t.roca], me = null, v, a, c, n
+  var l = t.l, h = n => Block.getBlock('minecraft:' + n).hashCode(), camino = h('dirt_path'), gruesa = h('coarse_dirt'), otro = [h('podzol'), t.roca], suelo = otro.concat([gruesa, t.dirt, h('grass_block')]), me = null, v, a, c, n, y, hay, r
   var en = p => new VR_Pos(l[0] + p[0], l[4] - 1, l[1] + p[1]), id = p => t.lv.getBlockState(en(p)).getBlock().hashCode()
   for (v = 0; v < 8; v++) {
-    if (id(clarGira(v, CLAR.YO[0], CLAR.YO[1] + 1)) != camino) continue
+    y = clarGira(v, CLAR.YO[0], CLAR.YO[1] + 1); hay = id(y) == camino; if (!hay && suelo.indexOf(id(y)) < 0) continue
     a = []; CLAR.X.forEach(x => { CLAR.Z.forEach(z => { a.push(clarGira(v, x, z)) }) })
-    c = a.filter(p => otro.indexOf(id(p)) >= 0); n = a.filter(p => id(p) == gruesa).length + c.length * 0.9; if (n > 24 && (me == null || n > me.n)) me = { n: n, c: c }      // entre dos lados posibles gana el que conserva más tierra gruesa
+    c = a.filter(p => otro.indexOf(id(p)) >= 0); n = a.filter(p => id(p) == gruesa).length + c.length * 0.9; r = hay ? n + 100 : a.filter(p => id(p) == gruesa).length - clarEntre(v).filter(p => id(p) == gruesa).length < 6 ? 0 : n; if (n > (hay ? 24 : 36) && r > 0 && (me == null || r > me.n)) me = { n: r, c: c, y: hay ? null : y }      // entre dos lados posibles gana el que conserva más tierra gruesa
   }
-  if (me) me.c.forEach(p => { t.lv.setBlock(en(p), t.tierra, 18) }); return me ? me.c.length : 0
+  if (!me) return 0
+  me.c.forEach(p => { t.lv.setBlock(en(p), t.tierra, 18) }); if (me.y) t.lv.setBlock(en(me.y), vrBloque('minecraft:dirt_path'), 18)
+  return me.c.length + (me.y ? 1 : 0)
 }
 // Devuelve true si ya no hay nada que hacer. todo: termina ahora mismo, sin repartir en ticks
 global.valleParadaLimpia = (server, todo) => {
