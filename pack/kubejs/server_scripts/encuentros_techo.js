@@ -8,20 +8,28 @@ var RF = 'apocalypse.side.roof.'
 })
 function rfMuertos(s, a) { var l = s.overworld().getEntitiesWithin(new PS_AABB(a.x - 16, a.y - 8, a.z - 16, a.x + 17, a.y + 9, a.z + 17)), n = 0, i; for (i = 0; i < l.size(); i++) if (psEnemigo(l.get(i))) n++; return n }
 function rfOyen(s, a, id, k) { s.players.forEach(p => { if (SC.dist(p, a) < 60) PS.dice(s, p, id, [RF + k + '_' + id + '_1']) }) }
+// lo más alto del auto donde se puede estar parado. El modelo ocupa varios bloques y cada uno guarda su parte del choque: se mira columna por columna
+function rfTecho(lv, a) {
+  var m = [a.x, a.y + 1, a.z], hay = false, x, y, z, p, b
+  for (x = -1; x <= 1; x++) for (z = -1; z <= 1; z++) for (y = 3; y >= 0; y--) {
+    p = new PS_Pos(a.x + x, a.y + y, a.z + z); b = lv.getBlockState(p).getCollisionShape(lv, p); if (b.isEmpty()) continue
+    y += Number(b.bounds().maxY); if (y > 0.9 && (!hay || a.y + y > m[1] + 0.01)) { m = [a.x + x, a.y + y, a.z + z]; hay = true } break
+  }
+  return m
+}
 EN.suma({
   id: 'roof', dias: [1, 9999], versiones: [{ id: 'marisol', quien: 'marisol' }, { id: 'pete', quien: 'pete' }, { id: 'nota' }],
   empieza: (s, a) => {
-    var lv = s.overworld(), p = new PS_Pos(a.x, a.y, a.z), b, alto = 1, i, e, q, g
+    var lv = s.overworld(), p = new PS_Pos(a.x, a.y, a.z), b, i, e, q, g
     s.runCommandSilent('execute in minecraft:overworld run setblock ' + a.x + ' ' + a.y + ' ' + a.z + ' doomsday_decoration:' + (a.v.id == 'pete' ? 'discardgreypickuptruck' : 'discardbluepickuptruck') + ' keep')
-    b = lv.getBlockState(p); try { alto = Math.max(1, Number(b.getCollisionShape(lv, p).bounds().maxY)) } catch (x) { }
-    if (b.isAir()) return false
-    a.alto = a.y + alto
+    b = lv.getBlockState(p); if (b.isAir()) return false
+    q = rfTecho(lv, a); a.tx = q[0]; a.alto = q[1]; a.tz = q[2]
     if (!a.v.quien) {
-      e = lv.createEntity('minecraft:item'); e.setPos(a.x + 0.5, a.alto + 0.2, a.z + 0.5); e.setItem(rfNota()); e.setNoGravity(true); e.setDeltaMovement(0, 0, 0); e.setUnlimitedLifetime(); e.spawn()
+      e = lv.createEntity('minecraft:item'); e.setPos(a.tx + 0.5, a.alto + 0.2, a.tz + 0.5); e.setItem(rfNota()); e.setNoGravity(true); e.setMotion(0, 0, 0); e.setUnlimitedLifetime(); e.spawn()
       s.runCommandSilent('execute in minecraft:overworld run setblock ' + (a.x + 2) + ' ' + a.y + ' ' + a.z + ' minecraft:barrel[facing=up]{Items:[{Slot:3b,id:"minecraft:cooked_beef",Count:3b},{Slot:11b,id:"minecraft:baked_potato",Count:5b},{Slot:14b,id:"minecraft:string",Count:4b}]} keep'); return true
     }
-    q = PS.dato(s, a.v.quien); q.c = [a.x, Math.floor(a.alto + 0.01), a.z]; q.l = 'ruta'; q.quieta = 'hide'; q.alto = a.alto
-    e = psNace(s, PS.gente[a.v.quien], a.x + 0.5, a.alto, a.z + 0.5).e
+    q = PS.dato(s, a.v.quien); q.c = [a.tx, Math.floor(a.alto + 0.01), a.tz]; q.l = 'ruta'; q.quieta = 'hide'; q.alto = a.alto
+    e = psNace(s, PS.gente[a.v.quien], a.tx + 0.5, a.alto, a.tz + 0.5).e
     for (i = 0; i < 3; i++) { g = lv.createEntity('minecraft:zombie'); g.setPos(a.x + 0.5 + Math.cos(i * 2.094) * 3, a.y, a.z + 0.5 + Math.sin(i * 2.094) * 3); g.persistentData.putBoolean('apoc_enc', true); g.spawn(); g.setTarget(e) }
     return true
   },
