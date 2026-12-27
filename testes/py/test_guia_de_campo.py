@@ -1,4 +1,5 @@
-"""Guia de campo (Patchouli): os três idiomas têm as mesmas páginas, nada aponta para o vazio e a primeira quest entrega o livro."""
+"""Guia de campo (Patchouli): os três idiomas têm as mesmas páginas, nada aponta para o vazio a primeira quest entrega o livro
+e o texto diz o mesmo que as receitas e os nomes do pack."""
 import glob
 import json
 import os
@@ -56,6 +57,146 @@ class GuiaDeCampo(unittest.TestCase):
         with open(os.path.join(PACK, 'config', 'ftbquests', 'quests', 'chapters', 'dia_zero.snbt'), encoding='utf-8') as f:
             t = f.read()
         self.assertEqual(t.count('"patchouli:book": "patchouli:guia_de_campo"'), 1)
+
+
+# Como cada idioma chama as coisas de que as receitas de água falam
+AGUA = {
+    'en_us': {'fornalha': r'\bfurnace', 'fogueira': r'\bcampfire', 'garrafas': r'\bbottles', 'cantil': r'\bcanteen', 'misturador': r'Create mixer', 'carvao': r'Charcoal', 'segundos': r'(\d+) seconds'},
+    'es_es': {'fornalha': r'\bhorno', 'fogueira': r'\bfogata', 'garrafas': r'\bbotellas', 'cantil': r'\bcantimplora', 'misturador': r'mezcladora de Create', 'carvao': r'Carbón vegetal', 'segundos': r'(\d+) segundos'},
+    'pt_br': {'fornalha': r'\bfornalha', 'fogueira': r'\bfogueira', 'garrafas': r'\bgarrafas', 'cantil': r'\bcantil', 'misturador': r'misturador do Create', 'carvao': r'Carvão Vegetal', 'segundos': r'(\d+) segundos'},
+}
+NEGA = r"(?i)\b(not|no|não|nunca|never)\b|n't\b"
+LIMPA = 'legendarysurvivaloverhaul:purified_water_bottle'
+CANTIL = r'legendarysurvivaloverhaul:(large_)?canteen'
+
+
+def script(*p):
+    with open(os.path.join(PACK, 'kubejs', *p), encoding='utf-8') as f:
+        return re.sub(r'(?m)^\s*//.*$', '', f.read())
+
+
+def receitas(tipo):
+    """Os event.custom({...}) de um tipo, em qualquer script do servidor."""
+    achadas = []
+    for p in glob.glob(os.path.join(PACK, 'kubejs', 'server_scripts', '**', '*.js'), recursive=True):
+        for bloco in re.findall(r'event\.custom\(\{.*?\n\s*\}\)', script('server_scripts', os.path.relpath(p, os.path.join(PACK, 'kubejs', 'server_scripts'))), re.S):
+            if re.search(r"type: '%s'" % re.escape(tipo), bloco):
+                achadas.append(bloco)
+    return achadas
+
+
+def limpo(texto):
+    return re.sub(r'\$\([^)]*\)', ' ', texto)
+
+
+def paginas(idioma):
+    for nome, e in arquivos(idioma, 'entries').items():
+        for p in e['pages']:
+            yield nome, limpo(p.get('title', '') + '. ' + p.get('text', ''))
+
+
+def frases(texto):
+    return re.split(r'(?<=[.?!:])\s+', texto)
+
+
+def erros_da_agua(idioma, textos, fogueira, segundos, cantil_na_fogueira, misturador):
+    """O que o guia diz da água e as receitas desmentem. textos: [(entrada, texto da página)]."""
+    a, erros, ensina = AGUA[idioma], [], 0
+    tem = lambda que, t: re.search(a[que], t, re.I)
+    for nome, t in textos:
+        if tem('fornalha', t) and tem('garrafas', t):     # página que ensina a ferver garrafas
+            ensina += 1
+            if fogueira != bool(tem('fogueira', t)):
+                erros.append('%s: %s' % (nome, 'esquece a fogueira' if fogueira else 'fala de fogueira, e não há receita'))
+        for f in frases(t):
+            if tem('fogueira', f) and re.search(NEGA, f):
+                erros.append('%s: nega a fogueira: %s' % (nome, f))
+            s = re.search(a['segundos'], f) if tem('fogueira', f) else None
+            if s and int(s.group(1)) != segundos:
+                erros.append('%s: a fogueira leva %s s: %s' % (nome, segundos, f))
+            if tem('fogueira', f) and tem('cantil', f) and not cantil_na_fogueira:
+                erros.append('%s: cantil na fogueira: %s' % (nome, f))
+            if tem('misturador', f) and not (misturador and tem('carvao', f)):
+                erros.append('%s: a receita do misturador é outra: %s' % (nome, f))
+    return erros + ([] if ensina else ['nenhuma página ensina a ferver água'])
+
+
+def nomes_traduzidos(idioma):
+    """Nome em inglês -> nome no idioma, dos itens e blocos que o pack traduz."""
+    r, proprios = {}, {}
+    for p in glob.glob(os.path.join(PACK, 'kubejs', 'startup_scripts', '*.js')):
+        t = script('startup_scripts', os.path.basename(p))
+        for i, n in re.findall(r"event\.create\('(\w+)'[^)]*\)\s*\.displayName\('([^']+)'\)", t) + re.findall(r"\b[A-Z]\('(\w+)', '([^']+)'", t):
+            proprios[i] = n
+    for p in glob.glob(os.path.join(PACK, 'kubejs', 'assets', '*', 'lang', idioma + '.json')):
+        ingles = os.path.join(os.path.dirname(p), 'en_us.json')
+        ingles = le(ingles) if os.path.exists(ingles) else {}
+        for chave, nome in le(p).items():
+            m = re.fullmatch(r'(?:item|block)\.(\w+)\.(\w+)', chave)
+            if not m:
+                continue
+            en = ingles.get(chave) or (proprios.get(m.group(2)) if m.group(1) == 'kubejs' else None) or m.group(2).replace('_', ' ').title()
+            if en.lower() != nome.lower():
+                r[en] = nome
+    return r
+
+
+class GuiaDizOMesmoQueOPack(unittest.TestCase):
+    def setUp(self):
+        fogueira = receitas('minecraft:campfire_cooking')
+        agua = [b for b in fogueira if LIMPA in b]
+        tempo = [int(re.search(r'cookingtime: (\d+)', b).group(1)) // 20 for b in agua]
+        mist = [b for b in receitas('create:mixing') if LIMPA in b]
+        self.fatos = (bool(agua), tempo[0] if tempo else None, any(re.search(CANTIL, b) for b in fogueira),
+                      bool(mist) and 'minecraft:charcoal' in mist[0] and 'minecraft:glass_bottle' in mist[0])
+
+    def test_agua_como_nas_receitas(self):
+        self.assertTrue(receitas('create:mixing'), 'o leitor de receitas não achou nada: projetos.js mudou de forma')
+        for i in IDIOMAS:
+            self.assertEqual(erros_da_agua(i, list(paginas(i)), *self.fatos), [], i)
+
+    def test_a_prova_da_agua_reprova_o_que_ja_esteve_errado(self):
+        fatos = (True, 30, False, True)
+        for i, t in [('en_us', 'Put water bottles in a furnace to purify them.'), ('es_es', 'Pon botellas de agua en un horno para purificarlas.'),
+                     ('pt_br', 'Coloque garrafas de água numa fornalha pra purificar.'),
+                     ('en_us', "Put water bottles in a furnace. A campfire doesn't work."), ('es_es', 'Pon botellas en un horno. La fogata no sirve.'),
+                     ('pt_br', 'Coloque garrafas numa fornalha. A fogueira não funciona.'), ('es_es', 'Pon botellas en un horno. Una fogata las hierve en 10 segundos.')]:
+            self.assertEqual(len(erros_da_agua(i, [('x', t)], *fatos)), 1, t)
+        certo = 'Pon botellas en un horno. Una fogata las hierve en 30 segundos.'
+        self.assertEqual(erros_da_agua('es_es', [('x', certo)], *fatos), [])
+        self.assertEqual(len(erros_da_agua('es_es', [('x', certo)], False, None, False, True)), 1 + 1)      # sem a receita: a menção e o tempo
+
+    def test_objetos_com_o_nome_que_o_jogo_mostra(self):
+        for i in ('es_es', 'pt_br'):
+            nomes = nomes_traduzidos(i)
+            for en in ('Water Purifier', 'Canteen', 'Large Canteen', 'Mutant Core', 'Caution Charm'):
+                self.assertIn(en, nomes, i)
+            for entrada, t in paginas(i):
+                sobra = [en for en in nomes if ' ' in en or en == 'Canteen' if re.search(r'\b%s\b' % re.escape(en), t)]
+                self.assertEqual(sobra, [], '%s %s: em inglês, e o pack traduz' % (i, entrada))
+
+    def test_frase_da_cura_igual_a_do_jogo(self):
+        for i in IDIOMAS:
+            frase = le(PACK, 'config', 'hordes', 'assets', 'hordes', 'lang', i + '.json')['tooltip.hordes.cure']
+            self.assertTrue(any(frase in t for n, t in paginas(i) if n == 'sobrevivir/infeccion'), '%s: %s' % (i, frase))
+
+    def test_amuleto_se_le_no_cinto(self):
+        """Com o cinto ligado, mob_senses_hud.js não desenha o painel: o ruído e a luz se leem no amuleto, com N."""
+        self.assertIn('global.CINTURON = true', script('startup_scripts', 'cinturon.js'))
+        self.assertIn('if (global.CINTURON) return', script('startup_scripts', 'mob_senses_hud.js'))
+        self.assertIn('kubejs:amuleto_alerta', le(PACK, 'kubejs', 'data', 'curios', 'tags', 'items', 'tool_belt.json')['values'])
+        for i in IDIOMAS:
+            nome = 'Caution Charm' if i == 'en_us' else le(PACK, 'kubejs', 'assets', 'kubejs', 'lang', i + '.json')['item.kubejs.amuleto_alerta']
+            t = [t for n, t in paginas(i) if nome in t]
+            self.assertTrue(t and all(re.search(r'\bN\b', x) for x in t), i)
+            self.assertFalse([x for _, x in paginas(i) if re.search(r'Caution / Noise|Alerta / (Ruido|Barulho)', x)], i)
+
+    def test_presente_da_primeira_quest(self):
+        with open(os.path.join(PACK, 'config', 'ftbquests', 'quests', 'chapters', 'dia_zero.snbt'), encoding='utf-8') as f:
+            t = f.read()
+        paes, tochas = (int(re.search(r'count: (\d+), item: \{ Count: 1b, id: "minecraft:%s" \}' % x, t).group(1)) for x in ('bread', 'torch'))
+        for i, molde in (('en_us', r'\b%d loaves of bread and %d torches'), ('es_es', r'\b%d panes y %d antorchas'), ('pt_br', r'\b%d pães e %d tochas')):
+            self.assertTrue(any(re.search(molde % (paes, tochas), x) for _, x in paginas(i)), i)
 
 
 if __name__ == '__main__':

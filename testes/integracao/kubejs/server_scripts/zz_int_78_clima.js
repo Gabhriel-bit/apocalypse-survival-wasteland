@@ -48,9 +48,10 @@ intSuite('clima', c => {
   p.push([1, () => {
     intPlataforma(c.server, CLM.X, CLM.Y, CLM.Z, 7)
     cmd('fillbiome ' + (CLM.X - 8) + ' ' + (CLM.Y - 4) + ' ' + (CLM.Z - 8) + ' ' + (CLM.X + 8) + ' ' + (CLM.Y + 16) + ' ' + (CLM.Z + 8) + ' minecraft:plains')
-    cmd('season set early_spring'); cmd('weather clear'); cmd('time set 6000')
+    cmd('time set 6000')      // atrasar o relógio atrasa também o ano do Serene Seasons: a estação só se escolhe depois que ele viu a hora nova
     intBot(c.server, 'clima', CLM.X, CLM.Y, CLM.Z)
   }])
+  p.push([5, () => { cmd('season set early_spring'); cmd('weather clear') }])
   p.push([160, () => { v.seco = alvo(); c.igual('sem chuva os zumbis ouvem tudo', ouve(CLM.Y), 1); cmd('weather rain 20000') }])
   var estado = q => console.info('[CLIMA] ' + q + ': chuva ' + um(c.level.getRainLevel(1) * 100) + ', trovoada ' + um(c.level.getThunderLevel(1) * 100) + ', marcada ' + dados().isRaining() + ', tempo ' + dados().getRainTime() + ', vê o céu ' + c.level.canSeeSky(onde(CLM.Y + 1)))
   p.push([120, () => {
@@ -95,7 +96,7 @@ intSuite('clima', c => {
     intSai(c.server, 'clima')
     cmd('fill ' + (CLM.X - 7) + ' ' + (CLM.Y - 1) + ' ' + (CLM.Z - 7) + ' ' + (CLM.X + 7) + ' ' + (CLM.Y + 12) + ' ' + (CLM.Z + 7) + ' air')
     cmd('forceload remove ' + (CLM.X - 7) + ' ' + (CLM.Z - 7) + ' ' + (CLM.X + 7) + ' ' + (CLM.Z + 7)); cmd('weather clear'); cmd('time set 1000')
-    CLM_Ciclo.getSeasonSavedData(c.level).seasonCycleTicks = v.dia
   }])
+  p.push([5, () => { CLM_Ciclo.getSeasonSavedData(c.level).seasonCycleTicks = v.dia }])
   return p
 })

@@ -13,5 +13,5 @@ StartupEvents.registry('item', event => {
   S('cascalho_profundo', 'Deep Gravel', 'Deepslate in the crushing wheels.', 'redstone, coal, lapis, crushed iron/copper/zinc')
   S('po_calcario', 'Limestone Dust', 'Calcite in the crushing wheels.', 'bone meal, bauxite, lead, nickel, aluminum, lithium')
   S('areia_negra', 'Black Sand', 'Blackstone in the crushing wheels.', 'glowstone, certus, quartz, tin, silver, gold')
-  S('po_do_fim', 'End Stone Dust', 'End stone in the crushing wheels.', 'osmium, lapis, certus, uranium; rare: diamond and emerald')
+  S('po_do_fim', 'Pale Stone Dust', 'Pale stone in the crushing wheels.', 'osmium, lapis, certus, uranium; rare: diamond and emerald')
 })

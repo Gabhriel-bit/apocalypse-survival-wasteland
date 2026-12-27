@@ -8,8 +8,9 @@
 global.NOTA_PAG = { LARGURA: 114, LINHAS: 14, IDIOMAS: ['en_us', 'es_es', 'pt_br'], textos: null, feitas: {} }
 // largura de cada letra na fonte do pack (jogo 1.20.1 + pacote Interface); o que não está aqui mede 6
 ;(function () {
+// (letras com acento em \u: scripts/confere_ingles.py as leria como texto em português)
   var m = {}, w = {
-    2: "!',.:;i|¡¦·ı", 3: '`l´ìíįĺļ‘’', 4: ' "()*I[]t{}¨¹ÌÍÎÏîïĪīĮİľŀţŧ', 5: '<>fkª°²³ºĨĩĬĭĳķĸłť“”', 7: '@~«¶»ÐĐđħŁ–', 8: '¤©®¼½¾ďĦŉ…', 9: '—', 10: 'ÆæŒœ'
+    2: "!',.:;i|\u00a1\u00a6\u00b7\u0131", 3: '`l\u00b4\u00ec\u00ed\u012f\u013a\u013c\u2018\u2019', 4: ' "()*I[]t{}\u00a8\u00b9\u00cc\u00cd\u00ce\u00cf\u00ee\u00ef\u012a\u012b\u012e\u0130\u013e\u0140\u0163\u0167', 5: '<>fk\u00aa\u00b0\u00b2\u00b3\u00ba\u0128\u0129\u012c\u012d\u0133\u0137\u0138\u0142\u0165\u201c\u201d', 7: '@~\u00ab\u00b6\u00bb\u00d0\u0110\u0111\u0127\u0141\u2013', 8: '\u00a4\u00a9\u00ae\u00bc\u00bd\u00be\u010f\u0126\u0149\u2026', 9: '\u2014', 10: '\u00c6\u00e6\u0152\u0153'
   }
   Object.keys(w).forEach(n => { String(w[n]).split('').forEach(c => { m[c] = Number(n) }) })
   global.NOTA_PAG.LETRA = m

@@ -19,11 +19,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)1. $(l)Water Purifier.$() Wear it in the head slot of your Curios (Alt + G). While it's on, raw water can't make you thirstier.$(li)2. $(l)A Create mixer$() turns water, a glass bottle and Charcoal into clean water, with no work from you."
+      "text": "$(li)2. $(l)Water Purifier.$() Wear it in the head slot of your Curios (Alt + G). While it's on, raw water can't make you thirstier.$(li)3. $(l)A Create mixer$() turns water, a glass bottle and Charcoal into clean water, with no work from you."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)3. $(l)Find it.$() Kitchens, markets and restaurants still have bottles. See loot by place."
+      "text": "$(li)4. $(l)Find it.$() Kitchens, markets and restaurants still have bottles. See loot by place."
     },
     {
       "type": "patchouli:text",

@@ -1,0 +1,40 @@
+{
+  "name": "Defending Your Base",
+  "icon": "minecraft:iron_bars",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)No wall lasts forever. It buys you time: time to shoot, to repair or to leave.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The weak spots",
+      "text": "Zombies break glass, gates and wooden doors.$(li)$(l)Block the windows$() on the ground floor.$(li)$(l)Leave only one way in,$() and defend that one."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bar the door",
+      "text": "$(li)$(l)Door Bar:$() 2 iron ingots and 3 planks. It needs a solid wall on both sides of the door.$(li)It holds one zombie for about a minute. Several together break it much sooner."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sandbags and wire",
+      "text": "How long each one holds a single zombie:$(li)$(l)Wire Barricade:$() 3 minutes.$(li)$(l)Sandbag Wall:$() almost 3 minutes.$(li)$(l)Hesco Barrier:$() 15 minutes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Sandbags are cheap:$() wool or hemp fabric with 4 blocks of dirt, gravel or sand makes 4. With 7 you get a wall 2 blocks high.$(li)$(l)Start with the entrance,$() then close the rest."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Repair",
+      "text": "$(li)$(l)Right-click with an empty hand$() to see how much it has left and what repairs it.$(li)$(l)Right-click with that material$() to repair it. Do it in the morning, before the next night."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Always keep a second way out. If the wall falls, you want to be able to leave.$()$(br2)What to do on the night itself: $(l:patchouli:empezar/primera_horda)Your First Horde$(/l)."
+    }
+  ]
+}
