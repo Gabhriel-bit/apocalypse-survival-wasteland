@@ -3,7 +3,7 @@
 // global.HUD_DETALHES = false desliga. Nenhum `var` dentro de um bloco: o Rhino perde o valor.
 
 global.HUD_DETALHES = true
-var RST = { j: null, erro: '', cont: [], contT: 0, contId: '', jade: false }
+var RST = { j: null, erro: '', cont: [], contT: 0, contId: '', jade: false, bau: false }
 
 function rstErro(onde, e) { if (RST.erro) return; RST.erro = onde + ': ' + e; global.HUD_DETALHES = false; console.error('[Apocalypse] detalhes do HUD: ' + RST.erro) }
 function rstJ() {
@@ -51,11 +51,21 @@ function rstJade() {      // uma vez por instalação: tira o nome do mod em azu
   JsonIO.write(f, { cartel: 1 })
 }
 
+function rstBau() {      // baú de saque ainda fechado: o Jade avisa "Inventory isn't generated", que não diz nada ao jogador. Sai só essa linha
+  var R, I
+  RST.bau = true
+  if (!Platform.isLoaded('jade')) return
+  R = Java.loadClass('snownee.jade.impl.WailaClientRegistration').INSTANCE; I = Java.loadClass('snownee.jade.api.Identifiers').UNIVERSAL_ITEM_STORAGE
+  R.addTooltipCollectedCallback(0, (caixa, alvo) => { if (global.HUD_DETALHES && alvo.getServerData().getBoolean('Loot')) caixa.remove(I) })
+  R.tooltipCollectedCallback.sort()      // o Jade fecha a lista ao carregar: sem isto o que entra depois não vale
+}
+
 if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiOverlayEvent$Post', event => {
     var w
     if (!global.HUD_DETALHES || String(event.getOverlay().id()) != 'minecraft:hotbar') return
     try { w = event.getWindow(); rstCinto(event.getGuiGraphics(), Number(w.getGuiScaledWidth()), Number(w.getGuiScaledHeight())) } catch (e) { rstErro('desgaste', e) }
+    if (!RST.bau) try { rstBau() } catch (e) { console.warn('[Apocalypse] aviso de baú do Jade: ' + e) }
     if (RST.jade) return
     try { rstJade() } catch (e) { console.warn('[Apocalypse] etiqueta do Jade: ' + e) }
   })

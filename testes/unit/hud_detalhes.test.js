@@ -12,7 +12,9 @@ function jogo(guardado, jadeQuebra) {
   const classes = {
     'net.minecraft.client.Minecraft': { getInstance: () => ({ player: { isSpectator: () => j.espectador, getInventory: () => ({ getItem: i => j.itens[i] || item(0, 0) }) } }) },
     'net.minecraft.client.renderer.RenderType': { guiOverlay: () => 'por cima' }, 'net.minecraft.resources.ResourceLocation': function (a, b) { this.id = a + ':' + b },
-    'snownee.jade.Jade': { CONFIG: { get: () => ({ getGeneral: () => ({ setItemModNameTooltip: nota('dica') }) }), save: () => {} } }, 'snownee.jade.impl.config.PluginConfig': { INSTANCE: { set: nota('plugin'), save: () => {} } }
+    'snownee.jade.Jade': { CONFIG: { get: () => ({ getGeneral: () => ({ setItemModNameTooltip: nota('dica') }) }), save: () => {} } }, 'snownee.jade.impl.config.PluginConfig': { INSTANCE: { set: nota('plugin'), save: () => {} } },
+    'snownee.jade.api.Identifiers': { UNIVERSAL_ITEM_STORAGE: 'jade:item_storage' },
+    'snownee.jade.impl.WailaClientRegistration': { INSTANCE: { addTooltipCollectedCallback: (n, f) => { if (jadeQuebra) throw 'mudou'; j.bauNovo = f }, tooltipCollectedCallback: { sort: () => { j.bau = (j.bau || []).concat(j.bauNovo) } } } }
   }
   const c = vm.createContext({
     global: {}, console: { error: m => j.erros.push(m), warn: m => j.avisos.push(m) }, Date: { now: () => j.agora }, Platform: { isClientEnvironment: () => true, isLoaded: () => true },
@@ -51,6 +53,15 @@ test('nada em outra camada, para espectador nem desligado', () => {
   j.espectador = false; j.global.HUD_DETALHES = false; j.quadro(); assert.strictEqual(j.barras.length, 0)
 })
 
+test('baú de saque fechado: some só a linha do Jade sobre o conteúdo, registrada uma vez', () => {
+  const j = jogo()
+  j.quadro(); j.quadro()
+  assert.strictEqual(j.bau.length, 1)
+  const olha = loot => { const fora = []; j.bau[0]({ remove: i => fora.push(i) }, { getServerData: () => ({ getBoolean: k => k === 'Loot' && loot }) }); return fora }
+  assert.deepStrictEqual([olha(true), olha(false)], [['jade:item_storage'], []])
+  j.global.HUD_DETALHES = false; assert.deepStrictEqual(olha(true), [])
+})
+
 test('nas telas, só espaços ativos, e trocar de tela atualiza na hora', () => {
   const j = jogo(), some = item(100, 50)
   some.ativo = false
@@ -72,6 +83,6 @@ test('se o Jade mudar por dentro, o desgaste continua', () => {
   j.itens = [item(100, 50)]
   j.quadro(); j.quadro()
   assert.strictEqual(j.barras.length, 2)
-  assert.strictEqual(j.avisos.length, 1)
+  assert.strictEqual(j.avisos.length, 2)      // um por ajuste do Jade, uma vez só
   assert.deepStrictEqual(j.erros, [])
 })
