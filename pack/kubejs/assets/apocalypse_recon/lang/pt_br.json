@@ -1,0 +1,12 @@
+{
+ "item.apocalypse.recon_drone": "Drone de reconhecimento",
+ "apocalypse.defense.drone_storm": "Tempestade forte demais para decolar",
+ "apocalypse.defense.drone_battery": "Sem bateria. Agache e use em algo com energia",
+ "apocalypse.defense.drone_back": "O drone está voltando",
+ "apocalypse.defense.drone_crash": "O drone caiu em %s, %s, %s",
+ "apocalypse.defense.drone_empty": "Sem bateria: o drone caiu em %s, %s, %s",
+ "apocalypse.defense.drone_hud": "Bateria %s%% · %s m · Agache para ele voltar",
+ "apocalypse.defense.drone_charge": "Bateria em %s%%",
+ "apocalypse.defense.drone_no_power": "Não há energia aqui",
+ "apocalypse.defense.tip.drone": "Use para voar. Seu corpo fica parado e os zumbis escutam"
+}
