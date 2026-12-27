@@ -99,4 +99,21 @@ class PosturaTest {
 
     /** Quien tiene golpe propio pega con los dos brazos: el manotazo de los comunes cede mientras dura, o el derecho queda arriba en el momento del daño. */
     @Test void elGolpePropioNoLlevaElManotazoEncima() throws Exception { String s = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/apocalypse/infectados/cliente/RenderInfectado.java")); assertTrue(s.contains("ma[0] *= 1 - Estado.gesto(e, pt)[1]")); assertNull(Tipos.golpe("_mutant_zombie")); assertNull(Tipos.golpe("_patient_zero")); }
+
+    /** Todos los de brazos gigantes que pegan con los dos, doblados y con la cadera baja: los punos frenan en el piso, y el brazo sigue unido al hombro. */
+    @Test void losPunosFrenanEnElPiso() {
+        int hundidos = 0; for (Datos.Persona q : Datos.personas) { if (!Tipos.brazosGrandes(q.oficio)) continue;
+            for (float baja : new float[]{0, .1f, .25f, .4f}) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), 0); for (String b : new String[]{"uarm_l", "uarm_r"}) { p.frena(Datos.h(b), 1); p.gira(Datos.h(b), -45, 0); } p.gira(Datos.h("spine"), 40, 0); p.raiz[1] -= baja; p.resuelve(q.junta, q.rigida);
+                float antes = puno(p, q); int h = Datos.h("uarm_r") * 12; float[] j = q.junta, o = p.m.clone(); int e = Datos.h("uarm_r") * 3; p.punos(q, 0); float ahora = puno(p, q); if (antes < -.02f) { hundidos++; assertEquals(0, ahora, .012, q.nombre + " bajando " + baja); } else if (antes > 0) assertArrayEquals(o, p.m, q.nombre + ": no tocaba el piso y se movio");
+                for (int f = 0; f < 12; f += 4) assertEquals(o[h + f] * j[e] + o[h + f + 1] * j[e + 1] + o[h + f + 2] * j[e + 2] + o[h + f + 3], p.m[h + f] * j[e] + p.m[h + f + 1] * j[e + 1] + p.m[h + f + 2] * j[e + 2] + p.m[h + f + 3], .002, q.nombre + ": se despego el hombro"); } }
+        assertTrue(hundidos > 10, "solo " + hundidos);
+    }
+    private static float puno(Pose p, Datos.Persona q) { float r = 9; for (Datos.Malla k : q.nivel[1]) for (int i = 0; i < k.nv; i++) { int h = k.h0[i]; if (h != Datos.h("farm_l") && h != Datos.h("hand_l") && h != Datos.h("farm_r") && h != Datos.h("hand_r")) continue; int s = h * 12 + 4, e = i * 3; r = Math.min(r, p.m[s] * k.xyz[e] + p.m[s + 1] * k.xyz[e + 1] + p.m[s + 2] * k.xyz[e + 2] + p.m[s + 3]); } return r; }
+
+    /** Al volar por un golpe sube el muslo; el antebrazo tiene que estar mas afuera, de los dos lados igual. */
+    @Test void alVolarLosBrazosGrandesSeSeparan() {
+        for (Datos.Persona q : Datos.personas) { if (!Tipos.brazosGrandes(q.oficio)) continue; float[] x = new float[4]; for (int v = 0; v < 2; v++) { Pose p = new Pose(); for (String b : new String[]{"uarm_l", "uarm_r"}) p.frena(Datos.h(b), 1); p.abreBrazos(20 * v); p.resuelve(q.junta, q.rigida); int k = 0; for (String b : new String[]{"hand_l", "hand_r"}) { int h = Datos.h(b), s = h * 12, e = h * 3; x[v * 2 + k++] = p.m[s] * q.junta[e] + p.m[s + 1] * q.junta[e + 1] + p.m[s + 2] * q.junta[e + 2] + p.m[s + 3]; } }
+            assertTrue(Math.abs(x[2]) - Math.abs(x[0]) > .1 && Math.abs(x[3]) - Math.abs(x[1]) > .1, q.nombre + " " + java.util.Arrays.toString(x)); }
+        assertFalse(Tipos.brazosGrandes("vecino"));
+    }
 }

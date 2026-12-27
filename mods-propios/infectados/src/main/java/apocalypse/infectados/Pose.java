@@ -142,6 +142,15 @@ public final class Pose {
     public float[] pies(Datos.Persona per, boolean punta) { float[] r = new float[4], j = per.junta; for (int l = 0; l < 2; l++) { int h = Datos.h(l == 0 ? "foot_l" : "foot_r"), s = h * 12; float x = j[h * 3], z = j[h * 3 + 2] + (punta ? per.punta : per.talon)[l]; r[l * 2] = m[s] * x + m[s + 2] * z + m[s + 3]; r[l * 2 + 1] = m[s + 8] * x + m[s + 10] * z + m[s + 11]; } return r; }
     /** Si algo quedo debajo de ese piso, sube todo lo justo. Va despues de resuelve. */
     public void noHunde(Datos.Malla[] cuerpo, float piso) { float min = 9; for (Datos.Malla k : cuerpo) for (int i = 0; i < k.nv; i++) { int s = k.h0[i] * 12 + 4, u = k.h1[i] * 12 + 4, j = i * 3; float w = k.peso[i], x = k.xyz[j], y = k.xyz[j + 1], z = k.xyz[j + 2]; min = Math.min(min, w * (m[s] * x + m[s + 1] * y + m[s + 2] * z + m[s + 3]) + (1 - w) * (m[u] * x + m[u + 1] * y + m[u + 2] * z + m[u + 3])); } if (min < piso) baja(min - piso); }
+    /** Separa los dos brazos del cuerpo, en grados: al volar por un golpe sube el muslo, y los brazos gigantes lo tenian adentro. */
+    public void abreBrazos(float g) { if (g < .01f) return; busca(); ladea(brazoI, g); ladea(brazoD, -g); }
+    /** Los brazos gigantes que pegan para abajo frenan en el piso: el brazo entero gira en el hombro, hacia adelante, lo justo. Con las piernas ya puestas. */
+    public void punos(Datos.Persona per, float piso) {
+        busca(); float[] j = per.junta; for (int b : new int[]{brazoI, brazoD}) { int o = pecho * 12; float hy = m[o + 4] * j[b * 3] + m[o + 5] * j[b * 3 + 1] + m[o + 6] * j[b * 3 + 2] + m[o + 7], hz = m[o + 8] * j[b * 3] + m[o + 9] * j[b * 3 + 1] + m[o + 10] * j[b * 3 + 2] + m[o + 11];
+            for (int v = 0; v < 8; v++) { float y = 9, z = 0; for (Datos.Malla k : per.nivel[1]) for (int i = 0; i < k.nv; i++) { int h = k.h0[i]; if (h != b + 1 && h != b + 2) continue; int s = h * 12 + 4, e = i * 3; float q = m[s] * k.xyz[e] + m[s + 1] * k.xyz[e + 1] + m[s + 2] * k.xyz[e + 2] + m[s + 3]; if (q < y) { y = q; z = m[s + 4] * k.xyz[e] + m[s + 5] * k.xyz[e + 1] + m[s + 6] * k.xyz[e + 2] + m[s + 7]; } }
+                if (y >= piso - .002f) break; double r = Math.hypot(y - hy, z - hz), g = Math.acos(Math.max(0, Math.min(1, (hy - piso) / r))) - Math.atan2(z - hz, hy - y); if (g <= 0) break; float c = (float) Math.cos(g), n = (float) Math.sin(g);
+                for (int h = b; h <= b + 2; h++) for (int k = 0; k < 4; k++) { int s = h * 12 + 4 + k; float y0 = m[s] - (k == 3 ? hy : 0), z0 = m[s + 4] - (k == 3 ? hz : 0); m[s] = y0 * c + z0 * n + (k == 3 ? hy : 0); m[s + 4] = z0 * c - y0 * n + (k == 3 ? hz : 0); } } }
+    }
     private static final String[] PIERNAS = {"thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r"};
 
     private static int[] recto;

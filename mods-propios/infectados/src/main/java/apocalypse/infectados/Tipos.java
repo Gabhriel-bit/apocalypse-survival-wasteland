@@ -55,6 +55,9 @@ public final class Tipos {
      */
     public static float[] escupe(float aire, float despues) { float t = aire >= 0 ? Math.min(aire, 10) : despues >= 0 ? 10 + despues : -1; return golpazo(t, 8.5f, 11.5f, 13, 20); }
     /** El que anda en cuatro patas y trepa paredes. */
+    private static final java.util.Set<String> GRANDES = java.util.Set.of("_mutante", "_zombie_brute", "_mutant_brute", "_mutant_zombie", "_patient_zero", "_rotten_mutant");
+    /** Antebrazos tan anchos que rozan el muslo. */
+    public static boolean brazosGrandes(String oficio) { return GRANDES.contains(oficio); }
     public static boolean rastrero(Tipo t) { return t != null && t.oficio.equals("_crawler"); }
 
     private Tipos() {}
