@@ -134,3 +134,19 @@ Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com
 o chão e coloca a estrutura quando alguém chega perto. Sem `global.ACHADOS_DE_ESTRADA`, nada é colocado.
 
 Teste sem abrir o jogo: `node --test testes/unit/mapa_e_mundo.test.js`.
+
+## Onde se nasce
+
+Um mundo novo começa na praça de Larkin (`VD_INICIO_EN_LARKIN`, em `valle_datos.js`). Se a semente não deu lugar para a praça, começa onde o
+jogo escolher. Nos dois casos `inicio_seguro.js` passa o ponto para o chão firme mais próximo, a céu aberto, sem água, lava nem queda, e põe
+`spawnRadius` em 0. Vale também para renascer sem cama. Quem chega pela primeira vez ou renasce sem cama não encontra um monstro ao lado;
+chefes e gente da história não são tocados. Num mundo já criado o ponto de início não muda.
+
+A missão da torre de rádio promete uma perto do início:
+
+- Em Larkin ela fica sempre num terreno baldio, no pedaço mais plano. As naturais que cairiam em cima da cidade são anuladas. A torre que o
+  mod acrescenta não serve ali: ele aceita qualquer piso firme, também a rua ou um telhado.
+- Fora de Larkin, se a natural mais próxima está a menos de 160 blocos, ela é a do início e o Radio Towers não põe outra; se não está, ele põe a dele.
+- A missão pede a estrutura `radiotowers:radiotower`. Usar o painel de qualquer torre que o jogador não montou também a completa (`progressao.js`).
+
+As torres do Apotheosis ficam a mais de 8 chunks de uma torre de rádio.

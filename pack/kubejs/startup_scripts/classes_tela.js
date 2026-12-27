@@ -17,7 +17,6 @@ global.CLASSES_GUI = {
 }
 // último estado recebido do servidor (só no cliente)
 global.CLS_CLI = { classe: '', extras: [], comprados: 0, dep_xp: 0, xp: 0, nivel: 0, n: [0, 0, 0] }
-global.CLS_ESC = 0   // relógio do último Esc apertado numa tela (só no cliente)
 
 const CLS_TELA = { J: null, tela: null, botao: null, avisou: false }
 
@@ -140,5 +139,4 @@ function clsBotaoPosicao(event) {
 if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Init$Post', event => clsBotaoInit(event))
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Render$Pre', event => clsBotaoPosicao(event))
-  ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$KeyPressed$Pre', event => { if (event.getKeyCode() == 256) global.CLS_ESC = Date.now() })
 }
