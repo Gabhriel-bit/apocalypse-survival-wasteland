@@ -267,13 +267,12 @@ function vdReserva(lv, inf, l) {
   if (l.q == 'mill' && ca && vdBusca(l, 8, (x, z) => { if (!vdManzana(ca, x, z, w, d) || !cabe(x, z, w, d)) return false; var e = vdEstacion(lv, ca, x, z, d, cabe); return e && [[id, x, z], e] }, w, d)) { vdOcupa(l.fs[1], 3, 3); return }
   if (ca && vdBusca(l, 8, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d)) return
   if (w <= 3 && d <= 3) { vdBusca(l, 5, (x, z) => cabe(x, z, w, d) && [[id, x, z]], w, d); return }
-  var chica = ca && vdCiudadChica(lv, ca, l, id, w, d)
-  // tampoco hay sitio para fundar una: una manzana libre un poco más lejos. En la sierra pasaba con la prisión
-  if (ca && !chica) { if (vdBusca(l, 16, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d, 9) && l.q == 'mill') vdMuseo(lv, ca, l, w, d, cabe); return }
-  if (chica && l.q == 'mill') {   // en la ciudad recién fundada alcanza con que sea tierra sin generar
+  if (ca && vdCiudadChica(lv, ca, l, id, w, d) && l.q == 'mill') {   // en la ciudad recién fundada alcanza con que sea tierra sin generar
     var e = vdEstacion(lv, ca, l.f[1], l.f[2], d, (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (VD.usados[(x + i) + ',' + (z + j)] || vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true })
     if (e) { l.fs = [l.f, e]; vdOcupa(e, 3, 3) }
   }
+  // tampoco hubo sitio para fundar una: una manzana libre un poco más lejos. En la sierra pasaba con la prisión
+  if (ca && !l.f) vdBusca(l, 16, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d, 9)
 }
 function vdPuerto(lv, inf, ca, l, cabe) {
   var lados = f => ['s', 'e', 'n', 'o'].some(k => { var g = k == 'e' || k == 'o', p = g ? 3 : 7, q = g ? 7 : 3, n = 'apocalypse:puerto_' + k; return vdMulti(lv, n) != null && f(n, p, q, k) })
