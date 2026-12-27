@@ -134,6 +134,17 @@ def placa(w, h, estado):
     return a
 
 
+def emblema(a, estado):
+    """Botão do inventário: chapa escura com moldura de latão, para não se confundir com o pano das três mochilas."""
+    h, w = a.shape[0] // K, a.shape[1] // K
+    m = EMBER if estado else LATAO
+    a[..., :3] = [POCO, FORRO][estado]
+    caixa(a, 1, 1, w - 2, h - 2, m * .66, 'br')
+    caixa(a, 1, 1, w - 2, h - 2, m, 'tl')
+    caixa(a, 0, 0, w, h, SOOT)
+    caixa(a, 2, 2, w - 4, h - 4, SOOT, 'tl')
+
+
 def desenho(a, x, y, linhas, cor, sombra=True):
     """Pixels '#' (1 px de GUI cada) por cima de uma placa."""
     pts = [(x + j, y + i) for i, l in enumerate(linhas) for j, c in enumerate(l) if c == '#']
@@ -190,6 +201,7 @@ def icones():
         f[y * K:y * K + a.shape[0], x * K:x * K + a.shape[1]] = a
     for e in (0, 1):
         b = placa(20, 18, e)
+        emblema(b, e)
         desenho(b, 4, 4, BARRAS, EMBER if e else BONE)
         poe(b, 0, 18 * e)
         poe(info(bool(e)), 20, 10 * e)

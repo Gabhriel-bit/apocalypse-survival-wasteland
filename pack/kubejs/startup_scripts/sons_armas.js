@@ -103,7 +103,7 @@ if (Platform.isClientEnvironment()) {
   // som do jogo para um golpe -> o da arma de quem está mais perto do ponto; undefined deixa o do jogo, null cala (o empurrão vem junto com outro som)
   global.somArmaGolpe = (tipo, x, y, z) => {
     var S = global.SONS_ARMA, quem = null, perto = 4, m, bloco
-    Client.level.players().forEach(p => {
+    Client.level.players.forEach(p => {
       var dx = p.getX() - x, dy = p.getY() - y, dz = p.getZ() - z, d = dx * dx + dy * dy + dz * dz
       if (d < perto) { perto = d; quem = p }
     })
@@ -117,7 +117,7 @@ if (Platform.isClientEnvironment()) {
   // de quem é a arma que acabou de quebrar neste ponto: o jogador ali com a arma no fim. Escudo e armadura usam o mesmo som do jogo e não contam
   global.somArmaQuebrou = (x, y, z) => {
     var achou = false
-    Client.level.players().forEach(p => {
+    Client.level.players.forEach(p => {
       var dx = p.getX() - x, dy = p.getY() - y, dz = p.getZ() - z, s = p.getMainHandItem()
       if (dx * dx + dy * dy + dz * dz < 0.25 && !s.isEmpty() && s.getMaxDamage() > 0 && s.getMaxDamage() - s.getDamageValue() <= 4) achou = global.somArmaMaterial(s) || achou
     })
