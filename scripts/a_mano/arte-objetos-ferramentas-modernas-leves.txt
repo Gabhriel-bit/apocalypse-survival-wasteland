@@ -202,6 +202,8 @@ pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/netherite_shovel_leve.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/netherite_sword.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/netherite_sword_leve.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/spyglass.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/spyglass_leve.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/stone_axe.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/stone_axe_leve.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/stone_hoe.json
@@ -335,6 +337,7 @@ pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/ap
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/apoc/netherite_sword.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/apoc/netherite_sword_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/apoc/spyglass.png
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/apoc/spyglass_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/apoc/stone_axe.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/apoc/stone_axe_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/item/apoc/stone_hoe.png
@@ -365,19 +368,8 @@ pack/resourcepacks/Apocalypse Survival - World/assets/mutantmonsters/textures/it
 pack/resourcepacks/Apocalypse Survival - World/assets/mutantmonsters/textures/item/apoc/hulk_hammer_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/apoc/spear.json
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/apoc/spear_gui.json
-pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/apoc/spear_leve.json
-pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/spear.json
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/textures/item/apoc/spear.png
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/textures/item/apoc/spear_gui.png
-pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/textures/item/apoc/spear_leve.png
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker.json
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker_decoding.json
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker_decoding_leve.json
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker_failure.json
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker_failure_leve.json
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker_leve.json
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker_success.json
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/codebreaker_success_leve.json
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/universal_block_modifier.json
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/universal_block_modifier_leve.json
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/apoc/universal_block_remover.json
@@ -393,12 +385,8 @@ pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/wire_cutters.json
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker.png
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker_decoding.png
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker_decoding_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker_failure.png
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker_failure_leve.png
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker_success.png
-pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/codebreaker_success_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/universal_block_modifier.png
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/universal_block_modifier_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/textures/item/apoc/universal_block_remover.png
@@ -422,8 +410,6 @@ pack/resourcepacks/Apocalypse Survival - World/assets/sophisticatedstorage/textu
 pack/resourcepacks/Apocalypse Survival - World/assets/sophisticatedstorage/textures/item/apoc/storage_tool_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/apoc/electricians_wrench.json
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/apoc/electricians_wrench_leve.json
-pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/apoc/multimeter.json
-pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/apoc/multimeter_leve.json
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/apoc/oil_hammer.json
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/apoc/oil_hammer_leve.json
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/electricians_wrench.json
@@ -433,7 +419,6 @@ pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/models/item/screwdriv
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/textures/item/apoc/electricians_wrench.png
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/textures/item/apoc/electricians_wrench_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/textures/item/apoc/multimeter.png
-pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/textures/item/apoc/multimeter_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/textures/item/apoc/oil_hammer.png
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/textures/item/apoc/oil_hammer_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/tfmg/textures/item/apoc/screwdriver.png
