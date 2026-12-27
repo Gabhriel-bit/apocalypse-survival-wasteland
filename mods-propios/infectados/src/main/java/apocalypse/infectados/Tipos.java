@@ -1,0 +1,103 @@
+package apocalypse.infectados;
+
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+
+/** Los mobs especiales que ya trae el pack: quien es cada uno, que tamaño tiene y como se para. Solo aspecto; el mob, su vida y lo que hace siguen siendo de su mod. */
+public final class Tipos {
+    /** Porte: grados que se suman a la postura. codo: cuanto dobla los antebrazos; abre: cuanto separa los brazos; tiembla: grados de temblor; quieto: 1 = el brazo derecho no se balancea. */
+    public record Tipo(String id, String oficio, float escala, float espina, float cabeza, float hombro, float codo, float abre, float tiembla, float tieso) {}
+    private static final Map<String, Tipo> POR_ID = new HashMap<>(); private static final Map<EntityType<?>, Object> POR_TIPO = new IdentityHashMap<>(); private static final Object NADA = new Object();
+
+    /** El jefe es el mismo mob que otro, con nombre: se reconoce por ese nombre, que es el que le pone el pack. */
+    public static final String CERO = "Patient Zero"; private static final String MUTANTE = "mutantmonsters:mutant_zombie"; private static Tipo cero;
+
+    private static void pon(String id, float escala, float espina, float cabeza, float hombro, float codo, float abre, float tiembla, float tieso) { POR_ID.put(id, new Tipo(id, "_" + id.substring(id.indexOf(':') + 1), escala, espina, cabeza, hombro, codo, abre, tiembla, tieso)); }
+    static {
+        pon("rottencreatures:mummy", 1.15f, 2, 0, 4, -34, 3, 0, .7f);
+        pon("rottencreatures:zombie_lackey", 1f, 1, 0, 2, -14, 11, 0, 0);
+        pon("rottencreatures:dead_beard", 1.09f, -6, 3, 4, -18, 12, 0, .3f);
+        pon("rottencreatures:burned", 1.02f, 6, -4, -34, -78, 9, .8f, .8f);          // el calor encoge los musculos: brazos doblados al frente
+        pon("rottencreatures:frostbitten", 1f, 10, 0, -10, -64, -3, 1.1f, .6f);       // encogido de frio
+        pon("rottencreatures:zap", 1f, 2, 0, 2, -10, 5, 7f, .5f);                   // espasmos
+        pon("rottencreatures:immortal", 1.02f, -2, 0, 0, -16, 13, 0, .4f);
+        pon("mutantszombies:spitter", 1.3f, -11, 2, 6, -16, 15, 0, 0);                // echado atras por el peso del vientre
+        pon("hordes:zombie_player", 1f, 3, 0, 0, -8, 0, 0, 0); como("hordes:husk_player", "hordes:zombie_player"); como("hordes:drowned_player", "hordes:zombie_player");
+        pon("minecraft:zombie_villager", 1f, 4, 0, 2, -20, 2, 0, 0);
+        pon(MUTANTE, 1.76f, 2, -3, 8, -16, 11, 0, 0);
+        pon("rottencreatures:swampy", 1f, 6, -2, 2, -18, 6, 0, .2f);
+        pon("rottencreatures:undead_miner", 1f, 5, -2, 0, -24, 3, 0, 0);
+        pon("mutantszombies:crawler", 1f, 0, 0, 0, 0, 0, 0, 0);
+        pon("mutantszombies:blister_zombie", 1.22f, -3, 0, 4, -14, 15, 0, .2f);       // las ampollas no le dejan cerrar los brazos
+        pon("mutantszombies:split_head_zombie", 1.25f, 4, 0, -2, -20, 5, 1.2f, 0);
+        pon("mutantszombies:zombie_brute", 1.5f, 4, -3, 9, -14, 12, 0, 0);
+        pon("mutantszombies:mutant_brute", 1.85f, 3, -4, 12, -12, 14, 0, 0);
+        pon("mutantszombies:rotten_mutant", 1.32f, 4, 3, 4, -10, -1, .6f, .3f);
+        pon("mutantszombies:mutant_zombie", 1f, 6, -2, 0, -12, 6, 0, .4f); POR_ID.put("mutantszombies:mutant_zombie", conOficio(POR_ID.get("mutantszombies:mutant_zombie"), "_mutante"));   // se llama igual que el gigante de Mutant Monsters
+        cero = new Tipo("mutantmonsters:mutant_zombie", "_patient_zero", 1.8f, 1, -2, 4, -30, 14, 0, 0);
+    }
+
+    private static void como(String id, String otro) { Tipo t = POR_ID.get(otro); POR_ID.put(id, new Tipo(id, t.oficio, t.escala, t.espina, t.cabeza, t.hombro, t.codo, t.abre, t.tiembla, t.tieso)); }
+    private static Tipo conOficio(Tipo t, String o) { return new Tipo(t.id, o, t.escala, t.espina, t.cabeza, t.hombro, t.codo, t.abre, t.tiembla, t.tieso); }
+
+    /** Golpes de Mutants and Zombies, en ticks: {cuando cae el daño, cuanto dura, brazos: 1 los dos, 4 solo el derecho}. Son los del mob; aca solo se dibujan. */
+    private static final Map<String, int[]> GOLPES = Map.of("_blister_zombie", new int[]{5, 12, 4}, "_split_head_zombie", new int[]{4, 12, 4}, "_zombie_brute", new int[]{9, 16, 1}, "_mutant_brute", new int[]{13, 30, 1}, "_rotten_mutant", new int[]{18, 26, 1}, "_mutante", new int[]{4, 11, 4}, "_crawler", new int[]{4, 12, 4});
+    public static int[] golpe(String oficio) { return GOLPES.get(oficio); }
+    /** Brazos a la altura justa en cada momento del golpe: arriba antes, abajo en el tick del daño. avance: 0 a 1, negativo si no esta pegando. */
+    public static float[] golpe(int[] g, float avance) { float t = avance * g[1]; return golpazo(avance < 0 ? -1 : t, Math.max(g[0] * .6f, g[0] - 4), g[0], g[0] + (g[1] - g[0]) * .3f, g[1]); }
+    /** El que anda en cuatro patas y trepa paredes. */
+    public static boolean rastrero(Tipo t) { return t != null && t.oficio.equals("_crawler"); }
+
+    private Tipos() {}
+    public static Tipo cero() { return cero; }
+    public static java.util.Collection<Tipo> todos() { return POR_ID.values(); }
+    public static Tipo de(String id) { return POR_ID.get(id); }
+    public static Tipo de(EntityType<?> t) { Object o = POR_TIPO.get(t); if (o == null) { Tipo x = POR_ID.get(String.valueOf(BuiltInRegistries.ENTITY_TYPE.getKey(t))); o = x == null || Quien.deOficio(x.oficio, 0) < 0 ? NADA : x; synchronized (POR_TIPO) { POR_TIPO.put(t, o); } } return o == NADA ? null : (Tipo) o; }
+    public static Tipo de(Entity e) { Tipo t = de(e.getType()); return t != null && t.id.equals(MUTANTE) && e.hasCustomName() && e.getCustomName().getString().equals(CERO) ? cero : t; }
+    /** Los que este mod dibuja: el zombi comun y los de la lista. */
+    public static boolean dibuja(Entity e) { return e.getType() == EntityType.ZOMBIE || de(e) != null; }
+
+    /** Golpe que se ve venir: {cuanto pesa el gesto 0..1, 1 = brazos arriba a -1 = abajo}. Sube hasta t1, baja hasta t2, se queda hasta t3 y vuelve en t4. */
+    public static float[] golpazo(float t, float t1, float t2, float t3, float t4) { if (t < 0 || t >= t4) return new float[]{0, 1}; float w = t < t1 ? suave(t / t1) : t < t3 ? 1 : 1 - suave((t - t3) / (t4 - t3)), u = (t - t1) / (t2 - t1), g = t < t1 ? 1 : t < t2 ? 1 - 2 * u * u : -1; return new float[]{w, g}; }
+    /** Manotazo de un zombi. t: ticks desde que pego; carga: cuanto tiene ya levantado el brazo esperando el proximo. El daño del juego cae en t=0, por eso la carga va antes. */
+    public static float[] manotazo(float t, float carga) {
+        if (t >= 0 && t < 11) { float w = t < 6 ? Math.max(carga, Math.min(1, t / 1.5f)) : 1 - suave((t - 6) / 5), g = t < 3 ? 1 - 2 * suave(t / 3) : -1; if (t >= 6 && carga > w) return new float[]{carga, g + (1 - g) * suave((t - 6) / 5)}; return new float[]{w, g}; } return new float[]{carga, 1};
+    }
+    /**
+     * Cuanto hay que girar el cuerpo dibujado para que quede de frente a quien ataca. El juego deja el torso hasta 75 grados torcido cuando el zombi se para, y el brazo pegaba para otro lado.
+     * dif: cabeza menos cuerpo, en grados.
+     */
+    public static float encara(float dif, boolean ataca, float v) { return ataca ? dif * .85f * Math.max(0, Math.min(1, 1.6f - v)) : 0; }
+
+    /** Cuanto levanta el brazo mientras espera. agresivo: el juego avisa unos 10 ticks antes de pegar. Entre golpe y golpe queda a media altura, para que se vea venir. */
+    public static float espera(boolean cerca, boolean agresivo, int desdeGolpe) { return !cerca || desdeGolpe <= 7 ? 0 : agresivo ? 1 : desdeGolpe < 40 ? .55f : 0; }
+    /** Pegado al jugador, el dibujo se para un poco mas atras: si no, le mete la cabeza en la cara. Metros, segun la distancia entre los dos. La zona donde se le pega no cambia. */
+    public static float aparta(double d) { return (float) Math.max(0, Math.min(.30, (1.05 - d) * .75)); }
+    /**
+     * Cuanta luz da ese tipo en ese instante, 0 a 1. Es para reconocerlo de noche, asi que cada uno lo hace a su manera: las brasas laten, la lampara falla de a ratos,
+     * el cable chispea poco y los ojos solo devuelven algo de luz. fase: distinta en cada mob. t en ticks. furia: el quemado que corre.
+     */
+    public static float brillo(String oficio, float t, float fase, boolean furia) {
+        switch (oficio) {
+            case "_burned": return furia ? 1 : .62f + .20f * (float) Math.sin(t * .13f + fase * 40) + .08f * (float) Math.sin(t * .37f + fase * 90);
+            case "_undead_miner": { int k = (int) (t / 3 + fase * 900); return k % 47 < 4 && k % 2 == 0 ? .25f : .9f; }
+            case "_zap": { int k = (int) (t / 2 + fase * 700); return azar(k / 14) % 3 == 0 && azar(k) % 2 == 0 ? 1 : 0; }
+            case "_crawler": case "_mutant_zombie": case "_patient_zero": case "_zombie_brute": case "_mutant_brute": case "_rotten_mutant": return .42f;
+            default: return 0;
+        }
+    }
+    /** El shader aplasta los tonos medios: lo que sin shader ya molesta, con shader casi no se ve. */
+    public static float ajusta(float brillo, boolean conShader, boolean ojos) { return brillo <= 0 ? 0 : Math.min(1, conShader ? brillo * (ojos ? 2.1f : 1.15f) : brillo * (ojos ? 1 : .8f)); }
+    private static int azar(int k) { k *= 0x9E3779B1; return (k ^ k >>> 15) * 0x85EBCA6B >>> 8; }
+
+    private static float suave(float x) { return x * x * (3 - 2 * x); }
+
+    /** Temblor o espasmo, entre -1 y 1. Los espasmos vienen en rachas, no seguidos. */
+    public static float temblor(float tiempo, float desfase, int cual, boolean rachas) {
+        float t = tiempo + desfase * 40, s = (float) (Math.sin(t * 31 + cual * 2.1) * .6 + Math.sin(t * 47 + cual * 4.3) * .4); if (!rachas) return s; float r = (float) Math.sin(t * 1.7 + Math.sin(t * .63) * 2); return s * Math.max(0, r - .55f) / .45f;
+    }
+}

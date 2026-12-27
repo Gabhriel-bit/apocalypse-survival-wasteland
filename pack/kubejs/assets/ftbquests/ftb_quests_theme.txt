@@ -98,3 +98,9 @@ quest_spacing: 0.56
 // referencia
 [606D2B154F68C13C]
 quest_spacing: 0.42
+
+// secundarias
+[24E4BC23EB5D2D42]
+// historia
+[6A5EE57074D5C5F3]
+quest_spacing: 1.0

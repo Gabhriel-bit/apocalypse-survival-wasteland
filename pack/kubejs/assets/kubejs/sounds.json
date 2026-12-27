@@ -1,0 +1,96 @@
+{
+ "cine.last_watch_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_1",
+    "stream": true
+   }
+  ]
+ },
+ "cine.last_watch_2": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_2",
+    "stream": true
+   }
+  ]
+ },
+ "cine.last_watch_3": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_3",
+    "stream": true
+   }
+  ]
+ },
+ "cine.last_watch_4": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/last_watch_4",
+    "stream": true
+   }
+  ]
+ },
+ "cine.bus_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/bus_1",
+    "stream": true
+   }
+  ]
+ },
+ "cine.bus_2": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/bus_2",
+    "stream": true
+   }
+  ]
+ },
+ "cine.bus_hoja": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/bus_hoja"
+   }
+  ]
+ },
+ "cine.bus_sello": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/bus_sello"
+   }
+  ]
+ },
+ "cine.thursday_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/thursday_1",
+    "stream": true
+   }
+  ]
+ },
+ "cine.five_thirty_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/five_thirty_1",
+    "stream": true
+   }
+  ]
+ },
+ "cine.the_tone_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/the_tone_1",
+    "stream": true
+   }
+  ]
+ },
+ "cine.roster_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/roster_1",
+    "stream": true
+   }
+  ]
+ }
+}

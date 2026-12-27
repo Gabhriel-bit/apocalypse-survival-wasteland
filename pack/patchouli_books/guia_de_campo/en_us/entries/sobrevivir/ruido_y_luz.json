@@ -1,0 +1,48 @@
+{
+  "name": "Noise and Light",
+  "icon": "minecraft:bell",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Zombies hear you, see you and smell your blood. Most of the time, they come because of something you did.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What they hear",
+      "text": "Every noise has a reach. Any zombie inside it comes to look, and it brings the ones next to it.$(li)$(l)Walls muffle it.$() Close the door before you work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Rain covers you$(), and a thunderstorm even more. It's the best time to break into a building.$(li)$(l)A suppressor$() takes a shot from 64 blocks down to 16."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What they see",
+      "text": "They see you from up to 16 blocks. Light changes that.$(li)$(l)A torch in your hand$() gives you away from much farther. Place it, or put it away.$(li)$(l)Crouch in the dark$() and they almost lose you."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)A lit base has two sides: more zombies appear in dark places at night, but strong light can be seen from outside. Light the inside and cover the windows.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What they smell",
+      "text": "Below 50% health you leave a blood trail, and they pick it up from 14 blocks. Heal first, then move."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How to use it",
+      "text": "$(li)1. $(l)Crouch.$() You make 75% less noise, and they see you from 40% less distance.$(li)2. $(l)Throw something.$() Drop an item far from you and they'll go look at it instead."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Wait it out.$() If they don't find you, they stop looking after a few seconds."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)See how much attention you're drawing$()$(br2)The Caution / Noise / Light panel is off at first. Caution Charm: wear it in a Curios charm slot (Alt + G) and the panel shows up. It's one of the best things you can make early on."
+    }
+  ]
+}

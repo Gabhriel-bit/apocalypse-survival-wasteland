@@ -1,0 +1,80 @@
+# Cinemáticas (26.12.8.0)
+
+Seis cenas feitas dentro do jogo, sem mod novo: KubeJS desenha um palco 3D próprio por cima da imagem. Os textos são em inglês,
+com tradução para espanhol e português conforme o idioma do jogo.
+
+| Cena | Quando | Duração |
+|---|---|---|
+| Ônibus | primeira entrada num mundo; cada jogador escolhe um entre nove personagens | a que ele quiser |
+| Thursday | ao descer do ônibus, sobre preto | 42 s |
+| *Five-Thirty* | em seguida: acorda sentado na grama de Larkin | 30 s |
+| *The Last Watch* | na primeira meia-noite, para todos ao mesmo tempo | 36 s |
+| *The Tone* | na primeira noite de horda de cada um, às 18000; não tira o controle | 8 s |
+| *The Roster* | quando a história pede, no ato 8 | 16 s |
+
+- Segurar ESPAÇO 1 segundo pula. No ônibus, ESC troca a caminhada por cortes, mas é preciso escolher.
+- Quem já jogava antes de instalar (mais de 1 minuto no mundo) não vê nada disso.
+- Quem entra num mundo que já passou da primeira noite vê o ônibus e o despertar, sem *The Last Watch*.
+- A classe se escolhe só no ônibus, com o nome dela escrito na ficha: Marksman, Medic, Miner, Scavenger e Athlete, com os mesmos
+  bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam logo depois do despertar, na tela de extras.
+- Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos.
+- Dois jogadores podem escolher a mesma pessoa. Quem sai no meio do ônibus o vê de novo; quem sai antes dos pontos volta direto a eles.
+- Mundo antigo: quem já tem classe não é perguntado de novo, e quem jogava sem classe usa a tela de sempre. Se o ônibus não aparece
+  em 20 segundos, a tela de classes também pergunta como sempre.
+
+## Proteção
+
+Enquanto olha, o jogador não leva dano, não é alvo, não recebe efeito nocivo, não queima nem é empurrado, e continua protegido por
+mais 5 segundos. Zumbis que chegam perto somem, menos os que têm nome, os que nunca somem e os que estão perto de outro jogador que
+luta. A cena só começa com ele no chão, fora de luta, de veículo e de fogo. Se o cliente não responde, o servidor o solta sozinho.
+Nada do inventário nem do modo de jogo muda; se o jogo fechar no meio, não há o que restaurar.
+
+## The Tone
+
+O mundo se cala, tocam quatro notas e aparece o aviso da rede. Na nota grave os infectados a menos de 28 blocos freiam 1 segundo, viram
+juntos para o jogador e vão atrás dele. Não há proteção: anda, luta e se protege como sempre. Quem está morto ou em outra cena não a
+gasta. Criaturas com a etiqueta `apoc_standing` ficam fora.
+
+## The Roster
+
+Só texto, sem shader: passam os 36 postos da rede com a hora de entrada e de saída, e um deles não tem saída. Depois vem a ficha de
+quem joga, com o nome dele. Nada a dispara sozinha: `global.cineSolo(player, 'roster')`.
+
+## Larkin
+
+O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se o mundo tem a parada de
+Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdade como fundo; senão, no cenário.
+
+## Arquivos
+
+| Arquivo | O que faz |
+|---|---|
+| `startup_scripts/cine_motor.js` | shaders, eventos e proteção |
+| `startup_scripts/cine_paso.js` | andar sem patinar: `global.cineActor` |
+| `client_scripts/cine_dibujo.js` | malhas, blocos e modelos do pack, desenho pela GPU |
+| `client_scripts/cine_abertura.js` | tela, câmera, som, legendas e *The Last Watch* |
+| `client_scripts/cine_omnibus.js`, `cine_omnibus_guion.js` | ônibus: ficha e teclas; câmera e gestos |
+| `client_scripts/cine_prologo.js`, `cine_despertar.js` | Thursday e *Five-Thirty* |
+| `client_scripts/cine_tono.js`, `server_scripts/cine_tono.js` | *The Tone* |
+| `client_scripts/cine_roster.js`, `server_scripts/cine_roster.js` | *The Roster* |
+| `server_scripts/cine.js` | quando, para quem, relógio e proteção |
+| `server_scripts/cine_omnibus.js`, `cine_larkin.js` | escolha e classe; lugar em Larkin |
+| `assets/kubejs/cine/*_textos.json` | segundo em que cada texto entra e sai |
+| `assets/apocalypse_cine/lang/` | o que os textos dizem |
+
+`CINEA.RITMO` (em `cine_abertura.js`) muda a duração da saída dos olhos: 1 = 4 segundos.
+
+## Para outros scripts
+
+- `global.cineOcupado(player)`: olha uma cena ou ela está para começar. `global.cinePersonaje(player)`: id escolhido ou `''`.
+- `global.cineSolo(player, 'nome')`: pede uma cena de um só jogador; devolve `false` se não existe ou se ele já olha outra.
+- Cena nova: no cliente, `CINE_CENAS.nome = () => roteiro`; no servidor, a duração em `CINES.SOLO`.
+
+## Comandos (operador)
+
+`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
+
+## Testes
+
+- `node --test testes/unit/cine.test.js`: regras, câmera, textos, medidas e som, sem abrir o jogo (uns 15 segundos).
+- `testes/integracao/kubejs/server_scripts/zz_int_75_cine.js`, `zz_int_76_onibus.js` e `zz_int_77_tono.js`: jogadores conectados num servidor de verdade.

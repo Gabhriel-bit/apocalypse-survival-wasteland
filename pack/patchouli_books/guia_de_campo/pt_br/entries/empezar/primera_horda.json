@@ -1,0 +1,52 @@
+{
+  "name": "Sua primeira horda",
+  "icon": "minecraft:shield",
+  "category": "patchouli:empezar",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Na noite do dia 7, eles vêm atrás de você. Não dá pra passar dormindo, e você não precisa vencer: precisa aguentar.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "O que vem aí",
+      "text": "$(li)$(l)Quando:$() às 00:00, hora do jogo. Dura 5 minutos.$(li)$(l)Quantos:$() 6 ondas de 28, uma a cada 50 segundos. No total são 168 se você jogar só."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)De onde:$() aparecem a uns 75 blocos e andam direto até você.$(br2)$(4)A horda procura você, não a sua base. Se você sair, ela vai atrás.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Deixe isto pronto",
+      "text": "$(li)1. $(l)Um cômodo fechado de pedra ou tijolo.$() Paredes aguentam. Vidro, porteiras e portas de madeira, não.$(li)2. $(l)Uma porta de ferro$() com um botão por dentro, e barras de ferro onde você precisar olhar."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Escudo$(), uma espada de ferro, e um peitoral e um capacete de ferro.$(li)4. $(l)Barricadas$() na entrada. Cada uma tem 3 camadas. Conserte com gravetos antes de cair a última."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)5. $(l)Água limpa, comida e curativos$() por perto. E uma Maçã Dourada.$(li)6. $(l)Volte antes de escurecer.$() Os zumbis que já estão lá fora ouvem o mesmo de sempre."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Durante a noite",
+      "text": "$(li)1. $(l)Deixe só uma entrada,$() e fique onde eles só consigam chegar um por vez.$(li)2. $(l)Defenda, bata, recue.$() Se o golpe não te machuca, não te infecta.$(li)3. $(l)Beba entre as ondas.$() Lutar é o que mais dá sede."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Um lugar alto ajuda, mas não confie que eles não alcançam. Deixe uma segunda saída.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Se você joga com amigos$()$(br2)Cada jogador atrai uma horda, mas cada onda encolhe 25% pra cada amigo por perto. Juntos é mais seguro do que separados. Mais em Jogar com outros."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Na manhã seguinte",
+      "text": "Olhe os seus ferimentos, conserte as barricadas e recolha o que eles soltaram. Alguns carregam peças de armas, e uns poucos, um Mutant Core. A próxima chega no dia 14 e é maior: veja Hordas e dias."
+    }
+  ]
+}

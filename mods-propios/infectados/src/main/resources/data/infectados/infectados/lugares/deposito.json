@@ -1,0 +1,11 @@
+{
+  "edificios": [
+    "apocalypse:deposito"
+  ],
+  "oficios": {
+    "obrero": 5,
+    "mecanico": 3,
+    "repartidor": 2
+  },
+  "resto": 0.3
+}
