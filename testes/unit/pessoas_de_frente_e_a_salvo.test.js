@@ -11,7 +11,7 @@ function mundo() {
   const T = (k, ...a) => { const o = { k, a, gold: () => o, gray: () => o }; return o }
   const b = { console: { log() {}, info() {}, warn() {}, error: x => assert.fail(String(x)) }, Java: { loadClass: comodin }, Text: { translate: T, of: s => ({ s, insertion() { return this } }) }, Item: comodin(), JsonIO: comodin(),
     EntityEvents: pega('E'), ItemEvents: pega('I'), ServerEvents: pega('S'), PlayerEvents: pega('P'), BlockEvents: pega('B'), LevelEvents: pega('L') }
-  b.global = b; vm.createContext(b); vm.runInContext(lee(path.join(D, 'personas.js')), b); const PS = b.PERS; ctxDe.set(PS, b)
+  b.global = b; vm.createContext(b); ['personas_mente.js', 'personas.js'].filter(f => fs.existsSync(path.join(D, f))).forEach(f => vm.runInContext(lee(path.join(D, f)), b, { filename: f })); const PS = b.PERS; ctxDe.set(PS, b)
   let n = 1000; const jug = [], nivel = { dimension: 'minecraft:overworld', getEntitiesWithin: () => ({ size: () => 0 }), getDayTime: () => 3000, isRaining: () => false, hasChunk: () => false }
   const server = { getTickCount: () => n, overworld: () => nivel, players: jug, persistentData: { getString: () => '', putString() {} } }
   const d2 = (a, c) => (a.x - c.x) ** 2 + (a.y - c.y) ** 2 + (a.z - c.z) ** 2
@@ -25,6 +25,7 @@ function mundo() {
   }
   b.hwManda = (p, o) => dicho.push({ n, l: JSON.parse(o.l) })
   vm.runInContext('psRonda = function () {}', b)
+  ev['S.loaded'].forEach(f => f({ server }))
   const tick = (v = 1) => { for (let i = 0; i < v; i++) { n++; ev['S.tick'].forEach(f => f({ server })); for (const id in PS.vivos) { const e = PS.vivos[id].e; if (e.fixo > 0) { e.fixo--; e.cabeza = gira(e.cabeza, Math.atan2(e.alvo[1] - e.z, e.alvo[0] - e.x) * 57.29578 - 90, e.alvo[2]) } else e.cabeza = gira(e.cabeza, e.cuerpo, 10) } } }
   const golpe = (e, quien, damage = 6) => { let c = false; ev['E.hurt'].forEach(f => { if (!c) f({ entity: e, server, damage, source: { getActual: () => quien }, cancel: () => { c = true } }) }); return !c }
   const muere = (e, quien) => ev['E.death'].forEach(f => f({ entity: e, server, source: { getActual: () => quien }, cancel() {} }))

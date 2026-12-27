@@ -198,7 +198,7 @@ function psVa(server, v, x, y, z, ritmo) {
   return false
 }
 // con cinco números hay una sola forma de llamarlo; con la entidad, KubeJS no sabe cuál elegir
-function psMira(v, p, r) { v.ojo = { p: p, r: r, n: Number(p.server.getTickCount()) } }
+function psMira(v, p, r, ya) { v.ojo = { p: p, r: r, n: ya } }
 // Mirar a un punto dura 2 ticks: después la cabeza vuelve sola hacia donde apunta el cuerpo. Como cada persona piensa cada 10, nunca terminaba de darse vuelta. Acá se sostiene entre una vez y la otra
 function psSostiene(v, n) { var o = v.ojo; if (!o) return; if (n - o.n > 11 || !o.p.isAlive()) { v.ojo = null; return } v.e.getLookControl().setLookAt(Number(o.p.x), Number(o.p.y) + 1.6, Number(o.p.z), o.r, o.r) }
 // cuántos grados le faltan para quedar de frente a p, de -180 a 180
@@ -233,7 +233,7 @@ function psPiensa(server, v) {
   if (!e.isAlive() || !c) return
   if (v.gira) { e.getNavigation().stop(); return }
   if (v.habla) {
-    if (ya < v.habla.hasta && v.habla.p.isAlive()) { e.getNavigation().stop(); psPose(e, d, q.herida ? 'hurt' : 'talk'); psMira(v, v.habla.p, 30); return }
+    if (ya < v.habla.hasta && v.habla.p.isAlive()) { e.getNavigation().stop(); psPose(e, d, q.herida ? 'hurt' : 'talk'); psMira(v, v.habla.p, 30, ya); return }
     v.habla = null
   }
   m = d.fijo ? null : psMonstruo(e, 10)
@@ -265,7 +265,7 @@ function psPiensa(server, v) {
     if (psVa(server, v, v.meta.x + 0.5, v.meta.y, v.meta.z + 0.5)) psPose(e, d, v.tarea)
   }
   p = psCerca(server, e.x, e.z, 7, e.y)
-  if (p && e.getNavigation().isDone()) psMira(v, p, 20)
+  if (p && e.getNavigation().isDone()) psMira(v, p, 20, ya)
 }
 function psPisoEn(level, x, y, z) { var i, l = [0, 1, -1, 2, -2]; if (!psCargado(level, x, z)) return null; for (i = 0; i < l.length; i++) if (psPiso(level, x, y + l[i], z)) return { x: x, y: y + l[i], z: z }; return null }
 // va con alguien. Si lo dejan atrás se sienta y espera: nadie se pierde por ir despacio
