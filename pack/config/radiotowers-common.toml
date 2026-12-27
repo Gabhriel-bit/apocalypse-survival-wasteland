@@ -122,7 +122,7 @@
 	#Range: 50 ~ 200
 	towerSpawnDensityPercent = 100
 	#Place one inactive STANDARD tower near world spawn once per overworld.
-	guaranteeSpawnTower = true
+	guaranteeSpawnTower = false
 	#How far to search for a safe location for the guaranteed tower.
 	#Only already-loaded chunks are considered.
 	#Range: 4 ~ 32
