@@ -17,6 +17,21 @@ test('o trem fica num trecho reto, a nível, sem estrada nem água, fora da vist
     }
   }
 })
+// No terreno de verdade a altura crua sobe e desce o tempo todo: antes o lugar era escolhido com ela e quase nenhum mundo tinha trem
+test('com o terreno acidentado o trem também aparece, com o piso a nível de ponta a ponta e fora das curvas', () => {
+  for (const [a, p] of [[6, 25], [14, 60]]) {
+    const q = vale({ relieve: (x, z) => a * Math.sin(x / p + 1.3) + a * 0.7 * Math.cos(z / p * 1.2 + 1.3) }), t = q.v('VD.r.tren'), onde = 'relevo ' + a + '/' + p; as.ok(t, 'sem trem: ' + onde)
+    const l = q.v('vvCeldas(VD.r.via.p)'), ys = q.v('vvAlturas(vvCeldas(VD.r.via.p), VD.r.via.h)'), i = l.findIndex(c => c[0] == t.x && c[1] == t.z); as.ok(l.length - 1 - i >= 260, 'à vista da plataforma')
+    for (let k = 0; k < 204; k++) { as.equal(ys[i - k] + 1, t.y, 'numa ladeira: ' + onde); as.ok(l[i - k][4], 'numa curva: ' + onde) }
+  }
+})
+test('os lugares vêm do melhor para o pior: primeiro o trecho folgado e plano, e o apertado só no fim', () => {
+  const reta = Array.from({ length: 1400 }, (_, x) => [x, 0, 1, 0, 1]), h = Array.from({ length: 89 }, (_, k) => k < 40 ? 70 : 70 + (k % 2) * 14); plano.ctx.R = reta; plano.ctx.H = h
+  const r = plano.v('vvTren(R, H, i => false, 204, H)'); as.ok(r.length > 1 && r.length <= 12); as.ok(r[0][0] <= 41 * 16 && r[0][1] == 70 && r[0][2] == 32, String(r[0])); as.equal(r[r.length - 1][2], 20)
+  // o que o vagão sabe aterrar e cavar tem limite: um barranco no terreno cru tira o trecho, mesmo com o perfil liso
+  as.equal(plano.v('vvTren(R, H.map(() => 70), i => false, 204, H.map((v, k) => k % 6 ? 70 : 60))').length, 0, 'aterro alto demais'); as.equal(plano.v('vvTren(R, H.map(() => 70), i => false, 204, H.map((v, k) => k % 6 ? 70 : 90))').length, 0, 'corte fundo demais')
+  as.equal(plano.v('vvTren(R, H.map(() => 60), i => false, 204, H)').length, 0, 'abaixo da água')
+})
 test('sem as peças do trem o vale fica como estava', () => { const q = vale({ ciudad: cidade }); as.ok(q.v('VD.r.via')); as.equal(q.v('VD.r.tren'), undefined) })
 test('cada vagão é colocado uma vez só, com a via já feita e os lados livres; ao reabrir o mundo não se repete', () => {
   const t = plano.v('VD.r.tren'), w = plano.v('vvVagones(VD.r.tren, global.TREM_DE_CARGA)'), ordem = v => `place template apocalypse:freight/car_${v[0]} ${v[1]} ${t.y} ${v[2]} ${['none', 'clockwise_90', '180', 'counterclockwise_90'][v[3]]}`
