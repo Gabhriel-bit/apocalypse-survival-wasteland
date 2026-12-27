@@ -1,0 +1,2 @@
+# placa clara para o texto preto dos prédios
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/entity/signs/birch.png
