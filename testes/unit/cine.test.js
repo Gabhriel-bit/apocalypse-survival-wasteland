@@ -659,6 +659,11 @@ describe('cine_larkin.js: o despertar na parada de verdade', () => {
       }
     }
     assert.equal(s.v('clarMira')([0, 0], () => 'minecraft:coarse_dirt', () => 72), null)       // un campo de tierra no es la parada
+    // sin el bloque de camino bastan casi todas las marcas; con pocas, no
+    for (let v = 0; v < 8; v++) for (const faltan of [0, 6, 14]) {
+      const m = lote(v, 0, 0), g = (x, z) => s.v('clarGira')(v, x, z).join(); m.set(g(15, 15), 'minecraft:grass_block'); C.X.flatMap(x => C.Z.map(z => [x, z])).slice(0, faltan).forEach(p => m.set(g(...p), 'minecraft:podzol'))
+      const r = s.v('clarMira')([0, 0], (x, y, z) => m.get([x, z].join()), () => 72); if (faltan > 8) assert.equal(r, null); else assert.ok(r && r.v == v && r.n == 48 - faltan, `vista ${v}: ${JSON.stringify(r)}`)
+    }
   })
   // árvores: [x, z] do tronco no desenho do lote, com copa de 5 x 5 entre 2 e 5 blocos do chão, como as que o terreno planta em cima
   const bosque = (v, ts) => { const no = (x, z) => { const p = s.v('clarGira')(v, x, z); return p[0] + ',' + p[1] }, tr = new Set(), co = new Set(); ts.forEach(([x, z]) => { tr.add(no(x, z)); for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) co.add(no(x + i, z + j)) }); return { r: { x: 0, y: 72, z: 0, v, n: 48 }, tapa: (x, y, z) => y >= 72 && (y < 77 && tr.has(x + ',' + z) || y > 73 && y < 78 && co.has(x + ',' + z)), teto: (x, z) => co.has(x + ',' + z) ? 78 : 72 } }
