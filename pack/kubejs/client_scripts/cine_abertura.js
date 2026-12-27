@@ -9,7 +9,7 @@ const CINEA = {
   SALTA: 1000,                      // ms com ESPAÇO apertado para pular
   CARGA: 30000,                     // ms que espera a cena carregar antes de passar à versão parada
   RITMO: 1,                         // duração da saída dos olhos: 1 = 4 segundos, 1.5 = 6 segundos
-  t0: 0, entrou: 0, sai: 0, tecla: 0, som: null, seg: -1, min: false, listo: false, debug: null, txt: {}, falla: {}, pend: null, quem: null, prepara: 0, parejo: 0,
+  t0: 0, entrou: 0, sai: 0, tecla: 0, som: null, otros: [], seg: -1, min: false, listo: false, debug: null, txt: {}, falla: {}, pend: null, quem: null, prepara: 0, parejo: 0,
   cam: null, livre: 1, k: 0, m: 0, ojo: null, textos: null, aberto: false, cierra: false, luego: null,
   PASO0: 1.03, anda: null, ta: 0,       // PASO0: segundos que já leva andando quando amanhece; assim as pisadas caem com o som
   // Larkin, montado com os blocos do pack (cinePideLote). LAMPARA: o refletor preso à torre. PIES: as 48 marcas do chão, as mesmas que o mundo usa (cine_larkin.js)
@@ -228,7 +228,9 @@ global.cineCuerpo = e => { if (CINEA.k > 0 && CINEA.lejos < 0.65 && e.getEntity(
 
 // ---------- som: o mundo baixa, fica em pausa enquanto dura a cena e volta a subir ----------
 function cGanho(v) { Client.getSoundManager().updateSourceVolume($CineFonte.MASTER, Number(Client.options.getSoundSourceVolume($CineFonte.MASTER)) * v) }
-function cPara() { if (CINEA.som != null) { Client.getSoundManager().stop(CINEA.som); CINEA.som = null } }
+function cParaPrincipal() { if (CINEA.som != null) { Client.getSoundManager().stop(CINEA.som); CINEA.som = null } }
+// a cena pode ter outros sons longos por cima do principal: cada um com a hora em que se corta, ou nunca se dá voltas
+function cPara() { cParaPrincipal(); CINEA.otros.forEach(o => { Client.getSoundManager().stop(o.s) }); CINEA.otros = [] }
 function cOido(t, c) {
   var C = global.CINE, sm = Client.getSoundManager()
   if (!(c.pausa === undefined ? c.k >= 0.5 : c.pausa)) {
