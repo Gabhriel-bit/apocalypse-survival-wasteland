@@ -4,11 +4,11 @@
 //   global.histUsa(player, 'habla' | 'usa', id, agachado) -> { tipo, paso }   lo mismo que HM.usa, y ya mostró lo que había que mostrar
 //   global.histSitio(server, personaId) -> { x, y, z, lugar } o null          dónde está ahora, con sus `si` resueltos; null: no está, o nadie se acercó todavía
 //   global.histMuere(server, personaId)   global.histEvento(player, nombre, n)   global.histHecho(player, paso)   global.histLugar(server, lugarId) -> { x, z, hay } o null
-// Guardado: server.persistentData.apoc_historia, un texto por clave: j:<uuid>, g:<grupo>, m (motor), l:<lugar> = x,z,hay, b:<lugar> = dónde quedó cada marca.
+// Guardado: server.persistentData.apoc_historia, un texto por clave: j:<uuid>, g:<grupo>, m (motor), l:<lugar> = x,z,hay, b:<lugar> = dónde quedó cada marca, viejas = marcas por sacar.
 // Dentro de funciones es var (Rhino).
 
 var HWM = global.HIST
-var HW = { PD: 'apoc_historia', CANAL: 'apoc_historia', mem: {}, ctx: {}, viva: {}, mide: null, base: {}, luz: {}, junto: {}, quiere: null, err: {}, llave: {}, libro: null, marcado: {}, tick: 0, ms: 0, n: 0, on: true, CERCA: 72, POR_TICK: 3000 }
+var HW = { PD: 'apoc_historia', CANAL: 'apoc_historia', mem: {}, ctx: {}, viva: {}, mide: null, base: {}, luz: {}, junto: {}, quiere: null, err: {}, llave: {}, libro: null, marcado: {}, viejas: null, tick: 0, ms: 0, n: 0, on: true, CERCA: 72, POR_TICK: 3000 }
 var HW_BP = Java.loadClass('net.minecraft.core.BlockPos'), HW_AABB = Java.loadClass('net.minecraft.world.phys.AABB'), HW_HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types'), HW_CP = Java.loadClass('net.minecraft.world.level.ChunkPos')
 
 function hwErr(donde, e) { if (HW.err[donde]) return; HW.err[donde] = String(e); console.error('[Historia] ' + donde + ': ' + e) }
@@ -134,31 +134,94 @@ global.histMuere = (server, id) => { HWM.muere(hwCtxMundo(server), id) }
 
 // ---------- dónde queda cada lugar ----------
 // El sitio se guarda la primera vez que se sabe: si el valle cambiara de cuentas en una versión nueva, la historia de ese mundo no se muda.
+// El valle publica su lista de lugares (VD.r) antes de ponerles el edificio: hasta que termina, lo que dice es provisorio y no se puede guardar.
+function hwListo() { return typeof VD != 'undefined' && !!VD.r && !!VD.r.lugares && !VD.C && VD.fase != 'error' }
+// lo que dice el valle ahora: { x, z, hay, zf }, o null si todavía no se sabe
+function hwMira(server, id) {
+  var l = HWM.lugares[id], q = null, r = null, i, a, sp
+  if (l.lab) { q = lzLab(server); return { x: Number(q[0]), z: Number(q[1]), hay: true } }
+  if (l.pieza) {                                                                   // un edificio que el mapa pone junto a otro: su sitio sale de los datos del valle
+    if (!hwListo()) return null
+    VD.r.lugares.forEach(o => { if (o.id == l.pieza[0] && o.fs) o.fs.forEach(f => { if (String(f[0]) == l.pieza[1]) r = { x: f[1] * 16 + l.pieza[2] * 8, z: f[2] * 16 + l.pieza[3] * 8, hay: true, zf: f[2] * 16 + 4 } }) })
+    if (r != null) return r
+  }
+  if (l.cerca_de) { q = global.histLugar(server, l.cerca_de); return q == null ? null : { x: q.x + l.dx, z: q.z + l.dz, hay: false } }
+  if (hwListo()) q = VD.r.lugares.filter(o => o.id == l.valle)[0]
+  else {
+    // Larkin se reserva cuando nace el mundo, minutos antes que el resto: la parada ya se sabe, y es la misma pieza donde despierta el jugador (cine_larkin.js)
+    if (typeof VD == 'undefined' || !VD.antes) return null
+    q = { id: l.valle }; vlLarkinLugares([q], VD.antes.k)
+    if (!q.f) return null
+  }
+  if (q) return { x: Math.round(q.x), z: Math.round(q.z), hay: !!q.f, zf: q.f ? Math.round(q.f[2] * 16 + (q.z - q.f[2] * 16) * 2 + 2) : 0 }
+  // el valle no le encontró sitio: va en un anillo alrededor del inicio, siempre el mismo
+  sp = server.overworld().getSharedSpawnPos(); a = 0; for (i = 0; i < id.length; i++) a = (a * 31 + id.charCodeAt(i)) % 360
+  r = { x: Math.round(Number(sp.getX()) + 420 * Math.cos(a / 57.2958)), z: Math.round(Number(sp.getZ()) + 420 * Math.sin(a / 57.2958)), hay: false }
+  console.warn('[Historia] el valle no tiene sitio para ' + id + ': marcador simple en ' + r.x + ', ' + r.z)
+  return r
+}
 global.histLugar = (server, id) => {
   if (HW.luz[id]) return HW.luz[id]
-  var l = HWM.lugares[id], t = hwLee(server, 'l:' + id), q, r = null, i, a, sp
+  var l = HWM.lugares[id], t = hwLee(server, 'l:' + id), q, r
   if (!l) return null
   if (l.muro) return String(HWM.mundo(hwCtxMundo(server)).d.muro) == 'si' ? { x: Number(server.persistentData.getInt('apoc_am_x')), z: Number(server.persistentData.getInt('apoc_am_z')), hay: true } : null
-  if (t != '') { q = t.split(','); return HW.luz[id] = { x: Number(q[0]), z: Number(q[1]), hay: q[2] == '1', zf: Number(q[3]) } }
-  if (l.lab) { q = lzLab(server); r = { x: Number(q[0]), z: Number(q[1]), hay: true } }
-  else if (l.pieza) {                                                              // un edificio que el mapa pone junto a otro: su sitio sale de los datos del valle
-    if (typeof VD == 'undefined' || !VD.r || !VD.r.lugares) return null
-    VD.r.lugares.forEach(o => { if (o.id == l.pieza[0] && o.fs) o.fs.forEach(f => { if (String(f[0]) == l.pieza[1]) r = { x: f[1] * 16 + l.pieza[2] * 8, z: f[2] * 16 + l.pieza[3] * 8, hay: true, zf: f[2] * 16 + 4 } }) })
+  if (t != '') {
+    q = t.split(','); r = { x: Number(q[0]), z: Number(q[1]), hay: q[2] == '1', zf: Number(q[3]) }
+    if (!r.hay && typeof VD != 'undefined' && VD.C) return null                    // sin edificio, y el valle se está calculando: puede que sí lo tenga
+    if (r.hay || !hwCorrige(server, id, r)) return HW.luz[id] = r
   }
-  if (r != null) { }
-  else if (l.cerca_de) { q = global.histLugar(server, l.cerca_de); if (q == null) return null; r = { x: q.x + l.dx, z: q.z + l.dz, hay: false } }
-  else {
-    if (typeof VD == 'undefined' || !VD.r || !VD.r.lugares) return null            // el valle todavía se está calculando
-    for (i = 0; i < VD.r.lugares.length; i++) { q = VD.r.lugares[i]; if (q.id == l.valle) { r = { x: Math.round(q.x), z: Math.round(q.z), hay: !!q.f, zf: q.f ? Math.round(q.f[2] * 16 + (q.z - q.f[2] * 16) * 2 + 2) : 0 }; break } }
-    if (r == null) {                                                               // el valle no le encontró sitio: va en un anillo alrededor del inicio, siempre el mismo
-      sp = server.overworld().getSharedSpawnPos(); a = 0; for (i = 0; i < id.length; i++) a = (a * 31 + id.charCodeAt(i)) % 360
-      r = { x: Math.round(Number(sp.getX()) + 420 * Math.cos(a / 57.2958)), z: Math.round(Number(sp.getZ()) + 420 * Math.sin(a / 57.2958)), hay: false }
-      console.warn('[Historia] el valle no tiene sitio para ' + id + ': marcador simple en ' + r.x + ', ' + r.z)
-    }
-  }
+  r = hwMira(server, id)
+  if (r == null) return null
   if (!r.zf) r.zf = r.z + 6
   hwGuarda(server, 'l:' + id, r.x + ',' + r.z + ',' + (r.hay ? 1 : 0) + ',' + r.zf)
   return HW.luz[id] = r
+}
+// ---------- mundos donde quedó guardado el sitio provisorio ----------
+// Quedó «sin edificio» y el valle sí lo tiene: se toma de nuevo, si ahí nadie hizo nada todavía. Los pasos hechos se guardan aparte y no se tocan.
+function hwCorrige(server, id, r) {
+  var n, k
+  if (!hwListo() || HWM.lugares[id].lab) return false
+  n = hwMira(server, id)
+  if (hwLee(server, 'l:' + id) == '') return true                                  // se corrigió recién, junto con el lugar del que depende
+  if (n == null || !n.hay) return false
+  if (hwAvanzo(server, id)) { console.info('[Historia] ' + id + ': su edificio está en ' + n.x + ', ' + n.z + ', pero ya se jugó en ' + r.x + ', ' + r.z + ': queda ahí'); return false }
+  hwSuelta(server, id, r)
+  for (k in HWM.lugares) if (HWM.lugares[k].cerca_de == id) { var t = hwLee(server, 'l:' + k).split(','); if (t[2] == '0' && !hwAvanzo(server, k)) hwSuelta(server, k, { x: Number(t[0]), z: Number(t[1]), zf: Number(t[3]) }) }      // el que se cuenta desde este
+  console.info('[Historia] ' + id + ': estaba guardado sin edificio en ' + r.x + ', ' + r.z + '; pasa al suyo, en ' + n.x + ', ' + n.z)
+  return true
+}
+// ¿alguien de este mundo hizo un paso en ese lugar? Los que se cumplen solos porque pasó su día no cuentan
+function hwAvanzo(server, id) {
+  var c = hwCtxNuevo(server, '@@'), w = HWM.mundo(hwCtxMundo(server)), k
+  c.mem = { m: w, 'j:@@': w }                                                      // `hecho` vale acá por lo que hizo cualquiera
+  var persona = n => { var e = HWM.personas[n] ? HWM.personas[n].esta.filter(q => HWM.cumple(c, q.si))[0] : null; return !!e && e.lugar == id }
+  var marca = n => !!HWM.marcas[n] && HWM.marcas[n].lugar == id
+  var ahi = q => { if (Array.isArray(q)) return q.some(ahi); if (!q || q.no) return false; if (q.alguna) return q.alguna.some(ahi); return q.llega == id || (q.mata !== undefined && q.en == id) || (q.usa !== undefined && marca(q.usa)) || (q.habla !== undefined && persona(q.habla)) || (q.entrega !== undefined && (q.a !== undefined ? persona(q.a) : marca(q.en))) }
+  for (k in w.h) if (HWM.pasos[k] && ahi(HWM.pasos[k].cuando) && !(HWM.pasos[k].tarde !== undefined && HWM.cumple(c, HWM.pasos[k].tarde))) return true
+  return false
+}
+// olvida el sitio; lo que se había puesto ahí se saca cuando alguien pase cerca (hwBarre)
+function hwSuelta(server, id, l) {
+  var b = hwBase(server, id) || {}, L = HWM.lugares[id], o = hwLee(server, 'o:' + id).split(','), v = hwViejas(server), k
+  for (k in b) if (k.charAt(0) == 'm' && b[k]) v.push([k.substring(2), b[k][0], b[k][1], b[k][2]])
+  if (L.cartel && hwLee(server, 's:' + id) != '') v.push(['@' + L.cartel, l.x - 2, 0, o.length == 3 ? Number(o[2]) + L.obra[0].mide[1] + 2 : l.zf + 3])
+  hwGuarda(server, 'viejas', JSON.stringify(v))
+  ;['l:', 'b:', 'o:', 's:'].forEach(q => { hwPD(server).remove(q + id) })
+  delete HW.luz[id]; delete HW.base[id]; if (HW.mide != null && HW.mide.id == id) HW.mide = null
+  for (k in HWM.marcas) if (HWM.marcas[k].lugar == id) delete HW.viva[k]
+}
+function hwViejas(server) { if (HW.viejas == null) { var t = hwLee(server, 'viejas'); HW.viejas = t == '' ? [] : JSON.parse(t) } return HW.viejas }
+function hwBarre(server) {
+  var lv = server.overworld(), v = hwViejas(server), q
+  if (!v.length) return
+  q = v.filter(o => {
+    var y, i, n = 'apocalypse:place_' + o[0].substring(1)
+    if (!lv.areEntitiesLoaded(HW_CP.asLong(Math.floor(o[1] / 16), Math.floor(o[3] / 16)))) return true
+    if (o[0].charAt(0) != '@') { hwDeMarca(lv, o[0], [o[1], o[2], o[3]]).forEach(e => e.discard()); return false }
+    y = hwSuelo(lv, o[1], o[3]); for (i = y - 2; i <= y + 1; i++) if (String(lv.getBlockState(new HW_BP(o[1], i, o[3])).getBlock().getId()) == n) server.runCommandSilent('execute in minecraft:overworld run setblock ' + o[1] + ' ' + i + ' ' + o[3] + ' air')
+    return false
+  })
+  if (q.length != v.length) { HW.viejas = q; hwGuarda(server, 'viejas', JSON.stringify(q)) }
 }
 
 // ---------- dónde queda cada marca y cada persona dentro del lugar ----------
@@ -449,6 +512,7 @@ ServerEvents.tick(event => {
   })
   if (HW.tick % 40 == 7) {
     try { hwNoches(s) } catch (e) { hwErr('nights', e) }
+    try { hwBarre(s) } catch (e) { hwErr('old marks', e) }
     try {
       global.HISTC.sinJueves = String(HWM.mundo(hwCtxMundo(s)).d.jueves) == 'off' && !s.persistentData.getBoolean('apoc_ng_plus')
       hwCerca(s).forEach(id => {
@@ -460,7 +524,7 @@ ServerEvents.tick(event => {
     } catch (e) { hwErr('marcas', e) }
   }
 })
-function hwLimpia() { HW.mem = {}; HW.ctx = {}; HW.viva = {}; HW.base = {}; HW.luz = {}; HW.junto = {}; HW.libro = null; HW.marcado = {}; HW.mide = null; global.HISTC.sinJueves = false; HW.tick = 0 }
+function hwLimpia() { HW.mem = {}; HW.ctx = {}; HW.viva = {}; HW.base = {}; HW.luz = {}; HW.junto = {}; HW.libro = null; HW.marcado = {}; HW.mide = null; HW.viejas = null; global.HISTC.sinJueves = false; HW.tick = 0 }
 ServerEvents.loaded(event => { hwLimpia(); HW.quiere = hwQuiere(); HWM.revisa().forEach(t => { console.error('[Historia] data: ' + t) }); console.info('[Historia] ' + HWM.misiones.length + ' missions, ' + HWM.orden.length + ' steps') })
 ServerEvents.unloaded(event => { hwLimpia() })
 PlayerEvents.loggedOut(event => { delete HW.ctx[String(event.player.getUuid())] })

@@ -5,7 +5,7 @@
 const BOT_N = 8
 function botClica(c, nome, x, y, z) {
   var p = INT.bots[nome]
-  p.closeContainer()
+  p.closeMenu()
   intLeva(p, x, y, z + 1)
   p.gameMode.useItemOn(p, c.level, p.getMainHandItem(), INT_Mao.MAIN_HAND, new INT_Toque(new INT_Vec3(x + 0.5, y + 0.5, z + 0.5), INT_Dir.UP, new INT_BlockPos(x, y, z), false))
   return p.containerMenu != p.inventoryMenu
@@ -91,7 +91,7 @@ intSuite('botin_dois', c => {
           var ok = botClica(c, n, X + i, Y, Z + 16), b = ok ? intNoBau(INT.bots[n]) : {}
           Object.keys(b).forEach(k => { ids[k] = 1 })
           soma[n] += intSoma(b); visto.push(JSON.stringify(b)); if (ok) intPegaTudo(INT.bots[n])
-          INT.bots[n].closeContainer(); INT.bots[n].getInventory().clearContent()
+          INT.bots[n].closeMenu(); INT.bots[n].getInventory().clearContent()
         })
         if (visto[0] != visto[1]) difere++
       }
@@ -190,7 +190,7 @@ intSuite('botin_velho_antes', c => [
   }],
   [20, () => {
     var r = []
-    for (var i = 0; i < 6; i++) { r.push(intAbre(c, (intLeva(INT.bots.BotVelho, BOTV.X + i, BOTV.Y, BOTV.Z + 9), INT.bots.BotVelho), BOTV.X + i, BOTV.Y, BOTV.Z + 8) ? JSON.stringify(intNoBau(INT.bots.BotVelho)) : 'fechado'); INT.bots.BotVelho.closeContainer() }
+    for (var i = 0; i < 6; i++) { r.push(intAbre(c, (intLeva(INT.bots.BotVelho, BOTV.X + i, BOTV.Y, BOTV.Z + 9), INT.bots.BotVelho), BOTV.X + i, BOTV.Y, BOTV.Z + 8) ? JSON.stringify(intNoBau(INT.bots.BotVelho)) : 'fechado'); INT.bots.BotVelho.closeMenu() }
     c.ok('o jogador deixou baús abertos com coisas', r.some(t => t.length > 4), r.join(' '))
     c.server.persistentData.putString('botin_velho', r.join('\n'))
   }],
@@ -204,10 +204,10 @@ intSuite('botin_velho_depois', c => {
       intBot(c.server, 'BotVelho', X, Y, Z + 1)
       c.igual('o barril do jogador segue com as coisas dele', intAbre(c, INT.bots.BotVelho, X, Y, Z + 4) ? JSON.stringify(intNoBau(INT.bots.BotVelho)) : 'fechado', '{"minecraft:iron_ingot":7}')
       var r = []
-      for (var i = 0; i < 6; i++) { intLeva(INT.bots.BotVelho, X + i, Y, Z + 9); r.push(intAbre(c, INT.bots.BotVelho, X + i, Y, Z + 8) ? JSON.stringify(intNoBau(INT.bots.BotVelho)) : 'fechado'); INT.bots.BotVelho.closeContainer() }
+      for (var i = 0; i < 6; i++) { intLeva(INT.bots.BotVelho, X + i, Y, Z + 9); r.push(intAbre(c, INT.bots.BotVelho, X + i, Y, Z + 8) ? JSON.stringify(intNoBau(INT.bots.BotVelho)) : 'fechado'); INT.bots.BotVelho.closeMenu() }
       c.igual('os baús já abertos têm o mesmo que tinham', r.join('\n'), String(c.server.persistentData.getString('botin_velho')))
       var ids = {}
-      for (i = 0; i < 6; i++) { intLeva(INT.bots.BotVelho, X + i, Y, Z + 11); if (intAbre(c, INT.bots.BotVelho, X + i, Y, Z + 10)) Object.keys(intNoBau(INT.bots.BotVelho)).forEach(k => { ids[k] = 1 }); INT.bots.BotVelho.closeContainer() }
+      for (i = 0; i < 6; i++) { intLeva(INT.bots.BotVelho, X + i, Y, Z + 11); if (intAbre(c, INT.bots.BotVelho, X + i, Y, Z + 10)) Object.keys(intNoBau(INT.bots.BotVelho)).forEach(k => { ids[k] = 1 }); INT.bots.BotVelho.closeMenu() }
       c.ok('os baús que ninguém abriu já dão o de agora', Object.keys(ids).length > 0 && !ids['minecraft:saddle'] && !ids['minecraft:golden_apple'], Object.keys(ids).join(' '))
       c.v.n = global.REG.conta.abre
       botClica(c, 'BotVelho', X, Y, Z)

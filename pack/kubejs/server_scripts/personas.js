@@ -39,7 +39,7 @@ PS.dia = psDia; PS.hora = psHora; PS.horda = psHorda
 // 'parada': por id del valle. '?gas': el más cercano de ese tipo (primero el de su pueblo). '@gap': el centro de un pueblo. Devuelve { id, x, z } o null
 PS.lugar = (server, cual, pueblo) => {
   if (PS.finge) return PS.finge(cual)              // solo las pruebas
-  if (typeof VD == 'undefined' || !VD.r) return null
+  if (typeof VD == 'undefined' || !VD.r || VD.C) return null              // mientras se calcula, los lugares todavía no tienen su edificio
   var l = null, c = String(cual), p = pueblo ? VD.r.pueblos[pueblo] : null, m = 1e18
   if (c.charAt(0) == '@') { l = VD.r.pueblos[c.substring(1)]; return l ? { id: c, x: Math.round(l[0]), z: Math.round(l[1]) } : null }   // los pueblos son [x, z]
   if (c.charAt(0) == '#') {                      // '#uso:n': la pieza n de ese uso en el plano de Larkin
