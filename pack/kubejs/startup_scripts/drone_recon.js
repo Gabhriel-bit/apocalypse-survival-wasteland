@@ -7,7 +7,7 @@ if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.ViewportEvent$ComputeCameraAngles', event => {
     if (!global.DRONE_R.id) return
     var p = Java.loadClass('net.minecraft.client.Minecraft').getInstance().player
-    if (p) { event.setYaw(p.getYRot()); event.setPitch(p.getXRot()) }
+    if (p) { event.setYaw(p.getYaw()); event.setPitch(p.getPitch()) }
   })
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderHandEvent', event => { if (global.DRONE_R.id) event.setCanceled(true) })
 }

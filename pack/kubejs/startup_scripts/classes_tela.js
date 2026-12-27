@@ -125,7 +125,7 @@ function clsBotaoInit(event) {
     var RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
     var b = new Botao(tela.getGuiLeft() + 126, tela.getGuiTop() + 61, 20, 18, 446, 0, 18, new RL('kubejs:textures/gui/classes_icones.png'), 512, 256,
       () => { if (global.clsPedeAtributos) global.clsPedeAtributos() })
-    b.setTooltip(Dica.create(Text.of(Text.translate('apocalypse.clases.class_and_attributes'))))
+    b.setTooltip(Dica.create(global.atalhoDica('attributes')))
     event.addListener(b)
     CLS_TELA.tela = tela
     CLS_TELA.botao = b
