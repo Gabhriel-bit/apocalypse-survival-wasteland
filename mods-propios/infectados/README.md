@@ -1,0 +1,46 @@
+# Apocalypse Infected (`infectados`)
+
+Mod próprio do pack, para Minecraft 1.20.1 com Forge. Troca o desenho e a animação dos zumbis que já existem.
+
+- **Não cria** entidades, itens nem blocos.
+- **Não muda** vida máxima, loot, dias de aparição nem hordas. Os especiais também mantêm dano, velocidade e habilidades.
+- **Acrescenta** zonas de acerto: o corpo reage no lugar atingido.
+- **No zumbi comum**, partes podem cair e isso muda a luta:
+  - cabeça: cai quando os golpes nela somam 40 % da vida máxima, e ele morre;
+  - perna: 50 % mais lento sem uma, 62 % sem as duas, e passa a se arrastar;
+  - antebraço: bate 35 % mais fraco sem um, 60 % sem os dois;
+  - explosão forte: arranca até dois membros.
+- **Sem o mod**, os zumbis voltam a ser os de antes. Cada zumbi guarda só dois números (quem ele é e o que perdeu), que o jogo ignora.
+
+Precisa estar no cliente e no servidor.
+
+## Opções do jogador
+
+Ficam em `config/infectados-client.toml`: `enabled`, `detail` (HIGH, MEDIUM, LOW), `blood` (FULL, LOW, OFF), `glow` e os limites de membros e manchas no chão.
+
+## Regras do servidor
+
+Ficam em `config/infectados-common.toml`:
+
+- `limbLoss` (`true`): com `false`, o zumbi comum só reage ao golpe e não perde partes.
+- `headDamage` (`0.4`): quanto dano na cabeça a derruba, em relação à vida máxima. Com 1 ou mais, mirar na cabeça não dá vantagem.
+
+## Quem aparece onde
+
+Os arquivos em `src/main/resources/data/infectados/infectados/lugares/` ligam cada construção às profissões que saem nela. Um datapack pode trocá-los.
+
+## Compilar
+
+Precisa do JDK 21 em `JAVA_HOME` (o código sai para Java 17) e de Python 3.13 com `numpy==2.5.5` e `pillow`.
+
+```sh
+python mods-propios/infectados/gerador/gera.py
+```
+
+O comando faz tudo:
+
+1. gera `infectados.bin` (malhas e animações) e `infectados.png` (textura), que não ficam no git;
+2. confere os dois com o SHA-256 esperado, escrito em `gera.py`;
+3. compila e roda os testes automáticos.
+
+O jar fica em `build/libs/`. Toda a arte é original e feita por código.

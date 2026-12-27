@@ -1,0 +1,59 @@
+{
+ "tape": {
+  "subtitle": "subtitles.apocalypse_tools.tape",
+  "sounds": [
+   {
+    "name": "minecraft:mob/sheep/shear",
+    "attenuation_distance": 10,
+    "pitch": 1.5,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:item/axe/strip1",
+    "attenuation_distance": 10,
+    "pitch": 1.5,
+    "volume": 0.5
+   }
+  ]
+ },
+ "extinguisher": {
+  "subtitle": "subtitles.apocalypse_tools.extinguisher",
+  "sounds": [
+   {
+    "name": "minecraft:random/fizz",
+    "attenuation_distance": 10,
+    "pitch": 0.7,
+    "volume": 0.6
+   }
+  ]
+ },
+ "watering_can": {
+  "subtitle": "subtitles.apocalypse_tools.watering_can",
+  "sounds": [
+   {
+    "name": "minecraft:ambient/weather/rain1",
+    "attenuation_distance": 10,
+    "pitch": 1.3,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:ambient/weather/rain2",
+    "attenuation_distance": 10,
+    "pitch": 1.3,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:ambient/weather/rain3",
+    "attenuation_distance": 10,
+    "pitch": 1.3,
+    "volume": 0.5
+   },
+   {
+    "name": "minecraft:ambient/weather/rain4",
+    "attenuation_distance": 10,
+    "pitch": 1.3,
+    "volume": 0.5
+   }
+  ]
+ }
+}

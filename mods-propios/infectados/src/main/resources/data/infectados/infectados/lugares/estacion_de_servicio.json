@@ -1,0 +1,17 @@
+{
+  "estructuras": [
+    "nolandoapocalypse:gas_station"
+  ],
+  "edificios": [
+    "apocalypse:estacion"
+  ],
+  "oficios": {
+    "gasolinera": 5,
+    "mecanico": 3,
+    "camillero": 1,
+    "repartidor": 2,
+    "evacuado": 2,
+    "bombero": 1
+  },
+  "resto": 0.4
+}

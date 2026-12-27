@@ -1,0 +1,15 @@
+{
+  "edificios": [
+    "apocalypse:hospital",
+    "apocalypse:clinica"
+  ],
+  "oficios": {
+    "paciente": 6,
+    "medico": 3,
+    "enfermeria": 4,
+    "camillero": 3,
+    "traje": 1,
+    "bombero": 1
+  },
+  "resto": 0.15
+}

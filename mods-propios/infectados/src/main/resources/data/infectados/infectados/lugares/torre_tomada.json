@@ -1,0 +1,11 @@
+{
+  "estructuras": [
+    "radiotowers:radiotoweroverrun"
+  ],
+  "oficios": {
+    "soldado": 8,
+    "camillero": 2,
+    "traje": 2
+  },
+  "resto": 0.1
+}
