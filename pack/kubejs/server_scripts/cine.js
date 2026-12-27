@@ -41,7 +41,7 @@ function cineTempo(player) { return cineSegundo() + Math.min(500, Number(player.
 // dá para tirar a visão dele sem colocá-lo em perigo?
 function cinePronto(p) {
   if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isSleeping() || p.isOnFire() || p.isInLava()) return false
-  if (Number(p.hurtTime) > 0 || (p.getLastHurtByMob() != null && Number(p.tickCount) - Number(p.getLastHurtByMobTimestamp()) < CINES.PELEA)) return false
+  if (Number(p.hurtTime) > 0 || (p.getLastHurtByMob() != null && Number(p.age) - Number(p.getLastHurtByMobTimestamp()) < CINES.PELEA)) return false
   return p.onGround() || p.isInWater() || p.getAbilities().flying
 }
 // entra num mundo que já passou da primeira noite: não tem The Last Watch
@@ -140,7 +140,7 @@ function cineCuida(server) {
     // foi levado a outra dimensão ou morreu (/kill, o vazio): o lugar guardado já não serve, devolvê-lo ali poderia enterrá-lo
     if (!m.fin && (!p.isAlive() || String(p.level.dimension) != m.dim)) { m.vuelta = null; cineTermina(p, 'dimension'); return }
     // o dano é cortado em LivingAttackEvent, mas há mods que põem fogo sem passar por ali
-    if (p.isOnFire()) p.clearFire()
+    if (p.isOnFire()) p.extinguish()
     if (CINES.tick % 10 == 0) cineAparta(p)
     if (m.fin) return
     // ninguém o empurra nem a água o leva; se quebram o chão ele cai, e a queda não machuca

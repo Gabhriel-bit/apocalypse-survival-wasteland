@@ -37,7 +37,7 @@ if (GJ != null) ClientEvents.tick(event => {
     if (quiere === undefined) quiere = null
     if (quiere == null && GJ.gesto[id]) {
       quiere = GJ.gesto[id].g
-      if (quiere == 'open_door' && p.tickCount - GJ.gesto[id].t > 14 || p.tickCount < GJ.gesto[id].t) { delete GJ.gesto[id]; quiere = null }
+      if (quiere == 'open_door' && p.age - GJ.gesto[id].t > 14 || p.age < GJ.gesto[id].t) { delete GJ.gesto[id]; quiere = null }
     }
     if (d == null || d.p != p) {
       if (quiere == null) return
@@ -54,7 +54,7 @@ if (GJ != null) NetworkEvents.dataReceived('apoc_gesto', event => {
   if (g == '') { delete GJ.gesto[q]; return }
   Client.level.players.forEach(p => {
     if (String(p.uuid) != q) return
-    GJ.gesto[q] = { g: g, t: p.tickCount }
+    GJ.gesto[q] = { g: g, t: p.age }
     if (g == 'open_door' && GJ.de[q] && GJ.de[q].ahora == g) GJ.de[q].ahora = null
   })
 })

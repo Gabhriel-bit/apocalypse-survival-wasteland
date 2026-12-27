@@ -19,7 +19,7 @@ function celigeTiene(p) { return typeof clsClasse == 'function' && clsClasse(p) 
 global.cineFalta = p => {
   var u = String(p.getUuid()), d = cineDados(p), m = CINES.s[u], e = CINES.pend[u]
   if (String(d.getString('personaje')) != '' || Number(d.getInt('opening')) != 0) return false
-  return (m !== undefined && m.cena == 'bus') || (e !== undefined && e.cena == 'bus') || Number(p.tickCount) < 400
+  return (m !== undefined && m.cena == 'bus') || (e !== undefined && e.cena == 'bus') || Number(p.age) < 400
 }
 CINES.ABRE.bus = p => p.sendData(global.CINE.CANAL, { a: 'tomados', l: cineTomados(p.server, String(p.getUuid())) })
 CINES.RECIBE.elige = (p, dados) => cineElige(p, String(dados.getString('i')))
