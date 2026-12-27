@@ -87,6 +87,10 @@ describe('escolha', () => {
     assert.equal(s.clsKit(p, 'scavenger'), false)
     assert.equal(s.clsClasse(p), 'scavenger')
   })
+  test('a arma do começo vem com o carregador cheio: 17 balas na Glock 17, e a reserva continua a mesma', () => {
+    const k = C.classe('marksman').kit, arma = k.find(i => i[0] == 'tacz:modern_kinetic_gun')
+    assert.match(arma[2], /GunId:"tacz:glock_17"/); assert.equal(Number(/GunCurrentAmmoCount:(\d+)/.exec(arma[2])[1]), 17); assert.equal(k.find(i => i[0] == 'tacz:ammo')[1], 60)
+  })
   test('uma recusa não grava nem entrega nada', () => {
     const p = jogador()
     assert.match(s.clsEscolhe(p, 'medic', ['lucky']), /Spend all/)
