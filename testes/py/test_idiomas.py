@@ -84,6 +84,18 @@ class Arquivos(unittest.TestCase):
         a = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
         self.assertEqual([n for n in os.listdir(a) if n.startswith('apocalypse') and os.path.exists(os.path.join(a, n, 'lang', 'en_us.json')) and n not in lista], [])
 
+    def test_trocar_de_idioma_recarrega_tudo(self):
+        """com a troca rápida do Chloride o KubeJS não roda de novo: quem escolhe es_ar no menu fica com o pack em inglês até reabrir o jogo"""
+        self.assertRegex(le(os.path.join(RAIZ, 'pack', 'config', 'chloride-client.toml')), r'(?m)^\s*fastLanguageReload = false$')
+
+    def test_nomes_dos_mods_nos_dois_idiomas(self):
+        """móveis e carros das ruas, enlatados e curativos: o que tem nome em português tem em espanhol, com os mesmos %s"""
+        for ns in ('doomsday_decoration', 'legendarysurvivaloverhaul', 'rationcraft'):
+            es, pt = (json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json'))) for i in ('es_es', 'pt_br'))
+            with self.subTest(ns):
+                self.assertEqual(sorted(set(es) ^ set(pt)), [])
+                self.assertEqual([k for k in es if not es[k].strip() or re.findall('%+s?', es[k]) != re.findall('%+s?', pt[k])], [])
+
     def test_conferidor_dispara_cada_aviso(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(conf.autoteste(), 0)
