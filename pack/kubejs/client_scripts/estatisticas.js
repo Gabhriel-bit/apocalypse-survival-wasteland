@@ -60,6 +60,7 @@ function estTexto(tipo) {
 }
 
 function estTxt(o, texto, cor) {
+  texto = global.TS(texto)
   if (o.atual !== texto) { o.atual = texto; o.t.updateText(String(texto).replace(/%/g, '%%')) }
   o.t.setColor(cor)
   return o.t
@@ -117,6 +118,7 @@ function estValor(it) {
 
 // ---------- tooltip do [!] ----------
 function estQuebra(texto) {
+  texto = global.TS(texto)
   var linhas = [], atual = ''
   String(texto).split(' ').forEach(p => {
     var t = atual == '' ? p : atual + ' ' + p
@@ -146,7 +148,7 @@ function estPoeDica(wd, linhas) {
   // a lista do próprio widget: setHoverTooltips(List) cai na sobrecarga de Component... e junta tudo numa linha
   var lista = wd.w.getTooltipTexts()
   lista.clear()
-  linhas.forEach(t => lista.add(Text.of(t)))
+  linhas.forEach(t => lista.add(Text.of(global.TS(t))))
 }
 
 // ---------- montagem ----------
@@ -257,7 +259,7 @@ function estAbre() {
   var bv = new $EstBotao(G.voltarX, G.voltarY, 11, 11, (g, mx, my, x, py, w, h) => {
     ;(estDentro(mx, my, x, py, w, h) ? voltaH : volta).draw(g, mx, my, x, py, w, h)
   }, cd => { Client.setScreen(new $EstInventario(Client.player)) })
-  bv.getTooltipTexts().add(Text.of('Back to inventory'))
+  bv.getTooltipTexts().add(Text.of(Text.translate('apocalypse.estadisticas.back_to_inventory')))
   root.addWidget(bv)
 
   root.setClientSideWidget()

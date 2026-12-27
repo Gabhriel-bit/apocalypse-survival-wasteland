@@ -10,7 +10,7 @@
 	quests: [
 		{
 			dependencies: ["321767B7AE9DDBAD"]
-			description: ["Lava + water make cobblestone; a mechanical drill breaks it on its own. The block UNDER the generated block is the \"modifier\" (CobbleGen): it changes what comes out. No modifier: only cobblestone. JEI shows every generator."]
+			description: ["{apocalypse.quest.mineracao_infinita.gerador.desc}"]
 			id: "0C55E2374EB07CA5"
 			optional: true
 			rewards: [
@@ -24,13 +24,13 @@
 				item: { Count: 1b, id: "minecraft:cobblestone" }
 				type: "item"
 			}]
-			title: "Stone generator"
+			title: "{apocalypse.quest.mineracao_infinita.gerador.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0C55E2374EB07CA5"]
-			description: ["Cobblestone in the millstone or the crushing wheels becomes gravel; gravel passing in front of a fan that blows through water (Bulk Washing) gives flint and iron nuggets. Crushed gravel becomes sand, and washed sand gives clay."]
+			description: ["{apocalypse.quest.mineracao_infinita.lavagem.desc}"]
 			id: "5772F5F04B8B91CB"
 			optional: true
 			rewards: [
@@ -48,13 +48,13 @@
 				item: { Count: 1b, id: "minecraft:clay_ball" }
 				type: "item"
 			}]
-			title: "Bulk washing"
+			title: "{apocalypse.quest.mineracao_infinita.lavagem.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5772F5F04B8B91CB"]
-			description: ["Block of iron underneath: the generator also gives andesite, diorite, granite and tuff. Tuff in the crushing wheels gives iron, copper, zinc and gold nuggets; diorite gives quartz; granite becomes red sand, and washed red sand gives gold."]
+			description: ["{apocalypse.quest.mineracao_infinita.t1.desc}"]
 			id: "6144A9B4C242877D"
 			optional: true
 			rewards: [
@@ -72,13 +72,13 @@
 				item: { Count: 1b, id: "minecraft:granite" }
 				type: "item"
 			}]
-			title: "Modifier: block of iron"
+			title: "{apocalypse.quest.mineracao_infinita.t1.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["6144A9B4C242877D", "2480B36C1B6A5F97"]
-			description: ["Block of brass underneath: + deepslate. Deepslate in the crushing wheels = Deep Gravel; washed, it gives redstone, coal, lapis and crushed iron, copper and zinc ore."]
+			description: ["{apocalypse.quest.mineracao_infinita.t2.desc}"]
 			id: "1C60DE45F955AD0D"
 			optional: true
 			rewards: [
@@ -90,13 +90,13 @@
 				item: { Count: 1b, id: "kubejs:cascalho_profundo" }
 				type: "item"
 			}]
-			title: "Modifier: block of brass"
+			title: "{apocalypse.quest.mineracao_infinita.t2.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1C60DE45F955AD0D", "36B89A8E1F62941E"]
-			description: ["TFMG block of steel underneath: + calcite. Calcite in the crushing wheels = Limestone Dust; washed, it gives crushed bauxite, lead, nickel, aluminum and lithium."]
+			description: ["{apocalypse.quest.mineracao_infinita.t3.desc}"]
 			id: "16B6B49EE3F331A2"
 			optional: true
 			rewards: [
@@ -108,13 +108,13 @@
 				item: { Count: 1b, id: "kubejs:po_calcario" }
 				type: "item"
 			}]
-			title: "Modifier: block of steel (TFMG)"
+			title: "{apocalypse.quest.mineracao_infinita.t3.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["16B6B49EE3F331A2", "7DB4237AE79606DD"]
-			description: ["Immersive Engineering block of steel underneath: + blackstone. Blackstone in the crushing wheels = Black Sand; washed, it gives glowstone, certus, quartz and crushed tin, silver and gold."]
+			description: ["{apocalypse.quest.mineracao_infinita.t4.desc}"]
 			id: "0910E075FBD23A90"
 			optional: true
 			rewards: [
@@ -126,13 +126,13 @@
 				item: { Count: 1b, id: "kubejs:areia_negra" }
 				type: "item"
 			}]
-			title: "Modifier: block of steel (IE)"
+			title: "{apocalypse.quest.mineracao_infinita.t4.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0910E075FBD23A90", "71E93FE1733EB7C0"]
-			description: ["Block of osmium underneath: + end stone. End stone in the crushing wheels = End Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald."]
+			description: ["{apocalypse.quest.mineracao_infinita.t5.desc}"]
 			id: "46A3DE5C8DF12A15"
 			optional: true
 			rewards: [
@@ -144,13 +144,13 @@
 				item: { Count: 1b, id: "kubejs:po_do_fim" }
 				type: "item"
 			}]
-			title: "Modifier: block of osmium"
+			title: "{apocalypse.quest.mineracao_infinita.t5.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["46A3DE5C8DF12A15"]
-			description: ["A diamond out of the washing. From now on, your base never has to go out mining again."]
+			description: ["{apocalypse.quest.mineracao_infinita.sem_fim.desc}"]
 			id: "24DB011576494068"
 			optional: true
 			rewards: [
@@ -165,13 +165,13 @@
 				item: { Count: 1b, id: "minecraft:diamond" }
 				type: "item"
 			}]
-			title: "Endless mine"
+			title: "{apocalypse.quest.mineracao_infinita.sem_fim.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5772F5F04B8B91CB"]
-			description: ["Basalt generator: lava touching blue ice, with soul soil underneath (or the modifier of the tier instead of the soul soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal."]
+			description: ["{apocalypse.quest.mineracao_infinita.basalto.desc}"]
 			id: "011152DBECCF4CC3"
 			optional: true
 			rewards: [
@@ -183,13 +183,13 @@
 				item: { Count: 1b, id: "kubejs:cinza_basaltica" }
 				type: "item"
 			}]
-			title: "Basaltic ash"
+			title: "{apocalypse.quest.mineracao_infinita.basalto.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["011152DBECCF4CC3"]
-			description: ["Crushed ore washed again becomes nuggets; it can also go in the furnace or in Mekanism."]
+			description: ["{apocalypse.quest.mineracao_infinita.lavagem2.desc}"]
 			id: "79631047C3C23FD3"
 			optional: true
 			rewards: [
@@ -201,11 +201,11 @@
 				item: { Count: 1b, id: "create:crushed_raw_iron" }
 				type: "item"
 			}]
-			title: "Second washing"
+			title: "{apocalypse.quest.mineracao_infinita.lavagem2.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 	]
-	subtitle: ["Optional: stone generator + crushing wheels + washing = endless materials"]
-	title: "Infinite Mining"
+	subtitle: ["{apocalypse.quest.mineracao_infinita.subtitle}"]
+	title: "{apocalypse.quest.mineracao_infinita.title}"
 }
