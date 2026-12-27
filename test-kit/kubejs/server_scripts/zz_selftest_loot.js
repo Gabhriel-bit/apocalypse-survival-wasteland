@@ -292,7 +292,6 @@ global.SELFTEST_LOOT_ITENS = [
 global.SELFTEST_ARMAS_T1 = [
   "daffas_arsenal:hk45",
   "daffas_arsenal:hk45_sup",
-  "daffas_arsenal:p99_hak",
   "daffas_arsenal:p99_nohak",
   "daffas_arsenal:sgputer",
   "daffas_arsenal:welrod",
