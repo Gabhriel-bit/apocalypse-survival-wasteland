@@ -1,0 +1,1 @@
+{"variants":{"facing=south":{"model":"apocalypse:block/squat_rack"},"facing=west":{"model":"apocalypse:block/squat_rack","y":90},"facing=north":{"model":"apocalypse:block/squat_rack","y":180},"facing=east":{"model":"apocalypse:block/squat_rack","y":270}}}

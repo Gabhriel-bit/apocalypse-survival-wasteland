@@ -42,7 +42,7 @@ class Cidades(unittest.TestCase):
                 if q['value'].startswith('apocalypse:'):
                     self.assertIn(q['value'], self.multi)
         # os que o vale coloca pelo nome
-        for n in ('puesto', 'escuela', 'tienda', 'comisaria', 'hospital', 'aceria', 'estacion_tren', 'mina', 'museo', 'prision', *(f'aerodromo_{i}_{j}' for i in range(2) for j in range(4)), 'puerto_n', 'puerto_e', 'puerto_s', 'puerto_o', 'barcaza_isla_e', 'barcaza_isla_s', 'barcaza_isla_o', 'barcaza_isla_n'):
+        for n in ('puesto', 'escuela', 'tienda', 'comisaria', 'hospital', 'aceria', 'estacion_tren', 'mina', 'museo', 'prision', 'stonebrook_comercios', 'funeraria', 'vandermark_comercios', 'subestacion', *(f'vandermark_{t}_2' for t in ('fundicion', 'chatarra', 'tornillos', 'gas', 'escoria')), *(f'aerodromo_{i}_{j}' for i in range(2) for j in range(4)), 'puerto_n', 'puerto_e', 'puerto_s', 'puerto_o', 'barcaza_isla_e', 'barcaza_isla_s', 'barcaza_isla_o', 'barcaza_isla_n'):
             self.assertIn('apocalypse:' + n, self.multi)
 
     def test_partes_e_paletas_fecham(self):
