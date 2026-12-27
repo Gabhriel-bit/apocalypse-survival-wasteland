@@ -42,7 +42,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Watch the season.$() Out of season, crops grow slower. Hover over the seeds to see when they grow best.$(br2)$(2)Don't throw away Rotten Flesh. The pack gives it 13 uses, from leather to fuel, and the last research needs it too.$()"
+      "text": "$(li)$(l)Watch the season.$() Out of season, crops grow slower. Hover over the seeds to see when they grow best.$(li)$(l)A season lasts 21 days:$() three hordes.$(li)$(l)Rain soaks and chills you.$() Get under a roof and you dry off."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Don't throw away Rotten Flesh. The pack gives it 13 uses, from leather to fuel, and the last research needs it too.$()"
     }
   ]
 }

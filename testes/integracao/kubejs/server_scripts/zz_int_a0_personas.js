@@ -31,6 +31,15 @@ intSuite('personas', c => [
     c.ok('Odell bajo techo', !c.level.canSeeSky(e.blockPosition()), e.blockPosition()); c.igual('Ruth, herida', ipPose('ruth'), 'hurt')
     c.igual('no quedan costumbres de comerciante en Odell', e.goalSelector.getAvailableGoals().size(), 2)
   }],
+  // la gente de pie no asusta a nadie; un zombi cualquiera, sí
+  [0, () => { var e = PS.vivos.dace.e, r = 'execute in minecraft:overworld run summon minecraft:zombie ' + (e.x + 2) + ' ' + e.y + ' ' + e.z + ' '; c.server.runCommandSilent(r + '{NoAI:1b,Silent:1b,Tags:["apoc_standing"]}') }],
+  [60, () => {
+    var v = PS.vivos.dace, e = v.e; c.igual('hay una persona de pie al lado', intPerto(c.level, e.x, e.y, e.z, 12).filter(o => o.getTags().contains('apoc_standing')).length, 1)
+    c.igual('Dace no la toma por enemiga', psMonstruo(e, 10), null); c.igual('una sola meta de huir', e.goalSelector.getAvailableGoals().size(), 3)
+    c.server.runCommandSilent('execute in minecraft:overworld run summon minecraft:zombie ' + (e.x + 3) + ' ' + e.y + ' ' + e.z + ' {NoAI:1b,Silent:1b,Tags:["ip_malo"]}')
+  }],
+  [5, () => { var e = PS.vivos.dace.e; c.ok('del zombi común sí huye', psMonstruo(e, 10) != null); c.v.dl = intPerto(c.level, e.x, e.y, e.z, 16).filter(o => o.getTags().contains('ip_malo'))[0]; c.v.d0 = c.v.dl ? Number(e.distanceToSqr(c.v.dl)) : -1 }],
+  [60, () => { var e = PS.vivos.dace.e; c.ok('y se aleja', c.v.dl && Number(e.distanceToSqr(c.v.dl)) > c.v.d0, c.v.d0 + ' -> ' + (c.v.dl ? Number(e.distanceToSqr(c.v.dl)) : '-')); intPerto(c.level, IPX, IPY, IPZ, 60).forEach(o => { if (o.isMonster()) o.discard() }) }],
   [5, () => { PS.habla(c.server, c.v.a, 'odell', false); c.igual('cuenta la charla', PS.dato(c.server, 'odell').p[String(c.v.a.uuid)].n, 1) }],
   [10, () => { c.igual('Odell atiende', ipPose('odell'), 'talk'); PS.habla(c.server, c.v.a, 'dace', false); c.ok('lo primero de Dace queda dicho', PS.dato(c.server, 'dace').p[String(c.v.a.uuid)].v['apocalypse.side.dace.first1'] !== undefined) }],
   [0, () => { intDia(c.server, 1, 15000) }],

@@ -62,6 +62,18 @@ montacargas 28 8 block.iron_trapdoor.open 1 = forklifttruck>apocalypse:searched_
 blindado_frente 38 9 block.iron_trapdoor.open 1 = green_hummer_1>apocalypse:searched_green_hummer_1 khaki_hummer_1>apocalypse:searched_khaki_hummer_1 white_hummer_1>apocalypse:searched_white_hummer_1
 blindado_atras 36 10 block.iron_trapdoor.open 2 = green_hummer_3>apocalypse:searched_green_hummer_3 green_hummer_5>apocalypse:searched_green_hummer_5 green_hummer_7>apocalypse:searched_green_hummer_7 green_hummer_9>apocalypse:searched_green_hummer_9 khaki_hummer_3>apocalypse:searched_khaki_hummer_3 khaki_hummer_5>apocalypse:searched_khaki_hummer_5 khaki_hummer_7>apocalypse:searched_khaki_hummer_7 khaki_hummer_9>apocalypse:searched_khaki_hummer_9 white_hummer_3>apocalypse:searched_white_hummer_3 white_hummer_5>apocalypse:searched_white_hummer_5 white_hummer_7>apocalypse:searched_white_hummer_7 white_hummer_9>apocalypse:searched_white_hummer_9
 moto 24 6 block.iron_trapdoor.open 1 = motorcycle>apocalypse:searched_motorcycle motorcycle_2>apocalypse:searched_motorcycle_2 motorcycle_3>apocalypse:searched_motorcycle_3 motorcycle_4>apocalypse:searched_motorcycle_4 motorcycle_5>apocalypse:searched_motorcycle_5 motorcycle_6>apocalypse:searched_motorcycle_6 motorcycle_7>apocalypse:searched_motorcycle_7
+inodoro 24 6 item.bucket.fill 1 = closestool wc
+lavabo 24 5 block.wooden_trapdoor.open 1 = washbasin
+banera 28 5 item.bottle.fill 1 = bathtub
+cartelera 24 3 item.book.page_turn 1 = corkboard blackboard blackboard_2 blackboard_3 blackboard_4 blackboard_5 blackboard_6 blackboard_7 blackboard_8 blackboard_9 blackboard_10
+diario 20 2 item.book.page_turn 1 = newspaper newspaper_2 laboratoryreport book apocalypse:low_newspaper apocalypse:low_laboratoryreport apocalypse:low_book
+colchon 34 3 block.wool.break 1 = mat minecraft:white_bed minecraft:light_gray_bed minecraft:gray_bed minecraft:black_bed minecraft:brown_bed minecraft:red_bed minecraft:orange_bed minecraft:yellow_bed minecraft:lime_bed minecraft:green_bed minecraft:cyan_bed minecraft:light_blue_bed minecraft:blue_bed minecraft:purple_bed minecraft:magenta_bed minecraft:pink_bed
+camilla 28 5 block.wool.break 1 = stretcher wheelchair hangingbottlerod
+balde 20 5 block.chain.step 1 = bucket
+peluche 26 2 block.wool.break 1 = teddybear apocalypse:low_teddybear
+maniqui 24 3 item.armor.equip_leather 1 = dummymodel
+parrilla 26 7 block.iron_trapdoor.open 1 = grill
+cortadora 28 7 block.iron_trapdoor.open 1 = mower
 
 [tabela]
 # cofre|x não é móvel: vira a tabela apocalypse:registro/cofre_x, de 4 rolagens (cofre|pista é a mochila pronta)
@@ -70,8 +82,8 @@ heladera  podrido 470 vajilla 60 bebida 110 lata 70
 alacena|cocina  vajilla 230 seco 100 lata 150 bebida 65 podrido 60
 alacena|dormitorio  papel 170 chucheria 190 trapo 230 abrigo 85 costurero 20 bala 23 arma_larga 9
 alacena  vajilla 120 papel 120 chucheria 110 lata 25 cura 15
-cajonera|cocina  vajilla 230 chucheria 190 seco 30 herramienta 25
-cajonera|dormitorio  papel 150 chucheria 130 trapo 60 abrigo 8 cura 30 costurero 6 bala 16 arma_corta 3
+cajonera|cocina  vajilla 230 chucheria 190 seco 30 herramienta 20
+cajonera|dormitorio  papel 150 chucheria 130 trapo 60 abrigo 8 cura 11 costurero 6 bala 16 arma_corta 3
 cajonera  papel 180 chucheria 160 trapo 25 cura 15 herramienta 10 bala 6
 ropero  papel 90 chucheria 110 trapo 130 abrigo 45 costurero 10 bala 12 arma_larga 5
 biblioteca  papel 330 chucheria 20
@@ -507,6 +519,25 @@ cajon|bomberos  construccion 170 metal 130 trapo 54 estopa 36 papel 24 ficha 36 
 papeles|hotel  papel 276 huesped 184 oficina 30 libro 20
 papeles|iglesia  papel 230 capilla 230 oficina 30 libro 20
 perchero|iglesia  trapo 132 capilla 88 abrigo 90 cambio 40 costurero 8
+# móveis somados depois: só coisas que não entram nos totais aprovados (comida, bebida, cura, ferramenta, peça, bala, arma)
+inodoro  papel 140 limpieza 120 envase 40
+lavabo  limpieza 150 trapo 100 envase 50
+lavabo|hospital  descartable 190 limpieza 80 trapo 40
+lavabo|clinica  descartable 190 limpieza 80 trapo 40
+lavabo|laboratorio  descartable 190 limpieza 80 trapo 40
+banera  trapo 170 limpieza 90
+cartelera  papel 260 ficha 160
+cartelera|escuela  papel 420
+diario  papel 480
+colchon  papel 110 trapo 100 monedas 30 pila 6
+colchon|dormitorio  papel 110 trapo 90 monedas 35 libro 20 pila 8 cura 14 golpe 3
+colchon|bomberos  papel 110 trapo 100 monedas 30 pila 6
+camilla  trapo 120 descartable 170 ficha 50
+balde  trapo 120 limpieza 110
+peluche  trapo 170
+maniqui  trapo 160 abrigo 90
+parrilla  carbon 110 envase 90 vajilla 60
+cortadora  estopa 190 envase 40
 # baús das estruturas do Minecraft: 4 rolagens cada
 cofre|aldeia  vajilla 210 trapo 160 chucheria 130 lata 70 huerta 60 abrigo 60 herramienta 30
 cofre|oficio  estopa 240 metal 160 ferreteria 90 herramienta 60 trapo 90 carbon 40

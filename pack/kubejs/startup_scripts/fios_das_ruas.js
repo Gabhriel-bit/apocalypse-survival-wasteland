@@ -3,6 +3,7 @@
 // Quando um chunk NOVO carrega, cada isolador de baixa tensão procura outro na mesma altura, a 16 blocos em linha reta,
 // e estende o fio de cobre. Só olha as block entities do chunk e só na primeira vez: o que o jogador monta não muda.
 // Alguns vãos ficam sem fio de propósito, como numa cidade abandonada. Sem energia ligada, o fio não machuca.
+// Em alguns postes vai também a sirene do Weather2, que toca quando um tornado se forma a menos de 256 blocos. É só aviso.
 
 const FDR_LevelChunk = Java.loadClass('net.minecraft.world.level.chunk.LevelChunk')
 const FDR_BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
@@ -14,6 +15,9 @@ const FDR_VAO = 16
 const FDR_ISOLADOR = 'immersiveengineering:connector_lv'
 const FDR_POSTE = ['immersiveengineering:treated_wallmount']
 const FDR_POR_TICK = 24
+const FDR_SIRENE = 'weather2:tornado_siren'
+const FDR_ENTRE_SIRENES = 160
+const FDR_GUARDA = 'apoc_sirenes'       // "x,z;x,z" de cada sirene posta, na memória do servidor
 let fdrFila = []
 let fdrEstendidos = 0
 let fdrErro = false
@@ -56,7 +60,30 @@ function fdrEstende(level, a) {
   fdrEstendidos += feitos
   return feitos
 }
-global.fiosDasRuas = { estende: fdrEstende, total: () => fdrEstendidos, fila: () => fdrFila.length }
+// uma sirene no alto do poste, se não houver outra a menos de 160 blocos
+function fdrPoeSirene(level, a) {
+  if (!fdrServe(level, a)) return false
+  var guarda = level.getServer().persistentData
+  var texto = String(guarda.getString(FDR_GUARDA))
+  var ja = texto == '' ? [] : texto.split(';')
+  for (var i = 0; i < ja.length; i++) {
+    var c = ja[i].split(',')
+    if (Math.abs(Number(c[0]) - a.getX()) < FDR_ENTRE_SIRENES && Math.abs(Number(c[1]) - a.getZ()) < FDR_ENTRE_SIRENES) return false
+  }
+  var lados = [[1, 0], [-1, 0], [0, 1], [0, -1]]
+  for (var k = 0; k < 4; k++) {
+    var x = a.getX() + lados[k][0], z = a.getZ() + lados[k][1], y = a.getY() - 1
+    if (String(level.getBlock(x, y, z).id) != 'immersiveengineering:treated_post') continue
+    while (y < a.getY() + 8 && String(level.getBlock(x, y, z).id) == 'immersiveengineering:treated_post') y++
+    if (String(level.getBlock(x, y, z).id) != 'minecraft:air') return false
+    level.getBlock(x, y, z).set(FDR_SIRENE)
+    ja.push(x + ',' + z)
+    guarda.putString(FDR_GUARDA, ja.join(';'))
+    return true
+  }
+  return false
+}
+global.fiosDasRuas = { estende: fdrEstende, sirene: fdrPoeSirene, total: () => fdrEstendidos, fila: () => fdrFila.length }
 
 function fdrFalhou(e) {
   if (!fdrErro) console.error('[Apocalypse] fios das ruas: ' + e)
@@ -81,7 +108,7 @@ function fdrTick() {
   while (n-- > 0) {
     var q = fdrFila.shift()
     if (q[2]-- > 0) fdrFila.push(q)
-    else if (q[0].hasChunkAt(q[1])) fdrEstende(q[0], q[1])
+    else if (q[0].hasChunkAt(q[1])) { fdrEstende(q[0], q[1]); fdrPoeSirene(q[0], q[1]) }
   }
 }
 

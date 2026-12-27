@@ -169,7 +169,7 @@ function hwDelLugar(id) {
   for (k in HWM.personas) HWM.personas[k].esta.forEach((q, i) => { if (q.lugar == id) r.push(['p:' + k + ':' + i, q]) })
   return r
 }
-function hwLargo(server, id) { if (HWM.lugares[id].muro) return false; var b = hwBase(server, id), l = hwDelLugar(id), i; if (!l.length) return false; if (b == null) return true; for (i = 0; i < l.length; i++) if (b[l[i][0]] === undefined) return true; return false }
+function hwLargo(server, id) { if (HWM.lugares[id].muro) return false; var b = hwBase(server, id), l = hwDelLugar(id), i; if (!l.length) return false; if (b == null || (HWM.lugares[id].ancla && b['@lote'] === undefined)) return true; for (i = 0; i < l.length; i++) if (b[l[i][0]] === undefined) return true; return false }
 function hwSuelo(lv, x, z) { return Number(lv.getHeight(HW_HM.MOTION_BLOCKING_NO_LEAVES, x, z)) }
 function hwDuro(lv, x, y, z) { return lv.getBlockState(new HW_BP(x, y, z)).blocksMotion() }
 function hwLado(lv, x, y, z) { return [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(o => !hwDuro(lv, x + o[0], y, z + o[1]))[0] }
@@ -232,7 +232,8 @@ function hwReparte(server, m) {
   })
   if (!lote && l.obra) lote = l.obra
   if (lote) r['@lote'] = [lote.x, lote.y, lote.z, lote.g ? 1 : 0]
-  for (k in r) usado[r[k].join()] = 1
+  else if (L.ancla) r['@lote'] = null                                               // ya se buscó y no está: no se vuelve a buscar
+  for (k in r) if (r[k]) usado[r[k].join()] = 1
   todo.forEach(o => {
     var n = o[0], d = o[1], persona = n.charAt(0) == 'p', q = null, i, j, v, c, y
     if (r[n] !== undefined) return
@@ -338,6 +339,49 @@ ItemEvents.entityInteracted(event => {
   try { global.histUsa(event.player, 'usa', id, event.player.isCrouching()) } catch (e) { hwErr('use ' + id, e) }
 })
 
+// ---------- la gente de pie (HL.DE_PIE) ----------
+// Solo donde está su edificio: sin lote no hay filas. Se cuentan cada dos segundos: el que falta vuelve a su sitio y el que sobra se va.
+function hwPieDe(g, e, hay) {
+  var it, t, k = null
+  if (!e.getTags().contains('apoc_standing')) return
+  it = e.getTags().iterator()
+  while (it.hasNext()) { t = String(it.next()); if (t.indexOf('pie.' + g + '.') == 0) k = t.substring(5 + g.length) }
+  if (k == null) return
+  if (hay[k]) e.discard(); else hay[k] = e
+}
+function hwDePie(server, id) {
+  var lv = server.overworld(), b = (hwBase(server, id) || {})['@lote'], W = HWM.lugares[id].lote, c = hwCtxMundo(server), x, z, todos, i
+  if (!b) return
+  if (!HWM.DE_PIE.some(G => G.lugar == id)) return
+  for (x = 0; x < W[0] + 15; x += 16) for (z = 0; z < W[1] + 15; z += 16) if (!lv.areEntitiesLoaded(HW_CP.asLong(Math.floor((b[0] + Math.min(x, W[0] - 1)) / 16), Math.floor((b[2] + Math.min(z, W[1] - 1)) / 16)))) return
+  todos = lv.getEntitiesWithin(new HW_AABB(b[0] - 2, b[1] - 4, b[2] - 2, b[0] + W[0] + 2, b[1] + 10, b[2] + W[1] + 2))
+  HWM.DE_PIE.forEach(G => {
+    var hay = {}, una = false
+    if (G.lugar != id) return
+    for (i = 0; i < todos.size(); i++) hwPieDe(G.id, todos.get(i), hay)
+    HWM.dePie(G, s => HWM.cumple(c, s)).forEach(o => {
+      var e = hay[o.n], px = b[0] + (b[3] ? W[0] - 1 - o.en[0] : o.en[0]), py = b[1] + o.en[1], pz = b[2] + (b[3] ? W[1] - 1 - o.en[2] : o.en[2])
+      if (o.se_va) {
+        if (e && (o.se_va == 'ya' || !server.players.some(p => p.level == lv && Math.abs(Number(p.getX()) - px) < 40 && Math.abs(Number(p.getZ()) - pz) < 40))) e.discard()
+        return
+      }
+      if (e && e.getTags().contains('pose.' + o.pose)) return
+      if (e) { if (una) return; una = true; e.discard() }                          // cambian de a uno por vez: así se acuestan los de la mina
+      else if (!hwCabe(lv, px, py, pz)) return                                     // ahí hoy hay una pared, o no hay piso
+      // la etiqueta va en el mismo summon: el que mira al aparecer ya la ve
+      server.runCommandSilent('summon minecraft:armor_stand ' + (px + 0.5) + ' ' + py + ' ' + (pz + 0.5) + ' {Invulnerable:1b,NoBasePlate:1b,DisabledSlots:4144959,Rotation:[' + (o.giro + (b[3] ? 180 : 0)) + 'f,0f],Tags:["apoc_standing","pie.' + G.id + '.' + o.n + '","pose.' + o.pose + '"],CustomName:\'{"text":"","insertion":"de_pie:' + o.n + ':' + o.pose + ':' + (G.carbon ? 1 : 0) + '"}\'}')
+    })
+  })
+}
+function hwSeFueron(server, id) {
+  if (typeof global.mapaAnota != 'function') return
+  HWM.SE_FUERON.forEach(q => {
+    var l = global.histLugar(server, id)
+    if (q.lugar != id || l == null || !HWM.cumple(hwCtxMundo(server), q.si)) return
+    server.players.forEach(p => { if (String(p.level.dimension) == 'minecraft:overworld' && Math.abs(Number(p.getX()) - l.x) < HW.CERCA && Math.abs(Number(p.getZ()) - l.z) < HW.CERCA) global.mapaAnota(p, 'moved', l.x, l.z, 'hist_' + id) })
+  })
+}
+
 // ---------- puertas de hierro con llave ----------
 // La llave no es un objeto: la tiene el mundo desde que alguien hizo el paso. Así nadie la pierde y el que entra tarde también pasa.
 BlockEvents.rightClicked('minecraft:iron_door', event => {
@@ -409,6 +453,8 @@ ServerEvents.tick(event => {
       hwCerca(s).forEach(id => {
         if (HW.mide == null && hwLargo(s, id)) hwMideEmpieza(s, id)
         hwMarcas(s, id)
+        try { hwDePie(s, id) } catch (e) { hwErr('standing at ' + id, e) }
+        if (HW.tick % 200 == 47) try { hwSeFueron(s, id) } catch (e) { hwErr('map note at ' + id, e) }
       })
     } catch (e) { hwErr('marcas', e) }
   }
