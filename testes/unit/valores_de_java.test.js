@@ -3,7 +3,7 @@
 const { test } = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path')
 const { RAIZ } = require('./ambiente')
 const RUINS = [/\bBoolean\(\s*[\w.$]+(?:\([^()]*(?:\([^()]*\)[^()]*)*\)[\w.$]*)*\.getValue\([^()]*\)\s*\)/, /\bBoolean\([^;]*\.get\(\)\s*\)/,
-  /\.(?:filter|some|every|find|findIndex)\(\s*\(?[\w, ]*\)?\s*=>\s*(?!(?:String|Number)\()[^;{}=<>!]*(?:\.getValue\([^()]*\)|\.get\(\))\s*\)/]
+  /\.(?:filter|some|every|find|findIndex)\(\s*\(?[\w, ]*\)?\s*=>(?!\s*(?:String|Number)\()[^;{}=<>!]*(?:\.getValue\([^()]*\)|\.get\(\))\s*\)/]
 const acusa = s => s.split('\n').map((l, i) => [i + 1, l.replace(/(^|\s)\/\/.*$/, '')]).filter(([, l]) => RUINS.some(r => r.test(l))).map(q => q[0])
 
 test('nenhum script pergunta a um valor de Java com Boolean(...) nem o devolve cru a filter, some, every ou find', () => {
