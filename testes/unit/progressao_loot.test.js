@@ -146,6 +146,8 @@ describe('progressao.js', () => {
     ;[9, 1, 1, 2].forEach(x => s.dispara('BlockEvents.rightClicked', ev(x), 'radiotowers:radio_panel'))
     s.dispara('BlockEvents.rightClicked', ev(5, 'OFF_HAND'), 'radiotowers:radio_panel')
     assert.deepEqual(p.stages.lista(), ['torre_1'])
+    const id = /PROG_TAREFA_TORRE = '([0-9A-F]{16})'/.exec(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../pack/kubejs/server_scripts/progressao.js'), 'utf8'))[1]
+    assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '../../pack/config/ftbquests/quests/chapters/catadores.snbt'), 'utf8'), new RegExp('id: "' + id + '"\\s+structure: "radiotowers:radiotower"'), 'a tarefa que o painel completa é a da torre')
     s.dispara('BlockEvents.rightClicked', ev(3), 'radiotowers:radio_panel')
     assert.deepEqual(p.stages.lista(), ['torre_1', 'torre_3'])
   })

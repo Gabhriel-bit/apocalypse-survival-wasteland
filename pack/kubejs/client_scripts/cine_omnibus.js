@@ -1,20 +1,62 @@
 // Apocalypse Survival - Escolha de personagem no ônibus: desenho, ficha e teclas.
 // Onde está a câmera e o que cada um faz: cine_omnibus_guion.js. Dados: assets/kubejs/cine/bus_personajes.json.
 // Quem escolhe não sai do lugar no mundo: atrás da imagem o corpo continua parado e protegido pelo servidor.
-// A / D, setas ou roda: trocar de assento. ENTER ou clique: escolher. ESC: sem caminhadas (mas é preciso escolher).
+// A / D, setas ou roda: trocar de assento. ENTER ou clique: escolher. ESC: sem caminhadas (mas é preciso escolher); outra vez, o menu do jogo.
+// Escolhida a pessoa, os 3 pontos de extras se gastam numa segunda passagem com o mesmo aspecto (cbExtras). O servidor confere e grava
+// tudo junto (server_scripts/cine_omnibus.js), e só quando ele responde o ônibus para. A mesma passagem serve ao Retraining Manual (CINE_BOLETO).
 
-const CBUS = { de: -1, a: -1, t0: 0, gestos: {}, luz: undefined, elige: null, quieta: false, tarde: false, tomados: {}, datos: null, prestados: null, calidad: 1, lentos: 0, volvio: false, zonas: [], sale: 0, listo: 0, pro: false, items: {}, hecho: '', cola: -9 }
+const CBUS = { de: -1, a: -1, t0: 0, gestos: {}, luz: undefined, elige: null, quieta: false, tarde: false, tomados: {}, datos: null, prestados: null, calidad: 1, lentos: 0, volvio: false, zonas: [], sale: 0, listo: 0, pro: false, items: {}, hecho: '', cola: -9, modo: 'novo', panel: false, extras: [], foco: 0, pide: null, aviso: '', vuelve: null }
+const $CbusPausa = Java.loadClass('net.minecraft.client.gui.screens.PauseScreen')
 const CBUS_COR = { papel: 0xF6D6CBAC, tinta: 0x26221E, medio: 0x463E34, gris: 0x685E4E, rojo: 0x8E281E, claro: 0xF2ECDC, raya: 0xFF968A70 }
 
 const CINE_OMNIBUS = {
   nome: 'bus', DUR: 1e6, SALE: 1e9, FIM: 1.4, FOV: 60, VEL_SALTO: 1, fica: true, cursor: true, sinTope: true, negro: true, SETS: [], MODELOS: [], SEGS: [],
   carga: () => cbCarga(), curvas: (tl, s) => cbCurvas(tl, s), estado: t => cbEstado(t), pinta: (g, e, t, w, h) => cbPinta(g, e, w, h), letras: (g, t, c) => cbLetras(g, t, c),
-  tecla: (k, baja) => { if (CBUS.pro) cpTecla(k, baja); else if (baja) cbTecla(k) }, clic: (x, y) => cbClic(x, y), rueda: d => cbVa(d > 0 ? -1 : 1), luego: 'cine.seventh_night.five_thirty.waiting', real: () => cdReal(), salto: () => cbSalto(), paso: t => cbPaso(t)
+  tecla: (k, baja) => { if (CBUS.pro) cpTecla(k, baja); else if (baja) cbTecla(k) }, clic: (x, y) => cbClic(x, y), rueda: d => cbVa(d > 0 ? -1 : 1), luego: null, minima: g => cbMinima(g), real: () => cdReal(), salto: () => cbSalto(), paso: t => cbPaso(t)
+}
+// O Retraining Manual abre a mesma passagem, sem a viagem: a pessoa, os extras e nada mais. O mundo segue atrás e ninguém o protege.
+// Quem confere pontos, manual e espera é server_scripts/classes.js; ESC fecha sem gastar nada.
+const CINE_BOLETO = Object.assign({}, CINE_OMNIBUS, { nome: 'boleto', solo: true, local: true, fica: false, negro: false, FIM: 0, luego: null, real: null, salto: null,
+  carga: () => cbCargaManual(), curvas: (tl, s) => ({ k: 0, peso: 1, hud: 1, franjas: 0, oscuro: 0, mundo: 1, cena: 1, pausa: false }),
+  tecla: (k, baja) => { if (baja) cbTecla(k) }, minima: g => cbFondoManual(g), paso: () => cbPasoManual() })
+function cbEsManual() { return CINEA.c === CINE_BOLETO }
+function cbDatos() { if (CBUS.datos == null) { CBUS.datos = {}; cineLee('bus_personajes').forEach(p => { CBUS.datos[p.id] = p }) } }
+function cbCargaManual() {
+  cbDatos()
+  CBUS.a = CBUS.de = Math.max(0, BUSG.ids.indexOf(global.CLS_CLI.classe)); CBUS.t0 = 0; CBUS.listo = 0.001; CBUS.antes = undefined; CBUS.cola = -9; CBUS.gestos = {}; CBUS.zonas = []
+  CBUS.quieta = true; CBUS.pro = false; CDES.on = false; CBUS.elige = null; CBUS.panel = false; CBUS.pide = null; CBUS.aviso = ''; CBUS.foco = 0; CBUS.vuelve = null
+  CBUS.extras = global.CLS_CLI.extras.slice()
+}
+// chamado por classes.js quando o servidor aceita que o manual seja usado
+function cbAbreManual() {
+  if (global.CINE.activa || CINEA.pend != null || global.CLS_CLI.classe == '') return
+  try { cAbre(0, 'boleto') } catch (e) { global.cineErro('boleto', e); cLimpa() }
+}
+// uma cena de verdade está para começar: a passagem sai da frente, sem gastar o manual
+function cbPasoManual() {
+  if (CINEA.pend != null) { var q = CINEA.pend; cFecha('corta'); CINEA.pend = q; return }
+  if (CBUS.pide != null && Date.now() - CBUS.pide.t0 > 5000) CBUS.pide = null
+}
+// resposta do servidor: null = trocado, o manual já foi gasto
+function cbRespondeManual(erro) {
+  if (!global.CINE.activa || !cbEsManual() || CBUS.pide == null) return
+  CBUS.pide = null
+  if (erro != null) { CBUS.aviso = erro; return }
+  cbToca('bus_sello', false, false); cFecha('vista')
+}
+// a foto de quem está na passagem, do lado livre
+function cbFondoManual(g) { g.fill(0, 0, g.guiWidth(), g.guiHeight(), 0xC8101010 | 0) }
+function cbFoto(g, l0, l1, H, izq) {
+  var n = Math.floor(Math.min(l1 - l0 - 12, H - 112)), x = Math.round((l0 + l1 - n) / 2), y = 38
+  if (n < 40) return
+  g.fill(x - 3, y - 1, x + n + 6, y + n + 7, 0x80000000 | 0); g.fill(x - 4, y - 4, x + n + 4, y + n + 4, CBUS_COR.papel | 0)
+  try { g.blit(cineRL('textures/cine/omnibus_quieto_' + CBUS.a + '.png'), x, y, n, n, izq ? 226 : 14, 8, 240, 240, 480, 270) } catch (e) { global.cineErro('foto', e) }
 }
 function cbCarga() {
   CBUS.de = -1; CBUS.a = -1; CBUS.t0 = 0; CBUS.gestos = {}; CBUS.luz = undefined; CBUS.elige = null; CBUS.zonas = []; CBUS.sale = 0; CBUS.listo = 0; CBUS.hecho = ''; CBUS.cola = -9; CBUS.pro = false; CBUS.suena = false; CBUS.antes = undefined; CBUS.lentos = 0; CBUS.volvio = false
-  CBUS.quieta = global.CINE_QUIETA === true; CDES.on = false; CPRO.suelta = false
-  if (CBUS.datos == null) { CBUS.datos = {}; cineLee('bus_personajes').forEach(p => { CBUS.datos[p.id] = p }) }
+  CBUS.panel = false; CBUS.pide = null; CBUS.aviso = ''; CINE_OMNIBUS.luego = null
+  CBUS.quieta = global.CINE_QUIETA === true || CBUS.vuelve != null; CDES.on = false; CPRO.suelta = false
+  cbDatos()
   if (CINEA.min) return
   cinePide('omnibus'); cinePide('omnibus_vidrio', true); cinePide('omnibus_cosas', true); cinePide('omnibus_polvo', true); cinePideTex('omnibus_cosas'); cinePideTex('omnibus_carteles'); cbPideCosas()
   BUSG.ids.concat(['odell']).forEach(id => cbPideGente('bus_' + id))
@@ -106,29 +148,83 @@ function cbIr(i, t) {
   CBUS.de = CBUS.a; CBUS.a = i; CBUS.t0 = t; CBUS.hecho = ''
 }
 function cbVa(d) {
-  if (CBUS.elige != null || CBUS.listo == 0) return
+  if (CBUS.elige != null || CBUS.listo == 0 || CBUS.panel) return
   var t = cbReloj(), n = (Math.max(0, CBUS.a) + (CBUS.a < 0 ? 0 : d) + 9) % 9
+  if (cbEsManual()) while (!cbPuede(BUSG.ids[n])) n = (n + d + 9) % 9        // no manual só as classes que existem
   // se ainda está andando, o pedido fica anotado e é cumprido ao chegar
   if (CBUS.a >= 0 && !cbLlego(t)) CBUS.cola = d; else cbIr(n, t)
 }
 // a pessoa é a classe. As que ainda não têm aparecem, mas não podem ser escolhidas (bus_personajes.json)
 function cbPuede(id) { return CBUS.datos[id].clase === true }
 function cbElige() {
-  if (CBUS.elige != null || CBUS.a < 0 || !cbLlego(cbReloj()) || !cbPuede(BUSG.ids[CBUS.a])) return
+  if (CBUS.elige != null || CBUS.panel || CBUS.a < 0 || !cbLlego(cbReloj()) || !cbPuede(BUSG.ids[CBUS.a])) return
+  if (CBUS.modo == 'ver' && !cbEsManual()) { cbBaja(); return }        // já tem classe e olha de novo com o comando: não há nada para gastar
+  CBUS.panel = true; CBUS.aviso = ''; cbToca('bus_hoja', false, false)
+}
+// ---------- os 3 pontos ----------
+// no manual voltam todos, também os comprados, e não é preciso gastá-los
+function cbTotal() { return global.CLASSES.PONTOS + (cbEsManual() ? global.CLS_CLI.comprados : 0) }
+function cbSobra() { return cbTotal() - global.CLASSES.custo(CBUS.extras) }
+function cbMarca(n) {
+  if (CBUS.pide != null) return
+  var e = global.CLASSES.EXTRAS[n], i = CBUS.extras.indexOf(e.id)
+  CBUS.foco = n; CBUS.aviso = ''
+  if (i >= 0) CBUS.extras.splice(i, 1); else if (e.custo <= cbSobra()) CBUS.extras.push(e.id); else return
+  cbToca('bus_hoja', false, false)
+}
+function cbMueve(dx, dy) {
+  var n = global.CLASSES.EXTRAS.length, c = CBUS.foco % 3, f = Math.floor(CBUS.foco / 3), F = Math.ceil(n / 3)
+  CBUS.foco = Math.min(n - 1, ((f + dy + F) % F) * 3 + (c + dx + 3) % 3)
+}
+function cbVuelve() { if (CBUS.pide == null) { CBUS.panel = false; CBUS.aviso = '' } }
+// o pedido vai inteiro. Se a resposta não chega, repete a cada 3 segundos: o servidor não grava duas vezes
+function cbPide() {
+  if (CBUS.elige != null || !CBUS.panel || CBUS.pide != null) return
+  if (cbEsManual()) {
+    CBUS.aviso = ''; CBUS.pide = { i: BUSG.ids[CBUS.a], t0: Date.now() }
+    Client.player.sendData(global.CLASSES.CANAL, { a: 'escolher', classe: CBUS.pide.i, extras: CBUS.extras.join(',') })
+    return
+  }
+  if (cbSobra() != 0) return
+  CBUS.aviso = ''; CBUS.pide = { i: BUSG.ids[CBUS.a], t0: 0 }
+  cbInsiste()
+}
+function cbInsiste() {
+  if (CBUS.pide == null || Date.now() - CBUS.pide.t0 < 3000) return
+  CBUS.pide.t0 = Date.now()
+  Client.player.sendData(global.CINE.CANAL, { a: 'elige', i: CBUS.pide.i, x: CBUS.extras.join(',') })
+}
+// gravado: o ônibus freia
+function cbBaja() {
+  if (CBUS.elige != null) return
+  CBUS.panel = false; CBUS.pide = null; CBUS.vuelve = null
   CBUS.elige = { i: CBUS.a, t0: cbReloj() }
   cPara(); cbToca('bus_sello', false, false); cbToca('bus_2', false, true)
-  Client.player.sendData(global.CINE.CANAL, { a: 'elige', i: BUSG.ids[CBUS.a] })
+}
+// sem limite de tempo para escolher tem de haver como sair do mundo: ao fechar o menu o ônibus volta, já sentado no mesmo lugar
+function cbMenu() {
+  if (CBUS.elige != null || CBUS.pide != null) return
+  CBUS.vuelve = { a: Math.max(0, CBUS.a) }
+  cFecha('corta'); Client.setScreen(new $CbusPausa(true))
 }
 function cbTecla(k) {
+  if (CBUS.panel) {
+    if (k == 65 || k == 263) cbMueve(-1, 0); else if (k == 68 || k == 262) cbMueve(1, 0)
+    else if (k == 87 || k == 265) cbMueve(0, -1); else if (k == 83 || k == 264) cbMueve(0, 1)
+    else if (k == 32) cbMarca(CBUS.foco)
+    else if (k == 257 || k == 335) cbPide()
+    else if (k == 256) cbVuelve()
+    return
+  }
   if (k == 65 || k == 263) cbVa(-1)
   else if (k == 68 || k == 262) cbVa(1)
   else if (k == 257 || k == 335) cbElige()
-  else if (k == 256) CBUS.quieta = !CBUS.quieta
+  else if (k == 256) { if (cbEsManual()) cFecha('corta'); else if (!CBUS.quieta) CBUS.quieta = true; else cbMenu() }
 }
 function cbClic(x, y) { x /= CBUS.z || 1; y /= CBUS.z || 1; CBUS.zonas.forEach(z => { if (x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h) z.fn() }) }
 // uma vez por tick
 function cbPaso() {
-  if (CINEA.min && CBUS.listo == 0) { CBUS.listo = cTempo(); CBUS.quieta = true }
+  if (CINEA.min) { if (CBUS.listo == 0) CBUS.listo = cTempo(); CBUS.quieta = true }
   if (!CINEA.min && CINEA.listo && CBUS.listo == 0) CBUS.listo = cTempo()
   if (CBUS.listo == 0) return
   if (CBUS.pro) {
@@ -136,11 +232,11 @@ function cbPaso() {
     if (CDES.on) { if (cdPaso()) CINEA.sai = Date.now() } else { if (!CINEA.min) global.cineCarga(8); if (cpPaso()) cdEmpieza() }
     return
   }
-  cbMideCalidad()
+  cbMideCalidad(); cbInsiste()
   var t = cbReloj()
   if (!CBUS.suena && global.CINE.muda) {        // antes de o mundo ficar em pausa: o motor pararia junto
     CBUS.suena = true; cbToca('bus_1', true, true) }
-  if (CBUS.a < 0 && t > (CBUS.quieta ? 0 : 2.6)) cbIr(0, t)
+  if (CBUS.a < 0 && t > (CBUS.quieta ? 0 : 2.6)) cbIr(CBUS.vuelve != null ? CBUS.vuelve.a : 0, t)
   if (CBUS.salta > 0 && cbLlego(t)) { var n = (CBUS.a + CBUS.salta) % 9; CBUS.salta = 0; cbIr(n, t); return }
   if (CBUS.cola > -9 && cbLlego(t)) { var d = CBUS.cola; CBUS.cola = -9; cbVa(d); return }
   if (CBUS.a >= 0 && t - CBUS.t0 > (CBUS.quieta ? 0 : busDura(CBUS.de, CBUS.a) - 0.15) && (!CBUS.gestos[CBUS.a] || CBUS.gestos[CBUS.a].fin !== undefined)) {
@@ -148,7 +244,10 @@ function cbPaso() {
     cbToca('bus_hoja', false, false)
     if (BUSG.ids[CBUS.a] == 'electrician' && CBUS.luz === undefined) CBUS.luz = t + 0.86
   }
-  if (CBUS.elige != null && CINEA.sai == 0 && t - CBUS.elige.t0 > (CBUS.quieta ? 0.6 : BUSB.FIN)) { CBUS.pro = true; cpEmpieza() }
+  if (CBUS.elige != null && CINEA.sai == 0 && t - CBUS.elige.t0 > (CBUS.quieta ? 0.6 : BUSB.FIN)) {
+    if (CBUS.modo == 'viejo') CINEA.sai = Date.now()          // já jogava neste mundo: volta para onde estava
+    else { CBUS.pro = true; CINE_OMNIBUS.luego = 'cine.seventh_night.five_thirty.waiting'; cpEmpieza() }
+  }
 }
 // segurar ESPAÇO no prólogo leva ao despertar; no despertar, ao controle
 function cbSalto() { if (!CBUS.pro || CDES.on) return false; CPRO.suelta = true; CINEA.tecla = 0; cdEmpieza(); return true }
@@ -166,6 +265,14 @@ function cbEstado() {
 }
 
 // ---------- a imagem ----------
+// versão parada para quem não consegue ver a cena (sem shaders, erro ao carregar ou ao desenhar): uma imagem do assento em que está
+function cbMinima(g) {
+  var W = Number(g.guiWidth()), H = Number(g.guiHeight())
+  g.fill(0, 0, W, H, 0xFF000000 | 0)
+  if (CBUS.pro || CINEA.sai > 0 || CBUS.a < 0 || CBUS.elige != null) return
+  var w = Math.ceil(Math.max(W, H * 16 / 9)), h = Math.ceil(w * 9 / 16)
+  try { g.blit(cineRL('textures/cine/omnibus_quieto_' + CBUS.a + '.png'), Math.round((W - w) / 2), Math.round((H - h) / 2), w, h, 0, 0, 480, 270, 480, 270) } catch (e) { global.cineErro('version quieta', e) }
+}
 function cbPinta(g, e, w, h) {
   // versão parada: a imagem é feita uma vez por assento e reaproveitada; o custo por quadro fica em quase nada
   if (CBUS.pro) { if (CDES.on) cdPinta(g, e, w, h); return }      // o prólogo vai sobre preto: não há nada para desenhar
@@ -241,9 +348,9 @@ function cbLetras(g, t0, c) {
   try { cbInterfaz(g, W0 / z, H0 / z) } finally { p.popPose() }
 }
 function cbInterfaz(g, W, H) {
-  var t = CBUS.listo == 0 ? 0 : cbReloj()
+  var t = CBUS.listo == 0 ? 0 : cbReloj(), man = cbEsManual()
   CBUS.zonas = []
-  if (CBUS.elige != null && !CBUS.quieta) cbDice(g, 's_brakes', 2.9, 5.6, t - CBUS.elige.t0, W)
+  if (man) {} else if (CBUS.elige != null && !CBUS.quieta) cbDice(g, 's_brakes', 2.9, 5.6, t - CBUS.elige.t0, W)
   else if (CBUS.elige == null) cbDice(g, 's_engine', 0.6, 3.4, t, W)
   if (CBUS.listo == 0 || (CBUS.a < 0 && t < 2.6)) { var al = CBUS.listo == 0 ? 1 : 1 - cSua(1.8, 2.5, t); if (al > 0.03) cbTxt(g, cbT('ui.line'), 'mono', W / 2, H - 40, 11, 0xE6DCC4, al, 'c'); return }
   if (CBUS.a < 0) return
@@ -251,7 +358,8 @@ function cbInterfaz(g, W, H) {
   if (CBUS.elige != null) a *= 1 - cSua(0, 0.35, t - CBUS.elige.t0)
   if (CBUS.quieta && CBUS.elige == null) a = 1
   if (CINEA.sai > 0 || a < 0.03) return
-  var p = CBUS.datos[id], C = CBUS_COR, an = 186, mar = 12, izq = i % 2 == 0, pas = cbParte(cbT(id + '.past'), 'texto', 9.4, an - 2 * mar), it = cbItems(id), puede = cbPuede(id), al = 22 + 22 + 16 + pas.length * 12 + 8 + 42 + 8 + 14 + (it.length > 0 ? 29 : 0) + 6
+  if (CBUS.panel) { cbExtras(g, W, H); return }
+  var p = CBUS.datos[id], C = CBUS_COR, an = 186, mar = 12, izq = i % 2 == 0, pas = cbParte(cbT(id + '.past'), 'texto', 9.4, an - 2 * mar), it = man ? [] : cbItems(id), nota = man ? cbParte(cbTS('Retraining gives no items'), 'texto', 9.4, an - 2 * mar) : [], puede = cbPuede(id), al = 22 + 22 + 16 + pas.length * 12 + 8 + 42 + 8 + 14 + (it.length > 0 ? 29 : 0) + nota.length * 12 + 6
   var x0 = izq ? 16 : W - 16 - an, y0 = Math.round(Math.max(8, (H - 40 - al) / 2)), x = x0 + mar, y = y0 + 22, f = (x1, y1, x2, y2, cor) => g.fill(Math.round(x1), Math.round(y1), Math.round(x2), Math.round(y2), cAlfa(a * ((cor >>> 24) || 255) / 255, cor & 0xFFFFFF))
   f(x0 + 2, y0 + 3, x0 + an + 3, y0 + al + 3, 0x80000000); f(x0, y0, x0 + an, y0 + al, C.papel); f(x0, y0, x0 + an, y0 + 15, 0xF6000000 + C.rojo)
   var k
@@ -259,7 +367,7 @@ function cbInterfaz(g, W, H) {
   for (k = 0; k < 46; k++) { var bx = busAzar(i * 60 + k) * (an - 5), by = 17 + busAzar(i * 60 + k + 0.5) * (al - 19); f(x0 + bx, y0 + by, x0 + bx + 1 + busAzar(k) * 4, y0 + by + 1, k % 2 ? 0x30A89A78 : 0x30F0E8D0) }
   cbTxt(g, cbT('ui.line'), 'mono', x, y0 + 3.5, 8, 0xECE2C8, a)
   cbTxt(g, cbT(id + '.name'), 'texto', x, y, 17, C.tinta, a)
-  var tom = CBUS.tomados[id]
+  var tom = man ? null : CBUS.tomados[id]
   if (tom) { cbTxt(g, cbT('ui.taken').replace('%s', tom), 'texto', x0 + an - mar, y0 + 18, 8.4, C.rojo, a, 'd'); cbTxt(g, cbT('ui.repeat'), 'texto', x0 + an - mar, y0 + 28, 8.4, C.gris, a, 'd') }
   y += 21
   cbTxt(g, puede ? cbT('ui.class').replace('%s', cbT('class.' + id)) : cbT('ui.no_class'), 'texto', x, y, 10.4, puede ? C.rojo : C.gris, a); y += 18
@@ -272,30 +380,71 @@ function cbInterfaz(g, W, H) {
     cbTxt(g, cbT('ui.carries').toUpperCase(), 'mono', x, y, 8, C.gris, a); y += 10
     if (a > 0.9) it.forEach((s, n) => { g.renderFakeItem(s, x + n * 20, y); g.renderItemDecorations(Client.font, s, x + n * 20, y) })
   }
+  nota.forEach(s => { cbTxt(g, s, 'texto', x, y, 9.4, C.gris, a); y += 12 })
   // título, atalho e frase do lado livre
-  var l0 = izq ? x0 + an + 10 : 16, l1 = izq ? W - 16 : x0 - 10, lado = izq ? 'd' : 'i', bx1 = izq ? l1 : l0, fr = cbParte(cbT(id + '.says'), 'texto', 11, l1 - l0)
-  cbTxt(g, cbT('ui.title'), 'texto', bx1, 9, 11, 0xECE2C8, a, lado); cbTxt(g, 'ESC  ' + cbT('ui.skip'), 'mono', bx1, 23, 8, 0xBAB09A, CBUS.quieta ? 0.4 * a : a, lado)
+  var l0 = izq ? x0 + an + 10 : 16, l1 = izq ? W - 16 : x0 - 10, lado = izq ? 'd' : 'i', bx1 = izq ? l1 : l0, fr = cbParte(man ? cbTS('All your points come back, bought ones too. You can keep your class and change only the extras.') : cbT(id + '.says'), 'texto', man ? 9.4 : 11, l1 - l0 - 14), ft = man ? 9.4 : 11
+  if (man) cbFoto(g, l0, l1, H, izq)
+  cbTxt(g, cbT(man ? 'ui.retrain' : 'ui.title'), 'texto', bx1, 9, 11, 0xECE2C8, a, lado); cbTxt(g, 'ESC  ' + cbT(man ? 'ui.cancel' : CBUS.quieta ? 'ui.menu' : 'ui.skip'), 'mono', bx1, 23, 8, 0xBAB09A, a, lado)
   // faixa escura atrás da frase: sobre roupa clara não dava para ler
-  var fw = 0; fr.forEach(s => { fw = Math.max(fw, cineLargo(cTxt(s, 'texto'))) })
+  var fw = 0; fr.forEach(s => { fw = Math.max(fw, cineLargo(cTxt(s, 'texto')) * ft / 11) })
   if (fw > 0) f((l0 + l1 - fw) / 2 - 7, H - 53 - 13 * (fr.length - 1), (l0 + l1 + fw) / 2 + 7, H - 37, 0xB0100E0C)
-  fr.forEach((s, n) => cbTxt(g, s, 'texto', (l0 + l1) / 2, H - 50 - 13 * (fr.length - 1 - n), 11, C.claro, a, 'c'))
+  fr.forEach((s, n) => cbTxt(g, s, 'texto', (l0 + l1) / 2, H - 50 - 13 * (fr.length - 1 - n), ft, C.claro, a, 'c'))
   if (CBUS.elige != null) return
-  var B = [['A', cbT('ui.prev'), false, () => cbVa(-1)], ['ENTER', cbT(puede ? 'ui.confirm' : 'ui.no_class'), puede, () => cbElige()], ['D', cbT('ui.next'), false, () => cbVa(1)]], ws = B.map(b => Math.round(Math.max(66, cineLargo(cTxt(b[0], 'mono')) * 8 / 11 + cineLargo(cTxt(b[1], 'texto')) * 9.6 / 11 + 24))), bx0 = Math.round((W - ws[0] - ws[1] - ws[2] - 12) / 2)
+  var B = [['A', cbT('ui.prev'), false, () => cbVa(-1)], ['ENTER', cbT(puede ? CBUS.modo == 'ver' && !man ? 'ui.confirm' : 'ui.choose' : 'ui.no_class'), puede, () => cbElige()], ['D', cbT('ui.next'), false, () => cbVa(1)]], ws = B.map(b => Math.round(Math.max(66, cineLargo(cTxt(b[0], 'mono')) * 8 / 11 + cineLargo(cTxt(b[1], 'texto')) * 9.6 / 11 + 24))), bx0 = Math.round((W - ws[0] - ws[1] - ws[2] - 12) / 2)
   B.forEach((b, n) => { cbBoton(g, bx0, H - 30, ws[n], b[0], b[1], b[2], b[3]); bx0 += ws[n] + 6 })
+}
+// a segunda passagem: 15 extras em três colunas e os pontos que faltam gastar. Nomes e descrições: os de classes.js, já traduzidos
+function cbTS(s) { return global.TS ? String(global.TS(s)) : String(s) }
+const CBUS_EX = { an: 404, celda: 24, alto: 226 }
+function cbExtras(g, W, H) {
+  var man = cbEsManual(), C = CBUS_COR, D = global.CLASSES, an = CBUS_EX.an, mar = 12, x0 = Math.round((W - an) / 2), y0 = Math.round(Math.max(6, (H - 38 - CBUS_EX.alto) / 2)), x = x0 + mar, y = y0 + 20, id = BUSG.ids[CBUS.a], k, sobra = cbSobra()
+  g.fill(x0 + 2, y0 + 3, x0 + an + 3, y0 + CBUS_EX.alto + 3, 0x80000000 | 0); g.fill(x0, y0, x0 + an, y0 + CBUS_EX.alto, C.papel | 0); g.fill(x0, y0, x0 + an, y0 + 15, (0xF6000000 + C.rojo) | 0)
+  for (k = 1; k < CBUS_EX.alto / 5 - 1; k++) { g.fill(x0 + an, y0 + k * 5, x0 + an + 1, y0 + k * 5 + 3, C.papel | 0); g.fill(x0 - 1, y0 + k * 5, x0, y0 + k * 5 + 3, C.papel | 0) }
+  cbTxt(g, cbT('ui.line'), 'mono', x, y0 + 3.5, 8, 0xECE2C8, 1); cbTxt(g, cbT('ui.class').replace('%s', cbT('class.' + id)), 'texto', x0 + an - mar, y0 + 3, 9.4, 0xECE2C8, 1, 'd')
+  cbTxt(g, cbT('ui.extras'), 'texto', x, y, 14, C.tinta, 1); cbTxt(g, cbTS('Points left: ' + sobra + ' of ' + cbTotal()), 'texto', x0 + an - mar, y + 3, 10.4, sobra > 0 ? C.rojo : C.medio, 1, 'd'); y += 21
+  var cw = Math.floor((an - 2 * mar - 8) / 3)
+  D.EXTRAS.forEach((e, n) => {
+    var cx = x + (n % 3) * (cw + 4), cy = y + Math.floor(n / 3) * (CBUS_EX.celda + 3), eu = CBUS.extras.indexOf(e.id) >= 0, pode = eu || e.custo <= sobra
+    if ((CBUS.mx != CBUS.mx0 || CBUS.my != CBUS.my0) && CBUS.mx >= cx && CBUS.mx < cx + cw && CBUS.my >= cy && CBUS.my < cy + CBUS_EX.celda) CBUS.foco = n       // o mouse só manda quando se move
+    var foco = CBUS.foco == n
+    g.fill(cx - 1, cy - 1, cx + cw + 1, cy + CBUS_EX.celda + 1, foco ? 0xFF26221E | 0 : 0x60968A70 | 0); g.fill(cx, cy, cx + cw, cy + CBUS_EX.celda, eu ? 0xFF8E281E | 0 : foco ? 0xFFECE2C8 | 0 : 0xFFDDD3B6 | 0)
+    if (typeof ccSelo == 'function') { g.fill(cx + 4, cy + 4, cx + 20, cy + 20, 0xFF26221E | 0); ccSelo(g, n, eu ? 1 : pode ? 0 : 2, cx + 5, cy + 5) }
+    cbTxt(g, cbTS(e.nome), 'texto', cx + 25, cy + 3, 9.4, eu ? C.claro : pode ? C.tinta : 0x958B76, 1)
+    cbTxt(g, cbT(e.custo == 1 ? 'ui.point' : 'ui.points').replace('%s', String(e.custo)), 'texto', cx + 25, cy + 13, 8.4, eu ? 0xE4BE96 : pode ? C.gris : 0x958B76, 1)
+    for (k = 0; k < e.custo; k++) { g.fill(cx + cw - 9 - 7 * k, cy + 15, cx + cw - 4 - 7 * k, cy + 20, eu ? 0xFFF2ECDC | 0 : pode ? 0xFF8E281E | 0 : 0xFFB0A68C | 0) }
+    CBUS.zonas.push({ x: cx, y: cy, w: cw, h: CBUS_EX.celda, fn: () => cbMarca(n) })
+  })
+  CBUS.mx0 = CBUS.mx; CBUS.my0 = CBUS.my
+  y += 5 * (CBUS_EX.celda + 3) + 2; g.fill(x, y, x0 + an - mar, y + 1, C.raya | 0); y += 5
+  var sel = D.EXTRAS[CBUS.foco], dice = CBUS.aviso != '' ? cbTS(CBUS.aviso) : cbTS(sel.texto)
+  cbParte(dice, 'texto', 10, an - 2 * mar).slice(0, 2).forEach(s => { cbTxt(g, s, 'texto', x, y, 10, CBUS.aviso != '' ? C.rojo : C.tinta, 1); y += 12 })
+  if (man || sobra > 0 || CBUS.pide != null) cbTxt(g, man && CBUS.pide == null ? cbTS('Uses 1 Retraining Manual. You can retrain again after 3 in-game days.') : cbT(CBUS.pide != null ? 'ui.wait' : 'ui.spend').replace('%s', String(D.PONTOS)), 'texto', x, y0 + CBUS_EX.alto - 14, 8.4, C.gris, 1)
+  var B = [['ESC', man ? cbTS('Back') : cbT('ui.back'), false, () => cbVuelve()], [cbT('ui.space'), cbT('ui.mark'), false, () => cbMarca(CBUS.foco)], ['ENTER', man ? cbTS('Confirm') : cbT('ui.confirm'), (man || sobra == 0) && CBUS.pide == null, () => cbPide()]], ws = B.map(b => Math.round(Math.max(66, cineLargo(cTxt(b[0], 'mono')) * 8 / 11 + cineLargo(cTxt(b[1], 'texto')) * 9.6 / 11 + 24))), bx0 = Math.round((W - ws[0] - ws[1] - ws[2] - 12) / 2)
+  B.forEach((b, n) => { cbBoton(g, bx0, H - 28, ws[n], b[0], b[1], b[2], b[3]); bx0 += ws[n] + 6 })
 }
 
 NetworkEvents.dataReceived(global.CINE.CANAL, event => {
   var d = event.data, a = String(d.getString('a')), n = k => Number(d.getDouble(k))
-  if (a == 'tomados') CBUS.tomados = JSON.parse(String(d.getString('l')))
+  if (a == 'tomados') {
+    CBUS.tomados = JSON.parse(String(d.getString('l')))
+    var m = String(d.getString('m')); if (m != '') CBUS.modo = m
+  } else if (a == 'elegido') {
+    if (CBUS.pide == null || !global.CINE.activa) return
+    var no = String(d.getString('no'))
+    if (no == '') cbBaja(); else { CBUS.pide = null; CBUS.aviso = no }
+  }
   else if (a == 'abre') global.cineTarde(String(d.getString('v')) == 'tarde')
   else if (a == 'larkin' && CDES.t0 == 0) {
     CDES.sabe = true
     if (n('no') == 0) CDES.real = { x: n('x'), y: n('y'), z: n('z'), g: n('g'), e: n('e'), i: n('i'), de: n('de'), desde: Date.now() }
   }
 })
+// outro mundo: nada do anterior
+ClientEvents.loggedOut(event => { CBUS.vuelve = null; CBUS.extras = []; CBUS.foco = 0; CBUS.modo = 'novo'; CBUS.tomados = {} })
 global.cineTarde = v => { CBUS.tarde = v }
 // para os vídeos: vai direto a outro assento, contando a partir do atual
 global.cbSalta = d => { CBUS.salta = (CBUS.salta || 0) + d }
 global.cbDato = () => CBUS        // só para os roteiros de prova
-global.cbMide = () => ({ a: CBUS.a, quieta: CBUS.quieta, listo: CBUS.listo, elige: CBUS.elige, tomados: CBUS.tomados, pro: CBUS.pro ? cpTempo() : -1, des: CDES.on ? cdTempo() : -1, des0: CDES.t0 })
+global.cbMide = () => ({ a: CBUS.a, quieta: CBUS.quieta, panel: CBUS.panel, extras: CBUS.extras, modo: CBUS.modo, listo: CBUS.listo, elige: CBUS.elige, tomados: CBUS.tomados, pro: CBUS.pro ? cpTempo() : -1, des: CDES.on ? cdTempo() : -1, des0: CDES.t0 })
 CINE_CENAS.bus = () => CINE_OMNIBUS
+CINE_CENAS.boleto = () => CINE_BOLETO
