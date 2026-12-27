@@ -142,5 +142,7 @@
   "block.legendarysurvivaloverhaul.ice_fern_crop": "Samambaia gelada",
   "block.legendarysurvivaloverhaul.sun_fern_gold": "Samambaia solar dourada",
   "block.legendarysurvivaloverhaul.ice_fern_gold": "Samambaia gelada dourada",
-  "block.legendarysurvivaloverhaul.water_plant_crop": "Planta de água"
+  "block.legendarysurvivaloverhaul.water_plant_crop": "Planta de água",
+  "block.legendarysurvivaloverhaul.cooler": "Caixa de gelo",
+  "block.legendarysurvivaloverhaul.heater": "Caldeira"
 }

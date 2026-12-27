@@ -1,0 +1,23 @@
+{
+ "block.expatternprovider.assembler_matrix_crafter": "Núcleo de Fabricação da Matriz Montadora",
+ "block.expatternprovider.assembler_matrix_frame": "Moldura da Matriz Montadora",
+ "block.expatternprovider.assembler_matrix_glass": "Vidro da Matriz Montadora",
+ "block.expatternprovider.assembler_matrix_pattern": "Núcleo de Padrões da Matriz Montadora",
+ "block.expatternprovider.assembler_matrix_speed": "Núcleo de Velocidade da Matriz Montadora",
+ "block.expatternprovider.assembler_matrix_wall": "Parede da Matriz Montadora",
+ "block.expatternprovider.caner": "Enlatadora ME",
+ "block.expatternprovider.circuit_cutter": "Fatiador de Circuitos",
+ "block.expatternprovider.crystal_fixer": "Reparador de Cristais",
+ "block.expatternprovider.ex_charger": "Carregador Ampliado",
+ "block.expatternprovider.ex_drive": "Gabinete ME Ampliado",
+ "block.expatternprovider.ex_inscriber": "Inscritor Ampliado",
+ "block.expatternprovider.ex_interface": "Interface ME Ampliada",
+ "block.expatternprovider.ex_io_port": "Porto de Entrada/Saída ME Ampliado",
+ "block.expatternprovider.ex_molecular_assembler": "Montador Molecular Ampliado",
+ "block.expatternprovider.ex_pattern_provider": "Provedor de Padrões ME Ampliado",
+ "block.expatternprovider.ingredient_buffer": "Reserva de Ingredientes ME",
+ "block.expatternprovider.oversize_interface": "Interface ME Gigante",
+ "block.expatternprovider.silicon_block": "Bloco de Silício",
+ "block.expatternprovider.wireless_connect": "Conector sem Fio ME",
+ "block.expatternprovider.wireless_hub": "Central sem Fio ME"
+}
