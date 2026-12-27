@@ -28,9 +28,15 @@ function mdMundo(C, g, pon) {                                              // ag
   C.luego([() => mdSuave(C, g.ciudad, g.nx, g.nz, 2, a => { den = a }), () => mdSuave(C, g.agua, g.nx, g.nz, 1, a => { ag = a }),   // un río angosto cae entre dos puntos de la grilla: se engorda un poco para que no salga cortado
     () => { C.luego([C.partes(g.nz, 1, j => { for (var i = 0, n; i < g.nx; i++) { n = j * g.nx + i; pon(i, j, Math.round(Math.min(1, Math.max(g.agua[n] * 0.75, ag[n] * 1.3)) * 255), g.bosque[n] ? 255 : 0, Math.round(Math.min(1, den[n]) * 255), Math.max(0, Math.min(255, Math.round(g.alto[n])))) } })]) }])
 }
+// los tramos que de verdad se dibujan: junta los cortos y rectos. Un punto se saltea solo si la línea no se aparta más de 2 bloques. Sin esto se perdían las esquinas de las calles
+function mdTramos(p) {
+  var q = [p[0]], i, k, u = 0, a, b, L, va
+  for (i = 1; i < p.length - 1; i++) { a = p[u]; b = p[i + 1]; L = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1])) || 1; va = L > 160; for (k = u + 1; k <= i && !va; k++) va = Math.abs((p[k][0] - a[0]) * (b[1] - a[1]) - (p[k][1] - a[1]) * (b[0] - a[0])) / L > 2; if (va) { q.push(p[i]); u = i } }
+  q.push(p[p.length - 1]); return q
+}
 // distancia al trazo en bloques x4, solo cerca de la línea. baja(x, z, v) la guarda si es menor a la que había. Junta tramos cortos.
 function mdTrazo(C, p, baja, W, H, T, x0, z0) {
-  var q = [p[0]], i, m = 63; for (i = 1; i < p.length - 1; i++) if (Math.abs(p[i][0] - q[q.length - 1][0]) + Math.abs(p[i][1] - q[q.length - 1][1]) > 44) q.push(p[i]); q.push(p[p.length - 1])
+  var q = mdTramos(p), m = 63
   C.luego([C.partes(q.length - 1, 1, i => {
     var a = q[i], b = q[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], L = dx * dx + dz * dz || 1, x, z, t, ex, ez, v
     for (z = Math.max(0, Math.floor((Math.min(a[1], b[1]) - m - z0) / T)); z <= Math.min(H - 1, Math.ceil((Math.max(a[1], b[1]) + m - z0) / T)); z++)
@@ -67,4 +73,6 @@ function mdCorta(g, l) {
   for (i = 0; i < l.length - 1; i++) { n = Math.max(1, Math.round(Math.sqrt(Math.pow(l[i + 1][0] - l[i][0], 2) + Math.pow(l[i + 1][1] - l[i][1], 2)) / 24)); for (k = 0; k < n; k++) { x = l[i][0] + (l[i + 1][0] - l[i][0]) * k / n; z = l[i][1] + (l[i + 1][1] - l[i][1]) * k / n; if (c(x, z)) { if (t.length > 1) o.push(t); t = [] } else t.push([x, z]) } }
   if (t.length > 1) o.push(t); return o
 }
-if (typeof module !== 'undefined') module.exports = { mdMugre: mdMugre, mdColor: mdColor, mdCola: mdCola, mdJunta: mdJunta, mdAbre: mdAbre, mdMundo: mdMundo, mdTrazo: mdTrazo, mdAzul: mdAzul, mdCasas: mdCasas, mdLomas: mdLomas, mdCorta: mdCorta }
+// los tramos de la vía ya en la pantalla: [x, y, giro, largo]. en(x, z): del mundo a la pantalla
+function mdVia(p, en) { var o = [], i, a, b, dx, dy, L; for (i = 1; i < p.length; i++) { a = en(p[i - 1][0], p[i - 1][1]); b = en(p[i][0], p[i][1]); dx = b[0] - a[0]; dy = b[1] - a[1]; L = Math.sqrt(dx * dx + dy * dy); if (L > 0.5) o.push([a[0], a[1], Math.atan2(dy, dx), L]) } return o }
+if (typeof module !== 'undefined') module.exports = { mdVia: mdVia, mdMugre: mdMugre, mdColor: mdColor, mdCola: mdCola, mdJunta: mdJunta, mdAbre: mdAbre, mdMundo: mdMundo, mdTrazo: mdTrazo, mdAzul: mdAzul, mdCasas: mdCasas, mdLomas: mdLomas, mdCorta: mdCorta }

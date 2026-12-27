@@ -120,7 +120,7 @@ function jogo(blocos, opc = {}) {
   const c = carrega(), M = { ...blocos }, tag = {}, sons = [], fila = [], solto = []
   const prop = p => p && Object.assign(new Map(Object.entries(p)), { containsKey: k => k in p, get: k => p[k], forEach: f => Object.entries(p).forEach(([a, b]) => f(a, b)) })
   const comp = { contains: k => k in tag, getString: k => tag[k] || '', putString: (k, v) => { tag[k] = v }, putBoolean: (k, v) => { tag[k] = v }, remove: k => { delete tag[k] }, put: (k, v) => { tag[k] = v } }
-  const srv = { persistentData: { contains: () => true, getCompound: () => comp }, scheduleInTicks: (n, f) => fila.push(f), overworld: () => ({ getGameTime: () => opc.idade || 0 }) }
+  const srv = { persistentData: { contains: () => true, getCompound: () => comp }, scheduleInTicks: (n, f) => fila.push(f), overworld: () => ({ getLevelData: () => ({ getGameTime: () => opc.idade || 0 }) }) }
   const level = { getDimension: () => 'd', getServer: () => srv, runCommandSilent: s => sons.push(s), getChunk: () => ({ getInhabitedTime: () => opc.habitado || 0 }), getBlock: (x, y, z) => bloco(x, y, z) }
   const bloco = (x, y, z) => { const q = M[x + ',' + y + ',' + z] || { id: 'minecraft:air' }; return { id: q.id, x, y, z, level, properties: prop(q.p), set: (id, p) => { M[x + ',' + y + ',' + z] = { id, p } }, popItem: s => solto.push(s) } }
   const txt = k => { const t = { k, gray: () => t, append: () => t }; return t }

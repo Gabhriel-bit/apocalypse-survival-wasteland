@@ -1,0 +1,9 @@
+build/
+.gradle/
+logs/
+!src/test/
+!gradle/wrapper/gradle-wrapper.jar
+# gerados por gerador/gera.py
+src/main/resources/assets/infectados/infectados.bin
+src/main/resources/assets/infectados/textures/infectados.png
+__pycache__/
