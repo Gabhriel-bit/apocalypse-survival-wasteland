@@ -45,9 +45,9 @@ test('no arranque ninguém chama console.error nem o getTag dos itens', () => {
 test('a parede de frente para o carro; só um canto encostado o deixa devagar, para terminar a curva', () => {
   const anda = (parede, v) => {
     const c = carrega(['startup_scripts/vehiculos_instalados_tabla.js', 'startup_scripts/vehiculos_trompa.js'], { 'net.minecraft.core.BlockPos': function (x, y, z) { this.x = x; this.y = y; this.z = z } })
-    c.G.veiCarroceria = () => ['car:suv']; const a = { v, golpes: 0, getSpeed: () => a.v, setSpeed: x => { a.v = x }, getYaw: () => 0, getX: () => 0.5, getY: () => 64, getZ: () => 0.5, onCollision() { a.golpes++ }, setForward() {}, setBackward() {},
+    c.G.veiCarroceria = () => ['car:suv']; const a = { v, golpes: 0, getSpeed: () => a.v, setSpeed: x => { a.v = x }, getYaw: () => 0, getX: () => 0.5, getY: () => 64, getZ: () => 0.5, onCollision() { a.golpes++ }, setMaxUpStep: x => { a.sobe = x }, setForward() {}, setBackward() {},
       getPartInventory: () => ({ getContainerSize: () => 1, getItem: () => ({ isEmpty: () => false }) }), level: { isClientSide: () => true, getBlockState: p => ({ isAir: () => !(p.y < 64 || parede(p.x, p.z)), getCollisionShape: () => ({ isEmpty: () => false }) }) } }
-    c.c.vtrFrena(a); return [a.v, a.golpes]
+    c.c.vtrFrena(a); if (v !== 0) assert.equal(a.sobe, 1, 'todo carro sobe um degrau inteiro, mesmo com a roda pequena'); return [a.v, a.golpes]
   }
   assert.deepEqual(anda((x, z) => z >= 3, 0.5), [0, 1]); assert.deepEqual(anda((x, z) => z >= 3 && x >= 1, 0.5), [0.12, 0]); assert.deepEqual(anda((x, z) => z >= 3 && x >= 1, 0.08), [0.08, 0]); assert.deepEqual(anda(() => false, 0.5), [0.5, 0])
 })
@@ -56,4 +56,8 @@ test('cada cor tingida é clara o bastante e só a lataria é tingida', () => {
     const T = V.G.VEHICULOS_INSTALADOS[k]; for (const c in T.colores) if (typeof T.colores[c] != 'string') { const [, r, g, b] = T.colores[c]; assert.ok(Math.max(r, g, b) <= 1 && Math.max(r, g, b) >= 0.45, k + ' ' + c) }
     for (const m of T.mitades) { assert.ok(m.chapa.length > 20, m.modelo); for (const f in m.mixtas) { assert.ok(!m.chapa.includes(Number(f)), m.modelo + ' ' + f); assert.ok(new Set(m.mixtas[f].map(g => g[4])).size === 2, m.modelo + ' ' + f) } }
   }
+})
+test('no sedã, que é baixo, as pernas de quem dirige ficam acima do piso', () => {
+  const T = V.G.VEHICULOS_INSTALADOS['car:sport'], px = 0.9375 / 16
+  for (const k of ['leftLeg', 'rightLeg']) { const [giro, , , , sobe] = T.pose[k], quadril = (12 + sobe) * px + T.asiento[1], pe = quadril - Math.cos(giro) * 12 * px; assert.ok(Math.min(quadril, pe) - 2 * px > 0.2, k + ' ' + Math.min(quadril, pe)) }
 })

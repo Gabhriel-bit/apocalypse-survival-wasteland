@@ -187,7 +187,7 @@ function veiJinete(ev) {
     R.render(p, yaw, pt, ps, function (capa) {
       if (!hecho) {
         hecho = true
-        Object.keys(pose).forEach(function (parte) { var a = pose[parte], o = m[parte]; o.xRot = a[0]; o.yRot = a[1]; o.zRot = a[2]; o.z = a[3] })
+        Object.keys(pose).forEach(function (parte) { var a = pose[parte], o = m[parte]; o.xRot = a[0]; o.yRot = a[1]; o.zRot = a[2]; o.z = a[3]; if (a[4]) o.y = 12 - a[4] })
         m.leftSleeve.copyFrom(m.leftArm); m.rightSleeve.copyFrom(m.rightArm); m.leftPants.copyFrom(m.leftLeg); m.rightPants.copyFrom(m.rightLeg)
       }
       return real.getBuffer(capa)

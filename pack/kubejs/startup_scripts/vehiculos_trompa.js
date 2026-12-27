@@ -29,6 +29,7 @@ function vtrFrena(auto) {
   if (Math.abs(v) < 0.005) return false
   var m = vtrMide(auto)
   if (m == null) return false
+  if (auto.setMaxUpStep) auto.setMaxUpStep(1)      // la rueda chica del mod sube medio bloque: el sedan y la furgoneta quedaban clavados en el primer escalon de una ruta en pendiente
   var BP = Java.loadClass('net.minecraft.core.BlockPos'), L = auto.level, s = v > 0 ? 1 : -1, r = Number(auto.getYaw()) * 0.0174532925, fx = -Math.sin(r) * s, fz = Math.cos(r) * s
   var solido = function (x, y, z) { var p = new BP(x, y, z), b = L.getBlockState(p); return !b.isAir() && !b.getCollisionShape(L, p).isEmpty() }
   var mira = function (a) { return vtrPared(solido, Number(auto.getX()) - fz * a, Number(auto.getY()), Number(auto.getZ()) + fx * a, fx, fz, m[1] + Math.abs(v) + 0.05) }
