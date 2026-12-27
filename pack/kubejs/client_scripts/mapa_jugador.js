@@ -221,19 +221,22 @@ function mjMarca(g, m, parte) {
   if (m.t) mjTexto(g, mjMano(m.t), x + 22 * k, y, k * MJ_LAPIZ, 0xE82C2A2C)
 }
 // Lo que cambió en el mundo desde que se imprimió la hoja (server_scripts/mapa_cambios.js), escrito con la misma mano que las marcas. El texto va del lado donde no tapa un nombre impreso
-var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota', body: 'nota' }
+var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota', body: 'nota', safe: 'visto' }
 function mjCambios(L, e, n) {
   var k = 'c' + e + '|' + n + '|' + mjIdioma(); if (MJ.lotes[k]) return MJ.lotes[k]
-  var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h])
-  return MJ.lotes[k] = (MJ.d.cambios || []).filter(c => MJ_CAMBIO[c[0]]).map(c => {
-    var p = mrHoja(MAPA_REF, e, c[1], c[2]), t = mjTxt('hand.' + c[0]).font('apocalypse:mano'), w = mjAncho(t) * MJ_LAPIZ * s, h = 22 * s, d = 22 * s, b
-    b = mdHueco(p, w, h, d, cajas, (x, y) => mrDentro(MAPA_REF, e, x, y)); cajas.push([p[0] + b[0], p[1] + b[1] - h / 2, w, h]); return { k: MJ_CAMBIO[c[0]], x: p[0], y: p[1], t: t, dx: b[0] / s, dy: b[1] / s }
+  var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h]), sel = [], l = 34 * s, en = (x, y) => mrDentro(MAPA_REF, e, x, y), todas = (MJ.d.cambios || []).filter(c => MJ_CAMBIO[c[0]]), casa = c => c[0] == 'safe'
+  // los edificios limpios van al final: el visto se corre si cae sobre un nombre o sobre otra nota, y de lejos no dice nada
+  return MJ.lotes[k] = todas.filter(c => !casa(c)).concat(todas.filter(casa)).map(c => {
+    var p = mrHoja(MAPA_REF, e, c[1], c[2]), ocup = casa(c) ? cajas.concat(sel) : cajas, t = null, b = [0, 0], w, h = 22 * s
+    if (casa(c)) p = mdCorre(p, l, ocup, en)
+    if (!casa(c) || n > 2) { t = mjTxt('hand.' + c[0]).font('apocalypse:mano'); w = mjAncho(t) * MJ_LAPIZ * s; b = mdHueco(p, w, h, h, ocup, en); cajas.push([p[0] + b[0], p[1] + b[1] - h / 2, w, h]) }
+    sel.push([p[0] - l / 2, p[1] - l / 2, l, l]); return { k: MJ_CAMBIO[c[0]], x: p[0], y: p[1], t: t, dx: b[0] / s, dy: b[1] / s }
   })
 }
 function mjCambio(g, q) {
   var x = mjX(q.x), y = mjY(q.y), k = mjEscala(), l = 34 * k; if (!mjDentro(x, y, -300, -60, MJ.r.W + 400, MJ.r.H + 120)) return
   if (q.k == 'visto') mjPinta(g, 'visto', x - l / 2, y - l / 2, l, l, 0, 0, 48, 48, 48, 48); else mjPinta(g, 'sello_' + q.k, x - l / 2, y - l / 2, l, l, 0, 0, 96, 96, 96, 96)
-  mjTexto(g, q.t, x + q.dx * k, y + q.dy * k, k * MJ_LAPIZ, 0xE82C2A2C)
+  if (q.t) mjTexto(g, q.t, x + q.dx * k, y + q.dy * k, k * MJ_LAPIZ, 0xE82C2A2C)
 }
 function mjCerca(mx, my) {
   var b = null, bd = 22 * mjEscala()
