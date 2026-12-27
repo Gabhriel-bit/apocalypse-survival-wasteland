@@ -8,7 +8,7 @@
 // Dentro de funciones es var (Rhino).
 
 var HWM = global.HIST
-var HW = { PD: 'apoc_historia', CANAL: 'apoc_historia', mem: {}, ctx: {}, viva: {}, mide: null, base: {}, luz: {}, junto: {}, quiere: null, err: {}, libro: null, marcado: {}, tick: 0, ms: 0, n: 0, on: true, CERCA: 72, POR_TICK: 3000 }
+var HW = { PD: 'apoc_historia', CANAL: 'apoc_historia', mem: {}, ctx: {}, viva: {}, mide: null, base: {}, luz: {}, junto: {}, quiere: null, err: {}, llave: {}, libro: null, marcado: {}, tick: 0, ms: 0, n: 0, on: true, CERCA: 72, POR_TICK: 3000 }
 var HW_BP = Java.loadClass('net.minecraft.core.BlockPos'), HW_AABB = Java.loadClass('net.minecraft.world.phys.AABB'), HW_HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types'), HW_CP = Java.loadClass('net.minecraft.world.level.ChunkPos')
 
 function hwErr(donde, e) { if (HW.err[donde]) return; HW.err[donde] = String(e); console.error('[Historia] ' + donde + ': ' + e) }
@@ -172,6 +172,7 @@ function hwDelLugar(id) {
 function hwLargo(server, id) { if (HWM.lugares[id].muro) return false; var b = hwBase(server, id), l = hwDelLugar(id), i; if (!l.length) return false; if (b == null) return true; for (i = 0; i < l.length; i++) if (b[l[i][0]] === undefined) return true; return false }
 function hwSuelo(lv, x, z) { return Number(lv.getHeight(HW_HM.MOTION_BLOCKING_NO_LEAVES, x, z)) }
 function hwDuro(lv, x, y, z) { return lv.getBlockState(new HW_BP(x, y, z)).blocksMotion() }
+function hwLado(lv, x, y, z) { return [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(o => !hwDuro(lv, x + o[0], y, z + o[1]))[0] }
 function hwCabe(lv, x, y, z) { return hwDuro(lv, x, y - 1, z) && !hwDuro(lv, x, y, z) && !hwDuro(lv, x, y + 1, z) }
 // Edificio provisorio: una construcción que ya trae otro mod, puesta con `place template` la primera vez que alguien se acerca (docs/HISTORIA.md, `obra`).
 // Devuelve false si todavía no se puede (faltan trozos por cargar). En un terreno muy desparejo, o donde ya hubo gente 20 minutos, no se pone nada: queda el marcador simple.
@@ -203,8 +204,9 @@ function hwMideEmpieza(server, id) {
   ;[[-r, -r], [r, -r], [-r, r], [r, r]].forEach(o => { y = Math.min(y, hwSuelo(lv, l.x + o[0], l.z + o[1])) })
   hwDelLugar(id).forEach(o => { (o[1].busca || []).forEach(n => { q[n] = 1 }) })
   if (L.ancla) q[L.ancla[0]] = 1
-  for (b in q) { try { x = Block.getBlock(b); if (x != null && String(x.getId()) == b) hay[x.hashCode()] = b } catch (e) { hwErr('bloque ' + b, e) } }
-  HW.mide = { id: id, i: 0, n: 2 * r + 1, x0: l.x - r, z0: l.z - r, y0: L.lab ? Number(server.persistentData.getInt('apoc_lab_y')) - 3 : y - 12, ny: L.lab ? 20 : l.hay || L.ancla ? 40 : 0, suelo: L.lab ? Number(server.persistentData.getInt('apoc_lab_y')) : y, busca: hay, vi: {} }
+  // un mueble apoyado sobre otro es otro bloque, apocalypse:low_<nombre>: vale lo mismo
+  for (b in q) [b, b.replace('doomsday_decoration:', 'apocalypse:low_')].forEach(n => { try { var o = Block.getBlock(n); if (o != null && String(o.getId()) == n) hay[o.hashCode()] = b } catch (e) { hwErr('block ' + n, e) } })
+  HW.mide = { id: id, i: 0, n: 2 * r + 1, x0: l.x - r, z0: l.z - r, y0: L.lab ? Number(server.persistentData.getInt('apoc_lab_y')) - 3 : y - 12, ny: L.lab ? 20 : l.hay || L.ancla ? 40 : 0, suelo: L.lab ? Number(server.persistentData.getInt('apoc_lab_y')) : y, busca: hay, vi: {}, tapa: {} }
 }
 function hwMideSigue(server) {
   var m = HW.mide, lv = server.overworld(), t = m.n * m.n * m.ny, f = Math.min(t, m.i + HW.POR_TICK), a, b, st, n, x, y, z
@@ -214,9 +216,10 @@ function hwMideSigue(server) {
     if (st.isAir()) continue
     b = m.busca[st.getBlock().hashCode()]
     if (b === undefined) continue
-    n = m.vi[b] || (m.vi[b] = []); if (n.length < 24) n.push([x, y, z])
+    n = hwLado(lv, x, y, z) ? m.vi : m.tapa                                       // primero los que tienen un lado libre: a los de adentro de una pared no se llega
+    n = n[b] || (n[b] = []); if (n.length < 24) n.push([x, y, z])
   }
-  if (m.i >= t) { HW.mide = null; hwReparte(server, m) }
+  if (m.i >= t) { for (b in m.tapa) m.vi[b] = (m.vi[b] || []).concat(m.tapa[b]); HW.mide = null; hwReparte(server, m) }
 }
 // reparte lo encontrado. Primero el sitio exacto del lote; después el mueble; y si no hay, una fila frente al lugar
 function hwReparte(server, m) {
@@ -304,6 +307,7 @@ function hwPone(server, k, m, q) {
   if (q[3] == 1) { try { st = server.overworld().getBlockState(new HW_BP(q[0], q[1], q[2])); alto = Number(st.getShape(server.overworld(), new HW_BP(q[0], q[1], q[2])).bounds().maxY) } catch (e) { alto = 1 } }
   if (q[3] == 2 && !cosa) cosa = 'minecraft:paper'
   server.runCommandSilent('summon minecraft:interaction ' + f(x) + ' ' + f(y - 0.05) + ' ' + f(z) + ' {width:1.12f,height:' + f(Math.max(1.1, alto + 0.2)) + 'f,response:1b,' + tag + '}')
+  if (cosa && q[3] == 1 && hwDuro(server.overworld(), q[0], q[1] + 1, q[2])) { st = hwLado(server.overworld(), q[0], q[1], q[2]); if (st) { x += st[0] * 0.8; z += st[1] * 0.8; alto = 0 } }      // con algo encima, la cosa va al costado
   if (cosa) server.runCommandSilent('summon minecraft:item_display ' + f(x) + ' ' + f(y + alto + (HW_ECHADO.test(cosa) ? 0.03 : 0.3)) + ' ' + f(z) + ' {item:{id:"' + cosa + '",Count:1b},item_display:"fixed",transformation:{translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f],left_rotation:' + (HW_ECHADO.test(cosa) ? '[0.7071068f,0f,0f,0.7071068f]' : '[0f,0f,0f,1f]') + ',right_rotation:[0f,0f,0f,1f]},' + tag + '}')
 }
 function hwDeMarca(lv, k, q) {
@@ -332,6 +336,24 @@ ItemEvents.entityInteracted(event => {
   while (it.hasNext()) { t = String(it.next()); if (t.indexOf('hist.') == 0) id = t.substring(5) }
   if (id == '') return
   try { global.histUsa(event.player, 'usa', id, event.player.isCrouching()) } catch (e) { hwErr('use ' + id, e) }
+})
+
+// ---------- puertas de hierro con llave ----------
+// La llave no es un objeto: la tiene el mundo desde que alguien hizo el paso. Así nadie la pierde y el que entra tarde también pasa.
+BlockEvents.rightClicked('minecraft:iron_door', event => {
+  if (event.level.isClientSide() || String(event.hand) != 'MAIN_HAND' || String(event.level.dimension) != 'minecraft:overworld') return
+  try {
+    var s = event.server, lv = event.level, x = Number(event.block.x), y = Number(event.block.y), z = Number(event.block.z), id, L, b, va = null, st, u = String(event.player.getUuid())
+    for (id in HWM.lugares) {
+      L = HWM.lugares[id]; b = L.puertas ? (hwBase(s, id) || {})['@lote'] : null
+      if (b) L.puertas.forEach(q => { if (b[0] + (b[3] ? L.lote[0] - 1 - q.en[0] : q.en[0]) == x && b[2] + (b[3] ? L.lote[1] - 1 - q.en[2] : q.en[2]) == z && (y == b[1] + q.en[1] || y == b[1] + q.en[1] + 1)) { va = q; y = b[1] + q.en[1] } })
+    }
+    if (va == null) return
+    if (!HWM.cumple(hwCtxMundo(s), va.si)) { hwDice(hwCtx(event.player), [va.cerrada]); return }
+    st = lv.getBlockState(new HW_BP(x, y, z)); b = String(st).indexOf('open=true') >= 0
+    st.getBlock().setOpen(event.player, lv, st, new HW_BP(x, y, z), !b)
+    if (!b && !HW.llave[u]) { HW.llave[u] = 1; hwDice(hwCtx(event.player), [va.abre]) }
+  } catch (e) { hwErr('door', e) }
 })
 
 // ---------- muertes: solo las que algún paso pide ----------

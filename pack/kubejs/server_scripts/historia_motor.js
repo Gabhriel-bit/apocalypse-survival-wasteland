@@ -222,6 +222,7 @@ HM.revisa = (hayTexto) => {
     if (hayTexto) HM.textosDe(s).forEach(k => { if (!hayTexto(k)) e.push(id + ': missing text ' + k) })
   }
   for (id in HM.marcas) { if (!HM.lugares[HM.marcas[id].lugar]) e.push('mark ' + id + ': no such place ' + HM.marcas[id].lugar); if (HM.marcas[id].si) mira('mark ' + id, HM.marcas[id].si); hmLista(HM.marcas[id].cuenta).forEach(q => { if (q.si) mira('mark ' + id, q.si); q.dice.forEach(k => { if (hayTexto && !hayTexto(k)) e.push('mark ' + id + ': missing text ' + k) }) }) }
+  for (id in HM.lugares) hmLista(HM.lugares[id].puertas).forEach(q => { mira('door ' + id, q.si); [q.cerrada, q.abre].forEach(k => { if (hayTexto && !hayTexto(k)) e.push('door ' + id + ': missing text ' + k) }) })
   for (id in HM.personas) HM.personas[id].esta.forEach(q => { if (!HM.lugares[q.lugar]) e.push('person ' + id + ': no such place ' + q.lugar); if (q.si) mira('person ' + id, q.si) })
   return e
 }

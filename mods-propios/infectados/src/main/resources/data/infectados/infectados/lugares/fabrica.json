@@ -1,0 +1,13 @@
+{
+  "estructuras": [
+    "big_lost_city:powerplant",
+    "big_lost_city:warehouse"
+  ],
+  "oficios": {
+    "obrero": 6,
+    "mecanico": 3,
+    "minero": 1,
+    "bombero": 2
+  },
+  "resto": 0.2
+}

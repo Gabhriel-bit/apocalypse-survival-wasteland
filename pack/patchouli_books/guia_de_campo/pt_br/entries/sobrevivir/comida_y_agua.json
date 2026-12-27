@@ -1,0 +1,52 @@
+{
+  "name": "Comida e água",
+  "icon": "minecraft:bread",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)A sede te pega antes da fome. Veja como ficar na frente das duas.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Água sem tratar e água limpa$()$(li)$(l)Água sem tratar$() te dá 3 pontos de água, e 75% das vezes te deixa com mais sede.$(li)$(l)Água limpa$() te dá 6, e é sempre segura."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Como limpar",
+      "text": "$(li)1. $(l)Fornalha.$() Coloque garrafas de água, ou um cantil cheio. O alto-forno faz mais rápido.$(br2)$(4)A fogueira não funciona, mesmo que o livro de missões diga que sim.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)1. $(l)Water Purifier.$() Use no espaço da cabeça do Curios (Alt + G). Enquanto estiver com ele, água sem tratar não te dá mais sede."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Um misturador do Create$() transforma água, uma garrafa de vidro e Carvão Vegetal em água limpa, sem você fazer nada.$(li)3. $(l)Ache pronta.$() Cozinhas, mercados e restaurantes ainda têm garrafas. Veja o saque por lugar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Leve com você",
+      "text": "Canteen: 10 goles. Large Canteen: 20. Encha em qualquer água e depois limpe tudo de uma vez na fornalha."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "O que te dá sede",
+      "text": "Lutar é o que mais gasta; depois, pular e correr. O calor piora. Beba antes da luta, não depois."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Comida que dura",
+      "text": "$(li)$(l)Primeiros dias:$() latas e sobras das casas. Fruta em lata também te dá água.$(li)$(l)Depois:$() uma plantação pequena de trigo e pão. Plante do lado de dentro dos muros."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Olhe a estação.$() Fora de época, as plantações crescem mais devagar. Passe o cursor sobre as sementes pra ver quando crescem melhor."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Não jogue isto fora: Carne Podre. O pack dá 13 usos pra ela, do couro ao combustível, e a última pesquisa também precisa dela.$()"
+    }
+  ]
+}

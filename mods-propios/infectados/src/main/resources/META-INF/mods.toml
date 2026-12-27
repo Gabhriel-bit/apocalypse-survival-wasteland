@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="infectados"
+version="0.1.0"
+displayName="Apocalypse Infected"
+description="New look and animations for the zombies that already exist. Common zombies can lose limbs, which slows or weakens them. Adds no creatures."
+[[dependencies.infectados]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+# Solo para cargar despues: ninguno es obligatorio
+[[dependencies.infectados]]
+modId="rottencreatures"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.infectados]]
+modId="mutantszombies"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.infectados]]
+modId="mutantmonsters"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.infectados]]
+modId="hordes"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"

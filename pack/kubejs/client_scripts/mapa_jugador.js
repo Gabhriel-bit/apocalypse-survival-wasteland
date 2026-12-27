@@ -163,6 +163,15 @@ function mjPapel(g, r, t) {
 var MJ_TRAMA = [[0xE9D8A8, 0x4A2A22, 0xC79A4A, 0xB4552F, 0x4A2A22], [0xF1E7CB, 0x3A3732, 0x8C8778, 0x55524A, 0x2A2826], [0xE9E0C6, 0x1F1B18, 0x4A423A, 0x1F1B18, 0x1E1A1A]]
 var MJ_CASAS = { casas: [[3, 4], [18, 4], [33, 4], [3, 31], [18, 31], [33, 31]], ralo: [[5, 6], [30, 9], [14, 32]], baldio: [], suelta: [[10, 9]], barrio: [[4, 8], [22, 5], [41, 4], [60, 5], [80, 7], [97, 14], [98, 33], [99, 53], [97, 73], [94, 93], [76, 98], [57, 99], [38, 98], [19, 95], [5, 80], [4, 61], [3, 42], [4, 25], [32, 34], [51, 31], [68, 38], [66, 58], [48, 66], [31, 58]] }
 var MJ_CON_NOMBRE = ['clinica', 'iglesia', 'hotel', 'bomberos', 'plaza', 'departamentos']
+// El ferrocarril: los mismos puntos con los que el servidor lo construye. El folleto es de turismo y no lo trae; el mapa de ruta y la hoja del ejército, sí. Una raya y un durmiente cada tanto
+function mjFerro(g, e, a) {
+  var v = MJ.valle.via, p = g.pose(), c, K = mjEscala(), i, k, n; if (!v || e == 0 || a < 0.02) return
+  c = ((Math.round(200 * a) << 24) | MJ_TRAMA[e][1]) | 0
+  mdVia(v.p, (x, z) => { var h = mrHoja(MAPA_REF, e, x, z); return [mjX(h[0]), mjY(h[1])] }).forEach(s => {
+    p.pushPose(); p.translate(s[0], s[1], 0); p.last().pose().rotateZ(s[2]); p.scale(K, K, 1); k = s[3] / K
+    g.fill(0, -1, Math.ceil(k), 1, c); n = Math.max(1, Math.round(k / 9)); for (i = 0; i < n; i++) g.fill(Math.round((i + 0.5) * k / n), -4, Math.round((i + 0.5) * k / n) + 2, 4, c); p.popPose()
+  })
+}
 function mjLarkin(g, e, r, a) {
   var k = MJ.valle.larkin, v = Math.max(0, Math.min(1, (MJ.z - 1.5) / 0.7)) * a, c = MJ_TRAMA[e], p = g.pose(), o, K = MAPA_REF.K[e] * r.S
   if (!k || v < 0.02) return
@@ -290,7 +299,7 @@ function mjDibuja(g, mx, my) {
   mjTope(); mjHojaEn(g, e, mjX(0), mjY(0), MJ.W * r.S, MJ.H * r.S, 0, 0, 1, 1, 1)
   n = mjNivel(); L = mjLotes(e, n); a = Math.min(1, (t - MJ.dura) / 0.35)
   p = g.pose(); p.pushPose(); p.translate(mjX(0), mjY(0), 0); p.scale(r.S, r.S, 1); m = new $MjMat($MjRS.getModelViewMatrix()); m.mul(p.last().pose()); p.popPose()
-  mjLarkin(g, e, r, a); mjCintas(g, e, a)
+  mjFerro(g, e, a); mjLarkin(g, e, r, a); mjCintas(g, e, a)
   $MjRS.setShaderColor(1, 1, 1, a); if (L.di) mjTira(L.di, mjTex('dibujos'), m); if (L.so) mjTira(L.so, mjTex('sobre'), m); mjTira(L.ic, mjTex('placas'), m); mjTira(L.ro, mjTex('rotulos_' + mjIdioma()), m); if (L.ci) mjTira(L.ci, mjTex('cifras'), m); $MjRS.setShaderColor(1, 1, 1, 1)
   L.d.notas.forEach(q => {                                        // con un borde de papel: si no, se pierde sobre las casas y los pinos
     var tx = mjTxt('hand.' + q.k).font('apocalypse:nota'), nx = mjX(q.x), ny = mjY(q.y + q.h / 2), nk = MJ_NOTA * r.S * q.s, al = Math.round(a * 235) << 24, o = nk * 0.75
