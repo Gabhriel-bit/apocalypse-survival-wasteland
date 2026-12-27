@@ -90,7 +90,7 @@ GRUPOS = {
     'comida_enlatada': [
         consumivel('condensed_milk', 3, 1, 2), it('minecraft:baked_potato', 3, 2, 5), it('minecraft:cooked_beef', 2, 1, 3),
         it('minecraft:cooked_porkchop', 2, 1, 3), it('minecraft:cooked_chicken', 2, 1, 3), it('minecraft:honey_bottle', 1, 1, 2),
-        it('minecraft:pumpkin_pie', 1, 1, 2), it('minecraft:golden_carrot', 1, 1, 2),
+        it('minecraft:pumpkin_pie', 2, 1, 2),
         # Rationcraft (fase B): latas lacradas, comem sem abridor (config/rationcraft.toml "Edible Cans")
         it('rationcraft:canned_beef', 2), it('rationcraft:canned_pork', 2), it('rationcraft:canned_fish', 2),
         it('rationcraft:canned_whole_chicken', 1), it('rationcraft:canned_potato', 2), it('rationcraft:canned_carrots', 2),
@@ -113,6 +113,11 @@ GRUPOS = {
         it('legendarysurvivaloverhaul:bandage', 5, 1, 3), it('legendarysurvivaloverhaul:plaster', 4, 1, 3),
         it('legendarysurvivaloverhaul:healing_herbs', 3, 1, 3), consumivel('ibuprofen', 2), consumivel('vaseline', 2),
         consumivel('goldenstar', 1),
+    ],
+    # o que sobra num hospital e não cura
+    'insumos': [
+        it('minecraft:glass_bottle', 4, 1, 3), it('immersiveengineering:hemp_fiber', 3, 1, 4), it('tfmg:synthetic_string', 2, 1, 3),
+        it('minecraft:white_wool', 2, 1, 2), it('create:clipboard', 2), it('minecraft:paper', 2, 2, 6), it('rationcraft:iron_cup', 1),
     ],
     'medico_avancado': [
         it('legendarysurvivaloverhaul:tonic', 3), consumivel('amoxycillin', 3), consumivel('carfak', 2),
@@ -291,6 +296,11 @@ TIPOS = {
         (2, 3, [('eletronica', 4), ('medico_avancado', 3), ('medico_basico', 2), ('hazmat', 1), ('pecas_t2', 1)], 3),
         (1, 1, [('pecas_t3', 2), ('raro', 2), ('injecao', 3), ('avionica', 4)], 30),
     ],
+    # o laboratorio sem circuito nem painel de avião: os mesmos remédios e o resto do que há numa enfermaria
+    'hospital': [
+        (2, 3, [('insumos', 5), ('medico_avancado', 3), ('medico_basico', 2), ('hazmat', 1)], 3),
+        (1, 1, [('raro', 2)], 39),
+    ],
     'posto': [
         (2, 3, [('combustivel', 4), ('comida_lixo', 3), ('ferramentas', 2), ('agua', 2), ('sucata_t1', 1)], 3),
         (1, 1, [('veiculo', 3), ('bloco_motor', 1), ('municao_t1', 1), ('radio', 1)], 29),
@@ -385,7 +395,7 @@ _NOLANDO = {
     'mirazadcommon': 'casa', 'mirazaduncommon': 'apartamento', 'mirazadrare': 'cofre',
     'prison_common': 'delegacia', 'prison_uncommon': 'delegacia',
     'stonebrookcommon': 'casa', 'stonebrookuncommon': 'apartamento', 'stonebrookrare': 'cofre',
-    'stonebrooklegendary': 'esconderijo', 'stonebrookgunstore': 'delegacia', 'stonebrookhospital': 'laboratorio',
+    'stonebrooklegendary': 'esconderijo', 'stonebrookgunstore': 'delegacia', 'stonebrookhospital': 'hospital',
     'westwoodcommon': 'casa', 'westwooduncommon': 'apartamento', 'westwoodrare': 'cofre',
 }
 for _n, _t in _NOLANDO.items():

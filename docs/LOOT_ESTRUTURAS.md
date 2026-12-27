@@ -21,6 +21,7 @@ Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`)
 | `fabrica` | 2–4×: sucata_t1 4, pecas_t2 3, ferramentas 2, combustivel 2, eletronica 1, pecas_t3 1, vazio 3 ; 1×: veiculo 3, bloco_motor 2, injecao 1, raro 1, vazio 30 |
 | `oficina` | 2–3×: ferramentas 3, sucata_t1 2, pecas_t2 2, veiculo 3, combustivel 1, vazio 2 ; 1×: bloco_motor 2, vazio 12 |
 | `laboratorio` | 2–3×: eletronica 4, medico_avancado 3, medico_basico 2, hazmat 1, pecas_t2 1, vazio 3 ; 1×: pecas_t3 2, raro 2, injecao 3, avionica 4, vazio 30 |
+| `hospital` | 2–3×: insumos 5, medico_avancado 3, medico_basico 2, hazmat 1, vazio 3 ; 1×: raro 2, vazio 39 |
 | `posto` | 2–3×: combustivel 4, comida_lixo 3, ferramentas 2, agua 2, sucata_t1 1, vazio 3 ; 1×: veiculo 3, bloco_motor 1, municao_t1 1, radio 1, vazio 29 |
 | `restaurante` | 2–4×: comida_enlatada 4, comida_lixo 3, agua 3, vazio 3 |
 | `tunel` | 2–3×: ferramentas 3, sucata_t1 3, comida_lixo 1, combustivel 1, vazio 2 ; 1×: municao_t1 3, explosivos 1, vazio 10 |
@@ -34,10 +35,11 @@ Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`)
 | Grupo | Itens (peso, quantidade, portão) |
 |---|---|
 | `comida_lixo` | minecraft:bread (3, 1–2), minecraft:cookie (3, 2–6), create:bar_of_chocolate (2, 1–2), create:sweet_roll (1, 1–2), minecraft:dried_kelp (2, 3–8), minecraft:apple (2, 1–3), minecraft:potato (2, 1–4), minecraft:carrot (2, 1–4), minecraft:sugar (1, 1–4) |
-| `comida_enlatada` | condensed_milk (3, 1–2), minecraft:baked_potato (3, 2–5), minecraft:cooked_beef (2, 1–3), minecraft:cooked_porkchop (2, 1–3), minecraft:cooked_chicken (2, 1–3), minecraft:honey_bottle (1, 1–2), minecraft:pumpkin_pie (1, 1–2), minecraft:golden_carrot (1, 1–2), rationcraft:canned_beef (2, 1), rationcraft:canned_pork (2, 1), rationcraft:canned_fish (2, 1), rationcraft:canned_whole_chicken (1, 1), rationcraft:canned_potato (2, 1), rationcraft:canned_carrots (2, 1), rationcraft:canned_beets (1, 1), rationcraft:canned_mushrooms (1, 1), rationcraft:canned_bread (1, 1), rationcraft:canned_borscht (1, 1), rationcraft:canned_apple_slices (1, 1), rationcraft:canned_melon (1, 1), rationcraft:corned_beef (1, 1), rationcraft:can_of_condensed_milk (1, 1) |
+| `comida_enlatada` | condensed_milk (3, 1–2), minecraft:baked_potato (3, 2–5), minecraft:cooked_beef (2, 1–3), minecraft:cooked_porkchop (2, 1–3), minecraft:cooked_chicken (2, 1–3), minecraft:honey_bottle (1, 1–2), minecraft:pumpkin_pie (2, 1–2), rationcraft:canned_beef (2, 1), rationcraft:canned_pork (2, 1), rationcraft:canned_fish (2, 1), rationcraft:canned_whole_chicken (1, 1), rationcraft:canned_potato (2, 1), rationcraft:canned_carrots (2, 1), rationcraft:canned_beets (1, 1), rationcraft:canned_mushrooms (1, 1), rationcraft:canned_bread (1, 1), rationcraft:canned_borscht (1, 1), rationcraft:canned_apple_slices (1, 1), rationcraft:canned_melon (1, 1), rationcraft:corned_beef (1, 1), rationcraft:can_of_condensed_milk (1, 1) |
 | `racao` | rationcraft:ration_pack (2, 1), rationcraft:hardtack (3, 2–4), rationcraft:package_of_hardtack (1, 1), rationcraft:dry_sausage (2, 1–2), rationcraft:salted_pork (2, 1–2), rationcraft:scho_ka_kola (2, 1), rationcraft:corned_beef (2, 1), rationcraft:instant_coffee (1, 1–3), rationcraft:tea_bag (1, 1–3) |
 | `agua` | legendarysurvivaloverhaul:purified_water_bottle (5, 1–3), legendarysurvivaloverhaul:canteen (1, 1), legendarysurvivaloverhaul:apple_juice (2, 1–2), legendarysurvivaloverhaul:carrot_juice (1, 1–2), legendarysurvivaloverhaul:melon_juice (1, 1–2) |
 | `medico_basico` | legendarysurvivaloverhaul:bandage (5, 1–3), legendarysurvivaloverhaul:plaster (4, 1–3), legendarysurvivaloverhaul:healing_herbs (3, 1–3), ibuprofen (2, 1), vaseline (2, 1), goldenstar (1, 1) |
+| `insumos` | minecraft:glass_bottle (4, 1–3), immersiveengineering:hemp_fiber (3, 1–4), tfmg:synthetic_string (2, 1–3), minecraft:white_wool (2, 1–2), create:clipboard (2, 1), minecraft:paper (2, 2–6), rationcraft:iron_cup (1, 1) |
 | `medico_avancado` | legendarysurvivaloverhaul:tonic (3, 1), amoxycillin (3, 1), carfak (2, 1), poção de cura (2, 1), legendarysurvivaloverhaul:morphine (2, 1, d14), legendarysurvivaloverhaul:medkit (1, 1, d14), blood_pack (1, 1, d14), ai2 (1, 1, d30|cap2), surv12 (1, 1, d30|cap2), cms (1, 1, d30|cap2) |
 | `ferramentas` | minecraft:iron_pickaxe (2, 1), minecraft:iron_axe (2, 1), minecraft:iron_shovel (2, 1), create:wrench (1, 1), tfmg:screwdriver (1, 1), immersiveengineering:hammer (1, 1), immersiveengineering:wirecutter (1, 1), minecraft:shears (1, 1), minecraft:flint_and_steel (1, 1), minecraft:torch (3, 4–12) |
 | `sucata_t1` | minecraft:iron_ingot (4, 1–4), minecraft:iron_nugget (4, 3–9), minecraft:copper_ingot (3, 2–6), create:andesite_alloy (3, 1–4), create:iron_sheet (2, 1–3), create:brass_sheet (1, 1–2), minecraft:gunpowder (2, 1–4), minecraft:string (2, 1–4), minecraft:leather (1, 1–3) |
@@ -112,7 +114,7 @@ Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`)
 | `nolandoapocalypse:chests/prison_uncommon` | delegacia |
 | `nolandoapocalypse:chests/stonebrookcommon` | casa |
 | `nolandoapocalypse:chests/stonebrookgunstore` | delegacia |
-| `nolandoapocalypse:chests/stonebrookhospital` | laboratorio |
+| `nolandoapocalypse:chests/stonebrookhospital` | hospital |
 | `nolandoapocalypse:chests/stonebrooklegendary` | esconderijo |
 | `nolandoapocalypse:chests/stonebrookrare` | cofre |
 | `nolandoapocalypse:chests/stonebrookuncommon` | apartamento |

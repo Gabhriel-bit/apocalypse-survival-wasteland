@@ -1,5 +1,5 @@
 """As peças de rua do Lost Cities com os objetos de rua: forma, paleta e passagem de carro."""
-import glob, json, os, unittest
+import glob, json, os, re, unittest
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'pack', 'kubejs'))
 LC = RAIZ + '/data/apocalypse/lostcities'
@@ -28,6 +28,15 @@ class RuasVestidas(unittest.TestCase):
             for fatia in p['slices']:
                 self.assertEqual([len(linha) for linha in fatia], [16] * 16, nome)
                 self.assertLessEqual({c for linha in fatia for c in linha}, conhecidas, nome)
+
+    def test_poste_do_immersive_com_as_propriedades_que_existem(self):
+        # um nome errado derruba a paleta inteira, e as ruas nascem sem nada
+        achados = 0
+        for caminho in glob.glob(LC + '/palettes/*.json'):
+            for props in re.findall(r'immersiveengineering:treated_post\[([^\]]*)\]', open(caminho, encoding='utf-8').read()):
+                achados += 1
+                self.assertLessEqual({p.split('=')[0] for p in props.split(',')}, {'horizontal_offset', 'post_slave', 'waterlogged'}, os.path.basename(caminho))
+        self.assertGreater(achados, 0)
 
     def test_todo_objeto_de_rua_tem_blockstate(self):
         for lista in self.blocos.values():

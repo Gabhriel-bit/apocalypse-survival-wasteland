@@ -41,7 +41,7 @@ ForgeEvents.onEvent('net.minecraftforge.event.level.ChunkEvent$Load', event => {
       nbt.put('SpawnData', dados)
       nbt.remove('SpawnPotentials')
       spawner.load(level, pos, nbt)
-      be.setChanged()
+      chunk.setUnsaved(true) // não be.setChanged(): ele consulta os blocos dos chunks vizinhos e espera que sejam gerados
       spzTrocados++
       if (spzTrocados <= 20 || spzTrocados % 100 == 0) {
         console.info('[Apocalypse] spawner de ' + id + ' virou de zumbi em ' + pos.getX() + ',' + pos.getY() + ',' + pos.getZ() + ' (total ' + spzTrocados + ')')

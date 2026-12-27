@@ -22,7 +22,7 @@
     {
      "type": "minecraft:item",
      "name": "immersiveengineering:light_bulb",
-     "weight": 3
+     "weight": 4
     },
     {
      "type": "minecraft:item",
@@ -58,11 +58,6 @@
      "type": "minecraft:item",
      "name": "createaddition:spool",
      "weight": 2
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:glowstone_dust",
-     "weight": 1
     }
    ]
   }

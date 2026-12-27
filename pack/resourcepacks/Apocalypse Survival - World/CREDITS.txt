@@ -8,6 +8,10 @@ Recolored from MIT-licensed projects. The modified files keep the license of the
 - SecurityCraft: MIT, Copyright (c) The SecurityCraft development team
 - Lootr: MIT, Copyright (c) noobanidus and the Lootr contributors
 
+Adapted data files from MIT-licensed projects, in kubejs/data (Lost Cities city styles and world style):
+- The Lost Cities: MIT, Copyright (c) McJty
+- Lost Cities Modern Tweaks: MIT, Copyright (c) 2024 Mianzhi Wang (morriswmz)
+
 MIT license text (applies to the MIT projects above):
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
 files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
