@@ -82,6 +82,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   Larkin; fundição, subestação e ferro-velho em Vandermark; motel e casa flutuante em Cutler's Landing; trailer e refúgio em
   Cinder Gap; funerária e mansão em Stonebrook; e quarteirões de casas diferentes em cada uma. Só em mundo novo (#223, #230,
   #235, #240, #242).
+- Cinco lugares novos em Cinder Gap: uma pedreira que se desce a pé, uma loja de armas, o correio com a torre do relógio, a
+  estação de tratamento de água e um acampamento do exército. Só em mundo novo (#243, #249).
 - O aeródromo do ato 5 e a prisão agora têm lugar em todos os mundos. O aeródromo faltava em um de cada cinco. Só em mundo
   novo (#244).
 - Ao renascer, um aviso diz a que distância e em que direção ficaram as suas coisas, e o lugar aparece no mapa de papel. A
