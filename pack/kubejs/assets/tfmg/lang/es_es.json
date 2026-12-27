@@ -306,5 +306,8 @@
  "item.tfmg.unfired_insulator": "Aislador sin cocer",
  "item.tfmg.white_multimeter": "Multímetro blanco",
  "item.tfmg.yellow_multimeter": "Multímetro amarillo",
- "item.tfmg.zinc_electrode": "Electrodo de zinc"
+ "item.tfmg.zinc_electrode": "Electrodo de zinc",
+ "block.tfmg.blue_fire": "Fuego azul",
+ "block.tfmg.green_fire": "Fuego verde",
+ "block.tfmg.lithium_fire": "Fuego de litio"
 }

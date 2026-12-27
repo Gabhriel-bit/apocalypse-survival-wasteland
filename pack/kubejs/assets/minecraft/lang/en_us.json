@@ -62,5 +62,21 @@
  "stat.minecraft.interact_with_brewingstand": "Interactions with Laboratory Kit",
  "stat.minecraft.interact_with_lectern": "Interactions with Console",
  "subtitles.block.brewing_stand.brew": "Laboratory Kit bubbles",
- "subtitles.block.enchantment_table.use": "Electronics Bench used"
+ "subtitles.block.enchantment_table.use": "Electronics Bench used",
+ "block.minecraft.black_wall_banner": "Black Banner",
+ "block.minecraft.blue_wall_banner": "Blue Banner",
+ "block.minecraft.brown_wall_banner": "Brown Banner",
+ "block.minecraft.cyan_wall_banner": "Cyan Banner",
+ "block.minecraft.gray_wall_banner": "Gray Banner",
+ "block.minecraft.green_wall_banner": "Green Banner",
+ "block.minecraft.light_blue_wall_banner": "Light Blue Banner",
+ "block.minecraft.light_gray_wall_banner": "Light Gray Banner",
+ "block.minecraft.lime_wall_banner": "Lime Banner",
+ "block.minecraft.magenta_wall_banner": "Magenta Banner",
+ "block.minecraft.orange_wall_banner": "Orange Banner",
+ "block.minecraft.pink_wall_banner": "Pink Banner",
+ "block.minecraft.purple_wall_banner": "Purple Banner",
+ "block.minecraft.red_wall_banner": "Red Banner",
+ "block.minecraft.white_wall_banner": "White Banner",
+ "block.minecraft.yellow_wall_banner": "Yellow Banner"
 }

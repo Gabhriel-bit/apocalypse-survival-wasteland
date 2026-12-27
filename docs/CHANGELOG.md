@@ -185,6 +185,10 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   "Equipamento de Laboratório", o atril "Console", o capacho "Colchão", e os tijolos do Nether, a pedra do End, as madeiras
   distorcida e carmesim e a areia das almas têm nome pela cor. Mudaram junto as janelas, carrocerias e versões reforçadas, os títulos
   das telas, os avanços e as missões que os citam. A descrição diz "Nome original: …", e a busca do JEI os acha pelos dois nomes.
+- Nomes em inglês do Doomsday Decoration refeitos: o mod cortava as palavras ("Hangingclo the S", "C of Fee Machine") e numerava as
+  variantes ("Fridge 2", "Wallpaper 5"). Os números saíram também do espanhol e do português. Olhar para uma caminhonete não mostra
+  mais "block.doomsday_decoration.vehicle_collision", e outros 80 blocos sem nome ganharam um. A rachadura e os desenhos de criança
+  na parede, que se chamavam estante e gaveta, têm o nome certo.
 
 ### Correções
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
