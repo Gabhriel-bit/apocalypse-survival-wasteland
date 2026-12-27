@@ -237,8 +237,9 @@ Lost Souls. O script troca só o que eles levam, na rua e nos prédios, conforme
 | 120 | pé de cabra 8, pá de ferro 10, faca 25, machado de ferro 30, pá de diamante 9, machado de diamante 14, pá de netherite 4 | 6,3 |
 | 200 | pé de cabra 5, pá de ferro 10, faca 20, machado de ferro 25, pá de diamante 10, machado de diamante 20, pá de netherite 5, machado de netherite 5 | 6,5 |
 
-Antes, o Improved Mobs somava uns 6 em todos os dias, com espadas de diamante e machados de netherite desde o dia 0. No alto
-do script ficam a tabela (`ARM_DIAS`), os ataques à distância (`ARM_DISTANCIA_DIA`) e a outra mão (`ARM_OUTRA_MAO_DIA`).
+Antes, o Improved Mobs somava uns 6 em todos os dias, com espadas de diamante e machados de netherite desde o dia 0. Arco,
+besta, tridente, dinamite e poções também saíram: o infectado só bate de perto. Na outra mão pode levar escudo; o balde de lava
+e o isqueiro saíram. A tabela fica no alto do script (`ARM_DIAS`).
 Não se troca o que o infectado recolheu do chão, o que leva um jogador transformado nem, desde o dia 2, a arma dos minibosses
 do Apotheosis.
 

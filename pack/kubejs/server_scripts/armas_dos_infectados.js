@@ -3,7 +3,8 @@
 //
 // Quem arma o infectado são dois mods: o Improved Mobs (config/improvedmobs/common.toml, "Weapon Chance") e, nos prédios
 // infestados, o Lost Souls (defaultconfigs/lostsouls-server.toml, randomWeapons). Eles continuam decidindo QUEM sai armado; este
-// script só troca O QUE ele leva. Tudo o que se ajusta está nas constantes abaixo.
+// script só troca O QUE ele leva. Arco, besta, tridente, dinamite e poções também viram arma da tabela: infectado só bate de
+// perto. Tudo o que se ajusta está nas constantes abaixo.
 // A prioridade faz este arquivo carregar antes de dificuldade.js: quem já tem a marca 'apoc_dif' não acabou de nascer (veio do
 // disco) ou é mob de história, e nas mãos dele não se mexe.
 
@@ -24,13 +25,10 @@ const ARM_DIAS = [
 ]
 // nome curto na tabela -> [item, dados]
 const ARM_COM_DADOS = { faca: ['lrtactical:melee', '{MeleeWeaponId:"lrtactical:dagger"}'] }
-// arco, besta, tridente, dinamite e poções que o Improved Mobs sorteia: desde que dia ficam com ele. Infinity: nunca, vira arma da tabela
-const ARM_DISTANCIA_DIA = Infinity
-const ARM_DISTANCIA = /^(minecraft:(bow|crossbow|trident|tnt|snowball|enchanted_book|splash_potion|lingering_potion)|mekanism:electric_bow)$/
-// escudo, isqueiro ou balde de lava na outra mão: desde que dia ficam como o Improved Mobs os dá. Infinity: nunca
-const ARM_OUTRA_MAO_DIA = 2
+// o Improved Mobs também põe coisas na outra mão. Desde o dia 2 o escudo fica; isto sai
+const ARM_OUTRA_SAI = { 'minecraft:lava_bucket': true, 'minecraft:flint_and_steel': true }
 
-// o mineiro nasce com a picareta dele; o jogador transformado leva as coisas do jogador
+// o mineiro nasce com a picareta dele; o jogador transformado leva as coisas do jogador, e aí só se troca o que o Improved Mobs pôs
 const ARM_COM_A_PROPRIA = { 'rottencreatures:undead_miner': true }
 const ARM_DE_JOGADOR = /^hordes:\w+_player$/
 let ARM_FILA = []
@@ -49,14 +47,14 @@ function armSorteia(pesos, sorte) {
   return pesos[pesos.length - 1][0]
 }
 // o que fazer com o que está na mão: 'fica', 'tira' ou 'troca'
-//   m: { tipo, item, outra (é a outra mão?), apanhada (pegou do chão), premio (item do Apotheosis) }
+//   m: { tipo, item, outra (é a outra mão?), chance (de cair ao morrer), premio (item do Apotheosis) }
+// O que o mob recolhe do chão cai sempre (chance 2): era de alguém. O que o Improved Mobs dá não cai nunca (chance negativa)
 function armDecide(dia, m) {
-  if (!m.item || m.item == 'minecraft:air' || m.apanhada || ARM_DE_JOGADOR.test(m.tipo)) return 'fica'
+  if (!m.item || m.item == 'minecraft:air' || m.chance >= 1 || (ARM_DE_JOGADOR.test(m.tipo) && m.chance >= 0)) return 'fica'
   if (!m.outra && ARM_COM_A_PROPRIA[m.tipo]) return 'fica'
   if (armDoDia(dia) == null) return 'tira'
-  if (m.outra) return dia >= ARM_OUTRA_MAO_DIA ? 'fica' : 'tira'
-  if (m.premio) return 'fica'
-  return dia >= ARM_DISTANCIA_DIA && ARM_DISTANCIA.test(m.item) ? 'fica' : 'troca'
+  if (m.outra) return ARM_OUTRA_SAI[m.item] ? 'tira' : 'fica'
+  return m.premio ? 'fica' : 'troca'
 }
 
 function armItem(nome) { var q = ARM_COM_DADOS[nome]; return q ? Item.of(q[0], q[1]) : Item.of(nome) }
@@ -64,18 +62,19 @@ const ARM_Mao = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 function armAcerta(e, dia) {
   var chances = null
   ;[ARM_Mao.MAINHAND, ARM_Mao.OFFHAND].forEach((mao, i) => {
-    var velha = e.getItemBySlot(mao), nbt, faz, nova
+    var velha = e.getItemBySlot(mao), nbt, faz, nome, nova
     if (velha.isEmpty()) return
     if (chances == null) chances = e.nbt.getList('HandDropChances', 5)
     nbt = velha.nbt
-    // o que o mob recolhe do chão cai sempre, com chance 2: é assim que se sabe que era de alguém
-    faz = armDecide(dia, { tipo: String(e.type), item: String(velha.id), outra: i == 1, apanhada: Number(chances.getFloat(i)) >= 1, premio: nbt != null && nbt.contains('affix_data') })
+    faz = armDecide(dia, { tipo: String(e.type), item: String(velha.id), outra: i == 1, chance: Number(chances.getFloat(i)), premio: nbt != null && nbt.contains('affix_data') })
     if (faz == 'fica') return
     if (faz == 'tira') { e.setItemSlot(mao, Item.of('minecraft:air')); return }
-    nova = armItem(armSorteia(armDoDia(dia), Math.random()))
+    nome = armSorteia(armDoDia(dia), Math.random()); nova = armItem(nome)
     // o encantamento que o Improved Mobs sorteou passa para a arma nova
     if (nbt != null && nbt.contains('Enchantments')) nova.getOrCreateTag().put('Enchantments', nbt.get('Enchantments'))
     e.setItemSlot(mao, nova)
+    // o que o Lost Souls dá cai em 8,5% das mortes, e era só ferro: prédio infestado não vira fonte de diamante
+    if (/diamond|netherite/.test(nome)) e.setDropChance(mao, 0)
   })
 }
 

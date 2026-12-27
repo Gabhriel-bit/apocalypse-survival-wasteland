@@ -19,7 +19,7 @@ describe('server_scripts/armas_dos_infectados.js', () => {
   const media = d => doDia(d).reduce((n, q) => n + SOMA[q[0]] * q[1], 0) / 100
   const golpes = nome => Math.ceil(20 / (3 + SOMA[nome]))
   const parte = (d, material) => doDia(d).filter(q => q[0].includes(material)).reduce((n, q) => n + q[1], 0)
-  const zumbi = (item, mais) => Object.assign({ tipo: 'minecraft:zombie', item, outra: false, apanhada: false, premio: false }, mais)
+  const zumbi = (item, mais) => Object.assign({ tipo: 'minecraft:zombie', item, outra: false, chance: 0.085, premio: false }, mais)
 
   test('os degraus são estes, em ordem, e cada um soma 100', () => {
     assert.deepEqual([...s.ARM_DIAS].map(q => q[0]), [0, 2, 10, 21, 42, 70, 120, 200])
@@ -64,15 +64,22 @@ describe('server_scripts/armas_dos_infectados.js', () => {
   })
   test('o que era de um jogador nunca se perde', () => {
     [0, 2, 200].forEach(d => {
-      assert.equal(s.armDecide(d, zumbi('tacz:modern_kinetic_gun', { apanhada: true })), 'fica')
+      assert.equal(s.armDecide(d, zumbi('tacz:modern_kinetic_gun', { chance: 2 })), 'fica')
       assert.equal(s.armDecide(d, zumbi('minecraft:diamond_sword', { tipo: 'hordes:zombie_player' })), 'fica')
     })
   })
-  test('desde o dia 2: arma trocada, arco também, prêmio do Apotheosis e outra mão ficam', () => {
-    assert.equal(s.armDecide(2, zumbi('minecraft:netherite_sword')), 'troca')
-    assert.equal(s.armDecide(2, zumbi('minecraft:bow')), 'troca')
+  test('o jogador transformado também não atira com o arco que o Improved Mobs lhe deu', () => {
+    [2, 200].forEach(d => {
+      assert.equal(s.armDecide(d, zumbi('minecraft:bow', { tipo: 'hordes:zombie_player', chance: -100 })), 'troca')
+    })
+  })
+  test('desde o dia 2 toda arma vira a da tabela, também as de longe; o prêmio do Apotheosis fica', () => {
+    ;['minecraft:netherite_sword', 'minecraft:bow', 'minecraft:crossbow', 'minecraft:trident', 'minecraft:tnt', 'minecraft:splash_potion', 'minecraft:lingering_potion', 'mekanism:electric_bow'].forEach(i => assert.equal(s.armDecide(2, zumbi(i)), 'troca', i))
     assert.equal(s.armDecide(2, zumbi('minecraft:diamond_axe', { premio: true })), 'fica')
-    assert.equal(s.armDecide(2, zumbi('minecraft:lava_bucket', { outra: true })), 'fica')
+  })
+  test('na outra mão fica o escudo e saem o balde de lava e o isqueiro', () => {
+    const outra = i => s.armDecide(200, zumbi(i, { outra: true }))
+    assert.deepEqual(['minecraft:shield', 'mekanismtools:steel_shield', 'minecraft:lava_bucket', 'minecraft:flint_and_steel'].map(outra), ['fica', 'fica', 'tira', 'tira'])
   })
   test('carrega antes de dificuldade.js, que põe a marca de quem já nasceu', () => {
     const p = f => Number((/^\/\/ priority: (-?\d+)/.exec(fs.readFileSync(path.join(RAIZ, 'pack/kubejs/server_scripts', f), 'utf8')) || [0, 0])[1])

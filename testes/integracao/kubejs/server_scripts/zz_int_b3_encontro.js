@@ -11,7 +11,7 @@ function ieEscuta() {
     var ls = false, a; e.getTags().forEach(t => { if (String(t).indexOf('_ls_/') == 0) ls = true })
     a = [ieItem(e, IE_Mao.MAINHAND), ieItem(e, IE_Mao.OFFHAND)]
     IE.era(e, dia)
-    if (IE.l) IE.l.push({ t: String(e.type), ls: ls, a: a, d: [ieItem(e, IE_Mao.MAINHAND), ieItem(e, IE_Mao.OFFHAND)] })
+    if (IE.l) IE.l.push({ t: String(e.type), ls: ls, a: a, d: [ieItem(e, IE_Mao.MAINHAND), ieItem(e, IE_Mao.OFFHAND)], cai: Number(e.nbt.getList('HandDropChances', 5).getFloat(0)) })
   }
 }
 function ieSolta() { if (IE.era) armAcerta = IE.era; IE.era = null; IE.l = null }
@@ -31,7 +31,9 @@ function ieConfere(c, onde, dia, l) {
     c.igual(onde + ', dia ' + dia + ': só armas do degrau', fora.map(q => q.d[0]).join(' '), '')
     c.ok(onde + ', dia ' + dia + ': o que ficou fora da tabela é prêmio do Apotheosis', outros.filter(q => q.d[0] && nomes.indexOf(q.d[0]) < 0).length <= IE.N * 0.05, outros.filter(q => q.d[0] && nomes.indexOf(q.d[0]) < 0).map(q => q.d[0]).join(' '))
     c.igual(onde + ', dia ' + dia + ': os mesmos armados de antes', depois, antes)
-    c.igual(onde + ', dia ' + dia + ': a outra mão não muda', l.filter(q => q.a[1] != q.d[1]).length, 0)
+    c.igual(onde + ', dia ' + dia + ': da outra mão só saem a lava e o isqueiro', l.filter(q => q.d[1] != (ARM_OUTRA_SAI[q.a[1]] ? '' : q.a[1])).length, 0)
+    c.igual(onde + ', dia ' + dia + ': diamante e netherite novos não caem', l.filter(q => q.a[0] != q.d[0] && /diamond|netherite/.test(q.d[0]) && q.cai > 0).length, 0)
+    c.igual(onde + ', dia ' + dia + ': nada que se atire', l.filter(q => /bow|trident|tnt|potion|snowball|lava|flint/.test(q.d[0] + q.d[1])).length, 0)
   }
   var min = l.filter(q => q.t == 'rottencreatures:undead_miner')
   c.igual(onde + ', dia ' + dia + ': o mineiro tem a picareta com que nasceu (' + min.length + ')', min.filter(q => q.a[0] != q.d[0] || !/pickaxe/.test(q.d[0])).length, 0)
