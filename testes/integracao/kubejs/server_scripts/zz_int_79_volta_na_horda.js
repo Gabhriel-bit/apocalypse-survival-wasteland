@@ -24,7 +24,8 @@ intSuite('volta_na_horda', c => {
     [20, () => { var h = dados(); h.tryStartEvent(INT.bots.BotVolta, 6000, true); h.spawnWave(INT.bots.BotVolta, 20) }],
     [40, () => {
       c.v.mobs = perto().filter(e => persegue(e) == 1)
-      c.ok('há mobs da horda atrás do jogador', c.v.mobs.length > 0, c.v.mobs.length)
+      var todos = intPerto(L, X, 64, Z, 300).filter(e => e.isLiving() && !e.isPlayer()), donos = todos.filter(e => { var k = hgCap(e); return k != null && String(k.getPlayerUUID()) != '' })
+      c.ok('há mobs da horda atrás do jogador', c.v.mobs.length > 0, c.v.mobs.length + '; até 300 blocos ' + todos.length + ', com dono ' + donos.length + ', perseguindo ' + donos.map(e => persegue(e)).join('') + (donos.length ? ', o primeiro em ' + [donos[0].getX(), donos[0].getY(), donos[0].getZ()].map(n => Math.round(n)).join(' ') : ''))
       c.v.mobs.forEach(e => e.goalSelector.addGoal(8, new VH_Olha(e)))      // a tarefa que outro mod poria depois
       intSai(c.server, 'BotVolta')
     }],
