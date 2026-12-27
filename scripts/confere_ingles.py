@@ -30,6 +30,7 @@ ACENTO = re.compile('[áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]')
 EXCECOES = [
     ('hud_dias.js', r"^`lí$|^ \"\(\)\*I\[\]t\{\}Í$"),                # tabela de largura das letras da fonte
     ('cobblegen.js', r'.*'),                                       # tabela gerada: IDs e nomes para a documentação
+    ('registro_datos.js', r'.*'),                                  # tabela gerada: móvel, lugar e grupo de saque, tudo ID
     ('dificuldade.js', r'^Z\d |^fora das zonas$'),                 # nome da zona guardado no NBT do mob (autoteste)
     ('ambientacao.js', r'^§[ea](O prédio|Este prédio|Metade)'),    # textos antigos, procurados para trocar
     ('estatisticas.js', r'^(botão do inventário|posição do botão|o jogador não tem o atributo |resistência )$'),  # log de erro

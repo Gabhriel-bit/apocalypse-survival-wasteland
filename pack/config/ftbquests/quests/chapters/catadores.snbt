@@ -87,7 +87,7 @@
 			id: "45A7106D4D94640F"
 			rewards: [
 				{ id: "5AB36F422D522231", type: "xp", xp: 150 }
-				{ id: "70D6669ED5E05C63", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "70D6669ED5E05C63", silent: true, title: "Random blueprint", type: "command" }
 			]
 			tasks: [{
 				id: "233A94059D5CCAAF"
@@ -106,7 +106,7 @@
 			rewards: [
 				{ id: "4D82011790411CD9", type: "xp", xp: 300 }
 				{ id: "39E46CA9B49738CC", table_id: 816122485026931955L, type: "random" }
-				{ id: "6DDA63931570030E", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "6DDA63931570030E", silent: true, title: "Random blueprint", type: "command" }
 			]
 			tasks: [{
 				id: "7B9878A0DF117274"
@@ -125,7 +125,7 @@
 			rewards: [
 				{ id: "052D59AF732D9BE2", type: "xp", xp: 600 }
 				{ id: "0E263D7D043C74BB", table_id: 816122485026931955L, type: "random" }
-				{ id: "11329552A3903652", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "11329552A3903652", silent: true, title: "Random blueprint", type: "command" }
 			]
 			shape: "hexagon"
 			tasks: [{
@@ -232,6 +232,7 @@
 			rewards: [
 				{ id: "3E95BC6283EB571D", type: "xp", xp: 100 }
 				{ id: "1637245274991589", table_id: 904136410080452530L, type: "random" }
+				{ id: "0CA91C8828247E84", item: { Count: 1b, id: "nolandoapocalypse:radio" }, type: "item" }
 			]
 			tasks: [{
 				id: "5186E9B82466CFCD"
@@ -267,7 +268,7 @@
 			id: "0877F0DE8DC657F7"
 			rewards: [
 				{ id: "3B4A74B13214A7E7", type: "xp", xp: 400 }
-				{ id: "3E6809FE0DB0F20A", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "3E6809FE0DB0F20A", silent: true, title: "Random blueprint", type: "command" }
 			]
 			shape: "hexagon"
 			tasks: [{

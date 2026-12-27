@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/bolsa"},"transform":{"origin":"corner","translation":[0.156,0.0,0.156],"scale":[0.688,0.688,0.688]},"children":{"a":{"parent":"apocalypse:block/searched/shopping_cart"}}}

@@ -1,0 +1,70 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "mekanism:hazmat_mask",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mekanism:hazmat_gown",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mekanism:hazmat_pants",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mekanism:hazmat_boots",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

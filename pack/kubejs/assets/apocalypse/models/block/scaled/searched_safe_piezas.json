@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/acero"},"transform":{"origin":"corner","translation":[0.12,0.0,0.266],"scale":[0.76,0.918,0.734]},"children":{"a":{"parent":"apocalypse:block/searched/safe"}}}

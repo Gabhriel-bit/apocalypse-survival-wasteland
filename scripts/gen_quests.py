@@ -78,6 +78,9 @@ def STAT(stat, n): return ('stat', stat, n)
 def XP(n): return ('xp', n)
 def IT(item, n=1): return ('ritem', item, n)
 def TAB(nome): return ('table', nome)
+# rola uma tabela de saque em nome do jogador: é o que faz os portões de capítulo valerem (a tabela do FTB Quests não tem portão)
+def LOOT(titulo, tabela, icone): return ('loot', titulo, tabela, icone)
+def PROJETO(): return LOOT('Random blueprint', 'apocalypse:pools/projetos', 'kubejs:projeto_armas_t2')
 def STG(stage): return ('rstage', stage)
 
 
@@ -115,6 +118,9 @@ def reward_snbt(r, rid):
         if r[1] not in TABELAS:
             sys.exit('tabela de recompensa desconhecida: ' + r[1])
         return f'{{ id: "{rid}", table_id: {lid("tabela/" + r[1])}L, type: "random" }}'
+    if k == 'loot':
+        return (f'{{ command: "/loot give {{p}} loot {r[2]}", elevate_perms: true, icon: "{r[3]}", id: "{rid}", silent: true, '
+                f'title: "{esc(r[1])}", type: "command" }}')
     if k == 'rstage':
         return f'{{ id: "{rid}", stage: "{r[1]}", type: "gamestage" }}'
     sys.exit('recompensa desconhecida %r' % (r,))
@@ -134,7 +140,7 @@ TABELAS = {
         (AMMO('tacz:556x45'), 30, 1)]),
     'oficina': ('Workshop crate', [
         ('minecraft:iron_ingot', 16, 4), ('create:andesite_alloy', 12, 3), ('create:brass_ingot', 6, 3),
-        ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2), ('create:precision_mechanism', 1, 1),
+        ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2),
         ('create:electron_tube', 4, 2)]),
     'industria': ('Industrial crate', [
         ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('immersiveengineering:plate_steel', 6, 3),
@@ -148,11 +154,6 @@ TABELAS = {
         ('apotheosis:common_material', 8, 4), ('apotheosis:uncommon_material', 4, 3), ('apotheosis:rare_material', 2, 2),
         ('apotheosis:gem_dust', 8, 3), ('apotheosis:sigil_of_socketing', 1, 2), ('apotheosis:sigil_of_enhancement', 1, 1),
         ('apotheosis:epic_material', 1, 1)]),
-    'projetos': ('Random blueprint', [
-        ('kubejs:projeto_armas_t2', 1, 3), ('kubejs:projeto_refinaria', 1, 2), ('kubejs:projeto_alto_forno', 1, 2),
-        ('kubejs:projeto_armas_t3', 1, 2), ('kubejs:projeto_mekanism', 1, 1), ('kubejs:projeto_rede_me', 1, 1),
-        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1), ('kubejs:projeto_oficina', 1, 1),
-        ('kubejs:projeto_reforcador', 1, 1), ('kubejs:projeto_torre', 1, 2)]),
     'lazaro': ('Project Lazarus supplies', [
         ('kubejs:vacina_prototipo', 2, 3), ('kubejs:antigeno_lazaro', 4, 3), ('mekanism:hdpe_sheet', 8, 2),
         ('mekanism:elite_control_circuit', 2, 2), ('kubejs:nucleo_mutante', 2, 2), ('legendarysurvivaloverhaul:medkit', 2, 2),
@@ -218,9 +219,9 @@ cap('catadores', '1 · Scavengers', 'minecraft:compass', 'campanha', 'Exploratio
     ]),
     ('cidade', [
         ('predio1', 'Haunted building', 'Some buildings are infested (Lost Souls). Go in and kill everything until the game says the building is safer. Each cleared building has a 30% chance to give you a Blueprint.', [S('predios_1', 'Clear 1 building')], [XP(80), TAB('municao_leve')], {}),
-        ('predio5', 'Clean-up', 'Clear 5 haunted buildings.', [S('predios_5', 'Clear 5 buildings')], [XP(150), TAB('projetos')], {}),
-        ('predio15', 'Clean neighborhood', 'Clear 15 haunted buildings.', [S('predios_15', 'Clear 15 buildings')], [XP(300), TAB('apotheosis'), TAB('projetos')], {}),
-        ('predio30', 'City reclaimed', 'Clear 30 haunted buildings.', [S('predios_30', 'Clear 30 buildings')], [XP(600), TAB('apotheosis'), TAB('projetos')], {'forma': 'hexagon'}),
+        ('predio5', 'Clean-up', 'Clear 5 haunted buildings.', [S('predios_5', 'Clear 5 buildings')], [XP(150), PROJETO()], {}),
+        ('predio15', 'Clean neighborhood', 'Clear 15 haunted buildings.', [S('predios_15', 'Clear 15 buildings')], [XP(300), TAB('apotheosis'), PROJETO()], {}),
+        ('predio30', 'City reclaimed', 'Clear 30 haunted buildings.', [S('predios_30', 'Clear 30 buildings')], [XP(600), TAB('apotheosis'), PROJETO()], {'forma': 'hexagon'}),
     ]),
     ('cidade', [
         ('usina', 'Abandoned power plant', 'Find a Big Lost City power plant.', [ST('big_lost_city:powerplant')], [XP(80), TAB('industria')], {}),
@@ -230,9 +231,9 @@ cap('catadores', '1 · Scavengers', 'minecraft:compass', 'campanha', 'Exploratio
     ]),
     ('cidade', [
         ('torre', 'Radio tower', 'Find a radio tower (Radio Towers). There is always one near spawn.', [ST('radiotowers:radiotower')], [XP(60)], {}),
-        ('radio1', 'Listening in', 'Climb the tower and use the Radio Panel.', [S('torre_1', 'Use a radio panel')], [XP(100), TAB('sobrevivencia')], {}),
+        ('radio1', 'Listening in', 'Climb the tower and use the Radio Panel.', [S('torre_1', 'Use a radio panel')], [XP(100), TAB('sobrevivencia'), IT('nolandoapocalypse:radio')], {}),
         ('airdrop', 'Airdrop', 'Call an airdrop on the radio and grab the crate. Airdrops can bring Blueprints.', [S('airdrop_1', 'An airdrop near you')], [XP(150), TAB('industria')], {}),
-        ('radio3', 'Triangulation', 'Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory.', [S('torre_3', 'Use 3 radio panels')], [XP(400), TAB('projetos')], {'forma': 'hexagon'}),
+        ('radio3', 'Triangulation', 'Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory.', [S('torre_3', 'Use 3 radio panels')], [XP(400), PROJETO()], {'forma': 'hexagon'}),
     ]),
     ('cidade', [
         ('exp1000', 'Far from home', 'Go 1,000 blocks away from spawn.', [S('expedicao_1000', '1,000 blocks from spawn')], [XP(100), TAB('sobrevivencia')], {}),
@@ -347,7 +348,7 @@ cap('estradas_mortas', '4 · Dead Roads', 'immersive_aircraft:biplane', 'campanh
         ('dragonfly', 'Dragonfly', 'Take off in a helicopter. It lands anywhere and carries 2.', [S('helicoptero', 'Fly a helicopter')], [XP(300), TAB('apotheosis')], {'forma': 'hexagon'}),
     ]),
     ('voar', [
-        ('exp2000', 'Expedition', 'Go 2,000 blocks away from spawn.', [S('expedicao_2000', '2,000 blocks from spawn')], [XP(250), TAB('projetos')], {'forma': 'hexagon'}),
+        ('exp2000', 'Expedition', 'Go 2,000 blocks away from spawn.', [S('expedicao_2000', '2,000 blocks from spawn')], [XP(250), PROJETO()], {'forma': 'hexagon'}),
     ]),
 ])
 
@@ -445,7 +446,7 @@ cap('fortaleza', '6 · Fortress', 'securitycraft:sentry', 'campanha', 'Base defe
         ('elite2', 'Tier 2 elite', 'Kill an elite of tier 2 or higher (from day 30).', [S('elite_t2', 'Tier 2+ elite')], [XP(150), TAB('apotheosis')], {}),
         ('elite3', 'Tier 3 elite', 'Kill an elite of tier 3 or higher (from day 60).', [S('elite_t3', 'Tier 3+ elite')], [XP(250), TAB('apotheosis')], {}),
         ('elite4', 'Tier 4 elite', 'Kill an elite of tier 4 or higher (from day 90).', [S('elite_t4', 'Tier 4+ elite')], [XP(400), TAB('laboratorio')], {}),
-        ('elite5', 'Tier 5 elite', 'Kill a tier 5 elite (from day 120; more common after day 200).', [S('elite_t5', 'Tier 5 elite')], [XP(600), TAB('apotheosis'), TAB('projetos')], {'opcional': True}),
+        ('elite5', 'Tier 5 elite', 'Kill a tier 5 elite (from day 120; more common after day 200).', [S('elite_t5', 'Tier 5 elite')], [XP(600), TAB('apotheosis'), PROJETO()], {'opcional': True}),
     ]),
     ('dia_zero/horda1', [
         ('afixado', 'Geared up', 'Kill a zombie carrying an Apotheosis affix item (the item glows and has a colored name).', [S('apoth_afixado', 'Mob with affix gear')], [XP(80), TAB('apotheosis')], {}),
