@@ -36,6 +36,7 @@ class Patio(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.b = blocos('larkin_patio')
+        cls.vias = {n: blocos('larkin_via_' + n) for n in ('0_2', '1_2', '2_2', '3_2')}
 
     def test_as_duas_vias_principais_atravessam_a_peca(self):
         for x in (96, 102):
@@ -61,11 +62,20 @@ class Patio(unittest.TestCase):
                 n += 1
         self.assertGreaterEqual(n, 12)
 
+    def test_vagoes_em_cima_da_via(self):
+        # nas peças de via: cada vagão é de verdade, e debaixo dele a via está inteira
+        for n, b in self.vias.items():
+            for x in (32, 38):
+                carro = {z for (a, y, z), v in b.items() if a in (x - 1, x + 1) and y == 2 and v[0].startswith('apocalypse:rolling_stock')}
+                self.assertTrue(carro, (n, x))
+                self.assertEqual([z for z in sorted(carro) if not b.get((x, 1, z), ('',))[0].startswith('create:track')], [], (n, x))
+        self.assertEqual({k: v for b in self.vias.values() for k, v in b.items() if 'polished_blackstone' in v[0]}, {})   # as rodas dos vagões antigos, de blocos
+
     def test_cada_vagao_tem_modelo_e_registro(self):
         with open(os.path.join(RAIZ, 'startup_scripts', 'patio_de_trens.js'), encoding='utf8') as f:
             novos = {l.split("'")[1] for l in f if l.startswith("  c('")}
         A = os.path.join(RAIZ, 'assets', 'apocalypse')
-        for bloco in sorted({v[0] for v in self.b.values() if v[0].startswith('apocalypse:')}):
+        for bloco in sorted({v[0] for b in [self.b, *self.vias.values()] for v in b.values() if v[0].startswith('apocalypse:')}):
             nome, _, est = bloco.split(':')[1].rstrip(']').partition('[')
             f = os.path.join(A, 'blockstates', nome + '.json')
             if nome in novos:

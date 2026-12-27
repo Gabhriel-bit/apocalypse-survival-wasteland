@@ -40,7 +40,10 @@ linhas antigas continuam em `ciudad_datos.js`, logo depois: entram quando o lote
 - Uma paleta por chunk: cada vagão é cortado em centenas de blocos, e uma paleta só passava de 5.000 letras.
 - Blocos novos: `startup_scripts/patio_de_trens.js`. Os outros são os do trem de carga e dos objetos de rua.
 
-Teste: `testes/py/test_patio_de_trens.py`.
+- As curvas vão na paleta em SNBT, não em JSON: pelo JSON o Lost Cities guarda 0.0 como byte e o Create apaga a curva.
+- As quatro peças `larkin_via_*` também levam os vagões do trem de carga, no lugar dos que eram feitos de blocos.
+
+Testes: `testes/py/test_patio_de_trens.py` e a suíte `patio` (`zz_int_b3_patio.js`).
 
 ## Nas ruas
 
