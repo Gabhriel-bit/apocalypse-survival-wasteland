@@ -29,16 +29,34 @@ function clarPuesto(r, i) {
 }
 function clarEn(lv, esq) { return clarMira(esq, (x, y, z) => String(lv.getBlock(x, y, z).id), (x, z) => Number(lv.getHeight(CLAR.TIPO, x, z))) }
 function clarGuarda(server, r) { server.persistentData.putString(CLAR.PD, JSON.stringify(r)); console.info('[Cine] la parada de Larkin está en ' + r.x + ', ' + r.y + ', ' + r.z + ' (vista ' + r.v + ', ' + r.n + ' de 48 marcas)') }
+// o lote da parada, em chunks: [x, z], ou null sem Larkin. Larkin é reservada quando o mundo nasce (VD.antes, gravado); o mapa do vale leva
+// uns dois minutos a mais, e quem escolhe depressa desce do ônibus antes
+function clarLote() {
+  var k = typeof VD != 'undefined' && VD.antes ? VD.antes.k : null, v = null
+  if (!k) { try { v = global.valleLugares ? JSON.parse(String(global.valleLugares())) : null } catch (e) { console.warn('[Cine] no se pudo leer el valle: ' + e) } k = v ? v.k : null }
+  if (!k || !k.m) return null
+  var m = k.m.filter(q => q[3] == 'parada')[0]
+  return m ? [Number(m[1]), Number(m[2])] : null
+}
+// O jogo responde "altura -64" onde o terreno ainda não existe, e a parada fica a uns 200 blocos de onde se nasce: sem isto ela nunca
+// era reconhecida. Pede o terreno quando o ônibus abre, mais de um minuto antes de alguém descer. O pedido vence sozinho em 15 s; o que já foi gerado fica
+global.cinePrepara = server => {
+  try {
+    var g = String(server.persistentData.getString(CLAR.PD)), r = g != '' ? JSON.parse(g) : null, l = r ? [Math.floor(r.x / 16), Math.floor(r.z / 16)] : clarLote()
+    if (l == null) return false
+    if (r == null) l = [l[0] + 1, l[1] + 1]                      // o do meio dos 3 x 3
+    server.overworld().getChunkSource().addRegionTicket(Java.loadClass('net.minecraft.server.level.TicketType').PORTAL, new (Java.loadClass('net.minecraft.world.level.ChunkPos'))(l[0], l[1]), 4, new (Java.loadClass('net.minecraft.core.BlockPos'))(l[0] * 16, 64, l[1] * 16))
+    return true
+  } catch (e) { console.warn('[Cine] no se pudo preparar la parada: ' + e); return false }
+}
 function clarDonde(server) {
   var g = String(server.persistentData.getString(CLAR.PD))
   if (g != '') return JSON.parse(g)
-  var v = null
-  try { v = global.valleLugares ? JSON.parse(String(global.valleLugares())) : null } catch (e) { console.warn('[Cine] no se pudo leer el valle: ' + e) }
-  if (!v || !v.k || !v.k.m) return null
-  var m = v.k.m.filter(q => q[3] == 'parada')[0]
-  if (!m) return null
-  var r = clarEn(server.overworld(), [m[1] * 16, m[2] * 16])
-  if (r == null) { console.warn('[Cine] la parada de Larkin no se reconoce en ' + m[1] * 16 + ', ' + m[2] * 16 + ': el despertar usa su decorado'); return null }
+  var m = clarLote(), lv = server.overworld(), i, j
+  if (m == null) { console.info('[Cine] este mundo no tiene la parada de Larkin: el despertar usa su decorado'); return null }
+  for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) lv.getChunk(m[0] + i, m[1] + j)      // quase sempre já está; se não, espera por ele
+  var r = clarEn(lv, [m[0] * 16, m[1] * 16])
+  if (r == null) { console.warn('[Cine] la parada de Larkin no se reconoce en ' + m[0] * 16 + ', ' + m[1] * 16 + ': el despertar usa su decorado'); return null }
   clarGuarda(server, r)
   return r
 }
