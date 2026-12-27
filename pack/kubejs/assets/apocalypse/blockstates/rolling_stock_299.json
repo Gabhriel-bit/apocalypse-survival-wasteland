@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/city/locomotive/177"},"facing=east":{"model":"apocalypse:block/city/locomotive/177","y":90},"facing=south":{"model":"apocalypse:block/city/locomotive/177","y":180},"facing=west":{"model":"apocalypse:block/city/locomotive/177","y":270}}}

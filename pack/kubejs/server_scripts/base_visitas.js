@@ -30,7 +30,7 @@ SC.tick.visitas = (s, n) => {
   if (n % 40 != 23) return
   var dia = PS.dia(s), h = PS.hora(s), visto = {}
   PS.orden.forEach(id => {
-    var q = PS.dato(s, id), v; if (!q.visita || q.m) return
+    var q = PS.dato(s, id), v; if (!q.visita || q.m || q.v_dia === undefined) return          // sin v_dia, lo llevó otra misión: no es una visita a una base
     v = PS.vivos[id]
     if (q.sale) { if (!v || !psCerca(s, v.e.x, v.e.z, 24)) BV.vuelve(s, id); return }
     if (dia != q.v_dia || h > 10500 || h < 500) { if (!v) { BV.vuelve(s, id); return } q.sale = bvAfuera(s, { x: q.visita[0], y: q.visita[1], z: q.visita[2] }, 36, 52) || q.visita; PS.sucio = true }

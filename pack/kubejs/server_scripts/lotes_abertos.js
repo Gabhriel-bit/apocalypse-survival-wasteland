@@ -1,0 +1,24 @@
+// Apocalypse Survival - A parada e a praça de Larkin não são prédios infestados.
+// Para o Lost Cities tudo o que ele monta num lote é um "prédio", também o que é aberto. O Lost Souls sorteia quais estão infestados com
+// 0,6 × (1 + 0,3 × (chunks - 1)): num lote de 3 x 3 dá mais de 1, ou seja, sempre. Enquanto alguém está ali faz nascer um infectado a cada
+// 10 segundos, a 8 a 16 blocos dele, até ter matado de 34 a 102, e tranca os baús. Na parada, onde o jogador acorda, isso o matava em
+// meio minuto; na praça o mundo começa e se renasce sem cama. Os prédios de verdade continuam como estão.
+// Vale também para mundos já criados: a lista é conferida antes do que o mod gravou.
+
+// usos de ciudad_datos.js que ficam de fora. Para livrar outro lote aberto (baldio, via), basta acrescentar o uso aqui
+var LA_USOS = ['parada', 'plaza']
+
+// como o Lost Cities chama cada pedaço: um por chunk do lote
+function laNomes(ciudad) {
+  var r = [], i, j
+  ;(ciudad || []).filter(q => LA_USOS.indexOf(q.uso) >= 0).forEach(q => { for (i = 0; i < (q.w || 3); i++) for (j = 0; j < (q.d || 3); j++) r.push(q.id + '_' + i + '_' + j) })
+  return r
+}
+ServerEvents.loaded(event => {
+  if (!Platform.isLoaded('lostsouls')) return
+  try {
+    var fora = Java.loadClass('mcjty.lostsouls.setup.Config').getExcludedBuildings(), l = laNomes(global.CIUDAD)
+    l.forEach(n => fora.add(n))
+    console.info('[Apocalypse] Lost Souls: ' + l.length + ' pedaços de lotes abertos sem infestação')
+  } catch (e) { console.error('[Apocalypse] Lost Souls: a parada e a praça continuam infestadas: ' + e) }
+})

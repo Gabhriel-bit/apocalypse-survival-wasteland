@@ -42,7 +42,7 @@ class Cidades(unittest.TestCase):
                 if q['value'].startswith('apocalypse:'):
                     self.assertIn(q['value'], self.multi)
         # os que o vale coloca pelo nome
-        for n in ('puesto', 'escuela', 'tienda', 'comisaria', 'hospital', 'aceria', 'estacion_tren', 'mina'):
+        for n in ('puesto', 'escuela', 'tienda', 'comisaria', 'hospital', 'aceria', 'estacion_tren', 'mina', 'museo', 'prision', 'stonebrook_comercios', 'funeraria', 'vandermark_comercios', 'subestacion', *(f'vandermark_{t}_2' for t in ('fundicion', 'chatarra', 'tornillos', 'gas', 'escoria')), *(f'aerodromo_{i}_{j}' for i in range(2) for j in range(4)), 'puerto_n', 'puerto_e', 'puerto_s', 'puerto_o', 'barcaza_isla_e', 'barcaza_isla_s', 'barcaza_isla_o', 'barcaza_isla_n'):
             self.assertIn('apocalypse:' + n, self.multi)
 
     def test_partes_e_paletas_fecham(self):
@@ -55,7 +55,7 @@ class Cidades(unittest.TestCase):
         for n, q in self.parte.items():
             if 'refpalette' not in q or q['refpalette'] not in self.paleta or n.startswith('apocalypse:street/'):
                 continue
-            c = {e['char'] for e in self.paleta[q['refpalette']]['palette']}
+            c = {e['char'] for e in self.paleta[q['refpalette']]['palette']} | {e['char'] for e in self.paleta['apocalypse:paredes_haven']['palette']}   # as paredes vêm da paleta do prédio
             self.assertLessEqual({x for f in q['slices'] for l in f for x in l}, c, n)
 
     def test_todo_bloco_do_pack_esta_registrado(self):

@@ -1,7 +1,8 @@
 // priority: -18
 // SÓ NO SERVIDOR DE TESTE. A8 The Order y A3 Pickering: las dos pruebas, el uniforme una sola vez, y que nada se adelante.
 function iwUniformes(c) { return intPerto(c.level, IPX, IPY, IPZ, 40).filter(e => e.getTags().contains('apoc_whit')).length }
-function iwElige(c, p, id, cual) { global.histUsa(p, 'habla', id, false); hwCtx(p).pregunto -= 5000; global.histUsa(p, 'habla', id, cual == 1) }
+// primero sale lo que la historia principal tenga pendiente con esa persona: se habla hasta que llega la pregunta de la misión
+function iwElige(c, p, id, cual) { for (var i = 0; i < 14 && !/^(whit|polka)_/.test(String(hwCtx(p).pregunta || '')); i++) { hwCtx(p).pregunto -= 5000; global.histUsa(p, 'habla', id, false) } hwCtx(p).pregunto -= 5000; global.histUsa(p, 'habla', id, cual == 1) }
 intSuite('whit_orden', c => [
   [0, () => { irPrepara(c, 'iwaa'); c.server.persistentData.remove('apoc_sec_whit'); global.histSitio = (s, id) => id == 'boyle' ? { x: IPX + 0.5, y: IPY, z: IPZ + 14.5, lugar: 'prision' } : null; global.histUsa(c.v.a, 'usa', 'whit_termo', false); c.ok('antes del acto 9 no hay papel', !ismHecho(c.v.a, 'whit_paper')); inHaz(c.v.a, 'a9_lista') }],
   [5, () => { global.histUsa(c.v.a, 'usa', 'whit_termo', false); c.ok('lee la orden', ismHecho(c.v.a, 'whit_paper')); global.histUsa(c.v.a, 'habla', 'boyle', false); c.ok('sin una prueba Boyle no pregunta', hwCtx(c.v.a).pregunta != 'whit_boyle'); ismHasta(c.v.a, 'farrow', 'whit_witness'); c.ok('Farrow es una prueba', ismHecho(c.v.a, 'whit_witness')) }],

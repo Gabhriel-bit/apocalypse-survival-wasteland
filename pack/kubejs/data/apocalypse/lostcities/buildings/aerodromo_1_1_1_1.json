@@ -1,0 +1,1 @@
+{"refpalette":"apocalypse:aerodromo_1_1","filler":"嶟","rubble":"嶟","minfloors":2,"maxfloors":2,"mincellars":0,"maxcellars":0,"overrideFloors":true,"allowDoors":false,"allowFillers":false,"parts":[{"range":"0,0","part":"apocalypse:aerodromo_1_1_1_1_0"},{"range":"1,1","part":"apocalypse:vacio"},{"range":"2,99","part":"apocalypse:vacio"}]}
