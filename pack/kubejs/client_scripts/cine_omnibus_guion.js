@@ -68,7 +68,8 @@ function busVistazo(e, h) {
   if (p && t < llega) { w = busSuave((e.t0 - p.t0 - busDura(p.de, p.a) - BUS_QUIETO) / 0.9) * (1 - busSuave((t - e.t0) / 0.8)); i = p.a }      // saiu no meio de uma olhada
   if (i < 0 || w * r[2] < 0.0005) return null
   // se aproxima dessa janela, do vão entre duas cabeças: do corredor, no jogo, uma cabeça vizinha tapava quase tudo
-  var m = i == 0 ? [0.35, 0, r[0] < 0 ? 0.80 : 1.15] : BUSG.lado[i] == r[0] ? [0.30, 0.45, 0.95] : [0.42, -0.40, 1.40]
+  // os dois da frente, para a outra pista, têm o motorista ao lado: passam pelo vão entre ele e a primeira fila
+  var m = r[0] < 0 && i < 2 ? (i == 0 ? [0.50, 0.78, 1.50] : [0.50, 0.15, 1.80]) : i == 0 ? [0.35, 0, 1.15] : BUSG.lado[i] == r[0] ? [0.30, 0.45, 0.95] : [0.42, -0.40, 1.40]
   return { w: w * r[2], lado: r[0], x: r[0] * m[0], z: m[1], giro: r[0] * (m[2] + r[1]) }
 }
 function busHora(r) { return r < BUSV.LARGO ? r : BUSV.LARGO - BUSV.VUELVE + (r - BUSV.LARGO) % BUSV.VUELVE }
