@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/hojarasca_a","particle":"apocalypse:block/city/hojarasca_a"},"elements":[{"from":[0.0,0.25,0.0],"to":[16.0,0.26,16.0],"faces":{"up":{"uv":[8.0,0,16,8.0],"texture":"#0"}}}]}

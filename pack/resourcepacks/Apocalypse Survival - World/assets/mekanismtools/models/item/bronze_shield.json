@@ -1,0 +1,11 @@
+{
+ "parent": "kubejs:item/shield/car_door",
+ "overrides": [
+  {
+   "predicate": {
+    "mekanismtools:blocking": 1
+   },
+   "model": "kubejs:item/shield/car_door_blocking"
+  }
+ ]
+}

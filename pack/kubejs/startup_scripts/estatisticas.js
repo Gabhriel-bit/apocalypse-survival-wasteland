@@ -167,7 +167,16 @@ function estBotaoPosicao(event) {
   } catch (e) { estBotaoErro('posição do botão', e) }
 }
 
+// a tela aponta para o jogador e o mundo: guardada depois de fechar, segurava o mundo inteiro na memória ao sair dele
+function estBotaoFecha(event) {
+  if (EST_BOTAO.tela == null || event.getScreen() != EST_BOTAO.tela) return
+  EST_BOTAO.tela = null
+  EST_BOTAO.botao = null
+  EST_BOTAO.livro = null
+}
+
 if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Init$Post', event => estBotaoInit(event))
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Render$Pre', event => estBotaoPosicao(event))
+  ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Closing', event => estBotaoFecha(event))
 }

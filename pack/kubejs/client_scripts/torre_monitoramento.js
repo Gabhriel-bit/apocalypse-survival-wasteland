@@ -21,7 +21,14 @@ const $CSound = Java.loadClass('com.tacz.guns.client.sound.SoundPlayManager')
 const TMC_ARMA = { rotY: 90, escala: 0.75, dy: 0.0, dz: 0.12, recuo: 0.07 }
 const TMC_LUZ_LED = 15728880
 
-const TMC_EST = { torres: {}, pecas: null, erro: false }
+const TMC_EST = { torres: {}, nivel: null, pecas: null, erro: false }
+
+// Ao sair do mundo solta tudo: o ouvinte do som guarda o mundo do cliente inteiro, e uma torre nas mesmas coordenadas
+// de outro mundo herdava a mira desta
+ClientEvents.loggedOut(event => {
+  TMC_EST.torres = {}
+  TMC_EST.nivel = null
+})
 
 function tmcPecas() {
   if (TMC_EST.pecas) return TMC_EST.pecas
@@ -77,6 +84,10 @@ function tmcSt(m) {
 function tmcSom(m, t, i, gun) {
   try {
     var lvl = Client.level
+    if (TMC_EST.nivel != lvl) {      // trocou de dimensão: os ouvintes são do mundo anterior
+      TMC_EST.nivel = lvl
+      Object.keys(TMC_EST.torres).forEach(k => { TMC_EST.torres[k].ouvinte = null })
+    }
     var p = m.getPos()
     var fc = TMC.FACES[i]
     var x = p.getX() + 0.5 + fc.dx * TMC.PIVO, y = p.getY() + TMC.PIVO_Y, z = p.getZ() + 0.5 + fc.dz * TMC.PIVO
@@ -214,17 +225,17 @@ MBDMachineEvents.onRegisterCustomRenderers(event => {
 // ---------- JEI: explicação da torre (em inglês, como o resto da torre) ----------
 JEIEvents.information(event => {
   event.addItem(TMC.ID, [
-    'Monitoring Tower: defends your base on its own against zombies and mutants.',
-    'Insert up to 4 TaCZ guns (one per face: N, E, S, W), ammo for those guns, and power (FE) from the top or the bottom.',
-    'Each face covers 120° horizontally (neighbor faces overlap on the diagonals); a block placed against a face obstructs it. It never shoots through blocks.',
-    'It never aims at players, pets or animals. Only the owner and their team can open or break the tower.',
-    'Each ammo slot holds up to 3 stacks (192 loose rounds); the number next to the slot is the total.',
-    'Jammed guns are cleared and reloaded automatically, and guns with overheat do not heat up while mounted.',
-    'Upgrades: AI Targeting (target priority), Range (24/32/40 blocks), Efficiency (saves bullets) and Auto Repair (fixes the wear taken in the tower with FE).'
+    Text.translate('apocalypse.torre.monitoring_tower_defends_your_base_on'),
+    Text.translate('apocalypse.torre.insert_up_to_4_tacz_guns'),
+    Text.translate('apocalypse.torre.each_face_covers_120_horizontally_neighbor'),
+    Text.translate('apocalypse.torre.it_never_aims_at_players_pets'),
+    Text.translate('apocalypse.torre.each_ammo_slot_holds_up_to'),
+    Text.translate('apocalypse.torre.jammed_guns_are_cleared_and_reloaded'),
+    Text.translate('apocalypse.torre.upgrades_ai_targeting_target_priority_range')
   ])
   event.addItem('kubejs:upgrade_torre_reparo', [
-    'Auto Repair: repairs the guns mounted in the Monitoring Tower with power, 1 durability point every 5 ticks per gun (4 points/s), 100 FE per point.',
-    'Each gun remembers how much durability it lost while mounted in a tower, and the upgrade never repairs more than that: wear from your own use is not repaired.',
-    'It keeps 2,000 FE in the tower for firing. Unlocked in chapter 5 (Immersive Engineering).'
+    Text.translate('apocalypse.torre.auto_repair_repairs_the_guns_mounted'),
+    Text.translate('apocalypse.torre.each_gun_remembers_how_much_durability'),
+    Text.translate('apocalypse.torre.it_keeps_2_000_fe_in')
   ])
 })

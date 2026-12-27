@@ -1,0 +1,292 @@
+{
+ "zona.barrio.dia": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/barrio_dia",
+    "stream": true,
+    "attenuation_distance": 190,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.barrio.noche": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/barrio_noche",
+    "stream": true,
+    "attenuation_distance": 190,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.aceria.dia": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/aceria_dia",
+    "stream": true,
+    "attenuation_distance": 150,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.aceria.noche": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/aceria_noche",
+    "stream": true,
+    "attenuation_distance": 150,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.puerto": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/puerto",
+    "stream": true,
+    "attenuation_distance": 140,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.puesto": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/puesto",
+    "stream": true,
+    "attenuation_distance": 110,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.hospital": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/hospital",
+    "stream": true,
+    "attenuation_distance": 64,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.laboratorio": {
+  "sounds": [
+   {
+    "name": "apocalypse:zona/laboratorio",
+    "stream": true,
+    "attenuation_distance": 64,
+    "volume": 0.25
+   }
+  ]
+ },
+ "zona.barrio.chapa": {
+  "subtitle": "subtitles.apocalypse.zona.barrio.chapa",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/barrio_chapa1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/barrio_chapa2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/barrio_chapa3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.barrio.puerta": {
+  "subtitle": "subtitles.apocalypse.zona.barrio.puerta",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/barrio_puerta1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/barrio_puerta2",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.aceria.quejido": {
+  "subtitle": "subtitles.apocalypse.zona.aceria.quejido",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/aceria_quejido1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/aceria_quejido2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/aceria_quejido3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.aceria.cadena": {
+  "subtitle": "subtitles.apocalypse.zona.aceria.cadena",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/aceria_cadena1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/aceria_cadena2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/aceria_cadena3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.puerto.boya": {
+  "subtitle": "subtitles.apocalypse.zona.puerto.boya",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/puerto_boya1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puerto_boya2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puerto_boya3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.puerto.cuerda": {
+  "subtitle": "subtitles.apocalypse.zona.puerto.cuerda",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/puerto_cuerda1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puerto_cuerda2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puerto_cuerda3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.puesto.driza": {
+  "subtitle": "subtitles.apocalypse.zona.puesto.driza",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/puesto_driza1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puesto_driza2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puesto_driza3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.puesto.radio": {
+  "subtitle": "subtitles.apocalypse.zona.puesto.radio",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/puesto_radio1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puesto_radio2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/puesto_radio3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.hospital.tubo": {
+  "subtitle": "subtitles.apocalypse.zona.hospital.tubo",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/hospital_tubo1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/hospital_tubo2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/hospital_tubo3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.hospital.camilla": {
+  "subtitle": "subtitles.apocalypse.zona.hospital.camilla",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/hospital_camilla1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/hospital_camilla2",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "zona.laboratorio.gota": {
+  "subtitle": "subtitles.apocalypse.zona.laboratorio.gota",
+  "sounds": [
+   {
+    "name": "apocalypse:zona/laboratorio_gota1",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/laboratorio_gota2",
+    "stream": false,
+    "attenuation_distance": 48
+   },
+   {
+    "name": "apocalypse:zona/laboratorio_gota3",
+    "stream": false,
+    "attenuation_distance": 48
+   }
+  ]
+ }
+}

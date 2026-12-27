@@ -27,6 +27,12 @@ const EST_COR = { nome: 0xFFE8DABE | 0, titulo: 0xFFFFC454 | 0, valor: 0xFFFFFFF
   fraco: 0xFFA8927A | 0, zebra: 0x22FFC890 | 0, foco: 0x40F08222 | 0, regua: 0xFF86401C | 0, barra: 0xFF1A100C | 0, puxador: 0xFFC06024 | 0 }
 const ESTC = { dados: null, pedido: 0, lista: null, inicio: [], total: 0, ret: {}, erro: false, mobSenses: null }
 
+// a lista aponta para a tela, o jogador e o mundo: sem isto o mundo ficava na memória depois de sair dele
+ClientEvents.loggedOut(event => {
+  ESTC.lista = null
+  ESTC.dados = null
+})
+
 function estcErro(onde, e) {
   if (ESTC.erro) return
   ESTC.erro = true
@@ -54,6 +60,7 @@ function estTexto(tipo) {
 }
 
 function estTxt(o, texto, cor) {
+  texto = global.TS(texto)
   if (o.atual !== texto) { o.atual = texto; o.t.updateText(String(texto).replace(/%/g, '%%')) }
   o.t.setColor(cor)
   return o.t
@@ -111,6 +118,7 @@ function estValor(it) {
 
 // ---------- tooltip do [!] ----------
 function estQuebra(texto) {
+  texto = global.TS(texto)
   var linhas = [], atual = ''
   String(texto).split(' ').forEach(p => {
     var t = atual == '' ? p : atual + ' ' + p
@@ -140,7 +148,7 @@ function estPoeDica(wd, linhas) {
   // a lista do próprio widget: setHoverTooltips(List) cai na sobrecarga de Component... e junta tudo numa linha
   var lista = wd.w.getTooltipTexts()
   lista.clear()
-  linhas.forEach(t => lista.add(Text.of(t)))
+  linhas.forEach(t => lista.add(Text.of(global.TS(t))))
 }
 
 // ---------- montagem ----------
@@ -251,7 +259,7 @@ function estAbre() {
   var bv = new $EstBotao(G.voltarX, G.voltarY, 11, 11, (g, mx, my, x, py, w, h) => {
     ;(estDentro(mx, my, x, py, w, h) ? voltaH : volta).draw(g, mx, my, x, py, w, h)
   }, cd => { Client.setScreen(new $EstInventario(Client.player)) })
-  bv.getTooltipTexts().add(Text.of('Back to inventory'))
+  bv.getTooltipTexts().add(Text.of(Text.translate('apocalypse.estadisticas.back_to_inventory')))
   root.addWidget(bv)
 
   root.setClientSideWidget()

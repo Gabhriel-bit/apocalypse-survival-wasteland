@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/azul"},"transform":{"origin":"corner","translation":[0.165,-0.268,0.163],"scale":[0.67,0.732,0.837]},"children":{"a":{"parent":"apocalypse:block/searched/vendingmachine_4"}}}

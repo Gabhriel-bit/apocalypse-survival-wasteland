@@ -1,0 +1,50 @@
+{
+ "parent": "kubejs:item/shield/trash_lid",
+ "overrides": [
+  {
+   "predicate": {
+    "blocking": 1
+   },
+   "model": "kubejs:item/shield/trash_lid_blocking"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 1
+   },
+   "model": "kubejs:item/shield/trash_lid"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 1,
+    "blocking": 1
+   },
+   "model": "kubejs:item/shield/trash_lid_blocking"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 2
+   },
+   "model": "kubejs:item/shield/cabinet_door"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 2,
+    "blocking": 1
+   },
+   "model": "kubejs:item/shield/cabinet_door_blocking"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3
+   },
+   "model": "kubejs:item/shield/road_sign"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3,
+    "blocking": 1
+   },
+   "model": "kubejs:item/shield/road_sign_blocking"
+  }
+ ]
+}
