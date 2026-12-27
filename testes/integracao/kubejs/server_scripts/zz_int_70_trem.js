@@ -9,7 +9,7 @@ intSuite('trem', c => {
   // há espaço livre nessa caixa? A mesma pergunta que o jogo faz para mover o jogador
   var livre = (x, y0, y1, z) => !!c.level.noCollision(new INT_AABB(X + x - 0.3, Y + y0, Z + z - 0.3, X + x + 0.3, Y + y1, Z + z + 0.3))
   var conta = pre => { var n = 0, x, y, z; for (x = 0; x < 9; x++) for (y = 0; y < 9; y++) for (z = 0; z < 19; z++) if (id(x, y, z).indexOf('apocalypse:' + pre) == 0) n++; return n }
-  var usa = () => { var p = INT.bots.trem; p.gameMode.useItemOn(p, c.level, p.getMainHandItem(), TRI_Mao.MAIN_HAND, new TRI_Toque(new TRI_Vec3(X + 2, Y + 2.5, Z + 5.5), TRI_Dir.WEST, new INT_BlockPos(X + 2, Y + 2, Z + 5), false)) }
+  var usa = () => { var p = INT.bots.trem; p.gameMode.useItemOn(p, c.level, p.getMainHandItem(), TRI_Mao.MAIN_HAND, new TRI_Toque(new TRI_Vec3(X + 2, Y + 2.5, Z + 6.5), TRI_Dir.WEST, new INT_BlockPos(X + 2, Y + 2, Z + 6), false)) }
   return [
     [0, () => { intPlataforma(c.server, X, Y, Z, 20); intLimpa(c.level, X, Y, Z, 24) }],
     [2, () => {
@@ -30,7 +30,7 @@ intSuite('trem', c => {
       c.ok('vagão quebrado solta ferro', (q['minecraft:iron_nugget'] || 0) > 0, JSON.stringify(q)); c.ok('cobertor quebrado solta lã', (q['minecraft:gray_wool'] || 0) > 0, JSON.stringify(q)); intLimpa(c.level, X, Y, Z, 24)
       cmd('place template apocalypse:freight/car_1 ' + X + ' ' + Y + ' ' + Z); intBot(c.server, 'trem', X, Y, Z + 5)
     }],
-    [40, () => { c.ok('o bilhete está na cabine', id(2, 2, 5).indexOf('apocalypse:engineer_note') == 0, id(2, 2, 5)); usa() }],
+    [40, () => { c.ok('o bilhete está na cabine', id(2, 2, 6).indexOf('apocalypse:engineer_note') == 0, id(2, 2, 6)); usa() }],
     [4, () => { c.igual('clicar no bilhete dá o livro', intConta(INT.bots.trem, 'minecraft:written_book'), 1); usa() }],
     [4, () => {
       c.igual('clicar de novo não dá outro', intConta(INT.bots.trem, 'minecraft:written_book'), 1); intSai(c.server, 'trem')
