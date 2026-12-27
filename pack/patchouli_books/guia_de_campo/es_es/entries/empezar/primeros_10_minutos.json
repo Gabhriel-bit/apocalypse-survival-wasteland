@@ -31,7 +31,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)El agua va antes que la comida$()$(br2)La sed mata más rápido que el hambre, y el agua sin tratar te enferma.$(li)1. $(l)Hiérvela.$() Pon botellas de agua en un horno para purificarlas.$(li)2. $(l)Fabrica: Cantimplora.$() Hazlo en cuanto puedas. Rinde 10 tragos."
+      "text": "$(l)El agua va antes que la comida$()$(br2)La sed mata más rápido que el hambre, y el agua sin tratar te enferma.$(li)1. $(l)Hiérvela.$() Pon botellas de agua en un horno, o sobre una fogata, para purificarlas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Fabrica: Cantimplora.$() Hazlo en cuanto puedas. Rinde 10 tragos."
     },
     {
       "type": "patchouli:text",

@@ -31,11 +31,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Água vem antes da comida$()$(br2)A sede mata mais rápido que a fome, e água sem tratar te deixa doente.$(li)1. $(l)Ferva.$() Coloque garrafas de água numa fornalha pra purificar."
+      "text": "$(l)Água vem antes da comida$()$(br2)A sede mata mais rápido que a fome, e água sem tratar te deixa doente.$(li)1. $(l)Ferva.$() Coloque garrafas de água numa fornalha, ou sobre uma fogueira, pra purificar."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Fabrique: Canteen.$() Faça assim que puder. Rende 10 goles."
+      "text": "$(li)2. $(l)Fabrique: Cantil.$() Faça assim que puder. Rende 10 goles."
     },
     {
       "type": "patchouli:text",

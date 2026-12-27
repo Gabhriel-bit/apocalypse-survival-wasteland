@@ -129,3 +129,30 @@ test('os scripts não usam chamadas que o Rhino não resolve no jogo', () => {
     for (const mal of [/\bget[XY]Rot\(/, /\.drawString\(/, /java\.lang\.System/, /Math\.PI\b/]) assert.ok(!mal.test(s), f + ': ' + mal)
   }
 })
+
+// conta da primeira pessoa do jogo (o desenho ocupa de 1 a 15): FOV 70 da mão e braço direito em 0.56, -0.52, -0.72; confere com uma captura de 1920 x 1061
+function naMao(d, W, H) {
+  const g = Math.PI / 180, [a, b, c] = d.rotation.map(v => v * g), f = H / 2 / Math.tan(35 * g), r = [1e9, 1e9, -1e9, -1e9]
+  for (const X of [1, 15]) for (const Y of [1, 15]) for (const Z of [7.5, 8.5]) {
+    let [x, y, z] = [X, Y, Z].map((v, i) => (v / 16 - 0.5) * d.scale[i])
+    ;[x, y] = [x * Math.cos(c) - y * Math.sin(c), x * Math.sin(c) + y * Math.cos(c)]
+    ;[x, z] = [x * Math.cos(b) + z * Math.sin(b), z * Math.cos(b) - x * Math.sin(b)]
+    ;[y, z] = [y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)]
+    x += d.translation[0] / 16 + 0.56; y += d.translation[1] / 16 - 0.52; z += d.translation[2] / 16 - 0.72
+    const px = W / 2 - x / z * f, py = H / 2 + y / z * f
+    r[0] = Math.min(r[0], px); r[1] = Math.min(r[1], py); r[2] = Math.max(r[2], px); r[3] = Math.max(r[3], py)
+  }
+  return r
+}
+
+test('na mão o tablet fica no canto, sem tapar a vista nem a barra, e a tela dele tem luz própria', () => {
+  const PADRAO = { rotation: [0, -90, 25], translation: [1.13, 3.2, 1.13], scale: [0.68, 0.68, 0.68] }      // item/generated
+  const W = 1920, H = 1061, cabe = d => { const [x0, y0, x1, y1] = naMao(d, W, H); return x0 > W * 0.73 && y0 > H * 0.62 && x1 < W && y1 < H * 1.03 }
+  const arq = path.join(KUBE, 'assets/kubejs/models/item/field_tablet.json')
+  const m = fs.existsSync(arq) ? JSON.parse(fs.readFileSync(arq, 'utf8')) : {}
+  assert.ok(!cabe(PADRAO), 'a posição comum tapa a vista')
+  assert.ok(cabe((m.display || {}).firstperson_righthand || PADRAO), 'na mão: ' + naMao((m.display || {}).firstperson_righthand || PADRAO, W, H).map(Math.round))
+  assert.equal(m.loader, 'forge:item_layers')
+  assert.deepEqual(m.forge_data.layers['1'], { block_light: 15, sky_light: 15 })
+  for (const t of Object.values(m.textures)) assert.ok(fs.existsSync(path.join(KUBE, 'assets/kubejs/textures', t.replace('kubejs:', '') + '.png')), t)
+})

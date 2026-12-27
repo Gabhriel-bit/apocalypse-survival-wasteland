@@ -41,7 +41,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Veja quanta atenção você chama$()$(br2)O painel Caution / Noise / Light começa desligado. Amuleto de Alerta: use num espaço de amuleto do Curios (Alt + G) e o painel aparece. É uma das melhores coisas pra fabricar no começo."
+      "text": "$(l)Veja quanta atenção você chama$()$(br2)Amuleto de Alerta: segure na mão, agache e clique com o botão direito pra pendurar no cinto. Depois segure o N: as barras mostram o seu barulho e a sua luz. É uma das melhores coisas pra fabricar no começo."
     }
   ]
 }
