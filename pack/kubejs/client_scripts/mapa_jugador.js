@@ -186,7 +186,7 @@ function mjLarkin(g, e, r, a) {
     if (l) { l.forEach(q => { g.fill(x + q[0], z + q[1], x + q[0] + 11, z + q[1] + 13, al(225) | c[2]) }); return }
     if (m[3] == 'plaza') { g.fill(x + 3, z + 3, x + w - 3, z + d - 3, al(230) | 0x7C9A5A); return }
     if (m[3] == 'parada') { g.fill(x + 3, z + 3, x + w - 3, z + d - 3, al(230) | 0x7C9A5A); g.fill(x + 7, z + 20, x + 19, z + 32, al(240) | c[3]); g.fill(x + 18, z + 7, x + 30, z + 12, al(240) | c[1]); return }   // pasto, la caseta de radio y el refugio
-    if (m[3] == 'via') { for (i = z - 8; i < z + d + 8; i += 7) g.fill(x + 19, i, x + 29, i + 2, al(235) | c[1]); g.fill(x + 21, z - 10, x + 23, z + d + 10, al(235) | c[1]); g.fill(x + 25, z - 10, x + 27, z + d + 10, al(235) | c[1]); return }   // la vía corre de norte a sur
+    if (m[3] == 'via') { x += w - 48; for (i = z - 8; i < z + d + 8; i += 7) g.fill(x + 19, i, x + 29, i + 2, al(235) | c[1]); g.fill(x + 21, z - 10, x + 23, z + d + 10, al(235) | c[1]); g.fill(x + 25, z - 10, x + 27, z + d + 10, al(235) | c[1]); return }   // la vía corre de norte a sur
     if (m[3] == 'comercios') { g.fill(x + 1, z + 1, x + w - 1, z + 17, al(235) | c[3]); g.fill(x + 1, z + d - 17, x + w - 1, z + d - 1, al(235) | c[3]); return }
     g.fill(x + 3, z + 3, x + w - 3, z + d - 3, al(240) | c[3])
   })
