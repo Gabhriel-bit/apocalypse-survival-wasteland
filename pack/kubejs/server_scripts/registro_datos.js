@@ -1154,6 +1154,7 @@ global.REGISTRO = {
   "diario": {"papel": 480},
   "colchon": {"papel": 110, "trapo": 100, "monedas": 30, "pila": 6},
   "colchon|dormitorio": {"papel": 110, "trapo": 90, "monedas": 35, "libro": 20, "pila": 8, "cura": 14, "golpe": 3},
+  "colchon|bomberos": {"papel": 110, "trapo": 100, "monedas": 30, "pila": 6},
   "camilla": {"trapo": 120, "descartable": 170, "ficha": 50},
   "balde": {"trapo": 120, "limpieza": 110},
   "peluche": {"trapo": 170},

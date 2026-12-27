@@ -120,6 +120,7 @@ class Botin(unittest.TestCase):
         for k, v in R['TABLA'].items():
             if k.split('|')[0] in novos:
                 self.assertEqual(set(v) & contam, {'cura', 'golpe'} if k == 'colchon|dormitorio' else set(), k)
+        self.assertIn('colchon|bomberos', R['TABLA'])      # o dormitório dos bombeiros não tem a cômoda de onde se descontou
         self.assertLessEqual(R['TABLA']['cajonera|dormitorio']['cura'], 11)
         self.assertLessEqual(R['TABLA']['colchon|dormitorio']['cura'], 14)
         self.assertEqual(sum(b.startswith('minecraft:') and b.endswith('_bed') for b in R['TIPO']), 16)
