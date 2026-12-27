@@ -29,3 +29,16 @@ test('entre dois rios, onde não cabe um círculo seco inteiro, Larkin ainda ach
   const s = nasce({ terreno: (x, z) => { const a = ((z + 184) % 512 + 512) % 512 >= 384; return { agua: a, ciudad: false, bosque: false, alto: a ? 62 : 80 } } })
   as.equal(s.v('(t => vdElige(null, t, 640) || vdElige(null, t, 1536))(vdMira(Utils.server.overworld()))'), null); as.ok(k(s)); as.ok(usos(s).includes('plaza') && usos(s).includes('parada')); as.deepEqual(s.errores, [])
 })
+test('uma aldeia ou delegacia avulsa em cima de Larkin não nasce: ali Lost Cities apagaria o quarteirão', () => {
+  const larkin = k(nasce()), c = larkin.c, X = c[0] * 16, Z = c[1] * 16, anuladas = [], caixa = (x, z, m) => [x - m, z - m, x + m, z + m]
+  const canto = [[24, 24], [-24, 24], [24, -24], [-24, -24]].find(q => !larkin.m.some(m => Math.abs(m[1] - c[0] - q[0]) < 6 && Math.abs(m[2] - c[1] - q[1]) < 6)); as.ok(canto)
+  nasce({ anuladas, evitadas: {
+    'nolandoapocalypse:generic_structures': [c[0] + 2, c[1] - 2, 'nolandoapocalypse:police_station', caixa(X + 32, Z - 32, 30)],
+    'minecraft:villages': [c[0] + 23, c[1], 'minecraft:village_plains', caixa(X + 368, Z, 90)],            // começa fora, mas chega ao povoado
+    'minecraft:pillager_outposts': [c[0] + canto[0], c[1] + canto[1], 'minecraft:pillager_outpost', caixa(X + canto[0] * 16, Z + canto[1] * 16, 20)] } })   // longe: fica
+  as.deepEqual(anuladas.sort(), ['minecraft:village_plains', 'nolandoapocalypse:police_station'])
+})
+test('a lista do que não nasce em Larkin é a mesma da configuração de Lost Cities', () => {
+  const t = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../pack/defaultconfigs/lostcities-server.toml'), 'utf8'), l = /avoidStructures = \[(.*)\]/.exec(t)[1].match(/[a-z_]+:[a-z_]+/g)
+  const n = Object.values(JSON.parse(nasce().v('JSON.stringify(VD_EVITA)'))).flat(); as.deepEqual(l.filter(e => e != 'minecraft:swamp_huts' && !n.includes(e)), [])      // swamp_huts não é o nome de nenhuma estrutura
+})

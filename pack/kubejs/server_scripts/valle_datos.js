@@ -223,7 +223,7 @@ function vdNace(lv) {
   vdPiezas(lv, inf, k.c, k, (a, b, r) => vdLote(t, a, b, r), t.seco).forEach(f => { while (f() === false); })
   vdCuenta(k, 'al nacer el mundo')
   if (!k.m.length) return null
-  VD.antes = { haven: [k.c[0] * 16 + 8, k.c[1] * 16 + 8], k: k }; vdAplica(lv, []); vdSinMeteoro(lv, k); vdSinTorres(lv, k); VD.nace = Math.round((vdNanos() - t0) / 1e6)
+  VD.antes = { haven: [k.c[0] * 16 + 8, k.c[1] * 16 + 8], k: k }; vdAplica(lv, []); vdSinMeteoro(lv, k); vdSinTorres(lv, k); vdSinEvitadas(lv, k); VD.nace = Math.round((vdNanos() - t0) / 1e6)
   console.info('[Apocalypse] Larkin reservada al nacer el mundo: ' + k.m.length + ' piezas, ' + VD.nace + ' ms, cruce en ' + VD.antes.haven.join(','))
   var pl = k.m.filter(m => m[3] == 'plaza')[0]; return VD_INICIO_EN_LARKIN && pl ? [pl[1] * 16 + 8, 90, pl[2] * 16 + 44] : null
 }
@@ -559,8 +559,25 @@ function vdSinMeteoro(lv, k) { if (!VD_LARKIN_EN_CALMA) return 0; try { return v
 function vdSinMeteoros(lv, k) { var n = vdAnula(lv, k, 'ae2:meteorite', ['ae2:meteorite'], 5); if (n) console.info('[Apocalypse] Larkin: ' + n + ' meteorito(s) anulado(s)'); return n }
 // Una torre de radio natural caería atravesando los edificios de Larkin. La del pueblo va en un baldío, siempre (inicio_seguro.js)
 function vdSinTorres(lv, k) { try { var n = vdAnula(lv, k, 'radiotowers:radiotower', ['radiotowers:radiotower', 'radiotowers:radiotower_2'], 0); if (n) console.info('[Apocalypse] Larkin: ' + n + ' natural radio tower spot(s) cleared'); return n } catch (e) { console.error('[Apocalypse] Larkin, radio towers: ' + e); return 0 } }
-// anula los comienzos de una estructura en Larkin y hasta `mas` chunks afuera, antes de que nadie los construya
-function vdAnula(lv, k, conj, ests, mas) {
+// Donde cae una aldea o una de las estructuras de avoidStructures (defaultconfigs/lostcities-server.toml), Lost Cities deja el terreno natural y borra la manzana, aunque esté reservada. Se anulan solo las que tocan Larkin. conjunto: [estructuras]
+var VD_EVITA = {
+  'minecraft:villages': ['minecraft:village_plains', 'minecraft:village_desert', 'minecraft:village_savanna', 'minecraft:village_snowy', 'minecraft:village_taiga'], 'minecraft:pillager_outposts': ['minecraft:pillager_outpost'],
+  'minecraft:desert_pyramids': ['minecraft:desert_pyramid'], 'minecraft:igloos': ['minecraft:igloo'], 'minecraft:jungle_temples': ['minecraft:jungle_pyramid'], 'minecraft:woodland_mansions': ['minecraft:mansion'],
+  'nolandoapocalypse:generic_structures': ['nolandoapocalypse:gas_station', 'nolandoapocalypse:crashed_airplane', 'nolandoapocalypse:shootingrange', 'nolandoapocalypse:police_station'], 'nolandoapocalypse:commondistrict': ['nolandoapocalypse:commondistrict'],
+  'nolandoapocalypse:ferris_wheel': ['nolandoapocalypse:ferris_wheel'], 'nolandoapocalypse:mirazad': ['nolandoapocalypse:mirazad'], 'nolandoapocalypse:prison': ['nolandoapocalypse:prison'], 'nolandoapocalypse:school': ['nolandoapocalypse:school'], 'nolandoapocalypse:stonecities': ['nolandoapocalypse:stonebrook', 'nolandoapocalypse:westwood']
+}
+// ¿la caja de la estructura pisa el círculo del pueblo o una casa suelta? Con un chunk de margen: ahí Lost Cities tampoco empareja el terreno
+function vdPisa(k, s) {
+  if (s == null || !s.isValid()) return false
+  var q = s.getBoundingBox(), x0 = Number(q.minX()) - 16, x1 = Number(q.maxX()) + 16, z0 = Number(q.minZ()) - 16, z1 = Number(q.maxZ()) + 16, cx = k.c[0] * 16 + 8, cz = k.c[1] * 16 + 8, R = Number(global.CIUDAD_RADIO || 289), dx = Math.max(x0 - cx, 0, cx - x1), dz = Math.max(z0 - cz, 0, cz - z1)
+  return dx * dx + dz * dz <= R * R || k.m.some(m => x0 < (m[1] + m[5]) * 16 && x1 >= m[1] * 16 && z0 < (m[2] + m[6]) * 16 && z1 >= m[2] * 16)
+}
+function vdSinEvitadas(lv, k) {
+  var o = [], conj; for (conj in VD_EVITA) { try { var n = vdAnula(lv, k, conj, VD_EVITA[conj], 8, s => vdPisa(k, s)); if (n) o.push(conj + ' ' + n) } catch (e) { console.error('[Apocalypse] Larkin, ' + conj + ': ' + e) } }   // una estructura mide hasta 8 chunks desde donde empieza
+  if (o.length) console.info('[Apocalypse] Larkin: structures cleared: ' + o.join(', ')); return o.length
+}
+// anula los comienzos de una estructura en Larkin y hasta `mas` chunks afuera, antes de que nadie los construya. toca(comienzo): cuáles; sin eso, todos
+function vdAnula(lv, k, conj, ests, mas, toca) {
   var ra = lv.registryAccess(), ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(conj)), que = ests.map(e => ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e))).filter(e => e != null), src = lv.getChunkSource(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16) + mas, ya = {}
   if (ser == null || !que.length) return 0
   var gs = src.getGeneratorState(), pl = ser.placement(), a, b, p, c, n = 0
@@ -569,7 +586,7 @@ function vdAnula(lv, k, conj, ests, mas) {
     if (Math.max(Math.abs(p.x - k.c[0]), Math.abs(p.z - k.c[1])) > R) continue
     if (vdHecho(lv, p.x, p.z)) continue
     c = src.getChunk(p.x, p.z, VD_Est.STRUCTURE_STARTS, true); if (c == null || c.getStatus().isOrAfter(VD_Est.FEATURES)) continue
-    que.forEach(e => { c.setStartForStructure(e, VD_Inicio.INVALID_START) }); n++
+    var van = que.filter(e => !toca || toca(c.getStartForStructure(e))); van.forEach(e => { c.setStartForStructure(e, VD_Inicio.INVALID_START) }); if (van.length) n++
   }
   return n
 }
