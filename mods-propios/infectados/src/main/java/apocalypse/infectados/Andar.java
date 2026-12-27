@@ -109,6 +109,6 @@ public final class Andar {
             for (Pie q : pie) { q.mira(pt, r); double x = (r[0] - cx) / esc, z = (r[2] - cz) / esc; p.piernaRigida(q.lado, j, espejo * (float) (x * c + z * s), (float) (-x * s + z * c), espejo * dif(giro - r[3]), q.lado == 0 ? baja : 0, (float) ((r[1] - cy) / esc) + (q.vuela ? .015f : 0)); } return;
         }
         /* un pie que quedo adelante no llega levantando el talon: baja la cadera */ float cae = 0; for (Pie q : pie) { q.mira(pt, r); double x = (r[0] - cx) / esc, z = (r[2] - cz) / esc, peso = Math.max(Math.min(1, -r[4] / 6), Math.abs(r[1] - cy) > .2 ? 0 : Math.min(1, (-x * s + z * c - .12) / .12)); if (peso <= 0) continue; cae = Math.max(cae, (float) peso * p.falta(q.lado, j, espejo * (float) (x * c + z * s), (float) ((r[1] - cy) / esc), (float) (-x * s + z * c), espejo * dif(giro - r[3]), (float) r[4])); } if (cae > 0) p.baja(Math.min(.14f, cae));
-        for (Pie q : pie) { q.mira(pt, r); double x = (r[0] - cx) / esc, y = (r[1] - cy) / esc, z = (r[2] - cz) / esc; p.pierna(q.lado, j, espejo * (float) (x * c + z * s), (float) y, (float) (-x * s + z * c), espejo * dif(giro - r[3]), (float) r[4]); }
+        for (Pie q : pie) { q.mira(pt, r); double x = (r[0] - cx) / esc, y = (r[1] - cy) / esc, z = (r[2] - cz) / esc; p.pierna(q.lado, j, espejo * (float) (x * c + z * s), (float) y, (float) (-x * s + z * c), espejo * dif(giro - r[3]), (float) r[4], aire ? -99 : (float) ((q.vuela ? Math.min(q.sy, q.y) : r[1]) - cy) / esc); }
     }
 }

@@ -76,10 +76,12 @@ public final class Pose {
     /** Pone codo y mano para que la punta llegue a ese lugar. Escribe directo las matrices del brazo, el antebrazo y la mano. bajo: altura de la punta con el brazo colgando. */
     private void brazo(int b, float[] j, double hx, double hy, double hz, double tx, double ty, double tz, float bajo, double[] codo) {
         int c = b + 1; double[] a = {j[b * 3], j[b * 3 + 1], j[b * 3 + 2]}, e = {j[c * 3], j[c * 3 + 1], j[c * 3 + 2]}, r1 = {e[0] - a[0], e[1] - a[1], e[2] - a[2]}, r2 = {0, bajo - e[1], 0}, d = {tx - hx, ty - hy, tz - hz}; double L1 = largo(r1), L2 = largo(r2), n = largo(d), D = Math.max(Math.abs(L1 - L2) + .02, Math.min((L1 + L2) * .995, n)); for (int i = 0; i < 3; i++) d[i] /= n;
-        double pk = codo[0] * d[0] + codo[1] * d[1] + codo[2] * d[2]; double[] k = {codo[0] - d[0] * pk, codo[1] - d[1] * pk, codo[2] - d[2] * pk}; double lk = largo(k), ca = Math.max(-1, Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))), sa = Math.sqrt(1 - ca * ca); double[] E = new double[3], x1 = new double[3], x2 = new double[3], atras = new double[3];
-        for (int i = 0; i < 3; i++) { k[i] /= lk; atras[i] = -k[i]; x1[i] = d[i] * L1 * ca + k[i] * L1 * sa; x2[i] = d[i] * D - x1[i]; } E[0] = hx + x1[0]; E[1] = hy + x1[1]; E[2] = hz + x1[2]; double[] f = {0, 0, 1};
-        hueso(b, base(x1, atras), base(r1, f), a, new double[]{hx, hy, hz}); hueso(c, base(x2, atras), base(r2, f), e, E); System.arraycopy(m, c * 12, m, (c + 1) * 12, 12);
+        double pk = codo[0] * d[0] + codo[1] * d[1] + codo[2] * d[2]; double[] k = {codo[0] - d[0] * pk, codo[1] - d[1] * pk, codo[2] - d[2] * pk}; double lk = largo(k), ca = Math.max(-1, Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))), sa = Math.sqrt(1 - ca * ca); double[] E = new double[3], x1 = new double[3], x2 = new double[3];
+        for (int i = 0; i < 3; i++) { k[i] /= lk; x1[i] = d[i] * L1 * ca + k[i] * L1 * sa; x2[i] = d[i] * D - x1[i]; } E[0] = hx + x1[0]; E[1] = hy + x1[1]; E[2] = hz + x1[2]; double[] f = {0, 0, 1};
+        hueso(b, base(x1, frente(x1, d, k)), base(r1, f), a, new double[]{hx, hy, hz}); hueso(c, base(x2, frente(x2, d, k)), base(r2, f), e, E); System.arraycopy(m, c * 12, m, (c + 1) * 12, 12);
     }
+    /** Frente del hueso x, siempre del mismo lado del plano del brazo (d: hombro a mano, k: hacia el codo). Con -k a secas se daba vuelta cuando el brazo pasaba hacia atras. */
+    private static double[] frente(double[] x, double[] d, double[] k) { double a = x[0] * d[0] + x[1] * d[1] + x[2] * d[2], b = x[0] * k[0] + x[1] * k[1] + x[2] * k[2]; return new double[]{d[0] * b - k[0] * a, d[1] * b - k[1] * a, d[2] * b - k[2] * a}; }
     private static double largo(double[] v) { return Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
     /** Ejes de un hueso que va hacia x y mira hacia z: lateral, contrario al hueso, frente. */
     private static double[][] base(double[] x, double[] z) { double n = largo(x); double[] y = {-x[0] / n, -x[1] / n, -x[2] / n}; double p = z[0] * y[0] + z[1] * y[1] + z[2] * y[2]; double[] w = {z[0] - y[0] * p, z[1] - y[1] * p, z[2] - y[2] * p}; n = largo(w); w[0] /= n; w[1] /= n; w[2] /= n; return new double[][]{{y[1] * w[2] - y[2] * w[1], y[2] * w[0] - y[0] * w[2], y[0] * w[1] - y[1] * w[0]}, y, w}; }
@@ -189,7 +191,15 @@ public final class Pose {
     private static float largo(float[] j, int a, int b) { float x = j[b * 3] - j[a * 3], y = j[b * 3 + 1] - j[a * 3 + 1], z = j[b * 3 + 2] - j[a * 3 + 2]; return (float) Math.sqrt(x * x + y * y + z * z); }
 
     /** Suela en (px, py, pz), en el espacio del modelo. Si no llega, levanta el talon girando sobre la punta. Llamar despues de resuelve(). */
-    public void pierna(int lado, Datos.Persona per, float px, float py, float pz, float giro, float inc) {
+    public void pierna(int lado, Datos.Persona per, float px, float py, float pz, float giro, float inc) { una(lado, per, px, py, pz, giro, inc); }
+    /** suelo: altura del piso bajo ese pie. La pantorrilla de varios especiales es mas gruesa que el pie y entraba en el piso al inclinarse: levanta el talon lo justo, apoyado o en el aire, asi no salta al despegar. */
+    public void pierna(int lado, Datos.Persona per, float px, float py, float pz, float giro, float inc, float suelo) {
+        una(lado, per, px, py, pz, giro, inc); float[] c = per.canilla(lado); if (c[0] > c[1] || !per.oficio.startsWith("_")) return; float d = entra(lado, c, suelo); if (d < .005f) return; float a = 0, b = 55; inc = Math.max(0, inc);
+        for (int v = 0; v < 6; v++) { float k = v == 0 ? b : (a + b) / 2; una(lado, per, px, py, pz, giro, inc + k); if (entra(lado, c, suelo) < .005f) b = k; else if (v == 0) break; else a = k; }
+        una(lado, per, px, py, pz, giro, inc + b);
+    }
+    private float entra(int lado, float[] c, float suelo) { int s = Datos.h(lado == 0 ? "calf_l" : "calf_r") * 12 + 4; float min = 9; for (int e = 0; e < 4; e++) min = Math.min(min, m[s] * c[e & 1] + m[s + 1] * c[2] + m[s + 2] * c[3 + (e >> 1)] + m[s + 3]); return suelo - min; }
+    private void una(int lado, Datos.Persona per, float px, float py, float pz, float giro, float inc) {
         float[] j = per.junta; int mu = Datos.h(lado == 0 ? "thigh_l" : "thigh_r"), pa = mu + 1, pi = mu + 2, s = Datos.padre[mu] * 12; float ax = j[mu * 3], ay = j[mu * 3 + 1], az = j[mu * 3 + 2], bx = j[pa * 3] - ax, by = j[pa * 3 + 1] - ay, bz = j[pa * 3 + 2] - az, cx = j[pi * 3] - j[pa * 3], cy = j[pi * 3 + 1] - j[pa * 3 + 1], cz = j[pi * 3 + 2] - j[pa * 3 + 2];
         float hx = m[s] * ax + m[s + 1] * ay + m[s + 2] * az + m[s + 3], hy = m[s + 4] * ax + m[s + 5] * ay + m[s + 6] * az + m[s + 7], hz = m[s + 8] * ax + m[s + 9] * ay + m[s + 10] * az + m[s + 11], l1 = (float) Math.sqrt(bx * bx + by * by + bz * bz), l2 = (float) Math.sqrt(cx * cx + cy * cy + cz * cz), al = j[pi * 3 + 1], punta = per.punta[lado], talon = per.talon[lado], g = (float) Math.toRadians(giro), sg = (float) Math.sin(g), cg = (float) Math.cos(g), dx, dy, dz, D, st, ct;
         float alto = 0, bajo = 0; int paso = 0; for (float th = inc; ; th = paso > 0 ? (alto + bajo) / 2 : Math.max(th, 0) + 3) {
