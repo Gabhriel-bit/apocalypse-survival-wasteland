@@ -130,7 +130,41 @@ O papel muda quando alguém que leva uma folha vê a mudança de perto (`mapa_ca
 `global.mapaAnota(jogador, 'moved', x, z)`.
 
 Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com o resto do vale: sempre os mesmos para um mesmo mundo, um a cada
-120 a 420 blocos onde o terreno deixa. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
+120 a 420 blocos onde o terreno deixa. Nas estradas de terra ficam um a cada 160 a 460 blocos, e só os que cabem no campo ao lado. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
 o chão e coloca a estrutura quando alguém chega perto. Sem `global.ACHADOS_DE_ESTRADA`, nada é colocado.
 
+O trem de carga parado (`global.TREM_DE_CARGA`) ocupa um trecho reto da via, a mais de 260 blocos da estação de Vandermark, sem estrada nem água por
+perto. A via fica a nível nesse trecho. O lugar sai em `VD.r.tren`: `x` e `z` do trilho sob a frente da locomotiva, `y` do trilho e `g`, para onde ela olha
+(0 norte, 1 leste, 2 sul, 3 oeste). Cada vagão entra quando alguém chega perto. Sem as peças, ou num mundo já criado, não há trem.
+
+A beira das estradas diz em que região se está, oito blocos para cada lado (`VG_ORILLA` em `a_valle_region.js`, colocada por `valle_ruta.js`):
+
+| Região | Chão | Plantas | Objetos |
+|---|---|---|---|
+| Larkin | terra de horta | capim alto, flores, fileiras de frutíferas | placa da Route 9, poste inclinado |
+| Vandermark | escória e cascalho | quase nada | árvores mortas, postes quebrados |
+| Landing | lama e areia da cheia | samambaias | postes e placas no chão |
+| Cinder Gap | pó de carvão e pedra partida | mato seco | tocos cortados, tocos de poste |
+| Ridge | gramado e musgo | cerca viva sem poda | placas de evacuação |
+
+Fora da pista, da água, das cidades e do que já foi construído. Os objetos são os de `objetos_de_rua.js`; a lista de pedaços em
+`a_objetos_partes.js` é gerada e um teste a compara com o registro.
+
 Teste sem abrir o jogo: `node --test testes/unit/mapa_e_mundo.test.js`.
+Para o trem: `node --test testes/unit/lugar_do_trem.test.js`.
+
+## Onde se nasce
+
+Um mundo novo começa na praça de Larkin (`VD_INICIO_EN_LARKIN`, em `valle_datos.js`). Se a semente não deu lugar para a praça, começa onde o
+jogo escolher. Nos dois casos `inicio_seguro.js` passa o ponto para o chão firme mais próximo, a céu aberto, sem água, lava nem queda, e põe
+`spawnRadius` em 0. Vale também para renascer sem cama. Quem chega pela primeira vez ou renasce sem cama não encontra um monstro ao lado;
+chefes e gente da história não são tocados. Num mundo já criado o ponto de início não muda.
+
+A missão da torre de rádio promete uma perto do início:
+
+- Em Larkin ela fica sempre num terreno baldio, no pedaço mais plano. As naturais que cairiam em cima da cidade são anuladas. A torre que o
+  mod acrescenta não serve ali: ele aceita qualquer piso firme, também a rua ou um telhado.
+- Fora de Larkin, se a natural mais próxima está a menos de 160 blocos, ela é a do início e o Radio Towers não põe outra; se não está, ele põe a dele.
+- A missão pede a estrutura `radiotowers:radiotower`. Usar o painel de qualquer torre que o jogador não montou também a completa (`progressao.js`).
+
+As torres do Apotheosis ficam a mais de 8 chunks de uma torre de rádio.

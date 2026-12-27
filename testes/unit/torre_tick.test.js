@@ -48,7 +48,8 @@ const s = carrega(['startup_scripts/torre_monitoramento.js', 'server_scripts/tor
   'net.minecraft.world.phys.Vec3': Vec3, 'net.minecraft.world.phys.AABB': AABB, 'net.minecraft.core.Direction$Axis': EIXO,
   'net.minecraft.world.entity.LivingEntity': Viva, 'net.minecraft.world.entity.player.Player': Jogador, 'net.minecraftforge.common.util.FakePlayer': Falso,
   'net.minecraft.world.entity.OwnableEntity': class {}, 'net.minecraft.world.entity.monster.Enemy': Zumbi, 'net.minecraft.world.entity.monster.Zombie': Zumbi,
-  'net.minecraftforge.registries.ForgeRegistries': { ENTITY_TYPES: { getKey: t => ({ getNamespace: () => t.split(':')[0], getPath: () => t.split(':')[1] }) } },
+  // como no jogo: e.getType() do KubeJS é texto, e o registro não acha nada com ele
+  'net.minecraftforge.registries.ForgeRegistries': { ENTITY_TYPES: { getKey: () => null } },
   'net.minecraftforge.common.util.FakePlayerFactory': { get: l => new Falso(l) },
   'java.util.UUID': { fromString: t => t }, 'dev.ftb.mods.ftbteams.api.FTBTeamsAPI': { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ arePlayersInSameTeam: (a, b) => a === 'amiga' && b === 'dona' }) }) },
   'com.tacz.guns.api.item.IAmmo': Bala, 'com.tacz.guns.api.item.IAmmoBox': class {}, 'com.tacz.guns.api.item.IGun': { getIGunOrNull: g => (g.arma ? ig : null) },

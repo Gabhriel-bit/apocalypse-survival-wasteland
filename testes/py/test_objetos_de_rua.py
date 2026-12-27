@@ -65,6 +65,12 @@ class ObjetosDeRua(unittest.TestCase):
                 w, h = struct.unpack('>II', s.read(24)[16:24])
             self.assertTrue(w % 16 == 0 and h % 16 == 0 and max(w, h) <= 512, (f, w, h))
 
+    def test_noitem_nao_apaga_o_loot(self):
+        # no KubeJS, noItem() registra o bloco com a tabela vazia e o jogo nem lê o arquivo de loot; lootTable = null desfaz isso
+        for nome in ('objetos_de_rua.js', 'achados_de_estrada.js'):
+            s = le(KJ, 'startup_scripts', nome)
+            self.assertGreater(s.find('b.lootTable = null'), s.find('.noItem()'), nome)
+
     def test_loot_de_cada_bloco(self):
         for id in self.b:
             t = json.loads(le(KJ, 'data', 'apocalypse', 'loot_tables', 'blocks', id + '.json'))

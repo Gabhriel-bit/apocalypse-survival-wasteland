@@ -52,7 +52,9 @@ intSuite('clima', c => {
     intBot(c.server, 'clima', CLM.X, CLM.Y, CLM.Z)
   }])
   p.push([160, () => { v.seco = alvo(); c.igual('sem chuva os zumbis ouvem tudo', ouve(CLM.Y), 1); cmd('weather rain 20000') }])
+  var estado = q => console.info('[CLIMA] ' + q + ': chuva ' + um(c.level.getRainLevel(1) * 100) + ', trovoada ' + um(c.level.getThunderLevel(1) * 100) + ', marcada ' + dados().isRaining() + ', tempo ' + dados().getRainTime() + ', vê o céu ' + c.level.canSeeSky(onde(CLM.Y + 1)))
   p.push([120, () => {
+    estado('6 s de chuva')
     c.ok('com chuva o servidor diz que chove', c.level.isRaining() && c.level.isRainingAt(onde(CLM.Y + 1)))
     c.igual('com chuva os zumbis ouvem 25 % menos', um(ouve(CLM.Y) * 10) / 10, 0.75)
   }])
@@ -71,9 +73,11 @@ intSuite('clima', c => {
     cmd('weather thunder 20000')
   }])
   p.push([160, () => {
+    estado('8 s de tempestade')
     c.ok('a tempestade vale no servidor', !!c.level.isThundering())
     c.igual('na tempestade os zumbis ouvem 45 % menos', um(ouve(CLM.Y) * 100) / 100, 0.55)
     cmd('season set mid_winter'); cmd('weather rain 20000')
+    c.level.getChunkSource().move(INT.bots.clima)      // o jogo só acumula neve onde sabe que há um jogador, e o de teste chega por teleporte sem avisar
   }])
   p.push([800, () => {
     var n = 0, x, z
@@ -84,9 +88,9 @@ intSuite('clima', c => {
     cmd('setblock ' + CLM.X + ' ' + CLM.Y + ' ' + (CLM.Z + 3) + ' minecraft:red_bed[part=foot,facing=south]'); cmd('setblock ' + CLM.X + ' ' + CLM.Y + ' ' + (CLM.Z + 4) + ' minecraft:red_bed[part=head,facing=south]')
     intLeva(INT.bots.clima, CLM.X, CLM.Y, CLM.Z + 2); intLimpa(c.level, CLM.X, CLM.Y, CLM.Z, 20)
   }])
-  p.push([60, () => { INT.bots.clima.startSleepInBed(new INT_BlockPos(CLM.X, CLM.Y, CLM.Z + 4)); v.deitou = !!INT.bots.clima.isSleeping() }])
+  p.push([60, () => { v.cama = String(INT.bots.clima.startSleepInBed(new INT_BlockPos(CLM.X, CLM.Y, CLM.Z + 4))); v.deitou = !!INT.bots.clima.isSleeping() }])
   p.push([260, () => {
-    c.ok('deitou na cama', v.deitou)
+    c.ok('deitou na cama', v.deitou, v.cama + ', bloco ' + c.level.getBlock(CLM.X, CLM.Y, CLM.Z + 4).id + ', hora ' + c.level.getDayTime())
     c.ok('ao acordar a chuva termina', !dados().isRaining())
     intSai(c.server, 'clima')
     cmd('fill ' + (CLM.X - 7) + ' ' + (CLM.Y - 1) + ' ' + (CLM.Z - 7) + ' ' + (CLM.X + 7) + ' ' + (CLM.Y + 12) + ' ' + (CLM.Z + 7) + ' air')

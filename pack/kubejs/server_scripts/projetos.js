@@ -218,6 +218,18 @@ ServerEvents.recipes(event => {
     }).id('apocalypse:gates/ae2_cell_component_' + c[0])
   })
 
+  // ---------- Água na fogueira ----------
+  // A quest "Purified water" (Day Zero) manda ferver a garrafa na fornalha ou na fogueira, e o LSO só traz a fornalha.
+  // Mesma garrafa de água do LSO, no tempo normal de fogueira. Só água: as outras poções são o mesmo item, com outro NBT.
+  event.custom({
+    type: 'minecraft:campfire_cooking',
+    category: 'misc',
+    ingredient: { type: 'forge:partial_nbt', item: 'minecraft:potion', nbt: '{Potion:"minecraft:water"}' },
+    result: 'legendarysurvivaloverhaul:purified_water_bottle',
+    experience: 0,
+    cookingtime: 600
+  }).id('apocalypse:sobrevivencia/agua_purificada_fogueira')
+
   // ---------- Sobrevivência automatizável ----------
   // Água purificada do LSO no misturador do Create, sem calor: o carvão vegetal filtra (quest "Água automática").
   event.custom({

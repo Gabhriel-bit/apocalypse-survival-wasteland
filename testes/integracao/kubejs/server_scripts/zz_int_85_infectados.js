@@ -25,7 +25,10 @@ intSuite('infectados', c => {
   var bate = (e, altura, parte) => {
     var p = INT.bots.BotInfectado
     p.setPositionAndRotation(e.getX(), e.getY(), e.getZ() + 2, 180, Math.atan2(1.62 - altura, 2) * 180 / Math.PI)
+    p.setYaw(180); p.setPitch(Math.atan2(1.62 - altura, 2) * 180 / Math.PI)      // a linha de cima só leva a posição: sem esta o bot olha reto e acerta a cabeça
     e.invulnerableTime = 0
+    var o = p.getEyePosition(), d = p.getLookAngle()
+    c.v.mira = 'olho ' + (Number(o.y()) - Number(e.getY())).toFixed(2) + ', direção ' + [d.x(), d.y(), d.z()].map(n => Number(n).toFixed(2)).join(' ') + ', distância ' + (Number(o.z()) - Number(e.getZ())).toFixed(2) + ', corpo a ' + Number(e.yBodyRot).toFixed(0) + '°, ' + oficio(e)
     e.attack(c.level.damageSources().playerAttack(p), Number(e.getMaxHealth()) * parte)
   }
   return [
@@ -36,6 +39,12 @@ intSuite('infectados', c => {
       c.v.bebe = nasce('minecraft:zombie', 6, { IsBaby: true })
       c.v.sold = nasce('minecraft:zombie', 8, { IsBaby: false, ForgeData: { infectados_oficio: 'soldado' } })
       c.v.ruim = nasce('minecraft:zombie', 10, { IsBaby: false, ForgeData: { infectados_oficio: 'nao_existe' } })
+    }],
+    // o comando só acha o mob quando o chunk termina de ativar, e isso leva de 5 a 20 ticks ou mais
+    [10, () => {
+      c.v.voltas = (c.v.voltas || 0) + 1
+      var ache = intPerto(c.level, X, Y, Z, 14).map(e => String(e.getStringUuid()))
+      if (c.v.voltas < 20 && !c.v.z.every(e => ache.indexOf(String(e.getStringUuid())) >= 0)) c.i--
     }],
     [5, () => {
       var z = c.v.z[0], v0 = vel(z), alto = Number(z.getBbHeight())
@@ -67,8 +76,9 @@ intSuite('infectados', c => {
       c.ok('60 % da vida na cabeça mata', !z.isAlive() || Number(z.getHealth()) <= 0, vida + ' -> ' + z.getHealth())
       c.igual('e a cabeça cai', falta(z), 2)
       z = c.v.z[3]; vida = Number(z.getHealth())
-      bate(z, 1.15, 0.6)
-      c.ok('o mesmo golpe no peito não mata', z.isAlive() && Number(z.getHealth()) > 0 && Number(z.getHealth()) < vida, vida + ' -> ' + z.getHealth())
+      // a 2 blocos, mirar em 1,15 passa pelo queixo antes de chegar ao peito, porque o zumbi anda curvado; 0,90 dá sempre no tronco
+      bate(z, 0.9, 0.6)
+      c.ok('o mesmo golpe no peito não mata', z.isAlive() && Number(z.getHealth()) > 0 && Number(z.getHealth()) < vida, vida + ' -> ' + z.getHealth() + ' (' + c.v.mira + ')')
       c.igual('e nada cai', falta(z), 0)
     }],
     [1, () => {
