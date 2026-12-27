@@ -30,7 +30,7 @@ function predio(o = {}) {
     runCommandSilent: c => sons.push(c)
   }
   const srv = { players: [], persistentData: new Tag({ infest_baus: {} }) }
-  const pes = { x: 24, y: 64, z: 26, getLevel: () => level, isSpectator: () => !!o.espectador, isCreative: () => !!o.criativo, isFake: () => false, shiftKeyDown: !!o.agachado, getEyePosition: () => new P(24, 65.6, 26), setStatusMessage: t => ditos.push(String(t)) }
+  const pes = { x: 24, y: 64, z: 26, getLevel: () => level, isSpectator: () => !!o.espectador, isCreative: () => !!o.criativo, isFake: () => false, shiftKeyDown: !!o.agachado, getMainHandItem: () => ({ isEmpty: () => !o.mao }), getOffhandItem: () => ({ isEmpty: () => !o.outra }), getEyePosition: () => new P(24, 65.6, 26), setStatusMessage: t => ditos.push(String(t)) }
   srv.players.push(pes)
   const clica = (tabela = 'apocalypse:chests/casa', x = 24, mao = 'MAIN_HAND', be = new Bau(tabela)) => { nascidos.length = 0; s.dispara('BlockEvents.rightClicked', { level, server: srv, hand: mao, player: pes, block: { getEntity: () => be, getPos: () => new Proxy({}, { get: (t, k) => () => ({ getX: x, getY: 64, getZ: 24 })[k] }) } }); return nascidos.slice() }
   return { s, clica, sons, ditos, pes, erros: s.log.error }
@@ -56,9 +56,10 @@ test('nunca acordam mais do que os que faltam', () => { assert.equal(predio({ ..
 test('uma vez por baú; outro baú acorda de novo', () => { const r = predio(MUROS); assert.deepEqual([r.clica().length, r.clica().length, r.clica(undefined, 25).length], [2, 0, 2]) })
 test('sem lugar escondido não nasce ninguém e o baú abre igual', () => { const r = predio(); assert.equal(r.clica().length, 0); assert.deepEqual(r.erros, []); assert.deepEqual(r.ditos, []) })
 test('quando não acorda ninguém', () => {
-  for (const o of [{ mortos: 34 }, { mortos: 50 }, { infestado: false }, { tipo: null }, { fora: 'apocalypse:hotel_1_1' }, { dificuldade: 'PEACEFUL' }, { cliente: true }, { criativo: true }, { espectador: true }, { agachado: true }, { tampado: true }]) { const r = predio({ ...MUROS, ...o }); assert.equal(r.clica().length, 0, JSON.stringify(o)); assert.deepEqual(r.erros, []) }
+  for (const o of [{ mortos: 34 }, { mortos: 50 }, { infestado: false }, { tipo: null }, { fora: 'apocalypse:hotel_1_1' }, { dificuldade: 'PEACEFUL' }, { cliente: true }, { criativo: true }, { espectador: true }, { agachado: true, mao: true }, { agachado: true, outra: true }, { tampado: true }]) { const r = predio({ ...MUROS, ...o }); assert.equal(r.clica().length, 0, JSON.stringify(o)); assert.deepEqual(r.erros, []) }
   const r = predio(MUROS); assert.equal(r.clica('x', 24, 'OFF_HAND').length, 0); assert.equal(r.clica('x', 24, 'MAIN_HAND', {}).length, 0); assert.equal(r.clica('x', 24, 'MAIN_HAND', null).length, 0)
 })
+test('agachado de mãos vazias o baú abre, então também acorda', () => { assert.equal(predio({ ...MUROS, agachado: true }).clica().length, 2) })
 test('se o mod mudar, avisa no log e o clique segue', () => { const r = predio({ quebra: 1 }); assert.equal(r.clica().length, 0); assert.equal(r.erros.length, 1) })
 
 // ---- o aviso de prédio infestado: só dentro

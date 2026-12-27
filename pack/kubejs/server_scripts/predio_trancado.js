@@ -118,7 +118,8 @@ BlockEvents.rightClicked(event => {
   try {
     var p = event.player, bau = event.block.getEntity()
     if (bau == null || !(bau instanceof Java.loadClass('noobanidus.mods.lootr.api.blockentity.ILootBlockEntity'))) return
-    if (String(event.hand) != 'MAIN_HAND' || p.isFake() || p.isSpectator() || p.isCreative() || p.shiftKeyDown) return
+    if (String(event.hand) != 'MAIN_HAND' || p.isFake() || p.isSpectator() || p.isCreative()) return
+    if (p.shiftKeyDown && !(p.getMainHandItem().isEmpty() && p.getOffhandItem().isEmpty())) return      // agachado com algo na mão o baú não abre
     var pos = event.block.getPos(), q = ptDado(event.level, pos), c = [pos.getX(), pos.getY(), pos.getZ()], d = event.server.persistentData, k = String(event.level.getDimension()) + '|' + c.join(',')
     if (q == null || Java.loadClass('net.minecraft.world.level.block.ChestBlock').isChestBlockedAt(event.level, pos)) return
     if (!d.contains('infest_baus')) d.put('infest_baus', {})
