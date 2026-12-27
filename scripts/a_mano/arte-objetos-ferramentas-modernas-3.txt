@@ -31,10 +31,12 @@ pack/resourcepacks/Apocalypse Survival - World/assets/mekanism/textures/item/apo
 pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/iron_paxel.json
 pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/iron_paxel.png
 pack/resourcepacks/Apocalypse Survival - World/assets/mutantmonsters/models/item/hulk_hammer.json
+pack/resourcepacks/Apocalypse Survival - World/assets/mutantmonsters/models/item/hulk_hammer_in_hand.json
 pack/resourcepacks/Apocalypse Survival - World/assets/mutantmonsters/textures/item/apoc/hulk_hammer.png
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/apoc/spear.json
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/apoc/spear_gui.json
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/spear.json
+pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/models/item/spear_in_hand.json
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/textures/item/apoc/spear.png
 pack/resourcepacks/Apocalypse Survival - World/assets/rottencreatures/textures/item/apoc/spear_gui.png
 pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/models/item/wire_cutters.json
