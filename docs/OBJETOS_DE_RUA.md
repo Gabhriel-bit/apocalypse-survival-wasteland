@@ -22,3 +22,6 @@ As 208 peças retas do Lost Cities (`pack/kubejs/data/apocalypse/lostcities/part
 em mais da metade delas (barricada dos vizinhos, contêineres ou bloqueio do exército), postes, luminárias, placas, folhas e lixo.
 Um carro continua passando em todas onde passava antes. Os fios entre os postes são estendidos por
 `pack/kubejs/startup_scripts/fios_das_ruas.js`, só quando o chunk nasce, porque as peças do Lost Cities não guardam ligações.
+
+Nenhuma peça usa cerca de madeira do Minecraft como poste ou galho (`testes/py/test_postes_proprios.py`). Poste em pé é o do Immersive
+Engineering com dois isoladores; o resto é `power_pole_damaged`, `_leaning`, `_fallen`, `_stump` e `dead_tree_1` a `_3`.
