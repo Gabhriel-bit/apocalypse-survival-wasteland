@@ -27,6 +27,7 @@ function tela(idioma, mapa, livro, quests) {
     'net.minecraft.resources.ResourceLocation': function (n) { this.toString = () => n },
     'com.mojang.blaze3d.systems.RenderSystem': { enableBlend() {} },
     'dev.ftb.mods.ftbquests.net.SubmitTaskMessage': function (id) { this.sendToServer = () => enviados.push(['marca', id]) },
+    'dev.ftb.mods.ftbquests.net.ClaimAllRewardsMessage': function () { this.sendToServer = () => enviados.push(['premios']) },
     'dev.ftb.mods.ftbquests.client.ClientQuestFile': { INSTANCE: quests ? { forAllQuests: fn => quests.forEach(fn) } : null, openGui: () => enviados.push(['livro']) }
   }
   const s = vm.createContext({

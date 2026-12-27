@@ -66,7 +66,7 @@ test('as chaves do livro viram texto no idioma do jogador; texto escrito fica ig
 test('um objetivo só, com as contas do livro', () => {
   const t = tela('en_us').quadro(DADOS, 'now').textos
   assert.equal(t.filter(x => x === 'First steel').length, 1)
-  for (const x of ['12/12', '5/16', '6/20', 'Chapter 3: Steel and Oil', '3 rewards waiting']) assert.ok(t.includes(x), x)
+  for (const x of ['12/12', '5/16', '6/20', 'Chapter 3: Steel and Oil', 'Take 3 rewards']) assert.ok(t.includes(x), x)
 })
 
 test('"Done" aparece só com o capítulo inteiro, e todo nome de capítulo fica à vista', () => {
@@ -104,6 +104,31 @@ test('a tarefa de marcar é um botão na aba Now: manda o id uma vez e, feita, d
     assert.deepEqual(p.enviados.filter(e => e[0] === 'marca'), [])
     const q = tela(l); q.quadro(obj(0, 1), 'now'); q.clica(op[2] + 2, op[3] + 4)      // livro ainda não chegou: não há o que mandar
     assert.deepEqual(q.enviados.filter(e => e[0] === 'marca'), []); assert.deepEqual(q.erros.concat(p.erros), [])
+  }
+})
+
+test('os prêmios se pegam com um clique; se a conta não baixa, o clique seguinte abre o livro', () => {
+  const p = tela('en_us'), clica = n => { const r = p.quadro(com({ premios: n }), 'now'), op = r.ops.find(o => o[0] === 't' && /^Take /.test(o[1])); if (op) p.clica(op[2] + 2, op[3] + 4); return !!op }
+  const passa = () => { p.s.TBC.premio = 0 }
+  clica(3); assert.equal(p.s.TBC.pedido, 0); clica(3)
+  assert.deepEqual(p.enviados, [['premios']], 'dois cliques seguidos mandam um pedido')
+  passa(); clica(3); assert.deepEqual(p.enviados, [['premios'], ['livro']])
+  passa(); clica(3); assert.deepEqual(p.enviados.at(-1), ['premios'])
+  assert.equal(clica(0), false, 'sem prêmio não há botão')
+  passa(); p.enviados.length = 0; clica(3); assert.deepEqual(p.enviados, [['premios']], 'prêmio novo, com a mesma conta de antes')
+  assert.deepEqual(p.erros, [])
+})
+
+test('as primeiras tarefas cabem inteiras na aba Now, com as tarefas embaixo', () => {
+  for (const l of IDIOMAS) {
+    const t = JSON.parse(fs.readFileSync(path.join(KUBE, 'assets/apocalypse/lang', l + '.json'), 'utf8')), p = tela(l)
+    for (const k of ['bancada', 'pedra', 'ferro', 'ferramentas', 'armadura', 'escudo', 'abrigo', 'bandagem', 'cantil', 'agua']) {
+      const desc = t['apocalypse.quest.dia_zero.' + k + '.desc']
+      const r = p.quadro(com({ obj: { id: 'A', t: t['apocalypse.quest.dia_zero.' + k + '.title'], desc, cap: 0, tarefas: [1, 2].map(i => ({ id: 'T' + i, t: 'Tarefa ' + i, tem: 0, max: 1 })) } }), 'now')
+      assert.deepEqual(r.fora, [], l + ' ' + k)
+      assert.ok(r.textos.join(' ').includes(desc), l + ' ' + k + ': texto cortado')
+      assert.ok(r.textos.includes('Tarefa 2'), l + ' ' + k + ': tarefa fora da tela')
+    }
   }
 })
 
