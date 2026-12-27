@@ -174,7 +174,7 @@ function carrega(arquivos, opcoes) {
   const classes = {}
   const texto = t => {
     const o = { t: String(t), append: x => { o.t += String(x); return o }, toString: () => o.t }
-    ;['red', 'aqua', 'green', 'yellow', 'gray', 'gold', 'white', 'bold'].forEach(c => { o[c] = () => o })
+    ;['red', 'aqua', 'green', 'yellow', 'gray', 'darkGray', 'gold', 'white', 'bold'].forEach(c => { o[c] = () => o })
     return o
   }
   const grupo = nome => new Proxy({}, {

@@ -53,6 +53,23 @@ class GuiaDeCampo(unittest.TestCase):
                 for p in e['pages']:
                     self.assertNotRegex(p.get('text', ''), r'[{}]|\*\*|\]\(', '%s %s' % (i, nome))
 
+    def test_porcento_dobrado(self):
+        """O livro é i18n: o jogo passa nome, título e texto pelo formatador, e um % sozinho vira "Format error:" no alto da página."""
+        self.assertTrue(le(LIVRO, 'book.json')['i18n'])
+
+        def textos(x):
+            if isinstance(x, dict):
+                x = list(x.values())
+            return [x] if isinstance(x, str) else [t for y in x for t in textos(y)] if isinstance(x, list) else []
+        vistos = 0
+        for i in IDIOMAS:
+            lang = le(PACK, 'kubejs', 'assets', 'apocalypse_guia', 'lang', i + '.json')
+            for nome, e in [('lang', lang), *arquivos(i, 'categories').items(), *arquivos(i, 'entries').items()]:
+                for t in textos(e):
+                    vistos += t.count('%%')
+                    self.assertNotIn('%', t.replace('%%', ''), '%s %s: %s' % (i, nome, t))
+        self.assertTrue(vistos)
+
     def test_primeira_quest_entrega_o_livro(self):
         with open(os.path.join(PACK, 'config', 'ftbquests', 'quests', 'chapters', 'dia_zero.snbt'), encoding='utf-8') as f:
             t = f.read()
@@ -86,7 +103,7 @@ def receitas(tipo):
 
 
 def limpo(texto):
-    return re.sub(r'\$\([^)]*\)', ' ', texto)
+    return re.sub(r'\$\([^)]*\)', ' ', texto).replace('%%', '%')
 
 
 def paginas(idioma):
