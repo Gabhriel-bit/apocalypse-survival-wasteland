@@ -20,4 +20,5 @@ Escreva primeiro a prova que falha com o erro. Depois corrija e veja a prova pas
 
 - Um arquivo por tema: `unit/<tema>.test.js` ou `py/test_<tema>.py`. O comando acha sozinho.
 - No KubeJS várias coisas quebram só no jogo, porque ele usa o Rhino e não o Node. Passar aqui não garante que passe lá.
+- `unit/historia_ciclo.test.js` roda os scripts da história no Rhino do pack, com jogadores em Java. Precisa de Java e do Rhino em `tools/jarcache` ou numa pasta de teste; `APOC_FERRAMENTAS` aponta para outra worktree que os tenha. Sem eles, essa prova é pulada e a mesma verificação roda só no Node.
 - O `pack/index.toml` só fica certo depois do `packwiz refresh`, no fechamento da versão. Por isso ele só é conferido com `--indice`.
