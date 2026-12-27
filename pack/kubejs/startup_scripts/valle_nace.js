@@ -1,6 +1,7 @@
 // Un mundo nuevo elige su punto de inicio antes de generar el primer chunk. Ese es el único momento en que Larkin puede reservarse entera (server_scripts/valle_datos.js, vdNace).
 // Solo pasa una vez en la vida del mundo. Si algo falla, el mundo nace como siempre.
 ForgeEvents.onEvent('net.minecraftforge.event.level.LevelEvent$CreateSpawnPosition', event => {
+  global.mundoNace = true                                         // server_scripts/inicio_seguro.js corrige el punto cuando ya hay terreno
   try {
     var lv = event.getLevel(), p = global.valleNace ? global.valleNace(lv) : null
     if (!p) return
