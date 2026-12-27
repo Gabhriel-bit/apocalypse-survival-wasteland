@@ -25,6 +25,7 @@ intSuite('infectados', c => {
   var bate = (e, altura, parte) => {
     var p = INT.bots.BotInfectado
     p.setPositionAndRotation(e.getX(), e.getY(), e.getZ() + 2, 180, Math.atan2(1.62 - altura, 2) * 180 / Math.PI)
+    p.setYaw(180); p.setPitch(Math.atan2(1.62 - altura, 2) * 180 / Math.PI)      // a linha de cima só leva a posição: sem esta o bot olha reto e acerta a cabeça
     e.invulnerableTime = 0
     e.attack(c.level.damageSources().playerAttack(p), Number(e.getMaxHealth()) * parte)
   }
@@ -36,6 +37,12 @@ intSuite('infectados', c => {
       c.v.bebe = nasce('minecraft:zombie', 6, { IsBaby: true })
       c.v.sold = nasce('minecraft:zombie', 8, { IsBaby: false, ForgeData: { infectados_oficio: 'soldado' } })
       c.v.ruim = nasce('minecraft:zombie', 10, { IsBaby: false, ForgeData: { infectados_oficio: 'nao_existe' } })
+    }],
+    // o comando só acha o mob quando o chunk termina de ativar, e isso leva de 5 a 20 ticks ou mais
+    [10, () => {
+      c.v.voltas = (c.v.voltas || 0) + 1
+      var ache = intPerto(c.level, X, Y, Z, 14).map(e => String(e.getStringUuid()))
+      if (c.v.voltas < 20 && !c.v.z.every(e => ache.indexOf(String(e.getStringUuid())) >= 0)) c.i--
     }],
     [5, () => {
       var z = c.v.z[0], v0 = vel(z), alto = Number(z.getBbHeight())
