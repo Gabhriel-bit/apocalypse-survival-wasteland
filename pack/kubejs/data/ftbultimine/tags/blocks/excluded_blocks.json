@@ -50,6 +50,50 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_acrate_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_acrate_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_arcadegame",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_arcadegame_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_arcadegame_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_arcadegame_4",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_arcadegame_5",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_atm",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_atm_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_bed",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_cart_2",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_classroomdesk",
    "required": false
   },
@@ -62,6 +106,10 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_desk_3",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_electricoven",
    "required": false
   },
@@ -70,7 +118,31 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_foodstand_1",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_foodstand_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_foodstand_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_freezer",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_gasstation",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_generator",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_hangingclothes",
    "required": false
   },
   {
@@ -86,11 +158,31 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_popcornpopper",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_printer",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_publictelephone",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_shopping_cart",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_sofa",
    "required": false
   },
   {
    "id": "apocalypse:searched_sofa_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_stroller",
    "required": false
   },
   {
@@ -102,7 +194,31 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_vendingmachine",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_vendingmachine_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_vendingmachine_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_vendingmachine_4",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_washingmachine",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_waterdispenser",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_weaponbox",
    "required": false
   },
   {
@@ -114,6 +230,14 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:acrate_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:acrate_3",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:airconditioning",
    "required": false
   },
@@ -122,11 +246,115 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:ambulance_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:ambulance_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:ambulance_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:arcadegame",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:arcadegame_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:arcadegame_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:arcadegame_4",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:arcadegame_5",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:atm",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:atm_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:bed",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:bench",
    "required": false
   },
   {
+   "id": "doomsday_decoration:black_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:black_jeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:blackpickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:blackstationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:blackvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:blackvan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:blue_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:blue_jeep_2",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:bluecurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:bluepickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:bluestationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:bluevan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:bluevan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:brown_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:brown_jeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:brownpickuptruck",
    "required": false
   },
   {
@@ -139,6 +367,10 @@
   },
   {
    "id": "doomsday_decoration:cabinet_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:cart_2",
    "required": false
   },
   {
@@ -186,11 +418,131 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:desk_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discard_bluevan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discard_bluevan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discard_redvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discard_redvan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discard_white_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discard_white_jeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackcar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackcar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackjeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackjeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackpickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackstationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardblackvan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbluecar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbluecar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbluejeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbluejeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbluepickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbluestationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbrownjeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbrownjeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardbrownpickuptruck",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:discardgreencar_1",
    "required": false
   },
   {
    "id": "doomsday_decoration:discardgreencar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreenjeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreenjeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreenpickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreenstationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreenvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreenvan_2",
    "required": false
   },
   {
@@ -202,11 +554,55 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:discardgreyjeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreyjeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreypickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreystationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreyvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreyvan_2",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:discardkhakicar_1",
    "required": false
   },
   {
    "id": "doomsday_decoration:discardkhakicar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardkhakistationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardpolicecar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardpolicecar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardpolicecar_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardpolicecar_4",
    "required": false
   },
   {
@@ -218,11 +614,51 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:discardredjeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardredjeep_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardredpickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardredstationwagon",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:discardwhitecar_1",
    "required": false
   },
   {
    "id": "doomsday_decoration:discardwhitecar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardwhitepickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardwhitestationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardwhitevan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardwhitevan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardyellowvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardyellowvan_2",
    "required": false
   },
   {
@@ -238,6 +674,22 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:foodstand_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:foodstand_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:foodstand_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:freezer",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:fridge",
    "required": false
   },
@@ -246,7 +698,91 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:front_blue_sedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:frontblacksedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:frontgraysedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:frontgreensedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:frontkhakisedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:frontredsedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:frontwhitesedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:gasstation",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:generator",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:goodsshelves",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:goodsshelves_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:goodsshelves_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:goodsshelves_4",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:goodsshelves_5",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:goodsshelves_6",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:green_hummer_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:green_hummer_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:green_hummer_5",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:green_hummer_7",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:green_hummer_9",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:green_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:green_jeep_2",
    "required": false
   },
   {
@@ -254,11 +790,79 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:greenpickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greentravelcar",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greenvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greenvan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:grey_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:grey_jeep_2",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:greycurtains",
    "required": false
   },
   {
+   "id": "doomsday_decoration:greypickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greyvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greyvan_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greywagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:hangingclothes",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:insulationcabinet",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:khaki_hummer_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:khaki_hummer_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:khaki_hummer_5",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:khaki_hummer_7",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:khaki_hummer_9",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:khakistationwagon",
    "required": false
   },
   {
@@ -314,11 +918,91 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:policecar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:policecar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:policecar_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:policecar_4",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:popcornpopper",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:printer",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:publictelephone",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:radiator",
    "required": false
   },
   {
+   "id": "doomsday_decoration:rear_blue_sedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:rearblacksedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:reargraysedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:reargreensedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:rearkhakisedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:rearredsedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:rearwhitesedan",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:red_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:red_jeep_2",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:redcurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:redpickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:redstationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:redvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:redvan_2",
    "required": false
   },
   {
@@ -338,6 +1022,10 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:shopping_cart",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:sofa",
    "required": false
   },
@@ -350,7 +1038,19 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:stroller",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:table",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:taxi_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:taxi_2",
    "required": false
   },
   {
@@ -366,6 +1066,22 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:vendingmachine",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:vendingmachine_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:vendingmachine_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:vendingmachine_4",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:videorecorder",
    "required": false
   },
@@ -378,7 +1094,75 @@
    "required": false
   },
   {
+   "id": "doomsday_decoration:waterdispenser",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:weapon_rack",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:weapon_rack_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:weapon_rack_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:weapon_rack_4",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:weaponbox",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:white_hummer_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:white_hummer_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:white_hummer_5",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:white_hummer_7",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:white_hummer_9",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:white_jeep_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:white_jeep_2",
+   "required": false
+  },
+  {
    "id": "doomsday_decoration:whitecurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:whitepickuptruck",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:whitestationwagon",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:whitevan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:whitevan_2",
    "required": false
   },
   {
@@ -407,6 +1191,14 @@
   },
   {
    "id": "doomsday_decoration:yellowcurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:yellowvan_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:yellowvan_2",
    "required": false
   }
  ]

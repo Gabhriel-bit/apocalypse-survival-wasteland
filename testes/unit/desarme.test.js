@@ -115,3 +115,9 @@ test('todo móvel fica fora da quebra em cadeia', o, () => {
   const l = new Set(JSON.parse(LE(path.join(D, 'data/ftbultimine/tags/blocks/excluded_blocks.json'))).values.map(v => v.id))
   for (const i in mundo().g.ROTO.DE) if (!i.startsWith('minecraft:')) assert.ok(l.has(i), i)
 })
+test('carros, máquinas e geladeiras de loja também se desmontam, cada metade com o seu resto', o, () => {
+  const g = mundo().g
+  assert.deepEqual(['blue_jeep_1', 'blue_jeep_2', 'policecar_1', 'freezer', 'vendingmachine', 'goodsshelves_3', 'atm'].map(i => g.DES.resto(DD + i)), ['stripped_car_1', 'stripped_car_2', 'stripped_car_1', 'wrecked_fridge', 'wrecked_fridge', 'wrecked_shelf', 'wrecked_machine'])
+  for (const t in g.DESARME.TIPO) assert.ok(g.DESARME.DA[g.DESARME.TIPO[t]], t)
+  for (const i of ['bodybag', 'safe', 'packed_bag']) assert.equal(g.DES.resto(DD + i) || g.DES.resto('apocalypse:' + i), null, i)
+})

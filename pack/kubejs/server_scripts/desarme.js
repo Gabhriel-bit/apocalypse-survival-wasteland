@@ -10,6 +10,8 @@
 (() => {
   const D = global.DESARME, RO = global.ROTO, ABRE = global.REGISTRO && global.REGISTRO.ABRE
   if (!RO || !ABRE) { console.warn('[desarme] falta ' + (RO ? 'registro_datos.js' : 'ruina_moveis.js') + ': móveis quebram como antes'); return }
+  // o que se revista e não está na lista dos restos usa o do seu tipo: carros, geladeiras de loja, máquinas
+  for (var idRev in global.REGISTRO.TIPO) if (!RO.DE[idRev] && D.TIPO[global.REGISTRO.TIPO[idRev]]) RO.DE[idRev] = D.TIPO[global.REGISTRO.TIPO[idRev]]
   // o móvel revistado deixa o mesmo resto que o fechado
   Object.keys(RO.DE).forEach(i => { if (ABRE[i] && !RO.DE[ABRE[i]]) RO.DE[ABRE[i]] = RO.DE[i] })
   const TFTB = (() => { try { return Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI') } catch (e) { return null } })()
