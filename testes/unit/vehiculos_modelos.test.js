@@ -14,6 +14,14 @@ test('as 16 cores de cada carroceria do mod de carros têm desenho', () => {
   const C = 'white black blue brown cyan gray green light_blue light_gray lime magenta orange pink purple red yellow'.split(' ')
   for (const k of ['car:suv', 'car:sport', 'car:transporter']) assert.deepEqual(C.filter(c => !V.G.VEHICULOS_INSTALADOS[k].colores[c]), [], k)
 })
+test('as carrocerias de madeira também mudam: a pequena é o sedã, a grande a caminhonete, no tom da madeira', () => {
+  const c = carrega(['startup_scripts/vehiculos_instalados_tabla.js', 'startup_scripts/vehiculos_instalados.js'], {}).c, cor = id => c.veiColor({ getItem: () => ({ id }) }), tons = new Set()
+  for (const m of ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'crimson', 'warped']) {
+    const p = cor(`car:${m}_body`), g = cor(`car:big_${m}_body`); assert.equal(p[0], 'car:sport', m); assert.equal(g[0], 'car:suv', m); assert.deepEqual([...p[2]], [...g[2]], m); tons.add([...p[2]].join())
+  }
+  assert.equal(tons.size, 8, 'cada madeira tem o seu tom')
+  assert.equal(cor('car:red_sport_body')[1], 'red'); assert.equal(cor('car:light_blue_transporter_body')[0], 'car:transporter'); for (const id of ['car:wheel', 'car:tank', 'car:maple_body', 'minecraft:oak_log']) assert.equal(cor(id), null, id)
+})
 test('o modelo e a textura só são citados pelo id', () => {
   assert.deepEqual(JSON.parse(le('assets/kubejs/models/item/motorcycle_frame.json')), { parent: 'doomsday_decoration:item/motorcycle' })
   for (const k in V.G.VEHICULOS_INSTALADOS) { const T = V.G.VEHICULOS_INSTALADOS[k]; assert.equal(T.mod, 'doomsday_decoration', k); for (const m of T.mitades) assert.ok(/^custom\/\w+$/.test(m.modelo) && /^block\/[\w{}]+$/.test(m.textura), k) }
@@ -66,4 +74,8 @@ test('as peças chegam do servidor depois do carro: no quadro seguinte já é o 
   const corpo = { isEmpty: () => false, getItem: () => ({ id: 'car:green_suv_body' }) }, of = [0, 1].map(() => ({ setComponent() {} }))
   const ent = { getType: () => 'car:car', getId: () => 7, getModels: () => ({ isEmpty: () => true }), getPlayerOffsets: () => of, getPartInventory: () => ({ getContainerSize: () => 3, getItem: k => pecas[k] || vazio }) }
   assert.equal(c.veiCual(ent), null); pecas[1] = corpo; assert.equal(c.veiCual(ent)[0], 'car:suv')
+})
+
+test('o desenho de uma vez só pula apenas caras que existem, e nunca a maior parte de um modelo', () => {
+  for (const k in V.G.VEHICULOS_INSTALADOS) for (const m of V.G.VEHICULOS_INSTALADOS[k].mitades) { const o = m.ocultas; assert.ok(o.length > 0 && o.length < m.cajas * 3, m.modelo); assert.equal(new Set(o).size, o.length, m.modelo); assert.ok(o.every(n => Number.isInteger(n) && n >= 0 && n < m.cajas * 6), m.modelo) }
 })
