@@ -3,7 +3,7 @@
 // Quem escolhe não sai do lugar no mundo: atrás da imagem o corpo continua parado e protegido pelo servidor.
 // A / D, setas ou roda: trocar de assento. ENTER ou clique: escolher. ESC: sem caminhadas (mas é preciso escolher).
 
-const CBUS = { de: -1, a: -1, t0: 0, gestos: {}, luz: undefined, elige: null, quieta: false, tarde: false, tomados: {}, datos: null, prestados: null, zonas: [], sale: 0, listo: 0, pro: false, items: {}, hecho: '', cola: -9 }
+const CBUS = { de: -1, a: -1, t0: 0, gestos: {}, luz: undefined, elige: null, quieta: false, tarde: false, tomados: {}, datos: null, prestados: null, calidad: 1, lentos: 0, volvio: false, zonas: [], sale: 0, listo: 0, pro: false, items: {}, hecho: '', cola: -9 }
 const CBUS_COR = { papel: 0xF6D6CBAC, tinta: 0x26221E, medio: 0x463E34, gris: 0x685E4E, rojo: 0x8E281E, claro: 0xF2ECDC, raya: 0xFF968A70 }
 
 const CINE_OMNIBUS = {
@@ -12,11 +12,11 @@ const CINE_OMNIBUS = {
   tecla: (k, baja) => { if (CBUS.pro) cpTecla(k, baja); else if (baja) cbTecla(k) }, clic: (x, y) => cbClic(x, y), rueda: d => cbVa(d > 0 ? -1 : 1), luego: 'cine.seventh_night.five_thirty.waiting', real: () => cdReal(), salto: () => cbSalto(), paso: t => cbPaso(t)
 }
 function cbCarga() {
-  CBUS.de = -1; CBUS.a = -1; CBUS.t0 = 0; CBUS.gestos = {}; CBUS.luz = undefined; CBUS.elige = null; CBUS.zonas = []; CBUS.sale = 0; CBUS.listo = 0; CBUS.hecho = ''; CBUS.cola = -9; CBUS.pro = false; CBUS.suena = false
+  CBUS.de = -1; CBUS.a = -1; CBUS.t0 = 0; CBUS.gestos = {}; CBUS.luz = undefined; CBUS.elige = null; CBUS.zonas = []; CBUS.sale = 0; CBUS.listo = 0; CBUS.hecho = ''; CBUS.cola = -9; CBUS.pro = false; CBUS.suena = false; CBUS.antes = undefined; CBUS.lentos = 0; CBUS.volvio = false
   CBUS.quieta = global.CINE_QUIETA === true; CDES.on = false; CPRO.suelta = false
   if (CBUS.datos == null) { CBUS.datos = {}; cineLee('bus_personajes').forEach(p => { CBUS.datos[p.id] = p }) }
   if (CINEA.min) return
-  cinePide('omnibus'); cinePide('omnibus_vidrio', true)
+  cinePide('omnibus'); cinePide('omnibus_vidrio', true); cinePide('omnibus_cosas', true); cinePide('omnibus_polvo', true); cinePideTex('omnibus_cosas'); cinePideTex('omnibus_carteles'); cbPideCosas()
   BUSG.ids.concat(['odell']).forEach(id => cbPideGente('bus_' + id))
 }
 // uma pessoa: sobe uma vez; os dois ossos de cada ponto vão em UV2 e o peso na cor
@@ -44,6 +44,35 @@ function cbPrestados(n) {
   CINED.malla[n + '_pack'] = cineSube(b)
   console.info('[Cine] ' + n + ': ' + Object.keys(fuera).length + ' objetos del pack, ' + t.length / 4 + ' caras')
   return fuera
+}
+// malas, mochila, urso, jornal, rádio e xícara: o modelo do mod instalado, posto no lugar (bus_cosas.json). O que não existir não se desenha
+function cbPideCosas() {
+  if (CINED.malla.cosas_pack !== undefined) return
+  CINED.malla.cosas_pack = null
+  CINED.fila.push(function () {
+    var t = [], n = 0
+    cineLee('bus_cosas').forEach(o => { try { var ps = cineDelPack(o); if (ps != null) { n++; ps.forEach(p => { t.push([p, o.corre]) }) } } catch (e) { global.cineErro('objeto del pack ' + o.id, e) } })
+    if (t.length == 0) return true
+    var b = cineBuilder(t.length)
+    t.forEach(q => { var p = q[0], c = p[5]; b.vertex(p[0], p[1], p[2]).color(q[1], ((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255).uv(p[3], p[4]).uv2(0, 0).endVertex() })
+    CINED.malla.cosas_pack = cineSube(b)
+    console.info('[Cine] omnibus: ' + n + ' cosas del pack, ' + t.length / 4 + ' caras')
+    return true
+  })
+}
+// PC fraco: se, com a janela na frente, a imagem não chega a 28 quadros por segundo durante dois segundos, passa à versão leve.
+// Ao entrar, o mundo recém-aberto freia qualquer PC: aí espera oito segundos, a não ser que não chegue nem a 15. Aconteceu no jogo com uma placa forte.
+// Se depois sobra potência, volta à máxima uma única vez, e só enquanto se anda de um assento a outro.
+function cbMideCalidad() {
+  var t = cbReloj(), f = Client.getFps()
+  if (CINEA.debug != null || !Client.isWindowActive() || t < 3) { CBUS.lentos = 0; return }
+  if (CBUS.calidad == 1) {
+    CBUS.lentos = f >= 28 ? 0 : CBUS.lentos + (t < 15 && f >= 15 ? 1 : 4)
+    if (CBUS.lentos >= 160) { CBUS.calidad = 0; CBUS.lentos = 0; console.info('[Cine] omnibus: version liviana') }
+  } else if (!CBUS.volvio) {
+    CBUS.lentos = f >= 55 ? CBUS.lentos + 1 : 0
+    if (CBUS.lentos >= 60 && CBUS.a >= 0 && !cbLlego(t)) { CBUS.calidad = 1; CBUS.lentos = 0; CBUS.volvio = true; console.info('[Cine] omnibus: version maxima') }
+  }
 }
 // a pessoa e o que ela tem na mão, com a mesma animação
 function cbDibuja(n, m, vp, sh) {
@@ -73,6 +102,7 @@ function cbReloj() { return cTempo() - CBUS.listo }
 function cbLlego(t) { return CBUS.a >= 0 && t - CBUS.t0 >= (CBUS.quieta || CBUS.de == CBUS.a ? 0 : busDura(CBUS.de, CBUS.a)) }
 function cbIr(i, t) {
   if (CBUS.a >= 0 && CBUS.gestos[CBUS.a]) CBUS.gestos[CBUS.a].fin = t + (CBUS.quieta ? 0 : 0.2)
+  CBUS.antes = { de: CBUS.de, a: CBUS.a, t0: CBUS.t0 }      // para soltar sem salto uma olhada pela janela
   CBUS.de = CBUS.a; CBUS.a = i; CBUS.t0 = t; CBUS.hecho = ''
 }
 function cbVa(d) {
@@ -106,6 +136,7 @@ function cbPaso() {
     if (CDES.on) { if (cdPaso()) CINEA.sai = Date.now() } else { if (!CINEA.min) global.cineCarga(8); if (cpPaso()) cdEmpieza() }
     return
   }
+  cbMideCalidad()
   var t = cbReloj()
   if (!CBUS.suena && global.CINE.muda) {        // antes de o mundo ficar em pausa: o motor pararia junto
     CBUS.suena = true; cbToca('bus_1', true, true) }
@@ -129,7 +160,7 @@ function cbEstado() {
   if (CDES.on) return cdEstado()
   var t = CBUS.listo == 0 ? 0 : cbReloj(), g = {}
   Object.keys(CBUS.gestos).forEach(i => { g[i] = CBUS.gestos[i] })
-  var e = global.busEstado({ t: t, de: CBUS.de, a: CBUS.a, t0: CBUS.t0, gestos: g, aire: 1, sujetaLuz: CBUS.luz, quieta: CBUS.quieta && CBUS.a >= 0, elige: CBUS.elige == null || CBUS.quieta ? undefined : CBUS.elige })
+  var e = global.busEstado({ t: t, de: CBUS.de, a: CBUS.a, t0: CBUS.t0, antes: CBUS.antes, gestos: g, aire: 1, sujetaLuz: CBUS.luz, calidad: CBUS.calidad, quieta: CBUS.quieta && CBUS.a >= 0, elige: CBUS.elige == null || CBUS.quieta ? undefined : CBUS.elige })
   e.fundido *= cSua(0, 0.9, t) * (CBUS.quieta && CBUS.elige != null ? 1 - cSua(0, 0.5, t - CBUS.elige.t0) : 1)
   return e
 }
@@ -141,11 +172,12 @@ function cbPinta(g, e, w, h) {
   var clave = CBUS.quieta && CBUS.a >= 0 ? CBUS.a + ':' + w + 'x' + h + ':' + (CBUS.gestos[CBUS.a] && cbReloj() - CBUS.gestos[CBUS.a].t0 > BUSG.GESTO ? 1 : 0) : ''
   if (clave != '' && clave == CBUS.hecho && CINED.rt != null) return
   CBUS.hecho = clave
-  var RS = CineJ.RS, sh = global.CINE.cabina, RT = cineAlvo('rt', w * CINED.escala, h * CINED.escala, true), vp = cineVP(e, w / h), id = new CineJ.M4(), luz = e.lectura, tub = e.tubos, tex = (i, n) => RS.setShaderTexture(i, cineRL('textures/cine/' + n + '.png'))
+  var RS = CineJ.RS, sh = global.CINE.cabina, esc = CBUS.calidad == 0 ? 1 : CINED.escala, RT = cineAlvo('rt', w * esc, h * esc, true), vp = cineVP(e, w / h), id = new CineJ.M4(), luz = e.lectura, tub = e.tubos, tex = (i, n) => RS.setShaderTexture(i, cineRL('textures/cine/' + n + '.png'))
   RT.setClearColor(0, 0, 0, 0); RT.clear(false); RT.bindWrite(true)
   cineU(sh, 'Camara', e.cam[0], e.cam[1], e.cam[2], e.expo)
   cineU(sh, 'Paso', e.paso[0], e.paso[1], e.paso[2], e.paso[3]); cineU(sh, 'Foco', e.foco[0], e.foco[1], e.foco[2], e.foco[3])
-  tex(0, 'omnibus'); tex(1, 'omnibus_luz'); tex(2, 'bus_odell_anim')
+  cineU(sh, 'Vida', e.vida[0], e.vida[1], e.vida[2], e.vida[3]); cineU(sh, 'Auto', e.auto[0], e.auto[1], e.auto[2], e.auto[3]); cineU(sh, 'Fuera', e.fuera[0], e.fuera[1], e.fuera[2], e.fuera[3])
+  tex(0, 'omnibus'); tex(1, 'omnibus_luz'); tex(2, 'omnibus_carteles')
   RS.disableDepthTest(); RS.depthMask(false); cineU(sh, 'Modo', 2, e.ruta, luz, tub)
   cineCubo().bind(); CINED.cubo.drawWithShader(new CineJ.M4().translation(e.cam[0], e.cam[1], e.cam[2]), vp, sh)
   RS.depthMask(true); RS.enableDepthTest(); RS.depthFunc(515)
@@ -155,9 +187,18 @@ function cbPinta(g, e, w, h) {
     var n = 'bus_' + q.id, m = CINED.malla[n], c = CINED.modelo[n + '_clips']
     if (m == null || !c) return
     c = c.clips
-    cineU(sh, 'Anim', cbFila(c[q.clip], q.t), q.desde ? cbFila(c[q.desde[0]], q.desde[1]) : 0, q.mezcla === undefined ? 1 : q.mezcla, 0)
+    cineU(sh, 'Anim', cbFila(c[q.clip], q.t), q.desde ? cbFila(c[q.desde[0]], q.desde[1]) : 0, q.mezcla === undefined ? 1 : q.mezcla, q.inclina || 0)
+    cineU(sh, 'Cabe', q.cabe[0], q.cabe[1], q.cabe[2], q.cabe[3])
     cbDibuja(n, new CineJ.M4().translation(q.p[0], q.p[1], q.p[2]).rotateY(q.giro * CINE_RAD), vp, sh)
   })
+  // o que está solto: papéis, correias e os objetos do pack
+  cineU(sh, 'Modo', 8, e.ruta, luz, tub); cineU(sh, 'Anim', 0, e.cuelga[1], 1, e.cuelga[0])
+  tex(0, 'omnibus_cosas'); CINED.malla.omnibus_cosas.bind(); CINED.malla.omnibus_cosas.drawWithShader(id, vp, sh)
+  if (CINED.malla.cosas_pack) { RS.setShaderTexture(0, CINE_ATLAS); CINED.malla.cosas_pack.bind(); CINED.malla.cosas_pack.drawWithShader(id, vp, sh) }
+  if (e.vida[1] > 0.5) {      // poeira na luz: soma por cima do que já está
+    cineU(sh, 'Modo', 7, e.ruta, luz, tub)
+    cineMezcla(() => { RS.depthMask(false); CineJ.GL30.glBlendFuncSeparate(1, 1, 0, 1); CINED.malla.omnibus_polvo.bind(); CINED.malla.omnibus_polvo.drawWithShader(id, vp, sh); RS.depthMask(true) })
+  }
   cineU(sh, 'Modo', 4, e.ruta, luz, tub)
   cineMezcla(() => { CINED.malla.omnibus_vidrio.bind(); CINED.malla.omnibus_vidrio.drawWithShader(id, vp, sh) })
   CineJ.VB.unbind(); RS.disableDepthTest()
@@ -255,5 +296,6 @@ NetworkEvents.dataReceived(global.CINE.CANAL, event => {
 global.cineTarde = v => { CBUS.tarde = v }
 // para os vídeos: vai direto a outro assento, contando a partir do atual
 global.cbSalta = d => { CBUS.salta = (CBUS.salta || 0) + d }
+global.cbDato = () => CBUS        // só para os roteiros de prova
 global.cbMide = () => ({ a: CBUS.a, quieta: CBUS.quieta, listo: CBUS.listo, elige: CBUS.elige, tomados: CBUS.tomados, pro: CBUS.pro ? cpTempo() : -1, des: CDES.on ? cdTempo() : -1, des0: CDES.t0 })
 CINE_CENAS.bus = () => CINE_OMNIBUS

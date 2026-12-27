@@ -1,6 +1,6 @@
 // priority: 50
 // La ruta 9 y los demás caminos, puestos en el terreno por donde el papel los dibuja. Se hacen al acercarse alguien, una sola vez por chunk y solo donde nadie construyó.
-var VR = { cerca: null, hechas: {}, cola: [], tarea: null, hechos: 0, sucio: false, n: 0 }
+var VR = { cerca: null, hechas: {}, cola: [], obras: [], tarea: null, hechos: 0, sucio: false, n: 0 }
 var VR_Pos = Java.loadClass('net.minecraft.core.BlockPos'), VR_Tipo = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 var VR_BL = Java.loadClass('net.minecraft.world.level.block.Block')
 var VR_Lee = Java.loadClass('net.minecraft.commands.arguments.blocks.BlockStateParser'), VR_Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
@@ -33,12 +33,32 @@ function vrPuesto(lv, c, n) {
   vrUne(lv, l); vrLetrero(lv, en(-5, 5, 1), ex ? 4 : 8, ['CHECKPOINT ' + n, 'STOP. ENGINE OFF.', 'HANDS WHERE', 'WE SEE THEM'])
 }
 function vrLetrero(lv, p, giro, t) { lv.getServer().runCommandSilent('setblock ' + p.getX() + ' ' + p.getY() + ' ' + p.getZ() + ' ' + APO_OBJETOS.cartel_ruta + '[rotation=' + giro + "]{front_text:{color:\"white\",messages:[" + t.map(s => "'{\"text\":\"" + s + "\"}'").join(',') + ']}}') }
+// Un hallazgo: se empareja el suelo a la altura de la ruta, con la orilla en rampa, y se pone la plantilla. La calzada queda como está, salvo un escalón. De a pocas columnas por vez
+function vrHallazgo(lv, q) {
+  var i = 0, n = 22 * 19, y = q[5], tierra = ['grass_block', 'podzol', 'coarse_dirt', 'dirt', 'moss_block'].map(b => vrBloque('minecraft:' + b)), aire = vrBloque('minecraft:air'), ruta = VR_PISO.concat(['coarse_dirt', 'yellow_terracotta']).map(b => vrBloque('minecraft:' + b)), mira = true
+  return () => {
+    if (mira) { mira = false; for (var c = 0; c < 9; c++) { var e = vhEn(q, (c % 3) * 7 + 1, Math.floor(c / 3) * 7 + 1); if (Number(lv.getChunk(Math.floor(e[0] / 16), Math.floor(e[1] / 16)).getInhabitedTime()) > 2400) return true } }   // alguien ya vivió ahí
+    for (var m = 0; m < 12 && i < n; m++, i++) {
+      var a = i % 22 - 3, b = Math.floor(i / 22), w = vhEn(q, a, b), x = w[0], z = w[1], ys = Number(lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z)) - 1, h, piso, d = Math.max(0, -a, a - 15, b - 15, q[6] ? 5 - b : 0), s, sube, c
+      if (q[6]) { if (d > 3) continue; c = VR.cerca[Math.floor(x / 16) + ',' + Math.floor(z / 16)]; c = c && vrColumna(c, VR.tipos, x, z); if (c && c[1] <= VR_ANCHO[c[0]] + 0.5) continue }   // en el campo: la ruta no se toca
+      else if (b < 6 && d) continue                                // la ruta sigue de largo: solo se toca la del hallazgo
+      while (ys > 50) { s = lv.getBlockState(new VR_Pos(x, ys, z)); if (s.isAir() || (!tierra.some(t => t == s) && !ruta.some(t => t == s) && ys > y)) { if (!s.isAir()) lv.setBlock(new VR_Pos(x, ys, z), aire, 3); ys-- } else break }
+      sube = ys > y ? Math.min(d, ys - y) : -Math.min(d, y - ys); s = lv.getBlockState(new VR_Pos(x, ys, z)); piso = !q[6] && b < 5 && ruta.filter(t => t == s)[0] || (!q[6] && b < 5 ? vrBloque('minecraft:gray_concrete') : tierra.filter(t => t == s)[0] || tierra[2])
+      for (h = ys; h > y + sube; h--) lv.setBlock(new VR_Pos(x, h, z), aire, 18)
+      for (h = Math.max(Math.min(ys, y + sube), y - 8); h < y + sube; h++) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:dirt'), 18)
+      lv.setBlock(new VR_Pos(x, y + sube, z), piso, 18)
+    }
+    if (i < n) return false
+    lv.getServer().runCommandSilent('place template apocalypse:route/' + q[0] + '_' + q[1] + ' ' + q[2] + ' ' + (y + 1) + ' ' + q[3] + ' ' + VH.GIRO[q[4]]); return true
+  }
+}
 // controles y señales: una sola vez, al acercarse alguien y con la ruta de ese tramo ya puesta
 function vrSobre(s, lv) {
   var o = VD.r.sobre, g, h, n; if (!o) return; g = String(s.persistentData.getString('apoc_sobre')); h = g ? g.split(';') : []; n = h.length
-  var cerca = (c, id, f) => { if (h.indexOf(id) >= 0 || !s.players.some(p => String(p.level.dimension) == 'minecraft:overworld' && Math.abs(p.x - c[0]) < 110 && Math.abs(p.z - c[1]) < 110)) return; for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) { var k = (Math.floor(c[0] / 16) + i) + ',' + (Math.floor(c[1] / 16) + j), q = k.split(','); if (!lv.hasChunk(Number(q[0]), Number(q[1])) || (VR.cerca[k] && !VR.hechas[k]) || VR.cola.some(e => e[0] == k) || VR.k == k && VR.tarea) return } h.push(id); f() }
+  var cerca = (c, id, f, R) => { R = R || 1; if (h.indexOf(id) >= 0 || !s.players.some(p => String(p.level.dimension) == 'minecraft:overworld' && Math.abs(p.x - c[0]) < 110 && Math.abs(p.z - c[1]) < 110)) return; for (var i = -R; i <= R; i++) for (var j = -R; j <= R; j++) { var k = (Math.floor(c[0] / 16) + i) + ',' + (Math.floor(c[1] / 16) + j), q = k.split(','); if (!lv.hasChunk(Number(q[0]), Number(q[1])) || (VR.cerca[k] && !VR.hechas[k]) || VR.cola.some(e => e[0] == k) || VR.k == k && VR.tarea) return } h.push(id); f() }
   o.controles.forEach((c, i) => { cerca(c, 'c' + i, () => vrPuesto(lv, c, i + 1)) })
   o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); lv.setBlock(new VR_Pos(x, y, z), vrBloque('@poste_cartel[facing=north]'), 3); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, ['EVAC ROUTE', 'CINDER GAP', 'KEEP MOVING', 'DO NOT STOP']) }) })
+  ;(VD.r.hallazgos || []).forEach((q, i) => { cerca(vhEn(q, 8, 6), 'h' + i, () => { VR.obras.push(vrHallazgo(lv, q)) }, 2) })
   if (h.length != n) s.persistentData.putString('apoc_sobre', h.join(';'))
 }
 // un punto cada 'paso' bloques a lo largo del camino
@@ -77,7 +97,7 @@ function vrPrepara() {
   if (!VD.r) return
   VR.cerca = vrIndice(VD.r.caminos); VR.valla = VD.r.sobre ? vrIndice([{ p: VD.r.sobre.cordon, h: [] }]) : {}; for (var kv in VR.valla) if (!VR.cerca[kv]) VR.cerca[kv] = []
   vrVia(VD.r.via, VD.r.larkin); [VR.via, VR.corr].forEach(o => { for (var kv in o) if (!VR.cerca[kv]) VR.cerca[kv] = [] })
-  vrCalles(); VR.tipos = VD.r.caminos.map(c => c.t); VR.hechas = {}; VR.cola = []; VR.tarea = null
+  vrCalles(); VR.tipos = VD.r.caminos.map(c => c.t); VR.hechas = {}; VR.cola = []; VR.obras = []; VR.tarea = null
   var s = vrLeeHechas(Utils.server.persistentData); if (s) s.split(';').forEach(k => { VR.hechas[k] = 1 }); VR.hechos = s ? s.split(';').length : 0
 }
 // los chunks hechos, en partes: un texto guardado no puede pasar de 65.535 letras, y con las calles de las cinco ciudades se llega
@@ -186,7 +206,8 @@ ServerEvents.tick(event => {
     VR.cola.sort((a, b) => a[1] - b[1])
   })
   try {
-    while ((VR.tarea || VR.cola.length) && (vdNanos() - t) / 1e6 < 5) {
+    while ((VR.tarea || VR.cola.length || VR.obras.length) && (vdNanos() - t) / 1e6 < 5) {
+      if (!VR.tarea && VR.obras.length) { VR.k = ''; VR.tarea = VR.obras.shift() }
       if (!VR.tarea) { VR.k = VR.cola.shift()[0]; VR.tarea = vrChunk(lv, VR.k); VR.hechos++; VR.sucio = true; if (!VR.tarea) continue }
       if (VR.tarea()) VR.tarea = null
     }

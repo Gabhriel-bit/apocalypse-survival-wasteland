@@ -12,6 +12,8 @@ guardados e sem trabalho por tick, para as ruas das cidades não ficarem vazias.
 - Nomes em inglês, espanhol e português: `pack/kubejs/assets/apocalypse_objetos_de_rua/lang`.
 - As folhas contam como planta na cor de mapa. Com isso o Weather2, que já está no pack, faz voar folhas quando há vento. A opção
   de partículas do jogo diminui ou desliga esse efeito.
+- `fios_das_ruas.js` põe a sirene de tornado do Weather2 no alto de um poste, uma a cada 160 blocos ou mais. Ela toca quando um
+  tornado se forma a menos de 256 blocos. O desenho da sirene é do pack; o bloco, o som e a regra são do mod.
 - Quem coloca os objetos no mundo são as peças de rua do Lost Cities.
 
 Testes: `testes/py/test_objetos_de_rua.py` e a suíte `rua` em `testes/integracao/kubejs/server_scripts/zz_int_66_rua.js`.

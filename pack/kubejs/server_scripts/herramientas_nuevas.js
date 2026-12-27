@@ -43,10 +43,10 @@ function h3Polvo(p, s) {
   lv.getEntitiesWithin(AABB.of(x0 - 6, y0 - 6, z0 - 6, x0 + 6, y0 + 6, z0 + 6)).forEach(e => {
     if (!e.isLiving() || String(e.getUuid()) == String(p.getUuid())) return
     if (!global.H3.alcanza(e.getX() - x0, e.getY() + 0.9 - y0, e.getZ() - z0, vx, vy, vz)) return
-    e.clearFire()
+    e.extinguish()
     if (e.isMonster()) e.potionEffects.add('minecraft:slowness', 60, 2, false, false)
   })
-  p.clearFire()
+  p.extinguish()
   p.server.runCommandSilent('execute as ' + p.getUuid() + ' at @s anchored eyes positioned ^-0.2 ^-0.35 ^0.9 run particle minecraft:cloud ^ ^ ^0.6 0.15 0.12 0.15 0.02 5 force')
   p.server.runCommandSilent('execute as ' + p.getUuid() + ' at @s anchored eyes run particle minecraft:poof ^ ^-0.2 ^3 0.6 0.4 0.6 0.02 9 force')
   if (s.getDamageValue() % 2 == 0) h3Som(p, 'apocalypse_tools:extinguisher', 0.6, 1)
