@@ -94,6 +94,7 @@ function convierte(codigo, parte, claves, tabla, extra) {
     const limpio = t.replace(/§./g, '').replace(/%\d+\$s/g, ' ').replace(/%%/g, '%').trim(), visible = pantalla ? /[A-Z][a-z]|[a-z]{2,} [a-z]{2,}|^[+-]\d/ : /§|[a-z]{3,},? [a-z]{2,}|[A-Z][a-z]+ [A-Z]/
     if (!/^(On|Off)$/.test(limpio) && (!PALABRA.test(limpio) || TECNICO.test(limpio) || OTRA.test(limpio) || !visible.test(t.replace(/%\d+\$s/g, ' ')) || /[ãõçáéíóúâêô]|[{}_\/\\]|^\w*[a-z][A-Z]\w*$|\w+\.\w+\.\w+|^[A-Z_]+$/.test(limpio))) return
     const cod = (t.match(/^(§.)+/) || [''])[0], q = t.slice(cod.length)       // los colores del principio no hacen otro texto
+    if (/^(?:[\w.$]*[a-z.][A-Z][\w.$]*(?: |$))+$/.test(limpio)) return      // una lista de clases de Java
     if (k > 0 && limpio.length < 4 || PROPIOS.has(q) || INTERNOS.has(q)) return
     tabla[q] = nombres[q] || clave(q); falta.push(t)      // el nombre de un objeto ya tiene su clave
   })

@@ -18,10 +18,10 @@ const IGUAIS = new Set([
   'Extras', 'Normal', '☣ Apocalypse Survival', 'Apocalypse Survival', 'Round Assembler', 'Ammo Refill: ', 'Ammo Refill Card', 'Ammo Refill Card (interface)', 'Monitoring Tower', 'Laboratory Zero', 'Project Lazarus', '9 · Project Lazarus',
   'Blueprints', 'Blueprint: Monitoring Tower', 'ExtendedAE', 'Fluix', 'Dragonfly', 'IMS', 'Ranger', 'Claymores', '§7Weaponized Infantry-Tracking Heavy Extermination', '§7Weaponized Infantry-Tracking Heavy Extermination Rig.', '.22 Winchester Magnum', "Daffa's Phone Battery", 'Patient Zero',
   // a mesma palavra no outro idioma
-  'Buses', 'Cables', 'Jetpack', 'Interface', 'Circuit Slicer', 'Capacitor', 'Elite', 'Laser', 'Hotel', 'Radio', 'HOSPITAL', 'DIESEL', 'NADINE: Oh.',
+  'Buses', 'Cables', 'Jetpack', 'Interface', 'Circuit Slicer', 'Capacitor', 'Elite', 'Laser', 'Hotel', 'Radio', 'HOSPITAL', 'DIESEL', 'METAL', 'NADINE: Oh.',
   // pessoas, lugares e indicativos da história; placas pintadas no cenário
   'LARKIN RELAY', 'HARROW BASIN', '1st Cordon', '2nd Cordon', 'Ashe & Son', 'Tamarack Field', 'C Block', 'Camp Ellery', 'Dennis Ashe', 'Carol Dunn', 'Neil Osborne', 'Paul Dunn', 'Pearl, Duchess, Gravy', 'The Seventh Night', 'THE SEVENTH NIGHT',
-  '- ODELL', 'DOYLE', 'PINE', 'LABORATORY', 'ZERO', '10:00 VANCE', 'KOVALIK', '- LUND', 'SITE BELOW', 'BASIN GARRISON', 'BASIN RADIO', 'LARKIN', 'C BLOCK', 'WEEMS', 'BASIN STONE', 'TAMARACK FIELD', 'HANGAR 1', 'HANGAR 2', 'CINDER GAP',
+  '- ODELL', 'DOYLE', 'PINE', 'LABORATORY', 'ZERO', '10:00 VANCE', 'KOVALIK', '- LUND', 'SITE BELOW', 'BASIN GARRISON', 'BASIN RADIO', 'LARKIN', 'C BLOCK', 'WEEMS', 'BASIN STONE', 'BIRCH', 'HOLLOW', 'MEDEVAC 2', 'TAMARACK FIELD', 'HANGAR 1', 'HANGAR 2', 'CINDER GAP',
   'The Second Shift', 'Medevac 2', 'Highfield', 'Site Below', '- D. Boyle, C Block', 'SGT. AMOS TILLERY'])
 const podeIgual = t => IGUAIS.has(t) || /^Round Assembler Recipe: /.test(t)
 // objetos que o jogador não vê como objeto: ícones da tela do Ammo Refill e peças do modelo da torre (sem item, invisíveis)
@@ -66,9 +66,9 @@ function registrados(extra) {
 }
 function faltasDeObjetos(objetos) {
   const r = []
-  for (const o of objetos) {
+  for (const o of objetos) {      // o item de um bloco usa o nome do bloco
     const k = (o.nome instanceof Texto && o.nome.k) || o.chave || ({ entity_type: 'entity', mob_effect: 'effect' }[o.tipo] || o.tipo) + '.' + o.id.replace(':', '.')
-    if (!SEM_NOME.test(k)) for (const i of IDIOMAS) { const t = TUDO[i][k], en = typeof o.nome === 'string' ? o.nome : TUDO.en[k]; if (!t || !t.trim()) r.push(`${o.f}: ${k} sem nome em ${i}`); else if (t === en && letras(t) && !podeIgual(t)) r.push(`${o.f}: ${k} com o nome em inglês em ${i} (${t})`) }
+    if (!SEM_NOME.test(k)) for (const i of IDIOMAS) { const t = TUDO[i][k] || (o.tipo == 'item' && TUDO[i][k.replace(/^item/, 'block')]), en = typeof o.nome === 'string' ? o.nome : TUDO.en[k]; if (!t || !t.trim()) r.push(`${o.f}: ${k} sem nome em ${i}`); else if (t === en && letras(t) && !podeIgual(t)) r.push(`${o.f}: ${k} com o nome em inglês em ${i} (${t})`) }
     const solta = d => (d instanceof Texto ? d.partes.concat(d.k ? [] : [d.s]).some(solta) : typeof d === 'string' && letras(d))
     for (const d of o.dicas) { if (solta(d)) r.push(`${o.f}: ${o.id} com descrição fixa em inglês: ${d instanceof Texto ? d.s : d}`); if (d instanceof Texto && d.k) for (const i of ['en', ...IDIOMAS]) if (!(d.k in TUDO[i])) r.push(`${o.f}: ${o.id} usa ${d.k}, que falta em ${i}`) }
   }
@@ -79,12 +79,14 @@ function faltasDeObjetos(objetos) {
 const CLAVES = (() => { const c = { global: {} }; vm.runInNewContext(fs.readFileSync(path.join(K, 'startup_scripts/textos_claves.js'), 'utf8'), c); return c.global.TXT_CLAVES })()
 const FONTES = ['startup_scripts', 'server_scripts', 'client_scripts'].flatMap(d => fs.readdirSync(path.join(K, d)).filter(f => f.endsWith('.js')).map(f => [d, f, fs.readFileSync(path.join(K, d, f), 'utf8')]))
 // texto que o jogador lê e que não passa por uma chave
+let NOMES = null      // o nome de um objeto já é conferido no objeto
 function faltasDeScript(d, f, c) {
+  NOMES = NOMES || new Set(registrados().objetos.map(o => o.nome))
   const r = []
   if (!G.NO.test(f) && !G.TRILINGUE(c)) {
     const t = {}, q = G.convierte(c, G.parteDe(f), {}, t, { sueltos: G.SUELTOS[d + '/' + f] })
     if (q.n) r.push(`${f}: ${q.n} texto(s) direto(s) no chat, na dica ou no JEI sem Text.translate`)
-    for (const x in t) if (!(x in CLAVES)) r.push(`${f}: "${x}" sem chave em textos_claves.js (rode scripts/gen_textos.js)`)
+    for (const x in t) if (!(x in CLAVES) && !NOMES.has(x)) r.push(`${f}: "${x}" sem chave em textos_claves.js (rode scripts/gen_textos.js)`)
   }
   c.split('\n').forEach((l, i) => {
     if (/^\s*\/\//.test(l)) return
