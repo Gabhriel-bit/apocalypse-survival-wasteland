@@ -1,0 +1,97 @@
+"""Testes dos idiomas (sem o jogo): conversor de quests, conferidor e arquivos de verdade.  python -m unittest discover -s testes/py"""
+import contextlib, io, json, os, re, subprocess, sys, unittest
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(RAIZ, 'scripts'))
+import confere_idiomas as conf      # noqa: E402
+import gen_idiomas as gen           # noqa: E402
+
+CAPS = {c[0]: [q[0] for _, t in c[-1] for q in t] for c in gen.capitulos()}
+TEXTO = re.compile(r'(?m)^\t{1,4}(?:title|subtitle|description): \[?"((?:\\.|[^"\\])*)"')
+
+
+QUESTS = os.path.join(RAIZ, 'pack', 'config', 'ftbquests', 'quests')
+CHAVE = re.compile(r'\{(apocalypse\.quest\.[\w.]+)\}')
+
+
+def le(p):
+    with open(p, encoding='utf-8') as f:
+        return f.read()
+
+
+EN = json.loads(le(os.path.join(gen.LANG, 'en_us.json')))
+
+
+def cru(texto):
+    """o SNBT como o gen_quests.py o escreve, com o inglês no lugar das chaves"""
+    return CHAVE.sub(lambda m: EN[m[1]].replace('%%', '%').replace('\\', '\\\\').replace('"', '\\"'), texto)
+
+
+def do_pack(cap): return le(os.path.join(QUESTS, 'chapters', cap + '.snbt'))
+def snbt(cap): return cru(do_pack(cap))
+
+
+class Conversor(unittest.TestCase):
+    def test_todo_texto_vira_chave_e_volta_igual(self):
+        for cap, chaves in CAPS.items():
+            with self.subTest(cap):
+                antes = snbt(cap)
+                novo, en = gen.troca(antes, cap, chaves)
+                self.assertEqual([t for t in TEXTO.findall(novo) if not re.fullmatch(r'\{[\w.]+\}', t)], [])
+                volta = re.sub(r'\{(apocalypse\.quest\.[\w.]+)\}',
+                               lambda m: en[m[1]].replace('%%', '%').replace('\\', '\\\\').replace('"', '\\"'), novo)
+                self.assertEqual(volta, antes)
+
+    def test_rodar_duas_vezes_nao_muda_nada(self):
+        novo, _ = gen.troca(snbt('dia_zero'), 'dia_zero', CAPS['dia_zero'])
+        self.assertEqual(gen.troca(novo, 'dia_zero', CAPS['dia_zero']), (novo, {}))
+
+    def test_porcento_e_dobrado(self):
+        """um "%" solto faz a quest mostrar "Format error" no jogo"""
+        self.assertEqual(gen.solta('Up to 25% more'), 'Up to 25%% more')
+
+    def test_caixas_e_grupos_viram_chave(self):
+        n = 0
+        for p in [os.path.join(QUESTS, 'reward_tables', x) for x in os.listdir(os.path.join(QUESTS, 'reward_tables'))] + [os.path.join(QUESTS, 'chapter_groups.snbt')]:
+            nome, antes = os.path.basename(p)[:-5], cru(le(p))
+            novo, en = gen.soltos(nome, antes)
+            self.assertNotRegex(novo, r'title: "[^{]', nome)
+            self.assertEqual(gen.soltos(nome, novo), (novo, {}))
+            n += len(en)
+        self.assertEqual(n, 9)
+
+
+class Arquivos(unittest.TestCase):
+    def test_quests_do_pack_so_tem_chaves_que_existem(self):
+        """quem roda o gen_quests.py e esquece o gen_idiomas.py volta a deixar inglês fixo no livro"""
+        for cap in CAPS:
+            with self.subTest(cap):
+                t = do_pack(cap)
+                self.assertEqual([x for x in TEXTO.findall(t) if not CHAVE.fullmatch(x)], [])
+                self.assertEqual([k for k in CHAVE.findall(t) if k not in EN], [])
+
+    def test_scripts_so_usam_chaves_que_existem(self):
+        k = os.path.join(RAIZ, 'pack', 'kubejs')
+        for d in ('startup_scripts', 'server_scripts', 'client_scripts'):
+            for f in os.listdir(os.path.join(k, d)):
+                usadas = re.findall(r"""['"](apocalypse\.(?:avisos|clases|estadisticas|hud|jei|objetos|recarga|torre)\.\w+)['"]""", le(os.path.join(k, d, f)))
+                self.assertEqual([x for x in usadas if x not in EN], [], f)
+
+    def test_espacos_do_pack_estao_na_lista_do_cliente(self):
+        """sem isto quem joga em es_mx ou es_ar lê esse espaço em inglês"""
+        js = le(os.path.join(RAIZ, 'pack', 'kubejs', 'client_scripts', 'idiomas.js'))
+        lista = re.findall(r"'(\w+)'", re.search(r'PACK: \[(.*?)\]', js, re.S)[1])
+        a = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
+        self.assertEqual([n for n in os.listdir(a) if n.startswith('apocalypse') and os.path.exists(os.path.join(a, n, 'lang', 'en_us.json')) and n not in lista], [])
+
+    def test_conferidor_dispara_cada_aviso(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(conf.autoteste(), 0)
+
+    def test_traducoes_completas_e_em_dia(self):
+        r = subprocess.run([sys.executable, '-I', os.path.join(RAIZ, 'scripts', 'confere_idiomas.py')], capture_output=True, text=True, encoding='utf-8')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()
