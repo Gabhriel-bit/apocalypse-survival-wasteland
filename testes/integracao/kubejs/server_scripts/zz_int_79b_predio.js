@@ -1,30 +1,65 @@
-// Integração: num prédio infestado de Larkin, o clique no baú chega ao nosso script antes de o Lost Souls cancelar, e a conta é a do mod (predio_trancado.js).
+// Integração: num hotel infestado de Larkin os baús abrem sempre, e a primeira vez acordam 2 infectados do prédio, ou 4 se o baú guarda armas (predio_trancado.js).
+// As contas de cada baú ficam em local/predio.json.   Dentro de funções é var (Rhino).
 // Rodar: roda.py --raiz <worktree> --sementes -3590386801903754608 --suites predio
 var IP_Mao = Java.loadClass('net.minecraft.world.InteractionHand'), IP_Toque = Java.loadClass('net.minecraft.world.phys.BlockHitResult'), IP_Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3'), IP_Dir = Java.loadClass('net.minecraft.core.Direction')
-var IP = { conta: null, disse: [] }
+var IP = { baus: [], quer: 16 }
 
 intSuite('predio', c => {
-  var L = c.level, S = c.server, k = VD.antes && VD.antes.k, D = Java.loadClass('mcjty.lostsouls.data.LostSoulData'), Cfg = Java.loadClass('mcjty.lostsouls.setup.Config'), info = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(L), alvo = null, d = null, y = 200
-  var toca = () => { IP.disse = []; var p = c.v.p; p.gameMode.useItemOn(p, L, p.getMainHandItem(), IP_Mao.MAIN_HAND, new IP_Toque(new IP_Vec3(alvo[0] + 0.5, y + 0.5, alvo[1] + 0.5), IP_Dir.UP, new INT_BlockPos(alvo[0], y, alvo[1]), false)) }
-  return [
+  var L = c.level, S = c.server, k = VD.antes && VD.antes.k, D = Java.loadClass('mcjty.lostsouls.data.LostSoulData'), Cfg = Java.loadClass('mcjty.lostsouls.setup.Config'), info = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(L), m = null, d = null, sitios = []
+  var toca = a => { var p = c.v.p; p.closeMenu(); p.gameMode.useItemOn(p, L, p.getMainHandItem(), IP_Mao.MAIN_HAND, new IP_Toque(new IP_Vec3(a[0] + 0.5, a[1] + 0.5, a[2] + 0.5), IP_Dir.UP, new INT_BlockPos(a[0], a[1], a[2]), false)); return p.containerMenu != p.inventoryMenu }
+  // os do Lost Souls que perseguem o robô
+  var vem = () => { var r = []; L.getEntities().forEach(e => { var t = false; e.getTags().forEach(q => { if (String(q).indexOf('_ls_/') == 0) t = true }); if (t && e.isAlive() && e.getTarget && e.getTarget() == c.v.p) r.push(e) }); return r }
+  var limpa = () => { var l = []; L.getEntities().forEach(e => { var t = false; e.getTags().forEach(q => { if (String(q).indexOf('_ls_/') == 0) t = true }); if (t) l.push(e) }); l.forEach(e => e.discard()) }
+  var longe = (e, a) => Math.sqrt(Math.pow(e.x - a[0] - 0.5, 2) + Math.pow(e.z - a[2] - 0.5, 2)), forte = i => i % 2 == 1
+  var passos = [
     [0, () => {
-      intDia(S, 0, 1000)
-      ;(k ? k.m : []).forEach(m => { if (alvo != null || m[3] != 'hotel') return
-        for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) { var x = Number(m[1]) + i, z = Number(m[2]) + j, q = D.getSoulData(L, x, z, info); if (alvo == null && q.isHaunted() && info.getChunkInfo(x, z).getBuildingType() != null) { alvo = [x * 16 + 8, z * 16 + 8]; d = q } } })
-      c.ok('há um hotel infestado', alvo != null); if (alvo == null) return
-      L.getChunk(alvo[0] >> 4, alvo[1] >> 4); intPlataforma(S, alvo[0], y, alvo[1], 3); S.runCommandSilent('setblock ' + alvo[0] + ' ' + y + ' ' + alvo[1] + ' chest')
-      c.v.p = intBot(S, 'BotPredio', alvo[0] + 1, y, alvo[1])
-      IP.conta = ptFaltam; ptFaltam = (l, p) => { var n = IP.conta(l, p); IP.disse.push(String(n)); return n }
+      c.folga = Math.max(Number(c.folga) || 0, 240000); intDia(S, 0, 1000)
+      m = (k ? k.m : []).filter(q => q[3] == 'hotel')[0]; c.ok('há um hotel', m != null); if (m == null) return
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) L.getChunk(Number(m[1]) + i, Number(m[2]) + j)
+      d = D.getSoulData(L, Number(m[1]), Number(m[2]), info); c.ok('está infestado', d.isHaunted() && Number(d.getTotalMobs()) >= 34, d.getTotalMobs()); d.setNumberKilled(0)
+      c.v.p = intBot(S, 'BotPredio', Number(m[1]) * 16 + 24, 120, Number(m[2]) * 16 + 24)
     }],
     [40, () => {
-      if (alvo == null) return
-      var t = Math.round(Number(d.getTotalMobs())), antes = Math.round(Number(d.getNumberKilled())), p = c.v.p
-      toca(); c.igual('diz quantos faltam', IP.disse.join(), String(t - antes)); c.ok('o baú não abriu', p.containerMenu == p.inventoryMenu)
-      d.setNumberKilled(t - 1); toca(); c.igual('falta um', IP.disse.join(), '1')
-      d.setNumberKilled(t); toca(); c.igual('limpo: não diz nada', IP.disse.join(), 'null'); c.ok('limpo: o baú abre', p.containerMenu != p.inventoryMenu); p.closeMenu()
-      d.setNumberKilled(antes); ptFaltam = IP.conta
-      ;[['MESSAGE_UNSAFE_BUILDING', 'trancado'], ['MESSAGE_BUILDING_HAUNTED', 'infestado'], ['MESSAGE_BUILDING_CLEARED', 'limpo'], ['MESSAGE_BUILDING_HALFWAY', 'metade']].forEach(q => c.igual(q[0], String(Cfg[q[0]].get()), 'apocalypse.predio.' + q[1]))
-      S.runCommandSilent('setblock ' + alvo[0] + ' ' + y + ' ' + alvo[1] + ' air'); intSai(S, 'BotPredio')
+      if (!m) return
+      // lugares de verdade: chão, dois blocos livres, teto e paredes em volta
+      for (var y = 58; y < 110; y++) for (var i = 1; i < 47; i += 2) for (var j = 1; j < 46; j += 2) {
+        var x = Number(m[1]) * 16 + i, z = Number(m[2]) * 16 + j
+        if (ptLivre(L, x, y, z) && ptLivre(L, x, y, z + 1) && ptLote(L, x, z) && ptDentro(L, x, y, z) && !sitios.some(q => Math.abs(q[0] - x) + Math.abs(q[2] - z) + Math.abs(q[1] - y) * 2 < 14)) sitios.push([x, y, z])
+      }
+      c.ok('há onde pôr baús', sitios.length >= IP.quer, sitios.length)
+      sitios = sitios.filter((q, i) => i % Math.max(1, Math.floor(sitios.length / IP.quer)) == 0).slice(0, IP.quer)
+      c.igual('a tranca do mod está desligada', String(Cfg.LOCK_CHESTS_UNTIL_CLEARED.get()), 'false')
     }]
   ]
+  for (var n = 0; n < IP.quer; n++) (n => {
+    passos.push([2, () => { var a = sitios[n]; if (!a) return; limpa(); c.v.p.setHealth(20); c.v.p.setNoGravity(false); intLeva(c.v.p, a[0], a[1], a[2] + 1); S.runCommandSilent('setblock ' + a.join(' ') + ' lootr:lootr_chest[facing=south]{LootTable:"apocalypse:chests/' + (forte(n) ? 'militar' : 'casa') + '"}') }])
+    passos.push([5, () => {
+      var a = sitios[n]; if (!a) return
+      var abriu = toca(a), l = vem(), o = { onde: a, forte: forte(n), abriu: abriu, vem: l.length, longe: l.map(e => Math.round(longe(e, a) * 10) / 10), alto: l.map(e => Math.round(e.y - a[1])), lote: l.every(e => ptLote(L, Math.floor(e.x), Math.floor(e.z)) == ptLote(L, a[0], a[2])) }
+      o.denovo = toca(a); o.depois = vem().length; IP.baus.push(o); c.v.p.closeMenu()
+    }])
+    passos.push([100, () => {                                          // cinco segundos depois, quantos chegaram perto ou mais perto
+      var a = sitios[n], o = IP.baus[IP.baus.length - 1]; if (!a || !o) return
+      o.em5s = vem().map(e => Math.round(longe(e, a) * 10) / 10); o.vida = Number(c.v.p.getHealth())
+    }])
+  })(n)
+  return passos.concat([
+    [2, () => {
+      if (!m) return
+      var B = IP.baus, com = B.filter(o => o.vem > 0)
+      JsonIO.write('local/predio.json', { baus: B, total: Number(d.getTotalMobs()) })
+      c.igual('todos os baús abriram, também da segunda vez', B.filter(o => o.abriu && o.denovo).length, IP.quer)
+      c.ok('quase todos acordam alguém', com.length >= B.length * 0.7, com.length + ' de ' + B.length)
+      c.igual('nunca mais do que 2, ou 4 com armas', B.filter(o => o.vem > (o.forte ? 4 : 2)).length, 0)
+      c.igual('a segunda vez não acorda mais', B.filter(o => o.depois > o.vem).length, 0)
+      c.igual('a 7 blocos ou mais, no mesmo prédio', B.filter(o => !o.lote || o.longe.some(q => q < 7 || q > 17.5)).length, 0)
+      // cada um que morre conta para limpar o prédio
+      limpa(); d.setNumberKilled(0); var a = sitios[0]; S.persistentData.getCompound('infest_baus').remove(String(L.getDimension()) + '|' + a.join(',')); intLeva(c.v.p, a[0], a[1], a[2] + 1); toca(a)
+      var l = vem(); l.forEach(e => e.hurt(L.damageSources().playerAttack(c.v.p), 10000)); c.igual('os que morrem contam para limpar', Number(d.getNumberKilled()), l.length)
+      // prédio limpo: abre e ninguém vem
+      limpa(); d.setNumberKilled(Number(d.getTotalMobs())); S.persistentData.getCompound('infest_baus').remove(String(L.getDimension()) + '|' + a.join(',')); c.ok('limpo: o baú abre', toca(a)); c.igual('limpo: ninguém acorda', vem().length, 0); c.v.p.closeMenu()
+      ;[['MESSAGE_UNSAFE_BUILDING', 'trancado'], ['MESSAGE_BUILDING_HAUNTED', 'infestado'], ['MESSAGE_BUILDING_CLEARED', 'limpo'], ['MESSAGE_BUILDING_HALFWAY', 'metade']].forEach(q => c.igual(q[0], String(Cfg[q[0]].get()), 'apocalypse.predio.' + q[1]))
+      sitios.forEach(q => S.runCommandSilent('setblock ' + q.join(' ') + ' air')); d.setNumberKilled(0); intSai(S, 'BotPredio')
+    }]
+  ])
 })

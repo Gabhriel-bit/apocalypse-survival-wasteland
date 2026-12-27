@@ -1,13 +1,12 @@
-// Apocalypse Survival - Baú de prédio infestado: quantos infectados ainda faltam.
-// O Lost Souls tranca os baús até matar um número de infectados dentro do prédio, e só diz que não abre. O aviso dele sai no chat, no idioma
-// de cada um (defaultconfigs/lostsouls-server.toml traz a chave do texto); aqui entra o número, em cima da barra, no mesmo clique.
-// A conta é a do próprio mod. O KubeJS ouve o clique antes do Lost Souls cancelar, porque ouve o evento mais específico.
+// Apocalypse Survival - Prédio infestado: o aviso ao entrar e os baús, que abrem sempre mas acordam alguns infectados.
+// O Lost Souls trancava os baús até o prédio ficar limpo; a tranca fica desligada (lockChestsUntilCleared). Quem está infestado, quantos nascem
+// e quantos faltam é sempre a conta do próprio mod.
 
 // O aviso de prédio infestado também sai daqui. O do mod vale para o lote inteiro, com a calçada e o quintal, e aparecia no meio da rua:
-// fica desligado (announceEnter, que só controla o texto) e este espera a pessoa estar mesmo dentro. Quem está infestado, quantos nascem e a
-// tranca continuam com o mod.
+// fica desligado (announceEnter, que só controla o texto) e este espera a pessoa estar mesmo dentro. Quem está infestado e quantos
+// nascem continua com o mod.
 
-// os dados do prédio, ou null quando o mod deixaria abrir: as mesmas perguntas de ForgeEventHandlers.isHaunted
+// os dados do prédio, ou null quando o prédio não está infestado ou já ficou limpo: as mesmas perguntas de ForgeEventHandlers.isHaunted
 function ptDado(level, pos) {
   var x = pos.getX() >> 4, z = pos.getZ() >> 4, info = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(level)
   if (info == null || String(level.getDifficulty()) == 'PEACEFUL') return null
@@ -16,7 +15,6 @@ function ptDado(level, pos) {
   var d = Java.loadClass('mcjty.lostsouls.data.LostSoulData').getSoulData(level, x, z, info), n = Math.round(Number(d.getTotalMobs()) - Number(d.getNumberKilled()))
   return d.isHaunted() && n > 0 ? { d: d, n: n } : null
 }
-function ptFaltam(level, pos) { var q = ptDado(level, pos); return q && q.n }
 
 const PT_Alto = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES, PT_Pos = Java.loadClass('net.minecraft.core.BlockPos')
 const PT_VOLTA = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, 2], [2, -2], [-2, 2], [-2, -2]], PT_LONGE = 16
@@ -43,9 +41,9 @@ function ptAvisa(p) {
   p.tell(Text.translate('apocalypse.predio.infestado'))
   return true
 }
-ServerEvents.loaded(event => {                                        // mundos já criados guardam a opção ligada
+ServerEvents.loaded(event => {                                        // mundos já criados guardam as opções ligadas
   if (!Platform.isLoaded('lostsouls')) return
-  try { var a = Java.loadClass('mcjty.lostsouls.setup.Config').ANNOUNCE_ENTER; if (a.get()) a.set(false) } catch (e) { console.error('[Apocalypse] aviso de prédio infestado: ' + e) }
+  try { ['ANNOUNCE_ENTER', 'LOCK_CHESTS_UNTIL_CLEARED'].forEach(k => { var a = Java.loadClass('mcjty.lostsouls.setup.Config')[k]; if (a.get()) a.set(false) }) } catch (e) { console.error('[Apocalypse] prédio infestado: ' + e) }
 })
 ServerEvents.tick(event => {
   if (Number(event.server.getTickCount()) % 40 != 0 || !Platform.isLoaded('lostsouls')) return
@@ -53,12 +51,79 @@ ServerEvents.tick(event => {
 })
 PlayerEvents.loggedOut(event => { delete global.PT_AVISOS[String(event.player.uuid)] })
 
+// ---------- os baús abrem sempre, e abrir faz barulho ----------
+// A primeira vez que alguém abre um baú de saque num prédio infestado, alguns infectados acordam e vêm. São do próprio prédio: primeiro os que
+// já andam por perto, e só se faltar nascem outros, a 8 a 16 blocos, dentro do prédio e fora da vista de todos. Levam a etiqueta do Lost
+// Souls, então cada um conta para limpar o prédio, e nunca acordam mais do que os que ainda faltam: abrir baús não soma infectados ao total.
+const PT_ACORDA = { comum: 2, forte: 4, min: 8, max: 16, alto: 5, tentativas: 90 }
+// baús que guardam armas, munição ou coisa de laboratório
+const PT_FORTES = ['delegacia', 'militar', 'cofre', 'laboratorio', 'esconderijo'].map(n => 'apocalypse:chests/' + n)
+const PT_AABB = Java.loadClass('net.minecraft.world.phys.AABB'), PT_Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3'), PT_Clip = Java.loadClass('net.minecraft.world.level.ClipContext')
+const PT_ClipBloco = Java.loadClass('net.minecraft.world.level.ClipContext$Block'), PT_ClipAgua = Java.loadClass('net.minecraft.world.level.ClipContext$Fluid')
+
+function ptQuantos(tabela, faltam) { return Math.min(faltam, PT_FORTES.indexOf(String(tabela)) >= 0 ? PT_ACORDA.forte : PT_ACORDA.comum) }
+// o lote a que o chunk pertence: 'apocalypse:escuela_1_2' é um pedaço de 'apocalypse:escuela'
+function ptLote(level, x, z) {
+  var t = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(level).getChunkInfo(x >> 4, z >> 4).getBuildingType()
+  return t == null ? '' : String(t).replace(/_\d+_\d+$/, '')
+}
+function ptLivre(level, x, y, z) {
+  var duro = a => level.getBlockState(new PT_Pos(x, a, z)).blocksMotion()
+  return duro(y - 1) && level.getBlockState(new PT_Pos(x, y, z)).isAir() && level.getBlockState(new PT_Pos(x, y + 1, z)).isAir() && Number(level.getHeight(PT_Alto, x, z)) > y + 1
+}
+function ptVisto(level, x, y, z) {
+  var alvo = new PT_Vec3(x + 0.5, y + 1.5, z + 0.5), r = false
+  level.getServer().players.forEach(p => {
+    if (r || p.getLevel() != level || p.isSpectator() || Math.pow(p.x - x, 2) + Math.pow(p.y - y, 2) + Math.pow(p.z - z, 2) > 2304) return
+    if (String(level.clip(new PT_Clip(p.getEyePosition(), alvo, PT_ClipBloco.VISUAL, PT_ClipAgua.NONE, p)).getType()) == 'MISS') r = true
+  })
+  return r
+}
+// onde nasce um: [x, y, z], ou null. sorte dá um número de 0 a 1
+function ptOnde(level, c, lote, sorte) {
+  for (var i = 0; i < PT_ACORDA.tentativas; i++) {
+    var a = sorte() * 6.283185, d = PT_ACORDA.min + sorte() * (PT_ACORDA.max - PT_ACORDA.min), x = Math.floor(c[0] + 0.5 + Math.cos(a) * d), z = Math.floor(c[2] + 0.5 + Math.sin(a) * d)
+    if (ptLote(level, x, z) != lote) continue
+    // o andar do baú primeiro, depois um pouco acima e abaixo
+    for (var k = 0; k <= PT_ACORDA.alto * 2; k++) {
+      var y = c[1] + (k % 2 ? (k + 1) / 2 : -k / 2)
+      if (ptLivre(level, x, y, z)) { if (!ptVisto(level, x, y, z)) return [x, y, z]; break }
+    }
+  }
+  return null
+}
+// a vítima fica anotada como quem bateu por último: sem isso o Mob Senses cancela o alvo no escuro
+function ptChama(e, p) { e.setLastHurtByMob(p); e.setTarget(p) }
+function ptAcorda(p, c, quantos) {
+  var level = p.getLevel(), lote = ptLote(level, c[0], c[2]), r = 0, novos = 0, i, m = PT_ACORDA.max
+  level.getEntitiesWithin(new PT_AABB(c[0] - m, c[1] - 6, c[2] - m, c[0] + m + 1, c[1] + 7, c[2] + m + 1)).forEach(e => {
+    if (r >= quantos || !e.isAlive() || !e.setTarget) return
+    var dele = false; e.getTags().forEach(t => { if (String(t).indexOf('_ls_/') == 0) dele = true })
+    if (dele && ptLote(level, Math.floor(e.x), Math.floor(e.z)) == lote) { ptChama(e, p); r++ }
+  })
+  if (r >= quantos) return r
+  var mobs = Java.loadClass('mcjty.lostsouls.setup.Config').getDefaultSettings().getMobs()      // a lista do pack, em lostsouls-server.toml
+  for (i = r; i < quantos; i++) {
+    var q = ptOnde(level, c, lote, () => Math.random()); if (q == null) break
+    var e = level.createEntity(String(Java.loadClass('mcjty.lostsouls.varia.Tools').getRandomFromList(level.getRandom(), mobs))); if (e == null) continue
+    e.setPos(q[0] + 0.5, q[1], q[2] + 0.5); e.addTag('_ls_/' + String(level.getDimension()) + '/' + (c[0] >> 4) + '/' + (c[2] >> 4))
+    e.spawn(); ptChama(e, p); r++
+    if (++novos == 1) level.runCommandSilent('playsound minecraft:entity.zombie.ambient hostile @a ' + q[0] + ' ' + q[1] + ' ' + q[2] + ' 1.2 0.8')
+  }
+  return r
+}
+
 BlockEvents.rightClicked(event => {
   if (event.level.isClientSide() || !Platform.isLoaded('lostsouls')) return
   try {
-    var bau = event.block.getEntity()
-    if (bau == null || !(bau instanceof Java.loadClass('net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity'))) return
-    var n = ptFaltam(event.level, event.block.getPos())
-    if (n != null) event.player.setStatusMessage(n == 1 ? Text.translate('apocalypse.predio.falta_um') : Text.translate('apocalypse.predio.faltam', String(n)))
+    var p = event.player, bau = event.block.getEntity()
+    if (bau == null || !(bau instanceof Java.loadClass('noobanidus.mods.lootr.api.blockentity.ILootBlockEntity'))) return
+    if (String(event.hand) != 'MAIN_HAND' || p.isFake() || p.isSpectator() || p.isCreative() || p.shiftKeyDown) return
+    var pos = event.block.getPos(), q = ptDado(event.level, pos), c = [pos.getX(), pos.getY(), pos.getZ()], d = event.server.persistentData, k = String(event.level.getDimension()) + '|' + c.join(',')
+    if (q == null || Java.loadClass('net.minecraft.world.level.block.ChestBlock').isChestBlockedAt(event.level, pos)) return
+    if (!d.contains('infest_baus')) d.put('infest_baus', {})
+    if (d.getCompound('infest_baus').contains(k)) return                  // uma vez por baú: reabrir, ou abrir depois de outro, é silencioso
+    d.getCompound('infest_baus').putBoolean(k, true)
+    if (ptAcorda(p, c, ptQuantos(bau.getTable(), q.n)) > 0) p.setStatusMessage(Text.translate('apocalypse.predio.acordou', String(q.n)))
   } catch (e) { console.error('[Apocalypse] baú de prédio infestado: ' + e) }
 })
