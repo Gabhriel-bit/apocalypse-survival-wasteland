@@ -41,12 +41,12 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Se você joga com amigos$()$(br2)Cada jogador atrai uma horda, mas cada onda encolhe 25% pra cada amigo por perto. Juntos é mais seguro do que separados. Mais em Jogar com outros."
+      "text": "$(l)Se você joga com amigos$()$(br2)Cada jogador atrai uma horda, mas cada onda encolhe 25%% pra cada amigo por perto. Juntos é mais seguro do que separados. Mais em Jogar com outros."
     },
     {
       "type": "patchouli:text",
       "title": "Na manhã seguinte",
-      "text": "Olhe os seus ferimentos, conserte as barricadas e recolha o que eles soltaram. Alguns carregam peças de armas, e uns poucos, um Mutant Core. A próxima chega no dia 14 e é maior: veja Hordas e dias."
+      "text": "Olhe os seus ferimentos, conserte as barricadas e recolha o que eles soltaram. Alguns carregam peças de armas, e uns poucos, um Núcleo Mutante. A próxima chega no dia 14 e é maior: veja Hordas e dias."
     }
   ]
 }
