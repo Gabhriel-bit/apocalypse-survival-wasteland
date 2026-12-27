@@ -27,7 +27,7 @@ function gjPoe(d, nombre) {
     if (a == null) return
     m = new GJ.Toca(a)
   }
-  d.capa.replaceAnimationWithFade(GJ.Funde.standardFadeIn(3, GJ.Ease.INOUTSINE), m)
+  d.capa.replaceAnimationWithFade(GJ.Funde.standardFadeIn(3, GJ.Ease.INOUTSINE), m, true)   // true: sem ele o gesto começa de golpe quando antes não havia nada
 }
 
 if (GJ != null) ClientEvents.tick(event => {

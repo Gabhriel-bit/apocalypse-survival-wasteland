@@ -29,7 +29,7 @@ function servidor(mod) {
 
 function cliente(mod) {
   const mundo = { level: { players: [] } }, nada = () => null
-  class Capa { constructor() { this.troca = [] } replaceAnimationWithFade(_, a) { this.troca.push(a ? a.nome : null) } }
+  class Capa { constructor() { this.troca = [] } replaceAnimationWithFade(_, a, doNada) { assert.equal(doNada, true, 'sem true o gesto começa de golpe'); this.troca.push(a ? a.nome : null) } }
   const java = {
     PlayerAnimationAccess: { getPlayerAnimLayer: p => ({ addAnimLayer: (_, c) => p.capas.push(c) }) }, PlayerAnimationRegistry: { getAnimation: r => (CLIPES[r.nome] ? { nome: r.nome } : null) },
     ModifierLayer: Capa, KeyframeAnimationPlayer: class { constructor(a) { this.nome = a.nome } }, AbstractFadeModifier: { standardFadeIn: nada }, Ease: {}, ResourceLocation: class { constructor(e, nome) { this.nome = nome } }
