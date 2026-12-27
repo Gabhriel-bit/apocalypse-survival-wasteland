@@ -1,0 +1,70 @@
+{
+  "name": "Infection and Wounds",
+  "icon": "minecraft:golden_apple",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)One hit can start a clock. Learn what stops it before you need to know.$()$(br2)$(4)From the moment you're infected, you have 20 minutes. When the time runs out, you die.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How you catch it",
+      "text": "Every hit that hurts you can infect you. If a hit does no damage, it can't. That's why armor and a shield matter so much."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Only the plain dead carry it: zombies, husks, drowned, and the ones that look like players. The big mutants hit much harder, but they don't infect you."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)What you'll see and feel$()$(br2)It moves through 4 stages of 5 minutes. Your body shows which one you're in, and other players can see it too.$(li)$(l)First:$() a bite and swollen veins on one arm. Nothing else yet."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Second:$() the veins reach both arms and your neck, and your skin turns green. From here on you're slower and hungrier.$(li)$(l)Third:$() open cuts, bare ribs, and a green edge around your screen."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Fourth:$() rotten skin and eyes that glow in the dark. When it ends, you die."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What cures it",
+      "text": "$(li)$(l)Golden Apple.$() The one you can make on day one. Always carry it.$(li)$(l)Enchanted Golden Apple.$() Cures you and protects you for 2.5 minutes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Prototype Vaccine.$() Late in the game. Protects you for 20 minutes.$(br2)$(2)Not sure about an item? If it says $(l)Cures infection$()$(2) when you hover over it, it works.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Each cure makes the next infection a little faster: 5% less time per stage. Not getting hit is still the best cure.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "If you die infected",
+      "text": "You don't lose your things. They stay in your body, where you fell, like in any other death. See how to get them back in $(l:patchouli:sobrevivir/muerte_y_radios)Death and Radios$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lower your chances",
+      "text": "You already resist 25% on your own. Armor adds to that, and better armor adds more."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wounds",
+      "text": "Each part of your body has its own health. Press Alt + H to see it.$(li)$(l)Head:$() you go blind for a moment, every so often.$(li)$(l)Arms:$() you work slower. With both hurt, you hit softer."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Chest:$() everything hurts you more.$(li)$(l)Legs:$() falls hurt more. $(l)Feet:$() you walk slower."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What to use",
+      "text": "$(2)With full health, your body heals on its own, slowly. A bandage just does it sooner.$()"
+    }
+  ]
+}

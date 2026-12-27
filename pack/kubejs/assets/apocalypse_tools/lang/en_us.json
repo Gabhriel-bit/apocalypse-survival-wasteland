@@ -1,0 +1,21 @@
+{
+ "item.kubejs.duct_tape": "Duct Tape",
+ "item.kubejs.hand_extinguisher": "Fire Extinguisher",
+ "item.kubejs.watering_can": "Watering Can",
+ "apocalypse_tools.duct_tape.tip": "Holds the end of the world together.",
+ "apocalypse_tools.duct_tape.use": "Patches the tool in your other hand, up to three times each.",
+ "apocalypse_tools.hand_extinguisher.tip": "Last inspected before all this.",
+ "apocalypse_tools.hand_extinguisher.use": "Puts out fire and slows the dead. Hold to spray.",
+ "apocalypse_tools.watering_can.tip": "It still holds water. Mostly.",
+ "apocalypse_tools.watering_can.use": "Fill it from water. Waters 3x3 of farmland.",
+ "apocalypse_tools.tape.empty": "Hold what you want to patch in your other hand.",
+ "apocalypse_tools.tape.useless": "Tape will not fix that.",
+ "apocalypse_tools.tape.whole": "It is not broken.",
+ "apocalypse_tools.tape.limit": "Too much tape already. It needs a workshop.",
+ "apocalypse_tools.extinguisher.empty": "Empty. Four bone meal will refill it.",
+ "apocalypse_tools.can.empty": "Empty. Fill it from water.",
+ "apocalypse_tools.can.rusted": "The bottom rusted through.",
+ "subtitles.apocalypse_tools.tape": "Tape tears",
+ "subtitles.apocalypse_tools.extinguisher": "Extinguisher sprays",
+ "subtitles.apocalypse_tools.watering_can": "Water sprinkles"
+}

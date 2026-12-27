@@ -15,3 +15,10 @@ guardados e sem trabalho por tick, para as ruas das cidades não ficarem vazias.
 - Quem coloca os objetos no mundo são as peças de rua do Lost Cities.
 
 Testes: `testes/py/test_objetos_de_rua.py` e a suíte `rua` em `testes/integracao/kubejs/server_scripts/zz_int_66_rua.js`.
+
+## Nas ruas
+
+As 208 peças retas do Lost Cities (`pack/kubejs/data/apocalypse/lostcities/parts/street/*_straight_*`) levam os objetos: um fechamento
+em mais da metade delas (barricada dos vizinhos, contêineres ou bloqueio do exército), postes, luminárias, placas, folhas e lixo.
+Um carro continua passando em todas onde passava antes. Os fios entre os postes são estendidos por
+`pack/kubejs/startup_scripts/fios_das_ruas.js`, só quando o chunk nasce, porque as peças do Lost Cities não guardam ligações.

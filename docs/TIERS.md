@@ -24,7 +24,6 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 | `tacz:m1866` | dmr | tacz:45acp | 12 | P1 |
 | `daffas_arsenal:hk45` | pistol | tacz:45acp | 13 | P1 |
 | `daffas_arsenal:hk45_sup` (upgrade) | pistol | tacz:45acp | 13 | P2 |
-| `daffas_arsenal:p99_hak` | pistol | tacz:9mm | 9 | P1 |
 | `daffas_arsenal:p99_nohak` | pistol | tacz:9mm | 9 | P1 |
 | `daffas_arsenal:welrod` | pistol | tacz:9mm | 10 | P1 |
 | `tacz:b93r` | pistol | tacz:9mm | 7.5 | P1 |
@@ -46,27 +45,17 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 
 | Arma | Tipo | Munição | Dano | Porte |
 |---|---|---|---|---|
-| `daffas_arsenal:ak47` | rifle | tacz:762x39 | 10 | P2 |
-| `daffas_arsenal:ak472nd` (upgrade) | rifle | tacz:762x39 | 20 | P2 |
 | `daffas_arsenal:aks74u` | rifle | tacz:545x39 | 8 | P2 |
 | `daffas_arsenal:aksopmod` (upgrade) | rifle | tacz:762x39 | 11 | P1 |
 | `daffas_arsenal:auxur` | rifle | daffas_arsenal:daffas_flechette | 6.5 | P2 |
-| `daffas_arsenal:g36` | rifle | tacz:556x45 | 8.5 | P2 |
 | `daffas_arsenal:g36c` | rifle | tacz:556x45 | 8.5 | P2 |
-| `daffas_arsenal:g36c_commando` | rifle | tacz:556x45 | 8.5 | P2 |
 | `daffas_arsenal:gerosa` | rifle | daffas_arsenal:939 | 12 | P2 |
-| `daffas_arsenal:hk416` | rifle | tacz:556x45 | 8 | P2 |
 | `daffas_arsenal:hk416_sup` | rifle | tacz:556x45 | 8 | P2 |
 | `daffas_arsenal:nova` | rifle | tacz:300blk | 9 | P2 |
-| `daffas_arsenal:pegomc` (upgrade) | rifle | tacz:556x45 | 7 | P1 |
-| `daffas_arsenal:pegontmc` (upgrade) | rifle | tacz:556x45 | 7.5 | P2 |
-| `daffas_arsenal:scarlalala` | rifle | tacz:556x45 | 8.5 | P2 |
 | `daffas_arsenal:sg550` | rifle | tacz:556x45 | 10.0 | P2 |
 | `daffas_arsenal:sg552` | rifle | tacz:556x45 | 10.0 | P2 |
-| `daffas_arsenal:southeastmomssecretweapon` | rifle | daffas_arsenal:water | 2 | P3 |
 | `daffas_arsenal:ss1_v2` (upgrade) | rifle | tacz:556x45 | 8.0 | P1 |
 | `daffas_arsenal:ss1_v5` | rifle | tacz:556x45 | 7.5 | P2 |
-| `daffas_arsenal:ss1_v5g` | rifle | tacz:556x45 | 10.5 | P2 |
 | `tacz:ak12` | rifle | tacz:545x39 | 7.5 | P2 |
 | `tacz:ak47` | rifle | tacz:762x39 | 9 | P2 |
 | `tacz:ak74m` | rifle | tacz:545x39 | 8 | P1 |
@@ -80,7 +69,6 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 | `tacz:mk18` | rifle | tacz:556x45 | 7.5 | P2 |
 | `tacz:qbz_191` | rifle | tacz:58x42 | 7.5 | P2 |
 | `tacz:qbz_95` | rifle | tacz:58x42 | 7.5 | P2 |
-| `tacz:qr_24` | rifle | tacz:545x39 | 7 | P2 |
 | `tacz:scar_l` | rifle | tacz:556x45 | 7.5 | P2 |
 | `tacz:type_81` | rifle | tacz:762x39 | 9 | P1 |
 | `tacz:urgi` | rifle | tacz:556x45 | 7.5 | P2 |
@@ -91,9 +79,6 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 | `daffas_arsenal:makten_single_taktis` (upgrade) | smg | tacz:45acp | 7 | P1 |
 | `daffas_arsenal:mp5k` | smg | tacz:9mm | 6.5 | P2 |
 | `daffas_arsenal:nova9` | smg | tacz:9mm | 7 | P2 |
-| `daffas_arsenal:pego` | smg | tacz:57x28 | 5 | P2 |
-| `daffas_arsenal:pegont` (upgrade) | smg | tacz:57x28 | 5.5 | P2 |
-| `daffas_arsenal:uji` (upgrade) | smg | daffas_arsenal:acp45 | 7 | P1 |
 | `tacz:hk_mp5a5` | smg | tacz:9mm | 7 | P1 |
 | `tacz:hk_mp7a1` | smg | tacz:46x30 | 6 | P2 |
 | `tacz:p90` | smg | tacz:57x28 | 6 | P2 |
@@ -111,19 +96,13 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 | `tacz:scar_mk20` | dmr | tacz:308 | 18 | P2 |
 | `tacz:sks_tactical` | dmr | tacz:762x39 | 12 | P2 |
 | `tacz:spr15hb` | dmr | tacz:556x45 | 10 | P2 |
-| `daffas_arsenal:pego762` (upgrade) | mg | tacz:762x39 | 9 | P2 |
 | `daffas_arsenal:rpd` | mg | tacz:762x39 | 11 | P2 |
 | `tacz:m249` | mg | tacz:556x45 | 7.5 | P2 |
 | `tacz:rpk` | mg | tacz:762x39 | 10 | P2 |
 | `tacz:deagle` | pistol | tacz:50ae | 16 | P2 |
-| `tacz:deagle_golden` | pistol | tacz:357mag | 12 | P2 |
-| `tacz:lonetrail` | pistol | tacz:30_06 | 21.5 | P2 |
 | `tacz:rhino357` | pistol | tacz:357mag | 15 | P1 |
 | `tacz:taurus500` | pistol | tacz:500mag | 40 | P3 |
-| `tacz:timeless50` | pistol | tacz:50ae | 15 | P2 |
 | `daffas_arsenal:hk417` | rifle | tacz:308 | 17 | P2 |
-| `daffas_arsenal:samula3` | rifle | daffas_arsenal:elektrikal | 0 | P3 |
-| `daffas_arsenal:scarhahaha` | rifle | tacz:308 | 18 | P3 |
 | `tacz:fn_fal` | rifle | tacz:308 | 13 | P2 |
 | `tacz:hcar` | rifle | tacz:30_06 | 18 | P3 |
 | `tacz:hk_g3` | rifle | tacz:308 | 12 | P2 |
@@ -139,7 +118,6 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 | `daffas_arsenal:ssg69` | sniper | tacz:30_06 | 25 | P2 |
 | `daffas_arsenal:ssg69s` (upgrade) | sniper | tacz:30_06 | 35 | P1 |
 | `daffas_arsenal:wawan2000` | sniper | tacz:308 | 25 | P2 |
-| `daffas_arsenal:wawan20002` | sniper | tacz:308 | 25 | P2 |
 | `tacz:kar98` | sniper | tacz:792x57 | 26 | P2 |
 | `tacz:m700` | sniper | tacz:30_06 | 24 | P2 |
 | `tacz:springfield1873` | sniper | tacz:45_70 | 35 | P1 |
@@ -149,21 +127,50 @@ outra arma (upgrade) custam metade do tier além da arma-base.
 
 | Arma | Tipo | Munição | Dano | Porte |
 |---|---|---|---|---|
-| `daffas_arsenal:southeastmomssecretweapon3` | dmr | daffas_arsenal:water | 40 | P3 |
 | `daffas_arsenal:mg338` | mg | tacz:338 | 30 | P3 |
 | `daffas_arsenal:migraine3` | mg | tacz:308 | 15 | P3 |
 | `tacz:fn_evolys` | mg | tacz:308 | 12 | P3 |
 | `tacz:minigun` | mg | tacz:308 | 8 | P3 |
 | `tacz:pkm` | mg | tacz:762x54 | 13 | P3 |
-| `daffas_arsenal:taurus` | pistol | daffas_arsenal:500 | 50 | P2 |
 | `daffas_arsenal:taurus2` | pistol | daffas_arsenal:500 | 50 | P2 |
 | `tacz:rpg7` | rpg | tacz:rpg_rocket | 20 | P2 |
-| `daffas_arsenal:southeastmomssecretweapon2` | shotgun | daffas_arsenal:water | 15 | P3 |
 | `tacz:ai_awp` | sniper | tacz:338 | 50 | P3 |
-| `tacz:hm50b` | sniper | tacz:50bmg | 70 | P3 |
 | `tacz:m107` | sniper | tacz:50bmg | 55 | P3 |
 | `tacz:m95` | sniper | tacz:50bmg | 75 | P3 |
 | `tacz:mrad` | sniper | tacz:338 | 45 | P3 |
+
+## Armas retiradas
+
+Sem receita e fora do JEI, dos baús, das quests e dos drops. Quem já tem uma continua com ela.
+
+| Arma | Motivo | Munição |
+|---|---|---|
+| `tacz:deagle_golden` | dourada | tacz:357mag |
+| `tacz:timeless50` | inventada; repete a tacz:deagle | tacz:50ae |
+| `tacz:lonetrail` | inventada | tacz:30_06 |
+| `tacz:qr_24` | protótipo inventado | tacz:545x39 |
+| `tacz:hm50b` | inventada; repete a tacz:m95 | tacz:50bmg |
+| `daffas_arsenal:uji` | duas MAC-10 numa mão | daffas_arsenal:acp45 |
+| `daffas_arsenal:pegomc` | P90 em 5.56, não existe | tacz:556x45 |
+| `daffas_arsenal:pegontmc` | P90 em 5.56, não existe | tacz:556x45 |
+| `daffas_arsenal:pego762` | P90 em 7.62, não existe | tacz:762x39 |
+| `daffas_arsenal:ak472nd` | preta e dourada | tacz:762x39 |
+| `daffas_arsenal:ss1_v5g` | dourada | tacz:556x45 |
+| `daffas_arsenal:samula3` | de brincadeira | daffas_arsenal:elektrikal |
+| `daffas_arsenal:southeastmomssecretweapon` | de brincadeira | daffas_arsenal:water |
+| `daffas_arsenal:southeastmomssecretweapon2` | de brincadeira | daffas_arsenal:water |
+| `daffas_arsenal:southeastmomssecretweapon3` | de brincadeira | daffas_arsenal:water |
+| `daffas_arsenal:p99_hak` | repete a daffas_arsenal:p99_nohak | tacz:9mm |
+| `daffas_arsenal:taurus` | repete a tacz:taurus500 | daffas_arsenal:500 |
+| `daffas_arsenal:pego` | repete a tacz:p90 | tacz:57x28 |
+| `daffas_arsenal:pegont` | repete a tacz:p90 | tacz:57x28 |
+| `daffas_arsenal:ak47` | repete a tacz:ak47 | tacz:762x39 |
+| `daffas_arsenal:hk416` | repete a tacz:hk416d | tacz:556x45 |
+| `daffas_arsenal:g36` | repete a tacz:g36k | tacz:556x45 |
+| `daffas_arsenal:g36c_commando` | repete a daffas_arsenal:g36c | tacz:556x45 |
+| `daffas_arsenal:scarlalala` | repete a tacz:scar_l | tacz:556x45 |
+| `daffas_arsenal:scarhahaha` | repete a tacz:scar_h | tacz:308 |
+| `daffas_arsenal:wawan20002` | repete a daffas_arsenal:wawan2000 | tacz:308 |
 
 ## Acessórios reclassificados
 
