@@ -435,12 +435,13 @@ function hwCerca(server) {
   return r
 }
 ServerEvents.tick(event => {
-  var s = event.server, t0
+  var s = event.server, n = 0, t0
   if (!HW.on) return
   HW.tick++
   if (HW.mide != null) { try { hwMideSigue(s) } catch (e) { hwErr('search at ' + HW.mide.id, e); HW.mide = null } }
-  s.players.forEach((p, i) => {
-    if ((HW.tick + i * 3) % 20 != 0 || !p.isAlive() || p.isSpectator() || (global.cineOcupado && global.cineOcupado(p))) return
+  // la lista de jugadores es de Java: su forEach da solo el jugador, sin el índice
+  s.players.forEach(p => {
+    if ((HW.tick + n++ * 3) % 20 != 0 || !p.isAlive() || p.isSpectator() || (global.cineOcupado && global.cineOcupado(p))) return
     t0 = Number(Date.now())
     try { HWM.ciclo(hwCtx(p)) } catch (e) { hwErr('ciclo', e) }
     try { hwLibro(hwCtx(p)) } catch (e) { hwErr('book', e) }
