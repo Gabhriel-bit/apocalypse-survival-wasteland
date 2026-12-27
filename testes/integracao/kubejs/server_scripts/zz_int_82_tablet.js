@@ -8,6 +8,7 @@ intSuite('tablet', ctx => {
       var d = T('TabUm'); v.novo = d
       console.info('[TABLET] novo ' + JSON.stringify(d))
       ctx.igual('onze capítulos, do 0 ao 10', d.atos.map(a => a.n).join(','), '0,1,2,3,4,5,6,7,8,9,10')
+      ctx.ok('todo capítulo tem nome', d.atos.every(a => a.nome != ''), d.atos.map(a => a.nome).join(' | '))
       ctx.ok('um objetivo só, com tarefa', d.obj != null && d.obj.t != '' && d.obj.tarefas.length > 0 && d.obj.tarefas.every(t => /^[0-9A-F]{16}$/.test(t.id)), d.obj && d.obj.t)
       ctx.igual('sozinho não há grupo nem resumo', d.nomeGrupo + d.grupo.length + d.novo, '00')
       ctx.igual('ganhou um tablet ao entrar', intConta(INT.bots.TabUm, 'kubejs:field_tablet'), 1)

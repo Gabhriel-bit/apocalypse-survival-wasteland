@@ -16,18 +16,28 @@ function tabErro(onde, e) {
   console.error('[Apocalypse] tablet: ' + onde + ': ' + e)
 }
 
-// capítulos numerados do livro, em ordem: { n, nome, sub, qs, fim, cap }; qs são as obrigatórias
+// título do livro para LER o número do capítulo: se for uma chave ({apocalypse.quest...}), o texto dela em inglês
+const TAB_LANG = { en: null }
+function tabCru(s) {
+  var m = String(s).match(/^\{([\w.]+)\}$/)
+  if (!m) return String(s)
+  if (TAB_LANG.en == null) TAB_LANG.en = JSON.parse(String(JsonIO.readString('kubejs/assets/apocalypse/lang/en_us.json')))
+  return String(TAB_LANG.en[m[1]] || s)
+}
+
+// capítulos numerados do livro, em ordem: { n, nome, sub, qs, fim, cap }; qs são as obrigatórias. nome pode ir como chave: quem traduz é o cliente
 function tabCapitulos() {
   var l = [], fins = {}
   eqpPremios().forEach(p => { if (/^cap\d+_ok$/.test(p[1])) fins[String(p[0].getCodeString())] = true })
   $EqpQuests.INSTANCE.forAllChapters(c => {
-    var m = String(c.getRawTitle()).match(/^(\d+) · (.+)$/)
+    var cru = String(c.getRawTitle()), m = tabCru(cru).match(/^(\d+) · (.+)$/)
     if (!m) return
     var qs = [], fim = null
     c.getQuests().forEach(q => { if (!q.isOptional()) qs.push(q); if (fins[String(q.getCodeString())]) fim = q })
     var sub = c.getRawSubtitle()
-    l.push({ n: Number(m[1]), nome: m[2], sub: sub.size() > 0 ? String(sub.get(0)) : '', qs: qs, fim: fim, cap: c })
+    l.push({ n: Number(m[1]), nome: cru.charAt(0) == '{' ? cru : m[2], sub: sub.size() > 0 ? String(sub.get(0)) : '', qs: qs, fim: fim, cap: c })
   })
+  if (l.length == 0) tabErro('capitulos', 'no numbered chapter title in the quest book')
   return l.sort((a, b) => a.n - b.n)
 }
 

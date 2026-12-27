@@ -3,6 +3,7 @@
 // abre aquele mapa: o tablet não desenha outro.
 
 const $TabQuests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile')
+const $TabLingua = Java.loadClass('net.minecraft.locale.Language')
 const TBC = { d: null, aba: 'now', pedido: 0, ato: -1 }
 const TBC_G = { w: 380, h: 228, x: 92, y: 32, lw: 272 }
 const TBC_ABAS = ['now', 'story', 'crew']
@@ -119,7 +120,7 @@ function tbcDesenha(g, x, y) {
   var luz = aptLuz()
   aptImg(g, 'tablet_fundo', x, y, TBC_G.w, TBC_G.h, 0, 0, TBC_G.w, TBC_G.h, luz == 0xFFFFFF ? undefined : luz)
   aptMugre(g, x, y, TBC_G.w, TBC_G.h)
-  if (!d) return
+  if (!d || d.atos.length == 0) return
   var ato = d.atos[tbcAtual(d)].n
   TBC_MARCAS.forEach(m => { if (ato >= m.ato) aptImg(g, 'tablet_marcas', x + m.x, y + m.y, m.w, m.h, m.u, m.v, 128, 64) })
   aptTxt(g, aptT('tablet.titulo'), x + 18, y + 15, APT_COR.fraco)
@@ -138,9 +139,25 @@ function tbcDesenha(g, x, y) {
   f(g, x + TBC_G.x, y + TBC_G.y, d)
 }
 
+// o servidor manda as chaves do livro como estão ({apocalypse.quest...}): aqui viram texto, no idioma do jogador
+function tbcTexto(v) {
+  if (typeof v == 'string') {
+    var m = v.match(/^\{([\w.]+)\}$/)
+    return m ? String($TabLingua.getInstance().getOrDefault(m[1])).replace(/[&§][0-9a-fk-or]/g, '') : v
+  }
+  if (v != null && typeof v == 'object') Object.keys(v).forEach(k => { v[k] = tbcTexto(v[k]) })
+  return v
+}
+
+function tbcRecebe(j) {
+  var d = tbcTexto(JSON.parse(j))
+  d.atos.forEach(a => { a.nome = a.nome.replace(/^\d+ · /, '') })      // a chave traz o número junto; a tela já o mostra
+  return d
+}
+
 NetworkEvents.dataReceived(global.TABLET.CANAL, event => {
   try {
-    TBC.d = JSON.parse(String(event.data.getString('j')))
+    TBC.d = tbcRecebe(String(event.data.getString('j')))
     if (Number(event.data.getInt('abre'))) { TBC.aba = 'now'; TBC.ato = -1; aptAbre(TBC_G.w, TBC_G.h, tbcDesenha) }
   } catch (e) { aptErro('tablet', e) }
 })

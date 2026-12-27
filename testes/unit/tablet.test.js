@@ -2,7 +2,7 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const fs = require('node:fs'), path = require('node:path')
-const { tela, lang, DADOS, LARGURAS, KUBE } = require('./apoio_tablet')
+const { tela, capitulos, lang, DADOS, LARGURAS, KUBE } = require('./apoio_tablet')
 const com = x => Object.assign(JSON.parse(JSON.stringify(DADOS)), x)
 const IDIOMAS = ['en_us', 'es_es', 'pt_br']
 
@@ -34,6 +34,33 @@ for (const l of IDIOMAS) test('tudo cabe na tela em ' + l, () => {
   for (const m of ['me', 'radio', 'far']) revisa(p.quadro(com({ grupo: [{ nome: 'Longest_Name_16c', on: 1, sinal: 0, motivo: m }] }), 'crew'), m)
   for (const r of ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']) revisa(p.quadro(com({ grupo: [{ nome: 'Longest_Name_16c', on: 1, sinal: 1, dist: 12340, rumo: r }] }), 'crew'), r)
   assert.deepEqual(p.erros, [])
+})
+
+test('capítulos: título escrito e título por chave dão o mesmo número e a mesma ordem', () => {
+  const escrito = capitulos([{ titulo: '10 · Patient Zero', sub: 'The end' }, { titulo: '0 · Day Zero', sub: 'First week' }, { titulo: 'Reference' }])
+  assert.deepEqual(escrito, { l: [[0, 'Day Zero', 'First week'], [10, 'Patient Zero', 'The end']], erros: [] })
+  const chave = capitulos([{ titulo: '{a.z.title}', sub: '{a.z.sub}' }, { titulo: '{a.d.title}' }, { titulo: '{a.r.title}' }, { titulo: '{a.falta.title}' }],
+    { 'a.z.title': '10 · Patient Zero', 'a.d.title': '0 · Day Zero', 'a.r.title': 'Reference' })
+  assert.deepEqual(chave, { l: [[0, '{a.d.title}', ''], [10, '{a.z.title}', '{a.z.sub}']], erros: [] })
+})
+
+test('livro sem capítulo numerado: avisa no log e a tela não quebra', () => {
+  assert.equal(capitulos([{ titulo: 'Reference' }]).erros.length, 1)
+  const p = tela('en_us')
+  p.quadro(com({ atos: [], obj: null }), 'now'); assert.deepEqual(p.erros, [])
+})
+
+test('as chaves do livro viram texto no idioma do jogador; texto escrito fica igual', () => {
+  const livro = { 'q.c.title': '3 · Aço e Petróleo', 'q.c.sub': 'Aço a 100%', 'q.o.title': '&6Primeiro aço', 'q.o.desc': 'Funda aço.', 'q.t.title': 'Coque' }
+  const d = com({ ultimas: ['{q.o.title}', 'Coke oven'] })
+  Object.assign(d.atos[3], { nome: '{q.c.title}', sub: '{q.c.sub}' })
+  Object.assign(d.obj, { t: '{q.o.title}', desc: '{q.o.desc}' }); d.obj.tarefas[0].t = '{q.t.title}'
+  const p = tela('pt_br', false, livro), r = p.s.tbcRecebe(JSON.stringify(d))
+  assert.deepEqual([r.atos[3].nome, r.atos[3].sub, r.atos[2].nome, r.ultimas[0], r.ultimas[1], r.atos[3].total], ['Aço e Petróleo', 'Aço a 100%', 'Cogs', 'Primeiro aço', 'Coke oven', 20])
+  const t = p.quadro(r, 'now').textos
+  for (const x of ['Primeiro aço', 'Funda aço.', 'Coque', 'Steel Ingot']) assert.ok(t.includes(x), x)
+  assert.ok(!t.concat(p.quadro(r, 'story').textos).some(x => x.includes('{')))
+  assert.deepEqual(JSON.parse(JSON.stringify(p.s.tbcRecebe(JSON.stringify(DADOS)))), DADOS)
 })
 
 test('um objetivo só, com as contas do livro', () => {
