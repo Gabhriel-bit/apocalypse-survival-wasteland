@@ -21,8 +21,8 @@ const LUGARES = ['thirdperson_righthand', 'thirdperson_lefthand', 'firstperson_r
 test('modelos na mão', () => {
   for (const [id, pai] of [['mutantmonsters:hulk_hammer_in_hand', 'mutantmonsters:item/hulk_hammer'], ['rottencreatures:spear_in_hand', 'rottencreatures:item/apoc/spear']]) if (META[id.replace('_in_hand', '')]) assert.equal(modelo(id).parent, pai)
 })
-// variantes: cada estado aponta para um modelo que existe
-test('estados', () => { for (const id of Object.keys(META)) for (const o of modelo(id).overrides || []) assert.ok(modelo(o.model.replace(':item/', ':')).elements, o.model) })
+// variantes (arco esticado, besta carregada, vara lançada): cada estado aponta para um modelo que existe e passa nas mesmas contas
+test('estados', () => { for (const id of Object.keys(META)) for (const o of modelo(id).overrides || []) confere(modelo(o.model.includes(':') ? o.model.replace(':item/', ':') : 'minecraft:' + o.model.replace('item/', ''))) })
 test('há peças na tabela', () => assert.ok(Object.keys(META).length >= 11))
 function confere(m) {
   for (const t of Object.values(m.textures)) {
