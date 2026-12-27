@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/low_tablelamp_tablelamp"},"facing=east":{"model":"apocalypse:block/scaled/low_tablelamp_tablelamp","y":90},"facing=south":{"model":"apocalypse:block/scaled/low_tablelamp_tablelamp","y":180},"facing=west":{"model":"apocalypse:block/scaled/low_tablelamp_tablelamp","y":270}}}

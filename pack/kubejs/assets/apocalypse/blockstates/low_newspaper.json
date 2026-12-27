@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/low_newspaper_newspaper"},"facing=east":{"model":"apocalypse:block/scaled/low_newspaper_newspaper","y":90},"facing=south":{"model":"apocalypse:block/scaled/low_newspaper_newspaper","y":180},"facing=west":{"model":"apocalypse:block/scaled/low_newspaper_newspaper","y":270}}}

@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/bookpile2"},"transform":{"origin":"corner","translation":[0.2385,0.0,0.237],"scale":[0.523,0.624,0.526]},"children":{"a":{"parent":"doomsday_decoration:block/bookpile_2"}}}

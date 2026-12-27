@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/bucket"},"facing=east":{"model":"apocalypse:block/scaled/bucket","y":90},"facing=south":{"model":"apocalypse:block/scaled/bucket","y":180},"facing=west":{"model":"apocalypse:block/scaled/bucket","y":270}}}
