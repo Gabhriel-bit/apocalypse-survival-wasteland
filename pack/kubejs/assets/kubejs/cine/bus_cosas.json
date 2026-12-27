@@ -1,0 +1,167 @@
+[
+{
+"id": "doomsday_decoration:blackluggage",
+"largo": 0.52,
+"giro": [
+90,
+4,
+0
+],
+"c": [
+0.95,
+1.8663999999999998,
+-2.35
+],
+"corre": 0.05
+},
+{
+"id": "doomsday_decoration:khakiluggage",
+"largo": 0.52,
+"giro": [
+90,
+176,
+0
+],
+"c": [
+-0.95,
+1.8663999999999998,
+-0.75
+],
+"corre": 0.05
+},
+{
+"id": "doomsday_decoration:greyluggage",
+"largo": 0.52,
+"giro": [
+90,
+3,
+0
+],
+"c": [
+0.95,
+1.8663999999999998,
+0.1
+],
+"corre": 0.05
+},
+{
+"id": "doomsday_decoration:redluggage",
+"largo": 0.46,
+"giro": [
+90,
+5,
+0
+],
+"c": [
+-0.95,
+1.8546999999999998,
+1.55
+],
+"corre": 0.05
+},
+{
+"id": "doomsday_decoration:blueluggage",
+"largo": 0.52,
+"giro": [
+90,
+178,
+0
+],
+"c": [
+0.95,
+1.8663999999999998,
+2.45
+],
+"corre": 0.05
+},
+{
+"id": "doomsday_decoration:luggage",
+"largo": 0.48,
+"giro": [
+90,
+2,
+0
+],
+"c": [
+-0.95,
+1.8585999999999998,
+-2.75
+],
+"corre": 0.05
+},
+{
+"id": "doomsday_decoration:knapsack",
+"largo": 0.4,
+"giro": [
+0,
+90,
+0
+],
+"c": [
+-0.95,
+1.86,
+0.55
+],
+"corre": 0.04
+},
+{
+"id": "doomsday_decoration:teddybear",
+"largo": 0.3,
+"giro": [
+0,
+168,
+0
+],
+"c": [
+0.74,
+0.43,
+-3.22
+],
+"corre": 0
+},
+{
+"id": "doomsday_decoration:newspaper",
+"largo": 0.36,
+"giro": [
+0,
+200,
+0
+],
+"c": [
+-0.72,
+0.288,
+-2.38
+],
+"corre": 0
+},
+{
+"id": "doomsday_decoration:radio",
+"largo": 0.24,
+"giro": [
+0,
+20,
+0
+],
+"c": [
+0.05,
+0.92,
+-5.03
+],
+"corre": 0
+},
+{
+"id": "doomsday_decoration:cup",
+"largo": 0.11,
+"giro": [
+0,
+40,
+0
+],
+"c": [
+0.28,
+0.85,
+-4.98
+],
+"corre": 0
+}
+]
