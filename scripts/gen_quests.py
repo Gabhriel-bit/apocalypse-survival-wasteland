@@ -145,7 +145,7 @@ TABELAS = {
         ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2),
         ('create:electron_tube', 4, 2)]),
     'industria': ('Industrial crate', [
-        ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('immersiveengineering:plate_steel', 6, 3),
+        ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('tfmg:heavy_plate', 6, 3),
         ('immersiveengineering:component_electronic', 2, 2), ('tfmg:coal_coke', 16, 2), ('tfmg:steel_mechanism', 1, 2),
         (AMMO('tacz:308'), 20, 1), (AMMO('tacz:762x39'), 30, 1)]),
     'laboratorio': ('Laboratory crate', [
@@ -346,7 +346,7 @@ cap('estradas_mortas', '4 · Dead Roads', 'immersive_aircraft:biplane', 'campanh
         ('girocoptero', 'Gyrodyne', 'The gyrodyne lands on any rooftop.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
     ]),
     ('voar', [
-        ('rotor', 'Rotary wings', 'Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and IE steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house.', [I('immersiveengineering:plate_steel', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),
+        ('rotor', 'Rotary wings', 'Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house.', [I('tfmg:heavy_plate', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),
         ('dragonfly', 'Dragonfly', 'Take off in a helicopter. It lands anywhere and carries 2.', [S('helicoptero', 'Fly a helicopter')], [XP(300), TAB('apotheosis')], {'forma': 'hexagon'}),
     ]),
     ('voar', [
@@ -361,7 +361,7 @@ cap('engenharia_guerra', '5 · War Engineering', 'immersiveengineering:hammer', 
         ('coqueira', 'Coke oven', 'IE coke oven bricks (3x3x3).', [I('immersiveengineering:cokebrick', 27)], [XP(60)], {}),
         ('creosoto', 'Creosote and treated wood', 'The coke oven gives creosote; creosote treats wood.', [I('immersiveengineering:creosote_bucket'), I('immersiveengineering:treated_wood_horizontal', 16)], [XP(60)], {}),
         ('altoforno', 'Blast furnace', 'IE blast bricks (3x3x3).', [I('immersiveengineering:blastbrick', 27)], [XP(60)], {}),
-        ('chapas', 'Steel plates', 'Steel plates (hammer or press).', [I('immersiveengineering:plate_steel', 16)], [XP(60), IT('kubejs:projeto_reforcador')], {}),
+        ('chapas', 'Steel plates', 'Steel plates (hammer or press).', [I('tfmg:heavy_plate', 16)], [XP(60), IT('kubejs:projeto_reforcador')], {}),
         ('reforcado', 'Improved blast furnace', 'Reinforced blast bricks: 3 bricks + 2 steel plates + Blueprint: Reinforced Blast Furnace (not consumed) = 3. The improved blast furnace takes 27.', [I('immersiveengineering:blastbrick_reinforced', 27)], [XP(150)], {}),
         ('componentes', 'Components', 'Iron, steel and electronic components.', [I('immersiveengineering:component_iron', 4), I('immersiveengineering:component_steel', 8), I('immersiveengineering:component_electronic', 4)], [XP(100), TAB('industria')], {}),
         ('cano', 'Gun barrel', 'IE gun parts: barrel, hammer and drum.', [I('immersiveengineering:gunpart_barrel'), I('immersiveengineering:gunpart_hammer'), I('immersiveengineering:gunpart_drum')], [XP(120)], {}),
