@@ -109,6 +109,10 @@ file = "config/dynamic_fps.json"
 hash = "9ca37fa86fd711731b51a80ff926f718f4777c98243a5578adefa01f6aa8703d"
 
 [[files]]
+file = "config/fml.toml"
+hash = "ca64b859eeaf29fc23e481a2dde6ae6656d19ab1de971d34bb4912af07fa1ff4"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "901563bdfab9291f9d9c632c662161659345587e4762af857831b902a7a19e63"
 
@@ -21742,11 +21746,11 @@ hash = "ccda84118c0abaf0d3b2b96dbf79311567c44a233a913a717c412df127712fa8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/palettes/streets_c.json"
-hash = "7c9fe3b137c26799e2f2d588a9bb4159fac968b015c87869a54e5bc488da4261"
+hash = "030d21868c23e98d2e9c0d1c458712e67e37e012b34ac135a9d21778f4c7226f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/palettes/streets_n.json"
-hash = "9534448ec88278007527b875adf2d84fe8dc043602a1dbd48f4736864a09fd63"
+hash = "ffe3be7f5f441dd2618488e2e67c98cb30a6b6fb2e2247085aa911db90cc297f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/palettes/tienda.json"
@@ -27074,683 +27078,683 @@ hash = "f135642d59fdde3cb7648ef485722eb43e3bc7903e4aa16916b6c9d172908a8d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_00.json"
-hash = "2ab7156270584d4ee7ad8e49df7c4474435d5b8f2aecfbe1fcafc1a7646fb2b3"
+hash = "d301a25eedcdca03fa04654c8f9b29873e8759980763a3de305374a5a47ab42c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_01.json"
-hash = "4c607fea0714f985b97e0f166c48bdd957dbc13175321986fb6df09256481bff"
+hash = "26fa0dbd93c0d8efc7a32050709ac113e0fa66f993ba870cfe18dbdde50fdbf3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_02.json"
-hash = "b8a9d98912195858a2135038190104f5d819e587eb66846765208723142ed29c"
+hash = "a69fe38efd9fcd0ad443b3cb39686b8eb664eb2d3f3be941a3a462bc5e9b19e7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_03.json"
-hash = "6af1e116fabb24c0faf14caa78adf89a7135eefc926b7b885f53f268351036e7"
+hash = "f735f8ecf6b3df11be1834da7936ccc39ed74d9b9fe1e2084203fa3f7d12f7fc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_04.json"
-hash = "f14194e8c595ca33facaeb3daeb3922883e78060341fdf71bb2681bbde0ad3eb"
+hash = "725d9adeb7a4a6b81e57dedcd9151bd52487c9c7192cb958b512b7ec59e28db3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_05.json"
-hash = "a7a34fbb2e2ab9e22bbbe66d442e5f519eff110a0362108da800c9f1f70fe6c4"
+hash = "d35cfde5ed3639ec85f987ff43663a3a2d8e53defbca6244f16665a92e831877"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_06.json"
-hash = "7bc26322134093aa04647ab472310caee3e9c78d9cf00d55293160181231392f"
+hash = "7da43fa231c61313ebd60bb5ef78bb27e2bcaafb835c9eb98c19a0383573b7d2"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_07.json"
-hash = "563c7b6c5903cc6bcd7cc1b3b06fc18ada82b67ecb5c2eb6271880682907f341"
+hash = "4f4279ba4a654fa2c9f8b7fd332fb289c4f9e9de3463184ff0bb50b6adfd79ca"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_08.json"
-hash = "a0a090370872e02993c382dbce42efd7d73dffb1a7a7c1c16a95c57a3c413ca4"
+hash = "0fd80bfd0cb9e6c6107cf5a66080d2fadbc7ef47f23bd859ffc3bf0aba26f3e9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_all_09.json"
-hash = "8a8881d8566d126f142c835bc2c26f58d65092a0538952aa8d393cd010b4214e"
+hash = "a2fbf9016b8de0577f034dcf4c49aa8960ae31aef563365db2c62de2cfea6322"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_bend_00.json"
-hash = "04f162978517e03a78126270eb363537770c43a376a8279931396f7b7faa0d5d"
+hash = "42d570cbf85852bf20dba4c3c03266ab22453cdf643fe93b59e6aefd8c714f2e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_bend_01.json"
-hash = "4a426d6edb06d89e14c25e618cb6395bf5cd92b53c73ccc011f3ce313dbe9ea9"
+hash = "0eb9e1850012bfed65c68e5cced7ebef5532fc543a25af2493e19c715c77552c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_bend_02.json"
-hash = "d828550524b3926da41353c08f7454317183ca141f2f9c420120a263e65d8472"
+hash = "6730c3cd0596343a316697e5fc71506289cf8517b3c25438f2ef84b35f6ea5d2"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_bend_03.json"
-hash = "2d3adefd4673fe2d842ee6d21dc088bba91a31d5d8d7cd127c1a60aac6416d69"
+hash = "635497d2441e719e61e4f720accbb561986d3d9abedfaedc4c8655be688ad2d0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_bend_04.json"
-hash = "02e2625323cd9598f80596982ba4b69c2c225d32ea096517b3fe94daa425a9ae"
+hash = "b25ce80c00a9978aab772977b9f303fbd278642d15a528da2adbcdee947e978f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_bend_05.json"
-hash = "ccf051560e2d887abcbe8f4f05388352aa00ecf27f95fe54d6c3ffab3feba33f"
+hash = "58e0a86e56dce61e4444683e89ae34a73c35b78ad6db32cf3639d094ce50774c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_end_00.json"
-hash = "d1652e32e615bd63109292c259958189f4f91158369fe40bc6731e79e6888f77"
+hash = "da3e6490528a03453c5d35490268117fc0fb9b9272b91a143d6d8794fa2a27f3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_end_01.json"
-hash = "2c02e4fe8f3cf834b698e5857fa184e2fdc0dfe1086bd26f500fed7b0d6227cd"
+hash = "9db8e43d0fedb5ce69bff5545033266abcb935754faa3dd055f21ee11b5d2109"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_end_02.json"
-hash = "c5d0e8a2203fa52d7f0a5814a9a8fb953423ecfb136b1c141fc6e02e19efde23"
+hash = "d0d635ad8565f38d6e5492cf0ef57c124a3a33bf9ddf3e5b71092d64ebfb85be"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_end_03.json"
-hash = "5b2ba6645c5c70457b80408cb6cdccdcedd371b4f2f159a284ecd4c839b5a657"
+hash = "0264e293661b02e2f4d6e3a5cc924af5538b52034fa8b56085daf5bf6f919589"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_end_04.json"
-hash = "9a7c775c33dbedfec32ef1334223b5d95ca38bcfd73d52e7a8d812e4b7c0fc3c"
+hash = "b9e64214418f1da0ca2255be99d537f74ca8eb0207d09185451eeb47e0992d5c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_end_05.json"
-hash = "e5be5afb303567e5169325ab921d2b674bacbfc3b45fee88da0a5f438d42aa4c"
+hash = "8cac47b8d88ee1242042e03a3a93cd9330ee3ef6c706813b268794be94ff0920"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_full_00.json"
-hash = "c5d5dea6938ebfc7ac80d8b42dc7a7d9443395fd16e3fd2ea19d37e7eeac0e6c"
+hash = "b508e4bc45779fb90530a4cfb2acba1c26d18546fed99832bde20cd4d7d976ac"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_full_01.json"
-hash = "f540f14d98dd0ad366b886f090cdf38a0ba071f6210c307d6c71080b390f9268"
+hash = "9fe13640cc586c277d8fcf0cd381b9d67bfcf92a06b51ef94745e64c0e04afe7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_full_02.json"
-hash = "40270357a7a8b557a2ac9a2326d71b475033c9d7c751b3d1a153100f05efd38a"
+hash = "5454b01207b3ad255f5468767fe5d196486640f226b89cd57698332e5bcb4c21"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_full_03.json"
-hash = "192dd761144af0f52ad93cf30cb5c4eb197536f5f5c8273a186b181c8db4164b"
+hash = "9b7bd22e67390ad982687b7464db7fcfcc96ec45464dadce3636b953d4978b3b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_full_04.json"
-hash = "6724c87185962c3e2fbfca83f175d2e3850fe59fbda1b9bd4c01eaba92b90745"
+hash = "add14a0fc8ae805ccfb73b70dae7f2a04e4aab7f3c4337bee339a0f84c515031"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_full_05.json"
-hash = "a485ed174c12bd28accddda5476f60010c09d41cf033fe2d0d923e8466eac9ef"
+hash = "e45c0b8a065142c4106c34b415596324e702c820a255244168a0158cea6d85d6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_none_00.json"
-hash = "547fdd5b8e12dafcca77fa3384039749ce06443aa14eb744d47f6c0f8263b76f"
+hash = "a49284fddef0c3b4c7b0220a973548c61e75efe32e636ff662718ea84de285ec"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_none_01.json"
-hash = "1866208c3edf9c3686e1a6f81d70e7dae96826f4896f6fbbbd1be416bc328200"
+hash = "8e88d7146d0e528a1205abaf817267fa20198cbd5455e1f7c933a386930a1be0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_none_02.json"
-hash = "60fea542690097e346a4e82920b28d9753b151d449235bacf916802b4e2b2140"
+hash = "ba1d33acf4f55ccbea59b9975ad4e326d778a448f05d3a450e04d7f8d575c200"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_00.json"
-hash = "c5e53903a7926f9ebe397a2b76d026d7d146eb8919a6c536877c1cc449292aa4"
+hash = "1a53261583894330719aa482131cad2d39ca3b50baf022f29961fce639aebf90"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_01.json"
-hash = "0da0bafca430c688e69819d6e08c33c64faef2fd8423b858fa0e13a57fb4f79a"
+hash = "e1eb22568ca9c7a67ee2914a5e79285b44d7085f2c08e0858f4f2d2fcd9438c8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_02.json"
-hash = "e8449c4fd58ea7fcde2d0c78e55f7df34250608aa244dfab97af9710d8b82deb"
+hash = "d1c559392e8d318c06f2e88d69f69aab768f0a2156a278ba4d4a97806e0618fb"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_03.json"
-hash = "c53c243821465195ea28ff493efcdddfcbb5c33533ebea1697bf71a51d478e67"
+hash = "d11b36c9b6711f22627e47c9c2f3036c35315e2809570f6fc96c03610acdba7c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_04.json"
-hash = "802643b4e2215bd62c2517f3748eacc00c49c3bd2841ed8efb7954050d2dafe4"
+hash = "98406c7f9ab7dc7ad41d4dd20857162dde286bc41318aff2a9599d6964b20f6a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_05.json"
-hash = "c33feae92511b0af1996cc0197b237187ecd7da8307dbd0d6ed7f868a306041b"
+hash = "73c145d76f97c752e2e3f737878f978b1e6c99146b018e057aa7ae4cc233d8c3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_06.json"
-hash = "a16ebc3f4654b0d2c91518c12484edf805b1a9a899e3c44b6171f0a7ac85df61"
+hash = "79eaf0d606fa63064e3dcca004b7110667b8415eea491c39b449c3de836ac9fa"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_07.json"
-hash = "c155b282b2808241e05116dacde3f51dbf2882bc29a949ad7edaaf61b5fa4bd1"
+hash = "a317dc3042ba91c22a1011997b485f66383d741f5fb69b062cec465e98f4e0f0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_08.json"
-hash = "7df8c9f9534c1a0ba4bf48ce4634472accdf411d0720c2d76f81edea92f9405a"
+hash = "e69301307a8739fe70ed60b876b4b0a5efd1e5187151f7cbb1dbbaf5b985d028"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_09.json"
-hash = "8e2d6423678116f20eef6b65ff109a7882d04911a95407a2ec5910f035564daf"
+hash = "e5f9bf1847007e46906e439a3cce5ff70c5c15f706f31105cd809a1dd4aad29f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_10.json"
-hash = "2eb7e264aa1223a3a54cef3fb8c0dcfbd31d99adb16f0b7611e4b862fe38f90f"
+hash = "db6d138f8ef764fd388ce1bf633369f20c87a47063a331a516ad1f55d6a3299d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_11.json"
-hash = "0c3bc0a35d6433b393683e2b8c65be6bf21accebe4e51dde9e31ce9990ce1139"
+hash = "01dae1bd44c2b9a8c922eafef1937e12c2a1b0824784b2c2c9a9d37c1c850308"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_12.json"
-hash = "2027841191eee41f9821a3c1e6ff4d047efcda0f792bef581523d0a4c55eb395"
+hash = "5c4be1f462eff0927ae3b0dcd8f504d3e23edd535cfa15189f6bf0a05ff35a37"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_13.json"
-hash = "09b0f64df2819dd655f8acd8b31816ec24d8c398dc8694e338ef1dbcc38445b5"
+hash = "b1d66e4cef679eec7cd89a34c2b86b32d84977d2a00cf7b6dd723eac50dd41fe"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_14.json"
-hash = "d7d641b852543ddbd1e728fc5a90e3eb87857e616925da6f7d5ad4b911cd6a12"
+hash = "a9ee6cde6f852026ec14886864b9769bc33e8f4ec139b173ff856ba562144130"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_15.json"
-hash = "837e2e6bb5a627d0a28f87f3d2f433c3420b4cbfd36ed403c92dbc600986c841"
+hash = "c91560310e6606c6d5a9820f7208ae4a3ace61ff96eb760f514ded1bea3276d7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_16.json"
-hash = "5e367959fc12bfb5f11b12d4c5e35f1f376788b128e14a52368065af4101b892"
+hash = "bfdb8e2dbe1fe6a823960028c3256f5b364f591715b6d66458797a2c9e0287dc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_17.json"
-hash = "391b1ee6c7e45c3775f339907d9ee0fa708b424d1d100cd0a3b6b1e560f4163a"
+hash = "195e322d9238fa0ff9b8bb3d9fc4e28f2681bcc35d8f003016641be61a229c84"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_18.json"
-hash = "854401e0d8b58275fd9af5faf262388abca9cbcdd245f3c98e100f98472b5495"
+hash = "b80853a05a910d8f74f7caa9312ebcd57a8715055c2121c525b0d33cd03ff0b9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_19.json"
-hash = "2099d7d0c48f93a0e0799db98c8221ad06be2583f2ce8c8677df18c164810781"
+hash = "cbee9c5ec5ae818ffd20dbc41753e4179c911f05175bdb5ac15602d83db11c06"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_20.json"
-hash = "d67fbb14fa43704f9446b86a084178ddcea15141e713ecad8e04d189ce961de2"
+hash = "b957f29780c1efc9c9b709304460f8cbf18ccb86f1285bfade75bae1cf5fe108"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_21.json"
-hash = "24e065a2bf1fbb72095665eb76a8b6cc56b6fe9fac641aceb770a36c98bba70d"
+hash = "85e89571de56ee2bd243046211083a1b2c938773210501e94ed96b5531e0bb42"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_22.json"
-hash = "ea959e3c7cf18aa8926830bfa439672729381248080383b462c01e0068dfd012"
+hash = "a5ae443cd04cac2d9ffecc7960bf3b8747c333be07893fc2ab28f77a840f7695"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_23.json"
-hash = "5bdb2720246e9bd850e32c3d8bedfdde81562aa8052306be16796dfff0489997"
+hash = "4c076cc34e40d2f1e72ee6d7536bdf5da71805361bb7a0767b5def8d597b8c8d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_24.json"
-hash = "01d21dcb3e40472ef21f37d681e765c29afe8ab936a251de61b802be88328582"
+hash = "cd85efcfacf14bf12cbc215153e3b21f35f7783d06586698d5fd025b5741e7ee"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_25.json"
-hash = "defa018adf38ae845e4b974116b0a2d9b75bc38d404ce853afd2c07aa26f5435"
+hash = "2bcd98e79e98db44185ba923c41eb8d792ea9a4f9f31dede2fe5de6ba1a83a06"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_26.json"
-hash = "de95222274c423be7e27348dd1ede13b7b739126a38a56c2fd0b7247d289a127"
+hash = "6393271af2372aede0c3db2c5e815f1b548ba26af45e4557a0d7d76edfed1e66"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_27.json"
-hash = "6eddb469f34e4b44ac6c8d8ede98fecad85198870c9f75900f7e240e84af0184"
+hash = "4c9c9c3744c54e0ddbd572a89c3857608d1d6457f66b33ced13759c76dfcf516"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_28.json"
-hash = "db472659c3501d9d7f96185ca72c3511938abc98cf965eca64b242ac9d9cd549"
+hash = "c508843e9f4998469fb6e2e11afe28cd05d10345ad330d9b01527420d3d93b4b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_29.json"
-hash = "b313c474018839cf43eaeea8d3a19392b2df6f19ef36fcb163c51190eccd1ac9"
+hash = "c6463c689166ba7e73c9450c313b119d1b0b4e562aeb04b2e2b2988e0ac3af5f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_30.json"
-hash = "c2b434a17b56709c9a93db31ea6aae0f947d7fc8fd0719b6b43c7da5ce97de19"
+hash = "a16a8088ec080f76a150970dbfb45df726b8988ca22588386e452bcbe2373607"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_31.json"
-hash = "713a1f39ec6151c09c0eb98966e67a3b65fa4fcb80c0dc85e3efa7e7a50f81ae"
+hash = "2446d89b158324b358987f87ce2badd9affa0315775977192c146688df301698"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_32.json"
-hash = "2f15c5147b07642c7a8097b62e6044b12262315684846be913ccc103918b2670"
+hash = "6f2d27ecf8dbb19c1268d59c145832cd6fa87d0b3e39e3363f85141456f071b9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_33.json"
-hash = "1b310b1e41f9d008fb8089e4792d61cf0dc0ba4e965ead9c5e9bd8d0920f710d"
+hash = "a6edc10fc29335efdb97e6724b2fd5c09d0868192dc413e76b2d1962388a90f8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_34.json"
-hash = "c4180e92b5ff860c6821e8d407380b45143f4824ea0d2b58841a23920c383dca"
+hash = "411f9ab98df31b16c02e60ad6df29583f63e4f843c270443da5c299f4d363a7b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_35.json"
-hash = "716bcaba97c9a590c51544a90e74f3b90c9c1f56a7f31d3ae0f3aa3a326770b3"
+hash = "bb5d9c36af4f56b88222da0f64ba8d98c662d764c2cd1a27179792457e9b8bec"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_36.json"
-hash = "1e98dd5fa4aac260287d694aa5b11a4687a63bd98a1dc562791d5935c1146e99"
+hash = "7dded189ce575b070968d7d96a7172442b1157b151e4d42a67fe88ba765b4dc9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_37.json"
-hash = "1f66a728467beba87699cbd7972a3aafb48e9348e0482a3938d0b78d3876956b"
+hash = "0ad4eeecc363850115449b30cc88b604bfb4903966ef05aa30225fc3122138a0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_38.json"
-hash = "7cc0d7cfdeeb00662e6e6fe716099528744dad9cac05c42cb8736955295422df"
+hash = "a65db80328f14b3ac0fc681f8cd63199dd4ecc3f004f0e7f7ee83a5ce00612a7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_39.json"
-hash = "f8a66b57a726f903ffc5196b3b9f2509e474245cd0d41ddb228fef97b6186f2a"
+hash = "728648a5896c908c733a9e4488e601019bd90e7f449de34d76923494c85a96c5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_40.json"
-hash = "314c3d1b7f8598ed561473b917eea27c0089bf383422f16a3d7fcc02f4c08f0e"
+hash = "978ec494ed73bbf24f0f1e9d8b657acbc8cba11b7c75745c33e16ebc054ecfcb"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_41.json"
-hash = "0cfda5c63695f7b2bb14fdf1f1a4f1f678dabc54207dcef791cc4e12010eedcc"
+hash = "bd784d96d5aa55ec213bfd9cc059ba92ed5eef435b4707be918c23af87de5c30"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_42.json"
-hash = "ec4cbb9a628354a72fa46f4bfc61e29635890d56196114ccb8fd5dc64e50c632"
+hash = "ee6959c4b9f42760d76d6fefda76bbff3a9173ba118b5ab86c4003003c7b95f3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_straight_43.json"
-hash = "da3187ca83662d9ec9b85de4e34e30debf2b5debf592d3d0f2d572d14d32a6a0"
+hash = "6c1285e2abaf35c2540c378183225258ebd1e041263033e7a003be1d752de09b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_00.json"
-hash = "9de1c2332295bb08644cb1dae9fbee269d1291782bd8ff8092e8b0f5bee87fbc"
+hash = "726aef10cec3c5889843602d4d895693c9f86e0713780c45882793dadec89495"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_01.json"
-hash = "8b9c5414cc5eb5eda9b6b12c21305e36f6cf1c76583875dd10ecd3f3890914fb"
+hash = "f068c925daacc5ba49b58f521c1b716c056b283ebf2e087c9fedcddca4b24c0c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_02.json"
-hash = "ce4bfdd81e1e37dc71d7b3a83cfde0069a1e71e6e0b40ccc6fece7cfb47fc4b0"
+hash = "9895c9b629a7f03152cb6d525603795a476faaf1efa5a218cc47b137b8d4fcff"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_03.json"
-hash = "1708b0ce05906b05af15d4568d6ea261269a67999efc8f121aea5bf32b3a47c5"
+hash = "f3d412c2f28a81dc1521959880bf2db413c2c31717bcc917da7a3bda98b5f8de"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_04.json"
-hash = "f3cc3d678adc6a00e1f377986549e3f3fd8588bbd6a61c32b483fbd33fff264e"
+hash = "ea9d12c40ba4b1a58e00aedabba79adf1eb6498469aa9828a825421dca8daa0b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_05.json"
-hash = "cfa48053d7742beac0c06d788a3bd279413982428e2dfdcafa4f0d2d4de213b3"
+hash = "bc669f97e921363ce8e0f16f4b80fe6579d2c0e49c1ba862115b825d5e2322fb"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_06.json"
-hash = "89c5b1d5ac0c74d2045e079ff411d0c41219edadab62f5221d5461e2185177f5"
+hash = "fd0887753124b3bf06c83f1a1f742ef6b3dce65152a19490971daf7270ba94c5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_07.json"
-hash = "72868296c26c0f6cc2a8f11ba2510ae7e6251ddb20312c73893a43e5d2d6aa16"
+hash = "b18475018b084734a47df868e3b1e9ed1f5fa67738e6ac80b19ed335d76d9f6e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_08.json"
-hash = "736f05d2e7ad983748495abf4f5a9e7b132cd9d0762a6cea5424dd2c149ada37"
+hash = "a3aec2e2ebdc6a194e47a5bf85d5710de3fe741be3dc6d5b69e54e5ff45ca92f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av2_t_09.json"
-hash = "b8c0f670fc433321f09f40da75735644fcd1bbe65ed13c6858323b7b4b71b445"
+hash = "aca9d13ba003ec1b3533f258f27b91cc98cbfb417872ce7721db442128eaf4b7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_00.json"
-hash = "2a163f436d6376863ad120a1f9056201dc946d0e0f3316904f78ae17c0cd1f84"
+hash = "7b3803a7c0e04e0ad566d313ac5341f6d62b54aa560032c7c4cf2a69aabb2405"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_01.json"
-hash = "5bcd45146a2bccc565a96921d17289caf7facef3353be70f192cbb56d50cc60a"
+hash = "ac0cf55fa89eebd2a021da5d4a3d43205d729f2fd4cf68b2782673c73bca200b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_02.json"
-hash = "fc5dda35feae21b4b7b30b7dc870cff59d978d6927314a5859de39c664108ba3"
+hash = "3c075084c9588fecc082a774e21d958e711742802c5061f2fb9699be35f93065"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_03.json"
-hash = "72c0d59ef2656ecfd009247b92219fe145d6b06b0f1437ccac0e57b30a603889"
+hash = "16ccc75498bf0e67c5d51d201054559022a2c832c2274ca80d781b7f2a22f7b3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_04.json"
-hash = "3e4e30e0250b3671a24ba69d07b54df40caccb07f87eff9fab01fe9b1122a680"
+hash = "1c65fc288eae4489954ced6f074a17a5f2c90b233681d2550a7c31d660bbed41"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_05.json"
-hash = "cb15d1dbc8d2a1f56d146657da1e5927f4a869bc03dd227bc98e26b030387749"
+hash = "c089681bee3fb15c427e5ca76f62fb433a03eab705ece10a728e39beb05f3eb7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_06.json"
-hash = "6d70301204e48c9239ab2cdb9943102c2b922bda475af58ba855c1fff3f1acc6"
+hash = "f2829e0f088c0f429ae57d6b0c7e380b19361aa69899739e75cb76d082d871a5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_07.json"
-hash = "9575ee64919a1956ce1dd2fd94ed7352cee79602d173082d6b4ff22921f4ffb7"
+hash = "999e936564197db2a915aba57e0ea531b1863c4795c8c0cf020aec122781820a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_08.json"
-hash = "cf606873edd483ab18ee7db244b876fd1075dc628bb44409f3f7e21b8fee4fec"
+hash = "5abb047bb9b45b85261bfed311574d8030afe18c7f1b37e248996e179c39c683"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_all_09.json"
-hash = "7268920903be0ba8ce06108f98a733d0823d5d4685e431d112faec2d06d5a71d"
+hash = "f1c533e7b2e5f355eeecf4356420882577f4f8b8774328b00ac94735f787d8af"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_bend_00.json"
-hash = "eea966aa1b4ea9c322cf5b145dd24c0873ed858c0671bc74e21768dd01bd51b5"
+hash = "d79b509f80c0a2971bc3d6cfc4be978db57c68351f9fc3e729e11c30cbad1f0a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_bend_01.json"
-hash = "ef2e1595c3a36ce9a43f92e5b1066d64ea2874a65b8690f8e0b329575738c9fa"
+hash = "f913f72708d96a7f7c106edd277ab7bfb0061de7b9c44b63f29be3c4726882b4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_bend_02.json"
-hash = "8c491f994739f75ba301045c5177a21d29dfe5dbaad07ef8d8c936be11d91b26"
+hash = "9faf27b63afe1b5efa922a7d14e0c93b187b3df3050a966a15508f139b3afbbd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_bend_03.json"
-hash = "6fda5493be5a070008668cb7d19d4dc6029b79e94604346c90cb9787ee7a0ab2"
+hash = "5b4e4a4314306252ac1dc3cb9322b79cd21c6c1f833ece98ca7da970f1476a2a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_bend_04.json"
-hash = "021999d06c88439313aa4d42a8e3dbfd042242127023a4fd43ace5c159abbf4a"
+hash = "8ea09fdc6771e901fc1efdb1b9627b6e1acb65454451e1f5c628d211537fda45"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_bend_05.json"
-hash = "cee53a8d9fae1d1043d934d85a1d19ac2451e911cbfacb5d309e69c3b196319b"
+hash = "397d98c0e24f5d8f097fa801c3dea71e5dd22876cbfd5ff0ccb96456de9b0898"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_end_00.json"
-hash = "9dfb623ea413d7d459776d715947940f4fde26e41c288c485b7342e13be4c6a6"
+hash = "fa950eaac15b66291cc588730257fd5f3a3ec81922aebcd7f1280b8a5832ffdd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_end_01.json"
-hash = "30ade8885e78233f3ccba2cdcb0f2dcfac226da312160a873b68569fa322c303"
+hash = "3c0f3b30dd86ad9162c5c7293dae5ed625279f1686aa8a1e91bbf99a10dc62f0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_end_02.json"
-hash = "3155c44297cb7a78f2fe36da4cec68e04ac469a809f29bf2e68692eda27c4023"
+hash = "68c0e3023e95b0e26e749ec86161ae22dbe17f8e505e800b2f88c812c44b612d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_end_03.json"
-hash = "7866de29974940d680d455ac91670500eb67e746a56227aad5f4c8eb7f69acc6"
+hash = "1021b36f0ac596f36fb2f93fda366267f8adca4b2069dd06c1ddd58c9a9eba78"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_end_04.json"
-hash = "7c46abf41e0b8e85bc1f15d62ac439d64b8c3ccc3d4e5438a63deaacaa8aef41"
+hash = "c898734e1344bd0d6def9f41ff6bb9fca24867a697cecf0519eb01196b8d0f70"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_end_05.json"
-hash = "563407f9b16b37f693d05a6381f2bfb937d9a31077f0be29042a4d06662f3b32"
+hash = "82ec101af74a83e3dc24fd36c5bbdc592525fb069b0dac8bd6e1af850ac294df"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_full_00.json"
-hash = "b45cafe3298e389691e3c7c974be2222d40ed85795d6f6b17b6043a9bf22661f"
+hash = "ff5b84ca0b3faaeba37d2397e7c5d54dd50f3442df3943b61b6f6fd1fd46643a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_full_01.json"
-hash = "e21b5488bb1dbd5641501b8c83fa7e20ee0761267b7ace797f0247e5cd7b2332"
+hash = "966d4123dd3490047c5be8cf9d90f66a7ebf4cbe8307c1bdf297a8f0835e8abe"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_full_02.json"
-hash = "8bfb98c011b6f3252459e15376f9d3485bcdb2a3572ca944046dd4a204c14655"
+hash = "ef988de8f39d2c3156341d768fa9d4aeb20695a7ad367bf19e38c8f4777f5eb8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_full_03.json"
-hash = "91c150d9f423621aa445596b41f016c01f582341954377a9d171467bc0f418b5"
+hash = "d33305116e07e7e01894a472a4a43f7d476438542a4f07873317bcd0a7be8e98"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_full_04.json"
-hash = "f7d636dbb029bd9188858e9e66c2ad7496a2eaf64e6ae50d5ece4a9957a29a98"
+hash = "9296e07400ea199f31c879f11acdedc8f3ddb38f94057cd65bef09142acf4832"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_full_05.json"
-hash = "e2a8d8fe059f91dba57d0f54b598479ecd0d2be11b841ab2e444d2aeebdc28a8"
+hash = "bd4e44441996d326b7c1e79562a34478f14737a36f32f4b11a45c453506f3ce0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_none_00.json"
-hash = "df596996c1351ced9ef35e80d42270bbac7052ce08c3f2a037a0c1b6c26810a2"
+hash = "4f37b721cf8ffc2b7e55eaa8ff8d669c2711651fb3f221bfded09a456b7a0678"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_none_01.json"
-hash = "34453850f109e503af9cbd29c8398747ff802ab4dadfd4c74d0dff1ea7ba620c"
+hash = "559e3084d770a9c12f2821d9adca90be3402133ed57f829b4872b0b11bd32d68"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_none_02.json"
-hash = "03c7b14bfb13d154386266207fda7d4ab931290aa69595eee11ef9fd9b65d2d5"
+hash = "1ba2040a6ce0db6029a2488274983531d6417e84630f41ed1087f99443a6a616"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_00.json"
-hash = "7f539a91ffe3bac3ada3c04091df44afdea09ba27c5b4d423a85c82c310949c1"
+hash = "c37b7b35e0fc8056d48e3049f3cdfbd9ec8765db81ad6d75cc77ce2238fc4ab3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_01.json"
-hash = "781fcb25dc6aa094fd3dd53216ba912d59b092c5453afce30f8d368575cddfa8"
+hash = "9c1d4db2702c13a535f4bd6ab74d7ef3a5d3a72cd768905c6627b559ae000d97"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_02.json"
-hash = "48dfc487723129bca9d08efcb1cf4d3bcbd801611a8f151bf3a9819bf207465e"
+hash = "d74ea89066c99b888b79c9e0a6598c990bdf1a84d6b9b7b4084460ab05b47a35"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_03.json"
-hash = "5befb51eaee5029e1cbdf50e0b198490f2f64ed192493f9b168aa1d3b6d1bcc8"
+hash = "26998fcbc9abcccc08ace57fc9ccc85644e88aefe38b80f2e70e8d839d38c453"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_04.json"
-hash = "808030437614440988d3db09f32eaab6906e89cc64dbc5416bf156efcbd816e9"
+hash = "494ff5ebe806d8484bf0548180fa5957facb6ff0c70a1808b01bc57116f5a487"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_05.json"
-hash = "9019bd8bc5e46b88a0df5a65884a356279f9743dbe15543014c0c5095611f0f0"
+hash = "6ed993eacd6f5350b15b7440fa6b02695844146eb6dcf6b38a0070258d5e8f79"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_06.json"
-hash = "e79cce4dc5a525318ba34e9ca4f98506dcc5cf1a95b964f0f9c9f6a078cb897f"
+hash = "21c1f10c720bccaedf6760a2b0d184aac8e39d5166f4f480fe4b571f6cf3746a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_07.json"
-hash = "b6f0445d1e28a89540a7db51c33bab412c734f8e5152b9dae1add803189ea6d6"
+hash = "dfdfaed1b87d26d42008edd50eb565f3f53494b763412a7711a9c84e1b4bd3f0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_08.json"
-hash = "991b48ec1f4b22602b5057418ffba92754e71e0b0859dd475756411f6e7acd4a"
+hash = "0bd9592b262e6839f5f6fc9fe671ff44fe412f7cc624427a6b71f8d6f7b038eb"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_09.json"
-hash = "0ca3b56f0c263bc23f0cd070da3f545d248e9e3151d5303e9119a7f3021608dc"
+hash = "3e043d87aa3495049fef1be166aa732483b62e7221d11bfffa3d9ce449901257"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_10.json"
-hash = "44bc8202acdfcf53810d56bba0f86b066c78b6050603b05d66a95e3b33238bbd"
+hash = "10d86e047da723231e415fb8bc9ad4e1e297ced2dbe208c054b8214578da3995"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_11.json"
-hash = "c711bb34b2f4b72c3a31ceccc3b929375985ce7b941b4dd0086b3d38d9831214"
+hash = "076106160e05faf61bc2ea5fddaa192a91564a271bcbd17608604023cbb0cca1"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_12.json"
-hash = "599b092aa22aa8c717e69defc98c9f3abd65daaf73faea265e43cc5ceba7ad23"
+hash = "f11e83c6d45a1e029d500e9c31fb73c88c1cdc7811966f493e411d229b0516dd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_13.json"
-hash = "003a93e938e9d3f57138681740be803e2d0fe8c9d02842dc1362c9fdedfbdea7"
+hash = "04b41ac4c28fcb40afb339719c66371fdbc4b4ea95367991106cff5608af64be"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_14.json"
-hash = "264a441148f526d4b1b2660719c735068ac5da60d9e4b11d9d6d29ed2bf2ff51"
+hash = "8328d2c095f99a3839ab5f5bbec6cc1b6a8821773482b0b189a7787546baf5f3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_15.json"
-hash = "bdc12cb400d886d1a4670ae8efbf1f854703874611f81dfb54dcd1b6845f06d7"
+hash = "ceac12b1b9ef6980d8e30f942cca2eaec7dfe8e2d411c467d6779a336c7c6a1a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_16.json"
-hash = "89b6b064137e5a3c04ef8210a3e0df945dcfe051d3000761d02b1d9a820c92f0"
+hash = "9ab0606158b0f319104096a9b912ced5146a0dc5cca18c36b30cdcc31300786f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_17.json"
-hash = "7731d056e363019b2dab4b93245167eb3689be88b4f1f4087c75ea9a9f34e060"
+hash = "104ce20028bfef4a73ca1ec97e95a842fca366d9ba54a9e4727242f5624af5bf"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_18.json"
-hash = "b113a7d5771cfe4a0fe5f4c0031b0d0973f2a391b556adc1d364466b54d64a79"
+hash = "42981adc02b777c3d648cf3d55b07e6728400b43c5ceb4a4b0e061d55d0a62e4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_19.json"
-hash = "c8aa1226b979ad3a7d51ca268d21f219f0cc28992840336bbb33acd8b5de94a5"
+hash = "504408643d8f19ec9b99d2919ffbd476907a2b19d5ba0719083773d5f2ff64de"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_20.json"
-hash = "565f82a6c83e9658e8c92ade334e3785145f544be8b04b9174755b2f04a01d5c"
+hash = "ead077bcaf04c9009ee09adfce57d6a8c3c623fa5c55b707a071f96a8ee85be8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_21.json"
-hash = "d473328970746020d84f3ed8a1cd1e8f2442b18dc13f789265511c5f6b53a3f5"
+hash = "4d44af0e40dc237dbbe6bb3407a4d07cfc8d3c0c4e814974d3902ee6a85fe227"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_22.json"
-hash = "a9970b8ef9705a2d8a24deb6e19327f38014e8a3d82c13072a14d9ffb5df0951"
+hash = "3a26f5f4a42d7116d715a7974bf14aeae59601228a7eea8e42b75393dc622e81"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_23.json"
-hash = "2a5dfed90de941e52fee79d11bbe7026c70f71fda808f1a6a7569dd8b3dcb0f5"
+hash = "21d4e950af046c82f24333c7e19683f6bca6b88e5c8f656b0169ae00c00530d2"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_24.json"
-hash = "d68ef5a5a982949320b061664123536be7e79dd5f03c38825f51428687ae9bff"
+hash = "96d24626580c170a5ad58b269f4b5f4ee4a2ea139728285dda88fa68527758d7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_25.json"
-hash = "bc3d9729a9e7e9a4e2ed892785f09bd390caee1f2842f85bb037bfad3b75cae6"
+hash = "e9b37720628f6ef2ddf9df07811144390e9bbff0fa36850107a66755d41ee5cc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_26.json"
-hash = "11b9f83778e3d93e2b7586085fc0590493a56bdfb271ac50118e3bae9b9d92ce"
+hash = "40c7a41ec93c6a2e6d1e33ce68069bb3c085dd7a5be7268971ffe95463007a05"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_27.json"
-hash = "45f8065e2b3ffa52e2d8850aba88a57a3beb6ed6b21fff9d4628e033b55cdf4d"
+hash = "03ed6242cfed7017ea1287221dcb606a0d162fc3851d5ecaf6f27c4acabcadb5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_28.json"
-hash = "3af1903b40e4155bcefb42fed58ee236e657054f5b66422b0cdeb4859a452b14"
+hash = "b9038298eff826070b064069e6032aff4326b4d81cefc820a3d21d77c9890ca8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_29.json"
-hash = "c155b92f6aef459f36ef0af0c353ca704d6d4c1ba99a4f4268aa9d8ba1553cec"
+hash = "db0ed046984d0b37378f89ec2234c6da9d1b4951920ca2bd6876737096c86811"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_30.json"
-hash = "ceaf6546839883825afbf163e8917c06062ee2767257978cfc661f7fbd161220"
+hash = "2ccdfae3487d0420b10d46f7362d17cb52e12f7ba07e07f7019884b52d03f5af"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_31.json"
-hash = "12ff3ebddbc3896ec06c78ec242fbe59c1582c856d256946f040c93ea2967540"
+hash = "969ac3c960f4d4e5098ab68a969df6fdd9550e71b874ffb731d11613a11f67a7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_32.json"
-hash = "8598686373f1e863e90592673a6b9ab1e42abcca4ae5367ff6223ee9cfd547ec"
+hash = "7dc256824580ce340b7b2e12fb7e818c731c607e03750ff9a30d378b178333ef"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_33.json"
-hash = "261f4a4b1be3661bcb8e2c61c2d87fa2809f80a05fc17e10eeba47575fedb6f6"
+hash = "33ed03a895c6a3c189bb28449704d31ab974a5a65e46f72aeac5db8ca9d849de"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_34.json"
-hash = "8f1529fa788d702c947854fdb3206bc721a51c3eb008cea59683bb705328c686"
+hash = "a9f2a6b21aac034d77656f769c744d12c36137944edd5d7f5e2aea49d10250ef"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_35.json"
-hash = "c152a927185b6f920f08ce51589930af3046a8e9df91eeb1d73d8947df280d03"
+hash = "c5e817a95b7252e6f36b996a7b3613c3db274670ad2f9238ebd0ada12c1be9c9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_36.json"
-hash = "2457a18bfb6ace51f7ca392bed920b56fb574874dbbd2657b4f1b18219a6a04d"
+hash = "58cf804dc1a050b9a42b531d3b6df44639306f70d1d0cf2dfce1decef19b1dec"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_37.json"
-hash = "9c1d368e19fa4e887795c1479d4b32c4c4c8cda8905efb6d87df36857fe2d95f"
+hash = "73cffde4b8a893bdcc394651367a96af64e1cc746e03db42e909961b5d67dd56"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_38.json"
-hash = "5bd0c47d96c225bb4397da509845c95ba04c4f238f5c4ad0cebb035f3f1c525c"
+hash = "7eaab23dc6551db616316fd1c22104b54c665a594d132db40683ea53f6f2a1de"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_39.json"
-hash = "2ab37e03c8ff02991e6ffbe26a9a70c41790038a78b5efd8c0d23c7fd1cb2eaa"
+hash = "494104d8dd47fbbe59eadbf73bcf61c27a194c3f5d73bc7138b2f9f205133e2b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_40.json"
-hash = "6ccb05007cfba6d1f5d9580743722e95e32b9ead72079f1966f8afb80ac304a2"
+hash = "7bdd1b15818a7faf0189564e28b9e2be31a07f7d0a2eca10127776514f8e4285"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_41.json"
-hash = "82685eab1c2780483ade942bd451f3e0ec2ebe5e990bf985a335343e89524bc6"
+hash = "b539ea3f57f0e433a2886413bcbf8837f1ce9876d34c08cda5214605dc1ae820"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_42.json"
-hash = "872c08c78fd5f296a359be36412d9d88b8e22a6f5cfd9cb7293f2c776f6155a6"
+hash = "cbdcae1a20ab9a006e4c61746da123a1d45a067f06a467570c0a6c68fbef8178"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_straight_43.json"
-hash = "c0b0cfe22ae38e4a81a65514d567283f2478587009f3a1db656d271abf11ead0"
+hash = "08956361d5b6c4ffb3acffe040942a99c3928eff20f0f108d086461e385de4a7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_00.json"
-hash = "ada2ed2820bb2be3a6b171c94a04bfbe1c9cecf76c81344068c633234e4c16cd"
+hash = "8eeac4a35458b6474efd383bc4459a0dcd70420f4e5e5f16290fa9547ab7ab3d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_01.json"
-hash = "cd9f6da306026568a87850e5c7ac1abce60c36e249976f03f64c4bc72e1299f4"
+hash = "190f169dfd49992523c280db81ba5641dba27ef96f9f0240148f8dd43af51ef4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_02.json"
-hash = "a23ccb53f515256d6720cd234fee12f8e923cadf2ee5c57678d0b7f7a419e704"
+hash = "495b0909e9887658b41b829df846085002291df736ad718c5538acd56d0bb2dd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_03.json"
-hash = "e74dfe8b48bcfbbcf14b42b2636dbfa4bc8d9bc803464c66908d68a3d37b74e4"
+hash = "732caee1ab9a9e4ab72eb9e20fdd8eeee99e3bdb8c1694e2cdfab42503bb56d6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_04.json"
-hash = "d41cd7789c39673d4c1cf00502fe4efd5104c4e39dd2739a9edfc192a4aaee22"
+hash = "41204af41b58d03ad0344895402f0fe33d26ab020c6c17f95f1982c4d29b270b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_05.json"
-hash = "c0413be4f32c2713e7c597a58fa4945a1fbca9cd196378e17e2ad1c3666d7e14"
+hash = "2c3c773ddd1780f9dbad67c1bf27dd0b12df0b14e224e67b68581eec3b1f7647"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_06.json"
-hash = "e3d3b187c3d77b3ddd6f63d5778a026bcaec2cd922523b00e8d76f15ef385758"
+hash = "adec2734876b267df1a6d634fce4090a6fba147a91f2157adefc7e1c04c22c78"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_07.json"
-hash = "35ff6977d3967a1dd8cab3b852ce2f55d343b4d8817c5e1a1b0e5c5d1452ffe1"
+hash = "1fe56ab64ee94baedf8d087f24ce274fc57713e687745cafd0a8b9fd906b653a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_08.json"
-hash = "5858be32c26b2b633fa52fd64b52219d925f3eb6e53f66474937e922221b34d4"
+hash = "f1033c2405445e5cd82997c60a487b75a8fc671fba653055167dd821ae756ab6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av3_t_09.json"
-hash = "6b4c58d54546f655f97d869a3c75765e5735c73da8e5687891e7c089c9ccbcfa"
+hash = "971b8618a8805e4edb741354bf573d3f640f4c544a20e9a908b60d78428e3b4f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/av_empalme.json"
@@ -27758,851 +27762,851 @@ hash = "67f294d87df568002de36da97d9794a732ce27bb9672c76364a8e40c40c6b36b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_00.json"
-hash = "79f6874ac447dfcd1a4e796d466da13ee02e28f432a099b9b6cc245551377f4b"
+hash = "bb9fff0d51599bb8159302da99df81cb391e0a5dcab6ab064c589424270f0efe"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_01.json"
-hash = "c2b190ce8410be967a019929a42883d52d544854ddfb6674129c5311e5e3202a"
+hash = "6df8a93a60fb6f22b2574264a794cc53791c84bd080b60350c0f1414370c06a4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_02.json"
-hash = "142560ec4ef787d3e74111e0809af5f485f61f73ddbca2fee332b07d0ab58700"
+hash = "3c782b82aa592eeaa0b9f4a48114da7ecfbe566de1001c4086dff4e4631da12d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_03.json"
-hash = "bb591eebd7f895074e98e2b57a7b70d78c8f0d866a81e20747629054b32dbeb2"
+hash = "4384f6763cbbca4027b7a3959e73331b88e576b165f8e17deb64876d76b607a9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_04.json"
-hash = "b156a41b7c860a56acc81d06485b4c61d82625b733550829f6dbc85bd316883f"
+hash = "ef235102969b7ebddd579312294f550da9e1a2efa32431eb91274d7428f2d1bc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_05.json"
-hash = "3b1083c4640cc59b3c812c8c1be47b84a98e57cfeba0e3203a253e66ef130718"
+hash = "0193683755801ce176f097405c58d9b62b47da8f854c622afbd1320454d7b4b6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_06.json"
-hash = "58cc3c90564ae6194c9db67ece7c936feb6ca5a841e28fa01e0ba7b6772e5425"
+hash = "5fea4e43376e216ad6cc7fb49dba49f6d7d423d82184388cd0633c9b432b71b9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_07.json"
-hash = "440f89a5561e2b20d0690f0b6d03fae98b3e5e9f69fe76918021505881eb2e4c"
+hash = "06b4ab93c1568457d82e01dae413cf24d2b56197c549242d4be18c2a1739ea69"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_08.json"
-hash = "2d7abaaf2dbec9673e77e4275ef51a19438b51b7e9010ac63bfce77e0a47bfb3"
+hash = "d46b7cbaf8f0b1963b19a9715fcc0517ee2998c0acf6bb396936111692ac7ab9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_09.json"
-hash = "b159bb1a267f2abad8c054f466c98f29c9f7a1d03624229ccc6c96fac4bbc326"
+hash = "ae3629b89a0458254cf13d60ea05f4aa2656cf4181e1f1910ee8a440f2af6fa5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_10.json"
-hash = "ef0e2555ce1ee6135a0f234496bc375298f52dca47f5368db1caa1e415bd3ddb"
+hash = "082cc16399d84715e84b35ef9499bb88038c9a19a21f1d192500547e15bc3390"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_11.json"
-hash = "6bc8b0480004c4b81ecd3310921e9bc7c7288cc8dce3618b7ccbdbaafbc97149"
+hash = "4a8648755d4d9409a9d3477cdfce549e8a0088119a1053a6f82bca7a2cc1725e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_12.json"
-hash = "6e3940d37da04fb3461f28916c5ab02b0bcacbede1986a930378c67198fe689d"
+hash = "658eb383ff619e081570b4037ebff11dcaf79c502291691d9ea643e6d66bd9a9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_all_13.json"
-hash = "d9e353a88a2105e3fb4e1f7755fcdd095f7f6ab12c513caf44f3f3a8f7077f79"
+hash = "4128b39c7558c894f50cffd5a127c179b387c5582c1e3f4afe39bb1ecbd8b262"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_00.json"
-hash = "86af1fdd867d05520c742be7b844ae3c88de4d120803d64fa1557cbdabd7e7ea"
+hash = "604c91249373c1e351d7a09faa5fca86ab0fd008766980aae4e83156859a5ae4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_01.json"
-hash = "f45bf35386814cb4b6e2a92ae90b470cb9ae7fc2c17347430def104aa991a190"
+hash = "ea4871eae3c4d00a2c4f88f20762d7b42fb8d984cae9889cd20e9126a9a6f7e2"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_02.json"
-hash = "0bf0cadcd8b2f7d81bab00f94601f36216a6d04cd2ecc4c28c85bf6c1f2d7a05"
+hash = "58de1e0dbc79be233703ced1b082fa43f31a2d0d16e84bddb412179859b8ef8e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_03.json"
-hash = "d78519059fce64681d3d14651aec928006c0ce371fa1052d1cfd2b06590e2712"
+hash = "c80b36723f223936ba4aaa66b04831b43a408b60389acacc87382880458e152d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_04.json"
-hash = "79baf55d7bda6ed339517558c22417806dcae64c3b7bcceec081b9d9ffd77b90"
+hash = "d9d058cbde47257d80bda02c9114aaee73359693325385cbb95834b84ee36619"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_05.json"
-hash = "e21d381543a9448c42ccb2fa76aa70339a484234900da7f8f2b104d5eb7f5b75"
+hash = "6507f90885af32eafbf3c9fbdd24452a41402196f3f386d4355726728bcf1185"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_06.json"
-hash = "d240202c9a9afc969b04e35a375315f68b9a909709ff2f1c185429d7fcf43608"
+hash = "878df16410629ef760bb77fd8ace2303b4faec158d234c19bfd0e491ebfd96b8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_07.json"
-hash = "3207f7aca81b03c13c10332de0be000d7e303964db783954b0c66f853325358f"
+hash = "411f8ff9602c74fd17f44024d925500066f6e6337bd4fab175adb6748271cc42"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_08.json"
-hash = "185d67794a65e557172db594b36955f7f8806ca790fe03a8d7d31bd1e28c5ad3"
+hash = "c6f2a0af2cb2c04ce543d5801fd40b7588c8e43fd67603f6e6e67a5542fac740"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_bend_09.json"
-hash = "6f9f1110cb346e293280ba30e13eb54b0dbea8ad2686f13506982bab3d7e5615"
+hash = "5afde0f3c7540f47c5585b29ff516458ded748c607f23d483ddae56f61a2bbbf"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_00.json"
-hash = "5bf3ca0566524c058d328ad30e2a14ce436bd51be01a716b731d1f1d7cd67d8a"
+hash = "90e6712faa71f176f3ec03aa7ede01da0f920f2c16d1955512c541c7ab876a8d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_01.json"
-hash = "04fb6614f157b6a74b3c4d86a088fb652204dd4d28b8e93cf9f67a8e8c992ce0"
+hash = "b93efb8d963e2267063beef2e16f02fd268569e3a557a50c947329dc1c412076"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_02.json"
-hash = "3dee439269b6b0a0ba0e83b46bb89a5119ab30e46a3c11814ef229e2b85f8897"
+hash = "53a4def185ac2d1992cdbcd3557ee9c15810401c8e0dee11b08e4d83374c4225"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_03.json"
-hash = "3a8df6b8ff1dad2be30146dcbbe5c1530ff9b6f74709bd0fe85bbf0a5e32405b"
+hash = "7b70e64fb50c1f6ca6a210750cd23e788eee32415c40293ddaada97e58d92c78"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_04.json"
-hash = "654daf9dcebed5d78756d0a1ab5984ca90c62708bfea2eb937cd9ca24dc5289d"
+hash = "feb59881e85d31e73ab6850fb47630ee70919461e817c1c56198590ca764c4e2"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_05.json"
-hash = "c217bac4ad73e3fc57a32c6be62a57e10241fc45d2b5848087a905b015135936"
+hash = "ddec96f68cecf13c8a64accaa849fb7c51767df4ed541cecd1bd39125ba73020"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_06.json"
-hash = "2571e3e4e2d567e9284446fd88283b3eb62e361340c46061a5ff42c0635f94df"
+hash = "45854c6e577ed699072c87465201bea077baba52652d2f4a9cda735c59e9d5c6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_end_07.json"
-hash = "72bb06de6a51e05e28fb8a05571aed9888438e79cbdf38dfe2d2f204aa2801ea"
+hash = "33f9f43d060fc0e437beac47036dd6149d0bc2783a1c4b7c42815246ff4c8dda"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_00.json"
-hash = "c815e226495d3681913e1c69dd757e230a49c29733d011f89bd5ae38dd1a550c"
+hash = "e4787fad58deebe50b5c6e6c11b2448ab4527291ccc73d983bf7fa161aa91351"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_01.json"
-hash = "6a7536e0a7c5482ab247b59517ea43dc64ea26634e7541c0ea54ca83582022f1"
+hash = "0343638e22dba826f7ba05675c55939afd8ed0b9d23881856215c12b09d1069a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_02.json"
-hash = "37ef356d1509317400e997b9adec188f9d3ba6d3980792c79d802f6f0bc7585b"
+hash = "179ed60753714d903259bf09f2dec9d500732cd7ad5cbcef2d4bdd4e53b05b48"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_03.json"
-hash = "809750ddce705960ac91ec30088722ddaf425e7ce648704741240a3760e58094"
+hash = "03cacbf97c10dcfdcdf07ff4c04b83f5f21808f9dd144b9b82325cf16116252c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_04.json"
-hash = "9c5db16502b7b818e7f22d0fca727f0b3cc89f672b1624f8ad9666421ca4496c"
+hash = "abf91dc3d84d34d9154a427f35c4895312e53ecbddc7a0cf332eb59df5f3b8c3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_05.json"
-hash = "d350470fd4888f6cba635f54ddce66f5e6394c3da7abc9b6910392488e2b9021"
+hash = "3d08fc45865074a58d93f3980f4aba08a319cad08566967ed06ca1d83e11e9f0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_06.json"
-hash = "b14cb686ac874c825a7415ab10c94946c196a0e9e3d40497fc8079018a452708"
+hash = "2902bee30188b720e0ce969682bd2dff6d20d186cf35f40e772741762734b784"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_07.json"
-hash = "b635fc9644c64339e7dbffbdb5e9e00e73cdee268393391b64cba92b879de586"
+hash = "36637fac1032845d9f8aba942cd0106427d4573ef532da548f3849dfed998db4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_08.json"
-hash = "ffe64f3779c6fba705b2680fa8c2f557d2e627934f113946bf951b41499eb1d2"
+hash = "459bad809a1510d4e1ecc18351dcec2cce507f9e13a1f9407ef18e49b1441ae7"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_09.json"
-hash = "44d09e8e0ff2578ad1ba6b1eea2c4ebf3b55fa107de5acdebc9ec7e41fd2495f"
+hash = "3c82f679a1663d900fa1d871b736278d405139e000d72f593e54390cc2b4d982"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_10.json"
-hash = "418e206fe5120b6c349a0590347aab5a302355b9332d133aba5617fa0c508670"
+hash = "662f1c44f30aec615c04fc19245c5cdb18d7759f6f573a79e21366865b2c9d92"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_11.json"
-hash = "5e4b79fd362196c86dcb4019c5a0b813c4b246156d969fa43a24bd43c5aa8f01"
+hash = "0587ba428edf0bdf80060aaad0666df455c2bbd8e13868b666e1f7267dc667df"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_12.json"
-hash = "4d5bad46d1b6ab108f2e058ba07a71e4bff30064e9fca9650235f1abe26b817a"
+hash = "a77c7e08e74d7b67a4cb95835ec8ad4c4559f857fdbeb46929c1b906676935f0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_13.json"
-hash = "ec09b7d341f116d38712a2bec7d6143a4e6d282005cc3ad7b90a9008eee04c1c"
+hash = "8da88ce31ecf38ae7037d055a04215d6eb7d98a2f68f9e6263b0e41214728bfb"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_14.json"
-hash = "ea33fd67a66e3580ef243416f9968971e8000835e4aac76cde8e3f9b8e4e407b"
+hash = "253906e28e537a819215817d338c4d63b7596759ded50ccf311d08bea70d9b02"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_15.json"
-hash = "d690ae2167c52242c18fedf62ba9c771122120d149786ff9373024344318735d"
+hash = "288c4482f3647c4f4a2e34b9ca517a9f8f17322650da509fe55d200417486e13"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_16.json"
-hash = "ebfaa73b2952a45a00d4b30f8bc3c624543b1e20bac8244ef8a874f90e34e44c"
+hash = "3da094096544699b6a46a6f60f68b2c5aa3db9e90430d35abbe509287b5adf3f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_17.json"
-hash = "ed8aedffa880aa8e06acece81f0f5e633d3f8e0d54e64bbe4033c71d7d89dc6c"
+hash = "dd98cb0ffe2e2450b55cb59d418229882ce6e5f10d63b27da8022ee1744c1930"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_18.json"
-hash = "79849882d22a7a7e9595aa4e2e411d6eeb2fb7bb0edd32c9847aecce1cbaf14d"
+hash = "44f464b3ce042b4e06a7d367cfcfbc0b7e125f710ca1cea301533d5888f4fbf9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_19.json"
-hash = "d0cebae9acc7c456f0f8819088f0470f5610321a0cf117c319551283f2f5133f"
+hash = "05f627a5317540d7b55fecb55ebec2d8d3f57c61db30b3dd6b56f195f90771c6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_20.json"
-hash = "98a4fb7e08d32af94c5a42ed890bbf1e7c5b0769d2731209cc8386c9b44c7b95"
+hash = "a28951b981e211b1bbb488fe94d061171c268d756b677c411991d11db034c609"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_21.json"
-hash = "cabf0eccff39cb99bf7fdae6c2689dcb37759661abcb74ebdc67153caf28250d"
+hash = "5e16ae73d6232067a08fdfd2c10d1bbcce13a59d94f8f406ee6f43df2d5bf901"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_22.json"
-hash = "a8c4cd83fa9dd7fdcb3c63c54a5f7a94aaf5dcbace479e6e44f7d45e82d73520"
+hash = "4e53e99769b193068cc5463fa670dc459f1d369e62ab7a0df008095929792149"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_23.json"
-hash = "caec1a55bfe2bc0a93121460e9b21bbc1b4979ece9a7fa6233d1ffef281144b4"
+hash = "c491e25d20c4f5f862ac10206213a22446c8abacfd602b8467142767a03230bc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_24.json"
-hash = "1f0fe755fe5e245ba432b96ea9b428c2ee20a0c419df4b4d601c53458453e0fd"
+hash = "f2da12b9e28eb4ef6dc56188cc9e92f2694b5d4aad7a3398c044282b00c55349"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_25.json"
-hash = "0224df4e03282df14db401c0a500b3af4440486668e809f856545de7e78f1d45"
+hash = "3572e5b55bb00c7120fe2e301e7ef11bb733cd236e53a1f3600563eaaa70d706"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_26.json"
-hash = "1e86afe580542c2a3f25c318a289ad035e3ac27e0e34220b2e32152a839f172a"
+hash = "b3a0073abe3690bd7eab71846375ca0e7b4bd71f19b746f5e9c23858fe9187fe"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_27.json"
-hash = "5688d099ebf42aae89d48761a6ade359d97917ef7e07bfa47d3a6e3f36d79e4b"
+hash = "e6660a75ceccfc18c2bdc8458bacdbacd6604f51b179a5b2e5367194b4f7fbb6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_28.json"
-hash = "4e95d62031562f9af6e0a2880157619f0b89d64d0f687b492fff2cb8492981fe"
+hash = "80c48655bc54fa863345052b157f539f6c300787081767d58eaa79031c9ef6fd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_29.json"
-hash = "30f392b38a905ae08a679143e2070a8bcf82ffce930e436d0bde0251594a33d9"
+hash = "3634f19170866e586cac6610a7d4ab79bcf298d64c46220aa944ff286204bbbf"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_30.json"
-hash = "f0e7bf54d7703a012b7c87bb62e6b7f1041f106e2744e66e5c9c691e214456ec"
+hash = "668591eccec539d1dae7e31ea3aa986c9a8f5ef0ddf1850bec96a68e550c7800"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_31.json"
-hash = "1611587da478eaacd442ffd51bde21f5120f1a4e34667e715261e30a767d1bd1"
+hash = "9c88989f53e87511353b4963188c61b88d33fd977bd552a03914e7d6fbc408c4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_32.json"
-hash = "d3b3e52437d63386ed42f0b8b33d6852bcd51d4cbb250aa7cfadf6832cd70c80"
+hash = "339818d872d2e343a9b8a0cd7b1c9693b52b083d72a60d7ad3539b9e7c089207"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_33.json"
-hash = "06d27c660b8c11b073c9c23126066c43a4bf8c5cce29ec60cb4ad5d392ff9c27"
+hash = "c1b9cd505a3252726ff7403df7d0f98da1dfeedf28195a974cab158651d01a2f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_34.json"
-hash = "4898fda023b0347a859b3e14ab7a7c4a059dbf530af4a52babd0d3611ce6a2ca"
+hash = "b87fc5463f1bf9f12c007b4b457165a8ba418be8314b04148f16bb5bd04f30f9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_35.json"
-hash = "29b67f47b3a12dcd0312a9dca2f61efddab0875c7a8929c6bf896b15fc05cefb"
+hash = "460978d14b6cab7a35553ee78b48cecd996805d6e10f9ed0ae371d483d9d6dfd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_36.json"
-hash = "666da75fde156a6db0ce037c118022f2295b0638cca0d4bb42226faedc65d523"
+hash = "bacba934a234e06303d18f448323e545492a8d6a5b9151cc81c58caa381026f6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_37.json"
-hash = "cdf5544407f950fb301bbea21a272a958d2a6b18a3b30cb5dea8d9f779ead849"
+hash = "d9db3ee27efc38005e737c33a5dce6cef59e88f1256f9b8a00d375d97a549f39"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_38.json"
-hash = "0ab15325a6fe059016155de87649ea4dc14f2a43d69e757b11e56b3096a00a22"
+hash = "f35bb121cc43afb635d5f182aeb023f3096640a4920cbc2f1d68528227a05fb0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_39.json"
-hash = "85f431e02105767b7b6d1d4a8be0780d197569ac0a7e6a1af6cb841c5bbf64a3"
+hash = "4dec1e63fb562701f892f2d4ce1fbaeaa081004d0319e496f49e4f6da7aac204"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_40.json"
-hash = "020c9680c49d360e1cc8e3ea7098d51b9f6b01c9260f8940af6a9a401f14c724"
+hash = "b786d190b416678d8be978700649d928dd3961089efd938f44bc726504122fde"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_41.json"
-hash = "54be1d415f417a3ad914e00930618a6cc19a3d31b7a064a0c49e83af91a48621"
+hash = "bb4e3532f89488801232e0537c46ff6ac066bf4a4afc1a787abd48a841fda014"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_42.json"
-hash = "f64e399ff1045c2d2ce4d3ccfe3fddbf768e0cfece5b0ecae21c4ffb1bb52101"
+hash = "068e2e8455f44c1a8813e9e79fffbaf8f290a7f96375df693f2d30a6caf9a288"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_43.json"
-hash = "6e93fde498f5723b99aabda91372bd09703afa1ed7eca1036798c3ed562fca2c"
+hash = "e6f8db1a1a42f2c77b0de94aef1cfa82eeab0e83abaf964c298d94911ae6a153"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_44.json"
-hash = "ec75a6c215435b65386799658f767d08c1864efb6fb9ff6ccef749bee49f1e06"
+hash = "ebad0953435880b1ceb92d6240cc198ecd56fe5377bfdac303edc76ba882a686"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_45.json"
-hash = "f18c76ad2a27ae64ed186d5d7ae452104e0da9eb2bd0a5828a45c548c23ce604"
+hash = "18c6728a8daa07fd7003ee2b9b68312b6129a4d750f16a26f1cbc1958a6b7a56"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_46.json"
-hash = "c367af66281d684b18dddb790cc55edb336963e4e02334ca0e110a171b0f9dd6"
+hash = "3efceeb063f3cde0f5138712efcfba6421a726de1709277fce17a3773ea0cd61"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_47.json"
-hash = "1af3be1ed2f1eea02e721ab3cb885119056f74d817e0d1e86cc2182b577fa55e"
+hash = "1c2d3a6d24d76e15f6c0c6d7bc3ea4262778a66dd3150bcc4359f5cc69306946"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_48.json"
-hash = "1d440b3096d7e85155640ae440d1c7bc377872f37c2d909d9829b17b02b62495"
+hash = "c321878ca4102e49598f69389a471f9a126801bb9096da120c1f2beb1fbfa46a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_49.json"
-hash = "5a6e2320dd65140489467bed06892ed813851539b70736c819da978b5a292db6"
+hash = "02380536da296e6b27f8f44c70c5867a49c6b12a4ca4affbb80382dcbb13a101"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_50.json"
-hash = "ccb5e855daa88f12747bf516874a9d1aa54935e1261ff801c5c1462da980ca77"
+hash = "c57740f87060af81bf93634fab091c17ca6799495cf4879f19a135064468dd8e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_51.json"
-hash = "18c6c1785e49b6a261d99d6ae28faf416f2ff5b8912305800e9e4a9518b353f0"
+hash = "1d550632862c450978c932e2472471810c9eaf9c6abac75d73d57b0f971757af"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_52.json"
-hash = "81b131de3b45c1fad3460beaa9726778fc60db66fe99024cbd2cf7f4533665b1"
+hash = "05e42aacf4c9011c2ee4c61e6f0a07a93e7dc9c76c3eca4196d19c7cf1a6d7b5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_53.json"
-hash = "28043e0bb9ef7b598d6167a54cae97702694927682990de74a8e08049eb2af98"
+hash = "432c202c59c5be9b7d3900afdd79fadbddc04efcc8b4b520bba6ca618622fedc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_54.json"
-hash = "a07cfea5b66fc54cd563a8b2a489464b120654a6e1412078003802291cc4b808"
+hash = "95faa621ed49fbc79859a290a3bca17983722268008a2ac46d1fcef2dc40db77"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_55.json"
-hash = "22c3a91b48cf886a26b7261420bd0b13c9837cf0b0c1808b7d1ce98310435962"
+hash = "1e8a051dcec61e82346c92a29ecc3369d20413f8f4900d385d30c2be9e81c839"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_56.json"
-hash = "b1d101271441d77e66b631c4c431d2076b65cbcd76ef0b9fa9845182eff5a390"
+hash = "2113bb4c3091f8d6dc6441a2258c57548af9955f329faeb712b7973553a0439c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_57.json"
-hash = "79d32bcce2776c59d6e3ff25bfbee465d8430800c66a2c0e4886293b91937831"
+hash = "21ae77dbcadab31e9037c0335c12f0b4f21a997c220aec1da4110b6fc2345c11"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_58.json"
-hash = "25212f037bd249e926d31d6d2a8d1c664fea29c6a236182b08576beb9c474126"
+hash = "db1b125f81cea0cb544eafca4271594e330a506b94f24a573e5a51b8f271ca54"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_straight_59.json"
-hash = "d0cdedb970557648fb6a689720ccf7adc0bb9d04106c0b387011193e855c2498"
+hash = "91ad95ea36e70b2ff2bffee0dd4432d40413d82252df7a87eec84d08d5a3b445"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_00.json"
-hash = "8dd97c82f0db8fdc52d364bef699b8dd5750e83c10a7b26e2bafbb80c5501f47"
+hash = "55ee666f839a3944515e8abd2038b4d0be078a8cc0e326fb1fa675e58bb3663a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_01.json"
-hash = "7c0665507f678f4238170bddfeb63ffb5723cf8a4db4d4ee8d9fff6f8d386b7a"
+hash = "f8a7a05ae2caf94265f28e1917083fc86473ac8eb7a6ff2769624ba09fb381e8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_02.json"
-hash = "6219b81ba1149bf3e09cf96a35e05ea4bc8d4dc1758f04f0a8b8fcaf721db47f"
+hash = "f588aa161fb8c0ad15782166058fb2ac4148b7958a9b25c0669a24758f036e0b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_03.json"
-hash = "38e23ae8d3a13e5870f9e59ff7a4d3b62e7cfda7b16a644a43406dcad120dc1c"
+hash = "e60e2056b55c7baaee9997fe606ee4b8a801c2907f286a1f7fde54d71f4eec9c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_04.json"
-hash = "7b422f5531c7ac9032655536a3d9a517ba4f33187117d8d34d1844a0d7203b0d"
+hash = "73eb9d624208c679b91b716fcf2d03a76bd85968880e42d8b08a776dfdbff9f6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_05.json"
-hash = "c640aba0b17d305bc39d6cecfcdbab022d9d2998ed6adf6769ba94a3f3c94354"
+hash = "94145647a6b5817f00ec581576302f99001f1faa6ec45d38bc67366ab0d1cac0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_06.json"
-hash = "5d3c3aecf309485640324c6d1f96ae1662e991d15ff42aa73dba8dc1b93f4ad5"
+hash = "5f87e9dda40e5438c5eee851fa9b17d2d823060a3ad00fa356e3e4e9a63057ef"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_07.json"
-hash = "f03f59ecb5c12c631bb6e17749b93280c4c65303e7f08cce3e177ba76e719acc"
+hash = "e8481fbe3767376b297bb060bce86fa7a9fabd73bad6d890528840671d8f0c30"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_08.json"
-hash = "2e15bc8c7552a555e3f0c21b82b3f44982c7afb5c9964a89d707ed6445dcf10f"
+hash = "4b632d05cc6a67d32cb2a83b342c93afcf00b1c0ac0235918e03b90b6fc183fd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_09.json"
-hash = "aba97b7614895bac2cbfce6aade806e30272f31ea6f9d65a35d88c2910a54584"
+hash = "523b2e4ec2137855dec602467d09bf8cfd7d09f57c03cf1523b7224d0369076e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_10.json"
-hash = "e4f3cfbbf54637b94c246a0879f2cf868fddda718b81c900d30e79e11809a192"
+hash = "f4804cbf4970270882b629c0ded41df6aec890ddd2867fb0d096abf50bd8e2c5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_11.json"
-hash = "36ddf20b39b9c41299c1f05fb4505166ae2ef1bfc3094a36b891bc1efd67b7d5"
+hash = "fe3bb98b4908eb6895fde14164b3033e065eac842018a8a5f8b305ed58630753"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_12.json"
-hash = "3eee6ae3c452e65d2e4bf3ccda0148e3f19e53f46aa1b33b95d059e86f82513f"
+hash = "668d3c9fa947c1e71df5db515a42fc65cc6204df53e4a371206567ec5e63da65"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n2_t_13.json"
-hash = "9d4d13892f8ab7900abdc3e60e1dd746143c1597bcb180e2eb7e21c8b777381f"
+hash = "771649615b56591f1f97fefb0b83d541b0e33cc36515db31d9e01867f602c9a1"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_00.json"
-hash = "d046efec2f8f24c461e7705dcdb28e2863e2218b295d5f755f09f8e02f0c7a0d"
+hash = "b1fa2ce0ff4e79d347cbb0869701928a6c6456bcf1bd2cd48a92b4fe6e6099d4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_01.json"
-hash = "a65581621a5bfcb0528ac46add9e7ffcb0cb3b7fe69f0ae675a26c698d1a46f0"
+hash = "132a16ea9935d6ea52ad0c6fd0d72ba4f04c29771472ed5ce761a94b2f675ead"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_02.json"
-hash = "4ddf386cc91e5ea8cc077662bbe622c0a82fb772ca23e804f01dcbab30d89000"
+hash = "7b6981ccb9e723fddd37c42ec01c88b847c2335711ac7bd010a877884e9e7eab"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_03.json"
-hash = "f46afb9679095a4da9c03bde4bf2ece0a7cb17c04dcfd92c0f76e1de582bbba6"
+hash = "84591cbad14010816116ca6b948dc20ecd185c1e7bd64814b30cf042830a5b5c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_04.json"
-hash = "3ac0a4dd5342e11a37c202510a1eecb7be0128e144f9582c89b5eb00ec8b3ebc"
+hash = "fcbff5cc4801fadda0681c3a311b328b971c17d90df84ad998a617a1a75603d5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_05.json"
-hash = "024270a94b9a50994f0426b07c8c0c0a2baa4895b63d4e24175c06d61919787a"
+hash = "b2ea120c40fa0da5425bf150b6bed40058a7859de26996cf9887d1cd2417c0ac"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_06.json"
-hash = "2be313e91ac150034e97d63f5d7ef32a4aef72f237ff187dda0215d168823c2e"
+hash = "fe47671aed7243cc22d62da3099776af4b6b9cb83a1f37ed48f7146cc763f834"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_07.json"
-hash = "e351454dd9be67aa707952c154fc83c1c8d30b138c177bdbf2eef4a6a4b3caab"
+hash = "87b0a4e8fae8670fd92b14fb50d412d70833b7a8dde6416f216df2b0eaa2d05e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_08.json"
-hash = "a3f9c972921cb0126d790e86d9e5ea0f497da67c54b1d169e3accfe31d65d021"
+hash = "e2bfb0890f426559ab19875b194dd50b7ffb14d6ee3830b70abfdae83ecaed67"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_09.json"
-hash = "4fcc30966d66432afbb019b775800902521a8d974ae7df467e7f0a87c8baf32e"
+hash = "41fb649f9aca2608a60576c2869e77561e97c02e799748d430a1fc95276be2cb"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_10.json"
-hash = "50e82ae2cbf1422d60a29f8d73a9ecb99417e5b0be07d027bd2a048fc318eeb6"
+hash = "7e679963cb679b78281a055e9c2d469d09dac433f614ca7fbd31407d0eb43dc4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_11.json"
-hash = "493da49178607fc9c49e41ba5b51907ebcc6b4d17af3fa16e19cff7fee1fa66d"
+hash = "12ab7ca0ea79c1cd2ad685cbce3a9d36704e9eb7e5fb4bdd2fb35f2cdfd006b4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_12.json"
-hash = "ccaa7e44f46f3815ae20e6e901302dbc36b013646c65fe7632cba79fdc6b7a94"
+hash = "765dcbfdeb016973e32db98fba472924224120f85729adf785e4dad221d6e706"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_all_13.json"
-hash = "e3ac1e0c6ae9a42f66ad3baaac37729b376b071a7816c87d592d300f2917d6d7"
+hash = "9c5a9cd620c7a0523dc79c8f24bbd50c3e21c7598f438e82a331c59e3c4cabce"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_00.json"
-hash = "feb9c34f16c9d815d82ab92370f85637659d286945ae771e0f7900fc6acee7c0"
+hash = "bb954a65fe5e8a051e0ab70a3c73a79d0e2ce1d4df2913f0de518135d42fc5e0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_01.json"
-hash = "dda1c43eb9a38746e266a73e53f72744beca1cb1b73bb6d43ef9d59294b5d853"
+hash = "526f61e22ba68178e6e5fa42f1d11c0e061d6d4acec8e66c142c57ad7e82671f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_02.json"
-hash = "160e8231fc9a82053135c278fb4fa47aab2de449ac2b98f2317c40d450d58265"
+hash = "2b1ef3e49646763c833e695584c9b353825c264d34d1d3be4edad5d7db2c1927"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_03.json"
-hash = "7367cd20fbb6e9fc5936debd174b71b0288775911fb5b82c7c071943dcc94f79"
+hash = "780f0eff83b25d439f6545d1c9204b315036dce8b9e48b071b96ad3d29d7aaba"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_04.json"
-hash = "83bfbbc8ae6b8656f469431fbdcb941b583c408576c6c3a026b94ee133481087"
+hash = "81d45d30bd1be4e8d95082302ede7266dc1a2cdf8f6ac43329ac64b2fd082151"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_05.json"
-hash = "859fb5b9139f53f54cbe2701e6fddb17bbf42f281a4ca56e0bcbd0c1d365b151"
+hash = "362cb613f15a2e8b4e347d88114a1d81608228da6d4e3bd399b9ba4919b140bd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_06.json"
-hash = "a87207195f71a5cc5700389a2d4407f508bfb8e1b815c45eb09d3e87c041a321"
+hash = "12572b8b357d086434c75e1c2741badbcc1ede2079e35223365ad5ce6cafdfb8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_07.json"
-hash = "679f440e59100af756c549050ad3747d998ec57284817376646f8533844a062f"
+hash = "3ff8875efa57f2e8edb00048dbe80950537a248c4a9a486c93f9b32a838635f6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_08.json"
-hash = "db87a9b793b552deb18b4644520330a3b725e111f31d41efe6c5a7fa33408715"
+hash = "abf49e86f6dbfef61a43e0e4abcaad88d30e0e6268ce0614552b32b66c8f8090"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_bend_09.json"
-hash = "ee3c411d5f163005e0e9795c80b3fb26315d370d04165deb85ef8004f8545ddb"
+hash = "051086c0c2014157de85a63fb52e081882ad48532a7ba93164c6c5d56f2dda59"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_00.json"
-hash = "0902bcd61645d33a0da707618d8c02a957040edb864723f656b781d1acb09658"
+hash = "1d5a785cdc19bff8492f810c834bfe52f3ae0dd4e71df7525434506194f961da"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_01.json"
-hash = "507e0eb4465cf3fe50da92dfcfe5077ced2796630f200bbfba9aaa9b88eae5ae"
+hash = "c53fabe28ebf63d3474d6a990a0d7a8290f99ff3685706ab8e7ecd18036c27f1"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_02.json"
-hash = "839e45066480f722dd9541a2da60334428899fe59515871ba563090bc599dc68"
+hash = "3f1c3a70c261194cfca3f773b414deaf2c64078b936816b0d3ef1a84e4262956"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_03.json"
-hash = "5d7f767b6f766b4f7aba42ae8edbeab87c4534b457b6c02ea87f049e332ce996"
+hash = "8d1789c6fac7ca1cd9e7f64ccd0f33cbf4c7e2125cea7757c00b115c8378f0a9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_04.json"
-hash = "67dd14c4134b84dce6d3780daee88c2309f274055583fea861b27283aa25d6ec"
+hash = "1291e530afaf82660ecf08f8158e0555ea84f9a648164593e0373ad66ad9e068"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_05.json"
-hash = "6b608031bac94c8919b46b9bfc0b3b2e4f792148d98e23623cbf047087bb77c0"
+hash = "42cd4f96fc55f42b8383c677b4c52063ef4abb0cc774a9e71e0bfbb486bc8df4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_06.json"
-hash = "668b08fd729b18474121ee1f2b84c4683c49b441e37e19dc6582165b41e2dc96"
+hash = "bcd9fddf4150640c7bf6e45d4780173211b910ff73a6ba185a2c139beeaccba4"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_end_07.json"
-hash = "3a2258e65ae521bebe7e03860bdc5963eb4bb6be96d1c4906593a852e030343a"
+hash = "af2c2736609a608b479cf40aa97667573a069ad9ec303ac42def4d7f94acc577"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_00.json"
-hash = "491a851b9bc2271bb0fa4d9c457cc3fa48ec23dead6f570436fe48e7902af2a3"
+hash = "9f13748387dfbd86fe68ec0aef4ff2f49c90da724d31988310dc3067a30560f9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_01.json"
-hash = "59316f8ca4cd9b6d9c0c995e19d0773ee2f4983165b1395574d7a2fea0864deb"
+hash = "9c99041116b5bee189f27adedbc52b86800c45d9d61f35d846213f12fad1b5bd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_02.json"
-hash = "6de0bc24e346f6bc2a74e6c5db70f644589e4e818e553cc6882f898a73072ebc"
+hash = "dd3125d1ec9b242e9dd80eb68d3d96da35958d239c656108ebb8075a12f6ea63"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_03.json"
-hash = "7d12207716eddb406d5ca6b603333d793a35a10c7785df2b0af3c40ff1b346a4"
+hash = "2b2ec917ac4c5350ed4101344d777a80591432bf319b4ebbade0a26f51d63172"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_04.json"
-hash = "1f011ca72a6c7c929bc36b810e2a83ba858ce58ae7e698ac36d6d44d9df71aab"
+hash = "131c6ed9a3ce1e0f1f069c348ced5495850574485043f8a9440b535c5ba34968"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_05.json"
-hash = "d8cc275a0e0e4563a257d8a06ca902aabc1d15cd963d04447db869b9ac1daa57"
+hash = "b8efc9ec9329f7f155d5efe6180eb02438bdfb5b73e003c894918d4b8c4bf9cc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_06.json"
-hash = "a8e514fe8ccf4548340520db28096a4cdc7cbbb5cabe92b17d8e732d50869e25"
+hash = "3997cf915fa7293884ac1d677641d4ae0c25a3b8af047df77ff6726c9b59e49f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_07.json"
-hash = "02007638f540e5e968362c408ae8ea6acbf651c766582bca0df4002c7e656dcb"
+hash = "c00e360dd5a91e33534a11ef887956b6c741b2525649287f84c745a24f3889a2"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_08.json"
-hash = "6ae3355bb57d323bda4cead9a6b917d8b66b5e00a5944b77b5ea0bfabda93714"
+hash = "e39c7ad78d49cf3183813b8a929c065e20c2367b6b2b99238286aa39a05b571c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_09.json"
-hash = "562b78ab0b176bf6f3f01bda50564b12a20b7b917f6e610ba2041a3170f40147"
+hash = "811fa0b90d305bd49de5ec1b40b382243c8f4e636f0d0d1ff78905dda82ef49c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_10.json"
-hash = "22c3caac4149c11d112bfdb39ce8839c9ffc1055a772a890d3786abb8d61d3b7"
+hash = "b91a2296f9b0c5bfa0ea78abdf86b4fcb956593898d92aef6686eb75e59b3253"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_11.json"
-hash = "4f3e707bfb9e4888536a407788a3b281919521438cf013387d6735f383f63f0e"
+hash = "f00eefffacebb16635fc4289d20114a3f34a6a15fb4cf1a2a4dbd6a6a41c89ff"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_12.json"
-hash = "87a5ba4173f89a0df91d3a245d4f4147b01f968e3792ed46f79e00af3c4e3e90"
+hash = "63dd66a1f5f993bfef17d79d4087ceebf203503cfbdca36b6702422d50d8debe"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_13.json"
-hash = "b6f1880059aae87c36adfbbec71ee14f94220409f8bb9de9375c085391d40b33"
+hash = "b1ef926354cef18ff3f3ea094f46f29d8acd9506a9247100ad2c91e73de580cd"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_14.json"
-hash = "15b5f9e2d1c8d765aeed33a91b23c831e2d93f6c8f4dfc3cd310e327dd7697bf"
+hash = "9db17b7e900d026b0d3338308471addd2a1636f0705f924c98e67380ddcabdb9"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_15.json"
-hash = "0196b8c3a0a99a39fd43574f3982adec8902488087d51496bbef9ca3e5909a05"
+hash = "6d3e223f65f623f99559b889a5a4c374a8dd06453a602f35078229a137bc7d42"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_16.json"
-hash = "805bf863e7d579e462c89b137da0e0acafc35092b8c7d70a7b0ac627338b5f72"
+hash = "32064d545d4755b1a4460f3698f230ff2e8d7b9bdebec44f1f044722a959f203"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_17.json"
-hash = "619161423d4f9a7c514c8a4a4dad349c6cccc020fc7d6c99eda6339df12ceb80"
+hash = "7a2bcd1c4a81f9562adbd109c494c43605122a97d27aae36e7f50f2ab9d3a91f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_18.json"
-hash = "56c4621dba4b9ca4f7a13344f9f4ebf7e94b00bf613d352a019b66e199f18619"
+hash = "cb51a5a01979d99bad9f38da47942a34895fd45878e2b779f74185c7a2aa8442"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_19.json"
-hash = "e1520e927c185a6c71ee90f57bff862dc0b01dc7334affb6e61807b8951092ff"
+hash = "b457ad96af5ad73ea397ab2f20e10704c9f8cc00eb94f3d340e4110f4cafd19e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_20.json"
-hash = "32231f5bd84c47523692b2a584f9873de6dea76566b6f952590f8d795f023dbe"
+hash = "35e7d8d5f3e130be46a2e9bfde7d26fe68fbb3990630d1a448cd89e3e287fac0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_21.json"
-hash = "a497b3789215e2d81eea7e16be57b6d5c90917da3e23374d1ddbdad461843c08"
+hash = "71afef437f3cf1879dec634ac3147b5696fdc0079d145b0d1b8053ce5ada768f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_22.json"
-hash = "41793fdc3dea1ddafa340c1c5ab143185fb30136e5060670200aac4585d8605a"
+hash = "f4afcc28a5b79cdca789793035dde1e4736b15f6c579cb593a1917ce014cbda0"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_23.json"
-hash = "41bcbd238a7c89c1d5667b99be5abe19fcfb160a691145a7e126f8a12f8f3ebe"
+hash = "61e9e43b0cd8fd3f2a764f03712c5ac6511068ebdf3586a3cd66e4f816081b3f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_24.json"
-hash = "82976131e047d96b04e886570e9f62ca0a2bda8f14423caab122c08a0da390c3"
+hash = "c4a16ae16ff17965c2fd8bbff950cc56d0d3c025d9e74f8819b5dff3cf192687"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_25.json"
-hash = "8d568a8aec340f1c7321f1905d36a48def3e6cd0e6a28a445066b49696c2c20f"
+hash = "571ac26d66da9dd7b8ef6e584174f49900240be4cd309cb08b57252e4d01e264"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_26.json"
-hash = "a6c88999cdc76ad88df4dd426970c3e928784930b05877879f6be43070c33e29"
+hash = "756121688857070a3f9ee2b65a706fb0f17c39ea5fa8405ff8938121342b83b6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_27.json"
-hash = "3ba64306e13c9a7750a7d8f4ceb88bc2a19ece5605d0060dbd75c26a665ab2c0"
+hash = "f8c444a8b5280232bc255e0d14fefbc37d792924584af07cccd1351e3f31e698"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_28.json"
-hash = "1281a2c396a84e2fa52b4298a393560d65c932da700a9125cc65ca6c407b707b"
+hash = "b7ffe5f6a49d9bb6c4c3b528fc9df9b10d1dda7098a012bed80481bd43ec3df1"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_29.json"
-hash = "417eea2f49a243d027f309cfb075b4cbee8917c78d19ecb8971837d0cd491231"
+hash = "be43bf6309204e2a731fb7627554d72221aa50f4a84ddb8a14741b9a70c88b4d"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_30.json"
-hash = "cd5c3df4c3425bb8518dc8c77ab32d1cd01b0c28f8e89bbf0e7fbc3f71c97d59"
+hash = "c2102ab5875696b1c9bbfe381cec6f03c859ef974e01de566a36740beeff270f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_31.json"
-hash = "598652c523cb0778476264214047c0297a31539427c804d056a0d4cb6bfe6ed7"
+hash = "ef6750cea3a52ecd4afa6f8dfab9782807edbf506684f71236a8b232f14d3241"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_32.json"
-hash = "fe1383ac3638dea7815046b883049925034ae3f2d3aa3b68f525cf549b77e503"
+hash = "b5aba1bab2ab9cc1066761dc04c234c58519d074db5f19308db980f9366adc35"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_33.json"
-hash = "a0bafd3334a3d7a0ae44644e212449f57d5523fe7de6bbfe3b38651257b6d335"
+hash = "c3e8bb956489b5418931356e421708d2c6e9ae2fb5a6fea1c2109ce4a17a1dfb"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_34.json"
-hash = "24375e04ab2d5ab32fc4af2aa46d080d3b771ffbf91cc91241e226cff28fe5d4"
+hash = "6de4e96b1035a00f2bdef903241666c82ce55049d2df91e38c903de8a6d5963e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_35.json"
-hash = "8f81d99d0e8eb9ab7da711a7527e3a9dfd903c357631e8bba5636d67dd750920"
+hash = "34e66a878f775f3931ce894416b9eade0a780125767f8a06871aeee525399347"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_36.json"
-hash = "9c4b3359808baf71303a1011d0a6caae76285918347e76e24fee64ba2ba9248c"
+hash = "917df2d3fb21ae0710aeb4295576f8dd2baa9351f1bea85055a850565ed7adc6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_37.json"
-hash = "7f5a1c7312adf0f54af264dd0d6a1ceea880e88eac3d83fc60db341713339b9b"
+hash = "e7aa927ae02d60add4f4eb71ba60ef6b38e5d8e389a614a36e615482642eb22c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_38.json"
-hash = "724967291a92900aae8e5296d2ff338bef2fdea66d41c6fa4e137afbf951f2a1"
+hash = "e78728ba0d2117ed05519dc26191d74e7f441abcb98d47b0dfc432a972f7d822"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_39.json"
-hash = "62262b9c16a137c1850e4d6cd5654e6b0331159fd5145b7f89086bde0a3bcbe0"
+hash = "79d1f81d47bfd33a5869cc6980065b62356ba1ab11a49a890e4c896cc916971c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_40.json"
-hash = "48e59fb3fd8dd7698bc0ade59ea9e1cd228f16437f4363973227453fb73b7d2c"
+hash = "f7dc130bae2b1f962a8fb63dca764abfdc37a7d954e522cc749776917ed32b6a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_41.json"
-hash = "f5073da4f8e64d6e2e1a170777f3931e951d94414418150d27f6f60b83f265e5"
+hash = "6b9645e6b8e7f12fe2a4203dd7c9a6bc7ce45ea03e91239272e650a49ac9469b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_42.json"
-hash = "b5cd2327c25a6b720357f0b512d3c712780f9f1918e53f83ea14b7ba687d19dc"
+hash = "a7d45ea935be03e7023f246f398cb7a5dfcdefa216533ec02a6b0c134f661bbc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_43.json"
-hash = "360f953086569e220ae9a5a64443efacf04ca612f089ce2f984afc29f452b0ae"
+hash = "51ce63f70632919d8ec48aa7f754686ffb1172b8c415aeccbab920a211705533"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_44.json"
-hash = "4be8b240db7112be98fc993065a10035a5889f9b2f3367cb07497a9960cb4ed6"
+hash = "4709dd1213d41d9c7fbf88c7963fe7d51c0b7cdfd1a046d4fd8922765f465e5b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_45.json"
-hash = "9080358180f32e0f363ba380601c3440dbe9a28a8fd92d1bca10c21115ca43c0"
+hash = "f1b1d8ec94d5426007d7e4ffa471c70e0731bf4321153c626d986434687f51e8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_46.json"
-hash = "40e2cc308fbae98c5e4039fdce870b6eda87664072f7447ba6ea9bdee9b9a5a2"
+hash = "8270600f87fd12d68ccff109d7ae395359b10420cd7495c5134e659787adc920"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_47.json"
-hash = "eaae27768c5e039b827d4c34a739cd06a990d2e2530ecb982355e65d7761a33b"
+hash = "0cedf62c8bf71a418f9c17214be83462dda2ec654666acb2edd5d20166640df8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_48.json"
-hash = "015b2aa145316c62ab946fd2cab7ecc13ea7113d54755bfa87481a20c8066da5"
+hash = "d4551965fce59042ee5a0ad267f92d73cff7283f54e175bea59c8f4dd55f93e3"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_49.json"
-hash = "b1d32867ee37b3784f3686b99138bf9794f57655e6550c5cee72a492d24703bf"
+hash = "60be5611e80d0d9ecf309e46f60ce14b56f638fea7dd922196df53fdcc6e8831"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_50.json"
-hash = "758dd132f85ece68abfe56ed4cd95e334f9f8776be13bf2caa86779312f7857e"
+hash = "ac5ba361b196129bc4f2f221400f72496b47110ae5f1bc16c3b3c1d2585b8718"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_51.json"
-hash = "5aeccc56e8fd659c86c1808ce6dc2309356f5bb7d7dc12b9a99e1d2318b36d7c"
+hash = "e3a691865c3b4b3d8257e22b3b337b97a3e86cbea40075ebabffd79f7bc38e98"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_52.json"
-hash = "d6565083efacd89f71219817f473f718da3baaf520959e1432d41c8c69ace868"
+hash = "bd4b6453551776eb17c97e9349ac663bab1d44688a4ba4bf6d42a0ac8ca04af1"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_53.json"
-hash = "51fd4c55b9e9e76719e2e74ce73052f4bc7d320550267ced83e738d6541c1b54"
+hash = "fe9e527a711689df3651b482d5c456243352b69a95704049c316dd7b4e576952"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_54.json"
-hash = "cc71ba8f58dcca1fc0c4dccc40d37476452a5b6837588708e1b369f3eb6eee0f"
+hash = "22a067feb78fe3501453a092bbc3de16828f4846f7fd187dec53714e79142dd8"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_55.json"
-hash = "1193d55afd10253334c17022d31d0e2e96b469da3b20990f0578e9d900f2d0f8"
+hash = "fbcf31f5b7e2532623330ddcd576d8ac9dd7bc096bd09ef1ed6e3d36ffe04e02"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_56.json"
-hash = "b83364705ba39510ddc9c5b176aac9d0b8e87c6331dcc1c3e3b7534336ec0eec"
+hash = "5ce9b65e799f31dc50923f075cba585e233012f8141489620a8a4311a043a3f6"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_57.json"
-hash = "749adfc682c22fdf884ac31170ef9ef33c8a099721ef5dd05b7f1d9f65300cdc"
+hash = "f305fd32001f8be1203da419da7aa53ad9e36cd2b6f9ffecb6313bedc22cc41c"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_58.json"
-hash = "72003c32c29ac2897520b363a148278ce24fee9ef946667529cc5e085f4f02ae"
+hash = "c32f7f25f04baac3cad078e97c0823cef6d31148d1a5982a30f1eee4efddbdd5"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_straight_59.json"
-hash = "e9197f462c1110892465374c4ae21c997ccdbcd047f3127b998638cabebb10e5"
+hash = "af91788d57bd3f552fd7e9280bb949d2aa00d5220d81190001815e7eeebcdf54"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_00.json"
-hash = "627b1fb476aa18544d138c71013bc24490220b8678221232ee1a4d231559d42b"
+hash = "88e6144dd2716c8a310ecfc822d87bd2d228923a8a7997b061acbecbbf65ca2a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_01.json"
-hash = "49953faa21e9a3352c83ae9dc0b35f681e345abbd43ac7a0648b394cda4fec1e"
+hash = "d59f3ad88b5d869505a22a5365a572546a7a8d960aa33ce07062050c797c2316"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_02.json"
-hash = "2d5903cf25f6d3be363b4847a0a6295611674a640919fc26e579ebaae44297c9"
+hash = "e494ffa3bf7292a64bbd89c9d486f5b5120e70adbbfffdebbd7f2aa4e816c7ee"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_03.json"
-hash = "eb6f20fbecdb9a59098d6e902d9438aea001dad55aaf1e5289ab6871182b9815"
+hash = "547faddf56e0aa60535b8b99ef82fad4d41ff2114c38eaca55b7323a12f4778f"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_04.json"
-hash = "ea17aa96282cf791368c8974dc3846ab77c04b04068dca407739b17a31d84193"
+hash = "13cb708e6a1891332fa6630c1f9a5fd43bc0deb5af3866f81221dbccfea91f6b"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_05.json"
-hash = "2ba37a7672e195432ff587e3dbe328b3f2b54e942db901245489346d71f875c3"
+hash = "24727f95605cb757cfe6be76d9ea120320141249c8690976b86fcd04e742dfef"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_06.json"
-hash = "d9461575bac84e676291367f4325be623016a0d41aba23f5ef7ad37d7d670a24"
+hash = "c63c80df51fdf8bcdf8d736e83833ad39c4b616b4a9988d7baa373f9ca9e0983"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_07.json"
-hash = "4e019a060023aaf9a86778c13caa9dec04892bcecb061f588b3c50b56fc5e82e"
+hash = "d53d57fd478cddb431fd4136d57d051f192a775ca75b5e84399fbad4977cd6cc"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_08.json"
-hash = "76eab514067ae177942202154da2bb2fe0f78f79da904c3ca8b25f75162cdce9"
+hash = "2cbe6b4ab3fa8833ef38be59de9738601ab5d3f140158ab52df6014b7f6efcb2"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_09.json"
-hash = "e3608e4da052c25c57b8e90a73acb5fcfa4e3e1fe12e935382947774a51dd891"
+hash = "da73949ff4607630fb57345540ab42d14be9aaa4048dfd2bf711c9b412cfc738"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_10.json"
-hash = "3deb963a9f53068332e54deac6cfd446e69ed71bf799687a394b8c761475b222"
+hash = "3b1e616902145781b7e5dc7bbbed973c92107c15f2ad5d6c6bcefbccb4ab1763"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_11.json"
-hash = "91c68ec927262e9940ba7bae0a36794e5c0f99c4968a29ab64dd460c71600d1e"
+hash = "4e165438bc42b93c44fddddadc0c086b5515028766acbed15006c6e8234a0a1a"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_12.json"
-hash = "ac733b448fd6cf220f388fbd045f410ab4cab8243e5878a436a358fd354b9569"
+hash = "c4b653983268f009fe6723c0b7b4f12e611c9def74a00af2729839dcda24f48e"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/street/n3_t_13.json"
-hash = "4bc6c28da9f4aad4ffef440da37c016fe36e579f9b55f94d375648ee124f0458"
+hash = "8f1956e22eb79bbb127275ff6fa910551b50878337f8f84095891365d2654215"
 
 [[files]]
 file = "kubejs/data/apocalypse/lostcities/parts/tienda_0_0_0.json"
@@ -30025,6 +30029,38 @@ file = "kubejs/data/lcmt/loot_tables/chests/town_valuables.json"
 hash = "9c0bbd1974a487eb15b9bf5d9ed88dc0efa05f9110db4fcec4315b8d253d08b7"
 
 [[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building1.json"
+hash = "3a98d1bbe0f0e34b0644d3a617d04237ae59fc3e719320e043e3de620669a3ae"
+
+[[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building2.json"
+hash = "52da4630912653e67d438ad1d04860c30375556e0f0e9b3478c42034d98c6f30"
+
+[[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building3.json"
+hash = "f6a66bae193a691ce61ba15fe34c1f720533afa596ac7930fdc15a6f5302eae2"
+
+[[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building4.json"
+hash = "cc9b5250d5c4c7e3b7b449c931fc92bdd3a34c06fee7e525eb5291cc8e4a15c1"
+
+[[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building5.json"
+hash = "765743fabda4d5c05ac835858905e2a37e694969827ea9976a0e65e8840a33ee"
+
+[[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building6.json"
+hash = "c26a9314b2c08262e7fc414d91fb16c86961290ddf7bd8d1f9b460ef11b178c3"
+
+[[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building7.json"
+hash = "af229f9c96c84825d45beeacd9c221d84c58073f6ae43c00cab26cec193fb59f"
+
+[[files]]
+file = "kubejs/data/lcmt/lostcities/buildings/building8.json"
+hash = "b98c138e11e7bff6d30161ddc90c73c63d8afe89d172367705c6d22fccd8e107"
+
+[[files]]
 file = "kubejs/data/lcmt/lostcities/citystyles/citystyle_common.json"
 hash = "cb3f303b533add94fd10a1db1ca1fa49536bfb62f42f6fb33f71e3bce0fd3ce7"
 
@@ -30985,6 +31021,10 @@ file = "kubejs/server_scripts/loot_armas.js"
 hash = "973fc5e6fb0749081dd6892836e529db0e71964983b53c0ec9300cfb2209c751"
 
 [[files]]
+file = "kubejs/server_scripts/lotes_abertos.js"
+hash = "b7b3d8ed19f3fb38fba412890de72c6ecbf734bf402a4e790c26c73287d3cce5"
+
+[[files]]
 file = "kubejs/server_scripts/mapa_cambios.js"
 hash = "dad3186776e26bc3704f3d9573208be8648c7c632640b6d8535cc9261c34ceee"
 
@@ -31106,7 +31146,7 @@ hash = "7f83d93198a26e05625b70885a133b4dad849ec0fd0fe4e6fcae3ae06d90df97"
 
 [[files]]
 file = "kubejs/server_scripts/valle_datos.js"
-hash = "49c2d71075d92edc6e499ef1abff12eac69c1cf871f6f689aa58c9d2a42c1196"
+hash = "a4bc81041ed89e3cf49582dccd13a35fc95c3912cb6dd742b728331dfc25fc61"
 
 [[files]]
 file = "kubejs/server_scripts/valle_ruta.js"
@@ -31370,7 +31410,7 @@ hash = "b6326de78d27399e869cfea021a171db53a8935e00521ff4c35d1da3a8a72276"
 
 [[files]]
 file = "kubejs/startup_scripts/valle_nace.js"
-hash = "607dcb0b07e265ca58d5fcaad4d0a6bee734f7ff5519ba06f455116bd9592bc2"
+hash = "6468cced4b214356a54714c9dbd3e55b4b546ba701ea4ef35e46d09f370c386f"
 
 [[files]]
 file = "kubejs/startup_scripts/veiculos_itens.js"
