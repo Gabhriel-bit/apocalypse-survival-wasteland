@@ -79,7 +79,7 @@ public final class Andar {
             p.preA = p.pre; { float w = !camina || muerto || p.vuela || p.hecho || f > .93f ? 0 : Math.max(0, Math.min(1, (f + (float) av / L - (ap - .15f)) / .15f)); p.pre = w > p.pre ? w : p.pre + (w - p.pre) * .5f; }
             if (!p.vuela) { p.apoyado++;
                 Pie o = pie[1 - l]; reposo(l, x, z, giro, j, esc, camina ? 0 : 1, t); double ex = p.x - t[0], ez = p.z - t[1], e = Math.sqrt(ex * ex + ez * ez); float g = Math.abs(dif(p.giro - salida(l, giro))); boolean otro = !o.vuela || o.u > .7f;
-                boolean lejos = e > (camina ? L * ap * .55 + .20 : .13), torcido = g > (camina ? 50 : 32), alto = Math.abs(p.y - y) > .8; if (!muerto && (camina && f >= ap && f < .93f && !p.hecho || otro && (lejos || torcido) || alto || e > .75 * esc)) { suelta(p, giro, v); p.alza = ((l == 0 ? .085f : .055f) + (l == 0 ? .085f : .075f) * marcha()) * (camina ? 1 : .95f) + .12f * agua; if (!camina) { float corto = (float) Math.max(.45, Math.min(1, Math.max(e / .32, g / 40))); p.alza *= corto; p.talon *= corto; } }
+                boolean lejos = e > (camina ? L * ap * .55 + .20 : .13), torcido = g > (camina ? 50 : 32), alto = Math.abs(p.y - y) > .8; if (!muerto && (camina && f >= ap && f < .93f && !p.hecho || otro && (lejos || torcido) || alto || e > .75 * esc)) { suelta(p, giro, v); p.alza = ((l == 0 ? .085f : .055f) + (l == 0 ? .085f : .075f) * marcha()) * (camina ? 1 : .95f) + .12f * agua; if (!camina) { float corto = (float) Math.max(.45, Math.min(1, Math.max(e / .32, g / 40))); p.alza *= corto; p.talon *= corto; if (!torcido) p.suave = 1.3f; } }
             }
             if (p.vuela) {
                 p.ua = p.u; p.u = Math.min(1, p.u + Math.max(p.prisa, Math.max(ritmo, camina ? 1 / 13f : 1 / 8f))); p.ox = p.x; p.oy = p.y; p.oz = p.z; p.og = p.giro;
@@ -93,7 +93,7 @@ public final class Andar {
 
     private float salida(int l, float giro) { return giro + espejo * (l == 0 ? -8 : 20); }
 
-    private void suelta(Pie p, float giro, float v) { if (p.vuela) return; p.vuela = true; p.u = p.ua = 0; p.sx = p.x; p.sy = p.y; p.sz = p.z; p.sg = p.giro; p.salio = DESPEGA[p.lado] * p.pre * p.pre * (3 - 2 * p.pre); p.pre = p.preA = 0; p.suave = .8f + .22f * marcha(); p.abre = p.lado == 0 ? .012f : .05f; p.talon = p.lado == 0 ? 28 + 27 * marcha() : 20 + 25 * marcha(); }
+    private void suelta(Pie p, float giro, float v) { if (p.vuela) return; p.vuela = true; p.u = p.ua = 0; p.sx = p.x; p.sy = p.y; p.sz = p.z; p.sg = p.giro; p.salio = DESPEGA[p.lado] * p.preA * p.preA * (3 - 2 * p.preA) - 14 * Math.max(0, 1 - p.apoyado / 2.5f); /* si recien apoyo, todavia tiene la punta arriba */ p.pre = p.preA = 0; p.suave = .8f + .22f * marcha(); p.abre = p.lado == 0 ? .012f : .05f; p.talon = p.lado == 0 ? 28 + 27 * marcha() : 20 + 25 * marcha(); }
 
     /** Lleva el destino t al piso real. Si ahi hay pared o vacio, acorta el paso. */
     private void planta(Pie p, double y, Suelo s, float giro) {

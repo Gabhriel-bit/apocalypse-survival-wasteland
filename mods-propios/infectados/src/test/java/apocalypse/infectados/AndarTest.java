@@ -74,4 +74,11 @@ class AndarTest {
     /** Tirarse de un borde: el pie no busca el piso de abajo antes de que el cuerpo caiga. */
     @Test void bajarUnBloqueNoDoblaElCuerpo() { for (double alto : new double[]{1, 3}) for (double v : new double[]{1, 2.33}) { Andar.Suelo s = (x, z, y) -> z < 5 ? 0 : y > 1.3 - alto ? Double.NaN : -alto; Andar.Suelo s1 = alto > 1 ? s : (x, z, y) -> z < 5 ? 0 : -alto; Ruta r = t -> { double z = 0, y = 0, vy = 0; boolean piso = true; for (int i = 0; i < t; i++) { z += v / 20; if (z > 5.3 && y > -alto) { vy = (vy - .08) * .98; y = Math.max(-alto, y + vy); } piso = z <= 5.3 || y <= -alto; } return new double[]{0, y, z, 0, piso ? 1 : 0}; }; double[] d = tiron(r, s1, -99, (int) (5.3 / v * 20) + 40); assertTrue(d[0] < 30, "baja " + alto + " a " + v + ": " + d[0] + " grados en un cuadro"); } }
     @org.junit.jupiter.api.AfterAll static void escribe() throws java.io.IOException { java.nio.file.Files.writeString(java.nio.file.Path.of("build/patinaje.txt"), TABLA); }
+
+    /** Al frenar, un pie que recien apoyo a veces vuelve a despegar: sale con la inclinacion que tenia. Si se endereza de golpe, la cadera baja 4 cm en un cuadro. */
+    @Test void alFrenarElPieNoSeEnderezaDeGolpe() {
+        for (double v : new double[]{.4, .6, .8, 1, 1.2, 1.6, 2.33}) for (int para = 40; para < 60; para++) { Andar an = new Andar(); an.mide(per, 1); double z = 0, vz = v / 20; double[] a = new double[5]; double[][] antes = new double[2][];
+            for (int k = 0; k < para + 30; k++) { if (k >= para) vz *= .5; z += vz; an.tick(0, 0, z, 0, true, 0, 1, per.junta, LISO);
+                for (int l = 0; l < 2; l++) { an.pie[l].mira(0, a); if (antes[l] != null && k > 2) assertEquals(antes[l][4], a[4], 1.5, "a " + v + " m/s, frena en " + para + ", tick " + k + ", pie " + l); an.pie[l].mira(1, a); antes[l] = a.clone(); } } }
+    }
 }
