@@ -62,18 +62,20 @@ function vvPerfil(h, fijo) {
   return o.map(v => Math.round(v * 10) / 10)
 }
 // a qué altura va el balasto en cada bloque del eje. La vía solo sube en recta, de a uno, en una rampa de ocho bloques: VV_RAMPA antes del escalón y los demás después.
+// cruces: { bloque: altura de la calzada } donde pasa un camino (vrCruces). Ahí no hay rampa, y la de antes ya busca esa altura, así el auto cruza a ras.
 // Lo que devuelve lleva además .rampas, los bloques de cada escalón, y .losa, dónde va media losa encima para que la vía no quede en el aire
 var VV_RAMPA = 4
-function vvAlturas(l, h) {
-  var o = [], y = Math.round(h[0]) - 1, i, m, t, k, s, desde = 0, recto = 0; o.rampas = []; o.losa = {}
+function vvAlturas(l, h, cruces) {
+  var o = [], y = Math.round(h[0]) - 1, i, m, t, k, s, desde = 0, recto = 0, cr = cruces || {}, libre; o.rampas = []; o.losa = {}
   for (i = 0; i < l.length; i++) {
     // en la curva no hay escalones: el último de antes ya apunta a la altura del medio de la curva
     if (!l[i][4]) t = i / 16; else { for (k = 1; k < 3 * VV_RAMPA && l[i + k] && l[i + k][4]; k++); t = (l[i + k] && !l[i + k][4] ? i + k + VV_CORTE * 0.8 : i) / 16 }
     m = Math.min(h.length - 1, Math.floor(t)); m = h[m] + ((h[m + 1] === undefined ? h[m] : h[m + 1]) - h[m]) * (t - m) - 1
+    for (k = 0; k < 5 * VV_RAMPA; k++) if (cr[i + k] !== undefined) { m = cr[i + k]; break }
     recto = l[i][4] ? recto + 1 : 0
     if (recto > VV_RAMPA + 1 && i - desde >= 2 * VV_RAMPA && Math.abs(m - y) > 0.6 && i + VV_RAMPA <= l.length) {
-      for (k = 1; k < VV_RAMPA; k++) if (!l[i + k][4]) break
-      if (k == VV_RAMPA) { s = m > y ? 1 : -1; y += s; desde = i; o.rampas.push(i); for (k = 0; k < 2; k++) { if (s > 0) { o[i + k] = y - 1; o.losa[i + k] = 1 } else { o[i - 1 - k] = y; o.losa[i - 1 - k] = 1 } } }
+      libre = true; for (k = -VV_RAMPA - 1; k <= VV_RAMPA; k++) if ((k > 0 && k < VV_RAMPA && !l[i + k][4]) || cr[i + k] !== undefined) libre = false
+      if (libre) { s = m > y ? 1 : -1; y += s; desde = i; o.rampas.push(i); for (k = 0; k < 2; k++) { if (s > 0) { o[i + k] = y - 1; o.losa[i + k] = 1 } else { o[i - 1 - k] = y; o.losa[i - 1 - k] = 1 } } }
     }
     if (o[i] === undefined) o.push(y)
   }

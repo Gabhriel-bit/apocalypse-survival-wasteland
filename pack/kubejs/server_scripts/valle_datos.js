@@ -404,7 +404,7 @@ function vdViaAlto() {
   c = vdTren(l, v.h, ix, ti); if (c) for (i = Math.floor((c[0] - c[2] - VV_LUGAR) / 16); i <= Math.ceil((c[0] + VV_LUGAR) / 16); i++) fijo[i] = c[1] + 1
   v.h = vvPerfil(v.h, fijo); if (!c) return
   // el piso tiene que haber quedado parejo de punta a punta: un vagón no puede ir en una cuesta
-  var ys = vvAlturas(l, v.h); for (i = c[0] - c[2]; i <= c[0]; i++) if (ys[i] != ys[c[0]]) { console.warn('[Apocalypse] freight train: the track is not level there, left out'); return }
+  var ys = vvAlturas(l, v.h, vrCruces(l)); for (i = c[0] - c[2]; i <= c[0]; i++) if (ys[i] != ys[c[0]]) { console.warn('[Apocalypse] freight train: the track is not level there, left out'); return }
   l = l[c[0]]; VD.r.tren = { x: l[0], z: l[1], g: l[3] < 0 ? 0 : l[2] > 0 ? 1 : l[3] > 0 ? 2 : 3, y: ys[c[0]] + 1 }; console.info('[Apocalypse] freight train at ' + l[0] + ', ' + VD.r.tren.y + ', ' + l[1])
 }
 // dónde va el tren de carga (a_carguero_datos.js), si está instalado: [bloque del eje, altura, largo]

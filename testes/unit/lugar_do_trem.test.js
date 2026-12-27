@@ -8,7 +8,7 @@ const plano = vale({})
 
 test('o trem fica num trecho reto, a nível, sem estrada nem água, fora da vista da plataforma, e olha para Vandermark', () => {
   for (const q of [plano, vale({ relieve: (x, z) => 4 * Math.sin(x / 210) + 3 * Math.cos(z / 170) }), vale({ relieve: (x, z) => 9 * Math.sin(x / 210 + 1.3) + 7 * Math.cos(z / 170 + 1.3) })]) {
-    const t = q.v('VD.r.tren'); as.ok(t, 'sem trem'); const l = q.v('vvCeldas(VD.r.via.p)'), ys = q.v('vvAlturas(vvCeldas(VD.r.via.p), VD.r.via.h)'), i = l.findIndex(c => c[0] == t.x && c[1] == t.z), w = q.v('vvVagones(VD.r.tren, global.TREM_DE_CARGA)')
+    const t = q.v('VD.r.tren'); as.ok(t, 'sem trem'); const l = q.v('vvCeldas(VD.r.via.p)'), ys = q.v('vvAlturas(vvCeldas(VD.r.via.p), VD.r.via.h, vrCruces(vvCeldas(VD.r.via.p)))'), i = l.findIndex(c => c[0] == t.x && c[1] == t.z), w = q.v('vvVagones(VD.r.tren, global.TREM_DE_CARGA)')
     as.ok(l.length - 1 - i >= 260, 'à vista da plataforma'); as.deepEqual([[0, -1], [1, 0], [0, 1], [-1, 0]][t.g], [l[i][2], l[i][3]], 'a frente olha para Vandermark'); as.equal(w.length, 11)
     q.v('var caminhos = vrIndice(VD.r.caminos)'); let k = 0
     for (const v of w) for (let b = 0; b < v[4]; b++, k++) {

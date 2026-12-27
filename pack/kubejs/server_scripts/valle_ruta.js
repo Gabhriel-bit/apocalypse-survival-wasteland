@@ -112,6 +112,17 @@ function vrColumna(tr, tipos, x, z, mas) {
     if (mas ? ti < 2 && d <= VR_ANCHO[ti] + mas && (!r || d - VR_ANCHO[ti] < r[1] - VR_ANCHO[r[0]]) : d <= VR_PUENTE[ti] && (!r || ti < r[0] || (ti == r[0] && d < r[1]))) r = [ti, d, s[6] + (s[7] - s[6]) * t, (s[1] + t) * 16, dx, dz] }
   return r
 }
+// dónde cruza un camino los bloques del eje de la vía: { bloque: altura de la calzada en el medio del cruce }. Si el camino va a lo largo de la vía no es un cruce
+function vrCruces(l) {
+  var ix = vrIndice(VD.r.caminos), ti = VD.r.caminos.map(c => c.t), o = {}, de = -1, y = [], i, k, c, m, j
+  for (i = 0; i <= l.length; i++) {
+    m = null; if (i < l.length && ix[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)]) for (k = -2; k <= 2; k += 2) { c = ix[Math.floor((l[i][0] + k * l[i][3]) / 16) + ',' + Math.floor((l[i][1] + k * l[i][2]) / 16)]; c = c && vrColumna(c, ti, l[i][0] + k * l[i][3], l[i][1] + k * l[i][2]); if (c && c[1] <= VR_ANCHO[c[0]]) m = c }
+    if (m) { if (de < 0) de = i; y.push(Math.round(m[2]) - 1); continue }
+    if (de >= 0 && y.length <= 24) for (j = de; j < i; j++) o[j] = y[y.length >> 1]
+    de = -1; y = []
+  }
+  return o
+}
 function vrPrepara() {
   if (!VD.r) return
   VR.cerca = vrIndice(VD.r.caminos, VR_ORILLA + 5); VR.valla = VD.r.sobre ? vrIndice([{ p: VD.r.sobre.cordon, h: [] }]) : {}; for (var kv in VR.valla) if (!VR.cerca[kv]) VR.cerca[kv] = []
@@ -153,7 +164,7 @@ function vrBloque(id) {
 function vrVia(via, k) {
   VR.via = {}; VR.corr = {}; VR.une = {}
   var mete = (l, ys) => { var tr = ys.rampas ? vvTramos(l, ys) : [], fo = vvForma(l, tr), lo = ys.losa || {}; tr.forEach(t => { var u = t.map(i => [l[i][0], ys[i] + 1, l[i][1], l[i][2], l[i][3], fo[i]]); u.forEach(e => { var q = e[0] + ',' + e[2]; (VR.une[q] = VR.une[q] || []).push(u) }) }); l.forEach((c, i) => { var e = [c[0], c[1], ys[i], i, fo[i], c[2], c[3], c[4], lo[i]], ya = {}, a, b, q; for (a = -3; a <= 3; a += 3) for (b = -3; b <= 3; b += 3) { q = Math.floor((c[0] + a) / 16) + ',' + Math.floor((c[1] + b) / 16); if (!ya[q]) { ya[q] = 1; (VR.via[q] = VR.via[q] || []).push(e) } } }) }
-  if (via && via.h) { var l = vvCeldas(via.p); mete(l, vvAlturas(l, via.h)) }
+  if (via && via.h) { var l = vvCeldas(via.p); mete(l, vvAlturas(l, via.h, vrCruces(l))) }
   if (!k || !k.v || k.via === null || k.via === undefined || !k.m.some(m => m[3] == 'via')) return
   var y = vnPiso(k.via), x, z, t; for (x = -11; x <= -9; x++) for (z = -16; z <= 16; z++) if (z % 8 == 0 || Math.abs(z) > 11) VR.corr[(k.c[0] + x) + ',' + (k.c[1] + z)] = z % 4 == 0 ? 2 : 1
   if (via) for (x = -10; x <= -9; x++) VR.corr[(k.c[0] + x) + ',' + (k.c[1] + 11 * via.s)] = 3   // la punta de la pieza termina con 10 bloques sin riel: por donde sale el tren se completan

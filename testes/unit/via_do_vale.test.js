@@ -33,12 +33,18 @@ test('a rampa sobe um bloco em oito, só em reta, e o balastro não enterra a vi
     for (let k = 1; k < l.length; k++) as.ok(Math.abs(ys[k] - ys[k - 1]) <= 1)
   }
 })
+test('num cruzamento não há rampa, e a via já chega na altura da estrada', () => {
+  for (const s of [1, -1]) for (let q = 40; q < 56; q++) {
+    const l = V.vvCeldas([[0, 0], [0, 120]]), h = Array(9).fill(0).map((_, i) => 70 + s * 1.2 * i), y = Math.round(69 + s * 1.2 * q / 16), cruza = {}; for (let k = q; k < q + 9; k++) cruza[k] = y
+    const ys = V.vvAlturas(l, h, cruza); for (const [a, b] of V.vvTramos(l, ys)) as.ok(b < q || a > q + 8, `rampa ${a}-${b} no cruzamento ${q}`); for (let k = q; k < q + 9; k++) as.equal(ys[k], y)
+  }
+})
 test('no mundo: cada curva e cada rampa é unida uma vez, com as duas pontas já postas, venha o jogador de onde vier', () => {
   const cidade = [lee('server_scripts/ciudad_datos.js'), lee('server_scripts/ciudad.js'), 'global.ciudadAvenidas = () => [3, 5]']
   for (const volta of [false, true]) {
     const q = servidor({ edificios: new Proxy({}, { get: () => [3, 3] }), solaEnElCampo: true, ciudad: cidade, relieve: (x, z) => 9 * Math.sin(x / 210 + 1.3) + 7 * Math.cos(z / 170 + 1.3) })
     q.v('vdNace(Utils.server.overworld())'); q.da('carga', {}); q.v('VD.rapido = true'); for (let i = 0; i < 9000 && !q.v('VD.fase == "listo"'); i++) q.tick(1)
-    q.v('var L = vvCeldas(VD.r.via.p), Y = vvAlturas(L, VD.r.via.h), T = vvTramos(L, Y)'); const l = JSON.parse(q.v('JSON.stringify(L)')), ys = JSON.parse(q.v('JSON.stringify(Y)')), t = JSON.parse(q.v('JSON.stringify(T)')), f = V.vvForma(l, t), unidos = new Map()
+    q.v('var L = vvCeldas(VD.r.via.p), Y = vvAlturas(L, VD.r.via.h, vrCruces(L)), T = vvTramos(L, Y)'); const l = JSON.parse(q.v('JSON.stringify(L)')), ys = JSON.parse(q.v('JSON.stringify(Y)')), t = JSON.parse(q.v('JSON.stringify(T)')), f = V.vvForma(l, t), unidos = new Map()
     const roda = q.server.runCommandSilent; q.server.runCommandSilent = c => { const m = /^setblock (\S+) (\S+) (\S+) create:track\[shape=(..),turn=true\](.*)$/.exec(c); if (m) { const o = dados(m[5]).p[1], a = m.slice(1, 4).map(Number), k = a.join(); unidos.set(k, (unidos.get(k) || 0) + 1); for (const p of [a, a.map((n, i) => n + o[i])]) as.match(String(q.bloques.get(p.join())), /create:track/, 'falta uma ponta em ' + p) } return roda(c) }
     const passos = l.filter((c, i) => i % 40 == 0); if (volta) passos.reverse(); q.jug.length = 0; const j = q.jugador(passos[0][0], passos[0][1]); for (const c of passos) { j.x = c[0]; j.z = c[1]; q.tick(120) } q.tick(400); as.deepEqual(q.errores, [])
     let sem = 0
