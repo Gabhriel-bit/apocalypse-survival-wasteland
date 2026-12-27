@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/wrecked/wrecked_gurney"},"facing=east":{"model":"apocalypse:block/wrecked/wrecked_gurney","y":90},"facing=south":{"model":"apocalypse:block/wrecked/wrecked_gurney","y":180},"facing=west":{"model":"apocalypse:block/wrecked/wrecked_gurney","y":270}}}

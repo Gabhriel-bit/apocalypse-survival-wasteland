@@ -1,0 +1,5 @@
+{
+ "loader": "fusion:model",
+ "type": "base",
+ "parent": "minecraft:block/grass_block"
+}

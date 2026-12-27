@@ -1,0 +1,145 @@
+"""Saque: tabelas geradas em dia, portões de capítulo e o que nunca pode sair de cada móvel (sem o jogo).
+
+  python -m unittest discover -s testes/py
+"""
+import copy
+import glob
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DADOS = os.path.join(RAIZ, 'pack', 'kubejs', 'data')
+_e = importlib.util.spec_from_file_location('gen_botin', os.path.join(RAIZ, 'scripts', 'gen_botin.py'))
+gb = importlib.util.module_from_spec(_e)
+_e.loader.exec_module(gb)
+G, R = gb.le_grupos(), gb.le_matriz()
+
+BELICO = {g for g in G if g.startswith(('arma_', 'bala'))} | {'explosivo', 'accesorio'}
+COMER = {'lata', 'seco', 'golosina', 'racion', 'huerta', 'bebida', 'agua', 'caliente'}
+MEDICO = {'cura', 'quirurgico', 'estimulante'}
+NUNCA = {'heladera': BELICO | {'metal', 'chatarra', 'herramienta', 'combustible', 'papel'}, 'horno': BELICO | MEDICO | {'herramienta', 'combustible', 'papel'},
+         'botiquin': BELICO | COMER | {'metal', 'herramienta'}, 'lavarropas': BELICO | COMER | MEDICO, 'cafetera': BELICO | MEDICO,
+         'biblioteca': BELICO | COMER, 'papeles': BELICO | COMER | MEDICO, 'tanque': BELICO | COMER | MEDICO, 'cajero': BELICO | COMER | MEDICO,
+         'basura': BELICO | MEDICO | {'lata', 'valor', 'herramienta'}, 'computadora': BELICO | COMER | MEDICO, 'cochecito': BELICO, 'buzon': BELICO | COMER}
+VEDADO = re.compile(r'minecraft:(diamond$|totem_of_undying|enchanted_golden_apple|netherite|elytra|ender|blaze|nether_star)|apotheosis|irons_|botania')
+# item -> portões aceitos nas tabelas de baú, airdrop e móvel
+PROJETO = {'alto_forno': 'cap2', 'torre': 'cap2', 'armas_t3': 'cap3', 'mekanism': 'cap3', 'escavadeira': 'cap3', 'oficina': 'cap3', 'reforcador': 'cap3',
+           'armas_t4': 'cap5', 'rede_me': 'cap5'}
+
+
+def erros(G, R):
+    r = []
+    for g, cs in G.items():
+        for c in cs:
+            if VEDADO.match(c['id']):
+                r.append('proibido: %s em %s' % (c['id'], g))
+            if g in ('arma_militar', 'bala_fusil') and 'cap' not in c['portao'] or g in ('arma_pesada', 'bala_pesada') and c['portao'] != 'cap5+d180':
+                r.append('sem portão: %s em %s' % (c['id'], g))
+            m = re.match(r'kubejs:projeto_(\w+)', c['id'])
+            if m and c['portao'] != PROJETO.get(m[1], ''):
+                r.append('Blueprint sem o portão dele: %s em %s' % (c['id'], g))
+    for k, v in R['TABLA'].items():
+        for g in v:
+            if g in NUNCA.get(k.split('|')[0], ()):
+                r.append('fora de lugar: %s em %s' % (g, k))
+        if not k.startswith('cofre|') and sum(v.values()) > 950:
+            r.append('quase nunca vazio: ' + k)
+    return r
+
+
+def itens(tabela):
+    """[(item, texto das funções, texto das condições)] de uma tabela, com as condições da pool"""
+    with open(tabela, encoding='utf-8') as f:
+        return [(e.get('name', ''), json.dumps(e.get('functions', '')), json.dumps([e.get('conditions', []), p.get('conditions', [])]))
+                for p in json.load(f)['pools'] for e in p['entries'] if e['type'] == 'minecraft:item']
+
+
+class Botin(unittest.TestCase):
+    def test_o_gerado_esta_em_dia(self):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run([sys.executable, '-I', gb.__file__, d], check=True, stdout=subprocess.DEVNULL)
+            novos = [os.path.relpath(p, d) for p in glob.glob(os.path.join(d, '**', '*.js*'), recursive=True)]
+            self.assertGreater(len(novos), 60)
+            for p in novos:
+                with open(os.path.join(d, p), encoding='utf-8') as a, open(os.path.join(RAIZ, 'pack', p), encoding='utf-8') as b:
+                    self.assertEqual(a.read(), b.read(), p)
+            pasta = os.path.join('kubejs', 'data', 'apocalypse', 'loot_tables', 'registro')
+            self.assertEqual(sorted(os.listdir(os.path.join(d, pasta))), sorted(os.listdir(os.path.join(RAIZ, 'pack', pasta))))
+
+    def test_nada_fora_de_lugar_nem_sem_portao(self):
+        self.assertEqual(erros(G, R), [])
+
+    def test_a_revisao_pega_o_que_deve(self):
+        for estraga, texto in ((lambda g, r: r['TABLA']['heladera'].update(arma_corta=5), 'fora de lugar'), (lambda g, r: g['arma_militar'][0].update(portao=''), 'sem portão'),
+                               (lambda g, r: g['valor'].append(dict(g['valor'][0], id='minecraft:diamond')), 'proibido'), (lambda g, r: r['TABLA']['caja'].update(papel=900), 'quase nunca vazio')):
+            g, r = copy.deepcopy(G), copy.deepcopy(R)
+            estraga(g, r)
+            self.assertTrue(any(texto in e for e in erros(g, r)), texto)
+
+    def test_pecas_dos_capitulos_2_a_5_tem_portao_em_todo_bau(self):
+        vistos = set()
+        for p in glob.glob(os.path.join(DADOS, '**', 'loot_tables', '**', '*.json'), recursive=True):
+            if os.sep + 'entities' + os.sep in p:      # o que um chefe solta é prêmio da luta, não saque
+                continue
+            for nome, func, cond in itens(p):
+                pede = None
+                m = re.match(r'kubejs:projeto_(\w+)', nome)
+                if m:
+                    pede = PROJETO.get(m[1])
+                elif nome in ('create:precision_mechanism', 'tfmg:steel_mechanism', 'tfmg:steel_ingot'):
+                    pede = 'cap2'
+                elif nome in ('tfmg:heavy_plate', 'immersiveengineering:component_steel') or re.search(r'AmmoId:\\"tacz:(556x45|762x39)', func):
+                    pede = 'cap3'
+                elif re.search(r'AmmoId:\\"tacz:(357mag|308)', func):
+                    pede = 'cap5'
+                elif nome in ('legendarysurvivaloverhaul:medkit', 'legendarysurvivaloverhaul:morphine'):
+                    pede = '"min": %d' % (14 * 24000)
+                if pede:
+                    vistos.add(nome)
+                    serve = [pede] + ['cap%d' % n for n in range(int(pede[3]), 6)] if pede.startswith('cap') else [pede]      # um capítulo mais adiante também serve
+                    self.assertTrue(any(x in cond for x in serve), '%s em %s: %s' % (nome, os.path.relpath(p, DADOS), cond))
+        self.assertGreater(len(vistos), 14)
+
+    def test_quests_dao_o_blueprint_pela_tabela_com_portao(self):
+        quests = os.path.join(RAIZ, 'pack', 'config', 'ftbquests', 'quests')
+        le = lambda pasta: '\n'.join(Path(p).read_text(encoding='utf-8') for p in glob.glob(os.path.join(quests, pasta, '*.snbt')))      # noqa: E731
+        t, premios = le('chapters'), le('reward_tables')
+        self.assertGreaterEqual(t.count('/loot give {p} loot apocalypse:pools/projetos'), 6)
+        self.assertTrue(os.path.isfile(os.path.join(DADOS, 'apocalypse', 'loot_tables', 'pools', 'projetos.json')))
+        with open(os.path.join(quests, 'reward_tables', 'oficina.snbt'), encoding='utf-8') as f:
+            self.assertNotIn('precision_mechanism', f.read())
+        for m in re.findall(r'table_id: (\d+)L', t):
+            self.assertIn('%016X' % int(m), premios)
+
+    def test_apotheosis_pouca_magia_e_nenhuma_nos_moveis(self):
+        with open(os.path.join(RAIZ, 'pack', 'config', 'apotheosis', 'adventure.cfg'), encoding='utf-8') as f:
+            t = f.read()
+
+        def chance(regra, tabela):
+            dominio, caminho = tabela.split(':')
+            for l in re.search(r'S:"%s" <(.*?)>' % regra, t, re.S)[1].split():
+                p, _, n = l.rpartition('|')
+                d, _, q = p.rpartition(':')
+                if d in ('', dominio) and re.fullmatch(q, caminho):
+                    return float(n)
+            return 0
+        for tab, quer in (('minecraft:chests/simple_dungeon', (.05, .05, .03)), ('nolandoapocalypse:chests/prison_common', (.05, .05, .03)), ('apocalypse:registro/grupo_herramienta', (0, 0, 0))):
+            self.assertEqual(tuple(chance(r, tab) for r in ('Affix Item Loot Rules', 'Affix Convert Loot Rules', 'Gem Loot Rules')), quer, tab)
+
+    def test_radio_do_cinto_sai_de_bau_e_da_quest_da_torre(self):
+        with open(os.path.join(RAIZ, 'pack', 'config', 'ftbquests', 'quests', 'chapters', 'catadores.snbt'), encoding='utf-8') as f:
+            self.assertIn('nolandoapocalypse:radio', f.read())
+        for tipo in ('delegacia', 'militar', 'posto'):
+            with open(os.path.join(DADOS, 'apocalypse', 'loot_tables', 'chests', tipo + '.json'), encoding='utf-8') as f:
+                self.assertIn('apocalypse:pools/radio', f.read())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,14 @@
+{
+ "apocalypse.defense.state": "%s: resta %s%%. Conserte com %s",
+ "apocalypse.defense.repaired": "Consertado: %s%%",
+ "apocalypse.defense.planks": "tábuas ou gravetos",
+ "apocalypse.defense.barred": "Porta trancada",
+ "apocalypse.defense.unbarred": "Tranca retirada",
+ "apocalypse.defense.door_barred": "A porta está trancada",
+ "apocalypse.defense.ruined": "Gasto demais para recuperar",
+ "apocalypse.defense.needs_wall": "A tranca precisa de parede firme dos dois lados da porta",
+ "apocalypse.defense.needs_door": "A tranca vai contra uma porta",
+ "block.apocalypse.door_bar": "Tranca de Porta",
+ "block.apocalypse.door_bar_open": "Tranca de Porta (retirada)",
+ "apocalypse.defense.tip.wall": "Segura um zumbi por %s s. Conserte com %s"
+}

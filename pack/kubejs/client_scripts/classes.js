@@ -66,6 +66,7 @@ function ccRet(g, x, y, w, h, cor) {
 
 // tipo: LEFT, RIGHT ou NORMAL (centro). larg: quebra em linhas dessa largura
 function ccTxt(g, texto, x, y, w, h, cor, tipo, larg) {
+  texto = global.TS(texto)
   var k = (tipo || 'LEFT') + (larg || 0) + '|' + texto
   var t = CC.txt[k]
   if (!t) {
@@ -105,6 +106,7 @@ function ccAcao(x, y, placa, texto, ligado, clica) {
 }
 
 function ccQuebra(texto) {
+  texto = global.TS(texto)
   var linhas = [], atual = ''
   String(texto).split(' ').forEach(p => {
     var t = atual == '' ? p : atual + ' ' + p
@@ -120,7 +122,7 @@ function ccDica(wd, linhas) {
   if (wd.ccChave === chave) return
   var l = wd.w.getTooltipTexts()
   l.clear()
-  linhas.forEach(t => l.add(Text.of(t)))
+  linhas.forEach(t => l.add(Text.of(global.TS(t))))
   wd.ccChave = chave
 }
 

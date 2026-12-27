@@ -11,5 +11,5 @@
 		{ item: { Count: 1b, id: "mekanism:alloy_reinforced" }, count: 2 }
 		{ item: { Count: 1b, id: "kubejs:nucleo_mutante" } }
 	]
-	title: "Laboratory crate"
+	title: "{apocalypse.quest.reward.laboratorio.title}"
 }

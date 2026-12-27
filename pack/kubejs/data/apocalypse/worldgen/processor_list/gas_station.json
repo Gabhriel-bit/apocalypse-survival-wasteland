@@ -1,0 +1,106 @@
+{
+ "processors": [
+  {
+   "processor_type": "minecraft:rule",
+   "rules": [
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:random_block_match",
+      "block": "minecraft:grass_block",
+      "probability": 0.97
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "apocalypse:station_forecourt"
+     }
+    },
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:dark_oak_planks"
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "apocalypse:station_checker"
+     }
+    },
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:gray_wool"
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "apocalypse:roof_membrane"
+     }
+    },
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:red_carpet"
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "minecraft:air"
+     }
+    },
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:player_head"
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "minecraft:air"
+     }
+    },
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:red_concrete"
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "apocalypse:enamel_red"
+     }
+    },
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:white_concrete"
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "apocalypse:enamel_white"
+     }
+    },
+    {
+     "input_predicate": {
+      "predicate_type": "minecraft:block_match",
+      "block": "minecraft:stone"
+     },
+     "location_predicate": {
+      "predicate_type": "minecraft:always_true"
+     },
+     "output_state": {
+      "Name": "apocalypse:roof_membrane"
+     }
+    }
+   ]
+  }
+ ]
+}

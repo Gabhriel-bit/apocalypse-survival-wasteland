@@ -1,0 +1,15 @@
+# nomes de armaduras e escudos nos outros países de língua espanhola e em Portugal
+pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/es_ar.json
+pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/es_cl.json
+pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/es_ec.json
+pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/es_mx.json
+pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/es_uy.json
+pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/es_ve.json
+pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/pt_pt.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/lang/es_ar.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/lang/es_cl.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/lang/es_ec.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/lang/es_mx.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/lang/es_uy.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/lang/es_ve.json
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/lang/pt_pt.json

@@ -76,6 +76,11 @@ def arma(gid, modo, peso, portao=None):
               nbt='{GunId:"%s",GunFireMode:"%s",GunCurrentAmmoCount:0}' % (gid, modo), arma=gid, portao=portao, rotulo=gid)
 
 
+# peças de máquina dos capítulos 2 e 3: antes saíam no dia 1 e pulavam dois capítulos
+P_ACO = ('d14|cap2', [ou(dia(14), cap('cap2_ok'))])
+P_MECANISMO = ('d40|cap2', [ou(dia(40), cap('cap2_ok'))])
+P_PECA_T3 = ('d40|cap3', [ou(dia(40), cap('cap3_ok'))])
+
 GRUPOS = {
     'comida_lixo': [
         it('minecraft:bread', 3, 1, 2), it('minecraft:cookie', 3, 2, 6), it('create:bar_of_chocolate', 2, 1, 2),
@@ -131,13 +136,14 @@ GRUPOS = {
         it('minecraft:gunpowder', 2, 1, 4), it('minecraft:string', 2, 1, 4), it('minecraft:leather', 1, 1, 3),
     ],
     'pecas_t2': [
-        it('tfmg:steel_ingot', 4, 1, 3), it('tfmg:steel_mechanism', 2), it('create:precision_mechanism', 2),
+        it('tfmg:steel_ingot', 4, 1, 3, portao=P_ACO), it('tfmg:steel_mechanism', 2, portao=P_MECANISMO),
+        it('create:precision_mechanism', 2, portao=P_MECANISMO),
         it('create:electron_tube', 2, 1, 2), it('immersiveengineering:component_iron', 3, 1, 2),
         it('tfmg:plastic_sheet', 2, 1, 3), it('tfmg:rubber_sheet', 2, 1, 3), it('tfmg:spark_plug', 1),
     ],
     'pecas_t3': [
-        it('tfmg:heavy_plate', 3, 1, 2), it('immersiveengineering:component_steel', 3, 1, 2),
-        it('immersiveengineering:plate_steel', 2, 1, 3),
+        # uma chapa de aço só: a do TFMG (a do Immersive Engineering é a mesma coisa com outro desenho)
+        it('tfmg:heavy_plate', 5, 1, 2, portao=P_PECA_T3), it('immersiveengineering:component_steel', 3, 1, 2, portao=P_PECA_T3),
         it('immersiveengineering:gunpart_barrel', 1, portao=('cap5', [cap('cap5_ok')])),
         it('immersiveengineering:component_electronic', 1, portao=('cap5', [cap('cap5_ok')])),
     ],
@@ -202,6 +208,8 @@ GRUPOS = {
     'injecao': [it('kubejs:modulo_injecao', 1)],
     'rotor': [it('kubejs:kit_rotor_militar', 1)],
     'avionica': [it('kubejs:painel_avionica', 1), it('kubejs:painel_danificado', 2)],
+    # o rádio do cinto (Nolando): sem receita, só saque e prêmio da quest da torre
+    'radio': [it('nolandoapocalypse:radio', 1)],
     'papelada': [
         it('minecraft:paper', 4, 2, 8), it('minecraft:book', 2, 1, 3), it('minecraft:writable_book', 1), it('minecraft:map', 1),
         it('minecraft:compass', 1), it('minecraft:clock', 1), it('securitycraft:keycard_lv1', 1),
@@ -210,6 +218,14 @@ GRUPOS = {
         it('minecraft:redstone', 3, 2, 8), it('create:electron_tube', 2, 1, 2),
         it('mekanism:basic_control_circuit', 1, portao=('d30|cap2', [ou(dia(30), cap('cap2_ok'))])),
         it('immersiveengineering:component_electronic', 1, portao=('cap5', [cap('cap5_ok')])),
+    ],
+    # prêmio "Random blueprint" das quests: a mesma regra do progressao.js (PROG_PROJETOS), com os pesos que a caixa já tinha
+    'projetos': [
+        it('kubejs:projeto_armas_t2', 3), it('kubejs:projeto_refinaria', 2),
+        it('kubejs:projeto_alto_forno', 2, portao=('cap2', [cap('cap2_ok')])), it('kubejs:projeto_torre', 2, portao=('cap2', [cap('cap2_ok')])),
+        it('kubejs:projeto_armas_t3', 2, portao=('cap3', [cap('cap3_ok')])),
+        *(it('kubejs:projeto_' + n, 1, portao=('cap3', [cap('cap3_ok')])) for n in ('mekanism', 'escavadeira', 'oficina', 'reforcador')),
+        *(it('kubejs:projeto_' + n, 1, portao=('cap5', [cap('cap5_ok')])) for n in ('armas_t4', 'rede_me')),
     ],
     # raro: fragmento de coração do LSO (a troca do chestloot tirou as fontes vanilla dele) e Projetos com a regra do
     # progressao.js (PROG_PROJETOS: armas_t2 e refinaria livres; alto_forno cap2; armas_t3, mekanism e escavadeira cap3;
@@ -277,7 +293,7 @@ TIPOS = {
     ],
     'posto': [
         (2, 3, [('combustivel', 4), ('comida_lixo', 3), ('ferramentas', 2), ('agua', 2), ('sucata_t1', 1)], 3),
-        (1, 1, [('veiculo', 3), ('bloco_motor', 1), ('municao_t1', 1)], 30),
+        (1, 1, [('veiculo', 3), ('bloco_motor', 1), ('municao_t1', 1), ('radio', 1)], 29),
     ],
     'restaurante': [
         (2, 4, [('comida_enlatada', 4), ('comida_lixo', 3), ('agua', 3)], 3),
@@ -295,13 +311,13 @@ TIPOS = {
         (3, 5, [('municao_t1', 4), ('municao_t2', 3), ('explosivos', 2), ('protecao', 2), ('medico_avancado', 2),
                 ('comida_enlatada', 1), ('racao', 2)], 2),
         (1, 2, [('armas_t1', 3), ('armas_t2', 2), ('municao_t3', 1), ('armas_t3', 1), ('veiculo', 2), ('pecas_t3', 1),
-                ('raro', 2), ('rotor', 1), ('injecao', 1), ('avionica', 1)], 10),
+                ('raro', 2), ('rotor', 1), ('injecao', 1), ('avionica', 1), ('radio', 1)], 9),
     ],
     # delegacia e presídio do Nolando: munição e proteção de polícia
     'delegacia': [
         (2, 4, [('municao_t1', 4), ('municao_t2', 1), ('protecao', 3), ('medico_basico', 2), ('explosivos', 1),
                 ('comida_enlatada', 1), ('papelada', 1)], 3),
-        (1, 1, [('armas_t1', 3), ('armas_t2', 1), ('raro', 1)], 20),
+        (1, 1, [('armas_t1', 3), ('armas_t2', 1), ('raro', 1), ('radio', 1)], 19),
     ],
     # avião caído do Nolando
     'destroco': [
