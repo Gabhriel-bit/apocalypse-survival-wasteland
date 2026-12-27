@@ -27,11 +27,36 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Cómo ver una receta",
+      "text": "Aquí no hay libro de recetas. Abre el inventario y escribe en el cuadro de abajo a la derecha. Haz clic en un objeto para ver cómo se hace.$(br2)O pasa el cursor sobre algo: $(l)R$() muestra su receta y $(l)U$(), para qué sirve."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Dónde conseguir piedra",
+      "text": "$(li)$(l)A mano:$() montones de escombros. Mira la página siguiente.$(li)$(l)Con un pico de madera:$() el suelo de las vías y las paredes de muchas casas. Sin pico, la piedra se rompe y no suelta nada."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Para qué sirven los escombros",
+      "text": "Cuatro, de cualquier tamaño, hacen 2 adoquines en tu inventario. También tapan puertas, ventanas y huecos.$(li)Los bloques piden un pico. Los montones salen a mano.$(li)Cada tamaño se junta solo con los iguales."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Hierro de los muebles",
+      "text": "Revísalo primero y después haz clic derecho con una herramienta para desarmarlo.$(li)$(l)Destornillador:$() casilleros, estantes, heladeras.$(li)$(l)Palanca o llave:$() autos.$(br2)Funde cada chapa en un lingote. Romper solo da pepitas."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(li)3. $(l)Revisa una casa, no cinco.$() Abrir puertas y romper bloques hace ruido: un bloque roto se oye a 18 bloques.$(br2)$(4)¿Encontraste un arma de fuego? Todavía no dispares. Un tiro se oye a 64 bloques.$()"
     },
     {
       "type": "patchouli:text",
       "text": "$(l)El agua va antes que la comida$()$(br2)La sed mata más rápido que el hambre, y el agua sin tratar te enferma.$(li)1. $(l)Hiérvela.$() Pon botellas de agua en un horno para purificarlas.$(li)2. $(l)Fabrica: Cantimplora.$() Hazlo en cuanto puedas. Rinde 10 tragos."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cuero sin animales",
+      "text": "La cantimplora lleva 1 lingote de hierro y 5 cueros. Pon carne podrida en un horno: cada una se vuelve cuero en 10 segundos. La sueltan los zombis y suele haber en las heladeras."
     },
     {
       "type": "patchouli:text",

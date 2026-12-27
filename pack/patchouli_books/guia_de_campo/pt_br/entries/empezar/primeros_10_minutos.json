@@ -27,6 +27,26 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Como ver uma receita",
+      "text": "Aqui não tem livro de receitas. Abra o inventário e digite na caixa de baixo, à direita. Clique num item pra ver como se faz.$(br2)Ou passe o cursor sobre algo: $(l)R$() mostra a receita e $(l)U$(), pra que serve."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Onde achar pedra",
+      "text": "$(li)$(l)Na mão:$() montes de entulho. Veja a próxima página.$(li)$(l)Com uma picareta de madeira:$() o chão dos trilhos e as paredes de muitas casas. Sem ela, a pedra quebra e não solta nada."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pra que serve o entulho",
+      "text": "Quatro, de qualquer tamanho, fazem 2 pedregulhos no seu inventário. Também tampa portas, janelas e buracos.$(li)Os blocos pedem picareta. Os montes saem na mão.$(li)Cada tamanho só se junta com os iguais."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ferro dos móveis",
+      "text": "Vasculhe primeiro e depois clique com o direito, com a ferramenta, pra desmontar.$(li)$(l)Chave de fenda:$() armários, estantes, geladeiras.$(li)$(l)Pé de cabra ou chave:$() carros.$(br2)Funda cada chapa num lingote. Quebrar só dá pepitas."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(li)3. $(l)Vasculhe uma casa, não cinco.$() Abrir portas e quebrar blocos faz barulho: um bloco quebrado se ouve a 18 blocos.$(br2)$(4)Achou uma arma de fogo? Não atire ainda. Um tiro se ouve a 64 blocos.$()"
     },
     {
@@ -36,6 +56,11 @@
     {
       "type": "patchouli:text",
       "text": "$(li)2. $(l)Fabrique: Canteen.$() Faça assim que puder. Rende 10 goles."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Couro sem animais",
+      "text": "O cantil leva 1 lingote de ferro e 5 couros. Coloque carne podre na fornalha: cada uma vira couro em 10 segundos. Os zumbis soltam, e costuma ter nas geladeiras."
     },
     {
       "type": "patchouli:text",
