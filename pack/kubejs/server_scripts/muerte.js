@@ -389,13 +389,15 @@ ItemEvents.entityInteracted(event => {
 })
 
 // ---------- la radio y el despertar ----------
+// getValue devuelve un java.lang.Boolean, que llega como objeto: Boolean(v) da verdadero hasta con false (un if lo lee bien). Se compara el texto.
+function mtLuce(estado) { return String(estado.getValue(MT_Prop.LIT)) == 'true' }
 function mtRadio(server, u) {
   var r = mtRaiz(server).getCompound('radios')
   if (!r.contains(u)) return null
   r = r.getCompound(u); var l = mtNivel(server, String(r.getString('dim')))
   if (l == null) return null
   var b = l.getBlock(r.getInt('x'), r.getInt('y'), r.getInt('z'))
-  return { level: l, x: r.getInt('x'), y: r.getInt('y'), z: r.getInt('z'), b: b, estado: String(b.id) != 'kubejs:quiet_set' ? 'rota' : Boolean(b.getBlockState().getValue(MT_Prop.LIT)) ? 'lista' : 'sin_fusible' }
+  return { level: l, x: r.getInt('x'), y: r.getInt('y'), z: r.getInt('z'), b: b, estado: String(b.id) != 'kubejs:quiet_set' ? 'rota' : mtLuce(b.getBlockState()) ? 'lista' : 'sin_fusible' }
 }
 function mtLuz(l, x, y, z, v) {       // setValue no acepta un booleano de JavaScript: se vuelve a poner el mismo bloque con sus propiedades
   var b = l.getBlock(x, y, z), q = b.getProperties(), n = {}
@@ -412,7 +414,7 @@ BlockEvents.rightClicked(event => {
   if (corta) event.cancel()
 })
 function mtUsaRadio(p, b) {
-  var x = Number(b.x), y = Number(b.y), z = Number(b.z), tiene = Boolean(b.getBlockState().getValue(MT_Prop.LIT)), it = p.getMainHandItem()
+  var x = Number(b.x), y = Number(b.y), z = Number(b.z), tiene = mtLuce(b.getBlockState()), it = p.getMainHandItem()
   if (!tiene && String(it.id) == 'kubejs:fuse') { if (!p.isCreative()) it.shrink(1); mtLuz(b.level, x, y, z, true); tiene = true }
   var n = NBT.compoundTag(); mtPone(n, b.level, [x, y, z]); mtRaiz(p.server).getCompound('radios').put(mtU(p), n)
   mtDebajo(p, tiene ? mtTx1('roll.done', mtSitio(b.level, x, z)) : mtTx('roll.no_fuse').red())
@@ -421,7 +423,7 @@ function mtSitio(l, x, z) { return Text.of(x + ', ' + z) }           // hasta qu
 BlockEvents.broken('kubejs:quiet_set', event => {
   var x = Number(event.block.x), y = Number(event.block.y), z = Number(event.block.z), s = event.server || event.player.server, r = mtRaiz(s).getCompound('radios'), dim = mtDim(event.level)
   mtLista(s).forEach(p => { var n = r.contains(mtU(p)) ? r.getCompound(mtU(p)) : null; if (n && n.getInt('x') == x && n.getInt('y') == y && n.getInt('z') == z && String(n.getString('dim')) == dim) p.tell(mtTx('roll.gone').red()) })
-  if (Boolean(event.block.getBlockState().getValue(MT_Prop.LIT))) event.block.popItem(Item.of('kubejs:fuse'))
+  if (mtLuce(event.block.getBlockState())) event.block.popItem(Item.of('kubejs:fuse'))
 })
 function mtDespierta(p) {
   var s = p.server, u = mtU(p), m = MTR.MODO[mtModo(s)], r = m.definitiva ? null : mtRadio(s, u), donde = MTR.despierta(r ? r.estado : 'nada', m.fusible, p.getRespawnPosition() != null), q = null
@@ -470,7 +472,7 @@ function mtDebil(p) {
 // al calor de una fogata encendida o al lado de una radio, la debilidad pasa al doble
 function mtAbrigo(p) {
   var x = Math.floor(p.getX()), y = Math.floor(p.getY()), z = Math.floor(p.getZ())
-  for (var a = -4; a <= 4; a++) for (var c = -4; c <= 4; c++) for (var b = -1; b <= 1; b++) { var s = p.level.getBlockState(new MT_Pos(x + a, y + b, z + c)), n = String(s.getBlock().getId()); if ((n == 'minecraft:campfire' || n == 'kubejs:quiet_set') && Boolean(s.getValue(MT_Prop.LIT))) return true }
+  for (var a = -4; a <= 4; a++) for (var c = -4; c <= 4; c++) for (var b = -1; b <= 1; b++) { var s = p.level.getBlockState(new MT_Pos(x + a, y + b, z + c)), n = String(s.getBlock().getId()); if ((n == 'minecraft:campfire' || n == 'kubejs:quiet_set') && mtLuce(s)) return true }
   return false
 }
 function mtDebilBaja(p, n) { var k = p.persistentData.getInt('apoc_debil'); if (k <= 0) return; k = Math.max(0, k - n); p.persistentData.putInt('apoc_debil', k); if (k == 0) mtDebil(p) }

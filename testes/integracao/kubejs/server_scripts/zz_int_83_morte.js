@@ -11,7 +11,8 @@ intSuite('muerte', c => {
   var caido = p => MT.caidos[mtU(p)] !== undefined, garra = p => MT.garras[mtU(p)] !== undefined
   var pega = (p, n, z) => { p.invulnerableTime = 0; p.attack(z ? L.damageSources().mobAttack(z) : L.damageSources().generic(), n) }
   var limpio = p => { p.persistentData.remove('apoc_caidas'); p.persistentData.remove('apoc_cura'); delete MT.prot[mtU(p)]; delete MT.libre[mtU(p)]; if (caido(p)) mtLevanta(p, 20); p.removeAllEffects(); p.setHealth(p.getMaxHealth()); delete MT.prot[mtU(p)] }
-  var renace = n => { INT.bots[n] = s.getPlayerList().respawn(INT.bots[n], false); return INT.bots[n] }
+  // connection.player lo cambia la conexion en el juego; sin eso, un teleport mueve al jugador viejo
+  var renace = n => { var p = s.getPlayerList().respawn(INT.bots[n], false); p.connection.player = p; INT.bots[n] = p; return p }
   var zombi = (x, z) => intMob(L, 'minecraft:zombie', X + x, Y, Z + z, { NoAI: true, PersistenceRequired: true })
   var cosa = tipo => intPerto(L, X, Y, Z, 30).filter(e => String(e.type) == tipo && e.persistentData.contains('mt_id'))
   var vence = seg => mtiBultos(s).forEach(q => q.b.putInt('t', seg * 20))
@@ -73,7 +74,7 @@ intSuite('muerte', c => {
       vence(3000)
     }],
     [40, () => {
-      c.igual('y ya no se levanta', cosa('minecraft:zombie').length, 0); var k = cosa('minecraft:interaction'); v.a.setGameMode('survival'); v.b.setGameMode('survival')
+      c.igual('y ya no se levanta', cosa('minecraft:zombie').length, 0); intPerto(L, X, Y, Z, 60).forEach(e => { if (String(e.type) == 'minecraft:zombie') e.discard() }); var k = cosa('minecraft:interaction'); v.a.setGameMode('survival'); v.b.setGameMode('survival')
       // inventario lleno: lo que no entra queda anotado
       v.a.getInventory().clearContent(); for (var i = 0; i < 36; i++) v.a.getInventory().setItem(i, Item.of('minecraft:dirt', 64))
       if (k.length) v.a.interactOn(k[0], MTI_Mano.MAIN_HAND)
@@ -93,8 +94,8 @@ intSuite('muerte', c => {
     [6, () => { c.ok('despierta al lado de la radio', mtDist2(v.a, X + 6, Y, Z + 6) < 16, [v.a.getX(), v.a.getY(), v.a.getZ()].map(q => Math.round(q)).join(' ')); c.igual('se quema el fusible', mtRadio(s, mtU(v.a)).estado, 'sin_fusible'); intLeva(v.a, X, Y, Z); v.a.kill() }],
     [2, () => { v.a = renace('BotAna') }],
     [6, () => { c.ok('sin fusible no despierta en la radio', mtDist2(v.a, X + 6, Y, Z + 6) > 100 || String(v.a.level.getDimension()) != 'minecraft:overworld'); intLeva(v.a, X, Y, Z); limpio(v.a); mtRaiz(s).put('bultos', NBT.compoundTag()); v.a.removeAllEffects() }],
-    // ---- agarre
-    [5, () => { v.a.persistentData.remove('apoc_debil'); mtDebil(v.a); limpio(v.a); MT.azar = () => 0; v.z = [zombi(1, 0), zombi(0, 1), zombi(-1, 0)]; pega(v.a, 2, v.z[0]); c.ok('un zombi lo agarra', garra(v.a)); c.igual('agarrar no quita vida', v.a.getHealth(), v.a.getMaxHealth()); pega(v.a, 2, v.z[1]); pega(v.a, 0.5, v.z[2]); c.igual('A3: dos como maximo', MT.garras[mtU(v.a)].z.length, 2); pega(v.b, 0.5, v.z[0]); c.ok('A4: un zombi no agarra a dos', !garra(v.b)); MT.azar = () => 1 }],
+    // ---- agarre. 65: quien acaba de aparecer no recibe daño durante 60 ticks, cosa de Minecraft
+    [65, () => { v.a.persistentData.remove('apoc_debil'); mtDebil(v.a); limpio(v.a); MT.azar = () => 0; v.z = [zombi(1, 0), zombi(0, 1), zombi(-1, 0)]; pega(v.a, 2, v.z[0]); c.ok('un zombi lo agarra', garra(v.a)); c.igual('agarrar no quita vida', v.a.getHealth(), v.a.getMaxHealth()); pega(v.a, 2, v.z[1]); pega(v.a, 0.5, v.z[2]); c.igual('A3: dos como maximo', MT.garras[mtU(v.a)].z.length, 2); pega(v.b, 0.5, v.z[0]); c.ok('A4: un zombi no agarra a dos', !garra(v.b)); MT.azar = () => 1 }],
     [2, () => { v.z.slice(0, 2).forEach(z => z.kill()) }],
     [3, () => { c.ok('A1: si matan al zombi queda libre', !garra(v.a)); MT.azar = () => 0; delete MT.prot[mtU(v.a)]; c.ok('A5: descanso sin otro agarre', !mtPuede(v.a, v.z[2])); limpio(v.a); pega(v.a, 2, v.z[2]); MT.azar = () => 1; c.ok('otro agarre', garra(v.a)) }]
   ]).concat(mtiVeces(13, () => [3, () => mtTecla(v.a, 'toque', true)])).concat([
@@ -107,7 +108,8 @@ intSuite('muerte', c => {
     [6, () => { [v.a, v.b].forEach(p => { limpio(p); intLeva(p, X, Y, Z) }); v.a.attack(L.damageSources().fellOutOfWorld(), 9999) }],
     [2, () => { c.ok('C7: el vacio mata en el acto', !v.a.isAlive() && !caido(v.a)); v.a = renace('BotAna') }],
     [6, () => { intLeva(v.a, X, Y, Z); limpio(v.a); v.a.setGameMode('creative'); v.a.attack(L.damageSources().fellOutOfWorld(), 9999) }],
-    [2, () => { c.ok('C11: en creativo no cae', !caido(v.a)); if (!v.a.isAlive()) v.a = renace('BotAna'); v.a.setGameMode('survival'); limpio(v.a); intLeva(v.a, X, Y, Z); pega(v.a, 500) }],
+    [2, () => { c.ok('C11: en creativo no cae', !caido(v.a)); if (!v.a.isAlive()) v.a = renace('BotAna'); v.a.setGameMode('survival') }],
+    [65, () => { limpio(v.a); intLeva(v.a, X, Y, Z); pega(v.a, 500) }],
     [5, () => { v.k = Number(MT.caidos[mtU(v.a)] ? MT.caidos[mtU(v.a)].queda : -1); intSai(s, 'BotAna') }],
     [10, () => { v.a = intBot(s, 'BotAna') }],
     [5, () => { c.ok('salir caido no salva: vuelve caido con el mismo tiempo', caido(v.a) && Math.abs(MT.caidos[mtU(v.a)].queda - v.k) < 60, caido(v.a) ? MT.caidos[mtU(v.a)].queda + ' de ' + v.k : 'de pie') }],

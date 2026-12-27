@@ -35,3 +35,10 @@ test('las cosas nunca quedan en lava ni en el vacio: el lugar mas cerca que sirv
 test('muerte directa: vacio, lava, ahogado, kill e infeccion; un golpe no', () => {
   ;['outOfWorld', 'lava', 'drown', 'genericKill', 'infection'].forEach(t => assert.ok(R.DIRECTA.test(t))); ;['mob', 'player', 'fall', 'explosion'].forEach(t => assert.ok(!R.DIRECTA.test(t)))
 })
+test('radio y fogata apagadas cuentan como apagadas: para el Rhino del pack un java.lang.Boolean es un objeto, y un objeto siempre da verdadero', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../../pack/kubejs/server_scripts/muerte.js'), 'utf8'), f = src.match(/^function mtLuce\(.*$/m)
+  assert.ok(f, 'falta mtLuce'); const x = { MT_Prop: { LIT: 'lit' } }; vm.createContext(x); vm.runInContext(f[0], x)
+  const estado = v => ({ getValue: () => ({ toString: () => v }) })
+  eq([x.mtLuce(estado('false')), x.mtLuce(estado('true'))], [false, true])
+  assert.strictEqual(src.split('getValue(MT_Prop.LIT)').length, 2, 'LIT se lee solo en mtLuce')
+})
