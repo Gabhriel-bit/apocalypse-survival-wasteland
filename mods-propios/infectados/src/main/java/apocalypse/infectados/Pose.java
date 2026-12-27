@@ -130,7 +130,7 @@ public final class Pose {
     }
 
     /** Va despues de poner o mezclar una caida: los grandes abren los muslos y no giran tanto la cabeza, que tienen hundida entre los hombros. */
-    public void abre(Datos.Persona per, float fase, float peso) { float[] a = per.ancho(); if (a[1] == 0 && a[2] == 0) return; busca(); int m = Datos.h("thigh_l"), n = Datos.h("thigh_r"); float k = Math.max(0, Math.min(1, (fase - .1f) / .3f)); k = k * k * (3 - 2 * k) * peso; ladea(m, a[1] * peso); ladea(n, -a[1] * peso); frena(cuello, a[2] * k); frena(Datos.h("head"), a[2] * k); }
+    public void abre(Datos.Persona per, float fase, float peso) { float[] a = per.ancho(); if (a[1] == 0 && a[2] == 0) return; busca(); int m = Datos.h("thigh_l"), n = Datos.h("thigh_r"); float k = Math.max(0, Math.min(1, (fase - .1f) / .3f)); k = k * k * (3 - 2 * k) * peso; ladea(m, a[1] * peso); ladea(n, -a[1] * peso); frena(cuello, a[2] * k); frena(Datos.h("head"), a[2] * k); if (a.length > 3) { frena(brazoI, a[3] * k); frena(brazoD, a[3] * k); } }
     /** Vuelve a leer de las matrices los giros de las piernas, ya apoyadas por Andar.piernas, y los mezcla: asi el que cae deja los pies donde los tenia hasta que se le van. Despues hay que volver a resolver. */
     public void leePiernas(float peso) {
         for (String n : PIERNAS) { int h = Datos.h(n), a = Datos.padre[h] * 12, b = h * 12, o = h * 4; double[] r = new double[9]; for (int i = 0; i < 3; i++) for (int k = 0; k < 3; k++) r[i * 3 + k] = m[a + i] * m[b + k] + m[a + 4 + i] * m[b + 4 + k] + m[a + 8 + i] * m[b + 8 + k];

@@ -15,6 +15,11 @@ public final class Tumba {
     private static final java.util.Set<Datos.Persona> PEDIDAS = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private static final java.util.concurrent.ExecutorService APARTE = java.util.concurrent.Executors.newSingleThreadExecutor(r -> { Thread t = new Thread(r, "infectados-caidas"); t.setDaemon(true); t.setPriority(Thread.MIN_PRIORITY); return t; });
 
+    /** Para que lado cae: al azar, salvo los que de un lado se atraviesan. Al gigante y al Mutant Brute, boca abajo, el hombro les cruza la cabeza y los pies se les enredan. En el Split Head, segun la variante, la mitad abierta de la cabeza tapa el brazo de un lado o del otro. */
+    public static String cual(Datos.Persona per, float azar) {
+        String o = per.oficio; if (o.equals("_mutant_zombie") || o.equals("_mutant_brute")) return "muere_atras";
+        if (o.equals("_split_head_zombie")) return per.nombre.endsWith("_1") || per.nombre.endsWith("_2") ? "muere_frente" : "muere_atras";
+        return azar < .5f ? "muere_atras" : "muere_frente"; }
     private static Tumba de(Datos.Persona per, String clip) { return HECHAS.computeIfAbsent(per, k -> new java.util.concurrent.ConcurrentHashMap<>()).computeIfAbsent(clip, k -> new Tumba(per, Datos.CLIPS.get(k))); }
     /** Deja hechas sus dos caidas en otro hilo, para que matar a muchos de golpe no trabe el juego. Se llama cuando aparece; si muere antes, se calcula en el momento. */
     public static void prepara(Datos.Persona per) { if (PEDIDAS.add(per)) APARTE.execute(() -> { de(per, "muere_atras"); de(per, "muere_frente"); }); }
@@ -50,7 +55,7 @@ public final class Tumba {
         }
         // 3: altura en cada instante, y corrimiento para que lo apoyado no patine
         long apoyo = hijos(Datos.h("thigh_l")) | hijos(Datos.h("thigh_r")) | cad; float[] antes = null; for (int f = 0; f <= N; f++) {
-            float fase = f / (float) N; p.pon(c, fase); p.abre(per, fase, 1); afloja(p, fase); p.resuelve(per.junta, per.rigida); y[f] = PISO - bajo(-1L); float[] w = puntos(y[f], apoyo);
+            float fase = f / (float) N; p.pon(c, fase); p.abre(per, fase, 1); afloja(p, fase); p.resuelve(per.junta, per.rigida); y[f] = PISO - bajo(-1L, 0); float[] w = puntos(y[f], apoyo);
             if (f > 0) { float d = 9, mx = 0, mz = 0; for (int i = 0; i < w.length; i += 3) if (w[i + 1] < .035f && antes[i + 1] < .035f) { float a = w[i] - antes[i], b = w[i + 2] - antes[i + 2], q = a * a + b * b; if (q < d) { d = q; mx = a; mz = b; } } x[f] = x[f - 1] - mx; z[f] = z[f - 1] - mz; }
             antes = w;
         }
@@ -71,7 +76,8 @@ public final class Tumba {
     private static long hijos(int h) { long r = 1L << h; for (int i = h + 1; i < Datos.nh; i++) if (Datos.padre[i] >= 0 && (r >> Datos.padre[i] & 1) != 0) r |= 1L << i; return r; }
     private float[] lugar(int h) { int s = h * 12; float a = per.junta[h * 3], b = per.junta[h * 3 + 1], e = per.junta[h * 3 + 2]; float[] m = p.m; return new float[]{m[s] * a + m[s + 1] * b + m[s + 2] * e + m[s + 3], m[s + 4] * a + m[s + 5] * b + m[s + 6] * e + m[s + 7], m[s + 8] * a + m[s + 9] * b + m[s + 10] * e + m[s + 11]}; }
     private float punto(Datos.Malla k, int i, int fila) { int s = k.h0[i] * 12 + fila * 4, t = k.h1[i] * 12 + fila * 4, j = i * 3; float w = k.peso[i], a = k.xyz[j], b = k.xyz[j + 1], e = k.xyz[j + 2]; float[] m = p.m; return w * (m[s] * a + m[s + 1] * b + m[s + 2] * e + m[s + 3]) + (1 - w) * (m[t] * a + m[t + 1] * b + m[t + 2] * e + m[t + 3]); }
-    private float bajo(long grupo) { float r = 9; for (Datos.Malla k : per.nivel[1]) for (int i = 0; i < k.nv; i++) if ((grupo >> k.h0[i] & 1) != 0) r = Math.min(r, punto(k, i, 1)); return r; }
+    private float bajo(long grupo) { return bajo(grupo, 1); }
+    private float bajo(long grupo, int nivel) { float r = 9; for (Datos.Malla k : per.nivel[nivel]) for (int i = 0; i < k.nv; i++) if ((grupo >> k.h0[i] & 1) != 0) r = Math.min(r, punto(k, i, 1)); return r; }
     private float[] centro(long grupo) { float[] r = new float[3]; int n = 0; for (Datos.Malla k : per.nivel[1]) for (int i = 0; i < k.nv; i++) if ((grupo >> k.h0[i] & 1) != 0) { n++; for (int f = 0; f < 3; f++) r[f] += punto(k, i, f); } for (int f = 0; f < 3; f++) r[f] /= Math.max(1, n); return r; }
     /** Lo que no es pierna ni cadera va a 9 de alto: lo que lleva en la mano no arrastra el cuerpo. */
     private float[] puntos(float alto, long grupo) { int n = 0, o = 0; for (Datos.Malla k : per.nivel[1]) n += k.nv; float[] r = new float[n * 3]; for (Datos.Malla k : per.nivel[1]) for (int i = 0; i < k.nv; i++) { r[o++] = punto(k, i, 0); r[o++] = (grupo >> k.h0[i] & 1) != 0 ? punto(k, i, 1) + alto : 9; r[o++] = punto(k, i, 2); } return r; }

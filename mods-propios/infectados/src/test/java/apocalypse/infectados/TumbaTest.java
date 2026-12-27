@@ -42,4 +42,24 @@ class TumbaTest {
         Collections.sort(pies); Collections.sort(pecho); int n = pies.size(); String r = n + " personas; mitad, 9 de cada 10 y la peor: pies " + pies.get(n / 2) + " " + pies.get(n * 9 / 10) + " " + pies.get(n - 1) + ", pecho " + pecho.get(n / 2) + " " + pecho.get(n * 9 / 10) + " " + pecho.get(n - 1) + "; altos: " + altos;
         java.nio.file.Files.writeString(java.nio.file.Path.of("build/boca_abajo.txt"), r); assertTrue(pies.get(n * 9 / 10) < .10f && pecho.get(n * 9 / 10) < .10f, r);
     }
+
+    static Datos.Persona de(String n) { for (Datos.Persona q : Datos.personas) if (q.nombre.equals(n)) return q; throw new AssertionError("ya no existe " + n); }
+    /** Cada uno cae para el lado que le queda bien: el gigante y el Mutant Brute de espaldas, el Split Head segun la variante, los demas al azar. */
+    @Test void cadaTipoCaeParaSuLado() {
+        for (float a : new float[]{0, .3f, .49f, .5f, .8f, 1}) { for (String n : new String[]{"mutant_zombie_1", "mutant_brute_2", "split_head_zombie_3", "split_head_zombie_4"}) assertEquals("muere_atras", Tumba.cual(de(n), a), n); for (String n : new String[]{"split_head_zombie_1", "split_head_zombie_2"}) assertEquals("muere_frente", Tumba.cual(de(n), a), n); assertEquals(a < .5f ? "muere_atras" : "muere_frente", Tumba.cual(de("vecino_1"), a)); }
+    }
+
+    /** El dibujo pregunta una sola vez para que lado cae: si otra linea vuelve a mirar el azar, planta los pies de la otra caida. */
+    @Test void elDibujoUsaLaCaidaElegida() throws Exception { String s = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/apocalypse/infectados/cliente/RenderInfectado.java")); assertTrue(s.contains("Tumba.cual(per, des)")); assertFalse(java.util.regex.Pattern.compile("des\\s*(<|>=)\\s*\\.5f").matcher(s).find()); }
+
+    /** Los dedos no atraviesan el piso mientras cae: se mide con la malla de cerca, que es la que se ve. */
+    @Test void losDedosNoSeHunden() {
+        StringBuilder mal = new StringBuilder(); int n = 0, h = 0;
+        for (int i = Quien.PRIMERA; i < Datos.personas.length; i += 5) { Datos.Persona q = Datos.personas[i]; if (q.oficio.equals("_crawler")) continue;
+            for (String c : new String[]{"muere_atras", "muere_frente"}) { if (!c.equals(Tumba.cual(q, c.equals("muere_atras") ? 0 : 1))) continue; float peor = 0; n++;
+                for (int k = 0; k <= 36; k++) { Pose p = new Pose(); p.pon(Datos.CLIPS.get(c), k / 36f); Tumba.pon(p, q, c, k / 36f, 1); p.resuelve(q.junta, q.rigida); peor = Math.min(peor, fondo(p, q)); }
+                if (peor < -.03f) { h++; mal.append(q.nombre).append(' ').append(c).append(' ').append(Math.round(peor * 1000)).append("mm; "); } } }
+        assertTrue(h == 0, h + " de " + n + ": " + mal);
+    }
+    static float fondo(Pose p, Datos.Persona q) { float a = 9; for (Datos.Malla m : q.nivel[0]) for (int i = 0; i < m.nv; i++) { int s = m.h0[i] * 12 + 4, t = m.h1[i] * 12 + 4, j = i * 3; float w = m.peso[i], x = m.xyz[j], y = m.xyz[j + 1], z = m.xyz[j + 2]; a = Math.min(a, w * (p.m[s] * x + p.m[s + 1] * y + p.m[s + 2] * z + p.m[s + 3]) + (1 - w) * (p.m[t] * x + p.m[t + 1] * y + p.m[t + 2] * z + p.m[t + 3])); } return a; }
 }
