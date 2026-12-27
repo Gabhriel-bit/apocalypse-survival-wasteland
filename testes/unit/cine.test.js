@@ -595,11 +595,6 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const k = cliente(); k.dato({ a: 'abre', c: 'radio', t: 0, max: 10 }); k.pasa(1.5); k.tecla(69); k.pasa(.3); assert.equal(k.G.CINE.activa, true); k.pasa(.6); k.tecla(69); k.pasa(1.6); assert.equal(k.G.CINE.activa, false)
   })
   describe('Five-Thirty, o despertar', () => {
-    test('REGRESSÃO: quem espera de pé em Larkin não some quando a cena acaba: a tampa se levanta ao fechar os olhos', () => {
-      const k = despierta(), D = k.v('CDES'); D.real = { g: 0 }; D.filas = [1, 2, 3]; assert.ok(k.G.cdMide().real, 'na cena desenha as dela')
-      const pie = carrega('startup_scripts/historia_de_pie.js', { global: k.G, Platform: { isClientEnvironment: () => false }, StartupEvents: { registry() {} } }).c.global; assert.equal(pie.dpTapa(k.ahora), true)
-      while (k.G.cbMide().des < 30.05) k.pasa(.05); D.real = D.real || { g: 0 }; assert.equal(!!k.G.cdMide().real, false, 'com os olhos fechados já não'); while (k.G.CINE.activa) k.pasa(.05); k.pasa(1); D.real = { g: 0 }; D.filas = [1]; assert.equal(pie.dpTapa(k.ahora), false, 'depois da cena'); assert.deepEqual(k.errores, [])
-    })
     test('a cena se despede de olhos fechados e os abre no mundo; quem pula com eles abertos os fecha primeiro', () => {
       const tapa = k => k.rect.filter(q => q[4] == -16777216 && q[2] == 640).reduce((s, q) => s + q[3] - q[1], 0)
       for (const pula of [false, true]) { const k = despierta(); if (pula) { k.pasa(8); k.G.cineTecla(32, true) } while (k.v('CINEA').sai == 0) k.pasa(.05); k.G.cineTecla(32, false); const h = []; while (k.G.CINE.activa) { k.pasa(.05); if (k.G.CINE.activa) h.push(tapa(k)) }
@@ -609,6 +604,14 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
       const k = listo(); escoge(k); k.pasa(10); const lee = k.G.cineCarga; k.G.cineCarga = () => false; k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); k.dichos.clear(); const luz = new Set(); for (let i = 0; i < 60; i++) { k.pasa(.05); k.rect.filter(q => q[2] - q[0] < 20).forEach(q => luz.add(q[4])) } assert.ok(k.dichos.has('One moment...')); assert.ok(luz.size > 2, 'pisca'); k.G.cineCarga = lee; k.pasa(3); assert.ok(k.G.cbMide().des > 1); assert.deepEqual(k.errores, [])
     })
     const despierta = (o, q) => { const k = listo(o); if (q) k.tecla(256); escoge(k); k.pasa(10); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); assert.ok(k.G.cbMide().des >= 0 && k.G.cbMide().des < 1); return k }
+    test('REGRESSÃO: quem espera de pé em Larkin não fica invisível depois da cena, nem se ela foi pulada', () => {
+      for (const pula of [false, true]) {
+        const k = despierta(), D = k.v('CDES'), poe = () => { D.real = { g: 0 }; D.filas = [1, 2, 3] }; poe(); assert.equal(k.G.cdMide().real, true, 'na cena desenha as dela')
+        const pie = carrega('startup_scripts/historia_de_pie.js', { global: k.G, Platform: { isClientEnvironment: () => false }, StartupEvents: { registry() {} } }).c.global; assert.equal(pie.dpTapa(k.ahora), true)
+        if (pula) { k.pasa(6); k.G.cineTecla(32, true) } else { while (k.G.cbMide().des < 30.05) k.pasa(.05); poe(); assert.equal(k.G.cdMide().real, false, 'com os olhos fechados já não') }
+        while (k.G.CINE.activa) k.pasa(.05); k.pasa(1); poe(); assert.equal(pie.dpTapa(k.ahora), false, 'depois da cena'); assert.deepEqual(k.errores, [])
+      }
+    })
     test('diz todos os textos nos três idiomas e nenhum passa rápido demais', () => { for (const l of ['en_us', 'es_es', 'pt_br']) { const k = despierta(l), F = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/five_thirty_textos.json', 'utf8')), L = JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8')); k.pasa(32)
       const d = [...k.dichos].join('|'); for (const [c, tipo, a, b] of F) { assert.ok(d.includes(L[c].split('%s')[0].split(': ').pop().split(' ')[0]), l + ' ' + c); if (tipo != 'saltar') assert.ok(L[c].length / (b - a) <= 17, l + ' ' + c) } assert.deepEqual(k.errores, []) } })
     test('abre e fecha os olhos: preto no começo e no fim, nada tapado no meio', () => { const k = despierta(), tapa = () => k.rect.filter(q => q[4] == -16777216 && q[2] == 640).reduce((s, q) => s + q[3] - q[1], 0) >= 360; k.v('CDES').t0 = k.v('cTempo')(); k.rect = []; k.v('cPinta')(k.g); assert.ok(tapa()); let v = 0; for (let i = 0; i < 24; i++) { k.pasa(1); if (k.G.cbMide().des > 5 && !tapa()) v++ } assert.ok(v > 15); while (k.G.cbMide().des < 30) k.pasa(.05); while (k.G.cbMide().des < 32.6) { k.pasa(.05); assert.ok(tapa()) } })
