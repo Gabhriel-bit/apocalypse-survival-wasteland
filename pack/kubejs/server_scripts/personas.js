@@ -11,6 +11,7 @@ var PS = global.PERS
 const PS_Pos = Java.loadClass('net.minecraft.core.BlockPos'), PS_Dir = Java.loadClass('net.minecraft.core.Direction'), PS_AABB = Java.loadClass('net.minecraft.world.phys.AABB')
 const PS_Alto = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types'), PS_Cama = Java.loadClass('net.minecraft.world.level.block.BedBlock')
 const PS_Flota = Java.loadClass('net.minecraft.world.entity.ai.goal.FloatGoal'), PS_Evita = Java.loadClass('net.minecraft.world.entity.ai.goal.AvoidEntityGoal'), PS_Puerta = Java.loadClass('net.minecraft.world.entity.ai.goal.OpenDoorGoal')
+const PS_Bicho = Java.loadClass('net.minecraft.world.entity.monster.Monster'), PS_Elige = Java.loadClass('net.minecraft.world.entity.EntitySelector')
 const PS_Mano = Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND
 
 PS.persona = d => { if (PS.gente[d.id]) { console.error('[Personas] repetida: ' + d.id); return } PS.gente[d.id] = d; PS.orden.push(d.id) }
@@ -132,7 +133,11 @@ function psNace(server, d, x, y, z) {
   psPose(e, d, q.herida ? 'hurt' : 'idle')
   PS.creando = true; try { e.spawn() } finally { PS.creando = false }
   // se quedan flotar y huir de los zombis; vender, pasear solo y tomar pociones, no
-  e.goalSelector.removeAllGoals(g => !(g instanceof PS_Flota) && (!!d.fijo || !(g instanceof PS_Evita)))
+  // huir, de cualquier monstruo menos de la gente de pie. Si la meta propia no se puede crear, queda la del comerciante
+  var evita = null
+  if (!d.fijo) try { evita = new PS_Evita(e, PS_Bicho, o => psEnemigo(o), 8, 0.5, 0.5, PS_Elige.NO_CREATIVE_OR_SPECTATOR) } catch (x) { console.warn('[Personas] huir: ' + x) }
+  e.goalSelector.removeAllGoals(g => !(g instanceof PS_Flota) && (!!d.fijo || !!evita || !(g instanceof PS_Evita)))
+  if (evita) e.goalSelector.addGoal(1, evita)
   try { e.getNavigation().setCanOpenDoors(true); e.goalSelector.addGoal(1, new PS_Puerta(e, true)) } catch (x) { console.warn('[Personas] puertas: ' + x) }
   if (q.vida) e.setHealth(q.vida)
   PS.vivos[d.id] = { e: e, d: d, modo: '', hasta: 0, meta: null, t: 0, habla: null, desde: Number(server.getTickCount()) }
@@ -171,9 +176,11 @@ function psRonda(server) {
 }
 
 // ---------- qué hace ahora ----------
+// la gente de pie de Larkin y de la mina (etiqueta apoc_standing) tiene cuerpo de zombi, pero nadie le teme ni la cuenta como enemiga
+function psEnemigo(o) { return o.isMonster() && o.isAlive() && !o.getTags().contains('apoc_standing') }
 function psMonstruo(e, r) {
   var l = e.level.getEntitiesWithin(new PS_AABB(e.x - r, e.y - 4, e.z - r, e.x + r, e.y + 4, e.z + r)), i, o
-  for (i = 0; i < l.size(); i++) { o = l.get(i); if (o.isMonster() && o.isAlive()) return o }
+  for (i = 0; i < l.size(); i++) { o = l.get(i); if (psEnemigo(o)) return o }
   return null
 }
 function psGiro(e, g) { e.setYRot(g); e.setYBodyRot(g); e.setYHeadRot(g) }
