@@ -212,6 +212,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   ler o barulho e a luz no cinto (#284).
 
 ### Correções
+- Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
 - Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).
 - Laboratório Zero: a arena não se perde mais quando o jogador chega antes do terreno; mundos com a arena perdida se consertam
