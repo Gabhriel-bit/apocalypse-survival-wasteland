@@ -1,0 +1,26 @@
+{
+  "estructuras": [
+    "cinchsabandonedhouses:abandoned_house",
+    "cinchsabandonedhouses:abandoned_birch_forest_house",
+    "cinchsabandonedhouses:abandoned_taiga_house",
+    "big_lost_city:house_1",
+    "big_lost_city:house_2",
+    "big_lost_city:house_3"
+  ],
+  "edificios": [
+    "apocalypse:casa",
+    "apocalypse:casas",
+    "apocalypse:barrio",
+    "apocalypse:suelta",
+    "apocalypse:ralo",
+    "apocalypse:departamentos",
+    "apocalypse:hotel"
+  ],
+  "oficios": {
+    "pijama": 5,
+    "vecino": 3,
+    "vecina": 3,
+    "evacuado": 2
+  },
+  "resto": 0.1
+}

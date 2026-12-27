@@ -1,0 +1,80 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_boots",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_chestplate",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_helmet",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:leather_leggings",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_damage",
+       "damage": {
+        "type": "minecraft:uniform",
+        "min": 0.15,
+        "max": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:white_wool",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

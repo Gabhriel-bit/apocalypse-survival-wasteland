@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/aircraft_seat"},"transform":{"origin":"corner","translation":[0.225,0.0,0.227],"scale":[0.55,0.644,0.546]},"children":{"a":{"parent":"doomsday_decoration:block/aircraftseat"}}}

@@ -1,0 +1,87 @@
+{
+ "tone": {
+  "sounds": [
+   {
+    "name": "minecraft:block.note_block.bit",
+    "type": "event"
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.tone"
+ },
+ "tone_back": {
+  "sounds": [
+   {
+    "name": "minecraft:block.note_block.bit",
+    "type": "event"
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.tone"
+ },
+ "click": {
+  "sounds": [
+   {
+    "name": "create:controller_click",
+    "type": "event"
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.click"
+ },
+ "tape": {
+  "sounds": [
+   {
+    "name": "radiotowers:radio_tuning",
+    "type": "event",
+    "volume": 0.4
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.tape"
+ },
+ "knock": {
+  "sounds": [
+   {
+    "name": "minecraft:block.wood.hit",
+    "type": "event"
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.door_taps"
+ },
+ "bell": {
+  "sounds": [
+   {
+    "name": "minecraft:block.bell.use",
+    "type": "event",
+    "volume": 0.3,
+    "pitch": 0.6
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.bell_muffled"
+ },
+ "piano": {
+  "sounds": [
+   {
+    "name": "minecraft:block.note_block.harp",
+    "type": "event"
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.piano"
+ },
+ "hammer": {
+  "sounds": [
+   {
+    "name": "minecraft:block.anvil.land",
+    "type": "event",
+    "volume": 0.1
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.hammers"
+ },
+ "steps": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.ravager.step",
+    "type": "event"
+   }
+  ],
+  "subtitle": "cine.seventh_night.sound.steps_away"
+ }
+}

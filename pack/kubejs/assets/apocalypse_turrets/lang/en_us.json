@@ -1,0 +1,9 @@
+{
+ "apocalypse.defense.sentry_empty": "The sentry is out of ammo. Put a container with rounds under it",
+ "apocalypse.defense.post_ready": "Ammo belt connected",
+ "apocalypse.defense.post_empty": "No matching ammo next to the machine gun",
+ "apocalypse.defense.turret_empty": "Turret out of ammo at %s, %s",
+ "apocalypse.defense.turret_power": "Turret without power at %s, %s",
+ "apocalypse.defense.tip.sentry": "Fires rounds from the container under it",
+ "apocalypse.defense.tip.browning": "Hold a machine gun next to it: rounds come from a container beside it"
+}

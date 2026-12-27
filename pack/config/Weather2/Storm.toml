@@ -119,7 +119,7 @@
 	#Range: > -2147483648
 	Server_Storm_Deadly_TimeBetweenInTicks_Land_Based = 240000
 	#-
-	preventServerThunderstorms = true
+	preventServerThunderstorms = false
 	#-
 	#Range: > -2147483648
 	Lightning_OddsTo1OfFire = 20

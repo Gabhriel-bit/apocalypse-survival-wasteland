@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/laboratory_report"},"transform":{"origin":"corner","translation":[0.2845,-0.25,0.2845],"scale":[0.431,0.345,0.431]},"children":{"a":{"parent":"doomsday_decoration:block/laboratoryreport"}}}

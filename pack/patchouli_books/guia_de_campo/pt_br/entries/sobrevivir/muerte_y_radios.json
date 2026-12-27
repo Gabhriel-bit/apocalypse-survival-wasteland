@@ -1,0 +1,48 @@
+{
+  "name": "Morte e rádios",
+  "icon": "minecraft:compass",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Você vai morrer. Isso custa tempo, não o mundo. Veja como recuperar as suas coisas.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)O que acontece quando você morre$()$(li)$(l)Você acorda na sua cama.$() Se nunca dormiu numa, volta pra onde começou: num mundo novo, a praça de Larkin.$(li)$(l)Você mantém todos os corações.$() Morrer não tira nenhum."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Você mantém a sua classe e os seus extras.$() Os pontos que comprou, também.$(li)$(l)Você tem 90 segundos$() sem frio nem calor, o bastante pra achar alguma roupa.$(li)$(l)O mundo continua.$() O dia não recomeça, e a horda também não."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Recupere as suas coisas$()$(li)1. $(l)O seu corpo fica onde você caiu,$() com tudo o que levava. Ele não some enquanto tiver alguma coisa.$(li)2. $(l)Não lembra onde?$() Alt + U abre a lista das suas mortes, com o lugar de cada uma."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Volte com o necessário.$() O que te matou provavelmente ainda está lá. Leve uma arma, água e um curativo.$(br2)$(4)Num servidor, qualquer pessoa pode abrir o seu corpo, não só você.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Se você estava com a infecção$()$(br2)É igual: as suas coisas te esperam no seu corpo, onde você caiu. Mais em $(l:patchouli:sobrevivir/infeccion)Infecção e ferimentos$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Antes de uma viagem perigosa$()$(li)$(l)Durma numa cama perto de onde você vai.$() Poupa a caminhada de volta.$(li)$(l)Marque o lugar$() a lápis no seu mapa de papel, se já achou um. Ele abre com M."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Deixe o melhor num baú$() se não precisar pra essa viagem."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Pra que servem os rádios hoje$()$(br2)As torres de rádio se destacam entre as ruínas, e sempre há uma perto de onde você começa. Suba e use o Radio Panel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Peça uma caixa pelo ar.$() Uma a cada 40 minutos. Os zumbis também vêm atrás da caixa: limpe a área antes.$(li)$(l)Use 3 painéis diferentes$() e mais pra frente você vai poder rastrear um sinal."
+    }
+  ]
+}

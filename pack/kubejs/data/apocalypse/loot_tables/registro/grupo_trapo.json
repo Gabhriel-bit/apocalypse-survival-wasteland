@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:string",
+     "weight": 6
+    },
+    {
+     "type": "minecraft:item",
+     "name": "immersiveengineering:hemp_fiber",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:white_wool",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:synthetic_string",
+     "weight": 2
+    }
+   ]
+  }
+ ]
+}

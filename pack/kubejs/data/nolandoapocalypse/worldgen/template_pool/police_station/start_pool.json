@@ -1,0 +1,36 @@
+{
+ "name": "nolandoapocalypse:police_station/start_pool",
+ "fallback": "minecraft:empty",
+ "elements": [
+  {
+   "weight": 2,
+   "element": {
+    "element_type": "minecraft:single_pool_element",
+    "location": "nolandoapocalypse:police_station/mainbuilding/police_station",
+    "processors": "minecraft:empty",
+    "projection": "rigid"
+   }
+  },
+  {
+   "weight": 1,
+   "element": {
+    "element_type": "minecraft:list_pool_element",
+    "projection": "rigid",
+    "elements": [
+     {
+      "element_type": "minecraft:single_pool_element",
+      "location": "nolandoapocalypse:police_station/mainbuilding/police_station",
+      "processors": "minecraft:empty",
+      "projection": "rigid"
+     },
+     {
+      "element_type": "minecraft:single_pool_element",
+      "location": "apocalypse:map/holding",
+      "processors": "minecraft:empty",
+      "projection": "rigid"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Death and Radios",
+  "icon": "minecraft:compass",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)You're going to die. It costs you time, not your world. Here's how to get your things back.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)What happens when you die$()$(li)$(l)You wake up in your bed.$() If you never slept in one, you go back to where you started: in a new world, the square in Larkin.$(li)$(l)You keep all your hearts.$() Dying doesn't take any away."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)You keep your class and your extras.$() The points you bought, too.$(li)$(l)You get 90 seconds$() without cold or heat, enough to find some clothes.$(li)$(l)The world goes on.$() The day doesn't start over, and neither does the horde."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Getting your things back$()$(li)1. $(l)Your body stays where you fell,$() with everything you had. It doesn't disappear while there's something in it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Forgot where?$() Alt + U opens the list of your deaths, with the place of each one.$(li)3. $(l)Go back prepared.$() Whatever killed you is probably still there. Take a weapon, water and a bandage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)On a server, anyone can open your body, not only you.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "If you were infected",
+      "text": "It's the same: your things wait in your body, where you fell. More in $(l:patchouli:sobrevivir/infeccion)Infection and Wounds$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before a risky trip",
+      "text": "$(li)$(l)Sleep in a bed close to where you're going.$() It saves you the walk back.$(li)$(l)Mark the place$() in pencil on your paper map, if you already found one. It opens with M."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Leave your best gear in a chest$() if you don't need it for that trip."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What radios do today",
+      "text": "Radio towers rise over the ruins, and there's always one near where you start. Climb up and use the Radio Panel.$(li)$(l)Call an airdrop.$() One every 40 minutes. Zombies come for the crate too, so clear the area first."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Use 3 different panels$() and you'll be able to trace a signal later on."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/police_car4"},"transform":{"origin":"corner","translation":[0.1085,0.0,0.434],"scale":[0.783,0.783,0.783]},"children":{"a":{"parent":"doomsday_decoration:block/policecar_4"}}}

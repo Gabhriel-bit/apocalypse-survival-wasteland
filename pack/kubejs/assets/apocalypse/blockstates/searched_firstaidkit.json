@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/searched/firstaidkit"},"facing=east":{"model":"apocalypse:block/searched/firstaidkit","y":90},"facing=south":{"model":"apocalypse:block/searched/firstaidkit","y":180},"facing=west":{"model":"apocalypse:block/searched/firstaidkit","y":270}}}

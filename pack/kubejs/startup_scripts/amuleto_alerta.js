@@ -24,10 +24,10 @@ StartupEvents.registry('item', event => {
     .maxStackSize(1)
     .rarity('uncommon')
     .tag('curios:charm')
-    .tooltip('§7A microphone, a photocell and a tube: it senses what zombies sense.')
-    .tooltip('§bIn a Charm slot (Curios): §fshows the Caution / Noise / Light panel.')
-    .tooltip('§8The panel stays hidden without it. Only 1 per player.')
-    .tooltip('§8Takes Apotheosis rarity, affixes, sockets and gems (Reforging Table).')
+    .tooltip(Text.translate('apocalypse.objetos.a_microphone_a_photocell_and_a'))
+    .tooltip(Text.translate('apocalypse.objetos.in_a_charm_slot_curios_shows'))
+    .tooltip(Text.translate('apocalypse.objetos.the_panel_stays_hidden_without_it'))
+    .tooltip(Text.translate('apocalypse.objetos.takes_apotheosis_rarity_affixes_sockets_and'))
 })
 
 const AM = {
@@ -87,9 +87,9 @@ function amEhAmuleto(stack) {
 }
 
 // Amuletos nos slots do Curios: lista JS de { stack, slot, index } (vazia se o Curios não respondeu).
-// Só os slots que aceitam o amuleto ("charm" pela tag; "curio" é o slot genérico). Percorre à mão: findCurios(Item)
+// Só os slots que aceitam o amuleto ("charm" pela tag; "curio" é o slot genérico; "tool_belt" é o cinto de aparelhos). Percorre à mão: findCurios(Item)
 // é ambíguo para o Rhino e o mapa getCurios() é imutável (o Rhino não consegue iterar).
-const AM_SLOTS = ['charm', 'curio']
+const AM_SLOTS = ['charm', 'curio', 'tool_belt']
 function amEquipados(entity) {
   var saida = []
   if (entity == null || !amCarregar()) return saida

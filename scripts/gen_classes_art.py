@@ -1,12 +1,10 @@
 """Texturas das classes do jogador (26.12.7.0). Uso: python scripts/gen_classes_art.py  (Pillow e numpy)
 
 Grava em pack/kubejs/assets/kubejs/textures/ (GUI em 2 pixels de textura por pixel de GUI):
-  gui/classes_fundo_1.png    318x226: etapa da classe (lista à esquerda, ficha à direita)
-  gui/classes_fundo_2.png    318x226: etapa dos extras e resumo (um poço só)
   gui/atributos_fundo.png    318x226: tela de atributos (ficha, compra do ponto e inventário)
   gui/classes_icones.png     512x256 px de GUI: placas, brasões das classes e ícones dos extras (posições em FOLHA)
   item/crowbar.png, item/retraining_manual.png   16x16
-Mesma chapa, ferrugem e paleta da tela de estatísticas (gen_estatisticas_art.py). As medidas são as de
+Mesma lona, costura e paleta da tela de estatísticas (gen_estatisticas_art.py). As medidas são as de
 global.CLASSES_GUI (startup_scripts/classes_tela.js).
 """
 import os
@@ -15,43 +13,37 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import gen_estatisticas_art as E
-from gen_estatisticas_art import BONE, BORDA, C, EMBER, FIRE, K, POCO, RUST0, RUST1, SOOT
+from gen_estatisticas_art import BONE, BORDA, C, CINTA, EMBER, K, SOOT
 
 E.R = np.random.default_rng(26127)
 RAIZ = os.path.join(E.ROOT, 'pack', 'kubejs', 'assets', 'kubejs', 'textures')
 W, H = 318, 226
-CINZA = C(112, 98, 86)
+CINZA = C(122, 118, 98)
 
 
 # ---------- painéis ----------
 def poco(a, x, y, w, h):
-    p = np.broadcast_to(POCO, (h * K, w * K, 3)) * (.86 + .26 * E.ruido(h * K, w * K, 3))[..., None]
-    a[y * K:(y + h) * K, x * K:(x + w) * K] = p
+    a[y * K:(y + h) * K, x * K:(x + w) * K] = E.fundo_poco(w, h)
     E.caixa(a, x - 1, y - 1, w + 2, h + 2, SOOT, 'tl')
     E.caixa(a, x - 1, y - 1, w + 2, h + 2, BORDA, 'br')
 
 
 def espaco(a, x, y):
     """Espaço de item 18x18."""
-    a[y * K:(y + 18) * K, x * K:(x + 18) * K] = C(46, 34, 28)
-    a[(y + 1) * K:(y + 17) * K, (x + 1) * K:(x + 17) * K] = C(18, 12, 10)
-    E.caixa(a, x, y, 18, 18, C(10, 6, 5), 'tl')
-    E.caixa(a, x, y, 18, 18, C(104, 66, 40), 'br')
+    a[y * K:(y + 18) * K, x * K:(x + 18) * K] = C(46, 45, 34)
+    a[(y + 1) * K:(y + 17) * K, (x + 1) * K:(x + 17) * K] = C(20, 20, 15)
+    E.caixa(a, x, y, 18, 18, SOOT, 'tl')
+    E.caixa(a, x, y, 18, 18, BORDA, 'br')
 
 
-def painel(pocos, espacos=()):
-    a = E.metal(W, H, .55)
-    E.caixa(a, 1, 1, W - 2, H - 2, C(40, 22, 14), 'br')
-    E.caixa(a, 1, 1, W - 2, H - 2, C(178, 104, 52), 'tl')
-    E.caixa(a, 0, 0, W, H, SOOT)
-    # faixa do título, mais escura para o texto
-    a[3 * K:18 * K, 3 * K:(W - 3) * K] *= .55
+def painel(pocos, espacos=(), etiquetas=()):
+    a = E.moldura(W, H)
+    for e in ((5, 5, W - 10, 13), *etiquetas):
+        E.etiqueta(a, *e)
     for p in pocos:
         poco(a, *p)
     for s in espacos:
         espaco(a, *s)
-    for px, py in ((4, 4), (W - 6, 4), (4, H - 7), (W - 6, H - 7)):
-        E.rebite(a, px, py)
     a = E.opaco(a)
     for cy in (slice(0, K), slice(-K, None)):
         for cx in (slice(0, K), slice(-K, None)):
@@ -61,7 +53,7 @@ def painel(pocos, espacos=()):
 
 # ---------- pictogramas ----------
 class Pic:
-    """Desenho vetorial numa grade de n unidades, reduzido com suavização para n px de GUI."""
+    """Desenho vetorial numa grade de n unidades, reduzido para n px de GUI com a borda dura, sem suavizar."""
     F = 8
 
     def __init__(self, n):
@@ -95,18 +87,19 @@ class Pic:
         return self
 
     def masc(self):
-        return np.asarray(self.im.resize((self.n * K,) * 2, Image.LANCZOS), float) / 255
+        m = np.asarray(self.im.resize((self.n,) * 2, Image.BOX), float) / 255
+        return E.amplia((m > .5).astype(float))
 
 
 def pinta(masc, cor, alto=1.12, baixo=.74, sombra=True):
     """Máscara -> RGBA com luz de cima e sombra embaixo à direita."""
     h, w = masc.shape
-    cor = np.broadcast_to(cor, (h, w, 3)) * np.linspace(alto, baixo, h)[:, None, None]
+    cor = np.broadcast_to(cor, (h, w, 3)) * np.repeat(np.linspace(alto, baixo, h // K), K)[:, None, None]
     al = masc[..., None]
     if not sombra:
         return np.dstack([cor, masc * 255])
     s = np.zeros_like(masc)
-    s[K // 2 + 1:, K // 2 + 1:] = masc[:-(K // 2 + 1), :-(K // 2 + 1)]
+    s[K:, K:] = masc[:-K, :-K]
     s = s * .85
     fim = al[..., 0] + s * (1 - al[..., 0])
     rgb = (cor * al + SOOT * (s * (1 - al[..., 0]))[..., None]) / np.maximum(fim, 1e-6)[..., None]
@@ -205,8 +198,8 @@ SELO = (354, 64)    # 9x9 do custo: ponto cheio, vazio
 def placa(w, h, estado):
     if estado < 3:
         return E.placa(w, h, estado)
-    a = E.metal(w, h, .05) * .5
-    E.caixa(a, 1, 1, w - 2, h - 2, C(24, 17, 14))
+    a = E.tecido(w, h, CINTA * .5, .08)
+    E.caixa(a, 1, 1, w - 2, h - 2, CINTA * .36)
     E.caixa(a, 0, 0, w, h, SOOT)
     return a
 
@@ -229,6 +222,7 @@ def icones():
     d = divisas()
     for e in (0, 1):
         x, y, w, h, _ = PLACAS['inv']
+        E.emblema(f[(y + h * e) * K:(y + h * e + h) * K, x * K:(x + w) * K, :3], e)
         poe(pinta(d.masc(), EMBER if e else BONE), x + 4, y + h * e + 3)
         x, y, w, h, _ = PLACAS['volta']
         b = np.zeros((h * K, w * K, 3))
@@ -251,7 +245,7 @@ def icones():
     for i, p in enumerate(extras()):
         for l, cor in enumerate((BONE, EMBER, CINZA * .72)):
             poe(pinta(p.masc(), cor), EXTRA[0] + 14 * i, EXTRA[1] + 14 * l)
-    for i, cor in enumerate((EMBER, C(70, 54, 44))):
+    for i, cor in enumerate((EMBER, C(84, 80, 58))):
         p = Pic(7)
         p.pol((3.5, .3), (6.7, 3.5), (3.5, 6.7), (.3, 3.5))
         poe(pinta(p.masc(), cor), SELO[0] + 9 * i, SELO[1])
@@ -315,8 +309,6 @@ def grava(a, *nome):
 
 
 if __name__ == '__main__':
-    grava(painel([(114, 21, 196, 180)]), 'gui', 'classes_fundo_1.png')
-    grava(painel([(9, 21, 301, 180)]), 'gui', 'classes_fundo_2.png')
     inv = [(150 + 18 * c, 142 + 18 * l + (3 if l == 3 else 0)) for l in range(4) for c in range(9)]
     dep = [(167 + 52 * i, 74) for i in range(3)]
     grava(painel([(9, 21, 137, 196), (150, 21, 161, 116)], inv + dep), 'gui', 'atributos_fundo.png')

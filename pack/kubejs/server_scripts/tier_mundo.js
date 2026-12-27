@@ -88,11 +88,9 @@ function tierAtualiza(server, anunciar) {
     pd.putInt('apoc_tier', tier)
     if (anunciar && antes > 0) {
       let subiu = tier > antes
-      server.tell(Text.of((subiu ? '§6§l☣ The world just got more dangerous! ' : '§e☣ The world tier dropped. ') +
-        '§r§dTier ' + tierTexto(tier) + '§7: luck +' + tierSorte(tier) +
-        (subiu ? ', with rarer Apotheosis affixes, gems and bosses.' : '.')))
+      server.tell(Text.of((subiu ? (subiu ? Text.translate('apocalypse.avisos.the_world_just_got_more_dangerous', global.TR(tierTexto(tier)), global.TR(tierSorte(tier))) : Text.translate('apocalypse.avisos.the_world_just_got_more_dangerous_2', global.TR(tierTexto(tier)), global.TR(tierSorte(tier)))) : (subiu ? Text.translate('apocalypse.avisos.the_world_tier_dropped_tier_luck', global.TR(tierTexto(tier)), global.TR(tierSorte(tier))) : Text.translate('apocalypse.avisos.the_world_tier_dropped_tier_luck_2', global.TR(tierTexto(tier)), global.TR(tierSorte(tier)))))))
       if (subiu) {
-        server.runCommandSilent('title @a subtitle {"text":"World tier ' + tierTexto(tier) + '","color":"light_purple"}')
+        server.runCommandSilent('title @a subtitle {"translate":"apocalypse.avisos.world_tier","with":["' + tierTexto(tier) + '"],"color":"light_purple"}')
         server.runCommandSilent('title @a title {"text":"☣","color":"gold"}')
       }
     }
@@ -106,8 +104,7 @@ ServerEvents.loaded(event => { tierAtualiza(event.server, false) })
 
 PlayerEvents.loggedIn(event => {
   let tier = tierAtualiza(event.server, false)
-  event.player.tell(Text.of('§dWorld tier ' + tierTexto(tier) + '§7 (luck +' + tierSorte(tier) +
-    '). It goes up with the days (30, 90, 180, 300) or with your progress in the quest book (chapters 3, 5, 7 and 8).'))
+  event.player.tell(Text.of(Text.translate('apocalypse.avisos.world_tier_luck_it_goes_up', global.TR(tierTexto(tier)), global.TR(tierSorte(tier)))))
 })
 
 PlayerEvents.respawned(event => { tierAplica(event.player, tierAtual(event.server)) })

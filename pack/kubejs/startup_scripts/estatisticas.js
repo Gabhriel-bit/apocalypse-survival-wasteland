@@ -146,7 +146,7 @@ function estBotaoInit(event) {
     }
     var b = new J.ImageButton(tela.getGuiLeft() + EST_BOTAO_LIVRO, tela.getGuiTop() + 61, 20, 18, 0, 0, 18,
       new J.RL('kubejs:textures/gui/estatisticas_icones.png'), 128, 64, () => { if (global.estatAbrir) global.estatAbrir() })
-    b.setTooltip(J.Tooltip.create(Text.of(global.ESTATISTICAS.TITULO)))
+    b.setTooltip(J.Tooltip.create(global.atalhoDica('stats')))
     event.addListener(b)
     EST_BOTAO.tela = tela
     EST_BOTAO.botao = b
@@ -167,7 +167,16 @@ function estBotaoPosicao(event) {
   } catch (e) { estBotaoErro('posição do botão', e) }
 }
 
+// a tela aponta para o jogador e o mundo: guardada depois de fechar, segurava o mundo inteiro na memória ao sair dele
+function estBotaoFecha(event) {
+  if (EST_BOTAO.tela == null || event.getScreen() != EST_BOTAO.tela) return
+  EST_BOTAO.tela = null
+  EST_BOTAO.botao = null
+  EST_BOTAO.livro = null
+}
+
 if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Init$Post', event => estBotaoInit(event))
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Render$Pre', event => estBotaoPosicao(event))
+  ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Closing', event => estBotaoFecha(event))
 }

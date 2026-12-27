@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/oil_tank2"},"transform":{"origin":"corner","translation":[0.2535,0.0,0.2625],"scale":[0.493,0.531,0.475]},"children":{"a":{"parent":"doomsday_decoration:block/oiltank_2"}}}

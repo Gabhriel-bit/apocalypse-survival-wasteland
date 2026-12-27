@@ -119,3 +119,47 @@ bancada com circuito avançado + 2 componentes eletrônicos do IE.
 
 Just Barricades com `zombie_break_chance = 0.01` (um zumbi encostado tira uma camada a cada ~5 s; 4 camadas) e
 graveto para consertar. O reforçador do SecurityCraft só reforça portas, alçapões, portões de cerca e grades de ferro.
+
+## O papel e o mundo
+
+O papel do jogador só mostra o que existe. O que o próprio jogo espalha (prisão, escola, parque de diversões e bairros soltos do Nolando
+Apocalypse) é lido do mundo antes de ser impresso, em `valle_datos.js` (`VD_SUELTAS`).
+
+O papel muda quando alguém que leva uma folha vê a mudança de perto (`mapa_cambios.js`): ponte cortada, prédio ou posto caído, zona limpa
+(20 mortos e um minuto de calma; vence em três dias) e a própria cama. A história anota gente que se mudou com
+`global.mapaAnota(jogador, 'moved', x, z)`.
+
+Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com o resto do vale: sempre os mesmos para um mesmo mundo, um a cada
+120 a 420 blocos onde o terreno deixa. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
+o chão e coloca a estrutura quando alguém chega perto. Sem `global.ACHADOS_DE_ESTRADA`, nada é colocado.
+
+A beira das estradas diz em que região se está, oito blocos para cada lado (`VG_ORILLA` em `a_valle_region.js`, colocada por `valle_ruta.js`):
+
+| Região | Chão | Plantas | Objetos |
+|---|---|---|---|
+| Larkin | terra de horta | capim alto, flores, fileiras de frutíferas | placa da Route 9, poste inclinado |
+| Vandermark | escória e cascalho | quase nada | árvores mortas, postes quebrados |
+| Landing | lama e areia da cheia | samambaias | postes e placas no chão |
+| Cinder Gap | pó de carvão e pedra partida | mato seco | tocos cortados, tocos de poste |
+| Ridge | gramado e musgo | cerca viva sem poda | placas de evacuação |
+
+Fora da pista, da água, das cidades e do que já foi construído. Os objetos são os de `objetos_de_rua.js`; a lista de pedaços em
+`a_objetos_partes.js` é gerada e um teste a compara com o registro.
+
+Teste sem abrir o jogo: `node --test testes/unit/mapa_e_mundo.test.js`.
+
+## Onde se nasce
+
+Um mundo novo começa na praça de Larkin (`VD_INICIO_EN_LARKIN`, em `valle_datos.js`). Se a semente não deu lugar para a praça, começa onde o
+jogo escolher. Nos dois casos `inicio_seguro.js` passa o ponto para o chão firme mais próximo, a céu aberto, sem água, lava nem queda, e põe
+`spawnRadius` em 0. Vale também para renascer sem cama. Quem chega pela primeira vez ou renasce sem cama não encontra um monstro ao lado;
+chefes e gente da história não são tocados. Num mundo já criado o ponto de início não muda.
+
+A missão da torre de rádio promete uma perto do início:
+
+- Em Larkin ela fica sempre num terreno baldio, no pedaço mais plano. As naturais que cairiam em cima da cidade são anuladas. A torre que o
+  mod acrescenta não serve ali: ele aceita qualquer piso firme, também a rua ou um telhado.
+- Fora de Larkin, se a natural mais próxima está a menos de 160 blocos, ela é a do início e o Radio Towers não põe outra; se não está, ele põe a dele.
+- A missão pede a estrutura `radiotowers:radiotower`. Usar o painel de qualquer torre que o jogador não montou também a completa (`progressao.js`).
+
+As torres do Apotheosis ficam a mais de 8 chunks de uma torre de rádio.

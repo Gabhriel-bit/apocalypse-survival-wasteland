@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/mancha_aceite","particle":"apocalypse:block/city/mancha_aceite"},"elements":[{"from":[0.0,0.1,0.0],"to":[16.0,0.11,16.0],"faces":{"up":{"uv":[8.0,8.0,16,16],"texture":"#0"}}}]}

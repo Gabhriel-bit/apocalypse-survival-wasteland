@@ -66,6 +66,8 @@ def item_snbt(item, count=1):
 
 
 USADOS = set()
+# Guia de campo: o livro do Patchouli que fica em pack/patchouli_books/guia_de_campo.
+GUIA = {"id": "patchouli:guide_book", "tag": '{ "patchouli:book": "patchouli:guia_de_campo" }'}
 
 
 # ------------------------------------------------------------------ tarefas e recompensas
@@ -78,6 +80,9 @@ def STAT(stat, n): return ('stat', stat, n)
 def XP(n): return ('xp', n)
 def IT(item, n=1): return ('ritem', item, n)
 def TAB(nome): return ('table', nome)
+# rola uma tabela de saque em nome do jogador: é o que faz os portões de capítulo valerem (a tabela do FTB Quests não tem portão)
+def LOOT(titulo, tabela, icone): return ('loot', titulo, tabela, icone)
+def PROJETO(): return LOOT('Random blueprint', 'apocalypse:pools/projetos', 'kubejs:projeto_armas_t2')
 def STG(stage): return ('rstage', stage)
 
 
@@ -115,6 +120,9 @@ def reward_snbt(r, rid):
         if r[1] not in TABELAS:
             sys.exit('tabela de recompensa desconhecida: ' + r[1])
         return f'{{ id: "{rid}", table_id: {lid("tabela/" + r[1])}L, type: "random" }}'
+    if k == 'loot':
+        return (f'{{ command: "/loot give {{p}} loot {r[2]}", elevate_perms: true, icon: "{r[3]}", id: "{rid}", silent: true, '
+                f'title: "{esc(r[1])}", type: "command" }}')
     if k == 'rstage':
         return f'{{ id: "{rid}", stage: "{r[1]}", type: "gamestage" }}'
     sys.exit('recompensa desconhecida %r' % (r,))
@@ -134,7 +142,7 @@ TABELAS = {
         (AMMO('tacz:556x45'), 30, 1)]),
     'oficina': ('Workshop crate', [
         ('minecraft:iron_ingot', 16, 4), ('create:andesite_alloy', 12, 3), ('create:brass_ingot', 6, 3),
-        ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2), ('create:precision_mechanism', 1, 1),
+        ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2),
         ('create:electron_tube', 4, 2)]),
     'industria': ('Industrial crate', [
         ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('immersiveengineering:plate_steel', 6, 3),
@@ -148,11 +156,6 @@ TABELAS = {
         ('apotheosis:common_material', 8, 4), ('apotheosis:uncommon_material', 4, 3), ('apotheosis:rare_material', 2, 2),
         ('apotheosis:gem_dust', 8, 3), ('apotheosis:sigil_of_socketing', 1, 2), ('apotheosis:sigil_of_enhancement', 1, 1),
         ('apotheosis:epic_material', 1, 1)]),
-    'projetos': ('Random blueprint', [
-        ('kubejs:projeto_armas_t2', 1, 3), ('kubejs:projeto_refinaria', 1, 2), ('kubejs:projeto_alto_forno', 1, 2),
-        ('kubejs:projeto_armas_t3', 1, 2), ('kubejs:projeto_mekanism', 1, 1), ('kubejs:projeto_rede_me', 1, 1),
-        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1), ('kubejs:projeto_oficina', 1, 1),
-        ('kubejs:projeto_reforcador', 1, 1), ('kubejs:projeto_torre', 1, 2)]),
     'lazaro': ('Project Lazarus supplies', [
         ('kubejs:vacina_prototipo', 2, 3), ('kubejs:antigeno_lazaro', 4, 3), ('mekanism:hdpe_sheet', 8, 2),
         ('mekanism:elite_control_circuit', 2, 2), ('kubejs:nucleo_mutante', 2, 2), ('legendarysurvivaloverhaul:medkit', 2, 2),
@@ -181,7 +184,7 @@ GUN_T4 = TACZ_GUN('tacz:m95', 'BOLT')
 # ---------------- 0. Dia Zero
 cap('dia_zero', '0 · Day Zero', 'minecraft:crafting_table', 'campanha', 'Survive the first week', [
     (None, [
-        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure.', [C()], [IT('minecraft:bread', 6), IT('minecraft:torch', 16)], {'forma': 'gear', 'tamanho': 1.5}),
+        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure.', [C()], [IT('minecraft:bread', 6), IT('minecraft:torch', 16), IT(GUIA)], {'forma': 'gear', 'tamanho': 1.5}),
         ('bancada', 'First steps', 'Craft a crafting table.', [I('minecraft:crafting_table')], [XP(10)], {}),
         ('pedra', 'Stone tools', 'A stone axe and a stone pickaxe.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
         ('ferro', 'Iron', 'Iron is everything: tools, armor, the first machines and the tier 1 guns.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
@@ -218,9 +221,9 @@ cap('catadores', '1 · Scavengers', 'minecraft:compass', 'campanha', 'Exploratio
     ]),
     ('cidade', [
         ('predio1', 'Haunted building', 'Some buildings are infested (Lost Souls). Go in and kill everything until the game says the building is safer. Each cleared building has a 30% chance to give you a Blueprint.', [S('predios_1', 'Clear 1 building')], [XP(80), TAB('municao_leve')], {}),
-        ('predio5', 'Clean-up', 'Clear 5 haunted buildings.', [S('predios_5', 'Clear 5 buildings')], [XP(150), TAB('projetos')], {}),
-        ('predio15', 'Clean neighborhood', 'Clear 15 haunted buildings.', [S('predios_15', 'Clear 15 buildings')], [XP(300), TAB('apotheosis'), TAB('projetos')], {}),
-        ('predio30', 'City reclaimed', 'Clear 30 haunted buildings.', [S('predios_30', 'Clear 30 buildings')], [XP(600), TAB('apotheosis'), TAB('projetos')], {'forma': 'hexagon'}),
+        ('predio5', 'Clean-up', 'Clear 5 haunted buildings.', [S('predios_5', 'Clear 5 buildings')], [XP(150), PROJETO()], {}),
+        ('predio15', 'Clean neighborhood', 'Clear 15 haunted buildings.', [S('predios_15', 'Clear 15 buildings')], [XP(300), TAB('apotheosis'), PROJETO()], {}),
+        ('predio30', 'City reclaimed', 'Clear 30 haunted buildings.', [S('predios_30', 'Clear 30 buildings')], [XP(600), TAB('apotheosis'), PROJETO()], {'forma': 'hexagon'}),
     ]),
     ('cidade', [
         ('usina', 'Abandoned power plant', 'Find a Big Lost City power plant.', [ST('big_lost_city:powerplant')], [XP(80), TAB('industria')], {}),
@@ -230,9 +233,9 @@ cap('catadores', '1 · Scavengers', 'minecraft:compass', 'campanha', 'Exploratio
     ]),
     ('cidade', [
         ('torre', 'Radio tower', 'Find a radio tower (Radio Towers). There is always one near spawn.', [ST('radiotowers:radiotower')], [XP(60)], {}),
-        ('radio1', 'Listening in', 'Climb the tower and use the Radio Panel.', [S('torre_1', 'Use a radio panel')], [XP(100), TAB('sobrevivencia')], {}),
+        ('radio1', 'Listening in', 'Climb the tower and use the Radio Panel.', [S('torre_1', 'Use a radio panel')], [XP(100), TAB('sobrevivencia'), IT('nolandoapocalypse:radio')], {}),
         ('airdrop', 'Airdrop', 'Call an airdrop on the radio and grab the crate. Airdrops can bring Blueprints.', [S('airdrop_1', 'An airdrop near you')], [XP(150), TAB('industria')], {}),
-        ('radio3', 'Triangulation', 'Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory.', [S('torre_3', 'Use 3 radio panels')], [XP(400), TAB('projetos')], {'forma': 'hexagon'}),
+        ('radio3', 'Triangulation', 'Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory.', [S('torre_3', 'Use 3 radio panels')], [XP(400), PROJETO()], {'forma': 'hexagon'}),
     ]),
     ('cidade', [
         ('exp1000', 'Far from home', 'Go 1,000 blocks away from spawn.', [S('expedicao_1000', '1,000 blocks from spawn')], [XP(100), TAB('sobrevivencia')], {}),
@@ -347,7 +350,7 @@ cap('estradas_mortas', '4 · Dead Roads', 'immersive_aircraft:biplane', 'campanh
         ('dragonfly', 'Dragonfly', 'Take off in a helicopter. It lands anywhere and carries 2.', [S('helicoptero', 'Fly a helicopter')], [XP(300), TAB('apotheosis')], {'forma': 'hexagon'}),
     ]),
     ('voar', [
-        ('exp2000', 'Expedition', 'Go 2,000 blocks away from spawn.', [S('expedicao_2000', '2,000 blocks from spawn')], [XP(250), TAB('projetos')], {'forma': 'hexagon'}),
+        ('exp2000', 'Expedition', 'Go 2,000 blocks away from spawn.', [S('expedicao_2000', '2,000 blocks from spawn')], [XP(250), PROJETO()], {'forma': 'hexagon'}),
     ]),
 ])
 
@@ -445,7 +448,7 @@ cap('fortaleza', '6 · Fortress', 'securitycraft:sentry', 'campanha', 'Base defe
         ('elite2', 'Tier 2 elite', 'Kill an elite of tier 2 or higher (from day 30).', [S('elite_t2', 'Tier 2+ elite')], [XP(150), TAB('apotheosis')], {}),
         ('elite3', 'Tier 3 elite', 'Kill an elite of tier 3 or higher (from day 60).', [S('elite_t3', 'Tier 3+ elite')], [XP(250), TAB('apotheosis')], {}),
         ('elite4', 'Tier 4 elite', 'Kill an elite of tier 4 or higher (from day 90).', [S('elite_t4', 'Tier 4+ elite')], [XP(400), TAB('laboratorio')], {}),
-        ('elite5', 'Tier 5 elite', 'Kill a tier 5 elite (from day 120; more common after day 200).', [S('elite_t5', 'Tier 5 elite')], [XP(600), TAB('apotheosis'), TAB('projetos')], {'opcional': True}),
+        ('elite5', 'Tier 5 elite', 'Kill a tier 5 elite (from day 120; more common after day 200).', [S('elite_t5', 'Tier 5 elite')], [XP(600), TAB('apotheosis'), PROJETO()], {'opcional': True}),
     ]),
     ('dia_zero/horda1', [
         ('afixado', 'Geared up', 'Kill a zombie carrying an Apotheosis affix item (the item glows and has a colored name).', [S('apoth_afixado', 'Mob with affix gear')], [XP(80), TAB('apotheosis')], {}),
@@ -603,7 +606,7 @@ cap('referencia', 'Survival Manual', 'minecraft:book', 'referencia', 'How the pa
         ('armas', 'Gun tiers', 'T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier.', [C()], [XP(20)], {}),
         ('projetos', 'Blueprints', 'Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2).', [C()], [XP(20)], {}),
         ('mobs', 'Zombies only', 'In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse.', [C()], [XP(20)], {}),
-        ('clima', 'Weather and seasons', 'Storms and tornadoes (Weather2) are rare and do not rip up blocks. Serene Seasons changes the LSO temperature and the winter harvest.', [C()], [XP(20)], {}),
+        ('clima', 'Weather and seasons', 'Each season lasts 21 days: three hordes. It changes the temperature and the harvest. Rain soaks and chills you, but zombies hear 25% less, and 45% less in a thunderstorm. In winter it snows. Tornadoes are rare and do not rip up blocks.', [C()], [XP(20)], {}),
         ('furtividade', 'Noise and light', 'Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. The Caution / Noise / Light panel is off by default: it only shows up with the Caution Charm equipped in the Curios Charm slot (chapter 2).', [C()], [XP(20)], {}),
     ]),
 ])
@@ -661,7 +664,7 @@ def main():
     qdir = os.path.join(out, 'chapters')
     os.makedirs(qdir, exist_ok=True)
     for f in os.listdir(qdir):
-        if f.endswith('.snbt'):
+        if f.endswith('.snbt') and f not in ('historia.snbt', 'secundarias.snbt'):      # esse sai de scripts/historia/genera.js
             os.remove(os.path.join(qdir, f))
     rdir = os.path.join(out, 'reward_tables')
     os.makedirs(rdir, exist_ok=True)
@@ -693,7 +696,7 @@ def main():
 ''' % qid("file"))
     grupos = [('campanha', 'Campaign: Project Lazarus'), ('referencia', 'Reference')]
     open(os.path.join(out, 'chapter_groups.snbt'), 'w', encoding='utf-8', newline='\n').write(
-        '{\n\tchapter_groups: [\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
+        '{\n\tchapter_groups: [\n\t\t{ id: "5E7E57A9C41D2068", title: "Story" }\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
 
     # tabelas de recompensa
     for i, (nome, (titulo, itens)) in enumerate(TABELAS.items()):

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 2,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_envase",
+     "weight": 300
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_trapo",
+     "weight": 120
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 580
+    }
+   ]
+  }
+ ]
+}

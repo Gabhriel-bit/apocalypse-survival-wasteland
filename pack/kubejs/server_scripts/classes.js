@@ -147,6 +147,7 @@ function clsGrava(player, classe, extras) {
   clsAplica(player)
 }
 
+// A primeira escolha é feita só dentro do ônibus de abertura (cine_omnibus.js), que chama clsEscolhe com a classe e os extras.
 // primeira escolha: devolve null se deu certo ou o motivo
 function clsEscolhe(player, classe, extras) {
   if (clsClasse(player) != '') return 'You already have a class.'
@@ -155,7 +156,7 @@ function clsEscolhe(player, classe, extras) {
   clsGrava(player, classe, extras)
   clsKit(player, classe)
   player.setHealth(player.getMaxHealth())
-  player.tell(Text.of('§6You are now a ' + global.CLASSES.classe(classe).nome + '.§7 Open the attribute screen from your inventory to buy more points.'))
+  player.tell(Text.of(Text.translate('apocalypse.clases.you_are_now_a_open_the', global.TR(global.CLASSES.classe(classe).nome))))
   console.info('[Classes] ' + player.getUsername() + ' escolheu ' + classe + ' com ' + extras.join(', '))
   return null
 }
@@ -205,7 +206,7 @@ function clsTroca(player, classe, extras) {
   if (!player.isCreative()) manual.shrink(1)
   clsDados(player).putDouble('troca', Number(player.server.overworld().getDayTime()))
   clsGrava(player, classe, extras)
-  player.tell(Text.of('§6Retraining complete: ' + global.CLASSES.classe(classe).nome + '.§7 You can retrain again in 3 days.'))
+  player.tell(Text.of(Text.translate('apocalypse.clases.retraining_complete_you_can_retrain_again', global.TR(global.CLASSES.classe(classe).nome))))
   console.info('[Classes] ' + player.getUsername() + ' trocou para ' + classe + ' com ' + extras.join(', '))
   return null
 }
@@ -214,8 +215,8 @@ ItemEvents.rightClicked(global.CLASSES.MANUAL, event => {
   var player = event.player
   if (player.level.isClientSide() || clsClasse(player) == '') return
   var espera = clsEsperaTroca(player)
-  if (espera > 0) player.setStatusMessage(Text.of('§eYou can retrain again in ' + clsTextoEspera(espera) + '.'))
-  else clsEnvia(player, 'escolher', { modo: 'troca' })
+  if (espera > 0) player.setStatusMessage(Text.of(Text.translate('apocalypse.clases.you_can_retrain_again_in', global.TR(clsTextoEspera(espera)))))
+  else clsEnvia(player, 'escolher')
 })
 
 // ---------- mensagens ----------
@@ -232,11 +233,9 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
     var a = String(d.getString('a'))
     if (a == 'pronto') {
       clsEnvia(player, 'estado')
-      if (clsMemDe(player).pendente) clsEnvia(player, 'escolher', { modo: 'novo' })
     } else if (a == 'escolher') {
       var extras = String(d.getString('extras')).split(',').filter(x => x != '')
-      var modo = String(d.getString('modo'))
-      var erro = modo == 'troca' ? clsTroca(player, String(d.getString('classe')), extras) : clsEscolhe(player, String(d.getString('classe')), extras)
+      var erro = clsTroca(player, String(d.getString('classe')), extras)
       if (erro != null) clsEnvia(player, 'erro', { texto: erro })
       else clsEnvia(player, 'feito')
     } else if (a == 'atributos') {
@@ -250,12 +249,17 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
 })
 
 // ---------- entrada, morte e saída ----------
+// sem classe: parado e protegido até escolher no ônibus. Vale ao entrar e ao renascer
+function clsEspera(player) {
+  var m = clsCarrega(player)
+  m.pendente = m.classe == ''
+  if (m.pendente) m.lugar = [Number(player.getX()), Number(player.getY()), Number(player.getZ())]
+  return m
+}
 PlayerEvents.loggedIn(event => {
   var player = event.player
   try {
-    var m = clsCarrega(player)
-    m.pendente = m.classe == ''
-    if (m.pendente) m.lugar = [player.getX(), player.getY(), player.getZ()]
+    clsEspera(player)
     clsAplica(player)
     clsEnvia(player, 'estado')
   } catch (e) { clsErro('login', e) }
@@ -264,7 +268,7 @@ PlayerEvents.loggedIn(event => {
 PlayerEvents.respawned(event => {
   var player = event.player
   try {
-    clsCarrega(player)
+    clsEspera(player)
     clsAplica(player)
     if (event.getKeepData()) return
     // depois dos outros mods (o Simple Hearts mexe no valor base da vida no respawn)
@@ -285,12 +289,26 @@ function clsPendente(player) {
 
 function clsSegura(player, m) {
   if (m.classe != '' || clsClasse(player) != '') { m.pendente = false; return }
+  try { clsCorpo(player, m) } catch (e) { clsErro('corpo', e) }
+  m.aviso = (m.aviso || 0) + 1
+  // 5 segundos para o cliente avisar que carregou; depois o servidor começa sozinho
+  if (m.aviso > 100 && m.aviso % CLS_CICLO == 0 && global.cineOnibus) global.cineOnibus(player)
+  // durante uma cena quem o segura é cine.js, que o leva a Larkin: depois fica parado ali, e não onde entrou
+  if (global.cineOcupado && global.cineOcupado(player)) { m.lugar = [Number(player.getX()), Number(player.getY()), Number(player.getZ())]; return }
   var p = m.lugar
   if (Number(player.getY()) < p[1]) p[1] = Number(player.getY())
   var dx = Number(player.getX()) - p[0], dy = Number(player.getY()) - p[1], dz = Number(player.getZ()) - p[2]
   if (dx * dx + dz * dz > 0.04 || dy > 0.6) player.teleportTo(p[0], p[1], p[2])
-  m.aviso = (m.aviso || 0) + 1
-  if (m.aviso % CLS_CICLO == 0) clsEnvia(player, 'escolher', { modo: 'novo' })
+}
+// escolher não tem limite de tempo: enquanto isso a fome e a sede não andam
+function clsCorpo(player, m) {
+  var f = player.getFoodData(), a = clsJ().Sede.getThirstCapability(player)
+  if (!m.corpo) { m.corpo = [Number(f.getFoodLevel()), Number(f.getSaturationLevel()), Number(a.getHydrationLevel()), Number(a.getSaturationLevel())]; return }
+  f.setExhaustion(0); a.setExhaustion(0)
+  if (Number(f.getFoodLevel()) < m.corpo[0]) f.setFoodLevel(m.corpo[0])
+  if (Number(f.getSaturationLevel()) < m.corpo[1]) f.setSaturation(m.corpo[1])
+  if (Number(a.getHydrationLevel()) < m.corpo[2]) a.setHydrationLevel(m.corpo[2])
+  if (Number(a.getSaturationLevel()) < m.corpo[3]) a.setSaturation(m.corpo[3])
 }
 
 EntityEvents.hurt(event => {
@@ -551,7 +569,7 @@ PlayerEvents.inventoryOpened(event => {
     var item = clsRolaTabela(player, b.tabela)
     if (item == null) return
     clsPoeNoBau(player, event.getInventoryContainer(), item)
-    player.setStatusMessage(Text.of('§6Scavenger: §fyou found something extra.'))
+    player.setStatusMessage(Text.of(Text.translate('apocalypse.clases.scavenger_you_found_something_extra')))
   } catch (e) { clsErro('item extra do baú', e) }
 })
 

@@ -1,0 +1,52 @@
+{
+  "name": "Comida y agua",
+  "icon": "minecraft:bread",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)La sed te alcanza antes que el hambre. Así te mantienes por delante de las dos.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Agua sin tratar y agua limpia$()$(li)$(l)El agua sin tratar$() te da 3 puntos de agua, y 75 % de las veces te deja con más sed.$(li)$(l)El agua limpia$() te da 6, y siempre es segura."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cómo limpiarla",
+      "text": "$(li)1. $(l)Horno.$() Pon botellas de agua, o una cantimplora llena. El alto horno lo hace más rápido.$(br2)$(4)La fogata no sirve, aunque el libro de misiones diga que sí.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)1. $(l)Water Purifier.$() Llévalo en el espacio de la cabeza de Curios (Alt + G). Mientras lo lleves, el agua sin tratar no te da más sed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Una mezcladora de Create$() convierte agua, una botella de vidrio y Carbón vegetal en agua limpia, sin que hagas nada.$(li)3. $(l)Encuéntrala.$() En cocinas, mercados y restaurantes todavía quedan botellas. Mira el botín por lugar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Llévala contigo",
+      "text": "Cantimplora: 10 tragos. Large Canteen: 20. Llénala en cualquier agua y después límpiala entera en un horno."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué te da sed",
+      "text": "Pelear es lo que más gasta; después, saltar y correr. El calor lo empeora. Bebe antes de pelear, no después."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Comida que alcanza",
+      "text": "$(li)$(l)Primeros días:$() latas y restos de las casas. La fruta en lata también te da agua.$(li)$(l)Después:$() un trigal pequeño y pan. Siémbralo dentro de tus paredes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Mira la estación.$() Fuera de temporada, los cultivos crecen más lento. Pasa el cursor sobre las semillas para ver cuándo crecen mejor.$(li)$(l)Una estación dura 21 días:$() tres hordas.$(li)$(l)La lluvia te moja y te enfría.$() Bajo techo te secas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(2)No tires esto: Carne podrida. El pack le da 13 usos, del cuero al combustible, y la última investigación también la necesita.$()"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "parent": "apocalypse:block/board_checkpoint_2",
+ "display": {
+  "gui": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  }
+ }
+}

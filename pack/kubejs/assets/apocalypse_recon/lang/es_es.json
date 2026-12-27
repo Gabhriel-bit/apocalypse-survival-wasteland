@@ -1,0 +1,12 @@
+{
+ "item.apocalypse.recon_drone": "Dron de reconocimiento",
+ "apocalypse.defense.drone_storm": "Hay demasiada tormenta para despegar",
+ "apocalypse.defense.drone_battery": "Sin batería. Agáchate y úsalo en algo con energía",
+ "apocalypse.defense.drone_back": "El dron vuelve",
+ "apocalypse.defense.drone_crash": "El dron cayó en %s, %s, %s",
+ "apocalypse.defense.drone_empty": "Sin batería: el dron cayó en %s, %s, %s",
+ "apocalypse.defense.drone_hud": "Batería %s%% · %s m · Agáchate para que vuelva",
+ "apocalypse.defense.drone_charge": "Batería al %s%%",
+ "apocalypse.defense.drone_no_power": "Aquí no hay energía",
+ "apocalypse.defense.tip.drone": "Úsalo para volar. Tu cuerpo queda en su lugar y los zombis lo oyen"
+}

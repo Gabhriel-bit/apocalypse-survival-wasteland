@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 4,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_capilla",
+     "weight": 330
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_trapo",
+     "weight": 150
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_papel",
+     "weight": 110
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 410
+    }
+   ]
+  }
+ ]
+}
