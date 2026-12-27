@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/low_pan_pan"},"facing=east":{"model":"apocalypse:block/scaled/low_pan_pan","y":90},"facing=south":{"model":"apocalypse:block/scaled/low_pan_pan","y":180},"facing=west":{"model":"apocalypse:block/scaled/low_pan_pan","y":270}}}

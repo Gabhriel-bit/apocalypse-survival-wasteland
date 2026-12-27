@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/camion_puertas_0","1":"apocalypse:block/city/chapa_gris","particle":"apocalypse:block/city/camion_puertas_0"},"elements":[{"from":[0.0,0.0,0.0],"to":[16.0,2.0,0.4],"faces":{"up":{"uv":[4.952,11.429,11.048,16],"texture":"#1"},"south":{"uv":[4.952,0,11.048,0.653],"texture":"#0"}}}]}

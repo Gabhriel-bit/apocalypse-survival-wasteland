@@ -1,0 +1,32 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:melee",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{MeleeWeaponId:\"lrtactical:baseball_bat\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:melee",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{MeleeWeaponId:\"lrtactical:dagger\"}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

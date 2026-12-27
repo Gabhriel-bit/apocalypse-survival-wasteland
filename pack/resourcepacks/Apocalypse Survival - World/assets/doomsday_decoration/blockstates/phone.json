@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/phone"},"facing=east":{"model":"apocalypse:block/scaled/phone","y":90},"facing=south":{"model":"apocalypse:block/scaled/phone","y":180},"facing=west":{"model":"apocalypse:block/scaled/phone","y":270}}}

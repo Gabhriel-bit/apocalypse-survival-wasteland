@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/wrecked/flat_carton"},"facing=east":{"model":"apocalypse:block/wrecked/flat_carton","y":90},"facing=south":{"model":"apocalypse:block/wrecked/flat_carton","y":180},"facing=west":{"model":"apocalypse:block/wrecked/flat_carton","y":270}}}

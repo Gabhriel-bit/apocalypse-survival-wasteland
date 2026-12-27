@@ -1,0 +1,17 @@
+{
+ "parent": "apocalypse:block/place_harbor",
+ "display": {
+  "gui": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    0.32,
+    0.32,
+    0.32
+   ]
+  }
+ }
+}

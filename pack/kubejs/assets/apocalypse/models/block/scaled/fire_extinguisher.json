@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/fire_extinguisher"},"transform":{"origin":"corner","translation":[0.3105,0.0,0.47],"scale":[0.424,0.469,0.53]},"children":{"a":{"parent":"doomsday_decoration:block/fire_extinguisher"}}}

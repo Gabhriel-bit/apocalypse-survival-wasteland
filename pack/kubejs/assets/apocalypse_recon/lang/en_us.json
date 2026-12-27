@@ -1,0 +1,12 @@
+{
+ "item.apocalypse.recon_drone": "Recon Drone",
+ "apocalypse.defense.drone_storm": "Too much storm to take off",
+ "apocalypse.defense.drone_battery": "Battery empty. Sneak and use it on something with power",
+ "apocalypse.defense.drone_back": "The drone is coming back",
+ "apocalypse.defense.drone_crash": "The drone fell at %s, %s, %s",
+ "apocalypse.defense.drone_empty": "Battery empty: the drone fell at %s, %s, %s",
+ "apocalypse.defense.drone_hud": "Battery %s%% · %s m · Sneak to call it back",
+ "apocalypse.defense.drone_charge": "Battery at %s%%",
+ "apocalypse.defense.drone_no_power": "There is no power here",
+ "apocalypse.defense.tip.drone": "Use to fly it. Your body stays behind, and zombies hear it"
+}

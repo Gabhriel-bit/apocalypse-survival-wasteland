@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/azul"},"transform":{"origin":"corner","translation":[0.1218,0.1323,0.399],"scale":[0.751,0.751,0.601]},"children":{"a":{"parent":"apocalypse:block/searched/electricbox"}}}

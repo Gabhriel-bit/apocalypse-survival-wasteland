@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/charco","particle":"apocalypse:block/city/charco"},"elements":[{"from":[0.0,0.15,0.0],"to":[16.0,0.16,16.0],"faces":{"up":{"uv":[0,10.667,5.333,16],"texture":"#0"}}}]}
