@@ -57,6 +57,21 @@ Capítulos 9 e 10, chefe, Último Amanhecer e NG+: `docs/LAZARO.md`.
 Mudar de 26.12.4 para 26.12.5 **zera o progresso das quests** (os capítulos antigos manual/create/tfmg/
 immersive_engineering/mekanism_ae2 foram trocados por estes).
 
+## Progresso em grupo (`equipe_progresso.js`)
+
+O FTB Quests guarda o livro por equipe. O script cobre o que ele não faz sozinho:
+
+| Situação | O que acontece |
+|---|---|
+| Criar um grupo | O grupo começa com o livro de quem criou |
+| Entrar num grupo | O grupo mantém o próprio ritmo: o livro de quem entra não é somado e fica guardado inteiro. Prêmio que a pessoa já pegou não pode ser pego de novo |
+| Entrar tarde | Vê tudo o que o grupo já fez, pode pegar os prêmios e recebe os stages `capN_ok`, que liberam os Projetos |
+| Sair, ser expulso (até desconectado) ou o grupo acabar | Fica com o próprio livro mais tudo o que o grupo fez |
+| Unir dois grupos | O FTB Teams recusa: cada pessoa sai antes, sem perder nada |
+
+Os stages `capN_ok` chegam sozinhos a cada membro, sem precisar clicar no prêmio.
+Testes: `testes/unit/equipe.test.js` e as suítes `equipes_hoje` e `equipes_regras` no servidor.
+
 ## Stages automáticos (`progressao.js`)
 
 Verificados ao entrar no mundo e a cada 2 s.
