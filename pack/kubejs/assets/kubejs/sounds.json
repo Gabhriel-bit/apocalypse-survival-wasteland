@@ -85,6 +85,14 @@
    }
   ]
  },
+ "cine.radio_1": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/radio_1",
+    "stream": true
+   }
+  ]
+ },
  "cine.roster_1": {
   "sounds": [
    {

@@ -42,7 +42,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Mira cuánta atención llamas$()$(br2)El panel Caution / Noise / Light está apagado al principio. Amuleto de alerta: llévalo en un espacio de amuleto de Curios (Alt + G) y aparece el panel. Es de lo mejor que puedes fabricar al principio."
+      "text": "$(l)Mira cuánta atención llamas$()$(br2)Amuleto de alerta: tómalo en la mano, agáchate y haz clic derecho para colgarlo del cinturón. Después mantén pulsada la N: sus barras muestran tu ruido y tu luz. Es de lo mejor que puedes fabricar al principio."
     }
   ]
 }

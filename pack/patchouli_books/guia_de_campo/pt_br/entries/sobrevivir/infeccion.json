@@ -36,7 +36,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Prototype Vaccine.$() Mais pro fim do jogo. Te protege por 20 minutos.$(br2)$(2)Na dúvida sobre um item? Se ao passar o cursor aparecer $(l)Cures infection$()$(2), ele serve.$()"
+      "text": "$(li)$(l)Vacina Protótipo.$() Mais pro fim do jogo. Te protege por 20 minutos.$(br2)$(2)Na dúvida sobre um item? Se ao passar o cursor aparecer $(l)Cura a infecção$()$(2), ele serve.$()"
     },
     {
       "type": "patchouli:text",
