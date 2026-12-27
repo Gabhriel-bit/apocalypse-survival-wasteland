@@ -207,7 +207,7 @@ intSuite('botin_velho_depois', c => {
       for (var i = 0; i < 6; i++) { intLeva(INT.bots.BotVelho, X + i, Y, Z + 9); r.push(intAbre(c, INT.bots.BotVelho, X + i, Y, Z + 8) ? JSON.stringify(intNoBau(INT.bots.BotVelho)) : 'fechado'); INT.bots.BotVelho.closeMenu() }
       c.igual('os baús já abertos têm o mesmo que tinham', r.join('\n'), String(c.server.persistentData.getString('botin_velho')))
       var ids = {}
-      for (i = 0; i < 6; i++) { intLeva(INT.bots.BotVelho, X + i, Y, Z + 11); if (intAbre(c, INT.bots.BotVelho, X + i, Y, Z + 10)) Object.keys(intNoBau(INT.bots.BotVelho)).forEach(k => { ids[k] = 1 }); INT.bots.BotVelho.closeMenu() }
+      for (var j = 0; j < 6; j++) { intLeva(INT.bots.BotVelho, X + j, Y, Z + 11); if (intAbre(c, INT.bots.BotVelho, X + j, Y, Z + 10)) Object.keys(intNoBau(INT.bots.BotVelho)).forEach(k => { ids[k] = 1 }); INT.bots.BotVelho.closeMenu() }
       c.ok('os baús que ninguém abriu já dão o de agora', Object.keys(ids).length > 0 && !ids['minecraft:saddle'] && !ids['minecraft:golden_apple'], Object.keys(ids).join(' '))
       c.v.n = global.REG.conta.abre
       botClica(c, 'BotVelho', X, Y, Z)
