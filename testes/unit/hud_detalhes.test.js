@@ -1,0 +1,77 @@
+// Desgaste dos itens e etiqueta do Jade, com um jogo de mentira.   node --test testes/unit/hud_detalhes.test.js
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm')
+const ARQ = path.join(__dirname, '../../pack/kubejs/startup_scripts/hud_detalhes.js')
+
+function item(max, dano, barra) {
+  return { isEmpty: () => max === 0 && !barra, isDamageableItem: () => max > 0, isBarVisible: () => dano > 0 || !!barra, getDamageValue: () => dano, getMaxDamage: () => max }
+}
+function jogo(guardado, jadeQuebra) {
+  const j = { barras: [], jade: [], erros: [], avisos: [], ev: {}, itens: [], arquivo: guardado, espectador: false, agora: 1000 }
+  const g = { fill: (t, x0, y0, x1, y1, cor) => j.barras.push({ x0, y0, x1, y1, cor }) }
+  const nota = n => (a, b) => { if (jadeQuebra) throw 'mudou'; j.jade.push([n, b === undefined ? a : b]) }
+  const classes = {
+    'net.minecraft.client.Minecraft': { getInstance: () => ({ player: { isSpectator: () => j.espectador, getInventory: () => ({ getItem: i => j.itens[i] || item(0, 0) }) } }) },
+    'net.minecraft.client.renderer.RenderType': { guiOverlay: () => 'por cima' }, 'net.minecraft.resources.ResourceLocation': function (a, b) { this.id = a + ':' + b },
+    'snownee.jade.Jade': { CONFIG: { get: () => ({ getGeneral: () => ({ setItemModNameTooltip: nota('dica') }) }), save: () => {} } }, 'snownee.jade.impl.config.PluginConfig': { INSTANCE: { set: nota('plugin'), save: () => {} } }
+  }
+  const c = vm.createContext({
+    global: {}, console: { error: m => j.erros.push(m), warn: m => j.avisos.push(m) }, Date: { now: () => j.agora }, Platform: { isClientEnvironment: () => true, isLoaded: () => true },
+    Java: { loadClass: n => { if (!classes[n]) throw 'classe ' + n; return classes[n] } }, JsonIO: { read: () => j.arquivo, write: (f, d) => { j.arquivo = d } }, ForgeEvents: { onEvent: (n, f) => { j.ev[n.split('.').pop()] = f } }
+  })
+  vm.runInContext(fs.readFileSync(ARQ, 'utf8'), c)
+  j.global = c.global
+  j.quadro = (id = 'minecraft:hotbar') => { j.barras = []; j.ev.RenderGuiOverlayEvent$Post({ getOverlay: () => ({ id: () => id }), getWindow: () => ({ getGuiScaledWidth: () => 640, getGuiScaledHeight: () => 360 }), getGuiGraphics: () => g }) }
+  j.tela = (id, espacos) => { j.barras = []; j.ev.ContainerScreenEvent$Render$Foreground({ getGuiGraphics: () => g, getContainerScreen: () => ({ getMenu: () => ({ containerId: id, slots: { size: () => espacos.length, get: i => ({ x: 8 + 18 * i, y: 84, isActive: () => espacos[i].ativo !== false, getItem: () => espacos[i] }) } }) }) }) }
+  return j
+}
+
+test('a barra diz o desgaste pelo comprimento e pela cor', () => {
+  const j = jogo()
+  j.itens = [item(100, 0), item(100, 30), item(100, 60), item(100, 90), item(100, 100)]
+  j.quadro()
+  const cheias = j.barras.filter((b, i) => i % 2)
+  assert.deepStrictEqual(cheias.map(b => b.x1 - b.x0), [9, 5, 1, 1])      // item novo não tem barra; o quase quebrado ainda mostra um pixel
+  assert.strictEqual(new Set(cheias.map(b => b.cor)).size, 3)
+  assert.strictEqual(cheias[0].x0, 320 - 88 + 20 + 2)
+  assert.deepStrictEqual(j.erros, [])
+})
+
+test('barra de energia continua sendo a do mod', () => {
+  const j = jogo()
+  j.itens = [item(0, 0, true)]
+  j.quadro()
+  assert.strictEqual(j.barras.length, 0)
+})
+
+test('nada em outra camada, para espectador nem desligado', () => {
+  const j = jogo()
+  j.itens = [item(100, 50)]
+  j.quadro('minecraft:crosshair'); assert.strictEqual(j.barras.length, 0)
+  j.espectador = true; j.quadro(); assert.strictEqual(j.barras.length, 0)
+  j.espectador = false; j.global.HUD_DETALHES = false; j.quadro(); assert.strictEqual(j.barras.length, 0)
+})
+
+test('nas telas, só espaços ativos, e trocar de tela atualiza na hora', () => {
+  const j = jogo(), some = item(100, 50)
+  some.ativo = false
+  j.tela(3, [item(100, 50), some]); assert.strictEqual(j.barras.length, 2)
+  j.tela(4, [item(100, 50), item(100, 20)]); assert.strictEqual(j.barras.length, 4)
+})
+
+test('o Jade é ajustado uma vez só, e depois vale a escolha do jogador', () => {
+  const j = jogo()
+  j.quadro(); j.quadro()
+  assert.deepStrictEqual(j.jade, [['dica', false], ['plugin', false]])
+  const de_novo = jogo(j.arquivo)
+  de_novo.quadro()
+  assert.deepStrictEqual(de_novo.jade, [])
+})
+
+test('se o Jade mudar por dentro, o desgaste continua', () => {
+  const j = jogo(null, true)
+  j.itens = [item(100, 50)]
+  j.quadro(); j.quadro()
+  assert.strictEqual(j.barras.length, 2)
+  assert.strictEqual(j.avisos.length, 1)
+  assert.deepStrictEqual(j.erros, [])
+})

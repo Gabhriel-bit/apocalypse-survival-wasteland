@@ -961,6 +961,9 @@ Drawn from scratch by scripts/gen_telas_*.py. Only positions (panels, slots, but
 - assets/ae2/textures, assets/create/textures/gui (except player_inventory.png), assets/tacz, assets/doomsday_decoration, assets/radiotowers,
   assets/sophisticatedstorage/textures/gui/limited_barrels.png
 
+Drawn from scratch by scripts/gen_hud_detalhes.py (no pixel of the game or of a mod is used):
+- assets/minecraft/textures/gui/bars.png, toasts.png and container/inventory.png, assets/ftblibrary, assets/ftbteams
+
 MIT license text (applies to the MIT projects above):
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
 files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
@@ -1016,6 +1019,8 @@ def main():
     capa.resize((128, 128), Image.LANCZOS).save(os.path.join(RP, 'pack.png'), optimize=True)
     import gen_telas_mods      # aqui e não no alto: ele usa este arquivo
     gen_telas_mods.tudo(a.mods)
+    import gen_hud_detalhes      # muda avisos, efeitos e barras de chefe por cima do que saiu daqui
+    gen_hud_detalhes.tudo()
     print('texturas:', Saida.n, '->', RP)
 
 

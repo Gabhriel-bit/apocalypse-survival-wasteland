@@ -1,0 +1,6 @@
+{
+ "gui.tacz.interact_key.text.desc": "§7[%s§7] Interagir",
+ "gui.tacz.gun_smith_table.filter.hand.empty": "§fNenhuma receita\n§7Filtrado pelo item na mão",
+ "gui.tacz.gun_smith_table.filter.hand.clear": "Limpar o filtro",
+ "gui.tacz.gun_smith_table.preview": "Prévia"
+}

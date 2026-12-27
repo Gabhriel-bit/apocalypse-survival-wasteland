@@ -7,7 +7,7 @@ O que é lido em pack/:
 - config/ftbquests: títulos, subtítulos e descrições; tabelas de recompensa;
 - kubejs/assets/*/lang/en_us.json e os en_us.json dos resource packs (o pt_br.json é a tradução e não é conferido);
 - kubejs/data: "name", "text", "description", set_name e set_lore;
-- config/ e defaultconfigs/: valores entre aspas dos .toml e .json (comentários ficam de fora);
+- config/ e defaultconfigs/: valores entre aspas dos .toml e .json (comentários e traduções em lang/ ficam de fora);
 - textos do menu (splashes), pack.mcmeta e os projetos de máquina do MBD2.
 
 Português = letra acentuada do português ou uma palavra de scripts/palavras_pt.txt (vocabulário tirado dos textos da
@@ -108,7 +108,8 @@ def textos():
     for p in acha('config/**/*.toml', 'defaultconfigs/**/*.toml', 'config/**/*.properties'):
         yield p, do_toml(le(p))
     for p in acha('config/**/*.json', 'config/**/*.json5', 'config/**/pack.mcmeta'):
-        yield p, do_json(le(p))
+        if not re.search(r'[\\/]lang[\\/](?!en_us)\w+\.json$', p):      # traduções
+            yield p, do_json(le(p))
     for p in acha('resourcepacks/*/assets/*/texts/*.txt'):
         yield p, enumerate(le(p).split('\n'), 1)
     for p in acha('ldlib/assets/mbd2/machine/*.sm'):
