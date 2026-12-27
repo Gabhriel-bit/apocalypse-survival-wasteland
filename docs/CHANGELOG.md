@@ -9,10 +9,6 @@ Branch `release/26.12.8.0`, aberta a partir da 26.12.7.0. Dois mods novos: playe
 Animations. Mais um feito para o pack: `infectados`.
 Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jogo nem em servidor está em cada PR.
 
-### Correções
-- Fabricar um palé e desmontar dava madeira e ferro sem fim. Agora ele custa 4 tábuas e 4 pepitas de ferro. Os palés dos prédios
-  continuam rendendo o mesmo.
-
 ### Abertura e história
 - Nova abertura: você chega no ônibus da Route 9, escolhe quem é entre as pessoas a bordo e acorda em Larkin (#89, #90).
 - **A classe se escolhe uma vez só, no ônibus**; os 3 pontos de extras se gastam logo depois. Em mundo antigo, quem já tem
@@ -182,6 +178,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   português, os botões das telas do FTB, como o "Fechar" dos prêmios.
 
 ### Correções
+- Fabricar um palé e desmontar dava madeira e ferro sem fim. Agora ele custa 4 tábuas e 4 pepitas de ferro. Os palés dos prédios
+  continuam rendendo o mesmo.
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
 - Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).
 - Laboratório Zero: a arena não se perde mais quando o jogador chega antes do terreno; mundos com a arena perdida se consertam
