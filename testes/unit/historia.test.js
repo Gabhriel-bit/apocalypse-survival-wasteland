@@ -167,6 +167,21 @@ describe('la gente de pie', () => {
     const w = mundo(null), l = []; w.jugador(110, 90); w.jugador(400, 90); w.hechos = ['horno=no']; w.s.hwSeFueron(w.server, 'aceria')
     w.s.mapaAnota = (p, q, x, z, r) => { l.push([q, x, z, r].join()) }; w.s.hwSeFueron(w.server, 'aceria'); w.s.hwSeFueron(w.server, 'escuela'); w.hechos = []; w.s.hwSeFueron(w.server, 'aceria'); assert.deepEqual(l, ['moved,100,100,hist_aceria'])
   })
+  // KubeJS cambia nombres del juego (getYRot es getYaw, tickCount es age): la entidad de mentira tiene solo los que existen de verdad
+  test('REGRESIÓN: el dibujo no pide nada que la entidad no tenga, y dibuja', () => {
+    const pide = (n, o) => new Proxy(o, { get: (t, k) => { if (!(k in t)) throw new Error(n + ' no tiene ' + String(k)); return t[k] } }), f = {}, err = [], dibuja = [], gira = []
+    const s = { Platform: { isClientEnvironment: () => true }, ForgeEvents: { onEvent: (n, h) => { f[n] = h } }, console: { error: e => { err.push(e) } }, Math, Number, String, Date }; s.global = s; vm.createContext(s)
+    const eje = n => ({ rotationDegrees: g => n + Math.round(g) }), yo = pide('jugador', { getX: () => 3, getZ: () => 0 })
+    s.c3J = () => ({ MC: { getInstance: () => ({ player: yo }) }, Axis: { YP: eje('y'), XP: eje('x'), ZP: eje('z') } }); s.cine3dDesenha = (n, a, t, ps, b, luz) => { dibuja.push([n, luz]) }
+    vm.runInContext(fs.readFileSync(path.join(H.raiz, 'pack/kubejs/startup_scripts/historia_de_pie.js'), 'utf8'), s)
+    const ve = marca => {
+      let c = false; const ps = pide('pose', { pushPose() {}, popPose() {}, translate() {}, scale() {}, mulPose: g => { gira.push(g) } })
+      const e = pide('entidad', { type: 'minecraft:armor_stand', age: 200, hasCustomName: () => true, getCustomName: () => ({ getStyle: () => ({ getInsertion: () => marca }) }), getX: () => 0, getZ: () => 0, getId: () => 7, getYaw: () => 90 })
+      f['net.minecraftforge.client.event.RenderLivingEvent$Pre'](pide('evento', { getEntity: () => e, setCanceled: v => { c = v }, getPackedLight: () => 240, getPoseStack: () => ps, getMultiBufferSource: () => 0, getPartialTick: () => 0.5 })); return c
+    }
+    assert.equal(ve('de_pie:3::0'), true); assert.equal(ve('de_pie:4:echado:1'), true); assert.equal(ve('de_pie:19:atento:0'), true); assert.equal(ve('persona:odell:idle'), false)
+    assert.deepEqual(err, []); assert.deepEqual(dibuja, [['still_3', 240], ['still_4', 112], ['still_' + s.dpFigura(19), 240]]); assert.ok(gira.includes('y90') && gira.includes('x90'), gira.join())
+  })
   test('el dibujo: seis figuras que existen, vecinos distintos, y mira a quien corresponde', () => {
     const s = { Platform: { isClientEnvironment: () => false }, Math, Number }; s.global = s; vm.createContext(s); vm.runInContext(fs.readFileSync(path.join(H.raiz, 'pack/kubejs/startup_scripts/historia_de_pie.js'), 'utf8'), s)
     for (let n = 0; n < 48; n++) { const f = s.dpFigura(n); assert.ok(fs.existsSync(path.join(H.raiz, 'pack/kubejs/assets/kubejs/cine/still_' + f + '.json')) && fs.existsSync(path.join(H.raiz, 'pack/kubejs/assets/kubejs/textures/cine/still_' + f + '.png'))); if (n % 8 < 7) assert.notEqual(f, s.dpFigura(n + 1)); assert.notEqual(f, s.dpFigura(n + 8)) }

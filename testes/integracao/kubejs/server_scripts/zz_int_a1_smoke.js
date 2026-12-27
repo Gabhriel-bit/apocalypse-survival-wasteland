@@ -15,6 +15,10 @@ function ismCero(c) { hwPD(c.server).remove('m'); delete HW.mem.m }
 function ismOlvida(c, p) { var x = hwCtx(p); ['j:' + x.uuid, 'g:' + x.g].forEach(k => { hwPD(c.server).remove(k); delete HW.mem[k] }) }
 function ismFin(c, nombres) { global.histLugar = c.v.hl; ipDevuelve(c); nombres.forEach(n => intSai(c.server, n)); ismCero(c) }
 function ismHabla(c, p, id, agachado) { PS.habla(c.server, p, id, !!agachado); var v = PS.vivos[id]; if (v && v.habla) v.habla.t0 -= 100 }
+// un reinicio: se olvida lo que estaba en memoria. Las dos juntas, porque cada ctx guarda la memoria con la que nació
+function ismReinicia() { HW.mem = {}; HW.ctx = {} }
+// le habla hasta que se cumpla el paso: con un personaje nuevo, primero sale lo que la historia tenga pendiente con esa persona
+function ismHasta(p, id, paso) { for (var i = 0; i < 12 && !SC.hecho(p, paso); i++) { hwCtx(p).pregunto -= 5000; global.histUsa(p, 'habla', id, false) } }
 function ismHecho(p, k) { return SC.hecho(p, k) }
 function ismRuth(c) { return PS.dato(c.server, 'ruth') }
 function ismCura(c, p) { ismHabla(c, p, 'ruth'); p.give(Item.of('legendarysurvivaloverhaul:plaster')); ismHabla(c, p, 'ruth') }
