@@ -8,6 +8,16 @@
 Conserto do fim da campanha: a última missão não começava e o NG+ não ligava. Sem mod novo, sem ID mudado e sem mexer em
 dificuldade ou receita: os mundos da 26.12.6.1 continuam valendo.
 
+### O Último Amanhecer e o NG+ voltam a funcionar
+- **Defeito:** clicar com o **Last Dawn Beacon** (sinalizador) ou com o **Tier 6 Protocol** não fazia nada. No KubeJS o
+  `event.cancel()` corta a função ali mesmo, e os dois cliques em `kubejs/server_scripts/lazaro.js` cancelavam antes de fazer
+  o trabalho. A última missão não começava e o NG+ não ligava.
+- **Correção:** o `cancel()` passou para o fim dos dois cliques. O sinalizador começa as 3 noites e é gasto; o protocolo em pé
+  só avisa e, agachado, liga o NG+ e é gasto.
+- O mesmo erro foi procurado em todos os scripts do pack: não há outro caso.
+- **Provas novas** em `testes/unit` (`node --test testes/unit/lazaro_drone.test.js testes/unit/lazaro_luta.test.js`): 24, sem
+  abrir o jogo. O ambiente delas corta a função no `cancel()`, como o KubeJS; com o código antigo, as dos dois itens falham.
+
 ## 26.12.6.1 — beta (26/12/2026)
 
 O que faltou na 26.12.6.0: tudo o que o jogador vê em inglês, página do CurseForge atualizada e os fornos do Iron Furnaces

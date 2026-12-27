@@ -1958,7 +1958,7 @@ hash = "fcc168e18df1e6a779f674c750a98a157823956d2268f70890007b2801c5580b"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro.js"
-hash = "68b57c7dfe73f2c113e1e70929c179fd66d909d87b91d35c47efe59ab9dbcfab"
+hash = "cb9722e78ec31cef2e4360c7dc54f1ac7ba247506c64a2dbdfc9e686981e5182"
 
 [[files]]
 file = "kubejs/server_scripts/lazaro_receitas.js"

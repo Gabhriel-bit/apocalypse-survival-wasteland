@@ -432,8 +432,8 @@ EntityEvents.death(event => {
 // ---------- O Último Amanhecer ----------
 ItemEvents.rightClicked('kubejs:sinalizador_amanhecer', event => {
   if (event.level.isClientSide()) return
-  event.cancel()
   if (amComeca(event.player) && !event.player.isCreative()) event.item.shrink(1)
+  event.cancel()   // sempre por último: no KubeJS o cancel() corta a função ali mesmo
 })
 
 function amComeca(p) {
@@ -577,12 +577,9 @@ BlockEvents.rightClicked(event => {
 ItemEvents.rightClicked('kubejs:protocolo_tier6', event => {
   let p = event.player
   if (event.level.isClientSide()) return
+  if (!p.isShiftKeyDown()) p.tell(Text.of('§7Crouch and click again to turn on NG+ (tier 6) in this world. There is no going back.'))
+  else if (lzNgPlus(p) && !p.isCreative()) event.item.shrink(1)
   event.cancel()
-  if (!p.isShiftKeyDown()) {
-    p.tell(Text.of('§7Crouch and click again to turn on NG+ (tier 6) in this world. There is no going back.'))
-    return
-  }
-  if (lzNgPlus(p) && !p.isCreative()) event.item.shrink(1)
 })
 
 function lzNgPlus(p) {
