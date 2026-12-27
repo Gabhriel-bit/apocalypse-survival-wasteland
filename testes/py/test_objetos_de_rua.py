@@ -72,8 +72,9 @@ class ObjetosDeRua(unittest.TestCase):
 
     def test_nomes_nos_tres_idiomas(self):
         ls = [json.loads(le(KJ, 'assets', 'apocalypse_objetos_de_rua', 'lang', l + '.json')) for l in ('en_us', 'es_es', 'pt_br')]
+        barraca = re.findall(r"^  c\('(\w+)'", le(KJ, 'startup_scripts', 'achados_de_estrada.js'), re.M)  # usa os mesmos arquivos de nomes
         for l in ls:
-            self.assertEqual(set(l), {'block.apocalypse.' + i for i in self.b})
+            self.assertEqual(set(l), {'block.apocalypse.' + i for i in list(self.b) + barraca})
             self.assertTrue(all(v.strip() for v in l.values()))
 
 
