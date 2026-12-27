@@ -107,7 +107,7 @@
     "rubbleLayer": true,
     "primaryRoadOptionalChance": 1.0,
     "seaLevel": -1,
-    "rubbleDirtScale": 2.0,
+    "rubbleDirtScale": 0.0,
     "fountainChance": 0.05,
     "warning": "",
     "highwaySecondaryPerlinScale": 10.0,
