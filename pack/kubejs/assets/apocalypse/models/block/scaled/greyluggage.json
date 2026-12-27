@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/grey_luggage"},"transform":{"origin":"corner","translation":[0.175,0.0,0.208],"scale":[0.65,0.73,0.584]},"children":{"a":{"parent":"doomsday_decoration:block/greyluggage"}}}

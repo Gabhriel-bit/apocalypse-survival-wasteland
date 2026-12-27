@@ -1,0 +1,11 @@
+{
+ "nota": "Objetos de mão que o jogo desenha com o modelo do mod instalado. h: osso do objeto próprio que ele substitui; largo: maior medida em metros; giro: graus x, y, z antes de reduzir; c: centro em relação ao osso, em metros; caja: só as faces dentro dessa parte do modelo, em blocos; tinte: cor por camada. Nada é copiado: se o objeto não existe fica a peça própria.",
+ "bus_june": [{"h": 21, "id": "legendarysurvivaloverhaul:canteen", "largo": 0.21, "giro": [0, 0, 0], "c": [0, 0.015, 0]}, {"h": 22, "id": "create:wrench", "largo": 0.30, "giro": [0, 0, 0], "c": [0, 0, 0]}],
+ "bus_odell": [{"h": 21, "id": "legendarysurvivaloverhaul:canteen", "largo": 0.21, "giro": [0, 0, 0], "c": [0, 0.015, 0]}],
+ "bus_abrigo": [{"h": 21, "id": "minecraft:name_tag", "largo": 0.158, "giro": [0, 0, 45], "c": [0, -0.07, 0]}],
+ "bus_marksman": [{"h": 22, "id": "doomsday_decoration:cup_2", "largo": 0.14, "giro": [0, 22.5, 0], "caja": [0, 0, 0, 0.5, 0.5, 0.5], "c": [0, 0.018, 0]}],
+ "bus_medic": [{"h": 21, "id": "minecraft:clock", "largo": 0.065, "giro": [-90, 0, 0], "c": [0, 0.003, -0.018]}],
+ "bus_ex_con": [{"h": 21, "id": "doomsday_decoration:knapsack", "largo": 0.45, "giro": [0, 0, 0], "c": [0, 0.10, 0]}],
+ "bus_scavenger": [{"h": 21, "id": "sophisticatedbackpacks:backpack", "largo": 0.55, "giro": [0, 0, 0], "c": [0, 0.13, 0.02]}],
+ "bus_electrician": [{"h": 21, "id": "immersiveengineering:wirecoil_copper", "largo": 0.23, "giro": [90, 0, 0], "c": [0, 0, 0]}]
+}

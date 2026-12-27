@@ -21,12 +21,12 @@ Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`)
 | `fabrica` | 2–4×: sucata_t1 4, pecas_t2 3, ferramentas 2, combustivel 2, eletronica 1, pecas_t3 1, vazio 3 ; 1×: veiculo 3, bloco_motor 2, injecao 1, raro 1, vazio 30 |
 | `oficina` | 2–3×: ferramentas 3, sucata_t1 2, pecas_t2 2, veiculo 3, combustivel 1, vazio 2 ; 1×: bloco_motor 2, vazio 12 |
 | `laboratorio` | 2–3×: eletronica 4, medico_avancado 3, medico_basico 2, hazmat 1, pecas_t2 1, vazio 3 ; 1×: pecas_t3 2, raro 2, injecao 3, avionica 4, vazio 30 |
-| `posto` | 2–3×: combustivel 4, comida_lixo 3, ferramentas 2, agua 2, sucata_t1 1, vazio 3 ; 1×: veiculo 3, bloco_motor 1, municao_t1 1, vazio 30 |
+| `posto` | 2–3×: combustivel 4, comida_lixo 3, ferramentas 2, agua 2, sucata_t1 1, vazio 3 ; 1×: veiculo 3, bloco_motor 1, municao_t1 1, radio 1, vazio 29 |
 | `restaurante` | 2–4×: comida_enlatada 4, comida_lixo 3, agua 3, vazio 3 |
 | `tunel` | 2–3×: ferramentas 3, sucata_t1 3, comida_lixo 1, combustivel 1, vazio 2 ; 1×: municao_t1 3, explosivos 1, vazio 10 |
 | `esconderijo` | 2–3×: municao_t1 3, medico_basico 2, comida_enlatada 2, racao 1, ferramentas 1, explosivos 1, vazio 1 ; 1×: armas_t1 1, raro 1, vazio 8 |
-| `militar` | 3–5×: municao_t1 4, municao_t2 3, explosivos 2, protecao 2, medico_avancado 2, comida_enlatada 1, racao 2, vazio 2 ; 1–2×: armas_t1 3, armas_t2 2, municao_t3 1, armas_t3 1, veiculo 2, pecas_t3 1, raro 2, rotor 1, injecao 1, avionica 1, vazio 10 |
-| `delegacia` | 2–4×: municao_t1 4, municao_t2 1, protecao 3, medico_basico 2, explosivos 1, comida_enlatada 1, papelada 1, vazio 3 ; 1×: armas_t1 3, armas_t2 1, raro 1, vazio 20 |
+| `militar` | 3–5×: municao_t1 4, municao_t2 3, explosivos 2, protecao 2, medico_avancado 2, comida_enlatada 1, racao 2, vazio 2 ; 1–2×: armas_t1 3, armas_t2 2, municao_t3 1, armas_t3 1, veiculo 2, pecas_t3 1, raro 2, rotor 1, injecao 1, avionica 1, radio 1, vazio 9 |
+| `delegacia` | 2–4×: municao_t1 4, municao_t2 1, protecao 3, medico_basico 2, explosivos 1, comida_enlatada 1, papelada 1, vazio 3 ; 1×: armas_t1 3, armas_t2 1, raro 1, radio 1, vazio 19 |
 | `destroco` | 2–3×: veiculo 4, sucata_t1 3, combustivel 2, comida_enlatada 2, medico_basico 1, vazio 3 ; 1×: avionica 3, rotor 1, bloco_motor 1, raro 1, vazio 20 |
 
 ## Grupos
@@ -41,8 +41,8 @@ Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`)
 | `medico_avancado` | legendarysurvivaloverhaul:tonic (3, 1), amoxycillin (3, 1), carfak (2, 1), poção de cura (2, 1), legendarysurvivaloverhaul:morphine (2, 1, d14), legendarysurvivaloverhaul:medkit (1, 1, d14), blood_pack (1, 1, d14), ai2 (1, 1, d30|cap2), surv12 (1, 1, d30|cap2), cms (1, 1, d30|cap2) |
 | `ferramentas` | minecraft:iron_pickaxe (2, 1), minecraft:iron_axe (2, 1), minecraft:iron_shovel (2, 1), create:wrench (1, 1), tfmg:screwdriver (1, 1), immersiveengineering:hammer (1, 1), immersiveengineering:wirecutter (1, 1), minecraft:shears (1, 1), minecraft:flint_and_steel (1, 1), minecraft:torch (3, 4–12) |
 | `sucata_t1` | minecraft:iron_ingot (4, 1–4), minecraft:iron_nugget (4, 3–9), minecraft:copper_ingot (3, 2–6), create:andesite_alloy (3, 1–4), create:iron_sheet (2, 1–3), create:brass_sheet (1, 1–2), minecraft:gunpowder (2, 1–4), minecraft:string (2, 1–4), minecraft:leather (1, 1–3) |
-| `pecas_t2` | tfmg:steel_ingot (4, 1–3), tfmg:steel_mechanism (2, 1), create:precision_mechanism (2, 1), create:electron_tube (2, 1–2), immersiveengineering:component_iron (3, 1–2), tfmg:plastic_sheet (2, 1–3), tfmg:rubber_sheet (2, 1–3), tfmg:spark_plug (1, 1) |
-| `pecas_t3` | tfmg:heavy_plate (3, 1–2), immersiveengineering:component_steel (3, 1–2), immersiveengineering:plate_steel (2, 1–3), immersiveengineering:gunpart_barrel (1, 1, cap5), immersiveengineering:component_electronic (1, 1, cap5) |
+| `pecas_t2` | tfmg:steel_ingot (4, 1–3, d14|cap2), tfmg:steel_mechanism (2, 1, d40|cap2), create:precision_mechanism (2, 1, d40|cap2), create:electron_tube (2, 1–2), immersiveengineering:component_iron (3, 1–2), tfmg:plastic_sheet (2, 1–3), tfmg:rubber_sheet (2, 1–3), tfmg:spark_plug (1, 1) |
+| `pecas_t3` | tfmg:heavy_plate (5, 1–2, d40|cap3), immersiveengineering:component_steel (3, 1–2, d40|cap3), immersiveengineering:gunpart_barrel (1, 1, cap5), immersiveengineering:component_electronic (1, 1, cap5) |
 | `municao_t1` | tacz:9mm (4, 10–30), tacz:45acp (3, 8–20), tacz:12g (3, 4–12), tacz:22wmr (2, 10–30), tacz:762x25 (1, 8–20) |
 | `municao_t2` | tacz:556x45 (3, 10–30, cap3), tacz:762x39 (3, 10–30, cap3), tacz:545x39 (2, 10–30, cap3), tacz:300blk (1, 10–25, cap3), tacz:57x28 (1, 10–30, cap3), tacz:46x30 (1, 10–30, cap3), tacz:58x42 (1, 10–30, cap3), daffas_arsenal:939 (1, 8–20, cap3), daffas_arsenal:acp45 (1, 8–20, cap3) |
 | `municao_t3` | tacz:308 (2, 5–15, cap5+d180), tacz:30_06 (1, 5–12, cap5+d180), tacz:357mag (2, 6–14, cap5+d180), tacz:50ae (1, 4–10, cap5+d180), tacz:45_70 (1, 4–10, cap5+d180), tacz:762x54 (1, 5–12, cap5+d180), tacz:792x57 (1, 5–12, cap5+d180), tacz:500mag (1, 3–6, cap5+d180) |
@@ -58,8 +58,10 @@ Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`)
 | `injecao` | kubejs:modulo_injecao (1, 1) |
 | `rotor` | kubejs:kit_rotor_militar (1, 1) |
 | `avionica` | kubejs:painel_avionica (1, 1), kubejs:painel_danificado (2, 1) |
+| `radio` | nolandoapocalypse:radio (1, 1) |
 | `papelada` | minecraft:paper (4, 2–8), minecraft:book (2, 1–3), minecraft:writable_book (1, 1), minecraft:map (1, 1), minecraft:compass (1, 1), minecraft:clock (1, 1), securitycraft:keycard_lv1 (1, 1) |
 | `eletronica` | minecraft:redstone (3, 2–8), create:electron_tube (2, 1–2), mekanism:basic_control_circuit (1, 1, d30|cap2), immersiveengineering:component_electronic (1, 1, cap5) |
+| `projetos` | kubejs:projeto_armas_t2 (3, 1), kubejs:projeto_refinaria (2, 1), kubejs:projeto_alto_forno (2, 1, cap2), kubejs:projeto_torre (2, 1, cap2), kubejs:projeto_armas_t3 (2, 1, cap3), kubejs:projeto_mekanism (1, 1, cap3), kubejs:projeto_escavadeira (1, 1, cap3), kubejs:projeto_oficina (1, 1, cap3), kubejs:projeto_reforcador (1, 1, cap3), kubejs:projeto_armas_t4 (1, 1, cap5), kubejs:projeto_rede_me (1, 1, cap5) |
 | `raro` | legendarysurvivaloverhaul:heart_fragment (6, 1), kubejs:projeto_armas_t2 (2, 1), kubejs:projeto_refinaria (2, 1), kubejs:projeto_alto_forno (2, 1, cap2), kubejs:projeto_armas_t3 (1, 1, cap3), kubejs:projeto_mekanism (1, 1, cap3), kubejs:projeto_escavadeira (1, 1, cap3), kubejs:projeto_oficina (1, 1, cap3), kubejs:projeto_reforcador (1, 1, cap3), kubejs:projeto_armas_t4 (1, 1, cap5), kubejs:projeto_rede_me (1, 1, cap5) |
 
 ## De onde vem cada tipo

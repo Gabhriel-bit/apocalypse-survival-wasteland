@@ -1,0 +1,1 @@
+{"variants":{"facing=south":{"model":"apocalypse:block/door_bar_open"},"facing=west":{"model":"apocalypse:block/door_bar_open","y":90},"facing=north":{"model":"apocalypse:block/door_bar_open","y":180},"facing=east":{"model":"apocalypse:block/door_bar_open","y":270}}}

@@ -1,0 +1,2 @@
+# medida real dos móveis do Doomsday Decoration
+pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/*
