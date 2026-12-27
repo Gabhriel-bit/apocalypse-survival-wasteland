@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:gasoline_bucket",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:diesel_bucket",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:kerosene_bucket",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:lpg_bucket",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bucket",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:lubrication_oil_bucket",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

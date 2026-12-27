@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/cash_register"},"transform":{"origin":"corner","translation":[0.262,0.0,0.255],"scale":[0.476,0.503,0.49]},"children":{"a":{"parent":"doomsday_decoration:block/cashregister"}}}
