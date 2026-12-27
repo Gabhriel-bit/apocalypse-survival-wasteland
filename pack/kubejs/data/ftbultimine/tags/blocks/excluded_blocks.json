@@ -1,0 +1,413 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "apocalypse:low_carton_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_classroomchairs",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_classroomdesk",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_crt",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_crt_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_desk",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_desk_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_microwaveoven",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_oldtv",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_oldtv_3",
+   "required": false
+  },
+  {
+   "id": "apocalypse:low_table",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_acrate",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_classroomdesk",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_desk",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_desk_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_electricoven",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_fixedgenerator",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_generator",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_insulationcabinet",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_medical_bed",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_microwaveoven",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_sofa",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_sofa_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_theserver",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_trailergenerator",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_washingmachine",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_woodencrate",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:acrate",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:airconditioning",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:airconditioning_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:bench",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:bluecurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:cabinet",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:cabinet_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:cabinet_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:carton",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:carton_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:carton_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:chair",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:classroomchairs",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:classroomdesk",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:closestool",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:crt",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:crt_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:desk",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:desk_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreencar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreencar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreycar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardgreycar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardkhakicar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardkhakicar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardredcar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardredcar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardwhitecar_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:discardwhitecar_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:electricoven",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:fixedgenerator",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:foldingchair",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:fridge",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:fridge_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:generator",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greencurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:greycurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:insulationcabinet",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:lockers",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:lockers_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:medical_bed",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:metalcabinet",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:metalcabinet_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:metaldrawer",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:metaldrawer_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:microwaveoven",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:office_chair",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:officedrawers_1",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:officedrawers_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:oldtv",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:oldtv_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:radiator",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:redcurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:shelf",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:shelf_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:shelf_3",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:shelf_4",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:sofa",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:sofa_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:stretcher",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:table",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:theserver",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:trailergenerator",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:urinepool",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:videorecorder",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:washbasin",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:washingmachine",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:whitecurtains",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:woodencabinet",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:woodencabinet_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:woodencrate",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:woodendrawer",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:woodendrawer_2",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:woodenpallets",
+   "required": false
+  },
+  {
+   "id": "doomsday_decoration:yellowcurtains",
+   "required": false
+  }
+ ]
+}
