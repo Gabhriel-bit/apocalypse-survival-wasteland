@@ -222,6 +222,7 @@ def icones():
     d = divisas()
     for e in (0, 1):
         x, y, w, h, _ = PLACAS['inv']
+        E.emblema(f[(y + h * e) * K:(y + h * e + h) * K, x * K:(x + w) * K, :3], e)
         poe(pinta(d.masc(), EMBER if e else BONE), x + 4, y + h * e + 3)
         x, y, w, h, _ = PLACAS['volta']
         b = np.zeros((h * K, w * K, 3))

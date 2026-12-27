@@ -19,7 +19,7 @@ intSuite('armaduras', ctx => [
     }
     ctx.ok('os três escudos chegam', nu != null && dois != null && aco != null)
     var n = nu.nbt == null ? 0 : Number(nu.nbt.getInt('CustomModelData'))
-    ctx.ok('escudo comum sem desenho recebe 1, 2 ou 3', n >= 1 && n <= 3, 'tem ' + n)
+    ctx.ok('escudo comum sem desenho recebe 1, 2 ou 3', n >= 1 && n <= 3, 'tem ' + n + ', dados ' + nu.nbt)
     ctx.igual('desenho que já existe fica', dois.nbt.getInt('CustomModelData'), 2)
     ctx.ok('escudo de outro mod não é marcado', aco.nbt == null || !aco.nbt.contains('CustomModelData'))
     ctx.igual('resistência do escudo comum', nu.getMaxDamage(), 336)
