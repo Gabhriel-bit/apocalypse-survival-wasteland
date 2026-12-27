@@ -69,6 +69,23 @@ function vrHallazgo(lv, q) {
     lv.getServer().runCommandSilent('place template apocalypse:route/' + q[0] + '_' + q[1] + ' ' + q[2] + ' ' + (y + 1) + ' ' + q[3] + ' ' + VH.GIRO[q[4]]); return true
   }
 }
+// Un vagón del tren de carga parado (a_carguero_datos.js): se despeja y se empareja a los dos lados de la vía, que ya está puesta, y va la plantilla. y: la capa del riel
+function vrVagon(lv, w, y) {
+  var i = 0, q = [0, 0, w[1], w[2], w[3]], n = 17 * w[4], aire = vrBloque('minecraft:air'), mira = true, natural = ['grass_block', 'dirt', 'coarse_dirt', 'podzol', 'sand', 'gravel', 'moss_block', 'stone', 'snow_block'].map(b => vrBloque('minecraft:' + b))
+  return () => {
+    if (mira) { mira = false; for (var c = 0; c < 6; c++) { var e = vhEn(q, (c % 2) * 8, Math.floor(c / 2) * (w[4] >> 1)); if (Number(lv.getChunk(Math.floor(e[0] / 16), Math.floor(e[1] / 16)).getInhabitedTime()) > 2400) return true } }   // alguien ya vivió ahí
+    for (var m = 0; m < 10 && i < n; m++, i++) {
+      var a = i % 17 - 4, p = vhEn(q, a, Math.floor(i / 17)), x = p[0], z = p[1], d = Math.max(0, -a, a - 8), ys = Number(lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z)) - 1, r = Math.abs((x * 73856093) ^ (z * 19349663)) % 100, h, piso, s, fl = 0
+      if (Math.abs(a - 4) <= 2) { for (h = y + 1; h < y + 11; h++) if (!lv.getBlockState(new VR_Pos(x, h, z)).isAir()) lv.setBlock(new VR_Pos(x, h, z), aire, 18); continue }   // la vía queda como está
+      while (ys > y - 1 && ys > 50) { s = lv.getBlockState(new VR_Pos(x, ys, z)); if (d && ys <= y - 1 + d && !s.isAir() && natural.some(b => b == s)) { fl = 1; break } if (!s.isAir()) lv.setBlock(new VR_Pos(x, ys, z), aire, 18); ys-- }
+      if (fl) continue; piso = y - 1 - d; if (ys >= piso && d) continue
+      for (h = Math.max(ys, piso - 8); h < piso; h++) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:dirt'), 18)
+      lv.setBlock(new VR_Pos(x, piso, z), vrBloque(d ? 'minecraft:grass_block' : r < 45 ? 'minecraft:gravel' : r < 80 ? 'minecraft:coarse_dirt' : 'minecraft:grass_block'), 18)
+    }
+    if (i < n) return false
+    lv.getServer().runCommandSilent('place template apocalypse:freight/car_' + w[0] + ' ' + w[1] + ' ' + y + ' ' + w[2] + ' ' + VH.GIRO[w[3]]); return true
+  }
+}
 // controles y señales: una sola vez, al acercarse alguien y con la ruta de ese tramo ya puesta
 function vrSobre(s, lv) {
   var o = VD.r.sobre, g, h, n; if (!o) return; g = String(s.persistentData.getString('apoc_sobre')); h = g ? g.split(';') : []; n = h.length
@@ -77,6 +94,7 @@ function vrSobre(s, lv) {
   o.controles.forEach((c, i) => { cerca(c, 'c' + i, () => vrPuesto(lv, c, i + 1)) })
   o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, 'evac_route') }) })
   ;(VD.r.hallazgos || []).forEach((q, i) => { cerca(vhEn(q, 8, 6), 'h' + i, () => { VR.obras.push(vrHallazgo(lv, q)) }, 2) })
+  if (VD.r.tren && global.TREM_DE_CARGA) vvVagones(VD.r.tren, global.TREM_DE_CARGA).forEach(w => { cerca(vhEn([0, 0, w[1], w[2], w[3]], 4, w[4] / 2), 't' + w[0], () => { VR.obras.push(vrVagon(lv, w, VD.r.tren.y)) }) })
   if (h.length != n) s.persistentData.putString('apoc_sobre', h.join(';'))
 }
 // un punto cada 'paso' bloques a lo largo del camino
