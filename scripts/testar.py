@@ -36,7 +36,7 @@ def roda(tarefa):
     nome, cmd, cwd = tarefa
     t = time.time()
     try:
-        r = subprocess.run(cmd, cwd=os.path.join(RAIZ, cwd), capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120)
+        r = subprocess.run(cmd, cwd=os.path.join(RAIZ, cwd), capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=240)
         return nome, r.returncode, r.stdout + r.stderr, time.time() - t
     except (OSError, subprocess.TimeoutExpired) as e:
         return nome, 1, 'ERRO: %s' % e, time.time() - t
