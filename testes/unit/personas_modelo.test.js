@@ -71,3 +71,34 @@ test('a cabeça segue quem fala, e esconder tira o olhar aos poucos', () => {
   const w = mundo(); for (let i = 0; i < 30; i++) assert.equal(w.quadro('idle', undefined, '7').giros[0], -30)
   const g = []; for (let i = 0; i < 30; i++) g.push(-(w.quadro('hide', undefined, '7').giros[0] || 0)); for (let i = 1; i < g.length; i++) assert.ok(g[i] <= g[i - 1] + 1e-9 && g[i - 1] - g[i] < 5); assert.equal(Math.abs(g[29]), 0)
 })
+
+// o desenho no jogo: chama o evento de verdade com uma pessoa de mentira
+function desenhista() {
+  const nada = () => undefined, eventos = {}, erros = [], eixo = { rotationDegrees: g => g }, log = { fundo: 0, cancelado: 0, desenhos: 0 }; let ms = 5000
+  const ctx = { console: { error: x => erros.push(String(x)), log: nada }, global: {}, Date: { now: () => ms }, Java: { loadClass: () => ({}) }, JsonIO: { readString: f => fs.readFileSync(path.join(K, '..', f), 'utf8') }, Platform: { isClientEnvironment: () => true },
+    ForgeEvents: { onEvent: (n, f) => { eventos[n.split('$').pop()] = f } } }
+  vm.createContext(ctx); vm.runInContext("var c3J = () => global.J, c3Tipo = () => 0\n" + fs.readFileSync(path.join(K, 'startup_scripts/personas_modelo.js'), 'utf8') + "\npmLe = id => { global.PERSM.an = { anims: { walk: { metros: 1, dur: 1 }, idle: { dur: 1 } }, esc: {} } }; pmCuello = () => 0; pmCambia = () => null", ctx)
+  ctx.global.J = { Axis: { XP: eixo, YP: eixo, ZP: eixo } }; ctx.global.CINE3D = { CUADROS: 8 }
+  ctx.global.cine3dDesenha = id => { if (log.quebra && String(id).endsWith(log.quebra)) throw new Error('quebrou'); log.desenhos++ }
+  const pose = { pushPose: () => { log.fundo++ }, popPose: () => { log.fundo-- }, pushTransformation: () => { log.fundo++ }, mulPose: nada, scale: nada }
+  const pessoa = { type: 'minecraft:wandering_trader', hasCustomName: () => true, getCustomName: () => ({ getStyle: () => ({ getInsertion: () => 'persona:june:idle' }) }), yBodyRotO: 0, yBodyRot: 0, yHeadRotO: 0, yHeadRot: 0, getId: () => 7, getPitch: () => 10, deathTime: 0, hurtTime: 0, walkAnimation: { speed: () => 0, position: () => 0 } }
+  return { log, erros, pessoa, espera: t => { ms += t }, desenha: () => { log.cancelado = 0; log.desenhos = 0; eventos.Pre({ getEntity: () => pessoa, getPartialTick: () => 0.5, getPoseStack: () => pose, getMultiBufferSource: () => 0, getPackedLight: () => 0, setCanceled: () => { log.cancelado++ } }); return log } }
+}
+test('a pessoa é desenhada no lugar do comerciante', () => {
+  const d = desenhista(), r = d.desenha(); assert.deepEqual(d.erros, []); assert.equal(r.cancelado, 1); assert.equal(r.desenhos, 2); assert.equal(r.fundo, 0)
+})
+test('se algo falha antes de desenhar, o comerciante aparece: nunca um vazio', () => {
+  const d = desenhista(); d.pessoa.getPitch = undefined; const r = d.desenha(); assert.equal(r.cancelado, 0); assert.equal(r.fundo, 0); assert.equal(d.erros.length, 1)
+})
+test('se o desenho falha no meio, a pilha fica em ordem e tenta de novo depois', () => {
+  for (const onde of ['june', '_c']) {
+    const d = desenhista(); d.log.quebra = onde; assert.equal(d.desenha().fundo, 0, onde); assert.equal(d.desenha().cancelado, 0, 'enquanto espera aparece o comerciante')
+    d.log.quebra = null; d.espera(6000); const r = d.desenha(); assert.equal(r.cancelado, 1); assert.equal(r.desenhos, 2); assert.equal(d.erros.length, 1, 'avisa uma vez só')
+  }
+})
+test('nomes que o KubeJS troca ou esconde não voltam', () => {
+  for (const f of ['server_scripts/personas.js', 'server_scripts/base.js', 'server_scripts/encuentros.js', 'server_scripts/encuentros_techo.js', 'startup_scripts/personas_modelo.js']) {
+    const t = fs.readFileSync(path.join(K, f), 'utf8')
+    for (const n of [/\.[gs]etXRot\(/, /\.[gs]etYRot\(/, /source\.getEntity\(/, /\.getStep[XYZ]\(/, /\.toYRot\(/, /\.setDeltaMovement\(/, /\.distanceToSqr\(/, /setLookAt\((?!Number)/]) assert.doesNotMatch(t, n, f)
+  }
+})
