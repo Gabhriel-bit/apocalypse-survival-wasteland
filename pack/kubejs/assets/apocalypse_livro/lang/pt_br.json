@@ -1,0 +1,7 @@
+{
+ "gui.apocalypse_livro.progress": "{a} de {b}",
+ "gui.apocalypse_livro.now": "Em curso",
+ "gui.apocalypse_livro.done": "Feita",
+ "gui.apocalypse_livro.locked": "Trancada",
+ "gui.apocalypse_livro.reward": "Prêmio"
+}
