@@ -19,7 +19,13 @@ for (const id of Object.keys(REAL)) test(id, () => {
 })
 test('o relógio marca as 24 horas', () => {
   const o = modelo('minecraft:clock').overrides; assert.equal(o.length, 24)
-  o.forEach((p, i) => { assert.ok(Math.abs(p.predicate['minecraft:time'] - i / 24) < 1e-4); confere(curto(p.model)) })
+  o.forEach(p => confere(curto(p.model)))
+  // o valor do jogo segue a curva do sol (DimensionType.timeOfDay): dividir o dia em 24 partes iguais atrasa o relógio à tarde
+  const sol = t => { const d = (((t / 24000 - .25) % 1) + 1) % 1; return d + (.5 - Math.cos(d * Math.PI) / 2 - d) / 3 }
+  for (let m = 0; m < 1440; m += 10) {
+    const v = sol((m / 60 * 1000 - 6000 + 24000) % 24000), q = o.filter(p => p.predicate['minecraft:time'] <= v).pop(), h = q.model.includes('clock_') ? +q.model.slice(-2) : 12
+    assert.equal(h, Math.floor(m / 60), `às ${Math.floor(m / 60)}:${m % 60} o relógio marca ${h}`)
+  }
   assert.equal(new Set(o.map(p => p.model)).size, 24)
 })
 test('a bússola aponta 16 rumos, sem buraco na volta', () => {
