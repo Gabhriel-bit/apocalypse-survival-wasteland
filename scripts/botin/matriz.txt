@@ -78,8 +78,8 @@ cortadora 28 7 block.iron_trapdoor.open 1 = mower
 [tabela]
 # cofre|x não é móvel: vira a tabela apocalypse:registro/cofre_x, de 4 rolagens (cofre|pista é a mochila pronta)
 # tipo[|lugar[.cômodo]]  grupo peso ...   pesos sobre 1000: o que falta é VAZIO. O jogo procura do mais preciso ao mais geral
-heladera  podrido 470 vajilla 60 bebida 110 lata 70
-alacena|cocina  vajilla 230 seco 100 lata 150 bebida 65 podrido 60
+heladera  podrido 470 vajilla 60 bebida 57 lata 70
+alacena|cocina  vajilla 230 seco 100 lata 150 bebida 34 podrido 60
 alacena|dormitorio  papel 170 chucheria 190 trapo 230 abrigo 85 costurero 20 bala 23 arma_larga 9
 alacena  vajilla 120 papel 120 chucheria 110 lata 25 cura 15
 cajonera|cocina  vajilla 230 chucheria 190 seco 30 herramienta 20
@@ -87,7 +87,7 @@ cajonera|dormitorio  papel 150 chucheria 130 trapo 60 abrigo 8 cura 11 costurero
 cajonera  papel 180 chucheria 160 trapo 25 cura 15 herramienta 10 bala 6
 ropero  papel 90 chucheria 110 trapo 130 abrigo 45 costurero 10 bala 12 arma_larga 5
 biblioteca  papel 330 chucheria 20
-escritorio  papel 330 chucheria 130 bebida 25 cura 15 bala 6
+escritorio  papel 330 chucheria 130 bebida 13 cura 15 bala 6
 horno  podrido 170 vajilla 130 lata 15
 basura  podrido 360 papel 220 vajilla 170 metal 15
 botiquin  cura 390 vajilla 150 papel 60
@@ -97,7 +97,7 @@ estante  metal 260 herramienta 160 vajilla 120 chucheria 120
 herramientas  herramienta 460 metal 260
 sillon  chucheria 230 papel 90 abrigo 110
 lavarropas  trapo 200 chucheria 60
-valija  trapo 130 abrigo 40 papel 130 chucheria 100 cura 70 bebida 60 lata 60 bala 8
+valija  trapo 130 abrigo 40 papel 130 chucheria 100 cura 70 bebida 31 lata 60 bala 8
 buzon  papel 620
 cajonera|hospital  ficha 161 descartable 237 venda 25 vajilla 12
 cajonera|hospital.quirofano  trapo 24 descartable 176 venda 55 quirurgico 15
@@ -519,8 +519,10 @@ cajon|bomberos  construccion 170 metal 130 trapo 54 estopa 36 papel 24 ficha 36 
 papeles|hotel  papel 276 huesped 184 oficina 30 libro 20
 papeles|iglesia  papel 230 capilla 230 oficina 30 libro 20
 perchero|iglesia  trapo 132 capilla 88 abrigo 90 cambio 40 costurero 8
-# móveis somados depois: só coisas que não entram nos totais aprovados (comida, bebida, cura, ferramenta, peça, bala, arma)
-inodoro  papel 140 limpieza 120 envase 40
+# móveis somados depois: o que conta nos totais aprovados (comida, bebida, cura, ferramenta, peça, bala, arma) foi descontado de outro móvel
+# a água suja do vaso só sai nas casas, e foi descontada da geladeira, do armário da cozinha, da mala e da escrivaninha
+inodoro  papel 140 limpieza 120 envase 40 agua_sucia 150
+inodoro|aceria,bomberos,clinica,comisaria,cuartel,deposito,escuela,estacion,estacion_tren,hospital,hotel,iglesia,laboratorio,local,puesto,supermercado,tienda  papel 140 limpieza 120 envase 40
 lavabo  limpieza 150 trapo 100 envase 50
 lavabo|hospital  descartable 190 limpieza 80 trapo 40
 lavabo|clinica  descartable 190 limpieza 80 trapo 40
