@@ -1,6 +1,6 @@
 # História: "The Seventh Night"
 
-Dez atos, 148 passos e seis decisões, por cima do que o pack já tem. **Revela a trama.**
+Dez atos, 149 passos e seis decisões, por cima do que o pack já tem. **Revela a trama.**
 
 ## Como funciona para quem joga
 

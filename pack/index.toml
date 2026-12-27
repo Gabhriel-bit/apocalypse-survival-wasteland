@@ -202,7 +202,7 @@ hash = "8460f12ce149bf923a7576012e0d7553e80e421a8f6ecc49a16243429091e899"
 
 [[files]]
 file = "config/hordes-common.toml"
-hash = "5ebc2b668ff76a123d7b78d73745249535b31ffea994f00fff1f2d3784ace189"
+hash = "223fa2eb69366f3c452516df855d5dcd43c8e1e97214352294e6ba09fe798a27"
 
 [[files]]
 file = "config/hordes/assets/hordes/attributes.json"
