@@ -15,7 +15,7 @@
     {
       "type": "patchouli:text",
       "title": "Como limpar",
-      "text": "$(li)1. $(l)Fornalha.$() Coloque garrafas de água, ou um cantil cheio. O alto-forno faz mais rápido.$(br2)$(4)A fogueira não funciona, mesmo que o livro de missões diga que sim.$()"
+      "text": "$(li)1. $(l)Fornalha.$() Coloque garrafas de água, ou um cantil cheio. O alto-forno faz mais rápido.$(br2)$(l)Ainda sem fornalha?$() Uma fogueira ferve até 4 garrafas em 30 segundos. Cantil, não."
     },
     {
       "type": "patchouli:text",
