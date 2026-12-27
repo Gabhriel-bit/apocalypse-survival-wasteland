@@ -208,6 +208,9 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   variantes ("Fridge 2", "Wallpaper 5"). Os números saíram também do espanhol e do português. Olhar para uma caminhonete não mostra
   mais "block.doomsday_decoration.vehicle_collision", e outros 80 blocos sem nome ganharam um. A rachadura e os desenhos de criança
   na parede, que se chamavam estante e gaveta, têm o nome certo.
+- Aviões, helicópteros, bombas e granadas têm nome em espanhol e em português: o Civilian Aviation inteiro vinha em inglês. O jogador
+  que volta infectado, a mochila caída e outras 22 entidades mostravam o código ("entity.hordes.zombie_player") e ganharam nome nos
+  três idiomas.
 - A vacina protótipo, o soro bruto e o antígeno Lázaro têm nome em espanhol e português, e o Amuleto de Alerta explica como
   ler o barulho e a luz no cinto (#284).
 

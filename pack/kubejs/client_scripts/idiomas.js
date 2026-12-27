@@ -24,8 +24,8 @@ const IDI = {
     'apocalypse_jei', 'apocalypse_livro', 'apocalypse_lugares', 'apocalypse_mapa', 'apocalypse_mochila', 'apocalypse_moveis', 'apocalypse_nombres', 'apocalypse_objetos_de_rua', 'apocalypse_recon', 'apocalypse_ruina', 'apocalypse_salvage', 'apocalypse_side',
     'apocalypse_salao', 'apocalypse_signs', 'apocalypse_sons', 'apocalypse_story', 'apocalypse_sujeira', 'apocalypse_tablet', 'apocalypse_tools', 'apocalypse_trem_de_carga', 'apocalypse_turrets', 'apocalypse_vehiculos',
     // mods cujos nomes o pack completa
-    'ae2', 'apotheosis', 'appmek', 'car', 'champions', 'chaseisframework', 'chloride', 'create', 'createbigcannons', 'createtaczauto', 'doomsday_decoration', 'expatternprovider', 'ftblibrary',
-    'ftbquests', 'ftbultimine', 'guideme', 'gunsmithlib', 'healingsoup', 'immersiveengineering', 'ironfurnaces', 'jade', 'just_barricades', 'legendarysurvivaloverhaul', 'lrtactical',
+    'ae2', 'apotheosis', 'appmek', 'car', 'champions', 'chaseisframework', 'chloride', 'civilian_aviation', 'create', 'createbigcannons', 'createtaczauto', 'doomsday_decoration', 'dummmmmmy', 'expatternprovider', 'ftblibrary',
+    'ftbquests', 'ftbultimine', 'guideme', 'gunsmithlib', 'healingsoup', 'hordes', 'immersive_aircraft', 'immersiveengineering', 'ironfurnaces', 'jade', 'just_barricades', 'legendarysurvivaloverhaul', 'lrtactical',
     'manure', 'minecraft', 'mutantmonsters', 'mutantszombies', 'nolandoapocalypse', 'playertrackingcompass', 'radiotowers', 'rationcraft', 'rottencreatures', 'securitycraft', 'shadowmounts', 'simple_hearts',
     'snad', 'sophisticatedbackpacks', 'sophisticatedcore', 'sophisticatedstorage', 'spiritcompanions', 'spookyjams', 'tacz', 'tfmg', 'voidlessframework', 'voidvanguards',
     'weather2']
