@@ -34,6 +34,10 @@ mais 5 segundos. Zumbis que chegam perto somem, menos os que têm nome, os que n
 luta. A cena só começa com ele no chão, fora de luta, de veículo e de fogo. Se o cliente não responde, o servidor o solta sozinho.
 Nada do inventário nem do modo de jogo muda; se o jogo fechar no meio, não há o que restaurar.
 
+Depois de acordar na parada, cada jogador novo tem 3 minutos em que nenhum infectado nasce nem entra a menos de 40 blocos dali
+(`parada_segura.js`; os dois números estão no começo do arquivo). O tempo só anda com ele conectado e fora de cena, e o lugar não o
+acompanha. Ficam os que perseguem outro jogador, a horda de outro, os que têm nome, os que nunca somem e os da história.
+
 ## A viagem de ônibus
 
 Os nove respiram, piscam, se olham e se seguram com a mão livre na curva; papéis, correias e malas acompanham as curvas e os buracos.
@@ -75,6 +79,7 @@ Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdad
 | `client_scripts/cine_roster.js`, `server_scripts/cine_roster.js` | *The Roster* |
 | `server_scripts/cine.js` | quando, para quem, relógio e proteção |
 | `server_scripts/cine_omnibus.js`, `cine_larkin.js` | escolha e classe; lugar em Larkin |
+| `server_scripts/parada_segura.js` | os primeiros minutos na parada, sem infectados perto |
 | `assets/kubejs/cine/*_textos.json` | segundo em que cada texto entra e sai |
 | `assets/apocalypse_cine/lang/` | o que os textos dizem |
 
