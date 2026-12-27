@@ -603,7 +603,7 @@ function vdCampos(C, lv, inf) {
   }).concat([() => { console.info('[Apocalypse] valle, campo: ' + z.m.length + ' piezas' + (sin.length ? '. Sin sitio: ' + sin.join(', ') : '')) }]))
 }
 // La represa (cutler_represa_0 y _1, dos plantillas de 48 x 48 x 32) cruza un río de 44 a 72 bloques de ancho, lo más cerca posible de Cutler's Landing. No es una pieza de Lost Cities: la pone valle_ruta.js cuando alguien se acerca.
-// VD.r.represa = [x, z, giro]: la esquina y el giro de 'place template'. 0: de oeste a este; 1: de norte a sur. a: a lo largo de la represa, de 0 a 95; b: a lo ancho, de 0 a 31
+// VD.r.represa = [x, z, giro]: la esquina y el giro de 'place template'. También la lee la nota de la represa (notas_lugares.js), que si cambia la forma o la altura deja de salir sin dar error. 0: de oeste a este; 1: de norte a sur. a: a lo largo de la represa, de 0 a 95; b: a lo ancho, de 0 a 31
 var VD_REPRESA = { LARGO: 96, ANCHO: 32, Y: 47, MIN: 44, MAX: 72, PIEZAS: ['cutler_represa_0', 'cutler_represa_1'] }
 function vdRepresa(C, lv) {
   var g = VD.g, mi = VD.mira, F = VD_REPRESA, p = VD.r.pueblos.landing, l = [], i = 0, vez = 0, s = VD.r.sobre || {}, az = vzAzar(Math.abs(Number(vdPerfil(lv).getSeed())) % 1000003 + 1933); if (!g || !p || !p.length) return

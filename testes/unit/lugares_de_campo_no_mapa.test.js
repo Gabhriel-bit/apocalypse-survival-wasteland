@@ -22,7 +22,7 @@ test('o parquinho e o camping ficam em Cutler\'s Landing; o parquinho dentro de 
   as.equal(m(f[1], z.c[0]), 1); as.equal(m(f[2] + 2, z.c[1]), 0); as.deepEqual([m(c[1], z.c[0]), m(c[2], z.c[1])], [1, 1])
 })
 test('a represa atravessa o rio de margem a margem, e o mesmo mundo dá sempre o mesmo lugar', () => {
-  const r = le(s, 'VD.r.represa'); as.ok(r, 'sem represa'); as.equal(r[2], 0); as.equal(r[0] % 16, 0); as.equal(r[1] % 16, 0)
+  const r = le(s, 'VD.r.represa'); as.ok(r, 'sem represa'); as.ok(r.length == 3 && r.every(Number.isInteger) && s.v('VD_REPRESA.Y') == 47, 'o bilhete da represa lê [x, z, giro] e o fundo em 47'); as.equal(r[2], 0); as.equal(r[0] % 16, 0); as.equal(r[1] % 16, 0)
   for (const b of [2, 16, 30]) { for (const a of [2, 92]) as.ok(!chao(r[0] + a, r[1] + b).agua, 'ponta na água'); as.ok(chao(r[0] + 48, r[1] + b).agua) } as.ok(!caminhos.some(p => entra(p, [r[0], r[1], r[0] + 96, r[1] + 32])))
   const q = mundo(); as.deepEqual(le(q, 'VD.r.represa'), r); as.deepEqual(le(q, 'VD.r.zonas'), le(s, 'VD.r.zonas'))
 })
