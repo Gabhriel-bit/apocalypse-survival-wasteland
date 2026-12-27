@@ -159,6 +159,7 @@ class Arquivos(unittest.TestCase):
             'es_es': r'piedra del end|(arena|tierra) de almas|ladrillos? del nether|mesas? de encantamientos|soportes? para pociones|atril|campana maldita|tablones (carmes|distors)',
             'pt_br': r'pedra do end|(areia|terra) das almas|tijolos?( vermelhos)? do nether|mesas? de encantamentos?|suportes? de poções|atril|sino assombrado|tábuas (carmes|distorc)'}
         chaves = set(ler('apocalypse_nombres', 'en_us'))
+        pose = lambda k: re.sub(r'_(?:standing|wall)$|_wall(?=_hanging)', '', k) if 'secret_' in k else k
         self.assertGreaterEqual(len(chaves), 120)
         for i, velho in velhos.items():
             antes = ler('apocalypse_nombres', i)
@@ -175,13 +176,57 @@ class Arquivos(unittest.TestCase):
             dono = {}
             for k, v in todos.items():
                 if k.count('.') == 2 and k.startswith(('block.', 'item.')):
-                    dono.setdefault(v.lower(), set()).add(k.split('.', 1)[1])
+                    # o cartaz de parede e o de pé são o mesmo objeto
+                    dono.setdefault(v.lower(), set()).add(pose(k.split('.', 1)[1]))
             for k in chaves - {'apocalypse_nombres.original'}:
                 k = k.split('.', 1)[1]
                 with self.subTest(k + ' ' + i):
                     self.assertTrue(todos.get(k, '').strip())
                     self.assertNotEqual(todos[k], antes['apocalypse_nombres.' + k])
-                    self.assertEqual(dono[todos[k].lower()], {k.split('.', 1)[1]})
+                    self.assertEqual(dono[todos[k].lower()], {pose(k.split('.', 1)[1])})
+
+    # o que aparece quando um mod parte o nome no lugar errado ("Hangingclo the S", "C of Fee Machine") ou numera as variantes ("Fridge 2")
+    CURTAS = set('a an as at by in of on or to up TV ME IE AC HV LV MV RF FE AP AE pH M2 No'.split())
+    PEDACOS = re.compile(r'\b(?:Teps|Oor|Oon|Humme|Foodst|Ftinfra|Hangingclo|Air Case|Road Cast|Parkstreet|[a-z]+ the [A-Z])\b|^[a-z](?!H )')
+
+    def partido(self, nome):
+        """palavras de uma ou duas letras que não são do inglês, ou um pedaço já conhecido. "Ward B Sign", "X-Shaped" e "D-T" passam"""
+        curtas = re.findall(r"(?<![\w'’./-])[^\W\d_]{1,2}(?![\w'’./-])", re.sub(r'\bWard [A-Z]\b|\bW\.I\.T\.H\.E\.R\.|, [\d.]+ m\b', '', nome))
+        return [c for c in curtas if c not in self.CURTAS] or bool(self.PEDACOS.search(nome))
+
+    CODIGO = re.compile(r'(?:^|\s)\d+(?:\s[A-G])?$|\s[A-G]$')
+    CODIGO_BOM = re.compile(r'(?:Tier|[Nn]ivel|Nível|Route|Ruta|Rota|control|Controle|Calibre|calibre) \d+$|^(?:Semiconductor|Semicondutor) [NP]$|(?:sala|Ala) B$')
+
+    def test_nomes_sem_codigo_nem_palavra_partida(self):
+        """todo nome que o pack escreve, nos três idiomas: nem chave crua, nem número de catálogo, nem palavra cortada"""
+        for ruim in ('Hangingclo the S', 'C of Fee Machine', 'S of A', 'F Old Ing Chair', 'Ball Oon', 'Subway Seat S', 'Pool Tiles T Air Case', 'the Server', 'A Crate', 'Damaged Oor'):
+            self.assertTrue(self.partido(ruim), ruim)
+        for ruim in ('Wallpaper 5', 'Fridge 2', 'Planking 1 E', 'Planking G'):
+            self.assertTrue(self.CODIGO.search(ruim) and not self.CODIGO_BOM.search(ruim), ruim)
+        assets = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
+        for ns in sorted(os.listdir(assets)):
+            for i in ('en_us', 'es_es', 'pt_br'):
+                p = os.path.join(assets, ns, 'lang', i + '.json')
+                if ns == 'apocalypse_nombres' or not os.path.exists(p):
+                    continue
+                nomes = {k: v for k, v in json.loads(le(p)).items() if re.match(r'(?:block|item|entity)\.[^.]+\.[^.]+$', k)}
+                with self.subTest(ns + ' ' + i):
+                    self.assertEqual({k: v for k, v in nomes.items() if not v.strip() or re.search(r'\w_\w|^\w+\.\w+\.', v)}, {})
+                    self.assertEqual({k: v for k, v in nomes.items() if self.CODIGO.search(v) and not self.CODIGO_BOM.search(v)}, {})
+                    if i == 'en_us':
+                        self.assertEqual({k: v for k, v in nomes.items() if self.partido(v)}, {})
+
+    def test_decoracao_inteira_em_ingles(self):
+        """o inglês do Doomsday Decoration vem com palavras cortadas: o pack escreve todos os nomes, e os blocos sem nome nenhum também"""
+        ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
+        en, es, pt = (ler('doomsday_decoration', i) for i in ('en_us', 'es_es', 'pt_br'))
+        self.assertGreater(len(en), 1150)
+        self.assertEqual((set(en) ^ set(es), set(en) ^ set(pt)), (set(), set()))
+        for ns, blocos in {'doomsday_decoration': ('vehicle_collision',), 'immersiveengineering': ('post_transformer', 'potted_hemp', 'biodiesel_fluid_block'), 'minecraft': ('white_wall_banner',),
+                           'rottencreatures': ('swampy_wall_head',), 'securitycraft': ('horizontal_reinforced_iron_bars', 'secret_sign_wall'), 'tfmg': ('blue_fire',)}.items():
+            for i in ('en_us', 'es_es', 'pt_br'):
+                with self.subTest(ns + ' ' + i):
+                    self.assertEqual([b for b in blocos if not ler(ns, i).get('block.' + ns + '.' + b)], [])
 
     def test_apotheosis_em_espanhol(self):
         """prefixos do saque, gemas e avisos de chefe: o mod não tem espanhol; um "%" solto vira "Format error" """

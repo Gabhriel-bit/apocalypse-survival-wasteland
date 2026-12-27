@@ -454,5 +454,8 @@
  "item.tfmg.white_multimeter": "Multímetro Branco",
  "item.tfmg.yellow_multimeter": "Multímetro Amarelo",
  "item.tfmg.zinc_electrode": "Eletrodo de Zinco",
- "item.tfmg.zinc_grenade": "Granada de Zinco"
+ "item.tfmg.zinc_grenade": "Granada de Zinco",
+ "block.tfmg.blue_fire": "Fogo Azul",
+ "block.tfmg.green_fire": "Fogo Verde",
+ "block.tfmg.lithium_fire": "Fogo de Lítio"
 }

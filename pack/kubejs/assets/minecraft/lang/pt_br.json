@@ -62,5 +62,21 @@
  "stat.minecraft.interact_with_brewingstand": "Interações com Equipamentos de Laboratório",
  "stat.minecraft.interact_with_lectern": "Interações com Consoles",
  "subtitles.block.brewing_stand.brew": "Equipamento de Laboratório borbulha",
- "subtitles.block.enchantment_table.use": "Bancada de Eletrônica usada"
+ "subtitles.block.enchantment_table.use": "Bancada de Eletrônica usada",
+ "block.minecraft.black_wall_banner": "Estandarte Preto",
+ "block.minecraft.blue_wall_banner": "Estandarte Azul",
+ "block.minecraft.brown_wall_banner": "Estandarte Marrom",
+ "block.minecraft.cyan_wall_banner": "Estandarte Ciano",
+ "block.minecraft.gray_wall_banner": "Estandarte Cinza",
+ "block.minecraft.green_wall_banner": "Estandarte Verde",
+ "block.minecraft.light_blue_wall_banner": "Estandarte Azul-Claro",
+ "block.minecraft.light_gray_wall_banner": "Estandarte Cinza-Claro",
+ "block.minecraft.lime_wall_banner": "Estandarte Verde-Limão",
+ "block.minecraft.magenta_wall_banner": "Estandarte Magenta",
+ "block.minecraft.orange_wall_banner": "Estandarte Laranja",
+ "block.minecraft.pink_wall_banner": "Estandarte Rosa",
+ "block.minecraft.purple_wall_banner": "Estandarte Roxo",
+ "block.minecraft.red_wall_banner": "Estandarte Vermelho",
+ "block.minecraft.white_wall_banner": "Estandarte Branco",
+ "block.minecraft.yellow_wall_banner": "Estandarte Amarelo"
 }

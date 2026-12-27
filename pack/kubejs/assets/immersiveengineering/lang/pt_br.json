@@ -64,5 +64,19 @@
  "item.immersiveengineering.fertilizer": "Fertilizante Industrial",
  "item.immersiveengineering.fusilier_spawn_egg": "Ovo Gerador de Fuzileiro",
  "item.immersiveengineering.commando_spawn_egg": "Ovo Gerador de Comando",
- "item.immersiveengineering.bulwark_spawn_egg": "Ovo Gerador de Blindado"
+ "item.immersiveengineering.bulwark_spawn_egg": "Ovo Gerador de Blindado",
+ "block.immersiveengineering.fake_light": "Luz",
+ "block.immersiveengineering.post_transformer": "Transformador",
+ "block.immersiveengineering.potted_hemp": "Cânhamo Envasado",
+ "block.immersiveengineering.shader_banner": "Estandarte",
+ "block.immersiveengineering.shader_banner_wall": "Estandarte",
+ "block.immersiveengineering.acetaldehyde_fluid_block": "Acetaldeído",
+ "block.immersiveengineering.biodiesel_fluid_block": "Biodiesel",
+ "block.immersiveengineering.concrete_fluid_block": "Concreto Líquido",
+ "block.immersiveengineering.creosote_fluid_block": "Óleo de Creosoto",
+ "block.immersiveengineering.ethanol_fluid_block": "Etanol",
+ "block.immersiveengineering.herbicide_fluid_block": "Herbicida",
+ "block.immersiveengineering.phenolic_resin_fluid_block": "Resina Fenólica",
+ "block.immersiveengineering.plantoil_fluid_block": "Óleo Vegetal",
+ "block.immersiveengineering.redstone_acid_fluid_block": "Ácido de Redstone"
 }
