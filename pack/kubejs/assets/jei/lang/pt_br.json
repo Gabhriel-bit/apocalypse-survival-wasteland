@@ -1,0 +1,5 @@
+{
+ "jei.tooltip.ingredient.list.hidden.when.not.searching": "Busque para ver os itens.",
+ "key.jei.toggleHideIngredientsWhenNotSearching": "Mostrar a lista só ao buscar",
+ "key.jei.toggleHideIngredientsWhenNotSearching.description": "Mostra ou esconde a lista de itens quando a busca está vazia."
+}

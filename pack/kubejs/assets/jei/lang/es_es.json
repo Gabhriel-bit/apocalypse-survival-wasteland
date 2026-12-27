@@ -1,0 +1,9 @@
+{
+ "jei.tooltip.ingredient.list.hidden.when.not.searching": "Busca para ver los objetos.",
+ "key.jei.toggleHideIngredientsWhenNotSearching": "Mostrar la lista solo al buscar",
+ "key.jei.toggleHideIngredientsWhenNotSearching.description": "Muestra u oculta la lista de objetos cuando la búsqueda está vacía.",
+ "gui.jei.category.tagInformation": "Etiquetas de %s",
+ "gui.jei.category.tagInformation.block": "Etiquetas de bloque",
+ "gui.jei.category.tagInformation.fluid": "Etiquetas de fluido",
+ "gui.jei.category.tagInformation.item": "Etiquetas de objeto"
+}
