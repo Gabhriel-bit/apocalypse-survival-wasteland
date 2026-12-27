@@ -25,3 +25,16 @@ Conflito em um script já convertido: fique com a versão que mudou a lógica e 
 - `python -I scripts/confere_idiomas.py`: chave que falta, valor `%1$s` perdido, cor perdida, texto igual ao inglês.
 - `python -I scripts/confere_ingles.py`: português perdido na base em inglês.
 - `testes/py/test_idiomas.py`, `testes/unit/idiomas.test.js`, `testes/unit/gen_textos.test.js`.
+- `testes/unit/textos_proprios.test.js`: reprova se aparecer um texto próprio do pack sem espanhol ou português.
+
+A última prova olha os nomes e as descrições dos objetos e blocos que os scripts registram, os avisos, dicas e telas dos scripts, os nomes
+dos minichefes e todos os espaços de idioma do pack. Se reprovar:
+
+| O que ela diz | O que fazer |
+|---|---|
+| `sem nome`, `falta`, `sem chave` | Escrever o texto em `en_us.json`, `es_es.json` e `pt_br.json`. |
+| `texto fixo`, `sem Text.translate`, `sem global.TR` | Trocar o texto do script por uma chave. |
+| `em inglês` | Traduzir. Só vai para a lista `IGUAIS` da prova o que é nome próprio, marca, calibre ou a mesma palavra no outro idioma. |
+
+Ficam fora da prova: os nomes dos outros mods (têm provas próprias), os nomes de pessoas e as mensagens de operador da história
+(`PROPIOS` e `INTERNOS` em `scripts/gen_textos.js`), os ícones da tela do Ammo Refill e as peças do modelo da torre, que não existem como objeto.
