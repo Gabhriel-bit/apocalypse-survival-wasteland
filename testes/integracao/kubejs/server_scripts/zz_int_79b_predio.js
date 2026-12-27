@@ -21,7 +21,7 @@ intSuite('predio', c => {
       var t = Math.round(Number(d.getTotalMobs())), antes = Math.round(Number(d.getNumberKilled())), p = c.v.p
       toca(); c.igual('diz quantos faltam', IP.disse.join(), String(t - antes)); c.ok('o baú não abriu', p.containerMenu == p.inventoryMenu)
       d.setNumberKilled(t - 1); toca(); c.igual('falta um', IP.disse.join(), '1')
-      d.setNumberKilled(t); toca(); c.igual('limpo: não diz nada', IP.disse.join(), 'null'); c.ok('limpo: o baú abre', p.containerMenu != p.inventoryMenu); p.closeContainer()
+      d.setNumberKilled(t); toca(); c.igual('limpo: não diz nada', IP.disse.join(), 'null'); c.ok('limpo: o baú abre', p.containerMenu != p.inventoryMenu); p.closeMenu()
       d.setNumberKilled(antes); ptFaltam = IP.conta
       ;[['MESSAGE_UNSAFE_BUILDING', 'trancado'], ['MESSAGE_BUILDING_HAUNTED', 'infestado'], ['MESSAGE_BUILDING_CLEARED', 'limpo'], ['MESSAGE_BUILDING_HALFWAY', 'metade']].forEach(q => c.igual(q[0], String(Cfg[q[0]].get()), 'apocalypse.predio.' + q[1]))
       S.runCommandSilent('setblock ' + alvo[0] + ' ' + y + ' ' + alvo[1] + ' air'); intSai(S, 'BotPredio')
