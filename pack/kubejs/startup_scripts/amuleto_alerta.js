@@ -87,9 +87,9 @@ function amEhAmuleto(stack) {
 }
 
 // Amuletos nos slots do Curios: lista JS de { stack, slot, index } (vazia se o Curios não respondeu).
-// Só os slots que aceitam o amuleto ("charm" pela tag; "curio" é o slot genérico). Percorre à mão: findCurios(Item)
+// Só os slots que aceitam o amuleto ("charm" pela tag; "curio" é o slot genérico; "tool_belt" é o cinto de aparelhos). Percorre à mão: findCurios(Item)
 // é ambíguo para o Rhino e o mapa getCurios() é imutável (o Rhino não consegue iterar).
-const AM_SLOTS = ['charm', 'curio']
+const AM_SLOTS = ['charm', 'curio', 'tool_belt']
 function amEquipados(entity) {
   var saida = []
   if (entity == null || !amCarregar()) return saida
