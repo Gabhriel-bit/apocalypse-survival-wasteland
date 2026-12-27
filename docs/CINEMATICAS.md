@@ -1,6 +1,6 @@
 # Cinemáticas (26.12.8.0)
 
-Cinco cenas feitas dentro do jogo, sem mod novo: KubeJS desenha um palco 3D próprio por cima da imagem. Os textos são em inglês,
+Seis cenas feitas dentro do jogo, sem mod novo: KubeJS desenha um palco 3D próprio por cima da imagem. Os textos são em inglês,
 com tradução para espanhol e português conforme o idioma do jogo.
 
 | Cena | Quando | Duração |
@@ -10,6 +10,7 @@ com tradução para espanhol e português conforme o idioma do jogo.
 | *Five-Thirty* | em seguida: acorda sentado na grama de Larkin | 30 s |
 | *The Last Watch* | na primeira meia-noite, para todos ao mesmo tempo | 36 s |
 | *The Tone* | na primeira noite de horda de cada um, às 18000; não tira o controle | 8 s |
+| *The Roster* | quando a história pede, no ato 8 | 16 s |
 
 - Segurar ESPAÇO 1 segundo pula. No ônibus, ESC troca a caminhada por cortes, mas é preciso escolher.
 - Quem já jogava antes de instalar (mais de 1 minuto no mundo) não vê nada disso.
@@ -34,6 +35,11 @@ O mundo se cala, tocam quatro notas e aparece o aviso da rede. Na nota grave os 
 juntos para o jogador e vão atrás dele. Não há proteção: anda, luta e se protege como sempre. Quem está morto ou em outra cena não a
 gasta. Criaturas com a etiqueta `apoc_standing` ficam fora.
 
+## The Roster
+
+Só texto, sem shader: passam os 36 postos da rede com a hora de entrada e de saída, e um deles não tem saída. Depois vem a ficha de
+quem joga, com o nome dele. Nada a dispara sozinha: `global.cineSolo(player, 'roster')`.
+
 ## Larkin
 
 O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se o mundo tem a parada de
@@ -50,6 +56,7 @@ Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdad
 | `client_scripts/cine_omnibus.js`, `cine_omnibus_guion.js` | ônibus: ficha e teclas; câmera e gestos |
 | `client_scripts/cine_prologo.js`, `cine_despertar.js` | Thursday e *Five-Thirty* |
 | `client_scripts/cine_tono.js`, `server_scripts/cine_tono.js` | *The Tone* |
+| `client_scripts/cine_roster.js`, `server_scripts/cine_roster.js` | *The Roster* |
 | `server_scripts/cine.js` | quando, para quem, relógio e proteção |
 | `server_scripts/cine_omnibus.js`, `cine_larkin.js` | escolha e classe; lugar em Larkin |
 | `assets/kubejs/cine/*_textos.json` | segundo em que cada texto entra e sai |
@@ -65,7 +72,7 @@ Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdad
 
 ## Comandos (operador)
 
-`/cine opening`, `/cine bus`, `/cine tone`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
+`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
 
 ## Testes
 
