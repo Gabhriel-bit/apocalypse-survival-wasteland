@@ -19,6 +19,7 @@ const LZ_BarOverlay = Java.loadClass('net.minecraft.world.BossEvent$BossBarOverl
 const LZ_Heightmap = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const LZ_Random = Java.loadClass('java.util.Random')
 const LZ_BlockPos = Java.loadClass('net.minecraft.core.BlockPos')
+const LZ_ChunkPos = Java.loadClass('net.minecraft.world.level.ChunkPos')
 const LZ_Efeitos = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').MOB_EFFECTS
 const LZ_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const LZ_Hordas = Java.loadClass('net.smileycorp.hordes.hordeevent.capability.HordeSavedData')
@@ -43,6 +44,8 @@ const LZ_RAIO_COLOCA = 48        // coloca o template quando um jogador chega a 
 const LZ_RAIO_ARENA = 16         // o chefe nasce quando um jogador entra a 16 blocos do centro
 const LZ_TEMPLATE = 'apocalypse:laboratorio_zero'
 const LZ_TAM = 33                // template 33 x 16 x 33, piso na camada 1
+const LZ_COLEIRA = 40            // o chefe volta ao centro se passar disto
+const LZ_Y_PERDIDA = -60         // arena "colocada" com o terreno sem carregar (até a 26.12.7.0): ficou no fundo do mundo
 const AM_RAIO_BASE = 128         // Último Amanhecer: o jogador tem que ficar a 128 blocos da base durante a noite
 const AM_ONDAS = 10              // ondas por noite (uma a cada ~1000 ticks)
 const AM_POR_ONDA = 30           // /hordes spawnWave 30 -> 300 zumbis por noite (teto de 250 vivos do The Hordes)
@@ -190,6 +193,19 @@ function lzBussola(server) {
 }
 
 // ---------- Laboratório Zero: arena ----------
+// Terreno e entidades salvas já carregados até `raio` blocos do centro? Quem chega voando, por teleporte ou entrando no
+// servidor aparece antes deles. Nesse intervalo getHeight devolve o fundo do mundo, "place template" recusa sem avisar
+// e o chefe salvo no chunk ainda não aparece na busca.
+function lzCarregado(level, raio) {
+  let c = lzLab(level.server)
+  for (let x = Math.floor((c[0] - raio) / 16); x <= Math.floor((c[0] + raio) / 16); x++) {
+    for (let z = Math.floor((c[1] - raio) / 16); z <= Math.floor((c[1] + raio) / 16); z++) {
+      if (!level.hasChunk(x, z) || !level.areEntitiesLoaded(new LZ_ChunkPos(x, z).toLong())) return false
+    }
+  }
+  return true
+}
+
 function lzColocaArena(server, level) {
   let pd = server.persistentData
   let c = lzLab(server)
@@ -203,7 +219,7 @@ function lzColocaArena(server, level) {
     lzCmd(server, 'execute in minecraft:overworld run fill ' + x0 + ' ' + (y0 - 8) + ' ' + z0 + ' ' + (x0 + LZ_TAM - 1) + ' ' + (y0 - 1) + ' ' +
       (z0 + LZ_TAM - 1) + ' minecraft:cobbled_deepslate replace ' + b)
   })
-  let ok = String(level.getBlock(c[0], y0 + 1, c[1]).id) != 'minecraft:air'
+  let ok = String(level.getBlock(c[0], y0 + 1, c[1]).id) == 'minecraft:white_concrete'   // centro do piso do template
   pd.putBoolean('apoc_lab_colocado', ok)
   pd.putInt('apoc_lab_y', y0 + 2)
   console.info('[Apocalypse] lázaro: arena ' + (ok ? 'colocada' : 'FALHOU') + ' em ' + x0 + ' ' + y0 + ' ' + z0)
@@ -351,7 +367,7 @@ function lzCicloChefe(server, level, chefe, t) {
     lzAnel(level, chefe.x, y, chefe.z, 6, 3, ['mutantszombies:crawler', 'mutantszombies:crawler', 'mutantszombies:spitter'], false)
   }
   // coleira: não sai da arena
-  if (lzDist2(chefe.x, chefe.z, c[0], c[1]) > 40 * 40) chefe.teleportTo(c[0] + 0.5, y, c[1] + 0.5)
+  if (lzDist2(chefe.x, chefe.z, c[0], c[1]) > LZ_COLEIRA * LZ_COLEIRA) chefe.teleportTo(c[0] + 0.5, y, c[1] + 0.5)
 }
 
 function lzAvisa(server, chefe, msg) {
@@ -627,12 +643,16 @@ function lzCicloLab(server, t) {
     if (lzBarra != null && t % 100 == 0) lzAtualizaBarra(server, lzAchaChefe(level))
     return
   }
-  if (!pd.getBoolean('apoc_lab_colocado')) {
+  let perdida = pd.getBoolean('apoc_lab_colocado') && pd.getInt('apoc_lab_y') <= LZ_Y_PERDIDA
+  if (perdida || !pd.getBoolean('apoc_lab_colocado')) {
+    if (!lzCarregado(level, LZ_TAM / 2)) return
+    let preso = perdida ? lzAchaChefe(level) : null
+    if (preso != null) preso.discard()
     lzColocaArena(server, level)
     return
   }
   let chefe = lzAchaChefe(level)
-  if (chefe == null && !lzChefeNoMundo(level)) {
+  if (chefe == null && !lzChefeNoMundo(level) && lzCarregado(level, LZ_COLEIRA)) {
     // quem ainda não venceu o chefe aciona a luta ao entrar na arena; revanche (1 dia depois da última morte):
     // agachar a 3 blocos do centro
     let morto = pd.getInt('apoc_pz_mortes') > 0

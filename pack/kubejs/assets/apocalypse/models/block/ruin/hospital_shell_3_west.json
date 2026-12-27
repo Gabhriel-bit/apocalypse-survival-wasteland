@@ -1,0 +1,1 @@
+{"loader":"fusion:model","type":"base","parent":"minecraft:block/cube","textures":{"particle":"apocalypse:block/ruin/front_3","up":"apocalypse:block/ruin/front_3","down":"apocalypse:block/ruin/panels_3","north":"apocalypse:block/ruin/plaster_3","south":"apocalypse:block/ruin/plaster_3","east":"apocalypse:block/ruin/plaster_3","west":"apocalypse:block/ruin/front_3"}}

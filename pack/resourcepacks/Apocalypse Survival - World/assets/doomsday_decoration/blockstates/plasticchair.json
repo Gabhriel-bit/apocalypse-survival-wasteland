@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/plasticchair"},"facing=east":{"model":"apocalypse:block/scaled/plasticchair","y":90},"facing=south":{"model":"apocalypse:block/scaled/plasticchair","y":180},"facing=west":{"model":"apocalypse:block/scaled/plasticchair","y":270}}}

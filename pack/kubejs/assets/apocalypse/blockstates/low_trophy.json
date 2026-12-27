@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/low_trophy_trophy"},"facing=east":{"model":"apocalypse:block/scaled/low_trophy_trophy","y":90},"facing=south":{"model":"apocalypse:block/scaled/low_trophy_trophy","y":180},"facing=west":{"model":"apocalypse:block/scaled/low_trophy_trophy","y":270}}}
