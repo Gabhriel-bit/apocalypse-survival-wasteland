@@ -72,6 +72,20 @@ O FTB Quests guarda o livro por equipe. O script cobre o que ele não faz sozinh
 Os stages `capN_ok` chegam sozinhos a cada membro, sem precisar clicar no prêmio.
 Testes: `testes/unit/equipe.test.js` e as suítes `equipes_hoje` e `equipes_regras` no servidor.
 
+## Field Tablet (`tablet_campo.js`, `apoc_tela.js`)
+
+Item `kubejs:field_tablet`: cada jogador ganha um ao entrar pela primeira vez (também em mundos existentes) e pode fabricar outro. Clique direito abre a tela.
+
+- **Now:** um objetivo só. É a quest fixada no livro ou, sem isso, a próxima que dá para fazer no caminho até a que fecha o capítulo.
+  O botão abre o livro inteiro.
+- **Story:** os onze capítulos, com as mesmas contas do livro e um texto curto para cada um já concluído.
+- **Crew:** quem está no grupo, com distância e direção. Só aparece quem também tem um tablet (tag `kubejs:radios`).
+- Quem entrou num grupo há menos de três dias vê primeiro um resumo do que já foi feito.
+
+O FTB Quests continua sendo o motor: o tablet só lê o livro e não guarda progresso. Textos em `assets/apocalypse_tablet/lang`.
+Se existir `global.mapaAbrir`, aparece a aba Map; se existir `global.suciedadDibuja`, a tela ganha a sujeira do jogador.
+Testes: `testes/unit/tablet.test.js` e a suíte `tablet` no servidor.
+
 ## Stages automáticos (`progressao.js`)
 
 Verificados ao entrar no mundo e a cada 2 s.
