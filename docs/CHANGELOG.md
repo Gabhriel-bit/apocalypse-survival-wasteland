@@ -128,6 +128,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
   Monitoramento continua em inglês (#59, #93).
 - Itens do pack com nome em português e espanhol, e armaduras também nos outros países (#58, #61).
+- Em espanhol, o Apotheosis inteiro: prefixos do saque, gemas, raridades, mesas e o aviso de chefe por perto (521 textos). Em espanhol e
+  português, os botões das telas do FTB, como o "Fechar" dos prêmios.
 
 ### Correções
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).

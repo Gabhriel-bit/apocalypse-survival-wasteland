@@ -153,21 +153,38 @@ function vdPiezas(lv, inf, cr, k, sirveCampo, seco) {                 // una tar
     for (n = 0; n < w * d; n++) VD.usados[(m.cx + n % w) + ',' + (m.cz + Math.floor(n / w))] = 1
     k.m.push([m.id, m.cx, m.cz, m.uso, m.ruina, w, d]); return true
   }
-  var l = global.ciudadManzanas(cr).map(m => () => { pon(m, (x, z) => seco(x, z) && vdLibre(lv, inf, x, z)) })
-  // las casas sueltas: su posición en el plano es una idea, el terreno manda. Si ahí hay agua, barranco u otra ciudad, se busca alrededor, hasta 7 chunks, sin pegarse a otra casa
+  var fuera = [], l = global.ciudadManzanas(cr).map(m => () => { if (!pon(m, (x, z) => seco(x, z) && vdLibre(lv, inf, x, z)) && m.unica) fuera.push(m) })
+  // las casas sueltas: su posición en el plano es una idea, el terreno manda. Si ahí hay agua, barranco u otra ciudad, se busca alrededor, hasta 'busca' chunks, sin pegarse a otra casa
   if (global.ciudadSueltas) global.ciudadSueltas(cr).forEach(m => {
-    var o = vlAnillos(7), i = 0
+    var o = null, i = 0
     l.push(() => {
+      if (!o) o = vlAnillos(m.busca || 7)
       for (var n = 0; n < 4 && i < o.length; n++, i++) {
         var q = { id: m.id, uso: m.uso, ruina: m.ruina, w: m.w, d: m.d, cx: m.cx + o[i][0], cz: m.cz + o[i][1] }
         if (k.m.some(e => e[3] == 'suelta' && Math.abs(e[1] - q.cx) < 5 && Math.abs(e[2] - q.cz) < 5)) continue
-        if (sirveCampo(q.cx * 16 + q.w * 8, q.cz * 16 + q.d * 8, q.w * 8) && pon(q, (x, z) => vdCampo(lv, inf, x, z))) return true
+        if (sirveCampo(q.cx * 16 + q.w * 8, q.cz * 16 + q.d * 8, q.w * 8) && pon(q, (x, z) => vdCampo(lv, inf, x, z) && (!m.sotano || vdSinTren(vdInfo(inf, x, z))))) return true
       }
-      return i >= o.length
+      if (i >= o.length && m.unica) fuera.push(m); return i >= o.length
     })
   })
+  l.push(() => { vdUnicas(lv, inf, k, fuera) })
   if (global.ciudadCalles) global.ciudadCalles(cr).forEach(c => { k.s.push([String(c.nombre), c.eje == 'x' ? 1 : 0, Number(c.en), c.ancha ? 1 : 0]) })
   return l
+}
+// Los edificios que hay una sola vez en Larkin no pueden faltar porque su lote cayó en agua o en una autopista: ocupan el de una casa común, que ya está reservado. Primero las repetidas, de las últimas a las primeras.
+// En el campo no se tocan las dos primeras casas sueltas: ahí vive gente de la historia (personas_smoke.js)
+function vdUnicas(lv, inf, k, fuera) {
+  fuera.forEach(m => {
+    if (vdMulti(lv, m.id) == null) return
+    var n = {}, i, q, mejor = null, campo = m.uso == 'suelta', libres = k.m.filter(e => e[3] == 'suelta').slice(2)
+    k.m.forEach(e => { n[e[0]] = (n[e[0]] || 0) + 1 })
+    for (i = k.m.length - 1; i >= 0; i--) {
+      q = k.m[i]; if (q[0].indexOf('apocalypse:pueblo_') != 0 || q[5] < m.w || q[6] < m.d || (campo ? libres.indexOf(q) < 0 : (q[3] != 'casas' && q[3] != 'ralo') || q[5] != m.w || q[6] != m.d)) continue
+      if (m.sotano && ![0, 1, 2, 3].every(j => vdSinTren(vdInfo(inf, q[1] + j % 2, q[2] + (j >> 1))))) continue
+      if (!mejor || n[q[0]] > n[mejor[0]]) mejor = q
+    }
+    if (mejor) { mejor[0] = m.id; mejor[3] = m.uso; mejor[4] = m.ruina; mejor[5] = m.w; mejor[6] = m.d }
+  })
 }
 // en un mundo que ya existe: se busca el cruce cerca del pueblo elegido y entra lo que todavía no se generó
 function vdLarkin(C, lv, inf) {

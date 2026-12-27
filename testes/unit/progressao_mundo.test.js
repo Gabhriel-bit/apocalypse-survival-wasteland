@@ -187,6 +187,26 @@ describe('hud_dias.js', () => {
     c.updateHud(sv)
     assert.ok(desenhos > primeiro)
   })
+
+  test('com o cinto o servidor não desenha o painel, nem quando um golpe muda os efeitos, e o rádio segue recebendo os dados', () => {
+    const c = carrega(['server_scripts/dificuldade.js', 'server_scripts/tier_mundo.js', 'server_scripts/hud_dias.js'])
+    const dados = [], ruim = { showIcon: () => true, getEffect: () => ({ isBeneficial: () => false }) }
+    let efeitos = [], desenhos = 0
+    const p = { getUuid: () => 'u1', paint: () => { desenhos++ }, sendData: (canal, d) => dados.push([canal, d.linhas.length]),
+      getActiveEffects: () => { let i = 0; return { hasNext: () => i < efeitos.length, next: () => efeitos[i++], iterator() { return this } } } }
+    const sv = servidor({ dia: 1, players: [p] })
+    c.global.CINTURON = true
+    c.ouvintes['PlayerEvents.loggedIn'].at(-1).fn({ server: sv, player: p })      // só o do painel
+    c.updateHud(sv)
+    const antes = dados.length
+    assert.ok(antes >= 1 && dados.every(d => d[0] == 'apoc_hud' && d[1] > 3))
+    efeitos = [ruim]; c.updateHud(sv); efeitos = []; c.updateHud(sv)
+    assert.equal(dados.length, antes)
+    sv.tempo += 24000
+    c.updateHud(sv)
+    assert.equal(dados.length, antes + 1)
+    assert.equal(desenhos, 0)
+  })
 })
 
 describe('drops.js', () => {

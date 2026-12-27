@@ -64,6 +64,12 @@ class Indice(unittest.TestCase):
 
 
 class Dados(unittest.TestCase):
+    def test_primeira_abertura_sem_narrador_nem_tela_de_acessibilidade(self):
+        """o Default Options só copia este arquivo quando o jogador ainda não tem options.txt"""
+        with open(os.path.join(RAIZ, 'pack', 'config', 'defaultoptions', 'options.txt'), encoding='utf-8') as f:
+            o = dict(x.split(':', 1) for x in f.read().splitlines())
+        self.assertEqual((o.get('narrator'), o.get('onboardAccessibility')), ('0', 'false'))
+
     def test_json_valido_e_sem_chave_repetida(self):
         ruins = []
 
