@@ -63,7 +63,7 @@ HA.mision({ id: 'acto_4', tipo: 'acto', n: 4, titulo: 'apocalypse.act.4', lugar:
   { id: 'a4_llega', cuando: { llega: 'gasolinera', radio: 24 }, son: 'create:desk_bell', dice: [HAS + 'gas.hose'] },
   { id: 'a4_autos', cuando: { usa: 'tablero_precio' }, cartel: [HAS + 'gas.board'], dice: [HAS + 'gas.batteries'] },
   { id: 'a4_quemaduras', cuando: { usa: 'quemaduras' }, dice: [HAS + 'gas.burns'] },
-  { id: 'a4_lista', cuando: { usa: 'lista_61' }, papel: HAS + 'note.ashe' },
+  { id: 'a4_lista', cuando: { usa: 'lista_61' }, papel: HAS + 'note.ashe', da: [['apocalypse:road_map', 1]] },
   { id: 'a4_campanilla', pide: 'a4_llega', cuando: { usa: 'campanilla' }, son: 'create:desk_bell', dice: [HAS + 'gas.bell'] },
   { id: 'a4_omnibus', cuando: { entrega: ['minecraft:coal_block', 4], en: 'omnibus' }, son: 'car:engine_start', dice: [HAS + 'bus.start', HAS + 'odell.bus'] },
   { id: 'a4_puerto', cuando: { llega: 'puerto', radio: 40 }, dice: [HAS + 'landing.lamps'] },
@@ -90,10 +90,10 @@ HA.mision({ id: 'acto_5', tipo: 'acto', n: 5, titulo: 'apocalypse.act.5', lugar:
 
 HA.mision({ id: 'acto_6', tipo: 'acto', n: 6, titulo: 'apocalypse.act.6', lugar: 'puesto', pasos: [
   { id: 'a6_llega', cuando: { llega: 'puesto', radio: 32 }, dice: [HAS + 'post.gate'] },
-  { id: 'a6_orden', cuando: { usa: 'barrera' }, papel: HAS + 'note.gap' },
+  { id: 'a6_orden', cuando: { usa: 'barrera' }, papel: HAS + 'note.gap', da: [['apocalypse:army_sheet', 1]] },
   { id: 'a6_lista', cuando: { usa: 'lista_412' }, dice: [HAS + 'post.names'] },
   { id: 'a6_zanja', cuando: { usa: 'zanja' }, son: 'minecraft:item.armor.equip_leather', dice: [HAS + 'post.heads'] },
-  { id: 'a6_antena', cuando: { usa: 'antena' }, son: 'radiotowers:radio_tuning', dice: [HAS + 'post.antenna'] },
+  { id: 'a6_antena', cuando: { usa: 'antena' }, son: 'radiotowers:radio_tuning', dice: [HAS + 'post.antenna'], da: [['apocalypse:army_gps', 1], ['apocalypse:radio_battery', 2]] },
   { id: 'a6_prision', cuando: { llega: 'prision', radio: 40 }, dice: [HAS + 'prison.wall'] },
   { id: 'a6_llave', cuando: { usa: 'llave' }, dice: [HAS + 'prison.key'] },
   { id: 'a6_boyle', cuando: { habla: 'boyle' }, dice: [HAS + 'boyle.hi', HAS + 'boyle.log_1', HAS + 'boyle.log_2'] },
@@ -132,12 +132,13 @@ HA.mision({ id: 'acto_8', tipo: 'acto', n: 8, titulo: 'apocalypse.act.8', lugar:
   { id: 'a8_mira', pide: 'a8_manana', cuando: { usa: 'fila_3' }, tarde: { mundo: 'a10_firma' }, dice: [HAS + 'row.sixteen'] },
   { id: 'a8_nadine', pide: 'a8_manana', cuando: { habla: 'nadine' }, dice: [HAS + 'nadine.elias_1', HAS + 'nadine.elias_2', HAS + 'nadine.elias_3', HAS + 'nadine.elias_4', HAS + 'nadine.know', HAS + 'nadine.saturday'] },
   { id: 'a8_pickering', pide: 'a6_grabacion', cuando: { habla: 'pickering' }, dice: [HAS + 'pickering.did_1', HAS + 'pickering.voice'] },
+  { id: 'a8_tully', pide: ['a4_cierre', 'a8_manana'], cuando: { habla: 'tully' }, dice: [HAS + 'tully.board'], da: [['apocalypse:drone_board', 1]] },
   { id: 'a8_llega', cuando: { llega: 'base', radio: 40 }, dice: [HAS + 'ellery.clean'] },
   { id: 'a8_comedor', cuando: { usa: 'comedor' }, dice: [HAS + 'ellery.table'] },
   { id: 'a8_sayre', cuando: { habla: 'sayre' }, dice: [HAS + 'sayre.hi_1', HAS + 'sayre.hi_2'] },
   { id: 'a8_terminal', cuando: { usa: 'terminal' }, son: 'apocalypse:historia.click', dice: [HAS + 'ellery.terminal'] },
   { id: 'a8_directiva', cuando: { usa: 'directiva' }, papel: HAS + 'key.directive' },
-  { id: 'a8_nomina', pide: ['a8_terminal', 'a8_manana'], cuando: { etapa: 'cap8_ok' }, son: 'apocalypse:historia.click', cartel: [HAC + 'roster.desk', HAC + 'roster.duty', HAC + 'roster.signed', HAC + 'roster.action', HAC + 'roster.bearers'] },
+  { id: 'a8_nomina', pide: ['a8_terminal', 'a8_manana'], cuando: { etapa: 'cap8_ok' }, cine: 'roster', son: 'apocalypse:historia.click', cartel: [HAC + 'roster.desk', HAC + 'roster.duty', HAC + 'roster.signed', HAC + 'roster.action', HAC + 'roster.bearers'] },
   { id: 'a8_cierre', pide: ['a8_nomina', 'a8_sayre'], cuando: { usa: 'microfono' }, cartel: [HAS + 'net.rejected'], dice: [HAS + 'net.signature'] }
 ] })
 
