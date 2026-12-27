@@ -34,7 +34,8 @@ VEDADO = re.compile(r'minecraft:(diamond$|totem_of_undying|enchanted_golden_appl
 COM_COMIDA = re.compile(r'(heladera|horno|basura|exhibidor|puesto_comida)\b|.*\|(tienda|supermercado)\b|.*\b(comedor|cocina)$')
 # o que tem de aparecer mais do que papel e linha em cada lugar
 PROPRIO = {'hospital': 'descartable venda ficha', 'clinica': 'descartable venda ficha', 'escuela': 'escolar golosina', 'aceria': 'ferreteria estopa chatarra metal',
-           'estacion': 'ferreteria estopa metal repuesto_auto', 'deposito': 'ferreteria estopa metal', 'comisaria': 'ficha bala_policia', 'supermercado': 'envase lata seco bebida'}
+           'estacion': 'ferreteria estopa metal repuesto_auto', 'deposito': 'ferreteria estopa metal', 'comisaria': 'ficha bala_policia', 'supermercado': 'envase lata seco bebida',
+           'mina': 'estopa carbon trabajo ficha descartable'}
 PROJETO = {'alto_forno': 'cap2', 'torre': 'cap2', 'armas_t3': 'cap3', 'mekanism': 'cap3', 'escavadeira': 'cap3', 'oficina': 'cap3', 'reforcador': 'cap3',
            'armas_t4': 'cap5', 'rede_me': 'cap5'}
 
