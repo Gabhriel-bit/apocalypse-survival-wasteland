@@ -177,7 +177,7 @@ function vdLarkin(C, lv, inf) {
 }
 // Cuando el mundo nace. El juego genera el terreno del punto de inicio antes de que este script pueda mirar el valle entero, y Larkin está ahí:
 // por eso el pueblo se elige y se reserva primero, en unos segundos, antes de que exista un solo chunk. Lo llama startup_scripts/valle_nace.js.
-var VD_INICIO_EN_LARKIN = false                                  // true: el mundo empieza en la plaza de Larkin. Espera decisión; las pruebas lo encienden
+var VD_INICIO_EN_LARKIN = true                                   // el mundo nuevo empieza en la plaza de Larkin. Si no hay plaza, empieza donde elija el juego (inicio_seguro.js corrige el punto en los dos casos)
 // Lost Cities lee una sola altura por cada grupo de 3 x 3 chunks (heightSampleSize = 3), la del chunk del medio, y si está fuera de 50 a 150 todo el grupo deja de ser ciudad: la boca de una cueva se lleva dos manzanas.
 function vdMuestra(n) { return (n < 0 ? Math.ceil(n / 3) : Math.floor(n / 3)) * 3 + (n < 0 ? -1 : 1) }
 function vdHondo(t, cx, cz) { var h = t.fondo(vdMuestra(cx) * 16 + 8, vdMuestra(cz) * 16 + 8); return h < 50 || h > 150 }
@@ -217,7 +217,7 @@ function vdNace(lv) {
   vdPiezas(lv, inf, k.c, k, (a, b, r) => vdLote(t, a, b, r), t.seco).forEach(f => { while (f() === false); })
   vdCuenta(k, 'al nacer el mundo')
   if (!k.m.length) return null
-  VD.antes = { haven: [k.c[0] * 16 + 8, k.c[1] * 16 + 8], k: k }; vdAplica(lv, []); vdSinMeteoro(lv, k); VD.nace = Math.round((vdNanos() - t0) / 1e6)
+  VD.antes = { haven: [k.c[0] * 16 + 8, k.c[1] * 16 + 8], k: k }; vdAplica(lv, []); vdSinMeteoro(lv, k); vdSinTorres(lv, k); VD.nace = Math.round((vdNanos() - t0) / 1e6)
   console.info('[Apocalypse] Larkin reservada al nacer el mundo: ' + k.m.length + ' piezas, ' + VD.nace + ' ms, cruce en ' + VD.antes.haven.join(','))
   var pl = k.m.filter(m => m[3] == 'plaza')[0]; return VD_INICIO_EN_LARKIN && pl ? [pl[1] * 16 + 8, 90, pl[2] * 16 + 44] : null
 }
@@ -467,18 +467,22 @@ function vdPorNacer(server, d) {
 }
 // Los meteoritos de Applied Energistics caen uno por cuadro de 32 x 32 chunks, en un chunk que sale de la semilla. Si ese chunk está en Larkin o a menos de 5, se anula ahí su comienzo, antes de que nadie lo construya.
 function vdSinMeteoro(lv, k) { if (!VD_LARKIN_EN_CALMA) return 0; try { return vdSinMeteoros(lv, k) } catch (e) { console.error('[Apocalypse] Larkin: no se pudieron anular los meteoritos. ' + e); return 0 } }   // un pueblo con un cráter es mejor que un mundo sin pueblo
-function vdSinMeteoros(lv, k) {
-  var ra = lv.registryAccess(), id = new VD_RL('ae2:meteorite'), ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(id), que = ra.registryOrThrow(VD_Regs.STRUCTURE).get(id), src = lv.getChunkSource(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16) + 5, ya = {}
-  if (ser == null || que == null) return 0
+function vdSinMeteoros(lv, k) { var n = vdAnula(lv, k, 'ae2:meteorite', ['ae2:meteorite'], 5); if (n) console.info('[Apocalypse] Larkin: ' + n + ' meteorito(s) anulado(s)'); return n }
+// Una torre de radio natural caería atravesando los edificios de Larkin. La del pueblo va en un baldío, siempre (inicio_seguro.js)
+function vdSinTorres(lv, k) { try { var n = vdAnula(lv, k, 'radiotowers:radiotower', ['radiotowers:radiotower', 'radiotowers:radiotower_2'], 0); if (n) console.info('[Apocalypse] Larkin: ' + n + ' natural radio tower spot(s) cleared'); return n } catch (e) { console.error('[Apocalypse] Larkin, radio towers: ' + e); return 0 } }
+// anula los comienzos de una estructura en Larkin y hasta `mas` chunks afuera, antes de que nadie los construya
+function vdAnula(lv, k, conj, ests, mas) {
+  var ra = lv.registryAccess(), ser = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(conj)), que = ests.map(e => ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e))).filter(e => e != null), src = lv.getChunkSource(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16) + mas, ya = {}
+  if (ser == null || !que.length) return 0
   var gs = src.getGeneratorState(), pl = ser.placement(), a, b, p, c, n = 0
   for (a = -R; a <= R; a += Math.min(16, R)) for (b = -R; b <= R; b += Math.min(16, R)) {
     p = pl.getPotentialStructureChunk(gs.getLevelSeed(), k.c[0] + a, k.c[1] + b); if (ya[p.x + ',' + p.z]) continue; ya[p.x + ',' + p.z] = 1
     if (Math.max(Math.abs(p.x - k.c[0]), Math.abs(p.z - k.c[1])) > R) continue
     if (vdHecho(lv, p.x, p.z)) continue
     c = src.getChunk(p.x, p.z, VD_Est.STRUCTURE_STARTS, true); if (c == null || c.getStatus().isOrAfter(VD_Est.FEATURES)) continue
-    c.setStartForStructure(que, VD_Inicio.INVALID_START); n++
+    que.forEach(e => { c.setStartForStructure(e, VD_Inicio.INVALID_START) }); n++
   }
-  if (n) console.info('[Apocalypse] Larkin: ' + n + ' meteorito(s) anulado(s)'); return n
+  return n
 }
 function vdAplicaTodo(server) { var o = []; VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(f => { o.push([f[0], f[1], f[2], true]) }) }); var z = VD.r.zonas, k; for (k in z) z[k].m.forEach(q => { o.push(['apocalypse:' + VZ_PIEZAS[q[0]][0], q[1], q[2], true]) }); vdAplica(server.overworld(), o) }
 // ---------- guardar, leer, mandar ----------

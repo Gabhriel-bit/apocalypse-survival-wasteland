@@ -24,7 +24,7 @@ function drone(relogio) {
   const passa = (segundos, o, cada) => {
     for (let f = 0; f < segundos * FPS; f++) {
       const t = f / FPS * 20, tick = Math.floor(t + 1e-6), p = o.pos ? o.pos(tick) : [0, 0]
-      wdDesenha({ getId: () => o.id || 1, tickCount: tick, getX: () => p[0], getZ: () => p[1], getInvulnerableTicks: () => Math.max(0, (o.invul || 0) - tick), deathTime: o.morto ? Math.min(20, tick + 1) : 0, hurtTime: 0, isPowered: () => false,
+      wdDesenha({ getId: () => o.id || 1, age: tick, getX: () => p[0], getZ: () => p[1], getInvulnerableTicks: () => Math.max(0, (o.invul || 0) - tick), deathTime: o.morto ? Math.min(20, tick + 1) : 0, hurtTime: 0, isPowered: () => false,
         getVisualRotationYInDegrees: () => o.corpo || 0, getViewYRot: () => 0, getViewXRot: () => 0, getHeadYRot: () => 0, getHeadXRot: () => 0 }, t - tick, pose, { getBuffer: nada }, 0)
       for (const k in WD.p) for (const e of ['xRot', 'yRot', 'zRot']) assert.ok(Number.isFinite(WD.p[k][e]), k + ' ' + e)
       if (cada) cada(f, WD.p)
