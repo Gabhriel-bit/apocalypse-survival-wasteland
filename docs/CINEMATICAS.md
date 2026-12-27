@@ -61,6 +61,12 @@ quem joga, com o nome dele. Nada a dispara sozinha: `global.cineSolo(player, 'ro
 O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se o mundo tem a parada de
 Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdade como fundo; senão, no cenário.
 
+O terreno planta árvores em cima do lote, diferentes em cada mundo. `valle_parada.js` as tira antes de alguém chegar, mas não nos mundos
+em que já se viveu ali nem se o terreno em volta ainda não existe. Por isso o lugar e o olhar são escolhidos na hora (`clarPuesto`):
+primeiro o quinto lugar da fila 3, virado para a torre; se um tronco ou uma copa tapa a vista, vira até 30 graus ou olha para a rua
+do outro lado; se nem assim há 10 blocos livres, ou se há copa em cima, vai para o corredor mais próximo entre as filas. Cada jogador
+recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os números estão em `CLARV`.
+
 ## Arquivos
 
 | Arquivo | O que faz |

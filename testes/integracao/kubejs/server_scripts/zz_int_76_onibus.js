@@ -74,11 +74,11 @@ intSuite('onibus', c => {
       icCena(c.v.a).baja = false
       icManda(c.v.a, { a: 'baja' })
       c.v.q = { x: icCena(c.v.a).p[0], z: icCena(c.v.a).p[2] }
-      var t = clarGira(1, CLAR.TORRE[0], CLAR.TORRE[1]), g = Number(c.v.a.getYaw()) * 3.14159265 / 180, dx = C + t[0] + 0.5 - c.v.q.x, dz = K + t[1] + 0.5 - c.v.q.z
-      c.ok('acorda olhando para a torre', (-Math.sin(g) * dx + Math.cos(g) * dz) / Math.sqrt(dx * dx + dz * dz) > 0.98, c.v.a.getYaw())
+      var t = clarGira(1, CLARV.ALVOS[0][0], CLARV.ALVOS[0][1]), g = Number(c.v.a.getYaw()) * 3.14159265 / 180, dx = C + t[0] + 0.5 - c.v.q.x, dz = K + t[1] + 0.5 - c.v.q.z
+      c.ok('acorda olhando para a torre', (-Math.sin(g) * dx + Math.cos(g) * dz) / Math.sqrt(dx * dx + dz * dz) > 0.86, c.v.a.getYaw())
     }],
     [10, () => {
-      c.ok('acorda em Larkin, na marca dele', c.v.q !== undefined && Math.abs(c.v.q.x - X) + Math.abs(c.v.q.z - Z) > 1 && perto(c.v.a, c.v.q), c.v.a.getX() + ' ' + c.v.a.getZ())
+      c.ok('acorda em Larkin, no lugar dele', c.v.q !== undefined && Math.abs(c.v.q.x - X) + Math.abs(c.v.q.z - Z) > 1 && perto(c.v.a, c.v.q), c.v.a.getX() + ' ' + c.v.a.getZ())
       icManda(c.v.a, { a: 'fim', modo: 'vista' }); icManda(c.v.b, { a: 'fim', modo: 'vista' })
     }],
     // ---------- depois da descida não há mais nada para escolher ----------
