@@ -436,7 +436,7 @@ NetworkEvents.dataReceived(global.CINE.CANAL, event => {
   else if (a == 'abre') global.cineTarde(String(d.getString('v')) == 'tarde')
   else if (a == 'larkin' && CDES.t0 == 0) {
     CDES.sabe = true
-    if (n('no') == 0) CDES.real = { x: n('x'), y: n('y'), z: n('z'), g: n('g'), e: n('e'), i: n('i'), de: n('de'), desde: Date.now() }
+    if (n('no') == 0) CDES.real = { x: n('x'), y: n('y'), z: n('z'), g: n('g'), e: n('e'), i: n('i'), j: n('j'), fx: n('fx'), fz: n('fz'), de: n('de'), desde: Date.now() }
   }
 })
 // outro mundo: nada do anterior

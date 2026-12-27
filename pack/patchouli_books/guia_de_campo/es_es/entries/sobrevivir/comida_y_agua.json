@@ -15,7 +15,7 @@
     {
       "type": "patchouli:text",
       "title": "Cómo limpiarla",
-      "text": "$(li)1. $(l)Horno.$() Pon botellas de agua, o una cantimplora llena. El alto horno lo hace más rápido.$(br2)$(4)La fogata no sirve, aunque el libro de misiones diga que sí.$()"
+      "text": "$(li)1. $(l)Horno.$() Pon botellas de agua, o una cantimplora llena. El alto horno lo hace más rápido.$(br2)$(l)¿Todavía no tienes horno?$() Una fogata hierve hasta 4 botellas en 30 segundos. Las cantimploras, no."
     },
     {
       "type": "patchouli:text",

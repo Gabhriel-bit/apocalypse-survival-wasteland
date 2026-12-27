@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)O que acontece quando você morre$()$(li)$(l)Você acorda na sua cama.$() Se nunca dormiu numa, volta pra onde começou.$(li)$(l)Você mantém todos os corações.$() Morrer não tira nenhum."
+      "text": "$(l)O que acontece quando você morre$()$(li)$(l)Você acorda na sua cama.$() Se nunca dormiu numa, volta pra onde começou: num mundo novo, a praça de Larkin.$(li)$(l)Você mantém todos os corações.$() Morrer não tira nenhum."
     },
     {
       "type": "patchouli:text",

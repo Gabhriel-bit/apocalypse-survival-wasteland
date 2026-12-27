@@ -297,7 +297,7 @@ function cAbre(t, nome) {
   if (!CINEA.min) { cPideTodo(); if (!CINEA.c.fica) cMideLugar() }
   if (Client.screen != null) Client.setScreen(null)      // com outra tela aberta, o quadro seguinte cortaria a cena
   C.tela = cTela()
-  C.activa = true; CINEA.prepara = 0
+  C.activa = true; C.tapa = false; CINEA.prepara = 0
   if (CINEA.c.fica) Client.player.sendData(C.CANAL, { a: 'abriu' })       // até receber isto o servidor repete o pedido
   console.info('[Cine] empieza ' + CINEA.c.nome + ' en t=' + t.toFixed(2) + ' lugar=' + CINEA.livre.toFixed(2) + (CINEA.min ? ' (minima)' : ''))
 }
@@ -419,19 +419,27 @@ function cPrepara() {
 }
 ClientEvents.loggedIn(event => {
   if (global.CINE.activa) cLimpa()
-  CINEA.pend = null; CINEA.prepara = 0
+  CINEA.pend = null; CINEA.prepara = 0; global.CINE.tapa = true; CINEA.tapa = 0
   Client.player.sendData(global.CINE.CANAL, { a: 'listo' })
 })
 ClientEvents.loggedOut(event => {
   if (global.CINE.activa) { cLimpa(); console.info('[Cine] fin: desconexion') } else global.cineLibera()
-  CINEA.pend = null; CINEA.prepara = 0
+  CINEA.pend = null; CINEA.prepara = 0; global.CINE.tapa = false
 })
+// Tapa o mundo entre a carga e a primeira cena. Quem não tem cena recebe 'nada' ainda na tela de carga e não vê preto.
+// O servidor não respondeu em 5 segundos à vista: descobre, ninguém fica no escuro
+global.cineTapaPinta = g => {
+  if (CINEA.tapa == 0) CINEA.tapa = Date.now()
+  if (Date.now() - CINEA.tapa > 5000) { global.CINE.tapa = false; return }
+  g.fill(0, 0, g.guiWidth(), g.guiHeight(), 0xFF000000 | 0); g.flush()
+}
 NetworkEvents.dataReceived(global.CINE.CANAL, event => {
   var d = event.data, a = String(d.getString('a'))
   if (a == 'abre' && global.CINE.activa && CINEA.c.fica && CINEA.c.nome == String(d.getString('c'))) Client.player.sendData(global.CINE.CANAL, { a: 'abriu' })      // já está na tela
   else if (a == 'abre') CINEA.pend = { c: String(d.getString('c')), t0: Date.now() - Number(d.getDouble('t')) * 1000, max: Number(d.getDouble('max')) }
   else if (a == 'pulso') { if (global.CINE.activa) cAcerta(Number(d.getDouble('t'))) }
-  else if (a == 'espera') { CINEA.prepara = 1; CINEA.parejo = 0 }
+  else if (a == 'espera') { CINEA.prepara = 1; CINEA.parejo = 0; global.CINE.tapa = false }
+  else if (a == 'nada') global.CINE.tapa = false
 })
 // para os testes: congela a cena num segundo, mede
 global.cineDebug = v => { CINEA.debug = v }

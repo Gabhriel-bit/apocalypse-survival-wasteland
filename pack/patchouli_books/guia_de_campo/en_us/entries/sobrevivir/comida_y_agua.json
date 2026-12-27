@@ -15,7 +15,7 @@
     {
       "type": "patchouli:text",
       "title": "How to clean it",
-      "text": "$(li)1. $(l)Furnace.$() Put in water bottles, or a full canteen. A blast furnace does it faster.$(br2)$(4)A campfire doesn't work, even though the quest book says it does.$()"
+      "text": "$(li)1. $(l)Furnace.$() Put in water bottles, or a full canteen. A blast furnace does it faster.$(br2)$(l)No furnace yet?$() A campfire boils up to 4 bottles in 30 seconds. It can't clean a canteen."
     },
     {
       "type": "patchouli:text",

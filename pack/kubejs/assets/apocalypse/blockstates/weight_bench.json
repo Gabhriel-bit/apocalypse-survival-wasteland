@@ -1,0 +1,1 @@
+{"variants":{"facing=south":{"model":"apocalypse:block/weight_bench"},"facing=west":{"model":"apocalypse:block/weight_bench","y":90},"facing=north":{"model":"apocalypse:block/weight_bench","y":180},"facing=east":{"model":"apocalypse:block/weight_bench","y":270}}}

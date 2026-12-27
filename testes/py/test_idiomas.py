@@ -82,7 +82,54 @@ class Arquivos(unittest.TestCase):
         js = le(os.path.join(RAIZ, 'pack', 'kubejs', 'client_scripts', 'idiomas.js'))
         lista = re.findall(r"'(\w+)'", re.search(r'PACK: \[(.*?)\]', js, re.S)[1])
         a = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
-        self.assertEqual([n for n in os.listdir(a) if n.startswith('apocalypse') and os.path.exists(os.path.join(a, n, 'lang', 'en_us.json')) and n not in lista], [])
+        self.assertEqual([n for n in os.listdir(a) if any(os.path.exists(os.path.join(a, n, 'lang', i + '.json')) for i in ('en_us', 'es_es')) and n not in lista], [])
+
+    def test_trocar_de_idioma_recarrega_tudo(self):
+        """com a troca rápida do Chloride o KubeJS não roda de novo: quem escolhe es_ar no menu fica com o pack em inglês até reabrir o jogo"""
+        self.assertRegex(le(os.path.join(RAIZ, 'pack', 'config', 'chloride-client.toml')), r'(?m)^\s*fastLanguageReload = false$')
+
+    def test_nomes_dos_mods_nos_dois_idiomas(self):
+        """móveis e carros das ruas, enlatados e curativos: o que tem nome em português tem em espanhol, com os mesmos %s"""
+        for ns in ('doomsday_decoration', 'ftblibrary', 'legendarysurvivaloverhaul', 'mutantszombies', 'rationcraft'):
+            es, pt = (json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json'))) for i in ('es_es', 'pt_br'))
+            with self.subTest(ns):
+                self.assertEqual(sorted(set(es) ^ set(pt)), [])
+                self.assertEqual([k for k in es if not es[k].strip() or re.findall('%+s?', es[k]) != re.findall('%+s?', pt[k])], [])
+
+    def test_apotheosis_em_espanhol(self):
+        """prefixos do saque, gemas e avisos de chefe: o mod não tem espanhol; um "%" solto vira "Format error" """
+        es = json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', 'apotheosis', 'lang', 'es_es.json')))
+        for k in ('info.apotheosis.boss_spawn', 'affix.apotheosis:durable', 'affix.apotheosis:durable.suffix', 'rarity.apotheosis:mythic', 'socket.apotheosis.empty'):
+            self.assertTrue(es.get(k, '').strip(), k)
+        sufixos = [k for k in es if re.match(r'affix\.apotheosis:.*\.suffix$', k)]
+        self.assertTrue(sufixos)
+        self.assertEqual([k for k in sufixos if k[:-7] not in es], [])      # todo sufixo tem o prefixo do mesmo afixo
+        self.assertEqual([k for k, v in es.items() if not v.strip() or '%' in re.sub(r'%(?:\d+\$)?[sd]|%%', '', v)], [])
+        # o nome do objeto vem antes do prefixo: "Espada feroz", não "feroz Espada"
+        self.assertEqual(es['misc.apotheosis.affix_name.two'], '%2$s %1$s')
+
+    def test_cada_infectado_tem_um_nome_so(self):
+        """missão, história, amostra e aviso de morte dizem o mesmo nome que aparece em cima do infectado"""
+        a = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
+        ler = lambda i: {(n, k): v for n in os.listdir(a) if os.path.exists(os.path.join(a, n, 'lang', i + '.json')) for k, v in json.loads(le(os.path.join(a, n, 'lang', i + '.json'))).items()}
+        ingles = {'crawler': r'crawlers?', 'spitter': r'spitters?', 'blister_zombie': r'blister( zombies?)?', 'split_head_zombie': r'split heads?( zombies?)?', 'mutant_brute': r'mutant brutes?',
+                  'zombie_brute': r'(?<!mutant )(zombie )?brutes?', 'rotten_mutant': r'rotten mutants?', 'mutant_zombie': r'mutant zombies?'}
+        en = {c: v for c, v in ler('en_us').items() if c[0].startswith('apocalypse')}
+        for idioma in ('es_es', 'pt_br'):
+            t = ler(idioma)
+            for mob, padrao in ingles.items():
+                nome = t[('mutantszombies', 'entity.mutantszombies.' + mob)]
+                # plural: cada palavra pode ganhar -s ou -es, e zumbi/zombi, -s
+                certo = r'\b' + ' '.join(re.escape(p) + r'(?:e?s)?' for p in nome.split(' ')) + r'\b'
+                citam = [c for c, v in en.items() if re.search(r'\b(?:%s)\b' % padrao, v, re.I)]
+                with self.subTest(idioma + ' ' + mob):
+                    self.assertTrue(citam)
+                    self.assertEqual([c[1] for c in citam if not re.search(certo, t[c])], [])
+            with self.subTest(idioma + ' sem nome em inglês'):
+                self.assertEqual([c for c, v in t.items() if re.search(r'\b(?:%s)\b' % '|'.join(ingles.values()), v, re.I)], [])
+            for amostra, mob in {'rastejante': 'crawler', 'cuspidor': 'spitter', 'bolhoso': 'blister_zombie', 'cabeca_partida': 'split_head_zombie', 'brutamontes': 'zombie_brute'}.items():
+                self.assertIn(t[('mutantszombies', 'entity.mutantszombies.' + mob)], t[('kubejs', 'item.kubejs.amostra_' + amostra)])
+        self.assertEqual(ler('es_es')[('mutantmonsters', 'entity.mutantmonsters.mutant_zombie')], ler('es_es')[('mutantszombies', 'entity.mutantszombies.mutant_zombie')])
 
     def test_conferidor_dispara_cada_aviso(self):
         with contextlib.redirect_stdout(io.StringIO()):

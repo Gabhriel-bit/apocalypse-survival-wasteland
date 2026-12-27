@@ -23,5 +23,18 @@
  "hud.apocalypse.flashlight.key": "On your belt: tap N to switch it.",
  "hud.apocalypse.belt.2": "In the Belt slot: +2 device slots.",
  "hud.apocalypse.belt.4": "In the Belt slot: +4 device slots.",
+ "hud.apocalypse.body": "Your things are still out there",
+ "hud.apocalypse.body.far": "About %1$s blocks %2$s",
+ "hud.apocalypse.body.near": "Very close now",
+ "hud.apocalypse.body.other": "Not in this world",
+ "hud.apocalypse.body.key": "Hold %s to see this again",
+ "hud.apocalypse.body.n": "north",
+ "hud.apocalypse.body.ne": "northeast",
+ "hud.apocalypse.body.e": "east",
+ "hud.apocalypse.body.se": "southeast",
+ "hud.apocalypse.body.s": "south",
+ "hud.apocalypse.body.sw": "southwest",
+ "hud.apocalypse.body.w": "west",
+ "hud.apocalypse.body.nw": "northwest",
  "hud.apocalypse.level": "Lv %s"
 }
