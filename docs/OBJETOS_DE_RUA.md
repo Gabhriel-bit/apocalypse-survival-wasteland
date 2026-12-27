@@ -16,6 +16,19 @@ guardados e sem trabalho por tick, para as ruas das cidades não ficarem vazias.
 
 Testes: `testes/py/test_objetos_de_rua.py` e a suíte `rua` em `testes/integracao/kubejs/server_scripts/zz_int_66_rua.js`.
 
+## Trem de carga parado
+
+O lugar dos textos `apocalypse.place.train.*`: uma locomotiva e dez vagões, com os números 1, 30, 31, 32 e 80 pintados. As mantas
+estão nos vagões 31 e 32, e o bilhete do maquinista, colado na cabine: clicar nele entrega o livro, uma vez por jogador que não o tenha.
+
+- Uma plantilha por vagão: `pack/kubejs/data/apocalypse/structures/freight/car_<n>.nbt`, de 9 x 9 e o comprimento da lista
+  `global.TREM_DE_CARGA` (`server_scripts/a_carguero_datos.js`). Somam 204 blocos.
+- A via corre em z por x = 4, na camada y 0. As plantilhas não trazem trilho nem chão e deixam a célula do trilho livre.
+- Um degrau da via cai entre dois vagões, nunca no meio de um.
+- Blocos: `startup_scripts/trem_de_carga.js`. Bilhete: `server_scripts/nota_maquinista.js`.
+
+Testes: `testes/py/test_trem_de_carga.py` e `testes/unit/nota_maquinista.test.js`.
+
 ## Nas ruas
 
 As 208 peças retas do Lost Cities (`pack/kubejs/data/apocalypse/lostcities/parts/street/*_straight_*`) levam os objetos: um fechamento
