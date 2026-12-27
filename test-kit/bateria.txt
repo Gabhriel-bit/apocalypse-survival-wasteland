@@ -35,6 +35,10 @@ log: SELFTEST (OK|FAIL) .*\(fornos\) | 90
 kubejs custom_command apoc_selftest_carne
 log: SELFTEST (OK|FAIL) .*\(carne\) | 150
 
+# --- morte de quem está infectado: tudo no corpo do Corpse, sem zumbi levando os itens (~1 s)
+kubejs custom_command apoc_selftest_infeccao
+log: SELFTEST (OK|FAIL) .*\(infeccao\) | 60
+
 # --- Iron Furnaces: os 9 níveis fundindo os minérios do pack, com o tempo medido com e sem Speed (~13 s)
 kubejs custom_command apoc_selftest_fornos_niveis
 log: SELFTEST (OK|FAIL) .*\(fornos_niveis\) | 90

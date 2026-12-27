@@ -17,6 +17,8 @@ function vlSuave(a, nx, nz, r) {
 // cola de tareas: una tarea devuelve false si le falta; 'luego' mete tareas justo después de la actual
 function vlCola() {
   var q = [], va = 0, c = { va: () => va, luego: l => { q = l.concat(q) }, quedan: () => q.length, paso: () => { if (!q.length) return false; var f = q.shift(); if (f() === false) q.unshift(f); return true } }
+  // para lo que suma pero no es imprescindible: si algo falla se avisa y se sigue sin eso. Cuida también las tareas que esa tarea agregue
+  c.cuida = (que, f) => () => { var de = c.luego, r; c.luego = l => { de(l.map(q => c.cuida(que, q))) }; try { r = f() } catch (e) { r = true; console.error('[Apocalypse] valle: ' + que + ' falló y se saltea. ' + e) } finally { c.luego = de } return r }
   c.partes = (n, trozo, f, fin) => { var i = 0; return () => { var h = Math.min(n, i + trozo); for (; i < h; i++) f(i); va = i / n; if (i < n) return false; if (fin) fin(); return true } }
   return c
 }
@@ -119,12 +121,49 @@ function vlCruzaMar(g, p) {
   for (i = 0; i < p.length - 1; i++) { d = vlDist(p[i], p[i + 1]); n = Math.max(1, Math.round(d / g.paso)); for (k = 0; k < n; k++) { seg = g.agua[vlIndice(g, p[i][0] + (p[i + 1][0] - p[i][0]) * k / n, p[i][1] + (p[i + 1][1] - p[i][1]) * k / n)] > 0 ? seg + d / n : 0; if (seg > 480) return true } }
   return false
 }
+// ---------- dentro de una ciudad ----------
+// La ruta se traza por el terreno, pero en una ciudad ya hay calles: ahí la línea del papel sigue las verdaderas. g.calle(cx, cz): 0 no es calle, 1 calle, 2 avenida; sin plano de calles no se toca nada.
+// he.calle: las calles que ya usa otra ruta, que valen la mitad para que las dos vayan juntas
+function vlCallesP(C, g, c, he, fin) {
+  if (!g.calle || c.length < 2) { fin(c); return }
+  var en = p => g.ciudad[vlIndice(g, p[0], p[1])] > 0, sirve = (x, z) => en([x * 16 + 8, z * 16 + 8]) && g.calle(x, z), o = [], i = 0, j, tr = [], u = he.calle = he.calle || {}
+  while (i < c.length) { j = i; while (j + 1 < c.length && en(c[j + 1]) == en(c[i])) j++; tr.push([en(c[i]), c.slice(i, j + 1)]); i = j + 1 }
+  // la calle más cercana a un punto, hasta 4 chunks
+  var cerca = p => { var x = Math.floor(p[0] / 16), z = Math.floor(p[1] / 16), a, b, d, m = 1e9, r = null; for (a = -4; a <= 4; a++) for (b = -4; b <= 4; b++) { d = vlDist([(x + a) * 16 + 8, (z + b) * 16 + 8], p); if (d < m && sirve(x + a, z + b)) { m = d; r = [x + a, z + b] } } return r }
+  C.luego(tr.map((t, n) => () => {
+    var p = t[1], a, b; if (!t[0]) { o = o.concat(p); return }
+    // por donde entra y por donde sale: medido desde el borde, para que la ruta del campo llegue hasta la primera calle
+    a = cerca(n ? [(p[0][0] + tr[n - 1][1][tr[n - 1][1].length - 1][0]) / 2, (p[0][1] + tr[n - 1][1][tr[n - 1][1].length - 1][1]) / 2] : p[0]) || cerca(p[0]); b = cerca(n < tr.length - 1 ? [(p[p.length - 1][0] + tr[n + 1][1][0][0]) / 2, (p[p.length - 1][1] + tr[n + 1][1][0][1]) / 2] : p[p.length - 1]) || cerca(p[p.length - 1])
+    if (!a || !b) { o = o.concat(p); return }
+    vlPorCalles(C, g, sirve, a, b, p, u, l => { o = o.concat(l || p) })
+  }).concat([() => { fin(o.filter((q, k) => !k || q[0] != o[k - 1][0] || q[1] != o[k - 1][1])) }]))
+}
+// de una calle a otra, de chunk en chunk. Prefiere avenidas, no doblar y no apartarse de la línea que ya había. Devuelve el medio de la calzada cada dos chunks y en cada esquina, o null si no se llega
+function vlPorCalles(C, g, sirve, a, b, p, u, fin) {
+  var q = [[0, a[0], a[1], -1]], G = {}, de = {}, ya = {}, f = null, cl = (x, z, d) => x + ',' + z + ',' + d, D = [[1, 0], [-1, 0], [0, 1], [0, -1]], n = 0
+  var lejos = (x, z) => { var m = 1e9, i, d; for (i = 0; i < p.length; i += 2) { d = Math.abs(p[i][0] - x * 16 - 8) + Math.abs(p[i][1] - z * 16 - 8); if (d < m) m = d } return m / 16 }
+  var mete = e => { var i = q.length, h, t; q.push(e); while (i > 0) { h = (i - 1) >> 1; if (q[h][0] <= q[i][0]) break; t = q[h]; q[h] = q[i]; q[i] = t; i = h } }
+  var saca = () => { var r = q[0], z = q.pop(), i = 0, h; if (q.length) { q[0] = z; for (;;) { h = 2 * i + 1; if (h >= q.length) break; if (h + 1 < q.length && q[h + 1][0] < q[h][0]) h++; if (q[i][0] <= q[h][0]) break; z = q[i]; q[i] = q[h]; q[h] = z; i = h } } return r }
+  C.luego([() => {
+    for (var m = 0; m < 6; m++) {
+      if (!q.length || n++ > 6000) return true
+      var e = saca(), k = cl(e[1], e[2], e[3]), d, x, z, s, w, v; if (ya[k]) continue; ya[k] = 1; if (e[1] == b[0] && e[2] == b[1]) { f = k; return true }
+      for (d = 0; d < 4; d++) { x = e[1] + D[d][0]; z = e[2] + D[d][1]; v = cl(x, z, d); if (ya[v]) continue; s = sirve(x, z); if (!s) continue; w = e[0] + (s == 2 ? 1 : 1.25) * (u[x + ',' + z] ? 0.5 : 1) * (1 + 0.12 * lejos(x, z)) + (e[3] >= 0 && e[3] != d ? 2 : 0); if (G[v] === undefined || w < G[v]) { G[v] = w; de[v] = k; mete([w, x, z, d]) } }
+    }
+    return false
+  }, () => {
+    var l = [], o = [], i, k, t; if (!f) { fin(null); return }
+    for (k = f; k !== undefined; k = de[k]) { t = k.split(','); l.push([Number(t[0]), Number(t[1])]) } l.reverse(); l.forEach(t => { u[t[0] + ',' + t[1]] = 1 })
+    for (i = 0; i < l.length; i++) if (i == 0 || i == l.length - 1 || i % 2 == 0 || l[i + 1][0] - l[i][0] != l[i][0] - l[i - 1][0] || l[i + 1][1] - l[i][1] != l[i][1] - l[i - 1][1]) o.push([l[i][0] * 16 + 8, l[i][1] * 16 + 8])
+    fin(o)
+  }])
+}
 function vlCaminosP(C, g, P, ag, fin) {
   var t = vlTerreno(g, ag), r = [], he = {}, o = P.pueblos, nodos = VL_CLAVE.concat(['haven']).map(k => o[k])
-  var l = VL_CLAVE.map(k => ['haven', k]).concat(VL_CLAVE.map((k, i) => [k, VL_CLAVE[(i + 1) % 4]])).map(q => () => vlRutaP(C, t, o[q[0]], o[q[1]], null, c => { c = vlPega(he, c, 130); r.push({ t: 0, p: c, a: q[0], b: q[1] }); vlAnota(he, c); vlAbarata(t, c) }))
-  P.menores.forEach((q, i) => { l.push(() => { var b = nodos[0]; nodos.forEach(n => { if (vlDist(n, q) < vlDist(b, q)) b = n }); vlRutaP(C, t, q, b, he, c => { if (vlCruzaMar(g, c)) return; r.push({ t: i < 9 ? 1 : 2, p: c, a: 'm' + i }); vlAnota(he, c); nodos.push(q) }) }) })
-  P.menores.slice(0, 8).forEach(q => { var ex = Math.abs(q[0]) / -g.x0, ez = Math.abs(q[1]) / -g.z0; if (Math.max(ex, ez) < 0.6) return; var f = ex > ez ? [q[0] > 0 ? -g.x0 : g.x0, q[1]] : [q[0], q[1] > 0 ? -g.z0 : g.z0]; l.push(() => vlRutaP(C, t, q, f, null, c => { if (!vlCruzaMar(g, c)) r.push({ t: 2, p: c }) })) })
-  l.push(() => fin(r)); C.luego(l)
+  var l = VL_CLAVE.map(k => ['haven', k]).concat(VL_CLAVE.map((k, i) => [k, VL_CLAVE[(i + 1) % 4]])).map(q => () => vlRutaP(C, t, o[q[0]], o[q[1]], null, c => { vlCallesP(C, g, vlPega(he, c, 130), he, c => { r.push({ t: 0, p: c, a: q[0], b: q[1] }); vlAnota(he, c); vlAbarata(t, c) }) }))
+  P.menores.forEach((q, i) => { l.push(() => { var b = nodos[0]; nodos.forEach(n => { if (vlDist(n, q) < vlDist(b, q)) b = n }); vlRutaP(C, t, q, b, he, c => { if (vlCruzaMar(g, c)) return; vlCallesP(C, g, c, he, c => { r.push({ t: i < 9 ? 1 : 2, p: c, a: 'm' + i }); vlAnota(he, c); nodos.push(q) }) }) }) })
+  P.menores.slice(0, 8).forEach(q => { var ex = Math.abs(q[0]) / -g.x0, ez = Math.abs(q[1]) / -g.z0; if (Math.max(ex, ez) < 0.6) return; var f = ex > ez ? [q[0] > 0 ? -g.x0 : g.x0, q[1]] : [q[0], q[1] > 0 ? -g.z0 : g.z0]; l.push(() => vlRutaP(C, t, q, f, null, c => { if (!vlCruzaMar(g, c)) vlCallesP(C, g, c, he, c => { r.push({ t: 2, p: c }) }) })) })
+  l.push(() => { if (he.calle) g.usadas = he.calle; fin(r) }); C.luego(l)
 }
 // ---------- qué hay en cada lugar ----------
 // historia: [{ id, que, pueblo, dist, ruta, agua, alto, llano }]; cada pueblo menor recibe dos servicios, así ningún nombre queda vacío
@@ -213,12 +252,14 @@ function vlHaz(g, inicio, historia, nMenores) {
 function vlTodo(g, inicio, historia, nMenores) { var h = vlHaz(g, inicio, historia, nMenores); while (h.paso()) {} return h.r }
 // Lo que el ejército imprimió encima de su hoja. También se construye (valle_ruta.js): una valla en el cordón, un puesto donde la ruta 9 lo cruza y señales a lo largo de la evacuación.
 // controles: [x, z, dx, dz] con la dirección de la ruta; señales, igual; puentes: el medio de cada tramo de la ruta 9 sobre agua
-function vlSobre(P, cam, g) {
+// De a pocos puntos por paso, como todo el cálculo: de una vez eran más de 100 ms seguidos
+function vlSobre(P, cam, g) { var C = vlCola(), r; vlSobreP(C, P, cam, g, o => { r = o }); while (C.paso()) {} return r }
+function vlSobreP(C, P, cam, g, fin) {
   var DP = 6.28318530717958, c = P.haven, r = ['mills', 'landing', 'gap', 'ridge'].map(n => { var x = P[n][0] - c[0], z = P[n][1] - c[1]; return [Math.atan2(z, x), Math.sqrt(x * x + z * z) * 0.76] }), co = [], ev = [], pu = [], con = [], sen = [], pte = [], i, t, s, w, R
   for (i = 0; i <= 72; i++) { t = i / 72 * DP; s = 0; w = 0; r.forEach(q => { var a = t - q[0]; a -= DP * Math.round(a / DP); var v = Math.exp(-a * a / 0.5) + 1e-6; s += v * q[1]; w += v }); R = s / w * (1 + 0.05 * Math.sin(3 * t + 1)); co.push([Math.round(Math.max(-4650, Math.min(4650, c[0] + R * Math.cos(t)))), Math.round(Math.max(-3060, Math.min(3060, c[1] + R * Math.sin(t))))]) }
+  var mi = []; for (i = 0; i < 72; i++) mi.push([(co[i][0] + co[i + 1][0]) / 2, (co[i][1] + co[i + 1][1]) / 2])
   var campo = p => { for (var a = -32; a <= 32; a += 32) for (var b = -32; b <= 32; b += 32) { var n = vlIndice(g, p[0] + a, p[1] + b); if (g.agua[n] || g.ciudad[n]) return false } return true }, rumbo = (p, i) => { var a = p[Math.max(0, i - 3)], b = p[Math.min(p.length - 1, i + 3)], L = vlDist(a, b) || 1; return [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }
-  cam.forEach(q => {
-    if (q.t != 0) return
+  C.luego(cam.filter(q => q.t == 0).map(q => () => {
     var p = q.p, n = p.length, i, k, d, u, m = 60, me = -1, mojado = -1
     if (q.a == 'haven' && q.b == 'gap') {
       for (i = Math.floor(n * 0.2); i < n * 0.62; i += 9) { u = rumbo(p, i); ev.push([Math.round(p[i][0] + 130 * u[1]), Math.round(p[i][1] - 130 * u[0])]) }
@@ -226,10 +267,10 @@ function vlSobre(P, cam, g) {
       if (ev.length > 1) { var a = ev[ev.length - 2], b = ev[ev.length - 1], an = Math.atan2(b[1] - a[1], b[0] - a[0]); pu = [-2.6, 2.6].map(v => [[b[0] + 40 * Math.cos(an), b[1] + 40 * Math.sin(an)], [b[0] + 125 * Math.cos(an + v), b[1] + 125 * Math.sin(an + v)]]) }
     }
     // el cruce con el cordón, corrido hasta 300 bloques por la misma ruta si ahí hay agua o ciudad: un puesto necesita tierra
-    for (i = 0; i < n; i++) for (k = 0; k < 72; k++) { d = Math.min(vlDist(co[k], p[i]), vlDist([(co[k][0] + co[k + 1][0]) / 2, (co[k][1] + co[k + 1][1]) / 2], p[i])); if (d < m) { m = d; me = i } }
+    C.luego([C.partes(n, 4, j => { for (var h = 0; h < 72; h++) { var e = Math.min(vlDist(co[h], p[j]), vlDist(mi[h], p[j])); if (e < m) { m = e; me = j } } }, () => {
     if (me >= 0) { for (k = 0; k < 2 * n; k++) { i = me + (k & 1 ? -1 : 1) * ((k + 1) >> 1); if (i > 1 && i < n - 2 && vlDist(p[i], p[me]) < 300 && campo(p[i])) break } if (k < 2 * n && con.length < 6 && con.every(c => vlDist(c, p[i]) > 400)) { u = rumbo(p, i); con.push([Math.round(p[i][0]), Math.round(p[i][1]), u[0], u[1]]) } }
     for (i = 0; i <= n; i++) { d = i < n && g.agua[vlIndice(g, p[i][0], p[i][1])]; if (d && mojado < 0) mojado = i; if (!d && mojado >= 0) { k = (mojado + i - 1) >> 1; if (vlDist(p[mojado], p[Math.max(mojado, i - 1)]) > 40 && pte.every(c => vlDist(c, p[k]) > 90)) pte.push([Math.round(p[k][0]), Math.round(p[k][1]), Math.round(vlDist(p[mojado], p[i - 1]))]); mojado = -1 } }
-  })
-  return { cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }
+    })])
+  }).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
 }
-if (typeof module !== 'undefined') module.exports = { vlSobre: vlSobre, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
+if (typeof module !== 'undefined') module.exports = { vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }

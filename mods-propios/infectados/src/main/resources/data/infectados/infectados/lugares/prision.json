@@ -1,0 +1,11 @@
+{
+  "estructuras": [
+    "nolandoapocalypse:prison"
+  ],
+  "oficios": {
+    "policia": 4,
+    "sujeto": 5,
+    "cocina": 1
+  },
+  "resto": 0.1
+}

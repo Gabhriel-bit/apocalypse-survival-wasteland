@@ -69,17 +69,19 @@ ServerEvents.recipes(event => {
   // Ingrediente e resultado com GunId: o item tacz:modern_kinetic_gun puro não tem modelo e aparecia roxo e
   // preto no JEI. A entrada aceita qualquer arma do pack (global.APOC_ARMAS, gerado em tiers_armas.js); o
   // resultado de exibição é uma Glock 17, mas o real é a própria arma da grade (modifyResult abaixo).
+  // As armas retiradas do pack têm a mesma receita à parte (apocalypse:revestimento/retiradas_*), escondida do JEI.
   const ARMAS = global.APOC_ARMAS || []
-  const armaQualquer = ARMAS.length > 0
-    ? Ingredient.of(ARMAS.map(id => Item.of('tacz:modern_kinetic_gun', { GunId: id }).weakNBT()))
+  const RETIRADAS = global.APOC_ARMAS_RETIRADAS || []
+  const entradaArmas = lista => lista.length > 0
+    ? Ingredient.of(lista.map(id => Item.of('tacz:modern_kinetic_gun', { GunId: id }).weakNBT()))
     : 'tacz:modern_kinetic_gun'
   if (ARMAS.length == 0) console.warn('[Apocalypse] global.APOC_ARMAS vazio: receita de revestimento sem GunId no JEI')
   const armaRevestidaExemplo = Item.of('tacz:modern_kinetic_gun', {
     GunId: 'tacz:glock_17', GunFireMode: 'SEMI',
     display: { Lore: [JSON.stringify({ text: 'The gun in the grid, coated (' + COATING_SHOTS + ' rounds)', color: 'dark_purple', italic: false })] }
   })
-  ;['minecraft:potion', 'minecraft:splash_potion', 'minecraft:lingering_potion'].forEach((pot, i) => {
-    event.shapeless(armaRevestidaExemplo, [armaQualquer, pot])
+  const revestir = (entrada, prefixo) => ['minecraft:potion', 'minecraft:splash_potion', 'minecraft:lingering_potion'].forEach((pot, i) => {
+    event.shapeless(armaRevestidaExemplo, [entrada, pot])
       .modifyResult((grid, result) => {
         const gun = grid.find('tacz:modern_kinetic_gun')
         const potion = grid.find(pot)
@@ -99,8 +101,10 @@ ServerEvents.recipes(event => {
         display.put('Lore', lore)
         return out
       })
-      .id('apocalypse:revestimento/' + ['potion', 'splash', 'lingering'][i])
+      .id('apocalypse:revestimento/' + prefixo + ['potion', 'splash', 'lingering'][i])
   })
+  revestir(entradaArmas(ARMAS), '')
+  if (RETIRADAS.length > 0) revestir(entradaArmas(RETIRADAS), 'retiradas_')
 
   // ---------- Mobs só zumbis: drops que vinham de aranhas passam a ter receita ----------
   // (fio, slime, pólvora e ossos já têm receitas no Create/IE/Mekanism; olho de aranha não tinha)

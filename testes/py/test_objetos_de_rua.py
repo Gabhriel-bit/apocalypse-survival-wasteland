@@ -65,6 +65,12 @@ class ObjetosDeRua(unittest.TestCase):
                 w, h = struct.unpack('>II', s.read(24)[16:24])
             self.assertTrue(w % 16 == 0 and h % 16 == 0 and max(w, h) <= 512, (f, w, h))
 
+    def test_noitem_nao_apaga_o_loot(self):
+        # no KubeJS, noItem() registra o bloco com a tabela vazia e o jogo nem lê o arquivo de loot; lootTable = null desfaz isso
+        for nome in ('objetos_de_rua.js', 'achados_de_estrada.js'):
+            s = le(KJ, 'startup_scripts', nome)
+            self.assertGreater(s.find('b.lootTable = null'), s.find('.noItem()'), nome)
+
     def test_loot_de_cada_bloco(self):
         for id in self.b:
             t = json.loads(le(KJ, 'data', 'apocalypse', 'loot_tables', 'blocks', id + '.json'))
@@ -72,8 +78,9 @@ class ObjetosDeRua(unittest.TestCase):
 
     def test_nomes_nos_tres_idiomas(self):
         ls = [json.loads(le(KJ, 'assets', 'apocalypse_objetos_de_rua', 'lang', l + '.json')) for l in ('en_us', 'es_es', 'pt_br')]
+        barraca = re.findall(r"^  c\('(\w+)'", le(KJ, 'startup_scripts', 'achados_de_estrada.js'), re.M)  # usa os mesmos arquivos de nomes
         for l in ls:
-            self.assertEqual(set(l), {'block.apocalypse.' + i for i in self.b})
+            self.assertEqual(set(l), {'block.apocalypse.' + i for i in list(self.b) + barraca})
             self.assertTrue(all(v.strip() for v in l.values()))
 
 
