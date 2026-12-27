@@ -1,1 +1,1 @@
-{"variants":{"":{"model":"apocalypse:block/worn/trash_heap"}}}
+{"variants":{"":[{"model":"apocalypse:block/worn/trash_heap"},{"model":"apocalypse:block/worn/trash_heap","y":90},{"model":"apocalypse:block/worn/trash_heap","y":180},{"model":"apocalypse:block/worn/trash_heap","y":270}]}}

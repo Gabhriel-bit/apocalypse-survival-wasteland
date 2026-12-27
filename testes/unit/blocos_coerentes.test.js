@@ -12,11 +12,13 @@ test('todo modelo e textura nosso que um deles cita existe', () => {
     const filhos = x => { if (x.parent) modelo(x.parent); Object.values(x.children || {}).forEach(filhos) }; filhos(d)
     Object.values(d.textures || {}).filter(t => t.startsWith('apocalypse:')).forEach(t => assert.ok(ha(K + 'textures/' + t.slice(11) + '.png'), id + ' -> ' + t))
   }
-  lista.forEach(l => { const d = le(l); if (d.variants) Object.values(d.variants).forEach(v => modelo(v.model)); else modelo(d.parent) })
+  lista.forEach(l => { const d = le(l); if (d.variants) Object.values(d.variants).flat().forEach(v => modelo(v.model)); else modelo(d.parent) })
   assert.equal(vistos.size, 5)
 })
 test('os blocos com frente giram para os quatro lados', () => {
   for (const b of ['first_aid_box', 'ammo_pile']) { const v = le(W + `nolandoapocalypse/blockstates/${b}.json`).variants; assert.deepEqual(['north', 'east', 'south', 'west'].map(f => v['facing=' + f].y || 0), [0, 90, 180, 270]) }
+  // montes de lixo juntos: sem o giro, o mesmo desenho se repete em cima
+  assert.deepEqual(le(W + 'radiotowers/blockstates/trashblock.json').variants[''].map(v => v.y || 0), [0, 90, 180, 270])
   assert.equal(Object.keys(le(W + 'car/blockstates/generator.json').variants).length, 8)
 })
 test('o reforçado do SecurityCraft usa o mesmo desenho do comum', () => {
