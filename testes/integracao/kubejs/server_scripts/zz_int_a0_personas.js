@@ -14,8 +14,9 @@ function ipFinge(c) {
 }
 function ipDevuelve(c) { PS.finge = null; delete PS.fingeHorda; Object.keys(c.v.lug).forEach(k => { PS.gente[k].lugar = c.v.lug[k][0] }); ipLimpio(c); intSai(c.server, 'ipana'); intSai(c.server, 'ipbeto') }
 function ipCasa(c) {
-  intPlataforma(c.server, IPX, IPY, IPZ, 34)
-  var r = t => c.server.runCommandSilent(t)
+  var r = t => c.server.runCommandSilent(t), y, a = (IPX - 48) + ' ', b = ' ' + (IPZ - 48) + ' ' + (IPX + 48) + ' ', z = ' ' + (IPZ + 48)
+  // un `fill` admite 32768 bloques: de a tres capas. Con uno solo no limpiaba nada y quedaban cosas de la suite anterior
+  r('forceload add ' + a + (IPZ - 48) + ' ' + (IPX + 48) + z); for (y = 0; y < 12; y += 3) r('fill ' + a + (IPY + y) + b + (IPY + y + 2) + z + ' air'); r('fill ' + a + (IPY - 1) + b + (IPY - 1) + z + ' stone')
   r('fill ' + (IPX - 6) + ' ' + (IPY + 4) + ' ' + (IPZ - 6) + ' ' + (IPX + 6) + ' ' + (IPY + 4) + ' ' + (IPZ + 6) + ' oak_planks')
   r('setblock ' + (IPX - 3) + ' ' + IPY + ' ' + (IPZ + 3) + ' red_bed[part=foot,facing=south]'); r('setblock ' + (IPX - 3) + ' ' + IPY + ' ' + (IPZ + 4) + ' red_bed[part=head,facing=south]')
   r('gamerule doMobSpawning false')
@@ -31,6 +32,15 @@ intSuite('personas', c => [
     c.ok('Odell bajo techo', !c.level.canSeeSky(e.blockPosition()), e.blockPosition()); c.igual('Ruth, herida', ipPose('ruth'), 'hurt')
     c.igual('no quedan costumbres de comerciante en Odell', e.goalSelector.getAvailableGoals().size(), 2)
   }],
+  // la gente de pie no asusta a nadie; un zombi cualquiera, sí
+  [0, () => { var e = PS.vivos.dace.e, r = 'execute in minecraft:overworld run summon minecraft:zombie ' + (e.x + 2) + ' ' + e.y + ' ' + e.z + ' '; c.server.runCommandSilent(r + '{NoAI:1b,Silent:1b,Tags:["apoc_standing"]}') }],
+  [60, () => {
+    var v = PS.vivos.dace, e = v.e; c.igual('hay una persona de pie al lado', intPerto(c.level, e.x, e.y, e.z, 12).filter(o => o.getTags().contains('apoc_standing')).length, 1)
+    c.igual('Dace no la toma por enemiga', psMonstruo(e, 10), null); c.igual('una sola meta de huir', e.goalSelector.getAvailableGoals().size(), 3)
+    c.server.runCommandSilent('execute in minecraft:overworld run summon minecraft:zombie ' + (e.x + 3) + ' ' + e.y + ' ' + e.z + ' {NoAI:1b,Silent:1b,Tags:["ip_malo"]}')
+  }],
+  [5, () => { var e = PS.vivos.dace.e; c.ok('del zombi común sí huye', psMonstruo(e, 10) != null); c.v.dl = intPerto(c.level, e.x, e.y, e.z, 16).filter(o => o.getTags().contains('ip_malo'))[0]; c.v.d0 = c.v.dl ? Number(e.distanceToEntitySqr(c.v.dl)) : -1 }],
+  [60, () => { var e = PS.vivos.dace.e; c.ok('y se aleja', c.v.dl && Number(e.distanceToEntitySqr(c.v.dl)) > c.v.d0, c.v.d0 + ' -> ' + (c.v.dl ? Number(e.distanceToEntitySqr(c.v.dl)) : '-')); intPerto(c.level, IPX, IPY, IPZ, 60).forEach(o => { if (o.isMonster()) o.discard() }) }],
   [5, () => { PS.habla(c.server, c.v.a, 'odell', false); c.igual('cuenta la charla', PS.dato(c.server, 'odell').p[String(c.v.a.uuid)].n, 1) }],
   [10, () => { c.igual('Odell atiende', ipPose('odell'), 'talk'); PS.habla(c.server, c.v.a, 'dace', false); c.ok('lo primero de Dace queda dicho', PS.dato(c.server, 'dace').p[String(c.v.a.uuid)].v['apocalypse.side.dace.first1'] !== undefined) }],
   [0, () => { intDia(c.server, 1, 15000) }],
@@ -47,7 +57,7 @@ intSuite('personas', c => [
   [60, () => { c.igual('y no vuelve', ipCuerpos(c, 'dace').length, 0) }],
   // seguir y quedarse a vivir
   [0, () => { PS.sigue(c.server, 'ruth', c.v.a); intLeva(c.v.a, IPX + 24, IPY, IPZ + 20) }],
-  [300, () => { var v = PS.vivos.ruth; c.ok('Ruth llega con el jugador', v && Math.sqrt(Number(v.e.distanceToSqr(c.v.a))) < 7, v ? Math.sqrt(Number(v.e.distanceToSqr(c.v.a))) : 'sin cuerpo'); delete PS.dato(c.server, 'ruth').herida; PS.vive(c.server, 'ruth', IPX + 24, IPY, IPZ + 20) }],
+  [300, () => { var v = PS.vivos.ruth; c.ok('Ruth llega con el jugador', v && Math.sqrt(Number(v.e.distanceToEntitySqr(c.v.a))) < 7, v ? Math.sqrt(Number(v.e.distanceToEntitySqr(c.v.a))) : 'sin cuerpo'); delete PS.dato(c.server, 'ruth').herida; PS.vive(c.server, 'ruth', IPX + 24, IPY, IPZ + 20) }],
   [40, () => { c.igual('vive donde quedó', PS.dato(c.server, 'ruth').l, 'hogar'); PS.guarda(c.server); c.v.txt = String(c.server.persistentData.getString('apoc_personas')); PS.d = null; c.igual('se guarda entero', JSON.stringify(PS.dato(c.server, 'ruth').hogar), JSON.stringify([IPX + 24, IPY, IPZ + 20])); c.ok('y el muerto sigue muerto', PS.dato(c.server, 'dace').m > 0) }],
   // lejos no hay cuerpos; al volver, uno de cada uno. Dos jugadores no duplican
   [0, () => { c.v.b = intBot(c.server, 'ipbeto', IPX + 10, IPY, IPZ - 12); intLeva(c.v.a, IPX + 600, IPY + 40, IPZ) }],

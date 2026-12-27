@@ -606,7 +606,7 @@ cap('referencia', 'Survival Manual', 'minecraft:book', 'referencia', 'How the pa
         ('armas', 'Gun tiers', 'T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier.', [C()], [XP(20)], {}),
         ('projetos', 'Blueprints', 'Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2).', [C()], [XP(20)], {}),
         ('mobs', 'Zombies only', 'In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse.', [C()], [XP(20)], {}),
-        ('clima', 'Weather and seasons', 'Storms and tornadoes (Weather2) are rare and do not rip up blocks. Serene Seasons changes the LSO temperature and the winter harvest.', [C()], [XP(20)], {}),
+        ('clima', 'Weather and seasons', 'Each season lasts 21 days: three hordes. It changes the temperature and the harvest. Rain soaks and chills you, but zombies hear 25% less, and 45% less in a thunderstorm. In winter it snows. Tornadoes are rare and do not rip up blocks.', [C()], [XP(20)], {}),
         ('furtividade', 'Noise and light', 'Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. The Caution / Noise / Light panel is off by default: it only shows up with the Caution Charm equipped in the Curios Charm slot (chapter 2).', [C()], [XP(20)], {}),
     ]),
 ])
@@ -696,7 +696,7 @@ def main():
 ''' % qid("file"))
     grupos = [('campanha', 'Campaign: Project Lazarus'), ('referencia', 'Reference')]
     open(os.path.join(out, 'chapter_groups.snbt'), 'w', encoding='utf-8', newline='\n').write(
-        '{\n\tchapter_groups: [\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
+        '{\n\tchapter_groups: [\n\t\t{ id: "5E7E57A9C41D2068", title: "Story" }\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
 
     # tabelas de recompensa
     for i, (nome, (titulo, itens)) in enumerate(TABELAS.items()):

@@ -12,10 +12,11 @@
 // Cenas de um só jogador: global.cineSolo(player, 'nome') pede e devolve false se ele já olha ou espera outra. Mesmas
 // regras de espera e proteção, sem relógio comum. Quem pede entrega o objeto por sua conta: pular dá no mesmo.
 // Cada cena se registra no seu arquivo: CINES.SOLO.nome = segundos (com tela), CINES.LIBRE.nome = player => true/false (sem tirar o controle).
+// CINES.JA.nome = player => true começa sem esperar que ele pouse ou saia do carro; CINES.FICA.nome = player => true enquanto não há limite de tempo.
 // The Last Watch espera a primeira meia-noite. Uma cena pode ir antes de todas (CINES.ANTES).
 // player.persistentData.apoc_cine: { personaje: id escolhido, opening: 1 = vista ou pulada, tentativas: vezes que começou e não terminou }
 
-const CINES = { PD: 'apoc_cine', DUR: 36, ENTRA: 21, SALA: 60, ESPERA: 200, PELEA: 100, GRACA: 100, CERCA: 16, NOVO: 1200, MAX: 2, PULSO: 40, FIRME: 240, SOLO: {}, LIBRE: {}, ORDEN: {}, ABRE: {}, RECIBE: {}, ANTES: null, NOCHE: 18000, s: {}, pend: {}, ini: 0, tick: 0 }
+const CINES = { PD: 'apoc_cine', DUR: 36, ENTRA: 21, SALA: 60, ESPERA: 200, PELEA: 100, GRACA: 100, CERCA: 16, NOVO: 1200, MAX: 2, PULSO: 40, FIRME: 240, SOLO: {}, LIBRE: {}, ORDEN: {}, ABRE: {}, RECIBE: {}, JA: {}, FICA: {}, ANTES: null, NOCHE: 18000, s: {}, pend: {}, ini: 0, tick: 0 }
 
 function cineDados(player) {
   var pd = player.persistentData
@@ -41,20 +42,21 @@ function cineTempo(player) { return cineSegundo() + Math.min(500, Number(player.
 // dá para tirar a visão dele sem colocá-lo em perigo?
 function cinePronto(p) {
   if (!p.isAlive() || p.isSpectator() || p.isPassenger() || p.isSleeping() || p.isOnFire() || p.isInLava()) return false
-  if (Number(p.hurtTime) > 0 || (p.getLastHurtByMob() != null && Number(p.tickCount) - Number(p.getLastHurtByMobTimestamp()) < CINES.PELEA)) return false
+  if (Number(p.hurtTime) > 0 || (p.getLastHurtByMob() != null && Number(p.age) - Number(p.getLastHurtByMobTimestamp()) < CINES.PELEA)) return false
   return p.onGround() || p.isInWater() || p.getAbilities().flying
 }
 // entra num mundo que já passou da primeira noite: não tem The Last Watch
 function cineTarde(p) { return Number(p.level.getDayTime()) >= 24000 }
+function cineAbre(p, cena) { p.sendData(global.CINE.CANAL, { a: 'abre', c: cena, t: 0, max: 10, v: cineTarde(p) ? 'tarde' : '' }) }
 function cineEntra(p) {
   var u = String(p.getUuid()), e = CINES.pend[u]
   delete CINES.pend[u]
-  var nuevo = String(cineDados(p).getString('personaje')) == ''
+  var nuevo = global.cineFalta ? global.cineFalta(p) : String(cineDados(p).getString('personaje')) == ''
   if (!e.repete) { var d = cineDados(p); d.putInt('tentativas', Number(d.getInt('tentativas')) + 1) }
-  CINES.s[u] = { fin: false, cena: e.cena, lim: CINES.tick + ((e.cena ? CINES.SOLO[e.cena] : CINES.DUR) + 12) * 20, repete: e.repete, vuelve: e.vuelve === true, nuevo: nuevo, dim: String(p.level.dimension), p: [Number(p.getX()), Number(p.getY()), Number(p.getZ())] }
+  CINES.s[u] = { fin: false, desde: CINES.tick, abriu: false, cena: e.cena, lim: CINES.tick + ((e.cena ? CINES.SOLO[e.cena] : CINES.DUR) + 12) * 20, repete: e.repete, vuelve: e.vuelve === true, nuevo: nuevo, dim: String(p.level.dimension), p: [Number(p.getX()), Number(p.getY()), Number(p.getZ())] }
   cineConta()
   if (CINES.ABRE[e.cena]) CINES.ABRE[e.cena](p)
-  if (e.cena) { p.sendData(global.CINE.CANAL, { a: 'abre', c: e.cena, t: 0, max: 10, v: cineTarde(p) ? 'tarde' : '' }); console.info('[Cine] ' + p.getUsername() + ' ve ' + e.cena); return }
+  if (e.cena) { cineAbre(p, e.cena); console.info('[Cine] ' + p.getUsername() + ' ve ' + e.cena); return }
   p.sendData(global.CINE.CANAL, { a: 'abre', c: '', t: cineTempo(p), max: CINES.ENTRA + 1 })
   console.info('[Cine] ' + p.getUsername() + ' entra en t=' + cineSegundo().toFixed(2) + (e.repete ? ' (a pedido)' : ''))
 }
@@ -74,18 +76,27 @@ function cineTermina(p, modo) {
 }
 function cinePede(p, repete) { CINES.pend[String(p.getUuid())] = { repete: repete, desde: CINES.tick, firme: repete } }
 
-// o que o cliente manda. a: listo (entrou e carregou), firme (corre parelho), fim (modo), e o que cada cena acrescentar em CINES.RECIBE
+// o que o cliente manda. a: listo (entrou e carregou), firme (corre parelho), abriu (a cena está na tela dele), fim (modo), e o que cada cena acrescentar em CINES.RECIBE
+// quem chegou novo fica anotado: o tempo parado no ônibus também conta como jogado, e ele voltaria como se fosse de um mundo antigo
+function cineMarca(p) {
+  var d = cineDados(p), n = Number(d.getInt('tentativas'))
+  if (Number(d.getInt('novo')) == 0 && Number(p.stats.getPlayTime()) <= CINES.NOVO) d.putInt('novo', 1)
+  if (Number(d.getInt('opening')) == 0 && (n >= CINES.MAX || (n == 0 && Number(d.getInt('novo')) == 0))) d.putInt('opening', 1)
+  return d
+}
 function cineRecibe(p, dados) {
   var a = String(dados.getString('a'))
   if (a == 'listo') {
-    var d = cineDados(p), n = Number(d.getInt('tentativas'))
-    if (Number(d.getInt('opening')) == 0 && (n >= CINES.MAX || (n == 0 && Number(p.stats.getPlayTime()) > CINES.NOVO))) d.putInt('opening', 1)
+    var d = cineMarca(p), m = CINES.s[String(p.getUuid())]
+    // o servidor começou antes de ele avisar que carregou: o pedido pode ter se perdido na carga, manda de novo
+    if (m !== undefined && !m.fin) { if (m.cena && !m.abriu) { if (CINES.ABRE[m.cena]) CINES.ABRE[m.cena](p); cineAbre(p, m.cena) } return }
     if (!CINES.SOLO.bus && cineTarde(p)) d.putInt('opening', 1)          // quem chega outro dia não vê a primeira noite
     // CINES.ANTES diz que cena vai antes de todas, ou null
     var antes = CINES.ANTES ? CINES.ANTES(p, d) : null
     if (antes != null) { CINES.pend[String(p.getUuid())] = { cena: antes, repete: true, desde: CINES.tick, firme: true }; return }
     if (Number(d.getInt('opening')) == 0) { cinePede(p, false); CINES.pend[String(p.getUuid())].noche = true; p.sendData(global.CINE.CANAL, { a: 'espera' }) } else p.sendData(global.CINE.CANAL, { a: 'nada' })
   } else if (a == 'firme') { var e = CINES.pend[String(p.getUuid())]; if (e !== undefined) e.firme = true }     // o jogo dele já corre parelho e tem tudo carregado
+  else if (a == 'abriu') { var s = CINES.s[String(p.getUuid())]; if (s !== undefined) s.abriu = true }
   else if (a == 'fim') cineTermina(p, String(dados.getString('modo')))
   else if (CINES.RECIBE[a]) CINES.RECIBE[a](p, dados)
 }
@@ -100,7 +111,7 @@ function cineSala(server) {
     var p = server.getPlayerList().getPlayer($CineUUID.fromString(u))
     if (p == null) { delete CINES.pend[u]; return }
     var e = CINES.pend[u], hace = CINES.tick - e.desde
-    if (e.cena) { if (cinePronto(p)) cineEntra(p); return }
+    if (e.cena) { if (cinePronto(p) || (CINES.JA[e.cena] && CINES.JA[e.cena](p))) cineEntra(p); return }
     // a primeira meia-noite: antes dessa hora continua jogando e não conta para a espera dos outros
     if (e.noche && Number(p.level.getDayTime()) % 24000 < CINES.NOCHE) { e.desde = CINES.tick; return }
     todos++
@@ -132,6 +143,11 @@ function cineCuida(server) {
   Object.keys(CINES.s).forEach(u => {
     var m = CINES.s[u], p = server.getPlayerList().getPlayer($CineUUID.fromString(u))
     if (p == null) { delete CINES.s[u]; cineConta(); return }
+    // sem limite: o relógio só anda quando deixa de valer. Se o cliente ainda não a abriu, o pedido se repete a cada 10 segundos
+    if (!m.fin && CINES.FICA[m.cena] && CINES.FICA[m.cena](p)) {
+      m.lim = CINES.tick + CINES.ESPERA * 20
+      if (!m.abriu && (CINES.tick - m.desde) % 200 == 199) cineAbre(p, m.cena)
+    }
     if (CINES.tick > m.lim) {
       if (!m.fin) cineTermina(p, 'sin respuesta')
       else { delete CINES.s[u]; cineConta() }
@@ -140,7 +156,7 @@ function cineCuida(server) {
     // foi levado a outra dimensão ou morreu (/kill, o vazio): o lugar guardado já não serve, devolvê-lo ali poderia enterrá-lo
     if (!m.fin && (!p.isAlive() || String(p.level.dimension) != m.dim)) { m.vuelta = null; cineTermina(p, 'dimension'); return }
     // o dano é cortado em LivingAttackEvent, mas há mods que põem fogo sem passar por ali
-    if (p.isOnFire()) p.clearFire()
+    if (p.isOnFire()) p.extinguish()
     if (CINES.tick % 10 == 0) cineAparta(p)
     if (m.fin) return
     // ninguém o empurra nem a água o leva; se quebram o chão ele cai, e a queda não machuca

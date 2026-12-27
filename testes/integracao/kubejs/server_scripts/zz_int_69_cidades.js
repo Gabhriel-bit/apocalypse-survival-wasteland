@@ -26,7 +26,8 @@ intSuite('cidades', c => [
     c.server.runCommandSilent('setblock 0 202 1 doomsday_decoration:mirror[facing=south]')
   }],
   [40, () => {
-    for (var i = -2, n = 0; i < 3; i++) if (String(c.level.getBlock(i, 200, -4).id) == 'create:track') n++
+    var n = 0, i      // no Rhino, o var do cabeçalho de um for não existe depois do laço
+    for (i = -2; i < 3; i++) if (String(c.level.getBlock(i, 200, -4).id) == 'create:track') n++
     c.igual('o trilho posto pelo prédio fica no lugar', n, 5)
     var q = global.cuartoDe(c.level, 0, 202, 1)
     c.igual('fora de um prédio público, é casa', q.lugar, 'hogar')
