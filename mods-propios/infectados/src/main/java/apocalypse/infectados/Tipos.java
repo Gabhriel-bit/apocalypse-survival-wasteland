@@ -45,10 +45,15 @@ public final class Tipos {
     private static Tipo conOficio(Tipo t, String o) { return new Tipo(t.id, o, t.escala, t.espina, t.cabeza, t.hombro, t.codo, t.abre, t.tiembla, t.tieso); }
 
     /** Golpes de Mutants and Zombies, en ticks: {cuando cae el daño, cuanto dura, brazos: 1 los dos, 4 solo el derecho}. Son los del mob; aca solo se dibujan. */
-    private static final Map<String, int[]> GOLPES = Map.of("_blister_zombie", new int[]{5, 12, 4}, "_split_head_zombie", new int[]{4, 12, 4}, "_zombie_brute", new int[]{9, 16, 1}, "_mutant_brute", new int[]{13, 30, 1}, "_rotten_mutant", new int[]{18, 26, 1}, "_mutante", new int[]{4, 11, 4}, "_crawler", new int[]{4, 12, 4});
+    private static final Map<String, int[]> GOLPES = Map.of("_blister_zombie", new int[]{5, 12, 4}, "_split_head_zombie", new int[]{4, 12, 4}, "_zombie_brute", new int[]{9, 16, 1}, "_mutant_brute", new int[]{13, 30, 1}, "_rotten_mutant", new int[]{18, 26, 1}, "_mutante", new int[]{4, 11, 4}, "_crawler", new int[]{4, 12, 4}, "_spitter", new int[]{10, 20, 1});
     public static int[] golpe(String oficio) { return GOLPES.get(oficio); }
     /** Brazos a la altura justa en cada momento del golpe: arriba antes, abajo en el tick del daño. avance: 0 a 1, negativo si no esta pegando. */
     public static float[] golpe(int[] g, float avance) { float t = avance * g[1]; return golpazo(avance < 0 ? -1 : t, Math.max(g[0] * .6f, g[0] - 4), g[0], g[0] + (g[1] - g[0]) * .3f, g[1]); }
+    /**
+     * Escupida, en ticks. aire: desde que empezo a juntar aire, o -1 si no esta en eso (el mob tarda 10); despues: desde que escupio.
+     * Se echa atras mientras junta aire, tira la cabeza adelante cuando sale y vuelve. {peso, 1 atras a -1 adelante}
+     */
+    public static float[] escupe(float aire, float despues) { float t = aire >= 0 ? Math.min(aire, 10) : despues >= 0 ? 10 + despues : -1; return golpazo(t, 8.5f, 11.5f, 13, 20); }
     /** El que anda en cuatro patas y trepa paredes. */
     public static boolean rastrero(Tipo t) { return t != null && t.oficio.equals("_crawler"); }
 

@@ -110,7 +110,7 @@ final class RenderInfectado {
         if (g[0] == 4) { float alto = g[2]; if (t.oficio().equals("_split_head_zombie")) { alto = Math.min(alto, -.5f); p.gira(espina, 0, 16 * g[1] * Math.max(0, g[2])); } /* la cabeza abierta ocupa el lugar del brazo levantado */ p.gira(brazoD, g[1] * (-92 - 48 * alto), g[1] * 16 * g[2]); p.gira(anteD, g[1] * 10, 0); p.gira(espina, g[1] * (4 - 9 * g[2]), g[1] * 10 * g[2]); p.gira(pecho, g[1] * (3 - 7 * g[2]), g[1] * 12 * g[2]); }
         int ca = Estado.carga(e); if (ca == 1) { p.gira(espina, 20, 0); p.gira(pecho, 14, 0); p.gira(cuello, -30, 0); p.gira(brazoI, 34, 0); p.gira(brazoD, 34, 0); p.raiz[1] -= .06f; } if (ca == 2) { p.gira(espina, 24, 0); p.gira(pecho, 10, 14); p.gira(cuello, -26, 0); p.gira(brazoI, -30, 0); p.gira(brazoD, -30, 0); }
         if (g[0] == 2) { p.gira(pecho, -20 * g[1], 0); p.gira(cuello, -26 * g[1], 0); p.gira(cabeza, -14 * g[1] + 3 * Tipos.temblor(tiempo, des, 2, false), 0); p.ladea(brazoI, 34 * g[1]); p.ladea(brazoD, -34 * g[1]); }
-        if (g[0] == 3) { p.gira(pecho, -16 * g[1] * g[2], 0); p.gira(cuello, -30 * g[1] * g[2], 0); p.gira(cabeza, -16 * g[1] * g[2], 0); }
+        if (g[0] == 3) { float h = g[1] * (g[2] > 0 ? g[2] : g[2] * .7f); p.gira(espina, -10 * h, 0); p.gira(pecho, -14 * h, 0); p.gira(cuello, -18 * h, 0); p.gira(cabeza, -12 * h, 0); p.gira(brazoI, 8 * h, 0); p.gira(brazoD, 8 * h, 0); }
         if (Estado.embiste(e)) { p.gira(espina, 22, 0); p.gira(pecho, 16, 0); p.gira(cuello, -30, 0); p.gira(brazoI, 46, 0); p.gira(brazoD, 46, 0); }
         if (lanza) { p.gira(brazoI, -96, 0); p.gira(brazoD, -96, 0); p.gira(pecho, -8, 0); }
     }
