@@ -1,1 +1,0 @@
-{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/camisa"},"transform":{"origin":"corner","translation":[0.175,0.0,0.208],"scale":[0.65,0.73,0.584]},"children":{"a":{"parent":"apocalypse:block/searched/khakiluggage"}}}

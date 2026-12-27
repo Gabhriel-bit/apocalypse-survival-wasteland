@@ -1,1 +1,0 @@
-{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/hoja"},"transform":{"origin":"corner","translation":[0.144,0.1535,0.278],"scale":[0.712,0.693,0.722]},"children":{"a":{"parent":"apocalypse:block/searched/mailbox_1"}}}
