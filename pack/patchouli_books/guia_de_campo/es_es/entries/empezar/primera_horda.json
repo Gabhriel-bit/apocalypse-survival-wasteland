@@ -46,7 +46,7 @@
     {
       "type": "patchouli:text",
       "title": "Si juegas con amigos",
-      "text": "Cada jugador atrae una horda, pero cada oleada se achica 25 % por cada amigo que esté cerca. Es más seguro estar juntos. Más en Jugar con otros."
+      "text": "Cada jugador atrae una horda, pero cada oleada se achica 25 %% por cada amigo que esté cerca. Es más seguro estar juntos. Más en Jugar con otros."
     },
     {
       "type": "patchouli:text",
