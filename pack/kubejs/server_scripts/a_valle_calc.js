@@ -142,6 +142,15 @@ function vlRodea(l, cajas) {
   }) }
   return l
 }
+// donde la calle empalma con el campo, o con la vuelta a una casa, la línea podía avanzar unos pasos y volver sobre sí misma. Ese punto sobra, si el atajo no pisa una casa
+function vlSinPuntas(l, cajas) {
+  var i = 1, a, b, c, m, n; l = l.slice()
+  while (i < l.length - 1) {
+    a = l[i - 1]; b = l[i]; c = l[i + 1]; m = vlDist(a, b); n = vlDist(b, c)
+    if (Math.min(m, n) <= 48 && (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) <= -0.6 * m * n && !(cajas || []).some(q => vlCruzaCaja(a, c, q) && !vlCruzaCaja(a, b, q) && !vlCruzaCaja(b, c, q))) { l.splice(i, 1); if (i > 1) i-- } else i++
+  }
+  return l
+}
 // ---------- dentro de una ciudad ----------
 // La ruta se traza por el terreno, pero en una ciudad ya hay calles: ahí la línea del papel sigue las verdaderas. g.calle(cx, cz): 0 no es calle, 1 calle, 2 avenida; sin plano de calles no se toca nada. Una pieza grande de Larkin tapa las calles que tendría debajo.
 // he.calle: las calles que ya usa otra ruta, que valen la mitad para que las dos vayan juntas
@@ -161,7 +170,7 @@ function vlCallesP(C, g, c, he, fin) {
       // las calles no llegan de una a otra (un río, un parque, el borde): se cruza lo menos posible, y nunca un edificio de Larkin
       vlPorCalles(C, g, sirve, a, b, p, u, (x, z) => lote(x, z) ? 0 : g.ciudad[vlIndice(g, x * 16 + 8, z * 16 + 8)] > 0 ? 12 : g.agua[vlIndice(g, x * 16 + 8, z * 16 + 8)] > 0 ? 5 : 2.5, l => { o = o.concat(l || p) })
     })
-  }).concat([() => { fin(vlRodea(o.filter((q, k) => !k || q[0] != o[k - 1][0] || q[1] != o[k - 1][1]), g.cajas)) }]))
+  }).concat([() => { fin(vlSinPuntas(vlRodea(vlSinPuntas(o.filter((q, k) => !k || q[0] != o[k - 1][0] || q[1] != o[k - 1][1]), g.cajas), g.cajas), g.cajas)) }]))
 }
 // de una calle a otra, de chunk en chunk. Prefiere avenidas, no doblar y no apartarse de la línea que ya había. Devuelve el medio de la calzada cada dos chunks y en cada esquina, o null si no se llega
 // fuera(cx, cz): lo que cuesta un chunk que no es calle, o 0 si no se puede; null: solo calles
