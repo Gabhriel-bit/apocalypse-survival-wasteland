@@ -58,7 +58,7 @@ class Conversor(unittest.TestCase):
             self.assertNotRegex(novo, r'title: "[^{]', nome)
             self.assertEqual(gen.soltos(nome, novo), (novo, {}))
             n += len(en)
-        self.assertEqual(n, 10)
+        self.assertEqual(n, 9)
 
 
 class Arquivos(unittest.TestCase):

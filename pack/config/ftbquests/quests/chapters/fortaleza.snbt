@@ -780,7 +780,7 @@
 			rewards: [
 				{ id: "331890E32B72F50C", type: "xp", xp: 600 }
 				{ id: "195A823E3598C505", table_id: 816122485026931955L, type: "random" }
-				{ id: "2DBA63B8ABB92460", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "2DBA63B8ABB92460", silent: true, title: "Random blueprint", type: "command" }
 			]
 			tasks: [{
 				id: "1BC0D642F53B9516"

@@ -1,0 +1,1428 @@
+{
+"palette": [
+{
+"char": "Ā",
+"block": "minecraft:cracked_stone_bricks"
+},
+{
+"char": "ā",
+"block": "minecraft:smooth_stone"
+},
+{
+"char": "Ă",
+"block": "minecraft:cobblestone"
+},
+{
+"char": "ă",
+"block": "minecraft:coarse_dirt"
+},
+{
+"char": "Ą",
+"block": "minecraft:gray_concrete"
+},
+{
+"char": "ą",
+"block": "minecraft:black_concrete"
+},
+{
+"char": "Ć",
+"block": "minecraft:gravel"
+},
+{
+"char": "ć",
+"block": "minecraft:yellow_terracotta"
+},
+{
+"char": "Ĉ",
+"block": "minecraft:grass"
+},
+{
+"char": "ĉ",
+"block": "minecraft:dead_bush"
+},
+{
+"char": "Ċ",
+"block": "apocalypse:rubble_low"
+},
+{
+"char": "ċ",
+"block": "apocalypse:rubble_high"
+},
+{
+"char": "Č",
+"block": "apocalypse:rubble_full"
+},
+{
+"char": "č",
+"block": "apocalypse:broken_wall"
+},
+{
+"char": "Ď",
+"block": "apocalypse:rubble_mid"
+},
+{
+"char": "ď",
+"block": "apocalypse:ruin_brick_3"
+},
+{
+"char": "Đ",
+"block": "apocalypse:broken_floor[facing=west]"
+},
+{
+"char": "đ",
+"block": "apocalypse:floor_grime"
+},
+{
+"char": "Ē",
+"block": "doomsday_decoration:parkbenches[facing=south]"
+},
+{
+"char": "ē",
+"block": "doomsday_decoration:bus_stop_board[facing=south]"
+},
+{
+"char": "Ĕ",
+"block": "doomsday_decoration:luggage[facing=south]"
+},
+{
+"char": "ĕ",
+"block": "doomsday_decoration:stroller[facing=south]"
+},
+{
+"char": "Ė",
+"block": "doomsday_decoration:redluggage[facing=south]"
+},
+{
+"char": "ė",
+"block": "doomsday_decoration:knapsack[facing=south]"
+},
+{
+"char": "Ę",
+"block": "doomsday_decoration:blackluggage[facing=south]"
+},
+{
+"char": "ę",
+"block": "doomsday_decoration:discardredcar_2[facing=west,parts=0]"
+},
+{
+"char": "Ě",
+"block": "doomsday_decoration:discardredcar_1[facing=east]"
+},
+{
+"char": "ě",
+"block": "minecraft:fern"
+},
+{
+"char": "Ĝ",
+"block": "doomsday_decoration:trashcan_3[facing=north]"
+},
+{
+"char": "ĝ",
+"block": "minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "Ğ",
+"block": "doomsday_decoration:trashbag[facing=west]"
+},
+{
+"char": "ğ",
+"block": "minecraft:chain[axis=y,waterlogged=false]"
+},
+{
+"char": "Ġ",
+"block": "minecraft:dark_oak_fence[east=false,north=false,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "ġ",
+"block": "minecraft:dark_oak_fence[east=false,north=true,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "Ģ",
+"block": "minecraft:dark_oak_fence[east=false,north=true,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "ģ",
+"block": "minecraft:oak_log[axis=y]"
+},
+{
+"char": "Ĥ",
+"block": "minecraft:dark_oak_log[axis=y]"
+},
+{
+"char": "ĥ",
+"block": "doomsday_decoration:trafficlight_2[facing=east]"
+},
+{
+"char": "Ħ",
+"block": "doomsday_decoration:discardblackjeep_1[facing=west]"
+},
+{
+"char": "ħ",
+"block": "doomsday_decoration:discardblackjeep_2[facing=east]"
+},
+{
+"char": "Ĩ",
+"block": "apocalypse:broken_floor[facing=north]"
+},
+{
+"char": "ĩ",
+"block": "minecraft:oak_leaves[distance=1,persistent=true,waterlogged=false]"
+},
+{
+"char": "Ī",
+"block": "minecraft:dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "ī",
+"block": "minecraft:dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]"
+},
+{
+"char": "Ĭ",
+"block": "minecraft:dark_oak_fence[east=false,north=false,south=false,waterlogged=false,west=true]"
+},
+{
+"char": "ĭ",
+"block": "minecraft:dark_oak_log[axis=x]"
+},
+{
+"char": "Į",
+"block": "minecraft:spruce_fence[east=true,north=true,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "į",
+"block": "minecraft:spruce_fence[east=false,north=true,south=false,waterlogged=false,west=true]"
+},
+{
+"char": "İ",
+"block": "doomsday_decoration:newspaper[facing=east]"
+},
+{
+"char": "ı",
+"block": "doomsday_decoration:newspaper_2[facing=south]"
+},
+{
+"char": "Ĳ",
+"block": "doomsday_decoration:electricbox[facing=north]"
+},
+{
+"char": "ĳ",
+"block": "doomsday_decoration:publictelephone[facing=north]"
+},
+{
+"char": "Ĵ",
+"block": "doomsday_decoration:mailbox_1[facing=north]"
+},
+{
+"char": "ĵ",
+"block": "doomsday_decoration:bus_stop_board[facing=north]"
+},
+{
+"char": "Ķ",
+"block": "doomsday_decoration:wastepaper_2[facing=north]"
+},
+{
+"char": "ķ",
+"block": "apocalypse:broken_floor[facing=east]"
+},
+{
+"char": "ĸ",
+"block": "apocalypse:wreck_part"
+},
+{
+"char": "Ĺ",
+"block": "apocalypse:burnt_car[facing=west]"
+},
+{
+"char": "ĺ",
+"block": "doomsday_decoration:discardgreyvan_1[facing=west]"
+},
+{
+"char": "Ļ",
+"block": "doomsday_decoration:discardgreyvan_2[facing=east]"
+},
+{
+"char": "ļ",
+"block": "doomsday_decoration:streetlamp_3[facing=north]"
+},
+{
+"char": "Ľ",
+"block": "minecraft:spruce_fence[east=false,north=false,south=false,waterlogged=false,west=true]"
+},
+{
+"char": "ľ",
+"block": "minecraft:spruce_fence[east=true,north=false,south=false,waterlogged=false,west=true]"
+},
+{
+"char": "Ŀ",
+"block": "minecraft:oak_wood[axis=z]"
+},
+{
+"char": "ŀ",
+"block": "minecraft:oak_wood[axis=x]"
+},
+{
+"char": "Ł",
+"block": "minecraft:spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "ł",
+"block": "minecraft:spruce_fence[east=false,north=true,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "Ń",
+"block": "minecraft:spruce_fence[east=false,north=true,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "ń",
+"block": "minecraft:spruce_fence[east=true,north=false,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "Ņ",
+"block": "minecraft:stripped_dark_oak_log[axis=x]"
+},
+{
+"char": "ņ",
+"block": "doomsday_decoration:bookpile[facing=west]"
+},
+{
+"char": "Ň",
+"block": "doomsday_decoration:sofa[facing=north]"
+},
+{
+"char": "ň",
+"block": "doomsday_decoration:table"
+},
+{
+"char": "ŉ",
+"block": "doomsday_decoration:discardgreenvan_1[facing=west]"
+},
+{
+"char": "Ŋ",
+"block": "doomsday_decoration:discardgreenvan_2[facing=east]"
+},
+{
+"char": "ŋ",
+"block": "doomsday_decoration:oldtv[facing=east]"
+},
+{
+"char": "Ō",
+"block": "doomsday_decoration:tablelamp[facing=east]"
+},
+{
+"char": "ō",
+"block": "doomsday_decoration:teddybear[facing=north]"
+},
+{
+"char": "Ŏ",
+"block": "doomsday_decoration:trashcan_2[facing=north]"
+},
+{
+"char": "ŏ",
+"block": "doomsday_decoration:fire_hydrant[facing=north]"
+},
+{
+"char": "Ő",
+"block": "minecraft:spruce_log[axis=y]"
+},
+{
+"char": "ő",
+"block": "doomsday_decoration:wastepaper_1[facing=south]"
+},
+{
+"char": "Œ",
+"block": "doomsday_decoration:wastepaper_1[facing=west]"
+},
+{
+"char": "œ",
+"block": "doomsday_decoration:discardkhakicar_1[facing=west]"
+},
+{
+"char": "Ŕ",
+"block": "doomsday_decoration:discardkhakicar_2[facing=east]"
+},
+{
+"char": "ŕ",
+"block": "apocalypse:broken_floor[facing=south]"
+},
+{
+"char": "Ŗ",
+"block": "minecraft:iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "ŗ",
+"block": "doomsday_decoration:greyluggage[facing=south]"
+},
+{
+"char": "Ř",
+"block": "doomsday_decoration:stroller[facing=west]"
+},
+{
+"char": "ř",
+"block": "doomsday_decoration:discardgreenjeep_2[facing=west]"
+},
+{
+"char": "Ś",
+"block": "doomsday_decoration:discardgreenjeep_1[facing=east]"
+},
+{
+"char": "ś",
+"block": "minecraft:spruce_wood[axis=x]"
+},
+{
+"char": "Ŝ",
+"block": "doomsday_decoration:shopping_cart[facing=south]"
+},
+{
+"char": "ŝ",
+"block": "doomsday_decoration:sofa[facing=west]"
+},
+{
+"char": "Ş",
+"block": "doomsday_decoration:washingmachine[facing=east]"
+},
+{
+"char": "ş",
+"block": "apocalypse:burnt_van[facing=north]"
+},
+{
+"char": "Š",
+"block": "doomsday_decoration:fridge[facing=east]"
+},
+{
+"char": "š",
+"block": "doomsday_decoration:metaldrawer[facing=east]"
+},
+{
+"char": "Ţ",
+"block": "doomsday_decoration:greyluggage[facing=west]"
+},
+{
+"char": "ţ",
+"block": "doomsday_decoration:blueluggage[facing=north]"
+},
+{
+"char": "Ť",
+"block": "doomsday_decoration:teddybear[facing=south]"
+},
+{
+"char": "ť",
+"block": "apocalypse:burnt_car[facing=east]"
+},
+{
+"char": "Ŧ",
+"block": "doomsday_decoration:trafficlight_2[facing=west]"
+},
+{
+"char": "ŧ",
+"block": "doomsday_decoration:plasticbox_3[facing=east]"
+},
+{
+"char": "Ũ",
+"block": "doomsday_decoration:plasticbox_2[facing=south]"
+},
+{
+"char": "ũ",
+"block": "doomsday_decoration:redluggage[facing=west]"
+},
+{
+"char": "Ū",
+"block": "minecraft:spruce_fence[east=false,north=false,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "ū",
+"block": "apocalypse:burnt_car[facing=south]"
+},
+{
+"char": "Ŭ",
+"block": "doomsday_decoration:newspaper_2[facing=north]"
+},
+{
+"char": "ŭ",
+"block": "doomsday_decoration:newspaper[facing=north]"
+},
+{
+"char": "Ů",
+"block": "doomsday_decoration:trashbag_3[facing=east]"
+},
+{
+"char": "ů",
+"block": "doomsday_decoration:trashcan_2[facing=south]"
+},
+{
+"char": "Ű",
+"block": "minecraft:spruce_log[axis=x]"
+},
+{
+"char": "ű",
+"block": "doomsday_decoration:trashcan[facing=east]"
+},
+{
+"char": "Ų",
+"block": "minecraft:spruce_log[axis=z]"
+},
+{
+"char": "ų",
+"block": "doomsday_decoration:streetlamp_1[facing=north]"
+},
+{
+"char": "Ŵ",
+"block": "doomsday_decoration:oldtv[facing=north]"
+},
+{
+"char": "ŵ",
+"block": "doomsday_decoration:teddybear[facing=east]"
+},
+{
+"char": "Ŷ",
+"block": "doomsday_decoration:newspaper_2[facing=east]"
+},
+{
+"char": "ŷ",
+"block": "minecraft:stripped_dark_oak_log[axis=z]"
+},
+{
+"char": "Ÿ",
+"block": "doomsday_decoration:discardbluecar_2[facing=west,parts=0]"
+},
+{
+"char": "Ź",
+"block": "doomsday_decoration:discardbluecar_1[facing=east]"
+},
+{
+"char": "ź",
+"block": "doomsday_decoration:discardyellowvan_2[facing=west]"
+},
+{
+"char": "Ż",
+"block": "doomsday_decoration:discardyellowvan_1[facing=east]"
+},
+{
+"char": "ż",
+"block": "doomsday_decoration:trashbag[facing=south]"
+},
+{
+"char": "Ž",
+"block": "doomsday_decoration:fire_hydrant[facing=south]"
+},
+{
+"char": "ž",
+"block": "doomsday_decoration:bucket[facing=south]"
+},
+{
+"char": "ſ",
+"block": "doomsday_decoration:jar[facing=south]"
+},
+{
+"char": "Α",
+"block": "doomsday_decoration:kettle[facing=south]"
+},
+{
+"char": "Β",
+"block": "doomsday_decoration:discardgreycar_2[facing=west,parts=0]"
+},
+{
+"char": "Γ",
+"block": "doomsday_decoration:discardgreycar_1[facing=east]"
+},
+{
+"char": "Δ",
+"block": "minecraft:spruce_wood[axis=z]"
+},
+{
+"char": "Ε",
+"block": "doomsday_decoration:carton[facing=south]"
+},
+{
+"char": "Ζ",
+"block": "doomsday_decoration:carton_2[facing=north]"
+},
+{
+"char": "Η",
+"block": "apocalypse:burnt_car[facing=north]"
+},
+{
+"char": "Θ",
+"block": "doomsday_decoration:trafficlight[facing=east]"
+},
+{
+"char": "Ι",
+"block": "doomsday_decoration:wastepaper_1[facing=north]"
+},
+{
+"char": "Κ",
+"block": "minecraft:dark_oak_wood[axis=x]"
+},
+{
+"char": "Λ",
+"block": "minecraft:dark_oak_wood[axis=z]"
+},
+{
+"char": "Μ",
+"block": "doomsday_decoration:discardbluecar_1[facing=west]"
+},
+{
+"char": "Ν",
+"block": "doomsday_decoration:discardbluecar_2[facing=east,parts=0]"
+},
+{
+"char": "Ξ",
+"block": "doomsday_decoration:bucket[facing=north]"
+},
+{
+"char": "Ο",
+"block": "doomsday_decoration:toolbox[facing=north]"
+},
+{
+"char": "Π",
+"block": "doomsday_decoration:trafficcone_3[facing=south]"
+},
+{
+"char": "Ρ",
+"block": "doomsday_decoration:trafficcone"
+},
+{
+"char": "΢",
+"block": "doomsday_decoration:isolationbarrier_2[facing=east]"
+},
+{
+"char": "Σ",
+"block": "doomsday_decoration:isolationbarrier_3[facing=north]"
+},
+{
+"char": "Τ",
+"block": "doomsday_decoration:anticollisionbucket_2"
+},
+{
+"char": "Υ",
+"block": "doomsday_decoration:streetlamp_2[facing=south]"
+},
+{
+"char": "Φ",
+"block": "doomsday_decoration:stretcher[facing=east]"
+},
+{
+"char": "Χ",
+"block": "doomsday_decoration:wastepaper_2[facing=east]"
+},
+{
+"char": "Ψ",
+"block": "doomsday_decoration:whitecurtains[facing=east]"
+},
+{
+"char": "Ω",
+"block": "minecraft:dark_oak_log[axis=z]"
+},
+{
+"char": "Ϊ",
+"block": "minecraft:dark_oak_fence[east=true,north=true,south=false,waterlogged=false,west=false]"
+},
+{
+"char": "Ϋ",
+"block": "doomsday_decoration:blackluggage[facing=east]"
+},
+{
+"char": "ά",
+"block": "doomsday_decoration:isolationbarrier_3[facing=west]"
+},
+{
+"char": "έ",
+"block": "doomsday_decoration:isolationbarrier_2[facing=west]"
+},
+{
+"char": "ή",
+"block": "doomsday_decoration:woodenpallets[facing=south]"
+},
+{
+"char": "ί",
+"block": "doomsday_decoration:trafficcone_2[facing=north]"
+},
+{
+"char": "ΰ",
+"block": "doomsday_decoration:anticollisionbucket"
+},
+{
+"char": "α",
+"block": "doomsday_decoration:plasticbox[facing=south]"
+},
+{
+"char": "β",
+"block": "doomsday_decoration:carton_2[facing=east]"
+},
+{
+"char": "γ",
+"block": "apocalypse:burnt_van[facing=south]"
+},
+{
+"char": "δ",
+"block": "doomsday_decoration:newspaper_2[facing=west]"
+},
+{
+"char": "ε",
+"block": "doomsday_decoration:wastepaper_2[facing=west]"
+},
+{
+"char": "ζ",
+"block": "doomsday_decoration:glassshards_2[facing=north]"
+},
+{
+"char": "η",
+"block": "doomsday_decoration:glassshards[facing=north]"
+},
+{
+"char": "θ",
+"block": "doomsday_decoration:mailbox_1[facing=south]"
+},
+{
+"char": "ι",
+"block": "minecraft:spruce_fence[east=false,north=false,south=true,waterlogged=false,west=true]"
+},
+{
+"char": "κ",
+"block": "apocalypse:burnt_van[facing=east]"
+},
+{
+"char": "λ",
+"block": "minecraft:candle[candles=4,lit=false,waterlogged=false]"
+},
+{
+"char": "μ",
+"block": "minecraft:light_gray_candle[candles=1,lit=false,waterlogged=false]"
+},
+{
+"char": "ν",
+"block": "minecraft:white_candle[candles=1,lit=false,waterlogged=false]"
+},
+{
+"char": "ξ",
+"block": "doomsday_decoration:corkboard[facing=north]"
+},
+{
+"char": "ο",
+"block": "doomsday_decoration:missingpersonnotice[facing=north]"
+},
+{
+"char": "π",
+"block": "doomsday_decoration:mailbox_2[facing=south]"
+},
+{
+"char": "ρ",
+"block": "doomsday_decoration:discardkhakicar_2[facing=west]"
+},
+{
+"char": "ς",
+"block": "doomsday_decoration:discardkhakicar_1[facing=east]"
+},
+{
+"char": "σ",
+"block": "doomsday_decoration:newspaper[facing=west]"
+},
+{
+"char": "τ",
+"block": "doomsday_decoration:tablelamp[facing=west]"
+},
+{
+"char": "υ",
+"block": "doomsday_decoration:discardwhitevan_2[facing=west]"
+},
+{
+"char": "φ",
+"block": "doomsday_decoration:discardwhitevan_1[facing=east]"
+},
+{
+"char": "χ",
+"block": "doomsday_decoration:carton[facing=east]"
+},
+{
+"char": "ψ",
+"block": "doomsday_decoration:discardgreycar_2[facing=north,parts=0]"
+},
+{
+"char": "ω",
+"block": "doomsday_decoration:discardgreycar_1[facing=south]"
+},
+{
+"char": "А",
+"block": "doomsday_decoration:discardgreycar_1[facing=west]"
+},
+{
+"char": "Б",
+"block": "doomsday_decoration:discardgreycar_2[facing=east,parts=0]"
+},
+{
+"char": "В",
+"block": "minecraft:spruce_fence[east=true,north=false,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "Г",
+"block": "minecraft:oak_log[axis=z]"
+},
+{
+"char": "Д",
+"block": "doomsday_decoration:discardblackjeep_2[facing=west]"
+},
+{
+"char": "Е",
+"block": "doomsday_decoration:discardblackjeep_1[facing=east]"
+},
+{
+"char": "Ж",
+"block": "doomsday_decoration:wastepaper_2[facing=south]"
+},
+{
+"char": "З",
+"block": "doomsday_decoration:floodlight_3[facing=north]"
+},
+{
+"char": "И",
+"block": "doomsday_decoration:foldingchair[facing=east]"
+},
+{
+"char": "Й",
+"block": "doomsday_decoration:generator[facing=south]"
+},
+{
+"char": "К",
+"block": "doomsday_decoration:warningpost[facing=north]"
+},
+{
+"char": "Л",
+"block": "doomsday_decoration:sandbag[facing=east]"
+},
+{
+"char": "М",
+"block": "doomsday_decoration:wastepaper_1[facing=east]"
+},
+{
+"char": "Н",
+"block": "doomsday_decoration:streetlamp_4[facing=south]"
+},
+{
+"char": "О",
+"block": "doomsday_decoration:fridge[facing=west]"
+},
+{
+"char": "П",
+"block": "doomsday_decoration:woodendrawer[facing=west]"
+},
+{
+"char": "Р",
+"block": "doomsday_decoration:electricbox[facing=south]"
+},
+{
+"char": "С",
+"block": "doomsday_decoration:discardredjeep_1[facing=west]"
+},
+{
+"char": "Т",
+"block": "doomsday_decoration:discardredjeep_2[facing=east]"
+},
+{
+"char": "У",
+"block": "doomsday_decoration:trashbag_3[facing=west]"
+},
+{
+"char": "Ф",
+"block": "doomsday_decoration:trashcan[facing=west]"
+},
+{
+"char": "Х",
+"block": "doomsday_decoration:trashcan_4[facing=north]"
+},
+{
+"char": "Ц",
+"block": "doomsday_decoration:trafficlight[facing=west]"
+},
+{
+"char": "Ч",
+"block": "doomsday_decoration:trashbag_2[facing=north]"
+},
+{
+"char": "Ш",
+"block": "doomsday_decoration:trafficcone_3[facing=east]"
+},
+{
+"char": "Щ",
+"block": "doomsday_decoration:isolationbarrier_3[facing=south]"
+},
+{
+"char": "Ъ",
+"block": "doomsday_decoration:discardblackcar_1[facing=west]"
+},
+{
+"char": "Ы",
+"block": "doomsday_decoration:discardblackcar_2[facing=east,parts=0]"
+},
+{
+"char": "Ь",
+"block": "apocalypse:burnt_van[facing=west]"
+},
+{
+"char": "Э",
+"block": "doomsday_decoration:trashcan_4[facing=west]"
+},
+{
+"char": "Ю",
+"block": "doomsday_decoration:discardblackvan_2[facing=west]"
+},
+{
+"char": "Я",
+"block": "doomsday_decoration:discardblackvan_1[facing=east]"
+},
+{
+"char": "а",
+"block": "doomsday_decoration:discardblackcar_2[facing=west,parts=0]"
+},
+{
+"char": "б",
+"block": "doomsday_decoration:discardblackcar_1[facing=east]"
+},
+{
+"char": "в",
+"block": "minecraft:oak_log[axis=x]"
+},
+{
+"char": "г",
+"block": "minecraft:dark_oak_fence[east=false,north=true,south=false,waterlogged=false,west=true]"
+},
+{
+"char": "д",
+"block": "minecraft:light_gray_concrete"
+},
+{
+"char": "е",
+"block": "doomsday_decoration:discardgreyjeep_1[facing=west]"
+},
+{
+"char": "ж",
+"block": "doomsday_decoration:discardgreyjeep_2[facing=east]"
+},
+{
+"char": "з",
+"block": "minecraft:dark_oak_fence[east=true,north=false,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "и",
+"block": "minecraft:dark_oak_fence[east=false,north=false,south=true,waterlogged=false,west=true]"
+},
+{
+"char": "й",
+"block": "doomsday_decoration:knapsack[facing=west]"
+},
+{
+"char": "к",
+"block": "doomsday_decoration:isolationbarrier_2[facing=south]"
+},
+{
+"char": "л",
+"block": "doomsday_decoration:woodenpallets[facing=north]"
+},
+{
+"char": "м",
+"block": "doomsday_decoration:discardwhitecar_1[facing=west]"
+},
+{
+"char": "н",
+"block": "doomsday_decoration:discardwhitecar_2[facing=east,parts=0]"
+},
+{
+"char": "о",
+"block": "doomsday_decoration:streetlamp_4[facing=north]"
+},
+{
+"char": "п",
+"block": "doomsday_decoration:shopping_cart[facing=north]"
+},
+{
+"char": "р",
+"block": "doomsday_decoration:oildrum[facing=east]"
+},
+{
+"char": "с",
+"block": "doomsday_decoration:oildrum[facing=south]"
+},
+{
+"char": "т",
+"block": "doomsday_decoration:isolationbarrier_3[facing=east]"
+},
+{
+"char": "у",
+"block": "doomsday_decoration:plasticbox_3[facing=north]"
+},
+{
+"char": "ф",
+"block": "doomsday_decoration:trafficcone_2[facing=east]"
+},
+{
+"char": "х",
+"block": "doomsday_decoration:trashcan[facing=north]"
+},
+{
+"char": "ц",
+"block": "doomsday_decoration:discardgreyjeep_1[facing=north]"
+},
+{
+"char": "ч",
+"block": "doomsday_decoration:trashcan_3[facing=east]"
+},
+{
+"char": "ш",
+"block": "doomsday_decoration:discardgreyjeep_2[facing=south]"
+},
+{
+"char": "щ",
+"block": "doomsday_decoration:trashbag_2[facing=south]"
+},
+{
+"char": "ъ",
+"block": "doomsday_decoration:discardredcar_1[facing=west]"
+},
+{
+"char": "ы",
+"block": "doomsday_decoration:discardredcar_2[facing=east,parts=0]"
+},
+{
+"char": "ь",
+"block": "doomsday_decoration:discardredjeep_2[facing=west]"
+},
+{
+"char": "э",
+"block": "doomsday_decoration:discardredjeep_1[facing=east]"
+},
+{
+"char": "ю",
+"block": "doomsday_decoration:discardyellowvan_1[facing=west]"
+},
+{
+"char": "я",
+"block": "doomsday_decoration:discardyellowvan_2[facing=east]"
+},
+{
+"char": "一",
+"block": "doomsday_decoration:motorcycle_3[facing=north]"
+},
+{
+"char": "丁",
+"block": "doomsday_decoration:khakiluggage[facing=north]"
+},
+{
+"char": "丂",
+"block": "doomsday_decoration:plasticbox_2[facing=east]"
+},
+{
+"char": "七",
+"block": "doomsday_decoration:carton_3[facing=west]"
+},
+{
+"char": "丄",
+"block": "doomsday_decoration:streetlamp_3[facing=south]"
+},
+{
+"char": "丅",
+"block": "doomsday_decoration:trashcan_2[facing=east]"
+},
+{
+"char": "丆",
+"block": "doomsday_decoration:carton_2[facing=south]"
+},
+{
+"char": "万",
+"block": "doomsday_decoration:trashcan_3[facing=south]"
+},
+{
+"char": "丈",
+"block": "minecraft:dark_oak_fence[east=true,north=false,south=true,waterlogged=false,west=true]"
+},
+{
+"char": "三",
+"block": "doomsday_decoration:streetlamp_2[facing=north]"
+},
+{
+"char": "上",
+"block": "doomsday_decoration:carton_3[facing=south]"
+},
+{
+"char": "下",
+"block": "doomsday_decoration:woodenpallets[facing=east]"
+},
+{
+"char": "丌",
+"block": "doomsday_decoration:oildrum[facing=west]"
+},
+{
+"char": "不",
+"block": "doomsday_decoration:discardbluejeep_1[facing=west]"
+},
+{
+"char": "与",
+"block": "doomsday_decoration:discardbluejeep_2[facing=east]"
+},
+{
+"char": "丏",
+"block": "doomsday_decoration:khakiluggage[facing=west]"
+},
+{
+"char": "丐",
+"block": "minecraft:grass_block"
+},
+{
+"char": "丑",
+"block": "doomsday_decoration:trashcan_3[facing=west]"
+},
+{
+"char": "丒",
+"block": "doomsday_decoration:carton_3[facing=east]"
+},
+{
+"char": "专",
+"block": "doomsday_decoration:discardgreenjeep_1[facing=west]"
+},
+{
+"char": "且",
+"block": "doomsday_decoration:discardgreenjeep_2[facing=east]"
+},
+{
+"char": "丕",
+"block": "doomsday_decoration:discardbluejeep_2[facing=west]"
+},
+{
+"char": "世",
+"block": "doomsday_decoration:discardbluejeep_1[facing=east]"
+},
+{
+"char": "丗",
+"block": "doomsday_decoration:teddybear[facing=west]"
+},
+{
+"char": "丘",
+"block": "doomsday_decoration:wheelchair[facing=north]"
+},
+{
+"char": "丙",
+"block": "doomsday_decoration:blueluggage[facing=south]"
+},
+{
+"char": "业",
+"block": "doomsday_decoration:newspaper[facing=south]"
+},
+{
+"char": "丛",
+"block": "doomsday_decoration:discardgreyjeep_2[facing=west]"
+},
+{
+"char": "东",
+"block": "doomsday_decoration:discardgreyjeep_1[facing=east]"
+},
+{
+"char": "丝",
+"block": "doomsday_decoration:trashcan_4[facing=south]"
+},
+{
+"char": "丞",
+"block": "doomsday_decoration:discardbrownjeep_1[facing=west]"
+},
+{
+"char": "丟",
+"block": "doomsday_decoration:discardbrownjeep_2[facing=east]"
+},
+{
+"char": "丠",
+"block": "doomsday_decoration:oildrum[facing=north]"
+},
+{
+"char": "両",
+"block": "doomsday_decoration:discardgreencar_1[facing=west]"
+},
+{
+"char": "丢",
+"block": "doomsday_decoration:discardgreencar_2[facing=east]"
+},
+{
+"char": "丣",
+"block": "doomsday_decoration:plasticchair[facing=west]"
+},
+{
+"char": "两",
+"block": "doomsday_decoration:discardgreenvan_2[facing=west]"
+},
+{
+"char": "严",
+"block": "doomsday_decoration:discardgreenvan_1[facing=east]"
+},
+{
+"char": "並",
+"block": "doomsday_decoration:trashbag_2[facing=east]"
+},
+{
+"char": "丧",
+"block": "doomsday_decoration:plasticbox_2[facing=west]"
+},
+{
+"char": "丨",
+"block": "doomsday_decoration:discardgreencar_2[facing=west]"
+},
+{
+"char": "丩",
+"block": "doomsday_decoration:discardgreencar_1[facing=east]"
+},
+{
+"char": "个",
+"block": "doomsday_decoration:streetlamp_1[facing=south]"
+},
+{
+"char": "丫",
+"block": "doomsday_decoration:motorcycle_3[facing=west]"
+},
+{
+"char": "丬",
+"block": "minecraft:spruce_fence[east=true,north=false,south=true,waterlogged=false,west=true]"
+},
+{
+"char": "中",
+"block": "doomsday_decoration:plasticbox_3[facing=south]"
+},
+{
+"char": "丮",
+"block": "doomsday_decoration:knapsack[facing=north]"
+},
+{
+"char": "丯",
+"block": "doomsday_decoration:roadsignpole[facing=north]"
+},
+{
+"char": "丰",
+"block": "doomsday_decoration:trashbag_3[facing=north]"
+},
+{
+"char": "丱",
+"block": "minecraft:spruce_fence[east=true,north=true,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "串",
+"block": "doomsday_decoration:greyluggage[facing=east]"
+},
+{
+"char": "丳",
+"block": "doomsday_decoration:wheelchair[facing=west]"
+},
+{
+"char": "临",
+"block": "minecraft:spruce_fence[east=false,north=true,south=true,waterlogged=false,west=true]"
+},
+{
+"char": "丵",
+"block": "doomsday_decoration:trafficcone_2[facing=south]"
+},
+{
+"char": "丶",
+"block": "doomsday_decoration:woodenpallets[facing=west]"
+},
+{
+"char": "丷",
+"block": "doomsday_decoration:isolationbarrier_2[facing=north]"
+},
+{
+"char": "丸",
+"block": "doomsday_decoration:trashbag_3[facing=south]"
+},
+{
+"char": "丹",
+"block": "doomsday_decoration:trafficcone_2[facing=west]"
+},
+{
+"char": "为",
+"block": "doomsday_decoration:stroller[facing=east]"
+},
+{
+"char": "主",
+"block": "minecraft:dark_oak_fence[east=false,north=true,south=true,waterlogged=false,west=true]"
+},
+{
+"char": "丼",
+"block": "doomsday_decoration:trashbag[facing=east]"
+},
+{
+"char": "丽",
+"block": "doomsday_decoration:trashcan_2[facing=west]"
+},
+{
+"char": "举",
+"block": "doomsday_decoration:discardwhitecar_2[facing=west,parts=0]"
+},
+{
+"char": "丿",
+"block": "doomsday_decoration:discardwhitecar_1[facing=east]"
+},
+{
+"char": "乀",
+"block": "doomsday_decoration:redluggage[facing=north]"
+},
+{
+"char": "乁",
+"block": "doomsday_decoration:roadsignpole[facing=south]"
+},
+{
+"char": "乂",
+"block": "doomsday_decoration:foldingchair[facing=west]"
+},
+{
+"char": "乃",
+"block": "doomsday_decoration:generator[facing=east]"
+},
+{
+"char": "乄",
+"block": "doomsday_decoration:warningpost[facing=south]"
+},
+{
+"char": "久",
+"block": "doomsday_decoration:trashbag_2[facing=west]"
+},
+{
+"char": "乆",
+"block": "doomsday_decoration:trashcan[facing=south]"
+},
+{
+"char": "乇",
+"block": "doomsday_decoration:motorcycle_3[facing=east]"
+},
+{
+"char": "么",
+"block": "doomsday_decoration:blueluggage[facing=east]"
+},
+{
+"char": "义",
+"block": "doomsday_decoration:discardpolicecar_2[facing=west]"
+},
+{
+"char": "乊",
+"block": "doomsday_decoration:discardpolicecar_1[facing=east]"
+},
+{
+"char": "之",
+"block": "doomsday_decoration:plasticchair[facing=east]"
+},
+{
+"char": "乌",
+"block": "doomsday_decoration:trashbag[facing=north]"
+},
+{
+"char": "乍",
+"block": "doomsday_decoration:trafficcone_3[facing=north]"
+},
+{
+"char": "乎",
+"block": "minecraft:light_gray_candle[candles=4,lit=false,waterlogged=false]"
+},
+{
+"char": "乏",
+"block": "minecraft:white_candle[candles=3,lit=false,waterlogged=false]"
+},
+{
+"char": "乐",
+"block": "minecraft:dark_oak_fence[east=true,north=true,south=false,waterlogged=false,west=true]"
+},
+{
+"char": "乑",
+"block": "doomsday_decoration:dolly[facing=south]"
+},
+{
+"char": "乒",
+"block": "doomsday_decoration:discardwhitevan_1[facing=west]"
+},
+{
+"char": "乓",
+"block": "doomsday_decoration:discardwhitevan_2[facing=east]"
+},
+{
+"char": "乔",
+"block": "doomsday_decoration:carton_2[facing=west]"
+},
+{
+"char": "乕",
+"block": "doomsday_decoration:discardgreencar_2[facing=north]"
+},
+{
+"char": "乖",
+"block": "doomsday_decoration:discardgreencar_1[facing=south]"
+},
+{
+"char": "乗",
+"block": "doomsday_decoration:floodlight_3[facing=south]"
+},
+{
+"char": "乘",
+"block": "doomsday_decoration:discardblackvan_1[facing=west]"
+},
+{
+"char": "乙",
+"block": "doomsday_decoration:discardblackvan_2[facing=east]"
+},
+{
+"char": "乚",
+"block": "doomsday_decoration:redluggage[facing=east]"
+},
+{
+"char": "乛",
+"block": "doomsday_decoration:discardyellowvan_2[facing=north]"
+},
+{
+"char": "乜",
+"block": "doomsday_decoration:discardyellowvan_1[facing=south]"
+},
+{
+"char": "九",
+"block": "doomsday_decoration:blackluggage[facing=north]"
+},
+{
+"char": "乞",
+"block": "doomsday_decoration:discardgreycar_1[facing=north]"
+},
+{
+"char": "也",
+"block": "doomsday_decoration:discardgreycar_2[facing=south,parts=0]"
+},
+{
+"char": "习",
+"block": "doomsday_decoration:carton[facing=north]"
+},
+{
+"char": "乡",
+"block": "minecraft:dark_oak_fence[east=true,north=true,south=true,waterlogged=false,west=false]"
+},
+{
+"char": "乢",
+"block": "doomsday_decoration:discardpolicecar_1[facing=west]"
+},
+{
+"char": "乣",
+"block": "doomsday_decoration:discardpolicecar_2[facing=east]"
+},
+{
+"char": "乤",
+"block": "doomsday_decoration:shopping_cart[facing=east]"
+},
+{
+"char": "乥",
+"block": "doomsday_decoration:khakiluggage[facing=east]"
+},
+{
+"char": "书",
+"block": "doomsday_decoration:luggage[facing=north]"
+},
+{
+"char": "乧",
+"block": "doomsday_decoration:wheelchair[facing=south]"
+},
+{
+"char": "乨",
+"block": "doomsday_decoration:khakiluggage[facing=south]"
+},
+{
+"char": "乩",
+"block": "doomsday_decoration:discardbrownjeep_2[facing=west]"
+},
+{
+"char": "乪",
+"block": "doomsday_decoration:discardbrownjeep_1[facing=east]"
+}
+]
+}

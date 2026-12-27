@@ -30,10 +30,14 @@ ACENTO = re.compile('[áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]')
 EXCECOES = [
     ('hud_dias.js', r"^`lí$|^ \"\(\)\*I\[\]t\{\}Í$"),                # tabela de largura das letras da fonte
     ('cobblegen.js', r'.*'),                                       # tabela gerada: IDs e nomes para a documentação
+    ('registro_datos.js', r'.*'),                                  # tabela gerada: móvel, lugar e grupo de saque, tudo ID
     ('dificuldade.js', r'^Z\d |^fora das zonas$'),                 # nome da zona guardado no NBT do mob (autoteste)
     ('ambientacao.js', r'^§[ea](O prédio|Este prédio|Metade)'),    # textos antigos, procurados para trocar
     ('estatisticas.js', r'^(botão do inventário|posição do botão|o jogador não tem o atributo |resistência )$'),  # log de erro
     ('torre_monitoramento.js', r'^(disparo (cancelado|recusado)|erro no tick da torre)'),  # log de erro
+    ('a_mapa_ref.js', r'.*'),                                      # rótulos do mapa de papel, gerados em inglês, espanhol e português
+    ('valle_datos.js', r'^( de |plano de Larkin|perfil de los caminos|comparación: ciudad igual en |en un mundo ya empezado|al nacer el mundo)$'),  # log
+    ('mapa_jugador.js', r'^\(net\.minecraft\.'),                   # assinatura de método
 ]
 
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`"""

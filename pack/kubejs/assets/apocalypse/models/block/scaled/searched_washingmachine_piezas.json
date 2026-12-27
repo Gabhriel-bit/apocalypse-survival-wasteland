@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/camisa"},"transform":{"origin":"corner","translation":[0.15,0.0,0.3],"scale":[0.7,0.8,0.7]},"children":{"a":{"parent":"apocalypse:block/searched/washingmachine"}}}

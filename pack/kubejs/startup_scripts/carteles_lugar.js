@@ -1,0 +1,16 @@
+// Hecho por scripts/carteles.py: carteles del mundo con el ícono y la palabra del papel.
+StartupEvents.registry('block', event => {
+  event.create('apocalypse:place_hospital', 'cardinal').displayName('Hospital Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_police', 'cardinal').displayName('Police Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_school', 'cardinal').displayName('School Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_gas', 'cardinal').displayName('Gas Station Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_store', 'cardinal').displayName('Store Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_prison', 'cardinal').displayName('Prison Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_army', 'cardinal').displayName('Army Post Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_mill', 'cardinal').displayName('Steel Mill Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_harbor', 'cardinal').displayName('Harbor Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_mine', 'cardinal').displayName('Mine Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_airfield', 'cardinal').displayName('Airfield Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_radio', 'cardinal').displayName('Radio Tower Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_bus', 'cardinal').displayName('Bus Stop Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+})
