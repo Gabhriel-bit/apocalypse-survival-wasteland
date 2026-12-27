@@ -8,7 +8,8 @@ const { RAIZ } = require('./ambiente')
 
 const TROCADO = {
   tickCount: 'age', 'clearFire(': 'extinguish()', 'getUUID(': 'getUuid()', 'getScoreboardName(': 'getUsername()', 'setGlowingTag(': 'setGlowing()',
-  'isAlliedTo(': 'isOnSameTeam()', 'getMsgId(': 'getType()', 'getDirectEntity(': 'getImmediate()', 'closeContainer(': 'closeMenu()'
+  'isAlliedTo(': 'isOnSameTeam()', 'getMsgId(': 'getType()', 'getDirectEntity(': 'getImmediate()', 'closeContainer(': 'closeMenu()',
+  'level.players(': 'level.players, sem parênteses'
 }
 test('nenhum script usa um nome que o KubeJS trocou', () => {
   const ruins = []
