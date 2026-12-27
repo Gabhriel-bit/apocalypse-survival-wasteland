@@ -13,6 +13,10 @@ const PJ = Platform.isLoaded('playeranimator') ? {
   Toca: Java.loadClass('dev.kosmx.playerAnim.api.layered.KeyframeAnimationPlayer'),
   Vel: Java.loadClass('dev.kosmx.playerAnim.api.layered.modifier.SpeedModifier'),
   Funde: Java.loadClass('dev.kosmx.playerAnim.api.layered.modifier.AbstractFadeModifier'),
+  Ajuste: Java.loadClass('dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier'),
+  Parte: Java.loadClass('dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier$PartModifier'),
+  Vec: Java.loadClass('dev.kosmx.playerAnim.core.util.Vec3f'),
+  Opc: Java.loadClass('java.util.Optional'),
   Ease: Java.loadClass('dev.kosmx.playerAnim.core.util.Ease'),
   RL: Java.loadClass('net.minecraft.resources.ResourceLocation'),
   de: {}, erro: false
@@ -41,6 +45,12 @@ function pjPoe(d, nome, ticks) {
   d.nome = nome; d.troca = 0
 }
 
+// O jogo soma 0,4 rad aos dois braços de quem está agachado. Isto desfaz (ou repõe) essa soma sem mexer na pose do que vai na mão.
+function pjBracos(giro) {
+  var nada = PJ.Opc.empty(), soma = PJ.Opc.of(new PJ.Parte(new PJ.Vec(giro, 0, 0), new PJ.Vec(0, 0, 0)))
+  return new PJ.Ajuste(function (parte) { return String(parte).indexOf('Arm') > 0 ? soma : nada })
+}
+
 // O jogo agacha e levanta em um quadro só. Aqui o corpo sai da postura anterior e chega à nova em três ticks.
 function pjPostura(d, ag) {
   if (d.nome == '' && !ag) return
@@ -48,7 +58,9 @@ function pjPostura(d, ag) {
   if (d.post == null) { d.post = new PJ.Capa(); PJ.Acceso.getPlayerAnimLayer(d.p).addAnimLayer(51, d.post) }
   var a = PJ.Lista.getAnimation(new PJ.RL('apocalypse', ag ? 'paso_de_pie' : 'paso_de_cuclillas'))
   if (a == null) return
-  d.post.setAnimation(new PJ.Toca(a, 0))
+  var corpo = new PJ.Capa(), antes = new PJ.Capa()     // duas capas: o ajuste divide por zero se receber o clipe direto
+  corpo.setAnimation(new PJ.Toca(a, 0)); antes.setAnimation(corpo); antes.addModifierLast(pjBracos(ag ? -0.4 : 0.4))
+  d.post.setAnimation(antes)
   d.post.replaceAnimationWithFade(PJ.Funde.standardFadeIn(3, PJ.Ease.INOUTSINE), null)
 }
 
@@ -93,6 +105,7 @@ function pjTick(p, d) {
   if (!anda) {
     var solto = !chao && av > 0.03, parado = ag ? 'agachado_quieto' : solto ? 'quieto' : d.nome == '' || d.nome == 'quieto' && d.troca > 6 ? '' : 'quieto'
     if (solto || ferida > 0) pjBalanco(p.walkAnimation, d.r, d.pos, Math.min(0.2, Number(p.walkAnimation.speed())))                     // empurrado: sem pedalar no ar
+    if (ag != d.ag && d.capa != null) { d.capa.removeModifier(0); d.vel = new PJ.Vel(1); d.capa.addModifierBefore(d.vel) }     // o resto de tick do anterior adiantava as pernas e o pé entrava no chão
     if (d.nome != parado) { d.anda = false; pjPoe(d, parado, parado == '' ? 0 : ag != d.ag ? 3 : 4) }
     d.anda = false; d.ag = ag; d.v = 0
     return

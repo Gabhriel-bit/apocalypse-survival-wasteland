@@ -13,9 +13,9 @@ const PASSADA = vm.runInNewContext('(' + FONTE.match(/PJ_PASSADA = (\{.*?\})/)[1
 function cliente(mod) {
   const mundo = { level: { players: [] }, player: null }, ev = {}, erros = []
   class Vel { constructor(s) { this.speed = s } }
-  class Capa { constructor() { this.a = null; this.trocas = [] } addModifierLast(m) { this.vel = m } setAnimation(a) { this.a = a; this.trocas.push([a && a.nome, 0]) } replaceAnimationWithFade(f, a, nada) { assert.ok(nada === true || this.a, 'sem true a mistura não acontece'); this.a = a; this.trocas.push([a && a.nome, f]) } }
+  class Capa { constructor() { this.a = null; this.trocas = []; this.mods = [] } get vel() { return this.mods[0] } addModifierLast(m) { this.mods.push(m) } addModifierBefore(m) { this.mods.unshift(m) } removeModifier(i) { assert.ok(this.mods[i] instanceof Vel, 'só sai o de velocidade'); this.mods.splice(i, 1) } setAnimation(a) { this.a = a; this.trocas.push([a && a.nome, 0]) } replaceAnimationWithFade(f, a, nada) { this.veio = this.a; assert.ok(nada === true || this.a, 'sem true a mistura não acontece'); this.a = a; this.trocas.push([a && a.nome, f]) } }
   const java = { PlayerAnimationAccess: { getPlayerAnimLayer: p => ({ addAnimLayer: (n, c) => { p.capas[n] = c } }) }, PlayerAnimationRegistry: { getAnimation: r => CLIPES[r.nome] ? { nome: r.nome } : null }, ModifierLayer: Capa, SpeedModifier: Vel,
-    KeyframeAnimationPlayer: class { constructor(a, t) { this.nome = a.nome; this.t = t } }, AbstractFadeModifier: { standardFadeIn: n => n }, Ease: {}, ResourceLocation: class { constructor(e, n) { this.nome = n } } }
+    KeyframeAnimationPlayer: class { constructor(a, t) { this.nome = a.nome; this.t = t } }, AbstractFadeModifier: { standardFadeIn: n => n }, AdjustmentModifier: class { constructor(f) { this.f = f } }, AdjustmentModifier$PartModifier: class { constructor(r, o) { this.r = r; this.o = o } }, Vec3f: class { constructor(x, y, z) { this.v = [x, y, z] } }, Optional: { empty: () => null, of: x => x }, Ease: {}, ResourceLocation: class { constructor(e, n) { this.nome = n } } }
   vm.runInNewContext(FONTE, { Platform: { isLoaded: () => mod !== false }, Client: mundo, console: { error: e => erros.push(e) }, ClientEvents: { tick: f => { ev.tick = f } }, Java: { loadClass: n => java[n.split('.').pop()] } })
   const jogador = (uuid, x) => {
     const w = { s: 0, p: 0, speed: () => w.s, setSpeed: v => { w.s = v }, update: (v, f) => { w.s += (v - w.s) * f; w.p += w.s }, position: () => w.p }
@@ -55,6 +55,17 @@ describe('script', () => {
     const c = cliente(), p = c.jogador('a'); c.anda(10, -4.3); assert.equal(p.clipe(), 'paso_camina_atras')
     c.anda(10, 3.3, 2.8); assert.equal(p.clipe(), 'paso_camina_izq'); c.anda(10, 3.3, -2.8); assert.equal(p.clipe(), 'paso_camina_der')
     p.ag = true; c.anda(10, 1.3); assert.equal(p.clipe(), 'paso_agachado'); c.anda(10, 0); assert.equal(p.clipe(), 'paso_agachado_quieto'); p.ag = false; c.anda(10, 0); assert.equal(p.clipe(), '')
+  })
+  test('agachar e levantar: os braços partem da pose anterior e pernas e corpo começam no mesmo tick', () => {
+    const c = cliente(), p = c.jogador('a'); c.anda(3)
+    for (const [ag, giro, clipe] of [[true, -0.4, 'paso_de_pie'], [false, 0.4, 'paso_de_cuclillas']]) {
+      const vel = p.capas[50] && p.capas[50].vel, n = p.capas[51] ? p.capas[51].trocas.length : 0; p.ag = ag; c.anda(1)
+      assert.notEqual(p.capas[50].vel, vel); assert.equal(p.capas[50].vel.speed, 1); assert.equal(p.capas[50].mods.length, 1)
+      const antes = p.capas[51].veio, soma = antes.mods[0].f; assert.equal(antes.a.a.nome, clipe); assert.equal(p.capas[51].trocas.length, n + 2)
+      for (const b of ['rightArm', 'leftArm']) { assert.deepEqual(soma(b).r.v, [giro, 0, 0]); assert.deepEqual(soma(b).o.v, [0, 0, 0]) }
+      for (const b of ['head', 'torso', 'body', 'rightLeg', 'leftLeg', 'rightItem']) assert.equal(soma(b), null, b)
+      c.anda(8)
+    }
   })
   test('parado não deixa nada ligado', () => { const c = cliente(), p = c.jogador('a'); c.anda(5, 0); assert.deepEqual(p.capas, {}); c.anda(10, 4.3); c.anda(12, 0); assert.equal(p.clipe(), '') })
   test('braços no mesmo compasso das pernas', () => {
