@@ -63,6 +63,7 @@ function convierte(codigo, parte, claves, tabla, extra) {
     if (n.type != 'CallExpression' || !n.arguments.length) return
     const m = nombre(n.callee), obj = n.callee.object && src(n.callee.object), en = evento.some(e => n.start > e[0] && n.end < e[1])
     if (obj == 'Text' && COLOR.includes(m)) hace(n.arguments[0])
+    else if (m == 'append' && textual(n.arguments[0])) hace(n.arguments[0])
     else if (['tell', 'setStatusMessage', 'tooltip'].includes(m)) n.arguments.forEach(a => hace(a, m == 'tooltip'))
     else if (en && ['add', 'addItem', 'addAdvanced', 'addToAll'].includes(m) && n.arguments[1]) hace(n.arguments[1])
   })

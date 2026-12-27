@@ -329,7 +329,7 @@ function arPedidosPendentes(server) {
       }
       let r = p.cs.submitJob(plano, null, null, false, p.src)
       if (player) {
-        if (r.successful()) arMsg(player, Text.of(Text.translate('apocalypse.recarga.ammo_refill_autocrafting_of', global.TR(p.n))).append(nome).append(' requested from the ME network').aqua(), null)
+        if (r.successful()) arMsg(player, Text.of(Text.translate('apocalypse.recarga.ammo_refill_autocrafting_of', global.TR(p.n))).append(nome).append(Text.translate('apocalypse.recarga.requested_from_the_me_network')).aqua(), null)
         else arMsg(player, Text.of(Text.translate('apocalypse.recarga.ammo_refill_autocrafting_refused', global.TR(r.errorCode()))).red(), null)
       }
     } catch (e) {
