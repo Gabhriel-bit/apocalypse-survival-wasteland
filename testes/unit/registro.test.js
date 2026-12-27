@@ -142,7 +142,7 @@ function jogo(blocos, opc = {}) {
   const clica = n => { let parou = false; c.ev.clic({ hand: 'MAIN_HAND', player: p[n], server: srv, block: bloco(0, 0, 0), cancel: () => { parou = true } }); return parou }
   const clicaEm = (n, x, y, z) => { let parou = false; c.ev.clic({ hand: 'MAIN_HAND', player: p[n], server: srv, block: bloco(x, y, z), cancel: () => { parou = true } }); return parou }
   const passa = () => { let n = 0; while (fila.length && n++ < 200) fila.shift()() }
-  return { c, M, tag, sons, p, clica, clicaEm, passa, solto, quebra: n => c.ev.rompe({ block: bloco(0, 0, 0), server: srv, player: p[n] }), poe: n => c.ev.pone({ block: bloco(0, 0, 0), level, entity: p[n], server: srv }) }
+  return { bloco, srv, c, M, tag, sons, p, clica, clicaEm, passa, solto, quebra: n => c.ev.rompe({ block: bloco(0, 0, 0), server: srv, player: p[n] }), poe: n => c.ev.pone({ block: bloco(0, 0, 0), level, entity: p[n], server: srv }) }
 }
 const VAN = { '0,0,0': { id: 'doomsday_decoration:discardblackvan_1', p: { facing: 'north' } } }
 const CORPO = { '0,0,0': { id: 'doomsday_decoration:bodybag', p: { facing: 'north' } } }
@@ -183,6 +183,40 @@ test('móvel de jogador não dá saque, nem ao quebrar', () => {
   const j = jogo(CORPO)
   j.poe('A'); assert.equal(j.clica('B'), false); j.passa(); j.quebra('B')
   assert.equal(j.p.B.rolou.length, 0)
+})
+// ---- carros e móveis de mais de um bloco: o clique chega numa celda invisível do mod
+const CELDA = { id: 'doomsday_decoration:vehicle_collision' }, CELDAS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, -1], [1, 1, 2]]
+function grande(id, opc) {
+  const m = { '0,0,0': { id, p: { facing: 'north' } } }
+  for (const q of CELDAS) m[q.join(',')] = CELDA
+  const j = jogo(m, opc)
+  j.c.REG_DONOS = { pickOwner: (level, pos, quem) => { assert.ok(quem); return { getX: () => 0, getY: () => 0, getZ: () => 0 } } }
+  j.quebraEm = (n, x, y, z) => j.c.ev.rompe({ block: j.bloco(x, y, z), server: j.srv, player: j.p[n] })
+  return j
+}
+test('cada bloco revistável responde por qualquer celda, e só uma vez entre todas', () => {
+  const ids = Object.keys(R.TIPO).filter(i => R.TIPO[i] !== 'pista' && !i.endsWith('_bed'))
+  assert.ok(ids.length > 330)
+  ids.forEach((id, i) => {
+    const q = CELDAS[i % CELDAS.length], j = grande(id); j.p.A.x = q[0] + .5; j.p.A.z = q[2] + 2; j.p.A.y = q[1]      // ao lado da celda, às vezes longe do dono
+    assert.ok(j.clicaEm('A', ...q), id); j.passa(); assert.equal(j.p.A.abriu.length, 1, id + ' pela celda ' + q); j.p.A.abriu[0].tira()
+    const n = j.p.A.rolou.length
+    for (const o of [[0, 0, 0], ...CELDAS]) { j.p.B.x = o[0] + .5; j.p.B.y = o[1]; j.p.B.z = o[2] + 1; j.clicaEm('B', ...o); j.passa() }
+    assert.equal(j.p.B.rolou.length, 0, id); assert.equal(j.p.A.rolou.length, n)
+  })
+})
+test('dois na mesma hora, cada um numa ponta do carro: só um leva', () => {
+  const j = grande('doomsday_decoration:discardblackvan_1'); j.clicaEm('A', 1, 0, 0); j.clicaEm('B', -1, 0, 0); j.passa()
+  assert.equal(j.p.A.rolou.length + j.p.B.rolou.length, j.p.A.rolou.length || j.p.B.rolou.length); assert.equal(j.p.A.abriu.length + j.p.B.abriu.length, 1)
+})
+test('quebrar por uma celda dá o que havia, uma vez; o de um jogador, nada', () => {
+  let j = grande('doomsday_decoration:trashcan_4'); j.quebraEm('A', 1, 0, 0); assert.ok(j.solto.length > 0)
+  j = grande('doomsday_decoration:trashcan_4'); j.clicaEm('A', 1, 0, 0); j.passa(); j.p.A.abriu[0].tira(); const n = j.p.A.rolou.length; j.quebraEm('A', 0, 1, 0); assert.equal(j.p.A.rolou.length, n); assert.equal(j.solto.length, 0)
+  j = grande('doomsday_decoration:trashcan_4'); j.poe('A'); j.clicaEm('B', 1, 0, 0); j.passa(); j.quebraEm('B', 0, 1, 0); assert.equal(j.p.B.rolou.length, 0)
+})
+test('celda sem dono, ou de um bloco que não se revista: o clique segue para o jogo', () => {
+  const j = grande('doomsday_decoration:sandbag'); assert.equal(j.clicaEm('A', 1, 0, 0), false)
+  j.c.REG_DONOS = { pickOwner: () => null }; assert.equal(j.clicaEm('A', 1, 0, 0), false); j.quebraEm('A', 1, 0, 0); j.passa(); assert.equal(j.p.A.rolou.length, 0)
 })
 // ---- camas do jogo
 const CAMA = { '0,0,0': { id: 'minecraft:red_bed', p: { facing: 'east', part: 'foot', occupied: 'false' } }, '1,0,0': { id: 'minecraft:red_bed', p: { facing: 'east', part: 'head', occupied: 'false' } } }
