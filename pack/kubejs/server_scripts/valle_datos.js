@@ -281,7 +281,7 @@ function vdManzana(ca, x, z, w, d, orilla) {
 }
 // los chunks que pisa una ruta: se marcan antes de elegir el sitio de los lugares
 function vdPasan(C) {
-  C.luego([C.partes(VD.r.caminos.length, 1, i => { vrMuestras(VD.r.caminos[i].p, 8).forEach(q => { for (var a = -4; a <= 4; a += 8) for (var b = -4; b <= 4; b += 8) { VD.usados[Math.floor((q[0] + a) / 16) + ',' + Math.floor((q[1] + b) / 16)] = 1 } }) })])
+  C.luego([C.partes(VD.r.caminos.length, 1, i => { vrMuestras(VD.r.caminos[i].p, 8).forEach(q => { for (var a = -4; a <= 4; a += 8) for (var b = -4; b <= 4; b += 8) { var k = Math.floor((q[0] + a) / 16) + ',' + Math.floor((q[1] + b) / 16); if (!VD.usados[k]) VD.usados[k] = 2 } }) })])   // 2: solo la ruta; 1: una pieza o una calle
 }
 function vdReserva(lv, inf, l) {
   VD.usados = VD.usados || {}
@@ -560,7 +560,7 @@ function vdCampoLibre(lv, inf, c, i, otras, op, fin) {
       if (!l || n >= l.length) { r++; if (r > 40) { fin(-1); return true } l = []; n = 0; for (var t = -r; t <= r; t++) { l.push([t, -r], [t, r]); if (Math.abs(t) < r) l.push([-r, t], [r, t]) } l.sort((a, b) => a[0] * a[0] + a[1] * a[1] - b[0] * b[0] - b[1] * b[1] || a[0] - b[0] || a[1] - b[1]) }
       var x = c[0] + l[n][0], z = c[1] + l[n][1], j, k, bien = Math.abs(x) < 285 && Math.abs(z) < 185 && !otras.some(e => Math.max(Math.abs(e[1] - x), Math.abs(e[2] - z)) < 6); n++
       for (j = 0; j < 4 && bien; j++) { k = [x + j % 2, z + (j >> 1)]; if (vdCelda('ciudad', k[0], k[1]) || vdCelda('agua', k[0], k[1]) || VD.usados[k[0] + ',' + k[1]] || vdMoja(k[0], k[1])) bien = false }
-      if (!bien || bases.some(e => vlDist(e, [x * 16 + 16, z * 16 + 16]) < op.base) || (op.centro && vlDist([c[0] * 16, c[1] * 16], [x * 16 + 16, z * 16 + 16]) < op.centro) || (op.casa && !sola(x, z))) continue
+      if (!bien || bases.some(e => vlDist(e, [x * 16 + 16, z * 16 + 16]) < op.base) || (op.centro && Object.keys(VD.r.pueblos).some(k => VD.r.pueblos[k] && VD.r.pueblos[k].length == 2 && vlDist(VD.r.pueblos[k], [x * 16 + 16, z * 16 + 16]) < op.centro)) || (op.casa && !sola(x, z))) continue
       if (!vlLejos(VD.r.caminos, x * 16 + 16, z * 16 + 16, 24) || !vdLote(mi, x * 16 + 16, z * 16 + 16, 16) || !vdAfuera(lv, inf, x, z, 2, 2, false)) continue
       fin(i, x, z); return true
     }
@@ -588,16 +588,25 @@ function vdCampos(C, lv, inf) {
     }
     if (!junto) libres(); else VD.r.caminos.forEach(c => {
       if (q.ruta.indexOf(c.t) < 0 && !(q.otra && q.otra.indexOf(c.t) >= 0)) return; var m = vrMuestras(c.p, 16), a = q.medio ? Math.floor(m.length * 0.25) : 2, b = q.medio ? Math.ceil(m.length * 0.75) : m.length - 2
-      for (; a < b; a++) { if (q.recta && (Math.abs(m[a + 1][1] - m[a - 1][1]) > q.recta || Math.abs(m[a + 1][0] - m[a - 1][0]) < 30)) continue; l.push([az(), m[a][0], m[a][1], c.t]) }
+      for (; a < b; a++) { if (q.arrima && Math.abs(m[a + 1][1] - m[a - 1][1]) > 0.6 * Math.abs(m[a + 1][0] - m[a - 1][0])) continue; l.push([az(), m[a][0], m[a][1], c.t, c]) }
     })
     l.sort((a, b) => a[0] - b[0])
     C.luego([() => {
       for (var t = 0; t < 16; t++, i++) {
-        if (i >= l.length) { i = 0; if (vez == (junto && !q.recta ? 2 : 1)) { if (!junto || !q.suelto) { sin.push(q.ps[0]); return true } junto = null; vez = 0; libres(); return false } vez++; return false }
+        if (i >= l.length) { i = 0; if (vez == (junto && !q.arrima ? 2 : 1)) { if (!junto || !q.suelto) { sin.push(q.ps[0]); return true } junto = null; vez = 0; libres(); return false } vez++; return false }
         var e = l[i], x = Math.floor(e[1] / 16 - w / 2 + 0.5), z0 = junto ? Math.floor((e[2] - q.de) / 16) - d : Math.floor(e[2] / 16)
         if (vez == 2) { var lado = i % 3; if (lado == 0) z0 = Math.ceil((e[2] + q.de) / 16); else { z0 = Math.floor(e[2] / 16) - 1; x = lado == 1 ? Math.floor((e[1] - q.de) / 16) - w : Math.ceil((e[1] + q.de) / 16) } }
-        else if (junto && (e[2] - (z0 + d) * 16 > (vez && q.b ? q.b : q.a * (vez + 1)) || (!vez && q.ruta.indexOf(e[3]) < 0))) continue
-        if (!sirve(x, z0, junto ? [Math.round(e[1]), Math.round(e[2])] : null)) continue
+        else if (junto && (e[2] - (z0 + d) * 16 > (q.a || 24) * (vez + 1) || (!vez && q.ruta.indexOf(e[3]) < 0))) continue
+        if (q.arrima) {                                           // el tramo nuevo entero en el campo, sin casas ni un cartel que quede suelto. Las rutas que van por la misma línea se corren juntas; si otra pasa cerca por su lado, no sirve. Se prueba con las rutas ya corridas
+          z0 = Math.round((e[2] - q.arrima) / 16) - d; var zn = (z0 + d) * 16 + q.arrima, curva = vlArrima(e[4].p, e[1], e[2], x * 16, (x + w) * 16, zn); if (!curva) continue
+          if (vrMuestras(curva[1], 8).some(c => ['ciudad', 'agua', 'casa'].some(k => vdCelda(k, Math.floor(c[0] / 16), Math.floor(c[1] / 16))) || (s.senales || []).some(o => vlDist(o, c) < 40))) continue
+          t += 3; var zs = curva[1].map(c => c[1]), caja = [x * 16 - 48, Math.min.apply(null, zs) - 24, (x + w) * 16 + 48, Math.max.apply(null, zs) + 24], van = [], solo = true
+          VD.r.caminos.forEach(o => { for (var u = 1; u < o.p.length && solo; u++) if (vlCruzaCaja(o.p[u - 1], o.p[u], caja)) { var n = vlArrima(o.p, e[1], e[2], x * 16, (x + w) * 16, zn), pu = n ? n[1].map(c => c[1]).sort() : null; if (!n || String(pu) != String(zs.slice().sort())) solo = false; else van.push([o, o.p, n[0]]); return } })
+          if (!solo) continue
+          van.forEach(o => { o[0].p = o[2] }); var suelta = [[x, z0], [x + 1, z0]].map(c => c.join()).filter(c => VD.usados[c] == 2); suelta.forEach(c => { VD.usados[c] = 0 })   // el chunk por donde iba la ruta queda libre
+          if (!sirve(x, z0, [Math.round(e[1]), zn])) { van.forEach(o => { o[0].p = o[1] }); suelta.forEach(c => { VD.usados[c] = 2 }); continue }
+          van.forEach(o => { o[0].f = [x * 16 - 16, (x + w) * 16 + 16, zn, piso + 1] })
+        } else if (!sirve(x, z0, junto ? [Math.round(e[1]), Math.round(e[2])] : null)) continue
         ids.forEach((d, k) => { z.m.push([d, x + 2 * k, z0, 'c']) }); vdOcupa([0, x, z0], w, d); otros.push([(x + w / 2) * 16, z0 * 16 + d * 8]); return true
       }
       return false
@@ -901,7 +910,7 @@ function vdHallazgos(C, lv) {
 }
 function vdGuarda(C, server, h) {
   var pd = server.persistentData, g = VD.g, s = '', a = '', t
-  C.luego([C.partes(g.nz, 4, j => { s += vcFila(g, j) }), C.partes(h.length, 200, i => { a += vcAlto(h[i]) }), C.partes(VD.r.caminos.length, 2, i => { var c = VD.r.caminos[i]; c.h = vrPerfil(c.h) }), () => { vdViaAlto() }, C.cuida('road finds', () => { vdHallazgos(C, server.overworld()) }), () => {
+  C.luego([C.partes(g.nz, 4, j => { s += vcFila(g, j) }), C.partes(h.length, 200, i => { a += vcAlto(h[i]) }), C.partes(VD.r.caminos.length, 2, i => { var c = VD.r.caminos[i]; c.h = vrPerfil(c.h); if (c.f) { c.h = vrFija(c.h, vrMuestras(c.p, 16), c.f); delete c.f } }), () => { vdViaAlto() }, C.cuida('road finds', () => { vdHallazgos(C, server.overworld()) }), () => {
   t = vcParte(s, 30000).map(q => ['c', q]).concat(vcParte(a, 30000).map(q => ['a', q]), vcParte(JSON.stringify(VD.r), 30000).map(q => ['j', q]))
   pd.putInt('apoc_valle_v', VD.V); pd.putInt('apoc_valle_n', t.length); t.forEach((q, i) => { pd.putString('apoc_valle_' + i, q[0] + q[1]) }); VD.textos = t.map(q => q[0] + q[1])
   }])

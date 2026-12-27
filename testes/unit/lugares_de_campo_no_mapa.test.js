@@ -39,10 +39,20 @@ test('ao chegar perto cada metade da represa é posta uma vez, na altura do rio 
 test('o caminhão de Lou fica no acostamento norte de um trecho leste-oeste da rota 9, quase na sua altura', () => {
   const q = campo.find(q => nome[q[0]][0] == 'valle_camion'), x = q[1] * 16, sul = (q[2] + 1) * 16, nove = le(s, 'VD.r.caminos.filter(c => c.t == 0).map(c => c.p)'), z = []
   for (const p of nove) for (let i = 1; i < p.length; i++) for (let k = 0; k <= 60; k++) { const a = p[i - 1], b = p[i], X = a[0] + (b[0] - a[0]) * k / 60, Z = a[1] + (b[1] - a[1]) * k / 60; if (X >= x && X <= x + 32 && Z > sul - 20 && Z < sul + 40) z.push(Z - sul) }
-  as.ok(z.length > 4, 'sem rota 9 ao sul'); as.ok(Math.min(...z) - 4.6 >= 0 && Math.max(...z) - 4.6 <= 9.5, 'o asfalto fica de ' + (Math.min(...z) - 4.6).toFixed(1) + ' a ' + (Math.max(...z) - 4.6).toFixed(1)); as.ok(Math.max(...z) - Math.min(...z) <= 3.5, 'o trecho é torto')
+  as.ok(z.length > 4, 'sem rota 9 ao sul'); as.ok(Math.min(...z) - 4.6 >= 1 && Math.max(...z) - 4.6 <= 4, 'o asfalto fica de ' + (Math.min(...z) - 4.6).toFixed(1) + ' a ' + (Math.max(...z) - 4.6).toFixed(1)); as.ok(Math.max(...z) - Math.min(...z) <= 1, 'o trecho é torto')
 })
 test('a cabana de Renner fica fora de Stonebrook, sem casa por perto e longe da base militar', () => {
   const l = le(s, 'VD.r.zonas.ridge'), v = l.m.filter(q => nome[q[0]][0] == 'stonebrook_lenador'); as.equal(v.length, 1); const [, x, z] = v[0], c = [x * 16 + 16, z * 16 + 16]
   as.ok(Math.hypot(x - l.c[0], z - l.c[1]) * 16 >= 299 - 23, 'dentro da cidade'); for (const b of le(s, "VD.r.lugares.filter(q => q.q == 'army' && vlHay(q)).map(q => [q.x, q.z])")) as.ok(Math.hypot(b[0] - c[0], b[1] - c[1]) >= 400)
   for (const p of caminhos) as.ok(!entra(p, [x * 16 - 8, z * 16 - 8, x * 16 + 40, z * 16 + 40]), 'colada numa estrada')
+})
+test('a estrada se endireita diante da peça, nos dois sentidos, e volta à sua linha', () => {
+  const f = (p, ...a) => { const r = s.v(`JSON.stringify(vlArrima(${JSON.stringify(p)}, ${a.join()}))`); return r === 'null' ? null : JSON.parse(r)[0] }, linha = [[-400, 32], [-200, 0], [-96, 0], [0, 0], [96, 12], [300, 0], [400, 50]]
+  const r = f(linha, 0, 0, -16, 16, -9); as.deepEqual(r, [[-400, 32], [-200, 0], [-96, 0], [-64, 0], [-24, -9], [24, -9], [64, 8], [96, 12], [300, 0], [400, 50]])
+  as.deepEqual(f(linha.slice().reverse(), 0, 0, -16, 16, -9), r.slice().reverse()); as.equal(f([[-400, 0], [0, 0], [40, 0], [90, 60]], 0, 0, -16, 16, -9), null, 'torce demais'); as.equal(f([[-30, 0], [400, 0]], 0, 0, -16, 16, -9), null, 'curta'); as.equal(f([[0, -400], [0, 400]], 0, 0, -16, 16, -9), null, 'norte-sul'); as.equal(f([[-400, 0], [30, 0], [10, 10], [400, 10]], 0, 0, -16, 16, -9), null, 'dá voltas')
+})
+test('a estrada chega à altura do caminhão em rampa, sem degrau, e nada disso fica gravado à toa', () => {
+  const q = campo.find(q => nome[q[0]][0] == 'valle_camion'), x = q[1] * 16, sul = (q[2] + 1) * 16, piso = s.v(`vnPiso(Number(vdInfo(VD_LC.lostCitiesImp.getLostInfo(Utils.server.overworld()), ${q[1]}, ${q[2]}).getCityLevel()))`); let n = 0
+  for (const c of le(s, 'VD.r.caminos.map(c => ({ t: c.t, h: c.h, f: c.f, q: vrMuestras(c.p, 16) }))')) { as.equal(c.f, undefined); c.q.forEach((e, i) => { if (i && c.h[i] !== undefined) as.ok(Math.abs(c.h[i] - c.h[i - 1]) <= 3.31, 'degrau de ' + Math.abs(c.h[i] - c.h[i - 1])); if (!c.t && e[0] >= x && e[0] <= x + 32 && Math.abs(e[1] - sul - 7) < 2) { n++; as.equal(c.h[i], piso + 1) } }) }
+  as.ok(n > 0)
 })

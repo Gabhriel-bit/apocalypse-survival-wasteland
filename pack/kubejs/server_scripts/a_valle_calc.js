@@ -23,6 +23,22 @@ function vlCola() {
   return c
 }
 // el papel, los carteles y las visitas cuentan solo los lugares donde hay algo construido: un edificio fijo, una pieza de Larkin o uno del propio mundo
+// El camino que pasa por (x, z) más o menos de oeste a este se endereza sobre la línea zn entre x0 y x1, con 40 bloques para llegar y 40 para volver a la suya.
+// Devuelve [línea nueva, las cuatro puntas], o null si ahí da vueltas, termina o tendría que torcerse demasiado
+function vlArrima(p, x, z, x0, x1, zn) {
+  var A = x0 - 48, B = x1 + 48, i, k, a, b, l, en = (u, v, X) => Math.round(u[1] + (v[1] - u[1]) * (X - u[0]) / (v[0] - u[0]))
+  for (i = 1; i < p.length; i++) if (p[i][0] != p[i - 1][0] && (p[i][0] - x) * (p[i - 1][0] - x) <= 0 && Math.abs(en(p[i - 1], p[i], x) - z) <= 2) break
+  if (i >= p.length) return null
+  k = p[i][0] > p[i - 1][0] ? 1 : -1; a = i - 1; b = i
+  while (a >= 0 && p[a][0] > A && p[a][0] < B) a--
+  while (b < p.length && p[b][0] > A && p[b][0] < B) b++
+  if (a < 0 || b >= p.length) return null
+  for (i = a + 1; i <= b; i++) if ((p[i][0] - p[i - 1][0]) * k <= 0) return null
+  l = [[A, k > 0 ? en(p[a], p[a + 1], A) : en(p[b - 1], p[b], A)], [x0 - 8, zn], [x1 + 8, zn], [B, k > 0 ? en(p[b - 1], p[b], B) : en(p[a], p[a + 1], B)]]
+  if (Math.abs(l[0][1] - zn) > 24 || Math.abs(l[3][1] - zn) > 24) return null
+  if (k < 0) l.reverse()
+  return [p.slice(0, a + 1).concat(l, p.slice(b)), l]
+}
 function vlHay(l) { return !!(l.f || l.p || l.real) }
 // lo mismo que vlSuave, de a unas filas
 function vlSuaveP(C, a, nx, nz, r, fin) {
@@ -308,4 +324,4 @@ function vlSobreP(C, P, cam, g, fin) {
     })])
   }).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
 }
-if (typeof module !== 'undefined') module.exports = { vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
+if (typeof module !== 'undefined') module.exports = { vlArrima: vlArrima, vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
