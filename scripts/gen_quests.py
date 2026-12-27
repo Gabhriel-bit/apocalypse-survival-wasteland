@@ -66,6 +66,8 @@ def item_snbt(item, count=1):
 
 
 USADOS = set()
+# Guia de campo: o livro do Patchouli que fica em pack/patchouli_books/guia_de_campo.
+GUIA = {"id": "patchouli:guide_book", "tag": '{ "patchouli:book": "patchouli:guia_de_campo" }'}
 
 
 # ------------------------------------------------------------------ tarefas e recompensas
@@ -182,7 +184,7 @@ GUN_T4 = TACZ_GUN('tacz:m95', 'BOLT')
 # ---------------- 0. Dia Zero
 cap('dia_zero', '0 · Day Zero', 'minecraft:crafting_table', 'campanha', 'Survive the first week', [
     (None, [
-        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure.', [C()], [IT('minecraft:bread', 6), IT('minecraft:torch', 16)], {'forma': 'gear', 'tamanho': 1.5}),
+        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure.', [C()], [IT('minecraft:bread', 6), IT('minecraft:torch', 16), IT(GUIA)], {'forma': 'gear', 'tamanho': 1.5}),
         ('bancada', 'First steps', 'Craft a crafting table.', [I('minecraft:crafting_table')], [XP(10)], {}),
         ('pedra', 'Stone tools', 'A stone axe and a stone pickaxe.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
         ('ferro', 'Iron', 'Iron is everything: tools, armor, the first machines and the tier 1 guns.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
@@ -662,7 +664,7 @@ def main():
     qdir = os.path.join(out, 'chapters')
     os.makedirs(qdir, exist_ok=True)
     for f in os.listdir(qdir):
-        if f.endswith('.snbt'):
+        if f.endswith('.snbt') and f not in ('historia.snbt', 'secundarias.snbt'):      # esse sai de scripts/historia/genera.js
             os.remove(os.path.join(qdir, f))
     rdir = os.path.join(out, 'reward_tables')
     os.makedirs(rdir, exist_ok=True)
@@ -694,7 +696,7 @@ def main():
 ''' % qid("file"))
     grupos = [('campanha', 'Campaign: Project Lazarus'), ('referencia', 'Reference')]
     open(os.path.join(out, 'chapter_groups.snbt'), 'w', encoding='utf-8', newline='\n').write(
-        '{\n\tchapter_groups: [\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
+        '{\n\tchapter_groups: [\n\t\t{ id: "5E7E57A9C41D2068", title: "Story" }\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
 
     # tabelas de recompensa
     for i, (nome, (titulo, itens)) in enumerate(TABELAS.items()):

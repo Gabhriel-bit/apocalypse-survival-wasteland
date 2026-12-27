@@ -20,7 +20,7 @@ ServerEvents.customCommand('apoc_selftest_quests', event => {
       var k = String(q.getChapter().getFilename()) + '/' + String(q.getRawTitle())
       n++
       ids[k] = String(q.getCodeString())
-      if (!q.hasDependencies()) abertas.push(k)
+      if (!q.hasDependencies() && k.indexOf('historia/') != 0 && k.indexOf('secundarias/') != 0) abertas.push(k)      // a história se marca sozinha e tem ordem própria
     })
     stCheck('quests: livro carregado', n > 250, n + ' quests')
     Object.keys(SQ_IDS).forEach(k => stCheck('quests: id de ' + k + ' é o do arquivo', ids[k] == SQ_IDS[k], ids[k]))

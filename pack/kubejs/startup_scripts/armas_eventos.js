@@ -8,8 +8,8 @@ StartupEvents.registry('item', event => {
     .displayName('Mutant Core')
     .rarity('rare')
     .glow(true)
-    .tooltip('§7Mutant tissue, still pulsing.')
-    .tooltip('§8Material for tier 4 guns and scopes.')
+    .tooltip(Text.translate('apocalypse.objetos.mutant_tissue_still_pulsing'))
+    .tooltip(Text.translate('apocalypse.objetos.material_for_tier_4_guns_and'))
 })
 
 // ---------- Eventos de acerto das armas TaCZ ----------

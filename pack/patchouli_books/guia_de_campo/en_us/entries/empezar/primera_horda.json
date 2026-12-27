@@ -1,0 +1,52 @@
+{
+  "name": "Your First Horde",
+  "icon": "minecraft:shield",
+  "category": "patchouli:empezar",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)On the night of day 7, they come for you. You can't sleep through it, and you don't have to win: you have to last.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What's coming",
+      "text": "$(li)$(l)When:$() at 00:00, game time. It lasts 5 minutes.$(li)$(l)How many:$() 6 waves of 28, one every 50 seconds. That's 168 if you're alone."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Where from:$() they show up about 75 blocks away and walk straight to you.$(br2)$(4)The horde looks for you, not for your base. If you leave, it follows you.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Have this ready",
+      "text": "$(li)1. $(l)A closed room of stone or brick.$() Walls hold. Glass, gates and wooden doors don't.$(li)2. $(l)An iron door$() with a button on the inside, and iron bars where you need to see out."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Shield$(), an iron sword, and an iron chestplate and helmet.$(li)4. $(l)Barricades$() at the way in. Each one has 3 layers. Fix it with sticks before the last one goes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)5. $(l)Clean water, food and bandages$() within reach. And one Golden Apple.$(li)6. $(l)Be home before dark.$() Zombies already out there hear the same noises as always."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "During the night",
+      "text": "$(li)1. $(l)Leave one way in,$() and stand where they can only come one at a time.$(li)2. $(l)Block, hit, step back.$() If the hit doesn't hurt you, it can't infect you."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Drink between waves.$() Fighting is what makes you thirstiest.$(br2)$(2)A high spot helps, but don't count on being out of reach. Leave yourself a second way out.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)If you're playing with friends$()$(br2)Each player brings a horde, but every wave shrinks by 25% for each friend nearby. Together is safer than apart. More in Playing Together."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The morning after",
+      "text": "Check your wounds, fix the barricades and pick up what they dropped. Some carry gun parts, and a few carry a Mutant Core. The next one comes on day 14, and it's bigger: see Hordes and Days."
+    }
+  ]
+}
