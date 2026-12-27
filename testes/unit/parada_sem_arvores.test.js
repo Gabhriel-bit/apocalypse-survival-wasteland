@@ -43,8 +43,17 @@ test('onde alguém já viveu não se tira nada, e sem Larkin não há erro', () 
 })
 test('o desenho da parada não usa nenhum dos blocos que se tiram', () => {
   const d = path.join(B, 'data/apocalypse/lostcities/palettes'), f = fs.readdirSync(d).filter(n => /^larkin_parada/.test(n)); as.ok(f.length)
-  const tira = /minecraft:((oak|spruce|birch|jungle|acacia|cherry|mangrove|dark_oak)_(log|leaves)|mushroom_stem|red_mushroom_block|brown_mushroom_block|bee_nest|melon|pumpkin|bamboo|cactus|cocoa|azalea_leaves|flowering_azalea_leaves|vine)(?![a-z_])/
+  const tira = /minecraft:((oak|spruce|birch|jungle|acacia|cherry|mangrove|dark_oak)_(log|leaves)|mushroom_stem|red_mushroom_block|brown_mushroom_block|bee_nest|melon|pumpkin|bamboo|cactus|cocoa|mossy_cobblestone|azalea_leaves|flowering_azalea_leaves|vine)(?![a-z_])/
   f.forEach(n => as.ok(!tira.test(fs.readFileSync(path.join(d, n), 'utf8')), n))
+})
+// a rocha solta da taiga cai em cima do lote, meio enterrada
+test('tira a rocha que caiu no lote e a marca que ela cobriu volta; a rocha vizinha fica', () => {
+  const o = { [chave(X + 15, P - 1, Z + 15)]: 'minecraft:dirt_path' }, r = (x, y, z) => { o[chave(x, y, z)] = 'minecraft:mossy_cobblestone' }
+  for (const x of [3, 6, 9, 12, 15, 18, 21, 24]) for (const z of [6, 10, 14, 18, 22, 26]) o[chave(X + x, P - 1, Z + z)] = 'minecraft:coarse_dirt'
+  o[chave(X + 15, P - 1, Z + 15)] = 'minecraft:dirt_path'; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let y = -1; y < 2; y++) r(X + 2 + i, P + y, Z + 5 + j); r(X + 24, P - 1, Z + 26); r(X - 3, P, Z + 5); r(X + 40, P - 1, Z + 40)
+  const w = mundo(o); as.equal(w.limpa(), true); as.deepEqual(w.errores, [])
+  as.deepEqual([...w.m].filter(q => /mossy/.test(q[1])).map(q => q[0]).sort(), [chave(X - 3, P, Z + 5), chave(X + 40, P - 1, Z + 40)].sort())
+  as.equal(w.m.get(chave(X + 3, P - 1, Z + 6)), 'minecraft:coarse_dirt'); as.equal(w.m.get(chave(X + 24, P - 1, Z + 26)), 'minecraft:coarse_dirt')
 })
 // o pinheiro gigante troca por podzol o chão em volta dele
 test('as marcas da fila que viraram podzol voltam, em qualquer posição do lote; o resto do podzol fica', () => {

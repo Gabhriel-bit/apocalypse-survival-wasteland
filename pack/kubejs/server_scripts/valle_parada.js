@@ -1,5 +1,5 @@
 // priority: 40
-// La parada de Larkin sin árboles. El terreno planta los del bioma en la tierra del lote cuando el edificio ya está: ocupan el lugar de la gente
+// La parada de Larkin sin árboles ni rocas. El terreno pone los del bioma en la tierra del lote cuando el edificio ya está: ocupan el lugar de la gente
 // que hace fila y tapan la vista de quien despierta ahí. Se sacan una sola vez, en cuanto el lote existe y antes de que alguien haya estado cerca.
 // El diseño de la parada no usa ninguno de estos bloques. Los demás lotes con tierra (jardines, baldíos) conservan los suyos.
 var VP = { POR_TICK: 256, BORDE: 6, VIVIDO: 2400, t: null, hojas: null, troncos: null, nieve: null, listo: false }
@@ -13,9 +13,9 @@ function vpLote() {
   return n === undefined ? null : [m[1] * 16, m[2] * 16, m[5] * 16, m[6] * 16, vnPiso(Number(n)) + 1]
 }
 function vpEmpieza(lv, l) {
-  VP.troncos = vpHash(VP_AR.map(a => a + '_log').concat(['mushroom_stem', 'red_mushroom_block', 'brown_mushroom_block', 'bee_nest', 'melon', 'pumpkin', 'bamboo', 'cactus', 'cocoa']))
+  VP.troncos = vpHash(VP_AR.map(a => a + '_log').concat(['mushroom_stem', 'red_mushroom_block', 'brown_mushroom_block', 'bee_nest', 'melon', 'pumpkin', 'bamboo', 'cactus', 'cocoa', 'mossy_cobblestone']))       // la última es la roca suelta de la taiga
   VP.hojas = vpHash(VP_AR.map(a => a + '_leaves').concat(['azalea_leaves', 'flowering_azalea_leaves', 'vine'])); VP.nieve = vpHash(['snow', 'moss_carpet'])
-  VP.t = { lv: lv, l: l, i: 0, n: l[2] * l[3], cola: [], sacados: 0, aire: vrBloque('minecraft:air'), tierra: vrBloque('minecraft:coarse_dirt'), dirt: Block.getBlock('minecraft:dirt').hashCode() }
+  VP.t = { lv: lv, l: l, i: 0, n: l[2] * l[3], cola: [], sacados: 0, aire: vrBloque('minecraft:air'), tierra: vrBloque('minecraft:coarse_dirt'), dirt: Block.getBlock('minecraft:dirt').hashCode(), roca: Block.getBlock('minecraft:mossy_cobblestone').hashCode() }
 }
 function vpHoja(st) { return VP.hojas[st.getBlock().hashCode()] === 1 && String(st).indexOf('persistent=true') < 0 }
 // 18: avisa al cliente y no a los vecinos. Lo que quedaba apoyado encima (nieve) se va con el bloque
@@ -42,20 +42,20 @@ function vpPaso(t) {
     h = st.getBlock().hashCode(); b = VP.troncos[h] === 1
     if (!b && !vpHoja(st)) continue
     vpSaca(t, x, y, z)
-    // el árbol cambia la tierra que pisa por la común: vuelve la gruesa, que es la de las marcas de la fila
-    if (b && y == l[4]) { q = new VR_Pos(x, y - 1, z); if (t.lv.getBlockState(q).getBlock().hashCode() == t.dirt) t.lv.setBlock(q, t.tierra, 18) }
+    // el árbol cambia la tierra que pisa por la común, y la roca por más roca: vuelve la gruesa, que es la de las marcas de la fila
+    if (b && y == l[4]) { q = new VR_Pos(x, y - 1, z); h = t.lv.getBlockState(q).getBlock().hashCode(); if (h == t.dirt || h == t.roca) t.lv.setBlock(q, t.tierra, 18) }
   }
   return true
 }
-// Los pinos gigantes de la taiga cambian por podzol el suelo a su alrededor, también las marcas de la fila: sin ellas nadie reconoce la parada, y quien despierta y la gente quedan en otro lado.
+// Los pinos gigantes de la taiga cambian por podzol el suelo a su alrededor, también las marcas de la fila: y una roca puede quedar hundida justo en una marca: sin ellas nadie reconoce la parada, y quien despierta y la gente quedan en otro lado.
 // Vuelve la tierra gruesa en las 48 marcas (CLAR, de cine_larkin.js). Para qué lado mira el lote lo dicen el bloque de camino junto al lugar del jugador y las marcas que quedan. Devuelve cuántas repuso
 function vpMarcas(t) {
-  var l = t.l, h = n => Block.getBlock('minecraft:' + n).hashCode(), camino = h('dirt_path'), gruesa = h('coarse_dirt'), podzol = h('podzol'), me = null, v, a, c, n
+  var l = t.l, h = n => Block.getBlock('minecraft:' + n).hashCode(), camino = h('dirt_path'), gruesa = h('coarse_dirt'), otro = [h('podzol'), t.roca], me = null, v, a, c, n
   var en = p => new VR_Pos(l[0] + p[0], l[4] - 1, l[1] + p[1]), id = p => t.lv.getBlockState(en(p)).getBlock().hashCode()
   for (v = 0; v < 8; v++) {
     if (id(clarGira(v, CLAR.YO[0], CLAR.YO[1] + 1)) != camino) continue
     a = []; CLAR.X.forEach(x => { CLAR.Z.forEach(z => { a.push(clarGira(v, x, z)) }) })
-    c = a.filter(p => id(p) == podzol); n = a.filter(p => id(p) == gruesa).length + c.length * 0.9; if (n > 24 && (me == null || n > me.n)) me = { n: n, c: c }      // entre dos lados posibles gana el que conserva más tierra gruesa
+    c = a.filter(p => otro.indexOf(id(p)) >= 0); n = a.filter(p => id(p) == gruesa).length + c.length * 0.9; if (n > 24 && (me == null || n > me.n)) me = { n: n, c: c }      // entre dos lados posibles gana el que conserva más tierra gruesa
   }
   if (me) me.c.forEach(p => { t.lv.setBlock(en(p), t.tierra, 18) }); return me ? me.c.length : 0
 }
@@ -73,7 +73,7 @@ global.valleParadaLimpia = (server, todo) => {
   }
   for (n = 0; todo || n < VP.POR_TICK; n++) if (!vpPaso(VP.t)) {
     try { i = vpMarcas(VP.t) } catch (e) { i = 0; console.error('[Apocalypse] bus stop marks: ' + e) }
-    console.info('[Apocalypse] bus stop lot cleared: ' + VP.t.sacados + ' tree blocks, ' + i + ' queue marks restored'); VP.t = null; pd.putBoolean('apoc_parada_limpia', true); return VP.listo = true
+    console.info('[Apocalypse] bus stop lot cleared: ' + VP.t.sacados + ' tree and rock blocks, ' + i + ' queue marks restored'); VP.t = null; pd.putBoolean('apoc_parada_limpia', true); return VP.listo = true
   }
   return false
 }
