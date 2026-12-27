@@ -130,7 +130,7 @@ O papel muda quando alguém que leva uma folha vê a mudança de perto (`mapa_ca
 `global.mapaAnota(jogador, 'moved', x, z)`.
 
 Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com o resto do vale: sempre os mesmos para um mesmo mundo, um a cada
-120 a 420 blocos onde o terreno deixa. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
+120 a 420 blocos onde o terreno deixa. Nas estradas de terra ficam um a cada 160 a 460 blocos, e só os que cabem no campo ao lado. Quem ocupa a pista só vai em trecho reto; os outros vão também ao lado de um trecho em diagonal. O script nivela
 o chão e coloca a estrutura quando alguém chega perto. Sem `global.ACHADOS_DE_ESTRADA`, nada é colocado.
 
 A beira das estradas diz em que região se está, oito blocos para cada lado (`VG_ORILLA` em `a_valle_region.js`, colocada por `valle_ruta.js`):

@@ -22,7 +22,8 @@ test('o que o jogo espalha ao acaso só é impresso se existe, no lugar exato', 
 })
 test('achados de estrada: sempre os mesmos, espalhados, sem repetir perto, fora da água, das cidades e dos postos, e sem tapar a pista', () => {
   const q = conH(), r = q.v('VD.r'), l = r.hallazgos, en = q.v('vhEn'); as.ok(l.length > 60, 'hallazgos ' + l.length); as.equal(JSON.stringify(conH().v('VD.r.hallazgos')), JSON.stringify(l)); as.equal(R.hallazgos, undefined, 'sin la lista instalada no se promete nada')
-  const n = { small: 0, medium: 0, big: 0 }, medio = l.map(h => en(h, 7.5, 5)); l.forEach(h => { n[HALLA[h[0]]]++ }); as.ok(n.small / l.length > .5 && n.small / l.length < .7 && n.big > 2 && n.big / l.length < .14, JSON.stringify(n)); as.equal(new Set(l.map(h => h[0])).size, 10)
+  const n = { small: 0, medium: 0, big: 0 }, medio = l.map(h => en(h, 7.5, 5)), via = l.map(h => ejeDe(r, ...en(h, 7.5, 3))[1]), asf = l.filter((h, i) => via[i] < 2); asf.forEach(h => { n[HALLA[h[0]]]++ }); as.ok(n.small / asf.length > .5 && n.small / asf.length < .72 && n.big > 2 && n.big / asf.length < .14, JSON.stringify(n)); as.equal(new Set(l.map(h => h[0])).size, 10)
+  const tie = l.filter((h, i) => via[i] == 2); as.ok(tie.length > 1, 'em estradas de terra: ' + tie.length); tie.forEach(h => as.ok(q.v('VH.TIERRA')[h[0]] && h[6], h[0] + ' numa estrada de terra'))
   l.forEach((h, i) => {
     const campo = !!h[6]; if (campo) as.ok(q.v('VH.CAMPO')[h[0]], h[0] + ' pisa la calzada y está en una ruta inclinada')
     for (let j = 0; j < i; j++) { const d = Math.hypot(medio[i][0] - medio[j][0], medio[i][1] - medio[j][1]); as.ok(d > 85, 'a la vista de otro: ' + d); if (l[j][0] == h[0] && l[j][1] == h[1]) as.ok(d > 1950, 'repetido a ' + d) }
