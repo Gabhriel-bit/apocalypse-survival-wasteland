@@ -4,5 +4,7 @@
  "block.sophisticatedstorage.gold_tank": "Tanque de oro",
  "block.sophisticatedstorage.iron_tank": "Tanque de hierro",
  "block.sophisticatedstorage.netherite_tank": "Tanque de netherita",
- "block.sophisticatedstorage.tank": "Tanque"
+ "block.sophisticatedstorage.tank": "Tanque",
+ "wood_name.sophisticatedstorage.crimson": "bordó",
+ "wood_name.sophisticatedstorage.warped": "verde"
 }

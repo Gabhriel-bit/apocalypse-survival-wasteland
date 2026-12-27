@@ -8,5 +8,6 @@
   "block.doomsday_decoration.wiremesh": "Wire Barricade",
   "block.doomsday_decoration.wiremesh_2": "Wire Mesh",
   "block.doomsday_decoration.wiremesh_3": "Low Wire Mesh",
-  "block.doomsday_decoration.cornerwiremesh": "Corner Wire Mesh"
+  "block.doomsday_decoration.cornerwiremesh": "Corner Wire Mesh",
+  "block.doomsday_decoration.mat": "Mattress"
 }

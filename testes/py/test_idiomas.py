@@ -150,6 +150,39 @@ class Arquivos(unittest.TestCase):
         # o nome do líquido e o do material entram no lugar do parâmetro
         self.assertEqual(ler('expatternprovider', 'pt_br')['item.expatternprovider.infinity_cell_name'].count('%s'), 1)
 
+    def test_blocos_renomeados(self):
+        """nome novo e nome original nos três idiomas, sem dois objetos iguais nem textos com o nome velho"""
+        assets = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
+        ler = lambda ns, i: json.loads(le(os.path.join(assets, ns, 'lang', i + '.json')))
+        velhos = {
+            'en_us': r'end stone|soul s(and|oil)|nether bricks?|enchanting tables?|brewing stand|lectern|haunted bell|(crimson|warped) (wood|planks|door|sign|slab|stairs)',
+            'es_es': r'piedra del end|(arena|tierra) de almas|ladrillos? del nether|mesas? de encantamientos|soportes? para pociones|atril|campana maldita|tablones (carmes|distors)',
+            'pt_br': r'pedra do end|(areia|terra) das almas|tijolos?( vermelhos)? do nether|mesas? de encantamentos?|suportes? de poções|atril|sino assombrado|tábuas (carmes|distorc)'}
+        chaves = set(ler('apocalypse_nombres', 'en_us'))
+        self.assertGreaterEqual(len(chaves), 120)
+        for i, velho in velhos.items():
+            antes = ler('apocalypse_nombres', i)
+            self.assertEqual(set(antes), chaves, i)
+            self.assertEqual(antes['apocalypse_nombres.original'].count('%s'), 1)
+            todos = {}
+            for ns in sorted(os.listdir(assets)):
+                if ns == 'apocalypse_nombres' or not os.path.exists(os.path.join(assets, ns, 'lang', i + '.json')):
+                    continue
+                textos = ler(ns, i)
+                todos.update(textos)
+                with self.subTest(ns + ' ' + i):
+                    self.assertEqual({k: v for k, v in textos.items() if re.search(r'\b(' + velho + r')', v, re.I)}, {})
+            dono = {}
+            for k, v in todos.items():
+                if k.count('.') == 2 and k.startswith(('block.', 'item.')):
+                    dono.setdefault(v.lower(), set()).add(k.split('.', 1)[1])
+            for k in chaves - {'apocalypse_nombres.original'}:
+                k = k.split('.', 1)[1]
+                with self.subTest(k + ' ' + i):
+                    self.assertTrue(todos.get(k, '').strip())
+                    self.assertNotEqual(todos[k], antes['apocalypse_nombres.' + k])
+                    self.assertEqual(dono[todos[k].lower()], {k.split('.', 1)[1]})
+
     def test_apotheosis_em_espanhol(self):
         """prefixos do saque, gemas e avisos de chefe: o mod não tem espanhol; um "%" solto vira "Format error" """
         es = json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', 'apotheosis', 'lang', 'es_es.json')))
