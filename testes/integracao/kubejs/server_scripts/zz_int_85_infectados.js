@@ -40,8 +40,12 @@ intSuite('infectados', c => {
     [5, () => {
       var z = c.v.z[0], v0 = vel(z), alto = Number(z.getBbHeight())
       c.igual('zumbi inteiro ao nascer', falta(z), 0)
+      // o TaCZ conta como tiro na cabeça 25 cm para cima e para baixo dos olhos: eles têm de estar onde a cara é desenhada
+      c.ok('os olhos ficam na altura da cara desenhada', perto(z.getEyeHeight(), 1.5), String(z.getEyeHeight()))
+      c.ok('os do bebê não mudam', perto(c.v.bebe.getEyeHeight(), 0.93), String(c.v.bebe.getEyeHeight()))
       corta(z, 7)
       c.ok('sem uma perna anda na metade da velocidade', perto(vel(z) / v0, 0.5), v0 + ' -> ' + vel(z))
+      c.ok('sem uma perna os olhos descem com ele', perto(z.getEyeHeight(), 0.38), String(z.getEyeHeight()))
       c.ok('sem uma perna fica baixo', Number(z.getBbHeight()) < 0.8 && alto > 1.8, alto + ' -> ' + z.getBbHeight())
       corta(z, 9)
       c.ok('sem as duas pernas perde 62 % da velocidade', perto(vel(z) / v0, 0.38), v0 + ' -> ' + vel(z))
@@ -63,7 +67,8 @@ intSuite('infectados', c => {
       c.ok('60 % da vida na cabeça mata', !z.isAlive() || Number(z.getHealth()) <= 0, vida + ' -> ' + z.getHealth())
       c.igual('e a cabeça cai', falta(z), 2)
       z = c.v.z[3]; vida = Number(z.getHealth())
-      bate(z, 1.15, 0.6)
+      // a 2 blocos, mirar em 1,15 passa pelo queixo antes de chegar ao peito, porque o zumbi anda curvado; 0,90 dá sempre no tronco
+      bate(z, 0.9, 0.6)
       c.ok('o mesmo golpe no peito não mata', z.isAlive() && Number(z.getHealth()) > 0 && Number(z.getHealth()) < vida, vida + ' -> ' + z.getHealth())
       c.igual('e nada cai', falta(z), 0)
     }],

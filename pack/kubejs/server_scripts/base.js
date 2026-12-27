@@ -13,13 +13,15 @@ function bsClave(p) { return (typeof hwGrupo == 'function' && hwGrupo(p)) || Str
 // { k, x, y, z } de la base de este jugador, o null si no tiene cama en el mundo
 BS.de = p => { var r = p.getRespawnPosition(); return r == null || String(p.getRespawnDimension().location()) != 'minecraft:overworld' ? null : { k: bsClave(p), x: Number(r.getX()), y: Number(r.getY()), z: Number(r.getZ()) } }
 BS.gente = (s, k) => PS.orden.filter(id => { var q = PS.dato(s, id); return !q.m && (q.base == k || q.va_base == k) })
+// los pies de una cama, según hacia dónde mira. Por nombre: en un servidor los métodos de Direction no se ven desde KubeJS
+BS.PIES = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }
 // camas bajo techo cerca, sin contar las de los jugadores
 BS.camas = (s, b) => {
   var lv = s.overworld(), n = 0, x, y, z, p, t, f, suya = {}
   s.players.forEach(p => { var r = BS.de(p); if (r) suya[r.x + ',' + r.y + ',' + r.z] = 1 })
   for (x = -BS.R; x <= BS.R; x++) for (z = -BS.R; z <= BS.R; z++) for (y = -4; y <= 4; y++) {
     p = new PS_Pos(b.x + x, b.y + y, b.z + z); t = lv.getBlockState(p); if (!(t.getBlock() instanceof PS_Cama) || String(t.getValue(PS_Cama.PART)) != 'head' || lv.canSeeSky(p)) continue
-    f = t.getValue(PS_Cama.FACING); if (suya[(b.x + x) + ',' + (b.y + y) + ',' + (b.z + z)] || suya[(b.x + x - Number(f.getStepX())) + ',' + (b.y + y) + ',' + (b.z + z - Number(f.getStepZ()))]) continue
+    f = BS.PIES[String(t.getValue(PS_Cama.FACING))]; if (suya[(b.x + x) + ',' + (b.y + y) + ',' + (b.z + z)] || suya[(b.x + x - f[0]) + ',' + (b.y + y) + ',' + (b.z + z - f[1])]) continue
     n++
   }
   return n

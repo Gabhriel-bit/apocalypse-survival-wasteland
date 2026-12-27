@@ -11,6 +11,7 @@ var PS = global.PERS
 const PS_Pos = Java.loadClass('net.minecraft.core.BlockPos'), PS_Dir = Java.loadClass('net.minecraft.core.Direction'), PS_AABB = Java.loadClass('net.minecraft.world.phys.AABB')
 const PS_Alto = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types'), PS_Cama = Java.loadClass('net.minecraft.world.level.block.BedBlock')
 const PS_Flota = Java.loadClass('net.minecraft.world.entity.ai.goal.FloatGoal'), PS_Evita = Java.loadClass('net.minecraft.world.entity.ai.goal.AvoidEntityGoal'), PS_Puerta = Java.loadClass('net.minecraft.world.entity.ai.goal.OpenDoorGoal')
+const PS_Bicho = Java.loadClass('net.minecraft.world.entity.monster.Monster'), PS_Elige = Java.loadClass('net.minecraft.world.entity.EntitySelector')
 const PS_Mano = Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND
 
 PS.persona = d => { if (PS.gente[d.id]) { console.error('[Personas] repetida: ' + d.id); return } PS.gente[d.id] = d; PS.orden.push(d.id) }
@@ -38,7 +39,7 @@ PS.lugar = (server, cual, pueblo) => {
   if (PS.finge) return PS.finge(cual)              // solo las pruebas
   if (typeof VD == 'undefined' || !VD.r) return null
   var l = null, c = String(cual), p = pueblo ? VD.r.pueblos[pueblo] : null, m = 1e18
-  if (c.charAt(0) == '@') { l = VD.r.pueblos[c.substring(1)]; return l ? { id: c, x: Math.round(l.x), z: Math.round(l.z) } : null }
+  if (c.charAt(0) == '@') { l = VD.r.pueblos[c.substring(1)]; return l ? { id: c, x: Math.round(l[0]), z: Math.round(l[1]) } : null }   // los pueblos son [x, z]
   if (c.charAt(0) == '#') {                      // '#uso:n': la pieza n de ese uso en el plano de Larkin
     if (!VD.r.larkin) return null
     p = c.substring(1).split(':'); l = VD.r.larkin.m.filter(q => q[3] == p[0])[Number(p[1] || 0)]
@@ -49,7 +50,7 @@ PS.lugar = (server, cual, pueblo) => {
     if (!vlHay(q)) return
     if (c.charAt(0) != '?') { if (q.id == c) l = q; return }
     if (q.q != c.substring(1)) return
-    e = p ? Math.pow(q.x - p.x, 2) + Math.pow(q.z - p.z, 2) : 0; if (e < m) { m = e; l = q }
+    e = p ? Math.pow(q.x - p[0], 2) + Math.pow(q.z - p[1], 2) : 0; if (e < m) { m = e; l = q }
   })
   return l ? { id: String(l.id), x: Math.round(l.x), z: Math.round(l.z) } : null
 }
@@ -132,7 +133,11 @@ function psNace(server, d, x, y, z) {
   psPose(e, d, q.herida ? 'hurt' : 'idle')
   PS.creando = true; try { e.spawn() } finally { PS.creando = false }
   // se quedan flotar y huir de los zombis; vender, pasear solo y tomar pociones, no
-  e.goalSelector.removeAllGoals(g => !(g instanceof PS_Flota) && (!!d.fijo || !(g instanceof PS_Evita)))
+  // huir, de cualquier monstruo menos de la gente de pie. Si la meta propia no se puede crear, queda la del comerciante
+  var evita = null
+  if (!d.fijo) try { evita = new PS_Evita(e, PS_Bicho, o => psEnemigo(o), 8, 0.5, 0.5, PS_Elige.NO_CREATIVE_OR_SPECTATOR) } catch (x) { console.warn('[Personas] huir: ' + x) }
+  e.goalSelector.removeAllGoals(g => !(g instanceof PS_Flota) && (!!d.fijo || !!evita || !(g instanceof PS_Evita)))
+  if (evita) e.goalSelector.addGoal(1, evita)
   try { e.getNavigation().setCanOpenDoors(true); e.goalSelector.addGoal(1, new PS_Puerta(e, true)) } catch (x) { console.warn('[Personas] puertas: ' + x) }
   if (q.vida) e.setHealth(q.vida)
   PS.vivos[d.id] = { e: e, d: d, modo: '', hasta: 0, meta: null, t: 0, habla: null, desde: Number(server.getTickCount()) }
@@ -171,9 +176,11 @@ function psRonda(server) {
 }
 
 // ---------- qué hace ahora ----------
+// la gente de pie de Larkin y de la mina (etiqueta apoc_standing) tiene cuerpo de zombi, pero nadie le teme ni la cuenta como enemiga
+function psEnemigo(o) { return o.isMonster() && o.isAlive() && !o.getTags().contains('apoc_standing') }
 function psMonstruo(e, r) {
   var l = e.level.getEntitiesWithin(new PS_AABB(e.x - r, e.y - 4, e.z - r, e.x + r, e.y + 4, e.z + r)), i, o
-  for (i = 0; i < l.size(); i++) { o = l.get(i); if (o.isMonster() && o.isAlive()) return o }
+  for (i = 0; i < l.size(); i++) { o = l.get(i); if (psEnemigo(o)) return o }
   return null
 }
 function psGiro(e, g) { e.setYRot(g); e.setYBodyRot(g); e.setYHeadRot(g) }
@@ -332,11 +339,11 @@ ItemEvents.entityInteracted(event => {
 ServerEvents.loaded(event => { PS.d = null; PS.vivos = {}; PS.avisos = {}; PS.suelo = {}; psDatos(event.server) })
 ServerEvents.unloaded(event => { psGuarda(event.server) })
 ServerEvents.tick(event => {
-  var s = event.server, n = Number(s.getTickCount()), t0 = PS.mide ? Number(Java.loadClass('java.lang.System').nanoTime()) : 0
+  var s = event.server, n = Number(s.getTickCount()), t0 = PS.mide ? Number(Java.loadClass('net.minecraft.Util').getNanos()) : 0
   try {
     if (n % 20 == 5) psRonda(s)
     if (n % 5 == 2) Object.keys(PS.vivos).forEach((id, i) => { if ((n / 5 | 0) % 2 == i % 2) psPiensa(s, PS.vivos[id]) })
     if (n % 100 == 61 && PS.sucio) psGuarda(s)
-    if (PS.mide) { t0 = (Number(Java.loadClass('java.lang.System').nanoTime()) - t0) / 1000; PS.mide.n++; PS.mide.t += t0; PS.mide.max = Math.max(PS.mide.max, t0) }
+    if (PS.mide) { t0 = (Number(Java.loadClass('net.minecraft.Util').getNanos()) - t0) / 1000; PS.mide.n++; PS.mide.t += t0; PS.mide.max = Math.max(PS.mide.max, t0) }
   } catch (e) { if (!PS.queja || n - PS.queja > 1200) { PS.queja = n; console.error('[Personas] ' + e + (e.stack ? ' ' + e.stack : '')) } }
 })

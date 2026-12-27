@@ -64,6 +64,12 @@ describe('amostras de tecido', () => {
 
 describe('O Último Amanhecer', () => {
   const noite = (sv, dia) => { for (let h = 13000; h < 23000; h += 500) { sv.tempo = dia * 24000 + h; s.amCiclo(sv, 0) } sv.tempo = dia * 24000 + 23000; s.amCiclo(sv, 0) }
+  test('clicar com o sinalizador começa o evento e gasta um só', () => {
+    const { sv, p, lvl } = mundo({ hora: 1000 }), item = new Pilha('kubejs:sinalizador_amanhecer', 2)
+    const clica = () => { let c = 0; s.dispara('ItemEvents.rightClicked', { player: p, item, level: lvl, cancel: () => { c++ } }, 'kubejs:sinalizador_amanhecer'); return c }
+    assert.deepEqual([clica(), sv.persistentData.getBoolean('apoc_am_ativo'), item.n], [1, true, 1])
+    assert.deepEqual([clica(), item.n], [1, 1])
+  })
   test('três noites seguidas dão a vitória, com 10 ondas por noite', () => {
     const { sv, p } = mundo({ dia: 3 })
     horda.ondas = 0
