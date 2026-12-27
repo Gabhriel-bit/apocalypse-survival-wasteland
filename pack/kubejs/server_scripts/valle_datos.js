@@ -581,10 +581,10 @@ function vdCampos(C, lv, inf) {
       if (Math.abs(cx) > 4500 || Math.abs(cz) > 2900 || pueblos.some(p => vlDist(p, [cx, cz]) < q.pueblo * k) || otros.some(p => vlDist(p, [cx, cz]) < q.lugar * k)) return false
       for (a = -1; a <= w; a++) for (b = -1; b <= d; b++) { if (vdCelda('ciudad', x + a, z0 + b) || vdCelda('agua', x + a, z0 + b) || vdCelda('casa', x + a, z0 + b)) return false; h = vdCelda('alto', x + a, z0 + b); lo = Math.min(lo, h); hi = Math.max(hi, h); if (hi - lo > 9) return false }
       for (a = 0; a < w; a++) for (b = 0; b < d; b++) if (VD.usados[(x + a) + ',' + (z0 + b)]) return false
-      if (pisa(x, z0, w, d, q.aire) || (s.cordon && vhCerca([cx, cz], s.cordon, 60)) || (VD.r.via && vhCerca([cx, cz], VD.r.via.p, 60))) return false
-      for (a = 0; a < w; a += 2) if (!vdLote(mi, (x + a) * 16 + 16, cz, 16)) return false
+      if (pisa(x, z0, w, d, q.aire) || (s.cordon && vhCerca([cx, cz], s.cordon, 60)) || (VD.r.via && vhCerca([cx, cz], VD.r.via.p, q.arrima && vez == 2 ? 36 : 60))) return false
+      for (a = 0; a < w; a += 2) if (!vdLote(mi, (x + a) * 16 + 16, cz, q.arrima && vez == 2 ? 8 : 16)) return false
       if (!vdAfuera(lv, inf, x, z0, w, d, false) || !vdParejo(inf, x, z0, w, d, null, false)) return false
-      piso = vnPiso(Number(vdInfo(inf, x, z0).getCityLevel())); return ry === null || Math.abs(piso - mi.alto(ry[0], ry[1]) + 1) <= (q.nivel || (vez ? 4 : 2))       // junto a un camino: a su altura
+      piso = vnPiso(Number(vdInfo(inf, x, z0).getCityLevel())); return ry === null || Math.abs(piso - mi.alto(ry[0], ry[1]) + 1) <= (q.nivel ? q.nivel + (vez == 2 ? 4 : 0) : vez ? 4 : 2)       // junto a un camino: a su altura
     }
     if (!junto) libres(); else VD.r.caminos.forEach(c => {
       if (q.ruta.indexOf(c.t) < 0 && !(q.otra && q.otra.indexOf(c.t) >= 0)) return; var m = vrMuestras(c.p, 16), a = q.medio ? Math.floor(m.length * 0.25) : 2, b = q.medio ? Math.ceil(m.length * 0.75) : m.length - 2
@@ -593,13 +593,13 @@ function vdCampos(C, lv, inf) {
     l.sort((a, b) => a[0] - b[0])
     C.luego([() => {
       for (var t = 0; t < 16; t++, i++) {
-        if (i >= l.length) { i = 0; if (vez == (junto && !q.arrima ? 2 : 1)) { if (!junto || !q.suelto) { sin.push(q.ps[0]); return true } junto = null; vez = 0; libres(); return false } vez++; return false }
+        if (i >= l.length) { i = 0; if (vez == (junto ? 2 : 1)) { if (!junto || !q.suelto) { sin.push(q.ps[0]); return true } junto = null; vez = 0; libres(); return false } vez++; return false }
         var e = l[i], x = Math.floor(e[1] / 16 - w / 2 + 0.5), z0 = junto ? Math.floor((e[2] - q.de) / 16) - d : Math.floor(e[2] / 16)
-        if (vez == 2) { var lado = i % 3; if (lado == 0) z0 = Math.ceil((e[2] + q.de) / 16); else { z0 = Math.floor(e[2] / 16) - 1; x = lado == 1 ? Math.floor((e[1] - q.de) / 16) - w : Math.ceil((e[1] + q.de) / 16) } }
+        if (vez == 2 && !q.arrima) { var lado = i % 3; if (lado == 0) z0 = Math.ceil((e[2] + q.de) / 16); else { z0 = Math.floor(e[2] / 16) - 1; x = lado == 1 ? Math.floor((e[1] - q.de) / 16) - w : Math.ceil((e[1] + q.de) / 16) } }
         else if (junto && (e[2] - (z0 + d) * 16 > (q.a || 24) * (vez + 1) || (!vez && q.ruta.indexOf(e[3]) < 0))) continue
-        if (q.arrima) {                                           // el tramo nuevo entero en el campo, sin casas ni un cartel que quede suelto. Las rutas que van por la misma línea se corren juntas; si otra pasa cerca por su lado, no sirve. Se prueba con las rutas ya corridas
+        if (q.arrima) {                                           // el tramo nuevo entero en el campo, sin casas, sin tocar la vía ni dejar suelto un cartel. Las rutas que van por la misma línea se corren juntas; si otra pasa cerca por su lado, no sirve. Se prueba con las rutas ya corridas
           z0 = Math.round((e[2] - q.arrima) / 16) - d; var zn = (z0 + d) * 16 + q.arrima, curva = vlArrima(e[4].p, e[1], e[2], x * 16, (x + w) * 16, zn); if (!curva) continue
-          if (vrMuestras(curva[1], 8).some(c => ['ciudad', 'agua', 'casa'].some(k => vdCelda(k, Math.floor(c[0] / 16), Math.floor(c[1] / 16))) || (s.senales || []).some(o => vlDist(o, c) < 40))) continue
+          if (vrMuestras(curva[1], 8).some(c => ['ciudad', 'agua', 'casa'].some(k => vdCelda(k, Math.floor(c[0] / 16), Math.floor(c[1] / 16))) || (s.senales || []).some(o => vlDist(o, c) < 40) || (VD.r.via && vhCerca(c, VD.r.via.p, 14)))) continue
           t += 3; var zs = curva[1].map(c => c[1]), caja = [x * 16 - 48, Math.min.apply(null, zs) - 24, (x + w) * 16 + 48, Math.max.apply(null, zs) + 24], van = [], solo = true
           VD.r.caminos.forEach(o => { for (var u = 1; u < o.p.length && solo; u++) if (vlCruzaCaja(o.p[u - 1], o.p[u], caja)) { var n = vlArrima(o.p, e[1], e[2], x * 16, (x + w) * 16, zn), pu = n ? n[1].map(c => c[1]).sort() : null; if (!n || String(pu) != String(zs.slice().sort())) solo = false; else van.push([o, o.p, n[0]]); return } })
           if (!solo) continue
