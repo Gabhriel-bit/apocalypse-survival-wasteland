@@ -791,6 +791,8 @@
   "apocalypse.quest.engrenagens.braco.title": "Braço mecânico",
   "apocalypse.quest.engrenagens.colheita.desc": "Uma colheitadeira mecânica numa engenhoca: a base da fazenda automática.",
   "apocalypse.quest.engrenagens.colheita.title": "Colheitadeira",
+  "apocalypse.quest.engrenagens.controlador.desc": "Controlador de Armazenamento (Sophisticated Storage): coloque encostado em baús e barris desse mod, um ao lado do outro. Clique com o botão direito com um item pra guardar. Com dois cliques do botão direito, você guarda tudo o que carrega e já existe em algum deles. Cuidado: se houver uma arma guardada, a que você carrega também entra. Baús e barris comuns não se conectam.",
+  "apocalypse.quest.engrenagens.controlador.title": "Tudo no lugar",
   "apocalypse.quest.engrenagens.eixos.desc": "Transmitem a força de rotação.",
   "apocalypse.quest.engrenagens.eixos.title": "Eixos e engrenagens",
   "apocalypse.quest.engrenagens.esteira.desc": "As esteiras e os depósitos levam itens de uma máquina a outra.",
