@@ -2,23 +2,23 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "aco_petroleo"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "tfmg:steel_ingot"
-	id: "BAB2103F3F6DB7D4"
+	id: "3AB2103F3F6DB7D4"
 	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["6C2B196C54D7CF02"]
 			description: ["TFMG coke oven: coal becomes coke."]
-			id: "F955735BC77E8BB1"
+			id: "7955735BC77E8BB1"
 			rewards: [
-				{ id: "80504CF74E857F50", type: "xp", xp: 50 }
+				{ id: "00504CF74E857F50", type: "xp", xp: 50 }
 			]
 			shape: "gear"
 			tasks: [{
 				count: 16L
-				id: "E69A31BEF6B1BB18"
+				id: "669A31BEF6B1BB18"
 				item: { Count: 1b, id: "tfmg:coal_coke" }
 				type: "item"
 			}]
@@ -27,7 +27,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["F955735BC77E8BB1"]
+			dependencies: ["7955735BC77E8BB1"]
 			description: ["Fireproof bricks for the blast furnace."]
 			id: "2D7F77F02BF5BA82"
 			rewards: [
@@ -35,7 +35,7 @@
 			]
 			tasks: [{
 				count: 32L
-				id: "D94FFEC5757E371C"
+				id: "594FFEC5757E371C"
 				item: { Count: 1b, id: "tfmg:fireproof_bricks" }
 				type: "item"
 			}]
@@ -71,12 +71,12 @@
 			description: ["TFMG steel: heavy ammo, machines and guns from tier 2 up."]
 			id: "36B89A8E1F62941E"
 			rewards: [
-				{ id: "9A7DD881C1ED2367", type: "xp", xp: 120 }
-				{ id: "9CDD4CE1F93164B0", table_id: 425786934263314130L, type: "random" }
+				{ id: "1A7DD881C1ED2367", type: "xp", xp: 120 }
+				{ id: "1CDD4CE1F93164B0", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				count: 16L
-				id: "E08BF7E5E11CCBFB"
+				id: "608BF7E5E11CCBFB"
 				item: { Count: 1b, id: "tfmg:steel_ingot" }
 				type: "item"
 			}]
@@ -87,9 +87,9 @@
 		{
 			dependencies: ["36B89A8E1F62941E"]
 			description: ["A casting basin to shape steel."]
-			id: "931F78DF90ED3621"
+			id: "131F78DF90ED3621"
 			rewards: [
-				{ id: "A66877A8D3EF2B86", type: "xp", xp: 60 }
+				{ id: "266877A8D3EF2B86", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -102,7 +102,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["931F78DF90ED3621"]
+			dependencies: ["131F78DF90ED3621"]
 			description: ["Steel mechanism: a part of the heavy machines and of the tier 2 guns."]
 			id: "0A62710848F32148"
 			rewards: [
@@ -123,11 +123,11 @@
 			description: ["Blueprint: Tier 2 Guns + steel + brass sheets + andesite alloy at the crafting table = 2 kits. The Blueprint is not consumed. Each tier 2 gun uses 1 kit at the Gun Smith Table."]
 			id: "008D3E3411C36628"
 			rewards: [
-				{ id: "DE4DC5F4A1CB39D7", type: "xp", xp: 80 }
+				{ id: "5E4DC5F4A1CB39D7", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 1L
-				id: "CB47C4E15A3FC99D"
+				id: "4B47C4E15A3FC99D"
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t2" }
 				type: "item"
 			}]
@@ -142,9 +142,9 @@
 			rewards: [
 				{ id: "24AC77F96DC9AF71", type: "xp", xp: 250 }
 				{ id: "226EB73522977504", table_id: 425786934263314130L, type: "random" }
-				{ id: "DD1E2F7A04B20642", item: { Count: 1b, id: "kubejs:projeto_alto_forno" }, type: "item" }
+				{ id: "5D1E2F7A04B20642", item: { Count: 1b, id: "kubejs:projeto_alto_forno" }, type: "item" }
 				{ id: "5AA3E5276725874E", item: { Count: 1b, id: "kubejs:projeto_armas_t3" }, type: "item" }
-				{ id: "D2D14FF2B31CA62F", stage: "cap3_ok", type: "gamestage" }
+				{ id: "52D14FF2B31CA62F", stage: "cap3_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
 			size: 1.5d
@@ -162,13 +162,13 @@
 		{
 			dependencies: ["36B89A8E1F62941E"]
 			description: ["The surface scanner finds oil deposits."]
-			id: "B17495DE6F139A5F"
+			id: "317495DE6F139A5F"
 			rewards: [
-				{ id: "FC1F490EF179FFCC", type: "xp", xp: 60 }
+				{ id: "7C1F490EF179FFCC", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
-				id: "F38F651CB34D8B05"
+				id: "738F651CB34D8B05"
 				item: { Count: 1b, id: "tfmg:surface_scanner" }
 				type: "item"
 			}]
@@ -177,7 +177,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["B17495DE6F139A5F"]
+			dependencies: ["317495DE6F139A5F"]
 			description: ["Base, crank and hammer of the pumpjack."]
 			id: "442277A38B96ED18"
 			rewards: [
@@ -191,13 +191,13 @@
 			},
 			{
 				count: 1L
-				id: "B7A2CA68AB14737B"
+				id: "37A2CA68AB14737B"
 				item: { Count: 1b, id: "tfmg:pumpjack_crank" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "AEF58596DF2CFD6E"
+				id: "2EF58596DF2CFD6E"
 				item: { Count: 1b, id: "tfmg:pumpjack_hammer" }
 				type: "item"
 			}]
@@ -215,7 +215,7 @@
 			]
 			tasks: [{
 				count: 1L
-				id: "C4058C78EFA4BDCE"
+				id: "44058C78EFA4BDCE"
 				item: { Count: 1b, id: "tfmg:crude_oil_bucket" }
 				type: "item"
 			}]
@@ -226,7 +226,7 @@
 		{
 			dependencies: ["179F08B3F62115CC"]
 			description: ["The distillation tower controller needs the Blueprint: Refinery (not consumed)."]
-			id: "AAE90DC635241530"
+			id: "2AE90DC635241530"
 			rewards: [
 				{ id: "6B5BC13A711D5812", type: "xp", xp: 200 }
 			]
@@ -238,7 +238,7 @@
 			},
 			{
 				count: 4L
-				id: "FE1296029DCAE2C6"
+				id: "7E1296029DCAE2C6"
 				item: { Count: 1b, id: "tfmg:steel_distillation_output" }
 				type: "item"
 			}]
@@ -247,12 +247,12 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["AAE90DC635241530"]
+			dependencies: ["2AE90DC635241530"]
 			description: ["Gasoline, diesel and kerosene: cars, generators and planes."]
 			id: "161A725A5DEA5128"
 			rewards: [
 				{ id: "73687A28875C3276", type: "xp", xp: 150 }
-				{ id: "9F7FADD1B8681171", table_id: 425786934263314130L, type: "random" }
+				{ id: "1F7FADD1B8681171", table_id: 425786934263314130L, type: "random" }
 				{ id: "41A427CF5AB6A75A", item: { Count: 1b, id: "kubejs:projeto_oficina" }, type: "item" }
 			]
 			tasks: [{
@@ -263,7 +263,7 @@
 			},
 			{
 				count: 1L
-				id: "AE877BD7BD557635"
+				id: "2E877BD7BD557635"
 				item: { Count: 1b, id: "tfmg:diesel_bucket" }
 				type: "item"
 			},
@@ -286,7 +286,7 @@
 			]
 			tasks: [{
 				count: 8L
-				id: "A5F144480D870A33"
+				id: "25F144480D870A33"
 				item: { Count: 1b, id: "tfmg:plastic_sheet" }
 				type: "item"
 			}]
@@ -314,14 +314,14 @@
 		{
 			dependencies: ["07A309EC2739E02E"]
 			description: ["More power, more fuel."]
-			id: "EDC802DDADF2AF98"
+			id: "6DC802DDADF2AF98"
 			optional: true
 			rewards: [
-				{ id: "CAA37B714E598AE5", type: "xp", xp: 100 }
+				{ id: "4AA37B714E598AE5", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
-				id: "937E73998A003670"
+				id: "137E73998A003670"
 				item: { Count: 1b, id: "tfmg:radial_engine" }
 				type: "item"
 			}]
@@ -330,12 +330,12 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["EDC802DDADF2AF98"]
+			dependencies: ["6DC802DDADF2AF98"]
 			description: ["A turbine engine that runs on kerosene."]
-			id: "932A8BD585D350D2"
+			id: "132A8BD585D350D2"
 			optional: true
 			rewards: [
-				{ id: "D1C086ED5BA31F8C", type: "xp", xp: 150 }
+				{ id: "51C086ED5BA31F8C", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
@@ -348,7 +348,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["932A8BD585D350D2"]
+			dependencies: ["07A309EC2739E02E"]
 			description: ["TFMG generator and electric motor."]
 			id: "1F1F22578D19CA4A"
 			rewards: [
@@ -362,7 +362,7 @@
 			},
 			{
 				count: 1L
-				id: "DF260A20DBDD1780"
+				id: "5F260A20DBDD1780"
 				item: { Count: 1b, id: "tfmg:electric_motor" }
 				type: "item"
 			}]
@@ -373,10 +373,10 @@
 		{
 			dependencies: ["1F1F22578D19CA4A"]
 			description: ["Store the power of the generator."]
-			id: "906AB1ED9B0E2DA3"
+			id: "106AB1ED9B0E2DA3"
 			optional: true
 			rewards: [
-				{ id: "C218BB20871F135D", type: "xp", xp: 60 }
+				{ id: "4218BB20871F135D", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -403,7 +403,7 @@
 			},
 			{
 				count: 8L
-				id: "8FED2262E965D82A"
+				id: "0FED2262E965D82A"
 				item: { Count: 1b, id: "tfmg:aluminum_ingot" }
 				type: "item"
 			}]
@@ -414,13 +414,13 @@
 		{
 			dependencies: ["72EC36CD744C68DC"]
 			description: ["Cast iron without a Blaze Burner: mixer (iron + 2 coal + sand) or metallurgic infuser."]
-			id: "C9778266E10F2058"
+			id: "49778266E10F2058"
 			rewards: [
 				{ id: "20C25A733BC76310", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 8L
-				id: "82C62CECD6A77982"
+				id: "02C62CECD6A77982"
 				item: { Count: 1b, id: "tfmg:cast_iron_ingot" }
 				type: "item"
 			}]
@@ -429,16 +429,16 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["C9778266E10F2058"]
+			dependencies: ["49778266E10F2058"]
 			description: ["Concrete with rebar: the best wall against a horde."]
-			id: "85BD40AB8117D258"
+			id: "05BD40AB8117D258"
 			rewards: [
-				{ id: "93481DF23256D9A9", type: "xp", xp: 100 }
+				{ id: "13481DF23256D9A9", type: "xp", xp: 100 }
 				{ id: "48987AAF2221998A", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				count: 64L
-				id: "83D78F4A5DBBC13C"
+				id: "03D78F4A5DBBC13C"
 				item: { Count: 1b, id: "tfmg:rebar_concrete" }
 				type: "item"
 			}]
@@ -447,12 +447,12 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["85BD40AB8117D258"]
+			dependencies: ["05BD40AB8117D258"]
 			description: ["Lithium for batteries and charges."]
 			id: "6CA33D00DCFE939E"
 			optional: true
 			rewards: [
-				{ id: "C619FC5BB6B92B9C", type: "xp", xp: 60 }
+				{ id: "4619FC5BB6B92B9C", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 4L

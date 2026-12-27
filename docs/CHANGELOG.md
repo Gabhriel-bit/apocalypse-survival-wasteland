@@ -70,6 +70,23 @@ Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
 - **Crowbar** (item novo): arma inicial do Scavenger, igual à espada de pedra.
 - Sem mod novo e sem ID mudado. `scripts/confere_ingles.py` ignora os textos das funções de log das classes.
 
+### Livro de quests: progresso que se perdia e quests abertas antes da hora
+> **Atenção, mundos existentes:** desta vez algumas quests já concluídas voltam ao começo, e as que estavam abertas antes da
+> hora fecham até você cumprir as anteriores. Itens, máquinas e construções não mudam. Depois desta versão, o progresso
+> continua guardado nas próximas atualizações. Quem quiser manter tudo pode migrar o mundo, com a pasta
+> `config/ftbquests/quests` copiada **antes** de atualizar: `docs/PROGRESSAO.md`.
+
+- **Defeito:** o FTB Quests não conseguia ler 544 dos identificadores do livro (quests, tarefas e recompensas) e sorteava
+  outros. A cada versão que mexia no livro, parte das quests concluídas se perdia e recompensas já pegas podiam ser pegas de novo.
+- **Defeito:** pelo mesmo motivo, 143 ligações entre quests sumiam, e 118 quests ficavam abertas desde o primeiro minuto. Agora
+  o livro começa com duas (**The end of the world** e **Days and hordes**) e abre o resto na ordem da campanha.
+- **Quests opcionais não travam mais a campanha:** Ranger, Turbine, Extended assembler e Arc furnace eram exigidas pela quest
+  obrigatória seguinte.
+- **Não mudou:** textos, tarefas, recompensas e quantidade de quests.
+- **Testado no servidor (26/12/2026):** mundo da 26.12.6.1 com 90 quests concluídas e 127 recompensas pegas, atualizado para
+  esta versão. Sem migrar, 64 quests continuam concluídas; com a migração, as 90 quests e as 127 recompensas ficam. Um jogador
+  novo vê duas quests abertas. Autoteste novo `apoc_selftest_quests` 5/5 e a bateria completa sem erro novo no KubeJS.
+
 ## 26.12.6.1 — beta (26/12/2026)
 
 O que faltou na 26.12.6.0: tudo o que o jogador vê em inglês, página do CurseForge atualizada e os fornos do Iron Furnaces

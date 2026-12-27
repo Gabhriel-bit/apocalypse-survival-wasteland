@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "engrenagens"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "create:cogwheel"
 	id: "15B8FB26B6133A4F"
 	order_index: 2
@@ -13,12 +13,12 @@
 			description: ["The base of all Create machinery."]
 			id: "28B2F0A500FCD8C5"
 			rewards: [
-				{ id: "B8E245DB0CB376C1", type: "xp", xp: 30 }
+				{ id: "38E245DB0CB376C1", type: "xp", xp: 30 }
 			]
 			shape: "gear"
 			tasks: [{
 				count: 16L
-				id: "B47B4D69ABEFF3EE"
+				id: "347B4D69ABEFF3EE"
 				item: { Count: 1b, id: "create:andesite_alloy" }
 				type: "item"
 			}]
@@ -35,7 +35,7 @@
 			]
 			tasks: [{
 				count: 8L
-				id: "92752B15E946CA24"
+				id: "12752B15E946CA24"
 				item: { Count: 1b, id: "create:shaft" }
 				type: "item"
 			},
@@ -54,11 +54,11 @@
 			description: ["Your first source of power."]
 			id: "4C7C6554BC09E4C2"
 			rewards: [
-				{ id: "C46E33724390C132", type: "xp", xp: 40 }
+				{ id: "446E33724390C132", type: "xp", xp: 40 }
 			]
 			tasks: [{
 				count: 1L
-				id: "8CB843C72B2CCCB9"
+				id: "0CB843C72B2CCCB9"
 				item: { Count: 1b, id: "create:water_wheel" }
 				type: "item"
 			}]
@@ -71,11 +71,11 @@
 			description: ["The millstone grinds ore and wheat."]
 			id: "0A029CE99594DF4B"
 			rewards: [
-				{ id: "E9CD64EB4C4EEC96", type: "xp", xp: 40 }
+				{ id: "69CD64EB4C4EEC96", type: "xp", xp: 40 }
 			]
 			tasks: [{
 				count: 1L
-				id: "8A94C97E607B5CF7"
+				id: "0A94C97E607B5CF7"
 				item: { Count: 1b, id: "create:millstone" }
 				type: "item"
 			}]
@@ -88,11 +88,11 @@
 			description: ["Metal sheets and compacting."]
 			id: "301D504ED2A91B40"
 			rewards: [
-				{ id: "8AACB489827DB743", type: "xp", xp: 50 }
+				{ id: "0AACB489827DB743", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
-				id: "A53CF2BFAA1B43E4"
+				id: "253CF2BFAA1B43E4"
 				item: { Count: 1b, id: "create:mechanical_press" }
 				type: "item"
 			}]
@@ -105,7 +105,7 @@
 			description: ["Basin + mechanical mixer: alloys and doughs."]
 			id: "06625E90D84E1BAF"
 			rewards: [
-				{ id: "94B18806A570C7C3", type: "xp", xp: 50 }
+				{ id: "14B18806A570C7C3", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
@@ -128,12 +128,12 @@
 			description: ["Copper + zinc in a heated mixer."]
 			id: "2480B36C1B6A5F97"
 			rewards: [
-				{ id: "DF44914C2FC5D769", type: "xp", xp: 60 }
+				{ id: "5F44914C2FC5D769", type: "xp", xp: 60 }
 				{ id: "52C940B97ACFD8AB", table_id: 204245393018436448L, type: "random" }
 			]
 			tasks: [{
 				count: 16L
-				id: "9E17488A81031FDD"
+				id: "1E17488A81031FDD"
 				item: { Count: 1b, id: "create:brass_ingot" }
 				type: "item"
 			}]
@@ -167,7 +167,7 @@
 			]
 			tasks: [{
 				count: 2L
-				id: "CA30979E97654C1E"
+				id: "4A30979E97654C1E"
 				item: { Count: 1b, id: "create:precision_mechanism" }
 				type: "item"
 			}]
@@ -180,11 +180,11 @@
 			description: ["The Gun Smith Table needs brass and a precision mechanism."]
 			id: "46685E99D30386F6"
 			rewards: [
-				{ id: "AD1B8754B6BE8C80", type: "xp", xp: 100 }
+				{ id: "2D1B8754B6BE8C80", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
-				id: "E341E909D2513F67"
+				id: "6341E909D2513F67"
 				item: { Count: 1b, id: "tacz:gun_smith_table" }
 				type: "item"
 			}]
@@ -198,8 +198,8 @@
 			id: "6C2B196C54D7CF02"
 			rewards: [
 				{ id: "63EE4977CD60E12E", type: "xp", xp: 150 }
-				{ id: "A0DBD3EDB2D414AA", table_id: 258325145009736252L, type: "random" }
-				{ id: "AC86869A589A8DBC", item: { Count: 1b, id: "kubejs:projeto_armas_t2" }, type: "item" }
+				{ id: "20DBD3EDB2D414AA", table_id: 258325145009736252L, type: "random" }
+				{ id: "2C86869A589A8DBC", item: { Count: 1b, id: "kubejs:projeto_armas_t2" }, type: "item" }
 				{ id: "21A595786EC68730", stage: "cap2_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
@@ -220,7 +220,7 @@
 			description: ["Belts and depots move items between machines."]
 			id: "311E0FBC79C2297D"
 			rewards: [
-				{ id: "B58F2F2E32C116AE", type: "xp", xp: 30 }
+				{ id: "358F2F2E32C116AE", type: "xp", xp: 30 }
 			]
 			tasks: [{
 				count: 8L
@@ -241,13 +241,13 @@
 		{
 			dependencies: ["311E0FBC79C2297D"]
 			description: ["Funnels and chutes take items out and put them in."]
-			id: "B241F974980FCA36"
+			id: "3241F974980FCA36"
 			rewards: [
-				{ id: "EC37D1257172BB88", type: "xp", xp: 30 }
+				{ id: "6C37D1257172BB88", type: "xp", xp: 30 }
 			]
 			tasks: [{
 				count: 4L
-				id: "C7D0C4BBBAE66A6D"
+				id: "47D0C4BBBAE66A6D"
 				item: { Count: 1b, id: "create:andesite_funnel" }
 				type: "item"
 			},
@@ -262,9 +262,9 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["B241F974980FCA36", "3FFDFC066D000020"]
+			dependencies: ["3241F974980FCA36", "3FFDFC066D000020"]
 			description: ["The mechanical arm hands out items on its own."]
-			id: "99EACB32E58BCA83"
+			id: "19EACB32E58BCA83"
 			rewards: [
 				{ id: "0295FA2536CF2613", type: "xp", xp: 80 }
 			]
@@ -279,7 +279,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["99EACB32E58BCA83", "2480B36C1B6A5F97"]
+			dependencies: ["19EACB32E58BCA83", "2480B36C1B6A5F97"]
 			description: ["Splits items between several belts."]
 			id: "12A2E0593EA2C994"
 			rewards: [
@@ -298,9 +298,9 @@
 		{
 			dependencies: ["4C7C6554BC09E4C2"]
 			description: ["A mechanical harvester on a contraption: the base of the automatic farm."]
-			id: "82CD25443429F278"
+			id: "02CD25443429F278"
 			rewards: [
-				{ id: "B48542B39930470C", type: "xp", xp: 60 }
+				{ id: "348542B39930470C", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 2L
@@ -313,11 +313,11 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["82CD25443429F278"]
+			dependencies: ["02CD25443429F278"]
 			description: ["A mechanical plough and a deployer replant on their own."]
-			id: "8EEFCABAAA72EDD0"
+			id: "0EEFCABAAA72EDD0"
 			rewards: [
-				{ id: "F89E0654E8D32D6E", type: "xp", xp: 60 }
+				{ id: "789E0654E8D32D6E", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -327,7 +327,7 @@
 			},
 			{
 				count: 1L
-				id: "F64FC57D5BC1A09E"
+				id: "764FC57D5BC1A09E"
 				item: { Count: 1b, id: "create:deployer" }
 				type: "item"
 			}]
@@ -336,16 +336,16 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["8EEFCABAAA72EDD0", "06625E90D84E1BAF"]
+			dependencies: ["0EEFCABAAA72EDD0", "06625E90D84E1BAF"]
 			description: ["Create mixer: 250 mB of water + a glass bottle + charcoal = purified water (the charcoal filters it). Automate your base's water."]
 			id: "2647F1E8A7FD0210"
 			rewards: [
-				{ id: "D023096789ADD897", type: "xp", xp: 120 }
-				{ id: "9105BE98AC9DC415", table_id: 904136410080452530L, type: "random" }
+				{ id: "5023096789ADD897", type: "xp", xp: 120 }
+				{ id: "1105BE98AC9DC415", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
 				count: 32L
-				id: "A74E1739528D27B3"
+				id: "274E1739528D27B3"
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
 				type: "item"
 			}]
@@ -356,13 +356,13 @@
 		{
 			dependencies: ["301D504ED2A91B40"]
 			description: ["Encased fan: washes ore with water, cooks with fire."]
-			id: "B21767B7AE9DDBAD"
+			id: "321767B7AE9DDBAD"
 			rewards: [
-				{ id: "CE583CE6C37487B3", type: "xp", xp: 50 }
+				{ id: "4E583CE6C37487B3", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 2L
-				id: "E431CC9094EA061E"
+				id: "6431CC9094EA061E"
 				item: { Count: 1b, id: "create:encased_fan" }
 				type: "item"
 			}]
@@ -371,21 +371,21 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["B21767B7AE9DDBAD"]
+			dependencies: ["321767B7AE9DDBAD"]
 			description: ["Mechanical saw and drill for contraptions."]
 			id: "7700927A6EDD692B"
 			rewards: [
-				{ id: "C2A2A57E77B202B5", type: "xp", xp: 50 }
+				{ id: "42A2A57E77B202B5", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
-				id: "8883B6A32B8FC172"
+				id: "0883B6A32B8FC172"
 				item: { Count: 1b, id: "create:mechanical_saw" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "D27E1A68374C5459"
+				id: "527E1A68374C5459"
 				item: { Count: 1b, id: "create:mechanical_drill" }
 				type: "item"
 			}]
@@ -396,9 +396,9 @@
 		{
 			dependencies: ["7700927A6EDD692B"]
 			description: ["Fill items with fluid and empty them."]
-			id: "E84988C1C9B57EF2"
+			id: "684988C1C9B57EF2"
 			rewards: [
-				{ id: "D636EF3E06FAA318", type: "xp", xp: 50 }
+				{ id: "5636EF3E06FAA318", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
@@ -408,7 +408,7 @@
 			},
 			{
 				count: 1L
-				id: "FDD549BDDBAD71CA"
+				id: "7DD549BDDBAD71CA"
 				item: { Count: 1b, id: "create:item_drain" }
 				type: "item"
 			}]
@@ -417,7 +417,7 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["E84988C1C9B57EF2", "3FFDFC066D000020"]
+			dependencies: ["684988C1C9B57EF2", "3FFDFC066D000020"]
 			description: ["Mechanical Crafters make big recipes on their own. The recipe is more expensive in this pack: electron tubes + a precision mechanism + a brass casing = 2. The brass casing takes a brass sheet (press), not an ingot."]
 			id: "2BD47D072D3628D5"
 			rewards: [
@@ -453,7 +453,7 @@
 		{
 			dependencies: ["2DB0EF9B91140DC5"]
 			description: ["And the electric motor does the opposite."]
-			id: "F7C23897D09872D9"
+			id: "77C23897D09872D9"
 			rewards: [
 				{ id: "74C2B71FA6AD44BC", type: "xp", xp: 80 }
 			]
@@ -468,12 +468,12 @@
 			y: 6.0d
 		}
 		{
-			dependencies: ["F7C23897D09872D9"]
+			dependencies: ["77C23897D09872D9"]
 			description: ["A modular accumulator to store power."]
 			id: "33FD04B3E51A2220"
 			optional: true
 			rewards: [
-				{ id: "96F5B1FEBDB8CBD3", type: "xp", xp: 60 }
+				{ id: "16F5B1FEBDB8CBD3", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 2L
@@ -490,7 +490,7 @@
 			description: ["Create: TaCZ Automation makes ammo casings in the Create machines."]
 			id: "29CAD1168472C0EA"
 			rewards: [
-				{ id: "9647B97F4E29ECFD", type: "xp", xp: 80 }
+				{ id: "1647B97F4E29ECFD", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 32L
@@ -505,9 +505,9 @@
 		{
 			dependencies: ["29CAD1168472C0EA"]
 			description: ["Gather 128 rounds of 9mm (Gun Smith Table or automation)."]
-			id: "C8EBAB1409F7FE3E"
+			id: "48EBAB1409F7FE3E"
 			rewards: [
-				{ id: "9CA735CEAB5F20C8", type: "xp", xp: 100 }
+				{ id: "1CA735CEAB5F20C8", type: "xp", xp: 100 }
 				{ id: "79C40833DD60A953", table_id: 258325145009736252L, type: "random" }
 			]
 			tasks: [{
@@ -521,7 +521,7 @@
 			y: 7.5d
 		}
 		{
-			dependencies: ["C8EBAB1409F7FE3E"]
+			dependencies: ["48EBAB1409F7FE3E"]
 			description: ["Ammo Box (crafting table: planks and iron; gold and diamond at the smithing table). To fill it: put the box and 1 or more stacks of ammo of the same caliber in the 2x2 inventory grid or in a crafting table and take the box. An empty box takes the caliber of the rounds; whatever does not fit stays in the slot. Iron holds 3 stacks, gold 6, diamond 9. Guns reload straight from the boxes in your inventory."]
 			id: "7AA7B2F94784045F"
 			rewards: [
@@ -529,7 +529,7 @@
 			]
 			tasks: [{
 				count: 1L
-				id: "903DC0E7206E0987"
+				id: "103DC0E7206E0987"
 				item: { Count: 1b, id: "tacz:ammo_box", tag: { AmmoCount: 60, AmmoId: "tacz:9mm" } }
 				match_nbt: false
 				type: "item"
@@ -544,11 +544,11 @@
 			id: "4F931D8553FB41B0"
 			optional: true
 			rewards: [
-				{ id: "D8FA3C81ABD2D68D", type: "xp", xp: 60 }
+				{ id: "58FA3C81ABD2D68D", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
-				id: "EB22CC00DCB3EA59"
+				id: "6B22CC00DCB3EA59"
 				item: { Count: 1b, id: "tacz:ammo_storage" }
 				type: "item"
 			}]
@@ -559,9 +559,9 @@
 		{
 			dependencies: ["0E0667FFAC60B6C9"]
 			description: ["Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution / Noise / Light panel shows how much attention you are drawing, but it is off by default: it only shows up with the Caution Charm in a Curios Charm slot (the pack has 2; only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems."]
-			id: "EC9FA67DD85FD040"
+			id: "6C9FA67DD85FD040"
 			rewards: [
-				{ id: "D129C358CD6DBE68", type: "xp", xp: 60 }
+				{ id: "5129C358CD6DBE68", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L

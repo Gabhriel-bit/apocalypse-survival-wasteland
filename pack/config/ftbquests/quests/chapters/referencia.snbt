@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "referencia"
-	group: "819C26385F35D040"
+	group: "019C26385F35D040"
 	icon: "minecraft:book"
 	id: "606D2B154F68C13C"
 	order_index: 11
@@ -10,7 +10,7 @@
 	quests: [
 		{
 			description: ["A game day lasts 20 minutes (13 if you sleep at night). The horde comes every 7 days at midnight, grows by 8 zombies a week until day 125 and then by 4 a week up to 300 on day 370; never more than 250 alive at once. The panel on the right shows the day, the next horde, the zombie bonus and the world tier."]
-			id: "ADD1A5335DCDCCB9"
+			id: "2DD1A5335DCDCCB9"
 			rewards: [
 				{ id: "3997D824811630B0", type: "xp", xp: 20 }
 			]
@@ -23,14 +23,14 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["ADD1A5335DCDCCB9"]
+			dependencies: ["2DD1A5335DCDCCB9"]
 			description: ["Every zombie that spawns gains health, damage and armor from the day: until day 150, +10% health and +5% damage every 10 days; after that, +4% and +2% every 10 days until day 400 (+250% health, +125% damage, +12 armor). Champions elites get more common and stronger with the days (up to 30% on day 300). Floor per chapter: after chapter 2, zombies spawn at least as strong as on day 20; 3 = day 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250."]
-			id: "F560F3984D8838D9"
+			id: "7560F3984D8838D9"
 			rewards: [
-				{ id: "D473F3DB1B21DB93", type: "xp", xp: 20 }
+				{ id: "5473F3DB1B21DB93", type: "xp", xp: 20 }
 			]
 			tasks: [{
-				id: "CACF1041077C73CE"
+				id: "4ACF1041077C73CE"
 				type: "checkmark"
 			}]
 			title: "Difficulty"
@@ -38,14 +38,14 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["F560F3984D8838D9"]
+			dependencies: ["7560F3984D8838D9"]
 			description: ["The Apotheosis tier (luck for affixes, gems and bosses) is the higher of the tier from the days (30, 90, 180, 300) and the tier from this book (chapters 3, 5, 7 and 8 completed by any player). If you rush the tech, you face a high tier sooner."]
 			id: "46ACDE9344C1CBC6"
 			rewards: [
 				{ id: "652678C5EF72B411", type: "xp", xp: 20 }
 			]
 			tasks: [{
-				id: "FE94344DD9A1DACD"
+				id: "7E94344DD9A1DACD"
 				type: "checkmark"
 			}]
 			title: "World tier"
@@ -60,7 +60,7 @@
 				{ id: "00C1BAC73FD9083D", type: "xp", xp: 20 }
 			]
 			tasks: [{
-				id: "A10AB59191F24DD6"
+				id: "210AB59191F24DD6"
 				type: "checkmark"
 			}]
 			title: "Gun tiers"
@@ -72,7 +72,7 @@
 			description: ["Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2)."]
 			id: "4583BE3A5658B671"
 			rewards: [
-				{ id: "C14F92BED3E530EE", type: "xp", xp: 20 }
+				{ id: "414F92BED3E530EE", type: "xp", xp: 20 }
 			]
 			tasks: [{
 				id: "44A1171F12ADD894"
@@ -87,10 +87,10 @@
 			description: ["In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse."]
 			id: "5DE6F3F535FE73BE"
 			rewards: [
-				{ id: "F38B26D52D6ED479", type: "xp", xp: 20 }
+				{ id: "738B26D52D6ED479", type: "xp", xp: 20 }
 			]
 			tasks: [{
-				id: "8EF2D2621EBBA0E7"
+				id: "0EF2D2621EBBA0E7"
 				type: "checkmark"
 			}]
 			title: "Zombies only"
@@ -102,10 +102,10 @@
 			description: ["Storms and tornadoes (Weather2) are rare and do not rip up blocks. Serene Seasons changes the LSO temperature and the winter harvest."]
 			id: "46A3ABEC38D15827"
 			rewards: [
-				{ id: "CF8E3271372896E0", type: "xp", xp: 20 }
+				{ id: "4F8E3271372896E0", type: "xp", xp: 20 }
 			]
 			tasks: [{
-				id: "E3D50FE38CD4313D"
+				id: "63D50FE38CD4313D"
 				type: "checkmark"
 			}]
 			title: "Weather and seasons"
@@ -117,10 +117,10 @@
 			description: ["Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. The Caution / Noise / Light panel is off by default: it only shows up with the Caution Charm equipped in the Curios Charm slot (chapter 2)."]
 			id: "20C2A4DCA9F11BBC"
 			rewards: [
-				{ id: "88B0C95EBA5A8225", type: "xp", xp: 20 }
+				{ id: "08B0C95EBA5A8225", type: "xp", xp: 20 }
 			]
 			tasks: [{
-				id: "941CFE08A57E501F"
+				id: "141CFE08A57E501F"
 				type: "checkmark"
 			}]
 			title: "Noise and light"

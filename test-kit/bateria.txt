@@ -23,6 +23,10 @@ log: SELFTEST (OK|FAIL) .*\(drone\) | 90
 kubejs custom_command apoc_selftest_classes
 log: SELFTEST (OK|FAIL) .*\(classes\) | 180
 
+# --- livro de quests: ids iguais aos do arquivo e só duas quests abertas no começo
+kubejs custom_command apoc_selftest_quests
+log: SELFTEST (OK|FAIL) .*\(quests\) | 30
+
 # --- Iron Furnaces: augments e troca pelo Upgrade, com um jogador falso clicando (~22 s)
 kubejs custom_command apoc_selftest_fornos
 log: SELFTEST (OK|FAIL) .*\(fornos\) | 90

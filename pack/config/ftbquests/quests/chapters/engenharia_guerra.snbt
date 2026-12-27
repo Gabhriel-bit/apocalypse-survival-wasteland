@@ -2,23 +2,23 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "engenharia_guerra"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "immersiveengineering:hammer"
-	id: "81BBB0D99D7B655C"
+	id: "01BBB0D99D7B655C"
 	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["119FF9194B6915F7"]
 			description: ["The tool that builds the IE multiblocks."]
-			id: "C562038B93DFBD02"
+			id: "4562038B93DFBD02"
 			rewards: [
-				{ id: "E0AB2C29AD19783E", type: "xp", xp: 50 }
+				{ id: "60AB2C29AD19783E", type: "xp", xp: 50 }
 			]
 			shape: "gear"
 			tasks: [{
 				count: 1L
-				id: "A0A829DE9759E1EC"
+				id: "20A829DE9759E1EC"
 				item: { Count: 1b, id: "immersiveengineering:hammer" }
 				type: "item"
 			}]
@@ -27,7 +27,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["C562038B93DFBD02"]
+			dependencies: ["4562038B93DFBD02"]
 			description: ["IE coke oven bricks (3x3x3)."]
 			id: "028B8EBB6EDE721B"
 			rewards: [
@@ -46,9 +46,9 @@
 		{
 			dependencies: ["028B8EBB6EDE721B"]
 			description: ["The coke oven gives creosote; creosote treats wood."]
-			id: "CB94EC9E65304C91"
+			id: "4B94EC9E65304C91"
 			rewards: [
-				{ id: "9DBF2F1254BFE3EC", type: "xp", xp: 60 }
+				{ id: "1DBF2F1254BFE3EC", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -67,15 +67,15 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["CB94EC9E65304C91"]
+			dependencies: ["4B94EC9E65304C91"]
 			description: ["IE blast bricks (3x3x3)."]
-			id: "AC8F8BF98CFE009F"
+			id: "2C8F8BF98CFE009F"
 			rewards: [
-				{ id: "CF2A71437A14B833", type: "xp", xp: 60 }
+				{ id: "4F2A71437A14B833", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 27L
-				id: "8958770125B5F5C0"
+				id: "0958770125B5F5C0"
 				item: { Count: 1b, id: "immersiveengineering:blastbrick" }
 				type: "item"
 			}]
@@ -84,16 +84,16 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["AC8F8BF98CFE009F"]
+			dependencies: ["2C8F8BF98CFE009F"]
 			description: ["Steel plates (hammer or press)."]
-			id: "FDB4237AE79606DD"
+			id: "7DB4237AE79606DD"
 			rewards: [
-				{ id: "DD308A94C86EDA39", type: "xp", xp: 60 }
-				{ id: "C0625EE978F2A440", item: { Count: 1b, id: "kubejs:projeto_reforcador" }, type: "item" }
+				{ id: "5D308A94C86EDA39", type: "xp", xp: 60 }
+				{ id: "40625EE978F2A440", item: { Count: 1b, id: "kubejs:projeto_reforcador" }, type: "item" }
 			]
 			tasks: [{
 				count: 16L
-				id: "85DC77553D10241B"
+				id: "05DC77553D10241B"
 				item: { Count: 1b, id: "immersiveengineering:plate_steel" }
 				type: "item"
 			}]
@@ -102,11 +102,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["FDB4237AE79606DD"]
+			dependencies: ["7DB4237AE79606DD"]
 			description: ["Reinforced blast bricks: 3 bricks + 2 steel plates + Blueprint: Reinforced Blast Furnace (not consumed) = 3. The improved blast furnace takes 27."]
-			id: "AAF47C543F7F7F61"
+			id: "2AF47C543F7F7F61"
 			rewards: [
-				{ id: "B940154204AF20CA", type: "xp", xp: 150 }
+				{ id: "3940154204AF20CA", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 27L
@@ -119,11 +119,11 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["AAF47C543F7F7F61"]
+			dependencies: ["2AF47C543F7F7F61"]
 			description: ["Iron, steel and electronic components."]
 			id: "33678CBEA0C618E6"
 			rewards: [
-				{ id: "F31486716208E657", type: "xp", xp: 100 }
+				{ id: "731486716208E657", type: "xp", xp: 100 }
 				{ id: "4C427BA1F787BD9B", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
@@ -134,13 +134,13 @@
 			},
 			{
 				count: 8L
-				id: "B0607E4A0D2DC587"
+				id: "30607E4A0D2DC587"
 				item: { Count: 1b, id: "immersiveengineering:component_steel" }
 				type: "item"
 			},
 			{
 				count: 4L
-				id: "E199FEE742F082F1"
+				id: "6199FEE742F082F1"
 				item: { Count: 1b, id: "immersiveengineering:component_electronic" }
 				type: "item"
 			}]
@@ -153,23 +153,23 @@
 			description: ["IE gun parts: barrel, hammer and drum."]
 			id: "490804A217F695C7"
 			rewards: [
-				{ id: "DBB69C61AEA76E75", type: "xp", xp: 120 }
+				{ id: "5BB69C61AEA76E75", type: "xp", xp: 120 }
 			]
 			tasks: [{
 				count: 1L
-				id: "BF01BED12997544E"
+				id: "3F01BED12997544E"
 				item: { Count: 1b, id: "immersiveengineering:gunpart_barrel" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "8D3CDF0627D8B0AA"
+				id: "0D3CDF0627D8B0AA"
 				item: { Count: 1b, id: "immersiveengineering:gunpart_hammer" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "CD6FB47C0DB81CCE"
+				id: "4D6FB47C0DB81CCE"
 				item: { Count: 1b, id: "immersiveengineering:gunpart_drum" }
 				type: "item"
 			}]
@@ -186,7 +186,7 @@
 			]
 			tasks: [{
 				count: 1L
-				id: "A4847C4394CDCB6C"
+				id: "24847C4394CDCB6C"
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t3" }
 				type: "item"
 			}]
@@ -199,16 +199,16 @@
 			description: ["Tier 3 (battle rifles, DMRs, bolt-action snipers, automatic shotguns, magnums, light machine guns): steel + IE parts + barrel + Tier 3 Gunsmith Kit. 4x-6x scopes and suppressors also need IE parts. The icon is the M700."]
 			id: "0F3C0D5E11E7DA17"
 			rewards: [
-				{ id: "B0AD5157C77FCFF9", type: "xp", xp: 400 }
-				{ id: "DA01247944DFFC72", table_id: 425786934263314130L, type: "random" }
-				{ id: "DD68EB7BBF7B7D0B", item: { Count: 1b, id: "kubejs:projeto_mekanism" }, type: "item" }
-				{ id: "812A49013AC86D6C", stage: "cap5_ok", type: "gamestage" }
+				{ id: "30AD5157C77FCFF9", type: "xp", xp: 400 }
+				{ id: "5A01247944DFFC72", table_id: 425786934263314130L, type: "random" }
+				{ id: "5D68EB7BBF7B7D0B", item: { Count: 1b, id: "kubejs:projeto_mekanism" }, type: "item" }
+				{ id: "012A49013AC86D6C", stage: "cap5_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
 			size: 1.5d
 			tasks: [{
 				count: 1L
-				id: "FFD03C8D3BCF1F56"
+				id: "7FD03C8D3BCF1F56"
 				item: { Count: 1b, id: "tacz:modern_kinetic_gun", tag: { GunFireMode: "BOLT", GunId: "tacz:m700" } }
 				match_nbt: false
 				type: "item"
@@ -218,9 +218,9 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["C562038B93DFBD02"]
+			dependencies: ["4562038B93DFBD02"]
 			description: ["Copper wire coils and low voltage connectors."]
-			id: "F8C66EF1C2D444F3"
+			id: "78C66EF1C2D444F3"
 			rewards: [
 				{ id: "1BDDC31359D1AC31", type: "xp", xp: 50 }
 			]
@@ -232,7 +232,7 @@
 			},
 			{
 				count: 4L
-				id: "C68FF706567F4C2B"
+				id: "468FF706567F4C2B"
 				item: { Count: 1b, id: "immersiveengineering:connector_lv" }
 				type: "item"
 			}]
@@ -241,11 +241,11 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["F8C66EF1C2D444F3"]
+			dependencies: ["78C66EF1C2D444F3"]
 			description: ["A low voltage capacitor."]
 			id: "7D20EDC201528392"
 			rewards: [
-				{ id: "A3DFAAB0595731CB", type: "xp", xp: 50 }
+				{ id: "23DFAAB0595731CB", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
@@ -260,7 +260,7 @@
 		{
 			dependencies: ["7D20EDC201528392"]
 			description: ["IE windmill and water wheel with a kinetic dynamo."]
-			id: "F4B343026A13699E"
+			id: "74B343026A13699E"
 			rewards: [
 				{ id: "4C321F26AE071FB7", type: "xp", xp: 80 }
 			]
@@ -272,7 +272,7 @@
 			},
 			{
 				count: 1L
-				id: "823703B85721B958"
+				id: "023703B85721B958"
 				item: { Count: 1b, id: "immersiveengineering:dynamo" }
 				type: "item"
 			}]
@@ -281,11 +281,11 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["F4B343026A13699E"]
+			dependencies: ["74B343026A13699E"]
 			description: ["Electrum wire, connectors and a transformer."]
-			id: "F5F6B120806C596E"
+			id: "75F6B120806C596E"
 			rewards: [
-				{ id: "AA0DE1D54516B6D8", type: "xp", xp: 100 }
+				{ id: "2A0DE1D54516B6D8", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 8L
@@ -295,7 +295,7 @@
 			},
 			{
 				count: 4L
-				id: "C5B29A7DB66CD43D"
+				id: "45B29A7DB66CD43D"
 				item: { Count: 1b, id: "immersiveengineering:connector_mv" }
 				type: "item"
 			},
@@ -310,28 +310,28 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["F5F6B120806C596E", "FDB4237AE79606DD"]
+			dependencies: ["75F6B120806C596E", "7DB4237AE79606DD"]
 			description: ["Steel wire, high voltage connectors and an HV capacitor."]
 			id: "7BECEE70C5D218FD"
 			rewards: [
 				{ id: "79E8392B59194B59", type: "xp", xp: 200 }
-				{ id: "F622D63D932BFA06", table_id: 425786934263314130L, type: "random" }
+				{ id: "7622D63D932BFA06", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				count: 8L
-				id: "C88261B6D99BDCBA"
+				id: "488261B6D99BDCBA"
 				item: { Count: 1b, id: "immersiveengineering:wirecoil_steel" }
 				type: "item"
 			},
 			{
 				count: 4L
-				id: "CB94B63AF966F5B5"
+				id: "4B94B63AF966F5B5"
 				item: { Count: 1b, id: "immersiveengineering:connector_hv" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "95677F224C4A79DF"
+				id: "15677F224C4A79DF"
 				item: { Count: 1b, id: "immersiveengineering:capacitor_hv" }
 				type: "item"
 			}]
@@ -340,7 +340,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["FDB4237AE79606DD"]
+			dependencies: ["7DB4237AE79606DD"]
 			description: ["Light and heavy engineering blocks: the base of the multiblocks."]
 			id: "0F67B8E4FD772519"
 			rewards: [
@@ -348,7 +348,7 @@
 			]
 			tasks: [{
 				count: 8L
-				id: "B26C3F8094D93E70"
+				id: "326C3F8094D93E70"
 				item: { Count: 1b, id: "immersiveengineering:light_engineering" }
 				type: "item"
 			},
@@ -365,13 +365,13 @@
 		{
 			dependencies: ["0F67B8E4FD772519"]
 			description: ["Metal press molds (plate and wire)."]
-			id: "8FCC168C0C031442"
+			id: "0FCC168C0C031442"
 			rewards: [
-				{ id: "EB063071D1281607", type: "xp", xp: 80 }
+				{ id: "6B063071D1281607", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 1L
-				id: "EBF707E71D4CD1FA"
+				id: "6BF707E71D4CD1FA"
 				item: { Count: 1b, id: "immersiveengineering:mold_plate" }
 				type: "item"
 			},
@@ -386,12 +386,12 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["8FCC168C0C031442"]
+			dependencies: ["0FCC168C0C031442"]
 			description: ["Graphite electrodes for the arc furnace."]
 			id: "5A2ACEF5FB0D4534"
 			optional: true
 			rewards: [
-				{ id: "B412583EBEE07537", type: "xp", xp: 150 }
+				{ id: "3412583EBEE07537", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 4L
@@ -404,16 +404,16 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["5A2ACEF5FB0D4534"]
+			dependencies: ["0FCC168C0C031442"]
 			description: ["A core sample drill and a sample of a mineral vein (for the excavator)."]
 			id: "6A73AFCF090F0745"
 			rewards: [
 				{ id: "65FAF0455A32F440", type: "xp", xp: 100 }
-				{ id: "B1272346B8FBDD4D", item: { Count: 1b, id: "kubejs:projeto_escavadeira" }, type: "item" }
+				{ id: "31272346B8FBDD4D", item: { Count: 1b, id: "kubejs:projeto_escavadeira" }, type: "item" }
 			]
 			tasks: [{
 				count: 1L
-				id: "E9EBAFAF9D1AD784"
+				id: "69EBAFAF9D1AD784"
 				item: { Count: 1b, id: "immersiveengineering:sample_drill" }
 				type: "item"
 			},
@@ -433,8 +433,8 @@
 			id: "0263255F72772D02"
 			optional: true
 			rewards: [
-				{ id: "F22E053579F95D0A", type: "xp", xp: 400 }
-				{ id: "9DE6EE1AA0DB5F0B", table_id: 425786934263314130L, type: "random" }
+				{ id: "722E053579F95D0A", type: "xp", xp: 400 }
+				{ id: "1DE6EE1AA0DB5F0B", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				id: "35DA889CAA2B4E20"
@@ -449,13 +449,13 @@
 		{
 			dependencies: ["33678CBEA0C618E6"]
 			description: ["IE gun turret: automatic defense for your base."]
-			id: "C09E8527006E541E"
+			id: "409E8527006E541E"
 			rewards: [
 				{ id: "1F87BAC486304E6A", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
-				id: "FE5A8BB393555675"
+				id: "7E5A8BB393555675"
 				item: { Count: 1b, id: "immersiveengineering:turret_gun" }
 				type: "item"
 			}]
@@ -464,15 +464,15 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["C09E8527006E541E"]
+			dependencies: ["409E8527006E541E"]
 			description: ["Razor wire holds zombies at the wall."]
 			id: "4CF34C8C4071E478"
 			rewards: [
-				{ id: "F66B70C01C9063F9", type: "xp", xp: 60 }
+				{ id: "766B70C01C9063F9", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 16L
-				id: "B915223DBC75B51F"
+				id: "3915223DBC75B51F"
 				item: { Count: 1b, id: "immersiveengineering:razor_wire" }
 				type: "item"
 			}]
@@ -485,7 +485,7 @@
 			description: ["Floodlights light up the perimeter (and draw the zombies' attention, with Mob Senses)."]
 			id: "32241464CE452555"
 			rewards: [
-				{ id: "E91083D79A155568", type: "xp", xp: 60 }
+				{ id: "691083D79A155568", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 2L
@@ -500,10 +500,10 @@
 		{
 			dependencies: ["32241464CE452555"]
 			description: ["Tesla coil: a discharge on anything that comes close."]
-			id: "CB1D6E8215E67BB7"
+			id: "4B1D6E8215E67BB7"
 			optional: true
 			rewards: [
-				{ id: "D40102C94B4F0001", type: "xp", xp: 200 }
+				{ id: "540102C94B4F0001", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
