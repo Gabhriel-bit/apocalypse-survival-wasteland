@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+      },
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/insumos",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/medico_avancado",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/medico_basico",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/hazmat",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "apocalypse:pools/raro",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 39
+        }
+      ]
+    }
+  ],
+  "random_sequence": "apocalypse:chests/hospital"
+}
