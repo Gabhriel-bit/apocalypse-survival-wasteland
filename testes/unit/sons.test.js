@@ -45,11 +45,11 @@ function mundo(lado) {
     'me.xjqsh.lrtactical.client.resource.LrClientAssetsManager': { INSTANCE: { getMeleeDisplay: id => { const t = m.lr[id]; return t ? { getSounds: () => ({ get: k => t.get(k), put: (k, v) => { anota(v); t.set(k, v) }, containsKey: k => t.has(k) }) } : null } } } }
   m.s = carrega(['startup_scripts/sons_rotura.js', 'startup_scripts/sons_armas.js', ...(cliente ? ['client_scripts/sons_fornos.js'] : ['server_scripts/sons_armas.js'])], { cliente, java, globais: { Client, Date: { now: () => m.agora } } })
   m.g = m.s.global; m.manda = (q, e) => { m.s.dispara('ForgeEvents.onEvent', e, EV[q]); return e }
-  // o que o jogo faz num golpe: o evento, depois um ou dois sons
+  // o que o jogo faz num golpe: o evento no cliente de quem bate, depois um ou dois sons que chegam do servidor no ponto de quem bateu
   m.bate = (id, sons, alvo) => {
-    m.tick += 10; m.comandos.length = 0; const p = m.pessoa(id)
+    const p = m.p = m.pessoa(id)
     m.manda('golpe', { getEntity: () => p, getTarget: () => ({ isLiving: () => alvo !== 'carro' }) })
-    return sons.map(n => m.manda('som', { cancelado: false, getSound: () => ({ value: () => ({ getLocation: () => 'minecraft:' + n }) }), setCanceled(v) { this.cancelado = v } }).cancelado)
+    return sons.map(n => { const s = m.ouve(n, 10.5, 64, -3.25); return s === null ? null : s.rl ? String(anota(s.rl)) : 'jogo' })
   }
   m.ouve = (nome, x, y, z) => { const o = { getX: () => x, getY: () => y, getZ: () => z }; return m.manda('cliente', { som: o, getName: () => nome, getOriginalSound: () => o, setSound(v) { this.som = v } }).som }
   m.pula = () => { const a = m.agenda.splice(0); a.forEach(q => q[1]()); return a.length }
@@ -68,23 +68,22 @@ test('nomes conhecidos caem no material certo e o resto não muda de som', () =>
   assert.equal(de('lrtactical:melee', { MeleeWeaponId: 'lrtactical:baseball_bat' }), 'wood'); assert.equal(de('lrtactical:melee', { MeleeWeaponId: 'x:y' }), false); assert.equal(de('lrtactical:melee'), false)
 })
 
-test('golpe num corpo: o som do jogo é cancelado e entra um só, com tom variado', () => {
-  const m = mundo('servidor'), tons = new Set()
+test('golpe num corpo: o som do jogo é trocado no cliente por um só, com tom variado', () => {
+  const m = mundo('cliente'), tons = new Set()
   for (const [x, i] of comum(m)) {
-    assert.deepEqual(m.bate(i, ['entity.player.attack.knockback', 'entity.player.attack.strong', 'entity.zombie.hurt']), [true, true, false], x)
-    assert.equal(m.comandos.length, 1); assert.match(m.comandos[0], new RegExp(`^playsound apocalypse_sons:melee\\.${x}\\.hit_body player @a\\[x=10\\.50,y=64\\.00,z=-3\\.25,distance=\\.\\.16\\] 10\\.50 64\\.00 -3\\.25 1 [01]\\.\\d\\d$`)); tons.add(m.comandos[0].split(' ').pop())
-    m.bate(i, ['entity.player.attack.sweep'], 'carro'); assert.match(m.comandos[0], new RegExp(`melee\\.${x}\\.hit_block`))
+    assert.deepEqual(m.bate(i, ['entity.player.attack.knockback', 'entity.player.attack.strong', 'entity.zombie.hurt']), [null, `apocalypse_sons:melee.${x}.hit_body`, 'jogo'], x)
+    assert.deepEqual(m.bate(i, ['entity.player.attack.sweep'], 'carro'), [`apocalypse_sons:melee.${x}.hit_block`])
   }
-  for (let i = 0; i < 20; i++) { m.bate('minecraft:iron_sword', ['entity.player.attack.crit']); tons.add(m.comandos[0].split(' ').pop()) }
-  assert.ok(tons.size > 5, 'tom sempre igual'); assert.deepEqual(m.erros(), [])
+  for (let i = 0; i < 20; i++) { m.bate('minecraft:iron_sword', []); tons.add(m.ouve('entity.player.attack.crit', 10.5, 64, -3.25).tom) }
+  assert.ok(tons.size > 5, 'tom sempre igual'); assert.equal(m.ouve('entity.player.attack.weak', 10.5, 64, -3.25).vol, 0.7); assert.deepEqual(m.erros(), [])
 })
 
-test('mão vazia, arma de fogo e o som de outro momento ficam como no jogo', () => {
-  const m = mundo('servidor')
-  for (const i of ['minecraft:air', 'tacz:modern_kinetic_gun']) { assert.deepEqual(m.bate(i, ['entity.player.attack.strong']), [false]); assert.equal(m.comandos.length, 0) }
-  m.bate('minecraft:iron_sword', []); m.tick++
-  let c = false; m.manda('som', { getSound: () => ({ value: () => ({ getLocation: () => 'minecraft:entity.player.attack.strong' }) }), setCanceled: () => { c = true } })
-  assert.equal(c, false); assert.equal(m.g.SONS_ARMA.golpe, false)
+test('mão vazia, arma de fogo, golpe longe daqui e servidor ficam como no jogo', () => {
+  const m = mundo('cliente'), v = mundo('servidor')
+  for (const i of ['minecraft:air', 'tacz:modern_kinetic_gun']) assert.deepEqual(m.bate(i, ['entity.player.attack.strong', 'entity.player.attack.knockback']), ['jogo', 'jogo'])
+  m.bate('minecraft:iron_sword', []); assert.equal(m.ouve('entity.player.attack.strong', 90, 64, 0).rl, undefined)
+  v.manda('golpe', { getEntity: () => v.pessoa('minecraft:iron_sword'), getTarget: () => ({ isLiving: () => true }) }); assert.equal(v.comandos.length, 0)
+  m.agora += 5000; assert.equal(String(m.ouve('entity.player.attack.strong', 10.5, 64, -3.25).rl), 'apocalypse_sons:melee.blade.hit_body', 'golpe de outro, sem alvo conhecido')
 })
 
 test('limite: um som a cada 3 ticks por jogador e 12 a cada 4 ticks no servidor', () => {
@@ -137,9 +136,9 @@ test('LesRaisins: bastão, adaga e karambit recebem os sons, e de novo depois de
 })
 
 test('três falhas e tudo volta ao som do jogo', () => {
-  const m = mundo('servidor'); m.level.runCommandSilent = () => { throw new Error('x') }
-  for (let i = 0; i < 3; i++) m.bate('minecraft:iron_sword', ['entity.player.attack.strong'])
-  assert.deepEqual(m.bate('minecraft:iron_sword', ['entity.player.attack.strong']), [false]); assert.equal(m.erros().length, 3)
+  const m = mundo('servidor'); let n = 0; m.level.runCommandSilent = () => { n++; throw new Error('x') }
+  for (let i = 0; i < 5; i++) bate(m, 'minecraft:iron_sword', 'START')
+  assert.equal(n, 3); assert.equal(m.erros().length, 3)
 })
 
 // ---------- fornos
