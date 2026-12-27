@@ -84,17 +84,25 @@ function vvAlturas(l, h, cruces) {
   return o
 }
 // Dónde va el tren de carga parado (global.TREM_DE_CARGA): un tramo recto y parejo, sin caminos ni agua, lo más cerca posible de Vandermark pero a más de VV_ANDEN bloques de la punta, que no se vea desde el andén.
-// l: los bloques del eje; h: la altura cada 16; malo(i): ¿ese bloque no sirve?; largo: el del tren. Devuelve [bloque de la trompa, altura] o null. La trompa mira a Vandermark
-var VV_ANDEN = 260, VV_LUGAR = 32
-function vvTren(l, h, malo, largo) {
-  var n = 0, c = [], i, k, a, b, lo, hi, v, me = null
+// l: los bloques del eje; h: la altura cada 16, ya suavizada por vvPerfil (la cruda sube y baja tanto que casi ningún mundo tenía un tramo parejo); cruda: la del terreno, para preferir donde menos haya que cavar;
+// malo(i): ¿ese bloque no sirve?; largo: el del tren. Devuelve hasta 12 lugares, del mejor al peor: [bloque de la trompa, altura, margen libre en cada punta]. La trompa mira a Vandermark.
+// Primero los tramos holgados y parejos; si no hay ninguno que sirva, los justos o en terreno más movido
+var VV_ANDEN = 260, VV_LUGAR = 32, VV_TREN = [[VV_LUGAR, 9], [20, 16]], VV_RELLENO = 7, VV_CORTA = 13   // lo que saben rellenar y cavar vrVagon y vrViaPone (valle_ruta.js)
+function vvTren(l, h, malo, largo, cruda) {
+  var n = 0, c = [], i, k, a, b, lo, hi, v, w, o = [], t, lejos
   for (i = 0; i < l.length; i++) { n = !l[i][4] || malo(i) ? 0 : n && l[i][2] == l[i - 1][2] && l[i][3] == l[i - 1][3] ? n + 1 : 1; c.push(n) }
-  for (i = l.length - 1 - VV_ANDEN; i - largo - VV_LUGAR > 130; i -= 4) {
-    if (c[i + VV_LUGAR] < largo + 2 * VV_LUGAR) continue
-    a = Math.floor((i - largo) / 16); b = Math.min(h.length - 1, Math.ceil(i / 16)); lo = 1e9; hi = -1e9; v = 0; for (k = a; k <= b; k++) { lo = Math.min(lo, h[k]); hi = Math.max(hi, h[k]); v += h[k] }
-    if (lo < 64 || hi - lo > 9) continue; k = (hi - lo) * 60 + l.length - i; if (!me || k < me[0]) me = [k, i, Math.round(v / (b - a + 1))]
-  }
-  return me ? [me[1], me[2]] : null
+  VV_TREN.forEach((p, orden) => {
+    t = []
+    for (i = l.length - 1 - VV_ANDEN; i - largo - p[0] > 130; i -= 4) {
+      if (c[i + p[0]] < largo + 2 * p[0]) continue
+      a = Math.floor((i - largo) / 16); b = Math.min(h.length - 1, Math.ceil(i / 16)); lo = 1e9; hi = -1e9; v = 0; lejos = 0; for (k = a; k <= b; k++) { lo = Math.min(lo, h[k]); hi = Math.max(hi, h[k]); v += h[k] }
+      if (lo < 64 || hi - lo > p[1]) continue; v = Math.round(v / (b - a + 1)); w = 0; if (cruda) for (k = a; k <= b; k++) { w += Math.abs(cruda[k] - v) / (b - a + 1); if (v - cruda[k] > VV_RELLENO || cruda[k] - v > VV_CORTA) lejos = 1 }
+      if (lejos) continue
+      t.push([orden * 1e6 + (hi - lo) * 60 + w * 40 + l.length - i, i, v, p[0]])
+    }
+    t.sort((x, y) => x[0] - y[0]); t.forEach(q => { if (o.length < 6 * (orden + 1) && !o.some(e => Math.abs(e[1] - q[1]) < 48)) o.push(q) })
+  })
+  return o.map(q => [q[1], q[2], q[3]])
 }
 // cada vagón: [número, x, z de la esquina 0 0 de su plantilla, giro, largo]. En la plantilla la vía corre en z por x = 4 y la trompa mira al norte
 function vvVagones(t, tren) {

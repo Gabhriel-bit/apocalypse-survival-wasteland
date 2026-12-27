@@ -1,0 +1,40 @@
+{
+  "name": "Defender a base",
+  "icon": "minecraft:iron_bars",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Nenhum muro dura pra sempre. Ele te dá tempo: pra atirar, pra consertar ou pra ir embora.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Os pontos fracos",
+      "text": "Os zumbis quebram vidros, portões e portas de madeira.$(li)$(l)Tampe as janelas$() do térreo.$(li)$(l)Deixe uma entrada só,$() e defenda essa."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tranque a porta",
+      "text": "$(li)$(l)Tranca de Porta:$() 2 lingotes de ferro e 3 tábuas. Precisa de parede firme dos dois lados da porta.$(li)Ela segura um zumbi por cerca de um minuto. Vários juntos quebram bem antes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sacos de areia e arame",
+      "text": "Quanto cada coisa segura um zumbi sozinho:$(li)$(l)Cavalo de frisa:$() 3 minutos.$(li)$(l)Muro de sacos de areia:$() quase 3 minutos.$(li)$(l)Barreira Hesco:$() 15 minutos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Sacos de areia são baratos:$() lã ou tecido de cânhamo com 4 blocos de terra, cascalho ou areia dá 4. Com 7 você faz um muro de 2 blocos de altura.$(li)$(l)Comece pela entrada$() e depois feche o resto."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Consertar",
+      "text": "$(li)$(l)Botão direito com a mão vazia$() pra ver quanto ainda aguenta e com o que se conserta.$(li)$(l)Botão direito com esse material$() pra consertar. Faça isso de manhã, antes da noite seguinte."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Tenha sempre uma segunda saída. Se o muro cair, você vai querer ir embora.$()$(br2)O que fazer nessa noite: $(l:patchouli:empezar/primera_horda)Sua primeira horda$(/l)."
+    }
+  ]
+}

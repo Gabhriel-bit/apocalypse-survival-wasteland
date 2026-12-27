@@ -1,0 +1,30 @@
+{
+  "name": "Guardar tus cosas",
+  "icon": "minecraft:chest",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Una base ordenada te salva la vida: cuando suena la alarma, sabes dónde está la munición.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Al principio",
+      "text": "$(li)$(l)Un cofre para cada cosa:$() comida, medicinas, armas, materiales.$(li)$(l)Lo que usas con apuro,$() cerca de la salida: munición, vendas y agua."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Todo en un solo lugar",
+      "text": "El Controlador de almacenamiento, de Sophisticated Storage, une cofres y barriles de ese mod.$(li)1. $(l)Ponlos uno al lado del otro,$() tocándose.$(li)2. $(l)Coloca el controlador$() tocando uno de ellos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Clic derecho con un objeto$() y va a donde corresponde.$(li)$(l)Doble clic derecho$() guarda todo lo que llevas y ya está guardado ahí.$(br2)Los cofres y barriles comunes no se conectan."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Cuidado con el doble clic: si hay un arma guardada, la que llevas también se guarda.$()"
+    }
+  ]
+}

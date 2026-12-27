@@ -1,0 +1,18 @@
+{
+ "block.create.haunted_bell": "Campana de alarma",
+ "block.create.peculiar_bell": "Campana de latón",
+ "block.create.crimson_window": "Ventana bordó",
+ "block.create.crimson_window_pane": "Panel de ventana bordó",
+ "block.create.warped_window": "Ventana verde",
+ "block.create.warped_window_pane": "Panel de ventana verde",
+ "block.create.lectern_controller": "Controlador de consola",
+ "advancement.create.haunted_bell.desc": "Toca una campana de alarma",
+ "block.create.haunted_bell.tooltip.summary": "Una _campana de alarma_ que avisa de los rincones oscuros.",
+ "block.create.peculiar_bell.tooltip.summary": "Una _campana de latón_ decorativa. Colocarla justo encima de un _fuego de almas_ puede tener efectos secundarios...",
+ "create.subtitle.controller_take": "Consola vaciándose",
+ "create.subtitle.haunted_bell_convert": "Campana de alarma se despierta",
+ "create.subtitle.haunted_bell_use": "Campana de alarma suena",
+ "create.subtitle.peculiar_bell_use": "Campana de latón suena",
+ "item.create.linked_controller.tooltip.behaviour4": "Coloca el controlador en la consola para facilitar su activación. (Clic derecho + Mayús izdo. para recuperarlo)",
+ "item.create.linked_controller.tooltip.condition4": "Clic derecho en una consola"
+}
