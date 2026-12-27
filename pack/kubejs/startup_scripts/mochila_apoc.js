@@ -218,7 +218,8 @@ if (Platform.isClientEnvironment()) {
       if (global.cintoInventario) global.cintoInventario(g, s, 'depois')
     } catch (e) { mocErro('inventario', e) }
   })
-  // 2: o miolo sobre a janela do jogo. O boneco já foi desenhado e está mais perto: o teste de profundidade o deixa na frente
+  // 2: o miolo sobre a janela do jogo. O boneco já foi desenhado e está mais perto: o teste de profundidade o deixa na frente.
+  // Só testa, não grava: gravada, ela esconderia o que o jogo desenha depois em z = 0 (botões, "Crafting", nível e contorno)
   ForgeEvents.onEvent('net.minecraftforge.client.event.ContainerScreenEvent$Render$Background', event => {
     var s, g, J
     if (!global.MOCHILA) return
@@ -226,11 +227,12 @@ if (Platform.isClientEnvironment()) {
       s = event.getContainerScreen()
       if (mocUsa(s) != 2) return
       g = event.getGuiGraphics(); J = mocJ()
-      J.RS.enableBlend(); J.RS.enableDepthTest()
+      J.RS.enableBlend(); J.RS.enableDepthTest(); J.RS.depthMask(false)
       g.pose().pushPose(); g.pose().translate(0, 0, 1)
-      g.blit(mocTex('inv_' + MOC.tipo), s.getGuiLeft(), s.getGuiTop(), 62, 57, 176, 166, 342, 342)
-      if (global.suciedadDibuja) global.suciedadDibuja(g, s.getGuiLeft() - 21, s.getGuiTop() - 19, 218, 208, true)      // sobre o pano, embaixo dos objetos
-      g.pose().popPose()
+      try {
+        g.blit(mocTex('inv_' + MOC.tipo), s.getGuiLeft(), s.getGuiTop(), 62, 57, 176, 166, 342, 342)
+        if (global.suciedadDibuja) global.suciedadDibuja(g, s.getGuiLeft() - 21, s.getGuiTop() - 19, 218, 208, true)      // sobre o pano, embaixo dos objetos
+      } finally { g.pose().popPose(); J.RS.depthMask(true) }
     } catch (e) { mocErro('miolo', e) }
   })
   // 3: por cima dos lugares: contorno âmbar (o realce branco do jogo some na ranhura clara), nível e efeitos
@@ -246,7 +248,11 @@ if (Platform.isClientEnvironment()) {
         g.renderOutline(x - 1, y - 1, 18, 18, 0xFFFF9A1E | 0)
       }
       n = usa == 2 ? Number(J.mc.player.experienceLevel) : 0      // a barra de experiência saiu do HUD: o nível fica aqui
-      if (n > 0) mocTxt(g, J.mc.font, J.C.translatable('hud.apocalypse.level', String(n)), 149, 66, 0xFFB8C878)
+      if (n > 0) {      // etiqueta escura: na sacola clara o texto sozinho não se lê
+        n = J.C.translatable('hud.apocalypse.level', String(n))
+        g.fill(149, 64, 153 + mocLarg(J.mc.font, n), 76, 0xE0201E18 | 0)
+        mocTxt(g, J.mc.font, n, 151, 66, 0xFFB8C878)
+      }
       if (s instanceof J.Ef) mocEfeitos(g, s, usa, Number(event.getMouseX()), Number(event.getMouseY()))
     } catch (e) { mocErro('realce', e) }
   })

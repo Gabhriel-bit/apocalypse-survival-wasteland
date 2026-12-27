@@ -13,11 +13,11 @@ function enAhora(s) { return Number(s.overworld().getDayTime()) }
 // un punto de la ruta entre r0 y r1 del jugador, al aire y parejo. Devuelve { x, y, z } o null
 EN.punto = (s, p, r0, r1) => {
   if (EN.finge) return EN.finge(p)
-  if (typeof VD == 'undefined' || !VD.r) return null
+  if (typeof VD == 'undefined' || !VD.r || VD.C) return null              // mientras se calcula, los lugares todavía no tienen su edificio y no se podrían esquivar
   var o = [], px = Number(p.x), pz = Number(p.z), en = false, i
   VD.r.caminos.forEach(c => { var j, k, a, b, n, x, z, d; if (c.t > 1) return; for (j = 0; j < c.p.length - 1; j++) { a = c.p[j]; b = c.p[j + 1]; if (Math.min(Math.abs(a[0] - px), Math.abs(b[0] - px)) > 200 || Math.min(Math.abs(a[1] - pz), Math.abs(b[1] - pz)) > 200) continue; n = Math.max(1, Math.round(vlDist(a, b) / 8)); for (k = 0; k < n; k++) { x = a[0] + (b[0] - a[0]) * k / n; z = a[1] + (b[1] - a[1]) * k / n; d = Math.sqrt(Math.pow(x - px, 2) + Math.pow(z - pz, 2)); if (d < 26) en = true; if (d >= r0 && d <= r1) o.push([x, z]) } } })
   if (!en) return null                                 // el jugador no está en la ruta
-  o = o.filter(q => !VD.r.lugares.some(l => vlHay(l) && Math.abs(l.x - q[0]) < 110 && Math.abs(l.z - q[1]) < 110) && !Object.keys(VD.r.pueblos).some(k => Math.abs(VD.r.pueblos[k].x - q[0]) < 180 && Math.abs(VD.r.pueblos[k].z - q[1]) < 180))
+  o = o.filter(q => !VD.r.lugares.some(l => vlHay(l) && Math.abs(l.x - q[0]) < 110 && Math.abs(l.z - q[1]) < 110) && !Object.keys(VD.r.pueblos).some(k => Math.abs(VD.r.pueblos[k][0] - q[0]) < 180 && Math.abs(VD.r.pueblos[k][1] - q[1]) < 180))
   for (i = 0; i < 12 && o.length; i++) { var q = o.splice(Math.floor(Math.random() * o.length), 1)[0], f = enSirve(s, q[0], q[1], r0); if (f) return f }
   return null
 }
