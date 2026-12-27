@@ -13,7 +13,7 @@ const DIRS = ['startup_scripts', 'server_scripts', 'client_scripts']
 // Alguns nomes trocados numa classe continuam bons em outra. Esses só passam com o dono que está aqui, conferido um por um.
 // A chave é o nome; o valor, o que pode vir antes do ponto, sozinho ou com o arquivo na frente
 const PODE = {
-  getEntity: [/(^|[^.\w])(e|event)$/, /getMainCamera\(\)$/, /\bblock$/],   // evento do Forge, câmera, bloco do KubeJS. Num DamageSource é getActual()
+  getEntity: [/(^|[^.\w])(e|ev|event)$/, /getMainCamera\(\)$/, /\bblock$/],   // evento do Forge, câmera, bloco do KubeJS. Num DamageSource é getActual()
   getGameTime: [/getLevelData\(\)$/],                                    // LevelData. No level é getTime()
   level: [/amuleto_alerta\.js .*\binst$/, /loot_armas\.js .*\.tier\(\)$/],  // gema do Apotheosis e nível da arma. Na entidade é .level, sem parênteses
   getTag: [/ammo_refill\.js .*\bkey$/],                                  // chave do AE2. No item é getNbt()
