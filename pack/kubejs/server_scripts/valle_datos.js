@@ -45,6 +45,7 @@ function vdEmpieza(server) {
       VD.fase = 'plano de Larkin'; vdLarkin(C, lv, inf) },
     () => { VD.fase = 'edificios'; C.luego(VD.r.lugares.map(l => () => vdReserva(lv, inf, l))) },
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
+    C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
     C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
     () => { VD.fase = 'ferrocarril'; vdVia(C) },
     () => { VD.fase = 'zonas'; vdZonas(C, lv, inf) },
@@ -271,6 +272,8 @@ function vdReserva(lv, inf, l) {
     var e = vdEstacion(lv, ca, l.f[1], l.f[2], d, (x, z, p, q) => { for (var i = 0; i < p; i++) for (var j = 0; j < q; j++) if (VD.usados[(x + i) + ',' + (z + j)] || vdMoja(x + i, z + j) || !vdSinGenerar(lv, x + i, z + j)) return false; return true })
     if (e) { l.fs = [l.f, e]; vdOcupa(e, 3, 3) }
   }
+  // tampoco hubo sitio para fundar una: una manzana libre un poco más lejos. En la sierra pasaba con la prisión
+  if (ca && !l.f) vdBusca(l, 16, (x, z) => vdManzana(ca, x, z, w, d) && cabe(x, z, w, d) && [[id, x, z]], w, d, 9)
 }
 function vdPuerto(lv, inf, ca, l, cabe) {
   var lados = f => ['s', 'e', 'n', 'o'].some(k => { var g = k == 'e' || k == 'o', p = g ? 3 : 7, q = g ? 7 : 3, n = 'apocalypse:puerto_' + k; return vdMulti(lv, n) != null && f(n, p, q, k) })
@@ -427,19 +430,50 @@ function vdZonas(C, lv, inf) {
 function vdNiveles(lv, k) {
   var pv = vdPerfil(lv), dim = pv.getType(), n = Math.ceil((global.CIUDAD_RADIO || 289) / 64), r
   r = vnReparte(global.ciudadManzanas(k.c).map(m => [Number(m.a), Number(m.b), Number(m.w || 3), Number(m.d || 3), String(m.uso)]), -n, n - 1, (a, b) => { var s = 0, i, j; for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) s += Number(pv.getHeightmap(new VD_CC(dim, k.c[0] + 4 * a + i, k.c[1] + 4 * b + j)).getHeight()); return s / 16 })
-  k.v = r.m; k.via = r.via
+  k.v = r.m; k.via = r.via; k.rampas = 1
 }
 function vdNivelLista(lv, k) {                                   // [chunk, altura] de todo el círculo de la ciudad
-  var dim = vdPerfil(lv).getType(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), o = [], x, z, n
-  for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { n = k.v[Math.floor(x / 4) + ',' + Math.floor(z / 4)]; if (n !== undefined && x * x + z * z <= R * R + 40) o.push([new VD_CC(dim, k.c[0] + x, k.c[1] + z), vnAlto(n)]) }
+  var dim = vdPerfil(lv).getType(), R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), o = [], x, z, n, entra = (a, b) => a * a + b * b <= R * R + 40
+  var ca = k.rampas ? vnLarkin(k.v, k.m.map(m => [m[1] - k.c[0], m[2] - k.c[1], m[5], m[6]]), R, entra, k.via !== null && k.via !== undefined) : {}   // un mundo de antes sigue como nació
+  for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { n = ca[x + ',' + z]; if (n === undefined) n = k.v[Math.floor(x / 4) + ',' + Math.floor(z / 4)]; if (n !== undefined && entra(x, z)) o.push([new VD_CC(dim, k.c[0] + x, k.c[1] + z), vnAlto(n)]) }
   VD.nivelP = vdPerfil(lv); return o
 }
 // Lost Cities olvida a los 5 minutos lo que nadie usa: se repasa cada 100 segundos, de a 80 chunks por tick
 function vdNivela(todo) { var i, l = VD.nivel; if (!l) return; for (i = 0; VD.nivelI < l.length && (todo || i < 80); i++, VD.nivelI++) { var h = VD.nivelP.getHeightmap(l[VD.nivelI][0]); if (l[VD.nivelI][1] !== null) h.setHeight(l[VD.nivelI][1] | 0) } if (VD.nivelI >= l.length) { VD.nivelI = 0; VD.nivelT = Date.now() } }
-// Todo lo que se empareja: Larkin y el río del puerto. Cuando a Lost Cities le falta la altura de un solo chunk, la lee otra vez y reescribe los nueve de su grupo de 3 x 3, también los que ya tenían la nuestra.
+// Las calles por donde pasa una ruta, en las demás ciudades: sin cortes y con rampa en cada cambio de nivel (vnRuta). Se guarda solo lo que cambia: [x, z, nivel]
+function vdCallesParejas(C, lv, usadas) {
+  if (!usadas || !VD.g.calle) return
+  var pv = vdPerfil(lv), dim = pv.getType(), as = vdAsientos(lv), n = {}, f = {}, k = VD.antes ? VD.antes.k : VD.r.larkin, R = Math.ceil((global.CIUDAD_RADIO || 289) / 16), ya = {}, l, o = [], de = (t, x, z) => { var v = t[x + ',' + z]; return v === undefined ? null : v }
+  Object.keys(usadas).forEach(q => { ya[q] = 1 }); as.forEach(a => { a.lote.concat(a.borde).forEach(q => { ya[q[0] + ',' + q[1]] = 1 }) }); l = Object.keys(ya)
+  C.luego([C.partes(l.length, 2, i => {                           // la altura de un grupo de 3 x 3 cuesta cerca de 1 ms la primera vez
+    var q = l[i].split(','), x = Number(q[0]), z = Number(q[1]), h = Number(pv.getHeightmap(new VD_CC(dim, x, z)).getHeight()), a = k && k.c ? [x - k.c[0], z - k.c[1]] : null
+    n[l[i]] = h < 50 || h > 150 ? null : Math.max(0, Math.floor((h - 67) / 8)); f[l[i]] = (a && k.v && a[0] * a[0] + a[1] * a[1] <= R * R + 40) || vdHecho(lv, x, z) ? n[l[i]] : null   // Larkin ya está pareja, y lo construido no se mueve
+  }), () => {
+    as.forEach(a => {                                              // primero los edificios: el lote y sus calles van todos al mismo nivel
+      var N = a.n, s = 0, c = 0, todo = a.lote.concat(a.borde); if (a.lote.some(q => de(f, q[0], q[1]) !== null)) return
+      if (N === null) a.borde.forEach(q => { var v = de(f, q[0], q[1]); if (N === null && v !== null) N = v })     // comparte la calle con algo que ya tiene nivel
+      if (N === null) { todo.forEach(q => { var v = de(n, q[0], q[1]); if (v !== null) { s += v; c++ } }); if (!c) return; N = Math.min(8, Math.round(s / c)) }
+      todo.forEach(q => { var c = q[0] + ',' + q[1]; if (de(f, q[0], q[1]) !== null) return; if (n[c] !== N) o.push([q[0], q[1], N]); n[c] = N; f[c] = N })
+    })
+    VD.r.niv = o.concat(vnRuta(usadas, VD.g.calle, (x, z) => de(n, x, z), (x, z) => de(f, x, z)))
+  }])
+}
+// Los edificios impresos en las demás ciudades y las calles que los rodean. Lost Cities pone un edificio de varios chunks al nivel promedio de su terreno, y cada calle de al lado al suyo: la entrada podía quedar 6 o 12 bloques arriba o abajo de la vereda.
+// El puerto ya tiene su nivel, el del río (vdNivelRio): acá van solo sus calles. La mina y el aeródromo están en el campo
+function vdAsientos(lv) {
+  var o = []; VD.r.lugares.forEach(l => {
+    if (!l.f || l.q == 'mine' || l.q == 'airfield') return
+    var a = { n: l.q == 'harbor' ? 0 : null, lote: [], borde: [] }, ya = {}, ps = (l.fs || [l.f]).filter(q => !/barcaza_isla/.test(String(q[0]))).map(q => { var m = vdMulti(lv, String(q[0])); return m == null ? null : [q[1], q[2], Number(m.getDimX()), Number(m.getDimZ())] }).filter(q => q)
+    ps.forEach(q => { var i, j; for (i = 0; i < q[2]; i++) for (j = 0; j < q[3]; j++) { ya[(q[0] + i) + ',' + (q[1] + j)] = 1; if (a.n === null) a.lote.push([q[0] + i, q[1] + j]) } })
+    ps.forEach(q => { var i, j, c; for (i = -1; i <= q[2]; i++) for (j = -1; j <= q[3]; j++) { c = (q[0] + i) + ',' + (q[1] + j); if (ya[c]) continue; ya[c] = 1; if (VD.g.calle(q[0] + i, q[1] + j) && !vdMoja(q[0] + i, q[1] + j)) a.borde.push([q[0] + i, q[1] + j]) } })
+    if (a.borde.length) o.push(a)
+  }); return o
+}
+// Todo lo que se empareja: Larkin, el río del puerto y los edificios y calles con ruta. Cuando a Lost Cities le falta la altura de un solo chunk, la lee otra vez y reescribe los nueve de su grupo de 3 x 3, también los que ya tenían la nuestra.
 // Por eso van primero los grupos enteros, sin altura (null): solo leerlos ya evita que venzan
 function vdNivelTodo(lv, k) {
   var l = (k && k.v ? vdNivelLista(lv, k) : []).concat(vdNivelRio(lv)), dim = vdPerfil(lv).getType(), ya = {}, o = [], g = n => { var s = n < 0 ? -1 : 1, b = Math.floor(Math.abs(n) / 3) * 3; return [0, 1, 2].map(i => (b + i) * s) }
+  if (VD.r && VD.r.niv) { VD.nivelP = vdPerfil(lv); VD.r.niv.forEach(q => { l.push([new VD_CC(dim, q[0], q[1]), vnAlto(q[2])]) }) }
   l.forEach(q => { var x = g(Number(q[0].chunkX())), z = g(Number(q[0].chunkZ())), c = x[1] + ',' + z[1]; if (ya[c]) return; ya[c] = 1; x.forEach(a => { z.forEach(b => { o.push([new VD_CC(dim, a, b), null]) }) }) })
   return o.concat(l)
 }

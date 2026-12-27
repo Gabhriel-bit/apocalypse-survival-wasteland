@@ -21,4 +21,36 @@ function vnReparte(piezas, a0, a1, natural) {
   for (a = a0; a <= a1; a++) for (b = a0; b <= a1; b++) r.m[k(a, b)] = g[raiz(k(a, b))].f
   return r
 }
-if (typeof module !== 'undefined') module.exports = { vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }
+// Las calles por donde pasa una ruta impresa, en las demás ciudades. Lost Cities solo une con una rampa dos chunks de calle a un nivel de diferencia, en línea recta y sin un cruce en ninguno de los dos; con dos niveles o más deja
+// un corte de 12 bloques o más, y la ruta se termina ahí. Cada cruce manda sobre sí mismo y sobre lo que tiene cerca (un chunk hacia el sur y el este, los que falten hacia el norte y el oeste): así el cambio cae siempre a mitad de cuadra.
+// usa: { 'x,z': 1 } de las calles con ruta; calle(x, z): hay calle; natural(x, z): su nivel, o null si no se puede tocar; fijo(x, z): el nivel que ya no se cambia, o null. Devuelve [[x, z, nivel]] solo de lo que cambia
+function vnRuta(usa, calle, natural, fijo) {
+  var g = {}, l = [], de = {}, o = [], cruce = (x, z) => (calle(x - 1, z) || calle(x + 1, z)) && (calle(x, z - 1) || calle(x, z + 1))
+  var dueno = (x, z) => {                                        // el cruce al que pertenece un chunk de calle
+    if (cruce(x, z)) return x + ',' + z; var h = calle(x - 1, z) || calle(x + 1, z), dx = h ? 1 : 0, dz = h ? 0 : 1, n
+    if (cruce(x - dx, z - dz)) return (x - dx) + ',' + (z - dz)
+    for (n = 1; n < 9 && calle(x + dx * n, z + dz * n); n++) if (cruce(x + dx * n, z + dz * n)) return (x + dx * n) + ',' + (z + dz * n)
+    return x + ',' + z
+  }
+  Object.keys(usa).forEach(k => {
+    var q = k.split(','), x = Number(q[0]), z = Number(q[1]), n = natural(x, z), f = fijo(x, z), d; if (n === null) return
+    d = dueno(x, z); de[k] = d; if (!g[d]) { g[d] = { c: {}, m: [], v: {}, f: null }; l.push(d) } g[d].m.push([x, z, n, f]); g[d].c[n] = (g[d].c[n] || 0) + 1; if (f !== null && g[d].f === null) g[d].f = f
+  })
+  Object.keys(de).forEach(k => { var q = k.split(','), x = Number(q[0]), z = Number(q[1]); [(x + 1) + ',' + z, x + ',' + (z + 1)].forEach(p => { if (de[p] && de[p] != de[k]) { g[de[p]].v[de[k]] = 1; g[de[k]].v[de[p]] = 1 } }) })
+  l.forEach(d => { var m = null, a = g[d]; Object.keys(a.c).forEach(b => { if (m === null || a.c[b] > a.c[m] || (a.c[b] == a.c[m] && Number(b) < Number(m))) m = b }); a.n = a.f === null ? Number(m) : a.f })
+  // a un nivel por cuadra: hasta dónde deja subir y hasta dónde deja bajar cada cruce a los demás. Primero lo que quieren todos, después lo que mandan los fijos
+  var estira = (s, t, vale) => { var otra = true, r; l.forEach(d => { g[d][s] = vale(g[d]) ? g[d].n : 99 * t }); for (r = 0; otra && r < 400; r++) { otra = false; l.forEach(d => { Object.keys(g[d].v).forEach(b => { if ((g[b][s] + t - g[d][s]) * t < 0) { g[d][s] = g[b][s] + t; otra = true } }) }) } }
+  estira('hi', 1, () => true); estira('lo', -1, () => true); estira('fh', 1, a => a.f !== null); estira('fl', -1, a => a.f !== null)
+  l.forEach(d => { var a = g[d], n = Math.floor((a.hi + a.lo + 1) / 2); n = a.f !== null ? a.f : Math.max(0, Math.min(8, a.fh, Math.max(a.fl, n))); a.m.forEach(m => { if (m[3] === null && m[2] != n) o.push([m[0], m[1], n]) }) })
+  return o
+}
+// Lo mismo para las calles de Larkin. vnReparte deja un nivel de diferencia entre manzanas vecinas, pero el cambio caía en el cruce, donde no hay rampa: quedaba un escalón de 6 bloques. Las calles que cruzan la vía no se tocan.
+// v: el nivel de cada manzana, 'a,b'; piezas: [x, z, ancho, fondo] en chunks desde el centro; entra(x, z): dentro de la ciudad. Devuelve { 'x,z': nivel } de las calles que cambian
+function vnLarkin(v, piezas, R, entra, via) {
+  var usa = {}, lote = {}, o = {}, x, z, n = (a, b) => { var h = v[Math.floor(a / 4) + ',' + Math.floor(b / 4)]; return h === undefined ? null : h }
+  piezas.forEach(p => { for (var i = 0; i < p[2]; i++) for (var j = 0; j < p[3]; j++) lote[(p[0] + i) + ',' + (p[1] + j)] = 1 })
+  for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) if ((x % 4 == 0 || z % 4 == 0) && entra(x, z) && !lote[x + ',' + z]) usa[x + ',' + z] = 1
+  vnRuta(usa, (a, b) => usa[a + ',' + b] === 1, n, (a, b) => via && a == 4 * VN_VIA + 3 && b % 4 == 0 ? n(a, b) : null).forEach(q => { o[q[0] + ',' + q[1]] = q[2] })
+  return o
+}
+if (typeof module !== 'undefined') module.exports = { vnRuta: vnRuta, vnLarkin: vnLarkin, vnReparte: vnReparte, vnNivel: vnNivel, vnAlto: vnAlto, vnPiso: vnPiso }
