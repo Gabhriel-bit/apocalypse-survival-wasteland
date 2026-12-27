@@ -1,0 +1,24 @@
+// Cinto: o painel de dias sai da tela e a ameaça vai para o rádio. Só cliente.
+// O servidor continua desenhando e mandando os dados (hud_dias.js); aqui o desenho é retirado. Sem global.CINTURON volta tudo.
+const CINC_NOMES = ['apoc_dia', 'apoc_hud', 'apoc_hud_fundo', 'apoc_hud_titulo']
+const CINC = { t: 0, avisou: false }
+
+function cincLimpa() {
+  if (!global.CINTURON) return
+  try {
+    var P = Java.loadClass('dev.latvian.mods.kubejs.client.painter.Painter').INSTANCE, r = {}, n = 0
+    CINC_NOMES.forEach(k => { if (P.getObject(k) != null) { r[k] = { remove: true }; n++ } })     // pedir para tirar o que não existe vira "Unknown Painter type" no log
+    if (n > 0) P.paint(NBT.toTagCompound(r))
+  } catch (e) { if (!CINC.avisou) { CINC.avisou = true; console.error('[Apocalypse] cinturao: painel de dias: ' + e) } }
+}
+
+NetworkEvents.dataReceived('apoc_hud', event => {
+  try {
+    var l = event.data.getList('linhas', 8), a = []
+    for (var i = 0; i < l.size(); i++) a.push(String(l.getString(i)))
+    global.CINTURON_AMEACA = global.cintoAmeaca(a)
+  } catch (e) { global.CINTURON_AMEACA = 1 }
+  cincLimpa()
+})
+
+ClientEvents.tick(event => { if (++CINC.t % 10 == 0) cincLimpa() })
