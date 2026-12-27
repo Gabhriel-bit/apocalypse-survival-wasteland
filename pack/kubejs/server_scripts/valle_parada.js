@@ -1,0 +1,68 @@
+// priority: 40
+// La parada de Larkin sin árboles. El terreno planta los del bioma en la tierra del lote cuando el edificio ya está: ocupan el lugar de la gente
+// que hace fila y tapan la vista de quien despierta ahí. Se sacan una sola vez, en cuanto el lote existe y antes de que alguien haya estado cerca.
+// El diseño de la parada no usa ninguno de estos bloques. Los demás lotes con tierra (jardines, baldíos) conservan los suyos.
+var VP = { POR_TICK: 256, BORDE: 6, VIVIDO: 2400, t: null, hojas: null, troncos: null, nieve: null, listo: false }
+var VP_AR = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'cherry', 'mangrove', 'dark_oak'], VP_LADOS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], VP_T = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').WORLD_SURFACE
+function vpHash(l) { var o = {}; l.forEach(n => { var b = Block.getBlock('minecraft:' + n); if (b != null) o[b.hashCode()] = 1 }); return o }
+// el lote: [x, z, ancho, largo, altura de la primera capa libre], o null si no hay Larkin o es de un mundo sin niveles
+function vpLote() {
+  var k = typeof VD != 'undefined' ? VD.antes ? VD.antes.k : VD.r ? VD.r.larkin : null : null, m = k && k.m ? k.m.filter(q => q[3] == 'parada')[0] : null, n
+  if (!m || !k.v) return null
+  n = k.v[Math.floor((m[1] - k.c[0]) / 4) + ',' + Math.floor((m[2] - k.c[1]) / 4)]
+  return n === undefined ? null : [m[1] * 16, m[2] * 16, m[5] * 16, m[6] * 16, vnPiso(Number(n)) + 1]
+}
+function vpEmpieza(lv, l) {
+  VP.troncos = vpHash(VP_AR.map(a => a + '_log').concat(['mushroom_stem', 'red_mushroom_block', 'brown_mushroom_block', 'bee_nest', 'melon', 'pumpkin', 'bamboo', 'cactus', 'cocoa']))
+  VP.hojas = vpHash(VP_AR.map(a => a + '_leaves').concat(['azalea_leaves', 'flowering_azalea_leaves', 'vine'])); VP.nieve = vpHash(['snow', 'moss_carpet'])
+  VP.t = { lv: lv, l: l, i: 0, n: l[2] * l[3], cola: [], sacados: 0, aire: vrBloque('minecraft:air'), tierra: vrBloque('minecraft:coarse_dirt'), dirt: Block.getBlock('minecraft:dirt').hashCode() }
+}
+function vpHoja(st) { return VP.hojas[st.getBlock().hashCode()] === 1 && String(st).indexOf('persistent=true') < 0 }
+// 18: avisa al cliente y no a los vecinos. Lo que quedaba apoyado encima (nieve) se va con el bloque
+function vpSaca(t, x, y, z) {
+  var p = new VR_Pos(x, y, z), a = new VR_Pos(x, y + 1, z), s = t.lv.getBlockState(a)
+  t.lv.setBlock(p, t.aire, 18); t.sacados++
+  if (VP.nieve[s.getBlock().hashCode()] === 1) t.lv.setBlock(a, t.aire, 18)
+  VP_LADOS.forEach(d => { t.cola.push([x + d[0], y + d[1], z + d[2]]) })
+}
+// una columna del lote, o un vecino de algo sacado. Fuera del lote solo se siguen las hojas de esas mismas copas, para que no queden en el aire
+function vpPaso(t) {
+  var l = t.l, q, x, y, z, st, h, b
+  if (t.cola.length) {
+    q = t.cola.pop(); x = q[0]; y = q[1]; z = q[2]
+    if (y < l[4] || (x >= l[0] && x < l[0] + l[2] && z >= l[1] && z < l[1] + l[3])) return true       // adentro ya lo mira su columna
+    if (x < l[0] - VP.BORDE || z < l[1] - VP.BORDE || x >= l[0] + l[2] + VP.BORDE || z >= l[1] + l[3] + VP.BORDE) return true
+    if (vpHoja(t.lv.getBlockState(new VR_Pos(x, y, z)))) vpSaca(t, x, y, z)
+    return true
+  }
+  if (t.i >= t.n) return false
+  x = l[0] + t.i % l[2]; z = l[1] + Math.floor(t.i / l[2]); t.i++
+  for (y = Number(t.lv.getHeight(VP_T, x, z)); y >= l[4]; y--) {
+    st = t.lv.getBlockState(new VR_Pos(x, y, z)); if (st.isAir()) continue
+    h = st.getBlock().hashCode(); b = VP.troncos[h] === 1
+    if (!b && !vpHoja(st)) continue
+    vpSaca(t, x, y, z)
+    // el árbol cambia la tierra que pisa por la común: vuelve la gruesa, que es la de las marcas de la fila
+    if (b && y == l[4]) { q = new VR_Pos(x, y - 1, z); if (t.lv.getBlockState(q).getBlock().hashCode() == t.dirt) t.lv.setBlock(q, t.tierra, 18) }
+  }
+  return true
+}
+// Devuelve true si ya no hay nada que hacer. todo: termina ahora mismo, sin repartir en ticks
+global.valleParadaLimpia = (server, todo) => {
+  if (VP.listo) return true
+  var pd = server.persistentData, lv = server.overworld(), l, i, j, n = 0
+  if (!VP.t) {
+    if (pd.getBoolean('apoc_parada_limpia')) return VP.listo = true
+    l = vpLote(); if (l == null) return false
+    for (i = -1; i <= l[2] / 16; i++) for (j = -1; j <= l[3] / 16; j++) if (!lv.hasChunk(l[0] / 16 + i, l[1] / 16 + j)) return false
+    for (i = 0; i < l[2] / 16; i++) for (j = 0; j < l[3] / 16; j++) n = Math.max(n, Number(lv.getChunk(l[0] / 16 + i, l[1] / 16 + j).getInhabitedTime()))
+    if (n > VP.VIVIDO) { pd.putBoolean('apoc_parada_limpia', true); return VP.listo = true }                // alguien ya vivió ahí: lo que hay puede ser suyo
+    vpEmpieza(lv, l)
+  }
+  for (n = 0; todo || n < VP.POR_TICK; n++) if (!vpPaso(VP.t)) {
+    console.info('[Apocalypse] bus stop lot cleared: ' + VP.t.sacados + ' tree blocks'); VP.t = null; pd.putBoolean('apoc_parada_limpia', true); return VP.listo = true
+  }
+  return false
+}
+ServerEvents.loaded(event => { VP.t = null; VP.listo = false })
+ServerEvents.tick(event => { if (VP.listo || (!VP.t && event.server.getTickCount() % 10 != 3)) return; global.valleParadaLimpia(event.server, false) })

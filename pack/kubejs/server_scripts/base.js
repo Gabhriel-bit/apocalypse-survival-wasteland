@@ -46,7 +46,8 @@ Object.keys(BS.OFICIO).forEach(id => { SC.alHablar(id, (s, p, agachado) => {
   no = b ? BS.caben(s, b, id) : 'nobeds'
   if (no) { PS.dice(s, p, id, [BA + no]); return true }
   o = EN.pregunta(p, 'base_' + id, BA + 'ask', BA + 'come', BA + 'not_now', agachado); if (o !== 0) return true
-  ;[id, BS.CON[id]].forEach(x => { if (x && !PS.dato(s, x).m) { PS.dato(s, x).va_base = k; PS.dato(s, x).partio = PS.dia(s); PS.sigue(s, x, p) } })
+  // si estaba de visita, deja de estarlo: ahora viene a quedarse
+  ;[id, BS.CON[id]].forEach(x => { if (x && !PS.dato(s, x).m) { var n = PS.dato(s, x); n.va_base = k; n.partio = PS.dia(s); ['visita', 'v_dia', 'v_de', 'v_dio', 'sale'].forEach(c => { delete n[c] }); PS.sigue(s, x, p) } })
   PS.dice(s, p, id, [BA + 'go_' + id + '_1']); return true
 }) })
 SC.tick.base = (s, n) => {
