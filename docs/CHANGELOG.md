@@ -230,6 +230,12 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   história que não coube no mapa ganha um ponto válido (#238).
 - O painel antigo do dia não pisca mais ao levar um golpe, e o aviso "Inventory isn't generated" não aparece mais ao olhar um
   baú (#213, #220).
+- **A quest das chapas de aço não trava mais o livro**: ela aceita a chapa que o martelo e as prensas dão. Havia 115 quests
+  depois dela. As chapas antigas continuam valendo (#257).
+- **Vilas, ruínas e outras construções não nascem mais em cima dos prédios das cidades do vale**, e nenhum portal do Nether
+  em ruínas nasce no meio de uma rua. Só em mundo novo (#263).
+- **Na taiga de pinheiros gigantes, a fila da parada de Larkin aparece no lugar certo**, sem rochas em cima da parada; e as
+  árvores não tapam mais as rampas de rua. Só onde ninguém passou (#264).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
