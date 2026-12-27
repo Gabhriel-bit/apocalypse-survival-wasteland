@@ -955,6 +955,14 @@ Recolored from open-licensed projects. The modified files keep the license of th
 - Legendary Survival Overhaul (assets/legendarysurvivaloverhaul): GPL-3.0, sfiomn, https://github.com/sfiomn/LegendarySurvivalOverhaul
 - Immersive Aircraft (assets/immersive_aircraft): GPL-3.0, Luke100000, https://github.com/Luke100000/ImmersiveAircraft
 - Iron Furnaces (assets/ironfurnaces): GPL-3.0, Qelifern (pizzaatime), XenoMustache and BOLT_M4G1C, https://github.com/Qelifern/IronFurnaces
+- Applied Energistics 2 (only assets/ae2/screens/common/palette.json, text color changed): LGPL-3.0, AlgorithmX2 et al, https://github.com/AppliedEnergistics/Applied-Energistics-2
+
+Drawn from scratch by scripts/gen_telas_*.py. Only positions (panels, slots, buttons) follow the original screens; no pixel of the mod is used:
+- assets/ae2/textures, assets/create/textures/gui (except player_inventory.png), assets/tacz, assets/doomsday_decoration, assets/radiotowers,
+  assets/sophisticatedstorage/textures/gui/limited_barrels.png
+
+Drawn from scratch by scripts/gen_hud_detalhes.py (no pixel of the game or of a mod is used):
+- assets/minecraft/textures/gui/bars.png, toasts.png and container/inventory.png, assets/ftblibrary, assets/ftbteams
 
 MIT license text (applies to the MIT projects above):
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
@@ -1000,15 +1008,19 @@ def main():
         ns, rel = os.path.relpath(f, base).replace(os.sep, '/').split('/', 1)
         if j.tem(ns, rel + '.mcmeta'):
             Saida.texto(j.bruto(ns, rel + '.mcmeta').decode(), 'assets', ns, rel + '.mcmeta')
-    # AE2: o painel dele continua claro; o texto sai do 0x404040 para o shader não clarear
+    # AE2: o painel agora é escuro (gen_telas_ae2.py); o texto fica em 0x404040, o único cinza que o shader clareia
     pal = json.loads(j.bruto('ae2', 'screens/common/palette.json'))
-    pal['palette']['DEFAULT_TEXT_COLOR'] = '#383838'
+    pal['palette']['DEFAULT_TEXT_COLOR'] = '#404040'
     Saida.texto(json.dumps(pal, indent=2) + '\n', 'assets', 'ae2', 'screens', 'common', 'palette.json')
     Saida.texto(json.dumps(CORES_JEI, indent=2) + '\n', 'assets', 'jei', 'gui', 'colors.json')
     Saida.texto(CREDITOS, 'CREDITS.txt')
     Saida.texto('{\n  "pack": {\n    "pack_format": 15,\n    "description": "Apocalypse Survival: rusted metal interface"\n  }\n}\n', 'pack.mcmeta')
     capa = Image.open(os.path.join(ROOT, 'art', 'apocalypse-survival-cover.png')).convert('RGB')
     capa.resize((128, 128), Image.LANCZOS).save(os.path.join(RP, 'pack.png'), optimize=True)
+    import gen_telas_mods      # aqui e não no alto: ele usa este arquivo
+    gen_telas_mods.tudo(a.mods)
+    import gen_hud_detalhes      # muda avisos, efeitos e barras de chefe por cima do que saiu daqui
+    gen_hud_detalhes.tudo()
     print('texturas:', Saida.n, '->', RP)
 
 
