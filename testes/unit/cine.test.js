@@ -451,6 +451,43 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     let k = cliente(); k.dato({ a: 'tomados', l: '{}', m: 'viejo' }); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(9); escoge(k); k.dato({ a: 'tomados', l: '{"marksman":"x"}' }); k.pasa(12); assert.equal(k.G.CINE.activa, false); assert.ok(!k.mandado.some(d => d.a == 'baja')); assert.equal(k.mandado.pop().a, 'fim'); assert.ok(![...k.dichos].some(x => x[0] == '>')); assert.deepEqual(k.errores, [])
     k = cliente(); k.dato({ a: 'tomados', l: '{}', m: 'ver' }); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(9); k.tecla(257); k.pasa(1); assert.ok(k.G.cbMide().elige && !k.G.cbMide().panel); assert.ok(!k.mandado.some(d => d.a == 'elige'))
   })
+  // ---------- o Retraining Manual: a mesma passagem, sem a viagem ----------
+  // classes.js de verdade ao lado do ônibus. d: o que o servidor manda ao usar o manual
+  const conManual = (idioma, d) => {
+    const k = cliente(idioma), t = k.c, n = []; k.blits = []; const g0 = k.g; k.g = new Proxy(g0, { get: (o, q) => q == 'blit' ? (...a) => k.blits.push(a) : o[q] }); Object.assign(k.G, { CLS_CLI: { classe: '', extras: [], comprados: 0 }, CLASSES_GUI: { UI: 'x' } }); t.LDLibUI = { block() {} }; t.__n = n
+    vm.runInContext('(function () { var NetworkEvents = { dataReceived: (c, f) => __n.push(f) }, ClientEvents = { loggedIn() {}, loggedOut() {} }\n' + fs.readFileSync(P + 'client_scripts/classes.js', 'utf8') + '\n})()', t)
+    k.clase = o => n.forEach(f => f({ data: { getString: q => String(o[q] === undefined ? '' : o[q]), getInt: q => o[q] || 0, contains: q => o[q] !== undefined } }))
+    k.usa = o => { k.clase(Object.assign({ a: 'escolher', classe: 'miner', extras: 'critical_eye,lucky', comprados: 2 }, o)); k.pasa(.2) }
+    k.pide = () => k.mandado.filter(q => q.a == 'escolher'); k.usa(d); return k
+  }
+  test('REGRESSÃO: o Retraining Manual abre a passagem do ônibus, na sua classe e com os seus extras; nunca a tela antiga', () => {
+    const k = conManual(); assert.equal(k.G.CINE.activa, true, 'abriu outra tela'); assert.equal(k.v('CINEA').c.nome, 'boleto'); k.pasa(.1); assert.equal(k.cl.screen, k.G.CINE.tela)
+    for (const x of ['Class: Miner', 'Retraining', 'ESC  Cancel', 'Retraining gives no items', 'Choose']) assert.ok(k.dichos.has(x), x); for (const x of ['CARRIES', 'Skip the ride', 'Who were you before?']) assert.ok(!k.dichos.has(x), x)
+    assert.equal(k.items.length, 0, 'não dá itens, não os mostra'); assert.ok(!k.suena.includes('-pausa'), 'o mundo não se cala'); assert.deepEqual([...k.G.cbMide().extras], ['critical_eye', 'lucky']); assert.deepEqual(k.errores, [])
+    const js = fs.readFileSync(P + 'client_scripts/classes.js', 'utf8'); assert.ok(!/setScreen\(CC|ModularUIGuiContainer|ccPasso|ccAbreEscolha/.test(js), 'a tela antiga voltou'); for (const n of [1, 2]) assert.ok(!fs.existsSync(P + 'assets/kubejs/textures/gui/classes_fundo_' + n + '.png'))
+  })
+  test('manual: só passa pelas cinco classes, voltam os pontos comprados, não obriga a gastá-los e pede uma vez só', () => {
+    const k = conManual(), vistos = []; for (let i = 0; i < 5; i++) { vistos.push(k.v('BUSG').ids[k.G.cbMide().a]); k.tecla(68); k.pasa(.1) } assert.deepEqual([...vistos].sort(), ['athlete', 'marksman', 'medic', 'miner', 'scavenger']); assert.equal(k.G.cbMide().a, k.v('BUSG').ids.indexOf('miner')); k.tecla(65); k.pasa(.1); assert.ok(k.v('cbPuede')(k.v('BUSG').ids[k.G.cbMide().a]))
+    while (k.v('BUSG').ids[k.G.cbMide().a] != 'medic') { k.tecla(68); k.pasa(.1) }
+    k.tecla(257); k.pasa(.1); assert.ok(k.dichos.has('Points left: 2 of 5') && k.dichos.has('Confirm') && k.dichos.has('Uses 1 Retraining Manual. You can retrain again after 3 in-game days.')); assert.equal(k.pide().length, 0)
+    marca(k, ['lucky']); k.tecla(257); k.tecla(257); k.pasa(1); assert.deepEqual(k.pide().map(q => [q.classe, q.extras]), [['medic', 'critical_eye']]); assert.equal(k.G.CINE.activa, true, 'espera a resposta')
+    k.clase({ a: 'erro', texto: 'You need a Retraining Manual.', classe: 'miner', extras: 'critical_eye,lucky' }); k.pasa(.1); assert.equal(k.G.CINE.activa, true); assert.ok(k.dichos.has('You need a Retraining Manual.')); k.tecla(257); assert.equal(k.pide().length, 2)
+    k.clase({ a: 'feito', classe: 'medic', extras: 'critical_eye', comprados: 2 }); k.pasa(.1); assert.equal(k.G.CINE.activa, false); assert.equal(k.cl.screen, null); assert.ok(!k.mandado.some(q => q.a == 'fim' || q.a == 'elige' || q.a == 'abriu')); assert.deepEqual(k.errores, [])
+  })
+  test('manual: ESC cancela sem pedir nada; e se começa uma cena de verdade, a passagem sai e a cena não se perde', () => {
+    let k = conManual(); k.tecla(257); marca(k, ['lucky']); k.tecla(256); assert.equal(k.G.CINE.activa, true); assert.equal(k.G.cbMide().panel, false); k.tecla(256); k.pasa(1); assert.equal(k.G.CINE.activa, false); assert.equal(k.cl.screen, null); assert.deepEqual(k.mandado, [])
+    k.usa(); assert.deepEqual([...k.G.cbMide().extras], ['critical_eye', 'lucky'], 'o que marcou e cancelou não fica'); k.dato({ a: 'tomados', l: '{}', m: 'ver' }); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(.3); assert.equal(k.v('CINEA').c.nome, 'bus'); assert.equal(k.G.CINE.activa, true); assert.ok(!k.mandado.some(q => q.a == 'fim')); assert.deepEqual(k.errores, [])
+    k = conManual('en_us', { classe: '' }); assert.equal(k.G.CINE.activa, false, 'sem classe só no ônibus')
+    // com o ônibus aberto o manual não o corta
+    k = conManual('en_us', { a: 'estado' }); k.dato({ a: 'tomados', l: '{}', m: 'novo' }); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(9); k.usa(); assert.equal(k.v('CINEA').c.nome, 'bus')
+  })
+  test('manual: nos três idiomas e em todas as escalas a passagem, a foto e o painel cabem na tela', () => {
+    for (const l of ['en_us', 'es_es', 'pt_br']) for (const [w, h] of [[1920, 1080], [960, 540], [640, 360], [480, 270], [427, 240]]) {
+      const k = conManual(l), cabe = q => { k.letras = []; k.blits = []; k.pasa(.05); k.v('cPinta')(k.g); k.rect.forEach(r => assert.ok(r[0] >= -1 && r[1] >= -1 && r[2] <= w + 1 && r[3] <= h + 1, [l, w, q, r].join(' '))) }; k.W = w; k.H = h
+      for (let i = 0; i < 5; i++) { cabe('ficha ' + i); assert.equal(k.blits.length, 1); const b = k.blits[0], z = k.v('CBUS').z; assert.ok(b[1] > 0 && b[2] > 0 && (b[1] + b[3]) * z < w && (b[2] + b[4]) * z < h && b[3] >= 100 && b[5] + b[7] <= 480 && b[6] + b[8] <= 270, b.join()); k.tecla(68) }
+      k.tecla(257); cabe('extras'); assert.deepEqual(k.errores, [])
+    }
+  })
   test('nos três idiomas e nas quatro escalas o painel de extras cabe na tela, com letra legível', () => {
     for (const l of ['en_us', 'es_es', 'pt_br']) for (const [w, h] of [[1920, 1080], [960, 540], [640, 360], [480, 270], [427, 240]]) {
       const k = listo(l); k.W = w; k.H = h; k.tecla(257)

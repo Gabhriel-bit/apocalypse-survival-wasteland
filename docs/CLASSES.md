@@ -2,8 +2,8 @@
 
 Na primeira entrada no mundo, cada jogador escolhe uma classe e gasta 3 pontos em extras. Os bônus são permanentes
 (continuam depois da morte), só ajudam (não há penalidade) e os itens iniciais saem uma vez só. A partir da 26.12.8.0
-a classe e os 3 pontos se escolhem só dentro do ônibus de abertura (docs/CINEMATICAS.md), também num mundo que já existia; a tela
-daqui fica para o Retraining Manual. Todo texto do jogo é em inglês.
+a classe e os 3 pontos se escolhem só dentro do ônibus de abertura (docs/CINEMATICAS.md), também num mundo que já existia; o
+Retraining Manual abre a mesma passagem, sem a viagem. Todo texto do jogo é em inglês.
 
 ## Classes
 
@@ -96,7 +96,9 @@ atrasar, suba o 300 da fórmula de XP; mexer nos núcleos quase não muda o ritm
 
 ## Retraining Manual
 
-4 diamantes, 2 Precision Mechanisms, 2 chapas de aço e 1 livro. Abre a tela de troca, devolve todos os pontos (comprados também) e é
+4 diamantes, 2 Precision Mechanisms, 2 chapas de aço e 1 livro. Abre a passagem do ônibus de abertura, sem a viagem
+(`cbAbreManual`, em `client_scripts/cine_omnibus.js`): primeiro a classe, depois os extras. ESC fecha sem gastar o manual. O mundo segue
+atrás e ninguém o protege. A tela antiga de classes não existe mais. O manual devolve todos os pontos (comprados também) e é
 gasto ao confirmar. Pode manter a classe e mudar só os extras. Não dá itens iniciais nem baixa o preço do próximo ponto. Espera de
 3 dias do jogo entre trocas.
 
@@ -108,7 +110,8 @@ gasto ao confirmar. Pode manter a classe e mudar só os extras. Não dá itens i
 | `startup_scripts/classes_tela.js` | medidas, contêiner da tela de atributos, botão do inventário |
 | `server_scripts/classes.js` | dados, atributos, bônus com lógica própria, validação, manual |
 | `server_scripts/classes_atributos.js` | conta do XP, depósito, compra e devolução |
-| `client_scripts/classes.js` | desenho das telas: troca com o manual e atributos |
+| `client_scripts/classes.js` | desenho da tela de atributos e respostas do servidor |
+| `client_scripts/cine_omnibus.js` | a passagem: primeira escolha e Retraining Manual |
 | `scripts/gen_classes_art.py` | texturas |
 | `test-kit/.../zz_selftest_classes.js` | autoteste: `/kubejs custom_command apoc_selftest_classes` |
 

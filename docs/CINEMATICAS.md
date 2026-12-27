@@ -18,6 +18,7 @@ com tradução para espanhol e português conforme o idioma do jogo.
 - A classe se escolhe só no ônibus, com o nome dela escrito na ficha: Marksman, Medic, Miner, Scavenger e Athlete, com os mesmos
   bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam ali mesmo, numa segunda passagem, antes de descer: a classe
   e os pontos são gravados juntos, ou nada é gravado. Nenhuma outra tela pergunta a classe.
+- O Retraining Manual abre a mesma passagem, sem a viagem (`CINE_BOLETO`): classe, extras e confirmar. ESC fecha sem gastá-lo.
 - Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos.
 - Dois jogadores podem escolher a mesma pessoa. Quem sai ou morre antes de confirmar vê o ônibus de novo. Escolher não tem limite de
   tempo: enquanto isso ele não leva dano nem sente fome ou sede, e os outros jogadores do servidor seguem jogando.

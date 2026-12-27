@@ -96,6 +96,14 @@ describe('a classe se escolhe só no ônibus', () => {
   test('quem já tem classe não vê o ônibus ao entrar nem ao renascer', () => {
     let p = entra('a'); carregou(p); passa(2); escolhe(p, 'medic'); manda(p, CINE, { a: 'fim', modo: 'vista' }); p = volta(p); passa(30); assert.equal(onibus(p), 0); s.dispara('PlayerEvents.respawned', { player: p, server: sv, getKeepData: () => false }); passa(30); assert.equal(onibus(p), 0); assert.equal(velha(p), 0)
   })
+  test('Retraining Manual: usar só abre a passagem; o manual, os pontos e a espera se gastam ao confirmar, e as regras são as de antes', () => {
+    const p = entra('a'); carregou(p); passa(2); escolhe(p, 'medic'); manda(p, CINE, { a: 'fim', modo: 'vista' }); passa(10); const M = s.global.CLASSES.MANUAL, pilha = { n: 2, getId: () => M, shrink(q) { this.n -= q } }, kit = p.kit.length
+    p.getInventory = () => ({ getContainerSize: () => 1, getItem: () => pilha.n > 0 ? pilha : { getId: () => 'minecraft:air' } }); const usa = () => s.dispara('ItemEvents.rightClicked', { player: p }, M), pede = (c, x) => { p.dedo.length = 0; manda(p, CLASSES, { a: 'escolher', classe: c, extras: x }); return p.dedo.filter(d => d.canal == CLASSES).pop() }
+    usa(); assert.equal(velha(p), 1); assert.equal(pilha.n, 2); passa(30); assert.equal(dano(p), true, 'o manual não protege'); assert.equal(pilha.n, 2); assert.equal(classe(p), 'medic'); assert.equal(onibus(p), 1)
+    assert.equal(pede('medic', 'lucky,critical_eye').texto, 'Nothing changed.'); assert.equal(pede('miner', 'critical_eye,evasive').a, 'erro'); assert.equal(pede('electrician', '').a, 'erro'); assert.equal(pilha.n, 2)
+    assert.equal(pede('miner', 'lucky').a, 'feito'); assert.equal(pilha.n, 1); assert.equal(classe(p), 'miner'); assert.equal(p.kit.length, kit); usa(); assert.equal(velha(p), 0, 'ainda não passaram 3 dias'); assert.equal(pede('medic', '').a, 'erro'); assert.equal(pilha.n, 1)
+    sv.hora += 72000; p.dedo.length = 0; usa(); assert.equal(velha(p), 1)
+  })
   test('a tela fecha, dá erro ou o servidor não recebe o aviso: o ônibus volta sempre', () => {
     const p = entra('a'); passa(12); assert.ok(onibus(p) >= 1, 'o cliente nunca avisou'); for (const m of ['corta', 'error', 'tarde', 'limite']) { const n = onibus(p); manda(p, CINE, { a: 'fim', modo: m }); passa(3); assert.ok(onibus(p) > n, m) } assert.equal(velha(p), 0)
   })

@@ -19,7 +19,8 @@ const CINEA = {
 // Uma cena: SALE = segundo em que começa a volta aos olhos; FIM = quanto dura essa volta; SEGS = segundos em que começa
 // cada parte do som (quem entra tarde ou se atrasa se acomoda no corte seguinte); fica = a câmera não sai dos olhos;
 // solo = só texto, sem shaders nem modelos;
-// abre = ao terminar fica um papel aberto na tela até apertar uma tecla.
+// abre = ao terminar fica um papel aberto na tela até apertar uma tecla;
+// local = o cliente a abre sozinho e o servidor não sabe dela: não protege ninguém nem recebe o fim.
 const CINE_GUARDIA = {
   nome: 'last_watch', DUR: 36, SALE: 32.2, FIM: 3.85, FOV: 60, VEL_SALTO: 1.9,      // ao pular, a volta vai quase no dobro da velocidade (2 segundos)
   SETS: ['panel'], carga: () => { if (!CINEA.min) cinePideLote('larkin') }, MODELOS: ['still_0', 'still_1', 'still_2', 'still_3', 'still_4', 'still_5', 'figure', 'screen'], SEGS: [2, 12, 20, 25],
@@ -312,7 +313,7 @@ function cFecha(modo) {
   if (!C.activa) return
   var nossa = Client.screen == C.tela, luego = CINEA.c.luego, ya = CINEA.aberto
   cLimpa()
-  if (Client.player != null && !ya) Client.player.sendData(C.CANAL, { a: 'fim', modo: modo })
+  if (Client.player != null && !ya && !CINEA.c.local) Client.player.sendData(C.CANAL, { a: 'fim', modo: modo })
   if (luego && modo != 'sale') CINEA.luego = { k: luego, t: Date.now() + 1000, n: 2 }
   if (nossa) Client.setScreen(null)
   if (Client.player != null) Client.player.input.jumping = false
