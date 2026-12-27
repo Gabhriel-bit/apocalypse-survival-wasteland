@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"minecraft:block/green_wool"},"transform":{"origin":"corner","translation":[0.049,0.0,0.11],"scale":[0.902,0.721,0.89]},"children":{"a0":{"parent":"doomsday_decoration:block/sofa","textures":{"all":"minecraft:block/green_wool","particle":"minecraft:block/green_wool","0":"minecraft:block/green_wool"}}}}

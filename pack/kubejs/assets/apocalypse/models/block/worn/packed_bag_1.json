@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"minecraft:block/green_wool"},"children":{"a0":{"parent":"doomsday_decoration:block/knapsack","textures":{"all":"minecraft:block/green_wool","particle":"minecraft:block/green_wool","0":"minecraft:block/green_wool"}}}}
