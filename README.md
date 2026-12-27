@@ -53,7 +53,7 @@ python -I scripts/sync_server.py pack tools/jarcache test/server   # copia mods 
 
 Mods marcados `side = "client"` (não vão para o servidor): (Sodium) Chloride, AmbientSounds 6, BadOptimizations,
 Controlling, Dynamic FPS, Embeddium, Entity Culling Fabric/Forge, Fusion (Connected Textures), ImmediatelyFast, Iris &
-Oculus Flywheel Compat, Oculus, Presence Footsteps (Forge), Searchables, Sodium/Embeddium Dynamic Lights,
+Oculus Flywheel Compat, Not Enough Animations, Oculus, Presence Footsteps (Forge), Searchables, Sodium/Embeddium Dynamic Lights,
 Sodium/Embeddium Options API, Sound Culling, Sound Physics Remastered, Xaero's Minimap, Xaero's World Map, [ETF]
 Entity Texture Features - [Fabric & Forge].
 
