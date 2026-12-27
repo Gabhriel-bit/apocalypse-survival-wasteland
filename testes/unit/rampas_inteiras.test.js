@@ -12,7 +12,7 @@ test('a cunha é a peça street_stair do mod: sobe seis blocos, para o lado cert
 function conserta(lado, corte, extra = {}) {
   const s = servidor(), y0 = vnPiso(2), m = new Map(), k = (x, y, z) => x + ',' + y + ',' + z, pone = []
   for (let x = 0; x < 16; x++) for (let z = 0; z < 16; z++) m.set(k(x, y0, z), 'minecraft:gray_concrete'); vnCuna(lado).forEach(c => { if (c[2] <= corte) m.set(k(c[0], y0 + c[2], c[1]), 'x:' + c[3]) }); Object.keys(extra).forEach(q => m.set(q, extra[q]))
-  s.ctx.F = { lv: { getBlockState: p => { const b = m.get(k(p.x, p.y, p.z)); return { canBeReplaced: () => !b, isAir: () => !b, getBlock: () => ({ getId: () => b || 'minecraft:air' }) } }, setBlock: (p, b) => { pone.push([p.x, p.y, p.z, String(b)]); m.set(k(p.x, p.y, p.z), String(b)) } }, ci: { getStreetSlopeDirection: () => lado, getCityLevel: () => 2 }, n: 0 }
+  s.ctx.F = { lv: { getBlockState: p => { const b = m.get(k(p.x, p.y, p.z)); return { canBeReplaced: () => !b, isAir: () => !b, getBlock: () => ({ getId: () => (b || 'minecraft:air').replace(/\[.*/, '') }), toString: () => b || 'minecraft:air' } }, setBlock: (p, b, f) => { pone.push([p.x, p.y, p.z, String(b), f]); /:air$/.test(String(b)) ? m.delete(k(p.x, p.y, p.z)) : m.set(k(p.x, p.y, p.z), String(b)) } }, ci: { getStreetSlopeDirection: () => lado, getCityLevel: () => 2 }, n: 0 }
   s.v('var tarea = vrRampa(F.lv, 0, 0, F.ci, () => { F.n++; return true })'); let v = 0; while (!s.v('tarea()')) as.ok(++v < 60)
   as.equal(s.ctx.F.n, 1, 'o chunk segue com o que vinha depois'); as.deepEqual(s.errores, [])
   const [a, b] = LADOS[lado], topo = (x, z) => { let y = y0 + 8; while (y > y0 && !m.has(k(x, y, z))) y--; return y }; let alto = null, sube = true
@@ -26,4 +26,17 @@ test('uma rampa inteira não muda, os ferros que a ruína deixa saem do caminho,
   as.equal(conserta('XMAX', 6).pone.length, 0); const y = vnPiso(2)
   const r = conserta('XMAX', 2, { ['14,' + (y + 3) + ',8']: 'minecraft:iron_bars', ['13,' + (y + 3) + ',8']: 'minecraft:chest' }); as.equal(r.m.get('14,' + (y + 3) + ',8'), 'minecraft:gray_concrete'); as.equal(r.m.get('13,' + (y + 3) + ',8'), 'minecraft:chest')
   const s = servidor(); s.ctx.F = { ci: { getStreetSlopeDirection: () => null } }; s.v('F.f = () => true'); as.ok(s.v('vrRampa(null, 0, 0, F.ci, F.f) === F.f'), 'rua sem rampa')
+})
+// o terreno planta árvores na terra do meio da rua depois da rampa: a copa ocupa os degraus de cima e a losa não entrava
+test('uma árvore em cima da rampa sai, com o tronco inteiro, e dá para subir; a cerca viva e os prédios ficam', () => {
+  const y = vnPiso(2)
+  for (const l in LADOS) {
+    const e = {}, folha = 'minecraft:birch_leaves[distance=2,persistent=false]', p = (x, h, z) => x + ',' + (y + h) + ',' + z
+    for (const [x, z] of [[8, 8], [6, 9]]) { for (let h = 1; h < 12; h++) e[p(x, h, z)] = 'minecraft:birch_log[axis=y]'; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) for (let h = 4; h < 14; h++) { const c = p(x + i, h, z + j); if (!e[c] && x + i >= 0 && x + i < 16 && z + j >= 0 && z + j < 16) e[c] = folha } }
+    e[p(l[0] == 'X' ? 8 : 5, 9, l[0] == 'X' ? 5 : 8)] = 'minecraft:azalea_leaves[persistent=true]'; const fica = p(l[0] == 'X' ? 8 : 5, 9, l[0] == 'X' ? 5 : 8), casa = p(1, 5, 1); e[casa] = 'minecraft:bricks'
+    const r = conserta(l, 2, e), cuna = {}; vnCuna(l).forEach(c => { cuna[c[0] + ',' + c[1]] = Math.max(cuna[c[0] + ',' + c[1]] || 0, c[2]) })
+    for (let a = 0; a < 16; a++) for (let b = 4; b < 12; b++) { const [x, z] = l[0] == 'X' ? [a, b] : [b, a], h = cuna[x + ',' + z] || 0; for (let d = 1; d <= 4; d++) as.ok(!/birch/.test(r.m.get(p(x, h + d, z)) || ''), l + ' tapada em ' + [x, h + d, z]) }
+    vnCuna(l).forEach(c => as.ok(!/birch/.test(r.m.get(p(c[0], c[2], c[1])) || ''), 'degrau que falta')); as.ok(![...r.m.values()].some(b => /_log/.test(b)), 'tronco no ar')
+    as.match(r.m.get(fica), /azalea/); as.equal(r.m.get(casa), 'minecraft:bricks'); as.ok(r.pone.filter(q => /:air$/.test(q[3])).every(q => q[4] == 3), 'os vizinhos têm de saber, para a copa secar')
+  }
 })

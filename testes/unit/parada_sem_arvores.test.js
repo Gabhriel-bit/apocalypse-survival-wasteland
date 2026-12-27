@@ -12,6 +12,7 @@ function mundo(blocos, o = {}) {
   }
   s.ctx.F = { K: o.k === undefined ? K : o.k, server: { overworld: () => lv, persistentData: { getBoolean: k => !!pd.get(k), putBoolean: (k, v) => pd.set(k, v) } } }
   s.ctx.Block = { getBlock: id => ({ hashCode: () => hash(id) }) }
+  s.v(lee('server_scripts/cine_larkin.js').split('\n').filter(l => /^const CLAR = /.test(l)).join('') + '\n' + /function clarGira[\s\S]*?\n}\n/.exec(lee('server_scripts/cine_larkin.js'))[0] + /function clarEntre.*\n/.exec(lee('server_scripts/cine_larkin.js'))[0])
   s.v(lee('server_scripts/valle_parada.js') + '\nVD.antes = { k: F.K }; vrBloque = id => id')
   return { m, pd, puts: () => puts, limpa: (todo = true) => s.v('global.valleParadaLimpia(F.server, ' + todo + ')'), errores: s.errores }
 }
@@ -42,6 +43,35 @@ test('onde alguém já viveu não se tira nada, e sem Larkin não há erro', () 
 })
 test('o desenho da parada não usa nenhum dos blocos que se tiram', () => {
   const d = path.join(B, 'data/apocalypse/lostcities/palettes'), f = fs.readdirSync(d).filter(n => /^larkin_parada/.test(n)); as.ok(f.length)
-  const tira = /minecraft:((oak|spruce|birch|jungle|acacia|cherry|mangrove|dark_oak)_(log|leaves)|mushroom_stem|red_mushroom_block|brown_mushroom_block|bee_nest|melon|pumpkin|bamboo|cactus|cocoa|azalea_leaves|flowering_azalea_leaves|vine)(?![a-z_])/
+  const tira = /minecraft:((oak|spruce|birch|jungle|acacia|cherry|mangrove|dark_oak)_(log|leaves)|mushroom_stem|red_mushroom_block|brown_mushroom_block|bee_nest|melon|pumpkin|bamboo|cactus|cocoa|mossy_cobblestone|azalea_leaves|flowering_azalea_leaves|vine)(?![a-z_])/
   f.forEach(n => as.ok(!tira.test(fs.readFileSync(path.join(d, n), 'utf8')), n))
+})
+// a rocha solta da taiga cai em cima do lote, meio enterrada
+test('tira a rocha que caiu no lote e a marca que ela cobriu volta; a rocha vizinha fica', () => {
+  const o = { [chave(X + 15, P - 1, Z + 15)]: 'minecraft:dirt_path' }, r = (x, y, z) => { o[chave(x, y, z)] = 'minecraft:mossy_cobblestone' }
+  for (const x of [3, 6, 9, 12, 15, 18, 21, 24]) for (const z of [6, 10, 14, 18, 22, 26]) o[chave(X + x, P - 1, Z + z)] = 'minecraft:coarse_dirt'
+  o[chave(X + 15, P - 1, Z + 15)] = 'minecraft:dirt_path'; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let y = -1; y < 2; y++) r(X + 2 + i, P + y, Z + 5 + j); r(X + 24, P - 1, Z + 26); r(X - 3, P, Z + 5); r(X + 40, P - 1, Z + 40)
+  const w = mundo(o); as.equal(w.limpa(), true); as.deepEqual(w.errores, [])
+  as.deepEqual([...w.m].filter(q => /mossy/.test(q[1])).map(q => q[0]).sort(), [chave(X - 3, P, Z + 5), chave(X + 40, P - 1, Z + 40)].sort())
+  as.equal(w.m.get(chave(X + 3, P - 1, Z + 6)), 'minecraft:coarse_dirt'); as.equal(w.m.get(chave(X + 24, P - 1, Z + 26)), 'minecraft:coarse_dirt')
+})
+// o pinheiro gigante troca por podzol o chão em volta dele
+test('as marcas da fila que viraram podzol voltam, em qualquer posição do lote; o resto do podzol fica', () => {
+  const L = 48, gira = (v, x, z) => { if (v > 3) x = L - 1 - x; for (let i = 0; i < v % 4; i++) [x, z] = [L - 1 - z, x]; return [x, z] }
+  for (let v = 0; v < 8; v++) for (const raio of [0, 14, 60]) {
+    const o = {}, marcas = []; for (const x of [3, 6, 9, 12, 15, 18, 21, 24]) for (const z of [6, 10, 14, 18, 22, 26]) marcas.push(gira(v, x, z)); const c = gira(v, 15, 15), pe = (p, id) => { o[chave(X + p[0], P - 1, Z + p[1])] = 'minecraft:' + id }
+    for (let x = 0; x < L; x++) for (let z = 0; z < L; z++) if (Math.hypot(x - c[0], z - c[1]) < raio) pe([x, z], 'podzol'); marcas.forEach(p => pe(p, Math.hypot(p[0] - c[0], p[1] - c[1]) < raio && (raio < 60 || (p[0] + p[1]) % 5) ? 'podzol' : 'coarse_dirt')); pe(c, 'dirt_path')
+    const antes = Object.values(o).filter(b => /podzol/.test(b)).length, eram = marcas.filter(p => /podzol/.test(o[chave(X + p[0], P - 1, Z + p[1])])).length, w = mundo(o); as.equal(w.limpa(), true); as.deepEqual(w.errores, [])
+    marcas.forEach(p => as.equal(w.m.get(chave(X + p[0], P - 1, Z + p[1])), 'minecraft:coarse_dirt', 'lado ' + v + ', raio ' + raio)); as.equal([...w.m.values()].filter(b => /podzol/.test(b)).length, antes - eram); as.equal(w.puts(), eram)
+  }
+})
+// algo sólido em cima do caminho o transforma em terra, e depois em grama
+test('o caminho junto ao jogador volta, em qualquer posição do lote, também com marcas em podzol; num campo de terra ou de podzol não se mexe', () => {
+  const L = 48, gira = (v, x, z) => { if (v > 3) x = L - 1 - x; for (let i = 0; i < v % 4; i++) [x, z] = [L - 1 - z, x]; return [x, z] }, k = p => chave(X + p[0], P - 1, Z + p[1])
+  for (let v = 0; v < 8; v++) for (const chao of ['grass_block', 'dirt', 'podzol']) for (const raio of [0, 12]) {
+    const o = {}, c = gira(v, 15, 15), marcas = []; for (const x of [3, 6, 9, 12, 15, 18, 21, 24]) for (const z of [6, 10, 14, 18, 22, 26]) marcas.push(gira(v, x, z))
+    marcas.forEach(p => { o[k(p)] = 'minecraft:' + (Math.hypot(p[0] - c[0], p[1] - c[1]) < raio ? 'podzol' : 'coarse_dirt') }); o[k(c)] = 'minecraft:' + chao
+    const w = mundo(o); as.equal(w.limpa(), true); as.deepEqual(w.errores, []); as.equal(w.m.get(k(c)), 'minecraft:dirt_path', `lado ${v}, ${chao}, raio ${raio}`); marcas.forEach(p => as.equal(w.m.get(k(p)), 'minecraft:coarse_dirt'))
+  }
+  for (const id of ['coarse_dirt', 'podzol']) { const o = {}; for (let x = 0; x < L; x++) for (let z = 0; z < L; z++) o[k([x, z])] = 'minecraft:' + id; const w = mundo(o); w.limpa(); as.equal(w.puts(), 0, id) }
 })
