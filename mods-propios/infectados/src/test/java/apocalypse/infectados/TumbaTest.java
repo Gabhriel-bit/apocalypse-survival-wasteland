@@ -14,7 +14,7 @@ class TumbaTest {
 
     /** {lo mas bajo del cuerpo, lo mas bajo de la cadera}, en metros, al final de la caida. */
     static float[] queda(Datos.Persona q, String clip, boolean antes) {
-        Pose p = new Pose(); p.pon(Datos.CLIPS.get(clip), 1); if (antes) p.raiz[1] += q.alza(clip, 1); else Tumba.pon(p, q, clip, 1); p.resuelve(q.junta, q.rigida); int pel = Datos.h("pelvis"); float a = 9, b = 9;
+        Pose p = new Pose(); p.pon(Datos.CLIPS.get(clip), 1); if (antes) p.raiz[1] += q.alza(clip, 1); else Tumba.pon(p, q, clip, 1, 1); p.resuelve(q.junta, q.rigida); int pel = Datos.h("pelvis"); float a = 9, b = 9;
         for (Datos.Malla m : q.nivel[1]) for (int i = 0; i < m.nv; i++) { int s = m.h0[i] * 12 + 4, t = m.h1[i] * 12 + 4, j = i * 3; float w = m.peso[i], x = m.xyz[j], y = m.xyz[j + 1], z = m.xyz[j + 2], h = w * (p.m[s] * x + p.m[s + 1] * y + p.m[s + 2] * z + p.m[s + 3]) + (1 - w) * (p.m[t] * x + p.m[t + 1] * y + p.m[t + 2] * z + p.m[t + 3]); a = Math.min(a, h); if (m.h0[i] == pel) b = Math.min(b, h); } return new float[]{a, b};
     }
 
@@ -26,5 +26,5 @@ class TumbaTest {
     }
 
     /** De un cuadro al otro el cuerpo no salta. */
-    @Test void laCaidaNoPegaSaltos() { for (int i = Quien.PRIMERA; i < Quien.comunes(); i += 17) for (String c : new String[]{"muere_atras", "muere_frente"}) { Datos.Persona q = Datos.personas[i]; Pose p = new Pose(); float s = Datos.CLIPS.get(c).segundos; float[] a = null; for (int k = 0; k <= 60 * s; k++) { p.pon(Datos.CLIPS.get(c), k / (60 * s)); Tumba.pon(p, q, c, k / (60 * s)); p.resuelve(q.junta, q.rigida); float[] b = new float[3]; p.punto(Datos.h("pelvis"), q.junta, Datos.h("pelvis"), b); if (a != null) assertTrue(Math.hypot(Math.hypot(b[0] - a[0], b[1] - a[1]), b[2] - a[2]) < .13, q.nombre + " " + c + " cuadro " + k); a = b; } } }
+    @Test void laCaidaNoPegaSaltos() { for (int i = Quien.PRIMERA; i < Quien.comunes(); i += 17) for (String c : new String[]{"muere_atras", "muere_frente"}) { Datos.Persona q = Datos.personas[i]; Pose p = new Pose(); float s = Datos.CLIPS.get(c).segundos; float[] a = null; for (int k = 0; k <= 60 * s; k++) { p.pon(Datos.CLIPS.get(c), k / (60 * s)); Tumba.pon(p, q, c, k / (60 * s), 1); p.resuelve(q.junta, q.rigida); float[] b = new float[3]; p.punto(Datos.h("pelvis"), q.junta, Datos.h("pelvis"), b); if (a != null) assertTrue(Math.hypot(Math.hypot(b[0] - a[0], b[1] - a[1]), b[2] - a[2]) < .13, q.nombre + " " + c + " cuadro " + k); a = b; } } }
 }

@@ -58,6 +58,12 @@ class PosturaTest {
 
     @Test void elManotazoNoPegaSaltos() { for (float c : new float[]{0, 1}) { float[] a = mano(0, c); for (float t = .25f; t < 14; t += .25f) { float[] b = mano(t, c); double d = Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); assertTrue(d < .30, "salto de " + d + " en " + t); a = b; } } }
 
+    /** Con el brazo ya cargado, al pegar va derecho hacia adelante. Se aflojaba a la mitad en el primer tick, daba un tiron y volvia a subir. */
+    @Test void elBrazoCargadoNoSeAflojaAlPegar() {
+        for (float inicial : new float[]{1, .55f}) { float carga = inicial; for (int t = 0; t < 3; t++) { float antes = carga; carga += (Tipos.espera(true, false, t) - carga) * Tipos.afloja(t, false); for (float k = 0; k < 1; k += .1f) { float w = Tipos.manotazo(t + k, antes + (carga - antes) * k)[0]; assertTrue(w > inicial - .01, "a los " + (t + k) + " ticks el brazo cargado a " + inicial + " queda en " + w); } } }
+        assertTrue(mano(2, 1)[2] > .45, "a los dos ticks ya esta adelante");
+    }
+
     static Pose cayendo(Datos.Persona q, float vuelo, float agacha, float t) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .2f); p.endereza(1); p.caida(vuelo, agacha, t); p.nivela(17, 34, 15); p.resuelve(q.junta); p.pierna(0, q, q.junta[Datos.h("foot_l") * 3], vuelo * .02f, .07f, 8, 0); p.pierna(1, q, q.junta[Datos.h("foot_r") * 3], vuelo * .20f, -.09f, -20, 0); return p; }
 
     /** Al tocar el piso baja la cadera y las manos, sin que nada atraviese el suelo; y no se ve nada si solo bajo un bloque. */

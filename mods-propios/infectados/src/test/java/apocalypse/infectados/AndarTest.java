@@ -54,5 +54,24 @@ class AndarTest {
     @Test void subeEscalera() { Andar.Suelo s = (x, z, y) -> Math.max(0, Math.min(8, Math.floor(z) * .5)); bien(corre("escalera de medio bloque", t -> { double z = -2 + 1.5 * t / 20; return new double[]{0, s.altura(0, z, 0), z, 0}; }, s, 240, false), 4); }
     @Test void bajaEscalera() { Andar.Suelo s = (x, z, y) -> -Math.max(0, Math.min(8, Math.floor(z) * .5)); bien(corre("baja escalera", t -> { double z = -2 + 1.5 * t / 20; return new double[]{0, s.altura(0, z, 0), z, 0}; }, s, 240, false), 4); }
     @Test void subeUnBloque() { Andar.Suelo s = (x, z, y) -> z >= 3 ? 1 : 0; bien(corre("sube un bloque", t -> { double z = 1.5 * t / 20, y = z < 2.3 ? 0 : z < 3.2 ? Math.min(1.2, (z - 2.3) * 2.6) : 1; return new double[]{0, y, z, 0}; }, s, 100, false), 4); }
+    /** Lo que mas gira un hueso de las piernas entre dos cuadros a 60 por segundo, en grados, y donde quedan los pies al final. La ruta es la del servidor; el cliente la recibe cada 3 ticks y la alcanza en 3 pasos. */
+    static double[] tiron(Ruta ruta, Andar.Suelo suelo, int golpe, int ticks) {
+        Andar an = new Andar(); an.mide(per, 1); Pose p = new Pose(); double[] red = ruta.en(0).clone(), meta = red, a = red.clone(); int pasos = 0; float[] antes = null; double peor = 0; int[] H = {Datos.h("thigh_l"), Datos.h("calf_l"), Datos.h("foot_l"), Datos.h("thigh_r"), Datos.h("calf_r"), Datos.h("foot_r")};
+        for (int t = 1; t <= ticks; t++) {
+            if (t % 3 == 0 || t == golpe + 1) { meta = ruta.en(t); pasos = 3; } if (pasos > 0) { for (int c = 0; c < 3; c++) red[c] += (meta[c] - red[c]) / pasos; pasos--; } double[] b = {red[0], red[1], red[2], 0};
+            an.golpeado = t > golpe && t <= golpe + 10 ? t - golpe - 1 : 99; an.tick(b[0], b[1], b[2], 0, meta[4] > 0, 0, 1, per.junta, suelo);
+            for (int s = 1; s <= 3 && t > 20; s++) {
+                float pt = s / 3f; double cy = a[1] + (b[1] - a[1]) * pt; p.marcha(an.velocidad(pt), an.faseA + (an.fase - an.faseA) * pt); float q = 1 - an.andando(pt); p.mezcla(Datos.CLIPS.get("quieto"), t / 80f, q, -1); p.endereza(q); p.raiz[1] += an.pisoA + (an.piso - an.pisoA) * pt - cy; p.resuelve(per.junta, per.rigida); an.piernas(p, per, a[0] + (b[0] - a[0]) * pt, cy, a[2] + (b[2] - a[2]) * pt, 0, 1, pt);
+                if (antes != null) for (int h : H) { double tr = 0; for (int f = 0; f < 3; f++) for (int c = 0; c < 3; c++) tr += p.m[h * 12 + f * 4 + c] * antes[h * 12 + f * 4 + c]; peor = Math.max(peor, Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, (tr - 1) / 2))))); } antes = p.m.clone();
+            }
+            a = b;
+        }
+        double cola = 0; for (Andar.Pie q : an.pie) if (!q.vuela) cola = Math.max(cola, Math.max(Math.hypot(q.x - red[0], q.z - red[2]), Math.abs(q.y - suelo.altura(red[0], red[2], red[1])))); return new double[]{peor, cola};
+    }
+    /** El golpe del juego: 0,4 bloques por tick hacia atras y el saltito. Sin tratarlo aparte, los pies quedaban clavados y las piernas saltaban mas de 100 grados. */
+    static Ruta empujon(double v, int k) { return t -> { double z = v * Math.min(t, k) / 20, y = 0, vz = v / 40 - .4, vy = .36; boolean piso = true; for (int i = k; i < t; i++) { z += vz; y += vy; piso = y <= 0; if (piso) y = 0; vz *= piso ? .546 : .91; if (piso) vz += v / 20 * .454; vy = piso ? 0 : (vy - .08) * .98; } return new double[]{0, y, z, 0, piso ? 1 : 0}; }; }
+    @Test void elEmpujonNoTiraDeLasPiernas() { for (double v : new double[]{0, .6, 1, 2.33}) for (int k = 60; k < 80; k += 5) { double[] r = tiron(empujon(v, k), LISO, k, k + 60); assertTrue(r[0] < 36, "a " + v + " m/s, golpe en " + k + ": " + r[0] + " grados en un cuadro"); assertTrue(r[1] < .75, "los pies no volvieron: " + r[1]); } }
+    /** Tirarse de un borde: el pie no busca el piso de abajo antes de que el cuerpo caiga. */
+    @Test void bajarUnBloqueNoDoblaElCuerpo() { for (double alto : new double[]{1, 3}) for (double v : new double[]{1, 2.33}) { Andar.Suelo s = (x, z, y) -> z < 5 ? 0 : y > 1.3 - alto ? Double.NaN : -alto; Andar.Suelo s1 = alto > 1 ? s : (x, z, y) -> z < 5 ? 0 : -alto; Ruta r = t -> { double z = 0, y = 0, vy = 0; boolean piso = true; for (int i = 0; i < t; i++) { z += v / 20; if (z > 5.3 && y > -alto) { vy = (vy - .08) * .98; y = Math.max(-alto, y + vy); } piso = z <= 5.3 || y <= -alto; } return new double[]{0, y, z, 0, piso ? 1 : 0}; }; double[] d = tiron(r, s1, -99, (int) (5.3 / v * 20) + 40); assertTrue(d[0] < 30, "baja " + alto + " a " + v + ": " + d[0] + " grados en un cuadro"); } }
     @org.junit.jupiter.api.AfterAll static void escribe() throws java.io.IOException { java.nio.file.Files.writeString(java.nio.file.Path.of("build/patinaje.txt"), TABLA); }
 }

@@ -33,6 +33,9 @@ public final class Datos {
         /** Caja de la pantorrilla en reposo: x minimo y maximo, lo mas bajo, z minimo y maximo. En los grandes es mas gruesa que el pie. */
         public float[] canilla(int l) { if (canillas[l] == null) { int k = h(l == 0 ? "calf_l" : "calf_r"); float[] c = {9, -9, 9, 9, -9}; for (Malla m : nivel[1]) for (int i = 0; i < m.nv; i++) if (m.h0[i] == k && m.peso[i] > .5f) { float x = m.xyz[i * 3], y = m.xyz[i * 3 + 1], z = m.xyz[i * 3 + 2]; c[0] = Math.min(c[0], x); c[1] = Math.max(c[1], x); c[2] = Math.min(c[2], y); c[3] = Math.min(c[3], z); c[4] = Math.max(c[4], z); } canillas[l] = c; } return canillas[l]; }
         private final float[][] canillas = new float[2][];
+        /** Metros que separa cada pie al andar; al caer, grados que abre cada muslo y cuanto deja de girar la cabeza, 0 a 1, para que nada se meta en otra parte. */
+        public float[] ancho() { return ANCHOS.getOrDefault(oficio, DELGADO); }
+        private static final float[] DELGADO = {0, 0, .8f}; private static final Map<String, float[]> ANCHOS = Map.of("_spitter", new float[]{.05f, 8, 1}, "_zombie_brute", new float[]{.02f, 8, 1}, "_mutant_brute", new float[]{.05f, 8, 1}, "_patient_zero", new float[]{.04f, 8, 1}, "_mutant_zombie", new float[]{.03f, 8, .4f}, "_rotten_mutant", new float[]{0, 0, 1}, "_split_head_zombie", new float[]{0, 8, .7f});
         /** Altura de lo mas bajo de ese hueso con el cuerpo en reposo: la punta de los dedos, por ejemplo. */
         public float punta(int h) { if (bajos[h] == 0) { float b = 9; for (Malla m : nivel[1]) for (int i = 0; i < m.nv; i++) if (m.h0[i] == h || m.h0[i] == h + 1) b = Math.min(b, m.xyz[i * 3 + 1]); bajos[h] = b; } return bajos[h]; }
         /** Cuanto hay que subir a esta persona en un clip que se apoya con el cuerpo, para que no quede hundida: cada una tiene otras medidas. Al gatear es fijo; al caer cambia con la fase. */

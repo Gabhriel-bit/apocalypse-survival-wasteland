@@ -28,7 +28,7 @@ public final class Tipos {
         pon("mutantszombies:spitter", 1.3f, -11, 2, 6, -16, 15, 0, 0);                // echado atras por el peso del vientre
         pon("hordes:zombie_player", 1f, 3, 0, 0, -8, 0, 0, 0); como("hordes:husk_player", "hordes:zombie_player"); como("hordes:drowned_player", "hordes:zombie_player");
         pon("minecraft:zombie_villager", 1f, 4, 0, 2, -20, 2, 0, 0);
-        pon(MUTANTE, 1.76f, 2, -3, 8, -16, 11, 0, 0);
+        pon(MUTANTE, 1.76f, 2, -3, 8, -16, 20, 0, 0);
         pon("rottencreatures:swampy", 1f, 6, -2, 2, -18, 6, 0, .2f);
         pon("rottencreatures:undead_miner", 1f, 5, -2, 0, -24, 3, 0, 0);
         pon("mutantszombies:crawler", 1f, 0, 0, 0, 0, 0, 0, 0);
@@ -36,7 +36,7 @@ public final class Tipos {
         pon("mutantszombies:split_head_zombie", 1.25f, 4, 0, -2, -20, 5, 1.2f, 0);
         pon("mutantszombies:zombie_brute", 1.5f, 4, -3, 9, -14, 12, 0, 0);
         pon("mutantszombies:mutant_brute", 1.85f, 3, -4, 12, -12, 14, 0, 0);
-        pon("mutantszombies:rotten_mutant", 1.32f, 4, 3, 4, -10, -1, .6f, .3f);
+        pon("mutantszombies:rotten_mutant", 1.32f, 4, 3, 4, -10, 10, .6f, .3f);
         pon("mutantszombies:mutant_zombie", 1f, 6, -2, 0, -12, 6, 0, .4f); POR_ID.put("mutantszombies:mutant_zombie", conOficio(POR_ID.get("mutantszombies:mutant_zombie"), "_mutante"));   // se llama igual que el gigante de Mutant Monsters
         cero = new Tipo("mutantmonsters:mutant_zombie", "_patient_zero", 1.8f, 1, -2, 4, -30, 14, 0, 0);
     }
@@ -65,7 +65,7 @@ public final class Tipos {
     public static float[] golpazo(float t, float t1, float t2, float t3, float t4) { if (t < 0 || t >= t4) return new float[]{0, 1}; float w = t < t1 ? suave(t / t1) : t < t3 ? 1 : 1 - suave((t - t3) / (t4 - t3)), u = (t - t1) / (t2 - t1), g = t < t1 ? 1 : t < t2 ? 1 - 2 * u * u : -1; return new float[]{w, g}; }
     /** Manotazo de un zombi. t: ticks desde que pego; carga: cuanto tiene ya levantado el brazo esperando el proximo. El daño del juego cae en t=0, por eso la carga va antes. */
     public static float[] manotazo(float t, float carga) {
-        if (t >= 0 && t < 11) { float w = t < 6 ? Math.max(carga, Math.min(1, t / 1.5f)) : 1 - suave((t - 6) / 5), g = t < 3 ? 1 - 2 * suave(t / 3) : -1; if (t >= 6 && carga > w) return new float[]{carga, g + (1 - g) * suave((t - 6) / 5)}; return new float[]{w, g}; } return new float[]{carga, 1};
+        if (t >= 0 && t < 11) { float w = t < 6 ? Math.max(carga, Math.min(1, t / 1.5f)) : 1 - suave((t - 6) / 5), g = t < 2f ? 1 - 2 * suave(t / 2f) : -1; if (t >= 6 && carga > w) return new float[]{carga, g + (1 - g) * suave((t - 6) / 5)}; return new float[]{w, g}; } return new float[]{carga, 1};
     }
     /**
      * Cuanto hay que girar el cuerpo dibujado para que quede de frente a quien ataca. El juego deja el torso hasta 75 grados torcido cuando el zombi se para, y el brazo pegaba para otro lado.
@@ -75,6 +75,8 @@ public final class Tipos {
 
     /** Cuanto levanta el brazo mientras espera. agresivo: el juego avisa unos 10 ticks antes de pegar. Entre golpe y golpe queda a media altura, para que se vea venir. */
     public static float espera(boolean cerca, boolean agresivo, int desdeGolpe) { return !cerca || desdeGolpe <= 7 ? 0 : agresivo ? 1 : desdeGolpe < 40 ? .55f : 0; }
+    /** Cuanto se acerca por tick el brazo a lo que pide espera(). Los dos primeros ticks del golpe no afloja: caia a la mitad y volvia a subir antes de pegar. */
+    public static float afloja(int desdeGolpe, boolean agresivo) { return desdeGolpe >= 0 && desdeGolpe < 2 ? 0 : desdeGolpe >= 0 && desdeGolpe < 5 ? .7f : agresivo ? .45f : .25f; }
     /** Pegado al jugador, el dibujo se para un poco mas atras: si no, le mete la cabeza en la cara. Metros, segun la distancia entre los dos. La zona donde se le pega no cambia. */
     public static float aparta(double d) { return (float) Math.max(0, Math.min(.30, (1.05 - d) * .75)); }
     /**

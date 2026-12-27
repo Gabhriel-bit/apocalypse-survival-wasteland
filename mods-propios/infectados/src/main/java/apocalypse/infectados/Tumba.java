@@ -8,7 +8,7 @@ import java.util.Map;
  * Uso: en lugar de p.raiz[1] += per.alza(clip, fase), poner Tumba.pon(p, per, clip, fase).
  */
 public final class Tumba {
-    private static final int N = 30; private static final float DESDE = .42f, /** los brazos se abren antes de que llegue la cabeza */ BRAZOS = .27f, HASTA = .80f, PISO = -.01f;
+    private static final int N = 48; private static final float DESDE = .42f, /** los brazos se abren antes de que llegue la cabeza */ BRAZOS = .50f, HASTA = .80f, PISO = -.01f;
     private static final Map<Datos.Persona, Map<String, Tumba>> HECHAS = new java.util.concurrent.ConcurrentHashMap<>();
     private final float[] x = new float[N + 1], y = new float[N + 1], z = new float[N + 1], giro = new float[Datos.nh * 4]; private final int[] mueve;
 
@@ -19,10 +19,11 @@ public final class Tumba {
     /** Deja hechas sus dos caidas en otro hilo, para que matar a muchos de golpe no trabe el juego. Se llama cuando aparece; si muere antes, se calcula en el momento. */
     public static void prepara(Datos.Persona per) { if (PEDIDAS.add(per)) APARTE.execute(() -> { de(per, "muere_atras"); de(per, "muere_frente"); }); }
 
-    public static void pon(Pose p, Datos.Persona per, String clip, float fase) {
-        Tumba t = de(per, clip);
+    /** peso: cuanto entro ya la caida; 0 es la postura que tenia vivo. */
+    public static void pon(Pose p, Datos.Persona per, String clip, float fase, float peso) {
+        Tumba t = de(per, clip); p.abre(per, fase, peso);
         float f = Math.max(0, Math.min(1, fase)); t.afloja(p, f); float u = f * N; int k = Math.min(N - 1, (int) u); u -= k;
-        p.raiz[0] += t.x[k] + (t.x[k + 1] - t.x[k]) * u; p.raiz[1] += t.y[k] + (t.y[k + 1] - t.y[k]) * u; p.raiz[2] += t.z[k] + (t.z[k + 1] - t.z[k]) * u;
+        p.raiz[0] += (t.x[k] + (t.x[k + 1] - t.x[k]) * u) * peso; p.raiz[1] += (t.y[k] + (t.y[k + 1] - t.y[k]) * u) * peso; p.raiz[2] += (t.z[k] + (t.z[k + 1] - t.z[k]) * u) * peso;
     }
 
     private void afloja(Pose p, float fase) {
@@ -42,14 +43,14 @@ public final class Tumba {
         // 2: cada miembro, del cuerpo hacia la punta, baja o sube hasta tocar
         for (int i = 1; i < mueve.length; i++) {
             int h = mueve[i]; if (per.rigida && (i == 4 || i == 6 || i == 8 || i == 10)) continue; long grupo = hijos(h); float tope = i == 1 ? 45 : i == 2 ? 35 : i == 3 || i == 5 ? 80 : i == 4 || i == 6 ? 100 : i == 7 || i == 9 ? 60 : 40;
-            reposa(); p.resuelve(per.junta, per.rigida); float piso = bajo(tronco) + .003f, b0 = bajo(grupo) - piso; if (Math.abs(b0) < .012f) continue;
+            reposa(); p.resuelve(per.junta, per.rigida); float piso = bajo(tronco) + .003f, b0 = bajo(grupo) - piso; if (Math.abs(b0) < .012f) continue; if (i < 3 && b0 > 0) tope *= 1 - per.ancho()[2] * .9f;   // la cabeza sube del piso lo que haga falta, pero no se deja caer entre los hombros: se metia en el brazo
             float[] v = centro(grupo), j = lugar(h); float dx = v[0] - j[0], dz = v[2] - j[2], n = (float) Math.sqrt(dx * dx + dz * dz); if (n < .02f) { dx = 0; dz = 1; n = 1; } float ex = -dz / n, ez = dx / n, s = b0 > 0 ? -1 : 1, a = 0;
             while (a < tope) { a += 2; reposa(); eje(h, ex, 0, ez, a * s); p.resuelve(per.junta, per.rigida); float b = bajo(grupo) - piso; if (b0 > 0 ? b <= 0 : b >= -.004f) break; }
             fija(h, ex, 0, ez, a * s); if (i == 4 || i == 6) aparta(mueve[i - 1]);
         }
         // 3: altura en cada instante, y corrimiento para que lo apoyado no patine
         long apoyo = hijos(Datos.h("thigh_l")) | hijos(Datos.h("thigh_r")) | cad; float[] antes = null; for (int f = 0; f <= N; f++) {
-            float fase = f / (float) N; p.pon(c, fase); afloja(p, fase); p.resuelve(per.junta, per.rigida); y[f] = PISO - bajo(-1L); float[] w = puntos(y[f], apoyo);
+            float fase = f / (float) N; p.pon(c, fase); p.abre(per, fase, 1); afloja(p, fase); p.resuelve(per.junta, per.rigida); y[f] = PISO - bajo(-1L); float[] w = puntos(y[f], apoyo);
             if (f > 0) { float d = 9, mx = 0, mz = 0; for (int i = 0; i < w.length; i += 3) if (w[i + 1] < .035f && antes[i + 1] < .035f) { float a = w[i] - antes[i], b = w[i + 2] - antes[i + 2], q = a * a + b * b; if (q < d) { d = q; mx = a; mz = b; } } x[f] = x[f - 1] - mx; z[f] = z[f - 1] - mz; }
             antes = w;
         }
@@ -60,7 +61,7 @@ public final class Tumba {
         for (int a = 4; a <= 120; a += 4) for (int s = 1; s >= -1; s -= 2) { reposa(); eje(h, 0, 1, 0, a * s); p.resuelve(per.junta, per.rigida); if (lejos(centro(cab), ante) < .32f || lejos(centro(cad), ante) < d) continue; fija(h, 0, 1, 0, a * s); return; }
     }
     private float lejos(float[] c, long grupo) { float r = 9; for (Datos.Malla k : per.nivel[1]) for (int i = 0; i < k.nv; i++) if ((grupo >> k.h0[i] & 1) != 0 && k.peso[i] > .9f) { float a = punto(k, i, 0) - c[0], b = punto(k, i, 2) - c[2]; r = Math.min(r, a * a + b * b); } return (float) Math.sqrt(r); }
-    private void reposa() { p.pon(c, 1); afloja(p, 1); }
+    private void reposa() { p.pon(c, 1); p.abre(per, 1, 1); afloja(p, 1); }
     /** Giro en ejes del mundo, sobre la pose ya aflojada. */
     private float[] eje(int h, float ex, float ey, float ez, float grados) {
         int d = Datos.padre[h]; float a = ex, b = ey, e = ez; if (d >= 0) { p.resuelve(per.junta, per.rigida); float[] m = p.m; int s = d * 12; a = m[s] * ex + m[s + 4] * ey + m[s + 8] * ez; b = m[s + 1] * ex + m[s + 5] * ey + m[s + 9] * ez; e = m[s + 2] * ex + m[s + 6] * ey + m[s + 10] * ez; }

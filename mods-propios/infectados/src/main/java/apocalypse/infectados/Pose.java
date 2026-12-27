@@ -48,12 +48,13 @@ public final class Pose {
     /** Metros que avanza en un ciclo el que anda en cuatro patas. */
     public static final float CICLO_CUATRO = .95f;
     /** Manos y rodillas en el piso. La pierna derecha esta quebrada: no empuja, va atras. fase en ciclos; encoge: antes de saltar; vuela: en el aire; cae: se desploma. Todo de 0 a 1. */
+    /** Cuanto se desplomo el que anda en cuatro patas. */ public static float desploma(float ticks) { float t = Math.max(0, Math.min(1, ticks / 10)); return t * t * (3 - 2 * t); }
     public void cuatro(float fase, float tiempo, float encoge, float vuela, float cae) {
         busca(); int pel = Datos.h("pelvis"), cab = Datos.h("head"), mi = Datos.h("thigh_l"), md = Datos.h("thigh_r"), pi = Datos.h("calf_l"), pd = Datos.h("calf_r"); java.util.Arrays.fill(q, 0); for (int i = 0; i < Datos.nh; i++) q[i * 4 + 3] = 1; java.util.Arrays.fill(raiz, 0);
         float s = (float) Math.sin(fase * Math.PI * 2), c = (float) Math.cos(fase * Math.PI * 2), r = (float) Math.sin(tiempo * 2.2f), n = (1 - vuela) * (1 - cae);
-        gira(pel, 76 - 10 * encoge - 14 * vuela + 12 * cae, 3 * s * n); ladea(pel, 2 * c * n); gira(espina, -5 + 1.5f * r * n + 8 * encoge, -7 * s * n); gira(pecho, -4 + r * n, -8 * s * n);
-        gira(cuello, -34 + 26 * cae, 5 * s * n); gira(cab, -32 - 6 * vuela + 24 * cae, 3 * s * n); ladea(cab, 8 * n);
-        gira(mi, -66 + 20 * s * n - 12 * encoge + 78 * vuela + 46 * cae, 0); ladea(mi, 7); gira(pi, 74 - 6 * s * n + 16 * encoge - 58 * vuela - 50 * cae, 0); gira(md, -14 + 5 * c * n + 20 * vuela + 8 * cae, 0); ladea(md, -12); gira(pd, 9 + 4 * s * n, 0); raiz[2] -= .12f * encoge;
+        gira(pel, 86 - 10 * encoge - 14 * vuela + 12 * cae, 3 * s * n); ladea(pel, 2 * c * n); gira(espina, -5 + 1.5f * r * n + 8 * encoge, -7 * s * n); gira(pecho, -4 + r * n, -8 * s * n);
+        gira(cuello, -39 + 26 * cae, 5 * s * n); gira(cab, -37 - 6 * vuela + 24 * cae, 3 * s * n); ladea(cab, 8 * n);
+        gira(mi, -78 + 20 * s * n - 12 * encoge + 78 * vuela + 46 * cae, 0); ladea(mi, 7); gira(pi, 86 - 6 * s * n + 16 * encoge - 58 * vuela - 50 * cae, 0); gira(md, -20 + 5 * c * n + 20 * vuela + 8 * cae, 0); ladea(md, -12); gira(pd, 9 + 4 * s * n, 0); gira(Datos.h("foot_l"), 14 + 12 * s * n, 0); gira(Datos.h("foot_r"), 22 + 6 * c * n, 0); raiz[2] -= .12f * encoge;
     }
     /** Baja o sube todo hasta que lo mas bajo del cuerpo toque el piso. Va despues de resuelve. sinBrazos: los brazos se acomodan despues. */
     public void apoya(Datos.Malla[] cuerpo, boolean sinBrazos) {
@@ -63,12 +64,13 @@ public final class Pose {
 
     /** Las manos del que anda en cuatro patas. Mientras apoya, la mano queda quieta en el piso y el cuerpo pasa por encima: medio ciclo cada una. zarpa: peso del golpe con la derecha; alto: 1 arriba, -1 abajo. */
     public void manos(Datos.Persona per, float fase, float encoge, float vuela, float cae, float zarpa, float alto) {
-        busca(); for (int l = 0; l < 2; l++) {
-            int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; float f = fase + (l == 0 ? 0 : .5f); f -= (float) Math.floor(f); float medio = CICLO_CUATRO / 4, v = f < .5f ? 0 : (f - .5f) * 2, z = f < .5f ? medio - f * CICLO_CUATRO : -medio + 2 * medio * (v * v * (3 - 2 * v)), y = (float) Math.sin(v * Math.PI) * .17f;
+        busca(); double mx = 0, mz = 0; for (int b : new int[]{brazoI, brazoD}) { int s = pecho * 12; float[] j = per.junta; for (int k = 0; k < 3; k++) { mx += m[s + k] * j[b * 3 + k] / 2; mz += m[s + 8 + k] * j[b * 3 + k] / 2; } mx += m[s + 3] / 2; mz += m[s + 11] / 2; }   // el medio de los hombros: cada hombro se mece y arrastraba la mano apoyada
+        for (int l = 0; l < 2; l++) {
+            int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; float f = fase + (l == 0 ? 0 : .5f); f -= (float) Math.floor(f); float medio = CICLO_CUATRO / 4, v = f < .5f ? 0 : (f - .5f) * 2, z = f < .5f ? medio - f * CICLO_CUATRO : -medio + 2 * medio * (v * v * (3 - 2 * v)) - CICLO_CUATRO / 2 * v * (1 - v) * (1 - 2 * v), y = (float) Math.sin(v * Math.PI) * .17f;
             float[] j = per.junta; float ax = j[b * 3], ay = j[b * 3 + 1], az = j[b * 3 + 2]; int pc = pecho * 12; float hx = m[pc] * ax + m[pc + 1] * ay + m[pc + 2] * az + m[pc + 3], hy = m[pc + 4] * ax + m[pc + 5] * ay + m[pc + 6] * az + m[pc + 7], hz = m[pc + 8] * ax + m[pc + 9] * ay + m[pc + 10] * az + m[pc + 11];
-            double tx = hx + g * .13, ty = y + .015, tz = hz + .16 + z; tx = mez(tx, hx + g * .1, encoge); tz = mez(tz, hz - .04, encoge); tx = mez(tx, hx - g * .04, vuela); ty = mez(ty, hy + .2, vuela); tz = mez(tz, hz + .75, vuela); tx = mez(tx, hx + g * .5, cae); ty = mez(ty, .06, cae); tz = mez(tz, hz + .35, cae);
+            double tx = mx + g * (Math.abs(per.junta[b * 3]) + .13), ty = y + .015, tz = mz + .16 + z; tx = mez(tx, hx + g * .1, encoge); tz = mez(tz, hz - .04, encoge); tx = mez(tx, hx - g * .04, vuela); ty = mez(ty, hy + .2, vuela); tz = mez(tz, hz + .75, vuela); tx = mez(tx, hx + g * .25, cae); ty = mez(ty, .12, cae); tz = mez(tz, hz + .3, cae);
             if (l == 1 && zarpa > 0) { double u = (1 - alto) / 2; tx = mez(tx, hx + .02 + .22 * u, zarpa); ty = mez(ty, hy + .55 - .55 * u, zarpa); tz = mez(tz, hz + .38 + .38 * u, zarpa); }
-            brazo(b, j, hx, hy, hz, tx, ty, tz, per.punta(b + 1), new double[]{g * .8, .5, -.45});
+            brazo(b, j, hx, hy, hz, tx, ty, tz, per.punta(b + 1), new double[]{g * .8, .1, -1});
         }
     }
     private static double mez(double a, double b, double w) { return a + (b - a) * w; }
@@ -103,7 +105,7 @@ public final class Pose {
     /** Manotazo con un brazo. Peso del gesto y altura del brazo (1 cargado arriba, -1 pegando al pecho): ver Tipos.manotazo. */
     public void manotazo(float peso, float alto, boolean derecho) {
         if (peso <= 0) return; busca(); int b = derecho ? brazoD : brazoI, o = derecho ? brazoI : brazoD, s = derecho ? 1 : -1; endereza(peso); frena(b, peso); frena(b + 1, peso);
-        gira(b, peso * (-117 - 41 * alto), 0); ladea(b, peso * s * (-4 - 5 * alto)); gira(b + 1, peso * (-24 - 22 * alto), 0); gira(o, -14 * peso, 0); gira(pecho, peso * (1 - 5 * alto), peso * s * (-4 - 13 * alto)); gira(cuello, 0, peso * s * (3 + 11 * alto));
+        gira(b, peso * (-117 - 41 * alto), 0); ladea(b, peso * s * (5 + 6 * alto)); gira(b + 1, peso * (-24 - 22 * alto), 0); gira(o, -14 * peso, 0); gira(pecho, peso * (1 - 5 * alto), peso * s * (-4 - 13 * alto)); gira(cuello, 0, peso * s * (3 + 11 * alto));
     }
     /** Lleva el hueso hacia la posicion de descanso: 1 = no se balancea. */
     public void frena(int h, float cuanto) { int o = h * 4; float s = q[o + 3] < 0 ? -1 : 1, k = 1 - cuanto, n = 0; q[o] *= k; q[o + 1] *= k; q[o + 2] *= k; q[o + 3] = q[o + 3] * k + s * cuanto; for (int i = 0; i < 4; i++) n += q[o + i] * q[o + i]; n = (float) Math.sqrt(n); for (int i = 0; i < 4; i++) q[o + i] /= n; }
@@ -126,6 +128,20 @@ public final class Pose {
         int o = a * 4, s = b * 4; float x = q[s] * cuanto, y = q[s + 1] * cuanto, z = q[s + 2] * cuanto, w = 1 + (q[s + 3] - 1) * cuanto, n = 1 / (float) Math.sqrt(x * x + y * y + z * z + w * w); x *= n; y *= n; z *= n; w *= n; float c = q[o], d = q[o + 1], e = q[o + 2], f = q[o + 3];
         q[o] = f * x + c * w + d * z - e * y; q[o + 1] = f * y - c * z + d * w + e * x; q[o + 2] = f * z + c * y - d * x + e * w; q[o + 3] = f * w - c * x - d * y - e * z; q[s] = q[s + 1] = q[s + 2] = 0; q[s + 3] = 1;
     }
+
+    /** Va despues de poner o mezclar una caida: los grandes abren los muslos y no giran tanto la cabeza, que tienen hundida entre los hombros. */
+    public void abre(Datos.Persona per, float fase, float peso) { float[] a = per.ancho(); if (a[1] == 0 && a[2] == 0) return; busca(); int m = Datos.h("thigh_l"), n = Datos.h("thigh_r"); float k = Math.max(0, Math.min(1, (fase - .1f) / .3f)); k = k * k * (3 - 2 * k) * peso; ladea(m, a[1] * peso); ladea(n, -a[1] * peso); frena(cuello, a[2] * k); frena(Datos.h("head"), a[2] * k); }
+    /** Vuelve a leer de las matrices los giros de las piernas, ya apoyadas por Andar.piernas, y los mezcla: asi el que cae deja los pies donde los tenia hasta que se le van. Despues hay que volver a resolver. */
+    public void leePiernas(float peso) {
+        for (String n : PIERNAS) { int h = Datos.h(n), a = Datos.padre[h] * 12, b = h * 12, o = h * 4; double[] r = new double[9]; for (int i = 0; i < 3; i++) for (int k = 0; k < 3; k++) r[i * 3 + k] = m[a + i] * m[b + k] + m[a + 4 + i] * m[b + 4 + k] + m[a + 8 + i] * m[b + 8 + k];
+            double w = Math.sqrt(Math.max(0, 1 + r[0] + r[4] + r[8])) / 2, x = Math.sqrt(Math.max(0, 1 + r[0] - r[4] - r[8])) / 2, y = Math.sqrt(Math.max(0, 1 - r[0] + r[4] - r[8])) / 2, z = Math.sqrt(Math.max(0, 1 - r[0] - r[4] + r[8])) / 2;
+            t[o] = (float) Math.copySign(x, r[7] - r[5]); t[o + 1] = (float) Math.copySign(y, r[2] - r[6]); t[o + 2] = (float) Math.copySign(z, r[3] - r[1]); t[o + 3] = (float) w; nlerp(q, t, o, peso); }
+    }
+    /** Donde apoya cada pie: x, z de la punta o del talon del izquierdo y del derecho. */
+    public float[] pies(Datos.Persona per, boolean punta) { float[] r = new float[4], j = per.junta; for (int l = 0; l < 2; l++) { int h = Datos.h(l == 0 ? "foot_l" : "foot_r"), s = h * 12; float x = j[h * 3], z = j[h * 3 + 2] + (punta ? per.punta : per.talon)[l]; r[l * 2] = m[s] * x + m[s + 2] * z + m[s + 3]; r[l * 2 + 1] = m[s + 8] * x + m[s + 10] * z + m[s + 11]; } return r; }
+    /** Si algo quedo debajo de ese piso, sube todo lo justo. Va despues de resuelve. */
+    public void noHunde(Datos.Malla[] cuerpo, float piso) { float min = 9; for (Datos.Malla k : cuerpo) for (int i = 0; i < k.nv; i++) { int s = k.h0[i] * 12 + 4, u = k.h1[i] * 12 + 4, j = i * 3; float w = k.peso[i], x = k.xyz[j], y = k.xyz[j + 1], z = k.xyz[j + 2]; min = Math.min(min, w * (m[s] * x + m[s + 1] * y + m[s + 2] * z + m[s + 3]) + (1 - w) * (m[u] * x + m[u + 1] * y + m[u + 2] * z + m[u + 3])); } if (min < piso) baja(min - piso); }
+    private static final String[] PIERNAS = {"thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r"};
 
     private static int[] recto;
     /** rigida: cuerpo de seis cajas. Torso, brazos y piernas giran enteros. */
