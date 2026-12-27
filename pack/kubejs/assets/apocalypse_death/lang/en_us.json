@@ -1,7 +1,4 @@
 {
- "apocalypse.death.wake.name": "%s.",
- "apocalypse.death.wake.place": "%1$s. %2$s",
- "apocalypse.death.wake.night": "The night went on without you.",
  "block.kubejs.quiet_set": "Quiet Set",
  "item.kubejs.fuse": "Fuse"
 }
