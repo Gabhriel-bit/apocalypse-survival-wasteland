@@ -1,13 +1,13 @@
 {
-  "entity.minecraft.wither": "W.I.T.H.E.R. War Drone",
-  "entity.minecraft.wither_skull": "Drone Warhead",
-  "subtitles.entity.wither.ambient": "War Drone rotors roar",
-  "subtitles.entity.wither.death": "War Drone crashes",
-  "subtitles.entity.wither.hurt": "War Drone armor clangs",
-  "subtitles.entity.wither.shoot": "War Drone fires",
-  "subtitles.entity.wither.spawn": "War Drone online",
-  "death.attack.witherSkull": "%1$s was hit by a warhead from %2$s",
-  "death.attack.witherSkull.item": "%1$s was hit by a warhead from %2$s using %3$s",
-  "advancements.nether.summon_wither.title": "Rotors Turning",
-  "advancements.nether.summon_wither.description": "Launch the W.I.T.H.E.R. War Drone"
+  "entity.minecraft.wither": "Drone de guerra W.I.T.H.E.R.",
+  "entity.minecraft.wither_skull": "Ogiva do drone",
+  "subtitles.entity.wither.ambient": "Os rotores do drone de guerra rugem",
+  "subtitles.entity.wither.death": "O drone de guerra cai",
+  "subtitles.entity.wither.hurt": "A blindagem do drone de guerra ressoa",
+  "subtitles.entity.wither.shoot": "O drone de guerra atira",
+  "subtitles.entity.wither.spawn": "O drone de guerra liga",
+  "death.attack.witherSkull": "Uma ogiva de %2$s atingiu %1$s",
+  "death.attack.witherSkull.item": "Uma ogiva de %2$s atingiu %1$s com %3$s",
+  "advancements.nether.summon_wither.title": "Rotores girando",
+  "advancements.nether.summon_wither.description": "Ligue o drone de guerra W.I.T.H.E.R."
 }

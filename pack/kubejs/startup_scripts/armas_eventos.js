@@ -32,12 +32,18 @@ function projectileDamage() {
   return projectileDamageAttr
 }
 
+// linha do objeto em JSON; a poção usa o nome do próprio jogo, com "II" na forte e "+" na longa
+global.apocRevestida = (potionId, shots) => {
+  var p = String(potionId).split(':'), nome = p[p.length - 1], base = nome.replace(/^(strong|long)_/, ''), fim = nome.indexOf('strong_') == 0 ? ' II' : nome.indexOf('long_') == 0 ? ' +' : ''
+  return JSON.stringify({ translate: shots == 1 ? 'apocalypse.objetos.coated_round' : 'apocalypse.objetos.coated_rounds', color: 'dark_purple', italic: false,
+    with: [{ translate: 'item.minecraft.potion.effect.' + base, fallback: base.replace(/_/g, ' '), extra: fim == '' ? [''] : [fim] }, String(shots)] })
+}
+
 function coatingLore(stack, potionId, shots) {
   const display = stack.getOrCreateTagElement('display')
   const lore = new ListTag()
   if (shots > 0) {
-    const name = String(potionId).replace('minecraft:', '').replace(/_/g, ' ')
-    lore.add(StringTag.valueOf(JSON.stringify({ text: 'Coated: ' + name + ' (' + shots + (shots == 1 ? ' round)' : ' rounds)'), color: 'dark_purple', italic: false })))
+    lore.add(StringTag.valueOf(global.apocRevestida(potionId, shots)))
     display.put('Lore', lore)
   } else {
     display.remove('Lore')
