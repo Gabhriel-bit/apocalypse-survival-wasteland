@@ -1,12 +1,12 @@
 // Prototipo del mapa del jugador: los tres papeles y las teclas. La pantalla está en client_scripts.
 StartupEvents.registry('item', event => {
-  event.create('apocalypse:valley_leaflet').displayName('Valley Leaflet').maxStackSize(1).tooltip('Last one. Odell burned the rest.')
-  event.create('apocalypse:road_map').displayName('Road Map').maxStackSize(1).tooltip('Compliments of Ashe & Son.')
-  event.create('apocalypse:army_sheet').displayName('Army Map Sheet').maxStackSize(1).tooltip('Valid until relieved.')
-  event.create('apocalypse:army_gps').displayName('Army GPS').maxDamage(1800).tooltip('Runs on one radio battery. An hour of looking at the map.')   // gasta solo con el mapa abierto: un punto cada 2 s
+  event.create('apocalypse:valley_leaflet').displayName('Valley Leaflet').maxStackSize(1).tooltip(Text.translate('apocalypse.avisos.last_one_odell_burned_the_rest'))
+  event.create('apocalypse:road_map').displayName('Road Map').maxStackSize(1).tooltip(Text.translate('apocalypse.avisos.compliments_of_ashe_son'))
+  event.create('apocalypse:army_sheet').displayName('Army Map Sheet').maxStackSize(1).tooltip(Text.translate('apocalypse.avisos.valid_until_relieved'))
+  event.create('apocalypse:army_gps').displayName('Army GPS').maxDamage(1800).tooltip(Text.translate('apocalypse.avisos.runs_on_one_radio_battery_an'))   // gasta solo con el mapa abierto: un punto cada 2 s
   // el último paso: el GPS arreglado con la placa del último dron. Encendido gasta un punto cada 4 s: dos horas por pila
-  event.create('apocalypse:drone_navigator').displayName('Drone Navigator').maxDamage(1800).tooltip('Tully took the targets out. The ground is still in there.')
-  event.create('apocalypse:drone_board').displayName('Drone Flight Board').maxStackSize(1).tooltip('It remembers every road it ever followed.')
+  event.create('apocalypse:drone_navigator').displayName('Drone Navigator').maxDamage(1800).tooltip(Text.translate('apocalypse.avisos.tully_took_the_targets_out_the'))
+  event.create('apocalypse:drone_board').displayName('Drone Flight Board').maxStackSize(1).tooltip(Text.translate('apocalypse.avisos.it_remembers_every_road_it_ever'))
   event.create('apocalypse:radio_battery').displayName('Radio Battery').maxStackSize(16)
 })
 

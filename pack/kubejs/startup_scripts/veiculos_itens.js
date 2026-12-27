@@ -12,7 +12,7 @@ StartupEvents.registry('item', event => {
       .maxStackSize(16)
       .rarity(raridade)
       .tag('kubejs:pecas_veiculo')
-    linhas.forEach(l => b.tooltip(l))
+    linhas.forEach(l => b.tooltip(global.TR(l)))
   }
   V('bloco_motor_sucateado', 'Scrapped Engine Block', 'uncommon',
     ['§7Torn out of an abandoned car.', '§bBuilds: §f3-cylinder engine and truck engine', '§8Found only in: factories, gas stations, workshops.'])
