@@ -1,0 +1,49 @@
+// SÓ NO SERVIDOR DE TESTE. Quem sai no meio da horda e volta com os mobs dela ainda carregados tem de conseguir entrar.
+// O The Hordes tira a tarefa de perseguir de cada mob enquanto percorre a lista delas; com outra tarefa posta depois, isso
+// dá erro dentro do login. Aqui essa ordem é forçada, para o erro não depender da sorte (ver hordas_guarda.js).
+
+const VH_Hordas = Java.loadClass('net.smileycorp.hordes.hordeevent.capability.HordeSavedData')
+const VH_Persegue = Java.loadClass('net.smileycorp.hordes.common.ai.HordeTrackPlayerGoal')
+const VH_Olha = Java.loadClass('net.minecraft.world.entity.ai.goal.RandomLookAroundGoal')
+
+intSuite('volta_na_horda', c => {
+  var X = 300, Y = 200, Z = 600, L = c.level
+  var dados = () => VH_Hordas.getData(L)['getEvent(net.minecraft.server.level.ServerPlayer)'](INT.bots.BotVolta)
+  var perto = () => intPerto(L, X, Y, Z, 160).filter(e => e.isLiving() && !e.isPlayer() && e.isAlive())
+  var persegue = e => { var n = 0; e.goalSelector.getAvailableGoals().forEach(w => { if (w.getGoal() instanceof VH_Persegue) n++ }); return n }
+  var entra = () => { var p = intBot(c.server, 'BotVolta', X, Y, Z); p.setGameMode('creative'); return p }
+  return [
+    [0, () => {
+      intPlataforma(c.server, X, Y, Z, 40)
+      c.server.runCommandSilent('forceload add ' + (X - 100) + ' ' + (Z - 100) + ' ' + (X + 100) + ' ' + (Z + 100))
+      c.v.dt = Number(L.getDayTime())
+      intDia(c.server, 21, 14000)
+      intLimpa(L, X, 64, Z, 300)
+      entra()
+    }],
+    [20, () => { var h = dados(); h.tryStartEvent(INT.bots.BotVolta, 6000, true); h.spawnWave(INT.bots.BotVolta, 20) }],
+    [40, () => {
+      c.v.mobs = perto().filter(e => persegue(e) == 1)
+      c.ok('há mobs da horda atrás do jogador', c.v.mobs.length > 0, c.v.mobs.length)
+      c.v.mobs.forEach(e => e.goalSelector.addGoal(8, new VH_Olha(e)))      // a tarefa que outro mod poria depois
+      intSai(c.server, 'BotVolta')
+    }],
+    [10, () => {
+      c.v.vivos = c.v.mobs.filter(e => e.isAlive())
+      c.ok('os mobs continuam carregados', c.v.vivos.length > 0, c.v.vivos.length)
+      c.igual('sem o dono nenhum o persegue', c.v.vivos.filter(e => persegue(e) > 0).length, 0)
+      var erro = ''
+      try { entra() } catch (x) { erro = String(x) }
+      c.ok('quem volta no meio da horda consegue entrar', erro == '', erro || 'sem erro')
+    }],
+    [10, () => {
+      c.ok('os mobs que o The Hordes devolve a ele o perseguem uma vez só', c.v.vivos.filter(e => e.isAlive()).every(e => persegue(e) <= 1))
+      intSai(c.server, 'BotVolta')
+    }],
+    [20, () => {
+      intLimpa(L, X, 64, Z, 300)
+      c.server.runCommandSilent('forceload remove ' + (X - 100) + ' ' + (Z - 100) + ' ' + (X + 100) + ' ' + (Z + 100))
+      L.setDayTime(c.v.dt)
+    }]
+  ]
+})
