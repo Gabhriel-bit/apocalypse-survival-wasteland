@@ -50,7 +50,7 @@ const igual = (v, n) => v == n || v == n.replace('doomsday_decoration:', 'apocal
 const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', n + '.json'))
 describe('las marcas y los edificios del pack', () => {
   const con = hayPieza('larkin_parada_0_1n') && hayPieza('estacion_tren')
-  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina'], ['museo', 'museo']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina'], ['museo', 'museo'], ['prision', 'prision']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
     const { B, w, d } = edificio(n), L = H.lugares[lugar], [b, ax, ay, az] = L.ancla, lotes = []
     assert.deepEqual([w, d], [...L.lote])
     for (const k in B) if (igual(B[k], b)) { const [x, y, z] = k.split(',').map(Number); if (x == ax && z == az) lotes.push([y - ay, 0]); if (x == w - 1 - ax && z == d - 1 - az) lotes.push([y - ay, 1]) }
