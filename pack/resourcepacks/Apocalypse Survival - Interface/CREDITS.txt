@@ -12,6 +12,7 @@ Recolored from open-licensed projects. The modified files keep the license of th
 - Legendary Survival Overhaul (assets/legendarysurvivaloverhaul): GPL-3.0, sfiomn, https://github.com/sfiomn/LegendarySurvivalOverhaul
 - Immersive Aircraft (assets/immersive_aircraft): GPL-3.0, Luke100000, https://github.com/Luke100000/ImmersiveAircraft
 - Iron Furnaces (assets/ironfurnaces): GPL-3.0, Qelifern (pizzaatime), XenoMustache and BOLT_M4G1C, https://github.com/Qelifern/IronFurnaces
+- Applied Energistics 2 (only assets/ae2/screens/common/palette.json, text color changed): LGPL-3.0, AlgorithmX2 et al, https://github.com/AppliedEnergistics/Applied-Energistics-2
 
 Drawn from scratch by scripts/gen_telas_*.py. Only positions (panels, slots, buttons) follow the original screens; no pixel of the mod is used:
 - assets/ae2/textures, assets/create/textures/gui (except player_inventory.png), assets/tacz, assets/doomsday_decoration, assets/radiotowers,
