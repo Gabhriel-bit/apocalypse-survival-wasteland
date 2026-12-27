@@ -30,11 +30,22 @@ intSuite('tono', c => {
       c.v.giro = Number(c.v.s.getYaw())
     }],
     [60, () => {
+      c.v.h = []
       c.ok('os infectados viram para o jogador', c.v.z.isAlive() && desvio(c.v.z, c.v.a) < 25, desvio(c.v.z, c.v.a))
       c.ok('quem está parado esperando não se mexe', Math.abs(Number(c.v.s.getYaw()) - c.v.giro) < 0.5)
     }],
-    [20, () => {
-      c.ok('e depois vão atrás dele', c.v.z.getTarget() == c.v.a)
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [2, () => { c.v.h.push(c.v.z.getTarget() == null ? "-" : String(c.v.z.getTarget().getUsername ? c.v.z.getTarget().getUsername() : c.v.z.getTarget())) }],
+    [0, () => {
+      c.ok('e depois vão atrás dele', c.v.z.getTarget() == c.v.a, 'alvo a cada 2 ticks: ' + c.v.h.join(' ') + ', distância ' + c.v.z.distanceToEntity(c.v.a))
       c.ok('acaba sozinho', Object.keys(CTONO.v).length == 0)
       c.igual('a história pode pedir sem repetir', global.cineSolo(c.v.a, 'tone'), true)
       c.ok('e não toca de novo', Object.keys(CTONO.v).length == 0)
