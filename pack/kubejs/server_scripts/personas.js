@@ -130,7 +130,7 @@ function psPose(e, d, pose) {
 function psNace(server, d, x, y, z) {
   var level = server.overworld(), q = psDe(server, d.id), e = level.createEntity('minecraft:wandering_trader')
   e.setPos(x, y, z)
-  e.mergeNbt({ Silent: true, PersistenceRequired: true, Invulnerable: !!d.fijo || !!q.quieta, DespawnDelay: 0 })
+  e.mergeNbt({ Silent: true, PersistenceRequired: true, Invulnerable: !!d.fijo || !!q.quieta, NoAI: !!q.quieta && !!q.alto, DespawnDelay: 0 })          // en un techo, sin moverse por su cuenta: si huye, se cae
   e.persistentData.putString('apoc_persona', d.id)
   psPose(e, d, q.herida ? 'hurt' : 'idle')
   PS.creando = true; try { e.spawn() } finally { PS.creando = false }
@@ -209,6 +209,7 @@ function psPiensa(server, v) {
   m = d.fijo ? null : psMonstruo(e, 10)
   if (m) psAviso(server, v, m)
   if (q.quieta) { psPose(e, d, q.quieta); e.getNavigation().stop(); return }        // arriba de un auto, por ejemplo
+  if (e.isNoAi()) e.setNoAi(false)          // ya puede bajar
   if (q.sigue) { psSigue(server, v, q); return }
   if (String(q.l).indexOf('muro_') == 0) { if (psVa(server, v, c[0] + 0.5, c[1], c[2] + 0.5, 0.65)) psPose(e, d, d.muro || 'otea'); return }       // vino a ayudar: ni duerme ni se esconde
   if (q.herida) { psPose(e, d, 'hurt'); e.getNavigation().stop(); return }
