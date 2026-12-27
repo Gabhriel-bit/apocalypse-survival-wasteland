@@ -7,6 +7,7 @@ const listaH = 'global.ACHADOS_DE_ESTRADA = ' + JSON.stringify(Object.fromEntrie
 const ejeDe = (R, x, z) => { let m = [1e9]; for (const c of R.caminos) for (let i = 1; i < c.p.length; i++) { const [a, b] = [c.p[i - 1], c.p[i]], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); if (d < m[0]) m = [d, c.t] } return m }
 const conPapel = (x = {}) => { const q = servidor(Object.assign({ pd: (d => { s.pd.m.forEach((v, k) => d.m.set(k, v)); ['apoc_ruta_n', 'apoc_sobre', 'apoc_masa'].forEach(k => d.m.delete(k)); return d })(require('./apoio_mapa.js').datos()) }, x)); q.da('carga', {}); return q }
 const lector = (q, x, z, hojas = ['ruta']) => { const p = q.jugador(x, z); p.persistentData.putString('apoc_mapa', JSON.stringify({ v: 2, hojas, marcas: [], vistos: [], n: 0 })); p.notas = () => (JSON.parse(p.persistentData.getString('apoc_mapa')).cambios || []).map(c => c[0]); p.avisos = () => p.red.filter(r => r[0] == 'apoc_anota').length; return p }
+const orilla = (k, x = {}) => { const q = servidor(Object.assign({ pd: conPapel().pd }, x)); q.da('carga', {}); const c = q.v('VD.r.pueblos.' + k), ce = q.v('VR.cerca'), l = Object.keys(ce).filter(e => ce[e].length).map(e => e.split(',').map(Number)).filter(e => { const d = Math.hypot(e[0] * 16 + 8 - c[0], e[1] * 16 + 8 - c[1]); return d < 900 && !terreno(e[0] * 16 + 8, e[1] * 16 + 8).ciudad }).sort((a, b) => Math.hypot(a[0] * 16 - c[0], a[1] * 16 - c[1]) - Math.hypot(b[0] * 16 - c[0], b[1] * 16 - c[1])).slice(0, 160); q.bloques.clear(); q.ctx.lk = l.map(e => e.join()); q.v("lk.forEach(k => { var f = vrChunk(Utils.server.overworld(), k); if (f) while (!f()) {} })"); as.deepEqual(q.errores, []); return q }
 test('o cálculo do vale termina sem erros e fica guardado', () => { as.deepEqual(s.errores, []); as.equal(s.v('VD.fase'), 'listo'); as.equal(s.pd.getInt('apoc_valle_n'), TX.length) })
 test('as cinco cidades e os povoados caem sobre cidades de verdade', () => { for (const k of ['haven', 'mills', 'landing', 'gap', 'ridge']) as.ok(terreno(...R.pueblos[k]).ciudad, k); for (const m of R.menores) as.ok(terreno(...m).ciudad, String(m)) })
 test('ao reabrir o mundo nada é calculado de novo', () => { const q = servidor({ pd: s.pd }); q.da('carga', {}); as.equal(q.v('VD.C'), null); as.equal(JSON.stringify(q.v('VD.r')), JSON.stringify(R)); as.equal(q.fijos.length, s.fijos.length) })
@@ -69,4 +70,23 @@ test('o que é escrito à mão não tapa um nome impresso nem sai da folha', () 
 test('se uma parte opcional falha, o vale termina mesmo assim e avisa', () => {
   const casos = [["vdSueltas = () => { throw new Error('sin registro') }", /loose structures/], ["vdSueltas = C => { C.luego([() => { C.luego([() => { throw new Error('tarde') }]) }]) }", /loose structures/], ["VD_Regs = null", /loose structures/], ["vhElige = () => { throw new Error('lista rota') }", /road finds/]]
   for (const [t, r] of casos) { const q = servidor({ ciudad: [listaH] }); q.v(t); q.da('carga', {}); for (let i = 0; i < 40000 && q.v('VD.C != null || VD.falta > 0'); i++) q.tick(1); as.equal(q.v('VD.fase'), 'listo', t); as.ok(q.errores.length >= 1 && q.errores.every(e => r.test(e)), t + ' ' + q.errores[0]); as.equal(q.v('VD.r.lugares.length') >= R.lugares.length, true) }
+})
+test('a beira da estrada diz em que região se está', () => {
+  const m = {}; for (const k of ['haven', 'mills', 'landing', 'gap', 'ridge']) { const q = orilla(k), n = {}; for (const [, b] of q.bloques) { const t = String(b).replace(/\[.*/, '').replace(/^\w+:/, '').replace(/(_\d+)+$/, ''); n[t] = (n[t] || 0) + 1 } m[k] = n }
+  const tiene = { haven: ['oak_log', 'tall_grass', 'rooted_dirt'], mills: ['dead_tree', 'tuff', 'ground_rust'], landing: ['mud', 'large_fern', 'ground_mud'], gap: ['black_concrete_powder', 'spruce_log', 'ground_coal'], ridge: ['azalea_leaves', 'grass'] }
+  for (const [k, l] of Object.entries(tiene)) for (const b of l) { as.ok(m[k][b] > 3, k + ' sin ' + b + ' ' + JSON.stringify(m[k])); if (b != 'tall_grass' && b != 'grass') for (const o of Object.keys(tiene)) if (o != k) as.ok((m[o][b] || 0) < m[k][b] * .25, b + ' también en ' + o + ': ' + m[o][b] + ' contra ' + m[k][b]) }
+  const plantas = k => ['tall_grass', 'grass', 'large_fern', 'fern', 'cornflower', 'oxeye_daisy', 'azure_bluet'].reduce((s, b) => s + (m[k][b] || 0), 0); as.ok(plantas('mills') < plantas('haven') * .1, 'en Vandermark crece pasto')
+})
+test('a beira não pisa na pista, na água nem no que já foi construído', () => {
+  const casa = new Set(), q0 = orilla('haven'), vias = q0.v('VR.cerca'), q = q0; let n = 0
+  const piso = /rooted_dirt|coarse_dirt|gravel|tuff|mud|sand|powder|deepslate|moss_block|tall_grass|grass$|fern|dead_tree|oak_l|azalea|spruce_log|power_pole|sign_/
+  for (const [k, b] of q.bloques) { const [x, y, z] = k.split(',').map(Number), t = terreno(x, z); if (!piso.test(b) || /gray|yellow/.test(b)) continue; const c = q.v(`vrColumna(VR.cerca['${Math.floor(x / 16)},${Math.floor(z / 16)}'] || [], VR.tipos, ${x}, ${z})`); if (/^minecraft:(gravel|coarse_dirt|dirt_path)$/.test(b)) continue; n++; as.ok(!t.agua, 'en el agua: ' + b + ' ' + k); if (c && y > t.alto - 2) as.ok(c[1] > [4.6, 3.4, 2.1][c[0]] - .3 || /leaves|dead_tree|pole/.test(b), 'sobre la calzada: ' + b + ' a ' + c[1]) }
+  as.ok(n > 300, 'orilla ' + n)
+  const P = q.v('APO_PARTES'), reg = fs.readFileSync(require('node:path').join(B, 'server_scripts/a_objetos_partes.js'), 'utf8'); as.ok(reg.length > 500); for (const k in P) as.ok(P[k].length > 1 && P[k].every(e => e.length == 5), k); for (const r of Object.values(q.v('VG_ORILLA'))) for (const c of r.cosas) as.ok(P[c[0]], c[0])
+})
+test('cada pedaço de objeto da beira existe no registro do pack', () => {
+  const fs = require('node:fs'), path = require('node:path'), reg = {}, P = s.v('APO_PARTES'); let n = 0
+  fs.readFileSync(path.join(__dirname, '../../pack/kubejs/startup_scripts/objetos_de_rua.js'), 'utf8').replace(/^\s*c\('([^']+)',\s*'[^']+',\s*[\d.]+,\s*(\d+)/gm, (_, a, b) => { reg[a] = Number(b) })
+  for (const k in P) for (const q of P[k]) { n++; as.ok(reg[q[3]] && q[4] < reg[q[3]], k + ': ' + q[3] + ' ' + q[4]) }
+  as.ok(n > 100)
 })
