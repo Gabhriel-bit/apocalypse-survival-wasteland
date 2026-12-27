@@ -1,4 +1,4 @@
-/ Os nomes da planta de Larkin no mapa de papel: nenhum por cima de outro
+// Os nomes da planta de Larkin no mapa de papel: nenhum por cima de outro
 const { test } = require('node:test'), as = require('node:assert/strict'), { servidor, cliente, lee } = require('./apoio_mapa.js')
 test('na planta de Larkin nenhum nome cobre outro, nem um rótulo, um ícone ou uma nota; e as ruas continuam com nome', () => {
   const s2 = servidor({ ciudad: [lee('server_scripts/ciudad_datos.js'), lee('server_scripts/ciudad.js'), 'global.ciudadAvenidas = () => [3, 5]'], edificios: new Proxy({}, { get: () => [3, 3] }), solaEnElCampo: true, avenidas: [3, 5] }); s2.v('vdNace(Utils.server.overworld())'); s2.da('carga', {}); for (let i = 0; i < 40000 && s2.v('VD.C != null || VD.falta > 0'); i++) s2.tick(1); const src = lee('client_scripts/mapa_jugador.js'), corta = (a, b) => { const i = src.indexOf(a); return src.slice(i, src.indexOf(b, i) + b.length) }, V = s2.v('VD.r'); as.equal(V.larkin.s.length, 14)
