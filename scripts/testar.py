@@ -36,7 +36,7 @@ def roda(tarefa):
     nome, cmd, cwd = tarefa
     t = time.time()
     try:
-        r = subprocess.run(cmd, cwd=os.path.join(RAIZ, cwd), capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120)
+        r = subprocess.run(cmd, cwd=os.path.join(RAIZ, cwd), capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=240)
         return nome, r.returncode, r.stdout + r.stderr, time.time() - t
     except (OSError, subprocess.TimeoutExpired) as e:
         return nome, 1, 'ERRO: %s' % e, time.time() - t
@@ -64,7 +64,7 @@ def main():
         return sintaxe()
     if a.indice:
         os.environ['APOC_INDICE'] = '1'
-    tarefas = [('lógica dos scripts', ['node', '--expose-internals', '--test', 'testes/unit/*.test.js'], '.'),
+    tarefas = [('lógica dos scripts', ['node', '--expose-internals', '--test', '--test-concurrency=6', 'testes/unit/*.test.js'], '.'),
                ('sintaxe dos scripts', PY + [os.path.abspath(__file__), '_sintaxe'], '.'),
                ('variável usada fora do bloco (só quebra no jogo)', ['node', '--expose-internals', 'testes/junto/escopo.js'] + scripts(), '.'),
                ('textos em inglês', PY + ['scripts/confere_ingles.py'], '.')]

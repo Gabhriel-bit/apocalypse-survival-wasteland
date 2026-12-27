@@ -22,10 +22,10 @@ global.ciudadCruce = (x, z, av, esCiudad) => {
 }
 
 // as peças no lugar. cx, cz: canto noroeste em chunks; w, d: tamanho em chunks (quase sempre 3x3; a ferrovia 3x7, o supermercado 7x3, os bairros 7x7). Quem chama confere se todos os chunks estão livres
-global.ciudadManzanas = cruce => global.CIUDAD.map(m => ({ id: m.id, uso: m.uso, zona: m.zona, ruina: m.ruina, a: m.a, b: m.b, w: m.w, d: m.d, cx: cruce[0] + 4 * m.a + 1, cz: cruce[1] + 4 * m.b + 1, x: (cruce[0] + 4 * m.a + 1) * 16 + m.w * 8, z: (cruce[1] + 4 * m.b + 1) * 16 + m.d * 8, frente: /n$/.test(m.id) ? 'north' : 'south' }))
+global.ciudadManzanas = cruce => global.CIUDAD.map(m => ({ id: m.id, uso: m.uso, zona: m.zona, ruina: m.ruina, unica: m.unica, a: m.a, b: m.b, w: m.w, d: m.d, cx: cruce[0] + 4 * m.a + 1, cz: cruce[1] + 4 * m.b + 1, x: (cruce[0] + 4 * m.a + 1) * 16 + m.w * 8, z: (cruce[1] + 4 * m.b + 1) * 16 + m.d * 8, frente: /n$/.test(m.id) ? 'north' : 'south' }))
 
 // as casas soltas, fora da cidade: 2x2 chunks. Aqui a conferência é outra: NÃO ser cidade, sem água nem rodovia, e chão plano
-global.ciudadSueltas = cruce => global.CIUDAD_SUELTAS.map(m => ({ id: m.id, uso: 'suelta', zona: 'campo', ruina: m.ruina, w: m.w, d: m.d, cx: cruce[0] + m.x, cz: cruce[1] + m.z, x: (cruce[0] + m.x) * 16 + m.w * 8, z: (cruce[1] + m.z) * 16 + m.d * 8, frente: 'south' }))
+global.ciudadSueltas = cruce => global.CIUDAD_SUELTAS.map(m => ({ id: m.id, uso: 'suelta', zona: 'campo', ruina: m.ruina, busca: m.busca || 7, sotano: m.sotano, unica: m.unica, w: m.w, d: m.d, cx: cruce[0] + m.x, cz: cruce[1] + m.z, x: (cruce[0] + m.x) * 16 + m.w * 8, z: (cruce[1] + m.z) * 16 + m.d * 8, frente: 'south' }))
 
 // as ruas com nome, em blocos: eixo 'x' vai de oeste a leste com z fixo; ancha: é avenida
 global.ciudadCalles = cruce => {

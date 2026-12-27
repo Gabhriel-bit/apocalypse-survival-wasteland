@@ -17,6 +17,8 @@
 // Fundo do painel (26.12.6.0): margem HUD_MARGEM igual nos 4 lados e largura pela maior linha. As larguras vêm da fonte
 // vanilla, que o resource pack Apocalypse Survival - Interface traz. Se o jogador usa outra fonte, client_scripts/hud_dias_cliente.js
 // mede as linhas com a fonte dele (canal apoc_hud) e corrige só a largura do fundo no próprio cliente.
+// Com o cinto (global.CINTURON, startup_scripts/cinturon.js) nada disto é desenhado: dia, horda e ameaça estão no rádio. Daqui só saem
+// os dados que ele lê. Desenhar e o cliente apagar depois fazia o painel piscar a cada golpe que mudava os efeitos.
 // Nada de variáveis do Painter ($x) nos objetos: variável que o cliente não definiu derruba o jogo ao desenhar.
 
 const HUD_OBJ = 'apoc_hud' // objetivo do scoreboard antigo (removido ao carregar o mundo)
@@ -98,6 +100,7 @@ function hudDificuldadeIM(server) {
 }
 
 function paintDay(player, day, efeitos) {
+  if (global.CINTURON) return
   player.paint({
     apoc_dia: {
       type: 'text',
@@ -125,7 +128,7 @@ function hudPaintPainel(player, lines, efeitos) {
   var w = (maior - 1) * HUD_ESCALA + 2 * HUD_MARGEM
   var h = (todas.length - 1) * lh + 8 * HUD_ESCALA + 2 * HUD_MARGEM
   var y = hudTopo(efeitos, HUD_PAINEL_DESCE)
-  player.paint({
+  if (!global.CINTURON) player.paint({
     apoc_hud_fundo: { type: 'rectangle', alignX: 'right', alignY: 'top', x: -HUD_BORDA, y: y, w: w, h: h, color: 0x4C000000, draw: 'ingame' },
     apoc_hud_titulo: {
       type: 'rectangle', alignX: 'right', alignY: 'top', x: -HUD_BORDA, y: y, w: w,
@@ -170,7 +173,7 @@ function updateHud(server) {
     var uuid = String(p.getUuid())
     var efMudou = hudEfeitosPintado[uuid] !== ef
     if (diaMudou || efMudou) paintDay(p, r.day, ef)
-    if (linhasMudaram || efMudou) hudPaintPainel(p, r.lines, ef)
+    if (linhasMudaram || (efMudou && !global.CINTURON)) hudPaintPainel(p, r.lines, ef)
     hudEfeitosPintado[uuid] = ef
   })
   hudPaintedDay = r.day

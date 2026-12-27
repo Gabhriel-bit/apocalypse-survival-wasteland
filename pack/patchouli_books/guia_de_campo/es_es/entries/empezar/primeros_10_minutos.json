@@ -11,11 +11,11 @@
     {
       "type": "patchouli:text",
       "title": "Antes de moverte",
-      "text": "$(li)1. $(l)Elige tu clase.$() La pantalla se abre sola la primera vez que entras, y nada te hace daño mientras decides. ¿Tienes dudas? Mira Clases y atributos."
+      "text": "$(li)1. $(l)Repasa tu clase.$() La elegiste en el autobús, con tus extras. Pulsa Alt + K para verla. Para cambiarla más adelante necesitas un Manual de reentrenamiento."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Abre el libro de misiones$() desde tu inventario. La primera te da 6 panes y 16 antorchas solo por leerla.$(li)3. $(l)Agáchate siempre que puedas.$() Haces 75 % menos de ruido, y te ven desde una distancia 40 % menor."
+      "text": "$(li)2. $(l)Abre el libro de misiones$() desde tu inventario. La primera te da 6 panes y 16 antorchas solo por leerla.$(li)3. $(l)Agáchate siempre que puedas.$() Haces 75 %% menos de ruido, y te ven desde una distancia 40 %% menor."
     },
     {
       "type": "patchouli:text",
@@ -27,11 +27,35 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Cómo ver una receta",
+      "text": "Aquí no hay libro de recetas. Abre el inventario y escribe en el cuadro de abajo a la derecha. Haz clic en un objeto para ver cómo se hace.$(br2)O pasa el cursor sobre algo: $(l)R$() muestra su receta y $(l)U$(), para qué sirve."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Dónde conseguir piedra",
+      "text": "$(li)$(l)Haz primero un pico de madera.$() Sin pico, la piedra se rompe y no suelta nada.$(li)$(l)Busca junto a las vías.$() El tren pasa sobre piedra.$(li)$(l)Mira las casas.$() Muchas tienen adoquín."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Para qué sirven los escombros",
+      "text": "Para construir. Tapa con ellos puertas, ventanas y huecos. Ninguna receta los usa.$(li)Los bloques piden un pico. Los montones salen a mano.$(li)Cada tamaño se junta solo con los iguales."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(li)3. $(l)Revisa una casa, no cinco.$() Abrir puertas y romper bloques hace ruido: un bloque roto se oye a 18 bloques.$(br2)$(4)¿Encontraste un arma de fuego? Todavía no dispares. Un tiro se oye a 64 bloques.$()"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)El agua va antes que la comida$()$(br2)La sed mata más rápido que el hambre, y el agua sin tratar te enferma.$(li)1. $(l)Hiérvela.$() Pon botellas de agua en un horno para purificarlas.$(li)2. $(l)Fabrica: Cantimplora.$() Hazlo en cuanto puedas. Rinde 10 tragos."
+      "text": "$(l)El agua va antes que la comida$()$(br2)La sed mata más rápido que el hambre, y el agua sin tratar te enferma.$(li)1. $(l)Hiérvela.$() Pon botellas de agua en un horno, o sobre una fogata, para purificarlas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Fabrica: Cantimplora.$() Hazlo en cuanto puedas. Rinde 10 tragos."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cuero sin animales",
+      "text": "La cantimplora lleva 1 lingote de hierro y 5 cueros. Pon carne podrida en un horno: cada una se vuelve cuero en 10 segundos. La sueltan los zombis y suele haber en las heladeras."
     },
     {
       "type": "patchouli:text",

@@ -141,7 +141,7 @@ function cineLuzEn(d, x, y, z) {
     var p = (i & 1 ? f : 1 - f) * (i & 2 ? g : 1 - g) * (i & 4 ? h : 1 - h)
     if (p < 0.001) continue
     var u = Math.min(X - 1, Math.max(0, a + (i & 1))), v = Math.min(Y - 1, Math.max(0, b + (i >> 1 & 1))), w = Math.min(Z - 1, Math.max(0, c + (i >> 2))), o = ((u * Y + v) * Z + w) * 4
-    for (var k = 0; k < 4; k++) { var q = (d.luz.charCodeAt(o + k) - 40) / 63; r[k] += q * q * p }
+    for (var k = 0; k < 4; k++) { var q = (d.luz.codePointAt(o + k) - 40) / 63; r[k] += q * q * p }
   }
   return r
 }

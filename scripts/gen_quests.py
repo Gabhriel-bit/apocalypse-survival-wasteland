@@ -7,7 +7,7 @@
 # Capítulos 9-10 (Projeto Lázaro / Paciente Zero, feature/boss-final): presos ao stage "lazaro_liberado"
 # (progressao.js) e às torres (stage torre_3); a lógica do chefe e do Último Amanhecer fica em lazaro.js.
 #
-# Tarefas:   I(item, n)  K(entidade, n)  S(stage, rótulo)  C()  ST(estrutura)  STAT(stat, n)
+# Tarefas:   I(item, n)  K(entidade, n)  S(stage, rótulo)  C(rótulo)  ST(estrutura)  STAT(stat, n)
 # Recompensas: XP(n)  IT(item, n)  TAB(tabela)  STG(stage)
 # Todo texto que o jogador vê sai em inglês (26.12.6.1; conferido por scripts/confere_ingles.py). As chaves ficam em
 # português porque são elas que geram os IDs: mudar uma chave apaga o progresso daquela quest nos mundos existentes.
@@ -74,7 +74,7 @@ GUIA = {"id": "patchouli:guide_book", "tag": '{ "patchouli:book": "patchouli:gui
 def I(item, n=1): return ('item', item, n)
 def K(ent, n=1): return ('kill', ent, n)
 def S(stage, rotulo=None): return ('stage', stage, rotulo)
-def C(): return ('check',)
+def C(rotulo): return ('check', rotulo)      # o rótulo diz o que o jogador está marcando; sem ele o mod escreve "Checkmark"
 def ST(struct): return ('structure', struct)
 def STAT(stat, n): return ('stat', stat, n)
 def XP(n): return ('xp', n)
@@ -101,7 +101,7 @@ def task_snbt(t, tid):
         tit = f'\n\t\t\t\ttitle: "{esc(t[2])}"' if t[2] else ''
         return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\tstage: "{t[1]}"{tit}\n\t\t\t\ttype: "gamestage"\n\t\t\t}}'
     if k == 'check':
-        return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\ttype: "checkmark"\n\t\t\t}}'
+        return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\ttitle: "{esc(t[1])}"\n\t\t\t\ttype: "checkmark"\n\t\t\t}}'
     if k == 'structure':
         return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\tstructure: "{t[1]}"\n\t\t\t\ttype: "structure"\n\t\t\t}}'
     if k == 'stat':
@@ -145,7 +145,7 @@ TABELAS = {
         ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2),
         ('create:electron_tube', 4, 2)]),
     'industria': ('Industrial crate', [
-        ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('immersiveengineering:plate_steel', 6, 3),
+        ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('tfmg:heavy_plate', 6, 3),
         ('immersiveengineering:component_electronic', 2, 2), ('tfmg:coal_coke', 16, 2), ('tfmg:steel_mechanism', 1, 2),
         (AMMO('tacz:308'), 20, 1), (AMMO('tacz:762x39'), 30, 1)]),
     'laboratorio': ('Laboratory crate', [
@@ -184,31 +184,31 @@ GUN_T4 = TACZ_GUN('tacz:m95', 'BOLT')
 # ---------------- 0. Dia Zero
 cap('dia_zero', '0 · Day Zero', 'minecraft:crafting_table', 'campanha', 'Survive the first week', [
     (None, [
-        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure.', [C()], [IT('minecraft:bread', 6), IT('minecraft:torch', 16), IT(GUIA)], {'forma': 'gear', 'tamanho': 1.5}),
-        ('bancada', 'First steps', 'Craft a crafting table.', [I('minecraft:crafting_table')], [XP(10)], {}),
-        ('pedra', 'Stone tools', 'A stone axe and a stone pickaxe.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
-        ('ferro', 'Iron', 'Iron is everything: tools, armor, the first machines and the tier 1 guns.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
+        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. Here is your survival plan and, in the end, the way to the cure.', [C('Got it')], [IT('minecraft:bread', 6), IT('minecraft:torch', 16), IT(GUIA)], {'forma': 'gear', 'tamanho': 1.5}),
+        ('bancada', 'First steps', 'Hit a tree or any wooden planks until they drop. Four planks make a crafting table. To see any recipe, type its name in the box at the bottom right of your inventory.', [I('minecraft:crafting_table')], [XP(10)], {}),
+        ('pedra', 'Stone tools', 'A stone axe and a stone pickaxe: six cobblestone in all. Make a wooden pickaxe first, or stone drops nothing. Look along the railway, or in the walls of old houses.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
+        ('ferro', 'Iron', 'Iron is everything: tools, armor, the first machines and the tier 1 guns. Break wrecked cars and metal furniture: they drop nuggets, and nine make an ingot. There is ore under the city too.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
         ('ferramentas', 'Iron tools', 'An iron pickaxe and an iron sword.', [I('minecraft:iron_pickaxe'), I('minecraft:iron_sword')], [XP(30)], {}),
         ('armadura', 'Iron armor', 'An iron chestplate and helmet: zombies hit harder and harder as the days go by.', [I('minecraft:iron_chestplate'), I('minecraft:iron_helmet')], [XP(40)], {}),
         ('escudo', 'Basic defense', 'A shield holds back the first horde. You can\'t sleep through the horde!', [I('minecraft:shield')], [XP(30)], {}),
         ('horda1', 'Survive the first horde', 'Hold out through the night of day 7. The task completes when day 8 dawns with you in the world.', [S('dia_8', 'Reach day 8')], [XP(150), TAB('municao_leve'), STG('cap0_ok')], {'forma': 'hexagon', 'tamanho': 1.5, 'dep': ['abrigo', 'bandagem', 'agua']}),
     ]),
     ('inicio', [
-        ('cantil', 'Canteen', 'Thirst kills faster than hunger. Craft a canteen (Legendary Survival Overhaul).', [I('legendarysurvivaloverhaul:canteen')], [XP(20)], {}),
+        ('cantil', 'Canteen', 'Thirst kills faster than hunger. A canteen takes one iron ingot and five leather. No animals around? Cook rotten flesh in a furnace: each piece turns into leather.', [I('legendarysurvivaloverhaul:canteen')], [XP(20)], {}),
         ('agua', 'Purified water', 'Raw water makes you sick. Boil water bottles in a furnace or on a campfire to purify them.', [I('legendarysurvivaloverhaul:purified_water_bottle', 4)], [XP(30), IT('legendarysurvivaloverhaul:purified_water_bottle', 4)], {}),
         ('comida', 'Real food', 'Bread: the backbone of a farm.', [I('minecraft:bread', 8)], [XP(20)], {}),
         ('purificador', 'Water purifier', 'The LSO purifier cleans water without a furnace.', [I('legendarysurvivaloverhaul:water_purifier')], [XP(50)], {'opcional': True}),
     ]),
     ('inicio', [
-        ('bandagem', 'Bandage', 'Damage is localized: each body part has its own health. Bandages stop the bleeding.', [I('legendarysurvivaloverhaul:bandage', 4)], [XP(20), IT('legendarysurvivaloverhaul:bandage', 2)], {}),
+        ('bandagem', 'Bandage', 'Damage is localized: each body part has its own health. Bandages stop the bleeding. Look in first aid boxes and bathroom mirrors, or craft them.', [I('legendarysurvivaloverhaul:bandage', 4)], [XP(20), IT('legendarysurvivaloverhaul:bandage', 2)], {}),
         ('tala', 'Splint', 'The plaster cast mends broken limbs.', [I('legendarysurvivaloverhaul:plaster', 2)], [XP(30)], {}),
         ('medkit', 'Medkit', 'The medkit heals a lot more at once.', [I('legendarysurvivaloverhaul:medkit')], [XP(60)], {}),
         ('costura', 'Sewing table', 'At the sewing table you can line your armor against cold and heat.', [I('legendarysurvivaloverhaul:sewing_table')], [XP(40)], {'opcional': True}),
     ]),
     ('ferro', [
-        ('abrigo', 'Locked shelter', 'An iron door and iron bars: zombies break through wood.', [I('minecraft:iron_door'), I('minecraft:iron_bars', 16)], [XP(40)], {}),
+        ('abrigo', 'Locked shelter', 'An iron door and iron bars: zombies break through wood. Many buildings already have iron bars. Any pickaxe takes them down.', [I('minecraft:iron_door'), I('minecraft:iron_bars', 16)], [XP(40)], {}),
         ('mochila', 'Backpack', 'A Sophisticated Backpack is a must for looting runs.', [I('sophisticatedbackpacks:backpack')], [XP(40), TAB('sobrevivencia')], {}),
-        ('cama', 'Respawn point', 'Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done.', [C()], [XP(20)], {}),
+        ('cama', 'Respawn point', 'Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done.', [C('I slept here')], [XP(20)], {}),
     ]),
 ])
 
@@ -287,7 +287,11 @@ cap('engrenagens', '2 · Cogs', 'create:cogwheel', 'campanha', 'Create: the firs
         ('ammo_storage', 'Ammo Storage', 'Iron Ammo Storage (8 blocks of iron): holds 27 types of ammo and works with hoppers and pipes. Right-click it with the Ammo Box to fill the box with its caliber; Shift + right-click empties the box into the block.', [I('tacz:ammo_storage')], [XP(60)], {'opcional': True}),
     ]),
     ('tubo', [
-        ('amuleto', 'Caution Charm', 'Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution / Noise / Light panel shows how much attention you are drawing, but it is off by default: it only shows up with the Caution Charm in a Curios Charm slot (the pack has 2; only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems.', [I('kubejs:amuleto_alerta')], [XP(60)], {}),
+        ('amuleto', 'Caution Charm', 'Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution Charm shows how much attention you are drawing. Hold it, crouch and right-click to hang it on your belt. Then hold N: its bars show your noise and your light. It also works in a Curios Charm slot (only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems.', [I('kubejs:amuleto_alerta')], [XP(60)], {}),
+    ]),
+    # sem ninguém depender dela: o comparador da receita pede quartzo, como a válvula
+    ('tubo', [
+        ('controlador', 'Put it all away', 'Storage Controller (Sophisticated Storage): place it touching chests and barrels from that mod, set side by side. Right-click it with an item to put it away. Double right-click puts away everything you carry that is already stored in one of them, so watch out: with a gun in storage, the one you carry goes in too. Regular chests and barrels do not connect.', [I('sophisticatedstorage:controller')], [XP(60)], {'opcional': True}),
     ]),
 ])
 
@@ -346,7 +350,7 @@ cap('estradas_mortas', '4 · Dead Roads', 'immersive_aircraft:biplane', 'campanh
         ('girocoptero', 'Gyrodyne', 'The gyrodyne lands on any rooftop.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
     ]),
     ('voar', [
-        ('rotor', 'Rotary wings', 'Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and IE steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house.', [I('immersiveengineering:plate_steel', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),
+        ('rotor', 'Rotary wings', 'Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house.', [I('tfmg:heavy_plate', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),
         ('dragonfly', 'Dragonfly', 'Take off in a helicopter. It lands anywhere and carries 2.', [S('helicoptero', 'Fly a helicopter')], [XP(300), TAB('apotheosis')], {'forma': 'hexagon'}),
     ]),
     ('voar', [
@@ -361,7 +365,7 @@ cap('engenharia_guerra', '5 · War Engineering', 'immersiveengineering:hammer', 
         ('coqueira', 'Coke oven', 'IE coke oven bricks (3x3x3).', [I('immersiveengineering:cokebrick', 27)], [XP(60)], {}),
         ('creosoto', 'Creosote and treated wood', 'The coke oven gives creosote; creosote treats wood.', [I('immersiveengineering:creosote_bucket'), I('immersiveengineering:treated_wood_horizontal', 16)], [XP(60)], {}),
         ('altoforno', 'Blast furnace', 'IE blast bricks (3x3x3).', [I('immersiveengineering:blastbrick', 27)], [XP(60)], {}),
-        ('chapas', 'Steel plates', 'Steel plates (hammer or press).', [I('immersiveengineering:plate_steel', 16)], [XP(60), IT('kubejs:projeto_reforcador')], {}),
+        ('chapas', 'Steel plates', 'Steel plates (hammer or press).', [I('tfmg:heavy_plate', 16)], [XP(60), IT('kubejs:projeto_reforcador')], {}),
         ('reforcado', 'Improved blast furnace', 'Reinforced blast bricks: 3 bricks + 2 steel plates + Blueprint: Reinforced Blast Furnace (not consumed) = 3. The improved blast furnace takes 27.', [I('immersiveengineering:blastbrick_reinforced', 27)], [XP(150)], {}),
         ('componentes', 'Components', 'Iron, steel and electronic components.', [I('immersiveengineering:component_iron', 4), I('immersiveengineering:component_steel', 8), I('immersiveengineering:component_electronic', 4)], [XP(100), TAB('industria')], {}),
         ('cano', 'Gun barrel', 'IE gun parts: barrel, hammer and drum.', [I('immersiveengineering:gunpart_barrel'), I('immersiveengineering:gunpart_hammer'), I('immersiveengineering:gunpart_drum')], [XP(120)], {}),
@@ -600,14 +604,14 @@ cap('paciente_zero', '10 · Patient Zero', 'kubejs:amostra_mae', 'campanha', 'La
 # ---------------- Referência
 cap('referencia', 'Survival Manual', 'minecraft:book', 'referencia', 'How the pack works (check them off for XP)', [
     (None, [
-        ('dias', 'Days and hordes', 'A game day lasts 20 minutes (13 if you sleep at night). The horde comes every 7 days at midnight, grows by 8 zombies a week until day 125 and then by 4 a week up to 300 on day 370; never more than 250 alive at once. The panel on the right shows the day, the next horde, the zombie bonus and the world tier.', [C()], [XP(20)], {}),
-        ('curva', 'Difficulty', 'Every zombie that spawns gains health, damage and armor from the day: until day 150, +10% health and +5% damage every 10 days; after that, +4% and +2% every 10 days until day 400 (+250% health, +125% damage, +12 armor). Champions elites get more common and stronger with the days (up to 30% on day 300). Floor per chapter: after chapter 2, zombies spawn at least as strong as on day 20; 3 = day 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.', [C()], [XP(20)], {}),
-        ('tier', 'World tier', 'The Apotheosis tier (luck for affixes, gems and bosses) is the higher of the tier from the days (30, 90, 180, 300) and the tier from this book (chapters 3, 5, 7 and 8 completed by any player). If you rush the tech, you face a high tier sooner.', [C()], [XP(20)], {}),
-        ('armas', 'Gun tiers', 'T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier.', [C()], [XP(20)], {}),
-        ('projetos', 'Blueprints', 'Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2).', [C()], [XP(20)], {}),
-        ('mobs', 'Zombies only', 'In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse.', [C()], [XP(20)], {}),
-        ('clima', 'Weather and seasons', 'Each season lasts 21 days: three hordes. It changes the temperature and the harvest. Rain soaks and chills you, but zombies hear 25% less, and 45% less in a thunderstorm. In winter it snows. Tornadoes are rare and do not rip up blocks.', [C()], [XP(20)], {}),
-        ('furtividade', 'Noise and light', 'Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. The Caution / Noise / Light panel is off by default: it only shows up with the Caution Charm equipped in the Curios Charm slot (chapter 2).', [C()], [XP(20)], {}),
+        ('dias', 'Days and hordes', 'A game day lasts 20 minutes (13 if you sleep at night). The horde comes every 7 days at midnight, grows by 8 zombies a week until day 125 and then by 4 a week up to 300 on day 370; never more than 250 alive at once. The panel on the right shows the day, the next horde, the zombie bonus and the world tier.', [C('Read')], [XP(20)], {}),
+        ('curva', 'Difficulty', 'Every zombie that spawns gains health, damage and armor from the day: until day 150, +10% health and +5% damage every 10 days; after that, +4% and +2% every 10 days until day 400 (+250% health, +125% damage, +12 armor). Champions elites get more common and stronger with the days (up to 30% on day 300). Floor per chapter: after chapter 2, zombies spawn at least as strong as on day 20; 3 = day 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.', [C('Read')], [XP(20)], {}),
+        ('tier', 'World tier', 'The Apotheosis tier (luck for affixes, gems and bosses) is the higher of the tier from the days (30, 90, 180, 300) and the tier from this book (chapters 3, 5, 7 and 8 completed by any player). If you rush the tech, you face a high tier sooner.', [C('Read')], [XP(20)], {}),
+        ('armas', 'Gun tiers', 'T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier.', [C('Read')], [XP(20)], {}),
+        ('projetos', 'Blueprints', 'Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2).', [C('Read')], [XP(20)], {}),
+        ('mobs', 'Zombies only', 'In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse.', [C('Read')], [XP(20)], {}),
+        ('clima', 'Weather and seasons', 'Each season lasts 21 days: three hordes. It changes the temperature and the harvest. Rain soaks and chills you, but zombies hear 25% less, and 45% less in a thunderstorm. In winter it snows. Tornadoes are rare and do not rip up blocks.', [C('Read')], [XP(20)], {}),
+        ('furtividade', 'Noise and light', 'Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. With the Caution Charm on your belt (chapter 2), hold N to see your noise and your light.', [C('Read')], [XP(20)], {}),
     ]),
 ])
 
@@ -621,11 +625,11 @@ cap('mineracao_infinita', 'Infinite Mining', 'create:crushing_wheel', 'referenci
         ('t2', 'Modifier: block of brass', 'Block of brass underneath: + deepslate. Deepslate in the crushing wheels = Deep Gravel; washed, it gives redstone, coal, lapis and crushed iron, copper and zinc ore.', [I('kubejs:cascalho_profundo', 64)], [XP(150)], dict(OPC, dep=['engrenagens/latao'])),
         ('t3', 'Modifier: block of steel (TFMG)', 'TFMG block of steel underneath: + calcite. Calcite in the crushing wheels = Limestone Dust; washed, it gives crushed bauxite, lead, nickel, aluminum and lithium.', [I('kubejs:po_calcario', 64)], [XP(200)], dict(OPC, dep=['aco_petroleo/aco'])),
         ('t4', 'Modifier: block of steel (IE)', 'Immersive Engineering block of steel underneath: + blackstone. Blackstone in the crushing wheels = Black Sand; washed, it gives glowstone, certus, quartz and crushed tin, silver and gold.', [I('kubejs:areia_negra', 64)], [XP(250)], dict(OPC, dep=['engenharia_guerra/chapas'])),
-        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + end stone. End stone in the crushing wheels = End Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
+        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + pale stone. Pale stone in the crushing wheels = Pale Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
         ('sem_fim', 'Endless mine', 'A diamond out of the washing. From now on, your base never has to go out mining again.', [I('minecraft:diamond')], [XP(500), TAB('industria')], dict(OPC, forma='hexagon', tamanho=1.25)),
     ]),
     ('lavagem', [
-        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with soul soil underneath (or the modifier of the tier instead of the soul soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
+        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with dark soil underneath (or the modifier of the tier instead of the dark soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
         ('lavagem2', 'Second washing', 'Crushed ore washed again becomes nuggets; it can also go in the furnace or in Mekanism.', [I('create:crushed_raw_iron', 16)], [XP(80)], OPC),
     ]),
 ])

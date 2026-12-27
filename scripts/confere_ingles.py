@@ -54,20 +54,26 @@ def le(p):
         return f.read()
 
 
+LOG = re.compile(r'console\.\w+\(|\b(?:cls|cc)\w*Erro\(')              # clsErro, clsStErro, clsBotaoErro e ccErro (classes*.js) só escrevem no log
+
+
 def do_js(t):
+    # linha, até onde já se contou e se a linha atual já chamou o log: cada letra se olha uma vez só, e um arquivo de dados numa linha enorme não custa minutos
+    n, visto, log = 1, 0, False
     for m in TOKEN.finditer(t):
+        novas = t.count('\n', visto, m.start())
+        ini = t.rfind('\n', visto, m.start()) + 1 if novas else visto
+        n, log, visto = n + novas, bool(LOG.search(t, ini, m.start())) or log and not novas, m.start()
         s = m.group(0)
         if s[0] == '/':
             continue
-        ini = t.rfind('\n', 0, m.start()) + 1
-        # clsErro, clsStErro, clsBotaoErro e ccErro (classes*.js) só escrevem no log
-        if re.search(r'console\.\w+\(|\b(?:cls|cc)\w*Erro\(', t[ini:m.start()]) or ID.fullmatch(s[1:-1]):
+        if log or ID.fullmatch(s[1:-1]):
             continue
         if re.fullmatch(r'\w+\([\w.$,]*\)', s[1:-1]):
             continue  # método Java com assinatura: obj['metodo(tipo,tipo)'](...)
         if re.match(r'\s*:(?!:)', t[m.end():m.end() + 3]) and re.fullmatch(r'\w+', s[1:-1]):
             continue  # chave de objeto
-        yield t.count('\n', 0, m.start()) + 1, s[1:-1]
+        yield n, s[1:-1]
 
 
 def do_snbt(t):

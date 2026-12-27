@@ -37,11 +37,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Prototype Vaccine.$() Ya avanzado el juego. Te protege 20 minutos.$(br2)$(2)¿Dudas de un objeto? Si al pasar el cursor dice $(l)Cures infection$()$(2), sirve.$()"
+      "text": "$(li)$(l)Vacuna prototipo.$() Ya avanzado el juego. Te protege 20 minutos.$(br2)$(2)¿Dudas de un objeto? Si al pasar el cursor dice $(l)Cura la infección$()$(2), sirve.$()"
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Cada cura hace que la próxima infección sea un poco más rápida: 5 % menos de tiempo por etapa. La mejor cura sigue siendo que no te peguen.$()"
+      "text": "$(4)Cada cura hace que la próxima infección sea un poco más rápida: 5 %% menos de tiempo por etapa. La mejor cura sigue siendo que no te peguen.$()"
     },
     {
       "type": "patchouli:text",
@@ -49,7 +49,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Baja tus probabilidades$()$(br2)Tú ya resistes 25 % sin nada puesto. La armadura suma, y cuanto mejor es, más suma."
+      "text": "$(l)Baja tus probabilidades$()$(br2)Tú ya resistes 25 %% sin nada puesto. La armadura suma, y cuanto mejor es, más suma."
     },
     {
       "type": "patchouli:text",

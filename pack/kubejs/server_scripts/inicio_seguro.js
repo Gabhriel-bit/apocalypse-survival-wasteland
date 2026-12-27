@@ -51,6 +51,7 @@ ServerEvents.loaded(event => {
   isInicio(event.server); isUnaTorre(event.server.overworld())
 })
 function isInicio(server) {
+  try { if (global.vallePlazaLimpia) global.vallePlazaLimpia(server, true) } catch (e) { console.error('[Apocalypse] plaza trees: ' + e) }       // antes de buscar: en una selva los árboles tapan la plaza y el punto se iba a otro lado, o quedaba entre las hojas
   try {
     var lv = server.overworld(), p = lv.getSharedSpawnPos(), a = [Number(p.getX()), Number(p.getZ())], q = isBusca(isMundo(lv), a[0], a[1], IS.R)
     if (!q) { console.warn('[Apocalypse] No safe ground near the start; the game keeps its own'); return }

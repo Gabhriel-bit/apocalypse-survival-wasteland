@@ -16,6 +16,7 @@
 			]
 			tasks: [{
 				id: "3422E1D616713454"
+				title: "{apocalypse.quest.referencia.dias.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.dias.title}"
@@ -31,6 +32,7 @@
 			]
 			tasks: [{
 				id: "4ACF1041077C73CE"
+				title: "{apocalypse.quest.referencia.curva.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.curva.title}"
@@ -46,6 +48,7 @@
 			]
 			tasks: [{
 				id: "7E94344DD9A1DACD"
+				title: "{apocalypse.quest.referencia.tier.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.tier.title}"
@@ -61,6 +64,7 @@
 			]
 			tasks: [{
 				id: "210AB59191F24DD6"
+				title: "{apocalypse.quest.referencia.armas.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.armas.title}"
@@ -76,6 +80,7 @@
 			]
 			tasks: [{
 				id: "44A1171F12ADD894"
+				title: "{apocalypse.quest.referencia.projetos.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.projetos.title}"
@@ -91,6 +96,7 @@
 			]
 			tasks: [{
 				id: "0EF2D2621EBBA0E7"
+				title: "{apocalypse.quest.referencia.mobs.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.mobs.title}"
@@ -106,6 +112,7 @@
 			]
 			tasks: [{
 				id: "63D50FE38CD4313D"
+				title: "{apocalypse.quest.referencia.clima.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.clima.title}"
@@ -121,6 +128,7 @@
 			]
 			tasks: [{
 				id: "141CFE08A57E501F"
+				title: "{apocalypse.quest.referencia.furtividade.task1}"
 				type: "checkmark"
 			}]
 			title: "{apocalypse.quest.referencia.furtividade.title}"

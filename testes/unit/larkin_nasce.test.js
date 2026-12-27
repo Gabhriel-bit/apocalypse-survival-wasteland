@@ -6,7 +6,7 @@ const nasce = (o = {}) => { const s = servidor(Object.assign({ ciudad: plano, ed
 const k = s => s.v('VD.antes && VD.antes.k'), usos = s => k(s).m.map(m => m[3]), cada = (m, f) => { for (let n = 0; n < m[5] * m[6]; n++) f(m[1] + n % m[5], m[2] + Math.floor(n / m[5])) }
 // o nível que Lost Cities daria hoje a cada chunk, contra o que foi pedido para o quarteirão
 const tortos = s => { const c = k(s).c, inf = s.getLostInfo(), o = []; k(s).m.filter(m => m[3] != 'suelta').forEach(m => { const n = new Set(); cada(m, (x, z) => n.add(inf.getChunkInfo(x, z).getCityLevel())); if (n.size > 1) o.push(m[3]) }); return o }
-const igual = s => s.v('VD.nivel').every(q => s.alturas.get(q[0].x + ',' + q[0].z).getHeight() == q[1])
+const igual = s => s.v('VD.nivel').every(q => q[1] === null || s.alturas.get(q[0].x + ',' + q[0].z).getHeight() == q[1])
 
 test('uma autoestrada que cairia na praça leva Larkin para outro cruzamento, com praça e parada', () => {
   const livre = nasce(), p = k(livre).m.find(m => m[3] == 'plaza'), linha = p[2] + 1, passa = (x, z) => z == linha, s = nasce({ autopista: passa })

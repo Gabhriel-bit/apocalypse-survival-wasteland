@@ -1,5 +1,5 @@
 // Cinto: o painel de dias sai da tela e a ameaça vai para o rádio. Só cliente.
-// O servidor continua desenhando e mandando os dados (hud_dias.js); aqui o desenho é retirado. Sem global.CINTURON volta tudo.
+// O servidor manda os dados e, com o cinto, não desenha (hud_dias.js); aqui sai o que um servidor de versão anterior ainda desenhe. Sem global.CINTURON volta tudo.
 const CINC_NOMES = ['apoc_dia', 'apoc_hud', 'apoc_hud_fundo', 'apoc_hud_titulo']
 const CINC = { t: 0, avisou: false }
 

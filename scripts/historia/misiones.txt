@@ -1,4 +1,5 @@
 # paso | título en | es | pt | qué hacer en | es | pt
+apocalypse.quest.historia.title|The Seventh Night|La séptima noche|A sétima noite
 a1_turno|One More Shift|Un turno más|Mais um turno|Night 1, at the relay desk. You remember this part.|Noche 1, en el puesto de la caseta. Esta parte la recuerdas.|Noite 1, na mesa da cabine. Dessa parte você lembra.
 a1_june|Slow|Despacio|Devagar|Talk to June at the relay hut in Larkin, before midnight.|Habla con June en la caseta de Larkin, antes de la medianoche.|Fale com a June na cabine de Larkin, antes da meia-noite.
 a1_odell|The Man by the Bus|El del autobús|O homem do ônibus|Talk to Odell, next to the bus.|Habla con Odell, junto al autobús.|Fale com o Odell, perto do ônibus.

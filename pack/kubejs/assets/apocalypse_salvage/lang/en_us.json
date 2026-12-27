@@ -1,0 +1,14 @@
+{
+ "apocalypse.salvage.doing": "Taking it apart",
+ "apocalypse.salvage.moving": "Unbolting it",
+ "apocalypse.salvage.stopped": "You left it half done.",
+ "apocalypse.salvage.owned": "That's not yours to break.",
+ "apocalypse.salvage.story": "Leave this place as it is.",
+ "apocalypse.salvage.cut": "You cut yourself.",
+ "apocalypse.salvage.need.palanca": "Needs a crowbar.",
+ "apocalypse.salvage.need.sierra": "Needs an axe or a saw.",
+ "apocalypse.salvage.need.tijera": "Needs scissors.",
+ "apocalypse.salvage.need.destornillador": "Needs a screwdriver.",
+ "apocalypse.salvage.need.martillo": "Needs a hammer.",
+ "apocalypse.salvage.need.llave": "Needs a wrench."
+}

@@ -12,8 +12,8 @@ import sys
 import zipfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-JS = "const H=require(process.argv[1]),r=[];for(const l of Object.values(H.lugares)){if(!l.obra)continue;const p=[];for(const m of Object.values(H.marcas))if(m.lugar==l.id)p.push([m.id,m.en||null,0]);" \
-     "for(const q of Object.values(H.personas))q.esta.forEach(e=>{if(e.lugar==l.id)p.push([q.id,e.en||null,1])});r.push({id:l.id,obra:l.obra,p})}console.log(JSON.stringify(r))"
+JS = "const H=require(process.argv[1]),r=[];for(const l of Object.values(H.lugares)){if(!l.obra)continue;const p=[];for(const m of Object.values(H.marcas))if(m.lugar==l.id)p.push([m.id,m.en_obra||m.en||null,0]);" \
+     "for(const q of Object.values(H.personas))q.esta.forEach(e=>{if(e.lugar==l.id)p.push([q.id,e.en_obra||e.en||null,1])});r.push({id:l.id,obra:l.obra,p})}console.log(JSON.stringify(r))"
 BLANDO = ('air', 'vine', 'carpet', 'torch', 'lever', 'button', 'door', 'sign', 'fern', 'void', 'pressure', 'rail')
 
 

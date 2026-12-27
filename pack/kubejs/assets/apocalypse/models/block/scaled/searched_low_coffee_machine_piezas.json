@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/claro"},"transform":{"origin":"corner","translation":[0.199,-0.25,0.259],"scale":[0.602,0.5,0.482]},"children":{"a":{"parent":"apocalypse:block/searched/coffee_machine"}}}
