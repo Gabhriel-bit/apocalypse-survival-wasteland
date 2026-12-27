@@ -20,11 +20,11 @@ test('a fachada tem volume: cornija que sai da parede e desce em degrau', () => 
 })
 test('nenhuma peça passa da altura que o mapa conhece', () => { for (const id in PECAS) as.ok(Math.max(...[...PECAS[id].keys()].map(k => Number(k.split(',')[1]))) < 48, id) })
 test('o material principal da fachada não sai quase todo muito gasto', () => {
-  // regressão: 85 % do tijolo do hotel e 81 % da pedra da delegacia saíam no grau 3, o mais escuro
+  // regressão: 85 % do tijolo do hotel e 81 % da pedra da delegacia saíam no grau 3, o mais escuro; na volta, 91 % do tijolo do hotel ficou no grau 1. No hotel conta só de x = 17 em diante: antes disso é a loja vizinha, no mesmo lote
   for (const [id, mat] of [['larkin_hotel_0_3n', 'ruin_brick'], ['larkin_hotel_0_3n', 'hospital_front'], ['larkin_comisaria_0_3n', 'ruin_brick'], ['larkin_comisaria_0_3n', 'hospital_front'], ['pueblo_tienda_0_3', 'ruin_stucco']]) {
-    const b = PECAS[id], n = [0, 0, 0]
-    for (const [k, q] of b) { const m = new RegExp(mat + '_([123])').exec(q.block || ''); if (!m) continue; const [x, y, z] = k.split(',').map(Number); if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => !b.has([x + a, y, z + c].join()))) n[m[1] - 1]++ }
-    const t = n[0] + n[1] + n[2]; as.ok(t > 100 && n[2] / t < .35 && n[0] / t > .25, `${id} ${mat}: ${n}`)
+    const b = PECAS[id], n = [0, 0, 0], x0 = id == 'larkin_hotel_0_3n' ? 17 : 0
+    for (const [k, q] of b) { const m = new RegExp(mat + '_([123])').exec(q.block || ''); if (!m) continue; const [x, y, z] = k.split(',').map(Number); if (x >= x0 && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, c]) => !b.has([x + a, y, z + c].join()))) n[m[1] - 1]++ }
+    const t = n[0] + n[1] + n[2]; as.ok(t > 100 && n[2] / t < .35 && n[1] / t > .12 && n[0] / t > .25 && n[0] / t < .8, `${id} ${mat}: ${n}`)
   }
 })
 test('a mureta do hotel não tapa a caixa d\'água', () => {
