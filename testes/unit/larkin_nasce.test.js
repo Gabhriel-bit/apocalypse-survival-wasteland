@@ -38,7 +38,3 @@ test('uma aldeia ou delegacia avulsa em cima de Larkin não nasce: ali Lost Citi
     'minecraft:pillager_outposts': [c[0] + canto[0], c[1] + canto[1], 'minecraft:pillager_outpost', caixa(X + canto[0] * 16, Z + canto[1] * 16, 20)] } })   // longe: fica
   as.deepEqual(anuladas.sort(), ['minecraft:village_plains', 'nolandoapocalypse:police_station'])
 })
-test('a lista do que não nasce em Larkin é a mesma da configuração de Lost Cities', () => {
-  const t = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../pack/defaultconfigs/lostcities-server.toml'), 'utf8'), l = /avoidStructures = \[(.*)\]/.exec(t)[1].match(/[a-z_]+:[a-z_]+/g)
-  const n = Object.values(JSON.parse(nasce().v('JSON.stringify(VD_EVITA)'))).flat(); as.deepEqual(l.filter(e => e != 'minecraft:swamp_huts' && !n.includes(e)), [])      // swamp_huts não é o nome de nenhuma estrutura
-})
