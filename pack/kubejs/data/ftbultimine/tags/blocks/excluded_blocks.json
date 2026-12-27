@@ -62,6 +62,22 @@
    "required": false
   },
   {
+   "id": "apocalypse:searched_discardgreencar_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_discardkhakicar_1",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_discardkhakicar_2",
+   "required": false
+  },
+  {
+   "id": "apocalypse:searched_discardwhitecar_1",
+   "required": false
+  },
+  {
    "id": "apocalypse:searched_electricoven",
    "required": false
   },
