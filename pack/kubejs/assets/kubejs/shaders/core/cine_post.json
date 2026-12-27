@@ -1,0 +1,81 @@
+{
+ "blend": {
+  "func": "add",
+  "srcrgb": "one",
+  "dstrgb": "zero"
+ },
+ "vertex": "kubejs:cine_post",
+ "fragment": "kubejs:cine_post",
+ "attributes": [
+  "Position",
+  "UV0"
+ ],
+ "samplers": [
+  {
+   "name": "Escena"
+  },
+  {
+   "name": "Mundo"
+  },
+  {
+   "name": "Hud"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "Pant",
+   "type": "float",
+   "count": 4,
+   "values": [
+    1.0,
+    1.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Acab",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Ojos",
+   "type": "float",
+   "count": 4,
+   "values": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Mezc",
+   "type": "float",
+   "count": 4,
+   "values": [
+    1.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Papel",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}
