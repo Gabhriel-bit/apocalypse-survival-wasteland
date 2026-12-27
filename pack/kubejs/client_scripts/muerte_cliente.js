@@ -13,7 +13,7 @@ NetworkEvents.dataReceived('apoc_muerte', event => {
   var d = event.data, a = String(d.getString('a')), v = Boolean(d.getBoolean('v'))
   MTC.antes = {}
   if (a == 'caido') { MTC.caido = v; Client.player.setForcedPose(v ? MTC_Pose.SWIMMING : null) }
-  else if (a == 'garra') { MTC.garra = v; if (v && Client.screen != null) Client.player.closeContainer() }
+  else if (a == 'garra') { MTC.garra = v; if (v && Client.screen != null) Client.player.closeMenu() }
 })
 ClientEvents.loggedOut(event => { MTC.caido = false; MTC.garra = false })
 ClientEvents.tick(event => {

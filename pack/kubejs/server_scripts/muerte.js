@@ -47,8 +47,8 @@ function mtMomentos(p) { var s = String(p.persistentData.getString('apoc_caidas'
 function mtTumba(p, fuente, ticks) {
   var u = mtU(p), ahora = mtAgora(p.server), l = MTR.recientes(mtMomentos(p), ahora)
   l.push(ahora); p.persistentData.putString('apoc_caidas', l.join(','))
-  p.setHealth(2); p.clearFire(); if (p.isPassenger()) p.stopRiding()
-  p.closeContainer()
+  p.setHealth(2); p.extinguish(); if (p.isPassenger()) p.stopRiding()
+  p.closeMenu()
   mtAlPiso(p, fuente, ticks, ticks)
   var g = mtGrupo(p), pie = g.filter(mtDePie)
   g.forEach(q => q.tell(mtTx1(p.stages.has('cap6_ok') ? 'down.mate_bearers' : 'down.mate', p.username)))
@@ -183,7 +183,7 @@ function mtAgarra(p, z) {
   var u = mtU(p), g = MT.garras[u], m = MTR.MODO[mtModo(p.server)]
   if (g) { g.z.push(z); g.precisa = MTR.DOS.precisa; g.fim = Math.max(g.fim, g.ini + MTR.DOS.dura); return }
   MT.garras[u] = { p: p, z: [z], ini: MT.tick, fim: MT.tick + m.dura, precisa: m.precisa, toques: 0, ult: -9, mantiene: false, x: Number(p.getX()), y: Number(p.getY()), zz: Number(p.getZ()), fuera: false }
-  p.closeContainer(); p.modifyAttribute('minecraft:generic.movement_speed', 'apoc_garra', -1, 'multiply_total')
+  p.closeMenu(); p.modifyAttribute('minecraft:generic.movement_speed', 'apoc_garra', -1, 'multiply_total')
   mtManda(p, 'garra', true); mtTitulo(p, mtTx('grab.you').red(), mtTx1('grab.free', Text.keybind('key.jump')))
   mtGrupo(p).forEach(q => mtDebajo(q, mtTx1('grab.mate', p.username).red()))
 }
