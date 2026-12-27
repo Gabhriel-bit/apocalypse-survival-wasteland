@@ -51,7 +51,7 @@ function aerDibujo(ctx) {
       m_7392_: function (e, yaw, pt, pose, buf, luz) {
         pose.pushPose()
         pose.scale(k, k, k)
-        try { orig.render(e, yaw, pt, pose, buf, luz) } catch (err) { if (!AER.erro) { AER.erro = true; console.error('[Apocalypse] aeronaves: dibujo: ' + err) } }
+        try { orig.render(e, yaw, pt, pose, buf, luz) } catch (err) { if (!AER.erro) { AER.erro = true; console.warn('[Apocalypse] aeronaves: dibujo: ' + err) } }
         pose.popPose()
       },
       m_5478_: function (e) { return orig.getTextureLocation(e) },
@@ -64,6 +64,6 @@ function aerDibujo(ctx) {
 }
 
 if (Platform.isLoaded('civilian_aviation') && Platform.isLoaded('immersive_aircraft')) {
-  ForgeEvents.onEvent('net.minecraftforge.event.TagsUpdatedEvent', function (event) { try { aerDatos() } catch (e) { console.error('[Apocalypse] aeronaves: datos: ' + e) } })
-  if (Platform.isClientEnvironment()) ForgeModEvents.onEvent('net.minecraftforge.client.event.EntityRenderersEvent$AddLayers', function (event) { try { aerDibujo(event.getContext()) } catch (e) { console.error('[Apocalypse] aeronaves: dibujante: ' + e) } })
+  ForgeEvents.onEvent('net.minecraftforge.event.TagsUpdatedEvent', function (event) { try { aerDatos() } catch (e) { console.warn('[Apocalypse] aeronaves: datos: ' + e) } })
+  if (Platform.isClientEnvironment()) ForgeModEvents.onEvent('net.minecraftforge.client.event.EntityRenderersEvent$AddLayers', function (event) { try { aerDibujo(event.getContext()) } catch (e) { console.warn('[Apocalypse] aeronaves: dibujante: ' + e) } })
 }

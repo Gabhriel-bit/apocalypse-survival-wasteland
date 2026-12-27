@@ -4,7 +4,7 @@ const P = path.join(__dirname, '../../pack/kubejs'), le = f => fs.readFileSync(p
 function carrega(fs_, java) {
   const log = [], ev = {}, on = (n, f) => { (ev[n] = ev[n] || []).push(f) }, item = (id, nbt) => ({ id, nbt }), receitas = []
   const recipes = { shaped: (r, p, k) => ({ id: i => receitas.push({ r, p, k, i }) }) }
-  const c = vm.createContext({ Math, Object, Number, String, console: { info() {}, error: e => log.push(e) }, Platform: { isLoaded: () => true, isClientEnvironment: () => false }, Java: { loadClass: n => java[n] || function () {} },
+  const c = vm.createContext({ Math, Object, Number, String, console: { info() {}, warn: e => log.push(e), error: e => log.push(e) }, Platform: { isLoaded: () => true, isClientEnvironment: () => false }, Java: { loadClass: n => java[n] || function () {} },
     ForgeEvents: { onEvent: on }, ForgeModEvents: { onEvent: on }, StartupEvents: { registry() {} }, ServerEvents: { recipes: f => f(recipes) }, Item: { of: item } })
   c.global = {}; fs_.forEach(f => vm.runInContext(le(f), c)); return { c, G: c.global, log, receitas, dispara: n => (ev[n] || []).forEach(f => f({})) }
 }
@@ -38,3 +38,7 @@ test('a moto tem receita nas sete cores, sem repetir nenhuma', () => {
   assert.deepEqual(r.map(x => typeof x.r === 'string' ? '' : x.r.nbt.match(/"(\d)"/)[1]).sort(), ['', '2', '3', '4', '5', '6', '7'])
 })
 test('nomes nos três idiomas com as mesmas chaves', () => { const k = l => Object.keys(JSON.parse(le(`assets/apocalypse_vehiculos/lang/${l}.json`))).sort(); assert.deepEqual(k('es_es'), k('en_us')); assert.deepEqual(k('pt_br'), k('en_us')) })
+test('no arranque ninguém chama console.error nem o getTag dos itens', () => {
+  // um console.error no arranque impede o jogo de abrir; e o KubeJS troca o nome de ItemStack.getTag para getNbt
+  for (const f of ['vehiculos_instalados.js', 'vehiculos_trompa.js', 'vehiculos_moto.js', 'aeronaves_escala.js']) { const t = le('startup_scripts/' + f); assert.ok(!/console\.error/.test(t), f); assert.ok(!/\.getTag\(/.test(t), f) }
+})

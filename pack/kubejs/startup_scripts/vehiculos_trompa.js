@@ -45,5 +45,5 @@ if (Platform.isLoaded('car')) ForgeEvents.onEvent('net.minecraftforge.event.Tick
   try {
     var v = event.player.getVehicle()
     if (v != null && v.getPartInventory && String(v.getControllingPassenger()) == String(event.player)) vtrFrena(v)
-  } catch (e) { VTR.roto = true; console.error('[Apocalypse] vehiculos, trompa contra la pared: ' + e) }
+  } catch (e) { VTR.roto = true; console.warn('[Apocalypse] vehiculos, trompa contra la pared: ' + e) }
 })

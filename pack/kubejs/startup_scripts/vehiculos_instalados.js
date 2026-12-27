@@ -51,7 +51,7 @@ function veiHornea(id, cor) {
 // Un objeto de adentro del auto -> [clave de la tabla, color de Doomsday, tinte] o null si no es una carroceria que cambiemos
 function veiColor(pila) {
   var id = String(pila.getItem().id), m = /^car:(.+)_(suv|sport|transporter)_body$/.exec(id), T, c
-  if (id == 'kubejs:motorcycle_frame') { T = pila.getTag(); return ['car:moto', T == null ? '' : String(T.getString('cor')), null] }
+  if (id == 'kubejs:motorcycle_frame') { T = pila.getNbt(); return ['car:moto', T == null ? '' : String(T.getString('cor')), null] }
   if (m == null) return null
   T = global.VEHICULOS_INSTALADOS['car:' + m[2]]; c = T.colores[m[1]]
   return c === undefined ? null : typeof c == 'string' ? ['car:' + m[2], c, null] : ['car:' + m[2], c[0], c]
@@ -60,7 +60,7 @@ function veiColor(pila) {
 // Nuestro dibujo fallo: se apaga, avisa una vez y cada auto recupera el del mod. Sin esto quedarian invisibles
 function veiFalla(que, e) {
   VEI.roto = true; VEI.dentro = false
-  console.error('[Apocalypse] vehiculos instalados' + que + ': ' + e)
+  console.warn('[Apocalypse] vehiculos instalados' + que + ': ' + e)
   if (VEI.viejos != null) VEI.viejos.forEach(function (ent, lista) { if (ent.getModels().isEmpty()) ent.getModels().addAll(lista) })
   VEI.viejos = null
 }
