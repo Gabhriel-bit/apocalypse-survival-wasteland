@@ -8564,6 +8564,12 @@
     {
       "char": "啣",
       "block": "apocalypse:power_pole_fallen_5[facing=north]"
-    }
+    },
+    {"char": "ꀀ", "block": "immersiveengineering:steel_post[horizontal_offset=none,post_slave=0]"},
+    {"char": "ꀁ", "block": "immersiveengineering:steel_post[horizontal_offset=none,post_slave=1]"},
+    {"char": "ꀂ", "block": "immersiveengineering:steel_post[horizontal_offset=none,post_slave=2]"},
+    {"char": "ꀃ", "block": "immersiveengineering:steel_post[horizontal_offset=none,post_slave=3]"},
+    {"char": "ꀄ", "block": "doomsday_decoration:pole[axis=z,waterlogged=false]"},
+    {"char": "ꀅ", "block": "doomsday_decoration:pole[axis=x,waterlogged=false]"}
   ]
 }
