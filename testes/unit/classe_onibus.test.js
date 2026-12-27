@@ -108,3 +108,7 @@ describe('a classe se escolhe só no ônibus', () => {
     const p = entra('a'); passa(12); assert.ok(onibus(p) >= 1, 'o cliente nunca avisou'); for (const m of ['corta', 'error', 'tarde', 'limite']) { const n = onibus(p); manda(p, CINE, { a: 'fim', modo: m }); passa(3); assert.ok(onibus(p) > n, m) } assert.equal(velha(p), 0)
   })
 })
+test('REGRESSÃO: ninguém pede uma estatística com o nome em texto (dá erro no KubeJS e travava as suítes do servidor)', () => {
+  const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..'), f = ['pack/kubejs/server_scripts', 'pack/kubejs/startup_scripts', 'testes/integracao/kubejs/server_scripts'].flatMap(d => fs.readdirSync(path.join(R, d)).filter(n => n.endsWith('.js')).map(n => d + '/' + n))
+  assert.ok(f.length > 100); assert.deepEqual(f.filter(n => /\.stats\.(get|set|add)\(\s*['"`]/.test(fs.readFileSync(path.join(R, n), 'utf8'))), [])
+})

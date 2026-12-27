@@ -1,6 +1,8 @@
 // Integração: a classe e os 3 pontos se escolhem uma vez só, dentro do ônibus. Jogadores conectados sem classe, com classes.js de verdade.
 // Rodar: roda.py --raiz <worktree> --suites cine,onibus   (usa as funções ic* de zz_int_75_cine.js)
 
+const ON_Stats = Java.loadClass('net.minecraft.stats.Stats')
+
 intSuite('onibus', c => {
   var X = 500, Y = 200, Z = 500, L = c.level, S = c.server, D = 'minecraft:', C = X - 24, K = Z - 24
   // como intBot, mas sem escolher a classe por ele
@@ -23,7 +25,9 @@ intSuite('onibus', c => {
       intDia(S, 0, 1000)
       intLimpa(L, X, Y, Z, 34)
       S.persistentData.remove(CLAR.PD)
+      // sem Larkin até a suíte construir a sua: nem o mapa do vale nem a reserva de quando o mundo nasceu
       c.v.valle = global.valleLugares; global.valleLugares = null
+      c.v.antes = VD.antes; VD.antes = null
       c.v.a = entra('BotNovoA', 0); c.v.b = entra('BotNovoB', 4)
       c.ok('entram sem classe', clsClasse(c.v.a) == '' && clsClasse(c.v.b) == '')
       c.ok('os dois esperam o ônibus', global.cineFalta(c.v.a) && global.cineFalta(c.v.b))
@@ -95,7 +99,8 @@ intSuite('onibus', c => {
       c.v.v = intBot(S, 'BotVelho', X, Y, Z)       // já tem classe
       icManda(c.v.v, { a: 'listo' })
       c.v.s = entra('BotSemClasse', 4)             // jogava antes, sem classe
-      c.v.s.stats.set('minecraft:play_time', 90000)
+      // com o nome em texto o KubeJS cria outro ResourceLocation, e o Minecraft procura a estatística pelo próprio objeto: dá erro e trava a suíte
+      c.v.s.stats.set(ON_Stats.CUSTOM.get(ON_Stats.PLAY_TIME), 90000)
       c.igual('já jogou bastante', Number(c.v.s.stats.getPlayTime()), 90000)
       icManda(c.v.s, { a: 'listo' })
     }],
@@ -124,7 +129,7 @@ intSuite('onibus', c => {
       c.ok('sem jogadores não sobra nenhuma cena', Object.keys(CINES.s).length == 0 && Object.keys(CINES.pend).length == 0)
       CINES.MAX = 0
       S.persistentData.remove(CLAR.PD)
-      global.valleLugares = c.v.valle
+      global.valleLugares = c.v.valle; VD.antes = c.v.antes
       intDia(S, 0, 1000)
     }]
   ]
