@@ -130,11 +130,11 @@
 	max_rain_time = 180000
 	min_thunder_time = 12000
 	max_thunder_time = 180000
-	grass_colour = 10046528
+	grass_colour = 10047046
 	grass_saturation = -1.0
-	foliage_colour = 13720102
+	foliage_colour = 13066814
 	foliage_saturation = -1.0
-	birch_color = 13662762
+	birch_color = 13007924
 
 [[season_properties]]
 	season = "LATE_AUTUMN"
