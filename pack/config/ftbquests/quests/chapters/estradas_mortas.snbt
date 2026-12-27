@@ -221,7 +221,7 @@
 			tasks: [{
 				count: 2L
 				id: "14309F8B80892CC7"
-				item: { Count: 1b, id: "immersiveengineering:plate_steel" }
+				item: { Count: 1b, id: "tfmg:heavy_plate" }
 				type: "item"
 			},
 			{

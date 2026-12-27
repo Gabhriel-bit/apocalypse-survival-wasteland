@@ -94,7 +94,7 @@
 			tasks: [{
 				count: 16L
 				id: "05DC77553D10241B"
-				item: { Count: 1b, id: "immersiveengineering:plate_steel" }
+				item: { Count: 1b, id: "tfmg:heavy_plate" }
 				type: "item"
 			}]
 			title: "{apocalypse.quest.engenharia_guerra.chapas.title}"
