@@ -95,7 +95,8 @@ function veiCual(ent) {
   if (!v || t > v.ate) {
     v = VEI.cual[n] = { ate: t + 1000, r: null }
     var inv = ent.getPartInventory(), k
-    for (k = 0; k < inv.getContainerSize() && v.r == null; k++) if (!inv.getItem(k).isEmpty()) v.r = veiColor(inv.getItem(k))
+    v.ate = 0      // las piezas llegan del servidor un momento despues que el auto: hasta que haya una se mira en cada cuadro, o se veria un segundo el dibujo del mod
+    for (k = 0; k < inv.getContainerSize() && v.r == null; k++) if (!inv.getItem(k).isEmpty()) { v.ate = t + 1000; v.r = veiColor(inv.getItem(k)) }
     if (v.r != null) {      // el asiento del auto de hoy es una lista viva: (adelante, alto, derecha)
       var as = global.VEHICULOS_INSTALADOS[v.r[0]].asiento, of = ent.getPlayerOffsets()
       for (k = 0; k < of.length && k < 2; k++) { of[k].setComponent(0, as[2]); of[k].setComponent(1, as[1]); of[k].setComponent(2, k == 0 ? -as[0] : as[0]) }

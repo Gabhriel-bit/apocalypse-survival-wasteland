@@ -61,3 +61,9 @@ test('no sedã, que é baixo, as pernas de quem dirige ficam acima do piso', () 
   const T = V.G.VEHICULOS_INSTALADOS['car:sport'], px = 0.9375 / 16
   for (const k of ['leftLeg', 'rightLeg']) { const [giro, , , , sobe] = T.pose[k], quadril = (12 + sobe) * px + T.asiento[1], pe = quadril - Math.cos(giro) * 12 * px; assert.ok(Math.min(quadril, pe) - 2 * px > 0.2, k + ' ' + Math.min(quadril, pe)) }
 })
+test('as peças chegam do servidor depois do carro: no quadro seguinte já é o nosso desenho', () => {
+  const c = carrega(['startup_scripts/vehiculos_instalados_tabla.js', 'startup_scripts/vehiculos_instalados.js'], {}).c, pecas = [], vazio = { isEmpty: () => true }
+  const corpo = { isEmpty: () => false, getItem: () => ({ id: 'car:green_suv_body' }) }, of = [0, 1].map(() => ({ setComponent() {} }))
+  const ent = { getType: () => 'car:car', getId: () => 7, getModels: () => ({ isEmpty: () => true }), getPlayerOffsets: () => of, getPartInventory: () => ({ getContainerSize: () => 3, getItem: k => pecas[k] || vazio }) }
+  assert.equal(c.veiCual(ent), null); pecas[1] = corpo; assert.equal(c.veiCual(ent)[0], 'car:suv')
+})
