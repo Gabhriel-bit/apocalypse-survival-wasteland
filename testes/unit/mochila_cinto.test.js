@@ -7,12 +7,12 @@ const INV = 'net.minecraft.client.gui.screens.inventory.InventoryScreen'
 
 // como no jogo: `global` é um mapa Java, e ler uma chave com null derruba o cliente
 function mundo(o = {}) {
-  const ops = [], ev = {}, erros = []; let prof = false, z = [[0, 0]]
+  const ops = [], ev = {}, erros = []; let prof = false, grava = true, z = [[0, 0, 0]]
   const T = t => ({ getString: () => t }), larg = t => String(t.getString ? t.getString() : t).length * 6
-  const anota = (n, ...a) => { ops.push({ n, a, prof, z: z[z.length - 1].slice() }); if (o.quebra && o.quebra(n, a)) throw new Error('quebrou') }
+  const anota = (n, ...a) => { ops.push({ n, a, prof, grava, z: z[z.length - 1].slice() }); if (o.quebra && o.quebra(n, a)) throw new Error('quebrou') }
   const g = { blit: (...a) => anota('blit', ...a), fill: (...a) => anota('fill', ...a), renderOutline: (...a) => anota('borda', ...a), drawWordWrap: (f, t, x, y, w, c) => anota('texto', t.getString(), x, y, c),
-    pose: () => ({ pushPose: () => z.push(z[z.length - 1].slice()), popPose: () => z.pop(), translate: (x, y, k) => { z[z.length - 1][0] += x; z[z.length - 1][1] += y }, scale() {} }) }
-  const RS = { enableBlend() {}, defaultBlendFunc() {}, setShaderColor() {}, enableDepthTest: () => { prof = true } }
+    pose: () => ({ pushPose: () => z.push(z[z.length - 1].slice()), popPose: () => z.pop(), translate: (x, y, k) => { z[z.length - 1][0] += x; z[z.length - 1][1] += y; z[z.length - 1][2] += k }, scale() {} }) }
+  const RS = { enableBlend() {}, defaultBlendFunc() {}, setShaderColor() {}, enableDepthTest: () => { prof = true }, depthMask: v => { grava = v } }
   const efeito = e => ({ getDescriptionId: () => e[0], getAmplifier: () => e[2] || 0, getEffect: () => ({ getDisplayName: () => T(e[1]), isBeneficial: () => e[3] !== false }) })
   const itera = l => { let i = 0; return { hasNext: () => i < l.length, next: () => l[i++] } }
   const pl = { experienceLevel: o.nivel || 0, getHealth: () => 20, isCreative: () => !!o.criativo, isSpectator: () => false, getActiveEffects: () => ({ iterator: () => itera((o.efeitos || []).map(efeito)) }), getAirSupply: () => 300, getMaxAirSupply: () => 300, getYaw: () => 0 }
@@ -35,7 +35,7 @@ function mundo(o = {}) {
   const jan = { getGuiScaledWidth: () => 640, getGuiScaledHeight: () => 360 }
   const hud = id => { ops.length = 0; return dispara('RenderGuiOverlayEvent$Pre', { getOverlay: () => ({ id: () => id }), getWindow: () => jan, getGuiGraphics: () => g }) }
   const notas = () => { ops.length = 0; dispara('RenderGuiEvent$Post', { getWindow: () => jan, getGuiGraphics: () => g }); return ops.slice() }
-  return { c, ops, erros, abre, tela, dispara, passa, hud, notas, F: vm.runInContext('(' + PURAS + ')', c) }
+  return { c, ops, erros, gravaZ: () => grava, abre, tela, dispara, passa, hud, notas, F: vm.runInContext('(' + PURAS + ')', c) }
 }
 const F = mundo().F, blits = (l, t) => l.filter(q => q.n == 'blit' && String(q.a[0]).includes(t)), XAERO = ['no_minimap', 'no_entity_radar', 'no_cave_maps', 'no_waypoints'].map(n => ['effect.xaerominimap.' + n, n]).concat([['effect.xaeroworldmap.no_world_map', 'no_world_map']])
 
@@ -46,6 +46,29 @@ test('a mochila vai antes da janela e o miolo depois, com teste de profundidade 
     assert.equal(b.length, 2); assert.ok(l.indexOf(b[0]) < j && l.indexOf(b[1]) > j)
     igual(b[0].a.slice(1), [232 - 62, 97 - 57, 0, 0, 342, 342, 342, 342]); igual(b[1].a.slice(1), [232, 97, 62, 57, 176, 166, 342, 342]); assert.ok(b[1].prof && !b[0].prof); assert.deepEqual(m.erros, [])
   }
+})
+// Como o jogo: cada blit com o teste ligado grava o z dele na área; o botão (AbstractWidget liga o teste) vai em z = 0 e só passa se nada estiver na frente
+function tampado(l, x, y, w, h) {
+  let fundo = 0
+  for (const q of l) if (q.n == 'blit' && q.prof && q.grava) { const n = q.a.length, a = q.a[1] + q.z[0], b = q.a[2] + q.z[1], [c, d] = n == 11 ? q.a.slice(3, 5) : q.a.slice(5, 7); if (a < x + w && a + c > x && b < y + h && b + d > y) fundo = Math.max(fundo, q.z[2]) }
+  return fundo > 0
+}
+test('nada do que a mochila desenha tampa os botões do inventário: três mochilas, limpas e sujas, e nas telas do Curios', () => {
+  // x e y dentro da janela: estatísticas e livro de receitas, os dois com o livro à vista, classe e atributos, Curios
+  const BOTOES = [[104, 61, 20, 18], [126, 61, 20, 18], [148, 61, 20, 18], [26, 8, 14, 14]]
+  for (const n of [INV, 'top.theillusivec4.curios.client.gui.CuriosScreen', 'top.theillusivec4.curios.client.gui.CuriosScreenV2'])
+    for (const back of [[], ['sophisticatedbackpacks:backpack'], ['sophisticatedbackpacks:iron_backpack']]) for (const suja of [false, true]) {
+      const m = mundo({ leva: { back } }); m.passa(1)
+      if (suja) m.c.global.suciedadDibuja = (g, x, y, w, h) => g.blit('sujeira', x, y, w, h, 0, 0, 640, 400, 640, 400)
+      const s = m.tela(n), l = m.abre(s)
+      assert.equal(blits(l, 'sujeira').length, suja ? 1 : 0)
+      for (const [x, y, w, h] of BOTOES) assert.ok(!tampado(l, s.getGuiLeft() + x, s.getGuiTop() + y, w, h), [n, back, suja, x].join(' '))
+      assert.ok(m.gravaZ(), 'a gravação de profundidade volta para o resto do jogo'); assert.deepEqual(m.erros, [])
+    }
+})
+test('se o desenho do miolo falha, a profundidade também volta', () => {
+  const m = mundo({ quebra: (n, a) => n == 'blit' && a.length == 9 && a[3] == 62 }); m.passa(1); m.abre(m.tela(INV))
+  assert.ok(m.gravaZ()); assert.equal(m.c.global.MOCHILA, false)
 })
 test('baú, móvel revistado e mochila aberta só ganham o contorno do lugar; outras telas não mudam', () => {
   const o = { lugar: { x: 8, y: 18 } }
