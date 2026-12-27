@@ -9,7 +9,7 @@
 var HL = global.HIST
 ;[
   { id: 'parada', valle: 'parada', lote: [48, 48], ancla: ['doomsday_decoration:phone', 35, 4, 21], radio: 40 },
-  { id: 'escuela', valle: 'escuela' },
+  { id: 'escuela', valle: 'escuela', lote: [48, 48], ancla: ['minecraft:note_block', 25, 2, 22] },
   { id: 'aceria', valle: 'aceria' },
   { id: 'tren', pieza: ['aceria', 'apocalypse:estacion_tren', 3, 3], lote: [48, 48], ancla: ['immersiveengineering:breaker_switch', 12, 4, 12], cerca_de: 'aceria', dx: 0, dz: 72, cartel: 'mill' },
   { id: 'museo', cerca_de: 'aceria', dx: 100, dz: 0, cartel: 'radio' },
@@ -18,7 +18,7 @@ var HL = global.HIST
   { id: 'aerodromo', valle: 'aerodromo', cartel: 'airfield', obra: [{ de: 'nolandoapocalypse:crashed_airplane/buildings/crashed_airplane', en: [-24, -18], mide: [48, 37] }] },
   { id: 'puesto', valle: 'puesto' },
   { id: 'prision', valle: 'prision', cartel: 'prison', obra: [{ de: 'nolandoapocalypse:prison/mainbuilding/prison', en: [-24, -24], mide: [48, 48] }] },
-  { id: 'hospital', valle: 'hospital' },
+  { id: 'hospital', valle: 'hospital', lote: [48, 48], ancla: ['doomsday_decoration:theserver', 34, 2, 4] },
   { id: 'base', valle: 'base' },
   { id: 'mina', valle: 'mina', cartel: 'mine', lote: [32, 32], ancla: ['apocalypse:time_rack_empty', 7, 39, 17],
     puertas: [{ en: [25, 8, 19], si: { mundo: 'a9_lund' }, cerrada: 'apocalypse.story.mira.lund_door', abre: 'apocalypse.story.mira.lund_key' }] },
@@ -44,7 +44,7 @@ var HL = global.HIST
   { id: 'ana', figura: 11, nombre: 'Ana Reyes', esta: [{ lugar: 'aerodromo', en: [25, -1, 33] }] },
   { id: 'boyle', figura: 12, nombre: 'Dot Boyle', esta: [{ lugar: 'muro', puesto: 1, si: [{ dato: 'muro', es: 'si' }, { dato: 'sayre', es: 'juzga' }] }, { lugar: 'prision', en: [25, -1, 62] }] },
   { id: 'reese', figura: 13, nombre: 'Lonnie Reese', muere: true, esta: [{ lugar: 'muro', puesto: 2, si: [{ dato: 'muro', es: 'si' }, { dato: 'sayre', es: 'juzga' }, { vivo: 'reese' }] }, { lugar: 'prision', en: [15, -1, 63], si: { vivo: 'reese' } }] },
-  { id: 'rosa', figura: 14, nombre: 'Rosa Vitale', esta: [{ lugar: 'muro', puesto: 1, si: [{ dato: 'muro', es: 'si' }, { dato: 'sayre', es: 'carga' }] }, { lugar: 'hospital', busca: ['doomsday_decoration:theserver', 'doomsday_decoration:medical_bed'] }] },
+  { id: 'rosa', figura: 14, nombre: 'Rosa Vitale', esta: [{ lugar: 'muro', puesto: 1, si: [{ dato: 'muro', es: 'si' }, { dato: 'sayre', es: 'carga' }] }, { lugar: 'hospital', en: [42, 2, 5], busca: ['doomsday_decoration:theserver', 'doomsday_decoration:medical_bed'] }] },
   { id: 'sayre', figura: 15, nombre: 'Renata Sayre', esta: [{ lugar: 'muro', puesto: 2, si: [{ dato: 'muro', es: 'si' }, { dato: 'sayre', es: 'carga' }] }, { lugar: 'base' }] },
   // dos soldados de Camp Ellery: solo vienen si Sayre leyó los nombres
   { id: 'soldado_1', figura: 16, nombre: 'Camp Ellery', esta: [{ lugar: 'muro', puesto: 1, si: [{ dato: 'muro', es: 'si' }, { dato: 'sayre', es: 'lee' }] }] },
@@ -114,7 +114,7 @@ var HL = global.HIST
   { id: 'carta_ostrow', lugar: 'hospital', busca: ['doomsday_decoration:tablelamp_3', 'doomsday_decoration:printer'], cosa: 'minecraft:paper', que: 'lee' },
   { id: 'morgue', lugar: 'hospital', busca: ['doomsday_decoration:trailergenerator', 'doomsday_decoration:gastank'], que: 'mira' },
   { id: 'microscopio', lugar: 'hospital', busca: ['doomsday_decoration:microscope', 'doomsday_decoration:centrifuge'], que: 'usa' },
-  { id: 'silla_radiologia', lugar: 'hospital', busca: ['doomsday_decoration:theserver'], que: 'cambia', cuenta: [{ si: { mundo: 'a7_rosa_vuelve' }, dice: ['apocalypse.story.mira.chair_2'] }, { dice: ['apocalypse.story.mira.chair_1'] }] },
+  { id: 'silla_radiologia', lugar: 'hospital', en: [43, 2, 5, 1], busca: ['doomsday_decoration:theserver'], que: 'cambia', cuenta: [{ si: { mundo: 'a7_rosa_vuelve' }, dice: ['apocalypse.story.mira.chair_2'] }, { dice: ['apocalypse.story.mira.chair_1'] }] },
   // Camp Ellery
   { id: 'comedor', lugar: 'base', busca: ['doomsday_decoration:table', 'doomsday_decoration:chair', 'doomsday_decoration:foldingchair'], que: 'mira' },
   { id: 'terminal', lugar: 'base', busca: ['doomsday_decoration:theserver', 'doomsday_decoration:broadcaster'], que: 'usa' },
@@ -145,10 +145,16 @@ var HL = global.HIST
 HL.DE_PIE = [
   // Larkin: seis filas de ocho mirando a la torre, menos el sitio de la fila 3 que es del jugador. La fila 5 pierde cinco en el acto 8
   { id: 'larkin', lugar: 'parada', en: [], mira: [26, -5], pierde: { n: [33, 34, 36, 37, 38], si: { mundo: 'a8_fila5' }, ya: { mundo: 'a8_manana' } }, hasta: { mundo: 'a10_dosis' }, atento: { n: 19, si: { mundo: 'a8_manana' } } },
+  // el gimnasio de la escuela: veintidós en dos filas, como en un simulacro, mirando al de adelante
+  { id: 'gimnasio', lugar: 'escuela', en: [], mira: [-1, 0], hasta: { mundo: 'a10_dosis' } },
+  // radiología: treinta y uno alrededor de la silla con el libro. El pasillo desde la puerta queda libre
+  { id: 'radiologia', lugar: 'hospital', en: [], hacia: [43, 5], hasta: { mundo: 'a10_dosis' } },
   // la mina: once con el teléfono enfrente y el que Lund ya relevó, acostado
   { id: 'mina', lugar: 'mina', en: [[8, 2, 9], [5, 2, 12], [8, 2, 12], [5, 2, 14], [8, 2, 14], [5, 2, 17], [8, 2, 17], [5, 2, 19], [8, 2, 19], [5, 2, 22], [8, 2, 22], [6, 2, 9]], hacia: [6, 27], carbon: true, echados: { mundo: 'a9_doce' }, echado: 11 }
 ]
 ;[6, 10, 14, 18, 22, 26].forEach(z => { [3, 6, 9, 12, 15, 18, 21, 24].forEach(x => { HL.DE_PIE[0].en.push(x == 15 && z == 14 ? null : [x, 2, z]) }) })
+;[17, 21].forEach(z => { for (var x = 27; x < 38; x++) HL.DE_PIE[1].en.push([x, 2, z]) })
+;[[7, 38, 44], [8, 38, 44], [9, 39, 43], [12, 39, 44], [13, 38, 43]].forEach(q => { for (var x = q[1]; x <= q[2]; x++) HL.DE_PIE[2].en.push([x, 2, q[0]]) })
 // cómo está cada uno ahora -> [{ n, en, giro, pose, se_va }]. giro: el del juego, en el lote sin girar. se_va: false; 'solo': cuando nadie lo vea; 'ya'
 HL.dePie = (G, cumple) => {
   var r = [], fin = G.hasta && cumple(G.hasta), pierde = G.pierde && cumple(G.pierde.si), ya = pierde && cumple(G.pierde.ya), at = G.atento && cumple(G.atento.si), ech = G.echados && cumple(G.echados)

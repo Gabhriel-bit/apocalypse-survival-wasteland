@@ -169,7 +169,7 @@ function hwDelLugar(id) {
   for (k in HWM.personas) HWM.personas[k].esta.forEach((q, i) => { if (q.lugar == id) r.push(['p:' + k + ':' + i, q]) })
   return r
 }
-function hwLargo(server, id) { if (HWM.lugares[id].muro) return false; var b = hwBase(server, id), l = hwDelLugar(id), i; if (!l.length) return false; if (b == null) return true; for (i = 0; i < l.length; i++) if (b[l[i][0]] === undefined) return true; return false }
+function hwLargo(server, id) { if (HWM.lugares[id].muro) return false; var b = hwBase(server, id), l = hwDelLugar(id), i; if (!l.length) return false; if (b == null || (HWM.lugares[id].ancla && b['@lote'] === undefined)) return true; for (i = 0; i < l.length; i++) if (b[l[i][0]] === undefined) return true; return false }
 function hwSuelo(lv, x, z) { return Number(lv.getHeight(HW_HM.MOTION_BLOCKING_NO_LEAVES, x, z)) }
 function hwDuro(lv, x, y, z) { return lv.getBlockState(new HW_BP(x, y, z)).blocksMotion() }
 function hwLado(lv, x, y, z) { return [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(o => !hwDuro(lv, x + o[0], y, z + o[1]))[0] }
@@ -232,7 +232,8 @@ function hwReparte(server, m) {
   })
   if (!lote && l.obra) lote = l.obra
   if (lote) r['@lote'] = [lote.x, lote.y, lote.z, lote.g ? 1 : 0]
-  for (k in r) usado[r[k].join()] = 1
+  else if (L.ancla) r['@lote'] = null                                               // ya se buscó y no está: no se vuelve a buscar
+  for (k in r) if (r[k]) usado[r[k].join()] = 1
   todo.forEach(o => {
     var n = o[0], d = o[1], persona = n.charAt(0) == 'p', q = null, i, j, v, c, y
     if (r[n] !== undefined) return

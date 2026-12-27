@@ -50,7 +50,7 @@ const igual = (v, n) => v == n || v == n.replace('doomsday_decoration:', 'apocal
 const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', n + '.json'))
 describe('las marcas y los edificios del pack', () => {
   const con = hayPieza('larkin_parada_0_1n') && hayPieza('estacion_tren')
-  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['mina', 'mina']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
     const { B, w, d } = edificio(n), L = H.lugares[lugar], [b, ax, ay, az] = L.ancla, lotes = []
     assert.deepEqual([w, d], [...L.lote])
     for (const k in B) if (igual(B[k], b)) { const [x, y, z] = k.split(',').map(Number); if (x == ax && z == az) lotes.push([y - ay, 0]); if (x == w - 1 - ax && z == d - 1 - az) lotes.push([y - ay, 1]) }
@@ -93,9 +93,10 @@ describe('dónde queda cada lugar', () => {
 // la gente de pie: los datos contra los edificios del pack, y las funciones del juego contra un mundo mínimo
 const nunca = () => false, dePie = id => H.DE_PIE.find(G => G.id == id)
 describe('la gente de pie', () => {
-  for (const [id, n] of [['larkin', 'larkin_parada_0_1n'], ['mina', 'mina']]) test('los de ' + id + ' tienen piso, aire y su propio sitio', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+  for (const [id, n, son] of [['larkin', 'larkin_parada_0_1n', 47], ['gimnasio', 'escuela', 22], ['radiologia', 'hospital', 31], ['mina', 'mina', 12]]) test('los de ' + id + ' tienen piso, aire y su propio sitio', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
     const { B, w, d } = edificio(n), G = dePie(id), [b, ax, ay, az] = H.lugares[G.lugar].ancla, k = Object.keys(B).find(k => { const [x, , z] = k.split(',').map(Number); return igual(B[k], b) && ((x == ax && z == az) || (x == w - 1 - ax && z == d - 1 - az)) }).split(',').map(Number)
-    const g = k[0] != ax || k[2] != az, blando = v => !v || /(air|grass|carpet|grime|mat|rubble|low_)/.test(v), visto = new Set()
+    const g = k[0] != ax || k[2] != az, blando = v => !v || /(air|grass|carpet|grime|_mat$|:mat$|rubble_low|drain)/.test(v), visto = new Set()
+    assert.equal(H.dePie(G, nunca).length, son)
     H.dePie(G, nunca).forEach(o => {
       const [x, y, z] = [g ? w - 1 - o.en[0] : o.en[0], k[1] - ay + o.en[1], g ? d - 1 - o.en[2] : o.en[2]]
       assert.ok(B[[x, y - 1, z]] && !blando(B[[x, y - 1, z]]), 'sin piso ' + o.n + ' en ' + o.en); assert.ok(blando(B[[x, y, z]]) && blando(B[[x, y + 1, z]]), 'tapado ' + o.n + ' en ' + o.en + ': ' + B[[x, y, z]])
@@ -145,6 +146,11 @@ describe('la gente de pie', () => {
   test('el que falta vuelve y el repetido se va', () => {
     const w = mundo([0, 60, 0, 0]); w.pasa('parada'); w.l[5].discard(); w.pasa('parada'); assert.equal(w.l.length, 47)
     const e = w.l[0]; w.l.push({ ...e, discard() { w.l = w.l.filter(o => o != this) } }); w.pasa('parada'); assert.equal(w.l.length, 47)
+  })
+  test('un mundo donde ya se había mirado la escuela sin buscar el lote la mira una vez más, y solo una', () => {
+    const t = fs.readFileSync(path.join(H.raiz, 'pack/kubejs/server_scripts/historia_mundo.js'), 'utf8'), b = { 'm:x': [1, 2, 3] }, s = { HWM: H, hwBase: () => b, hwDelLugar: () => [['m:x', {}]] }
+    vm.createContext(s); vm.runInContext(/^function hwLargo[^\n]*$/m.exec(t)[0], s); assert.equal(s.hwLargo(0, 'escuela'), true); b['@lote'] = null; assert.equal(s.hwLargo(0, 'escuela'), false); delete b['@lote']; assert.equal(s.hwLargo(0, 'aceria'), false)
+    assert.match(t, /for \(k in r\) if \(r\[k\]\) usado/)
   })
   test('nadie desaparece delante de un jugador', () => {
     const w = mundo([0, 60, 0, 0]); w.jugador(15, 14); w.pasa('parada'); w.hechos = ['a10_dosis']; w.pasa('parada'); assert.equal(w.l.length, 47); w.p.length = 0; w.jugador(300, 300); w.pasa('parada'); assert.equal(w.l.length, 0); w.pasa('parada'); assert.equal(w.l.length, 0)
