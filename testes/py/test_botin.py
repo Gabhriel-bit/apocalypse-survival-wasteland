@@ -35,7 +35,9 @@ COM_COMIDA = re.compile(r'(heladera|horno|basura|exhibidor|puesto_comida)\b|.*\|
 # o que tem de aparecer mais do que papel e linha em cada lugar
 PROPRIO = {'hospital': 'descartable venda ficha', 'clinica': 'descartable venda ficha', 'escuela': 'escolar golosina', 'aceria': 'ferreteria estopa chatarra metal',
            'estacion': 'ferreteria estopa metal repuesto_auto', 'deposito': 'ferreteria estopa metal', 'comisaria': 'ficha bala_policia', 'supermercado': 'envase lata seco bebida',
-           'mina': 'estopa carbon trabajo ficha descartable'}
+           'mina': 'estopa carbon trabajo ficha descartable', 'biblioteca': 'libro ficha escolar'}
+# nomes que são prédio e também cômodo de outro prédio: `tipo|gimnasio` pegaria a quadra da escola
+DOIS_SENTIDOS = ('taller', 'lavanderia', 'gimnasio')
 PROJETO = {'alto_forno': 'cap2', 'torre': 'cap2', 'armas_t3': 'cap3', 'mekanism': 'cap3', 'escavadeira': 'cap3', 'oficina': 'cap3', 'reforcador': 'cap3',
            'armas_t4': 'cap5', 'rede_me': 'cap5'}
 
@@ -204,3 +206,16 @@ class Botin(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_predio_com_nome_de_comodo_so_tem_linha_por_comodo(self):
+        """a linha geral de um prédio valeria também para o cômodo de mesmo nome nos outros prédios"""
+        self.assertEqual([k for k in R['TABLA'] if k.split('|')[-1] in DOIS_SENTIDOS], [])
+
+    def test_cada_linha_da_matriz_tem_uma_chave_so(self):
+        """`a|x,a|y  grupos` viraria uma chave que nenhum móvel procura, sem erro nenhum"""
+        self.assertEqual([k for k in R['TABLA'] if not re.fullmatch(r'\w+(\|\w+(\.\w+)?)?', k)], [])
+
+    def test_parede_de_espelhos_da_academia_nao_cura_como_um_hospital(self):
+        """são nove espelhos juntos e cada um conta como armário de remédio: os nove valem um"""
+        T = R['TABLA']
+        self.assertLessEqual(T['botiquin|gimnasio.gimnasio']['cura'] * 9, T['botiquin']['cura'] * 1.1)

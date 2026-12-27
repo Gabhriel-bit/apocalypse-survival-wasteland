@@ -364,6 +364,223 @@ caja|aerodromo.bano  limpieza 130 trapo 110 vajilla 90 cura 20
 caja|aerodromo.dormitorio  trapo 140 juguete 50 libro 40 chucheria 110 papel 60 abrigo 15
 alacena|aerodromo.cocina  vajilla 230 seco 100 lata 150 bebida 65 podrido 60
 alacena|aerodromo.dormitorio  papel 170 chucheria 190 trapo 230 abrigo 85 costurero 20 bala 23 arma_larga 9
+# fundição, parafusos, escória, gasômetro, ferro-velho, oficina e subestação: estopa, roupa de trabalho e papéis da empresa
+alacena|subestacion  vajilla 140 estopa 130 papel 70 lata 25 cura 15
+alacena|taller.taller  vajilla 140 estopa 130 papel 70 lata 25 cura 15
+alacena|escoria  vajilla 140 estopa 130 papel 70 lata 25 cura 15
+alacena|fundicion  vajilla 140 estopa 130 papel 70 lata 25 cura 15
+alacena|gasometro  vajilla 140 estopa 130 papel 70 lata 25 cura 15
+alacena|tornillos  vajilla 140 estopa 130 papel 70 lata 25 cura 15
+alacena|taller.oficina  papel 170 ficha 110 vajilla 90 lata 25 cura 15
+alacena|fundicion.dormitorio  papel 170 chucheria 190 trapo 230 abrigo 85 costurero 20 bala 23 arma_larga 9
+basura|subestacion  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|chatarra  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|taller.patio  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|taller.taller  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|taller.oficina  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|taller.bano  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|escoria  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|fundicion  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|gasometro  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|tornillos  estopa 180 podrido 180 papel 130 vajilla 120 metal 15
+basura|escoria.deposito  estopa 180 podrido 180 papel 130 vajilla 120 construccion 40
+basura|fundicion.deposito  estopa 180 podrido 180 papel 130 vajilla 120 construccion 40
+caja|chatarra  estopa 180 vajilla 70 papel 60 trapo 60 metal 85 lata 30 herramienta 20
+caja|taller.panol  estopa 180 vajilla 70 papel 60 trapo 60 metal 85 lata 30 herramienta 20
+caja|escoria  estopa 180 vajilla 70 papel 60 trapo 60 metal 85 lata 30 herramienta 20
+caja|fundicion  estopa 180 vajilla 70 papel 60 trapo 60 metal 85 lata 30 herramienta 20
+caja|gasometro  estopa 180 vajilla 70 papel 60 trapo 60 metal 85 lata 30 herramienta 20
+caja|tornillos  estopa 180 vajilla 70 papel 60 trapo 60 metal 85 lata 30 herramienta 20
+caja|chatarra.bano  limpieza 130 trapo 110 vajilla 90 cura 20
+caja|escoria.bano  limpieza 130 trapo 110 vajilla 90 cura 20
+caja|gasometro.bano  limpieza 130 trapo 110 vajilla 90 cura 20
+caja|tornillos.bano  limpieza 130 trapo 110 vajilla 90 cura 20
+caja|chatarra.deposito  estopa 180 vajilla 70 papel 60 trapo 60 metal 109 lata 40 herramienta 50
+caja|escoria.deposito  estopa 180 vajilla 70 papel 60 trapo 60 metal 109 lata 40 herramienta 50
+caja|fundicion.deposito  estopa 180 vajilla 70 papel 60 trapo 60 metal 109 lata 40 herramienta 50
+cajon|subestacion  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|chatarra  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|taller.patio  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|taller.taller  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|taller.panol  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|escoria  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|fundicion  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|gasometro  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|tornillos  estopa 170 trabajo 40 papel 40 construccion 170 metal 130 lata 20
+cajon|chatarra.deposito  estopa 170 trabajo 40 papel 40 construccion 189 metal 55 lata 20 repuesto_auto 20
+cajon|escoria.deposito  estopa 170 trabajo 40 papel 40 construccion 189 metal 55 lata 20 repuesto_auto 20
+cajon|fundicion.deposito  estopa 170 trabajo 40 papel 40 construccion 189 metal 55 lata 20 repuesto_auto 20
+cajonera|subestacion  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|chatarra  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|taller.taller  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|taller.panol  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|escoria  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|fundicion  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|gasometro  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|tornillos  ficha 140 papel 120 estopa 120 cura 15 herramienta 10 bala 6
+cajonera|chatarra.oficina  ficha 210 papel 170 oficina 60 cura 15 herramienta 10 bala 6
+cajonera|taller.oficina  ficha 210 papel 170 oficina 60 cura 15 herramienta 10 bala 6
+cajonera|escoria.oficina  ficha 210 papel 170 oficina 60 cura 15 herramienta 10 bala 6
+cajonera|fundicion.oficina  ficha 210 papel 170 oficina 60 cura 15 herramienta 10 bala 6
+cajonera|gasometro.oficina  ficha 210 papel 170 oficina 60 cura 15 herramienta 10 bala 6
+cajonera|tornillos.oficina  ficha 210 papel 170 oficina 60 cura 15 herramienta 10 bala 6
+cajonera|fundicion.dormitorio  papel 150 chucheria 130 trapo 60 abrigo 8 cura 11 costurero 6 bala 16 arma_corta 3
+escritorio|subestacion  ficha 230 papel 180 oficina 40 bebida 25 cura 15 bala 6
+escritorio|chatarra  ficha 230 papel 180 oficina 40 bebida 25 cura 15 bala 6
+escritorio|fundicion  ficha 230 papel 180 oficina 40 bebida 25 cura 15 bala 6
+escritorio|tornillos  ficha 230 papel 180 oficina 40 bebida 25 cura 15 bala 6
+estante|subestacion  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+estante|chatarra  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+estante|taller.taller  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+estante|taller.panol  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+estante|escoria  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+estante|fundicion  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+estante|gasometro  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+estante|tornillos  estopa 230 trabajo 50 trapo 40 metal 260 herramienta 160
+gondola|chatarra  estopa 260 trapo 60 vajilla 60 trabajo 40
+gondola|fundicion  estopa 260 trapo 60 vajilla 60 trabajo 40
+gondola|tornillos  estopa 260 trapo 60 vajilla 60 trabajo 40
+herramientas|subestacion  estopa 160 herramienta 460 metal 260
+herramientas|chatarra  estopa 160 herramienta 460 metal 260
+herramientas|taller.taller  estopa 160 herramienta 460 metal 260
+herramientas|taller.patio  estopa 160 herramienta 460 metal 260
+herramientas|taller.panol  estopa 160 herramienta 460 metal 260
+herramientas|escoria  estopa 160 herramienta 460 metal 260
+herramientas|fundicion  estopa 160 herramienta 460 metal 260
+herramientas|gasometro  estopa 160 herramienta 460 metal 260
+herramientas|tornillos  estopa 160 herramienta 460 metal 260
+herramientas|chatarra.deposito  estopa 200 metal 55 herramienta 279
+herramientas|fundicion.deposito  estopa 200 metal 55 herramienta 279
+papeles|subestacion  ficha 240 papel 200 oficina 30
+papeles|chatarra  ficha 240 papel 200 oficina 30
+papeles|taller.oficina  ficha 240 papel 200 oficina 30
+papeles|escoria  ficha 240 papel 200 oficina 30
+papeles|fundicion  ficha 240 papel 200 oficina 30
+papeles|gasometro  ficha 240 papel 200 oficina 30
+papeles|tornillos  ficha 240 papel 200 oficina 30
+perchero|subestacion  trabajo 170 trapo 130 abrigo 50 cambio 15
+perchero|chatarra  trabajo 170 trapo 130 abrigo 50 cambio 15
+perchero|taller.oficina  trabajo 170 trapo 130 abrigo 50 cambio 15
+perchero|fundicion  trabajo 170 trapo 130 abrigo 50 cambio 15
+perchero|tornillos  trabajo 170 trapo 130 abrigo 50 cambio 15
+ropero|subestacion  trabajo 160 trapo 110 estopa 90 abrigo 30 bala 12 arma_larga 5
+ropero|chatarra  trabajo 160 trapo 110 estopa 90 abrigo 30 bala 12 arma_larga 5
+ropero|taller.panol  trabajo 160 trapo 110 estopa 90 abrigo 30 bala 12 arma_larga 5
+ropero|escoria  trabajo 160 trapo 110 estopa 90 abrigo 30 bala 12 arma_larga 5
+ropero|fundicion  trabajo 160 trapo 110 estopa 90 abrigo 30 bala 12 arma_larga 5
+ropero|gasometro  trabajo 160 trapo 110 estopa 90 abrigo 30 bala 12 arma_larga 5
+ropero|tornillos  trabajo 160 trapo 110 estopa 90 abrigo 30 bala 12 arma_larga 5
+valija|fundicion  trapo 150 estopa 90 papel 90 trabajo 50 abrigo 40 cura 70 bebida 60 lata 60 bala 8
+# bar: garrafas, copos e as contas do despacho
+alacena|bar  vajilla 280 envase 90 papel 40 lata 25 cura 15
+alacena|bar.cocina  vajilla 230 seco 100 lata 150 bebida 65 podrido 60
+alacena|bar.dormitorio  papel 170 chucheria 190 trapo 230 abrigo 85 costurero 20 bala 23 arma_larga 9
+basura|bar  envase 210 vajilla 210 podrido 170 metal 15
+caja|bar  envase 210 vajilla 150 metal 85 lata 30 herramienta 20
+caja|bar.dormitorio  trapo 140 juguete 50 libro 40 chucheria 110 papel 60 abrigo 15
+cajon|bar  envase 190 vajilla 130 construccion 170 metal 130 lata 20
+cajon|bar.deposito  envase 190 vajilla 130 construccion 189 metal 55 lata 20 repuesto_auto 20
+cajonera|bar  papel 150 ficha 100 chucheria 90 vajilla 60 cura 15 herramienta 10 bala 6
+cajonera|bar.cocina  vajilla 230 chucheria 190 seco 30 herramienta 20
+cajonera|bar.dormitorio  papel 150 chucheria 130 trapo 60 abrigo 8 cura 11 costurero 6 bala 16 arma_corta 3
+estante|bar  envase 170 vajilla 170 metal 260 herramienta 160
+gondola|bar  vajilla 250 envase 120 seco 80 lata 60
+papeles|bar  papel 260 ficha 150
+perchero|bar  trapo 200 abrigo 110 cambio 20
+valija|bar  trapo 160 papel 90 abrigo 60 libro 40 cura 70 bebida 60 lata 60 bala 8
+# banco: fichas, papéis e as caixas dos clientes no cofre
+alacena|banco  papel 190 ficha 150 vajilla 70 lata 25 cura 15
+basura|banco  papel 290 envase 100 podrido 90 vajilla 70 metal 15
+cajonera|banco  papel 190 ficha 180 oficina 40 cura 15 herramienta 10 bala 6
+cajonera|banco.boveda  papel 200 ficha 100 libro 60 chucheria 50 cura 15 herramienta 10 bala 6
+escritorio|banco  papel 200 ficha 200 oficina 60 bebida 25 cura 15 bala 6
+estante|banco  papel 240 ficha 160 metal 260 herramienta 160
+papeles|banco  papel 260 ficha 220
+perchero|banco  trapo 180 abrigo 110 cambio 20
+valija|banco  papel 170 trapo 140 abrigo 60 cura 70 bebida 60 lata 60 bala 8
+# lavanderia: roupa esquecida, sabão e baldes
+alacena|lavanderia.deposito  limpieza 180 trapo 160 envase 50 lata 25 cura 15
+basura|lavanderia.lavanderia  envase 180 trapo 120 papel 120 podrido 80 metal 15
+caja|lavanderia.lavanderia  trapo 240 limpieza 120 envase 80 metal 85 lata 30 herramienta 20
+cajon|lavanderia.deposito  trapo 190 limpieza 100 construccion 189 metal 55 lata 20 repuesto_auto 20
+estante|lavanderia.deposito  trapo 170 limpieza 150 metal 260 herramienta 160
+perchero|lavanderia.lavanderia  trapo 270 abrigo 100
+# cinema: pipoca, cartazes, latas de filme e o que o público deixou
+alacena|cine  envase 170 papel 110 vajilla 90 lata 25 cura 15
+basura|cine  envase 310 podrido 150 papel 120 metal 15
+basura|cine.deposito  envase 310 podrido 150 papel 120 construccion 40
+caja|cine  envase 230 papel 110 juguete 50 metal 85 lata 30 herramienta 20
+caja|cine.deposito  envase 230 papel 110 juguete 50 metal 109 lata 40 herramienta 50
+cajon|cine  envase 110 papel 110 trapo 100 construccion 170 metal 130 lata 20
+cajon|cine.deposito  envase 110 papel 110 trapo 100 construccion 189 metal 55 lata 20 repuesto_auto 20
+cajonera|cine  papel 190 ficha 110 chucheria 60 cura 15 herramienta 10 bala 6
+escritorio|cine  papel 210 ficha 160 oficina 40 bebida 25 cura 15 bala 6
+estante|cine  papel 170 envase 120 oficina 40 metal 260 herramienta 160
+papeles|cine  papel 250 ficha 130 oficina 40
+perchero|cine  trapo 200 abrigo 110 cambio 20
+ropero|cine  trapo 160 trabajo 70 abrigo 60 papel 60 bala 12 arma_larga 5
+valija|cine  trapo 170 papel 80 abrigo 70 juguete 60 cura 70 bebida 60 lata 60 bala 8
+# biblioteca: livros, fichas e a sala das crianças
+alacena|biblioteca  libro 190 papel 130 ficha 60 lata 25 cura 15
+alacena|biblioteca.aula  escolar 190 libro 130 juguete 60 papel 60 lata 25 cura 15
+basura|biblioteca  papel 330 podrido 110 envase 80 metal 15
+caja|biblioteca  libro 230 papel 150 metal 85 lata 30 herramienta 20
+caja|biblioteca.aula  escolar 190 libro 130 juguete 60 papel 60 metal 85 lata 30 herramienta 20
+cajonera|biblioteca  ficha 220 papel 160 oficina 30 cura 15 herramienta 10 bala 6
+escritorio|biblioteca  ficha 170 papel 160 libro 90 oficina 30 bebida 25 cura 15 bala 6
+escritorio|biblioteca.aula  escolar 210 papel 130 libro 80 bebida 25 cura 15 bala 6
+estante|biblioteca  libro 240 papel 120 metal 260 herramienta 160
+papeles|biblioteca  papel 200 libro 140 ficha 80
+perchero|biblioteca  trapo 200 abrigo 110 cambio 20
+valija|biblioteca  libro 140 trapo 130 papel 90 abrigo 40 cura 70 bebida 60 lata 60 bala 8
+valija|biblioteca.aula  escolar 190 libro 130 juguete 60 papel 60 cura 70 bebida 60 lata 60 bala 8
+# academia: roupa de treino e toalhas; a parede de espelhos não é uma parede de armários de remédio
+basura|gimnasio.gimnasio  envase 240 trapo 100 papel 100 podrido 90 metal 15
+basura|gimnasio.patio  envase 240 trapo 100 papel 100 podrido 90 metal 15
+basura|gimnasio.pasillo  envase 240 trapo 100 papel 100 podrido 90 metal 15
+basura|gimnasio.bano  envase 240 trapo 100 papel 100 podrido 90 metal 15
+botiquin|gimnasio.gimnasio  cura 43 vajilla 17 papel 7
+caja|gimnasio.gimnasio  trapo 180 envase 120 papel 40 metal 85 lata 30 herramienta 20
+caja|gimnasio.vestuario  trapo 180 envase 120 papel 40 metal 85 lata 30 herramienta 20
+cajon|gimnasio.gimnasio  trapo 170 envase 90 construccion 170 metal 130 lata 20
+cajon|gimnasio.pasillo  trapo 170 envase 90 construccion 170 metal 130 lata 20
+cajonera|gimnasio.oficina  papel 170 ficha 160 trapo 50 cura 15 herramienta 10 bala 6
+estante|gimnasio.gimnasio  trapo 200 envase 100 metal 260 herramienta 160
+papeles|gimnasio.oficina  papel 230 ficha 170
+perchero|gimnasio.gimnasio  trapo 260 abrigo 80 cambio 20
+perchero|gimnasio.vestuario  trapo 260 abrigo 80 cambio 20
+perchero|gimnasio.oficina  trapo 260 abrigo 80 cambio 20
+ropero|gimnasio.gimnasio  trapo 250 abrigo 80 envase 40 bala 12 arma_larga 5
+ropero|gimnasio.vestuario  trapo 250 abrigo 80 envase 40 bala 12 arma_larga 5
+valija|gimnasio.gimnasio  trapo 260 abrigo 60 envase 50 cura 70 bebida 60 lata 60 bala 8
+valija|gimnasio.vestuario  trapo 260 abrigo 60 envase 50 cura 70 bebida 60 lata 60 bala 8
+# salão de beleza: toalhas, frascos e revistas
+alacena|peluqueria  trapo 190 limpieza 110 envase 60 lata 25 cura 15
+alacena|peluqueria.local  trapo 190 limpieza 110 envase 60 seco 50 lata 45 cura 50 herramienta 30
+basura|peluqueria  trapo 170 papel 150 envase 130 podrido 60 metal 15
+caja|peluqueria  trapo 160 limpieza 100 envase 100 metal 85 lata 30 herramienta 20
+caja|peluqueria.local  trapo 160 limpieza 100 envase 100 metal 60 lata 45 cura 30
+cajon|peluqueria  trapo 160 limpieza 80 construccion 170 metal 130 lata 20
+cajon|peluqueria.deposito  trapo 160 limpieza 80 construccion 189 metal 55 lata 20 repuesto_auto 20
+estante|peluqueria  trapo 180 limpieza 130 metal 260 herramienta 160
+papeles|peluqueria  papel 260 libro 120
+perchero|peluqueria  trapo 230 abrigo 100 cambio 20
+# funerária: velas, livros de condolências, fichas e a sala de preparo
+alacena|funeraria  capilla 180 trapo 110 papel 80 lata 25 cura 15
+alacena|funeraria.cocina  vajilla 230 seco 100 lata 150 bebida 65 podrido 60
+alacena|funeraria.dormitorio  papel 170 chucheria 190 trapo 230 abrigo 85 costurero 20 bala 23 arma_larga 9
+alacena|funeraria.morgue  descartable 230 limpieza 90 trapo 70 lata 25 cura 15
+basura|funeraria  papel 190 podrido 130 trapo 90 envase 80 metal 15
+cajon|funeraria  capilla 110 trapo 110 papel 40 construccion 170 metal 130 lata 20
+cajon|funeraria.morgue  descartable 200 limpieza 80 construccion 170 metal 130 lata 20
+cajonera|funeraria  ficha 170 papel 140 capilla 80 cura 15 herramienta 10 bala 6
+cajonera|funeraria.morgue  descartable 210 ficha 130 cura 15 herramienta 10 bala 6
+cajonera|funeraria.dormitorio  papel 150 chucheria 130 trapo 60 abrigo 8 cura 11 costurero 6 bala 16 arma_corta 3
+escritorio|funeraria  ficha 220 papel 180 capilla 40 bebida 25 cura 15 bala 6
+papeles|funeraria  papel 220 ficha 190 capilla 50
+perchero|funeraria  trapo 230 abrigo 110 cambio 15
+ropero|funeraria.morgue  trapo 170 descartable 120 trabajo 70 bala 12 arma_larga 5
+valija|funeraria  trapo 200 abrigo 90 papel 80 cura 70 bebida 60 lata 60 bala 8
 heladera|hospital  podrido 200 descartable 288 vajilla 22 bebida 90 seco 20
 heladera|hospital.comedor  podrido 430 vajilla 90 bebida 80 lata 15
 heladera|comisaria  podrido 380 vajilla 90 bebida 100 golosina 30
