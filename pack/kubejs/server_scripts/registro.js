@@ -86,7 +86,7 @@ function regFinDe(level, x, y, z) {
 // está num chunk com mais de uma hora de alguém por perto, que é uma base. Decide uma vez, na primeira vez que o mundo abre.
 ServerEvents.loaded(e => {
   var d = regGuarda(e.server)
-  if (!d.contains('mundo')) d.putString('mundo', Number(e.server.overworld().getGameTime()) > 200 ? 'velho' : 'novo')
+  if (!d.contains('mundo')) d.putString('mundo', Number(e.server.overworld().getLevelData().getGameTime()) > 200 ? 'velho' : 'novo')
 })
 function regEhDeJogador(level, x, y, z, id) {
   var d = regGuarda(level.getServer())
