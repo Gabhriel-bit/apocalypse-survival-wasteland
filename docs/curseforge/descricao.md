@@ -4,7 +4,7 @@
 
 > **⚠️ Beta:** todas as versões da série 26.12.x são versões beta. Podem ter bugs e mudanças de balanceamento; faça backup dos seus mundos antes de atualizar.
 
-**Minecraft 1.20.1 · Forge 47.4.32 · 130 mods**
+**Minecraft 1.20.1 · Forge 47.4.32 · 132 mods**
 
 The world ended. The cities are ruins, the dead walk, and every seventh night they come for you in a horde that is bigger than the last one. Scavenge the wasteland, rebuild industry from scrap, climb from a rusty pistol to a .50 BMG rifle forged with Mekanism alloys, and find out what happened in Laboratory Zero.
 
@@ -13,7 +13,7 @@ Apocalypse Survival - Wasteland is a hard post-apocalyptic survival pack built a
 ## Highlights
 
 ### 📖 A campaign with an ending
-- **279 quests in 13 chapters**, all in English: from your first night to Create, steel and oil, war engineering, Mekanism and AE2.
+- **462 quests in 15 chapters**, in English, Spanish and Portuguese: from your first night to Create, steel and oil, war engineering, Mekanism and AE2.
 - Key machines and gun tiers need **Blueprints**, earned from quests or found in cleared buildings, airdrops and bosses.
 - The last two chapters are **Project Lazarus**: collect mutant samples, find Laboratory Zero by radio, kill **Patient Zero**, make the Definitive Cure and survive The Last Dawn. Then turn on New Game+ if you dare.
 
@@ -221,11 +221,13 @@ All mods, resource packs and shaders are downloaded from CurseForge and belong t
 | [Mutant Monsters](https://www.curseforge.com/minecraft/mc-mods/mutant-monsters) | Fuzs | both |
 | [Mutants and Zombies](https://www.curseforge.com/minecraft/mc-mods/mutants-and-zombies) | MCModsPete | both |
 | [Nolando Apocalypse](https://www.curseforge.com/minecraft/mc-mods/nolando-apocalypse) | nolandooo | both |
+| [Not Enough Animations](https://www.curseforge.com/minecraft/mc-mods/not-enough-animations) | tr7zw | client |
 | [Oculus](https://www.curseforge.com/minecraft/mc-mods/oculus) | Asek3 | client |
 | [Packet Fixer](https://www.curseforge.com/minecraft/mc-mods/packet-fixer) | TonimatasDEV | both |
 | [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) | Vazkii | both |
 | [Placebo](https://www.curseforge.com/minecraft/mc-mods/placebo) | Shadows_of_Fire | both |
 | [Platform](https://www.curseforge.com/minecraft/mc-mods/platform) | BlackGear | both |
+| [playerAnimator](https://www.curseforge.com/minecraft/mc-mods/playeranimator) | KosmX | both |
 | [Presence Footsteps (Forge)](https://www.curseforge.com/minecraft/mc-mods/presence-footsteps-forge) | Paint_Ninja | client |
 | [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Fuzs | both |
 | [Rationcraft](https://www.curseforge.com/minecraft/mc-mods/rationcraft) | Squeekblach | both |
@@ -273,7 +275,7 @@ All mods, resource packs and shaders are downloaded from CurseForge and belong t
 
 > **⚠️ Beta:** todas as versões da série 26.12.x são versões beta. Podem ter bugs e mudanças de balanceamento; faça backup dos seus mundos antes de atualizar.
 
-**Minecraft 1.20.1 · Forge 47.4.32 · 130 mods**
+**Minecraft 1.20.1 · Forge 47.4.32 · 132 mods**
 
 O mundo acabou. As cidades estão em ruínas, os mortos andam, e a cada sete noites eles vêm atrás de você numa horda maior que a anterior. Saqueie o que sobrou, reconstrua a indústria a partir da sucata, saia de uma pistola enferrujada até um fuzil .50 BMG feito com ligas do Mekanism e descubra o que aconteceu no Laboratory Zero.
 
@@ -282,7 +284,7 @@ Apocalypse Survival - Wasteland é um modpack de sobrevivência pós-apocalípti
 **O jogo está em inglês:** quests, itens, painel e mensagens do pack. Os nomes abaixo são os que aparecem no jogo.
 
 ## Destaques
-- **Campanha com final:** 279 quests em 13 capítulos, com Blueprints que liberam máquinas e armas. No fim, o Project Lazarus: amostras de mutantes, o Laboratory Zero, o chefe Patient Zero, a Definitive Cure e o New Game+.
+- **Campanha com final:** 462 quests em 15 capítulos, com Blueprints que liberam máquinas e armas. No fim, o Project Lazarus: amostras de mutantes, o Laboratory Zero, o chefe Patient Zero, a Definitive Cure e o New Game+.
 - **Só zumbis e mutantes** no Overworld, nada de esqueletos, creepers, aranhas, phantoms ou patrulhas. Nether e End mantêm os mobs deles.
 - **Dificuldade progressiva:** a cada 10 dias os zumbis nascem com +10% de vida, +5% de dano e +0,5 de armadura até o dia 150, e depois sobem mais devagar até o teto no dia 400 (+250% / +125% / +12). Elites do Champions vão de 1% a 30%, em 5 tiers.
 - **Zonas de risco:** os primeiros 400 blocos em volta do centro do mapa são um abrigo; depois de 1.200 os zumbis ficam mais fortes, e depois de 2.500 é a zona vermelha.

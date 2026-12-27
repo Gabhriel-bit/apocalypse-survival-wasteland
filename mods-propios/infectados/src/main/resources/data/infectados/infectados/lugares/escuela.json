@@ -1,0 +1,16 @@
+{
+  "estructuras": [
+    "nolandoapocalypse:school"
+  ],
+  "edificios": [
+    "apocalypse:escuela"
+  ],
+  "oficios": {
+    "oficina": 3,
+    "cocina": 1,
+    "vecina": 2,
+    "vecino": 2,
+    "camillero": 1
+  },
+  "resto": 0.3
+}

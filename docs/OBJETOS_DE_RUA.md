@@ -12,6 +12,28 @@ guardados e sem trabalho por tick, para as ruas das cidades não ficarem vazias.
 - Nomes em inglês, espanhol e português: `pack/kubejs/assets/apocalypse_objetos_de_rua/lang`.
 - As folhas contam como planta na cor de mapa. Com isso o Weather2, que já está no pack, faz voar folhas quando há vento. A opção
   de partículas do jogo diminui ou desliga esse efeito.
+- `fios_das_ruas.js` põe a sirene de tornado do Weather2 no alto de um poste, uma a cada 160 blocos ou mais. Ela toca quando um
+  tornado se forma a menos de 256 blocos. O desenho da sirene é do pack; o bloco, o som e a regra são do mod.
 - Quem coloca os objetos no mundo são as peças de rua do Lost Cities.
 
 Testes: `testes/py/test_objetos_de_rua.py` e a suíte `rua` em `testes/integracao/kubejs/server_scripts/zz_int_66_rua.js`.
+
+## Nas ruas
+
+As 208 peças retas do Lost Cities (`pack/kubejs/data/apocalypse/lostcities/parts/street/*_straight_*`) levam os objetos: um fechamento
+em mais da metade delas (barricada dos vizinhos, contêineres ou bloqueio do exército), postes, luminárias, placas, folhas e lixo.
+Um carro continua passando em todas onde passava antes. Os fios entre os postes são estendidos por
+`pack/kubejs/startup_scripts/fios_das_ruas.js`, só quando o chunk nasce, porque as peças do Lost Cities não guardam ligações.
+
+## Achados de estrada
+
+Dez cenas pequenas para as estradas, com seis variantes cada, em `pack/kubejs/data/apocalypse/structures/route/<tipo>_<n>.nbt`. A lista
+com o tamanho de cada uma está em `pack/kubejs/server_scripts/a_achados_datos.js`:
+
+- Pequenas: fuga a pé, pneu furado, carro no poste, covas, fogueira e placa de rota.
+- Médias: caminhão tombado, acampamento de espera e bloqueio do exército.
+- Grande: fila de carros abandonados.
+
+Medida de cada plantilha: 16 x 12 x 16. A estrada corre de oeste a leste: z 0 a 5 é meia pista, com uma faixa de 3 blocos sempre livre;
+z 6 e 7, o acostamento; z 8 a 15, o campo. A camada y 0 é a primeira livre acima do chão; a plantilha não traz chão. A barraca militar
+(`relief_tent`) está em `pack/kubejs/startup_scripts/achados_de_estrada.js`. Teste: `testes/py/test_achados_de_estrada.py`.

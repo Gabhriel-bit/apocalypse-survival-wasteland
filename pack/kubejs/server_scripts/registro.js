@@ -17,6 +17,9 @@ const REG_PASO = 5, REG_LEJOS = 3.6
 const REG_CUARTOS = ['cocina', 'garaje', 'dormitorio', 'living', 'bano', 'estudio']   // os que regCuarto reconhece
 const REG_VELHO_TICKS = 72000                                                         // uma hora de alguém por perto
 const REG_VACIO = { heladera: 1, basura: 1, biblioteca: 1, botiquin: 1, ropero: 1, valija: 1 }   // móveis com frase própria quando vazios
+// tipos que chegaram depois da 26.12.8.0: num mundo que já existia, os de uma base não têm a anotação de quem os pôs
+const REG_NOVOS = { inodoro: 1, lavabo: 1, banera: 1, cartelera: 1, diario: 1, colchon: 1, camilla: 1, balde: 1, peluche: 1, maniqui: 1, parrilla: 1, cortadora: 1 }
+const REG_CAMA = /^minecraft:.*_bed$/, REG_LADO = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }
 function regTx(k) { return Text.translate('apocalypse.search.' + k) }                 // textos: assets/apocalypse_botin/lang
 
 function regChave(level, x, y, z) { return String(level.getDimension()) + '|' + x + ',' + y + ',' + z }
@@ -25,6 +28,14 @@ function regGuarda(server) {
   if (!d.contains('registro')) d.put('registro', {})
   return d.getCompound('registro')
 }
+// a cama do jogo são dois blocos: a cabeceira vale pelo pé, que é o bloco que fica anotado
+function regPe(b) {
+  if (!REG_CAMA.test(String(b.id)) || String(b.properties.get('part')) != 'head') return b
+  var l = REG_LADO[String(b.properties.get('facing'))], pe = b.level.getBlock(b.x - l[0], b.y, b.z - l[1])
+  return String(pe.id) == String(b.id) ? pe : b
+}
+// de noite ou com trovoada a cama só serve para dormir
+function regHoraDeDormir(level) { var h = Number(level.getLevelData().getDayTime()) % 24000; return h >= 12000 && h < 23500 || !!level.isThundering() }
 // a chave que diz "já revistado", ou null se o próprio bloco muda de aspecto
 function regMarca(tipo, id, k, uuid) { return tipo == 'pista' ? 'v' + k + '#' + uuid : global.REGISTRO.ABRE[id] ? null : 'v' + k }
 
@@ -86,12 +97,13 @@ function regFinDe(level, x, y, z) {
 // está num chunk com mais de uma hora de alguém por perto, que é uma base. Decide uma vez, na primeira vez que o mundo abre.
 ServerEvents.loaded(e => {
   var d = regGuarda(e.server)
-  if (!d.contains('mundo')) d.putString('mundo', Number(e.server.overworld().getGameTime()) > 200 ? 'velho' : 'novo')
+  ;['mundo', 'mundo2'].forEach(k => { if (!d.contains(k)) d.putString(k, Number(e.server.overworld().getLevelData().getGameTime()) > 200 ? 'velho' : 'novo') })
 })
 function regEhDeJogador(level, x, y, z, id) {
   var d = regGuarda(level.getServer())
   if (d.contains('p' + regChave(level, x, y, z))) return true
-  return String(d.getString('mundo')) == 'velho' && (id == 'minecraft:bookshelf' || Number(level.getChunk(x >> 4, z >> 4).getInhabitedTime()) > REG_VELHO_TICKS)
+  if (String(d.getString(REG_NOVOS[global.REGISTRO.TIPO[id]] ? 'mundo2' : 'mundo')) != 'velho') return false
+  return id == 'minecraft:bookshelf' || Number(level.getChunk(x >> 4, z >> 4).getInhabitedTime()) > REG_VELHO_TICKS
 }
 // o que sai de um móvel: lista de ItemStack. O jogador vai sempre: sem ele, os portões de capítulo das tabelas nunca abrem
 function regSaca(level, x, y, z, tipo, player) {
@@ -191,7 +203,8 @@ function regBarra(p, f) { var n = Math.round(f * 10); p.displayClientMessage(reg
 
 BlockEvents.rightClicked(e => {
   if (String(e.hand) != 'MAIN_HAND' || e.player.isFake()) return
-  var b = e.block, id = String(b.id), tipo = global.REGISTRO.TIPO[id], u = String(e.player.uuid)
+  var b = regPe(e.block), id = String(b.id), tipo = global.REGISTRO.TIPO[id], u = String(e.player.uuid), cama = REG_CAMA.test(id)
+  if (cama && regHoraDeDormir(b.level)) return
   if (!tipo) {                                                        // já aberto: só responde se alguém deixou algo
     if (global.REG_ABIERTO[id] && !e.player.shiftKeyDown) {
       var c = regCaja(b.level, b.x, b.y, b.z, null)
@@ -204,8 +217,8 @@ BlockEvents.rightClicked(e => {
   if (marca && regGuarda(e.server).contains(marca)) {                 // já revistado, com o mesmo aspecto
     var sobra = regCaja(b.level, b.x, b.y, b.z, null, tipo == 'pista' ? '#' + u : '')
     if (sobra) regMostra(e.player, sobra, regTx('done'))
-    else if (tipo == 'pista' || e.player.mainHandItem.isEmpty()) e.player.displayClientMessage(regTx('again').gray(), true)
-    if (sobra || tipo == 'pista') e.cancel()                          // sem nada dentro o bloco volta a ser do mod: dá para deitar na cama ou construir encostado
+    else if (tipo == 'pista' || !cama && e.player.mainHandItem.isEmpty()) e.player.displayClientMessage(regTx('again').gray(), true)
+    if ((sobra || tipo == 'pista') && !cama) e.cancel()                          // sem nada dentro o bloco volta a ser do mod: dá para deitar na cama ou construir encostado
     return
   }
   if (e.player.shiftKeyDown || regEhDeJogador(b.level, b.x, b.y, b.z, id)) return
@@ -215,15 +228,17 @@ BlockEvents.rightClicked(e => {
     regBarra(e.player, 0)
     e.server.scheduleInTicks(REG_PASO, () => regPasso(e.server, u))
   }
-  e.cancel()
+  if (!cama) e.cancel()                                               // a cama também marca o ponto de volta, como sempre
 })
+// carro que o arranque não conseguiu registrar (startup_scripts/registro_autos.js): sem versão aberta, o jogo guarda que já foi revistado
+if (global.AUTOS_REVISADOS) global.AUTOS_REVISADOS.forEach(n => { if (!global.AUTOS_OK[n]) delete global.REGISTRO.ABRE['doomsday_decoration:' + n] })
 global.REG_ABIERTO = {}
 for (var regId in global.REGISTRO.ABRE) global.REG_ABIERTO[global.REGISTRO.ABRE[regId]] = 1
 
 // móvel posto por um jogador é decoração: não dá saque, e fica anotado quem pôs
 BlockEvents.placed(e => {
-  var id = String(e.block.id)
-  if (e.entity && e.entity.isPlayer() && (global.REGISTRO.TIPO[id] || global.DES_MUEBLE && global.DES_MUEBLE[id])) regGuarda(e.server).putString('p' + regChave(e.level, e.block.x, e.block.y, e.block.z), String(e.entity.uuid))
+  var b = regPe(e.block), id = String(b.id)
+  if (e.entity && e.entity.isPlayer() && (global.REGISTRO.TIPO[id] || global.DES_MUEBLE && global.DES_MUEBLE[id])) regGuarda(e.server).putString('p' + regChave(e.level, b.x, b.y, b.z), String(e.entity.uuid))
 })
 // o que há dentro de um móvel que vai embora: sem revistar, o saque dele; já revistado, o que alguém deixou. Apaga o que estava guardado
 function regVacia(b, server, player) {
@@ -236,6 +251,6 @@ function regVacia(b, server, player) {
 }
 BlockEvents.broken(e => {
   var id = String(e.block.id)
-  if (global.REGISTRO.TIPO[id] || global.REG_ABIERTO[id] || global.DES_MUEBLE && global.DES_MUEBLE[id]) regVacia(e.block, e.server, e.player)
+  if (global.REGISTRO.TIPO[id] || global.REG_ABIERTO[id] || global.DES_MUEBLE && global.DES_MUEBLE[id]) regVacia(regPe(e.block), e.server, e.player)
 })
 PlayerEvents.loggedOut(e => { delete global.REG.buscas[String(e.player.uuid)] })

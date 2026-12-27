@@ -23,12 +23,12 @@ StartupEvents.registry('block', event => {
     .item(item => {
       item.rarity('epic')
       item.maxStackSize(1)
-      item.tooltip('§7Weaponized Infantry-Tracking Heavy Extermination Rig.')
-      item.tooltip('§bLaunch: §fbuild the 3x3 airframe flat on the ground, then place the core on top.')
-      item.tooltip('§7Center: §fSteel Casing (Mekanism)')
-      item.tooltip('§7Sides: §f4 Blocks of Steel (any mod)')
-      item.tooltip('§7Corners: §f4 Encased Fans (Create)')
-      item.tooltip('§cIt explodes on startup and breaks blocks. Launch it away from your base.')
+      item.tooltip(Text.translate('apocalypse.avisos.weaponized_infantry_tracking_heavy_extermination_rig'))
+      item.tooltip(Text.translate('apocalypse.avisos.launch_build_the_3x3_airframe_flat'))
+      item.tooltip(Text.translate('apocalypse.avisos.center_steel_casing_mekanism'))
+      item.tooltip(Text.translate('apocalypse.avisos.sides_4_blocks_of_steel_any'))
+      item.tooltip(Text.translate('apocalypse.avisos.corners_4_encased_fans_create'))
+      item.tooltip(Text.translate('apocalypse.avisos.it_explodes_on_startup_and_breaks'))
     })
 })
 
@@ -50,7 +50,7 @@ const WD_LUZ = 15728880
 const WD_OV_NADA = 655360      // OverlayTexture: sem efeito (v = 10)
 const WD_OV_DANO = 196608      // vermelho de dano (v = 3)
 const WD_OV_BRANCO = 655370    // pisca branco (u = 10) durante a partida
-var WD = { j: null, raiz: null, p: {}, erro: false }
+var WD = { j: null, raiz: null, p: {}, erro: false, voo: {} }
 
 function wdClasses() {
   if (WD.j) return WD.j
@@ -89,6 +89,27 @@ function wdModelo() {
   return raiz
 }
 
+// Estado de voo de cada drone, somado quadro a quadro: girar por relógio x velocidade faz o ângulo saltar quando a velocidade muda.
+// rotor e luz: ângulos já andados. frente e lado: inclinação, que segue a velocidade com atraso
+function wdVoo(e, agora, corpo, giro, pisca, morto) {
+  var id = String(e.getId()), v = WD.voo[id], tick = Number(e.age), x = Number(e.getX()), z = Number(e.getZ())
+  if (!v || tick < v.tick) {
+    if (Object.keys(WD.voo).length > 16) WD.voo = {}       // drones que já se foram
+    v = WD.voo[id] = { t: agora, tick: tick, x: x, z: z, vx: 0, vz: 0, rotor: 0, luz: 0, frente: 0, lado: 0 }
+  }
+  var dt = Math.max(0, Math.min(0.1, (agora - v.t) / 1000)), n = tick - v.tick
+  v.t = agora
+  if (n > 0) { v.vx = (x - v.x) / n; v.vz = (z - v.z) / n; v.x = x; v.z = z; v.tick = tick }
+  var a = corpo * WD_RAD, sa = Math.sin(a), ca = Math.cos(a), k = 1 - Math.exp(-dt * 4)
+  var frente = morto ? 0 : wdLimita((v.vz * ca - v.vx * sa) * 0.9, 0.3), lado = morto ? 0 : wdLimita((v.vx * ca + v.vz * sa) * 0.9, 0.3)
+  v.rotor = (v.rotor + giro * dt) % 6.2831853
+  v.luz = (v.luz + pisca * dt) % 6.2831853
+  v.frente += (frente - v.frente) * k
+  v.lado += (lado - v.lado) * k
+  return v
+}
+function wdLimita(v, m) { return v > m ? m : v < -m ? -m : v }
+
 function wdDesenha(e, pt, pose, buf, luz) {
   var J = wdClasses()
   var raiz = wdModelo()
@@ -96,7 +117,7 @@ function wdDesenha(e, pt, pose, buf, luz) {
   var agora = Date.now() % 3600000
   var s = agora / 1000
   var invul = Number(e.getInvulnerableTicks())
-  var partida = invul > 0 ? 1 - invul / 220 : 1        // 0 -> 1 enquanto o drone liga
+  var partida = invul > 0 ? Math.min(1, Math.max(0, 1 - (invul - pt) / 220)) : 1        // 0 -> 1 enquanto o drone liga
   var morto = Number(e.deathTime)
   var raiva = e.isPowered()
   e.noCulling = true                                     // o robô é bem mais largo que a caixa de colisão
@@ -104,28 +125,32 @@ function wdDesenha(e, pt, pose, buf, luz) {
   // mira: cabeça no alvo principal, cada torreta no seu alvo (os mesmos ângulos das 3 cabeças do Wither)
   var corpo = Number(e.getVisualRotationYInDegrees())
   P.head.yRot = (Number(e.getViewYRot(pt)) - corpo) * WD_RAD
-  P.head.xRot = invul > 0 ? 0.5 * (1 - partida) : Number(e.getViewXRot(pt)) * WD_RAD
+  // rotores: aceleram na partida, param aos poucos na queda
+  var giro = invul > 0 ? 26 * partida * partida : (morto > 0 ? 26 * Math.max(0.15, 1 - (morto + pt) / 20) : 26)
+  var voo = wdVoo(e, agora, corpo, giro, 4 + partida * 26, morto > 0)
+  // a cabeça e as torretas descontam a inclinação do casco: a mira não muda
+  P.head.xRot = invul > 0 ? 0.5 * (1 - partida) : Number(e.getViewXRot(pt)) * WD_RAD - voo.frente
   P.turret_r.yRot = (Number(e.getHeadYRot(0)) - corpo) * WD_RAD
-  P.turret_r.xRot = invul > 0 ? 0.6 * (1 - partida) : Number(e.getHeadXRot(0)) * WD_RAD
+  P.turret_r.xRot = invul > 0 ? 0.6 * (1 - partida) : Number(e.getHeadXRot(0)) * WD_RAD - voo.frente
   P.turret_l.yRot = (Number(e.getHeadYRot(1)) - corpo) * WD_RAD
-  P.turret_l.xRot = invul > 0 ? 0.6 * (1 - partida) : Number(e.getHeadXRot(1)) * WD_RAD
+  P.turret_l.xRot = invul > 0 ? 0.6 * (1 - partida) : Number(e.getHeadXRot(1)) * WD_RAD - voo.frente
 
-  // rotores (aceleram na partida), balanço do casco e da cauda
-  var giro = invul > 0 ? 26 * partida * partida : (morto > 0 ? 6 : 26)
-  global.WAR_DRONE_MODELO.rotores.forEach(function (r, i) { P[r].yRot = (i % 2 == 0 ? 1 : -1) * ((s * giro) % 6.2831853) })
+  // casco inclinado para onde voa, com o balanço por cima; a cauda fica para trás
+  global.WAR_DRONE_MODELO.rotores.forEach(function (r, i) { P[r].yRot = (i % 2 == 0 ? 1 : -1) * voo.rotor })
   var tremor = raiva ? Math.sin(s * 31) * 0.02 : 0
-  P.hull.xRot = 0.06 + Math.sin(s * 1.7) * 0.05 + tremor
-  P.hull.zRot = Math.sin(s * 1.1) * 0.06 + (raiva ? Math.sin(s * 23) * 0.02 : 0)
-  P.tail1.xRot = 0.2 + Math.sin(s * 1.9) * 0.12
+  P.hull.xRot = 0.06 + voo.frente + Math.sin(s * 1.7) * 0.05 + tremor
+  P.hull.zRot = voo.lado + Math.sin(s * 1.1) * 0.06 + (raiva ? Math.sin(s * 23) * 0.02 : 0)
+  P.tail1.xRot = 0.2 + voo.frente * 0.5 + Math.sin(s * 1.9) * 0.12
   P.tail2.xRot = 0.24 + Math.sin(s * 1.9 - 0.7) * 0.16
   P.tail3.xRot = 0.28 + Math.sin(s * 1.9 - 1.4) * 0.2
-  P.tail2.zRot = Math.sin(s * 1.3) * 0.1
+  P.tail2.zRot = voo.lado * 0.5 + Math.sin(s * 1.3) * 0.1
 
   pose.pushPose()
   pose.translate(0, Math.sin(s * 2.1) * 0.08 * partida, 0)
   pose.mulPose(J.Axis.YP.rotationDegrees(180 - corpo))
   if (morto > 0) {                                       // cai girando
     var q = Math.min(1, (morto + pt) / 20)
+    q = q * q                                              // começa devagar e embala
     pose.mulPose(J.Axis.YP.rotationDegrees(q * 220))
     pose.mulPose(J.Axis.ZP.rotationDegrees(q * 75))
   }
@@ -138,7 +163,7 @@ function wdDesenha(e, pt, pose, buf, luz) {
   else if (invul > 0 && Math.floor(invul / (invul > 80 ? 10 : 5)) % 2 == 1) ov = WD_OV_BRANCO
   raiz.render(pose, buf.getBuffer(J.RenderType.entityCutoutNoCull(J.cor)), luz, ov)
   // luzes: piscam ao ligar e falham quando está danificado
-  var aceso = morto > 0 ? false : invul > 0 ? Math.sin(s * (4 + partida * 26)) > 0 - partida : !(raiva && Math.sin(s * 17) > 0.93)
+  var aceso = morto > 0 ? false : invul > 0 ? Math.sin(voo.luz) > 0 - partida : !(raiva && Math.sin(s * 17) > 0.93)
   if (aceso) raiz.render(pose, buf.getBuffer(J.RenderType.eyes(J.brilho)), WD_LUZ, WD_OV_NADA)
   if (raiva && morto == 0) {                             // escudo do Wither com menos da metade da vida
     pose.translate(0, -0.55, 0)

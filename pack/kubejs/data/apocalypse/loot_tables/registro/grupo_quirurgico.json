@@ -38,22 +38,11 @@
     {
      "type": "minecraft:item",
      "name": "lrtactical:consumable",
-     "weight": 3,
+     "weight": 4,
      "functions": [
       {
        "function": "minecraft:set_nbt",
        "tag": "{ConsumableId:\"lrtactical:amoxycillin\"}"
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "lrtactical:consumable",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_nbt",
-       "tag": "{ConsumableId:\"lrtactical:goldenstar\"}"
       }
      ]
     },

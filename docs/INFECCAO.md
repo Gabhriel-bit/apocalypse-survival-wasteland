@@ -35,6 +35,10 @@ Ao atualizar o The Hordes, comparar `config_defaults/assets` do jar novo com est
 As regras continuam as do mod (`config/hordes-common.toml`): 4 fases de 5 min, encurtadas em 5% por infecção curada; a
 partir da 2ª, lentidão e fome; no fim da 4ª, morte. O nível do efeito é a fase: Infected, II, III e IV.
 
+Quem morre infectado deixa um corpo do Corpse com tudo dentro, como em qualquer outra morte. O padrão do mod
+(`infectionSpawnsZombiePlayers = true`) troca o corpo por um zumbi que anda com os itens, sem cópia: se ele cair na lava, some
+tudo. O pack desliga isso desde a 26.12.7.0. Zombie players continuam nas hordas e na luta do Patient Zero.
+
 | Fase | No corpo | Tela | Partículas |
 |---|---|---|---|
 | 1 | mordida em relevo e veias saltadas no braço direito | — | — |

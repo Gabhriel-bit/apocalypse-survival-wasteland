@@ -29,6 +29,12 @@ test('nenhuma tabela passa de 1000 com nenhum fim de casa, e cada grupo tem o se
     }
   }
 })
+test('os móveis baixos dos prédios (moveis_medida.js) se revistam como os do mod', () => {
+  const s = fs.readFileSync(path.join(D, 'startup_scripts/moveis_medida.js'), 'utf8'), baixos = [...s.matchAll(/^  b\('(\w+)'/gm)].map(m => m[1])
+  assert.ok(baixos.length > 40)
+  for (const b of baixos) assert.equal(R.TIPO['apocalypse:low_' + b], R.TIPO['doomsday_decoration:' + b], b)
+  assert.equal(R.TIPO['apocalypse:low_desk'], 'escritorio')
+})
 test('uma casa saqueada dá menos, e a de um doente dá mais ataduras', () => {
   assert.ok(conta('heladera', '', '', 'saqueada', 'lata') < conta('heladera', '', '', 'caminaron', 'lata') / 2)
   assert.ok(conta('botiquin', '', '', 'enfermo', 'cura') > conta('botiquin', '', '', 'evacuada', 'cura') * 1.8)
@@ -70,6 +76,24 @@ test('cada texto que o jogador vê existe nos três idiomas', () => {
   for (const l of L) { for (const x of k) assert.ok(l[x], x); assert.deepEqual(Object.keys(l), Object.keys(L[0])) }
   assert.ok(!/Text\.(of|gray|yellow)\('[A-Z]/.test(s), 'texto escrito no script')
 })
+// registro_autos.js com classes simuladas: quais = os carros que o mod tem
+function autos(quais, falha) {
+  const g = {}, feitos = {}, avisos = [], C = class { constructor(p, forma) { this.forma = forma } }
+  const J = { loadClass: n => {
+    if (n.endsWith('VehicleDecoBlock')) { if (falha) throw Error('sem classe'); return C }
+    return { Block: class {}, Blocks: { STONE: 1 }, BlockBehaviour$Properties: { copy: o => o }, FieldUtils: { readField: (o, k) => o[k] }, ResourceLocation: function (a, b) { this.id = b },
+      ForgeRegistries: { BLOCKS: { getValue: id => (!quais || quais.includes(id.id)) ? Object.assign(new C(), { shape: 'forma de ' + id.id }) : 'ar' } } }[n.split('.').pop()]
+  } }
+  const fora = { error: () => assert.fail('console.error no arranque impede o jogo de abrir'), warn: m => avisos.push(m) }
+  new Function('global', 'Java', 'StartupEvents', 'console', fs.readFileSync(path.join(D, 'startup_scripts/registro_autos.js'), 'utf8'))(g, J, { registry: (t, f) => f({ createCustom: (id, s) => { feitos[id] = s() } }) }, fora)
+  return Object.assign(g, { feitos, avisos })
+}
+test('carros revistados: a forma de cada um é a do original, e o que falha não derruba o arranque', () => {
+  const g = autos(); assert.equal(g.AUTOS_REVISADOS.length, 124); assert.equal(Object.keys(g.AUTOS_OK).length, 124); assert.equal(g.avisos.length, 0)
+  for (const n of g.AUTOS_REVISADOS) assert.equal(g.feitos['apocalypse:searched_' + n].forma, 'forma de ' + n)
+  const um = autos(['forklifttruck']); assert.deepEqual(Object.keys(um.AUTOS_OK), ['forklifttruck']); assert.equal(Object.keys(um.feitos).length, 124); assert.equal(um.avisos.length, 123)
+  const nada = autos(null, true); assert.deepEqual(nada.AUTOS_OK, {}); assert.deepEqual(nada.feitos, {}); assert.equal(nada.avisos.length, 1)
+})
 test('cada versão aberta própria está registrada e tudo o que o modelo cita existe', () => {
   const reg = fs.readFileSync(path.join(D, 'startup_scripts/registro_bloques.js'), 'utf8'), A = path.join(D, 'assets/apocalypse'), vistos = new Set()
   const ve = arq => {
@@ -81,8 +105,9 @@ test('cada versão aberta própria está registrada e tudo o que o modelo cita e
     }
   }
   const abertos = new Set(Object.values(R.ABRE).filter(b => b.startsWith('apocalypse:searched_')).map(b => b.slice(20)))
-  for (const n of abertos) { assert.match(reg, new RegExp('^    ' + n + ':', 'm'), n); ve(path.join(A, 'blockstates/searched_' + n + '.json')) }
-  assert.deepEqual([...reg.matchAll(/^    (\w+): (?:0|\[)/gm)].map(m => m[1]).sort(), [...abertos].sort())
+  for (const n of abertos) ve(path.join(A, 'blockstates/searched_' + n + '.json'))
+  const moveis = [...reg.matchAll(/^    (\w+): (?:0|\[)/gm)].map(m => m[1])
+  assert.deepEqual([...moveis, ...autos().AUTOS_REVISADOS].sort(), [...abertos].sort())      // cada um registrado uma vez só
   assert.ok(vistos.size > abertos.size * 2)
 })
 test('prédio público: manda o cômodo do lugar, depois o lugar, e sem a função tudo fica como numa casa', () => {
@@ -101,8 +126,8 @@ function jogo(blocos, opc = {}) {
   const c = carrega(), M = { ...blocos }, tag = {}, sons = [], fila = [], solto = []
   const prop = p => p && Object.assign(new Map(Object.entries(p)), { containsKey: k => k in p, get: k => p[k], forEach: f => Object.entries(p).forEach(([a, b]) => f(a, b)) })
   const comp = { contains: k => k in tag, getString: k => tag[k] || '', putString: (k, v) => { tag[k] = v }, putBoolean: (k, v) => { tag[k] = v }, remove: k => { delete tag[k] }, put: (k, v) => { tag[k] = v } }
-  const srv = { persistentData: { contains: () => true, getCompound: () => comp }, scheduleInTicks: (n, f) => fila.push(f), overworld: () => ({ getGameTime: () => opc.idade || 0 }) }
-  const level = { getDimension: () => 'd', getServer: () => srv, runCommandSilent: s => sons.push(s), getChunk: () => ({ getInhabitedTime: () => opc.habitado || 0 }), getBlock: (x, y, z) => bloco(x, y, z) }
+  const srv = { persistentData: { contains: () => true, getCompound: () => comp }, scheduleInTicks: (n, f) => fila.push(f), overworld: () => ({ getLevelData: () => ({ getGameTime: () => opc.idade || 0 }) }) }
+  const level = { getDimension: () => 'd', getServer: () => srv, runCommandSilent: s => sons.push(s), isThundering: () => !!opc.trovoada, getLevelData: () => ({ getDayTime: () => opc.hora || 1000 }), getChunk: () => ({ getInhabitedTime: () => opc.habitado || 0 }), getBlock: (x, y, z) => bloco(x, y, z) }
   const bloco = (x, y, z) => { const q = M[x + ',' + y + ',' + z] || { id: 'minecraft:air' }; return { id: q.id, x, y, z, level, properties: prop(q.p), set: (id, p) => { M[x + ',' + y + ',' + z] = { id, p } }, popItem: s => solto.push(s) } }
   const txt = k => { const t = { k, gray: () => t, append: () => t }; return t }
   const pilha = s => ({ id: s, isEmpty: () => !s })
@@ -115,10 +140,12 @@ function jogo(blocos, opc = {}) {
   const p = { A: jogador('A'), B: jogador('B') }
   if (opc.idade !== undefined) c.ev.abre({ server: srv })
   const clica = n => { let parou = false; c.ev.clic({ hand: 'MAIN_HAND', player: p[n], server: srv, block: bloco(0, 0, 0), cancel: () => { parou = true } }); return parou }
+  const clicaEm = (n, x, y, z) => { let parou = false; c.ev.clic({ hand: 'MAIN_HAND', player: p[n], server: srv, block: bloco(x, y, z), cancel: () => { parou = true } }); return parou }
   const passa = () => { let n = 0; while (fila.length && n++ < 200) fila.shift()() }
-  return { c, M, tag, sons, p, clica, passa, solto, quebra: n => c.ev.rompe({ block: bloco(0, 0, 0), server: srv, player: p[n] }), poe: n => c.ev.pone({ block: bloco(0, 0, 0), level, entity: p[n], server: srv }) }
+  return { c, M, tag, sons, p, clica, clicaEm, passa, solto, quebra: n => c.ev.rompe({ block: bloco(0, 0, 0), server: srv, player: p[n] }), poe: n => c.ev.pone({ block: bloco(0, 0, 0), level, entity: p[n], server: srv }) }
 }
-const CARRO = { '0,0,0': { id: 'doomsday_decoration:discardblackvan_1', p: { facing: 'north' } } }
+const VAN = { '0,0,0': { id: 'doomsday_decoration:discardblackvan_1', p: { facing: 'north' } } }
+const CORPO = { '0,0,0': { id: 'doomsday_decoration:bodybag', p: { facing: 'north' } } }
 
 test('móvel com versão aberta: o primeiro leva, e o bloco muda', () => {
   const j = jogo({ '0,0,0': { id: 'doomsday_decoration:freezer', p: { facing: 'east' } } })
@@ -127,9 +154,9 @@ test('móvel com versão aberta: o primeiro leva, e o bloco muda', () => {
   assert.equal(Object.keys(j.tag).filter(k => k[0] === 'v').length, 0)
 })
 test('sem versão aberta: fica igual, toca um som, avisa e não dá outra vez a ninguém', () => {
-  const j = jogo(CARRO)
+  const j = jogo(CORPO)
   j.clica('A'); j.passa()
-  assert.deepEqual(j.M['0,0,0'], CARRO['0,0,0']); assert.ok(j.sons.some(s => s.includes('barrel.close')))
+  assert.deepEqual(j.M['0,0,0'], CORPO['0,0,0']); assert.ok(j.sons.some(s => s.includes('barrel.close')))
   const rolou = j.p.A.rolou.length; assert.ok(rolou > 0)
   assert.ok(j.clica('B'), 'o que sobrou continua lá para o outro'); assert.equal(j.p.B.abriu.length, 1); j.p.B.abriu[0].tira()
   assert.equal(j.clica('B'), false, 'vazio, o clique volta a ser do mod'); assert.ok(j.p.B.disse.includes('apocalypse.search.again'))
@@ -137,7 +164,7 @@ test('sem versão aberta: fica igual, toca um som, avisa e não dá outra vez a 
   j.quebra('B'); assert.equal(j.p.B.rolou.length, 0, 'quebrar depois de revistar não dá saque'); assert.deepEqual(Object.keys(j.tag), [])
 })
 test('dois revistam o mesmo carro ao mesmo tempo: só um leva', () => {
-  const j = jogo(CARRO)
+  const j = jogo(VAN)
   j.clica('A'); j.clica('B'); j.passa()
   assert.equal((j.p.A.rolou.length > 0) + (j.p.B.rolou.length > 0), 1); assert.ok(j.p.B.disse.includes('apocalypse.search.stopped'))
 })
@@ -153,13 +180,33 @@ test('a mochila pronta é de cada jogador', () => {
   j.clica('A'); j.passa(); assert.equal(j.p.A.rolou.length, 1)
 })
 test('móvel de jogador não dá saque, nem ao quebrar', () => {
-  const j = jogo(CARRO)
+  const j = jogo(CORPO)
   j.poe('A'); assert.equal(j.clica('B'), false); j.passa(); j.quebra('B')
   assert.equal(j.p.B.rolou.length, 0)
 })
+// ---- camas do jogo
+const CAMA = { '0,0,0': { id: 'minecraft:red_bed', p: { facing: 'east', part: 'foot', occupied: 'false' } }, '1,0,0': { id: 'minecraft:red_bed', p: { facing: 'east', part: 'head', occupied: 'false' } } }
+test('cama: as duas metades são uma só, não muda de bloco e o clique segue para o jogo', () => {
+  const j = jogo(CAMA)
+  assert.equal(j.clicaEm('A', 1, 0, 0), false, 'marca o ponto de volta'); j.passa(); assert.equal(j.p.A.abriu.length, 1); j.p.A.abriu[0].tira()
+  const n = j.p.A.rolou.length; j.clicaEm('B', 0, 0, 0); j.passa(); j.clicaEm('A', 1, 0, 0); j.passa()
+  assert.equal(j.p.A.rolou.length + j.p.B.rolou.length, n); assert.deepEqual(j.M, CAMA); assert.deepEqual(Object.keys(j.tag).filter(k => k[0] === 'v'), ['vd|0,0,0'])
+})
+test('cama: de noite ou com trovoada só serve para dormir', () => {
+  for (const opc of [{ hora: 13000 }, { hora: 24000 * 5 + 18000 }, { trovoada: true }]) {
+    const j = jogo(CAMA, opc); assert.equal(j.clica('A'), false); j.passa(); assert.equal(j.p.A.rolou.length, 0); assert.equal(j.p.A.disse.length, 0)
+  }
+})
+test('cama de jogador não dá nada, pela cabeceira nem ao quebrar', () => {
+  const j = jogo(CAMA); j.poe('A'); j.clicaEm('B', 1, 0, 0); j.passa(); j.quebra('B'); assert.equal(j.p.B.rolou.length, 0)
+})
+test('tipos novos num mundo que já existia: os de uma base ficam de fora', () => {
+  for (const [hab, da] of [[200000, 0], [900, 1]]) { const j = jogo(CAMA, { idade: 90000, habitado: hab }); j.clica('A'); j.passa(); assert.equal(j.p.A.abriu.length, da) }
+  const novos = vm.runInContext('Object.keys(REG_NOVOS)', C); for (const t of novos) assert.ok(R.MODO[t], t)
+})
 test('mundo velho: base e estante ficam de fora, o resto se revista; mundo novo: tudo', () => {
   const est = { '0,0,0': { id: 'minecraft:bookshelf' } }
-  for (const [blocos, opc, da] of [[CARRO, { idade: 90000, habitado: 200000 }, 0], [CARRO, { idade: 90000, habitado: 900 }, 1], [est, { idade: 90000 }, 0], [est, { idade: 0 }, 1], [CARRO, { idade: 0, habitado: 200000 }, 1]]) {
+  for (const [blocos, opc, da] of [[CORPO, { idade: 90000, habitado: 200000 }, 0], [CORPO, { idade: 90000, habitado: 900 }, 1], [est, { idade: 90000 }, 0], [est, { idade: 0 }, 1], [CORPO, { idade: 0, habitado: 200000 }, 1]]) {
     const j = jogo(blocos, opc); j.clica('A'); j.passa(); assert.equal(j.p.A.abriu.length, da, JSON.stringify(opc))
     if (!da) { j.quebra('A'); assert.equal(j.p.A.rolou.length, 0) }
   }

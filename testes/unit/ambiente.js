@@ -16,6 +16,17 @@ const vm = require('vm')
 // APOC_RAIZ: testar outra worktree com estas mesmas provas
 const RAIZ = path.join(process.env.APOC_RAIZ || path.join(__dirname, '..', '..'), 'pack', 'kubejs')
 
+// Text.translate no inglês do pack, como um jogador em inglês vê. Sem a chave, devolve a chave: a prova percebe
+let ingles = null
+function traduz(chave, valores) {
+  if (!ingles) {
+    ingles = {}
+    fs.globSync('assets/*/lang/en_us.json', { cwd: RAIZ }).forEach(a => Object.assign(ingles, JSON.parse(fs.readFileSync(path.join(RAIZ, a), 'utf8'))))
+  }
+  let i = 0
+  return String(ingles[chave] || chave).replace(/%(?:(\d+)\$)?([sd%])/g, (m, n, c) => (c === '%' ? '%' : String((valores || [])[n ? n - 1 : i++])))
+}
+
 // aceita qualquer leitura, chamada ou new, e devolve outro igual
 function curinga(nome) {
   const alvo = function () {}
@@ -183,7 +194,7 @@ function carrega(arquivos, opcoes) {
     JavaAdapter: curinga('JavaAdapter'),
     Platform: { isLoaded: () => true, isClientEnvironment: () => !!opcoes.cliente },
     Item: { of: (id, n) => (id instanceof Pilha ? id : new Pilha(id, n)), empty: Pilha.EMPTY },
-    Text: { of: texto, translatable: texto },
+    Text: { of: texto, translatable: texto, translate: (k, ...v) => texto(traduz(k, v)) },
     NBT: { compoundTag: () => new Tag(), i: v => v, toTagCompound: o => new Tag(o) },
     ResourceLocation: curinga('ResourceLocation')
   }
@@ -193,6 +204,9 @@ function carrega(arquivos, opcoes) {
     'MBDRecipeTypeEvents', 'MBDRegistryEvents', 'LootJS', 'MoreJSEvents'].forEach(g => { contexto[g] = grupo(g) })
   contexto.global = {}
   Object.assign(contexto, opcoes.globais)
+  // textos.js: em inglês o texto passa igual
+  ;['TR', 'TS'].forEach(k => { if (!contexto.global[k]) contexto.global[k] = t => t })
+  if (!contexto.Text.translate) contexto.Text.translate = (k, ...v) => contexto.Text.of(traduz(k, v))
   vm.createContext(contexto)
   arquivos.forEach(a => {
     vm.runInContext(fs.readFileSync(path.join(RAIZ, a), 'utf8'), contexto, { filename: url.pathToFileURL(path.join(RAIZ, a)).href })   // URL: a cobertura do V8 ignora o resto
@@ -202,7 +216,18 @@ function carrega(arquivos, opcoes) {
     // valor de qualquer nome do topo dos scripts (const e let também)
     v: nome => vm.runInContext(nome, contexto),
     roda: codigo => vm.runInContext(codigo, contexto),
-    dispara: (ev, evento, filtro) => (ouvintes[ev] || []).filter(o => o.filtro === null || filtro === undefined || o.filtro === filtro).forEach(o => o.fn(evento)),
+    // como no KubeJS: event.cancel() corta a função ali mesmo, e os outros ouvintes do evento não rodam
+    dispara: (ev, evento, filtro) => {
+      const cancela = evento && evento.cancel, SAIDA = {}
+      if (typeof cancela === 'function') evento.cancel = (...a) => { cancela.apply(evento, a); throw SAIDA }
+      try {
+        ;(ouvintes[ev] || []).filter(o => o.filtro === null || filtro === undefined || o.filtro === filtro).forEach(o => o.fn(evento))
+      } catch (e) {
+        if (e !== SAIDA) throw e
+      } finally {
+        if (typeof cancela === 'function') evento.cancel = cancela
+      }
+    },
     // Math.random devolve os números da lista, em ordem (o último se repete)
     sorteio: lista => {
       let i = 0

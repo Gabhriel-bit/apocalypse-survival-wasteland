@@ -95,4 +95,6 @@ ServerEvents.tick(event => {
 ServerEvents.recipes(event => { event.shapeless(MJS.GPS, [Item.of(MJS.GPS).ignoreNBT(), 'apocalypse:radio_battery']).id('apocalypse:gps_nueva_pila')
   event.shapeless(MJ_NAV, [MJS.GPS, 'apocalypse:drone_board', 'apocalypse:radio_battery']).id('apocalypse:drone_navigator')
   event.shapeless(MJ_NAV, [Item.of(MJ_NAV).ignoreNBT(), 'apocalypse:radio_battery']).id('apocalypse:navigator_nueva_pila')
+  // a pila de rádio: 4 zinco, 1 chapa de cobre, 2 redstone e carvão; dura cerca de 1 h de GPS. O GPS e a placa do drone seguem vindo só da história
+  event.shaped('apocalypse:radio_battery', ['ZPZ', 'RCR', 'Z Z'], { Z: '#forge:ingots/zinc', P: '#forge:plates/copper', R: 'minecraft:redstone', C: '#minecraft:coals' }).id('apocalypse:radio_battery')
 })

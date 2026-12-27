@@ -94,7 +94,6 @@ const TM_LivingEntity = Java.loadClass('net.minecraft.world.entity.LivingEntity'
 const TM_OwnableEntity = Java.loadClass('net.minecraft.world.entity.OwnableEntity')
 const TM_Zombie = Java.loadClass('net.minecraft.world.entity.monster.Zombie')
 const TM_FakePlayer = Java.loadClass('net.minecraftforge.common.util.FakePlayer')
-const TM_ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 
 // Mutantes do pack: Mutant Monsters, Mutants & Zombies e qualquer entidade com "mutant" no id
 const TM_MUTANTES = ['mutantmonsters', 'mutantszombies']   // namespaces dos dois mods
@@ -108,9 +107,8 @@ global.torreCategoria = function (e) {
   if (!(e instanceof TM_LivingEntity) || !e.isAlive() || e instanceof TM_Player) return 0
   if (!(e instanceof TM_Enemy)) return 0
   if (e instanceof TM_OwnableEntity && e.getOwnerUUID() != null) return 0
-  var key = TM_ForgeRegistries.ENTITY_TYPES.getKey(e.getType())
-  var ns = key ? String(key.getNamespace()) : ''
-  var path = key ? String(key.getPath()) : ''
+  // no KubeJS getType() já devolve o id em texto; procurar no registro com ele dá vazio e nenhum mutante é reconhecido
+  var id = String(e.getType()).split(':'), ns = id[0], path = id[1] || ''
   if (TM_MUTANTES.indexOf(ns) >= 0 || path.indexOf('mutant') >= 0) return 2
   if (e instanceof TM_Zombie || path.indexOf('zombie') >= 0 || path.indexOf('husk') >= 0 || path.indexOf('drowned') >= 0) return 1
   return 4
@@ -227,7 +225,7 @@ function tmFundo(g, x, y, w, h, hover) {
 function tmTexto(fn) {
   // setSupplier, não o construtor: o Rhino escolheria TextTexture(String) para uma função. String(): o texto
   // montado com + é ConsString no Rhino, e o LDLib espera java.lang.String.
-  return new TM_TextTexture('').setSupplier(() => String(fn())).setColor(0xFFF2C21B | 0).setDropShadow(false)
+  return new TM_TextTexture('').setSupplier(() => global.TS(fn())).setColor(0xFFF2C21B | 0).setDropShadow(false)
 }
 
 // Botão com desenho próprio e tooltip que muda com o estado. desenho(g, mx, my, x, y, w, h, hover);
@@ -247,7 +245,7 @@ function tmBotao(x, y, w, h, desenho, linhas, aoClicar) {
     // tudo numa linha só
     var lista = b.getTooltipTexts()
     lista.clear()
-    l.forEach(t => lista.add(Text.of(String(t))))
+    l.forEach(t => lista.add(Text.of(global.TS(t))))
   }
   b = new TM_ButtonWidget(x, y, w, h, tex, cd => {
     if (cd.isRemote) return
@@ -301,7 +299,7 @@ function tmLabel(x, y, machine, chave) {
   var l = new TM_LabelWidget()
   l.setSelfPosition(x, y)
   l.setTextSupplier(() => {
-    try { return global.torreTexto ? String(global.torreTexto(machine, chave)) : '' } catch (err) { return '§c?' }
+    try { return global.torreTexto ? global.TS(global.torreTexto(machine, chave)) : '' } catch (err) { return '§c?' }
   })
   l.setDropShadow(false)
   return l
@@ -311,7 +309,7 @@ function tmLabelFixo(x, y, texto) {
   var l = new TM_LabelWidget()
   l.setSelfPosition(x, y)
   var t = String(texto)
-  l.setTextSupplier(() => t)
+  l.setTextSupplier(() => global.TS(t))
   l.setDropShadow(false)
   return l
 }

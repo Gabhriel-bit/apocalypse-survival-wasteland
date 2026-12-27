@@ -4,12 +4,13 @@
 // 118 quests ficavam abertas desde o começo. Saída: "SELFTEST OK n/n (quests)".
 
 const SQ_Livro = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
-const SQ_ABERTAS = ['dia_zero/The end of the world', 'referencia/Days and hordes']
+// capítulo/quest: o título do livro é uma chave de tradução, {apocalypse.quest.<capítulo>.<quest>.title}
+const SQ_ABERTAS = ['dia_zero/inicio', 'referencia/dias']
 // ids que o mod trocava antes da correção
 const SQ_IDS = {
-  'dia_zero/The end of the world': '318D206C1814C39B',
-  'dia_zero/First steps': '6CE5B2F58C6EC107',
-  'dia_zero/Stone tools': '48B0265CD9C17D13'
+  'dia_zero/inicio': '318D206C1814C39B',
+  'dia_zero/bancada': '6CE5B2F58C6EC107',
+  'dia_zero/pedra': '48B0265CD9C17D13'
 }
 
 ServerEvents.customCommand('apoc_selftest_quests', event => {
@@ -17,10 +18,10 @@ ServerEvents.customCommand('apoc_selftest_quests', event => {
   stTenta('quests: leitura do livro', () => {
     var ids = {}, abertas = [], n = 0
     SQ_Livro.INSTANCE.forAllQuests(q => {
-      var k = String(q.getChapter().getFilename()) + '/' + String(q.getRawTitle())
+      var k = String(q.getChapter().getFilename()) + '/' + String(q.getRawTitle()).replace(/^\{apocalypse\.quest\.[a-z0-9_]+\.(.*)\.title\}$/, '$1')
       n++
       ids[k] = String(q.getCodeString())
-      if (!q.hasDependencies()) abertas.push(k)
+      if (!q.hasDependencies() && k.indexOf('historia/') != 0 && k.indexOf('secundarias/') != 0) abertas.push(k)      // a história se marca sozinha e tem ordem própria
     })
     stCheck('quests: livro carregado', n > 250, n + ' quests')
     Object.keys(SQ_IDS).forEach(k => stCheck('quests: id de ' + k + ' é o do arquivo', ids[k] == SQ_IDS[k], ids[k]))

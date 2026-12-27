@@ -9,11 +9,12 @@
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure."]
+			description: ["{apocalypse.quest.dia_zero.inicio.desc}"]
 			id: "318D206C1814C39B"
 			rewards: [
 				{ id: "4605C95FBE8F9A73", count: 6, item: { Count: 1b, id: "minecraft:bread" }, type: "item" }
 				{ id: "6D9D29156B26622C", count: 16, item: { Count: 1b, id: "minecraft:torch" }, type: "item" }
+				{ id: "1AE312F465909DAB", item: { Count: 1b, id: "patchouli:guide_book", tag: { "patchouli:book": "patchouli:guia_de_campo" } }, type: "item" }
 			]
 			shape: "gear"
 			size: 1.5d
@@ -21,13 +22,13 @@
 				id: "6CC653617B6EB41C"
 				type: "checkmark"
 			}]
-			title: "The end of the world"
+			title: "{apocalypse.quest.dia_zero.inicio.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["318D206C1814C39B"]
-			description: ["Craft a crafting table."]
+			description: ["{apocalypse.quest.dia_zero.bancada.desc}"]
 			id: "6CE5B2F58C6EC107"
 			rewards: [
 				{ id: "2CC7D0733546EEA7", type: "xp", xp: 10 }
@@ -38,13 +39,13 @@
 				item: { Count: 1b, id: "minecraft:crafting_table" }
 				type: "item"
 			}]
-			title: "First steps"
+			title: "{apocalypse.quest.dia_zero.bancada.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["6CE5B2F58C6EC107"]
-			description: ["A stone axe and a stone pickaxe."]
+			description: ["{apocalypse.quest.dia_zero.pedra.desc}"]
 			id: "48B0265CD9C17D13"
 			rewards: [
 				{ id: "2153F3A53D1CA41F", type: "xp", xp: 20 }
@@ -61,13 +62,13 @@
 				item: { Count: 1b, id: "minecraft:stone_axe" }
 				type: "item"
 			}]
-			title: "Stone tools"
+			title: "{apocalypse.quest.dia_zero.pedra.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["48B0265CD9C17D13"]
-			description: ["Iron is everything: tools, armor, the first machines and the tier 1 guns."]
+			description: ["{apocalypse.quest.dia_zero.ferro.desc}"]
 			id: "3B704BF9A7E645FE"
 			rewards: [
 				{ id: "5A6F9A866EC337E4", type: "xp", xp: 30 }
@@ -79,13 +80,13 @@
 				item: { Count: 1b, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
-			title: "Iron"
+			title: "{apocalypse.quest.dia_zero.ferro.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["An iron pickaxe and an iron sword."]
+			description: ["{apocalypse.quest.dia_zero.ferramentas.desc}"]
 			id: "3DE09E03685D0248"
 			rewards: [
 				{ id: "104ABADFCDE42920", type: "xp", xp: 30 }
@@ -102,13 +103,13 @@
 				item: { Count: 1b, id: "minecraft:iron_sword" }
 				type: "item"
 			}]
-			title: "Iron tools"
+			title: "{apocalypse.quest.dia_zero.ferramentas.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3DE09E03685D0248"]
-			description: ["An iron chestplate and helmet: zombies hit harder and harder as the days go by."]
+			description: ["{apocalypse.quest.dia_zero.armadura.desc}"]
 			id: "542805D14344E5F0"
 			rewards: [
 				{ id: "1A98EA29082DC8ED", type: "xp", xp: 40 }
@@ -125,13 +126,13 @@
 				item: { Count: 1b, id: "minecraft:iron_helmet" }
 				type: "item"
 			}]
-			title: "Iron armor"
+			title: "{apocalypse.quest.dia_zero.armadura.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["542805D14344E5F0"]
-			description: ["A shield holds back the first horde. You can't sleep through the horde!"]
+			description: ["{apocalypse.quest.dia_zero.escudo.desc}"]
 			id: "342D371B52FF5A47"
 			rewards: [
 				{ id: "2BB6EE82DAEB7591", type: "xp", xp: 30 }
@@ -142,13 +143,13 @@
 				item: { Count: 1b, id: "minecraft:shield" }
 				type: "item"
 			}]
-			title: "Basic defense"
+			title: "{apocalypse.quest.dia_zero.escudo.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["342D371B52FF5A47", "6A107548DADB6FBE", "6962DF469451CCFA", "26A5E098EECCA05A"]
-			description: ["Hold out through the night of day 7. The task completes when day 8 dawns with you in the world."]
+			description: ["{apocalypse.quest.dia_zero.horda1.desc}"]
 			id: "4FE3B7ECC91B0C99"
 			rewards: [
 				{ id: "0F391B8567848DAA", type: "xp", xp: 150 }
@@ -160,16 +161,16 @@
 			tasks: [{
 				id: "7341DB475FA7045F"
 				stage: "dia_8"
-				title: "Reach day 8"
+				title: "{apocalypse.quest.dia_zero.horda1.task1}"
 				type: "gamestage"
 			}]
-			title: "Survive the first horde"
+			title: "{apocalypse.quest.dia_zero.horda1.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["318D206C1814C39B"]
-			description: ["Thirst kills faster than hunger. Craft a canteen (Legendary Survival Overhaul)."]
+			description: ["{apocalypse.quest.dia_zero.cantil.desc}"]
 			id: "5C4CBA90E4EECC9F"
 			rewards: [
 				{ id: "74D0F3990778383D", type: "xp", xp: 20 }
@@ -180,13 +181,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:canteen" }
 				type: "item"
 			}]
-			title: "Canteen"
+			title: "{apocalypse.quest.dia_zero.cantil.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["5C4CBA90E4EECC9F"]
-			description: ["Raw water makes you sick. Boil water bottles in a furnace or on a campfire to purify them."]
+			description: ["{apocalypse.quest.dia_zero.agua.desc}"]
 			id: "26A5E098EECCA05A"
 			rewards: [
 				{ id: "448B0AB4DF1B5CCF", type: "xp", xp: 30 }
@@ -198,13 +199,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
 				type: "item"
 			}]
-			title: "Purified water"
+			title: "{apocalypse.quest.dia_zero.agua.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["26A5E098EECCA05A"]
-			description: ["Bread: the backbone of a farm."]
+			description: ["{apocalypse.quest.dia_zero.comida.desc}"]
 			id: "68D15ADBFFB312A4"
 			rewards: [
 				{ id: "76207218227E1783", type: "xp", xp: 20 }
@@ -215,13 +216,13 @@
 				item: { Count: 1b, id: "minecraft:bread" }
 				type: "item"
 			}]
-			title: "Real food"
+			title: "{apocalypse.quest.dia_zero.comida.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["68D15ADBFFB312A4"]
-			description: ["The LSO purifier cleans water without a furnace."]
+			description: ["{apocalypse.quest.dia_zero.purificador.desc}"]
 			id: "18951BAA4E832A38"
 			optional: true
 			rewards: [
@@ -233,13 +234,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:water_purifier" }
 				type: "item"
 			}]
-			title: "Water purifier"
+			title: "{apocalypse.quest.dia_zero.purificador.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["318D206C1814C39B"]
-			description: ["Damage is localized: each body part has its own health. Bandages stop the bleeding."]
+			description: ["{apocalypse.quest.dia_zero.bandagem.desc}"]
 			id: "6962DF469451CCFA"
 			rewards: [
 				{ id: "343775FB6C648D94", type: "xp", xp: 20 }
@@ -251,13 +252,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }
 				type: "item"
 			}]
-			title: "Bandage"
+			title: "{apocalypse.quest.dia_zero.bandagem.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["6962DF469451CCFA"]
-			description: ["The plaster cast mends broken limbs."]
+			description: ["{apocalypse.quest.dia_zero.tala.desc}"]
 			id: "59FED383D07F4D80"
 			rewards: [
 				{ id: "48EE22BB25F035C5", type: "xp", xp: 30 }
@@ -268,13 +269,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:plaster" }
 				type: "item"
 			}]
-			title: "Splint"
+			title: "{apocalypse.quest.dia_zero.tala.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["59FED383D07F4D80"]
-			description: ["The medkit heals a lot more at once."]
+			description: ["{apocalypse.quest.dia_zero.medkit.desc}"]
 			id: "1AB26E1A15CC2908"
 			rewards: [
 				{ id: "7716603AC18F69B5", type: "xp", xp: 60 }
@@ -285,13 +286,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:medkit" }
 				type: "item"
 			}]
-			title: "Medkit"
+			title: "{apocalypse.quest.dia_zero.medkit.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1AB26E1A15CC2908"]
-			description: ["At the sewing table you can line your armor against cold and heat."]
+			description: ["{apocalypse.quest.dia_zero.costura.desc}"]
 			id: "2893D36448ECCF88"
 			optional: true
 			rewards: [
@@ -303,13 +304,13 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:sewing_table" }
 				type: "item"
 			}]
-			title: "Sewing table"
+			title: "{apocalypse.quest.dia_zero.costura.title}"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["An iron door and iron bars: zombies break through wood."]
+			description: ["{apocalypse.quest.dia_zero.abrigo.desc}"]
 			id: "6A107548DADB6FBE"
 			rewards: [
 				{ id: "700DCA7DD2D5D6D7", type: "xp", xp: 40 }
@@ -326,13 +327,13 @@
 				item: { Count: 1b, id: "minecraft:iron_bars" }
 				type: "item"
 			}]
-			title: "Locked shelter"
+			title: "{apocalypse.quest.dia_zero.abrigo.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["6A107548DADB6FBE"]
-			description: ["A Sophisticated Backpack is a must for looting runs."]
+			description: ["{apocalypse.quest.dia_zero.mochila.desc}"]
 			id: "4E82060C0AF44C06"
 			rewards: [
 				{ id: "39285FBEB072DCDB", type: "xp", xp: 40 }
@@ -344,13 +345,13 @@
 				item: { Count: 1b, id: "sophisticatedbackpacks:backpack" }
 				type: "item"
 			}]
-			title: "Backpack"
+			title: "{apocalypse.quest.dia_zero.mochila.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["4E82060C0AF44C06"]
-			description: ["Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done."]
+			description: ["{apocalypse.quest.dia_zero.cama.desc}"]
 			id: "187F42BDCB2B4687"
 			rewards: [
 				{ id: "5BA21EEA3FB8596A", type: "xp", xp: 20 }
@@ -359,11 +360,11 @@
 				id: "00BD383815D40417"
 				type: "checkmark"
 			}]
-			title: "Respawn point"
+			title: "{apocalypse.quest.dia_zero.cama.title}"
 			x: 3.0d
 			y: 4.5d
 		}
 	]
-	subtitle: ["Survive the first week"]
-	title: "0 · Day Zero"
+	subtitle: ["{apocalypse.quest.dia_zero.subtitle}"]
+	title: "{apocalypse.quest.dia_zero.title}"
 }

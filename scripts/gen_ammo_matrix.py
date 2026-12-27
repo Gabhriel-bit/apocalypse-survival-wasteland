@@ -58,7 +58,9 @@ PACKS = [
 ]
 
 # Munições sem arma no pack (não aparecem em docs/TIERS.md): nível pelo calibre
-NIVEL_SEM_ARMA = {'tacz:762x25': 1, 'tacz:68x51fury': 2}
+# As três últimas só servem em armas retiradas (RETIRADAS em gen_tiers.py): a receita fica para quem já tem a arma
+NIVEL_SEM_ARMA = {'tacz:762x25': 1, 'tacz:68x51fury': 2, 'daffas_arsenal:acp45': 2, 'daffas_arsenal:water': 2,
+                  'daffas_arsenal:elektrikal': 3}
 
 # Ingredientes das Round Assembler Recipes por nível (D = corante do código de cor da munição, no centro)
 PADROES = {
