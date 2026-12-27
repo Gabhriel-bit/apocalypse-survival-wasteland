@@ -63,7 +63,7 @@ def troca(snbt, cap, chaves):
     return cabeca + ''.join(blocos) + cauda, en
 
 
-GRUPOS = {'Campaign: Project Lazarus': 'campaign', 'Reference': 'reference'}
+GRUPOS = {'Story': 'story', 'Campaign: Project Lazarus': 'campaign', 'Reference': 'reference'}
 
 
 def soltos(nome, snbt):

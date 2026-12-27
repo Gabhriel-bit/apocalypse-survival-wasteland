@@ -7,7 +7,7 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:leather",
-     "weight": 9
+     "weight": 10
     },
     {
      "type": "minecraft:item",
@@ -68,11 +68,6 @@
        }
       }
      ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:rabbit_hide",
-     "weight": 1
     },
     {
      "type": "minecraft:item",
