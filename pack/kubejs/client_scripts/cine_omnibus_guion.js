@@ -19,6 +19,8 @@ function busPlano(i, aire) {
   var s = busSilla(i), l = BUSG.lado[i], cerca = BUSG.asiento[i] < 0.7
   return { cam: [BUSG.LADO * l * (cerca ? -0.6 : 1), 1.55, s[2] - (i == 0 ? BUSG.PRIMERO : BUSG.LEJOS)], mira: [s[0] * 0.98, 1.10, s[2] - 0.10], fov: BUSG.CAMPO, aire: aire * 0.36 }
 }
+// quanto se afasta quem passa pelo corredor de quem se senta desse lado
+function busEsquiva(z) { var x = 0; BUSG.ids.forEach((id, i) => { if (BUSG.asiento[i] < 0.7) x -= BUSG.lado[i] * 0.24 * Math.exp(-Math.pow((z - busSilla(i)[2]) / 0.6, 2)) }); return x }
 const BUS_ENTRADA = { cam: [0.16, 1.92, -4.75], mira: [-0.05, 1.12, 1.2], fov: 58, aire: 0 }       // alta e contra o para-brisa: mais perto, a primeira cabeça tapava meia imagem
 // ---------- a vida da viagem ----------
 // Segundos de estrada. pasa: [quando cruza com o ônibus, tipo, velocidade própria em m/s]. Tipos: 1 carro, 2 ambulância, 3 caminhonete com um colchão no teto, 4 caminhão.
@@ -59,6 +61,12 @@ const BUS_DESPIERTA = [[51.9, 55.4], [111.5, 115.2]]
 // [quando, quanto dura, lado da estrada (-1 esquerda, o da outra pista; 1 direita), de e até que giro em relação ao que cabe a esse assento]
 const BUS_VISTAZOS = [[15.0, 2.6, -1, 0.15, -0.25], [23.9, 4.2, 1, 0.05, -0.05], [39.0, 2.6, -1, 0.15, -0.25], [51.0, 3.0, -1, 0.25, -0.40], [59.6, 3.2, 1, 0.25, -0.35], [69.0, 2.6, -1, 0.15, -0.25], [88.6, 2.6, -1, 0.15, -0.35], [99.0, 2.6, -1, 0.15, -0.25], [111.0, 3.0, -1, 0.25, -0.40]]
 const BUS_QUIETO = 4.2                                                  // segundos no assento antes da primeira olhada: primeiro o gesto e a ficha
+// De onde olha cada assento, para a esquerda e para a direita: [para o lado da janela, para a frente ou para trás, giro].
+// Medido com as figuras e os gestos de verdade (docs/CINEMATICAS.md): é o vão entre as pessoas onde nada fica colado na câmera e a janela aparece livre.
+const BUS_JANELA = [
+  [[0.25, 0.70, 1.40], [0.35, 0, 1.15]], [[0.25, 0.20, 1.90], [0.30, 0.45, 0.95]], [[0.25, 0.70, 1.20], [0.15, -0.70, 1.60]],
+  [[0.15, -0.10, 1.90], [0.15, 0.60, 1.10]], [[0.15, 0.40, 1.00], [0.15, -0.30, 1.60]], [[0.25, -0.20, 1.90], [0.15, 0.80, 1.20]],
+  [[0.35, 0.50, 1.00], [0.35, -0.10, 1.70]], [[0.15, -0.20, 1.90], [0.15, 0.70, 1.20]], [[0.15, 0.30, 1.00], [0.15, -0.20, 1.70]]]
 function busVistazo(e, h) {
   var t = e.t, r = null; if (e.quieta || e.a < 0) return null
   if (e.elige !== undefined) { t = e.elige.t0; h = busHora(t) }      // a descida começa de onde estava olhando: fica fixo, e daí se vira
@@ -67,9 +75,7 @@ function busVistazo(e, h) {
   var llega = e.t0 + busDura(e.de, e.a), p = e.antes, w = busSuave((t - llega - BUS_QUIETO) / 0.9), i = e.a
   if (p && t < llega) { w = busSuave((e.t0 - p.t0 - busDura(p.de, p.a) - BUS_QUIETO) / 0.9) * (1 - busSuave((t - e.t0) / 0.8)); i = p.a }      // saiu no meio de uma olhada
   if (i < 0 || w * r[2] < 0.0005) return null
-  // se aproxima dessa janela, do vão entre duas cabeças: do corredor, no jogo, uma cabeça vizinha tapava quase tudo
-  // os dois da frente, para a outra pista, têm o motorista ao lado: passam pelo vão entre ele e a primeira fila
-  var m = r[0] < 0 && i < 2 ? (i == 0 ? [0.50, 0.78, 1.50] : [0.50, 0.15, 1.80]) : i == 0 ? [0.35, 0, 1.15] : BUSG.lado[i] == r[0] ? [0.30, 0.45, 0.95] : [0.42, -0.40, 1.40]
+  var m = BUS_JANELA[i][r[0] < 0 ? 0 : 1]
   return { w: w * r[2], lado: r[0], x: r[0] * m[0], z: m[1], giro: r[0] * (m[2] + r[1]) }
 }
 function busHora(r) { return r < BUSV.LARGO ? r : BUSV.LARGO - BUSV.VUELVE + (r - BUSV.LARGO) % BUSV.VUELVE }
@@ -90,8 +96,9 @@ function busVida(r, t, anda, calidad) {
   o.tubos = 1 - Math.max(falla, golpe) * anda
   return o
 }
+// o motorista (9) se segura no volante e se inclina menos
 // quanto cada pessoa se inclina à altura da cabeça: a curva, com seu atraso e seu peso, e o tremor do motor
-function busInclina(i, r, t, anda) { var h = busHora(r), d = 0.10 + 0.22 * busAzar(i + 11); return (0.085 * (0.7 + 0.6 * busAzar(i + 5)) * busCurva(h - d) - 0.012 * busCurva(h - d - 0.55) + 0.55 * busBache(h, 0.06 * i) * (busAzar(i + 21) - 0.5)) * anda + 0.0028 * Math.sin(t * (0.7 + 0.3 * busAzar(i)) + i * 2) }
+function busInclina(i, r, t, anda) { var h = busHora(r), d = 0.10 + 0.22 * busAzar(i + 11); return (i == 9 ? 0.3 : 1) * (0.085 * (0.7 + 0.6 * busAzar(i + 5)) * busCurva(h - d) - 0.012 * busCurva(h - d - 0.55) + 0.55 * busBache(h, 0.06 * i) * (busAzar(i + 21) - 0.5)) * anda + 0.0028 * Math.sin(t * (0.7 + 0.3 * busAzar(i)) + i * 2) }
 // o que pende: segue a curva com atraso, passa do ponto e volta. [para o lado, para a frente e para trás]
 function busCuelga(r, anda) { var h = busHora(r); return [(1.25 * busCurva(h - 0.45) - 0.45 * busCurva(h - 1.05) + 0.2 * busCurva(h - 1.7) + 6 * busBache(h, 0.1)) * anda, 5 * busBache(h, 0.25) * anda + 0.5 * (1 - anda)] }
 function busDura(a, b) { return a < 0 || b < 0 ? 2.8 : 0.9 + 0.82 * Math.abs(b - a) / BUSG.PASO }
@@ -107,6 +114,8 @@ global.busEstado = e => {
   // ao andar a câmera sobe e desce com os passos; parada, mal balança com o ônibus
   var cad = 3.141592653589793 * 2 * 1.75 * (t - e.t0), vib = Math.sin(t * 31) * 0.0011 + Math.sin(t * 17.3) * 0.0014, mece = Math.sin(t * 0.83) * 0.006 + Math.sin(t * 1.9 + 1) * 0.003
   cam[0] += mece + v * 0.016 * Math.sin(cad / 2); cam[1] += vib + v * 0.017 * Math.cos(cad); g += Math.sin(t * 0.47) * 0.006; p += Math.sin(t * 0.61 + 2) * 0.004 + vib * 0.6
+  // ao passar por quem se senta do lado do corredor, a câmera se afasta: roçava a cabeça dela
+  cam[0] += busEsquiva(cam[2]) * v
   if (e.elige !== undefined) v = 0
   var o = { t: t, vineta: 0.62, destello: 0.35, grano: 0.028, fundido: 1, cam: cam, mira: [cam[0] + Math.sin(g) * Math.cos(p), cam[1] + Math.sin(p), cam[2] + Math.cos(g) * Math.cos(p)], fov: mez(A.fov, B.fov) + BUSG.PASEO.campo * paso, gente: [], tubos: 0.86 + 0.05 * Math.sin(t * 43) * (busAzar(Math.floor(t * 1.7)) > 0.8 ? 1 : 0), expo: 1.3 }
   // a luz de leitura da fila 8 pisca até a eletricista dar uma batidinha
@@ -166,7 +175,7 @@ function busBaja(o, i, u, v0) {
   var pasos = c * (s[2] - z1) / 0.68 * 3.141592653589793, anda = c > 0 && c < 1 ? 1 : 0
   var ojo = [s[0], 1.24, s[2] + 0.02], de = [0.02 * l, 1.62, s[2] - 0.42], x = ojo[0] + (de[0] - ojo[0]) * b, y = ojo[1] + (de[1] - ojo[1]) * b, z = ojo[2] + (de[2] - ojo[2]) * b
   z += (z1 - de[2]) * c; x += (0.10 - de[0]) * c; y += anda * 0.022 * Math.abs(Math.sin(pasos)) * -1; x += anda * 0.012 * Math.sin(pasos)
-  x += 0.62 * d; y -= 0.46 * busSuave((u - BUSB.PUERTA) / 1.5); z -= 0.10 * d
+  x += busEsquiva(z) * Math.min(1, 6 * c * (1 - c)) * (i == 3 ? 0 : 1); x += 0.62 * d; y -= 0.46 * busSuave((u - BUSB.PUERTA) / 1.5); z -= 0.10 * d
   var cam = [v0.cam[0] + (x - v0.cam[0]) * a, v0.cam[1] + (y - v0.cam[1]) * a, v0.cam[2] + (z - v0.cam[2]) * a]
   // rumo: de olhar nos olhos a olhar para a frente (-Z), e ao chegar à porta vira à direita do motorista (+X)
   var g0 = Math.atan2(v0.mira[0] - v0.cam[0], v0.mira[2] - v0.cam[2]), g = g0 + (3.141592653589793 * (g0 < 0 ? -1 : 1) - g0) * busSuave((u - 0.25) / 1.5), p0 = Math.atan2(v0.mira[1] - v0.cam[1], Math.sqrt(Math.pow(v0.mira[0] - v0.cam[0], 2) + Math.pow(v0.mira[2] - v0.cam[2], 2))), p = p0 + (-0.06 - 0.10 * (1 - b) - p0) * a - 0.16 * d
@@ -174,11 +183,11 @@ function busBaja(o, i, u, v0) {
   g -= 1.45 * d
   o.cam = cam; o.mira = [cam[0] + Math.sin(g) * Math.cos(p), cam[1] + Math.sin(p), cam[2] + Math.cos(g) * Math.cos(p)]; o.fov = v0.fov + (62 - v0.fov) * a
   o.fundido = 1 - busSuave((u - BUSB.PUERTA - 0.5) / 1.1)
-  if (u > BUSB.OJOS * 0.55) o.gente = o.gente.filter(q => q.id != BUSG.ids[i])
+  if (u > BUSB.OJOS * (o.vistazo > 0.3 ? 0.25 : 0.47) || Math.sqrt(Math.pow(cam[0] - s[0], 2) + Math.pow(cam[2] - s[2], 2)) < 0.62) o.gente = o.gente.filter(q => q.id != BUSG.ids[i])
   return o
 }
 // Quanto o ônibus andou (em segundos na velocidade de estrada): freia desde tf e para 4,5 segundos depois
 function busRuta(t, tf) { if (tf === undefined || t < tf) return t; var u = Math.min(4.5, t - tf); return tf + u - u * u / 9 }
 global.busVida = busVida; global.BUSV = BUSV; global.busBaja = busBaja; global.busRuta = busRuta; global.BUSB = BUSB
-global.busDura = busDura
+global.busDura = busDura; global.BUS_VISTAZOS = BUS_VISTAZOS
 global.BUSG = BUSG

@@ -251,6 +251,12 @@ describe('cine_omnibus_guion.js: a câmera do ônibus', () => {
       for (let t = h - 2.5; t < h + 3; t += .05) { const u = g.busEstado({ t, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), c = u.cam; SENT.forEach(j => { for (const [a, b] of [cabeza(u, j), cuerpo(u, j)]) assert.ok([0, 1, 2].some(k => c[k] < a[k] - .08 || c[k] > b[k] + .08), `desde ${G.ids[i]} la cámara entra en ${u.gente[j].id} a los ${t.toFixed(2)} s: ${c.map(q => q.toFixed(2))}`) }) }
     }
   })
+  test('REGRESSÃO: em nenhum caminho a câmera se enfia na roupa, no braço ou na cabeça de alguém', () => {
+    const { tapa, caminhos } = require('./apoio_onibus')(P, g, g.BUS_VISTAZOS), mal = []; assert.ok(caminhos.length > 400, caminhos.length)
+    // ao descer a câmera vai aos olhos do escolhido: o rosto dele enche parte da tela antes de sumir. Os outros, nunca
+    for (const [nome, f, de, ate] of caminhos) { let pior = [0]; const desce = /^desce/.test(nome); for (let t = de; t < ate; t += .16) { const e = f(t), r = tapa(e); if (r[0] > pior[0]) pior = [r[0], r[1], t.toFixed(2)] } if (pior[0] > (desce ? .3 : .2)) mal.push(`${nome}: ${pior[1]} tapa ${Math.round(pior[0] * 100)} % aos ${pior[2]} s`) }
+    assert.deepEqual(mal.slice(0, 12), [], mal.length + ' caminhos')
+  })
   test('na curva se seguram com a mão livre sem perder o compasso; na reta, não', () => {
     const e = h => g.busEstado({ t: h, de: -1, a: -1, t0: 0, gestos: {}, aire: 1 }), c = e(46.9).gente.slice(0, 9), agarra = c.filter(q => q.clip == 'curva' && q.mezcla > .8); assert.ok(agarra.length >= 7, agarra.length + ' agarrados'); assert.ok(agarra.every(q => q.desde[0] == 'espera' && q.desde[1] == q.t)); assert.ok(c[1].clip != 'curva', 'la enfermera duerme')
     assert.ok(e(5).gente.every(q => q.clip == 'espera'))

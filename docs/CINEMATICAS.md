@@ -38,7 +38,7 @@ Nada do inventário nem do modo de jogo muda; se o jogo fechar no meio, não há
 
 Os nove respiram, piscam, se olham e se seguram com a mão livre na curva; papéis, correias e malas acompanham as curvas e os buracos.
 Lá fora chove e a estrada enche aos poucos: carros e duas ambulâncias que saem do vale, placas, uma entrada com cancela e um cervo. Quem
-fica uns segundos quieto diante de alguém vê a câmera dar uma olhada pela janela; qualquer tecla a solta. O relógio dessa viagem está em
+fica uns segundos quieto diante de alguém vê a câmera dar uma olhada pela janela; qualquer tecla a solta. De onde a câmera olha em cada assento está em `BUS_JANELA`: é o vão medido com as figuras de verdade, para ninguém ficar colado na câmera (`testes/unit/apoio_onibus.js`). O relógio dessa viagem está em
 `BUSV` (`cine_omnibus_guion.js`), e quem olha o quê, em `BUSM`: nunca mais de quatro cabeças ao mesmo tempo.
 
 Há duas qualidades. A máxima tem foco, poeira, reflexos e a luz de fora entrando pelas janelas. Se com a janela do jogo na frente a imagem
