@@ -19,7 +19,7 @@ StartupEvents.registry('item', event => {
       .maxStackSize(16)
       .rarity('uncommon')
       .tag('kubejs:amostras_tecido')
-      .tooltip('§7' + origem)
+      .tooltip(global.TR('§7' + origem))
   }
   A('rastejante', 'Crawler', 'From Crawlers.')
   A('cuspidor', 'Spitter', 'From Spitters.')

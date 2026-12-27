@@ -22,7 +22,9 @@ const IDI = {
   // espaços do próprio pack: o repositório de pacotes não os mostra. testes/py/test_idiomas.py reprova se faltar algum
   PACK: ['apocalypse', 'kubejs', 'apocalypse_botin', 'apocalypse_breaking', 'apocalypse_cine', 'apocalypse_death', 'apocalypse_defense', 'apocalypse_guia', 'apocalypse_historia',
     'apocalypse_jei', 'apocalypse_livro', 'apocalypse_mapa', 'apocalypse_mochila', 'apocalypse_moveis', 'apocalypse_objetos_de_rua', 'apocalypse_recon', 'apocalypse_ruina', 'apocalypse_salvage', 'apocalypse_side',
-    'apocalypse_signs', 'apocalypse_sons', 'apocalypse_story', 'apocalypse_sujeira', 'apocalypse_tablet', 'apocalypse_tools', 'apocalypse_turrets', 'apocalypse_vehiculos']
+    'apocalypse_signs', 'apocalypse_sons', 'apocalypse_story', 'apocalypse_sujeira', 'apocalypse_tablet', 'apocalypse_tools', 'apocalypse_turrets', 'apocalypse_vehiculos',
+    // mods cujos nomes o pack completa
+    'doomsday_decoration', 'legendarysurvivaloverhaul', 'mutantmonsters', 'mutantszombies', 'rationcraft']
 }
 
 // o KubeJS recusa texto vazio com exceção, e alguns mods têm (ModernFix): esses ficam como estão
