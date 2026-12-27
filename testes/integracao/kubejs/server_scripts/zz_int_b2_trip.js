@@ -29,8 +29,8 @@ intSuite('trip_remo', c => [
     global.TRIP.GENTE.forEach(id => { var v = PS.vivos[id]; c.ok(id + ' en el puerto', v && Math.abs(Number(v.e.x) - IVP[0]) < 14, v ? Number(v.e.x) : 'sin cuerpo') }); c.v.b = intBot(c.server, 'ivab', IVP[0], IPY, IVP[2] + 7); ismOlvida(c, c.v.b); inHaz(c.v.b, 'a4_deegan'); ['trip_see', 'trip_ask', 'trip_meet'].forEach(k => inHaz(c.v.b, k))
   }],
   [80, () => { ismHasta(c.v.b, 'deegan', 'trip_home'); c.ok('el segundo jugador también termina', ismHecho(c.v.b, 'trip_home')); var q = PS.dato(c.server, 'deegan'); q.l = 'puerto'; q.c = IVP.slice(); intDia(c.server, 9, 7650); ivPuerto(c.v.a) }],
-  [250, () => { c.ok('todavía no son las dos', !ismHecho(c.v.a, 'trip_show')); intDia(c.server, 9, 7650) }],           // el reloj sigue andando: a los 350 tics ya serían las dos
-  [250, () => { global.TRIP.GENTE.forEach(id => { c.igual(id + ' se sentó', PS.dato(c.server, id).quieta, 'sit') }); intDia(c.server, 9, 8100) }],
+  [300, () => { c.ok('todavía no son las dos', !ismHecho(c.v.a, 'trip_show')) }],                    // 7650 + 300: la función es a las 8000
+  [200, () => { global.TRIP.GENTE.forEach(id => { c.igual(id + ' se sentó', PS.dato(c.server, id).quieta, 'sit') }); intDia(c.server, 9, 8100) }],
   [80, () => { c.ok('la función', ismHecho(c.v.a, 'trip_show')); intDia(c.server, 9, 11200) }],
   [60, () => { global.TRIP.GENTE.forEach(id => { c.ok(id + ' sigue con su vida', !PS.dato(c.server, id).quieta && !PS.dato(c.server, id).sale) }); ivFin(c, ['ivaa', 'ivab']) }]
 ])
