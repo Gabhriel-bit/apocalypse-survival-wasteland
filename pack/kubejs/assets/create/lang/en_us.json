@@ -1,0 +1,17 @@
+{
+ "block.create.haunted_bell": "Alarm Bell",
+ "block.create.peculiar_bell": "Brass Bell",
+ "block.create.crimson_window": "Maroon Window",
+ "block.create.crimson_window_pane": "Maroon Window Pane",
+ "block.create.warped_window": "Green Window",
+ "block.create.warped_window_pane": "Green Window Pane",
+ "block.create.lectern_controller": "Console Controller",
+ "advancement.create.haunted_bell.desc": "Toll an Alarm Bell",
+ "block.create.haunted_bell.tooltip.summary": "An _Alarm Bell_ that warns of dark corners.",
+ "create.subtitle.controller_take": "Console empties",
+ "create.subtitle.haunted_bell_convert": "Alarm Bell awakens",
+ "create.subtitle.haunted_bell_use": "Alarm Bell tolls",
+ "create.subtitle.peculiar_bell_use": "Brass Bell tolls",
+ "item.create.linked_controller.tooltip.behaviour4": "Places the Controller into the Console for easy activation. (R-Click while Sneaking to retrieve it)",
+ "item.create.linked_controller.tooltip.condition4": "R-Click on Console"
+}

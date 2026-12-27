@@ -179,6 +179,10 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   lugar e as manchas do chão, que mostravam o código ("Place Mine", "Ground Coal Thin"), têm nome nos três idiomas.
 - Os objetos também: 390 nomes em espanhol e 681 em português, como armas brancas, granadas e remédios, latas, sal, lingotes e
   ferramentas de chumbo e aço, peças de carro e de máquina, cartões de acesso e cápsulas de munição.
+- Cem blocos com o nome do que se vê, nos três idiomas: a mesa de encantamentos virou "Bancada de Eletrônica", o suporte de poções
+  "Equipamento de Laboratório", o atril "Console", o capacho "Colchão", e os tijolos do Nether, a pedra do End, as madeiras
+  distorcida e carmesim e a areia das almas têm nome pela cor. Mudaram junto as janelas, carrocerias e versões reforçadas, os títulos
+  das telas, os avanços e as missões que os citam. A descrição diz "Nome original: …", e a busca do JEI os acha pelos dois nomes.
 
 ### Correções
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).

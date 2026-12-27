@@ -621,11 +621,11 @@ cap('mineracao_infinita', 'Infinite Mining', 'create:crushing_wheel', 'referenci
         ('t2', 'Modifier: block of brass', 'Block of brass underneath: + deepslate. Deepslate in the crushing wheels = Deep Gravel; washed, it gives redstone, coal, lapis and crushed iron, copper and zinc ore.', [I('kubejs:cascalho_profundo', 64)], [XP(150)], dict(OPC, dep=['engrenagens/latao'])),
         ('t3', 'Modifier: block of steel (TFMG)', 'TFMG block of steel underneath: + calcite. Calcite in the crushing wheels = Limestone Dust; washed, it gives crushed bauxite, lead, nickel, aluminum and lithium.', [I('kubejs:po_calcario', 64)], [XP(200)], dict(OPC, dep=['aco_petroleo/aco'])),
         ('t4', 'Modifier: block of steel (IE)', 'Immersive Engineering block of steel underneath: + blackstone. Blackstone in the crushing wheels = Black Sand; washed, it gives glowstone, certus, quartz and crushed tin, silver and gold.', [I('kubejs:areia_negra', 64)], [XP(250)], dict(OPC, dep=['engenharia_guerra/chapas'])),
-        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + end stone. End stone in the crushing wheels = End Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
+        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + pale stone. Pale stone in the crushing wheels = Pale Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
         ('sem_fim', 'Endless mine', 'A diamond out of the washing. From now on, your base never has to go out mining again.', [I('minecraft:diamond')], [XP(500), TAB('industria')], dict(OPC, forma='hexagon', tamanho=1.25)),
     ]),
     ('lavagem', [
-        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with soul soil underneath (or the modifier of the tier instead of the soul soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
+        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with dark soil underneath (or the modifier of the tier instead of the dark soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
         ('lavagem2', 'Second washing', 'Crushed ore washed again becomes nuggets; it can also go in the furnace or in Mekanism.', [I('create:crushed_raw_iron', 16)], [XP(80)], OPC),
     ]),
 ])
