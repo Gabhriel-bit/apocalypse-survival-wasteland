@@ -30,7 +30,7 @@ const CC_COR = { texto: 0xFFE8DABE | 0, titulo: 0xFFFFC454 | 0, branco: 0xFFFFFF
 const CC_PLACA = { nav: [0, 0, 100, 34], carta: [100, 0, 98, 34], acao: [198, 0, 90, 16], comprar: [288, 0, 158, 16], dep: [198, 64, 58, 14],
   tir: [256, 64, 62, 14], enc: [318, 64, 36, 14], mais: [466, 0, 11, 11], volta: [477, 0, 11, 11] }
 const CC = { erro: {}, img: {}, txt: {}, nTxt: 0, ret: {}, itens: {},
-  pendente: false, aberta: false, modo: 'novo', passo: 1, classe: '', extras: [], aviso: '', esperando: 0, gastar: null, tela: null }
+  pendente: false, aberta: false, onibus: false, modo: 'novo', passo: 1, classe: '', extras: [], aviso: '', esperando: 0, gastar: null, tela: null }
 
 function ccErro(onde, e) {
   if (CC.erro[onde]) return
@@ -254,7 +254,7 @@ function ccPasso2() {
     root.addWidget(ccPoeDica(w, ccDicaExtra(e)))
   })
   root.addWidget(ccDesenho(10, 205, 110, 16, (g, mx, my, x, y, w, h) => ccContador(g, x, y, w)))
-  root.addWidget(ccAcao(128, 205, 'acao', 'Back', () => true, () => ccVai(1)))
+  root.addWidget(ccAcao(128, 205, 'acao', 'Back', () => !CC.onibus, () => ccVai(1)))
   root.addWidget(ccAcao(220, 205, 'acao', 'Next: Review', () => CC.modo == 'troca' || ccSobra() == 0, () => ccVai(3)))
   return root
 }
@@ -303,12 +303,14 @@ function ccAbreEscolha() {
   } catch (e) { ccErro('a tela de escolha não abriu', e) }
 }
 
-function ccInicia(modo) {
+// persona: a classe que já foi escolhida no ônibus; então abre direto nos extras
+function ccInicia(modo, persona) {
   CC.modo = modo
-  CC.passo = 1
+  CC.onibus = persona != ''
+  CC.passo = CC.onibus ? 2 : 1
   CC.aviso = ''
   CC.esperando = 0
-  CC.classe = modo == 'troca' ? global.CLS_CLI.classe : ''
+  CC.classe = modo == 'troca' ? global.CLS_CLI.classe : persona
   CC.extras = modo == 'troca' ? global.CLS_CLI.extras.slice() : []
   ccAbreEscolha()
 }
@@ -355,10 +357,10 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
     if (a == 'escolher') {
       var modo = String(d.getString('modo'))
       if (modo == 'novo') {
-        if (CC.pendente) return   // o servidor repete o aviso enquanto espera
+        if (CC.pendente && (CC.onibus || String(d.getString('persona')) == '')) return   // o servidor repete o aviso enquanto espera
         CC.pendente = true
       }
-      ccInicia(modo)
+      ccInicia(modo, modo == 'novo' ? String(d.getString('persona')) : '')
     } else if (a == 'feito') ccFecha()
     else if (a == 'erro') { CC.aviso = String(d.getString('texto')); CC.esperando = 0 }
     else if (s.classe != '') CC.pendente = false
