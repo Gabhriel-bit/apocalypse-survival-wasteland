@@ -62,6 +62,20 @@ public final class Tipos {
     public static float separa(String oficio) { return oficio.equals("_zombie_brute") || oficio.equals("_mutant_zombie") ? 0 : 5; }
     public static boolean rastrero(Tipo t) { return t != null && t.oficio.equals("_crawler"); }
 
+    /**
+     * Altura de los ojos, {la que le da su mod, la que va con la cara dibujada}. TaCZ cuenta como tiro a la cabeza 25 cm para arriba y para abajo de los ojos, y estos cuerpos van
+     * encorvados: apuntando a la cara, casi ninguno contaba. Medidas por OjosTest, quietos y andando. El Crawler no esta: su problema es la caja que recibe los golpes.
+     */
+    private static final Map<String, float[]> OJOS = Map.ofEntries(
+        Map.entry("_zombie_player", new float[]{1.74f, 1.43f}), Map.entry("_zombie_villager", new float[]{1.74f, 1.43f}), Map.entry("_swampy", new float[]{1.74f, 1.42f}), Map.entry("_undead_miner", new float[]{1.74f, 1.42f}),
+        Map.entry("_zap", new float[]{1.74f, 1.43f}), Map.entry("_zombie_lackey", new float[]{1.74f, 1.44f}), Map.entry("_burned", new float[]{1.74f, 1.45f}), Map.entry("_frostbitten", new float[]{1.74f, 1.39f}),
+        Map.entry("_immortal", new float[]{1.74f, 1.48f}), Map.entry("_dead_beard", new float[]{1.74f, 1.6f}), Map.entry("_mummy", new float[]{1.74f, 1.65f}), Map.entry("_mutante", new float[]{1.89f, 1.42f}),
+        Map.entry("_blister_zombie", new float[]{1.955f, 1.78f}), Map.entry("_split_head_zombie", new float[]{2.125f, 1.78f}), Map.entry("_spitter", new float[]{2.295f, 1.75f}), Map.entry("_rotten_mutant", new float[]{2.295f, 1.99f}),
+        Map.entry("_zombie_brute", new float[]{2.295f, 1.96f}), Map.entry("_mutant_brute", new float[]{2.975f, 2.82f}), Map.entry("_mutant_zombie", new float[]{2.8f, 2.23f}), Map.entry("_patient_zero", new float[]{2.8f, 2.4f}));
+    /** La altura que le corresponde, o la misma si no es la de su mod: los bebes, los tumbados y los que otro mod agranda quedan como estan. */
+    public static float ojos(Tipo t, float suya) { float[] o = t == null ? null : OJOS.get(t.oficio); return o == null || Math.abs(suya - o[0]) >= .05f ? suya : o[1]; }
+    static float ojosDeFabrica(Tipo t) { float[] o = OJOS.get(t.oficio); return o == null ? 0 : o[0]; }
+
     private Tipos() {}
     public static Tipo cero() { return cero; }
     public static java.util.Collection<Tipo> todos() { return POR_ID.values(); }

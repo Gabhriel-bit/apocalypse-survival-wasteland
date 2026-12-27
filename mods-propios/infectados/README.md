@@ -10,6 +10,8 @@ Mod próprio do pack, para Minecraft 1.20.1 com Forge. Troca o desenho e a anima
   - perna: 50 % mais lento sem uma, 62 % sem as duas, e passa a se arrastar;
   - antebraço: bate 35 % mais fraco sem um, 60 % sem os dois;
   - explosão forte: arranca até dois membros.
+- **Tiro na cara dos especiais**: o TaCZ conta como cabeça 25 cm acima e abaixo dos olhos do mob. Com o corpo novo, encurvado, a cara
+  ficava fora dessa faixa. Agora os olhos ficam à altura da cara desenhada, em todos menos no Crawler. Vida e dano não mudam.
 - **Sem o mod**, os zumbis voltam a ser os de antes. Cada zumbi guarda só dois números (quem ele é e o que perdeu), que o jogo ignora.
 
 Precisa estar no cliente e no servidor.
