@@ -1,0 +1,10 @@
+{
+ "estructuras": [
+  "nolandoapocalypse:shootingrange"
+ ],
+ "oficios": {
+  "soldado": 6,
+  "policia": 3
+ },
+ "resto": 0.2
+}

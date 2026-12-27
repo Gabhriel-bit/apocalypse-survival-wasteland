@@ -230,7 +230,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const faltan = { v: [0, 0, 0, 0, 0, 0, 0, 255] }, c = { global: G, console: { info() {}, error(m) { r.errores.push(m) } }, Client: cl, Java: { loadClass: cosa }, Item: { exists: () => false, of: (i, n) => ({ i, n, withNBT() { return this }, isEmpty: () => r.faltan.includes(i) }) }, ClientEvents: oye('C'), NetworkEvents: oye('N'),
       JsonIO: { readString: f => { const q = P + String(f).replace('kubejs/', ''); return fs.existsSync(q) ? fs.readFileSync(q, 'utf8') : JSON.stringify(faltan) } }, Text: { of: x => ({ s: String(x), font() { return this }, getVisualOrderText() { return this.s }, getString() { return this.s } }), translate: k => ({ getString: () => { assert.ok(lang[k] !== undefined, 'falta el texto ' + k); return lang[k] } }) } }
     vm.createContext(c); c.__r = r; vm.runInContext('Date.now = () => __r.ahora', c)
-    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar', 'cine_tono'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
+    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar', 'cine_tono', 'cine_roster'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
       ;cineLargo = c => { __r.dichos.add(c.s); return c.s.length * 4.6 }; cineLetra = (g, c) => { __r.dichos.add(c.s); __r.letras.push([c.s, __r.esc() * 11]) }; this.__v = n => eval(n)`, c)
     const pinta = () => c.__v('cPinta')(g), tick = () => { r.ev['C.tick'].forEach(f => f({})) }
     return Object.assign(r, { c, v: n => c.__v(n), g, cl, G, dato: d => r.ev['N.dataReceived'].forEach(f => f({ data: { getString: k => d[k] || '', getDouble: k => d[k] || 0 } })), tecla: k => { G.cineTecla(k, true); G.cineTecla(k, false) },
@@ -380,6 +380,17 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
       const d = [...k.dichos].join('|'); assert.deepEqual(k.errores, []); assert.deepEqual([...quien].sort(), tarde ? ['odell'] : ['june', 'odell'])
       assert.equal(/JUNE: Slow|Slow\. Start/.test(d), true, d); assert.equal(/JUNE/.test(d), !tarde, d)
     }
+  })
+  test('The Roster: só texto, com o nome de quem joga, nos três idiomas e escalas; nada se sobrepõe nem sai da tela, e dá para pular', () => {
+    for (const l of ['en_us', 'es_es', 'pt_br']) for (const [W, H] of [[960, 540], [640, 360], [480, 270], [512, 384]]) {
+      const k = cliente(l), T = JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8')); k.W = W; k.H = H; k.dato({ a: 'abre', c: 'roster', t: 0, max: 10 }); k.pasa(1); assert.equal(k.v('CINEA').min, true)
+      const puso = [], orig = k.v('cLinha'); k.c.__puso = puso; vm.runInContext('cLinha = (g, c, x, y, e, cor, centro) => { const w = cineLargo(c) * e; __puso.push([c.s, centro ? x - w / 2 : x, y, w, 9 * e]) }', k.c)
+      for (let t = 1; t < 15.5; t += .5) { k.pasa(.45); puso.length = 0; k.pasa(.05); for (const q of puso) assert.ok(q[1] >= 0 && q[2] >= 0 && q[1] + q[3] <= W && q[2] + q[4] <= H, [l, W, t, q].join())
+        const v = puso.filter(q => q[0].trim() != ''); for (let i = 0; i < v.length; i++) for (let j = 0; j < i; j++) { const [, x, y, w, h] = v[i], [, X, Y, w2, h2] = v[j]; assert.ok(x + w <= X + .5 || X + w2 <= x + .5 || y + h * .8 <= Y + .5 || Y + h2 * .8 <= y + .5, [l, W, t, 'se pisan', v[i], v[j]].join(' | ')) } }
+      const todo = puso.map(q => q[0]).join(' '); assert.ok(todo.includes('Jogador_1234567') && todo.includes('23:41') && todo.includes(T['cine.seventh_night.roster.bearers']), todo); assert.equal(puso.filter(q => q[0] == '--').length, 1)
+      k.pasa(2); assert.equal(k.G.CINE.activa, false); assert.deepEqual(k.errores, []); assert.equal(k.mandado.filter(d => d.a == 'fim')[0].modo, 'vista'); assert.equal(k.suena.filter(x => String(x)[0] != '-').length, 1)
+    }
+    const k = cliente(); k.dato({ a: 'abre', c: 'roster', t: 0, max: 10 }); k.pasa(2); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); k.pasa(1.5); assert.equal(k.G.CINE.activa, false); assert.equal(k.mandado.filter(d => d.a == 'fim')[0].modo, 'salta')
   })
   describe('Five-Thirty, o despertar', () => {
     const despierta = (o, q) => { const k = listo(o); if (q) k.tecla(256); k.tecla(257); k.pasa(10); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); assert.ok(k.G.cbMide().des >= 0 && k.G.cbMide().des < 1); return k }
