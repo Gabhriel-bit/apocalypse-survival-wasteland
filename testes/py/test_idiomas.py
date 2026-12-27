@@ -125,12 +125,30 @@ class Arquivos(unittest.TestCase):
             t = ler(ns, i)
             with self.subTest(ns + ' ' + i):
                 self.assertGreaterEqual(len(t), n)
-                self.assertEqual([k for k, v in t.items() if not v.strip() or v != v.strip() or '  ' in v or '%' in v or ingles.search(v) or not v[0].isupper()], [])
+                self.assertEqual([k for k, v in t.items() if not v.strip() or v != v.strip() or '  ' in v or ('%' in v and not k.startswith('item.')) or ingles.search(v) or not v[0].isupper()], [])
         fem = ('Laje', 'Cerca', 'Placa', 'Madeira', 'Terracota', 'Pedra', 'Areia', 'Terra', 'Obsidiana', 'Ardosiabissal')
         fim = {**{p: 'Reforçada' for p in fem}, 'Escadas': 'Reforçadas', 'Tábuas': 'Reforçadas', 'Tijolos': 'Reforçados', 'Bloco': 'Reforçado', 'Muro': 'Reforçado', 'Tronco': 'Reforçado', 'Concreto': 'Reforçado'}
         sc = [v for v in ler('securitycraft', 'pt_br').values() if re.search(r'Reforçad[oa]s?$', v)]
         self.assertGreater(len(sc), 400)
         self.assertEqual([v for v in sc if v.split()[0] in fim and v.split()[-1] != fim[v.split()[0]]], [])
+
+    def test_nomes_de_objetos_dos_mods(self):
+        """armas, remédios, latas, barras e peças: nome inteiro nos dois idiomas, com os mesmos parâmetros do inglês"""
+        ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
+        for ns, n in {'lrtactical': 20, 'voidlessframework': 17, 'chaseisframework': 6, 'spookyjams': 15, 'simple_hearts': 6, 'createtaczauto': 34, 'healingsoup': 3}.items():
+            es, pt = ({k: v for k, v in ler(ns, i).items() if k.startswith('item.')} for i in ('es_es', 'pt_br'))
+            with self.subTest(ns):
+                self.assertGreaterEqual(len(es), n)
+                self.assertEqual(sorted(set(es) ^ set(pt)), [])
+        ingles = re.compile(r'\b(ingot|nugget|sheet|bucket|pickaxe|shovel|sword|helmet|boots|empty|grenade|upgrade|wood|body|raw|unfinished|casing|keycard|module|soup|jam)\b', re.I)
+        for ns in ('tfmg', 'car', 'createbigcannons', 'securitycraft', 'expatternprovider', 'immersiveengineering', 'ironfurnaces', 'ae2', 'lrtactical', 'createtaczauto', 'voidlessframework'):
+            for i in ('es_es', 'pt_br'):
+                if not os.path.exists(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')):
+                    continue
+                with self.subTest(ns + ' ' + i):
+                    self.assertEqual([k for k, v in ler(ns, i).items() if k.startswith('item.') and (not v.strip() or v != v.strip() or ingles.search(v))], [])
+        # o nome do líquido e o do material entram no lugar do parâmetro
+        self.assertEqual(ler('expatternprovider', 'pt_br')['item.expatternprovider.infinity_cell_name'].count('%s'), 1)
 
     def test_apotheosis_em_espanhol(self):
         """prefixos do saque, gemas e avisos de chefe: o mod não tem espanhol; um "%" solto vira "Format error" """

@@ -4,5 +4,20 @@
  "block.sophisticatedstorage.gold_tank": "Tanque de Ouro",
  "block.sophisticatedstorage.iron_tank": "Tanque de Ferro",
  "block.sophisticatedstorage.netherite_tank": "Tanque de Netherita",
- "block.sophisticatedstorage.tank": "Tanque"
+ "block.sophisticatedstorage.tank": "Tanque",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_to_tier_1_plus_conversion": "Conversão da Melhoria de Pilha: Nível 1 para Nível 1+",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_to_tier_2_conversion": "Conversão da Melhoria de Pilha: Nível 1 para Nível 2",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_to_tier_3_conversion": "Conversão da Melhoria de Pilha: Nível 1 para Nível 3",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_to_tier_4_conversion": "Conversão da Melhoria de Pilha: Nível 1 para Nível 4",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_to_tier_5_conversion": "Conversão da Melhoria de Pilha: Nível 1 para Nível 5",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_plus_to_tier_2_conversion": "Conversão da Melhoria de Pilha: Nível 1+ para Nível 2",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_plus_to_tier_3_conversion": "Conversão da Melhoria de Pilha: Nível 1+ para Nível 3",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_plus_to_tier_4_conversion": "Conversão da Melhoria de Pilha: Nível 1+ para Nível 4",
+ "item.sophisticatedstorage.stack_upgrade_tier_1_plus_to_tier_5_conversion": "Conversão da Melhoria de Pilha: Nível 1+ para Nível 5",
+ "item.sophisticatedstorage.stack_upgrade_tier_2_to_tier_3_conversion": "Conversão da Melhoria de Pilha: Nível 2 para Nível 3",
+ "item.sophisticatedstorage.stack_upgrade_tier_2_to_tier_4_conversion": "Conversão da Melhoria de Pilha: Nível 2 para Nível 4",
+ "item.sophisticatedstorage.stack_upgrade_tier_2_to_tier_5_conversion": "Conversão da Melhoria de Pilha: Nível 2 para Nível 5",
+ "item.sophisticatedstorage.stack_upgrade_tier_3_to_tier_4_conversion": "Conversão da Melhoria de Pilha: Nível 3 para Nível 4",
+ "item.sophisticatedstorage.stack_upgrade_tier_3_to_tier_5_conversion": "Conversão da Melhoria de Pilha: Nível 3 para Nível 5",
+ "item.sophisticatedstorage.stack_upgrade_tier_4_to_tier_5_conversion": "Conversão da Melhoria de Pilha: Nível 4 para Nível 5"
 }

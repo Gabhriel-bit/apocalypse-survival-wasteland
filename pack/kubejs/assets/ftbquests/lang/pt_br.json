@@ -7,5 +7,8 @@
  "block.ftbquests.screen_5": "Tela de Tarefas (5x5)",
  "block.ftbquests.screen_7": "Tela de Tarefas (7x7)",
  "block.ftbquests.stage_barrier": "Barreira de Etapa",
- "block.ftbquests.aux_task_screen": "Tela de Tarefas"
+ "block.ftbquests.aux_task_screen": "Tela de Tarefas",
+ "item.ftbquests.missing_item": "Item Ausente",
+ "item.ftbquests.custom_icon": "Ícone Personalizado",
+ "item.ftbquests.task_screen_configurator": "Configurador de Tela de Tarefas"
 }

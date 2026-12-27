@@ -6,5 +6,16 @@
  "block.createbigcannons.drop_mortar_shell": "Granada de mortero",
  "block.createbigcannons.fixed_cannon_mount": "Montura fija del cañón",
  "block.createbigcannons.steel_block": "Bloque de acero",
- "block.createbigcannons.wrought_iron_drop_mortar_end": "Base de mortero de hierro forjado"
+ "block.createbigcannons.wrought_iron_drop_mortar_end": "Base de mortero de hierro forjado",
+ "item.createbigcannons.block_armor_inspection_tool": "Inspector de blindaje de bloques",
+ "item.createbigcannons.bronze_ingot": "Lingote de bronce",
+ "item.createbigcannons.cannon_welder": "Soldador de cañones",
+ "item.createbigcannons.delayed_inertia_fuze": "Espoleta de inercia retardada",
+ "item.createbigcannons.gas_mask": "Máscara de gas",
+ "item.createbigcannons.guncotton": "Algodón pólvora",
+ "item.createbigcannons.gunpowder_pinch": "Pizca de pólvora",
+ "item.createbigcannons.inertia_fuze": "Espoleta de inercia",
+ "item.createbigcannons.packed_guncotton": "Algodón pólvora compactado",
+ "item.createbigcannons.steel_ingot": "Lingote de acero",
+ "item.createbigcannons.wired_fuze": "Espoleta con cable"
 }

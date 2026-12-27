@@ -3,5 +3,22 @@
  "block.voidlessframework.brass_ore_block": "Bloco de Minério de Latão",
  "block.voidlessframework.hot_alloy_block": "Bloco de Liga Metálica Quente",
  "block.voidlessframework.salt_block": "Bloco de Sal",
- "block.voidlessframework.scrap_alloy": "Liga de Sucata"
+ "block.voidlessframework.scrap_alloy": "Liga de Sucata",
+ "item.voidlessframework.brass_tool_sword": "Espada de Latão",
+ "item.voidlessframework.pipe": "Cano",
+ "item.voidlessframework.brass_tool_hoe": "Enxada de Latão",
+ "item.voidlessframework.alloy": "Liga Metálica",
+ "item.voidlessframework.empty_can": "Lata Vazia",
+ "item.voidlessframework.brass_tool_pickaxe": "Picareta de Latão",
+ "item.voidlessframework.brass": "Latão",
+ "item.voidlessframework.brass_tool_shovel": "Pá de Latão",
+ "item.voidlessframework.can_opener": "Abridor de Latas",
+ "item.voidlessframework.brass_tool_axe": "Machado de Latão",
+ "item.voidlessframework.spring": "Mola",
+ "item.voidlessframework.brass_armor_armor_boots": "Botas de Latão",
+ "item.voidlessframework.used_can": "Lata Usada",
+ "item.voidlessframework.brass_armor_armor_leggings": "Calças de Latão",
+ "item.voidlessframework.brass_armor_armor_chestplate": "Peitoral de Latão",
+ "item.voidlessframework.brass_armor_armor_helmet": "Capacete de Latão",
+ "item.voidlessframework.salt": "Sal"
 }

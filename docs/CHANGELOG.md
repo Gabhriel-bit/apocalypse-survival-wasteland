@@ -177,6 +177,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Todo bloco tem nome em espanhol e em português: 438 nomes em espanhol e 1.445 em português que apareciam em inglês, de concretos, canos,
   minérios e máquinas do TFMG a blocos reforçados do SecurityCraft, estradas, canhões e fornalhas. Os 46 blocos próprios de cada
   lugar e as manchas do chão, que mostravam o código ("Place Mine", "Ground Coal Thin"), têm nome nos três idiomas.
+- Os objetos também: 390 nomes em espanhol e 681 em português, como armas brancas, granadas e remédios, latas, sal, lingotes e
+  ferramentas de chumbo e aço, peças de carro e de máquina, cartões de acesso e cápsulas de munição.
 
 ### Correções
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
