@@ -20,3 +20,16 @@ intSuite('historia_ciclo', c => [
   [60, () => { c.ok('llegar a la escuela cuenta', ihHizo(c.v.a, 'a2_llega')); c.igual('sin errores de la historia', JSON.stringify(HW.err), '{}') }],
   [0, () => { global.histLugar = c.v.hl; global.cineOcupado = c.v.oc; [c.v.a, c.v.b].forEach(p => { global.histOlvida(c.server, p) }); ['ihana', 'ihbeto'].forEach(n => intSai(c.server, n)) }]
 ])
+// Cada lugar de la historia está sobre su edificio. En un mundo recién creado el valle tarda un par de minutos: mientras tanto se espera, y no se guarda nada provisorio
+intSuite('historia_lugares', c => [
+  [0, () => {
+    var calcula = !!VD.C, id, l, v
+    for (id in HWM.lugares) {
+      if (!HWM.lugares[id].valle) continue
+      l = global.histLugar(c.server, id)
+      if (calcula) { c.ok(id + ': con el valle a medias, su edificio o nada', l == null || l.hay); continue }
+      v = VD.r.lugares.filter(q => q.id == HWM.lugares[id].valle)[0]
+      if (v && v.f && !hwAvanzo(c.server, id)) c.ok(id + ': sobre su edificio', l != null && l.hay && Math.abs(l.x - v.x) < 1 && Math.abs(l.z - v.z) < 1, JSON.stringify(l))
+    }
+  }]
+])
