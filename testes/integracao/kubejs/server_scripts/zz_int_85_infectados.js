@@ -67,7 +67,8 @@ intSuite('infectados', c => {
       c.ok('60 % da vida na cabeça mata', !z.isAlive() || Number(z.getHealth()) <= 0, vida + ' -> ' + z.getHealth())
       c.igual('e a cabeça cai', falta(z), 2)
       z = c.v.z[3]; vida = Number(z.getHealth())
-      bate(z, 1.15, 0.6)
+      // a 2 blocos, mirar em 1,15 passa pelo queixo antes de chegar ao peito, porque o zumbi anda curvado; 0,90 dá sempre no tronco
+      bate(z, 0.9, 0.6)
       c.ok('o mesmo golpe no peito não mata', z.isAlive() && Number(z.getHealth()) > 0 && Number(z.getHealth()) < vida, vida + ' -> ' + z.getHealth())
       c.igual('e nada cai', falta(z), 0)
     }],
