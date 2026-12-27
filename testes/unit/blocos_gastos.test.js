@@ -38,6 +38,13 @@ test('o estado mais gasto tem manchas grandes, que se notam a três blocos, e a 
   for (const b of ['toolbox', 'redluggage', 'jar', 'trashcan_2', 'trashcan_3', 'classroomdesk', 'cup', 'classroomchairs', 'parkbenches', 'indoorgarbagebin', 'subwayseats', 'closestool', 'knapsack']) assert.match(primeiro(`${D}/${b}.json`), /worn\/soil/, b)
   for (const m of lista(Object.values(le(`${K}/blockstates/searched_knapsack.json`).variants)[0])) assert.match(JSON.stringify(modelo(m.model)), /worn\/bag_piece/, m.model)
 })
+test('a armadilha em forma de forno fica igual ao forno apagado que imita', () => {
+  const A = path.dirname(path.dirname(D))
+  for (const b of ['furnace', 'smoker', 'blast_furnace']) for (const f of ['north', 'east', 'south', 'west']) {
+    const forno = Object.entries(le(`${A}/minecraft/blockstates/${b}.json`).variants).find(([k]) => k.split(',').sort().join() === `facing=${f},lit=false`)[1]
+    assert.deepEqual(le(`${A}/securitycraft/blockstates/${b}_mine.json`).variants[`facing=${f}`], forno, `${b} ${f}`)
+  }
+})
 test('o véu translúcido não vai em paredes inteiras', () => {
   for (const f of WORN.filter(f => /^(planking|wallpaper|blackandwhite)/.test(f))) assert.ok(!fs.readFileSync(`${K}/models/block/worn/${f}`, 'utf8').includes('translucent'), f)
 })

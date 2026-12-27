@@ -52,3 +52,6 @@ pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blocks
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/washingmachine.json
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/wastepaper_1.json
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/wastepaper_2.json
+pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/blockstates/blast_furnace_mine.json
+pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/blockstates/furnace_mine.json
+pack/resourcepacks/Apocalypse Survival - World/assets/securitycraft/blockstates/smoker_mine.json
