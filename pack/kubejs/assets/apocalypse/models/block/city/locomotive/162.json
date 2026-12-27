@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/chapa_verde","particle":"apocalypse:block/city/chapa_verde"},"elements":[{"from":[0.0,0.0,0.0],"to":[5.5,1.378,10.455],"faces":{"up":{"uv":[4.0,0,5.375,2.614],"texture":"#0"},"south":{"uv":[4.0,15.655,5.375,16],"texture":"#0"},"east":{"uv":[13.386,15.655,16,16],"texture":"#0"}}}]}

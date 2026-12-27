@@ -1,5 +1,6 @@
 {
  "palette": [
+  {"char": "~", "block": "minecraft:structure_void"},
   {
    "char": "Ā",
    "block": "minecraft:cracked_stone_bricks"
@@ -1083,6 +1084,1950 @@
   {
    "char": "乿",
    "block": "doomsday_decoration:discardbrownjeep_1[facing=east]"
+  },
+  {
+   "char": "刀",
+   "block": "apocalypse:power_pole_damaged_1[facing=south,part=0]"
+  },
+  {
+   "char": "刁",
+   "block": "apocalypse:power_pole_damaged_1[facing=south,part=1]"
+  },
+  {
+   "char": "刂",
+   "block": "apocalypse:power_pole_damaged_1[facing=south,part=2]"
+  },
+  {
+   "char": "刃",
+   "block": "apocalypse:power_pole_damaged_1[facing=south,part=3]"
+  },
+  {
+   "char": "刄",
+   "block": "apocalypse:power_pole_damaged_1[facing=south,part=4]"
+  },
+  {
+   "char": "刅",
+   "block": "apocalypse:power_pole_damaged_12[facing=south]"
+  },
+  {
+   "char": "分",
+   "block": "apocalypse:power_pole_damaged_10[facing=south]"
+  },
+  {
+   "char": "切",
+   "block": "apocalypse:power_pole_damaged_6[facing=south]"
+  },
+  {
+   "char": "刈",
+   "block": "apocalypse:power_pole_damaged_8[facing=south]"
+  },
+  {
+   "char": "刉",
+   "block": "apocalypse:power_pole_damaged_5[facing=south]"
+  },
+  {
+   "char": "刊",
+   "block": "apocalypse:power_pole_damaged_11[facing=south]"
+  },
+  {
+   "char": "刋",
+   "block": "apocalypse:power_pole_damaged_7[facing=south]"
+  },
+  {
+   "char": "刌",
+   "block": "apocalypse:power_pole_damaged_4[facing=south]"
+  },
+  {
+   "char": "刍",
+   "block": "apocalypse:power_pole_damaged_9[facing=south]"
+  },
+  {
+   "char": "刎",
+   "block": "apocalypse:power_pole_damaged_2[facing=south]"
+  },
+  {
+   "char": "刏",
+   "block": "apocalypse:power_pole_damaged_3[facing=south]"
+  },
+  {
+   "char": "刐",
+   "block": "apocalypse:power_pole_damaged_13[facing=south]"
+  },
+  {
+   "char": "刑",
+   "block": "apocalypse:dead_tree_3_3[facing=east]"
+  },
+  {
+   "char": "划",
+   "block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=0]"
+  },
+  {
+   "char": "刓",
+   "block": "apocalypse:dead_tree_3_2[facing=east]"
+  },
+  {
+   "char": "刔",
+   "block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=1]"
+  },
+  {
+   "char": "刕",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=3]"
+  },
+  {
+   "char": "刖",
+   "block": "apocalypse:dead_tree_3_4[facing=east]"
+  },
+  {
+   "char": "列",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=2]"
+  },
+  {
+   "char": "刘",
+   "block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=2]"
+  },
+  {
+   "char": "则",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=0]"
+  },
+  {
+   "char": "刚",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=7]"
+  },
+  {
+   "char": "创",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=6]"
+  },
+  {
+   "char": "刜",
+   "block": "apocalypse:dead_tree_3_6[facing=east]"
+  },
+  {
+   "char": "初",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=5]"
+  },
+  {
+   "char": "刞",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=4]"
+  },
+  {
+   "char": "刟",
+   "block": "immersiveengineering:treated_post[horizontal_offset=none,post_slave=3]"
+  },
+  {
+   "char": "删",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=14]"
+  },
+  {
+   "char": "刡",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=9]"
+  },
+  {
+   "char": "刢",
+   "block": "apocalypse:dead_tree_3_5[facing=east]"
+  },
+  {
+   "char": "刣",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=8]"
+  },
+  {
+   "char": "判",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=15]"
+  },
+  {
+   "char": "別",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=1]"
+  },
+  {
+   "char": "刦",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=11]"
+  },
+  {
+   "char": "刧",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=10]"
+  },
+  {
+   "char": "刨",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=16]"
+  },
+  {
+   "char": "利",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=13]"
+  },
+  {
+   "char": "刪",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=12]"
+  },
+  {
+   "char": "别",
+   "block": "apocalypse:dead_tree_3_1[facing=east,part=17]"
+  },
+  {
+   "char": "刬",
+   "block": "immersiveengineering:treated_wallmount[facing=south,orientation=side_up]"
+  },
+  {
+   "char": "刭",
+   "block": "immersiveengineering:connector_lv[facing=down]"
+  },
+  {
+   "char": "刮",
+   "block": "immersiveengineering:treated_wallmount[facing=east,orientation=side_up]"
+  },
+  {
+   "char": "刯",
+   "block": "immersiveengineering:treated_wallmount[facing=west,orientation=side_up]"
+  },
+  {
+   "char": "到",
+   "block": "apocalypse:dead_tree_1_3[facing=north]"
+  },
+  {
+   "char": "刱",
+   "block": "apocalypse:dead_tree_1_2[facing=north]"
+  },
+  {
+   "char": "刲",
+   "block": "apocalypse:dead_tree_1_5[facing=north]"
+  },
+  {
+   "char": "刳",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=5]"
+  },
+  {
+   "char": "刴",
+   "block": "apocalypse:dead_tree_1_4[facing=north]"
+  },
+  {
+   "char": "刵",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=0]"
+  },
+  {
+   "char": "制",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=6]"
+  },
+  {
+   "char": "刷",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=7]"
+  },
+  {
+   "char": "券",
+   "block": "apocalypse:dead_tree_1_6[facing=north]"
+  },
+  {
+   "char": "刹",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=13]"
+  },
+  {
+   "char": "刺",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=1]"
+  },
+  {
+   "char": "刻",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=8]"
+  },
+  {
+   "char": "刼",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=9]"
+  },
+  {
+   "char": "刽",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=10]"
+  },
+  {
+   "char": "刾",
+   "block": "apocalypse:dead_tree_1_7[facing=north]"
+  },
+  {
+   "char": "刿",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=14]"
+  },
+  {
+   "char": "剀",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=11]"
+  },
+  {
+   "char": "剁",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=2]"
+  },
+  {
+   "char": "剂",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=15]"
+  },
+  {
+   "char": "剃",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=3]"
+  },
+  {
+   "char": "剄",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=12]"
+  },
+  {
+   "char": "剅",
+   "block": "apocalypse:dead_tree_1_1[facing=north,part=4]"
+  },
+  {
+   "char": "剆",
+   "block": "apocalypse:power_pole_fallen_8[facing=north]"
+  },
+  {
+   "char": "則",
+   "block": "apocalypse:power_pole_fallen_1[facing=north,part=0]"
+  },
+  {
+   "char": "剈",
+   "block": "apocalypse:power_pole_fallen_1[facing=north,part=1]"
+  },
+  {
+   "char": "剉",
+   "block": "apocalypse:power_pole_fallen_1[facing=north,part=2]"
+  },
+  {
+   "char": "削",
+   "block": "apocalypse:power_pole_fallen_1[facing=north,part=3]"
+  },
+  {
+   "char": "剋",
+   "block": "apocalypse:power_pole_fallen_11[facing=north]"
+  },
+  {
+   "char": "剌",
+   "block": "apocalypse:power_pole_fallen_7[facing=north]"
+  },
+  {
+   "char": "前",
+   "block": "apocalypse:power_pole_fallen_6[facing=north]"
+  },
+  {
+   "char": "剎",
+   "block": "apocalypse:power_pole_fallen_10[facing=north]"
+  },
+  {
+   "char": "剏",
+   "block": "apocalypse:power_pole_fallen_4[facing=north]"
+  },
+  {
+   "char": "剐",
+   "block": "apocalypse:power_pole_fallen_3[facing=north]"
+  },
+  {
+   "char": "剑",
+   "block": "apocalypse:power_pole_fallen_9[facing=north]"
+  },
+  {
+   "char": "剒",
+   "block": "apocalypse:power_pole_fallen_2[facing=north]"
+  },
+  {
+   "char": "剓",
+   "block": "apocalypse:dead_tree_3_3[facing=south]"
+  },
+  {
+   "char": "剔",
+   "block": "apocalypse:power_pole_fallen_5[facing=north]"
+  },
+  {
+   "char": "剕",
+   "block": "apocalypse:dead_tree_3_2[facing=south]"
+  },
+  {
+   "char": "剖",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=3]"
+  },
+  {
+   "char": "剗",
+   "block": "apocalypse:dead_tree_3_4[facing=south]"
+  },
+  {
+   "char": "剘",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=2]"
+  },
+  {
+   "char": "剙",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=7]"
+  },
+  {
+   "char": "剚",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=6]"
+  },
+  {
+   "char": "剛",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=0]"
+  },
+  {
+   "char": "剜",
+   "block": "apocalypse:dead_tree_3_6[facing=south]"
+  },
+  {
+   "char": "剝",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=14]"
+  },
+  {
+   "char": "剞",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=5]"
+  },
+  {
+   "char": "剟",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=4]"
+  },
+  {
+   "char": "剠",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=9]"
+  },
+  {
+   "char": "剡",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=15]"
+  },
+  {
+   "char": "剢",
+   "block": "apocalypse:dead_tree_3_5[facing=south]"
+  },
+  {
+   "char": "剣",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=8]"
+  },
+  {
+   "char": "剤",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=16]"
+  },
+  {
+   "char": "剥",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=11]"
+  },
+  {
+   "char": "剦",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=1]"
+  },
+  {
+   "char": "剧",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=10]"
+  },
+  {
+   "char": "剨",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=17]"
+  },
+  {
+   "char": "剩",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=13]"
+  },
+  {
+   "char": "剪",
+   "block": "apocalypse:dead_tree_3_1[facing=south,part=12]"
+  },
+  {
+   "char": "剫",
+   "block": "apocalypse:power_pole_stump_3[facing=south]"
+  },
+  {
+   "char": "剬",
+   "block": "apocalypse:power_pole_stump_2[facing=south]"
+  },
+  {
+   "char": "剭",
+   "block": "apocalypse:power_pole_stump_1[facing=south]"
+  },
+  {
+   "char": "剮",
+   "block": "apocalypse:power_pole_fallen_2[facing=east]"
+  },
+  {
+   "char": "副",
+   "block": "apocalypse:power_pole_fallen_9[facing=east]"
+  },
+  {
+   "char": "剰",
+   "block": "apocalypse:power_pole_fallen_10[facing=east]"
+  },
+  {
+   "char": "剱",
+   "block": "apocalypse:power_pole_fallen_11[facing=east]"
+  },
+  {
+   "char": "割",
+   "block": "apocalypse:power_pole_fallen_1[facing=east,part=3]"
+  },
+  {
+   "char": "剳",
+   "block": "apocalypse:power_pole_fallen_1[facing=east,part=2]"
+  },
+  {
+   "char": "剴",
+   "block": "apocalypse:power_pole_fallen_1[facing=east,part=1]"
+  },
+  {
+   "char": "創",
+   "block": "apocalypse:power_pole_fallen_1[facing=east,part=0]"
+  },
+  {
+   "char": "剶",
+   "block": "apocalypse:power_pole_fallen_8[facing=east]"
+  },
+  {
+   "char": "剷",
+   "block": "apocalypse:power_pole_fallen_4[facing=east]"
+  },
+  {
+   "char": "剸",
+   "block": "apocalypse:power_pole_fallen_7[facing=east]"
+  },
+  {
+   "char": "剹",
+   "block": "apocalypse:power_pole_fallen_3[facing=east]"
+  },
+  {
+   "char": "剺",
+   "block": "apocalypse:power_pole_fallen_6[facing=east]"
+  },
+  {
+   "char": "剻",
+   "block": "apocalypse:power_pole_stump_3[facing=west]"
+  },
+  {
+   "char": "剼",
+   "block": "apocalypse:power_pole_fallen_5[facing=east]"
+  },
+  {
+   "char": "剽",
+   "block": "apocalypse:power_pole_stump_2[facing=west]"
+  },
+  {
+   "char": "剾",
+   "block": "apocalypse:power_pole_stump_1[facing=west]"
+  },
+  {
+   "char": "剿",
+   "block": "immersiveengineering:treated_wallmount[facing=north,orientation=side_up]"
+  },
+  {
+   "char": "劀",
+   "block": "apocalypse:power_pole_leaning_4[facing=south]"
+  },
+  {
+   "char": "劁",
+   "block": "apocalypse:power_pole_leaning_8[facing=south]"
+  },
+  {
+   "char": "劂",
+   "block": "apocalypse:power_pole_leaning_1[facing=south]"
+  },
+  {
+   "char": "劃",
+   "block": "apocalypse:power_pole_leaning_5[facing=south]"
+  },
+  {
+   "char": "劄",
+   "block": "apocalypse:power_pole_leaning_12[facing=south]"
+  },
+  {
+   "char": "劅",
+   "block": "apocalypse:power_pole_leaning_7[facing=south]"
+  },
+  {
+   "char": "劆",
+   "block": "apocalypse:power_pole_leaning_10[facing=south]"
+  },
+  {
+   "char": "劇",
+   "block": "apocalypse:power_pole_leaning_9[facing=south]"
+  },
+  {
+   "char": "劈",
+   "block": "apocalypse:power_pole_leaning_13[facing=south]"
+  },
+  {
+   "char": "劉",
+   "block": "apocalypse:power_pole_leaning_2[facing=south]"
+  },
+  {
+   "char": "劊",
+   "block": "apocalypse:power_pole_leaning_3[facing=south]"
+  },
+  {
+   "char": "劋",
+   "block": "apocalypse:power_pole_leaning_11[facing=south]"
+  },
+  {
+   "char": "劌",
+   "block": "apocalypse:power_pole_leaning_14[facing=south]"
+  },
+  {
+   "char": "劍",
+   "block": "apocalypse:power_pole_leaning_6[facing=south]"
+  },
+  {
+   "char": "劎",
+   "block": "apocalypse:dead_tree_1_3[facing=east]"
+  },
+  {
+   "char": "劏",
+   "block": "apocalypse:dead_tree_1_2[facing=east]"
+  },
+  {
+   "char": "劐",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=5]"
+  },
+  {
+   "char": "劑",
+   "block": "apocalypse:dead_tree_1_5[facing=east]"
+  },
+  {
+   "char": "劒",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=0]"
+  },
+  {
+   "char": "劓",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=6]"
+  },
+  {
+   "char": "劔",
+   "block": "apocalypse:dead_tree_1_4[facing=east]"
+  },
+  {
+   "char": "劕",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=1]"
+  },
+  {
+   "char": "劖",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=9]"
+  },
+  {
+   "char": "劗",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=8]"
+  },
+  {
+   "char": "劘",
+   "block": "apocalypse:dead_tree_1_6[facing=east]"
+  },
+  {
+   "char": "劙",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=7]"
+  },
+  {
+   "char": "劚",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=13]"
+  },
+  {
+   "char": "力",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=11]"
+  },
+  {
+   "char": "劜",
+   "block": "apocalypse:dead_tree_1_7[facing=east]"
+  },
+  {
+   "char": "劝",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=10]"
+  },
+  {
+   "char": "办",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=14]"
+  },
+  {
+   "char": "功",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=3]"
+  },
+  {
+   "char": "加",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=2]"
+  },
+  {
+   "char": "务",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=12]"
+  },
+  {
+   "char": "劢",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=15]"
+  },
+  {
+   "char": "劣",
+   "block": "apocalypse:dead_tree_1_1[facing=east,part=4]"
+  },
+  {
+   "char": "劤",
+   "block": "apocalypse:dead_tree_2_3[facing=north]"
+  },
+  {
+   "char": "劥",
+   "block": "apocalypse:dead_tree_2_2[facing=north]"
+  },
+  {
+   "char": "劦",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=3]"
+  },
+  {
+   "char": "劧",
+   "block": "apocalypse:dead_tree_2_5[facing=north]"
+  },
+  {
+   "char": "动",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=0]"
+  },
+  {
+   "char": "助",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=4]"
+  },
+  {
+   "char": "努",
+   "block": "apocalypse:dead_tree_2_4[facing=north]"
+  },
+  {
+   "char": "劫",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=12]"
+  },
+  {
+   "char": "劬",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=5]"
+  },
+  {
+   "char": "劭",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=1]"
+  },
+  {
+   "char": "劮",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=6]"
+  },
+  {
+   "char": "劯",
+   "block": "apocalypse:dead_tree_2_8[facing=north]"
+  },
+  {
+   "char": "劰",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=22]"
+  },
+  {
+   "char": "励",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=13]"
+  },
+  {
+   "char": "劲",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=2]"
+  },
+  {
+   "char": "劳",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=7]"
+  },
+  {
+   "char": "労",
+   "block": "apocalypse:dead_tree_2_9[facing=north]"
+  },
+  {
+   "char": "劵",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=23]"
+  },
+  {
+   "char": "劶",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=8]"
+  },
+  {
+   "char": "劷",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=14]"
+  },
+  {
+   "char": "劸",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=15]"
+  },
+  {
+   "char": "効",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=16]"
+  },
+  {
+   "char": "劺",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=9]"
+  },
+  {
+   "char": "劻",
+   "block": "apocalypse:dead_tree_2_7[facing=north]"
+  },
+  {
+   "char": "劼",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=24]"
+  },
+  {
+   "char": "劽",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=17]"
+  },
+  {
+   "char": "劾",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=18]"
+  },
+  {
+   "char": "势",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=10]"
+  },
+  {
+   "char": "勀",
+   "block": "apocalypse:dead_tree_2_6[facing=north]"
+  },
+  {
+   "char": "勁",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=25]"
+  },
+  {
+   "char": "勂",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=19]"
+  },
+  {
+   "char": "勃",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=11]"
+  },
+  {
+   "char": "勄",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=20]"
+  },
+  {
+   "char": "勅",
+   "block": "apocalypse:dead_tree_2_1[facing=north,part=21]"
+  },
+  {
+   "char": "勆",
+   "block": "apocalypse:dead_tree_2_3[facing=east]"
+  },
+  {
+   "char": "勇",
+   "block": "apocalypse:dead_tree_2_2[facing=east]"
+  },
+  {
+   "char": "勈",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=3]"
+  },
+  {
+   "char": "勉",
+   "block": "apocalypse:dead_tree_2_5[facing=east]"
+  },
+  {
+   "char": "勊",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=0]"
+  },
+  {
+   "char": "勋",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=4]"
+  },
+  {
+   "char": "勌",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=12]"
+  },
+  {
+   "char": "勍",
+   "block": "apocalypse:dead_tree_2_4[facing=east]"
+  },
+  {
+   "char": "勎",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=1]"
+  },
+  {
+   "char": "勏",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=6]"
+  },
+  {
+   "char": "勐",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=5]"
+  },
+  {
+   "char": "勑",
+   "block": "apocalypse:dead_tree_2_8[facing=east]"
+  },
+  {
+   "char": "勒",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=22]"
+  },
+  {
+   "char": "勓",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=2]"
+  },
+  {
+   "char": "勔",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=8]"
+  },
+  {
+   "char": "動",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=7]"
+  },
+  {
+   "char": "勖",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=14]"
+  },
+  {
+   "char": "勗",
+   "block": "apocalypse:dead_tree_2_9[facing=east]"
+  },
+  {
+   "char": "勘",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=13]"
+  },
+  {
+   "char": "務",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=23]"
+  },
+  {
+   "char": "勚",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=9]"
+  },
+  {
+   "char": "勛",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=17]"
+  },
+  {
+   "char": "勜",
+   "block": "apocalypse:dead_tree_2_7[facing=east]"
+  },
+  {
+   "char": "勝",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=16]"
+  },
+  {
+   "char": "勞",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=15]"
+  },
+  {
+   "char": "募",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=24]"
+  },
+  {
+   "char": "勠",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=10]"
+  },
+  {
+   "char": "勡",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=19]"
+  },
+  {
+   "char": "勢",
+   "block": "apocalypse:dead_tree_2_6[facing=east]"
+  },
+  {
+   "char": "勣",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=18]"
+  },
+  {
+   "char": "勤",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=25]"
+  },
+  {
+   "char": "勥",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=11]"
+  },
+  {
+   "char": "勦",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=21]"
+  },
+  {
+   "char": "勧",
+   "block": "apocalypse:dead_tree_2_1[facing=east,part=20]"
+  },
+  {
+   "char": "勨",
+   "block": "apocalypse:power_pole_stump_3[facing=east]"
+  },
+  {
+   "char": "勩",
+   "block": "apocalypse:power_pole_stump_2[facing=east]"
+  },
+  {
+   "char": "勪",
+   "block": "apocalypse:power_pole_stump_1[facing=east]"
+  },
+  {
+   "char": "勫",
+   "block": "apocalypse:dead_tree_1_3[facing=west]"
+  },
+  {
+   "char": "勬",
+   "block": "apocalypse:dead_tree_1_2[facing=west]"
+  },
+  {
+   "char": "勭",
+   "block": "apocalypse:dead_tree_1_5[facing=west]"
+  },
+  {
+   "char": "勮",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=5]"
+  },
+  {
+   "char": "勯",
+   "block": "apocalypse:dead_tree_1_4[facing=west]"
+  },
+  {
+   "char": "勰",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=6]"
+  },
+  {
+   "char": "勱",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=0]"
+  },
+  {
+   "char": "勲",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=13]"
+  },
+  {
+   "char": "勳",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=7]"
+  },
+  {
+   "char": "勴",
+   "block": "apocalypse:dead_tree_1_6[facing=west]"
+  },
+  {
+   "char": "勵",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=8]"
+  },
+  {
+   "char": "勶",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=9]"
+  },
+  {
+   "char": "勷",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=1]"
+  },
+  {
+   "char": "勸",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=14]"
+  },
+  {
+   "char": "勹",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=10]"
+  },
+  {
+   "char": "勺",
+   "block": "apocalypse:dead_tree_1_7[facing=west]"
+  },
+  {
+   "char": "勻",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=11]"
+  },
+  {
+   "char": "勼",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=15]"
+  },
+  {
+   "char": "勽",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=12]"
+  },
+  {
+   "char": "勾",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=2]"
+  },
+  {
+   "char": "勿",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=3]"
+  },
+  {
+   "char": "匀",
+   "block": "apocalypse:dead_tree_1_1[facing=west,part=4]"
+  },
+  {
+   "char": "匁",
+   "block": "apocalypse:power_pole_fallen_2[facing=south]"
+  },
+  {
+   "char": "匂",
+   "block": "apocalypse:power_pole_fallen_9[facing=south]"
+  },
+  {
+   "char": "匃",
+   "block": "apocalypse:power_pole_fallen_3[facing=south]"
+  },
+  {
+   "char": "匄",
+   "block": "apocalypse:power_pole_fallen_4[facing=south]"
+  },
+  {
+   "char": "包",
+   "block": "apocalypse:power_pole_fallen_10[facing=south]"
+  },
+  {
+   "char": "匆",
+   "block": "apocalypse:power_pole_fallen_6[facing=south]"
+  },
+  {
+   "char": "匇",
+   "block": "apocalypse:power_pole_fallen_7[facing=south]"
+  },
+  {
+   "char": "匈",
+   "block": "apocalypse:power_pole_fallen_11[facing=south]"
+  },
+  {
+   "char": "匉",
+   "block": "apocalypse:power_pole_fallen_1[facing=south,part=3]"
+  },
+  {
+   "char": "匊",
+   "block": "apocalypse:power_pole_fallen_1[facing=south,part=2]"
+  },
+  {
+   "char": "匋",
+   "block": "apocalypse:power_pole_fallen_1[facing=south,part=1]"
+  },
+  {
+   "char": "匌",
+   "block": "apocalypse:power_pole_fallen_1[facing=south,part=0]"
+  },
+  {
+   "char": "匍",
+   "block": "apocalypse:power_pole_fallen_8[facing=south]"
+  },
+  {
+   "char": "匎",
+   "block": "apocalypse:power_pole_fallen_5[facing=south]"
+  },
+  {
+   "char": "匏",
+   "block": "apocalypse:power_pole_stump_3[facing=north]"
+  },
+  {
+   "char": "匐",
+   "block": "apocalypse:power_pole_stump_2[facing=north]"
+  },
+  {
+   "char": "匑",
+   "block": "apocalypse:power_pole_stump_1[facing=north]"
+  },
+  {
+   "char": "匒",
+   "block": "apocalypse:power_pole_leaning_4[facing=north]"
+  },
+  {
+   "char": "匓",
+   "block": "apocalypse:power_pole_leaning_1[facing=north]"
+  },
+  {
+   "char": "匔",
+   "block": "apocalypse:power_pole_leaning_8[facing=north]"
+  },
+  {
+   "char": "匕",
+   "block": "apocalypse:power_pole_leaning_5[facing=north]"
+  },
+  {
+   "char": "化",
+   "block": "apocalypse:power_pole_leaning_7[facing=north]"
+  },
+  {
+   "char": "北",
+   "block": "apocalypse:power_pole_leaning_12[facing=north]"
+  },
+  {
+   "char": "匘",
+   "block": "apocalypse:power_pole_leaning_10[facing=north]"
+  },
+  {
+   "char": "匙",
+   "block": "apocalypse:power_pole_leaning_9[facing=north]"
+  },
+  {
+   "char": "匚",
+   "block": "apocalypse:power_pole_leaning_13[facing=north]"
+  },
+  {
+   "char": "匛",
+   "block": "apocalypse:power_pole_leaning_11[facing=north]"
+  },
+  {
+   "char": "匜",
+   "block": "apocalypse:power_pole_leaning_3[facing=north]"
+  },
+  {
+   "char": "匝",
+   "block": "apocalypse:power_pole_leaning_2[facing=north]"
+  },
+  {
+   "char": "匞",
+   "block": "apocalypse:power_pole_leaning_6[facing=north]"
+  },
+  {
+   "char": "匟",
+   "block": "apocalypse:power_pole_leaning_14[facing=north]"
+  },
+  {
+   "char": "匠",
+   "block": "apocalypse:dead_tree_2_3[facing=south]"
+  },
+  {
+   "char": "匡",
+   "block": "apocalypse:dead_tree_2_2[facing=south]"
+  },
+  {
+   "char": "匢",
+   "block": "apocalypse:dead_tree_2_5[facing=south]"
+  },
+  {
+   "char": "匣",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=3]"
+  },
+  {
+   "char": "匤",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=12]"
+  },
+  {
+   "char": "匥",
+   "block": "apocalypse:dead_tree_2_4[facing=south]"
+  },
+  {
+   "char": "匦",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=4]"
+  },
+  {
+   "char": "匧",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=0]"
+  },
+  {
+   "char": "匨",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=22]"
+  },
+  {
+   "char": "匩",
+   "block": "apocalypse:dead_tree_2_8[facing=south]"
+  },
+  {
+   "char": "匪",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=6]"
+  },
+  {
+   "char": "匫",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=1]"
+  },
+  {
+   "char": "匬",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=5]"
+  },
+  {
+   "char": "匭",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=14]"
+  },
+  {
+   "char": "匮",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=8]"
+  },
+  {
+   "char": "匯",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=23]"
+  },
+  {
+   "char": "匰",
+   "block": "apocalypse:dead_tree_2_9[facing=south]"
+  },
+  {
+   "char": "匱",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=7]"
+  },
+  {
+   "char": "匲",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=2]"
+  },
+  {
+   "char": "匳",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=13]"
+  },
+  {
+   "char": "匴",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=17]"
+  },
+  {
+   "char": "匵",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=24]"
+  },
+  {
+   "char": "匶",
+   "block": "apocalypse:dead_tree_2_7[facing=south]"
+  },
+  {
+   "char": "匷",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=9]"
+  },
+  {
+   "char": "匸",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=16]"
+  },
+  {
+   "char": "匹",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=15]"
+  },
+  {
+   "char": "区",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=19]"
+  },
+  {
+   "char": "医",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=25]"
+  },
+  {
+   "char": "匼",
+   "block": "apocalypse:dead_tree_2_6[facing=south]"
+  },
+  {
+   "char": "匽",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=10]"
+  },
+  {
+   "char": "匾",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=18]"
+  },
+  {
+   "char": "匿",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=21]"
+  },
+  {
+   "char": "區",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=20]"
+  },
+  {
+   "char": "十",
+   "block": "apocalypse:dead_tree_2_1[facing=south,part=11]"
+  },
+  {
+   "char": "卂",
+   "block": "apocalypse:dead_tree_2_3[facing=west]"
+  },
+  {
+   "char": "千",
+   "block": "apocalypse:power_pole_fallen_6[facing=west]"
+  },
+  {
+   "char": "卄",
+   "block": "apocalypse:power_pole_fallen_3[facing=west]"
+  },
+  {
+   "char": "卅",
+   "block": "apocalypse:power_pole_fallen_7[facing=west]"
+  },
+  {
+   "char": "卆",
+   "block": "apocalypse:power_pole_fallen_4[facing=west]"
+  },
+  {
+   "char": "升",
+   "block": "apocalypse:power_pole_fallen_8[facing=west]"
+  },
+  {
+   "char": "午",
+   "block": "apocalypse:power_pole_fallen_1[facing=west,part=0]"
+  },
+  {
+   "char": "卉",
+   "block": "apocalypse:power_pole_fallen_1[facing=west,part=1]"
+  },
+  {
+   "char": "半",
+   "block": "apocalypse:power_pole_fallen_1[facing=west,part=2]"
+  },
+  {
+   "char": "卋",
+   "block": "apocalypse:power_pole_fallen_1[facing=west,part=3]"
+  },
+  {
+   "char": "卌",
+   "block": "apocalypse:power_pole_fallen_11[facing=west]"
+  },
+  {
+   "char": "卍",
+   "block": "apocalypse:power_pole_fallen_10[facing=west]"
+  },
+  {
+   "char": "华",
+   "block": "apocalypse:power_pole_fallen_9[facing=west]"
+  },
+  {
+   "char": "协",
+   "block": "apocalypse:power_pole_fallen_2[facing=west]"
+  },
+  {
+   "char": "卐",
+   "block": "apocalypse:dead_tree_2_2[facing=west]"
+  },
+  {
+   "char": "卑",
+   "block": "apocalypse:power_pole_fallen_5[facing=west]"
+  },
+  {
+   "char": "卒",
+   "block": "apocalypse:dead_tree_2_5[facing=west]"
+  },
+  {
+   "char": "卓",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=3]"
+  },
+  {
+   "char": "協",
+   "block": "apocalypse:dead_tree_2_4[facing=west]"
+  },
+  {
+   "char": "单",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=12]"
+  },
+  {
+   "char": "卖",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=4]"
+  },
+  {
+   "char": "南",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=0]"
+  },
+  {
+   "char": "単",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=22]"
+  },
+  {
+   "char": "卙",
+   "block": "apocalypse:dead_tree_2_8[facing=west]"
+  },
+  {
+   "char": "博",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=5]"
+  },
+  {
+   "char": "卛",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=6]"
+  },
+  {
+   "char": "卜",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=1]"
+  },
+  {
+   "char": "卝",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=23]"
+  },
+  {
+   "char": "卞",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=13]"
+  },
+  {
+   "char": "卟",
+   "block": "apocalypse:dead_tree_2_9[facing=west]"
+  },
+  {
+   "char": "占",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=14]"
+  },
+  {
+   "char": "卡",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=7]"
+  },
+  {
+   "char": "卢",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=8]"
+  },
+  {
+   "char": "卣",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=2]"
+  },
+  {
+   "char": "卤",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=24]"
+  },
+  {
+   "char": "卥",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=15]"
+  },
+  {
+   "char": "卦",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=16]"
+  },
+  {
+   "char": "卧",
+   "block": "apocalypse:dead_tree_2_7[facing=west]"
+  },
+  {
+   "char": "卨",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=17]"
+  },
+  {
+   "char": "卩",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=9]"
+  },
+  {
+   "char": "卪",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=25]"
+  },
+  {
+   "char": "卫",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=18]"
+  },
+  {
+   "char": "卬",
+   "block": "apocalypse:dead_tree_2_6[facing=west]"
+  },
+  {
+   "char": "卭",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=19]"
+  },
+  {
+   "char": "卮",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=10]"
+  },
+  {
+   "char": "卯",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=20]"
+  },
+  {
+   "char": "印",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=21]"
+  },
+  {
+   "char": "危",
+   "block": "apocalypse:dead_tree_2_1[facing=west,part=11]"
+  },
+  {
+   "char": "卲",
+   "block": "apocalypse:dead_tree_1_3[facing=south]"
+  },
+  {
+   "char": "即",
+   "block": "apocalypse:dead_tree_1_2[facing=south]"
+  },
+  {
+   "char": "却",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=5]"
+  },
+  {
+   "char": "卵",
+   "block": "apocalypse:dead_tree_1_5[facing=south]"
+  },
+  {
+   "char": "卶",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=6]"
+  },
+  {
+   "char": "卷",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=0]"
+  },
+  {
+   "char": "卸",
+   "block": "apocalypse:dead_tree_1_4[facing=south]"
+  },
+  {
+   "char": "卹",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=9]"
+  },
+  {
+   "char": "卺",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=8]"
+  },
+  {
+   "char": "卻",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=1]"
+  },
+  {
+   "char": "卼",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=13]"
+  },
+  {
+   "char": "卽",
+   "block": "apocalypse:dead_tree_1_6[facing=south]"
+  },
+  {
+   "char": "卾",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=7]"
+  },
+  {
+   "char": "卿",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=11]"
+  },
+  {
+   "char": "厀",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=14]"
+  },
+  {
+   "char": "厁",
+   "block": "apocalypse:dead_tree_1_7[facing=south]"
+  },
+  {
+   "char": "厂",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=10]"
+  },
+  {
+   "char": "厃",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=12]"
+  },
+  {
+   "char": "厄",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=3]"
+  },
+  {
+   "char": "厅",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=15]"
+  },
+  {
+   "char": "历",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=2]"
+  },
+  {
+   "char": "厇",
+   "block": "apocalypse:dead_tree_1_1[facing=south,part=4]"
+  },
+  {
+   "char": "厈",
+   "block": "apocalypse:dead_tree_3_3[facing=north]"
+  },
+  {
+   "char": "厉",
+   "block": "apocalypse:dead_tree_3_2[facing=north]"
+  },
+  {
+   "char": "厊",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=2]"
+  },
+  {
+   "char": "压",
+   "block": "apocalypse:dead_tree_3_4[facing=north]"
+  },
+  {
+   "char": "厌",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=3]"
+  },
+  {
+   "char": "厍",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=4]"
+  },
+  {
+   "char": "厎",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=5]"
+  },
+  {
+   "char": "厏",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=14]"
+  },
+  {
+   "char": "厐",
+   "block": "apocalypse:dead_tree_3_6[facing=north]"
+  },
+  {
+   "char": "厑",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=0]"
+  },
+  {
+   "char": "厒",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=6]"
+  },
+  {
+   "char": "厓",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=7]"
+  },
+  {
+   "char": "厔",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=8]"
+  },
+  {
+   "char": "厕",
+   "block": "apocalypse:dead_tree_3_5[facing=north]"
+  },
+  {
+   "char": "厖",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=15]"
+  },
+  {
+   "char": "厗",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=9]"
+  },
+  {
+   "char": "厘",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=10]"
+  },
+  {
+   "char": "厙",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=1]"
+  },
+  {
+   "char": "厚",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=11]"
+  },
+  {
+   "char": "厛",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=16]"
+  },
+  {
+   "char": "厜",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=12]"
+  },
+  {
+   "char": "厝",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=13]"
+  },
+  {
+   "char": "厞",
+   "block": "apocalypse:dead_tree_3_1[facing=north,part=17]"
+  },
+  {
+   "char": "原",
+   "block": "apocalypse:power_pole_damaged_1[facing=east,part=0]"
+  },
+  {
+   "char": "厠",
+   "block": "apocalypse:power_pole_damaged_1[facing=east,part=1]"
+  },
+  {
+   "char": "厡",
+   "block": "apocalypse:power_pole_damaged_1[facing=east,part=2]"
+  },
+  {
+   "char": "厢",
+   "block": "apocalypse:power_pole_damaged_1[facing=east,part=3]"
+  },
+  {
+   "char": "厣",
+   "block": "apocalypse:power_pole_damaged_1[facing=east,part=4]"
+  },
+  {
+   "char": "厤",
+   "block": "apocalypse:power_pole_damaged_12[facing=east]"
+  },
+  {
+   "char": "厥",
+   "block": "apocalypse:power_pole_damaged_10[facing=east]"
+  },
+  {
+   "char": "厦",
+   "block": "apocalypse:power_pole_damaged_6[facing=east]"
+  },
+  {
+   "char": "厧",
+   "block": "apocalypse:power_pole_damaged_11[facing=east]"
+  },
+  {
+   "char": "厨",
+   "block": "apocalypse:power_pole_damaged_5[facing=east]"
+  },
+  {
+   "char": "厩",
+   "block": "apocalypse:power_pole_damaged_8[facing=east]"
+  },
+  {
+   "char": "厪",
+   "block": "apocalypse:power_pole_damaged_9[facing=east]"
+  },
+  {
+   "char": "厫",
+   "block": "apocalypse:power_pole_damaged_4[facing=east]"
+  },
+  {
+   "char": "厬",
+   "block": "apocalypse:power_pole_damaged_7[facing=east]"
+  },
+  {
+   "char": "厭",
+   "block": "apocalypse:power_pole_damaged_13[facing=east]"
+  },
+  {
+   "char": "厮",
+   "block": "apocalypse:power_pole_damaged_3[facing=east]"
+  },
+  {
+   "char": "厯",
+   "block": "apocalypse:power_pole_damaged_2[facing=east]"
+  },
+  {
+   "char": "厰",
+   "block": "apocalypse:power_pole_leaning_4[facing=west]"
+  },
+  {
+   "char": "厱",
+   "block": "apocalypse:power_pole_leaning_1[facing=west]"
+  },
+  {
+   "char": "厲",
+   "block": "apocalypse:power_pole_leaning_8[facing=west]"
+  },
+  {
+   "char": "厳",
+   "block": "apocalypse:power_pole_leaning_5[facing=west]"
+  },
+  {
+   "char": "厴",
+   "block": "apocalypse:power_pole_leaning_7[facing=west]"
+  },
+  {
+   "char": "厵",
+   "block": "apocalypse:power_pole_leaning_12[facing=west]"
+  },
+  {
+   "char": "厶",
+   "block": "apocalypse:power_pole_leaning_10[facing=west]"
+  },
+  {
+   "char": "厷",
+   "block": "apocalypse:power_pole_leaning_9[facing=west]"
+  },
+  {
+   "char": "厸",
+   "block": "apocalypse:power_pole_leaning_13[facing=west]"
+  },
+  {
+   "char": "厹",
+   "block": "apocalypse:power_pole_leaning_2[facing=west]"
+  },
+  {
+   "char": "厺",
+   "block": "apocalypse:power_pole_leaning_3[facing=west]"
+  },
+  {
+   "char": "去",
+   "block": "apocalypse:power_pole_leaning_11[facing=west]"
+  },
+  {
+   "char": "厼",
+   "block": "apocalypse:power_pole_leaning_14[facing=west]"
+  },
+  {
+   "char": "厽",
+   "block": "apocalypse:power_pole_leaning_6[facing=west]"
+  },
+  {
+   "char": "厾",
+   "block": "apocalypse:dead_tree_3_3[facing=west]"
+  },
+  {
+   "char": "县",
+   "block": "apocalypse:dead_tree_3_2[facing=west]"
+  },
+  {
+   "char": "叀",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=2]"
+  },
+  {
+   "char": "叁",
+   "block": "apocalypse:dead_tree_3_4[facing=west]"
+  },
+  {
+   "char": "参",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=3]"
+  },
+  {
+   "char": "參",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=14]"
+  },
+  {
+   "char": "叄",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=4]"
+  },
+  {
+   "char": "叅",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=5]"
+  },
+  {
+   "char": "叆",
+   "block": "apocalypse:dead_tree_3_6[facing=west]"
+  },
+  {
+   "char": "叇",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=6]"
+  },
+  {
+   "char": "又",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=7]"
+  },
+  {
+   "char": "叉",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=0]"
+  },
+  {
+   "char": "及",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=15]"
+  },
+  {
+   "char": "友",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=8]"
+  },
+  {
+   "char": "双",
+   "block": "apocalypse:dead_tree_3_5[facing=west]"
+  },
+  {
+   "char": "反",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=9]"
+  },
+  {
+   "char": "収",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=16]"
+  },
+  {
+   "char": "叏",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=10]"
+  },
+  {
+   "char": "叐",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=11]"
+  },
+  {
+   "char": "发",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=1]"
+  },
+  {
+   "char": "叒",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=17]"
+  },
+  {
+   "char": "叓",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=12]"
+  },
+  {
+   "char": "叔",
+   "block": "apocalypse:dead_tree_3_1[facing=west,part=13]"
+  },
+  {
+   "char": "叕",
+   "block": "apocalypse:power_pole_damaged_1[facing=west,part=0]"
+  },
+  {
+   "char": "取",
+   "block": "apocalypse:power_pole_damaged_1[facing=west,part=1]"
+  },
+  {
+   "char": "受",
+   "block": "apocalypse:power_pole_damaged_1[facing=west,part=2]"
+  },
+  {
+   "char": "变",
+   "block": "apocalypse:power_pole_damaged_1[facing=west,part=3]"
+  },
+  {
+   "char": "叙",
+   "block": "apocalypse:power_pole_damaged_12[facing=west]"
+  },
+  {
+   "char": "叚",
+   "block": "apocalypse:power_pole_damaged_1[facing=west,part=4]"
+  },
+  {
+   "char": "叛",
+   "block": "apocalypse:power_pole_damaged_6[facing=west]"
+  },
+  {
+   "char": "叜",
+   "block": "apocalypse:power_pole_damaged_10[facing=west]"
+  },
+  {
+   "char": "叝",
+   "block": "apocalypse:power_pole_damaged_8[facing=west]"
+  },
+  {
+   "char": "叞",
+   "block": "apocalypse:power_pole_damaged_5[facing=west]"
+  },
+  {
+   "char": "叟",
+   "block": "apocalypse:power_pole_damaged_11[facing=west]"
+  },
+  {
+   "char": "叠",
+   "block": "apocalypse:power_pole_damaged_7[facing=west]"
+  },
+  {
+   "char": "叡",
+   "block": "apocalypse:power_pole_damaged_4[facing=west]"
+  },
+  {
+   "char": "叢",
+   "block": "apocalypse:power_pole_damaged_9[facing=west]"
+  },
+  {
+   "char": "口",
+   "block": "apocalypse:power_pole_damaged_2[facing=west]"
+  },
+  {
+   "char": "古",
+   "block": "apocalypse:power_pole_damaged_3[facing=west]"
+  },
+  {
+   "char": "句",
+   "block": "apocalypse:power_pole_damaged_13[facing=west]"
   }
  ]
 }

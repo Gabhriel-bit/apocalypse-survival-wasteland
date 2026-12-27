@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Qué pasa cuando mueres$()$(li)$(l)Despiertas en tu cama.$() Si nunca dormiste en una, vuelves a donde empezaste.$(li)$(l)Conservas todos tus corazones.$() Morir no te quita ninguno."
+      "text": "$(l)Qué pasa cuando mueres$()$(li)$(l)Despiertas en tu cama.$() Si nunca dormiste en una, vuelves a donde empezaste: en un mundo nuevo, la plaza de Larkin.$(li)$(l)Conservas todos tus corazones.$() Morir no te quita ninguno."
     },
     {
       "type": "patchouli:text",

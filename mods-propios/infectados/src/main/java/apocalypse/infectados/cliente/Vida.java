@@ -31,7 +31,7 @@ import net.minecraftforge.client.event.sound.PlaySoundEvent;
 final class Vida implements Andar.Suelo {
     private static final Map<Entity, Vida> TODAS = new WeakHashMap<>(); private static final BlockPos.MutableBlockPos B = new BlockPos.MutableBlockPos();
     final Andar andar = new Andar(); private Level mundo; private int ultimo = -99; final long semilla; final int espejo; float escala; Tipos.Tipo tipo; int nivel = -1, visto = -99, nuevo; float dist; private int persona = -1, preguntado = -999; private int[] tinte; float[] m; float mTiempo = -9e9f;
-    float agua, aguaA, puerta, puertaA, yaw, yawA, pitch, pitchA, susto, sustoA; private Vec3 mira; private int miraDesde, miraHasta; private boolean hayPuerta; int golpe = -99; float carga, cargaA, sube, subeA; private boolean pegaba; private int swing; private boolean cerca; double ax, axA, az, azA; float gira, giraA, calma, calmaA;
+    float agua, aguaA, puerta, puertaA, yaw, yawA, pitch, pitchA, susto, sustoA; private Vec3 mira; private int miraDesde, miraHasta; private boolean hayPuerta; int golpe = -99; float carga, cargaA, sube, subeA; private boolean pegaba; private int swing; private boolean cerca; double ax, axA, az, azA; /** al caer: cuanto se corre el cuerpo y que pie lo sostiene */ final float[] corre = {0, 0, -1}; float gira, giraA, calma, calmaA;
 
     private Vida(Monster e) { semilla = Quien.semilla(e.getUUID()); espejo = Quien.espejo(semilla); escala = Quien.escala(e); tipo = Tipos.de(e); andar.espejo = espejo; andar.inicio = Quien.rasgo(semilla, 24, 256) / 256f; andar.zancada = .93f + Quien.rasgo(semilla, 25, 256) / 256f * .14f; }
     static Vida de(Monster e) { return TODAS.computeIfAbsent(e, k -> new Vida(e)); }
@@ -69,12 +69,12 @@ final class Vida implements Andar.Suelo {
 
     void tick(Monster e, float esc, float[] junta) {
         if (e.tickCount == ultimo) return; if (e.tickCount - ultimo > 5 || e.tickCount < ultimo) andar.olvida(); ultimo = e.tickCount; mundo = e.level(); aguaA = agua; agua += ((float) Math.min(1, e.getFluidHeight(FluidTags.WATER) / .9) - agua) * .2f;
-        andar.mide(Datos.personas[persona(e)], esc); andar.tick(e.getX() + ax, e.getY(), e.getZ() + az, e.yBodyRot + gira, e.onGround() || agua > .1f, agua, esc, junta, this); boolean lento = (e.tickCount + e.getId()) % 5 == 0;
+        andar.mide(Datos.personas[persona(e)], esc); andar.golpeado = e.hurtTime > 0 ? e.hurtDuration - e.hurtTime : 99; andar.muerto = e.deathTime > 0; andar.tick(e.getX() + ax, e.getY(), e.getZ() + az, e.yBodyRot + gira, e.onGround() || agua > .1f, agua, esc, junta, this); boolean lento = (e.tickCount + e.getId()) % 5 == 0;
         if (e.swinging && (!pegaba || e.swingTime < swing)) golpe = e.tickCount; pegaba = e.swinging; swing = e.swingTime;
         boolean ag = e.isAggressive(), va = ag || e.tickCount - golpe < 40; Player j = va && nivel < 3 ? mundo.getNearestPlayer(e.getX(), e.getY() + 1, e.getZ(), 2.6 + e.getBbWidth() / 2, false) : null; cerca = j != null && !j.isSpectator(); axA = ax; azA = az; giraA = gira; gira += Mth.clamp((Tipos.encara(Mth.wrapDegrees(e.yHeadRot - e.yBodyRot), va && !Tipos.rastrero(tipo) && e.deathTime == 0, andar.v) - gira) * .35f, -16, 16); double tx = 0, tz = 0;
         if (cerca && !Tipos.rastrero(tipo) && !Datos.sinPierna(apocalypse.infectados.Miembros.falta(e))) { double dx = e.getX() - j.getX(), dz = e.getZ() - j.getZ(), dd = Math.sqrt(dx * dx + dz * dz); if (dd > .05) { float k = Tipos.aparta(dd - (e.getBbWidth() - .6) / 2) / (float) dd; tx = dx * k; tz = dz * k; } } ax += (tx - ax) * .3; az += (tz - az) * .3; if (Math.abs(ax) + Math.abs(az) < 1e-3) ax = az = 0;
         calmaA = calma; calma += ((va || cerca || mira != null || susto > .1f || agua > .1f || e.deathTime > 0 ? 0 : Math.max(0, 1 - andar.v * 4)) - calma) * .18f; subeA = sube; if (Tipos.rastrero(tipo)) sube += (float) Math.min(.6, Math.abs(e.getY() - e.yo));                    // por la pared tambien mueve los brazos
-        cargaA = carga; carga += (Tipos.espera(cerca, ag, e.tickCount - golpe) - carga) * (e.tickCount - golpe < 3 ? .7f : ag ? .45f : .25f);
+        cargaA = carga; carga += (Tipos.espera(cerca, ag, e.tickCount - golpe) - carga) * Tipos.afloja(e.tickCount - golpe, ag);
         if (lento) hayPuerta = e.isAggressive() && andar.v < .4f && puertaDelante(e); puertaA = puerta; puerta += ((hayPuerta ? 1 : 0) - puerta) * .25f; sustoA = susto; susto *= .82f; percibe(e);
     }
 

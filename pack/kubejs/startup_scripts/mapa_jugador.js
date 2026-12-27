@@ -41,6 +41,7 @@ if (Platform.isClientEnvironment()) {
   })
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$KeyPressed$Pre', e => { if (global.mapaAbierto && global.mapaTecla(e.getKeyCode())) e.setCanceled(true) })
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$CharacterTyped$Pre', e => { if (global.mapaAbierto && global.mapaLetra(String.fromCharCode(e.getCodePoint()))) e.setCanceled(true) })
+  ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Opening', e => { try { if (global.mapaAlAbrir) global.mapaAlAbrir(e) } catch (x) { console.error('Mapa: opening: ' + x) } })
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Closing', e => { global.mapaAbierto = false })
   ForgeEvents.onEvent('net.minecraftforge.client.event.InputEvent$Key', e => { if (global.mapaPapel && e.getAction() == 1 && global.mapaPorTecla && e.getKey() == global.mapaTeclaAbrir() && Client.screen == null && Client.player != null) global.mapaPorTecla() })
 }
