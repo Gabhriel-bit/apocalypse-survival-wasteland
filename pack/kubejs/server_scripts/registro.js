@@ -47,7 +47,8 @@ function regFactor(R, fin, g) {
 }
 // tabela de um móvel, da mais precisa à mais geral. `lugar` vazio = uma casa
 function regTabla(R, tipo, lugar, cuarto) {
-  return lugar && (R.TABLA[tipo + '|' + lugar + '.' + cuarto] || R.TABLA[tipo + '|' + lugar]) || R.TABLA[tipo + '|' + cuarto] || R.TABLA[tipo]
+  lugar = lugar || 'casa'
+  return R.TABLA[tipo + '|' + lugar + '.' + cuarto] || R.TABLA[tipo + '|' + lugar] || R.TABLA[tipo + '|' + cuarto] || R.TABLA[tipo]
 }
 function regElige(R, tipo, cuarto, fin, azar, lugar) {
   var t = regTabla(R, tipo, lugar, cuarto), x = azar() * 1000
@@ -213,6 +214,13 @@ BlockEvents.rightClicked(e => {
     return
   }
   if (e.player.shiftKeyDown && tipo != 'pista') return
+  var k = regChave(b.level, b.x, b.y, b.z)
+  if (global.REGISTRO.ABRE[id] && regGuarda(e.server).contains('v' + k)) {   // revistado numa versão em que ainda não tinha a forma aberta: ganha a forma, não dá outra vez
+    regGuarda(e.server).remove('v' + k); regAbre(b.level, b)
+    var resto = regCaja(b.level, b.x, b.y, b.z, null)
+    if (resto) regMostra(e.player, resto, regTx('done')); else e.player.displayClientMessage(regTx('again').gray(), true)
+    return e.cancel()
+  }
   var marca = regMarca(tipo, id, regChave(b.level, b.x, b.y, b.z), u)
   if (marca && regGuarda(e.server).contains(marca)) {                 // já revistado, com o mesmo aspecto
     var sobra = regCaja(b.level, b.x, b.y, b.z, null, tipo == 'pista' ? '#' + u : '')

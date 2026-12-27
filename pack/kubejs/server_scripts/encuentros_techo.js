@@ -8,13 +8,13 @@ var RF = 'apocalypse.side.roof.'
 })
 function rfMuertos(s, a) { var l = s.overworld().getEntitiesWithin(new PS_AABB(a.x - 16, a.y - 8, a.z - 16, a.x + 17, a.y + 9, a.z + 17)), n = 0, i; for (i = 0; i < l.size(); i++) if (psEnemigo(l.get(i))) n++; return n }
 function rfOyen(s, a, id, k) { s.players.forEach(p => { if (SC.dist(p, a) < 60) PS.dice(s, p, id, [RF + k + '_' + id + '_1']) }) }
-// lo más alto del auto donde se puede estar parado. El modelo ocupa varios bloques y cada uno guarda su parte del choque: se mira columna por columna
+// lo más alto del auto donde caben los pies. El bloque del centro da el choque de todo el modelo: se mira, columna por columna, qué parte queda debajo de quien se para en el medio
 function rfTecho(lv, a) {
-  var m = [a.x, a.y + 1, a.z], hay = false, x, y, z, p, b
-  for (x = -1; x <= 1; x++) for (z = -1; z <= 1; z++) for (y = 3; y >= 0; y--) {
-    p = new PS_Pos(a.x + x, a.y + y, a.z + z); b = lv.getBlockState(p).getCollisionShape(lv, p); if (b.isEmpty()) continue
-    y += Number(b.bounds().maxY); if (y > 0.9 && (!hay || a.y + y > m[1] + 0.01)) { m = [a.x + x, a.y + y, a.z + z]; hay = true } break
-  }
+  var m = [a.x, a.y + 1, a.z], p = new PS_Pos(a.x, a.y, a.z), l = lv.getBlockState(p).getCollisionShape(lv, p).toAabbs(), alto = 0
+  ;[[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(q => {
+    var t = 0, i, b; for (i = 0; i < l.size(); i++) { b = l.get(i); if (b.minX < q[0] + 0.75 && b.maxX > q[0] + 0.25 && b.minZ < q[1] + 0.75 && b.maxZ > q[1] + 0.25) t = Math.max(t, Number(b.maxY)) }
+    if (t > alto + 0.01) { alto = t; m = [a.x + q[0], a.y + t, a.z + q[1]] }
+  })
   return m
 }
 EN.suma({
@@ -43,7 +43,7 @@ EN.suma({
       if (a.fase == 1) { delete q.quieta; delete q.alto; if (v) { v.e.setInvulnerable(false); v.meta = psPisoEn(s.overworld(), a.x + 2, a.y, a.z) || { x: a.x + 2, y: a.y, z: a.z }; v.hasta = ya + 600; v.tarea = 'idle' } q.c = [a.x + 2, a.y, a.z]; q.libre = 1; PS.sucio = true; if (!a.salto) rfOyen(s, a, id, 'thanks') }
       return ''
     }
-    return q.decidio && !q.sigue ? 'fin' : ''
+    return q.decidio ? 'fin' : ''          // aunque venga caminando contigo: si lo dejas esperando, los demás encuentros siguen
   },
   termina: (s, a) => { var id = a.v.quien, q; if (!id) return; q = PS.dato(s, id); if (q.m || q.sigue || q.hogar || q.viene) return; delete q.quieta; delete q.alto; delete q.libre; delete q.c; PS.quita(s, id); PS.sucio = true }       // nadie ayudó: se fue por su cuenta
 })
@@ -71,7 +71,7 @@ SC.tick.techo = (s, n) => {
     if (q.m) return
     // el servidor se reinició a mitad del encuentro: se fue sola, y puede volver a pasar
     if ((q.quieta || q.libre) && !(EN.a && EN.a.v.quien == id)) { delete q.quieta; delete q.libre; delete q.alto; delete q.c; PS.quita(s, id); PS.sucio = true; delete enDatos(s).v['roof:' + id]; enGuarda(s); return }
-    if (q.sigue && v && l && Math.sqrt(Math.pow(Number(v.e.x) - l.x, 2) + Math.pow(Number(v.e.z) - l.z, 2)) < 30) { var ok = SC.muda(s, id, v.e); if (!ok) { delete q.sigue; q.se_va = 1; q.viene = -1 } s.players.forEach(p => { if (SC.dist(p, l) < 60) PS.dice(s, p, id, [ok ? RF + 'there_' + id + '_1' : RF + 'full']) }) }
+    if (q.sigue && !q.hogar && v && l && Math.sqrt(Math.pow(Number(v.e.x) - l.x, 2) + Math.pow(Number(v.e.z) - l.z, 2)) < 30) { var ok = SC.muda(s, id, v.e); if (!ok) { delete q.sigue; q.se_va = 1; q.viene = -1 } s.players.forEach(p => { if (SC.dist(p, l) < 60) PS.dice(s, p, id, [ok ? RF + 'there_' + id + '_1' : RF + 'full']) }) }
     if (q.se_va && (!v || !psCerca(s, v.e.x, v.e.z, 26))) { delete q.se_va; delete q.c; PS.quita(s, id); PS.sucio = true }
     if (q.viene > 0 && dia >= q.viene && l && !q.hogar && SC.vecinos(s) < SC.LARKIN && psCargado(s.overworld(), l.x, l.z) && !psCerca(s, l.x, l.z, 14)) { delete q.viene; SC.muda(s, id, null) }
   })
