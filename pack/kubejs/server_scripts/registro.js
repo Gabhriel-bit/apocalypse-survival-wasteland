@@ -132,9 +132,10 @@ function regSaca(level, x, y, z, tipo, player) {
   }
   global.REG.conta.abre++
   if (!r.length) global.REG.conta.vacio++
-  // o papel de quem viveu ali (notas_lugares.js): soma ao saque, e um erro nele não corta o resto
+  // o papel de quem viveu ali (notas_lugares.js): soma ao saque, e um erro nele não corta o resto.
+  // A caixa do móvel tem 9 lugares: cheia, o papel espera o móvel seguinte em vez de tirar um item
   var nota = null
-  try { if (global.notaDoLugar) nota = global.notaDoLugar(level, x, y, z, player) } catch (e) { console.error('[registro] papel: ' + e) }
+  try { if (r.length < 9 && global.notaDoLugar) nota = global.notaDoLugar(level, x, y, z, player) } catch (e) { console.error('[registro] papel: ' + e) }
   if (nota != null) r.unshift(nota)
   return r
 }
