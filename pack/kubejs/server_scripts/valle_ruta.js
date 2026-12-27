@@ -5,6 +5,7 @@ var VR_Pos = Java.loadClass('net.minecraft.core.BlockPos'), VR_Tipo = Java.loadC
 var VR_BL = Java.loadClass('net.minecraft.world.level.block.Block')
 var VR_Lee = Java.loadClass('net.minecraft.commands.arguments.blocks.BlockStateParser'), VR_Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 var VR_ANCHO = [4.6, 3.4, 2.1], VR_PUENTE = [4.6, 3.6, 3.3]      // medio ancho en bloques: ruta 9, estatal, tierra; los puentes dejan 4 libres entre barandas para el auto de 5,5 x 2
+var VR_CORTE = 5                                                  // a cuántos bloques del medio falta la calzada del puente cortado
 var VR_MAR = 68                                                  // a qué altura va el puente sobre un río o el mar
 
 // los vidrios de la garita se unen con lo que tienen al lado: al ponerlos por código hay que pedírselo
@@ -289,11 +290,14 @@ function vrChunk(lv, k) {
       var y = Math.round(c[2]) - 1, ys = lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z) - 1, a = Math.abs((x * 73856093) ^ (z * 19349663)) % 100, b, h, agua = !lv.getBlockState(new VR_Pos(x, ys, z)).getFluidState().isEmpty(), puente = agua || ys < y - 5
       if (agua) { y = Math.max(y, ys + 1); ys = lv.getHeight(VR_Tipo.OCEAN_FLOOR, x, z) - 1 }   // sobre agua siempre es puente, con pilares hasta el fondo: rellenar cortaba el río
       if (!puente && c[1] > VR_ANCHO[c[0]]) continue
+      var co = puente && c[0] && VD.r.sobre ? VD.r.sobre.cortado : null, dc = co ? Math.sqrt((x - co[0]) * (x - co[0]) + (z - co[1]) * (z - co[1])) : 99   // el puente cortado: sin calzada en el medio, con el borde roto y pedazos en el fondo
+      if (dc < VR_CORTE + a % 3) { if (a < 24) lv.setBlock(new VR_Pos(x, ys + 1, z), vrBloque(c[0] == 2 ? 'minecraft:spruce_planks' : 'minecraft:light_gray_concrete'), 18); continue }
       b = c[0] == 2 ? (a < 45 ? 'coarse_dirt' : a < 75 ? 'gravel' : 'dirt_path') : c[1] > VR_ANCHO[c[0]] - 1.2 ? (a < 70 ? 'gravel' : 'coarse_dirt') : c[0] == 0 && c[1] < 0.55 && c[3] % 8 < 4.5 && a < 82 ? 'yellow_terracotta' : a < 5 ? 'gravel' : 'gray_concrete'
       for (h = Math.min(ys, y + 9); h > y; h--) if (!lv.getBlockState(new VR_Pos(x, h, z)).isAir()) lv.setBlock(new VR_Pos(x, h, z), aire, 18)
       var bo = c[1] > VR_ANCHO[c[0]] - 2, reg = puente ? null : vgCual(VD.r.pueblos, x, z)
       if (puente) { if (c[0] == 2) b = 'spruce_planks'; if (c[1] > VR_PUENTE[c[0]] - 1.1) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque('@baranda[facing=' + (Math.abs(c[4]) >= Math.abs(c[5]) ? c[4] > 0 ? 'west' : 'east' : c[5] > 0 ? 'north' : 'south') + ']'), 3); if (c[3] % 16 < 1.6) for (h = y - 1; h > Math.max(ys - 3, y - 40); h--) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:light_gray_concrete'), 18) }
       else for (h = Math.max(ys, y - 5); h < y; h++) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:coarse_dirt'), 18)
+      if (Math.floor(dc) == VR_CORTE + 6 && c[1] <= VR_PUENTE[c[0]] - 1.1) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque(a < 70 ? 'doomsday_decoration:isolationbarrier_1[facing=' + (Math.abs(x - co[0]) > Math.abs(z - co[1]) ? 'east' : 'north') + ']' : 'doomsday_decoration:trafficcone'), 18)   // y una barrera antes de llegar, de los dos lados
       lv.setBlock(new VR_Pos(x, y, z), vrBloque('minecraft:' + b), 18); if (reg) vrEncima(lv, x, y + 1, z, reg, bo)
     }
     if (i < 256) return false

@@ -273,4 +273,23 @@ function vlSobreP(C, P, cam, g, fin) {
     })])
   }).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
 }
-if (typeof module !== 'undefined') module.exports = { vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
+// Un puente cortado por mundo: [x, z, largo, 1], o null. Nunca en la ruta 9 ni al lado de ella: primero en un camino de tierra y, si no hay, en uno estatal. El más cercano a Larkin que no esté pegado a un pueblo ni a un puesto, para que alguien lo encuentre
+var VL_CORTE = { MIN: 40, MAX: 260, PUEBLO: 500, RUTA9: 120 }
+function vlCorte(cam, P, so, g) {
+  var ciudades = Object.keys(P).map(k => P[k]).filter(c => c && c.length == 2 && !c[0].length), nueve = cam.filter(c => c.t == 0), me = null, nota = 1e9
+  var cerca9 = p => nueve.some(c => { for (var i = 1; i < c.p.length; i++) if (vlDist(c.p[i], p) < VL_CORTE.RUTA9) return true; return false })
+  ;[2, 1].forEach(t => {
+    if (me) return
+    cam.filter(c => c.t == t).forEach(c => {
+      for (var p = c.p, i = 0, de = -1, k, m, L, d; i <= p.length; i++) {
+        if (i < p.length && g.agua[vlIndice(g, p[i][0], p[i][1])]) { if (de < 0) de = i; continue }
+        if (de < 0) continue
+        k = i - 1; L = vlDist(p[de], p[k]); m = p[(de + k) >> 1]; d = de; de = -1; if (d == 0 || i == p.length || L < VL_CORTE.MIN || L > VL_CORTE.MAX) continue
+        d = vlDist(m, P.haven); if (d >= nota || ciudades.some(q => vlDist(q, m) < VL_CORTE.PUEBLO) || (so.controles || []).some(q => vlDist(q, m) < 150) || cerca9(m)) continue
+        nota = d; me = [Math.round(m[0]), Math.round(m[1]), Math.round(L), 1]
+      }
+    })
+  })
+  return me
+}
+if (typeof module !== 'undefined') module.exports = { vlCorte: vlCorte, vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }

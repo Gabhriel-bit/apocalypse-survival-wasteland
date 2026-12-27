@@ -47,6 +47,7 @@ function vdEmpieza(server) {
     () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && !l.f && !l.real && !l.p && inf) C.luego(vdPuertoLejos(lv, l)) }) },
     () => { VD.r.lugares.forEach(l => { if (!l.f && !l.real && !l.p && inf && (l.q == 'airfield' || l.q == 'prison')) C.luego(l.q == 'airfield' ? vdAerodromoLejos(lv, inf, l) : vdPrisionLejos(lv, inf, l)) }) },
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
+    C.cuida('broken bridge', () => { var q = vlCorte(VD.r.caminos, VD.r.pueblos, VD.r.sobre, VD.g); if (q) { VD.r.sobre.cortado = q; VD.r.sobre.puentes.push(q) } }),
     C.cuida('town buildings', () => { vdPropias(C, lv, inf) }),
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
     C.cuida('structures over buildings', () => { vdDespeja(C, lv) }),
