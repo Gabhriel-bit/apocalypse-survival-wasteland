@@ -344,10 +344,11 @@ function cineCompone(g, e, c, t, RS, main, w, h, p) {
   p.setSampler('Hud', c.hud > 0.001 ? CINED.hud : m)
   cineU(p, 'Pant', w, h, t, e != null && c.peso > 0.5 ? e.fundido : 1)
   cineU(p, 'Acab', (e != null ? e.destello : 0.4) * q, (e != null ? e.vineta : 0.75) * q, (e != null ? e.grano : 0.04) * q, 2.35)
-  cineU(p, 'Ojos', 1, 0, 0, 0)
+  var fo = e != null && e.enfoque ? e.enfoque : [0, 0]
+  cineU(p, 'Ojos', 1, 0, 0, fo[1] * h / 1080)
   cineU(p, 'Mezc', e != null ? c.peso : 0, c.hud, c.oscuro, c.franjas)
   var pa = c.papel || [0, 0, 0, 0]
-  cineU(p, 'Papel', pa[0], pa[1], pa[2], 0)
+  cineU(p, 'Papel', pa[0], pa[1], pa[2], fo[0] / 10)
   RS.disableDepthTest()
   var id = new CineJ.M4()
   cineQuad().bind(); CINED.quad.drawWithShader(id, id, p)
