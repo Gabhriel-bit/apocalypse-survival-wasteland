@@ -3,7 +3,7 @@ const { test } = require('node:test'), as = require('node:assert/strict'), fs = 
 const Z = require(path.join(B, 'server_scripts/a_valle_zona.js')), M = path.join(B, 'data/apocalypse/lostcities/multibuildings'), D = {}
 fs.readdirSync(M).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(M, f), 'utf8')); D['apocalypse:' + f.slice(0, -5)] = [j.dimx, j.dimz] })
 const PREFIXO = { mills: /^(vandermark_|subestacion$)/, landing: /^cutler_/, gap: /^cinder_/, ridge: /^(stonebrook_|funeraria$)/ }, nome = i => Z.VZ_PIEZAS[i][0]
-const malha = (R, muda) => { const l = []; for (let a = -R; a < R; a++) for (let b = -R; b < R; b++) l.push(Object.assign({ a, b, pa: 1, ru: 0, bo: a == -R || b == -R || a == R - 1 || b == R - 1 ? 1 : 0, fa: null, cu: null }, muda ? muda(a, b) : {})); return l }
+const malha = (R, muda) => { const l = []; for (let a = -R; a < R; a++) for (let b = -R; b < R; b++) l.push(Object.assign({ a, b, pa: 1, ru: 0, bo: a == -R || b == -R || a == R - 1 || b == R - 1 ? 1 : 0, fa: null, cu: null, ag: 9, tr: 0 }, muda ? muda(a, b) : {})); return l }
 const reparte = (k, li, hay = () => true, s = 7) => { const fora = [], o = Z.vzPropias(li, Z.VZ_PROPIAS[k], hay, Z.vzAzar(s), fora); return { o, fora } }
 
 test('cada peça da lista existe, tem o tamanho do desenho e é da cidade em que está', () => {
@@ -13,7 +13,7 @@ test('cada peça da lista existe, tem o tamanho do desenho e é da cidade em que
 })
 test('com espaço entram todas, uma por quarteirão, e as iguais ficam longe', () => {
   for (const k in Z.VZ_PROPIAS) for (let s = 1; s < 40; s++) {
-    const { o, fora } = reparte(k, malha(5), undefined, s); as.deepEqual(fora, []); as.equal(o.length, Z.VZ_PROPIAS[k].filter(q => q[1] != 'campo').length); as.equal(new Set(o.map(q => q[1] + ',' + q[2])).size, o.length)
+    const { o, fora } = reparte(k, malha(5), undefined, s); as.deepEqual(fora, []); as.equal(o.length, Z.VZ_PROPIAS[k].filter(q => q[1] != 'campo').length); const so = o.filter(q => nome(q[0]) != 'cinder_armeria'); as.equal(new Set(so.map(q => q[1] + ',' + q[2])).size, so.length)
     o.forEach((p, i) => o.slice(i + 1).forEach(q => { if (p[0] == q[0]) as.ok(Math.max(Math.abs(p[1] - q[1]), Math.abs(p[2] - q[2])) >= Z.VZ_CERCA, k + ' ' + nome(p[0])) }))
   }
 })
@@ -30,6 +30,14 @@ test('as fábricas ficam junto da usina, o motel numa rua com estrada e os milit
     const g = perto(-4, 3), v = reparte('ridge', malha(5, (a, b) => ({ cu: g(a, b) })), undefined, s).o.find(q => nome(q[0]) == 'stonebrook_viviendas_militares'); as.ok(g(v[1], v[2]) <= 3)
   }
 })
+test('os cinco lugares de Cinder Gap: correio e armaria no mesmo quarteirão, pedreira sem trem embaixo, estação de água perto da água', () => {
+  for (let s = 1; s < 30; s++) {
+    const longe = a => Math.max(0, a + 5), g = reparte('gap', malha(5, (a, b) => ({ ag: Math.min(9, longe(a) * 4 + 1), tr: b < 0 ? 1 : 0, pa: a > 0 ? 1 : 0 })), undefined, s).o, em = n => g.find(q => nome(q[0]) == 'cinder_' + n)
+    const c = em('correo'), r = em('armeria'), m = em('cantera'), w = em('planta_agua'), t = em('campamento'); as.deepEqual([c[1], c[2]], [r[1], r[2]]); as.ok(Math.max(Math.abs(c[1] + 0.5), Math.abs(c[2] + 0.5)) < 1)
+    as.equal(c[2], -1); as.deepEqual([c[3], c[4], r[3], r[4]], [0, 1, 2, 2]); as.ok(m[2] >= 0, 'pedreira em cima do trem'); as.ok(m[1] > -4, 'pedreira junto da água'); as.equal(w[1], -5); as.ok(t[1] > 0 && Math.max(Math.abs(t[1] + 0.5), Math.abs(t[2] + 0.5)) > 4)
+  }
+  const { o, fora } = reparte('gap', [{ a: 0, b: 0, pa: 1, ru: 0, bo: 1, fa: null, cu: null, ag: 9, tr: 1 }]); as.equal(o.length, 2); as.ok(fora.includes('cinder_cantera'))
+})
 // o vale inteiro: cidades largas o bastante, um rio e a grade de ruas do pack
 const CID = [[0, 0, 520], [1900, -300, 650], [250, 2500, 700], [-1900, 200, 600], [-200, -1900, 600]]
 const agua = (x, z) => Math.abs(z - 2150) < 110
@@ -44,7 +52,8 @@ test('no vale nada pisa nada: nem outro prédio próprio, nem os da história, n
   r.m.forEach(m => tudo.push([m[0], m[1], m[2], m[5], m[6]])); r.l.forEach(l => (l.fs || (l.f ? [l.f] : [])).forEach(f => tudo.push([f[0], f[1], f[2], ...D[f[0]]])))
   let n = 0; for (const k in r.z) for (const q of r.z[k].m) {
     const p = Z.VZ_PIEZAS[q[0]], c = r.z[k].c; n++; tudo.push(['apocalypse:' + p[0], q[1], q[2], p[2], p[3]]); as.match(p[0], PREFIXO[k])
-    if (q[3] == 'p') { as.equal(((q[1] - c[0]) % 4 + 4) % 4, 1); as.equal(((q[2] - c[1]) % 4 + 4) % 4, 1) }
+    // inteira dentro do quarteirão: a rua é o resto 0
+    if (q[3] == 'p') for (let i = 0; i < p[2]; i++) for (let j = 0; j < p[3]; j++) as.ok((q[1] + i - c[0]) % 4 && (q[2] + j - c[1]) % 4, p[0] + ' em cima da rua')
     as.ok(Math.hypot(q[1] * 16 - r.p[k][0], q[2] * 16 - r.p[k][1]) < 1000, p[0] + ' longe da sua cidade')
   }
   as.ok(n >= 30, 'só ' + n + ' prédios próprios'); tudo.forEach(([id, x, z, w, d]) => { for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const c = (x + i) + ',' + (z + j); as.ok(!ya[c], id + ' em cima de ' + ya[c]); ya[c] = id; if (!/puerto|barcaza|cutler_(chalet|flotante)/.test(id)) as.ok(!agua((x + i) * 16 + 8, (z + j) * 16 + 8), id + ' na água') } })
