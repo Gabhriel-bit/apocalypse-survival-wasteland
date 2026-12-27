@@ -88,6 +88,13 @@ class AchadosDeEstrada(unittest.TestCase):
         formas = [json.dumps([p['palette'], p['blocks']], sort_keys=True) for p in self.p.values()]
         self.assertEqual(len(formas), len(set(formas)))
 
+    def test_cinco_tipos_ficam_fora_da_pista(self):
+        """em trechos na diagonal o script do vale apoia estes no campo: nada pode estar na pista (z 0 a 4)"""
+        for n, p in self.p.items():
+            if n.rsplit('_', 1)[0] in ('on_foot', 'graves', 'campfire', 'route_sign', 'waiting_camp'):
+                pista = [b['pos'] for b in p['blocks'] if b['pos'][2] < 5 and p['palette'][b['state']]['Name'] != 'minecraft:air']
+                self.assertEqual(pista, [], n)
+
     def test_barraca_tem_modelo_loot_e_nome(self):
         with open(os.path.join(KJ, 'startup_scripts', 'achados_de_estrada.js'), encoding='utf-8') as f:
             ids = re.findall(r"^  c\('(relief_tent_\d+)'", f.read(), re.M)
