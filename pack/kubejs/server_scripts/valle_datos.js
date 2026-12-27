@@ -393,7 +393,21 @@ function vdViaAlto() {
   var v = VD.r.via, k = VD.r.larkin, l, ix, ti, fijo = {}, i, c; if (!v) return
   l = vvCeldas(v.p); ix = vrIndice(VD.r.caminos); ti = VD.r.caminos.map(q => q.t); for (i = 0; i <= 5; i++) fijo[i] = vnPiso(k.via) + 1
   l.forEach((q, n) => { if (n < 96) return; c = ix[Math.floor(q[0] / 16) + ',' + Math.floor(q[1] / 16)]; c = c && vrColumna(c, ti, q[0], q[1]); if (c && c[1] < 1) fijo[Math.round(n / 16)] = c[2] })
-  v.h = vvPerfil(v.h, fijo)
+  c = vdTren(l, v.h, ix, ti); if (c) for (i = Math.floor((c[0] - c[2] - VV_LUGAR) / 16); i <= Math.ceil((c[0] + VV_LUGAR) / 16); i++) fijo[i] = c[1] + 1
+  v.h = vvPerfil(v.h, fijo); if (!c) return
+  // el piso tiene que haber quedado parejo de punta a punta: un vagón no puede ir en una cuesta
+  var ys = vvAlturas(l, v.h); for (i = c[0] - c[2]; i <= c[0]; i++) if (ys[i] != ys[c[0]]) { console.warn('[Apocalypse] freight train: the track is not level there, left out'); return }
+  l = l[c[0]]; VD.r.tren = { x: l[0], z: l[1], g: l[3] < 0 ? 0 : l[2] > 0 ? 1 : l[3] > 0 ? 2 : 3, y: ys[c[0]] + 1 }; console.info('[Apocalypse] freight train at ' + l[0] + ', ' + VD.r.tren.y + ', ' + l[1])
+}
+// dónde va el tren de carga (a_carguero_datos.js), si está instalado: [bloque del eje, altura, largo]
+function vdTren(l, h, ix, ti) {
+  if (!global.TREM_DE_CARGA) return null; var L = 0, r; global.TREM_DE_CARGA.forEach(e => { L += e.length })
+  var malo = i => {
+    var c = l[i], a, x, z, q; if (i % 4) return false
+    for (a = -8; a <= 8; a += 8) { x = c[0] + a * c[3]; z = c[1] + a * c[2]; q = vlIndice(VD.g, x, z); if (VD.g.agua[q] || VD.g.ciudad[q] || (VD.r.sobre && VD.r.sobre.cordon && a == 0 && i % 16 == 0 && vhCerca([x, z], VD.r.sobre.cordon, 14))) return true; q = ix[Math.floor(x / 16) + ',' + Math.floor(z / 16)]; if (q && vrColumna(q, ti, x, z)) return true }
+    return false
+  }
+  r = vvTren(l, h, malo, L); if (!r) { console.warn('[Apocalypse] freight train: no straight level stretch of ' + L + ' blocks on this line'); return null } return [r[0], r[1], L]
 }
 var VD_LEJOS = 1800000                                           // la ciudad que solo lleva la lista de los demás edificios fijos: fuera de todo, radio 1
 function vdAplica(lv, lista, larkin) {                           // lista: [id, cx, cz, no arruinar], sin Larkin, que entra sola

@@ -8,7 +8,7 @@ function terrenoDePrueba(x, z, desde = 0) { const agua = Math.abs(z - 1400 - 500
 // como en el juego: la altura es la del primer aire, así que sobre el agua da 63 y no menos
 function servidor(o = {}) {
   // solaEnElCampo: sin la ciudad natural del centro, para que Larkin quede rodeada de campo, como en el juego
-  const desde = o.solaEnElCampo ? 1 : 0, terreno = o.terreno || ((x, z) => terrenoDePrueba(x, z, desde)), altura = (x, z) => { const t = terreno(x, z); return t.agua ? 63 : Math.max(63, t.alto) }
+  const desde = o.solaEnElCampo ? 1 : 0, terreno = o.terreno || ((x, z) => { const t = terrenoDePrueba(x, z, desde); if (o.relieve && !t.agua) t.alto += Math.round(o.relieve(x, z)); return t }), altura = (x, z) => { const t = terreno(x, z); return t.agua ? 63 : Math.max(63, t.alto) }
   const ev = {}, on = n => (...a) => { (ev[n] = ev[n] || []).push(a[a.length - 1]) }, pd = o.pd || datos(), jug = [], cmds = [], fijos = [], errores = [], bloques = new Map(), generados = o.generados || (() => false)
   let caches = 0, abierto = false, sucio = !!o.sucio; const fundadas = new Map(), cargadas = [], infos = new Map(), inicios = new Map(), hechos = new Set(), semilla = 231231231n
   // las ciudades que Lost Cities tiene en memoria son una copia de las del registro: cuando limpia, las vuelve a copiar de ahí
