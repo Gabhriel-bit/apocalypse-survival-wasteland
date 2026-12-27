@@ -1,0 +1,1 @@
+{"parent":"apocalypse:item/tool/watering_can","overrides":[{"predicate":{"damage":0.97},"model":"apocalypse:item/tool/watering_can_empty"},{"predicate":{"custom_model_data":1},"model":"apocalypse:item/tool/watering_can_old"},{"predicate":{"custom_model_data":1,"damage":0.97},"model":"apocalypse:item/tool/watering_can_old_empty"}]}
