@@ -1,6 +1,6 @@
 // priority: 100
 // Dónde va cada ícono y cada palabra sobre el papel, sin pisarse. Puro: no dibuja, devuelve rectángulos en unidades de hoja (1840 x 1070).
-var MR_VE = [['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'radio'], ['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'mill', 'mine'], null]   // qué imprime cada hoja; null = todo
+var MR_VE = [['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'radio'], ['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'mill', 'mine', 'fair'], null]   // qué imprime cada hoja; null = todo
 var MR_LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]
 function mrHoja(ref, e, x, z) { var V = ref.V[e], k = ref.K[e]; return [(V[0] + V[2]) / 2 + x * k, (V[1] + V[3]) / 2 + z * k] }
 function mrMundo(ref, e, px, py) { var V = ref.V[e], k = ref.K[e]; return [(px - (V[0] + V[2]) / 2) / k, (py - (V[1] + V[3]) / 2) / k] }
