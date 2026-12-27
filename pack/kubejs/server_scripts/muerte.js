@@ -3,12 +3,12 @@
 // La prioridad alta importa: caer no es morir, y lazaro.js, estatisticas.js y classes_atributos.js no pueden enterarse de una caída.
 // Datos: server.persistentData.apoc_muerte { modo, n, bultos: { id: {...} }, radios: { uuid: {...} } }
 //        player.persistentData.apoc_caido (ticks que le quedan), apoc_caidas (momentos), apoc_debil (ticks), apoc_cura (cuándo se curó solo)
-// Sin nada por tick, salvo para quien está caído, agarrado, débil o cerca de un bulto.
+// Sin nada por tick, salvo para quien está caído, débil o cerca de un bulto.
 const MT_RL = Java.loadClass('net.minecraft.resources.ResourceLocation'), MT_Pos = Java.loadClass('net.minecraft.core.BlockPos'), MT_Pose = Java.loadClass('net.minecraft.world.entity.Pose')
 const MT_Death = Java.loadClass('de.maxhenkel.corpse.corelib.death.Death'), MT_Sed = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.CapabilityUtil'), MT_UUID = Java.loadClass('java.util.UUID')
 const MT_Json = Java.loadClass('net.minecraft.network.chat.Component$Serializer')
 const MT_Prop = Java.loadClass('net.minecraft.world.level.block.state.properties.BlockStateProperties')
-const MT = { caidos: {}, garras: {}, prot: {}, muere: {}, acorda: {}, libre: {}, vivos: {}, criando: false, morde: false, tick: 0, prueba: [], experiencia: {}, azar: () => Math.random() }
+const MT = { caidos: {}, prot: {}, muere: {}, acorda: {}, vivos: {}, criando: false, tick: 0, prueba: [], experiencia: {} }
 global.MT = MT
 const MT_AGARRAN = { 'minecraft:zombie': 1, 'minecraft:zombie_villager': 1, 'minecraft:husk': 1, 'hordes:zombie_player': 1, 'hordes:husk_player': 1 }
 
@@ -38,7 +38,12 @@ function mtGrupo(p) {
   var x = Number(p.getX()), y = Number(p.getY()), z = Number(p.getZ()), u = mtU(p)
   return mtLista(p.server).filter(q => mtU(q) != u && q.isAlive() && !q.isSpectator() && !q.isCreative() && mtDim(q.level) == mtDim(p.level) && mtDist2(q, x, y, z) < MTR.GRUPO * MTR.GRUPO)
 }
-global.mtQuieto = p => { var u = mtU(p); return MT.caidos[u] !== undefined || MT.garras[u] !== undefined }
+// el agarre de los zombis vive en otro archivo: agaDe(p) = está agarrado, agaSuelta(p) = lo libera sin mordida. Sin ese archivo, todo esto funciona igual
+function mtAgarrado(p) { return !!(global.agaDe && global.agaDe(p)) }
+function mtDesprende(p) { if (global.agaSuelta && mtAgarrado(p)) global.agaSuelta(p) }
+global.mtCaido = p => MT.caidos[mtU(p)] !== undefined
+global.mtProtegido = p => MT.prot[mtU(p)] > MT.tick
+global.mtQuieto = p => global.mtCaido(p) || mtAgarrado(p)
 // solo mientras mira una escena. cineOcupado no sirve: tambien da verdadero todo el primer dia, mientras espera The Last Watch
 function mtEscena(p) { return Boolean(global.cineProtegido && global.cineProtegido(p)) }
 
@@ -106,7 +111,7 @@ function mtTransmision(p) {
 function mtAntes(p) {
   var u = mtU(p)
   mtTransmision(p)
-  if (MT.garras[u]) mtLibre(u, false)
+  mtDesprende(p)
   if (MT.caidos[u]) mtSuelta(p)
   p.persistentData.remove('apoc_debil')
   MT.acorda[u] = MT.tick; MT.experiencia[u] = Number(p.getXpLevel())
@@ -117,7 +122,7 @@ function mtCae(p, fuente) {
   var ticks = MT.muere[u] || MT.caidos[u] || MTR.DIRECTA.test(tipo) || p.isInLava() || mtEscena(p) ? 0 : MTR.suelo(mtModo(p.server), mtMomentos(p), mtAgora(p.server))
   delete MT.muere[u]
   if (ticks == 0) { mtAntes(p); return false }
-  if (MT.garras[u]) mtLibre(u, false)
+  mtDesprende(p)
   mtTumba(p, fuente, ticks)
   return true
 }
@@ -170,54 +175,10 @@ function mtDistrae(p) {
   })
 }
 
-// ---------- agarre ----------
-function mtPuede(p, z) {
-  var u = mtU(p), s = p.server, g = MT.garras[u]
-  if (!MT_AGARRAN[String(z.getType())] || z.persistentData.contains('mt_id') || z.isBaby() || p.isPassenger() || p.isCreative() || mtEscena(p)) return false
-  if (Math.floor(Number(s.overworld().getDayTime()) / 24000) + 1 < MTR.DIA) return false
-  for (var k in MT.garras) if (MT.garras[k].z.some(q => q.getId() == z.getId())) return false        // un jugador por zombi
-  if (g) return g.z.length < 2 && MT.azar() < MTR.SEGUNDO
-  return !(MT.libre[u] > MT.tick) && MT.azar() < MTR.CHANCE
-}
-function mtAgarra(p, z) {
-  var u = mtU(p), g = MT.garras[u], m = MTR.MODO[mtModo(p.server)]
-  if (g) { g.z.push(z); g.precisa = MTR.DOS.precisa; g.fim = Math.max(g.fim, g.ini + MTR.DOS.dura); return }
-  MT.garras[u] = { p: p, z: [z], ini: MT.tick, fim: MT.tick + m.dura, precisa: m.precisa, toques: 0, ult: -9, mantiene: false, x: Number(p.getX()), y: Number(p.getY()), zz: Number(p.getZ()), fuera: false }
-  p.closeMenu(); p.modifyAttribute('minecraft:generic.movement_speed', 'apoc_garra', -1, 'multiply_total')
-  mtManda(p, 'garra', true); mtTitulo(p, mtTx('grab.you').red(), mtTx1('grab.free', Text.keybind('key.jump')))
-  mtGrupo(p).forEach(q => mtDebajo(q, mtTx1('grab.mate', p.username).red()))
-}
-function mtLibre(u, gana) {
-  var g = MT.garras[u]
-  delete MT.garras[u]; MT.libre[u] = MT.tick + MTR.DESCANSO
-  g.p.removeAttribute('minecraft:generic.movement_speed', 'apoc_garra'); mtManda(g.p, 'garra', false)
-  if (!gana) return
-  g.z.forEach(z => { if (z.isAlive()) { z.potionEffects.add('minecraft:slowness', MTR.ATURDE, 9, false, false); z.setTarget(null); z.knockback(0.6, Number(g.p.getX()) - Number(z.getX()), Number(g.p.getZ()) - Number(z.getZ())) } })
-  MT.prot[u] = Math.max(MT.prot[u] || 0, MT.tick + MTR.ATURDE)
-  mtDebajo(g.p, mtTx('grab.loose').green())
-}
-function mtGarraTick(server, u) {
-  var g = MT.garras[u], p = g.p
-  if (!p.isAlive()) { mtLibre(u, false); return }
-  g.z = g.z.filter(z => z.isAlive() && !z.isRemoved() && mtDist2(z, g.x, g.y, g.zz) < 16)       // un compañero lo mató, o desapareció: libre en el acto
-  if (g.z.length == 0) return mtLibre(u, true)
-  if (mtDist2(p, g.x, g.y, g.zz) > 0.09) p.teleportTo(g.x, g.y, g.zz)
-  g.z.forEach((z, i) => { var a = (Number(p.getYaw()) + (i ? 150 : 0)) * 0.0174532925; z.getNavigation().stop(); z.teleportTo(g.x - Math.sin(a) * 0.8, g.y, g.zz + Math.cos(a) * 0.8); z.getLookControl().setLookAt(Number(p.getX()), Number(p.getEyeY()), Number(p.getZ()), 90, 90) })        // con la entidad, KubeJS no sabe cuál de las formas elegir
-  if (MTR.suelta(g, 2)) return mtLibre(u, true)
-  if (MT.tick % 4 == 0) mtDebajo(p, mtTx1('grab.free', Text.keybind('key.jump')).append(mtBarra(g.toques / g.precisa)))
-  if (MT.tick < g.fim) return
-  if (MTR.suelta(g, MT.azar())) return mtLibre(u, true)
-  var z = g.z[0]
-  mtLibre(u, false)
-  // la mordida es un golpe del zombi: The Hordes hace la misma tirada de infección que con cualquier otro
-  MT.morde = true; try { p.invulnerableTime = 0; p.attack(p.damageSources().mobAttack(z), MTR.MORDIDA) } finally { MT.morde = false }
-}
 NetworkEvents.dataReceived('apoc_muerte', event => mtTecla(event.player, String(event.data.getString('a')), Boolean(event.data.getBoolean('v'))))
 function mtTecla(p, a, v) {
-  var u = mtU(p), g = MT.garras[u], c = MT.caidos[u]
-  if (a == 'toque' && g) { if (v) MTR.toque(g, MT.tick) }
-  else if (a == 'mantiene' && g) g.mantiene = v
-  else if (a == 'cura' && c) c.cura = v && mtConQue(p) ? MT.tick : -1
+  var c = MT.caidos[mtU(p)]
+  if (a == 'cura' && c) c.cura = v && mtConQue(p) ? MT.tick : -1
   else if (a == 'rinde' && c) c.rinde = v ? MT.tick : -1
 }
 
@@ -233,12 +194,7 @@ function mtGolpe(p, fuente) {
   if (!p.isPlayer() || directa) return false
   var u = mtU(p), c = MT.caidos[u]
   if (c) { if (MT.tick - c.golpe >= 10) { c.golpe = MT.tick; c.queda = Math.max(1, c.queda - MTR.GOLPE) } return true }       // en el piso, un golpe quita tiempo, no vida
-  if (MT.prot[u] > MT.tick) return true
-  if (MT.morde || autor == null || !autor.isLiving() || autor.isPlayer()) return false
-  if (MT.garras[u] && MT.garras[u].z.some(z => z.getId() == autor.getId())) return true
-  if (!mtPuede(p, autor)) return false
-  mtAgarra(p, autor)
-  return true
+  return MT.prot[u] > MT.tick
 }
 // en el piso no se usa nada
 function mtNo(event, p) { if (p != null && p.isPlayer() && !p.level.isClientSide() && global.mtQuieto(p)) event.cancel() }
@@ -490,7 +446,6 @@ ItemEvents.foodEaten(event => { if (event.player != null && !event.player.level.
 ServerEvents.tick(event => {
   MT.tick++
   var s = event.server
-  for (var u in MT.garras) try { mtGarraTick(s, u) } catch (e) { mtErro('agarre', e); mtLibre(u, false) }      // pase lo que pase, nadie queda clavado en el piso
   for (var c in MT.caidos) try { mtCaidoTick(s, c) } catch (e) { mtErro('caido', e) }
   if (MT.tick % 20 == 0) mtBultos(s)
   if (MT.tick % 100 == 70) mtLista(s).forEach(p => { if (p.isAlive()) try { mtDonde(p, false) } catch (e) { mtErro('aviso', e) } })      // el muerto que lo llevaba cayó en otro lado
@@ -500,17 +455,17 @@ PlayerEvents.loggedOut(event => {
   var p = event.player, u = mtU(p), c = MT.caidos[u]
   try {
     // cerrar el juego nunca es la mejor defensa: quien se va agarrado vuelve caído
-    if (MT.garras[u]) { mtLibre(u, false); p.persistentData.putInt('apoc_caido', Math.max(1, MTR.suelo(mtModo(p.server), mtMomentos(p), mtAgora(p.server)))) }
+    if (!c && mtAgarrado(p)) { mtDesprende(p); p.persistentData.putInt('apoc_caido', Math.max(1, MTR.suelo(mtModo(p.server), mtMomentos(p), mtAgora(p.server)))) }
     if (c) { p.persistentData.putInt('apoc_caido', c.queda); delete MT.caidos[u] }
   } catch (e) { mtErro('salir', e) }
-  delete MT.prot[u]; delete MT.libre[u]
+  delete MT.prot[u]
 })
 PlayerEvents.loggedIn(event => {
   var p = event.player, k = p.persistentData.getInt('apoc_caido')
-  p.removeAttribute('minecraft:generic.movement_speed', 'apoc_garra'); mtDebil(p)
+  mtDebil(p)
   if (k > 0 && p.isAlive()) mtAlPiso(p, null, k, MTR.MODO[mtModo(p.server)].suelo)
 })
-ServerEvents.unloaded(event => { MT.caidos = {}; MT.garras = {}; MT.vivos = {}; MT.prot = {}; MT.acorda = {} })
+ServerEvents.unloaded(event => { MT.caidos = {}; MT.vivos = {}; MT.prot = {}; MT.acorda = {} })
 ServerEvents.commandRegistry(event => {
   var C = event.commands, r = C.literal('deathmode').requires(s => s.hasPermission(2))
   ;['story', 'survivor', 'final'].forEach(m => { r = r.then(C.literal(m).executes(c => { mtRaiz(c.source.server).putString('modo', m); c.source.sendSystemMessage(mtTx('mode.' + m)); return 1 })) })

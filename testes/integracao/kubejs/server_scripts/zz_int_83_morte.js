@@ -8,9 +8,9 @@ function mtiEnBultos(s, id) { return mtiBultos(s).reduce((n, q) => { MT_Death.fr
 function mtiVeces(n, f) { var r = []; for (var i = 0; i < n; i++) r.push(f()); return r }
 intSuite('muerte', c => {
   var s = c.server, L = c.level, X = MTI_X, Y = MTI_Y, Z = MTI_Z, v = c.v
-  var caido = p => MT.caidos[mtU(p)] !== undefined, garra = p => MT.garras[mtU(p)] !== undefined
+  var caido = p => MT.caidos[mtU(p)] !== undefined
   var pega = (p, n, z) => { p.invulnerableTime = 0; p.attack(z ? L.damageSources().mobAttack(z) : L.damageSources().generic(), n) }
-  var limpio = p => { p.persistentData.remove('apoc_caidas'); p.persistentData.remove('apoc_cura'); delete MT.prot[mtU(p)]; delete MT.libre[mtU(p)]; if (caido(p)) mtLevanta(p, 20); p.removeAllEffects(); p.setHealth(p.getMaxHealth()); delete MT.prot[mtU(p)] }
+  var limpio = p => { p.persistentData.remove('apoc_caidas'); p.persistentData.remove('apoc_cura'); delete MT.prot[mtU(p)]; if (caido(p)) mtLevanta(p, 20); p.removeAllEffects(); p.setHealth(p.getMaxHealth()); delete MT.prot[mtU(p)] }
   // connection.player lo cambia la conexion en el juego; sin eso, un teleport mueve al jugador viejo
   var renace = n => { var p = s.getPlayerList().respawn(INT.bots[n], false); p.connection.player = p; INT.bots[n] = p; return p }
   var zombi = (x, z) => intMob(L, 'minecraft:zombie', X + x, Y, Z + z, { NoAI: true, PersistenceRequired: true })
@@ -19,7 +19,7 @@ intSuite('muerte', c => {
   return [
     [0, () => {
       intPlataforma(s, X, Y, Z, 20); intLimpa(L, X, Y, Z, 30); v.dt = Number(L.getDayTime()); intDia(s, 5, 1000); s.runCommandSilent('gamerule doMobSpawning false')
-      mtRaiz(s).putString('modo', 'survivor'); mtRaiz(s).put('bultos', NBT.compoundTag()); MT.azar = () => 1        // sin agarres al azar
+      mtRaiz(s).putString('modo', 'survivor'); mtRaiz(s).put('bultos', NBT.compoundTag())
       v.a = intBot(s, 'BotAna', X, Y, Z); v.b = intBot(s, 'BotBeto', X + 2, Y, Z); [v.a, v.b].forEach(p => p.getInventory().clearContent())
     }],
     // ---- caido
@@ -95,14 +95,8 @@ intSuite('muerte', c => {
     [6, () => { c.ok('despierta al lado de la radio', mtDist2(v.a, X + 6, Y, Z + 6) < 16, [v.a.getX(), v.a.getY(), v.a.getZ()].map(q => Math.round(q)).join(' ')); c.igual('se quema el fusible', mtRadio(s, mtU(v.a)).estado, 'sin_fusible'); intLeva(v.a, X, Y, Z); v.a.kill() }],
     [2, () => { v.a = renace('BotAna') }],
     [6, () => { c.ok('sin fusible no despierta en la radio', mtDist2(v.a, X + 6, Y, Z + 6) > 100 || String(v.a.level.getDimension()) != 'minecraft:overworld'); intLeva(v.a, X, Y, Z); limpio(v.a); mtRaiz(s).put('bultos', NBT.compoundTag()); v.a.removeAllEffects() }],
-    // ---- agarre. 65: quien acaba de aparecer no recibe daño durante 60 ticks, cosa de Minecraft
-    [65, () => { v.a.persistentData.remove('apoc_debil'); mtDebil(v.a); limpio(v.a); MT.azar = () => 0; v.z = [zombi(1, 0), zombi(0, 1), zombi(-1, 0)]; pega(v.a, 2, v.z[0]); c.ok('un zombi lo agarra', garra(v.a)); c.igual('agarrar no quita vida', v.a.getHealth(), v.a.getMaxHealth()); pega(v.a, 2, v.z[1]); pega(v.a, 0.5, v.z[2]); c.igual('A3: dos como maximo', MT.garras[mtU(v.a)].z.length, 2); pega(v.b, 0.5, v.z[0]); c.ok('A4: un zombi no agarra a dos', !garra(v.b)); MT.azar = () => 1 }],
-    [2, () => { c.ok('el agarre dura y no lo deja caminar', garra(v.a) && Number(v.a.getAttributeValue('minecraft:generic.movement_speed')) < 0.001, Number(v.a.getAttributeValue('minecraft:generic.movement_speed'))); v.z.slice(0, 2).forEach(z => z.kill()) }],
-    [3, () => { c.ok('A1: si matan al zombi queda libre', !garra(v.a)); c.ok('y vuelve a caminar', Number(v.a.getAttributeValue('minecraft:generic.movement_speed')) > 0.05, Number(v.a.getAttributeValue('minecraft:generic.movement_speed'))); MT.azar = () => 0; delete MT.prot[mtU(v.a)]; c.ok('A5: descanso sin otro agarre', !mtPuede(v.a, v.z[2])); limpio(v.a); pega(v.a, 2, v.z[2]); MT.azar = () => 1; c.ok('otro agarre', garra(v.a)) }]
-  ]).concat([[3, () => { c.ok('sigue agarrado hasta forcejear', garra(v.a)) }]]).concat(mtiVeces(13, () => [3, () => mtTecla(v.a, 'toque', true)])).concat([
-    [3, () => { c.ok('forcejear 12 veces lo suelta', !garra(v.a)); c.ok('sin daño', Number(v.a.getHealth()) >= Number(v.a.getMaxHealth()) - 0.6, v.a.getHealth()); limpio(v.a); MT.azar = () => 0; pega(v.a, 2, v.z[2]); MT.azar = () => 1 }],
-    [30, () => { c.ok('sin forcejear, a mitad de camino sigue agarrado', garra(v.a)) }],
-    [40, () => { c.ok('si no se suelta, termina igual', !garra(v.a)); c.ok('y lo muerde', Number(v.a.getHealth()) < Number(v.a.getMaxHealth()) - 1, v.a.getHealth()); c.ok('la velocidad vuelve', Number(v.a.getAttributeValue('minecraft:generic.movement_speed')) > 0.05, v.a.getAttributeValue('minecraft:generic.movement_speed')); limpio(v.a); limpio(v.b); v.z[2].discard(); intLeva(v.b, X + 2, Y, Z) }],
+    // 65: quien acaba de aparecer no recibe daño durante 60 ticks, cosa de Minecraft
+    [65, () => { v.a.persistentData.remove('apoc_debil'); mtDebil(v.a); limpio(v.a); limpio(v.b); intLeva(v.b, X + 2, Y, Z); c.ok('de pie y sin proteccion', !global.mtCaido(v.a) && !global.mtProtegido(v.a) && !global.mtQuieto(v.a)) }],
     // ---- caen todos, directa y definitiva
     [5, () => { pega(v.a, 500) }],
     [5, () => { c.ok('cae el primero', caido(v.a)); pega(v.b, 500) }],
@@ -115,8 +109,12 @@ intSuite('muerte', c => {
     [5, () => { v.k = Number(MT.caidos[mtU(v.a)] ? MT.caidos[mtU(v.a)].queda : -1); intSai(s, 'BotAna') }],
     [10, () => { v.a = intBot(s, 'BotAna') }],
     [5, () => { c.ok('salir caido no salva: vuelve caido con el mismo tiempo', caido(v.a) && Math.abs(MT.caidos[mtU(v.a)].queda - v.k) < 60, caido(v.a) ? MT.caidos[mtU(v.a)].queda + ' de ' + v.k : 'de pie') }],
+    // el agarre es de otro archivo: aca se finge con sus dos funciones
+    [5, () => { limpio(v.a); v.aga = [global.agaDe, global.agaSuelta]; v.solto = 0; global.agaDe = p => v.solto == 0 && String(p.username) == 'BotAna'; global.agaSuelta = p => { v.solto++ }; c.ok('agarrado cuenta como quieto', global.mtQuieto(v.a) && !global.mtCaido(v.a)); intSai(s, 'BotAna') }],
+    [10, () => { c.igual('al irse agarrado, lo suelta una vez', v.solto, 1); v.a = intBot(s, 'BotAna') }],
+    [5, () => { c.ok('irse agarrado no salva: vuelve caido', caido(v.a)); global.agaDe = v.aga[0] || (() => false); global.agaSuelta = v.aga[1] || (() => { }) }],
     [5, () => {
-      limpio(v.a); MT.azar = () => Math.random(); ['BotAna', 'BotBeto'].forEach(n => intSai(s, n)); mtRaiz(s).put('bultos', NBT.compoundTag()); mtRaiz(s).put('radios', NBT.compoundTag())
+      limpio(v.a); ['BotAna', 'BotBeto'].forEach(n => intSai(s, n)); mtRaiz(s).put('bultos', NBT.compoundTag()); mtRaiz(s).put('radios', NBT.compoundTag())
       L.setDayTime(v.dt); s.runCommandSilent('gamerule doMobSpawning true'); intPlataforma(s, X, Y, Z, 20); intLimpa(L, X, Y, Z, 40)
     }]
   ])

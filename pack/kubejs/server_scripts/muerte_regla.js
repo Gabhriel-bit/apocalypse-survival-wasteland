@@ -2,15 +2,13 @@
 // Morir y volver (prototipo): los números y las cuentas, sin nada de Minecraft. Se prueban con node. Diseño: docs/arte/mods/muerte.md
 // Tiempos en ticks (20 = 1 segundo). Dentro de funciones que se llaman muchas veces va var, no const/let (Rhino).
 const MTR = {
-  MODO: { story: { precisa: 8, dura: 80, suelo: 1200, guarda: true, debil: 0, fusible: false },
-    survivor: { precisa: 12, dura: 60, suelo: 900, guarda: false, debil: 9600, fusible: true },
-    final: { precisa: 12, dura: 60, suelo: 600, guarda: false, debil: 0, fusible: false, definitiva: true } },
+  MODO: { story: { suelo: 1200, guarda: true, debil: 0, fusible: false },
+    survivor: { suelo: 900, guarda: false, debil: 9600, fusible: true },
+    final: { suelo: 600, guarda: false, debil: 0, fusible: false, definitiva: true } },
   // caído: la segunda en 10 minutos dura 25 de cada 45 partes; la tercera es muerte directa
   VENTANA: 12000, SEGUNDA: 25 / 45, GOLPE: 40, LEVANTA: 80, CURA: 120, CURA_CADA: 24000, RINDE: 40, AYUDA: 12, GRUPO: 64,
   VIDA_AMIGO: 6, VIDA_SOLO: 4,
   DIRECTA: /^(outOfWorld|lava|drown|genericKill|infection)$/,
-  // agarre
-  CHANCE: 0.06, SEGUNDO: 0.3, DIA: 2, DESCANSO: 400, DOS: { precisa: 18, dura: 80 }, MANTIENE: 0.8, MORDIDA: 6, CADA: 2, ATURDE: 20,
   // las cosas
   ZOMBI: 6000, DURO: 24000, CORREA: 30, VIDA: [0, 0, 20, 40], ARMADURA: [0, 0, 2, 4],
   // al despertar
@@ -31,10 +29,6 @@ MTR.reloj = (b, pasa, espera) => {
   if (espera && b.t < MTR.ZOMBI) return Math.min(b.t + 20, MTR.ZOMBI - 20)
   return Math.min(b.t + 20, MTR.DURO)
 }
-// ¿se suelta? toques: los que contó el servidor
-MTR.suelta = (g, azar) => g.toques >= g.precisa || (g.mantiene && azar < MTR.MANTIENE)
-// el servidor acepta un toque cada CADA ticks: ni la demora de la red ni un programa que pulsa solo cambian el resultado
-MTR.toque = (g, tick) => { if (tick - g.ult < MTR.CADA) return false; g.ult = tick; g.toques++; return true }
 MTR.barra = (parte, n) => { var k = Math.max(0, Math.min(n, Math.round(parte * n))); return ['|'.repeat(k), '|'.repeat(n - k)] }
 // dónde se despierta: radio con fusible, cama, Larkin
 MTR.despierta = (radio, usaFusible, cama) => radio == 'lista' || (radio == 'sin_fusible' && !usaFusible) ? 'radio' : cama ? 'cama' : 'larkin'

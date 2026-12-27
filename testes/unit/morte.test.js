@@ -18,11 +18,6 @@ test('bulto: sin el dueño no corre; con horda no se levanta, pero el levantado 
   for (let i = 0; i < 2000; i++) b.t = R.reloj(b, true, true)
   eq(R.etapa(b), 1); eq(R.etapa({ t: R.reloj({ t: R.ZOMBI }, true, true) }), 2)
 })
-test('agarre: 12 toques sueltan; un programa que pulsa en cada tick no gana antes de 1 s', () => {
-  const g = { toques: 0, precisa: 12, ult: -9 }; let t = 0
-  while (!R.suelta(g, 1)) R.toque(g, t++)
-  assert.ok(t >= 20 && t <= 60, t); eq(R.suelta({ toques: 0, precisa: 12, mantiene: true }, 0.79), true); eq(R.suelta({ toques: 0, precisa: 12, mantiene: true }, 0.81), false)
-})
 test('despierta: radio lista, si no cama, si no Larkin; en Story no pide fusible', () => {
   eq(R.despierta('lista', true, true), 'radio'); eq(R.despierta('sin_fusible', true, true), 'cama'); eq(R.despierta('sin_fusible', true, false), 'larkin')
   eq(R.despierta('sin_fusible', false, false), 'radio'); eq(R.despierta('rota', true, true), 'cama'); eq(R.despierta('nada', true, false), 'larkin')
@@ -46,7 +41,7 @@ test('os textos da morte existem nas tres linguas e nenhum esta em dois arquivos
   const fs = require('fs'), path = require('path'), A = path.join(__dirname, '../../pack/kubejs/assets')
   const le = (ns, l) => { const f = path.join(A, ns, 'lang', l + '.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')) : {} }
   const usadas = new Set(), src = fs.readFileSync(path.join(A, '../server_scripts/muerte.js'), 'utf8') + fs.readFileSync(path.join(A, '../client_scripts/muerte_cliente.js'), 'utf8')
-  for (const m of src.matchAll(/'((?:all|down|final|fuse|grab|left|mode|opt|pack|roll|set|wake)\.[a-z_]+)'/g)) usadas.add('apocalypse.death.' + m[1])
+  for (const m of src.matchAll(/'((?:all|down|final|fuse|left|mode|opt|pack|roll|set|wake)\.[a-z_]+)'/g)) usadas.add('apocalypse.death.' + m[1])
   assert.ok(usadas.size > 5, 'nao achou textos em muerte.js')
   for (const l of ['en_us', 'es_es', 'pt_br']) {
     const meus = le('apocalypse_death', l), todos = {}
