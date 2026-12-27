@@ -12,7 +12,7 @@ intSuite('nuevas', ctx => [
   }],
   [1, () => {
     var p = ctx.v.p
-    p.teleportTo(ctx.level, 3400.5, 150, 3000.5, 0, 20)
+    p.teleportTo(3400.5, 150, 3000.5); p.setYaw(0); p.setPitch(20)
     ctx.server.runCommandSilent('setblock 3400 150 3003 fire'); ctx.server.runCommandSilent('setblock 3400 150 2997 fire')
     ctx.v.z = intMob(ctx.level, 'minecraft:husk', 3401, 150, 3003, { NoAI: true })
     p.setItemInHand('MAIN_HAND', Item.of('kubejs:hand_extinguisher')); h3Polvo(p, p.getMainHandItem())
@@ -25,7 +25,7 @@ intSuite('nuevas', ctx => [
     var p = ctx.v.p
     ctx.v.z.discard()
     ctx.server.runCommandSilent('fill 3399 149 3001 3401 149 3003 farmland[moisture=0]')
-    p.teleportTo(ctx.level, 3400.5, 150, 3000.5, 0, 50)
+    p.teleportTo(3400.5, 150, 3000.5); p.setYaw(0); p.setPitch(50)
     p.setItemInHand('MAIN_HAND', Item.of('kubejs:watering_can')); h3Regar(p, p.getMainHandItem())
     ctx.v.n = 0
     for (var x = 3399; x <= 3401; x++) for (var z = 3001; z <= 3003; z++) if (String(ctx.level.getBlock(x, 149, z).getProperties().get('moisture')) == '7') ctx.v.n++

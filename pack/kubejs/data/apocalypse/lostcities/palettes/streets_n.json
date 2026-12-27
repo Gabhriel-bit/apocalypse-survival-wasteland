@@ -1,5 +1,6 @@
 {
   "palette": [
+    {"char": "~", "block": "minecraft:cave_air"},
     {
       "char": "Ā",
       "block": "minecraft:cracked_stone_bricks"
