@@ -1,0 +1,47 @@
+// A parada de Larkin fica sem as árvores que o terreno planta em cima dela, e só ela. Roda o script do jogo num lote de mentira
+const { test } = require('node:test'), as = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { servidor, lee, B } = require('./apoio_mapa.js')
+const K = { c: [0, 0], m: [['a:casa', 1, 1, 'casas', 1, 3, 3], ['a:parada', 5, 1, 'parada', 1, 3, 3]], v: { '1,0': 2, '0,0': 2 } }, X = 80, Z = 16, P = 84      // o lote vai de 80,16 a 127,63 e a primeira camada livre é 84
+const chave = (x, y, z) => x + ',' + y + ',' + z, sem = id => String(id).replace(/\[.*/, ''), hash = id => [...sem(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)
+function mundo(blocos, o = {}) {
+  const s = servidor(), m = new Map(Object.entries(blocos)), pd = new Map(); let puts = 0
+  const lv = {
+    hasChunk: (x, z) => !(o.falta && o.falta(x, z)), getChunk: () => ({ getInhabitedTime: () => o.vivido || 0 }),
+    getHeight: (t, x, z) => { let y = P + 40; while (y > P - 1 && !m.has(chave(x, y, z))) y--; return Math.max(P, y + 1) },
+    getBlockState: p => { const id = m.get(chave(p.x, p.y, p.z)) || (p.y < P ? 'minecraft:grass_block' : 'minecraft:air'); return { isAir: () => id == 'minecraft:air', getBlock: () => ({ hashCode: () => hash(id) }), toString: () => id } },
+    setBlock: (p, b) => { puts++; String(b) == 'minecraft:air' ? m.delete(chave(p.x, p.y, p.z)) : m.set(chave(p.x, p.y, p.z), String(b)) }
+  }
+  s.ctx.F = { K: o.k === undefined ? K : o.k, server: { overworld: () => lv, persistentData: { getBoolean: k => !!pd.get(k), putBoolean: (k, v) => pd.set(k, v) } } }
+  s.ctx.Block = { getBlock: id => ({ hashCode: () => hash(id) }) }
+  s.v(lee('server_scripts/valle_parada.js') + '\nVD.antes = { k: F.K }; vrBloque = id => id')
+  return { m, pd, puts: () => puts, limpa: (todo = true) => s.v('global.valleParadaLimpia(F.server, ' + todo + ')'), errores: s.errores }
+}
+// uma árvore: tronco de 5, copa de 5 x 5 x 3 e terra comum embaixo
+const arvore = (x, z, a = 'jungle', o = {}) => { for (let y = 0; y < 5; y++) o[chave(x, P + y, z)] = `minecraft:${a}_log[axis=y]`; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (let y = 3; y < 6; y++) if (i || j || y > 4) o[chave(x + i, P + y, z + j)] = `minecraft:${a}_leaves[distance=2,persistent=false]`; o[chave(x, P - 1, z)] = 'minecraft:dirt'; return o }
+
+test('tira as árvores do lote, com a copa que passa da beirada, e devolve a terra das marcas', () => {
+  const w = mundo({ ...arvore(X + 10, Z + 10), ...arvore(X, Z + 20, 'birch') }); as.equal(w.limpa(), true); as.deepEqual(w.errores, [])
+  as.deepEqual([...w.m], [[chave(X + 10, P - 1, Z + 10), 'minecraft:coarse_dirt'], [chave(X, P - 1, Z + 20), 'minecraft:coarse_dirt']])
+})
+test('não toca no que é do desenho, nem na árvore vizinha, nem nas folhas postas à mão', () => {
+  const fica = { [chave(X + 5, P, Z + 5)]: 'minecraft:dark_oak_wood', [chave(X + 6, P, Z + 5)]: 'minecraft:stripped_oak_log[axis=y]', [chave(X + 7, P, Z + 5)]: 'apocalypse:dead_tree_1_1', [chave(X + 8, P, Z + 5)]: 'minecraft:azalea_leaves[distance=7,persistent=true]', ...arvore(X - 12, Z + 5, 'oak') }
+  const w = mundo({ ...fica }); as.equal(w.limpa(), true); as.deepEqual(Object.fromEntries(w.m), fica); as.equal(w.puts(), 0)
+})
+test('a neve apoiada numa folha sai com ela; a do chão fica', () => {
+  const w = mundo({ [chave(X + 3, P + 4, Z + 3)]: 'minecraft:spruce_leaves[persistent=false]', [chave(X + 3, P + 5, Z + 3)]: 'minecraft:snow[layers=1]', [chave(X + 9, P, Z + 3)]: 'minecraft:snow[layers=1]' })
+  w.limpa(); as.deepEqual([...w.m.keys()], [chave(X + 9, P, Z + 3)])
+})
+test('espera o lote inteiro existir, vai aos poucos e roda uma vez só', () => {
+  let falta = true; const w = mundo(arvore(X + 10, Z + 10), { falta: x => falta && x == 8 })
+  as.equal(w.limpa(false), false); as.equal(w.puts(), 0); falta = false
+  let n = 0; while (!w.limpa(false)) as.ok(++n < 40); as.ok(n > 3, 'não fez tudo num tick só')
+  const p = w.puts(); w.limpa(); as.equal(w.puts(), p); as.equal(w.pd.get('apoc_parada_limpia'), true)
+})
+test('onde alguém já viveu não se tira nada, e sem Larkin não há erro', () => {
+  const w = mundo(arvore(X + 10, Z + 10), { vivido: 9000 }), n = w.m.size; as.equal(w.limpa(), true); as.equal(w.m.size, n)
+  const v = mundo({}, { k: null }); as.equal(v.limpa(), false); as.deepEqual(v.errores, [])
+})
+test('o desenho da parada não usa nenhum dos blocos que se tiram', () => {
+  const d = path.join(B, 'data/apocalypse/lostcities/palettes'), f = fs.readdirSync(d).filter(n => /^larkin_parada/.test(n)); as.ok(f.length)
+  const tira = /minecraft:((oak|spruce|birch|jungle|acacia|cherry|mangrove|dark_oak)_(log|leaves)|mushroom_stem|red_mushroom_block|brown_mushroom_block|bee_nest|melon|pumpkin|bamboo|cactus|cocoa|azalea_leaves|flowering_azalea_leaves|vine)(?![a-z_])/
+  f.forEach(n => as.ok(!tira.test(fs.readFileSync(path.join(d, n), 'utf8')), n))
+})

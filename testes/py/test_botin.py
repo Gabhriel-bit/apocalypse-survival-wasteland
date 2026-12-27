@@ -22,7 +22,7 @@ _e.loader.exec_module(gb)
 G, R = gb.le_grupos(), gb.le_matriz()
 
 BELICO = {g for g in G if g.startswith(('arma_', 'bala'))} | {'explosivo', 'accesorio'}
-COMER = {'lata', 'seco', 'golosina', 'racion', 'huerta', 'bebida', 'agua', 'caliente'}
+COMER = {'lata', 'seco', 'golosina', 'racion', 'huerta', 'bebida', 'agua', 'agua_sucia', 'caliente'}
 MEDICO = {'cura', 'venda', 'quirurgico', 'estimulante'}
 NUNCA = {'heladera': BELICO | {'metal', 'chatarra', 'herramienta', 'combustible', 'papel'}, 'horno': BELICO | MEDICO | {'herramienta', 'combustible', 'papel'},
          'botiquin': BELICO | COMER | {'metal', 'herramienta'}, 'lavarropas': BELICO | COMER | MEDICO, 'cafetera': BELICO | MEDICO,
@@ -34,7 +34,10 @@ VEDADO = re.compile(r'minecraft:(diamond$|totem_of_undying|enchanted_golden_appl
 COM_COMIDA = re.compile(r'(heladera|horno|basura|exhibidor|puesto_comida)\b|.*\|(tienda|supermercado)\b|.*\b(comedor|cocina)$')
 # o que tem de aparecer mais do que papel e linha em cada lugar
 PROPRIO = {'hospital': 'descartable venda ficha', 'clinica': 'descartable venda ficha', 'escuela': 'escolar golosina', 'aceria': 'ferreteria estopa chatarra metal',
-           'estacion': 'ferreteria estopa metal repuesto_auto', 'deposito': 'ferreteria estopa metal', 'comisaria': 'ficha bala_policia', 'supermercado': 'envase lata seco bebida'}
+           'estacion': 'ferreteria estopa metal repuesto_auto', 'deposito': 'ferreteria estopa metal', 'comisaria': 'ficha bala_policia', 'supermercado': 'envase lata seco bebida',
+           'mina': 'estopa carbon trabajo ficha descartable', 'biblioteca': 'libro ficha escolar'}
+# nomes que são prédio e também cômodo de outro prédio: `tipo|gimnasio` pegaria a quadra da escola
+DOIS_SENTIDOS = ('taller', 'lavanderia', 'gimnasio')
 PROJETO = {'alto_forno': 'cap2', 'torre': 'cap2', 'armas_t3': 'cap3', 'mekanism': 'cap3', 'escavadeira': 'cap3', 'oficina': 'cap3', 'reforcador': 'cap3',
            'armas_t4': 'cap5', 'rede_me': 'cap5'}
 
@@ -83,7 +86,7 @@ class Botin(unittest.TestCase):
 
     def test_cada_lugar_guarda_o_que_e_dele(self):
         for lugar, seus in PROPRIO.items():
-            linhas = [v for k, v in R['TABLA'].items() if k.split('|')[-1].split('.')[0] == lugar]
+            linhas = [v for k, v in R['TABLA'].items() if k.split('|')[-1].split('.')[0] == lugar and not k.startswith('inodoro|')]      # o vaso é igual em todo prédio
             self.assertGreater(len(linhas), 5, lugar)
             seu, geral = (sum(v.get(g, 0) for v in linhas for g in gs) for gs in (seus.split(), ('papel', 'trapo', 'chucheria')))
             self.assertGreater(seu, geral, lugar)
@@ -113,16 +116,19 @@ class Botin(unittest.TestCase):
         self.assertEqual([(x['min'], x['max']) for x in (p['rolls'], eco['functions'][0]['count'])], [(5, 10), (1, 3)])
 
     def test_moveis_novos_nao_mexem_nos_totais(self):
-        # banheiro, camas, quadros e o resto: o que conta nos totais só sai da cama do dormitório, e foi descontado da cômoda
+        # o que conta nos totais só sai da cama do dormitório (descontado da cômoda) e do vaso das casas (descontado da cozinha).
+        # os dois só nas linhas de 'casa': um prédio, com linhas próprias ou não, nunca as usa
         contam = BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria', 'cambio', 'herramienta', 'golpe', 'electro', 'electrico', 'luz', 'campo', 'escolar'}
         novos = set('inodoro lavabo banera cartelera diario colchon camilla balde peluche maniqui parrilla cortadora'.split())
         self.assertLessEqual(novos, set(R['TIPO'].values()))
         for k, v in R['TABLA'].items():
             if k.split('|')[0] in novos:
-                self.assertEqual(set(v) & contam, {'cura', 'golpe'} if k == 'colchon|dormitorio' else set(), k)
-        self.assertIn('colchon|bomberos', R['TABLA'])      # o dormitório dos bombeiros não tem a cômoda de onde se descontou
+                self.assertEqual(set(v) & contam, {'colchon|casa.dormitorio': {'cura', 'golpe'}, 'inodoro|casa': {'agua_sucia'}}.get(k, set()), k)
+        self.assertEqual(R['TABLA']['inodoro|casa']['agua_sucia'], 50)
+        self.assertEqual({k: v['bebida'] for k, v in R['TABLA'].items() if k in ('heladera', 'alacena|cocina', 'escritorio', 'valija')},
+                         {'heladera': 92, 'alacena|cocina': 55, 'escritorio': 21, 'valija': 50})
         self.assertLessEqual(R['TABLA']['cajonera|dormitorio']['cura'], 11)
-        self.assertLessEqual(R['TABLA']['colchon|dormitorio']['cura'], 14)
+        self.assertLessEqual(R['TABLA']['colchon|casa.dormitorio']['cura'], 14)
         self.assertEqual(sum(b.startswith('minecraft:') and b.endswith('_bed') for b in R['TIPO']), 16)
 
     def test_bau_vazio_so_ganha_coisa_de_pouco_valor(self):
@@ -200,3 +206,16 @@ class Botin(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+    def test_predio_com_nome_de_comodo_so_tem_linha_por_comodo(self):
+        """a linha geral de um prédio valeria também para o cômodo de mesmo nome nos outros prédios"""
+        self.assertEqual([k for k in R['TABLA'] if k.split('|')[-1] in DOIS_SENTIDOS], [])
+
+    def test_cada_linha_da_matriz_tem_uma_chave_so(self):
+        """`a|x,a|y  grupos` viraria uma chave que nenhum móvel procura, sem erro nenhum"""
+        self.assertEqual([k for k in R['TABLA'] if not re.fullmatch(r'\w+(\|\w+(\.\w+)?)?', k)], [])
+
+    def test_parede_de_espelhos_da_academia_nao_cura_como_um_hospital(self):
+        """são nove espelhos juntos e cada um conta como armário de remédio: os nove valem um"""
+        T = R['TABLA']
+        self.assertLessEqual(T['botiquin|gimnasio.gimnasio']['cura'] * 9, T['botiquin']['cura'] * 1.1)

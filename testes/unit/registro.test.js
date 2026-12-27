@@ -114,6 +114,9 @@ test('prédio público: manda o cômodo do lugar, depois o lugar, e sem a funç�
   const T = C.regTabla
   assert.equal(T(R, 'cajonera', 'hospital', 'farmacia'), R.TABLA['cajonera|hospital.farmacia']); assert.equal(T(R, 'cajonera', 'hospital', 'rayos'), R.TABLA['cajonera|hospital'])
   assert.equal(T(R, 'alacena', 'comisaria', 'cocina'), R.TABLA['alacena|comisaria']); assert.equal(T(R, 'cajonera', '', 'dormitorio'), R.TABLA['cajonera|dormitorio'])
+  // só uma casa usa as linhas de 'casa': água do vaso e remédio da cama não saem num prédio, conhecido ou não
+  assert.equal(T(R, 'inodoro', '', 'bano'), R.TABLA['inodoro|casa']); assert.equal(T(R, 'colchon', '', 'dormitorio'), R.TABLA['colchon|casa.dormitorio'])
+  for (const l of ['hotel', 'bomberos', 'puerto', 'banco', 'lugar_novo']) { assert.ok(!('agua_sucia' in T(R, 'inodoro', l, 'bano'))); assert.ok(!('cura' in T(R, 'colchon', l, 'dormitorio'))) }
   const c = carrega(), visto = []; c.global.REG = { conta: { abre: 0, vacio: 0, celdas: 0 } }; c.Utils = { rollChestLoot: () => [] }; c.regElige = (a, tipo, cuarto, fin, azar, lugar) => { visto.push([lugar, cuarto, fin]); return null }
   c.regFinDe = () => 'saqueada'; c.regCuarto = () => 'cocina'
   c.regSaca({}, 0, 0, 0, 'cajonera')
@@ -222,4 +225,13 @@ test('o que alguém deixa num móvel volta igual depois de reiniciar', () => {
   vm.runInContext('regNuevaCaja = () => CAJA', Object.assign(c, { CAJA: { setItem: (i, s) => { puso[i] = s }, addListener() { } } }))
   c.regCaja({ getServer: () => ({}) }, 1, 2, 3, null)
   assert.deepEqual(JSON.parse(JSON.stringify(puso)), [{ id: 'minecraft:bread', n: 3 }, { id: 'minecraft:iron_sword', n: 1, t: { Damage: 7 } }])
+})
+test('revistado quando ainda não tinha versão aberta: na versão nova não dá outra vez, só muda de aspecto', () => {
+  for (const sobra of [false, true]) {
+    const j = jogo({ '0,0,0': { id: 'doomsday_decoration:freezer', p: { facing: 'east' } } }); j.tag['vd|0,0,0'] = true
+    if (sobra) j.tag['d|0,0,0'] = [{ id: 'minecraft:bread', isEmpty: () => false }]
+    assert.ok(j.clica('A')); j.passa()
+    assert.equal(j.p.A.rolou.length, 0); assert.equal(j.p.A.abriu.length, sobra ? 1 : 0, 'o que ficou dentro continua lá')
+    assert.equal(j.M['0,0,0'].id, 'apocalypse:searched_freezer'); assert.equal('vd|0,0,0' in j.tag, false)
+  }
 })
