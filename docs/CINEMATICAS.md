@@ -16,11 +16,15 @@ com tradução para espanhol e português conforme o idioma do jogo.
 - Quem já jogava antes de instalar (mais de 1 minuto no mundo) não vê nada disso.
 - Quem entra num mundo que já passou da primeira noite vê o ônibus e o despertar, sem *The Last Watch*.
 - A classe se escolhe só no ônibus, com o nome dela escrito na ficha: Marksman, Medic, Miner, Scavenger e Athlete, com os mesmos
-  bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam logo depois do despertar, na tela de extras.
+  bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam ali mesmo, numa segunda passagem, antes de descer: a classe
+  e os pontos são gravados juntos, ou nada é gravado. Nenhuma outra tela pergunta a classe.
 - Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos.
-- Dois jogadores podem escolher a mesma pessoa. Quem sai no meio do ônibus o vê de novo; quem sai antes dos pontos volta direto a eles.
-- Mundo antigo: quem já tem classe não é perguntado de novo, e quem jogava sem classe usa a tela de sempre. Se o ônibus não aparece
-  em 20 segundos, a tela de classes também pergunta como sempre.
+- Dois jogadores podem escolher a mesma pessoa. Quem sai ou morre antes de confirmar vê o ônibus de novo. Escolher não tem limite de
+  tempo: enquanto isso ele não leva dano nem sente fome ou sede, e os outros jogadores do servidor seguem jogando.
+- ESC pula a caminhada e deixa nos assentos; apertado outra vez abre o menu do jogo, e ao fechá-lo o ônibus continua no mesmo assento.
+- Mundo antigo: quem já tem classe não vê o ônibus. Quem jogava sem classe escolhe nele e volta para onde estava, sem prólogo nem Larkin.
+- Se o cliente não avisa que carregou, o servidor começa aos 5 segundos e repete o pedido a cada 10 até a cena aparecer. Sem shaders, com
+  erro ou se a cena não carrega em 30 segundos (`CINEA.CARGA`), o ônibus aparece parado: uma imagem por assento (`omnibus_quieto_0..8.png`).
 
 ## Proteção
 

@@ -1,6 +1,6 @@
 // Apocalypse Survival - Classes do jogador (26.12.7.0): telas.
-//   Escolha (só do cliente, LDLib): classe -> extras -> resumo. Abre na primeira entrada no mundo, para quem ainda não
-//   tem classe, e com o Retraining Manual. O servidor confere tudo de novo (server_scripts/classes.js).
+//   Troca (só do cliente, LDLib): classe -> extras -> resumo. Abre só com o Retraining Manual. A primeira escolha é feita
+//   dentro do ônibus de abertura (cine_omnibus.js). O servidor confere tudo de novo (server_scripts/classes.js).
 //   Atributos: o contêiner é montado em startup_scripts/classes_tela.js; aqui ficam o fundo, os textos e a lista de extras.
 // Regras do Rhino no cliente: var nas funções, estado num objeto do topo, relógio com Date.now().
 // Texto: o TextTexture passa por String.format, então % vira %% (ccTxt).
@@ -19,7 +19,6 @@ const $CcHolder = Java.loadClass('com.lowdragmc.lowdraglib.gui.modular.IUIHolder
 const $CcTela = Java.loadClass('com.lowdragmc.lowdraglib.gui.modular.ModularUIGuiContainer')
 const $CcRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const $CcInventario = Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen')
-const $CcPausa = Java.loadClass('net.minecraft.client.gui.screens.PauseScreen')
 
 const CC_DICA = 180            // largura das linhas do tooltip, em pixels de GUI
 const CC_CONFIRMA = 3000       // ms para o segundo clique ao gastar um ponto
@@ -30,7 +29,7 @@ const CC_COR = { texto: 0xFFE8DABE | 0, titulo: 0xFFFFC454 | 0, branco: 0xFFFFFF
 const CC_PLACA = { nav: [0, 0, 100, 34], carta: [100, 0, 98, 34], acao: [198, 0, 90, 16], comprar: [288, 0, 158, 16], dep: [198, 64, 58, 14],
   tir: [256, 64, 62, 14], enc: [318, 64, 36, 14], mais: [466, 0, 11, 11], volta: [477, 0, 11, 11] }
 const CC = { erro: {}, img: {}, txt: {}, nTxt: 0, ret: {}, itens: {},
-  pendente: false, aberta: false, onibus: false, modo: 'novo', passo: 1, classe: '', extras: [], aviso: '', esperando: 0, gastar: null, tela: null }
+  passo: 1, classe: '', extras: [], aviso: '', esperando: 0, gastar: null, tela: null }
 
 function ccErro(onde, e) {
   if (CC.erro[onde]) return
@@ -134,12 +133,6 @@ function ccItem(k) {
   return CC.itens[chave]
 }
 
-function ccDesenhaItem(g, k, x, y) {
-  var s = ccItem(k)
-  g.renderItem(s, x, y)
-  g.renderItemDecorations(Client.font, s, x, y)
-}
-
 function ccPontosTexto(n) { return n + (n == 1 ? ' point' : ' points') }
 
 function ccDicaExtra(x, mais) {
@@ -157,7 +150,7 @@ function ccTotal() { return global.CLASSES.PONTOS + global.CLS_CLI.comprados }
 function ccSobra() { return ccTotal() - global.CLASSES.custo(CC.extras) }
 function ccLivres() { return ccTotal() - global.CLASSES.custo(global.CLS_CLI.extras) }
 
-// ---------- escolha: molduras comuns ----------
+// ---------- troca: molduras comuns ----------
 function ccRaiz(fundo, titulo) {
   var G = global.CLASSES_GUI
   var root = new $CcGrupo(0, 0, G.w, G.h)
@@ -169,26 +162,12 @@ function ccRaiz(fundo, titulo) {
   return root
 }
 
-function ccTitulo(novo) { return CC.modo == 'troca' ? 'Retraining: ' + novo : novo }
+function ccTitulo(novo) { return 'Retraining: ' + novo }
 
 function ccVai(passo) {
   CC.passo = passo
   CC.aviso = ''
   ccAbreEscolha()
-}
-
-// itens iniciais, com o nome ao passar o mouse
-function ccLinhaItens(root, c, x, y) {
-  c.kit.forEach((k, i) => {
-    var px = x + 20 * i
-    var w = ccDesenho(px, y, 18, 18, (g, mx, my, a, b, pw, ph) => {
-      ccRet(g, a, b, 18, 18, CC_COR.borda)
-      ccRet(g, a + 1, b + 1, 16, 16, CC_COR.espaco)
-      ccDesenhaItem(g, k, a + 1, b + 1)
-    })
-    ccPoeDica(w, ['§f' + String(ccItem(k).getHoverName().getString()) + (k[1] > 1 ? ' §7x' + k[1] : '')])
-    root.addWidget(w)
-  })
 }
 
 // ---------- passo 1: classe ----------
@@ -218,11 +197,9 @@ function ccPasso1() {
       ccTxt(g, b, x + 21, y + 55 + 13 * i, 170, 11, CC_COR.texto)
     })
     ccRet(g, x + 8, y + 99, w - 16, 1, CC_COR.regua)
-    ccTxt(g, CC.modo == 'troca' ? 'Retraining gives no items' : 'Starter items', x + 8, y + 105, 180, 10, CC_COR.titulo)
-    ccTxt(g, CC.modo == 'troca' ? 'All your points come back, bought ones too. You can keep your class and change only the extras.' :
-      'You only get these items once. The bonuses are permanent.', x + 8, y + (CC.modo == 'troca' ? 120 : 146), 180, CC.modo == 'troca' ? 40 : 24, CC_COR.fraco, 'LEFT', 180)
+    ccTxt(g, 'Retraining gives no items', x + 8, y + 105, 180, 10, CC_COR.titulo)
+    ccTxt(g, 'All your points come back, bought ones too. You can keep your class and change only the extras.', x + 8, y + 120, 180, 40, CC_COR.fraco, 'LEFT', 180)
   }))
-  if (c != null && CC.modo != 'troca') ccLinhaItens(root, c, 122, 140)
   root.addWidget(ccAcao(220, 205, 'acao', 'Next: Extras', () => CC.classe != '', () => ccVai(2)))
   return root
 }
@@ -254,8 +231,8 @@ function ccPasso2() {
     root.addWidget(ccPoeDica(w, ccDicaExtra(e)))
   })
   root.addWidget(ccDesenho(10, 205, 110, 16, (g, mx, my, x, y, w, h) => ccContador(g, x, y, w)))
-  root.addWidget(ccAcao(128, 205, 'acao', 'Back', () => !CC.onibus, () => ccVai(1)))
-  root.addWidget(ccAcao(220, 205, 'acao', 'Next: Review', () => CC.modo == 'troca' || ccSobra() == 0, () => ccVai(3)))
+  root.addWidget(ccAcao(128, 205, 'acao', 'Back', () => true, () => ccVai(1)))
+  root.addWidget(ccAcao(220, 205, 'acao', 'Next: Review', () => true, () => ccVai(3)))
   return root
 }
 
@@ -277,16 +254,14 @@ function ccPasso3() {
       if (!duas) ccTxt(g, global.CLASSES.extra(id).nome, px + 18, py, 120, 14, CC_COR.texto)
     })
     ccRet(g, x + 8, y + 128, w - 16, 1, CC_COR.regua)
-    var nota = CC.modo == 'troca' ? 'Uses 1 Retraining Manual. You can retrain again after 3 in-game days.' : 'To change later you need a Retraining Manual.'
-    ccTxt(g, CC.aviso != '' ? CC.aviso : nota, x + 8, y + (CC.modo == 'troca' ? 134 : 162), w - 16, CC.modo == 'troca' ? 40 : 14, CC.aviso != '' ? CC_COR.ruim : CC_COR.fraco, 'LEFT', w - 16)
-    if (CC.modo != 'troca') ccTxt(g, 'Starter items', x + 8, y + 134, 120, 22, CC_COR.titulo)
+    var nota = 'Uses 1 Retraining Manual. You can retrain again after 3 in-game days.'
+    ccTxt(g, CC.aviso != '' ? CC.aviso : nota, x + 8, y + 134, w - 16, 40, CC.aviso != '' ? CC_COR.ruim : CC_COR.fraco, 'LEFT', w - 16)
   }))
-  if (CC.modo != 'troca') ccLinhaItens(root, c, 118, 157)
   root.addWidget(ccDesenho(10, 205, 110, 16, (g, mx, my, x, y, w, h) => ccContador(g, x, y, w)))
   root.addWidget(ccAcao(128, 205, 'acao', 'Back', () => true, () => ccVai(2)))
-  root.addWidget(ccAcao(220, 205, 'acao', 'Confirm', () => Date.now() - CC.esperando > 1500 && (CC.modo == 'troca' || ccSobra() == 0), () => {
+  root.addWidget(ccAcao(220, 205, 'acao', 'Confirm', () => Date.now() - CC.esperando > 1500, () => {
     CC.esperando = Date.now()
-    Client.player.sendData(global.CLASSES.CANAL, { a: 'escolher', modo: CC.modo, classe: CC.classe, extras: CC.extras.join(',') })
+    Client.player.sendData(global.CLASSES.CANAL, { a: 'escolher', classe: CC.classe, extras: CC.extras.join(',') })
   }))
   return root
 }
@@ -298,49 +273,29 @@ function ccAbreEscolha() {
     var ui = new $CcUI(root, $CcHolder.EMPTY, Client.player)
     ui.initWidgets()
     CC.tela = new $CcTela(ui, Client.player.containerMenu.containerId)
-    CC.aberta = true
     Client.setScreen(CC.tela)
-  } catch (e) { ccErro('a tela de escolha não abriu', e) }
+  } catch (e) { ccErro('a tela de troca não abriu', e) }
 }
 
-// persona: a classe que já foi escolhida no ônibus; então abre direto nos extras
-function ccInicia(modo, persona) {
-  CC.modo = modo
-  CC.onibus = persona != ''
-  CC.passo = CC.onibus ? 2 : 1
+function ccInicia() {
+  CC.passo = 1
   CC.aviso = ''
   CC.esperando = 0
-  CC.classe = modo == 'troca' ? global.CLS_CLI.classe : persona
-  CC.extras = modo == 'troca' ? global.CLS_CLI.extras.slice() : []
+  CC.classe = global.CLS_CLI.classe
+  CC.extras = global.CLS_CLI.extras.slice()
   ccAbreEscolha()
 }
 
 function ccFecha() {
-  CC.pendente = false
-  CC.aberta = false
   if (Client.screen != null && CC.tela != null && Client.screen == CC.tela) Client.setScreen(null)
   CC.tela = null
 }
 
-// Enquanto a escolha é obrigatória, a tela volta sempre. Esc abre o menu de pausa (para poder sair do mundo) e a
-// escolha volta quando ele fecha.
-ClientEvents.tick(event => {
-  if (!CC.pendente || Client.player == null || Client.screen != null) return
-  try {
-    if (CC.aberta && Date.now() - global.CLS_ESC < 500) {
-      CC.aberta = false
-      Client.setScreen(new $CcPausa(true))
-    } else ccAbreEscolha()
-  } catch (e) { ccErro('volta da escolha', e) }
-})
-
 ClientEvents.loggedIn(event => {
-  CC.pendente = false
-  CC.aberta = false
   CC.tela = null
   Client.player.sendData(global.CLASSES.CANAL, { a: 'pronto' })
 })
-ClientEvents.loggedOut(event => { CC.pendente = false; CC.aberta = false; CC.tela = null })
+ClientEvents.loggedOut(event => { CC.tela = null })
 
 NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
   try {
@@ -354,16 +309,9 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
       s.nivel = Number(d.getInt('nivel'))
       s.n = [Number(d.getInt('n0')), Number(d.getInt('n1')), Number(d.getInt('n2'))]
     }
-    if (a == 'escolher') {
-      var modo = String(d.getString('modo'))
-      if (modo == 'novo') {
-        if (CC.pendente && (CC.onibus || String(d.getString('persona')) == '')) return   // o servidor repete o aviso enquanto espera
-        CC.pendente = true
-      }
-      ccInicia(modo, modo == 'novo' ? String(d.getString('persona')) : '')
-    } else if (a == 'feito') ccFecha()
+    // só para quem já tem classe: a primeira escolha nunca passa por aqui
+    if (a == 'escolher') { if (s.classe != '') ccInicia() } else if (a == 'feito') ccFecha()
     else if (a == 'erro') { CC.aviso = String(d.getString('texto')); CC.esperando = 0 }
-    else if (s.classe != '') CC.pendente = false
   } catch (e) { ccErro('resposta do servidor', e) }
 })
 
