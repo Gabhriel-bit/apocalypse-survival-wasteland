@@ -72,3 +72,7 @@ test('a ferrugem fica no mesmo lugar nos dois modelos', () => {
   if (process.env.VER) console.log(L.slice(0, 16).map(([p, d]) => `${p} ${(d * 100).toFixed(0)}`).join('\n'))
   assert.deepEqual(L.filter(([, d]) => d > .3).map(([p]) => p), [])
 })
+test('a lateral da fita tem uma cor por fora e outra no furo, sem listras de madeira', () => {
+  const m = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../pack/resourcepacks/Apocalypse Survival - World/assets/sophisticatedstorage/models/item/apoc/packing_tape_leve.json'), 'utf8'))
+  const u = new Set(m.elements.flatMap(e => Object.entries(e.faces).filter(([k]) => !/north|south/.test(k)).map(([, f]) => f.uv.join()))); require('node:assert').equal(u.size, 2)
+})
