@@ -1,8 +1,8 @@
-# Projetos relacionados da 26.12.6.1
+# Projetos relacionados da 26.12.8.0
 
-Gerado por `scripts/gen_curseforge.py`. São os 137 projetos que o arquivo desta versão deve ter no CurseForge, todos como **Include**.
+Gerado por `scripts/gen_curseforge.py`. São os 139 projetos que o arquivo desta versão deve ter no CurseForge, todos como **Include**.
 
-## Mods (130)
+## Mods (132)
 
 | Projeto | ID | Slug |
 |---|---|---|
@@ -100,11 +100,13 @@ Gerado por `scripts/gen_curseforge.py`. São os 137 projetos que o arquivo desta
 | [Mutant Monsters](https://www.curseforge.com/minecraft/mc-mods/mutant-monsters) | 852665 | `mutant-monsters` |
 | [Mutants and Zombies](https://www.curseforge.com/minecraft/mc-mods/mutants-and-zombies) | 1204883 | `mutants-and-zombies` |
 | [Nolando Apocalypse](https://www.curseforge.com/minecraft/mc-mods/nolando-apocalypse) | 1325949 | `nolando-apocalypse` |
+| [Not Enough Animations](https://www.curseforge.com/minecraft/mc-mods/not-enough-animations) | 433760 | `not-enough-animations` |
 | [Oculus](https://www.curseforge.com/minecraft/mc-mods/oculus) | 581495 | `oculus` |
 | [Packet Fixer](https://www.curseforge.com/minecraft/mc-mods/packet-fixer) | 689467 | `packet-fixer` |
 | [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) | 306770 | `patchouli` |
 | [Placebo](https://www.curseforge.com/minecraft/mc-mods/placebo) | 283644 | `placebo` |
 | [Platform](https://www.curseforge.com/minecraft/mc-mods/platform) | 997634 | `platform` |
+| [playerAnimator](https://www.curseforge.com/minecraft/mc-mods/playeranimator) | 658587 | `playeranimator` |
 | [Presence Footsteps (Forge)](https://www.curseforge.com/minecraft/mc-mods/presence-footsteps-forge) | 433068 | `presence-footsteps-forge` |
 | [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | 495476 | `puzzles-lib` |
 | [Rationcraft](https://www.curseforge.com/minecraft/mc-mods/rationcraft) | 303156 | `rationcraft` |

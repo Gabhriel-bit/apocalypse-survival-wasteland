@@ -1,0 +1,15 @@
+{
+  "edificios": [
+    "apocalypse:tienda",
+    "apocalypse:supermercado",
+    "apocalypse:comercios"
+  ],
+  "oficios": {
+    "cocina": 3,
+    "oficina": 2,
+    "vecina": 3,
+    "vecino": 3,
+    "repartidor": 2
+  },
+  "resto": 0.4
+}

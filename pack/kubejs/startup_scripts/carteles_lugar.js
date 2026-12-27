@@ -13,4 +13,5 @@ StartupEvents.registry('block', event => {
   event.create('apocalypse:place_airfield', 'cardinal').displayName('Airfield Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
   event.create('apocalypse:place_radio', 'cardinal').displayName('Radio Tower Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
   event.create('apocalypse:place_bus', 'cardinal').displayName('Bus Stop Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
+  event.create('apocalypse:place_fair', 'cardinal').displayName('Fairground Sign').soundType('metal').hardness(1).box(0, 0, 6, 16, 16, 10).notSolid().noCollision()
 })

@@ -1,6 +1,6 @@
 // priority: 100
 // Dónde va cada ícono y cada palabra sobre el papel, sin pisarse. Puro: no dibuja, devuelve rectángulos en unidades de hoja (1840 x 1070).
-var MR_VE = [['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'radio'], ['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'mill', 'mine'], null]   // qué imprime cada hoja; null = todo
+var MR_VE = [['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'radio'], ['hospital', 'police', 'school', 'gas', 'store', 'bus', 'harbor', 'airfield', 'mill', 'mine', 'fair'], null]   // qué imprime cada hoja; null = todo
 var MR_LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]
 function mrHoja(ref, e, x, z) { var V = ref.V[e], k = ref.K[e]; return [(V[0] + V[2]) / 2 + x * k, (V[1] + V[3]) / 2 + z * k] }
 function mrMundo(ref, e, px, py) { var V = ref.V[e], k = ref.K[e]; return [(px - (V[0] + V[2]) / 2) / k, (py - (V[1] + V[3]) / 2) / k] }
@@ -15,6 +15,7 @@ function mrColoca(ref, e, idi, d, vistos, z, notas, dibujo) {
   var ocupa = r => { for (var x = Math.floor(r[0] / B); x <= Math.floor(r[2] / B); x++) for (var y = Math.floor(r[1] / B); y <= Math.floor(r[3] / B); y++) (oc[x + ',' + y] = oc[x + ',' + y] || []).push(r) }
   var fuera = r => r[0] < V[0] + 5 || r[1] < V[1] + 5 || r[2] > V[2] - 5 || r[3] > V[3] - 5
   ;(d.caminos || []).forEach(c => { for (var i = 0; i < c.p.length; i += 2) { var p = mrHoja(ref, e, c.p[i][0], c.p[i][1]); ca[Math.floor(p[0] / 12) + ',' + Math.floor(p[1] / 12)] = 1 } })   // nadie escribe encima de la ruta
+  if (d.via && e > 0) for (var vi = 1; vi < d.via.p.length; vi++) { var va = d.via.p[vi - 1], vb = d.via.p[vi], vn = Math.max(1, Math.round(Math.sqrt(Math.pow(vb[0] - va[0], 2) + Math.pow(vb[1] - va[1], 2)) / 48)); for (var vk = 0; vk <= vn; vk++) { var vp = mrHoja(ref, e, va[0] + (vb[0] - va[0]) * vk / vn, va[1] + (vb[1] - va[1]) * vk / vn); ca[Math.floor(vp[0] / 12) + ',' + Math.floor(vp[1] / 12)] = 1 } }
   var ruta = r => { for (var x = Math.floor(r[0] / 12); x <= Math.floor(r[2] / 12); x++) for (var y = Math.floor(r[1] / 12); y <= Math.floor(r[3] / 12); y++) if (ca[x + ',' + y]) return true; return false }
   if (e == 0) ocupa([0, 1008, 470, 1070])                                  // las dos líneas del pie del folleto
   if (e == 2) ocupa([1190, 1010, 1466, 1070])

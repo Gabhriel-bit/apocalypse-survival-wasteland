@@ -27,27 +27,12 @@
     {
      "type": "minecraft:item",
      "name": "minecraft:clock",
-     "weight": 1
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:amethyst_shard",
-     "weight": 2,
-     "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 1,
-        "max": 2
-       }
-      }
-     ]
+     "weight": 2
     },
     {
      "type": "minecraft:item",
      "name": "immersiveengineering:ingot_silver",
-     "weight": 1
+     "weight": 2
     }
    ]
   }
