@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/billete"},"transform":{"origin":"corner","translation":[0.262,0.0,0.255],"scale":[0.476,0.503,0.49]},"children":{"a":{"parent":"apocalypse:block/searched/cashregister"}}}

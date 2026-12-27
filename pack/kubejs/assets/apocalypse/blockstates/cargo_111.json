@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/city/semi_cab/54"},"facing=east":{"model":"apocalypse:block/city/semi_cab/54","y":90},"facing=south":{"model":"apocalypse:block/city/semi_cab/54","y":180},"facing=west":{"model":"apocalypse:block/city/semi_cab/54","y":270}}}

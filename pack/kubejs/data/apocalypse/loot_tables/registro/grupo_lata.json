@@ -1,0 +1,131 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_beef",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_pork",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_fish",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_whole_chicken",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_potato",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_carrots",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_beets",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_mushrooms",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_bread",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_borscht",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_apple_slices",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_melon",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:corned_beef",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:can_of_condensed_milk",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_mutton",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_rabbit_stew",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_whole_rabbit",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_breaded_fish",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_breaded_ham",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_cookies",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_pumpkin_pie_mix",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "rationcraft:canned_cake",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:consumable",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ConsumableId:\"lrtactical:condensed_milk\"}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

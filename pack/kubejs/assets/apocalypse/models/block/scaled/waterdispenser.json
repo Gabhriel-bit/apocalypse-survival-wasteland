@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/water_dispenser"},"transform":{"origin":"corner","translation":[0.284,0.0,0.284],"scale":[0.432,0.54,0.432]},"children":{"a":{"parent":"doomsday_decoration:block/waterdispenser"}}}

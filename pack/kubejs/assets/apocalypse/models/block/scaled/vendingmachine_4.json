@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/vending_machine4"},"transform":{"origin":"corner","translation":[0.165,-0.268,0.163],"scale":[0.67,0.732,0.837]},"children":{"a":{"parent":"doomsday_decoration:block/vendingmachine_4"}}}

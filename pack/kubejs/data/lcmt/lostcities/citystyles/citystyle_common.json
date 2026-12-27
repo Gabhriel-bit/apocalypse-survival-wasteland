@@ -1,0 +1,533 @@
+{
+ "stuff_tags": [
+  "rubble"
+ ],
+ "streetblocks": {
+  "width": 8,
+  "border": "y",
+  "wall": "w",
+  "street": "S",
+  "streetbase": "b",
+  "streetvariant": "B",
+  "parts": {
+   "full": [
+    "lcmt:street/street_full_base"
+   ],
+   "straight": [
+    "apocalypse:street/n3_straight_00",
+    "apocalypse:street/n3_straight_01",
+    "apocalypse:street/n3_straight_02",
+    "apocalypse:street/n3_straight_03",
+    "apocalypse:street/n3_straight_04",
+    "apocalypse:street/n3_straight_05",
+    "apocalypse:street/n3_straight_06",
+    "apocalypse:street/n3_straight_07",
+    "apocalypse:street/n3_straight_08",
+    "apocalypse:street/n3_straight_09",
+    "apocalypse:street/n3_straight_10",
+    "apocalypse:street/n3_straight_11",
+    "apocalypse:street/n3_straight_12",
+    "apocalypse:street/n3_straight_13",
+    "apocalypse:street/n3_straight_14",
+    "apocalypse:street/n3_straight_15",
+    "apocalypse:street/n3_straight_16",
+    "apocalypse:street/n3_straight_17",
+    "apocalypse:street/n3_straight_18",
+    "apocalypse:street/n3_straight_19",
+    "apocalypse:street/n3_straight_20",
+    "apocalypse:street/n3_straight_21",
+    "apocalypse:street/n3_straight_22",
+    "apocalypse:street/n3_straight_23",
+    "apocalypse:street/n3_straight_24",
+    "apocalypse:street/n3_straight_25",
+    "apocalypse:street/n3_straight_26",
+    "apocalypse:street/n3_straight_27",
+    "apocalypse:street/n3_straight_28",
+    "apocalypse:street/n3_straight_29",
+    "apocalypse:street/n3_straight_30",
+    "apocalypse:street/n3_straight_31",
+    "apocalypse:street/n3_straight_32",
+    "apocalypse:street/n3_straight_33",
+    "apocalypse:street/n3_straight_34",
+    "apocalypse:street/n3_straight_35",
+    "apocalypse:street/n3_straight_36",
+    "apocalypse:street/n3_straight_37",
+    "apocalypse:street/n3_straight_38",
+    "apocalypse:street/n3_straight_39",
+    "apocalypse:street/n3_straight_40",
+    "apocalypse:street/n3_straight_41",
+    "apocalypse:street/n3_straight_42",
+    "apocalypse:street/n3_straight_43",
+    "apocalypse:street/n3_straight_44",
+    "apocalypse:street/n3_straight_45",
+    "apocalypse:street/n3_straight_46",
+    "apocalypse:street/n3_straight_47",
+    "apocalypse:street/n3_straight_48",
+    "apocalypse:street/n3_straight_49",
+    "apocalypse:street/n3_straight_50",
+    "apocalypse:street/n3_straight_51",
+    "apocalypse:street/n3_straight_52",
+    "apocalypse:street/n3_straight_53",
+    "apocalypse:street/n3_straight_54",
+    "apocalypse:street/n3_straight_55",
+    "apocalypse:street/n3_straight_56",
+    "apocalypse:street/n3_straight_57",
+    "apocalypse:street/n3_straight_58",
+    "apocalypse:street/n3_straight_59"
+   ],
+   "end": [
+    "apocalypse:street/n3_end_00",
+    "apocalypse:street/n3_end_01",
+    "apocalypse:street/n3_end_02",
+    "apocalypse:street/n3_end_03",
+    "apocalypse:street/n3_end_04",
+    "apocalypse:street/n3_end_05",
+    "apocalypse:street/n3_end_06",
+    "apocalypse:street/n3_end_07"
+   ],
+   "bend": [
+    "apocalypse:street/n3_bend_00",
+    "apocalypse:street/n3_bend_01",
+    "apocalypse:street/n3_bend_02",
+    "apocalypse:street/n3_bend_03",
+    "apocalypse:street/n3_bend_04",
+    "apocalypse:street/n3_bend_05",
+    "apocalypse:street/n3_bend_06",
+    "apocalypse:street/n3_bend_07",
+    "apocalypse:street/n3_bend_08",
+    "apocalypse:street/n3_bend_09"
+   ],
+   "t": [
+    "apocalypse:street/n3_t_00",
+    "apocalypse:street/n3_t_01",
+    "apocalypse:street/n3_t_02",
+    "apocalypse:street/n3_t_03",
+    "apocalypse:street/n3_t_04",
+    "apocalypse:street/n3_t_05",
+    "apocalypse:street/n3_t_06",
+    "apocalypse:street/n3_t_07",
+    "apocalypse:street/n3_t_08",
+    "apocalypse:street/n3_t_09",
+    "apocalypse:street/n3_t_10",
+    "apocalypse:street/n3_t_11",
+    "apocalypse:street/n3_t_12",
+    "apocalypse:street/n3_t_13"
+   ],
+   "none": [
+    "lcmt:street/street_none_base",
+    "lcmt:street/street_none_alt_lamp",
+    "lcmt:street/street_none_no_lamp",
+    "lcmt:street/street_none_no_lamp_bushes"
+   ],
+   "all": [
+    "apocalypse:street/n3_all_00",
+    "apocalypse:street/n3_all_01",
+    "apocalypse:street/n3_all_02",
+    "apocalypse:street/n3_all_03",
+    "apocalypse:street/n3_all_04",
+    "apocalypse:street/n3_all_05",
+    "apocalypse:street/n3_all_06",
+    "apocalypse:street/n3_all_07",
+    "apocalypse:street/n3_all_08",
+    "apocalypse:street/n3_all_09",
+    "apocalypse:street/n3_all_10",
+    "apocalypse:street/n3_all_11",
+    "apocalypse:street/n3_all_12",
+    "apocalypse:street/n3_all_13"
+   ],
+   "stair": [
+    "lcmt:street/street_stair"
+   ]
+  },
+  "largeparts": {
+   "full": [
+    "apocalypse:street/av3_full_00",
+    "apocalypse:street/av3_full_01",
+    "apocalypse:street/av3_full_02",
+    "apocalypse:street/av3_full_03",
+    "apocalypse:street/av3_full_04",
+    "apocalypse:street/av3_full_05"
+   ],
+   "straight": [
+    "apocalypse:street/av3_straight_00",
+    "apocalypse:street/av3_straight_01",
+    "apocalypse:street/av3_straight_02",
+    "apocalypse:street/av3_straight_03",
+    "apocalypse:street/av3_straight_04",
+    "apocalypse:street/av3_straight_05",
+    "apocalypse:street/av3_straight_06",
+    "apocalypse:street/av3_straight_07",
+    "apocalypse:street/av3_straight_08",
+    "apocalypse:street/av3_straight_09",
+    "apocalypse:street/av3_straight_10",
+    "apocalypse:street/av3_straight_11",
+    "apocalypse:street/av3_straight_12",
+    "apocalypse:street/av3_straight_13",
+    "apocalypse:street/av3_straight_14",
+    "apocalypse:street/av3_straight_15",
+    "apocalypse:street/av3_straight_16",
+    "apocalypse:street/av3_straight_17",
+    "apocalypse:street/av3_straight_18",
+    "apocalypse:street/av3_straight_19",
+    "apocalypse:street/av3_straight_20",
+    "apocalypse:street/av3_straight_21",
+    "apocalypse:street/av3_straight_22",
+    "apocalypse:street/av3_straight_23",
+    "apocalypse:street/av3_straight_24",
+    "apocalypse:street/av3_straight_25",
+    "apocalypse:street/av3_straight_26",
+    "apocalypse:street/av3_straight_27",
+    "apocalypse:street/av3_straight_28",
+    "apocalypse:street/av3_straight_29",
+    "apocalypse:street/av3_straight_30",
+    "apocalypse:street/av3_straight_31",
+    "apocalypse:street/av3_straight_32",
+    "apocalypse:street/av3_straight_33",
+    "apocalypse:street/av3_straight_34",
+    "apocalypse:street/av3_straight_35",
+    "apocalypse:street/av3_straight_36",
+    "apocalypse:street/av3_straight_37",
+    "apocalypse:street/av3_straight_38",
+    "apocalypse:street/av3_straight_39",
+    "apocalypse:street/av3_straight_40",
+    "apocalypse:street/av3_straight_41",
+    "apocalypse:street/av3_straight_42",
+    "apocalypse:street/av3_straight_43"
+   ],
+   "end": [
+    "apocalypse:street/av3_end_00",
+    "apocalypse:street/av3_end_01",
+    "apocalypse:street/av3_end_02",
+    "apocalypse:street/av3_end_03",
+    "apocalypse:street/av3_end_04",
+    "apocalypse:street/av3_end_05"
+   ],
+   "bend": [
+    "apocalypse:street/av3_bend_00",
+    "apocalypse:street/av3_bend_01",
+    "apocalypse:street/av3_bend_02",
+    "apocalypse:street/av3_bend_03",
+    "apocalypse:street/av3_bend_04",
+    "apocalypse:street/av3_bend_05"
+   ],
+   "t": [
+    "apocalypse:street/av3_t_00",
+    "apocalypse:street/av3_t_01",
+    "apocalypse:street/av3_t_02",
+    "apocalypse:street/av3_t_03",
+    "apocalypse:street/av3_t_04",
+    "apocalypse:street/av3_t_05",
+    "apocalypse:street/av3_t_06",
+    "apocalypse:street/av3_t_07",
+    "apocalypse:street/av3_t_08",
+    "apocalypse:street/av3_t_09"
+   ],
+   "none": [
+    "apocalypse:street/av3_none_00",
+    "apocalypse:street/av3_none_01",
+    "apocalypse:street/av3_none_02"
+   ],
+   "all": [
+    "apocalypse:street/av3_all_00",
+    "apocalypse:street/av3_all_01",
+    "apocalypse:street/av3_all_02",
+    "apocalypse:street/av3_all_03",
+    "apocalypse:street/av3_all_04",
+    "apocalypse:street/av3_all_05",
+    "apocalypse:street/av3_all_06",
+    "apocalypse:street/av3_all_07",
+    "apocalypse:street/av3_all_08",
+    "apocalypse:street/av3_all_09"
+   ],
+   "connector": [
+    "apocalypse:street/av_empalme"
+   ],
+   "stair": [
+    "lcmt:street/street_large_stair"
+   ]
+  }
+ },
+ "parkblocks": {
+  "elevation": "x"
+ },
+ "corridorblocks": {
+  "roof": "x",
+  "glass": "+"
+ },
+ "railblocks": {
+  "railmain": "y"
+ },
+ "sphereblocks": {
+  "glass": "Z",
+  "border": "9",
+  "inner": "b"
+ },
+ "selectors": {
+  "buildings": [
+   {
+    "factor": 0.3,
+    "value": "lcmt:building1"
+   },
+   {
+    "factor": 0.4,
+    "value": "lcmt:building2"
+   },
+   {
+    "factor": 0.2,
+    "value": "lcmt:building3"
+   },
+   {
+    "factor": 0.2,
+    "value": "lcmt:building4"
+   },
+   {
+    "factor": 0.3,
+    "value": "lcmt:building5"
+   },
+   {
+    "factor": 0.2,
+    "value": "lcmt:building6"
+   },
+   {
+    "factor": 0.2,
+    "value": "lcmt:building7"
+   },
+   {
+    "factor": 0.4,
+    "value": "lcmt:building8"
+   }
+  ],
+  "multibuildings": [
+   {
+    "factor": 0.2,
+    "value": "lcmt:multi1"
+   },
+   {
+    "factor": 0.2,
+    "value": "lcmt:multi2"
+   },
+   {
+    "factor": 0.12,
+    "value": "lcmt:multi3"
+   },
+   {
+    "factor": 0.12,
+    "value": "lcmt:multi4"
+   },
+   {
+    "factor": 0.05,
+    "value": "lcmt:multi5"
+   },
+   {
+    "factor": 0.07,
+    "value": "lcmt:library"
+   },
+   {
+    "factor": 0.07,
+    "value": "lcmt:center"
+   },
+   {
+    "factor": 0.05,
+    "value": "lcmt:townhall"
+   },
+   {
+    "factor": 0.15,
+    "value": "lcmt:shopping"
+   },
+   {
+    "factor": 0.12,
+    "value": "lcmt:shopping_open"
+   },
+   {
+    "factor": 0.05,
+    "value": "lcmt:huge1"
+   },
+   {
+    "factor": 0.05,
+    "value": "lcmt:huge2"
+   },
+   {
+    "factor": 0.13,
+    "value": "lcmt:factory"
+   }
+  ],
+  "bridges": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_open"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_covered"
+   }
+  ],
+  "largebridges": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_large_open"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_large_open_bushes_1"
+   }
+  ],
+  "fronts": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front1"
+   },
+   {
+    "factor": 0.5,
+    "value": "lcmt:building_front/building_front1_ex_solid"
+   },
+   {
+    "factor": 0.5,
+    "value": "lcmt:building_front/building_front1_ex_glass"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front2"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front2_ex_flower_pots"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front3"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front3_ex_flower_pots"
+   },
+   {
+    "factor": 0.5,
+    "value": "lcmt:building_front/building_front_mini_1"
+   },
+   {
+    "factor": 0.5,
+    "value": "lcmt:building_front/building_front_mini_1_flower_pots"
+   }
+  ],
+  "stairs": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairs1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairs1_steep_railing"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairs2"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairs2_steep_railing"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairsnormal"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairsnormal_leaves"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairsbig"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairsbig_leaves"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairs_maintenance_iron_bars"
+   }
+  ],
+  "fountains": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_small_stone_1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_small_stone_2"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_small_quartz_1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_small_quartz_2"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_medium_stone_1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_medium_bricks_1"
+   }
+  ],
+  "parks": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_pool"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_plants"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_trees"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_plants_pillars"
+   },
+   {
+    "factor": 0.8,
+    "value": "lcmt:park/park_fountain1"
+   },
+   {
+    "factor": 0.8,
+    "value": "lcmt:park/park_fountain2"
+   },
+   {
+    "factor": 0.3,
+    "value": "lcmt:park/park_building"
+   },
+   {
+    "factor": 0.3,
+    "value": "lcmt:park/park_building2"
+   },
+   {
+    "factor": 0.8,
+    "value": "lcmt:park/park_fountain_ex_1"
+   },
+   {
+    "factor": 0.8,
+    "value": "lcmt:park/park_fountain_ex_2"
+   },
+   {
+    "factor": 0.4,
+    "value": "lcmt:park/park_playground_1"
+   }
+  ],
+  "raildungeons": [
+   {
+    "factor": 1.0,
+    "value": "rail_dungeon1"
+   },
+   {
+    "factor": 1.0,
+    "value": "rail_dungeon2"
+   }
+  ]
+ }
+}

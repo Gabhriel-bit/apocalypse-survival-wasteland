@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/ruin/burnt_van_rear"},"facing=east":{"model":"apocalypse:block/ruin/burnt_van_rear","y":90},"facing=south":{"model":"apocalypse:block/ruin/burnt_van_rear","y":180},"facing=west":{"model":"apocalypse:block/ruin/burnt_van_rear","y":270}}}

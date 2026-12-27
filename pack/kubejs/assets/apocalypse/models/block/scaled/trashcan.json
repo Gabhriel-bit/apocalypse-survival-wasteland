@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/trash_can1"},"transform":{"origin":"corner","translation":[0.1275,0.0,0.1275],"scale":[0.745,0.67,0.745]},"children":{"a":{"parent":"doomsday_decoration:block/trashcan"}}}
