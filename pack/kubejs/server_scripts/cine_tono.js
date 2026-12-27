@@ -43,7 +43,9 @@ function ctonoPaso(server) {
       if (!e.isAlive() || e.level != p.level) return
       e.getNavigation().stop()
       ctonoMira(e, p)
-      if (fin && sobrevive && e.setTarget) e.setTarget(p)
+      // O Mob Senses recusa o alvo se está escuro e o jogador está mais longe do que se vê sem luz (uns 3 blocos), e a nota toca à meia-noite.
+      // Só deixa passar se o jogador acaba de ferir o mob: é assim que fica anotado
+      if (fin && sobrevive && e.setTarget) { if (e.setLastHurtByMob) e.setLastHurtByMob(p); e.setTarget(p) }
     })
   })
 }
