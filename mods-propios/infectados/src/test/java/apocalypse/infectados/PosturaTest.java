@@ -58,6 +58,12 @@ class PosturaTest {
 
     @Test void elManotazoNoPegaSaltos() { for (float c : new float[]{0, 1}) { float[] a = mano(0, c); for (float t = .25f; t < 14; t += .25f) { float[] b = mano(t, c); double d = Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); assertTrue(d < .30, "salto de " + d + " en " + t); a = b; } } }
 
+    /** Con el brazo ya cargado, al pegar va derecho hacia adelante. Se aflojaba a la mitad en el primer tick, daba un tiron y volvia a subir. */
+    @Test void elBrazoCargadoNoSeAflojaAlPegar() {
+        for (float inicial : new float[]{1, .55f}) { float carga = inicial; for (int t = 0; t < 3; t++) { float antes = carga; carga += (Tipos.espera(true, false, t) - carga) * Tipos.afloja(t, false); for (float k = 0; k < 1; k += .1f) { float w = Tipos.manotazo(t + k, antes + (carga - antes) * k)[0]; assertTrue(w > inicial - .01, "a los " + (t + k) + " ticks el brazo cargado a " + inicial + " queda en " + w); } } }
+        assertTrue(mano(2, 1)[2] > .45, "a los dos ticks ya esta adelante");
+    }
+
     static Pose cayendo(Datos.Persona q, float vuelo, float agacha, float t) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .2f); p.endereza(1); p.caida(vuelo, agacha, t); p.nivela(17, 34, 15); p.resuelve(q.junta); p.pierna(0, q, q.junta[Datos.h("foot_l") * 3], vuelo * .02f, .07f, 8, 0); p.pierna(1, q, q.junta[Datos.h("foot_r") * 3], vuelo * .20f, -.09f, -20, 0); return p; }
 
     /** Al tocar el piso baja la cadera y las manos, sin que nada atraviese el suelo; y no se ve nada si solo bajo un bloque. */
@@ -72,4 +78,48 @@ class PosturaTest {
         for (double h : new double[]{1, 4}) { Andar a = new Andar(); float max = 0, vu = 0; double y = h, v = 0; for (int t = 0; t < 60; t++) { boolean piso = t < 5 || y <= 0; if (!piso) { v += .08; y = Math.max(0, y - v); } a.tick(0, t < 5 ? h : y, 0, 0, piso, 0, 1, Datos.junta, (x, z, yy) -> yy > h - .1 && t0(yy, h) ? h : 0); max = Math.max(max, a.agacha); vu = Math.max(vu, a.vuelo); } if (h < 2) assertEquals(0, max); else { assertTrue(max > .8, "agacha " + max); assertTrue(vu > .5, "vuelo " + vu); assertEquals(0, a.agacha, .01); } }
     }
     private static boolean t0(double y, double h) { return y >= h; }
+
+    /** Despues de pegar, el brazo vuelve a cargarse sin tirones, tenga la carga que tenga: a 60 cuadros la mano no salta. */
+    @Test void elBrazoVuelveACargarseSinSaltos() {
+        for (float c : new float[]{0, .2f, .3f, .55f, .8f, 1}) { float[] a = null; for (float t = 5; t < 13; t += 1 / 3f) { float[] b = mano(t, c); if (a != null) assertTrue(Math.hypot(Math.hypot(b[0] - a[0], b[1] - a[1]), b[2] - a[2]) < .16, "carga " + c + " a los " + t + " ticks"); a = b; } }
+    }
+    /** Los de pantorrilla gruesa levantan el talon para no meterla en el piso; al dejar de hacer falta, el pie baja de a poco. */
+    @Test void elTalonBajaDeAPoco() {
+        for (Datos.Persona q : Datos.personas) { if (!q.nombre.matches("(spitter|undead_miner|patient_zero|zombie_brute|mutante)_1")) continue; int h = Datos.h("foot_r") * 12; float antes = 0;
+            for (float inc : new float[]{12, 0, -14}) for (int d = inc < 0 ? 60 : 0, k = d; k <= 200; k++) {   // con la punta arriba, desde donde la pierna llega: antes de eso baja la cadera
+                Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), .2f); p.raiz[1] -= .05f; p.resuelve(q.junta, q.rigida); p.pierna(1, q, -.1f, 0, -.5f + k * .004f, 0, inc, 0); float a = (float) Math.toDegrees(Math.atan2(p.m[h + 9], p.m[h + 10])); if (k > d) assertTrue(Math.abs(a - antes) < 6, q.nombre + " con " + inc + ", paso " + k + ": de " + antes + " a " + a + " grados"); antes = a; } }
+    }
+
+    /** La garra del Crawler sube en arco por delante del hombro: si pasa pegada, el codo se pliega y el antebrazo da media vuelta en dos cuadros. */
+    @Test void laGarraDelCrawlerNoSePliega() {
+        int[] g = Tipos.golpe("_crawler"); int h = Datos.h("farm_r") * 12; for (Datos.Persona q : Datos.personas) { if (!q.oficio.equals("_crawler")) continue; float[] a = null;
+            for (float t = 0; t <= g[0] * .6f; t += 1 / 3f) { float[] w = Tipos.golpe(g, t / g[1]); Pose p = new Pose(); p.cuatro(.2f, 1, 0, 0, 0); p.resuelve(q.junta, q.rigida); p.apoya(q.nivel[1], true); p.manos(q, .2f, 0, 0, 0, w[0], w[1]); float[] b = {p.m[h + 1], p.m[h + 5], p.m[h + 9]};
+                if (a != null) { double giro = Math.toDegrees(Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])))); assertTrue(giro < 33, q.nombre + " a los " + t + " ticks: " + giro + " grados en un cuadro"); } a = b; } }
+    }
+
+    /** Quien tiene golpe propio pega con los dos brazos: el manotazo de los comunes cede mientras dura, o el derecho queda arriba en el momento del daño. */
+    @Test void elGolpePropioNoLlevaElManotazoEncima() throws Exception { String s = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/apocalypse/infectados/cliente/RenderInfectado.java")); assertTrue(s.contains("ma[0] *= 1 - Estado.gesto(e, pt)[1]")); assertNull(Tipos.golpe("_mutant_zombie")); assertNull(Tipos.golpe("_patient_zero")); }
+
+    /** Todos los de brazos gigantes que pegan con los dos, doblados y con la cadera baja: los punos frenan en el piso, y el brazo sigue unido al hombro. */
+    @Test void losPunosFrenanEnElPiso() {
+        int hundidos = 0; for (Datos.Persona q : Datos.personas) { if (!Tipos.brazosGrandes(q.oficio)) continue;
+            for (float baja : new float[]{0, .1f, .25f, .4f}) { Pose p = new Pose(); p.pon(Datos.CLIPS.get("quieto"), 0); for (String b : new String[]{"uarm_l", "uarm_r"}) { p.frena(Datos.h(b), 1); p.gira(Datos.h(b), -45, 0); } p.gira(Datos.h("spine"), 40, 0); p.raiz[1] -= baja; p.resuelve(q.junta, q.rigida);
+                float antes = puno(p, q); int h = Datos.h("uarm_r") * 12; float[] j = q.junta, o = p.m.clone(); int e = Datos.h("uarm_r") * 3; p.punos(q, 0); float ahora = puno(p, q); if (antes < -.02f) { hundidos++; assertEquals(0, ahora, .012, q.nombre + " bajando " + baja); } else if (antes > 0) assertArrayEquals(o, p.m, q.nombre + ": no tocaba el piso y se movio");
+                for (int f = 0; f < 12; f += 4) assertEquals(o[h + f] * j[e] + o[h + f + 1] * j[e + 1] + o[h + f + 2] * j[e + 2] + o[h + f + 3], p.m[h + f] * j[e] + p.m[h + f + 1] * j[e + 1] + p.m[h + f + 2] * j[e + 2] + p.m[h + f + 3], .002, q.nombre + ": se despego el hombro"); } }
+        assertTrue(hundidos > 10, "solo " + hundidos);
+    }
+    private static float puno(Pose p, Datos.Persona q) { float r = 9; for (Datos.Malla k : q.nivel[1]) for (int i = 0; i < k.nv; i++) { int h = k.h0[i]; if (h != Datos.h("farm_l") && h != Datos.h("hand_l") && h != Datos.h("farm_r") && h != Datos.h("hand_r")) continue; int s = h * 12 + 4, e = i * 3; r = Math.min(r, p.m[s] * k.xyz[e] + p.m[s + 1] * k.xyz[e + 1] + p.m[s + 2] * k.xyz[e + 2] + p.m[s + 3]); } return r; }
+
+    /** Al volar por un golpe sube el muslo; el antebrazo tiene que estar mas afuera, de los dos lados igual. */
+    @Test void alVolarLosBrazosGrandesSeSeparan() {
+        for (Datos.Persona q : Datos.personas) { if (!Tipos.brazosGrandes(q.oficio)) continue; float[] x = new float[4]; for (int v = 0; v < 2; v++) { Pose p = new Pose(); for (String b : new String[]{"uarm_l", "uarm_r"}) p.frena(Datos.h(b), 1); p.abreBrazos(20 * v); p.resuelve(q.junta, q.rigida); int k = 0; for (String b : new String[]{"hand_l", "hand_r"}) { int h = Datos.h(b), s = h * 12, e = h * 3; x[v * 2 + k++] = p.m[s] * q.junta[e] + p.m[s + 1] * q.junta[e + 1] + p.m[s + 2] * q.junta[e + 2] + p.m[s + 3]; } }
+            assertTrue(Math.abs(x[2]) - Math.abs(x[0]) > .1 && Math.abs(x[3]) - Math.abs(x[1]) > .1, q.nombre + " " + java.util.Arrays.toString(x)); }
+        assertFalse(Tipos.brazosGrandes("vecino"));
+    }
+
+    /** Al pegar no se separan (el hombro iria a la cabeza), volando se separan del todo, y entre medio no hay saltos. */
+    @Test void losBrazosGrandesSeCierranParaPegar() {
+        assertEquals(5, Pose.abiertos(0, 0, 5), 1e-4); assertEquals(0, Pose.abiertos(0, 1, 5), 1e-4); for (float g = 0; g <= 1; g += .25f) { assertEquals(20, Pose.abiertos(.3f, g, 5), 1e-4); assertEquals(20, Pose.abiertos(1, g, 5), 1e-4); }
+        for (float v = 0; v < .3f; v += .01f) for (float g = 0; g < 1; g += .05f) { assertTrue(Pose.abiertos(v + .01f, g, 5) >= Pose.abiertos(v, g, 5)); assertEquals(Pose.abiertos(v, g, 5), Pose.abiertos(v + .01f, g + .05f, 5), 1.1); }
+    }
 }
