@@ -1,0 +1,5 @@
+{
+ "apocalypse.matrix.energy": "Energy: %s FE/t",
+ "apocalypse.matrix.makes_one": "Makes 1 round per batch",
+ "apocalypse.matrix.makes": "Makes %s rounds per batch"
+}
