@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/scaled/redpickuptruck"},"facing=east":{"model":"apocalypse:block/scaled/redpickuptruck","y":90},"facing=south":{"model":"apocalypse:block/scaled/redpickuptruck","y":180},"facing=west":{"model":"apocalypse:block/scaled/redpickuptruck","y":270}}}

@@ -1,0 +1,489 @@
+# Grupos de saque: o que sai junto, com que peso, quanto e desde quando. Fonte de scripts/gen_botin.py.
+# [grupo] família | raridade | onde faz sentido
+# item peso [min-max] [@portão] [%]      % = sai gasto (15% a 55% de dano).  arma=MODO: primeiro modo de tiro que a arma tem
+# portões: d14 = dia 14; cap2 = capítulo 2; d30|cap2 = um dos dois; cap5+d180 = os dois
+
+[lata] comida | poco común | alacena, despensa, almacén, refugio
+rationcraft:canned_beef 4
+rationcraft:canned_pork 4
+rationcraft:canned_fish 4
+rationcraft:canned_whole_chicken 2
+rationcraft:canned_potato 4
+rationcraft:canned_carrots 4
+rationcraft:canned_beets 2
+rationcraft:canned_mushrooms 2
+rationcraft:canned_bread 2
+rationcraft:canned_borscht 2
+rationcraft:canned_apple_slices 2
+rationcraft:canned_melon 2
+rationcraft:corned_beef 2
+rationcraft:can_of_condensed_milk 2
+rationcraft:canned_mutton 2
+rationcraft:canned_rabbit_stew 2
+rationcraft:canned_whole_rabbit 1
+rationcraft:canned_breaded_fish 1
+rationcraft:canned_breaded_ham 1
+rationcraft:canned_cookies 1
+rationcraft:canned_pumpkin_pie_mix 1
+rationcraft:canned_cake 1
+lrtactical:consumable|condensed_milk 1
+
+[seco] comida | poco común | alacena de cocina, almacén
+minecraft:cookie 6 1-3
+minecraft:sugar 4 1-2
+minecraft:dried_kelp 4 1-3
+create:wheat_flour 2 1-2
+rationcraft:sugar_candy 2 1-2
+rationcraft:hot_chocolate_mix 1
+mekanism:salt 1 1-2
+minecraft:bread 1
+
+[golosina] comida | poco común | expendedora, kiosco, mochila de escuela, escritorio
+rationcraft:sugar_candy 5 1-2
+rationcraft:sweetberry_gum 3
+rationcraft:glowberry_gum 2
+create:bar_of_chocolate 3
+minecraft:cookie 3 1-2
+create:sweet_roll 1
+rationcraft:package_of_sugar_candy 1
+
+[caliente] bebida | poco común | cafetera, comedor, oficina
+rationcraft:instant_coffee 5 1-2
+rationcraft:tea_bag 5 1-2
+rationcraft:hot_chocolate_mix 2
+minecraft:sugar 3 1-2
+
+[racion] comida | raro | puesto militar, refugio de preparacionista
+rationcraft:hardtack 6
+rationcraft:dry_sausage 4
+rationcraft:salted_pork 4
+rationcraft:ration_pack 2
+rationcraft:scho_ka_kola 2
+rationcraft:milk_scho_ka_kola 1
+rationcraft:corned_beef 2
+rationcraft:package_of_hardtack 1
+rationcraft:roasted_sausage 1
+
+[huerta] comida | poco común | verdulería, granja, sótano
+minecraft:potato 4 1-3
+minecraft:carrot 4 1-3
+minecraft:apple 3 1-2
+minecraft:beetroot 2 1-2
+minecraft:pumpkin 1
+minecraft:melon_slice 1 1-2
+
+[podrido] basura | común | heladera sin luz, basura, cámara fría
+minecraft:rotten_flesh 5 1-2
+minecraft:poisonous_potato 2
+
+[bebida] bebida | poco común | heladera, despensa, almacén
+legendarysurvivaloverhaul:purified_water_bottle 10
+legendarysurvivaloverhaul:apple_juice 4
+legendarysurvivaloverhaul:carrot_juice 2
+legendarysurvivaloverhaul:melon_juice 1
+legendarysurvivaloverhaul:beetroot_juice 1
+legendarysurvivaloverhaul:pumpkin_juice 1
+rationcraft:citrus_drink 1
+rationcraft:iced_tea 1
+
+[agua] bebida | poco común | dispensador de agua, planta de agua, supermercado
+legendarysurvivaloverhaul:purified_water_bottle 1
+
+[cura] medicina | poco común | botiquín, mesa de luz, farmacia
+legendarysurvivaloverhaul:bandage 6
+legendarysurvivaloverhaul:plaster 4
+legendarysurvivaloverhaul:healing_herbs 1
+lrtactical:consumable|ibuprofen 1
+lrtactical:consumable|vaseline 1
+
+[quirurgico] medicina | raro | farmacia de hospital, quirófano, ambulancia
+legendarysurvivaloverhaul:tonic 3
+legendarysurvivaloverhaul:morphine 2 @d14
+legendarysurvivaloverhaul:medkit 1 @d14
+lrtactical:consumable|amoxycillin 3
+lrtactical:consumable|goldenstar 1
+lrtactical:consumable|carfak 1
+lrtactical:consumable|blood_pack 1 @d14
+lrtactical:consumable|cms 1 @d30|cap2
+
+[estimulante] medicina | muy raro | laboratorio militar, carpa médica
+lrtactical:consumable|ai2 1 @d30|cap2
+lrtactical:consumable|surv12 1 @d30|cap2
+
+[papel] papel | común | escritorio, buzón, archivo, biblioteca
+minecraft:paper 12 1-2
+minecraft:book 2
+
+[oficina] papel | poco común | escritorio, recepción, aula
+minecraft:paper 6 1-3
+minecraft:writable_book 2
+minecraft:ink_sac 2
+minecraft:feather 1
+minecraft:map 1
+minecraft:clock 1
+minecraft:compass 1
+create:cardboard 2 1-2
+
+[libro] papel | poco común | biblioteca, dormitorio, aula
+minecraft:book 6
+minecraft:writable_book 1
+minecraft:paper 3 1-2
+
+[vajilla] basura | común | cocina, comedor
+minecraft:bowl 6
+minecraft:glass_bottle 6
+minecraft:stick 4
+voidlessframework:used_can 3
+voidlessframework:empty_can 2
+rationcraft:iron_cup 1
+minecraft:flower_pot 1
+
+[cocina] herramienta | poco común | cajón de cocina
+voidlessframework:can_opener 4
+create:whisk 2
+minecraft:bucket 1
+minecraft:candle 2
+minecraft:flint_and_steel 1 %
+
+[chucheria] basura | común | cualquier cajón
+minecraft:iron_nugget 9 1-3
+minecraft:stick 6
+minecraft:paper 6
+minecraft:candle 3
+
+[trapo] ropa | común | ropero, lavarropas, valija
+minecraft:string 1
+
+[costurero] ropa | poco común | ropero, cajón de dormitorio
+minecraft:string 1 3-6
+
+[abrigo] ropa | poco común | ropero, valija, sillón
+minecraft:leather 9
+minecraft:leather_boots 3 %
+minecraft:leather_chestplate 3 %
+minecraft:leather_helmet 1 %
+minecraft:leather_leggings 1 %
+minecraft:rabbit_hide 1
+minecraft:white_wool 1
+
+[clima] ropa | raro | ropero de una casa rica, tren, tienda de campamento
+legendarysurvivaloverhaul:snow_boots 2 %
+legendarysurvivaloverhaul:snow_chestplate 1 %
+legendarysurvivaloverhaul:snow_helmet 2 %
+legendarysurvivaloverhaul:snow_leggings 1 %
+legendarysurvivaloverhaul:desert_boots 2 %
+legendarysurvivaloverhaul:desert_chestplate 1 %
+legendarysurvivaloverhaul:desert_helmet 2 %
+legendarysurvivaloverhaul:desert_leggings 1 %
+legendarysurvivaloverhaul:heating_coat_1 1
+legendarysurvivaloverhaul:cooling_coat_1 1
+
+[trabajo] ropa | poco común | taller, bomberos, acería, vestuario
+immersiveengineering:earmuffs 3
+createbigcannons:gas_mask 1
+create:goggles 1
+minecraft:leather_boots 3 %
+minecraft:leather 4
+
+[juguete] valor | poco común | cuarto de chicos, escuela, salón de juegos
+minecraft:snowball 2 1-3
+minecraft:slime_ball 1
+minecraft:firework_rocket 2 1-2
+minecraft:painting 1
+minecraft:lead 1
+minecraft:red_dye 1
+minecraft:blue_dye 1
+minecraft:yellow_dye 1
+minecraft:note_block 1
+
+[disco] valor | muy raro | living, salón de juegos, radio
+minecraft:music_disc_cat 1
+minecraft:music_disc_13 1
+minecraft:music_disc_blocks 1
+minecraft:music_disc_chirp 1
+minecraft:music_disc_far 1
+minecraft:music_disc_mall 1
+minecraft:music_disc_mellohi 1
+minecraft:music_disc_stal 1
+minecraft:music_disc_strad 1
+minecraft:music_disc_wait 1
+minecraft:music_disc_ward 1
+minecraft:music_disc_11 1
+
+[valor] valor | raro | caja fuerte, cajero, caja registradora, joyero
+minecraft:gold_nugget 8 2-6
+minecraft:gold_ingot 2
+minecraft:clock 1
+minecraft:amethyst_shard 2 1-2
+immersiveengineering:ingot_silver 1
+
+[cambio] valor | poco común | caja registradora, expendedora, teléfono público
+minecraft:gold_nugget 3 1-2
+minecraft:iron_nugget 6 1-3
+minecraft:copper_ingot 1
+minecraft:paper 4
+
+[limpieza] basura | poco común | lavadero, baño, depósito
+minecraft:bucket 2
+minecraft:sponge 1
+minecraft:string 3
+minecraft:glass_bottle 4
+minecraft:honeycomb 1
+minecraft:brush 1
+
+[herramienta] herramienta | poco común | caja de herramientas, garaje, taller
+minecraft:iron_axe 4 %
+minecraft:iron_pickaxe 4 %
+minecraft:iron_shovel 4 %
+minecraft:shears 2 %
+minecraft:flint_and_steel 2 %
+minecraft:torch 6 2-6
+tfmg:screwdriver 1 %
+immersiveengineering:hammer 1 %
+minecraft:iron_hoe 1 %
+minecraft:bucket 1
+create:sand_paper 1
+create:super_glue 1 %
+
+[metal] repuesto | común | garaje, taller, depósito
+minecraft:iron_nugget 8 2-6
+minecraft:iron_ingot 6
+minecraft:copper_ingot 6 1-2
+minecraft:gunpowder 2 1-2
+create:iron_sheet 1
+create:zinc_ingot 1
+create:andesite_alloy 2 1-2
+immersiveengineering:stick_iron 1 1-2
+tfmg:lead_nugget 1 1-3
+
+[chatarra] repuesto | común | acería, basural, auto quemado
+minecraft:iron_nugget 8 2-6
+minecraft:iron_ingot 5
+create:iron_sheet 3
+immersiveengineering:slag 3 1-2
+tfmg:cast_iron_ingot 2
+immersiveengineering:coal_coke 2 1-2
+tfmg:screw 3 1-3
+minecraft:coal 2 1-2
+
+[construccion] repuesto | común | obra, depósito, aserradero
+minecraft:brick 4 2-6
+minecraft:oak_planks 4 2-6
+minecraft:glass_pane 2 1-4
+immersiveengineering:stick_treated 2 1-3
+tfmg:screw 3 1-4
+tfmg:rebar 2 1-2
+tfmg:concrete_mixture 2 1-3
+minecraft:chain 1
+minecraft:ladder 2 1-3
+create:sand_paper 1
+
+[electro] electrónica | poco común | laboratorio, sala de radio, computadora
+minecraft:redstone 6 1-2
+tfmg:copper_wire 6 1-3
+immersiveengineering:component_electronic 2 @cap5
+create:electron_tube 1
+immersiveengineering:electron_tube 1
+tfmg:empty_circuit_board 2
+mekanism:basic_control_circuit 1 @d30|cap2
+
+[radio] electrónica | raro | sala de radio de la comisaría o del puesto, telégrafo de la estación
+nolandoapocalypse:radio 1
+
+[electrico] electrónica | poco común | tablero eléctrico, obra, subestación
+tfmg:copper_wire 10 1-3
+immersiveengineering:light_bulb 3
+minecraft:redstone 3 1-2
+immersiveengineering:wirecoil_copper 1 1-2
+createaddition:spool 2
+minecraft:glowstone_dust 1
+
+[repuesto_auto] repuesto | poco común | baúl de auto, taller, estación
+kubejs:pneu_usado 6
+tfmg:spark_plug 3
+car:screw_driver 2 %
+car:wrench 1 %
+car:canister 1
+immersiveengineering:jerrycan 1
+tfmg:rubber_sheet 2 1-2
+minecraft:chain 1
+
+[motor] repuesto | muy raro | motor de auto, taller
+kubejs:bloco_motor_sucateado 1
+
+[mecanica] repuesto | poco común | motor de auto, sala de máquinas
+minecraft:iron_nugget 6 2-5
+tfmg:spark_plug 3
+minecraft:copper_ingot 3
+immersiveengineering:component_iron 1
+tfmg:screw 4 1-3
+tfmg:rubber_sheet 2
+tfmg:engine_cylinder 1
+
+[injecao] repuesto | muy raro | laboratorio, aeródromo, fábrica
+kubejs:modulo_injecao 1
+
+[combustible] combustible | poco común | surtidor, tanque, bidón, cochera
+tfmg:gasoline_bucket 4
+tfmg:diesel_bucket 4
+tfmg:kerosene_bucket 1
+tfmg:lpg_bucket 1
+minecraft:bucket 4
+tfmg:lubrication_oil_bucket 1
+
+[carbon] combustible | poco común | sótano, acería, granja
+minecraft:coal 3 1-4
+minecraft:charcoal 2 1-4
+immersiveengineering:coal_coke 1 1-2
+
+[luz] herramienta | poco común | garaje, sótano, carpa
+minecraft:torch 5 2-6
+minecraft:candle 4 1-2
+minecraft:lantern 1
+
+[campo] herramienta | raro | carpa, valija, tienda de campamento
+legendarysurvivaloverhaul:canteen 3
+minecraft:flint_and_steel 3 %
+minecraft:map 2
+minecraft:compass 1
+minecraft:torch 5 2-6
+minecraft:lead 1
+minecraft:string 3 2-4
+minecraft:bow 1 %
+minecraft:arrow 2 2-6
+
+[mochila] ropa | muy raro | casillero, carpa, tienda de campamento
+sophisticatedbackpacks:backpack 1
+
+[laboratorio] medicina | poco común | laboratorio, aula de química
+minecraft:glass_bottle 8
+immersiveengineering:dust_saltpeter 2
+tfmg:sulfur_dust 2
+minecraft:redstone 2
+mekanism:salt 2 1-2
+minecraft:charcoal 1
+
+[traje] ropa | raro | laboratorio, morgue
+mekanism:hazmat_mask 1 %
+mekanism:hazmat_gown 1 %
+mekanism:hazmat_pants 1 %
+mekanism:hazmat_boots 1 %
+
+[proteccion] ropa | raro | puesto militar, comisaría
+tfmg:steel_helmet 3 %
+minecraft:iron_chestplate 1 %
+minecraft:shield 1 %
+minecraft:iron_helmet 1 %
+immersiveengineering:armor_steel_chestplate 1 @d30 %
+
+[mecanismo] repuesto | muy raro | laboratorio, sala de máquinas
+create:precision_mechanism 1 @cap3
+tfmg:steel_mechanism 1 @cap3
+immersiveengineering:component_steel 1 @cap5
+immersiveengineering:gunpart_barrel 1 @cap5
+tfmg:heavy_plate 1 @cap5
+tfmg:steel_ingot 2 @cap3
+tfmg:plastic_sheet 3 1-2
+
+[llave] papel | raro | recepción, puesto de control, billetera
+securitycraft:keycard_lv1 5
+securitycraft:keycard_lv2 1 @cap2
+
+[plano] papel | muy raro | oficina del jefe, laboratorio, caja fuerte
+kubejs:projeto_armas_t2 2
+kubejs:projeto_refinaria 2
+kubejs:projeto_alto_forno 2 @cap2
+kubejs:projeto_armas_t3 1 @cap3
+kubejs:projeto_mekanism 1 @cap3
+kubejs:projeto_escavadeira 1 @cap3
+kubejs:projeto_oficina 1 @cap3
+kubejs:projeto_reforcador 1 @cap3
+kubejs:projeto_armas_t4 1 @cap5
+kubejs:projeto_rede_me 1 @cap5
+
+[bala] munición | raro | cajón de dormitorio, ropero, auto
+tacz:ammo|tacz:22wmr 3 4-10
+tacz:ammo|tacz:9mm 3 3-8
+tacz:ammo|tacz:45acp 3 3-7
+tacz:ammo|tacz:12g 2 2-4
+tacz:ammo|tacz:762x25 1 3-7
+
+[bala_policia] munición | raro | comisaría, patrullero
+tacz:ammo|tacz:9mm 5 6-15
+tacz:ammo|tacz:45acp 2 5-10
+tacz:ammo|tacz:12g 3 3-6
+
+[bala_fusil] munición | raro | puesto militar, cuartel
+tacz:ammo|tacz:556x45 3 6-15 @cap3
+tacz:ammo|tacz:762x39 3 6-15 @cap3
+tacz:ammo|tacz:545x39 2 6-15 @cap3
+tacz:ammo|tacz:300blk 1 5-12 @cap3
+tacz:ammo|tacz:57x28 1 6-15 @cap3
+tacz:ammo|tacz:46x30 1 6-15 @cap3
+tacz:ammo|tacz:58x42 1 6-15 @cap3
+tacz:ammo|daffas_arsenal:939 1 5-10 @cap3
+tacz:ammo|daffas_arsenal:acp45 1 5-10 @cap3
+
+[bala_pesada] munición | muy raro | cuartel, armería militar
+tacz:ammo|tacz:308 2 3-8 @cap5+d180
+tacz:ammo|tacz:357mag 2 3-7 @cap5+d180
+tacz:ammo|tacz:30_06 1 3-6 @cap5+d180
+tacz:ammo|tacz:50ae 1 2-5 @cap5+d180
+tacz:ammo|tacz:45_70 1 2-5 @cap5+d180
+tacz:ammo|tacz:762x54 1 3-6 @cap5+d180
+tacz:ammo|tacz:792x57 1 3-6 @cap5+d180
+tacz:ammo|tacz:500mag 1 2-3 @cap5+d180
+
+[arma_corta] arma | muy raro | mesa de luz, caja fuerte
+tacz:modern_kinetic_gun|tacz:taurus943=SEMI 4
+tacz:modern_kinetic_gun|tacz:m1911=SEMI 3
+tacz:modern_kinetic_gun|tacz:cz75=AUTO 2
+
+[arma_larga] arma | muy raro | ropero, cabaña de caza, armería
+tacz:modern_kinetic_gun|tacz:m1897=AUTO 6
+tacz:modern_kinetic_gun|tacz:db_long=SEMI 6
+tacz:modern_kinetic_gun|tacz:m1866=AUTO 4
+tacz:modern_kinetic_gun|tacz:db_short=BURST 1
+
+[arma_policia] arma | muy raro | comisaría
+tacz:modern_kinetic_gun|tacz:glock_17=SEMI 4
+tacz:modern_kinetic_gun|tacz:m9a4=SEMI 3
+tacz:modern_kinetic_gun|tacz:p320=SEMI 2
+tacz:modern_kinetic_gun|tacz:m870=SEMI 2
+
+[arma_militar] arma | muy raro | puesto militar, cuartel
+tacz:modern_kinetic_gun|tacz:ak47=AUTO 2 @cap3
+tacz:modern_kinetic_gun|tacz:m4a1=AUTO 2 @cap3
+tacz:modern_kinetic_gun|tacz:m16a1=AUTO 1 @cap3
+tacz:modern_kinetic_gun|tacz:hk_mp5a5=AUTO 2 @cap3
+tacz:modern_kinetic_gun|tacz:ump45=AUTO 2 @cap3
+tacz:modern_kinetic_gun|tacz:uzi=AUTO 2 @cap3
+tacz:modern_kinetic_gun|daffas_arsenal:aks74u=AUTO 1 @cap3
+tacz:modern_kinetic_gun|daffas_arsenal:mp5k=AUTO 1 @cap3
+
+[arma_pesada] arma | muy raro | armería del cuartel
+tacz:modern_kinetic_gun|tacz:mk14=SEMI 1 @cap5+d180
+tacz:modern_kinetic_gun|tacz:scar_h=SEMI 1 @cap5+d180
+tacz:modern_kinetic_gun|tacz:fn_fal=SEMI 1 @cap5+d180
+tacz:modern_kinetic_gun|tacz:hk_g3=SEMI 1 @cap5+d180
+
+[accesorio] arma | muy raro | armería, puesto militar
+tacz:attachment|tacz:sight_552 1 @cap3
+tacz:attachment|tacz:sight_acro_pistol 1 @cap3
+tacz:attachment|tacz:grip_vertical_military 1 @cap3
+tacz:attachment|tacz:grip_magpul_afg 1 @cap3
+tacz:attachment|tacz:stock_moe 1 @cap3
+tacz:attachment|tacz:laser_compact 1 @cap3
+tacz:attachment|tacz:extended_mag_1 1 @cap3
+tacz:attachment|tacz:bayonet_m9 1 @cap3
+
+[golpe] arma | raro | garaje, bar, gimnasio, celda
+lrtactical:melee|baseball_bat 3
+lrtactical:melee|dagger 1
+
+[explosivo] arma | muy raro | puesto militar, comisaría, cantera
+lrtactical:throwable|smoke_grenade 3
+lrtactical:throwable|flash_grenade 2
+lrtactical:throwable|molotov 2
+lrtactical:throwable|m67 1 @d30
+lrtactical:throwable|rgn 1 @d30

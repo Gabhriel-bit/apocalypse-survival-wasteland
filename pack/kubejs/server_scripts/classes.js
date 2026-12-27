@@ -147,15 +147,28 @@ function clsGrava(player, classe, extras) {
   clsAplica(player)
 }
 
+// O ônibus de abertura (cine_omnibus.js) escolhe a pessoa, e a pessoa já é a classe: esta tela espera por ele e abre direto
+// nos extras. Sem o ônibus, ou para quem já jogava antes dele, pergunta tudo como sempre.
+function clsPersona(player) {
+  var id = global.cinePersonaje ? String(global.cinePersonaje(player)) : ''
+  return id != '' && global.CLASSES.classe(id) != null ? id : ''
+}
+function clsPede(player) {
+  if (global.cineFalta && global.cineFalta(player)) return
+  clsEnvia(player, 'escolher', { modo: 'novo', persona: clsPersona(player) })
+}
+global.clsPergunta = player => { if (clsMemDe(player).pendente) clsPede(player) }
+
 // primeira escolha: devolve null se deu certo ou o motivo
 function clsEscolhe(player, classe, extras) {
   if (clsClasse(player) != '') return 'You already have a class.'
+  if (clsPersona(player) != '' && clsPersona(player) != classe) return 'Unknown class.'
   var erro = clsInvalida(classe, extras, clsTotal(player), true)
   if (erro != null) return erro
   clsGrava(player, classe, extras)
   clsKit(player, classe)
   player.setHealth(player.getMaxHealth())
-  player.tell(Text.of('§6You are now a ' + global.CLASSES.classe(classe).nome + '.§7 Open the attribute screen from your inventory to buy more points.'))
+  player.tell(Text.of(Text.translate('apocalypse.clases.you_are_now_a_open_the', global.TR(global.CLASSES.classe(classe).nome))))
   console.info('[Classes] ' + player.getUsername() + ' escolheu ' + classe + ' com ' + extras.join(', '))
   return null
 }
@@ -205,7 +218,7 @@ function clsTroca(player, classe, extras) {
   if (!player.isCreative()) manual.shrink(1)
   clsDados(player).putDouble('troca', Number(player.server.overworld().getDayTime()))
   clsGrava(player, classe, extras)
-  player.tell(Text.of('§6Retraining complete: ' + global.CLASSES.classe(classe).nome + '.§7 You can retrain again in 3 days.'))
+  player.tell(Text.of(Text.translate('apocalypse.clases.retraining_complete_you_can_retrain_again', global.TR(global.CLASSES.classe(classe).nome))))
   console.info('[Classes] ' + player.getUsername() + ' trocou para ' + classe + ' com ' + extras.join(', '))
   return null
 }
@@ -214,7 +227,7 @@ ItemEvents.rightClicked(global.CLASSES.MANUAL, event => {
   var player = event.player
   if (player.level.isClientSide() || clsClasse(player) == '') return
   var espera = clsEsperaTroca(player)
-  if (espera > 0) player.setStatusMessage(Text.of('§eYou can retrain again in ' + clsTextoEspera(espera) + '.'))
+  if (espera > 0) player.setStatusMessage(Text.of(Text.translate('apocalypse.clases.you_can_retrain_again_in', global.TR(clsTextoEspera(espera)))))
   else clsEnvia(player, 'escolher', { modo: 'troca' })
 })
 
@@ -232,7 +245,7 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
     var a = String(d.getString('a'))
     if (a == 'pronto') {
       clsEnvia(player, 'estado')
-      if (clsMemDe(player).pendente) clsEnvia(player, 'escolher', { modo: 'novo' })
+      if (clsMemDe(player).pendente) clsPede(player)
     } else if (a == 'escolher') {
       var extras = String(d.getString('extras')).split(',').filter(x => x != '')
       var modo = String(d.getString('modo'))
@@ -285,12 +298,14 @@ function clsPendente(player) {
 
 function clsSegura(player, m) {
   if (m.classe != '' || clsClasse(player) != '') { m.pendente = false; return }
+  // durante uma cena quem o segura é cine.js, que o leva a Larkin: depois fica parado ali, e não onde entrou
+  if (global.cineOcupado && global.cineOcupado(player)) { m.lugar = [Number(player.getX()), Number(player.getY()), Number(player.getZ())]; return }
   var p = m.lugar
   if (Number(player.getY()) < p[1]) p[1] = Number(player.getY())
   var dx = Number(player.getX()) - p[0], dy = Number(player.getY()) - p[1], dz = Number(player.getZ()) - p[2]
   if (dx * dx + dz * dz > 0.04 || dy > 0.6) player.teleportTo(p[0], p[1], p[2])
   m.aviso = (m.aviso || 0) + 1
-  if (m.aviso % CLS_CICLO == 0) clsEnvia(player, 'escolher', { modo: 'novo' })
+  if (m.aviso % CLS_CICLO == 0) clsPede(player)
 }
 
 EntityEvents.hurt(event => {
@@ -551,7 +566,7 @@ PlayerEvents.inventoryOpened(event => {
     var item = clsRolaTabela(player, b.tabela)
     if (item == null) return
     clsPoeNoBau(player, event.getInventoryContainer(), item)
-    player.setStatusMessage(Text.of('§6Scavenger: §fyou found something extra.'))
+    player.setStatusMessage(Text.of(Text.translate('apocalypse.clases.scavenger_you_found_something_extra')))
   } catch (e) { clsErro('item extra do baú', e) }
 })
 

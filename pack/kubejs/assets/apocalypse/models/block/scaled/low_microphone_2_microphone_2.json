@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/microphone2"},"transform":{"origin":"corner","translation":[0.218,-0.25,0.218],"scale":[0.564,0.564,0.564]},"children":{"a":{"parent":"doomsday_decoration:block/microphone_2"}}}

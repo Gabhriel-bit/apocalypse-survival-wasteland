@@ -51,6 +51,8 @@ const LOOT_BOSS_RARO_T4 = 0.60
 const LOOT_DIA_MAX = 140
 const LOOT_DIA_BONUS = 0.5
 const LOOT_CHANCE_MAX = 0.95
+// mecanismos: o mesmo portão dos baús (gen_loot_estruturas.py, P_MECANISMO): capítulo 2 de quem matou, ou dia 40
+const LOOT_MECANISMOS = { 'create:precision_mechanism': 1, 'tfmg:steel_mechanism': 1 }
 
 const LOOT_CLASSE_POR_MOB = {
   'mutantszombies:zombie_brute': 2,
@@ -178,11 +180,12 @@ function lootRola(classe, bossRaro, mult) {
 }
 
 // drops de um monstro morto por jogador (separado do evento para o servidor de teste chamar direto)
-function lootAoMorrer(entity) {
+function lootAoMorrer(entity, player) {
   lootValida()
   let c = lootClasse(entity)
   if (c[0] == 0) return
-  let drops = lootRola(c[0], c[1], lootMultDia(entity.server))
+  let livre = player && player.stages.has('cap2_ok') || Number(entity.server.overworld().getDayTime()) >= 40 * 24000
+  let drops = lootRola(c[0], c[1], lootMultDia(entity.server)).filter(d => livre || !LOOT_MECANISMOS[d[0]])
   if (lootDebug) console.info('[Apocalypse] loot: ' + entity.type + ' classe ' + c[0] + (c[1] ? ' (boss raro)' : '') + ' -> ' + JSON.stringify(drops))
   // Scavenger: 10% de chance de dobrar os drops do zumbi (classes.js); o Núcleo Mutante nunca dobra
   let vezes = d => clsDobra(entity) && d[0] != 'kubejs:nucleo_mutante' ? 2 : 1
@@ -195,7 +198,7 @@ EntityEvents.death(event => {
   let entity = event.entity
   if (entity.level.isClientSide()) return
   if (event.source.player == null) return
-  lootAoMorrer(entity)
+  lootAoMorrer(entity, event.source.player)
 })
 
 ServerEvents.loaded(event => { lootValida() })

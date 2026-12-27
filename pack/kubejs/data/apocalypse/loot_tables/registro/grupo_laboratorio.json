@@ -1,0 +1,50 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glass_bottle",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "immersiveengineering:dust_saltpeter",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tfmg:sulfur_dust",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:redstone",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "mekanism:salt",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:charcoal",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

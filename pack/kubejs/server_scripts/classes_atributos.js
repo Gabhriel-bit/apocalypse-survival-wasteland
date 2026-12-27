@@ -246,7 +246,7 @@ EntityEvents.death('minecraft:player', event => {
 PlayerEvents.loggedOut(event => { try { clsDevolve(event.player) } catch (e) { clsErro('devolução na saída', e) } })
 PlayerEvents.loggedIn(event => {
   try {
-    if (clsDevolve(event.player)) event.player.tell(Text.of('§eYour attribute deposit was returned.'))
+    if (clsDevolve(event.player)) event.player.tell(Text.of(Text.translate('apocalypse.clases.your_attribute_deposit_was_returned')))
   } catch (e) { clsErro('devolução na entrada', e) }
 })
 ServerEvents.unloaded(event => {

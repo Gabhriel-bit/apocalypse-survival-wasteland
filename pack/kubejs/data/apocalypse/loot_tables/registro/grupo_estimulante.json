@@ -1,0 +1,72 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:consumable",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ConsumableId:\"lrtactical:ai2\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:any_of",
+       "terms": [
+        {
+         "condition": "minecraft:time_check",
+         "value": {
+          "min": 720000
+         }
+        },
+        {
+         "condition": "minecraft:entity_properties",
+         "entity": "this",
+         "predicate": {
+          "nbt": "{Tags:[\"cap2_ok\"]}"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:consumable",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ConsumableId:\"lrtactical:surv12\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:any_of",
+       "terms": [
+        {
+         "condition": "minecraft:time_check",
+         "value": {
+          "min": 720000
+         }
+        },
+        {
+         "condition": "minecraft:entity_properties",
+         "entity": "this",
+         "predicate": {
+          "nbt": "{Tags:[\"cap2_ok\"]}"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

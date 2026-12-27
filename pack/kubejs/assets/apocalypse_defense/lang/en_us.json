@@ -1,0 +1,14 @@
+{
+ "apocalypse.defense.state": "%s: %s%% left. Repair with %s",
+ "apocalypse.defense.repaired": "Repaired: %s%%",
+ "apocalypse.defense.planks": "planks or sticks",
+ "apocalypse.defense.barred": "Door barred",
+ "apocalypse.defense.unbarred": "Bar removed",
+ "apocalypse.defense.door_barred": "The door is barred",
+ "apocalypse.defense.ruined": "Too worn to recover",
+ "apocalypse.defense.needs_wall": "The bar needs a solid wall on both sides of the door",
+ "apocalypse.defense.needs_door": "The bar goes against a door",
+ "block.apocalypse.door_bar": "Door Bar",
+ "block.apocalypse.door_bar_open": "Door Bar (removed)",
+ "apocalypse.defense.tip.wall": "Holds one zombie for %s s. Repair with %s"
+}

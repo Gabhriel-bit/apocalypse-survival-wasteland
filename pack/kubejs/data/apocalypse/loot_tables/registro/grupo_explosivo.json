@@ -1,0 +1,81 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:throwable",
+     "weight": 3,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ThrowableId:\"lrtactical:smoke_grenade\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:throwable",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ThrowableId:\"lrtactical:flash_grenade\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:throwable",
+     "weight": 2,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ThrowableId:\"lrtactical:molotov\"}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:throwable",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ThrowableId:\"lrtactical:m67\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 720000
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "lrtactical:throwable",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{ThrowableId:\"lrtactical:rgn\"}"
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:time_check",
+       "value": {
+        "min": 720000
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

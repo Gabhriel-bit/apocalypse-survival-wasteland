@@ -1,0 +1,1 @@
+{"loader":"fusion:model","type":"base","parent":"minecraft:block/cube_bottom_top","textures":{"top":"apocalypse:block/ruin/brick_3","side":"apocalypse:block/ruin/brick_3","bottom":"apocalypse:block/ruin/brick_3"}}
