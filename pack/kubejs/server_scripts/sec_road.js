@@ -7,7 +7,7 @@ function roDatos(s) { if (!RO.d) try { RO.d = JSON.parse(String(s.persistentData
 RO.punto = (f, n) => {
   if (RO.finge) return n ? null : RO.finge(f)
   if (typeof VD == 'undefined' || !VD.r || !VD.r.pueblos.haven || !VD.r.pueblos.ridge) return null
-  var A = VD.r.pueblos.haven, B = VD.r.pueblos.ridge, D = Math.sqrt(Math.pow(A.x - B.x, 2) + Math.pow(A.z - B.z, 2)), l = []
+  var A = { x: VD.r.pueblos.haven[0], z: VD.r.pueblos.haven[1] }, B = { x: VD.r.pueblos.ridge[0], z: VD.r.pueblos.ridge[1] }, D = Math.sqrt(Math.pow(A.x - B.x, 2) + Math.pow(A.z - B.z, 2)), l = []
   VD.r.caminos.forEach(c => { var j, k, m, a, b, L, x, z, u, v; if (c.t != 0) return; for (j = 0; j < c.p.length - 1; j++) { a = c.p[j]; b = c.p[j + 1]; L = vlDist(a, b); m = Math.max(1, Math.round(L / 24)); for (k = 0; k < m; k++) {
     x = a[0] + (b[0] - a[0]) * k / m; z = a[1] + (b[1] - a[1]) * k / m; u = Math.sqrt(Math.pow(x - A.x, 2) + Math.pow(z - A.z, 2)); v = Math.sqrt(Math.pow(x - B.x, 2) + Math.pow(z - B.z, 2))
     if (u < 170 || v < 170 || VD.r.lugares.some(q => vlHay(q) && Math.abs(q.x - x) < 80 && Math.abs(q.z - z) < 80)) continue
