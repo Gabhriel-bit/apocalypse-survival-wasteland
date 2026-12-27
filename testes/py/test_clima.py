@@ -4,6 +4,8 @@ import re
 import tomllib
 import unittest
 
+from PIL import Image
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = os.path.join(RAIZ, 'pack', 'config')
 HORDA = 7                       # dias entre hordas (hordes-common.toml)
@@ -45,6 +47,22 @@ class Clima(unittest.TestCase):
 
     def test_inverno_junta_neve(self):
         self.assertTrue(self.s['weather_settings']['generate_snow_ice'] and self.s['weather_settings']['change_weather_frequency'])
+
+    def test_desenhos_da_chuva(self):
+        """a cortina de água some antes da borda (senão aparece um retângulo no céu) e a gota é fina e não é opaca"""
+        def alfa(n):
+            i = Image.open(os.path.join(RAIZ, 'pack', 'resourcepacks', 'Apocalypse Survival - World', 'assets', *n.split('/')) + '.png').convert('RGBA')
+            return i.size, i.getchannel('A')
+        (w, h), a = alfa('coroutil/textures/particles/downfall3')
+        x0, y0, x1, y1 = a.getbbox()
+        self.assertTrue(x0 > 0 and y0 > 0 and x1 < w and y1 < h, a.getbbox())
+        self.assertLess(max(a.crop((0, h - 12, w, h)).getextrema()[1], a.crop((0, 0, w, 12)).getextrema()[1]), 40)
+        (w, h), a = alfa('coroutil/textures/particles/rain_white')
+        x0, _, x1, _ = a.getbbox()
+        self.assertLessEqual((x1 - x0) / w, 1 / 32)
+        self.assertLess(a.getextrema()[1], 200)
+        for n in range(4):
+            self.assertEqual(alfa('minecraft/textures/particle/splash_%d' % n)[0], (8, 8))
 
 
 if __name__ == '__main__':
