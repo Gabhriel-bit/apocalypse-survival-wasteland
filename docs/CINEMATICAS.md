@@ -1,15 +1,24 @@
 # Cinemáticas (26.12.8.0)
 
-Cenas feitas dentro do jogo, sem mod novo: KubeJS desenha um palco 3D próprio por cima da imagem. Os textos são em inglês, com
-tradução para espanhol e português conforme o idioma do jogo. Este é o motor, com a primeira cena.
+Quatro cenas feitas dentro do jogo, sem mod novo: KubeJS desenha um palco 3D próprio por cima da imagem. Os textos são em inglês,
+com tradução para espanhol e português conforme o idioma do jogo.
 
 | Cena | Quando | Duração |
 |---|---|---|
+| Ônibus | primeira entrada num mundo; cada jogador escolhe um entre nove personagens | a que ele quiser |
+| Thursday | ao descer do ônibus, sobre preto | 42 s |
+| *Five-Thirty* | em seguida: acorda sentado na grama de Larkin | 30 s |
 | *The Last Watch* | na primeira meia-noite, para todos ao mesmo tempo | 36 s |
 
-- Segurar ESPAÇO 1 segundo pula. Pular é de cada um: os outros continuam vendo.
-- Uma vez por jogador; se for cortada no meio volta a aparecer, até 2 vezes.
-- Quem já jogava antes de instalar (mais de 1 minuto no mundo) ou entra depois da primeira noite não vê.
+- Segurar ESPAÇO 1 segundo pula. No ônibus, ESC troca a caminhada por cortes, mas é preciso escolher.
+- Quem já jogava antes de instalar (mais de 1 minuto no mundo) não vê nada disso.
+- Quem entra num mundo que já passou da primeira noite vê o ônibus e o despertar, sem *The Last Watch*.
+- A classe se escolhe só no ônibus, com o nome dela escrito na ficha: Marksman, Medic, Miner, Scavenger e Athlete, com os mesmos
+  bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam logo depois do despertar, na tela de extras.
+- Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos.
+- Dois jogadores podem escolher a mesma pessoa. Quem sai no meio do ônibus o vê de novo; quem sai antes dos pontos volta direto a eles.
+- Mundo antigo: quem já tem classe não é perguntado de novo, e quem jogava sem classe usa a tela de sempre. Se o ônibus não aparece
+  em 20 segundos, a tela de classes também pergunta como sempre.
 
 ## Proteção
 
@@ -20,8 +29,8 @@ Nada do inventário nem do modo de jogo muda; se o jogo fechar no meio, não há
 
 ## Larkin
 
-O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se um bloco
-falta, a cena segue sem ele.
+O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se o mundo tem a parada de
+Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdade como fundo; senão, no cenário.
 
 ## Arquivos
 
@@ -31,7 +40,10 @@ falta, a cena segue sem ele.
 | `startup_scripts/cine_paso.js` | andar sem patinar: `global.cineActor` |
 | `client_scripts/cine_dibujo.js` | malhas, blocos e modelos do pack, desenho pela GPU |
 | `client_scripts/cine_abertura.js` | tela, câmera, som, legendas e *The Last Watch* |
+| `client_scripts/cine_omnibus.js`, `cine_omnibus_guion.js` | ônibus: ficha e teclas; câmera e gestos |
+| `client_scripts/cine_prologo.js`, `cine_despertar.js` | Thursday e *Five-Thirty* |
 | `server_scripts/cine.js` | quando, para quem, relógio e proteção |
+| `server_scripts/cine_omnibus.js`, `cine_larkin.js` | escolha e classe; lugar em Larkin |
 | `assets/kubejs/cine/*_textos.json` | segundo em que cada texto entra e sai |
 | `assets/apocalypse_cine/lang/` | o que os textos dizem |
 
@@ -39,16 +51,15 @@ falta, a cena segue sem ele.
 
 ## Para outros scripts
 
-- `global.cineOcupado(player)`: olha uma cena ou ela está para começar.
+- `global.cineOcupado(player)`: olha uma cena ou ela está para começar. `global.cinePersonaje(player)`: id escolhido ou `''`.
 - `global.cineSolo(player, 'nome')`: pede uma cena de um só jogador; devolve `false` se não existe ou se ele já olha outra.
-- Cena nova: no cliente, `CINE_CENAS.nome = () => roteiro`; no servidor, a duração em `CINES.SOLO.nome`, ou `CINES.LIBRE.nome` se
-  não tira o controle. `/cine <nome>` aparece sozinho.
+- Cena nova: no cliente, `CINE_CENAS.nome = () => roteiro`; no servidor, a duração em `CINES.SOLO`.
 
 ## Comandos (operador)
 
-`/cine opening`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
+`/cine opening`, `/cine bus`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
 
 ## Testes
 
 - `node --test testes/unit/cine.test.js`: regras, câmera, textos, medidas e som, sem abrir o jogo (uns 15 segundos).
-- `testes/integracao/kubejs/server_scripts/zz_int_75_cine.js`: jogadores conectados num servidor de verdade.
+- `testes/integracao/kubejs/server_scripts/zz_int_75_cine.js` e `zz_int_76_onibus.js`: jogadores conectados num servidor de verdade.

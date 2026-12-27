@@ -147,9 +147,22 @@ function clsGrava(player, classe, extras) {
   clsAplica(player)
 }
 
+// O ônibus de abertura (cine_omnibus.js) escolhe a pessoa, e a pessoa já é a classe: esta tela espera por ele e abre direto
+// nos extras. Sem o ônibus, ou para quem já jogava antes dele, pergunta tudo como sempre.
+function clsPersona(player) {
+  var id = global.cinePersonaje ? String(global.cinePersonaje(player)) : ''
+  return id != '' && global.CLASSES.classe(id) != null ? id : ''
+}
+function clsPede(player) {
+  if (global.cineFalta && global.cineFalta(player)) return
+  clsEnvia(player, 'escolher', { modo: 'novo', persona: clsPersona(player) })
+}
+global.clsPergunta = player => { if (clsMemDe(player).pendente) clsPede(player) }
+
 // primeira escolha: devolve null se deu certo ou o motivo
 function clsEscolhe(player, classe, extras) {
   if (clsClasse(player) != '') return 'You already have a class.'
+  if (clsPersona(player) != '' && clsPersona(player) != classe) return 'Unknown class.'
   var erro = clsInvalida(classe, extras, clsTotal(player), true)
   if (erro != null) return erro
   clsGrava(player, classe, extras)
@@ -232,7 +245,7 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
     var a = String(d.getString('a'))
     if (a == 'pronto') {
       clsEnvia(player, 'estado')
-      if (clsMemDe(player).pendente) clsEnvia(player, 'escolher', { modo: 'novo' })
+      if (clsMemDe(player).pendente) clsPede(player)
     } else if (a == 'escolher') {
       var extras = String(d.getString('extras')).split(',').filter(x => x != '')
       var modo = String(d.getString('modo'))
@@ -285,12 +298,14 @@ function clsPendente(player) {
 
 function clsSegura(player, m) {
   if (m.classe != '' || clsClasse(player) != '') { m.pendente = false; return }
+  // durante uma cena quem o segura é cine.js, que o leva a Larkin: depois fica parado ali, e não onde entrou
+  if (global.cineOcupado && global.cineOcupado(player)) { m.lugar = [Number(player.getX()), Number(player.getY()), Number(player.getZ())]; return }
   var p = m.lugar
   if (Number(player.getY()) < p[1]) p[1] = Number(player.getY())
   var dx = Number(player.getX()) - p[0], dy = Number(player.getY()) - p[1], dz = Number(player.getZ()) - p[2]
   if (dx * dx + dz * dz > 0.04 || dy > 0.6) player.teleportTo(p[0], p[1], p[2])
   m.aviso = (m.aviso || 0) + 1
-  if (m.aviso % CLS_CICLO == 0) clsEnvia(player, 'escolher', { modo: 'novo' })
+  if (m.aviso % CLS_CICLO == 0) clsPede(player)
 }
 
 EntityEvents.hurt(event => {
