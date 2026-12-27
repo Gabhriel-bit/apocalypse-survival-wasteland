@@ -41,9 +41,9 @@ def main(argv):
             continue
         shutil.copy2(achado, mods)
         n += 1
-    subs = ('config', 'defaultconfigs', 'kubejs', 'ldlib')
+    subs = ('config', 'defaultconfigs', 'kubejs', 'ldlib', 'patchouli_books')
     if '--sem-limpar' not in argv:
-        for sub in ('config', 'defaultconfigs', 'kubejs'):
+        for sub in ('config', 'defaultconfigs', 'kubejs', 'patchouli_books'):
             shutil.rmtree(os.path.join(srv, sub), ignore_errors=True)
     for sub in subs:
         src = os.path.join(pack, sub)

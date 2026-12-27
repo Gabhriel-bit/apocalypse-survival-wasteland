@@ -88,6 +88,7 @@ function msRender(event) {
     if (link.connected() && !link.allowClientHud()) return // servidor travou o HUD (fair-play)
     MS.mod.setLocalPlayerId(mc.player.getUuid())
     MS.overlay.samplePlayer(mc.player, mc.level, hud, mc.getSingleplayerServer() == null)
+    if (global.CINTURON) return // com o cinto (cinturon.js) a leitura aparece no próprio amuleto
     var g = event.getGuiGraphics()
     g.pose().pushPose()
     try {

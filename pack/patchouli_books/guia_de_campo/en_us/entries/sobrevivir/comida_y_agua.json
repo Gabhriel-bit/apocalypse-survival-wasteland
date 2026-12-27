@@ -1,0 +1,48 @@
+{
+  "name": "Food and Water",
+  "icon": "minecraft:bread",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Thirst will get you before hunger does. Here's how to stay ahead of both.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Raw water and clean water$()$(li)$(l)Raw water$() gives you 3 points of water, and 75% of the time it makes you thirstier.$(li)$(l)Clean water$() gives you 6, and it's always safe."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How to clean it",
+      "text": "$(li)1. $(l)Furnace.$() Put in water bottles, or a full canteen. A blast furnace does it faster.$(br2)$(4)A campfire doesn't work, even though the quest book says it does.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)1. $(l)Water Purifier.$() Wear it in the head slot of your Curios (Alt + G). While it's on, raw water can't make you thirstier.$(li)2. $(l)A Create mixer$() turns water, a glass bottle and Charcoal into clean water, with no work from you."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Find it.$() Kitchens, markets and restaurants still have bottles. See loot by place."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Carry it with you",
+      "text": "Canteen: 10 drinks. Large Canteen: 20. Fill it at any water, then clean the whole thing in a furnace."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What makes you thirsty",
+      "text": "Fighting costs the most, then jumping and running. Heat makes it worse. Drink before a fight, not after."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Food that lasts",
+      "text": "$(li)$(l)First days:$() cans and leftovers from houses. Canned fruit gives you water too.$(li)$(l)After that:$() a small wheat field and bread. Plant it inside your walls."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Watch the season.$() Out of season, crops grow slower. Hover over the seeds to see when they grow best.$(br2)$(2)Don't throw away Rotten Flesh. The pack gives it 13 uses, from leather to fuel, and the last research needs it too.$()"
+    }
+  ]
+}

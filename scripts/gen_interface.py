@@ -1021,6 +1021,8 @@ def main():
     gen_telas_mods.tudo(a.mods)
     import gen_hud_detalhes      # muda avisos, efeitos e barras de chefe por cima do que saiu daqui
     gen_hud_detalhes.tudo()
+    import gen_telas_mochila      # barra, botões, baús, Curios e mochila aberta em lona
+    gen_telas_mochila.tudo()
     print('texturas:', Saida.n, '->', RP)
 
 
