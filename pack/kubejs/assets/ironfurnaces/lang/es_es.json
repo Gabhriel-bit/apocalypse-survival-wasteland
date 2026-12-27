@@ -1,5 +1,4 @@
 {
- "block.ironfurnaces.allthemodium_furnace": "Horno de allthemodium",
  "block.ironfurnaces.copper_furnace": "Horno de cobre",
  "block.ironfurnaces.crystal_furnace": "Horno de cristal",
  "block.ironfurnaces.diamond_furnace": "Horno de diamante",
@@ -7,10 +6,6 @@
  "block.ironfurnaces.gold_furnace": "Horno de oro",
  "block.ironfurnaces.heater": "Transmisor de calor inalámbrico",
  "block.ironfurnaces.iron_furnace": "Horno de hierro",
- "block.ironfurnaces.million_furnace": "Horno arcoíris",
  "block.ironfurnaces.netherite_furnace": "Horno de netherita",
- "block.ironfurnaces.obsidian_furnace": "Horno de obsidiana",
- "block.ironfurnaces.silver_furnace": "Horno de plata",
- "block.ironfurnaces.unobtainium_furnace": "Horno de unobtainium",
- "block.ironfurnaces.vibranium_furnace": "Horno de vibranium"
+ "block.ironfurnaces.obsidian_furnace": "Horno de obsidiana"
 }

@@ -174,7 +174,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   (#209).
 - Em espanhol, o Apotheosis inteiro: prefixos do saque, gemas, raridades, mesas e o aviso de chefe por perto (521 textos). Em espanhol e
   português, os botões das telas do FTB, como o "Fechar" dos prêmios.
-- Todo bloco tem nome em espanhol e em português: 438 nomes em espanhol e 1.445 em português que apareciam em inglês, de concretos, canos,
+- Mais blocos com nome em espanhol e em português: 333 nomes em espanhol e 1.245 em português que apareciam em inglês, de canos,
   minérios e máquinas do TFMG a blocos reforçados do SecurityCraft, estradas, canhões e fornalhas. Os 46 blocos próprios de cada
   lugar e as manchas do chão, que mostravam o código ("Place Mine", "Ground Coal Thin"), têm nome nos três idiomas.
 

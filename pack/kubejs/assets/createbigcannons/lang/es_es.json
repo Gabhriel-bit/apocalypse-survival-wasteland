@@ -1,10 +1,8 @@
 {
  "block.createbigcannons.autocannon_ammo_container": "Caja de munición de cañón automático",
- "block.createbigcannons.bronze_block": "Bloque de bronce",
  "block.createbigcannons.cannon_mount_extension": "Extensión de la montura del cañón",
  "block.createbigcannons.creative_autocannon_ammo_container": "Caja de munición de cañón automático creativa",
  "block.createbigcannons.drop_mortar_shell": "Granada de mortero",
  "block.createbigcannons.fixed_cannon_mount": "Montura fija del cañón",
- "block.createbigcannons.steel_block": "Bloque de acero",
  "block.createbigcannons.wrought_iron_drop_mortar_end": "Base de mortero de hierro forjado"
 }
