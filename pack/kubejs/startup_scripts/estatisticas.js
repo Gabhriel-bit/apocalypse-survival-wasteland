@@ -146,7 +146,7 @@ function estBotaoInit(event) {
     }
     var b = new J.ImageButton(tela.getGuiLeft() + EST_BOTAO_LIVRO, tela.getGuiTop() + 61, 20, 18, 0, 0, 18,
       new J.RL('kubejs:textures/gui/estatisticas_icones.png'), 128, 64, () => { if (global.estatAbrir) global.estatAbrir() })
-    b.setTooltip(J.Tooltip.create(Text.of(global.ESTATISTICAS.TITULO)))
+    b.setTooltip(J.Tooltip.create(global.atalhoDica('stats')))
     event.addListener(b)
     EST_BOTAO.tela = tela
     EST_BOTAO.botao = b

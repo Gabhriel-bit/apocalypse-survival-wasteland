@@ -88,9 +88,9 @@ describe('las marcas y los edificios del pack', () => {
 // global.histLugar, sacada del archivo del juego y con lo mínimo alrededor
 function lugares(VD, guardado) {
   const f = path.join(H.raiz, 'pack/kubejs/server_scripts/historia_mundo.js')
-  const m = /^global\.histLugar = [\s\S]*?^}$/m.exec(fs.readFileSync(f, 'utf8')), g = guardado || {}
+  const m = /^function hwListo[\s\S]*?^function hwViejas/m.exec(fs.readFileSync(f, 'utf8')), g = guardado || {}
   const s = { HW: { luz: {} }, HWM: H, VD, Number, Math, String, console: { warn() {} }, hwLee: (_, k) => g[k] || '', hwGuarda: (_, k, v) => { g[k] = v }, lzLab: () => [5000, 6000] }
-  s.global = s; vm.createContext(s); vm.runInContext(m[0], s)
+  s.global = s; vm.createContext(s); vm.runInContext(m[0] + '(){}', s)
   return { de: id => { const r = s.histLugar({ overworld: () => ({ getSharedSpawnPos: () => ({ getX: () => 0, getZ: () => 0 }) }) }, id); return r && JSON.parse(JSON.stringify(r)) }, g }
 }
 const aceria = fs => ({ r: { lugares: [{ id: 'aceria', x: 56, z: 24, f: ['apocalypse:aceria', 0, 0], fs }] } })
