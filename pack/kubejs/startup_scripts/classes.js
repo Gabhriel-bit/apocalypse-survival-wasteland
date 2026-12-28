@@ -1,6 +1,6 @@
 // Apocalypse Survival - Classes do jogador (26.12.7.0): definições, itens e eventos do Forge. Guia: docs/CLASSES.md.
 //
-// Cinco classes (bônus fixos e itens iniciais), 15 extras comprados com pontos de atributo e o preço dos pontos.
+// Nove classes (bônus fixos e itens iniciais), 15 extras comprados com pontos de atributo e o preço dos pontos.
 // Partes:
 //   - este arquivo: as listas (global.CLASSES, usadas pelo servidor e pela tela), o pé de cabra, o Retraining Manual e
 //     os eventos que só existem no startup (queda, XP, drops, alvo dos mobs, tiro);
@@ -14,7 +14,7 @@
 //
 // Atributo: [número do UUID, atributo, operação, valor]. O UUID é fixo por linha (CLS_UUID + número), então aplicar de
 // novo troca o modificador em vez de somar. Nunca reaproveite um número: mundos salvos guardam o do +2 corações.
-// Operações: 'soma' (ADDITION), 'vezes' (MULTIPLY_TOTAL).
+// Operações: 'soma' (ADDITION), 'vezes' (MULTIPLY_TOTAL). Um quinto valor é a condição: 'machado' = só com um machado na mão.
 // Dentro de funções chamadas várias vezes é var, não const/let (Rhino).
 
 global.CLASSES = {
@@ -50,7 +50,27 @@ global.CLASSES = {
       bonus: ['20% extra chest item', '10% double drops', '+10% experience'],
       attrs: [[12, 'attributeslib:experience_gained', 'soma', 0.10]],
       kit: [['sophisticatedbackpacks:backpack', 1], ['minecraft:stone_axe', 1], ['kubejs:crowbar', 1], ['minecraft:torch', 8],
-        ['minecraft:bread', 4]] }
+        ['minecraft:bread', 4]] },
+    { id: 'ex_con', nome: 'Ex-Con', papel: 'Settles it up close',
+      bonus: ['+20% melee damage', '25% less melee wear', '+15% knockback resist'],
+      attrs: [[13, 'minecraft:generic.attack_damage', 'vezes', 0.20], [14, 'minecraft:generic.knockback_resistance', 'soma', 0.15]],
+      kit: [['kubejs:crowbar', 1], ['minecraft:leather_chestplate', 1], ['legendarysurvivaloverhaul:bandage', 2], ['minecraft:torch', 8],
+        ['minecraft:bread', 4]] },
+    { id: 'carpenter', nome: 'Carpenter', papel: 'Knows what holds',
+      bonus: ['+30% wood chopping', '2x wood from furniture', '+10% axe attack speed'],
+      attrs: [[15, 'minecraft:generic.attack_speed', 'vezes', 0.10, 'machado']],
+      kit: [['minecraft:iron_axe', 1], ['just_barricades:oak_barricade', 8], ['minecraft:torch', 8], ['minecraft:bread', 4]] },
+    { id: 'electrician', nome: 'Electrician', papel: 'Keeps the lights on',
+      bonus: ['-50% shock, fire damage', '20% extra parts', '+1 block reach'],
+      attrs: [[16, 'forge:block_reach', 'soma', 1]],
+      kit: [['minecraft:stone_sword', 1], ['tfmg:screwdriver', 1], ['createaddition:copper_spool', 1], ['minecraft:lantern', 2],
+        ['minecraft:bread', 4]] },
+    { id: 'diner_cook', nome: 'Diner Cook', papel: 'Makes every meal count',
+      bonus: ['+20% food value', '20% less thirst', '+1 heart'],
+      attrs: [[17, 'minecraft:generic.max_health', 'soma', 2]],
+      kit: [['minecraft:stone_sword', 1], ['minecraft:smoker', 1],
+        ['legendarysurvivaloverhaul:canteen', 1, '{"legendarysurvivaloverhaul:HydrationPurity":"purified","legendarysurvivaloverhaul:HydrationCapacity":10}'],
+        ['minecraft:torch', 8], ['minecraft:bread', 8]] }
   ],
   EXTRAS: [
     { id: 'critical_eye', nome: 'Critical Eye', custo: 2, texto: '+15% critical hit chance, with bullets and melee weapons.',
@@ -83,6 +103,11 @@ global.CLASSES = {
   ],
   // valores dos bônus com lógica própria (server_scripts/classes.js e eventos abaixo)
   QUEDA: 0.5, MINERIO: 0.10, BAU: 0.20, DOBRO: 0.10, FOME: 0.20, SEDE: 0.20, RUIDO: 0.20, DESGASTE: 0.25,
+  CORTE: 0.30, MADEIRA: 2, PECA: 0.20, COMIDA: 0.20, CHOQUE_FOGO: 0.5,
+  // o que conta como madeira e como peça no que um móvel larga (tabelas em server_scripts/desarme_datos.js)
+  MADEIRAS: ['minecraft:oak_planks', 'minecraft:stick'],
+  PECAS: ['create:iron_sheet', 'create:electron_tube', 'createaddition:copper_wire', 'immersiveengineering:component_iron', 'voidlessframework:spring',
+    'tfmg:rubber_sheet', 'kubejs:pneu_usado', 'minecraft:iron_nugget'],
   // itens do preço de um ponto, na ordem dos espaços da tela de atributos
   PRECO_ITENS: [['minecraft:diamond', 'Diamond'], ['kubejs:nucleo_mutante', 'Mutant Core'],
     ['mekanism:advanced_control_circuit', 'Advanced Control Circuit']]
@@ -140,11 +165,17 @@ global.clsEh = (player, classe) => {
 
 const CLS_ST = {
   erros: {},
+  tags: {},
   xp: null,
   attr: () => {
     if (CLS_ST.xp == null) CLS_ST.xp = Java.loadClass('net.minecraftforge.registries.ForgeRegistries').ATTRIBUTES.getValue(CLS_RL('attributeslib:experience_gained'))
     return CLS_ST.xp
   }
+}
+// etiqueta de bloco ou de tipo de dano, guardada
+function clsTag(registro, id) {
+  if (!CLS_ST.tags[id]) CLS_ST.tags[id] = Java.loadClass('net.minecraft.tags.TagKey').create(Java.loadClass('net.minecraft.core.registries.Registries')[registro], CLS_RL(id))
+  return CLS_ST.tags[id]
 }
 function CLS_RL(id) { return new (Java.loadClass('net.minecraft.resources.ResourceLocation'))(id) }
 function clsStErro(onde, e) {
@@ -162,6 +193,26 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingFallEvent', ev
     if (clsEhJogador(p) && global.clsEh(p, 'athlete')) event.setDamageMultiplier(event.getDamageMultiplier() * global.CLASSES.QUEDA)
   } catch (e) { clsStErro('queda', e) }
 })
+
+// Electrician: metade do dano de choque e de fogo. Quais são: data/apocalypse/tags/damage_type/shock_and_fire.json
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', event => {
+  try {
+    var p = event.getEntity()
+    if (clsEhJogador(p) && global.clsEh(p, 'electrician') && event.getSource().is(clsTag('DAMAGE_TYPE', 'apocalypse:shock_and_fire'))) event.setAmount(event.getAmount() * global.CLASSES.CHOQUE_FOGO)
+  } catch (e) { clsStErro('choque e fogo', e) }
+})
+
+// Carpenter: corta mais rápido tudo que é de machado, com ou sem machado. Roda nos dois lados: quem quebra é o cliente e o servidor
+// confere. Por último (LOWEST): o Tree Harvester refaz a velocidade a partir da original e apagaria o bônus justo ao derrubar árvore.
+global.clsCorte = event => {
+  try {
+    var p = event.getEntity()
+    if (p.level.isClientSide() ? global.CLS_CLI.classe != 'carpenter' : !global.clsEh(p, 'carpenter')) return
+    if (event.getState().is(clsTag('BLOCK', 'minecraft:mineable/axe'))) event.setNewSpeed(event.getNewSpeed() * (1 + global.CLASSES.CORTE))
+  } catch (e) { clsStErro('corte de madeira', e) }
+}
+Java.loadClass('net.minecraftforge.common.MinecraftForge').EVENT_BUS.addListener(Java.loadClass('net.minecraftforge.eventbus.api.EventPriority').LOWEST, false,
+  Java.loadClass('net.minecraftforge.event.entity.player.PlayerEvent$BreakSpeed'), event => global.clsCorte(event))
 
 // Scavenger: o Apothic Attributes corta a fração (5 XP x 1,1 = 5), então o bônus nunca apareceria num zumbi comum.
 // A fração cortada fica guardada e vira 1 ponto quando completa.

@@ -75,6 +75,9 @@
   }
   // a ferramenta gasta conforme o tempo: um ponto a cada dois segundos
   function gasta(p, ticks) { if (p.mainHandItem.isDamageableItem()) p.damageHeldItem('main_hand', Math.max(1, Math.round(ticks / 40))) }
+  // Carpenter e Electrician (classes.js). Antes de regVacia, que apaga a marca de quem pôs
+  function posto(b) { return regEhDeJogador(b.level, b.x, b.y, b.z, String(b.id)) }
+  function rende(p, deJogador, l) { return global.clsMovel ? global.clsMovel(p, deJogador, l, () => Math.random()) : l }
   function solta(b, l) { l.forEach(q => b.popItem(Item.of(q[0], q[1]))) }
 
   // som da ferramenta: vem em outra PR
@@ -98,12 +101,12 @@
     DES.termina(p, b, o)
   }
   DES.termina = (p, b, o) => {
-    var d = D.DA[o.resto], dono = regGuarda(p.server).contains('p' + regChave(b.level, b.x, b.y, b.z)), id = String(b.id)
+    var d = D.DA[o.resto], dono = regGuarda(p.server).contains('p' + regChave(b.level, b.x, b.y, b.z)), id = String(b.id), deJogador = posto(b)
     regRuido(p, b.x, b.y, b.z, o.ruido); mano(o); regVacia(b, p.server, p)
     gasta(p, o.total)
     p.displayClientMessage(Text.of(''), true)
     if (o.leva) { b.set('minecraft:air'); return b.popItem(Item.of(DES.original(id))) }
-    solta(b, DES.tira(DES.da(id, o.resto), () => Math.random(), D.NIVEL[DES.nivel(p, d.of)].mas))
+    solta(b, rende(p, deJogador, DES.tira(DES.da(id, o.resto), () => Math.random(), D.NIVEL[DES.nivel(p, d.of)].mas)))
     DES.deja(b, o.resto, o.ruido)
     // cada tipo de coisa conta uma vez: repetir não ensina nada
     var v = p.persistentData.getCompound('desarmado')
@@ -133,8 +136,8 @@
   }
   // A quebra do jogo é cancelada: assim o móvel do mod não cai inteiro, serve qualquer ferramenta e fica o resto
   DES.golpe = (p, b, resto) => {
-    var id = String(b.id)
-    regVacia(b, p.server, p); solta(b, DES.tira(D.DA[resto].golpe, () => Math.random(), 0))
+    var id = String(b.id), deJogador = posto(b)
+    regVacia(b, p.server, p); solta(b, rende(p, deJogador, DES.tira(D.DA[resto].golpe, () => Math.random(), 0)))
     DES.deja(b, resto, 'alto'); regRuido(p, b.x, b.y, b.z, 'alto')
     if (RO.MATERIAL[resto] == 'vidrio' && p.mainHandItem.isEmpty() && Math.random() < 0.35) { p.attack(2); p.displayClientMessage(tx('cut').red(), true) }
     else gasta(p, 40)
