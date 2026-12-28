@@ -3,7 +3,7 @@
  "fuentes": {
   "vaso": "Solo 412WN: 3 1/2 x 4 2/5 pulgadas, https://www.webstaurantstore.com/dart-solo-412wn-2050-12-oz-white-poly-paper-hot-cup-case/760412W.html",
   "reloj": "Reloj de bolsillo talle 16, caja de 49 a 50 mm, https://kenrockwell.com/watches/pocket-watch-sizes.htm",
-  "gancho": "Gancho de fardo de 11 x 4,5 pulgadas, https://www.farmandfleet.com/products/184577-speeco-hay-hook.html",
+  "martillo": "Martillo de herrero Stanley 56-003 de 2 lb: 14 pulgadas de largo, cabeza de 5 1/8 x 1 25/64, https://stanleytools.ca/product/56-003/stanley-fatmax-2-lb-anti-vibe-blacksmith-hammer",
   "bolsa20": "Bolsa de papel de 20 lb: 8 1/4 x 5 1/4 x 16 1/8 pulgadas, https://www.packagingsource.com/bag-size-guide",
   "bolsa6": "Bolsa de papel 1/6 barrel: 11 x 6 x 17 pulgadas, https://www.packagingsource.com/bag-size-guide",
   "metro": "Metro plegable Lufkin X46, 5/8 de pulgada de ancho, https://www.homedepot.com/p/Crescent-Lufkin-6-ft-Folding-Rule-X46SL/100146765 (largo del tramo: 20 cm, estimado; la ficha no lo da)",
@@ -16,7 +16,7 @@
  "objetos": [
   {"de": "marksman", "n": 1, "que": "vaso de cafe", "real": [11.2, 8.9, 8.9], "fuente": "vaso"},
   {"de": "medic", "n": 0, "que": "reloj prendido", "real": [8, 5, 1.5], "fuente": "reloj"},
-  {"de": "miner", "n": 0, "que": "gancho", "real": [27.9, 11.4, 4], "fuente": "gancho"},
+  {"de": "miner", "n": 0, "que": "martillo", "real": [35.6, 13, 3.5], "fuente": "martillo"},
   {"de": "ex_con", "n": 0, "que": "bolsa de pertenencias, doblada", "real": [30, 21, 13.3], "fuente": "bolsa20"},
   {"de": "carpenter", "n": 0, "que": "tramo del metro", "real": [20, 1.6, 0.4], "fuente": "metro"},
   {"de": "carpenter", "n": 4, "que": "lapiz", "real": [17.8, 1.6, 1.0], "fuente": "lapiz"},
