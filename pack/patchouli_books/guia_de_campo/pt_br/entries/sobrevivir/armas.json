@@ -1,0 +1,44 @@
+{
+  "name": "Armas de fogo",
+  "icon": "minecraft:iron_sword",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Uma arma mata rápido e chama todos os que estão por perto. Aprenda a usar antes de precisar.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "As teclas",
+      "text": "$(li)$(l)Botão esquerdo$() atira e $(l)botão direito$() mira.$(li)$(l)R$() recarrega.$(li)$(l)G$() troca entre tiro a tiro e automático, se a arma tiver os dois.$(li)$(l)V$() bate com a arma sem gastar munição."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Onde atirar",
+      "text": "$(li)$(l)A cabeça$() mata antes.$(li)$(l)Uma perna$() deixa ele mais lento.$(li)$(l)Um braço$() faz ele bater mais fraco.$(br2)Um tiro sem silenciador se ouve a 64 blocos. Mais em $(l:patchouli:sobrevivir/ruido_y_luz)Barulho e luz$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Acessórios",
+      "text": "$(li)1. $(l)Fabrique$() na Mesa de Armeiro, ou procure por aí.$(li)2. $(l)Com a arma na mão, aperte Z.$()$(li)3. $(l)Escolha um espaço$() e o acessório que você carrega. Cada arma só mostra o que serve nela."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Bocal:$() um silenciador reduz o barulho pra 16 blocos.$(li)$(l)Mira:$() ajuda a mirar de longe.$(li)$(l)Empunhadura e coronha:$() mudam o coice da arma.$(li)$(l)Pente estendido:$() mais tiros antes de recarregar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ela se gasta",
+      "text": "Cada tiro gasta a arma. Uma arma gasta dá menos dano e pode emperrar.$(li)$(l)Emperrou?$() Ela para de atirar. Aperte H pra destravar.$(li)$(l)Faça isso protegido:$() demora um pouco."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Conserte numa bigorna.$() As pistolas usam lingotes de cobre. Quase todas as outras, lingotes de ferro. Custa um pouco de experiência.$(li)$(l)Os acessórios também se gastam,$() e se consertam do mesmo jeito."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Confira a arma antes de uma noite de horda: consertada, carregada e com munição de sobra com você.$()"
+    }
+  ]
+}

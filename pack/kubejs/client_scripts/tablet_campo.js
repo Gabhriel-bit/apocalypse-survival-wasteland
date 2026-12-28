@@ -3,8 +3,10 @@
 // abre aquele mapa: o tablet não desenha outro.
 
 const $TabQuests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile')
+const $TabEnvia = Java.loadClass('dev.ftb.mods.ftbquests.net.SubmitTaskMessage')
+const $TabPremios = Java.loadClass('dev.ftb.mods.ftbquests.net.ClaimAllRewardsMessage')
 const $TabLingua = Java.loadClass('net.minecraft.locale.Language')
-const TBC = { d: null, aba: 'now', pedido: 0, ato: -1 }
+const TBC = { d: null, aba: 'now', pedido: 0, ato: -1, tq: {}, marcou: {}, premio: 0, premioN: -1 }
 const TBC_G = { w: 380, h: 228, x: 92, y: 32, lw: 272 }
 const TBC_ABAS = ['now', 'story', 'crew']
 
@@ -26,19 +28,36 @@ function tbcAtual(d) {
   return d.atos.length - 1
 }
 
-// títulos das tarefas do objetivo, como o livro os mostra; procura uma vez por objetivo
+// títulos das tarefas do objetivo, como o livro os mostra; procura uma vez por objetivo. TBC.tq guarda as tarefas, para marcar
 function tbcTitulos(o) {
   if (TBC.tid == o.id) return TBC.tt
-  var tt = {}, achou = false
+  var tt = {}, tq = {}, achou = false
   try {
     if ($TabQuests.INSTANCE) $TabQuests.INSTANCE.forAllQuests(q => {
       if (String(q.getCodeString()) != o.id) return
       achou = true
-      q.getTasks().forEach(t => { tt[String(t.getCodeString())] = String(t.getTitle().getString()) })
+      q.getTasks().forEach(t => { tt[String(t.getCodeString())] = String(t.getTitle().getString()); tq[String(t.getCodeString())] = t })
     })
   } catch (e) { aptErro('titulos', e) }
-  if (achou) { TBC.tid = o.id; TBC.tt = tt }
+  if (achou) { TBC.tid = o.id; TBC.tt = tt; TBC.tq = tq }
   return tt
+}
+
+// tarefa de marcar: o mesmo pacote que o botão do livro manda. Quem confere se dá para concluir é o servidor do FTB Quests
+function tbcMarca(id) {
+  if (!TBC.tq[id] || TBC.marcou[id] > Date.now() - 2000) return
+  TBC.marcou[id] = Date.now()
+  new $TabEnvia(TBC.tq[id].id).sendToServer()
+  TBC.pedido = 0      // pede os dados de novo já
+}
+
+// prêmios: o mesmo pacote do botão "pegar tudo" do livro. Se um clique não baixou a conta, o seguinte abre o livro
+function tbcPremios(n) {
+  if (TBC.premio > Date.now() - 2000) return
+  if (TBC.premioN == n) { TBC.premioN = -1; $TabQuests.openGui(); return }
+  TBC.premio = Date.now(); TBC.premioN = n
+  new $TabPremios().sendToServer()
+  TBC.pedido = 0
 }
 
 function tbcAgora(g, x, y, d) {
@@ -66,6 +85,7 @@ function tbcAgora(g, x, y, d) {
   o.tarefas.forEach(t => {
     if (ty > y + 124) return
     var ok = t.tem >= t.max
+    if (t.marca && !ok) { aptBotao(g, tt[t.id] || t.t, x, ty, 132, 18, TBC.tq[t.id] != undefined, () => { tbcMarca(t.id) }); ty += 23; return }
     aptMarco(g, x, ty, 8, 8, ok ? APT_COR.verde : APT_COR.linha)
     if (ok) aptRet(g, x + 2, ty + 2, 4, 4, APT_COR.verde)
     aptTxt(g, aptCabe(tt[t.id] || t.t, w - 70), x + 13, ty, ok ? APT_COR.fraco : APT_COR.osso)
@@ -74,7 +94,8 @@ function tbcAgora(g, x, y, d) {
   })
   var a = d.atos[tbcAtual(d)]
   aptBotao(g, aptT('tablet.now.livro'), x, y + 142, 132, 18, true, () => { $TabQuests.openGui() })
-  if (d.premios > 0) aptTxt(g, aptT(d.premios == 1 ? 'tablet.now.premio1' : 'tablet.now.premios', d.premios), x + 142, y + 147, APT_COR.verde)
+  if (d.premios > 0) aptBotao(g, aptT(d.premios == 1 ? 'tablet.now.premio1' : 'tablet.now.premios', d.premios), x + 140, y + 142, 132, 18, true, () => { tbcPremios(d.premios) })
+  else TBC.premioN = -1
   aptTxt(g, aptCabe(aptT('tablet.now.capitulo', a.n, a.nome), w - 40), x, y + 167, APT_COR.fraco)
   aptTxtDir(g, a.feitas + '/' + a.total, x + w, y + 167, APT_COR.fraco)
   aptBarra(g, x, y + 178, w, 5, a.total ? a.feitas / a.total : 0, APT_COR.ambar)

@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/azul"},"transform":{"origin":"corner","translation":[0.064,0.05,0.1],"scale":[0.872,0.9,0.9]},"children":{"a":{"parent":"apocalypse:block/searched/corkboard"}}}

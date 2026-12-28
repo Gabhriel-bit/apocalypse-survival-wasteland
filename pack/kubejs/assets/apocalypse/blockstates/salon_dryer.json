@@ -1,0 +1,1 @@
+{"variants":{"facing=south":{"model":"apocalypse:block/salon_dryer"},"facing=west":{"model":"apocalypse:block/salon_dryer","y":90},"facing=north":{"model":"apocalypse:block/salon_dryer","y":180},"facing=east":{"model":"apocalypse:block/salon_dryer","y":270}}}

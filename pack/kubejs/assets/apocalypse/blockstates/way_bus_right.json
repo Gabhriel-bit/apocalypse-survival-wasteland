@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "apocalypse:block/way_bus_right",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "apocalypse:block/way_bus_right",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "apocalypse:block/way_bus_right",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "apocalypse:block/way_bus_right",
+   "y": 270
+  }
+ }
+}

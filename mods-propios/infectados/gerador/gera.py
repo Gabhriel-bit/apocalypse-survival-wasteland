@@ -13,7 +13,7 @@ AQUI = pathlib.Path(__file__).resolve().parent; MOD = AQUI.parent; SAIDA = MOD /
 sys.path.insert(0, str(AQUI))
 PIXELS, PIXELS_ESPECIAIS = 16, 32          # pixels da textura por bloco; 16 é o do jogador
 # O png é conferido pelos pixels: a compressão do arquivo muda com a versão do Pillow
-ESPERADO = {'infectados.bin': 'e55cf4286ca5502e3da20126ccbdf7c05ebc3fcc5856017074ca82461ca82caa', 'pixels de infectados.png': '94f339c7e75bd73c9d8b11579ade6e4080ada049adde974df58eff42e9e20b29'}
+ESPERADO = {'infectados.bin': 'd03f42b7233357197e3c6018e85360ded0cccbf741cbbae82bbf2efcd5aafb38', 'pixels de infectados.png': '94f339c7e75bd73c9d8b11579ade6e4080ada049adde974df58eff42e9e20b29'}
 
 
 def confere():

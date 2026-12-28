@@ -44,3 +44,12 @@ test('o escudo pesado não tem peças que brilham', () => {
   const j = JSON.parse(fs.readFileSync(path.join(pasta('kubejs'), 'models/item/shield/heavy.json')))
   j.elements.forEach(e => assert.ok(!e.forge_data || !e.forge_data.block_light, JSON.stringify(e.forge_data)))
 })
+test('o escudo do inventário recebe o desenho, uma vez; o evento só traz uma cópia', () => {
+  const novo = (id, nbt) => ({ id, nbt, getId() { return this.id }, getOrCreateTag() { this.nbt = this.nbt || {}; const n = this.nbt; return { contains: k => k in n, putInt: (k, v) => { n[k] = v } } }, copy() { return novo(this.id, this.nbt && { ...this.nbt }) } })
+  let ouve = null; vm.runInNewContext(lee('kubejs/server_scripts/escudos.js'), { Math, String, PlayerEvents: { inventoryChanged: (id, f) => { assert.equal(id, 'minecraft:shield'); ouve = f } } })
+  const itens = [novo('minecraft:dirt'), novo('minecraft:shield'), novo('minecraft:shield', { CustomModelData: 2, Damage: 7 }), novo('mekanismtools:steel_shield')]
+  const evento = () => ouve({ item: itens[1].copy(), slot: 37, player: { getInventory: () => ({ getContainerSize: () => itens.length, getItem: i => itens[i] }) } })
+  evento(); const n = itens[1].nbt.CustomModelData; assert.ok(n >= 1 && n <= 3, 'tem ' + n)
+  for (let i = 0; i < 20; i++) evento(); assert.equal(itens[1].nbt.CustomModelData, n, 'não troca depois')
+  assert.deepEqual(itens[2].nbt, { CustomModelData: 2, Damage: 7 }); assert.equal(itens[0].nbt, undefined); assert.equal(itens[3].nbt, undefined)
+})

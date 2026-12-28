@@ -150,8 +150,8 @@ function tmsFake(m, rt, i) {
   if (f.fp && f.fp.getLevel() == lvl) return f.fp
   var p = m.getPos()
   var dim = String(lvl.getDimension())
-  var h = 0
-  for (var k = 0; k < dim.length; k++) h = (h * 31 + dim.charCodeAt(k)) & 0x3fff
+  var h = 0   // fica 0 na superfície: é a identidade que as torres já postas sempre tiveram
+  if (dim != 'minecraft:overworld') for (var k = 0; k < dim.length; k++) h = (h * 31 + dim.codePointAt(k)) & 0x3fff
   var uuid = $TUUID.fromString(tmsHex(p.getX(), 8) + '-' + tmsHex(p.getY(), 4) + '-4' + tmsHex(i, 3) + '-' +
     tmsHex(0x8000 | h, 4) + '-7e44' + tmsHex(p.getZ(), 8))
   f.fp = $TFakeFactory.get(lvl, new $TGameProfile(uuid, TMS.FAKE_NOME))
@@ -977,7 +977,7 @@ global.torreTexto = function (m, chave) {
     if (!d) return ''
     if (d.tipo == 'ia') return '§dOn'
     if (d.tipo == 'alcance') return '§b' + (TMS.ALCANCE_BASE + d.alcance) + ' m'
-    if (d.tipo == 'eficiencia') return '§a-' + Math.round(d.economia * 100) + '%%'
+    if (d.tipo == 'eficiencia') return '§a-' + Math.round(d.economia * 100) + '%'
     if (d.tipo == 'reparo') return rt.reparo == 2 ? '§6Fixing' : rt.reparo == 3 ? '§cNo FE' : '§7Idle'
     return ''
   }
@@ -994,9 +994,8 @@ global.torreTexto = function (m, chave) {
   }
   if (chave == 'energia') {
     var en = m.getTraitByName('energy').storage
-    // %% porque o LDLib passa o texto do LabelWidget por String.format ("Format error" com um % sozinho)
     return '§e⚡ §f' + tmsK(en.getEnergyStored()) + '§7/' + tmsK(en.getMaxEnergyStored()) + ' FE §8· §7-' + tmsNum(rt.feT) + ' FE/t' +
-      (rt.upg && rt.upg.economia > 0 ? ' §8· saves ' + Math.round(rt.upg.economia * 100) + '%%' : '')
+      (rt.upg && rt.upg.economia > 0 ? ' §8· saves ' + Math.round(rt.upg.economia * 100) + '%' : '')
   }
   var fi = Number(chave.charAt(1))
   var fc = rt.faces[fi]

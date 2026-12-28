@@ -27,6 +27,13 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   mundo antigo sem classe escolhe e volta para onde estava (#163).
 - As pessoas da história passam de uma pose a outra sem saltos, não se assustam com quem está de pé e fogem de qualquer monstro,
   não só de zumbis (#130, #134).
+- Os lugares da história são prédios de verdade, com interior mobiliado, no lugar das ruínas provisórias: o Museu do Rádio de
+  Vandermark (atos 3 e 8), o porto de Cutler's Landing (ato 4), o aeródromo Tamarack (ato 5) e a prisão de Cinder Gap (ato
+  6). As pessoas e as pistas ficam dentro deles. Em mundo antigo, só onde ninguém passou (#141, #146, #173, #202, #208).
+- Três missões secundárias novas: *Joan and the Drones* (ato 4 ao 9), *The Last Trip* (ato 4), com uma ilha de barcaças no
+  rio, e *Twelve Names*, na mina No. 9 (#192, #194, #195, #200).
+- Ao acordar na parada de Larkin a vista fica livre, e não mais num tronco debaixo de uma árvore. Quem chega depois não
+  acorda em cima de outra pessoa (#214, #227).
 
 ### Mundo e mapa
 - Mundo novo: o vale Harrow Basin, com estradas, a cidade de Larkin, placas e som por lugar. Explosões e meteoritos ao acaso
@@ -61,6 +68,31 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   uma torre de rádio só (#144).
 - A beira das estradas muda com a região: horta em Larkin, escória em Vandermark, lama em Landing, carvão em Cinder Gap. Os postos
   do exército têm placas próprias. Só em terreno novo (#136).
+- Um trem de carga parado na via, antes de Vandermark: locomotiva, dez vagões para revistar e o bilhete do maquinista na
+  cabine (#138, #151).
+- O porto aparece em quase todos os mundos, na margem mais próxima, e o rio chega até o cais. Só em mundo novo (#176, #237).
+- A rota de evacuação sobe e desce por rampas dentro das cidades, sem degraus altos, e a entrada dos prédios marcados fica no
+  nível da rua. Só em mundo novo (#201).
+- Da praça de Larkin até a parada de ônibus sempre dá para ir a pé pela avenida, com seis cartazes que mostram o caminho. Só
+  em mundo novo (#231).
+- Postes com fio e árvores secas com modelo próprio no lugar das cercas de madeira, nas ruas e nos prédios. As casas e lojas
+  comuns têm paredes diferentes em cada região. Só em terreno novo (#139, #162).
+- Também há achados nas estradas de terra: viajantes, covas, fogueiras e acampamentos. Só em mundo novo (#158).
+- **As cinco cidades têm prédios próprios** no lugar de casas e lojas repetidas: fazenda, viveiro, serraria e ferragens em
+  Larkin; fundição, subestação e ferro-velho em Vandermark; motel e casa flutuante em Cutler's Landing; trailer e refúgio em
+  Cinder Gap; funerária e mansão em Stonebrook; e quarteirões de casas diferentes em cada uma. Só em mundo novo (#223, #230,
+  #235, #240, #242).
+- Cinco lugares novos em Cinder Gap: uma pedreira que se desce a pé, uma loja de armas, o correio com a torre do relógio, a
+  estação de tratamento de água e um acampamento do exército. Só em mundo novo (#243, #249).
+- O aeródromo do ato 5 e a prisão agora têm lugar em todos os mundos. O aeródromo faltava em um de cada cinco. Só em mundo
+  novo (#244).
+- Ao renascer, um aviso diz a que distância e em que direção ficaram as suas coisas, e o lugar aparece no mapa de papel. A
+  tecla do cinto (N) mostra o aviso de novo (#206).
+- **Quarenta e nove lugares guardam um papel que alguém deixou**: cartas, avisos e cadernos, dentro de um móvel do prédio.
+  Cada um sai uma vez por mundo (#261).
+- Postes, colunas, mastros e pernas de mesa são postes de verdade, e não mais cercas, muros e grades. Só onde ninguém passou
+  (#262).
+- O gramado das filas da parada de Larkin parece pisado, em vez de um quadrado de terra por pessoa. Só em mundo novo (#278).
 
 ### Saque
 - Móveis, carros e corpos podem ser revistados, e o que sai depende do lugar e do cômodo (#84).
@@ -72,6 +104,14 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Baús de minas, aldeias, naufrágios e outras estruturas do Minecraft dão coisa de sobrevivente, e não mais sela, esmeralda ou livro
   encantado. Barris e baús vazios do mapa podem ter uma coisa pequena (#121).
 - O Eternal Heart sai em 10 de cada 100 baús da cabana abandonada; antes saía em todos (#125).
+- **Todo móvel do mapa rende material** depois de revistado. Com a ferramenta certa ele se desmonta com calma; no golpe
+  quebra na hora, com muito barulho e pouco material. Agachado com a ferramenta, você leva o móvel inteiro. Os outros
+  jogadores veem o movimento de cada ferramenta (#99, #127).
+- Carros, motos, contêineres e móveis grandes se revistam por qualquer lado (#211).
+- Mais 36 móveis mostram que já foram revistados, e um móvel já revistado não dá saque outra vez ao atualizar o pack (#149,
+  #150).
+- A mina, o museu, o porto, a prisão e o aeródromo têm saque próprio (#175).
+- O vaso sanitário das casas às vezes tem água suja. O total de bebida por casa não sobe (#145).
 
 ### Armas e ferramentas
 - **26 armas repetidas ou fora de lugar saíram das receitas e do JEI.** Quem já tem uma fica com ela. A AK SOPMOD agora é feita a
@@ -79,6 +119,9 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Três ferramentas novas: fita adesiva, extintor de mão e regador (#110).
 - Onze ferramentas e espadas do Minecraft com modelo 3D moderno: machado de bombeiro, facão, picareta de obra. Nome, dano e
   receita iguais (#120).
+- A pistola com que o Marksman começa vem carregada, com 17 balas (#271).
+- Cortar uma árvore com machado agora se nota: lascas e um estalo a cada avanço, e um aviso, uma vez só, de que cai a árvore inteira.
+  O tempo de corte não mudou.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
@@ -87,14 +130,34 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   ele fica mais lento, e sem um antebraço bate mais fraco. O sangue se reduz ou desliga em `config/infectados-client.toml`, e o
   servidor pode desligar a perda de partes em `config/infectados-common.toml` (#102).
 - War Drone: os rotores aceleram de verdade ao ligar, e o robô se inclina para onde voa (#131).
+- Prédio infestado: os avisos saem no idioma de cada jogador e dizem que é preciso limpar o prédio para abrir os baús. Ao clicar num
+  baú trancado aparece quantos infectados faltam.
 - Mirar na cara do zumbi conta como tiro na cabeça também com o corpo novo. Em troca, ele enxerga de um pouco mais baixo e pode
   não ver por cima de algo de um metro e meio (#142).
+- Os infectados apanham, caem, morrem e batem com animações mais fluidas. Vida, dano e alcance não mudam (#174).
 
 ### Tablet, livro e grupo
+- As primeiras missões dizem com o que se faz cada coisa e onde achar: pedra, ferro, couro sem animais, bandagens e barras.
+- No tablet, os prêmios agora se pegam com um clique.
+- O guia de campo explica como ver uma receita, onde achar pedra e pra que serve o entulho. Cada tamanho de entulho tem o seu nome.
 - Guia de campo: livro dentro do jogo com o básico para sobreviver, entregue pela primeira quest (#104).
+- O guia de campo já não diz que a fogueira não ferve água nem que a classe se escolhe numa tela ao entrar no mundo.
+- O guia de campo ganhou três entradas: armas de fogo (teclas, acessórios, arma emperrada e conserto), defender a base e guardar as coisas.
 - Field Tablet: cada jogador começa com um, com o próximo objetivo, a história e a posição do grupo (#75).
 - Livro de quests com a tela do tablet, avanço do capítulo e legenda. O progresso não muda (#77).
 - Entrar num grupo, sair dele ou ser expulso não apaga mais quests concluídas (#74).
+- Missão opcional *Put it all away*: o Storage Controller guarda tudo num só bloco. Nenhuma outra depende dela.
+- O livro de missões abre no capítulo do objetivo atual, com as missões à vista. O capítulo da história não aparece mais
+  vazio e tem título em português e espanhol (#212).
+- A primeira missão pode ser concluída no tablet, e os botões dizem o que está sendo marcado. A primeira abertura do jogo não
+  mostra a tela de acessibilidade, e o narrador vem desligado (#220).
+- Missão opcional *Put it all away*, no capítulo 2, que ensina a usar o Storage Controller (#246).
+- Três entradas novas no guia de campo: armas de fogo, defender a base e guardar as coisas (#251).
+- A guia de campo já diz que a fogueira ferve água, usa os nomes traduzidos e explica o amuleto no cinto e o aviso de onde
+  ficaram as suas coisas (#281).
+- O tablet na mão ocupa menos espaço, e a tela dele se lê no escuro (#277).
+- Os avisos de conquista aparecem no canto esquerdo, um por vez, e não interrompem cenas nem o começo de uma luta. O botão do
+  Create no menu diz o que é (#286).
 
 ### Defesa
 - Sacos de areia, Hesco, cavalo de frisa e arames: receita, desgaste pelos zumbis e conserto. Tranca de porta (#85).
@@ -121,13 +184,37 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - As seis músicas tocam no mesmo volume (#73). Os sons de cada zona não estalam na repetição (#97).
 - Armas de golpe com som próprio para cada material, fornos com som de acender, trabalhar e apagar, e barulho ao quebrar móveis
   (#106). Sons do ônibus de abertura com volume parelho e sem corte seco (#108).
+- As cidades parecem mais gastas: mármore, coral vivo, taças e blocos de diamante saem, e o vidro quebrado tem desenho novo
+  (#268).
+- Chapa branca, amarela, laranja e azul-clara com a tinta desbotada e lascada, em barcos, trailers, torres e galpões (#269).
 
 ### Textos
 - Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
   Monitoramento continua em inglês (#59, #93).
 - Itens do pack com nome em português e espanhol, e armaduras também nos outros países (#58, #61).
+- Móveis, carros, enlatados, curativos e efeitos com nome em espanhol, e boa parte também em português. Escolher "Español
+  (Argentina)" ou outro espanhol no menu não deixa mais o pack em inglês; em troca, mudar de idioma demora uma recarga
+  (#209).
+- Em espanhol, o Apotheosis inteiro: prefixos do saque, gemas, raridades, mesas e o aviso de chefe por perto (521 textos). Em espanhol e
+  português, os botões das telas do FTB, como o "Fechar" dos prêmios.
+- Mais blocos com nome em espanhol e em português: 333 nomes em espanhol e 1.245 em português que apareciam em inglês, de canos,
+  minérios e máquinas do TFMG a blocos reforçados do SecurityCraft, estradas, canhões e fornalhas. Os 46 blocos próprios de cada
+  lugar e as manchas do chão, que mostravam o código ("Place Mine", "Ground Coal Thin"), têm nome nos três idiomas.
+- Os objetos também: 390 nomes em espanhol e 681 em português, como armas brancas, granadas e remédios, latas, sal, lingotes e
+  ferramentas de chumbo e aço, peças de carro e de máquina, cartões de acesso e cápsulas de munição.
+- Cem blocos com o nome do que se vê, nos três idiomas: a mesa de encantamentos virou "Bancada de Eletrônica", o suporte de poções
+  "Equipamento de Laboratório", o atril "Console", o capacho "Colchão", e os tijolos do Nether, a pedra do End, as madeiras
+  distorcida e carmesim e a areia das almas têm nome pela cor. Mudaram junto as janelas, carrocerias e versões reforçadas, os títulos
+  das telas, os avanços e as missões que os citam. A descrição diz "Nome original: …", e a busca do JEI os acha pelos dois nomes.
+- Nomes em inglês do Doomsday Decoration refeitos: o mod cortava as palavras ("Hangingclo the S", "C of Fee Machine") e numerava as
+  variantes ("Fridge 2", "Wallpaper 5"). Os números saíram também do espanhol e do português. Olhar para uma caminhonete não mostra
+  mais "block.doomsday_decoration.vehicle_collision", e outros 80 blocos sem nome ganharam um. A rachadura e os desenhos de criança
+  na parede, que se chamavam estante e gaveta, têm o nome certo.
+- A vacina protótipo, o soro bruto e o antígeno Lázaro têm nome em espanhol e português, e o Amuleto de Alerta explica como
+  ler o barulho e a luz no cinto (#284).
 
 ### Correções
+- Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
 - Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).
 - Laboratório Zero: a arena não se perde mais quando o jogador chega antes do terreno; mundos com a arena perdida se consertam
@@ -161,9 +248,51 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Quem usa o painel de uma torre de rádio antes das missões anteriores não fica mais com a missão *Radio tower* presa. Quem já ficou
   preso também a cumpre (#199).
 - Larkin nasce inteira em quase todos os mundos novos, com a praça e a parada, e cada quarteirão num nível só (#197).
+- Na parada e na praça de Larkin não nascem mais infectados ao seu lado: o jogo tratava os dois lugares como prédios
+  infestados (#217).
+- Um mundo criado logo depois de outro, sem fechar o jogo, não nasce mais com as ruas e as cidades do anterior (#216). Os que já
+  nasceram assim não se consertam.
+- Não há mais pedras flutuando sobre as ruas e a praça. Só em terreno novo (#215).
+- Nenhuma estação de trem nasce mais em cima da parada, da praça nem dos outros prédios de Larkin. Só em mundo novo (#219).
+- Ruínas, torres e prédios de outros mods não nascem mais em cima de Larkin (#219).
+- Não sobram mais blocos escuros soltos nas ruas em cima de poças, carros e parquímetros. Só em terreno novo (#219).
+- Em alguns mundos a mina do ato 9 ficava sem edifício (#219).
+- Corrigida a causa mais provável de uma queda rara ao entrar num mundo: os mods agora carregam um de cada vez (#222).
+- As ruas de Larkin não têm mais crateras em mundos de deserto, selva ou neve. Só em terreno novo (#228).
+- A garrafa de água agora ferve também na fogueira e na fogueira das almas, como a missão *Purified water* pede: até 4 de uma vez,
+  em 30 s. Antes só a fornalha funcionava (#94).
+- A munição achada em móveis e carros sai em punhados. Saía sempre uma bala só (#236).
+- Marisol e Pete se mudam mesmo para a sua base, quem está de visita pode ficar para morar, e quem espera em cima de um carro
+  não cai mais (#196).
+- Ônibus: a câmera não atravessa mais o motorista, e o mundo não aparece por um instante antes da viagem (#198).
+- As peças de proteção com mais de um desenho aparecem no corpo, a cidade vista na abertura tem a luz certa, e um lugar da
+  história que não coube no mapa ganha um ponto válido (#238).
+- O painel antigo do dia não pisca mais ao levar um golpe, e o aviso "Inventory isn't generated" não aparece mais ao olhar um
+  baú (#213, #220).
+- **A quest das chapas de aço não trava mais o livro**: ela aceita a chapa que o martelo e as prensas dão. Havia 115 quests
+  depois dela. As chapas antigas continuam valendo (#257).
+- **Vilas, ruínas e outras construções não nascem mais em cima dos prédios das cidades do vale**, e nenhum portal do Nether
+  em ruínas nasce no meio de uma rua. Só em mundo novo (#263).
+- **Na taiga de pinheiros gigantes, a fila da parada de Larkin aparece no lugar certo**, sem rochas em cima da parada; e as
+  árvores não tapam mais as rampas de rua. Só onde ninguém passou (#264).
+- **A praça de Larkin, onde se aparece e se renasce, não fica mais coberta por árvores**, nem na selva (#267).
+- **As pessoas do vale não morrem mais longe do jogador**, e a morte só é avisada a quem as conhecia. Quem é chamado se vira
+  antes de responder (#287).
+- A Torre de Monitoramento e as suas melhorias agora saem em espanhol e português, também num servidor dedicado (#302).
+- A guia de campo não mostra mais "Format error" nas páginas com porcentagem (#306).
+- Ao acordar em Larkin já se vê o céu: antes a tela ficava quase preta por uns 5 segundos (#308).
+- As pessoas que esperam de pé em Larkin não ficam mais invisíveis depois da cena de acordar (#301).
+- O aviso de prédio infestado só aparece ao entrar no prédio, e não na calçada nem na rua (#283).
+- Quem espera em cima de um carro não desce antes da hora nem fica preso no teto (#270).
+- O escudo comum fica com um só desenho, em vez de trocar sem parar (#293).
+- Num servidor, quem sai no meio de uma horda consegue voltar logo (#294).
+- O teto do celeiro da granja de Larkin não tem mais duas frestas. Só em mundo novo (#274).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
+- Provas de servidor do clima, dos infectados, das cidades, das máquinas e das missões medem o que dizem, e `testar.py` usa
+  metade da memória (#266).
+- Cena de acordar junto ao rádio, pronta para a morte com resgate. Ainda não se dispara sozinha (#252).
 
 ## 26.12.7.0 — beta (em desenvolvimento)
 
