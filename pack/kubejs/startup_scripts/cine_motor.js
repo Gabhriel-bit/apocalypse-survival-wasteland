@@ -94,6 +94,13 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingChangeTargetEv
   var alvo = event.getNewTarget()
   if (alvo != null && alvo.isPlayer() && global.cineProtegido(alvo)) event.setCanceled(true)
 })
+// os primeiros minutos depois de acordar (server_scripts/parada_segura.js). CINE.parada = quantos jogadores ainda têm tempo
+global.CINE.parada = 0
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingChangeTargetEvent', event => {
+  if (!(global.CINE.parada > 0)) return
+  var alvo = event.getNewTarget()
+  try { if (alvo != null && alvo.isPlayer() && global.paradaPoupa(event.getEntity(), alvo)) event.setCanceled(true) } catch (e) { global.cineErro('parada', e) }
+})
 // nem efeitos nocivos novos: os que ele já tinha seguem seu curso
 const CineNo = Java.loadClass('net.minecraftforge.eventbus.api.Event$Result').DENY
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobEffectEvent$Applicable', event => {
