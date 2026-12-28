@@ -45,8 +45,10 @@ intSuite('smoke_larkin', c => [
   [20, () => {
     c.v.dur = c.v.dur || {}; c.v.nd = (c.v.nd || 0) + 1
     ;['ruth', 'caleb'].forEach(k => { var v = PS.vivos[k], x, z, n = 0; if (!v || ipPose(k) != 'sleep') return; for (x = -1; x <= 1; x++) for (z = -1; z <= 1; z++) if (String(c.level.getBlockState(new INT_BlockPos(Math.floor(v.e.x) + x, Math.floor(v.e.y), Math.floor(v.e.z) + z)).getBlock().getId()) == 'minecraft:gray_bed') n++; if (n) c.v.dur[k] = c.v.nd })
+    // cada cambio, con el segundo: si falla, se ve qué hizo cada uno
+    c.v.tr = c.v.tr || { ruth: [], caleb: [] }; ['ruth', 'caleb'].forEach(k => { var y = CU.de(k), l = c.v.tr[k], h = (y && y.plan ? y.plan.a.id + (y.plan.llego ? '' : ' (va)') + ' ' + y.plan.s.id : '-') + ' ' + ipPose(k); if (c.v.trU != undefined && c.v.trU[k] == h) return; c.v.trU = c.v.trU || {}; c.v.trU[k] = h; l.push(c.v.nd + 's ' + (y ? Number(y.n.sueno).toFixed(2) : '?') + ' ' + h) })
     if (!(c.v.dur.ruth && c.v.dur.caleb) && c.v.nd < 75) { c.passos.splice(c.i + 1, 0, c.passos[c.i]); return }
-    c.ok('duermen en sus camas', !!c.v.dur.ruth && !!c.v.dur.caleb, JSON.stringify(c.v.dur) + ' ' + ['ruth', 'caleb'].map(k => { var v = PS.vivos[k], y = CU.de(k); return k + ' ' + ipPose(k) + ' en ' + (v ? [v.e.x, v.e.y, v.e.z].map(n => Number(n).toFixed(1)).join(',') : '-') + ' ' + (y ? 'sueño ' + Number(y.n.sueno).toFixed(2) + ' casa ' + !!(y.casa && y.casa.fin) + ' hace ' + (y.plan ? y.plan.a.id : '-') : 'sin mente') }).join(' | '))
+    c.ok('duermen en sus camas', !!c.v.dur.ruth && !!c.v.dur.caleb, JSON.stringify(c.v.dur) + ' ' + ['ruth', 'caleb'].map(k => { var v = PS.vivos[k], y = CU.de(k); return k + ' ' + ipPose(k) + ' en ' + (v ? [v.e.x, v.e.y, v.e.z].map(n => Number(n).toFixed(1)).join(',') : '-') + ' ' + (y ? 'sueño ' + Number(y.n.sueno).toFixed(2) + ' casa ' + !!(y.casa && y.casa.fin) + ' hace ' + (y.plan ? y.plan.a.id : '-') : 'sin mente') + ' [' + c.v.tr[k].slice(-12).join(' > ') + ']' }).join(' | '))
   }],
   [0, () => { ismFin(c, ['isma']) }]
 ])

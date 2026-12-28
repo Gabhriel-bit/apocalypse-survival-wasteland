@@ -332,6 +332,13 @@ function cuMuda(y, C) {
   y.va = null; if (y.plan) global.MENTE.suelta(y, W)
 }
 
+// Se durmió sentada porque no había cama, o porque estaba ocupada o no llegaba. Cada diez segundos mira si ya hay una, y se pasa. Si tampoco llega a esa, sigue como estaba: dormir elige silla o el suelo
+function cuMejorCama(y) {
+  var p = y.plan, m = null; if (!p || p.a.id != 'dormir' || !p.llego || p.s.cama || y.alerta || y.miraCama > W.t && y.miraCama < W.t + 400) return
+  y.miraCama = W.t + 200; W.sitios(y, 'cama').forEach(s => { var d = W.distA(y, s.x, s.z); if (!(y.no[s.id] > W.t) && !(y.no['*cama'] > W.t) && !W.ocupado(s, y) && (!m || d < m.d)) m = { s: s, d: d } })
+  if (m) { m.s.tipo = 'cama'; p.s = m.s; p.antes = m.s.id; p.llego = false; p.quieto = 0; W.reserva(y, m.s) }
+}
+
 // ---------- un momento de su vida ----------
 // lo llama psPiensa. true: se encargó
 PS.cuerpo = (server, v, q, ya) => {
@@ -345,9 +352,14 @@ PS.cuerpo = (server, v, q, ya) => {
   if (!C.fin || v.cama && String(e.persistentData.getString('apoc_pose')) == 'sleep' && mvNoche(W) && !PS.horda(server)) { if (y.puesto) cuLevanta(y, e); return false }
   if (v.cama !== undefined || v.meta) { v.cama = undefined; delete v.busca; v.meta = null }
   if (y.casa !== C) cuMuda(y, C)
-  dt = CU.T - y.t; if (dt < 0) { y.pausa = 0; y.habla = 0; y.gHasta = 0; y.no = {}; y.alerta = null; y.pel = []; delete y.mal; delete y.cerro; if (y.plan) MN.suelta(y, W); dt = 10 }      // alguien atrasó el reloj
-  if (dt > 1500) { cuAlcanza(server, y, 6); cuPon(server, CU.T); if (y.plan) { y.plan.llego = false; y.puesto = null } y.x = Number(e.x); y.y = Number(e.y); y.z = Number(e.z); dt = 10 }         // durmieron en una cama: pasó la noche
-  MN.vive(y, W, Math.max(dt, 1))
+  dt = CU.T - y.t; if (dt < 0) { y.pausa = 0; y.atras = false; y.habla = 0; y.gHasta = 0; y.no = {}; y.alerta = null; y.pel = []; delete y.mal; delete y.cerro; if (y.plan) MN.suelta(y, W); dt = 10 }      // alguien atrasó el reloj
+  // durmieron en una cama: pasó la noche. Se vive entera, de a seis pasos por vez (tres segundos si faltó un día); si no, amanecía o anochecía con el sueño de antes
+  if (dt > 1500 || y.atras) {
+    y.atras = !cuAlcanza(server, y, 6); cuPon(server, CU.T); e.getNavigation().stop(); if (y.atras) return true
+    if (y.puesto && !(y.plan && y.plan.s === y.puesto)) cuLevanta(y, e); if (y.plan && !y.puesto) y.plan.llego = false
+    y.x = Number(e.x); y.y = Number(e.y); y.z = Number(e.z); dt = 10
+  }
+  MN.vive(y, W, Math.max(dt, 1)); cuMejorCama(y)
   if (y.salvo && !y.salvo.dicho && CU.T - y.salvo.t >= 90) cuAgradece(server, v, y)
   x = CU.charlas.filter(o => o.a === y || o.b === y)[0]
   if (x) { psPose(e, v.d, x.dice === y ? 'talk' : 'mano_en_cadera'); C = x.a === y ? x.b : x.a; cuFija(v, C.x, C.y + 1.5, C.z, 25) } else cuOjos(y)
