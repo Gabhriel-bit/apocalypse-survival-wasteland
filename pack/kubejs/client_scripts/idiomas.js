@@ -26,7 +26,7 @@ const IDI = {
     // mods cujos nomes o pack completa
     'ae2', 'apotheosis', 'appmek', 'car', 'champions', 'chaseisframework', 'chloride', 'civilian_aviation', 'create', 'createbigcannons', 'createtaczauto', 'doomsday_decoration', 'dummmmmmy', 'expatternprovider', 'ftblibrary',
     'ftbquests', 'ftbultimine', 'guideme', 'gunsmithlib', 'healingsoup', 'hordes', 'immersive_aircraft', 'immersiveengineering', 'ironfurnaces', 'jade', 'jei', 'just_barricades', 'legendarysurvivaloverhaul', 'lrtactical',
-    'manure', 'minecraft', 'mutantmonsters', 'mutantszombies', 'nolandoapocalypse', 'playertrackingcompass', 'radiotowers', 'rationcraft', 'rottencreatures', 'securitycraft', 'shadowmounts', 'simple_hearts',
+    'manure', 'mekanism', 'mekanismtools', 'minecraft', 'mutantmonsters', 'mutantszombies', 'nolandoapocalypse', 'playertrackingcompass', 'radiotowers', 'rationcraft', 'rottencreatures', 'securitycraft', 'shadowmounts', 'simple_hearts',
     'snad', 'sophisticatedbackpacks', 'sophisticatedcore', 'sophisticatedstorage', 'spiritcompanions', 'spookyjams', 'tacz', 'tfmg', 'voidlessframework', 'voidvanguards',
     'weather2']
 }
