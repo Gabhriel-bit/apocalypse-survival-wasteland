@@ -62,3 +62,17 @@ intSuite('disparos_90', idpSuite('90', 90, false))
 intSuite('disparos_125', idpSuite('125', 125, false))
 intSuite('disparos_160', idpSuite('160', 160, false))
 intSuite('disparos_meio', idpSuite('meio', 90, true))
+// com o som (tiros_ao_longe.js) no mesmo servidor: a escuta entra na lista uma vez só e o disparo de lá chega aqui, com a linha "[Disparos] em x z" no log
+intSuite('disparos_ligados', c => {
+  var S = c.server, X = 2352, Z = 2112, conta = () => global.DISPAROS.oyen.filter(f => f === disOuve).length
+  if (!global.tirosSoa) return [[0, () => { c.ok('sem o som neste ramo, nada a ligar', DIS.lista == null) }]]
+  return [
+    [0, () => { intPlataforma(S, X, 160, Z, 7); intBot(S, 'BotLigado', X, 160, Z); DIS.vai = null; DIS.ultimo = null }],
+    [60, () => {
+      c.igual('a escuta está na lista uma vez', conta(), 1)
+      var d = global.tirosSoa(S, [{ p: INT.bots.BotLigado, x: X, z: Z }], 'cerco', true)
+      c.ok('a série que atrai saiu', d != null); console.info('[DISPAROS] ligados: ponto ' + (d ? d.x + ' ' + d.z : 'nenhum'))
+    }],
+    [60, () => { c.igual('e continua uma vez só', conta(), 1); intSai(S, 'BotLigado') }]
+  ]
+})
