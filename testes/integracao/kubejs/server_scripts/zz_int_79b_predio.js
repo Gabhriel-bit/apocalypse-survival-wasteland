@@ -55,7 +55,7 @@ intSuite('predio', c => {
       c.igual('a 7 blocos ou mais, no mesmo prédio', B.filter(o => !o.lote || o.longe.some(q => q < 7 || q > 17.5)).length, 0)
       // cada um que morre conta para limpar o prédio
       limpa(); d.setNumberKilled(0); var a = sitios[0]; S.persistentData.getCompound('infest_baus').remove(String(L.getDimension()) + '|' + a.join(',')); intLeva(c.v.p, a[0], a[1], a[2] + 1); toca(a)
-      var l = vem(); l.forEach(e => e.hurt(L.damageSources().playerAttack(c.v.p), 10000)); c.igual('os que morrem contam para limpar', Number(d.getNumberKilled()), l.length)
+      var l = vem(); l.forEach(e => e.attack(L.damageSources().playerAttack(c.v.p), 10000)); c.igual('os que morrem contam para limpar', Number(d.getNumberKilled()), l.length)
       // prédio limpo: abre e ninguém vem
       limpa(); d.setNumberKilled(Number(d.getTotalMobs())); S.persistentData.getCompound('infest_baus').remove(String(L.getDimension()) + '|' + a.join(',')); c.ok('limpo: o baú abre', toca(a)); c.igual('limpo: ninguém acorda', vem().length, 0); c.v.p.closeMenu()
       ;[['MESSAGE_UNSAFE_BUILDING', 'trancado'], ['MESSAGE_BUILDING_HAUNTED', 'infestado'], ['MESSAGE_BUILDING_CLEARED', 'limpo'], ['MESSAGE_BUILDING_HALFWAY', 'metade']].forEach(q => c.igual(q[0], String(Cfg[q[0]].get()), 'apocalypse.predio.' + q[1]))
