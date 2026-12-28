@@ -56,6 +56,11 @@ gasta. Criaturas com a etiqueta `apoc_standing` ficam fora.
 Só texto, sem shader: passam os 36 postos da rede com a hora de entrada e de saída, e um deles não tem saída. Depois vem a ficha de
 quem joga, com o nome dele. Nada a dispara sozinha: `global.cineSolo(player, 'roster')`.
 
+## O despertar junto ao rádio
+
+6 segundos depois de morrer: abre os olhos no chão de uma cabana, com o rádio aceso ao lado e os sulcos de quem o arrastou. Diz o nome
+de quem joga, a cidade em que está e a hora; longe das cidades, só a hora. A morte pede com `global.cineSolo(player, 'radio')`.
+
 ## Larkin
 
 O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se o mundo tem a parada de
@@ -79,6 +84,7 @@ recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os nú
 | `client_scripts/cine_prologo.js`, `cine_despertar.js` | Thursday e *Five-Thirty* |
 | `client_scripts/cine_tono.js`, `server_scripts/cine_tono.js` | *The Tone* |
 | `client_scripts/cine_roster.js`, `server_scripts/cine_roster.js` | *The Roster* |
+| `client_scripts/cine_radio.js`, `server_scripts/cine_radio.js` | o despertar junto ao rádio |
 | `server_scripts/cine.js` | quando, para quem, relógio e proteção |
 | `server_scripts/cine_omnibus.js`, `cine_larkin.js` | escolha e classe; lugar em Larkin |
 | `assets/kubejs/cine/*_textos.json` | segundo em que cada texto entra e sai |
@@ -94,7 +100,7 @@ recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os nú
 
 ## Comandos (operador)
 
-`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
+`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`, `/cine radio`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
 
 ## Testes
 
