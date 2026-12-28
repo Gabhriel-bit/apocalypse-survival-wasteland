@@ -1,0 +1,1 @@
+{"refpalette":"apocalypse:barcaza_isla_e","filler":"嶟","rubble":"嶟","minfloors":0,"maxfloors":0,"mincellars":2,"maxcellars":2,"overrideFloors":true,"allowDoors":false,"allowFillers":false,"parts":[{"range":"-2,-2","part":"apocalypse:barcaza_isla_e_1_1_s2"},{"range":"-1,-1","part":"apocalypse:barcaza_isla_e_1_1_s1"},{"range":"0,99","part":"apocalypse:vacio"}]}

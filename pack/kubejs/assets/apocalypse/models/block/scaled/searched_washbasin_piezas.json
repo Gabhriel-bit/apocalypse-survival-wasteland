@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/agua"},"transform":{"origin":"corner","translation":[0.122,0.0,0.181],"scale":[0.756,0.765,0.819]},"children":{"a":{"parent":"apocalypse:block/searched/washbasin"}}}

@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Qué pasa cuando mueres$()$(li)$(l)Despiertas en tu cama.$() Si nunca dormiste en una, vuelves a donde empezaste.$(li)$(l)Conservas todos tus corazones.$() Morir no te quita ninguno."
+      "text": "$(l)Qué pasa cuando mueres$()$(li)$(l)Despiertas en tu cama.$() Si nunca dormiste en una, vuelves a donde empezaste: en un mundo nuevo, la plaza de Larkin.$(li)$(l)Conservas todos tus corazones.$() Morir no te quita ninguno."
     },
     {
       "type": "patchouli:text",
@@ -23,11 +23,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)¿No recuerdas dónde?$() Alt + U abre la lista de tus muertes, con el lugar de cada una.$(li)3. $(l)Vuelve con lo necesario.$() Lo que te mató seguro sigue ahí. Lleva un arma, agua y una venda."
+      "text": "$(li)2. $(l)¿No recuerdas dónde?$() Al despertar, un aviso te dice a qué distancia y hacia dónde. Mantén pulsada la N para verlo otra vez. Alt + U abre la lista de tus muertes."
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)En un servidor, cualquiera puede abrir tu cuerpo, no solo tú.$()"
+      "text": "$(li)3. $(l)Vuelve con lo necesario.$() Lo que te mató seguro sigue ahí. Lleva un arma, agua y una venda.$(br2)$(4)En un servidor, cualquiera puede abrir tu cuerpo, no solo tú.$()"
     },
     {
       "type": "patchouli:text",
@@ -44,7 +44,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Para qué sirven hoy las radios$()$(br2)Las torres de radio sobresalen entre las ruinas, y siempre hay una cerca de donde empiezas. Sube y usa el Radio Panel."
+      "text": "$(l)Para qué sirven hoy las radios$()$(br2)Las torres de radio sobresalen entre las ruinas, y siempre hay una cerca de donde empiezas. Sube y usa el Panel de radio."
     },
     {
       "type": "patchouli:text",

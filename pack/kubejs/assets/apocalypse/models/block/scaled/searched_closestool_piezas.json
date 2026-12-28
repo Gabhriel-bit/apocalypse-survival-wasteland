@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/agua"},"transform":{"origin":"corner","translation":[0.17,0.0,0.34],"scale":[0.66,0.66,0.66]},"children":{"a":{"parent":"apocalypse:block/searched/closestool"}}}

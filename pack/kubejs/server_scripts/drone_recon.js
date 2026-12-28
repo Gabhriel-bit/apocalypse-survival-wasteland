@@ -41,9 +41,9 @@ ItemEvents.rightClicked(DR_ITEM, e => {
   if (s.getDamageValue() >= DR.BATERIA - 5) { defAviso(p, 'drone_battery'); return }
   a = L.createEntity('minecraft:armor_stand')
   a.mergeNbt({ Invisible: true, NoGravity: true, Small: true, Silent: true, DisabledSlots: 4144959, Tags: ['apoc_drone_r'] })
-  a.setPos(p.getX(), p.getY() + 1.6, p.getZ()); a.setYRot(p.getYRot())
+  a.setPos(p.getX(), p.getY() + 1.6, p.getZ()); a.setYaw(p.getYaw())
   a.setItemSlot(DR_Slot.HEAD, s.copy())
-  DR_VUELOS[k] = { e: a, gasto: s.getDamageValue(), m: [0, 0.2, 0], q: [0, 0, 0], yaw: p.getYRot(), pitch: 0, ve: true, vuelve: false, vida: p.getHealth(), n: 0, x: p.getX(), z: p.getZ() }
+  DR_VUELOS[k] = { e: a, gasto: s.getDamageValue(), m: [0, 0.2, 0], q: [0, 0, 0], yaw: p.getYaw(), pitch: 0, ve: true, vuelve: false, vida: p.getHealth(), n: 0, x: p.getX(), z: p.getZ() }
   a.spawn(); s.shrink(1)
   drSuena(a, 'minecraft:block.piston.extend', 0.6, 2)
   L.getServer().scheduleInTicks(3, () => { var v = DR_VUELOS[k]; if (v && v.e == a) drVista(p, a) })     // el cliente ya tiene que conocer la entidad
@@ -76,7 +76,7 @@ function drPaso(server, p, v) {
   for (i = 0; i < 3; i++) v.m[i] += (pide[i] - v.m[i]) * 0.18
   e.noPhysics = false
   e.move(DR_Mover.SELF, new DR_V(v.m[0], v.m[1], v.m[2]))
-  e.setYRot(v.yaw); e.setYHeadRot(v.yaw); e.setXRot(v.pitch)
+  e.setYaw(v.yaw); e.setYHeadRot(v.yaw); e.setPitch(v.pitch)
   dx = e.getX() - x0 - v.m[0]; dz = e.getZ() - z0 - v.m[2]; d = Math.sqrt(dx * dx + dz * dz)
   if (d > 0.3) return drCae(p, v, 'drone_crash')                                           // choque a más de 6 m/s
   v.m = [e.getX() - x0, e.getY() - y0, e.getZ() - z0]

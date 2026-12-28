@@ -16,11 +16,16 @@ com tradução para espanhol e português conforme o idioma do jogo.
 - Quem já jogava antes de instalar (mais de 1 minuto no mundo) não vê nada disso.
 - Quem entra num mundo que já passou da primeira noite vê o ônibus e o despertar, sem *The Last Watch*.
 - A classe se escolhe só no ônibus, com o nome dela escrito na ficha: Marksman, Medic, Miner, Scavenger e Athlete, com os mesmos
-  bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam logo depois do despertar, na tela de extras.
+  bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam ali mesmo, numa segunda passagem, antes de descer: a classe
+  e os pontos são gravados juntos, ou nada é gravado. Nenhuma outra tela pergunta a classe.
+- O Retraining Manual abre a mesma passagem, sem a viagem (`CINE_BOLETO`): classe, extras e confirmar. ESC fecha sem gastá-lo.
 - Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos.
-- Dois jogadores podem escolher a mesma pessoa. Quem sai no meio do ônibus o vê de novo; quem sai antes dos pontos volta direto a eles.
-- Mundo antigo: quem já tem classe não é perguntado de novo, e quem jogava sem classe usa a tela de sempre. Se o ônibus não aparece
-  em 20 segundos, a tela de classes também pergunta como sempre.
+- Dois jogadores podem escolher a mesma pessoa. Quem sai ou morre antes de confirmar vê o ônibus de novo. Escolher não tem limite de
+  tempo: enquanto isso ele não leva dano nem sente fome ou sede, e os outros jogadores do servidor seguem jogando.
+- ESC pula a caminhada e deixa nos assentos; apertado outra vez abre o menu do jogo, e ao fechá-lo o ônibus continua no mesmo assento.
+- Mundo antigo: quem já tem classe não vê o ônibus. Quem jogava sem classe escolhe nele e volta para onde estava, sem prólogo nem Larkin.
+- Se o cliente não avisa que carregou, o servidor começa aos 5 segundos e repete o pedido a cada 10 até a cena aparecer. Sem shaders, com
+  erro ou se a cena não carrega em 30 segundos (`CINEA.CARGA`), o ônibus aparece parado: uma imagem por assento (`omnibus_quieto_0..8.png`).
 
 ## Proteção
 
@@ -33,7 +38,7 @@ Nada do inventário nem do modo de jogo muda; se o jogo fechar no meio, não há
 
 Os nove respiram, piscam, se olham e se seguram com a mão livre na curva; papéis, correias e malas acompanham as curvas e os buracos.
 Lá fora chove e a estrada enche aos poucos: carros e duas ambulâncias que saem do vale, placas, uma entrada com cancela e um cervo. Quem
-fica uns segundos quieto diante de alguém vê a câmera dar uma olhada pela janela; qualquer tecla a solta. O relógio dessa viagem está em
+fica uns segundos quieto diante de alguém vê a câmera dar uma olhada pela janela; qualquer tecla a solta. De onde a câmera olha em cada assento está em `BUS_JANELA`: é o vão medido com as figuras de verdade, para ninguém ficar colado na câmera (`testes/unit/apoio_onibus.js`). O relógio dessa viagem está em
 `BUSV` (`cine_omnibus_guion.js`), e quem olha o quê, em `BUSM`: nunca mais de quatro cabeças ao mesmo tempo.
 
 Há duas qualidades. A máxima tem foco, poeira, reflexos e a luz de fora entrando pelas janelas. Se com a janela do jogo na frente a imagem
@@ -51,10 +56,21 @@ gasta. Criaturas com a etiqueta `apoc_standing` ficam fora.
 Só texto, sem shader: passam os 36 postos da rede com a hora de entrada e de saída, e um deles não tem saída. Depois vem a ficha de
 quem joga, com o nome dele. Nada a dispara sozinha: `global.cineSolo(player, 'roster')`.
 
+## O despertar junto ao rádio
+
+6 segundos depois de morrer: abre os olhos no chão de uma cabana, com o rádio aceso ao lado e os sulcos de quem o arrastou. Diz o nome
+de quem joga, a cidade em que está e a hora; longe das cidades, só a hora. A morte pede com `global.cineSolo(player, 'radio')`.
+
 ## Larkin
 
 O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se o mundo tem a parada de
 Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdade como fundo; senão, no cenário.
+
+O terreno planta árvores em cima do lote, diferentes em cada mundo. `valle_parada.js` as tira antes de alguém chegar, mas não nos mundos
+em que já se viveu ali nem se o terreno em volta ainda não existe. Por isso o lugar e o olhar são escolhidos na hora (`clarPuesto`):
+primeiro o quinto lugar da fila 3, virado para a torre; se um tronco ou uma copa tapa a vista, vira até 30 graus ou olha para a rua
+do outro lado; se nem assim há 10 blocos livres, ou se há copa em cima, vai para o corredor mais próximo entre as filas. Cada jogador
+recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os números estão em `CLARV`.
 
 ## Arquivos
 
@@ -68,6 +84,7 @@ Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdad
 | `client_scripts/cine_prologo.js`, `cine_despertar.js` | Thursday e *Five-Thirty* |
 | `client_scripts/cine_tono.js`, `server_scripts/cine_tono.js` | *The Tone* |
 | `client_scripts/cine_roster.js`, `server_scripts/cine_roster.js` | *The Roster* |
+| `client_scripts/cine_radio.js`, `server_scripts/cine_radio.js` | o despertar junto ao rádio |
 | `server_scripts/cine.js` | quando, para quem, relógio e proteção |
 | `server_scripts/cine_omnibus.js`, `cine_larkin.js` | escolha e classe; lugar em Larkin |
 | `assets/kubejs/cine/*_textos.json` | segundo em que cada texto entra e sai |
@@ -83,7 +100,7 @@ Larkin (`global.valleLugares`), o despertar acontece nela, com o mundo de verdad
 
 ## Comandos (operador)
 
-`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
+`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`, `/cine radio`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
 
 ## Testes
 

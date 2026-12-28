@@ -15,6 +15,7 @@ test('un texto agregado con append tambien pasa a clave', () => { const r = va("
 test('singular y plural son dos claves', () => { const r = va("p.tell('Coated: ' + n + (n == 1 ? ' round left' : ' rounds left'))"); assert.strictEqual(Object.keys(r.k).length, 2); assert.ok(/\(n == 1 \? Text/.test(r.codigo)) })
 test('un titulo por comando pasa a translate', () => { const r = va(`s.run('title @a title {"text":"Mother Sample","color":"red"}'); s.run('title @a subtitle {"text":"World tier ' + n + '","color":"red"}')`); assert.ok(r.codigo.includes('"translate":"apocalypse.avisos.mother_sample"')); assert.ok(r.codigo.includes(`"with":["' + n + '"]`), r.codigo) })
 test('los avisos de consola y los ids no se tocan', () => { const c = "console.error('Something went wrong here'); x = 'minecraft:iron_ingot'; throw 'Bad thing happened'"; const r = va(c); assert.strictEqual(r.codigo, c); assert.deepStrictEqual(r.t, {}) })
+test('una lista de clases de Java no es un texto', () => { assert.deepStrictEqual(va("x = 'FenceBlock StairBlock cloth.StripCurtainBlock'").t, {}); assert.strictEqual(Object.keys(va("x = 'Bent Rail over there'").t).length, 1) })
 test('dos textos distintos nunca comparten clave', () => { const r = va("p.tell('One two three four five six A'); p.tell('One two three four five six B')"); assert.strictEqual(Object.keys(r.k).length, 2) })
 test('lo que no ve el jugador no recibe clave: etiquetas, comandos, depuracion y portugues interno', () => {
   const r = va("d.put('Lore', l); p.server.runCommandSilent('effect give ' + n + ' infinite 0 true'); x = 'Z3 Zona vermelha'; y = 'fora das zonas'; z = '     dbg piv=' + a + ' pa=' + b; w = { 'areia_negra': 1 }", 'torre'); assert.deepStrictEqual(r.t, {})
@@ -27,7 +28,7 @@ test('un archivo con sus tres idiomas se saltea', () => { assert.ok(TRILINGUE("c
 // como en el juego: I18n.get formatea aunque no le pasen valores, y con un %1$s o un % suelto devuelve "Format error: ..."
 const I18n = L => ({ exists: k => k in L, get: k => { const t = k in L ? L[k] : k; return /%(?!%)/.test(t.replace(/%%/g, '')) ? 'Format error: ' + t : t.replace(/%%/g, '%') } })
 function juego(T, L) {
-  const c = { global: { TXT_CLAVES: T }, Text: { of: s => ({ s: String(s), append(o) { this.s += o.s; return this } }), translate: (k, a) => ({ s: '<' + k + (a ? ':' + a.map(x => x.s || x).join(',') : '') + '>' }) }, Client: { options: { languageCode: 'es_es' } }, Java: { loadClass: n => n.endsWith('.Language') ? { getInstance: () => ({ getOrDefault: k => k in L ? L[k] : k }) } : I18n(L) } }
+  const c = { global: { TXT_CLAVES: T }, Text: { of: s => ({ s: String(s), append(o) { this.s += o.s; return this } }), translate: (k, a) => ({ s: '<' + k + (a ? ':' + a.map(x => x.s || x).join(',') : '') + '>', gray() { this.cor = 'gray'; return this }, darkRed() { this.cor = 'darkRed'; return this }, bold() { this.negrita = true; return this } }) }, Client: { options: { languageCode: 'es_es' } }, Java: { loadClass: n => n.endsWith('.Language') ? { getInstance: () => ({ getOrDefault: k => k in L ? L[k] : k }) } : I18n(L) } }
   vm.createContext(c); for (const f of ['startup', 'client']) vm.runInContext(fs.readFileSync(path.join(PACK, f + '_scripts/textos.js'), 'utf8'), c); return c.global
 }
 test('TS traduce exacto, con molde, anidado y deja lo desconocido', () => {
@@ -57,7 +58,7 @@ test('los cuatro estados de la torre tienen clave', () => {
   const v = Object.values(JSON.parse(fs.readFileSync(path.join(PACK, 'assets/apocalypse/lang/en_us.json'), 'utf8'))), t = fs.readFileSync(path.join(PACK, 'server_scripts/torre_monitoramento.js'), 'utf8').match(/● [A-Z ]+/g)
   assert.strictEqual(t.length, 4); t.forEach(q => assert.ok(v.includes(q), q))
 })
-test('TR da un componente con la clave', () => { const g = juego({ 'Raw Serum': 'a' }, {}); assert.strictEqual(g.TR('§7Raw Serum').s, '§7<a>'); assert.strictEqual(g.TR('Glock'), 'Glock'); assert.strictEqual(g.TR(3), '3') })
+test('TR da un componente con la clave', () => { const g = juego({ 'Raw Serum': 'a' }, {}); const c = g.TR('§7Raw Serum'); assert.deepStrictEqual([c.s, c.cor], ['<a>', 'gray']); const d = g.TR('§4§lRaw Serum'); assert.deepStrictEqual([d.cor, d.negrita], ['darkRed', true]); assert.strictEqual(g.TR('Glock'), 'Glock'); assert.strictEqual(g.TR(3), '3') })
 test('los scripts de verdad: todo compila y correrlo dos veces no cambia nada', () => {
   for (const d of ['startup_scripts', 'server_scripts', 'client_scripts']) for (const f of fs.readdirSync(path.join(PACK, d))) { if (!f.endsWith('.js')) continue; const r = va(fs.readFileSync(path.join(PACK, d, f), 'utf8'), parteDe(f)); assert.strictEqual(convierte(r.codigo, parteDe(f), {}, {}).codigo, r.codigo, f) }
 })

@@ -62,7 +62,7 @@ let progTick = 0
 function progStage(player, stage, aviso) {
   if (player.stages.has(stage)) return false
   player.stages.add(stage)
-  if (aviso) player.tell(Text.of('§a✔ §7' + aviso))
+  if (aviso) player.tell(Text.of('§a✔ ').append(Text.of(global.TR(aviso)).gray()))
   console.info('[Apocalypse] stage ' + stage + ' -> ' + player.username)
   return true
 }
@@ -97,7 +97,7 @@ function progDaProjeto(player, origem) {
   let pd = player.persistentData
   let recebidos = pd.contains('apoc_projetos') ? String(pd.getString('apoc_projetos')) : ''
   if (recebidos.indexOf(id + ';') < 0) pd.putString('apoc_projetos', recebidos + id + ';')
-  player.tell(Text.of('§b📜 ' + origem + ': §f').append(Item.of(id).getHoverName()))
+  player.tell(Text.of('§b📜 ').append(Text.of(global.TR(origem)).aqua()).append(Text.of(': ').aqua()).append(Item.of(id).getHoverName()))
   console.info('[Apocalypse] projeto ' + id + ' -> ' + player.username + ' (' + origem + ')')
 }
 
@@ -117,7 +117,7 @@ function progPredios(server, player) {
     if (Math.random() < PROG_PREDIO_CHANCE_PROJETO) progDaProjeto(player, 'Found in the cleared building')
   }
   PROG_PREDIOS.forEach(k => {
-    if (n >= k) progStage(player, 'predios_' + k, k + (k == 1 ? ' building cleared' : ' buildings cleared'))
+    if (n >= k) progStage(player, 'predios_' + k, k == 1 ? k + ' building cleared' : k + ' buildings cleared')
   })
 }
 
@@ -174,6 +174,7 @@ function progCiclo(server, player) {
     progStage(player, 'lazaro_liberado', null)
   }
   progMundoAtualiza(server, player)
+  progTorre(player)
 }
 
 // Progresso do MUNDO (usado pelo tier_mundo.js): o maior capítulo concluído por qualquer jogador. Nunca desce.
@@ -190,6 +191,22 @@ function progMundoAtualiza(server, player) {
 }
 
 // ---------- Radio Towers: painel de rádio ----------
+const PROG_TAREFA_TORRE = '398E570D9EA839F9'          // catadores.snbt
+const PROG_Quests = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
+
+// Quem usa o painel antes de fazer as missões anteriores fica com o avanço guardado, mas no modo "linear" do livro o FTB Quests
+// nunca o revê: a missão ficava em 1 de 1, aberta para sempre, e nem outra torre a fechava. Aqui ela se cumpre quando chega a vez.
+function progTorre(player) {
+  if (!player.stages.has('torre_1')) return
+  let q = PROG_Quests.INSTANCE
+  if (q == null) return
+  let t = q.get(q.parseCodeString(PROG_TAREFA_TORRE))
+  if (t == null) return
+  let d = q['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](player)
+  if (d.isCompleted(t) || Number(d.getProgress(t)) < Number(t.getMaxProgress()) || !d.areDependenciesComplete(t.getQuest())) return
+  d.markTaskCompleted(t)
+}
+
 BlockEvents.placed('radiotowers:radio_panel', event => {
   let pd = event.server.persistentData
   let k = event.block.dimension + '@' + event.block.x + ',' + event.block.y + ',' + event.block.z + ';'
@@ -207,6 +224,8 @@ BlockEvents.rightClicked('radiotowers:radio_panel', event => {
   usados += k
   pd.putString('apoc_paineis', usados)
   let n = usados.split(';').length - 1
+  // a missão "Torre de rádio" olha a estrutura radiotowers:radiotower: a torre do início e a do segundo modelo não são essa estrutura, e o painel vale igual
+  if (n == 1 && player.server) player.server.runCommandSilent('ftbquests change_progress ' + player.username + ' complete ' + PROG_TAREFA_TORRE)
   progStage(player, 'torre_1', 'Radio tower activated (' + n + ')')
   if (n >= 3) progStage(player, 'torre_3', '3 radio towers activated: the signal can be triangulated')
 })

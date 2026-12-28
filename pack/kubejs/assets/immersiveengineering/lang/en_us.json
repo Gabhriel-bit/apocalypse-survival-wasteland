@@ -1,0 +1,19 @@
+{
+ "block.immersiveengineering.fake_light": "Light",
+ "block.immersiveengineering.post_transformer": "Transformer",
+ "block.immersiveengineering.potted_hemp": "Potted Hemp",
+ "block.immersiveengineering.shader_banner": "Banner",
+ "block.immersiveengineering.shader_banner_wall": "Banner",
+ "block.immersiveengineering.acetaldehyde_fluid_block": "Acetaldehyde",
+ "block.immersiveengineering.biodiesel_fluid_block": "Biodiesel",
+ "block.immersiveengineering.concrete_fluid_block": "Liquid Concrete",
+ "block.immersiveengineering.creosote_fluid_block": "Creosote Oil",
+ "block.immersiveengineering.ethanol_fluid_block": "Ethanol",
+ "block.immersiveengineering.herbicide_fluid_block": "Herbicide",
+ "block.immersiveengineering.phenolic_resin_fluid_block": "Phenolic Resin",
+ "block.immersiveengineering.plantoil_fluid_block": "Plant Oil",
+ "block.immersiveengineering.redstone_acid_fluid_block": "Redstone Acid",
+ "entity.immersiveengineering.explosive": "Explosive Charge",
+ "entity.immersiveengineering.fluorescent_tube": "Fluorescent Tube",
+ "entity.immersiveengineering.skyline_hook": "Engineer's Skyhook"
+}
