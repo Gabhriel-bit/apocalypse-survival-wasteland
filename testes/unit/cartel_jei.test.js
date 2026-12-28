@@ -6,7 +6,7 @@ const K = path.join(__dirname, '../../pack/kubejs'), L = l => Object.assign({}, 
 
 function mundo(idioma) {
   const T = L(idioma), erros = [], ouve = [], M = { hoje: 1000, mouse: [-1, -1], carteis: [] }
-  const texto = (s, cor) => ({ s, yellow() { return this }, gray() { return this }, append(o) { return texto(s + o.s) }, toString: () => s })
+  const texto = s => { const o = { s, append: q => texto(s + q.s), toString: () => s }; for (const c of ['black', 'darkBlue', 'darkGreen', 'darkAqua', 'darkRed', 'darkPurple', 'gold', 'gray', 'darkGray', 'blue', 'green', 'aqua', 'red', 'lightPurple', 'yellow', 'white', 'bold', 'italic', 'underlined']) o[c] = () => o; return o }
   const Text = { of: x => (typeof x == 'string' ? texto(x.replace(/§./g, '')) : x), translate: (k, ...v) => { let i = 0; v = Array.isArray(v[0]) ? v[0] : v; assert.ok(T[k], 'falta ' + k); return texto(T[k].replace(/%(?:(\d+)\$)?s/g, (m, n) => String((v[n ? n - 1 : i++] || {}).s || v[n ? n - 1 : i - 1]))) } }
   const Either = { left: x => ({ esq: x }), right: x => ({ dir: x }) }
   class Lista extends Array { add(a, b) { if (arguments.length == 1) this.push(a); else { assert.ok(a <= this.length, 'IndexOutOfBounds'); this.splice(a, 0, b) } return true } get(i) { return this[i] } size() { return this.length } }

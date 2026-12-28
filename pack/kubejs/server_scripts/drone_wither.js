@@ -57,7 +57,7 @@ function wdFalta(level, x, y, z) {
 }
 
 function wdAviso(player, msg) {
-  if (player != null) player.displayClientMessage(Text.of(msg), true)
+  if (player != null) player.displayClientMessage(Text.of(global.TR(msg)), true)
 }
 
 // aviso e conquista de invocação para quem está a até 50 blocos; devolve true se avisou
@@ -65,7 +65,7 @@ function wdAvisaPerto(p, level, x, y, z, drone) {
   if (String(p.level.dimension) != String(level.dimension)) return false
   var dx = p.getX() - x, dy = p.getY() - y, dz = p.getZ() - z     // distanceToSqr(x, y, z) não é achado pelo Rhino
   if (dx * dx + dy * dy + dz * dz > 2500) return false
-  wdAviso(p, '§4W.I.T.H.E.R. War Drone online. §cTake cover!')
+  wdAviso(p, Text.translate('apocalypse.avisos.w_i_t_h_e_r_online').darkRed().append(Text.of(' ')).append(Text.translate('apocalypse.avisos.take_cover').red()))
   try { $WdGatilhos.SUMMONED_ENTITY.trigger(p, drone) } catch (err) { console.error('[Apocalypse] drone: conquista: ' + err) }
   return true
 }
@@ -75,7 +75,9 @@ function wdLiga(level, x, y, z, player) {
   if (String(level.getBlock(x, y, z).id) != WD_NUCLEO) return null
   var falta = wdFalta(level, x, y, z)
   if (falta.length > 0) {
-    wdAviso(player, '§eAirframe incomplete: §f' + falta.join(', '))
+    var lista = Text.of('').white()
+    falta.forEach((f, i) => { if (i > 0) lista.append(Text.of(', ')); lista.append(Text.of(global.TR(f))) })
+    wdAviso(player, Text.translate('apocalypse.avisos.airframe_incomplete', lista).yellow())
     return null
   }
   if (String(level.getDifficulty()).toLowerCase() == 'peaceful') {
