@@ -45,6 +45,7 @@ function vrPuesto(lv, c, n) {
   for (i = -5; i <= 5; i++) for (j = 5; j <= 10; j++) { piso(i, j, 'minecraft:gravel'); piso(i, -j, 'minecraft:gravel') }
   for (j = -4; j <= 0; j++) { pon(-5, j, 1, 'minecraft:light_gray_concrete'); pon(5, -j, 1, 'minecraft:light_gray_concrete') }
   for (i = -2; i <= 2; i++) for (j = 6; j <= 9; j++) { piso(i, j, 'minecraft:gray_concrete'); pon(i, j, 4, 'minecraft:gray_concrete'); if (i > -2 && i < 2 && j > 6 && j < 9) continue; for (h = 1; h < 4; h++) { if (j == 6 && i == 0 && h < 3) continue; pon(i, j, h, h == 2 && (i == 0 || j == 7 || j == 8) ? (i < 0 ? 'minecraft:air' : 'minecraft:glass_pane') : 'minecraft:green_terracotta') } }
+  pon(ex ? 1 : 0, 8, 1, 'apocalypse:low_desk' + (ex ? '[facing=north]' : '[facing=west]'))   // el escritorio de la garita, contra el fondo; ocupa dos de largo. En el puesto 3 tiene el papel (notas_lugares.js)
   for (i = -4; i <= 4; i += 2) { pon(i, -6, 1, '@bolsas_arena' + la); if (i % 4) pon(i, -6, 2, '@bolsas_arena' + la) }   // cada una ocupa dos de largo
   pon(4, 5, 1, '@barrera' + at); pon(4, 4, 1, '@brazo_barrera' + at); pon(4, 3, 1, '@brazo_barrera' + at); pon(-5, 10, 1, '@reflector' + la); pon(5, -8, 1, '@reflector' + la)
   vrUne(lv, l); vrLetrero(lv, en(-5, 7, 2), ex ? 4 : 8, 'checkpoint_' + Math.min(n, 6))
