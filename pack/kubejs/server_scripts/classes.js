@@ -101,9 +101,13 @@ function clsLinha(player, linha, ligado) {
   else inst.addTransientModifier(mod)
 }
 
+// o bônus de velocidade do Carpenter é só do machado
+function clsMachado(player) { return player.getMainHandItem().hasTag('minecraft:axes') === true }
+
 function clsAplica(player) {
   var m = clsMemDe(player)
-  global.CLASSES.CLASSES.forEach(c => c.attrs.forEach(l => clsLinha(player, l, m.classe == c.id)))
+  m.machado = clsMachado(player)
+  global.CLASSES.CLASSES.forEach(c => c.attrs.forEach(l => clsLinha(player, l, m.classe == c.id && (l[4] === undefined || m[l[4]] === true))))
   global.CLASSES.EXTRAS.forEach(x => x.attrs.forEach(l => clsLinha(player, l, m.extras[x.id] === true)))
   if (Number(player.getHealth()) > Number(player.getMaxHealth())) player.setHealth(player.getMaxHealth())
 }
@@ -341,11 +345,28 @@ function clsFome(player, m) {
   if (clsEconomia(agora, m.fome, global.CLASSES.FOME) > 0) f.setExhaustion(m.fome.antes)
 }
 
-function clsSede(player, m) {
+// parte: quanto se poupa. Camel e Diner Cook juntos: 20% e depois 20% do que sobra
+function clsSede(player, m, parte) {
   var s = clsJ().Sede.getThirstCapability(player)
   var agora = Number(s.getThirstExhaustion())
   if (!m.sede) { m.sede = { antes: agora, sobra: 0 }; return }
-  if (clsEconomia(agora, m.sede, global.CLASSES.SEDE) > 0) s.setExhaustion(m.sede.antes)
+  if (clsEconomia(agora, m.sede, parte) > 0) s.setExhaustion(m.sede.antes)
+}
+
+// Diner Cook: a comida enche 20% mais. Mede o que a barra subiu, venha de onde vier (item, bolo, lata), e guarda a fração
+// até completar um ponto. A saturação não passa da fome, como no jogo.
+function clsComida(player, m) {
+  var f = player.getFoodData(), fome = Number(f.getFoodLevel()), sat = Number(f.getSaturationLevel()), c = m.comida
+  if (!c) { m.comida = { fome: fome, sat: sat, sobra: 0 }; return }
+  var subiu = fome - c.fome, subiuSat = sat - c.sat
+  if (subiu > 0) {
+    c.sobra += subiu * global.CLASSES.COMIDA
+    var ponto = Math.floor(c.sobra + 1e-6)
+    c.sobra -= ponto
+    if (ponto > 0) { fome = Math.min(20, fome + ponto); f.setFoodLevel(fome) }
+  }
+  if (subiuSat > 0) { sat = Math.min(fome, sat + subiuSat * global.CLASSES.COMIDA); f.setSaturation(sat) }
+  c.fome = fome; c.sat = sat
 }
 
 function clsGasta25(item) {
@@ -354,19 +375,20 @@ function clsGasta25(item) {
 }
 
 // Caretaker: cada ponto de desgaste tem 25% de chance de voltar. Só compara o mesmo item no mesmo lugar.
-function clsDesgaste(player, m) {
+// Ex-Con: o mesmo, só no que a mão gastou batendo. so: olhar só a mão; mao: a chance dela (0 = gastou em outra coisa).
+function clsDesgaste(player, m, so, mao) {
   if (!m.gasto) m.gasto = [null, null, null, null, null, null]
   var itens = [player.getMainHandItem(), player.getOffhandItem(), player.getHeadArmorItem(), player.getChestArmorItem(),
     player.getLegsArmorItem(), player.getFeetArmorItem()]
-  for (var i = 0; i < 6; i++) {
+  for (var i = 0; i < (so ? 1 : 6); i++) {
     var s = itens[i]
     if (s == null || s.isEmpty() || !s.isDamageableItem()) { m.gasto[i] = null; continue }
     var d = Number(s.getDamageValue())
     var g = m.gasto[i]
     if (g == null || g.item !== s) { m.gasto[i] = clsGasta25(s) ? { item: s, dano: d } : null; continue }
     if (d > g.dano) {
-      var volta = 0
-      for (var k = d - g.dano; k > 0; k--) if (Math.random() < global.CLASSES.DESGASTE) volta++
+      var volta = 0, chance = i == 0 && mao !== undefined ? mao : global.CLASSES.DESGASTE
+      for (var k = d - g.dano; k > 0; k--) if (Math.random() < chance) volta++
       if (volta > 0) { d -= volta; s.setDamageValue(d) }
     }
     g.dano = d
@@ -428,10 +450,41 @@ PlayerEvents.tick(event => {
   m.ciclo = (m.ciclo || 0) + 1
   if (m.ciclo % CLS_CICLO == 0) { try { clsAplica(player) } catch (e) { clsErro('atributos', e) } }
   if (m.extras.light_eater) { try { clsFome(player, m) } catch (e) { clsErro('fome', e) } }
-  if (m.extras.camel) { try { clsSede(player, m) } catch (e) { clsErro('sede', e) } }
-  if (m.extras.caretaker) { try { clsDesgaste(player, m) } catch (e) { clsErro('desgaste', e) } }
+  if (m.extras.camel || m.classe == 'diner_cook') {
+    try { clsSede(player, m, 1 - (m.extras.camel ? 1 - global.CLASSES.SEDE : 1) * (m.classe == 'diner_cook' ? 1 - global.CLASSES.SEDE : 1)) } catch (e) { clsErro('sede', e) }
+  }
+  if (m.classe == 'diner_cook') { try { clsComida(player, m) } catch (e) { clsErro('comida', e) } }
+  if (m.classe == 'carpenter') { try { if (clsMachado(player) !== m.machado) clsAplica(player) } catch (e) { clsErro('machado', e) } }
+  if (m.extras.caretaker || m.classe == 'ex_con') {
+    try {
+      var cuida = m.extras.caretaker === true
+      clsDesgaste(player, m, !cuida, 1 - (cuida ? 1 - global.CLASSES.DESGASTE : 1) * (m.golpe === true ? 1 - global.CLASSES.DESGASTE : 1))
+    } catch (e) { clsErro('desgaste', e) }
+    m.golpe = false
+  }
   if (m.extras.quiet_steps) { try { clsRuido(player, m) } catch (e) { clsErro('ruído', e) } }
 })
+
+// Ex-Con: bateu com a mão neste tick (tiro e flecha não contam)
+EntityEvents.hurt(event => {
+  var autor = event.source.player
+  if (autor == null || event.entity.level.isClientSide() || !global.clsEh(autor, 'ex_con')) return
+  if (event.source.immediate != null && String(event.source.immediate.getUuid()) == String(autor.getUuid())) global.clsMem(autor).golpe = true
+})
+
+// ---------- Carpenter e Electrician: o que um móvel rende ----------
+// desarme.js chama com a lista [item, quantidade], tanto ao desmontar quanto ao quebrar. Carpenter: o dobro da madeira. Electrician: cada
+// peça tem 20% de chance de vir com mais uma. O móvel que um jogador pôs rende só o de sempre: senão levar, pôr e desmontar daria material.
+global.clsMovel = (player, posto, lista, azar) => {
+  var C = global.CLASSES, madeira = global.clsEh(player, 'carpenter'), peca = global.clsEh(player, 'electrician')
+  if (posto || !madeira && !peca) return lista
+  return lista.map(q => {
+    var n = q[1], k
+    if (madeira && C.MADEIRAS.indexOf(q[0]) >= 0) n *= C.MADEIRA
+    if (peca && C.PECAS.indexOf(q[0]) >= 0) for (k = 0; k < q[1]; k++) if (azar() < C.PECA) n++
+    return [q[0], n]
+  })
+}
 
 // ---------- Miner: minério extra ----------
 // O item extra só cai no tick seguinte, se o bloco saiu mesmo (outro mod pode cancelar a quebra).

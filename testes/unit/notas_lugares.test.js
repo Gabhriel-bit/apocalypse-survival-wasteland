@@ -36,7 +36,8 @@ test('a mesma peça com a parede de outra região usa os mesmos móveis', () => 
 })
 test('todo lugar tem móveis dentro do seu pedaço, e a peça existe no pack', () => {
   for (const id in D) {
-    assert.ok(fs.existsSync(path.join(RAIZ, 'data/apocalypse/lostcities/multibuildings', id + '.json')), id)
+    // a represa são duas estruturas, não uma peça do Lost Cities
+    assert.ok(fs.existsSync(path.join(RAIZ, 'data/apocalypse', id == 'cutler_represa' ? 'structures/cutler_represa_0.nbt' : 'lostcities/multibuildings/' + id + '.json')), id)
     for (const [k, x0, z0, x1, z1, c] of D[id]) {
       assert.ok(c.length >= 2, id + ' ' + k)
       for (const [x, , z] of c) assert.ok(x >= x0 && x < x1 && z >= z0 && z < z1, id + ' ' + k)
@@ -120,4 +121,30 @@ test('o livro pede uma chave por página e o cliente cria todas, em cada idioma'
   assert.equal(c.notaChaves('foundry').length, 2)
   assert.deepEqual(feitos.es_ar, feitos.es_es); assert.notDeepEqual(feitos.pt_pt, feitos.en_us)
   assert.deepEqual([...c.notaChaves('nao_existe')], ['apocalypse.place.nao_existe.note'], 'sem a conta, o texto inteiro')
+})
+test('os oito lugares de campo têm o seu papel, e o do celeiro sai lá em cima, no feno', () => {
+  const tem = id => D[id].map(l => l[0])
+  for (const [id, k] of [['valle_parador', 'diner'], ['cutler_camping', 'campground'], ['cutler_feria', 'playground'], ['valle_helicoptero', 'helicopter'], ['valle_basural_0', 'dump'], ['valle_granero_0', 'barn'], ['valle_granero_1', 'silo'], ['cutler_represa', 'dam']]) assert.deepEqual([...tem(id)], [k], id)
+  assert.ok(D.valle_granero_0[0][5].every(c => c[1] == 6))
+})
+// um mundo de mentira com a represa num canto, girada ou não, e um só móvel de pé
+function represa(giro, extra = {}) {
+  const c = carrega(['server_scripts/notas_datos.js', 'server_scripts/notas_lugares.js'], { java: { 'mcjty.lostcities.LostCities': { lostCitiesImp: { getLostInfo: () => ({ getChunkInfo: () => ({ getMultiBuildingInfo: () => null }) }) } } }, globais: { VD: { r: { represa: [1000, -500, giro] } }, ...extra } })
+  const dados = c.roda('var DADOS = {}; notaGuarda = () => ({ contains: k => k in DADOS, putString: (k, v) => { DADOS[k] = v } }); notaLivro = k => k; var regGuarda = () => ({ contains: () => false }), regChave = (l, x, y, z) => [x, y, z].join(); DADOS')
+  c.global.REGISTRO = { TIPO: { movel: 1 } }
+  const p = c.global.NOTAS_SITIO.cutler_represa[0][5][0], w = c.notaGira(giro, p[0], p[2]), m = [1000 + w[0], 47 + p[1], -500 + w[1]]
+  const level = dim => ({ getServer: () => ({}), getDimension: () => dim, getBlock: (x, y, z) => ({ id: x == m[0] && y == m[1] && z == m[2] ? 'movel' : 'minecraft:air' }) })
+  return { c, m, level, dados }
+}
+test('o papel da represa sai do seu móvel, com a represa em qualquer um dos quatro giros, e uma vez só', () => {
+  for (const giro of [0, 1, 2, 3]) {
+    const { c, m, level, dados } = represa(giro), pede = (dx, dim) => c.global.notaDoLugar(level(dim || 'minecraft:overworld'), m[0] + dx, m[1], m[2], null)
+    assert.equal(pede(500), null, 'longe da represa'); assert.equal(pede(0, 'minecraft:the_nether'), null)
+    assert.equal(pede(0), 'dam', 'giro ' + giro); assert.ok(dados.dam); assert.equal(pede(0), null)
+    assert.deepEqual([...c.notaDesgira(giro, ...c.notaGira(giro, 7, 3))].map(n => n + 0), [7, 3])
+  }
+})
+test('sem o mapa do vale, a represa não existe e nada falha', () => {
+  const { c, m, level } = represa(0, { VD: undefined })
+  assert.equal(c.global.notaDoLugar(level('minecraft:overworld'), ...m, null), null); assert.equal(c.global.NOTAS.avisou, false)
 })
