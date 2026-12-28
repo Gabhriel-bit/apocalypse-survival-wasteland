@@ -16,6 +16,8 @@ intSuite('chefes_apos_cena', c => {
   }
   passos.push([0, () => {
     c.v.hora = L.getDayTime(); intDia(S, 3, 6000); intPlataforma(S, X, Y, Z, 16); intBot(S, 'BotCena', X + 14, Y, Z + 14); intBot(S, 'BotOutro', X - 14, Y, Z + 14)
+    // a prova dura mais de 3 minutos a 200 de altura: sem isto os dois morrem de frio, e sem jogador vivo por perto nenhum chefe nasce
+    ;[INT.bots.BotCena, INT.bots.BotOutro].forEach(p => p.setInvulnerable(true))
     c.igual('antes, as regras do Apotheosis estão no lugar', CHE_REGRAS.isEmpty(), false); c.v.regras = Number(CHE_REGRAS.size())
   }])
   passos.push([80, () => { c.igual('a cena é aceita', global.cineSolo(INT.bots.BotCena, 'radio'), true) }])
@@ -34,6 +36,8 @@ intSuite('chefes_apos_cena', c => {
   passos.push([1, () => {
     console.info('[CHEFES] depois: ' + conta.d.join(' / '))
     c.ok('depois voltam os minichefes', conta.d[2] > 0, conta.d[2]); c.ok('e chega um chefe', conta.d[1] > 0, conta.d[1])
+    c.ok('os dois jogadores chegam vivos ao fim', INT.bots.BotCena.isAlive() && INT.bots.BotOutro.isAlive())
+    ;[INT.bots.BotCena, INT.bots.BotOutro].forEach(p => p.setInvulnerable(false))
     S.persistentData.putDouble(CHE.PD, 0); intLimpa(L, X, Y, Z, 40); intSai(S, 'BotCena'); intSai(S, 'BotOutro'); L.setDayTime(c.v.hora)
   }])
   return passos
