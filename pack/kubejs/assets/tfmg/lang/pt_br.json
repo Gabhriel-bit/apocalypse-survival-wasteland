@@ -457,5 +457,16 @@
  "item.tfmg.zinc_grenade": "Granada de Zinco",
  "block.tfmg.blue_fire": "Fogo Azul",
  "block.tfmg.green_fire": "Fogo Verde",
- "block.tfmg.lithium_fire": "Fogo de Lítio"
+ "block.tfmg.lithium_fire": "Fogo de Lítio",
+ "entity.tfmg.blue_spark": "Faísca Azul",
+ "entity.tfmg.green_spark": "Faísca Verde",
+ "entity.tfmg.lithium_spark": "Faísca de Lítio",
+ "entity.tfmg.spark": "Faísca",
+ "entity.tfmg.copper_grenade": "Granada de Cobre",
+ "entity.tfmg.zinc_grenade": "Granada de Zinco",
+ "entity.tfmg.thermite_grenade": "Granada de Termita",
+ "entity.tfmg.napalm_bomb_entity": "Bomba de Napalm",
+ "entity.tfmg.napalm_potato": "Batata de Napalm",
+ "entity.tfmg.pipe_bomb": "Bomba de Cano",
+ "entity.tfmg.dry_ice_flake": "Floco de Gelo Seco"
 }

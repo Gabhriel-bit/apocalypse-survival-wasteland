@@ -4,5 +4,7 @@
  "block.tacz.ammo_storage_gold": "Depósito de munición de oro",
  "block.tacz.glow_gun_pegboard": "Panel luminoso para colgar armas",
  "block.tacz.gun_display_case": "Vitrina para armas",
- "block.tacz.gun_pegboard": "Panel para colgar armas"
+ "block.tacz.gun_pegboard": "Panel para colgar armas",
+ "entity.tacz.bullet": "Bala",
+ "item.tacz.gun_display_case": "Vitrina para armas"
 }
