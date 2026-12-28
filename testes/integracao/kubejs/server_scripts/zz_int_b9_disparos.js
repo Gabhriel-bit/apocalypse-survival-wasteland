@@ -119,7 +119,7 @@ function idrSuite(nome, hora) {
       console.info('[DISPAROS] ' + nome + ' disparo ' + n + ': ' + (c.v.d ? 'a ' + Math.round(Math.sqrt(Math.pow(c.v.d.x - c.v.x, 2) + Math.pow(c.v.d.z - c.v.z, 2))) + ' blocos' : 'sem lugar') + ', ' + c.v.a.n + ' infectados antes, ' + c.v.b.n + ' aos 30 s e ' + b.n + ' no fim, ' + c.v.a.rua.length + ' na rua, foram ' + l.length + ', andaram 10 ou mais ' + andou + ', viram o jogador ' + (v ? v.alvo : 0) + ', atrás no fim ' + atras + '; atrás entre todos ' + c.v.b.atras + ' aos 30 s e ' + b.atras + ' no fim; ' + c.v.ms.toFixed(2) + ' ms por tick')
     }
     passos.push([400, semDisparo])
-    for (i = 1; i <= 3; i++) (n => { passos.push([600, atira], [600, meio], [640, () => { fecha(n); if (n < 3) semDisparo() }]) })(i)
+    for (i = 1; i <= 3; i++) (n => { passos.push([600, atira]); passos.push([600, meio]); passos.push([640, () => { fecha(n); if (n < 3) semDisparo() }]) })(i)
     passos.push([1, () => {
       var a = tot.msSem.reduce((x, y) => x + y, 0) / 3, b = tot.msCom.reduce((x, y) => x + y, 0) / 3
       console.info('[DISPAROS] ' + nome + ' total: ' + JSON.stringify(tot)); console.info('[DISPAROS] ' + nome + ' custo: ' + a.toFixed(2) + ' ms sem disparo, ' + b.toFixed(2) + ' ms com disparo, ' + ((b / a - 1) * 100).toFixed(1) + '%')
