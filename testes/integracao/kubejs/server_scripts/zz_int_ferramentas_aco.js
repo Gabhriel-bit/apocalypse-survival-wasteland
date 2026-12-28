@@ -3,7 +3,8 @@ intSuite('ferramentas_aco', ctx => [
   [0, () => {
     var tipos = ['axe', 'pickaxe', 'sword', 'shovel', 'hoe'], todas = ctx.server.getRecipeManager().getRecipes(), acesso = ctx.server.registryAccess()
     var sai = id => { var l = []; todas.forEach(r => { try { if (String(r.getResultItem(acesso).id) == id) l.push(r) } catch (e) { } }); return l }
-    var aceita = (r, id) => r.getIngredients().some(g => g.test(Item.of(id)))
+    // some() de uma lista de Java devolve um Boolean embrulhado, e outro some() por fora o toma sempre por verdadeiro
+    var aceita = (r, id) => { var s = false; r.getIngredients().forEach(g => { if (g.test(Item.of(id))) s = true }); return s }
     tipos.forEach(t => {
       var l = sai('minecraft:diamond_' + t)
       ctx.igual('receitas de diamond_' + t, l.map(r => String(r.getId())).join(' '), 'apocalypse:aco_' + t)
@@ -15,6 +16,7 @@ intSuite('ferramentas_aco', ctx => [
     var m = sai('minecraft:wooden_axe')
     ctx.igual('uma receita do machadinho', m.length, 1)
     ctx.ok('machadinho de tábua e graveto', aceita(m[0], 'minecraft:oak_planks') && aceita(m[0], 'minecraft:stick'))
-    ctx.ok('machadinho sem metal nem pedra', !['minecraft:iron_ingot', 'minecraft:cobblestone', 'immersiveengineering:ingot_steel'].some(i => aceita(m[0], i)))
+    ctx.igual('machadinho com a receita do jogo', m.map(r => String(r.getId())).join(' '), 'minecraft:wooden_axe')
+    ctx.igual('machadinho sem metal nem pedra', ['minecraft:iron_ingot', 'minecraft:cobblestone', 'immersiveengineering:ingot_steel'].filter(i => aceita(m[0], i)).join(' '), '')
   }]
 ])
