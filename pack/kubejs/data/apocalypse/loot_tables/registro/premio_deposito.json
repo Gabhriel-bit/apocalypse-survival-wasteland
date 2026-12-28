@@ -1,0 +1,50 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 6,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_metal",
+     "weight": 200
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_construccion",
+     "weight": 180
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_herramienta",
+     "weight": 160
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_lata",
+     "weight": 140
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_electrico",
+     "weight": 120
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_repuesto_auto",
+     "weight": 100
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_combustible",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_mochila",
+     "weight": 40
+    }
+   ]
+  }
+ ]
+}

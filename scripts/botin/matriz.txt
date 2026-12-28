@@ -883,6 +883,15 @@ barril|casa  vajilla 200 envase 140 trapo 120
 barril|loja  envase 300 trapo 120
 barril|deposito  estopa 240 envase 140 trapo 50
 barril|aldeia  trapo 180 vajilla 180 capilla 70
+# prêmio por limpar um prédio que não tem outro baú (server_scripts/predio_premio.js): 6 rolagens, sem armas de fogo nem munição
+premio|aceria  herramienta 260 metal 200 mecanica 140 construccion 120 trabajo 120 electrico 100 combustible 60
+premio|escuela  lata 200 bebida 200 cura 200 golosina 150 libro 100 abrigo 80 mochila 40 luz 30
+premio|estacion_tren  lata 180 bebida 180 abrigo 140 cura 130 racion 100 herramienta 100 clima 60 mochila 50 radio 30 valor 30
+premio|bomberos  herramienta 280 cura 220 trabajo 150 bebida 140 luz 100 golpe 60 campo 50
+premio|mina  herramienta 260 luz 240 metal 200 carbon 120 lata 100 bebida 80
+premio|deposito  metal 200 construccion 180 herramienta 160 lata 140 electrico 120 repuesto_auto 100 combustible 60 mochila 40
+premio|iglesia  lata 280 bebida 240 cura 200 abrigo 120 luz 120 libro 40
+premio|gasolinera  combustible 240 repuesto_auto 220 bebida 160 golosina 140 herramienta 140 mecanica 100
 
 [baus]
 # baús do mapa que trocam de tabela: tabela original = cofre, ou @grupo para um achado só (areia de escovar)

@@ -6,7 +6,7 @@ Fontes, editadas à mão:
   scripts/botin/grupos.txt    o que sai junto, com peso, quantidade e portão de dia ou capítulo
   scripts/botin/matriz.txt    que móvel é cada bloco, o que ele guarda em cada lugar e que baús do mapa trocam de tabela
 Saídas, sobrescritas a cada execução:
-  kubejs/data/apocalypse/loot_tables/registro/{grupo,cofre,barril}_*.json    um achado de cada grupo; baús individuais; barris e baús que o mapa deixa vazios
+  kubejs/data/apocalypse/loot_tables/registro/{grupo,cofre,barril,premio}_*.json    um achado de cada grupo; baús individuais; barris e baús que o mapa deixa vazios; prêmio por limpar um prédio
   kubejs/data/<mod>/loot_tables/...                                   os baús da seção [baus]
   kubejs/server_scripts/registro_datos.js                             global.REGISTRO, lido pelo registro.js
 
@@ -22,7 +22,7 @@ FONTE = os.path.join(RAIZ, 'scripts', 'botin')
 A = 'apocalypse:registro/'
 CHAVE = {'tacz:ammo': 'AmmoId', 'tacz:modern_kinetic_gun': 'GunId', 'tacz:attachment': 'AttachmentId',
          'lrtactical:consumable': 'ConsumableId', 'lrtactical:throwable': 'ThrowableId', 'lrtactical:melee': 'MeleeWeaponId', 'minecraft:potion': 'Potion'}
-ROLAGENS = {'cofre': 4, 'barril': 2}
+ROLAGENS = {'cofre': 4, 'barril': 2, 'premio': 6}
 
 # grupos de pouco valor: o fim da casa não muda a chance deles. Todos os outros são "bons"
 COMUM = set('abrigo agua_sucia caliente cambio capilla carbon chatarra chucheria cocina construccion descartable disco electrico envase escolar estopa '
