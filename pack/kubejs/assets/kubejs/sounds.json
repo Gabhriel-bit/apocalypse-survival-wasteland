@@ -47,6 +47,129 @@
    }
   ]
  },
+ "cine.bus_lluvia_1": {
+  "sounds": [
+   {
+    "name": "ambientsounds:weather/rain1",
+    "stream": true
+   }
+  ]
+ },
+ "cine.bus_lluvia_2": {
+  "sounds": [
+   {
+    "name": "ambientsounds:weather/rain2",
+    "stream": true
+   }
+  ]
+ },
+ "cine.bus_auto": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/bus_auto"
+   }
+  ]
+ },
+ "cine.bus_camion": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/bus_camion"
+   }
+  ]
+ },
+ "cine.bus_ambulancia": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/bus_ambulancia"
+   }
+  ]
+ },
+ "cine.bus_golpe": {
+  "sounds": [
+   {
+    "name": "minecraft:block/barrel/close"
+   }
+  ]
+ },
+ "cine.bus_valijas": {
+  "sounds": [
+   {
+    "name": "minecraft:item/bundle/drop_contents1"
+   },
+   {
+    "name": "minecraft:item/bundle/drop_contents2"
+   },
+   {
+    "name": "minecraft:item/bundle/drop_contents3"
+   }
+  ]
+ },
+ "cine.bus_correa": {
+  "sounds": [
+   {
+    "name": "minecraft:item/armor/equip_leather1"
+   },
+   {
+    "name": "minecraft:item/armor/equip_leather4"
+   },
+   {
+    "name": "minecraft:item/armor/equip_leather5"
+   }
+  ]
+ },
+ "cine.bus_chispa": {
+  "sounds": [
+   {
+    "name": "immersiveengineering:spark0"
+   },
+   {
+    "name": "immersiveengineering:spark1"
+   },
+   {
+    "name": "immersiveengineering:spark2"
+   }
+  ]
+ },
+ "cine.bus_estatica": {
+  "sounds": [
+   {
+    "name": "radiotowers:fm-radio-static-82334",
+    "stream": true
+   }
+  ]
+ },
+ "cine.bus_galope": {
+  "sounds": [
+   {
+    "name": "minecraft:mob/horse/gallop1"
+   },
+   {
+    "name": "minecraft:mob/horse/gallop2"
+   },
+   {
+    "name": "minecraft:mob/horse/gallop3"
+   },
+   {
+    "name": "minecraft:mob/horse/gallop4"
+   }
+  ]
+ },
+ "cine.bus_pasto": {
+  "sounds": [
+   {
+    "name": "minecraft:step/wet_grass1"
+   },
+   {
+    "name": "minecraft:step/wet_grass2"
+   },
+   {
+    "name": "minecraft:step/wet_grass3"
+   },
+   {
+    "name": "minecraft:step/wet_grass4"
+   }
+  ]
+ },
  "cine.bus_hoja": {
   "sounds": [
    {
@@ -58,6 +181,22 @@
   "sounds": [
    {
     "name": "kubejs:cine/bus_sello"
+   }
+  ]
+ },
+ "cine.thursday_2": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/thursday_2",
+    "stream": true
+   }
+  ]
+ },
+ "cine.five_thirty_2": {
+  "sounds": [
+   {
+    "name": "kubejs:cine/five_thirty_2",
+    "stream": true
    }
   ]
  },

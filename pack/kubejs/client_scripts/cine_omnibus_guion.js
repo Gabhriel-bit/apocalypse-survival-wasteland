@@ -14,6 +14,43 @@ const BUSG = {
 function busSuave(x) { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10) }
 function busSilla(i) { return [BUSG.lado[i] * BUSG.asiento[i], 0, -3.2 + 0.82 * i] }
 function busAzar(n) { var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s) }
+// ---------- o que se ouve na estrada ----------
+// A hora sai de BUSV, a mesma tabela que move a imagem: se um carro muda de hora, o som vai com ele. Cada fila de saída é
+// [segundo de estrada, som, volume, tom, lado de -1 esquerda a 1 direita, corte em segundos]. Volume até 1: o jogo não passa disso.
+const BUSO = {
+  MOTOR: 0.6,                                                          // com o resto soando, o motor baixa para deixar ouvir
+  LLUVIA: [['bus_lluvia_1', 1, 0.8, -0.3], ['bus_lluvia_2', 1, 0.7, 0.3]],
+  // por tipo de BUSV.pasa: som, volume, tom e quanto dura o arquivo. O carro está ao lado bem na metade
+  PASA: { 1: ['bus_auto', 0.8, 1, 7], 2: ['bus_ambulancia', 0.7, 1, 13], 3: ['bus_auto', 0.8, 0.86, 7], 4: ['bus_camion', 0.9, 1, 8] },
+  CHISPAS: [44.28, 49.65, 57.28, 64.56, 68.01],                           // o tubo do teto falha
+  RADIO: [[19.2, 1.2], [36.4, 1.3], [61, 1.3]]                         // só chiado, e só o começo do arquivo: ninguém fala no rádio
+}
+var busHechos = null
+// tudo o que soa numa volta: [hora do que se vê, adianto, som, volume, tom, lado, corte]
+function busOidos() {
+  if (busHechos != null) return busHechos
+  var o = []
+  BUSV.pasa.forEach((q, i) => { var s = BUSO.PASA[q[1]], k = s[2] * (q[1] == 3 ? 1 : 0.95 + 0.1 * busAzar(i + 41)); o.push([q[0], -s[3] / k / 2, s[0], s[1], k, -0.45, s[3] / k]) })
+  BUSV.baches.forEach((b, i) => { o.push([b, 0.02, 'bus_golpe', 0.75, 0.62 + 0.08 * busAzar(i + 51), 0.1, 0]); o.push([b, 0.1, 'bus_valijas', 1, 0.72 + 0.1 * busAzar(i + 61), i % 2 == 0 ? 0.5 : -0.5, 0]) })
+  BUSV.curvas.forEach(q => { [[0.22, 0.9, 0.62, -0.4], [0.36, 1, 0.7, 0.4], [0.8, 0.8, 0.58, 0]].forEach(c => { o.push([q[0], q[1] * c[0], 'bus_correa', c[1], c[2], c[3], 0]) }) })
+  BUSO.CHISPAS.forEach(h => { o.push([h, 0, 'bus_chispa', 0.35, 0.9, 0.2, 0]) })
+  BUSO.RADIO.forEach(q => { o.push([q[0], 0, 'bus_estatica', 0.22, 0.9, -0.35, q[1]]) })
+  // o cervo corre ao lado: cresce, passa e se perde
+  for (var i = 0; i < 11; i++) { var w = Math.sin(3.141592653589793 * (i + 0.6) / 11.2), h = BUSV.ciervo[0] + 2.3 + i * 0.34; o.push([h, 0, 'bus_galope', 0.3 * w, 1.12, 0.6, 0]); o.push([h, 0.05, 'bus_pasto', w, 0.9, 0.6, 0]) }
+  busHechos = o
+  return o
+}
+// o que começa depois do segundo de estrada a e até b. Passado LARGO o caminho se repete, e o som com ele
+function busSuena(a, b) {
+  var r = []
+  busOidos().forEach(q => {
+    var h = q[0] + q[1], n = q[0] >= BUSV.LARGO - BUSV.VUELVE ? Math.max(0, Math.floor((a - h) / BUSV.VUELVE)) : -1
+    if (n < 0) { if (h > a && h <= b) r.push([h, q[2], q[3], q[4], q[5], q[6]]); return }
+    for (; h + n * BUSV.VUELVE <= b; n++) if (h + n * BUSV.VUELVE > a) r.push([h + n * BUSV.VUELVE, q[2], q[3], q[4], q[5], q[6]])
+  })
+  return r.sort((x, y) => x[0] - y[0])
+}
+global.BUSO = BUSO; global.busSuena = busSuena
 // onde a câmera para para olhar cada um. aire: quanto empurra a pessoa para um lado e deixa lugar para a ficha
 function busPlano(i, aire) {
   var s = busSilla(i), l = BUSG.lado[i], cerca = BUSG.asiento[i] < 0.7
@@ -103,6 +140,14 @@ function busInclina(i, r, t, anda) { var h = busHora(r), d = 0.10 + 0.22 * busAz
 function busCuelga(r, anda) { var h = busHora(r); return [(1.25 * busCurva(h - 0.45) - 0.45 * busCurva(h - 1.05) + 0.2 * busCurva(h - 1.7) + 6 * busBache(h, 0.1)) * anda, 5 * busBache(h, 0.25) * anda + 0.5 * (1 - anda)] }
 function busDura(a, b) { return a < 0 || b < 0 ? 2.8 : 0.9 + 0.82 * Math.abs(b - a) / BUSG.PASO }
 
+// quanto cada um está livre para reagir à viagem (olhar para fora, segurar-se na curva): some e volta aos poucos quando a câmera chega, sai ou passa ao lado
+function busLivre(e, i, t, giro) {
+  var s = e.gestos[i], l = 1 - Math.abs(giro - 180) / BUSG.APARTA[2]
+  if (e.a == i) l *= 1 - busSuave((t - e.t0) / 0.8)
+  if (s) l *= s.fin === undefined ? 0 : busSuave((t - s.fin - BUSG.VUELVE) / 0.6)
+  return l
+}
+
 // e: {t: relógio da viagem, de, a: índices (-1 = a entrada), t0: quando começou a andar, gestos: {i: {t0, fin}}, aire, sujetaLuz: segundo em que ficou fixa, elige: {i, t0}}
 global.busEstado = e => {
   if (e.quieta) e = { t: e.t, de: e.a, a: e.a, t0: 0, gestos: e.gestos, aire: e.aire, sujetaLuz: 0, elige: e.elige, quieta: true, calidad: e.calidad, fija: e.fija }     // versão parada: sem caminhada
@@ -134,7 +179,9 @@ global.busEstado = e => {
       var u = t - s.t0
       if (s.fin === undefined || t < s.fin) {
         if (u < BUSG.GESTO) { r.desde = ['espera', r.t]; r.clip = 'gesto'; r.t = Math.max(0, u); r.mezcla = busSuave(u / 0.4) } else { r.clip = 'queda'; r.t = (u - BUSG.GESTO) % 6 }
-      } else if (t - s.fin < BUSG.VUELVE) { r.desde = ['queda', Math.max(0, u - BUSG.GESTO) % 6]; r.mezcla = busSuave((t - s.fin) / BUSG.VUELVE) }
+      } else if (t - s.fin < BUSG.VUELVE) {      // volta de onde estava: se saiu no meio do gesto, o gesto segue enquanto se desfaz
+        r.desde = u < BUSG.GESTO ? ['gesto', u] : ['queda', (u - BUSG.GESTO) % 6]; r.mezcla = 1 - (1 - busSuave((t - s.fin) / BUSG.VUELVE)) * busSuave(u / 0.4)
+      }
     }
     var tapa = n => n == i + 1 || n == i + 2 ? 1 : 0, ap = corre(i) * (tapa(e.a) * pasa + tapa(e.de) * (1 - pasa))     // as duas filas de trás: na direção da segunda a câmera passa ao lado dela
     if (ap > 0) { r.p[0] += BUSG.lado[i] * BUSG.APARTA[0] * ap; r.p[2] -= BUSG.APARTA[1] * ap; r.giro += BUSG.lado[i] * BUSG.APARTA[2] * ap }
@@ -148,9 +195,10 @@ global.busEstado = e => {
   var hh = busHora(hora)
   o.gente.forEach((q, i) => {
     q.inclina = busInclina(i, hora, t, anda); q.cabe = [0, 0, 0, i < 9 ? BUS_EXTRA[i] : -1]
-    if (i > 8 || q.clip != 'espera' || q.desde || e.a == i || q.giro != 180) return          // a quem se olha de perto, seu gesto próprio
-    var m = busMira(i, hh), g = busAgarra(i, hh) * anda; q.cabe[0] = m[0]; q.cabe[1] = m[1]; q.cabe[2] = m[2] * anda
-    if (i == 1) BUS_DESPIERTA.forEach(d => { var w = busSuave(Math.min(hh - d[0], d[1] - hh) / 0.45); if (w > 0) { q.desde = ['espera', q.t]; q.clip = 'gesto'; q.t = 0.3; q.mezcla = w } })
+    if (i > 8 || q.clip != 'espera' || q.desde) return
+    var li = busLivre(e, i, t, q.giro); if (li <= 0) return          // a quem se olha de perto, seu gesto próprio
+    var m = busMira(i, hh), g = busAgarra(i, hh) * anda * li; q.cabe[0] = m[0]; q.cabe[1] = m[1]; q.cabe[2] = m[2] * anda * li
+    if (i == 1) BUS_DESPIERTA.forEach(d => { var w = busSuave(Math.min(hh - d[0], d[1] - hh) / 0.45) * li; if (w > 0) { q.desde = ['espera', q.t]; q.clip = 'gesto'; q.t = 0.3; q.mezcla = w } })
     else if (g > 0.001) { q.desde = ['espera', q.t]; q.clip = 'curva'; q.mezcla = g }
   })
   // o cervo corre ao lado da câmera, seja qual for o assento

@@ -7,7 +7,7 @@
 // Os eventos chamam funções de client_scripts por global, assim dá para corrigir com F3+T sem reiniciar.
 // Regras do Rhino: var dentro das funções, nada de Math.PI, Date.now() como relógio.
 
-global.CINE = { CANAL: 'apoc_cine', sh: null, post: null, cabina: null, activa: false, tela: null, muda: false, tono: false, tapa: false, n: 0, erro: {} }
+global.CINE = { CANAL: 'apoc_cine', sh: null, post: null, cabina: null, activa: false, tela: null, muda: false, tono: false, tapa: false, n: 0, avisos: [], erro: {} }
 
 global.cineErro = (onde, e) => {
   if (global.CINE.erro[onde]) return
@@ -67,6 +67,8 @@ if (Platform.isClientEnvironment()) {
     if (!global.CINE.tapa || global.CINE.activa) return
     try { global.cineTapaPinta(event.getGuiGraphics()) } catch (e) { global.CINE.tapa = false; global.cineErro('tapa', e) }
   })
+  // conquistas, missões e receitas não aparecem por cima da cena: ficam guardadas e saem depois (cAvisos)
+  cineOuve('net.minecraftforge.client.event.ToastAddEvent', 'aviso', e => { e.setCanceled(true); global.CINE.avisos.push(e.getToast()) })
   // sem nomes flutuando sobre as cabeças
   cineOuve('net.minecraftforge.client.event.RenderNameTagEvent', 'nombre', e => e.setResult(Java.loadClass('net.minecraftforge.eventbus.api.Event$Result').DENY))
   // cenas que não tiram o controle: sem tela, embaixo da interface

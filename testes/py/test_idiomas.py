@@ -31,6 +31,10 @@ def do_pack(cap): return le(os.path.join(QUESTS, 'chapters', cap + '.snbt'))
 def snbt(cap): return cru(do_pack(cap))
 
 
+# textos do Civilian Aviation durante o voo e quantos valores cada um recebe
+AVISOS_DE_VOO = {'hud.civilian_aviation.' + k: n for k, n in dict(weapon_selected=3, weapon_all=0, weapon_only=1, weapon_none=0, weapon_switch_hint=2, lights_on=0, lights_off=0).items()}
+
+
 class Conversor(unittest.TestCase):
     def test_todo_texto_vira_chave_e_volta_igual(self):
         for cap, chaves in CAPS.items():
@@ -149,6 +153,36 @@ class Arquivos(unittest.TestCase):
                     self.assertEqual([k for k, v in ler(ns, i).items() if k.startswith('item.') and (not v.strip() or v != v.strip() or ingles.search(v))], [])
         # o nome do líquido e o do material entram no lugar do parâmetro
         self.assertEqual(ler('expatternprovider', 'pt_br')['item.expatternprovider.infinity_cell_name'].count('%s'), 1)
+
+    def test_entidades_e_aeronaves(self):
+        """o que aparece na mira e nos avisos de morte: sem o código da entidade, e a aeronave com o mesmo nome do objeto que a coloca"""
+        ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
+        # os mods não dão nome a estas em idioma nenhum: sem isto sai "entity.hordes.zombie_player"
+        sem_nome = """champions:arctic_bullet champions:enkindling_bullet civilian_aviation:basicbomb gunsmithlib:magic_laser gunsmithlib:rangefinder_marker hordes:drowned_player hordes:husk_player
+            hordes:zombie_player immersive_aircraft:bullet immersive_aircraft:tiny_tnt immersiveengineering:explosive immersiveengineering:fluorescent_tube immersiveengineering:skyline_hook lrtactical:effect_grenade
+            lrtactical:explode_grenade lrtactical:smoke_grenade lrtactical:sp_effect_cloud lrtactical:sticky_grenade_entity lrtactical:stun_grenade securitycraft:bouncingbetty securitycraft:securitycamera
+            sophisticatedbackpacks:everlasting_backpack_item tacz:bullet weather2:lightning_bolt""".split()
+        for i in ('en_us', 'es_es', 'pt_br'):
+            with self.subTest(i):
+                self.assertEqual([e for e in sem_nome if not ler(e.split(':')[0], i).get('entity.' + e.replace(':', '.'), '').strip()], [])
+        # o arquivo em espanhol e em português do Civilian Aviation vem todo em inglês
+        ingles = re.compile(r'\b(plane|helicopter|floatplane|gun|bomb|bullet|red|black|blue|green|white|yellow|brown|gray|orange|blank|stripe|police|cow|snail|rusty|silver|butter|coffee|tan|sea|sky)\b', re.I)
+        es, pt, en = (ler('civilian_aviation', i) for i in ('es_es', 'pt_br', 'en_us'))
+        self.assertGreaterEqual(len(es), 184)
+        self.assertEqual(sorted(set(es) ^ set(pt)), [])
+        for i, t in (('es_es', es), ('pt_br', pt), ('en_us', en)):
+            with self.subTest('aeronaves ' + i):
+                if i != 'en_us':
+                    self.assertEqual([k for k, v in t.items() if ingles.search(v)], [])
+                    nomes = [v for k, v in t.items() if k.startswith('item.') and not k.endswith('.description')]
+                    self.assertEqual(len(set(nomes)), len(nomes))
+                    # descrição, tela de cores, avisos e teclas também vinham em inglês
+                    self.assertEqual([k for k, v in t.items() if re.search(r'\b(the|and|your|its|weapon|lights?|press|switch|debug|storage|equipped|landing|color variant)\b', v, re.I)], [])
+                    self.assertEqual([k for k, n in AVISOS_DE_VOO.items() if t.get(k, '').count('%s') != n], [])
+                    self.assertEqual(sum(k.endswith('.description') for k in t), 92)
+                # a tela de cores e o objeto dão o mesmo nome à mesma aeronave
+                self.assertEqual([k for k, v in t.items() if k.startswith('variant.') and t.get(k.replace('variant.', 'item.', 1), v) != v], [])
+                self.assertEqual([k for k, v in t.items() if k.startswith('entity.') and t.get(k.replace('entity.', 'item.', 1), v) != v], [])
 
     def test_blocos_renomeados(self):
         """nome novo e nome original nos três idiomas, sem dois objetos iguais nem textos com o nome velho"""
