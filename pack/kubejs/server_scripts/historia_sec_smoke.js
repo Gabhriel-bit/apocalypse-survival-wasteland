@@ -5,7 +5,7 @@
 // Solo datos: el humo, el camino y la casa los mueve sec_smoke.js.
 var SF = 'apocalypse.side.smoke.'
 // `smoke_ida` lo pone sec_smoke.js en el mundo. A quien no vio el humo no le aparece nada
-var SF_TARDE = { alguna: [{ no: { vivo: 'ruth' } }, [{ dato: 'smoke_ida' }, { hecho: 'smoke_see' }]] }
+var SF_TARDE = [{ alguna: [{ no: { vivo: 'ruth' } }, { dato: 'smoke_ida' }] }, { alguna: [{ no: { vivo: 'ruth' } }, { hecho: 'smoke_see' }] }]
 if (global.HIST) {
   global.HIST.lugar({ id: 'smoke_casa', persona: 'ruth', radio: 24 })
   global.HIST.persona({ id: 'ruth', nombre: 'Ruth Marsh', muere: true, esta: [{ lugar: 'smoke_casa', si: { vivo: 'ruth' } }] })
