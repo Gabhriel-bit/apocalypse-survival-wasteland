@@ -66,8 +66,27 @@ class Neve(unittest.TestCase):
 
     def test_neve_rala_deixa_ver_o_que_ha_embaixo(self):
         from PIL import Image
-        for n, lo, hi in (('neve_rala', .1, .25), ('neve_funda', .02, .1)):
-            a = Image.open(os.path.join(N.TEX, n + '.png')).getchannel('A'); f = a.histogram()[0] / a.width / a.height; self.assertTrue(lo < f < hi, (n, f))
+        for n in N.RALA:
+            a = Image.open(os.path.join(N.TEX, f'rala{n}.png')).getchannel('A'); f = a.histogram()[0] / a.width / a.height; self.assertTrue(.01 < f < .08, (n, f))
+
+    def test_a_neve_do_lado_e_quem_desenha(self):
+        """a camada desenhada pelo mato sai mais clara no shader; o bloco só desenha quando nenhuma neve encosta de frente"""
+        est = REGRAS['neve_estende']; self.assertEqual(est['targets'], ['minecraft:snow']); self.assertEqual(len(est['append_models']), 4)
+        vistos = {b for q in nos(est) for b in q.get('blocks', [])}; self.assertLessEqual(set(N.PISO) | set(N.DUPLAS), vistos)
+        for n in ('neve_no_piso', 'neve_no_mato', 'neve_no_mato_alto'):
+            q = [q for q in nos(REGRAS[n]) if q.get('type') == 'not']; self.assertEqual(len(q), 1, n); self.assertEqual(sorted(q[0]['predicate']['offsets']), [[-1, 0, 0], [0, 0, -1], [0, 0, 1], [1, 0, 0]])
+        alvos = [t for n in ('neve_no_piso', 'neve_no_mato') for t in REGRAS[n]['targets']]; self.assertEqual(sorted(alvos), sorted(N.PISO))
+
+    def test_no_maximo_duas_camadas_por_casa_e_em_alturas_diferentes(self):
+        """simula as 16 combinações de neve ao redor de um mato"""
+        for i in range(16):
+            neve = {d for k, d in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))) if i >> k & 1}; alt = []
+            for f, m in zip(N.ESTENDE, REGRAS['neve_estende']['append_models']):
+                (x, z), _ = N.ESTENDE[f]
+                if (-x, -z) not in neve: continue
+                if any((o[0] - x, o[2] - z) in neve for q in nos(m) if q.get('type') == 'not' for o in q['predicate']['offsets']): continue
+                e = le(os.path.join(N.MOD, f'estende_{f}.json'))['elements'][0]; self.assertEqual((e['from'][0], e['from'][2]), (16 * x, 16 * z)); self.assertEqual(e['faces']['up']['uv'], [0, 0, 16, 16]); alt.append(e['to'][1])
+            self.assertEqual(len(alt), len(set(alt))); self.assertLessEqual(len(alt), 2); self.assertEqual(bool(alt), bool(neve))
 
 
 if __name__ == '__main__':

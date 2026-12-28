@@ -5,10 +5,12 @@ Uso:  python scripts/gen_neve.py --vanilla CLIENTE_1.20.1.jar      (Pillow e num
 A neve do jogo só pousa em cima de um bloco de face inteira e numa casa vazia. São dois casos, sem nenhum bloco novo:
 1. Laje, escada e entulho alto têm a casa de cima vazia. A etiqueta snow_layer_can_survive_on deixa a neve do próprio jogo pousar ali;
    ela cai, se acumula e derrete como sempre. O Fusion (já está no pack) só abaixa o desenho até a superfície de verdade.
-2. Papel, folha seca, mancha, mato e entulho baixo ocupam a casa. Quando há neve encostada, o Fusion desenha por cima uma camada rala.
-   É só desenho: nenhum bloco muda, e some quando a neve do lado derrete.
+2. Papel, folha seca, mancha, mato e entulho baixo ocupam a casa. Quando há neve ao lado, é ela que estende uma camada rala por cima.
+   É só desenho: nenhum bloco muda, e some quando a neve do lado derrete. Quem desenha é a neve, e não o mato, por causa da luz: o shader
+   escolhe a luz pelo bloco dono do desenho, e neve desenhada pelo mato sai com luz de folha, bem mais clara que a neve ao redor.
+   Só onde a neve encosta apenas na diagonal ou em outra altura o próprio bloco desenha a camada, com a textura escurecida para compensar.
 O arbusto seco, que ficava laranja o ano inteiro, ganha um desenho nevado quando há neve encostada.
-As duas texturas de neve rala e a do arbusto são desenhadas aqui, sem partir de nenhuma imagem; o resto usa a neve que o pack já mostra.
+As texturas de neve rala e a do arbusto são desenhadas aqui, sem partir de nenhuma imagem; o resto usa a neve que o pack já mostra.
 """
 import argparse, json, os, shutil, zipfile
 import numpy as np
@@ -24,14 +26,21 @@ ESCADAS_MOD = ['tfmg:asphalt_stairs', 'doomsday_decoration:ironsheetstaircase_1'
 MONTES = {'apocalypse:rubble_mid': ('monte_medio', 4, 5.5), 'apocalypse:rubble_high': ('monte_alto', 7.5, 10)}
 PISO = ['apocalypse:' + n for n in ('floor_grime', 'ground_coal', 'ground_coal_thin', 'ground_moss', 'ground_moss_thin', 'ground_mud', 'ground_mud_thin', 'ground_rust', 'ground_rust_thin', 'ground_soil', 'ground_soil_thin', 'leaf_litter', 'leaf_litter_thin', 'leaf_litter_thick', 'puddle', 'oil_stain', 'skid_marks', 'flat_carton', 'debris_card', 'debris_panel', 'debris_plank', 'debris_rag', 'debris_shard', 'debris_sheet', 'debris_tile', 'rubble_low')] \
     + ['doomsday_decoration:' + n for n in ('newspaper', 'newspaper_2', 'wastepaper_1', 'wastepaper_2')] \
-    + ['minecraft:' + n for n in ('grass', 'fern', 'dead_bush', 'moss_carpet', 'dandelion', 'poppy', 'blue_orchid', 'allium', 'azure_bluet', 'red_tulip', 'orange_tulip', 'white_tulip', 'pink_tulip', 'oxeye_daisy', 'cornflower', 'lily_of_the_valley', 'brown_mushroom', 'red_mushroom', 'sweet_berry_bush')]
+    + (MATO := ['minecraft:' + n for n in ('grass', 'fern', 'dead_bush', 'moss_carpet', 'dandelion', 'poppy', 'blue_orchid', 'allium', 'azure_bluet', 'red_tulip', 'orange_tulip', 'white_tulip', 'pink_tulip', 'oxeye_daisy', 'cornflower', 'lily_of_the_valley', 'brown_mushroom', 'red_mushroom', 'sweet_berry_bush')])
 DUPLAS = ['minecraft:tall_grass', 'minecraft:large_fern', 'minecraft:rose_bush', 'minecraft:lilac', 'minecraft:peony', 'minecraft:sunflower']
 TRILHOS = ['minecraft:rail', 'minecraft:powered_rail', 'minecraft:detector_rail', 'minecraft:activator_rail']
 
 VIZ = [[x, y, z] for y in (-1, 0, 1) for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z]
 AR = ['minecraft:air', 'minecraft:cave_air']
 perto = {'type': 'match_block', 'blocks': ['minecraft:snow', 'minecraft:snow_block'], 'offsets': VIZ}
-livre = lambda y=1: {'type': 'match_block', 'blocks': AR, 'offset': [0, y, 0]}
+livre = lambda x=0, z=0: {'type': 'match_block', 'blocks': AR, 'offset': [x, 1, z]}
+
+
+nao = lambda c: {'type': 'not', 'predicate': c}
+# para onde a neve se estende e a que altura; alturas diferentes para duas camadas na mesma casa não piscarem
+ESTENDE = {'leste': ((1, 0), 2), 'oeste': ((-1, 0), 1.9), 'sul': ((0, 1), 2), 'norte': ((0, -1), 1.9)}
+# luz da textura: desenhada pela neve; pelo entulho e pelos papéis; pelo mato, que o shader clareia
+RALA = {'': 1, '_piso': .975, '_mato': .87}
 
 
 def grava(p, d):
@@ -39,13 +48,13 @@ def grava(p, d):
     with open(p, 'w', encoding='utf-8', newline='\n') as f: f.write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n')
 
 
-def modelo(n, caixas, textura=NEVE, rala=False):
-    """caixas: [(de, até, faces, textura)]; um lado só entra se for visto"""
+def modelo(n, caixas, textura=NEVE, rala=False, para=(0, 0)):
+    """caixas: [(de, até, faces, textura)]; um lado só entra se for visto; para = casa vizinha onde desenhar"""
     T = sorted({c[3] if len(c) > 3 else textura for c in caixas}); E = []
     for c in caixas:
         (x, y, z), (X, Y, Z), F = c[:3]; t = '#' + str(T.index(c[3] if len(c) > 3 else textura)); h = min(16, Y - y)
         uv = {'up': [x, z, X, Z], 'north': [16 - X, 16 - h, 16 - x, 16], 'south': [x, 16 - h, X, 16], 'west': [z, 16 - h, Z, 16], 'east': [16 - Z, 16 - h, 16 - z, 16]}
-        E.append({'from': [x, y, z], 'to': [X, Y, Z], 'faces': {f: {'uv': uv[f], 'texture': t} for f in F}})
+        a, b = para[0] * 16, para[1] * 16; E.append({'from': [x + a, y, z + b], 'to': [X + a, Y, Z + b], 'faces': {f: {'uv': uv[f], 'texture': t} for f in F}})
     d = {'loader': 'fusion:model', 'type': 'base', 'parent': 'minecraft:block/block', 'textures': {'particle': NEVE, **{str(i): t for i, t in enumerate(T)}}, 'elements': E}
     if rala: d['render_type'] = 'minecraft:cutout'
     grava(os.path.join(MOD, n + '.json'), d)
@@ -94,11 +103,11 @@ def ruido(r, n, passo):
 TOM = np.array((150, 141, 132), float)
 
 
-def neve_rala(nome, sem, furo):
+def neve_rala(nome, sem, furo, luz=1):
     """8 x 8 blocos de uma vez, para o desenho não se repetir de casa em casa; furo = parte sem neve"""
     n = 256; r = np.random.default_rng(sem); m = ruido(r, n, 32) * .3 + ruido(r, n, 16) * .4 + ruido(r, n, 8) * .3; m = np.kron(m[::2, ::2], np.ones((2, 2))); falta = m < np.quantile(m, furo)
     c = TOM + (r.integers(-2, 3, (n, n)) * 6.5 + (ruido(r, n, 16) - .5) * 10)[..., None] * np.array((1, .97, .94))
-    beira = ~falta & (np.roll(falta, 2, 0) | np.roll(falta, 2, 1) | np.roll(falta, -2, 0) | np.roll(falta, -2, 1)); c[beira] *= .9
+    beira = ~falta & (np.roll(falta, 2, 0) | np.roll(falta, 2, 1) | np.roll(falta, -2, 0) | np.roll(falta, -2, 1)); c[beira] *= .9; c *= luz
     im = Image.fromarray(np.dstack([np.clip(c, 0, 255), np.where(falta, 0, 255)]).astype('uint8'), 'RGBA'); os.makedirs(TEX, exist_ok=True); im.save(os.path.join(TEX, nome + '.png'), optimize=True)
     grava(os.path.join(TEX, nome + '.png.mcmeta'), {'fusion': {'type': 'continuous', 'rows': 8, 'columns': 8}})
 
@@ -128,9 +137,11 @@ def main():
     for p in (MOD, TEX): shutil.rmtree(p, ignore_errors=True)
     grava(TAG, {'replace': False, 'values': [v if v.startswith(('minecraft:', 'apocalypse:')) else {'id': v, 'required': False} for v in [*lajes, *escadas, *MONTES]]})
 
-    neve_rala('neve_rala', 5, .16); neve_rala('neve_funda', 6, .05); arbusto(); R, F = ('apocalypse:block/snow/neve_rala', 'apocalypse:block/snow/neve_funda')
-    modelo('piso', [((0, 0, 0), (16, 2, 16), ('up',), R), ((0, 0, 0), (16, 1.3, 16), ('up',), F)], rala=True)
-    modelo('trilho', [((0, 0, 0), (16, .8, 16), ('up', *LADOS), F)], rala=True)
+    for n, luz in RALA.items(): neve_rala('rala' + n, 6, .03, luz)
+    arbusto(); rala = lambda n: 'apocalypse:block/snow/rala' + n
+    for f, (d, alto) in ESTENDE.items(): modelo('estende_' + f, [((0, 0, 0), (16, alto, 16), ('up',), rala(''))], rala=True, para=d)
+    for n in ('piso', 'mato'): modelo(n, [((0, 0, 0), (16, 2, 16), ('up',), rala('_' + n))], rala=True)
+    modelo('trilho', [((0, 0, 0), (16, .8, 16), ('up', *LADOS), rala('_piso'))], rala=True)
     grava(os.path.join(MOD, 'arbusto.json'), {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout', 'textures': {'cross': 'apocalypse:block/snow/snowy_dead_bush'}})
 
     formas = {}
@@ -148,8 +159,15 @@ def main():
     modelo('saia', [((0, -8, 0), (16, 0, 16), LADOS)]); grava(os.path.join(REGRA, 'neve_alta.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': [str(n) for n in range(4, 8)]}}], 'append_models': [{'model': 'apocalypse:block/snow/saia', 'conditions': [{'type': 'or', 'predicates': [c for _, c in regra]}]}]})
 
     camada = lambda m, *c: [{'model': 'apocalypse:block/snow/' + m, 'conditions': [{'type': 'and', 'predicates': [perto, *c]}]}]
-    grava(os.path.join(REGRA, 'neve_no_piso.json'), {'ignore_missing_targets': True, 'targets': PISO, 'append_models': camada('piso', livre())})
-    grava(os.path.join(REGRA, 'neve_no_mato.json'), {'targets': [{'block': b, 'properties': {'half': 'lower'}} for b in DUPLAS], 'append_models': camada('piso')})
+    # a neve de oeste e a de leste sempre se estendem; a de norte e a de sul, só se as outras duas faltam. Assim nunca há mais de duas camadas
+    def estende(f):
+        (x, z), _ = ESTENDE[f]; c = [{'type': 'or', 'predicates': [{'type': 'and', 'predicates': [{'type': 'match_block', 'ignore_missing': True, 'blocks': PISO, 'offset': [x, 0, z]}, livre(x, z)]}, {'type': 'match_state', 'blocks': DUPLAS, 'properties': {'half': 'lower'}, 'offset': [x, 0, z]}]}]
+        if z: c.append(nao({'type': 'match_block', 'blocks': ['minecraft:snow'], 'offsets': [[-1, 0, z], [1, 0, z]]}))
+        return {'model': 'apocalypse:block/snow/estende_' + f, 'conditions': [{'type': 'and', 'predicates': c}]}
+    grava(os.path.join(REGRA, 'neve_estende.json'), {'targets': ['minecraft:snow'], 'append_models': [estende(f) for f in ESTENDE]})
+    longe = nao({'type': 'match_block', 'blocks': ['minecraft:snow'], 'offsets': [[-1, 0, 0], [1, 0, 0], [0, 0, -1], [0, 0, 1]]})
+    for n, L in (('piso', [b for b in PISO if b not in MATO]), ('mato', MATO)): grava(os.path.join(REGRA, f'neve_no_{n}.json'), {'ignore_missing_targets': True, 'targets': L, 'append_models': camada(n, livre(), longe)})
+    grava(os.path.join(REGRA, 'neve_no_mato_alto.json'), {'targets': [{'block': b, 'properties': {'half': 'lower'}} for b in DUPLAS], 'append_models': camada('mato', longe)})
     grava(os.path.join(REGRA, 'neve_no_trilho.json'), {'targets': TRILHOS, 'append_models': camada('trilho', livre())})
     grava(os.path.join(REGRA, 'arbusto_nevado.json'), {'targets': ['minecraft:dead_bush'], 'default_model_overrides': camada('arbusto')})
     print(len(lajes), 'lajes,', len(escadas), 'escadas,', len(os.listdir(MOD)), 'modelos,', len(os.listdir(REGRA)), 'regras')
