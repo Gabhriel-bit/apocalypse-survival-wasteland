@@ -41,6 +41,12 @@ EXCECOES = [
     ('historia_libro.js', r'^[0-9A-F]{16}$'),                      # IDs das quests
     ('a_mapa_ref.js', r'.*'),                                      # rótulos do mapa de papel, gerados em inglês, espanhol e português
     ('valle_datos.js', r'^( de |plano de Larkin|perfil de los caminos|comparación: ciudad igual en |en un mundo ya empezado|al nacer el mundo)$'),  # log
+    ('personas_mente.js', r'.*'),                                       # diário de depuração das pessoas: só um operador lê, com /apoc_diario
+    ('personas_cuerpo.js', r'.*'),                                      # idem; testes/unit/vida_mente.test.js garante que nada dali chega ao jogador
+    ('personas_quince.js', r'.*'),                                      # idem; testes/unit/vida_mente.test.js garante que nada dali chega ao jogador
+    ('personas_vidas.js', r'.*'),                                       # idem; testes/unit/vida_mente.test.js garante que nada dali chega ao jogador
+    ('personas_vidas_muestra.js', r'.*'),                               # idem; testes/unit/vida_mente.test.js garante que nada dali chega ao jogador
+    ('personas_vidas_resto.js', r'.*'),                                 # idem; testes/unit/vida_mente.test.js garante que nada dali chega ao jogador
     ('mapa_jugador.js', r'^\(net\.minecraft\.'),                   # assinatura de método
 ]
 
@@ -135,7 +141,7 @@ def textos():
         yield p, ((0, s.decode('utf-8', 'ignore')) for s in re.findall(rb'"text": ?"((?:[^"\\]|\\.)*)"', d))
 
 
-NOMES = re.compile(r'\b(Rosa|ROSA|Valparaíso)\b')                    # nomes próprios da história
+NOMES = re.compile(r'\b(Rosa|ROSA|Valparaíso|soufflé)\b|^MINA(?=:)')     # nomes próprios da história (Mina só como quem fala) e uma palavra que o inglês escreve com acento
 
 
 def palavras_do(texto):
