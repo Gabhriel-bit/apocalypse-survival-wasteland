@@ -77,7 +77,7 @@ describe('las marcas y los edificios del pack', () => {
     s.hwReparte({ overworld: () => ({}) }, { id: 'puerto', suelo: 71, vi: { [L.ancla[0]]: vi } })
     const r = g_['b:puerto'], en = k => { const q = r[k]; assert.ok(q, k); return [q[0] - O[0], q[1] - O[1], q[2] - O[2]] }, b = (q, y) => B[[q[0], q[1] + (y || 0), q[2]]] || 'minecraft:air'
     assert.deepEqual([...r['@lote']], [O[0], O[1] - 1, O[2], g])      // o y do desenho começa em 1
-    assert.equal(b(en('m:faroles')), 'immersiveengineering:lantern'); assert.ok(igual(b(en('m:carta_corvane')), 'doomsday_decoration:table')); assert.equal(b(en('m:carta_corvane'), 1), 'minecraft:air')
+    assert.equal(b(en('m:faroles')), 'apocalypse:sock_lantern'); assert.ok(igual(b(en('m:carta_corvane')), 'doomsday_decoration:table')); assert.equal(b(en('m:carta_corvane'), 1), 'minecraft:air')
     for (const k of ['p:deegan:1', 'p:tully:0', 'm:telon']) { const q = en(k); assert.notEqual(b(q, -1), 'minecraft:air', k + ' sem chão'); for (const y of [0, 1]) assert.match(b(q, y), /air|grime|rubble_low/, k + ' dentro de um bloco') }
     const m = en('m:lancha'), agua = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => [2, 3, 4].some(n => /water/.test(B[[m[0] + i * n, 3, m[2] + j * n]]))); assert.ok(agua, 'a lancha fica na água')
   })
