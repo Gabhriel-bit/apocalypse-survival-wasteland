@@ -15,6 +15,12 @@ function ivTecho(c, e) { return [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(
 // quem travou no caminho: a última vez que chegou a algum lugar e fez alguma coisa, e a última vez que não chegou
 function ivFez(c, id) { var y = CU.y[id]; c.v.fez = c.v.fez || {}; if (y && y.plan && y.plan.llego && !y.plan.s.aca) c.v.fez[id] = { t: CU.T, q: y.plan.a.id } }
 function ivTrava(id, desde) { var l = CU.y[id].diario.filter(q => q.c == 'traba' && q.t >= desde); return { n: l.length, t: l.length ? l[l.length - 1].t : 0 } }
+// cada vez que quem cuida e quem é cuidado se separam 7 blocos ou mais, e quanto demoram em voltar a ficar juntos
+function ivJuntos(c, ids) {
+  var a = PS.vivos[ids[0]], b = PS.vivos[ids[1]], d = a && b ? Math.sqrt(Number(a.e.distanceToEntitySqr(b.e))) : 99, s = c.v.sep = c.v.sep || { desde: -1, max: 0, voltas: [] }
+  s.d = d; s.max = Math.max(s.max, d); if (d >= 7 && s.desde < 0) s.desde = CU.n; if (d < 7 && s.desde >= 0) { s.voltas.push(CU.n - s.desde); s.desde = -1 }
+  return s
+}
 function ivTudo(ids) { return ids.every(id => PS.vivos[id] && CU.y[id] && CU.y[id].casa && CU.y[id].casa.fin) }
 function ivZumbi(c, d) {
   var q = CU.y[c.v.ids[0]].casa, l = q.sit.lejos.filter(s => s.cielo), s = l[0], e; l.forEach(o => { if (Math.abs(Math.abs(o.x - q.x) + Math.abs(o.z - q.z) - d) < Math.abs(Math.abs(s.x - q.x) + Math.abs(s.z - q.z) - d)) s = o }); if (!s) return null
@@ -54,9 +60,20 @@ function ivVida(nome, ids) {
     // 2. um infectado de noite, e o jogador que o mata
     p.push([0, () => { intDia(c.server, 2, 12300); ids.forEach(id => { var y = CU.y[id]; if (y.plan) global.MENTE.suelta(y, CU.W) }); c.v.z = ivZumbi(c, 10); c.v.esp = 0; c.ok('um infectado lá fora', c.v.z != null) }])
     p = p.concat(ivEspera(c, 60, 20, () => { if (ids.some(id => CU.y[id] && CU.y[id].alerta)) return true; if (++c.v.esp % 15 == 0) { if (c.v.z) c.v.z.discard(); c.v.z = c.v.esp < 30 ? ivZumbi(c, 6) : ivDentro(c) } return false }, 'alguém percebe'))          // longe e sem linha de visão é justo que ninguém saiba: chega mais perto
-    p.push([500, () => {
+    p.push([0, () => { c.v.sep = null }])
+    for (var k = 0; k < 25; k++) p.push([20, () => { if (CU.y[ids[0]].m.cuida) ivJuntos(c, ids) }])
+    p.push([0, () => {
       var a = PS.vivos[ids[0]], b = PS.vivos[ids[1]], y = CU.y[ids[0]], d = a && b ? Math.sqrt(Number(a.e.distanceToEntitySqr(b.e))) : -1
-      if (y.m.cuida) c.ok(ids[0] + ' está com ' + ids[1], d >= 0 && d < 7, d); ids.forEach(id => ivDiario(c, id, c.v.t1)); c.v.t1 = CU.T + 1
+      if (y.m.cuida) c.ok(ids[0] + ' está com ' + ids[1], d >= 0 && d < 7, d); c.v.volta = 0
+    }])
+    // à parte, com o infectado ainda vivo: depois de fugir, quem cuida volta para perto em até um minuto
+    p.push([20, () => {
+      var s; if (!CU.y[ids[0]].m.cuida) return; s = ivJuntos(c, ids)
+      if ((s.d >= 7 || !s.voltas.length) && c.v.volta++ < 60) { c.passos.splice(c.i + 1, 0, c.passos[c.i]); return }
+      c.ok(ids[0] + ' volta para ' + ids[1] + ' depois da fuga', s.d < 7, (s.voltas.length ? 'voltou ' + s.voltas.length + ' vezes, em ' + s.voltas.join(', ') + ' ticks' : 'não se separaram') + '; o mais longe, ' + s.max.toFixed(1) + ' blocos; agora ' + s.d.toFixed(1) + '; infectado vivo ' + !!(c.v.z && c.v.z.isAlive()))
+    }])
+    p.push([0, () => {
+      var y = CU.y[ids[0]]; ids.forEach(id => ivDiario(c, id, c.v.t1)); c.v.t1 = CU.T + 1
       c.v.sabia = ids.filter(id => c.v.z && c.v.z.isAlive() && PS.vivos[id] && CU.y[id].pel.some(q => q.id == String(c.v.z.getId())) && (PS.vivos[id].e.hasLineOfSight(c.v.z) || Number(PS.vivos[id].e.distanceToEntitySqr(c.v.z)) < 81))          // quem está escondido longe não fica sabendo
       if (c.v.z && c.v.z.isAlive()) { ivLeva(c.v.b, Math.floor(y.x) + 6, Math.floor(y.y) + 6, Math.floor(y.z)); c.v.z.attack(c.v.b.damageSources().playerAttack(c.v.b), 200) }
     }])
