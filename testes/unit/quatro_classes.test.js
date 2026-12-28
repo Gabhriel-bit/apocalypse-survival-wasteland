@@ -7,12 +7,13 @@ const QUATRO = ['ex_con', 'carpenter', 'electrician', 'diner_cook']
 const sede = { v: 0, getThirstExhaustion: () => sede.v, setExhaustion: v => { sede.v = v } }
 class Mod { constructor(uuid, nome, quanto, op) { Object.assign(this, { uuid, nome, quanto, op }) } getAmount() { return this.quanto } }
 class Ferramenta {}
+const etiqueta = k => ({ k, toString: () => k, equals: o => !!o && o.k === k })
 const s = carrega(['startup_scripts/classes.js', 'startup_scripts/classes_tela.js', 'server_scripts/classes.js'], { globais: { Item: { of: (id, n) => Object.assign(new Pilha(id, n), { withNBT(t) { this.dados = t; return this } }) } }, java: {
   'sfiomn.legendarysurvivaloverhaul.util.CapabilityUtil': { getThirstCapability: () => sede }, 'net.minecraft.world.item.TieredItem': Ferramenta,
   'net.minecraft.world.entity.ai.attributes.AttributeModifier': Mod, 'net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation': { ADDITION: '+', MULTIPLY_TOTAL: '*' },
   'net.minecraft.resources.ResourceLocation': class { constructor(id) { this.id = id } }, 'java.util.UUID': { fromString: t => t },
   'net.minecraftforge.registries.ForgeRegistries': { ATTRIBUTES: { getValue: r => r.id } }, 'net.minecraft.core.registries.Registries': { BLOCK: 'bloco', DAMAGE_TYPE: 'dano' },
-  'net.minecraft.tags.TagKey': { create: (reg, rl) => reg + '#' + rl.id } } })
+  'net.minecraft.tags.TagKey': { create: (reg, rl) => etiqueta(reg + '#' + rl.id) } } })
 s.roda('clsJ().Gasta = [Java.loadClass("net.minecraft.world.item.TieredItem")]')
 const C = s.global.CLASSES, DANO = 'net.minecraftforge.event.entity.living.LivingHurtEvent'
 let conta = 0
@@ -70,7 +71,9 @@ describe('Ex-Con', () => {
 })
 
 describe('Carpenter', () => {
-  const corta = (p, madeira) => { let v = 4; s.global.clsCorte({ getEntity: () => p, getState: () => ({ is: t => madeira && t == 'bloco#minecraft:mineable/axe' }), getNewSpeed: () => v, setNewSpeed: x => { v = x } }); return v / 4 }
+  // no KubeJS, is(etiqueta) de um BlockState não passa: há is(TagKey) e is(Block), e o Rhino não escolhe (servidor, 28/12)
+  const estado = madeira => ({ is() { throw Error('The choice of Java method is ambiguous') }, getTags: () => ({ anyMatch: f => ['bloco#minecraft:logs'].concat(madeira ? ['bloco#minecraft:mineable/axe'] : []).some(k => f(etiqueta(k))) }) })
+  const corta = (p, madeira) => { let v = 4; s.global.clsCorte({ getEntity: () => p, getState: () => estado(madeira), getNewSpeed: () => v, setNewSpeed: x => { v = x } }); return v / 4 }
   test('+30% de corte em madeira e nada em pedra, no servidor e no cliente', () => {
     perto(corta(jogador('carpenter'), true), 1.3); perto(corta(jogador('carpenter'), false), 1); perto(corta(jogador('miner'), true), 1)
     const cli = { level: { isClientSide: () => true } }, R = s.global.CLS_CLI; perto(corta(cli, true), 1); R.classe = 'carpenter'; perto(corta(cli, true), 1.3); R.classe = ''
@@ -90,6 +93,11 @@ describe('o que um móvel rende', () => {
     const p = jogador('electrician'); let n = 5, t = 0; const azar = () => { n = (n * 16807) % 2147483647; return n / 2147483647 }; for (let i = 0; i < 5000; i++) t += s.global.clsMovel(p, false, [['create:iron_sheet', 2]], azar)[0][1]; assert.ok(Math.abs(t / 10000 - 1.2) < .015, String(t / 10000))
   })
   test('o que um jogador pôs rende o de sempre, para as duas', () => assert.deepEqual([rende('carpenter', true, 0), rende('electrician', true, 0)], [[3, 2, 4, 1], [3, 2, 4, 1]]))
+  test('fabricar um palé e desmontar não dá lucro a nenhuma das quatro, nem com sorte', () => {
+    const { desmonte, doScript, custo, soma } = require('./apoio_desmonte'), { DES, D } = desmonte(), id = 'doomsday_decoration:woodenpallets', r = DES.resto(id), max = l => simples(l).map(q => [q[0], q[2]])
+    const paga = custo(doScript('defensa.js').find(x => x.sai[0] === id)), lista = c => [max(DES.da(id, r)), max(D.DA[r].golpe)].map(l => soma(simples(s.global.clsMovel(jogador(c), true, l, () => 0))))
+    QUATRO.forEach(c => lista(c).forEach(v => { for (const m in v) assert.ok(v[m] <= paga[m] + 1e-9, c + ' ' + m + ': custa ' + paga[m] + ', devolve ' + v[m]) }))
+  })
   test('tudo o que os móveis largam está decidido: madeira, peça ou nenhuma das duas', () => {
     const d = carrega(['server_scripts/desarme_datos.js']).global.DESARME, itens = new Set(); Object.values(d.DA).forEach(x => x.da.concat(x.golpe).forEach(q => itens.add(q[0]))); Object.values(d.PROPIO).forEach(x => x.forEach(q => itens.add(q[0])))
     const nada = ['minecraft:glass_pane', 'minecraft:brick', 'minecraft:paper', 'minecraft:string', 'minecraft:leather', 'immersiveengineering:hemp_fabric'], certo = [...simples(C.MADEIRAS), ...simples(C.PECAS), ...nada]

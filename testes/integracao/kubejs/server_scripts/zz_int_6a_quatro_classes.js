@@ -1,7 +1,7 @@
 // Integração: Ex-Con, Carpenter, Electrician e Diner Cook (classes.js) com jogadores conectados. Cada bônus se mede com a classe e sem ela
 // (Miner sem extras), nos mesmos blocos, golpes e comidas. Usa as funções de zz_int_69_desarme.js. Dentro de funções é var (Rhino).
 
-const QCL = { ouve: false, metade: false, TIPOS: ['minecraft:on_fire', 'minecraft:in_fire', 'minecraft:lava', 'minecraft:hot_floor', 'minecraft:lightning_bolt', 'immersiveengineering:wire_shock', 'immersiveengineering:razor_shock',
+const QCL = { PALE: 'doomsday_decoration:woodenpallets', ouve: false, metade: false, TIPOS: ['minecraft:on_fire', 'minecraft:in_fire', 'minecraft:lava', 'minecraft:hot_floor', 'minecraft:lightning_bolt', 'immersiveengineering:wire_shock', 'immersiveengineering:razor_shock',
   'immersiveengineering:tesla', 'createaddition:tesla_coil', 'securitycraft:electricity', 'securitycraft:taser', 'attributeslib:fire_damage', 'tfmg:blast_furnace'] }
 // faz o que o Tree Harvester faz ao derrubar uma árvore: refaz a velocidade a partir da original e apaga o que outros puseram antes
 Java.loadClass('net.minecraftforge.common.MinecraftForge').EVENT_BUS.addListener(Java.loadClass('net.minecraftforge.eventbus.api.EventPriority').NORMAL, false,
@@ -10,8 +10,9 @@ Java.loadClass('net.minecraftforge.common.MinecraftForge').EVENT_BUS.addListener
 function qclVira(p, classe) { clsGrava(p, classe, []); p.setHealth(p.getMaxHealth()) }
 function qclAttr(p, id) { clsAplica(p); return Number(clsInst(p, id).getValue()) }
 function qclCorte(p, c, i) { return Number(p.getDigSpeed(c.level.getBlock(DSM.x + i, DSM.y, DSM.z).getBlockState(), new INT_BlockPos(DSM.x + i, DSM.y, DSM.z))) }
-// o dano que chega: a vida antes menos a de depois
+// o dano que chega: a vida antes menos a de depois. Sem efeitos: peito ferido (Legendary Survival Overhaul) dá Vulnerability, que dobra todo dano
 function qclDano(c, p, tipo, n) {
+  c.server.runCommandSilent('effect clear ' + p.getUsername())
   p.setHealth(20); p.invulnerableTime = 0
   c.server.runCommandSilent('damage ' + p.getUsername() + ' ' + (n || 6) + ' ' + tipo)
   var d = 20 - Number(p.getHealth())
@@ -27,7 +28,7 @@ function qclDesmonta(c, p, movel, item, n, posto) {
     c.level.getBlock(DSM.x, DSM.y, DSM.z).set('minecraft:air')
     dsmPoe(c, 0, movel)
     if (posto) regGuarda(c.server).putString('p' + regChave(c.level, DSM.x, DSM.y, DSM.z), String(p.getUuid()))
-    global.DES.termina(p, c.level.getBlock(DSM.x, DSM.y, DSM.z), { resto: global.DES.resto(movel), h: 'sierra', ruido: 'bajo', total: 20, leva: false })
+    global.DES.termina(p, c.level.getBlock(DSM.x, DSM.y, DSM.z), { player: p, level: c.level, x: DSM.x, y: DSM.y, z: DSM.z, id: movel, item: String(p.getMainHandItem().getId()), t: 20, n: 2, resto: global.DES.resto(movel), h: 'sierra', ruido: 'bajo', total: 20, leva: false })
     q = Number(dsmChao(c, 0)[item] || 0)
     soma += q; maior = Math.max(maior, q); impar += q % 2
   }
@@ -94,6 +95,9 @@ intSuite('quatro_classes', c => {
       c.ok('Carpenter: o dobro de tábuas em 60 mesas', com[2] == 0 && com[1] == 6 && com[0] >= 200 && com[0] <= 280 && sem[1] == 3 && sem[2] > 5, 'sem ' + sem + ', com ' + com)
       var posto = qclDesmonta(c, a, 'doomsday_decoration:table', 'minecraft:oak_planks', 60, true)
       c.ok('Carpenter: mesa posta por jogador rende o de sempre', posto[1] <= 3 && posto[2] > 5, String(posto))
+      // o palé é o único móvel do mod que se fabrica: 4 tábuas e 4 pepitas. Posto na mão, ele devolve no máximo 3 tábuas e 3 pepitas também ao Carpenter
+      var pt = qclDesmonta(c, a, QCL.PALE, 'minecraft:oak_planks', 60, true), pf = qclDesmonta(c, a, QCL.PALE, 'minecraft:iron_nugget', 60, true)
+      c.ok('Carpenter: fabricar palé e desmontar não dá lucro', pt[1] >= 2 && pt[1] <= 3 && pf[1] >= 1 && pf[1] <= 3, 'tábuas ' + pt + ', pepitas ' + pf)
       dsmMao(a, 'minecraft:iron_axe'); dsmPoe(c, 0, 'doomsday_decoration:table'); dsmQuebra(c, a, 0)
       var g = dsmChao(c, 0); c.ok('Carpenter: ao quebrar, os paus saem em dobro', g['minecraft:stick'] == 2 || g['minecraft:stick'] == 4, JSON.stringify(g)); intLimpa(c.level, DSM.x, DSM.y, DSM.z, 5)
     }],
@@ -124,7 +128,8 @@ intSuite('quatro_classes', c => {
       // o que se fabrica: nenhum móvel que dê material pode sair de uma receita mais barata
       var fab = {}, J = c.server.getRecipeManager().getRecipes().iterator(), r, id
       while (J.hasNext()) { r = J.next(); try { id = String(r.getResultItem(c.server.registryAccess()).getId()); if (global.DES_MUEBLE[id]) fab[id] = 1 } catch (e) {} }
-      c.igual('nenhum móvel do mod tem receita (os do Minecraft contam como postos)', Object.keys(fab).filter(i => i.indexOf('minecraft:') != 0).join(','), '')
+      // o palé custa mais do que devolve (acima e desmonte_sem_lucro.test.js); os do Minecraft contam como postos
+      c.igual('só o palé, dos móveis do mod, tem receita', Object.keys(fab).filter(i => i.indexOf('minecraft:') != 0).join(','), QCL.PALE)
       console.info('[SELFTEST] móveis com receita: ' + Object.keys(fab).join(', '))
       // mesa de reciclagem do Apotheosis: não aceita os móveis nem o que eles largam, e a conta dela não olha quem usa
       var S = Java.loadClass('dev.shadowsoffire.apotheosis.adventure.affix.salvaging.SalvagingMenu'), aceita = []
@@ -163,17 +168,17 @@ intSuite('quatro_classes', c => {
     var a = c.v.a; c.igual('Ex-Con: cortar 40 tábuas gasta 40', a.getMainHandItem().getDamageValue(), 40); c.v.boneco.discard(); a.getInventory().clearContent()
     c.v.come = {}
   }])
-  // dez pães, um de cada vez, com a barra em 6
+  // dez pães, um de cada vez, com a barra em 6. Começa cheia: depois de tantos golpes ela chega quase vazia, e subir até 6 também contaria como comida
   ;['diner_cook', 'athlete'].forEach(k => {
-    passos.push([2, () => { qclVira(c.v.a, k); c.v.come[k] = 0 }])
+    passos.push([2, () => { c.v.a.getFoodData().setFoodLevel(20); qclVira(c.v.a, k); c.v.come[k] = 0; c.v.come[k + '_cada'] = [] }])
     for (var n = 0; n < 10; n++) {
       passos.push([2, () => { var f = c.v.a.getFoodData(); f.setFoodLevel(6); f.setSaturation(0); f.setExhaustion(0) }])
       passos.push([2, () => qclCome(c.v.a, 'minecraft:bread')])
-      passos.push([2, () => { c.v.come[k] += Number(c.v.a.getFoodData().getFoodLevel()) - 6 }])
+      passos.push([2, () => { var q = Number(c.v.a.getFoodData().getFoodLevel()) - 6; c.v.come[k] += q; c.v.come[k + '_cada'].push(q) }])
     }
   })
   passos.push([2, () => {
-    c.ok('Diner Cook: dez pães enchem 60 em vez de 50', c.v.come.diner_cook == 60 && c.v.come.athlete == 50, 'com ' + c.v.come.diner_cook + ', sem ' + c.v.come.athlete)
+    c.ok('Diner Cook: dez pães enchem 60 em vez de 50', c.v.come.diner_cook == 60 && c.v.come.athlete == 50, 'com ' + c.v.come.diner_cook + ' (' + c.v.come.diner_cook_cada + '), sem ' + c.v.come.athlete)
     c.v.sede = {}
   }])
   ;['diner_cook', 'athlete'].forEach(k => {

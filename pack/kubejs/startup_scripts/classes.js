@@ -204,11 +204,13 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', ev
 
 // Carpenter: corta mais rápido tudo que é de machado, com ou sem machado. Roda nos dois lados: quem quebra é o cliente e o servidor
 // confere. Por último (LOWEST): o Tree Harvester refaz a velocidade a partir da original e apagaria o bônus justo ao derrubar árvore.
+// getTags e não is(etiqueta): no KubeJS o is de um BlockState é ambíguo (etiqueta ou bloco) e dá erro. O is do tipo de dano não é.
 global.clsCorte = event => {
   try {
     var p = event.getEntity()
     if (p.level.isClientSide() ? global.CLS_CLI.classe != 'carpenter' : !global.clsEh(p, 'carpenter')) return
-    if (event.getState().is(clsTag('BLOCK', 'minecraft:mineable/axe'))) event.setNewSpeed(event.getNewSpeed() * (1 + global.CLASSES.CORTE))
+    var t = clsTag('BLOCK', 'minecraft:mineable/axe')
+    if (event.getState().getTags().anyMatch(x => x.equals(t))) event.setNewSpeed(event.getNewSpeed() * (1 + global.CLASSES.CORTE))
   } catch (e) { clsStErro('corte de madeira', e) }
 }
 Java.loadClass('net.minecraftforge.common.MinecraftForge').EVENT_BUS.addListener(Java.loadClass('net.minecraftforge.eventbus.api.EventPriority').LOWEST, false,
