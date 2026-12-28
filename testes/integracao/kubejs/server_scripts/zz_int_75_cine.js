@@ -12,6 +12,8 @@ intSuite('cine', c => {
   // já escolheu personagem: com o ônibus instalado, é quem espera a meia-noite. Sem cliente ninguém avisa que ele está no chão
   var entra = (nome, dx) => { var p = intBot(S, nome, X + dx, Y, Z); p.setOnGround(true); cineDados(p).putString('personaje', 'miner'); return p }
   var longe = p => Math.abs(Number(p.getX()) - (X + 0.5)) + Math.abs(Number(p.getZ()) - (Z + 0.5))
+  // o jogo devolve o jogador ao chão sozinho: quem cai é posto no ar a cada tick, senão a cena começa com razão
+  var noAr = n => { var l = []; for (var i = 0; i < n; i++) l.push([1, () => { intLeva(c.v.a, X, Y + 8, Z); c.v.a.setOnGround(false) }]); return l }
   return [
     [0, () => {
       CINES.MAX = 2          // a base das suítes desliga a abertura
@@ -26,11 +28,12 @@ intSuite('cine', c => {
       c.ok('enquanto espera a noite, joga normal', !global.cineOcupado(c.v.a) && icBate(c.v.a) > 0)
       c.v.a.setHealth(c.v.a.getMaxHealth())
       intDia(S, 0, 18000)
-      c.v.a.setOnGround(false)
-    }],
-    [90, () => {
+      intLeva(c.v.a, X, Y + 8, Z); c.v.a.setOnGround(false)
+    }]
+  ].concat(noAr(90), [
+    [1, () => {
       c.ok('quem está caindo não perde o controle', icCena(c.v.a) === undefined && icEspera(c.v.a) !== undefined, 'cena ' + (icCena(c.v.a) !== undefined) + ', espera ' + (icEspera(c.v.a) !== undefined) + ', no chão ' + c.v.a.onGround() + ', hora ' + c.level.getDayTime())
-      c.v.a.setOnGround(true); c.v.b.setOnGround(true)
+      intLeva(c.v.a, X, Y, Z); c.v.a.setOnGround(true); c.v.b.setOnGround(true)
     }],
     [170, () => {
       c.ok('à meia-noite começa para os dois', icCena(c.v.a) !== undefined && icCena(c.v.b) !== undefined)
@@ -113,5 +116,5 @@ intSuite('cine', c => {
       CINES.MAX = 0
       intDia(S, 0, 1000)
     }]
-  ]
+  ])
 })
