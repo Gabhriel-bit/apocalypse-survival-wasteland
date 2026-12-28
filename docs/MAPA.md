@@ -137,6 +137,9 @@ O trem de carga parado (`global.TREM_DE_CARGA`) ocupa um trecho reto da via, a m
 perto. A via fica a nível nesse trecho. O lugar sai em `VD.r.tren`: `x` e `z` do trilho sob a frente da locomotiva, `y` do trilho e `g`, para onde ela olha
 (0 norte, 1 leste, 2 sul, 3 oeste). Cada vagão entra quando alguém chega perto. Sem as peças, ou num mundo já criado, não há trem.
 
+A rua, a autoestrada e o caminho do vale só limpam nove ou dez blocos de ar por cima do asfalto. Se a árvore do chunk vizinho já tinha crescido ali, o pé
+some e a copa fica flutuando: `valle_copas.js` olha uma vez cada chunk com rua, quando alguém chega a oito chunks, e tira o que não se apoia em nada.
+
 A beira das estradas diz em que região se está, oito blocos para cada lado (`VG_ORILLA` em `a_valle_region.js`, colocada por `valle_ruta.js`):
 
 | Região | Chão | Plantas | Objetos |
