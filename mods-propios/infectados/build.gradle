@@ -7,7 +7,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
 minecraft { mappings channel: 'official', version: '1.20.1' }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.4.10' }
-tasks.named('jar', Jar) { finalizedBy 'reobfJar' }
+tasks.named('jar', Jar) { manifest.attributes('MixinConfigs': 'infectados.mixins.json'); finalizedBy 'reobfJar' }
 repositories { mavenCentral() }
 dependencies { testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'; testRuntimeOnly 'org.junit.platform:junit-platform-launcher' }
 test { useJUnitPlatform(); testLogging { events 'failed'; exceptionFormat 'short' }; reports.html.required = false }
