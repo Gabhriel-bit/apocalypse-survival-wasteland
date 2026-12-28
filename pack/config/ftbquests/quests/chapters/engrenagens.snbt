@@ -573,6 +573,24 @@
 			x: 0.0d
 			y: 9.0d
 		}
+		{
+			dependencies: ["0E0667FFAC60B6C9"]
+			description: ["{apocalypse.quest.engrenagens.controlador.desc}"]
+			id: "33E5201E784F4D7B"
+			optional: true
+			rewards: [
+				{ id: "06CAE3F55419A956", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "23895E2407D6DC1B"
+				item: { Count: 1b, id: "sophisticatedstorage:controller" }
+				type: "item"
+			}]
+			title: "{apocalypse.quest.engrenagens.controlador.title}"
+			x: 0.0d
+			y: 10.5d
+		}
 	]
 	subtitle: ["{apocalypse.quest.engrenagens.subtitle}"]
 	title: "{apocalypse.quest.engrenagens.title}"

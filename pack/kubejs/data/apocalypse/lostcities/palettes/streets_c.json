@@ -3028,6 +3028,8 @@
   {
    "char": "句",
    "block": "apocalypse:power_pole_damaged_13[facing=west]"
-  }
+  },
+    {"char": "ꀀ", "block": "doomsday_decoration:pole[axis=x,waterlogged=false]"},
+    {"char": "ꀁ", "block": "doomsday_decoration:pole[axis=z,waterlogged=false]"}
  ]
 }
