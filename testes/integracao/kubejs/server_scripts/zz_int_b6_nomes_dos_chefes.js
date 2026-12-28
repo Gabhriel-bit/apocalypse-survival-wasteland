@@ -7,7 +7,7 @@ intSuite('nomes_dos_chefes', c => {
     [5, () => {
       var z = intMob(L, 'minecraft:zombie', X, Y, Z, { NoAI: true }), ruins = [], amostra = [], titulo = 0, apelido = 0, n, i
       for (i = 0; i < 3000; i++) {
-        n = String(N.setEntityName(R, z))
+        N.setEntityName(R, z); n = String(z.getCustomName().getString())   // o que a função devolve é só o nome, sem título nem apelido
         if (FORA.test(n) || !/^[A-Z][a-z]+( [A-Z][a-z]+)?( the [A-Z][a-z]+( [A-Z][a-z]+)?)?$/.test(n)) ruins.push(n)
         if (/^\w+ \w+( the |$)/.test(n)) titulo++
         if (n.indexOf(' the ') > 0) apelido++
