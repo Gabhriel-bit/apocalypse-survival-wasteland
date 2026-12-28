@@ -3,6 +3,7 @@
  "apocalypse.search.done": "Searched",
  "apocalypse.search.stopped": "You stopped searching.",
  "apocalypse.search.again": "You already went through this.",
+ "apocalypse.search.hint_empty": "Already empty",
  "apocalypse.search.empty.any": "Nothing.",
  "apocalypse.search.empty.heladera": "Empty. The smell stayed.",
  "apocalypse.search.empty.basura": "Someone got here first.",

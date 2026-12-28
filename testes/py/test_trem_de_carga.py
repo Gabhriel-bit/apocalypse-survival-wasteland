@@ -46,6 +46,8 @@ class TremDeCarga(unittest.TestCase):
         cls.vagoes = [(int(n), int(c), q) for n, c, q in re.findall(r"\{ n: (\d+), length: (\d+), car: '\w+'(?:, number: (\d+))? \}", le('server_scripts', 'a_carguero_datos.js'))]
         cls.nbt = {}
         for f in glob.glob(os.path.join(KJ, 'data', 'apocalypse', 'structures', 'freight', '*.nbt')):
+            if re.search(r'_g[123]\.nbt$', f):
+                continue  # cópia girada: test_pecas_giradas.py
             with open(f, 'rb') as g:
                 cls.nbt[os.path.basename(f)[:-4]] = gzip.decompress(g.read())
         cls.ids = re.findall(r"^  c\('(\w+)'", le('startup_scripts', 'trem_de_carga.js'), re.M)

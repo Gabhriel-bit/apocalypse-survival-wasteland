@@ -3,6 +3,7 @@
  "apocalypse.search.done": "Revisado",
  "apocalypse.search.stopped": "Dejaste de revisar.",
  "apocalypse.search.again": "Esto ya lo revisaste.",
+ "apocalypse.search.hint_empty": "Ya está vacío",
  "apocalypse.search.empty.any": "Nada.",
  "apocalypse.search.empty.heladera": "Vacía. El olor se quedó.",
  "apocalypse.search.empty.basura": "Alguien llegó antes.",

@@ -42,20 +42,33 @@ function notaEscolhe(lotes, x, y, z, dado, inteiro, conta) {
 }
 function notaDados(id) { return global.NOTAS_SITIO[id] || global.NOTAS_SITIO[id.replace(NOTA_REGIAO, 'pueblo_')] || null }
 
+// a represa não é peça do Lost Cities: valle_datos.js guarda onde o mundo a pôs, [x, z, giro], e o giro é o de 'place template'.
+// a, b: posição no mundo, contada do canto; devolve a mesma posição na peça sem girar
+function notaDesgira(g, a, b) { return g == 1 ? [b, -a] : g == 2 ? [-a, -b] : g == 3 ? [-b, a] : [a, b] }
+function notaGira(g, a, b) { return g == 1 ? [-b, a] : g == 2 ? [-a, -b] : g == 3 ? [b, -a] : [a, b] }
+function notaRepresa(level) {
+  if (String(level.getDimension()) != 'minecraft:overworld' || typeof VD == 'undefined' || VD.r == null || !VD.r.represa) return null
+  var q = VD.r.represa
+  return { lotes: global.NOTAS_SITIO.cutler_represa, x: Number(q[0]), y: 47, z: Number(q[1]), giro: Number(q[2]) }
+}
+// { lotes, x, y, z, giro }: que prédio há neste lugar e onde fica o seu canto; null se não há papel para ele
+function notaPredio(level, x, z) {
+  if (!Platform.isLoaded('lostcities')) return null
+  var info = Java.loadClass('mcjty.lostcities.LostCities').lostCitiesImp.getLostInfo(level), cx = x >> 4, cz = z >> 4
+  var ci = info == null ? null : info.getChunkInfo(cx, cz), m = ci == null ? null : ci.getMultiBuildingInfo()
+  if (m == null) return null
+  var lotes = notaDados(String(m.buildingType()).replace('apocalypse:', ''))
+  return lotes == null ? null : { lotes: lotes, x: (cx - Number(m.offsetX())) * 16, y: Number(info.getRealHeight(ci.getCityLevel())), z: (cz - Number(m.offsetZ())) * 16, giro: 0 }
+}
+
 // o livro do lugar deste móvel, ou null. Um erro aqui nunca corta o saque
 global.notaDoLugar = function (level, x, y, z, quem) {
   try {
-    if (!Platform.isLoaded('lostcities')) return null
-    var info = Java.loadClass('mcjty.lostcities.LostCities').lostCitiesImp.getLostInfo(level), cx = x >> 4, cz = z >> 4
-    if (info == null) return null
-    var ci = info.getChunkInfo(cx, cz), m = ci == null ? null : ci.getMultiBuildingInfo()
-    if (m == null) return null
-    var id = String(m.buildingType()).replace('apocalypse:', ''), lotes = notaDados(id)
-    if (lotes == null) return null
-    var ox = (cx - Number(m.offsetX())) * 16, oz = (cz - Number(m.offsetZ())) * 16, oy = Number(info.getRealHeight(ci.getCityLevel()))
-    var server = level.getServer(), g = notaGuarda(server), d = regGuarda(server), onde = String(level.getDimension()) + '|' + ox + ',' + oz + '|'
-    var chave = notaEscolhe(lotes, x - ox, y - oy, z - oz, k => g.contains(k),
-      (a, b, c) => { var i = String(level.getBlock(ox + a, oy + b, oz + c).id); return !!global.REGISTRO.TIPO[i] && !d.contains('v' + regChave(level, ox + a, oy + b, oz + c)) },
+    var o = notaPredio(level, x, z) || notaRepresa(level)
+    if (o == null) return null
+    var server = level.getServer(), g = notaGuarda(server), d = regGuarda(server), onde = String(level.getDimension()) + '|' + o.x + ',' + o.z + '|', aqui = notaDesgira(o.giro, x - o.x, z - o.z)
+    var chave = notaEscolhe(o.lotes, aqui[0], y - o.y, aqui[1], k => g.contains(k),
+      (a, b, c) => { var w = notaGira(o.giro, a, c), i = String(level.getBlock(o.x + w[0], o.y + b, o.z + w[1]).id); return !!global.REGISTRO.TIPO[i] && !d.contains('v' + regChave(level, o.x + w[0], o.y + b, o.z + w[1])) },
       k => global.NOTAS.buscas[onde + k] = (global.NOTAS.buscas[onde + k] || 0) + 1)
     if (chave == null) return null
     g.putString(chave, String(level.getDimension()) + '|' + x + ',' + y + ',' + z + '|' + (quem ? String(quem.uuid) : ''))
