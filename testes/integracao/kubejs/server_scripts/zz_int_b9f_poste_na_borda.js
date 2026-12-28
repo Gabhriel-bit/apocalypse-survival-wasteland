@@ -14,10 +14,10 @@ intSuite('poste_na_borda', c => {
     [0, () => { L.getChunk(PNB.CX, PNB.CZ); s.runCommandSilent('forceload add ' + X + ' ' + Z) }],
     [40, () => {
       var reg = pnbRegiao(L), ruins = [], n = 0
-      ;['treated', 'steel', 'alu'].forEach(m => [0, 1, 2, 3].forEach(k => [[0, 7], [15, 7], [7, 0], [7, 15]].forEach(q => {
-        var id = 'immersiveengineering:' + m + '_post', p = pos(q[0], Y + k, q[1]), e = Block.getBlock(id).defaultBlockState()
+      ;['treated', 'steel', 'alu'].forEach((m, i) => [0, 1, 2, 3].forEach(k => [[0, 7], [15, 7], [7, 0], [7, 15]].forEach(q => {
+        var id = 'immersiveengineering:' + m + '_post', p = pos(q[0], Y + 6 * i + k, q[1]), e = Block.getBlock(id).defaultBlockState()
         s.runCommandSilent('setblock ' + p.getX() + ' ' + p.getY() + ' ' + p.getZ() + ' ' + id + '[post_slave=' + k + ']')
-        e = L.getBlockState(p); n++; if (String(e).indexOf('_post') < 0) { ruins.push(m + k + ' não ficou no lugar'); return }
+        e = L.getBlockState(p); n++; if (String(e).indexOf(m + '_post') < 0 || String(e).indexOf('post_slave=' + k) < 0) { ruins.push(m + k + ' não ficou no lugar'); return }
         var r = pnbForma(e, reg, p); if (r) ruins.push(m + k + ' em ' + q + ': ' + r.slice(0, 90))
       })))
       c.ok('a forma do poste sai com o vizinho por gerar', n == 48 && ruins.length == 0, n + ' postes, ' + ruins.length + ' ruins: ' + ruins.slice(0, 3).join(' ; '))
@@ -57,7 +57,7 @@ intSuite('poste_na_borda', c => {
     [0, () => {
       console.info('[POSTE] ' + v.b.length + ' blocos, ' + v.n + ' formas; olham para fora: ' + v.olham.length + ': ' + v.olham.join(' '))
       c.ok('nenhum poste olha para fora', v.olham.filter(q => /_post$/.test(q)).length == 0, v.olham.length + ' blocos olham')
-      s.runCommandSilent('fill ' + X + ' ' + Y + ' ' + Z + ' ' + (X + 15) + ' ' + (Y + 4) + ' ' + (Z + 15) + ' minecraft:air'); s.runCommandSilent('forceload remove ' + X + ' ' + Z)
+      s.runCommandSilent('fill ' + X + ' ' + Y + ' ' + Z + ' ' + (X + 15) + ' ' + (Y + 18) + ' ' + (Z + 15) + ' minecraft:air'); s.runCommandSilent('forceload remove ' + X + ' ' + Z)
     }]
   ]
 })
