@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm')
 const R = path.join(__dirname, '../..'), K = path.join(R, 'pack/kubejs'), TELAS = path.join(R, 'pack/resourcepacks/Apocalypse Survival - Interface/assets'), le = f => fs.readFileSync(f, 'utf8'), S = K + '/startup_scripts/'
 const JS = [S + 'cinturon_tabela.js', S + 'cinturon.js', S + 'mochila_apoc.js'], igual = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b)
-const PURAS = '{cinHorda,cinRadio,cinPonteiros,cinAmeaca,cinAvisos,cinEscala,cinFracao,cinPassos,cinDireita,cinLados,CIN_ITENS,mocTipo,mocClasse,mocAvisos,mocFrase,mocLugar,mocMostra,MOC_AVISOS}'
+const PURAS = '{cinRadio,cinPonteiros,cinAmeaca,cinAvisos,cinEscala,cinFracao,cinPassos,cinDireita,cinLados,CIN_ITENS,mocTipo,mocClasse,mocAvisos,mocFrase,mocLugar,mocMostra,MOC_AVISOS}'
 const INV = 'net.minecraft.client.gui.screens.inventory.InventoryScreen'
 
 // como no jogo: `global` é um mapa Java, e ler uma chave com null derruba o cliente
@@ -27,6 +27,7 @@ function mundo(o = {}) {
     Java: { loadClass: k => { if (!cls[k]) throw new Error('sem ' + k); return cls[k] } }, Client: { player: { sendData() {} } } })
   c.global = new Proxy({}, { get(q, k) { if (typeof k == 'string' && k in q && q[k] === null) throw new Error('global.' + k + ' é null'); return q[k] } })
   for (const f of JS) vm.runInContext(le(f), c, { filename: f })
+  if (o.horda !== undefined) c.global.HORDA_DIAS = o.horda      // o que o servidor manda pelo canal apoc_horda
   const tela = (nome, w = 640, h = 360, jan = 176, efeitos = true) => { const s = efeitos ? new Ef() : {}; return Object.assign(s, { width: w, getClass: () => ({ getName: () => nome }), getGuiLeft: () => (w - jan) / 2, getGuiTop: () => (h - 166) / 2, getXSize: () => jan, getSlotUnderMouse: () => o.lugar || null }) }
   const dispara = (n, e) => { e.canceled = false; e.setCanceled = v => { e.canceled = v }; (ev[n] || []).forEach(f => f(e)); return e }
   const abre = (s, mx = 0, my = 0) => { const e = { getScreen: () => s, getContainerScreen: () => s, getGuiGraphics: () => g, getMouseX: () => mx, getMouseY: () => my }; ops.length = 0; prof = false
@@ -35,7 +36,7 @@ function mundo(o = {}) {
   const jan = { getGuiScaledWidth: () => 640, getGuiScaledHeight: () => 360 }
   const hud = id => { ops.length = 0; return dispara('RenderGuiOverlayEvent$Pre', { getOverlay: () => ({ id: () => id }), getWindow: () => jan, getGuiGraphics: () => g }) }
   const notas = () => { ops.length = 0; dispara('RenderGuiEvent$Post', { getWindow: () => jan, getGuiGraphics: () => g }); return ops.slice() }
-  return { c, ops, erros, gravaZ: () => grava, abre, tela, dispara, passa, hud, notas, F: vm.runInContext('(' + PURAS + ')', c) }
+  return { c, ops, erros, gravaZ: () => grava, abre, tela, dispara, passa, hud, notas, v: t => vm.runInContext(t, c), F: vm.runInContext('(' + PURAS + ')', c) }
 }
 const F = mundo().F, blits = (l, t) => l.filter(q => q.n == 'blit' && String(q.a[0]).includes(t)), XAERO = ['no_minimap', 'no_entity_radar', 'no_cave_maps', 'no_waypoints'].map(n => ['effect.xaerominimap.' + n, n]).concat([['effect.xaeroworldmap.no_world_map', 'no_world_map']])
 
@@ -98,17 +99,21 @@ test('no HUD saem armadura, ar e experiência, não o que é do coração; o ní
   m.hud('minecraft:hotbar'); igual(blits(m.ops, 'mochila/hud')[0].a.slice(1), [228, 332, 0, 0, 252, 34, 384, 64]); assert.ok(m.abre(m.tela(INV)).some(q => q.n == 'texto' && q.a[0] == 'hud.apocalypse.level 12'))
 })
 test('o perigo se avisa mesmo sem aparelho, e o mais grave leva borda clara', () => {
-  const cu = { dia: 3, hora: 1000, temp: 'NORMAL', ferida: 0, ar: 1 }, a = o => F.mocAvisos({ ...cu, ...o })
-  igual(a({}), {}); igual(a({ dia: 6 }), { horda: 1 }); igual(a({ dia: 7 }), { horda: 2 }); igual(a({ dia: 7, hora: 20000 }), { horda: 3 }); igual(a({ temp: 'FROSTBITE' }), { frio: 3 }); igual(a({ ferida: 2 }), { herida: 3 }); igual(a({ ar: .1 }), { aire: 3 }); igual(a({ dia: 0 }), {})
-  for (const [h, n] of [[24000 * 7 + 1000, 0], [24000 * 7 + 18000, 1]]) { const m = mundo({ hora: h }); m.passa(1); assert.equal(m.notas().filter(q => q.n == 'borda' && q.a[4] == (0xFFF6E8CE | 0)).length, n) }
+  const cu = { horda: 4, hora: 1000, temp: 'NORMAL', ferida: 0, ar: 1 }, a = o => F.mocAvisos({ ...cu, ...o })
+  igual(a({}), {}); igual(a({ horda: 1 }), { horda: 1 }); igual(a({ horda: 0 }), { horda: 2 }); igual(a({ horda: 0, hora: 20000 }), { horda: 3 }); igual(a({ horda: -1 }), {}); igual(a({ temp: 'FROSTBITE' }), { frio: 3 }); igual(a({ ferida: 2 }), { herida: 3 }); igual(a({ ar: .1 }), { aire: 3 })
+  for (const [h, n] of [[24000 * 7 + 1000, 0], [24000 * 7 + 18000, 1]]) { const m = mundo({ hora: h, horda: 0 }); m.passa(1); assert.equal(m.notas().filter(q => q.n == 'borda' && q.a[4] == (0xFFF6E8CE | 0)).length, n) }
+})
+test('a horda que passa para a noite seguinte volta a dizer o texto', () => {
+  const o = { hora: 20000, horda: 0 }, m = mundo(o); m.passa(1); const antes = m.v('MOC.desde.horda'); m.v('MOC.desde.horda = 1'); m.passa(5); assert.equal(m.v('MOC.desde.horda'), 1, 'o mesmo nível não repete')
+  o.hora = 1000; m.passa(5); assert.ok(m.v('MOC.desde.horda') >= antes); assert.equal(m.v('MOC.nivel.horda'), 2)
 })
 test('a mochila sai do que há nas costas', () => {
   assert.equal(F.mocTipo(''), 'bolsa'); for (const t of ['backpack', 'copper_backpack']) assert.equal(F.mocTipo('sophisticatedbackpacks:' + t), 'escolar'); for (const t of ['iron', 'gold', 'diamond', 'netherite']) assert.equal(F.mocTipo('sophisticatedbackpacks:' + t + '_backpack'), 'militar')
 })
 test('rádio, relógio, ameaça e avisos dos aparelhos', () => {
-  igual([0, 1, 6, 7, 8, 14].map(F.cinHorda), [7, 6, 1, 0, 6, 0]); assert.equal(F.cinRadio(7).b, 'TONIGHT'); assert.equal(F.cinRadio(3).b, 'HORDE-4'); igual(F.cinPonteiros(0), { h: 180, m: 0 }); igual(F.cinPonteiros(6000), { h: 0, m: 0 })
+  igual([0, 4, -1].map(h => F.cinRadio(8, h).b), ['TONIGHT', 'HORDE-4', '']); igual([0, 1, -1].map(h => F.cinRadio(8, h).hoje), [true, false, false]); igual(F.cinPonteiros(0), { h: 180, m: 0 }); igual(F.cinPonteiros(6000), { h: 0, m: 0 })
   assert.equal(F.cinAmeaca(['§eDay 3', '§dTier 4 Summit']), 4); assert.equal(F.cinAmeaca([]), 1)
-  const cal = { dia: 3, hora: 1000, ruido: .1, luz: .2, rad: 0, temp: 0, estado: 'HIDDEN' }, a = o => F.cinAvisos({ ...cal, ...o }); igual(a({}), {}); igual(a({ dia: 7, hora: 12000 }), { radio: 3 }); igual(a({ estado: 'EXPOSED' }), { detector: 2 }); igual(a({ rad: .8 }), { geiger: 3 })
+  const cal = { dia: 3, horda: 4, hora: 1000, ruido: .1, luz: .2, rad: 0, temp: 0, estado: 'HIDDEN' }, a = o => F.cinAvisos({ ...cal, ...o }); igual(a({}), {}); igual(a({ horda: 0, hora: 12000 }), { radio: 3 }); igual(a({ horda: 1 }), { radio: 1 }); igual(a({ horda: -1 }), {}); igual(a({ estado: 'EXPOSED' }), { detector: 2 }); igual(a({ rad: .8 }), { geiger: 3 })
 })
 test('nenhum aparelho cai sobre os efeitos nem se perde, em cinco larguras de tela', () => {
   for (const W of [427, 480, 640, 853, 960]) for (const p of [0, 120, 160]) { const x = Math.floor((W - 176) / 2), d = F.cinDireita(W, x, p), r = F.cinLados(['a', 'b', 'c'], d); assert.equal(r[0].length + r[1].length, 3); const e = F.mocLugar(W, x, 176, p, 1, true, false); if (p && d) assert.ok(W - d >= x + e.x + (e.w || 26), [W, p, d, e.w].join()) }

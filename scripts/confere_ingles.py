@@ -42,6 +42,7 @@ EXCECOES = [
     ('a_mapa_ref.js', r'.*'),                                      # rótulos do mapa de papel, gerados em inglês, espanhol e português
     ('valle_datos.js', r'^( de |plano de Larkin|perfil de los caminos|comparación: ciudad igual en |en un mundo ya empezado|al nacer el mundo)$'),  # log
     ('mapa_jugador.js', r'^\(net\.minecraft\.'),                   # assinatura de método
+    ('veiculos_moto.js', r'^\{cor:"$'),                            # chave do NBT que guarda a cor do quadro da moto
 ]
 
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`"""

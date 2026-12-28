@@ -121,7 +121,7 @@ function tabGrupo(player) {
 function tabDados(player) {
   var d = $EqpQuests.INSTANCE['getOrCreateTeamData(net.minecraft.world.entity.Entity)'](player), caps = tabCapitulos(), pd = player.persistentData
   var dt = Number(player.server.overworld().getDayTime()), dia = Math.floor(dt / 24000)
-  var r = { dia: dia, horda: dia > 0 && dia % 7 == 0 ? 0 : 7 - dia % 7, atos: [], premios: 0, ultimas: [] }
+  var r = { dia: dia, horda: havDias(player), atos: [], premios: 0, ultimas: [] }
   var uuid = player.getUuid(), datas = []
   caps.forEach(c => {
     var feitas = 0, total = 0
