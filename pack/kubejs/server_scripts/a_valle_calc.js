@@ -15,10 +15,25 @@ function vlSuave(a, nx, nz, r) {
   return c
 }
 // cola de tareas: una tarea devuelve false si le falta; 'luego' mete tareas justo después de la actual
+// Una tarea puede quedar a medias: cuando se acaba el tiempo del tick, quien mira el mundo tira VL_PAUSA (vdRespira) y la tarea entera se repite en el próximo. Lo que ya miró está anotado y no cuesta.
+// Por eso una tarea escribe solo al final, después de la última mirada; lo que escribe antes va dentro de vlUna, que en la repetición no se hace otra vez y devuelve lo mismo.
+var VL_PAUSA = { pausa: 1 }, VL_U = null
+function vlUna(f) {
+  var p = VL_U, n; if (!p) return f({})
+  n = p.h[p.i] || (p.h[p.i] = { h: [], i: 0, ok: false }); p.i++; if (n.ok) return n.r
+  n.i = 0; VL_U = n; try { n.r = f(n) } finally { VL_U = p } n.ok = true; n.h = null; return n.r
+}
 function vlCola() {
-  var q = [], va = 0, c = { va: () => va, luego: l => { q = l.concat(q) }, quedan: () => q.length, paso: () => { if (!q.length) return false; var f = q.shift(); if (f() === false) q.unshift(f); return true } }
+  var q = [], va = 0, u = null, c = { va: () => va, luego: l => { q = l.concat(q) }, quedan: () => q.length, medio: () => u !== null }
+  c.paso = () => {
+    if (!q.length) return false
+    var f = q[0], antes = q, de = VL_U, r; q = q.slice(1); u = u || { h: [] }; u.i = 0; VL_U = u
+    try { r = f(); u = null } catch (e) { if (e !== VL_PAUSA) { u = null; throw e } q = antes; return true } finally { VL_U = de }
+    if (r === false) q = [f].concat(q)
+    return true
+  }
   // para lo que suma pero no es imprescindible: si algo falla se avisa y se sigue sin eso. Cuida también las tareas que esa tarea agregue
-  c.cuida = (que, f) => () => { var de = c.luego, r; c.luego = l => { de(l.map(q => c.cuida(que, q))) }; try { r = f() } catch (e) { r = true; console.error('[Apocalypse] valle: ' + que + ' falló y se saltea. ' + e) } finally { c.luego = de } return r }
+  c.cuida = (que, f) => () => { var de = c.luego, r; c.luego = l => { de(l.map(q => c.cuida(que, q))) }; try { r = f() } catch (e) { if (e === VL_PAUSA) throw e; r = true; console.error('[Apocalypse] valle: ' + que + ' falló y se saltea. ' + e) } finally { c.luego = de } return r }
   c.partes = (n, trozo, f, fin) => { var i = 0; return () => { var h = Math.min(n, i + trozo); for (; i < h; i++) f(i); va = n ? i / n : 1; if (i < n) return false; if (fin) fin(); return true } }
   return c
 }

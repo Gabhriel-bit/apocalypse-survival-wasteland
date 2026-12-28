@@ -58,7 +58,7 @@ function vhPlanP(C, r, g, semilla, tipos, alto, fin) {
     var m = vrMuestras(c.p, VH.PASO), tierra = c.t == 2, mas = tierra ? 10 : 0, i = Math.round((VH.MIN + az() * (VH.MAX - VH.MIN)) / VH.PASO) + mas, tope = i + (VH.MAX - VH.MIN) / VH.PASO / 2, pend = null
     C.luego([() => {
       if (pend) {                                                   // leer la altura de verdad cuesta: un lado por paso. Se queda con el primero parejo, o con el mejor de los dos
-        var o = pend.l.shift(), e = salto(o, pend.y), w, q; if (!pend.w || e < pend.w[0]) pend.w = [e, o]; if (e > 1.6 && pend.l.length) return false
+        var o = pend.l[0], e = salto(o, pend.y), w, q; pend.l.shift(); if (!pend.w || e < pend.w[0]) pend.w = [e, o]; if (e > 1.6 && pend.l.length) return false
         o = pend; pend = null; if (o.w[0] > 3.6) { i++; return false }
         if (bolsa.length < 4) bolsa = bolsa.concat(vhBolsa(az)); q = vhElige(tipos, bolsa, l, o.c[0], o.c[1], az, uso, tierra ? VH.TIERRA : o.eje >= 0 ? null : VH.CAMPO); if (!q) { i += 10; return false } bolsa.splice(q[2], 1)
         w = o.w[1]; l.push({ c: o.c, q: [q[0], q[1], w[2], w[3], w[4], o.y].concat(o.eje < 0 ? [1] : []) }); i += Math.round((VH.MIN + az() * (VH.MAX - VH.MIN)) / VH.PASO) + mas; tope = i + (VH.MAX - VH.MIN) / VH.PASO / 2; return false
