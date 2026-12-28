@@ -138,15 +138,16 @@ function vrCaja(co, cam, casa) {
   var me = null, nota = 1e9
   cam.forEach(c => {
     if (!c.t) return
-    for (var i = 1; i < c.p.length; i++) { var a = c.p[i - 1], b = c.p[i], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.sqrt(dx * dx + dz * dz), t, d; if (!L) continue
+    var p = vrMuestras(c.p, 16)                                    // la misma línea con que se construye la calzada (vrIndice): en una esquina la del papel pasa por otro lado
+    for (var i = 1; i < p.length; i++) { var a = p[i - 1], b = p[i], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.sqrt(dx * dx + dz * dz), t, d; if (!L) continue
       t = Math.max(0, Math.min(1, ((co[0] - a[0]) * dx + (co[1] - a[1]) * dz) / (L * L))); d = Math.pow(a[0] + dx * t - co[0], 2) + Math.pow(a[1] + dz * t - co[1], 2)
-      if (d < nota) { nota = d; me = [c.p, i, a[0] + dx * t, a[1] + dz * t] } }
+      if (d < nota) { nota = d; me = [p, i, a[0] + dx * t, a[1] + dz * t] } }
   })
   if (!me || nota > 64) return null
   var anda = s => {                                                // camina por la línea hasta quedar a VR_CAJA del corte: el camino puede doblar
     var p = me[0], i = s > 0 ? me[1] : me[1] - 1, x = me[2], z = me[3], k, dx, dz, L
     for (k = 0; k < 80 && p[i]; k++) { dx = p[i][0] - x; dz = p[i][1] - z; L = Math.sqrt(dx * dx + dz * dz); if (L < 0.5) { i += s; continue }
-      x += dx / L * 0.5; z += dz / L * 0.5; if (Math.sqrt((x - co[0]) * (x - co[0]) + (z - co[1]) * (z - co[1])) >= VR_CAJA) return [Math.round(x - dz / L), Math.round(z + dx / L), Math.abs(dx) > Math.abs(dz) ? 'north' : 'east'] }
+      x += dx / L * 0.5; z += dz / L * 0.5; if (Math.sqrt((x - co[0]) * (x - co[0]) + (z - co[1]) * (z - co[1])) >= VR_CAJA) return [Math.round(x - dz / L * 0.7), Math.round(z + dx / L * 0.7), Math.abs(dx) > Math.abs(dz) ? 'north' : 'east'] }
     return null
   }
   var l = [anda(1), anda(-1)].filter(q => q), lejos = q => Math.pow(q[0] - casa[0], 2) + Math.pow(q[1] - casa[1], 2)
