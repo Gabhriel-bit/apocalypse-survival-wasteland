@@ -62,10 +62,10 @@ const PT_AABB = Java.loadClass('net.minecraft.world.phys.AABB'), PT_Vec3 = Java.
 const PT_ClipBloco = Java.loadClass('net.minecraft.world.level.ClipContext$Block'), PT_ClipAgua = Java.loadClass('net.minecraft.world.level.ClipContext$Fluid')
 
 function ptQuantos(tabela, faltam) { return Math.min(faltam, PT_FORTES.indexOf(String(tabela)) >= 0 ? PT_ACORDA.forte : PT_ACORDA.comum) }
-// o lote a que o chunk pertence: 'apocalypse:escuela_1_2' é um pedaço de 'apocalypse:escuela'
+// de que prédio é o lugar: o primeiro chunk dele, ou '' onde não há prédio. Pelo nome não serve: cada pedaço tem o seu, e nem sempre com o mesmo fim
 function ptLote(level, x, z) {
   var t = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(level).getChunkInfo(x >> 4, z >> 4).getBuildingType()
-  return t == null ? '' : String(t).replace(/_\d+_\d+$/, '')
+  return t == null ? '' : ptRaiz(level, x, z).join()
 }
 // o primeiro chunk do prédio: é o que o Lost Souls escreve na etiqueta dos seus, e o mapa de papel anota o prédio limpo por ele (mapa_cambios.js)
 function ptRaiz(level, x, z) {
