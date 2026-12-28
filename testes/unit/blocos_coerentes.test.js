@@ -30,4 +30,4 @@ test('o reforçado do SecurityCraft usa o mesmo desenho do comum', () => {
   // sem isto o vidro de um mod sai opaco
   lista.filter(l => /reinforced_(glass|iron)/.test(l) && l.includes('/block/')).forEach(l => assert.match(le(l).render_type, /^(minecraft:)?cutout/, l))
 })
-test('o gerador troca a argila que não existe mais', () => { for (const e of ['', '_powered']) assert.equal(le(K + `models/block/worn/generator${e}.json`).textures['3'], 'minecraft:block/gray_terracotta') })
+test('o gerador troca a argila que não existe mais', () => { for (const e of ['', '_powered']) assert.equal(le(K + `models/block/props/generator${e}.json`).textures['3'], 'minecraft:block/gray_terracotta') })
