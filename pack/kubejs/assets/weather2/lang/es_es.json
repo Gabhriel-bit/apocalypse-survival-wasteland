@@ -1,0 +1,14 @@
+{
+ "block.weather2.anemometer": "Anemómetro",
+ "block.weather2.sand_layer": "Capa de arena",
+ "block.weather2.tornado_sensor": "Sensor de tornados",
+ "block.weather2.tornado_siren": "Sirena meteorológica",
+ "block.weather2.weather_deflector": "Desviador de tormentas",
+ "block.weather2.weather_forecast": "Pronóstico del tiempo",
+ "block.weather2.wind_turbine": "Turbina eólica",
+ "block.weather2.wind_vane": "Veleta",
+ "item.weather2.weather_item": "Objeto meteorológico",
+ "item.weather2.sand_layer_placeable": "Capa de arena",
+ "item.weather2.pocket_sand": "¡Arena de bolsillo!",
+ "entity.weather2.lightning_bolt": "Rayo"
+}

@@ -1,0 +1,8 @@
+{
+ "block.radiotowers.airdrop_crate": "Caja de suministros",
+ "block.radiotowers.metal_bars": "Barras de metal",
+ "block.radiotowers.radio_panel": "Panel de radio",
+ "block.radiotowers.trashblock": "Bloque de basura",
+ "entity.radiotowers.airdropentity": "Suministro aéreo",
+ "entity.radiotowers.planeentity": "Avión de suministros"
+}

@@ -18,7 +18,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Recupere as suas coisas$()$(li)1. $(l)O seu corpo fica onde você caiu,$() com tudo o que levava. Ele não some enquanto tiver alguma coisa.$(li)2. $(l)Não lembra onde?$() Alt + U abre a lista das suas mortes, com o lugar de cada uma."
+      "text": "$(l)Recupere as suas coisas$()$(li)1. $(l)O seu corpo fica onde você caiu,$() com tudo o que levava. Ele não some enquanto tiver alguma coisa."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Não lembra onde?$() Ao acordar, um aviso diz a que distância e pra que lado. Segure o N pra ver de novo. Alt + U abre a lista das suas mortes."
     },
     {
       "type": "patchouli:text",
@@ -38,7 +42,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Pra que servem os rádios hoje$()$(br2)As torres de rádio se destacam entre as ruínas, e sempre há uma perto de onde você começa. Suba e use o Radio Panel."
+      "text": "$(l)Pra que servem os rádios hoje$()$(br2)As torres de rádio se destacam entre as ruínas, e sempre há uma perto de onde você começa. Suba e use o Painel de Rádio."
     },
     {
       "type": "patchouli:text",

@@ -1,0 +1,44 @@
+{
+  "name": "Armas de fuego",
+  "icon": "minecraft:iron_sword",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Un arma mata rápido y llama a todos los que están cerca. Aprende a usarla antes de necesitarla.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Las teclas",
+      "text": "$(li)$(l)Clic izquierdo$() dispara y $(l)clic derecho$() apunta.$(li)$(l)R$() recarga.$(li)$(l)G$() cambia entre tiro a tiro y automático, si el arma tiene los dos.$(li)$(l)V$() golpea con el arma sin gastar munición."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A dónde disparar",
+      "text": "$(li)$(l)La cabeza$() lo mata antes.$(li)$(l)Una pierna$() lo hace más lento.$(li)$(l)Un brazo$() hace que pegue más flojo.$(br2)Un disparo sin silenciador se oye a 64 bloques. Más en $(l:patchouli:sobrevivir/ruido_y_luz)Ruido y luz$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Accesorios",
+      "text": "$(li)1. $(l)Fabrícalos$() en la Mesa de armero, o búscalos.$(li)2. $(l)Con el arma en la mano, pulsa Z.$()$(li)3. $(l)Elige un espacio$() y el accesorio que llevas. Cada arma muestra solo lo que le sirve."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Cañón:$() un silenciador baja el ruido a 16 bloques.$(li)$(l)Mirilla:$() ayuda a apuntar de lejos.$(li)$(l)Agarre y culata:$() cambian cuánto retrocede el arma.$(li)$(l)Cargador extendido:$() más tiros antes de recargar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Se gasta",
+      "text": "Cada disparo gasta el arma. Un arma gastada hace menos daño y puede atascarse.$(li)$(l)¿Se atascó?$() Deja de disparar. Pulsa H para destrabarla.$(li)$(l)Hazlo a cubierto:$() tarda un momento."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Repárala en un yunque.$() Las pistolas usan lingotes de cobre. Casi todas las demás, lingotes de hierro. Cuesta algo de experiencia.$(li)$(l)Los accesorios también se gastan,$() y se reparan igual."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Revisa el arma antes de una noche de horda: reparada, cargada y con munición de sobra encima.$()"
+    }
+  ]
+}
