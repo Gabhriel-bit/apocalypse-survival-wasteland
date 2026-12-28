@@ -103,7 +103,7 @@ function mjLote(q) {
 }
 function mjTira(vb, tex, m) { if (!vb) return; $MjRS.enableBlend(); $MjRS.defaultBlendFunc(); $MjRS.setShaderTexture(0, tex); vb.bind(); vb.drawWithShader(m, $MjRS.getProjectionMatrix(), $MjGR.getPositionTexColorShader()); $MjVB.unbind() }
 function mjPinta(g, n, x, y, w, h, u, v, uw, vh, tw, th) {       // pedazo de una textura suelta
-  var p = g.pose(); p.pushPose(); p.translate(x, y, 0); p.scale(w / uw, h / vh, 1)
+  var p = g.pose(); p.pushPose(); p.translate(x, y, 0); p.scale(w / uw, h / vh, 1); $MjRS.enableBlend(); $MjRS.defaultBlendFunc()   // el texto dibujado antes la deja apagada: los bordes suaves salían negros y la mancha del dedo, maciza
   g.blit(mjTex(n), 0, 0, Math.round(uw), Math.round(vh), u, v, Math.round(uw), Math.round(vh), tw, th); p.popPose()
 }
 // rótulos e íconos de la hoja a un acercamiento: se acomodan una vez y quedan en la gráfica
@@ -130,7 +130,8 @@ function mjDibujos() {
 function mjTxt(k) { return Text.translate('apocalypse.map.' + k) }
 var MJ_NOTA = 2.6, MJ_LAPIZ = 2.3                               // tamaño de las notas de Odell y de lo que escribe el jugador
 function mjToby() {                                              // un solo lugar para todos los acercamientos y todos los actos
-  var i = mjIdioma(), a = MJ.agua.agua; if (!MJ.toby[i]) MJ.toby[i] = mrFilas(MAPA_REF, i, MJ.valle, mjNotas(0, true), (x, z) => a[Math.max(0, Math.min(200, Math.round((z + 3200) / 32))) * 301 + Math.max(0, Math.min(300, Math.round((x + 4800) / 32)))] == 1)
+  var i = mjIdioma(), g = MJ.agua, en = v => (x, z) => v[Math.max(0, Math.min(200, Math.round((z + 3200) / 32))) * 301 + Math.max(0, Math.min(300, Math.round((x + 4800) / 32)))] == 1
+  if (!MJ.toby[i]) MJ.toby[i] = mrFilas(MAPA_REF, i, MJ.valle, mjNotas(0, true), en(g.agua), en(g.bosque), mjDibujos())
   return MJ.toby[i]
 }
 function mjNotas(e, todas) { return MJ_NOTAS.filter(n => n[0] == e && (todas || MJ.acto >= n[1])).map(n => { var p = mrHoja(MAPA_REF, e, MJ.valle.pueblos[n[3]][0], MJ.valle.pueblos[n[3]][1]); return { k: n[2], x: p[0], y: p[1], w: mjAncho(mjTxt('hand.' + n[2]).font('apocalypse:nota')) * MJ_NOTA, h: 28 } }) }
@@ -328,7 +329,7 @@ function mjDibuja(g, mx, my) {
     var tx = mjTxt('hand.' + q.k).font('apocalypse:nota'), nx = mjX(q.x), ny = mjY(q.y + q.h / 2), nk = MJ_NOTA * r.S * q.s, al = Math.round(a * 235) << 24, o = nk * 0.75
     ;[[-1, 0], [1, 0], [0, -1], [0, 1], [-0.7, -0.7], [0.7, 0.7]].forEach(v => { mjTexto(g, tx, nx + v[0] * o, ny + v[1] * o, nk, al | (e == 0 ? 0xF0E2BE : 0xE8DEC4)) }); mjTexto(g, tx, nx, ny, nk, al | (e == 2 ? 0x1E1A1A : 0x182C7C))
   })
-  if (e == 0) { x = mjToby(); mjPinta(g, 'filas', mjX(x[0]), mjY(x[1]), x[2] * r.S, x[3] * r.S, 0, 0, 200, 124, 200, 124) }
+  if (e == 0) { x = mjToby(); mjPinta(g, 'filas', mjX(x[0]), mjY(x[1]), x[2] * r.S, x[3] * r.S, 0, 0, 400, 248, 400, 248) }
   L.d.ic.forEach(i => { if (i.v) { x = i.s * 1.3 * r.S; mjPinta(g, 'visto', mjX(i.x + i.s * 0.35), mjY(i.y - i.s * 1.35), x, x, 0, 0, 48, 48, 48, 48) } })
   mjCambios(L, e, n).forEach(q => { mjCambio(g, q) }); mjPosicion(g); MJ.d.marcas.forEach(q => { mjMarca(g, q, 1) })
   if (mjAhora() - MJ.pide > 2000) { MJ.pide = mjAhora(); mjMugre(); Client.player.sendData('apoc_mapa', { op: 'donde' }) }

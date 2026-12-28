@@ -24,7 +24,8 @@ intSuite('trem', c => {
       c.igual('o piso segura no meio do vagão, sobre a via', chao, 4); c.igual('e há altura para ficar de pé', passa, 4)
       cmd('fill ' + X + ' ' + Y + ' ' + Z + ' ' + (X + 8) + ' ' + (Y + 8) + ' ' + (Z + 18) + ' air'); intLimpa(c.level, X, Y, Z, 24)
     }],
-    [2, () => { for (var i = 0; i < 40; i++) { cmd('setblock ' + X + ' ' + Y + ' ' + Z + ' apocalypse:rolling_stock_1'); c.level.destroyBlock(new INT_BlockPos(X, Y, Z), true); cmd('setblock ' + X + ' ' + Y + ' ' + Z + ' apocalypse:blanket_bale_1'); c.level.destroyBlock(new INT_BlockPos(X, Y, Z), true) } }],
+    // o chunk recém-ligado leva um instante para mostrar as entidades: antes disso o que cai no chão existe, mas não aparece na conta
+    [60, () => { intLimpa(c.level, X, Y, Z, 24); for (var i = 0; i < 40; i++) { cmd('setblock ' + X + ' ' + Y + ' ' + Z + ' apocalypse:rolling_stock_1'); c.level.destroyBlock(new INT_BlockPos(X, Y, Z), true); cmd('setblock ' + X + ' ' + Y + ' ' + Z + ' apocalypse:blanket_bale_1'); c.level.destroyBlock(new INT_BlockPos(X, Y, Z), true) } }],
     [2, () => {
       var q = intItensNoChao(c.level, X, Y, Z, 14)
       c.ok('vagão quebrado solta ferro', (q['minecraft:iron_nugget'] || 0) > 0, JSON.stringify(q)); c.ok('cobertor quebrado solta lã', (q['minecraft:gray_wool'] || 0) > 0, JSON.stringify(q)); intLimpa(c.level, X, Y, Z, 24)

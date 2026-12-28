@@ -35,7 +35,7 @@ test('achados de estrada: sempre os mesmos, espalhados, sem repetir perto, fora 
 test('um achado é colocado uma vez só, com o chão nivelado; onde alguém já viveu, não', () => {
   const p = conH(), l = p.v('VD.r.hallazgos'), en = p.v('vhEn')
   for (const h of [l.find(x => !x[6]), l.find(x => x[6])]) {
-    const w = en(h, 8, 6), pone = x => { const q = servidor(Object.assign({ ciudad: [listaH], pd: p.pd }, x)); q.da('carga', {}); q.jugador(w[0], w[1]); q.tick(1500); as.deepEqual(q.errores, []); return q }, orden = `place template apocalypse:route/${h[0]}_${h[1]} ${h[2]} ${h[5] + 1} ${h[3]} ${['none', 'clockwise_90', '180', 'counterclockwise_90'][h[4]]}`
+    const w = en(h, 8, 6), pone = x => { const q = servidor(Object.assign({ ciudad: [listaH], pd: p.pd }, x)); q.da('carga', {}); q.jugador(w[0], w[1]); q.tick(1500); as.deepEqual(q.errores, []); return q }, orden = `place template apocalypse:route/${h[0]}_${h[1]}${h[4] && p.v('VR_GIRADOS').test(`route/${h[0]}_${h[1]}`) ? '_g' + h[4] : ''} ${h[2]} ${h[5] + 1} ${h[3]} ${['none', 'clockwise_90', '180', 'counterclockwise_90'][h[4]]}`
     p.pd.m.delete('apoc_ruta_n'); p.pd.m.delete('apoc_sobre'); const q = pone({}), van = () => q.cmds.filter(c => c == orden).length; as.equal(van(), 1, orden); q.tick(900); as.equal(van(), 1)
     for (let a = 0; a < 16; a++) for (let b = 6; b < 16; b++) { const [x, z] = en(h, a, b), s = q.bloques.get(x + ',' + h[5] + ',' + z); as.ok(/dirt|grass|podzol|moss/.test(s), 'sin tierra bajo el hallazgo: ' + s); for (let y = h[5] + 1; y <= terreno(x, z).alto; y++) as.match(String(q.bloques.get(x + ',' + y + ',' + z)), /air/) }
     p.pd.m.delete('apoc_ruta_n'); p.pd.m.delete('apoc_sobre'); as.equal(pone({ habitado: () => 9000 }).cmds.filter(c => c == orden).length, 0)

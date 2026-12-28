@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/punta_oscura_0","particle":"apocalypse:block/city/punta_oscura_0"},"elements":[{"from":[5.803,-7.262,0.062],"to":[14.823,8.404,0.156],"faces":{"south":{"uv":[4.857,0.839,8.0,5.892],"texture":"#0"}},"rotation":{"origin":[10.313,0.571,0.109],"axis":"z","angle":-22.5}}]}

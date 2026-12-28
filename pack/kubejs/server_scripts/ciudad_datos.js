@@ -8,6 +8,7 @@ global.CIUDAD = [
   {"a": -2, "b": -3, "w": 3, "d": 3, "id": "apocalypse:pueblo_casas_2_1", "uso": "casas", "zona": "afueras", "ruina": 1},
   {"a": -1, "b": -3, "w": 3, "d": 3, "id": "apocalypse:larkin_manzana_0_2", "uso": "casas", "zona": "alrededor", "ruina": 2, "unica": 1},
   {"a": 2, "b": -3, "w": 3, "d": 3, "id": "apocalypse:pueblo_bomberos_0_2", "uso": "bomberos", "zona": "alrededor", "ruina": 2},
+  {"a": -4, "b": -2, "w": 7, "d": 7, "id": "apocalypse:larkin_patio", "uso": "via", "zona": "via", "ruina": 2},
   {"a": -4, "b": -2, "w": 3, "d": 3, "id": "apocalypse:pueblo_ralo_0_1", "uso": "ralo", "zona": "afueras", "ruina": 1},
   {"a": -3, "b": -2, "w": 3, "d": 7, "id": "apocalypse:larkin_via_0_2", "uso": "via", "zona": "via", "ruina": 2},
   {"a": -2, "b": -2, "w": 3, "d": 3, "id": "apocalypse:pueblo_departamentos_0_2n", "uso": "departamentos", "zona": "alrededor", "ruina": 2},

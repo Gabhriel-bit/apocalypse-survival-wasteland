@@ -12,6 +12,7 @@
 
 - **Desmontar:** clique direito com a ferramenta, depois de revistar. De 1 a 16 segundos. Os zumbis ouvem a 8 ou 12 blocos.
 - **Quebrar:** como qualquer bloco. Na hora, os zumbis ouvem a 18 blocos e sai pouco material. O que há dentro sempre cai.
+- **O que se fabrica nunca rende mais do que custa.** Hoje só o palé se fabrica: custa 4 tábuas e 4 pepitas, o máximo que devolve. Prova: `testes/unit/desmonte_sem_lucro.test.js`.
 - **Agachado com a ferramenta:** leva o móvel inteiro. Só os do Doomsday Decoration, que não têm receita.
 - Fica um resto no lugar. O resto não dá nada: cada móvel rende uma vez só. Placas, semáforos, lousas e aparelhos pequenos saem sem deixar resto.
 - Carros e geradores grandes não se levam inteiros.
@@ -27,7 +28,7 @@
 | Sofá, cama | Tesoura | 7 a 9 s | Tecido, molas, tábua | Gravetos |
 | Maca, arquivo, estante de metal, carteira | Chave de fenda ou pé de cabra | 5 a 7 s | Pregos; às vezes uma chapa | Pregos |
 | Geladeira, fogão, lavadora, servidor | Chave de fenda ou chave inglesa | 8 a 10 s | Chapa e fio; às vezes uma peça | Pregos |
-| Gerador, carro abandonado | Chave inglesa, chave de fenda ou pé de cabra | 14 a 16 s | Chapas, fio, vidro ou borracha | Pregos |
+| Gerador, carro abandonado | Chave inglesa; no gerador também chave de fenda, no carro também pé de cabra | 14 a 16 s | Chapas, fio, vidro ou borracha | Pregos |
 | Louça de banheiro | Martelo | 4 s | Tijolo | Às vezes tijolo |
 | Janela | Chave de fenda | 3 s | Metade das vezes, o vidro | Nada; sem ferramenta, pode cortar a mão |
 | Placa de rua, caixa de correio | Chave de fenda ou pé de cabra | 3 s | Pregos; muitas vezes uma chapa | Prego |

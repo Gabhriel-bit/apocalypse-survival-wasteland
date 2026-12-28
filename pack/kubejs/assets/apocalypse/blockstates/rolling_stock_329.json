@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/city/passenger_car/244"},"facing=east":{"model":"apocalypse:block/city/passenger_car/244","y":90},"facing=south":{"model":"apocalypse:block/city/passenger_car/244","y":180},"facing=west":{"model":"apocalypse:block/city/passenger_car/244","y":270}}}

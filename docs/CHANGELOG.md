@@ -9,6 +9,10 @@ Branch `release/26.12.8.0`, aberta a partir da 26.12.7.0. Dois mods novos: playe
 Animations. Mais um feito para o pack: `infectados`.
 Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jogo nem em servidor está em cada PR.
 
+### Ferro e pedra
+- Uma chapa de ferro no forno volta a ser um lingote.
+- Quatro entulhos de qualquer tamanho dão dois pedregulhos.
+
 ### Abertura e história
 - Nova abertura: você chega no ônibus da Route 9, escolhe quem é entre as pessoas a bordo e acorda em Larkin (#89, #90).
 - **A classe se escolhe uma vez só, no ônibus**; os 3 pontos de extras se gastam logo depois. Em mundo antigo, quem já tem
@@ -215,10 +219,15 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Aviões, helicópteros, bombas e granadas têm nome em espanhol e em português: o Civilian Aviation inteiro vinha em inglês. O jogador
   que volta infectado, a mochila caída e outras 22 entidades mostravam o código ("entity.hordes.zombie_player") e ganharam nome nos
   três idiomas.
+- A descrição de cada aeronave, a tela de cores, os avisos de voo e as teclas do Civilian Aviation também saem em espanhol e em
+  português. Em inglês, as descrições chamam cada aeronave pelo mesmo nome do objeto.
 - A vacina protótipo, o soro bruto e o antígeno Lázaro têm nome em espanhol e português, e o Amuleto de Alerta explica como
   ler o barulho e a luz no cinto (#284).
 
 ### Correções
+- Com duas camas encostadas, quem se muda pra Larkin não fica mais de pé à noite ao lado da sua: deita, mesmo com o jogador olhando.
+- Fabricar um palé e desmontar dava madeira e ferro sem fim. Agora ele custa 4 tábuas e 4 pepitas de ferro. Os palés dos prédios
+  continuam rendendo o mesmo.
 - Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
 - Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).
