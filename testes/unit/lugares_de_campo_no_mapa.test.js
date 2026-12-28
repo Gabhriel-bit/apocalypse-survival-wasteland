@@ -1,0 +1,38 @@
+// Onde o vale põe os oito lugares de campo: secos, fora das cidades, das estradas e da via; a represa atravessa um rio.  node --test testes/unit/lugares_de_campo_no_mapa.test.js
+const { test } = require('node:test'), as = require('node:assert/strict'), { servidor, terreno, lee, datos } = require('./apoio_mapa.js')
+const cidade = [lee('server_scripts/ciudad_datos.js'), lee('server_scripts/ciudad.js'), 'global.ciudadAvenidas = () => [3, 5]'], doisPorDois = /valle_|feria|cabana|rodante|refugio|correo|subestacion|aerodromo/
+// um rio de 56 blocos, de norte a sul, longe do rio largo do terreno de prova
+const RIO = 2700, noRio = x => Math.abs(x - RIO) < 28, chao = (x, z) => { const t = terreno(x, z, 1); t.alto++; if (noRio(x) && !t.ciudad) { t.agua = true; t.alto = 62 } else if (Math.abs(x - RIO) < 300 && !t.agua) t.alto = 70; return t }
+const edificios = new Proxy({}, { get: (o, id) => doisPorDois.test(String(id)) ? [2, 2] : [3, 3] })
+const mundo = (o = {}, antes = '') => { const q = servidor(Object.assign({ edificios, solaEnElCampo: true, ciudad: cidade, terreno: chao, fondo: (x, z) => { const t = chao(x, z); return t.agua ? 52 : t.alto }, ciudades: [[3200, -300, 380], [200, 2600, 360], [-3600, 200, 400], [-300, -2300, 380], [1700, 1500, 220], [-1900, 1700, 220], [2100, -2000, 220], [-2200, -1500, 200], [4200, 2100, 200], [-4100, -2300, 200], [1500, -900, 160]] }, o)); q.v('vdPlantilla = () => true;' + antes); q.v('vdNace(Utils.server.overworld())'); q.da('carga', {}); q.v('VD.rapido = true'); for (let i = 0; i < 40000 && q.v('VD.C != null || VD.falta > 0'); i++) q.tick(1); as.deepEqual(q.errores, []); as.equal(q.v('VD.fase'), 'listo'); return q }
+const s = mundo(), le = (q, t) => JSON.parse(q.v('JSON.stringify(' + t + ')')), nome = le(s, 'VZ_PIEZAS'), campo = le(s, 'VD.r.zonas.campo.m'), caminhos = le(s, 'VD.r.caminos.map(c => c.p)')
+const entra = (p, c) => { for (let i = 1; i < p.length; i++) for (let k = 0; k <= 40; k++) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k / 40, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k / 40; if (x > c[0] && x < c[2] && z > c[1] && z < c[3]) return true } return false }
+
+test('as peças novas entram no fim da lista: o número de cada peça fica gravado no mundo', () => {
+  const n = nome.map(q => q[0]), i = n.indexOf('cinder_campamento'); as.equal(i, 66); as.deepEqual(n.slice(i + 1), ['cutler_feria', 'cutler_camping', 'valle_parador', 'valle_helicoptero', 'valle_basural_0', 'valle_basural_1', 'valle_granero_0', 'valle_granero_1'])
+})
+test('cada lugar de campo existe uma vez, no seco, fora da cidade, longe das estradas e da via', () => {
+  as.deepEqual(campo.map(q => nome[q[0]][0]).sort(), nome.filter(q => q[1] == 'campo').map(q => q[0]).sort()); const via = le(s, 'VD.r.via && VD.r.via.p')
+  for (const q of campo) { for (let a = 0; a < 32; a += 4) for (let b = 0; b < 32; b += 4) { const t = chao(q[1] * 16 + a, q[2] * 16 + b); as.ok(!t.agua && !t.ciudad, nome[q[0]][0]) } const c = [q[1] * 16 - 4, q[2] * 16 - 4, q[1] * 16 + 36, q[2] * 16 + 36]; as.ok(!caminhos.some(p => entra(p, c)), nome[q[0]][0] + ' em cima de uma estrada'); if (via) as.ok(!entra(via, c), nome[q[0]][0] + ' em cima da via') }
+  const de = n => campo.find(q => nome[q[0]][0] == n); for (const n of ['valle_basural', 'valle_granero']) as.deepEqual([de(n + '_1')[1] - de(n + '_0')[1], de(n + '_1')[2] - de(n + '_0')[2]], [2, 0], n + ' partido')
+  const p = de('valle_parador'), sul = (p[2] + 2) * 16; as.ok(caminhos.some(c => entra(c, [p[1] * 16, sul, p[1] * 16 + 32, sul + 32])), 'a lanchonete não dá para a estrada')
+})
+test('o parquinho e o camping ficam em Cutler\'s Landing; o parquinho dentro de um quarteirão, com a frente na rua', () => {
+  const z = le(s, 'VD.r.zonas.landing'), de = n => z.m.find(q => nome[q[0]][0] == n), f = de('cutler_feria'), c = de('cutler_camping'); as.ok(f && c); const m = (v, a) => ((v - a) % 4 + 4) % 4
+  as.equal(m(f[1], z.c[0]), 1); as.equal(m(f[2] + 2, z.c[1]), 0); as.deepEqual([m(c[1], z.c[0]), m(c[2], z.c[1])], [1, 1])
+})
+test('a represa atravessa o rio de margem a margem, e o mesmo mundo dá sempre o mesmo lugar', () => {
+  const r = le(s, 'VD.r.represa'); as.ok(r, 'sem represa'); as.ok(r.length == 3 && r.every(Number.isInteger) && s.v('VD_REPRESA.Y') == 47, 'o bilhete da represa lê [x, z, giro] e o fundo em 47'); as.equal(r[2], 0); as.equal(r[0] % 16, 0); as.equal(r[1] % 16, 0)
+  for (const b of [2, 16, 30]) { for (const a of [2, 92]) as.ok(!chao(r[0] + a, r[1] + b).agua, 'ponta na água'); as.ok(chao(r[0] + 48, r[1] + b).agua) } as.ok(!caminhos.some(p => entra(p, [r[0], r[1], r[0] + 96, r[1] + 32])))
+  const q = mundo(); as.deepEqual(le(q, 'VD.r.represa'), r); as.deepEqual(le(q, 'VD.r.zonas'), le(s, 'VD.r.zonas'))
+})
+test('sem as peças instaladas, ou sem um rio que sirva, o vale fica pronto do mesmo jeito', () => {
+  const q = mundo({ terreno: (x, z) => { const t = terreno(x, z, 1); t.alto++; return t } }, 'var _m = vdMulti; vdMulti = (l, id) => /valle_|feria|camping/.test(id) ? null : _m(l, id)'); as.equal(q.v('VD.r.represa === undefined'), true); as.equal(le(q, 'VD.r.zonas.campo.m').length, 0)
+})
+test('ao chegar perto cada metade da represa é posta uma vez, na altura do rio e com o giro certo; onde alguém viveu, não', () => {
+  for (const giro of [0, 1]) for (const vivido of [0, 9000]) {
+    const pd = datos(); s.pd.m.forEach((v, k) => pd.m.set(k, v)); ['apoc_ruta_n', 'apoc_sobre'].forEach(k => pd.m.delete(k)); const q = servidor({ edificios, solaEnElCampo: true, ciudad: cidade, terreno: chao, pd, habitado: () => vivido }); q.da('carga', {}); q.v(`VD.r.represa = [${RIO - 44 - (RIO - 44) % 16}, -1600, ${giro}]`)
+    const [X, Z] = le(q, 'VD.r.represa'); q.jugador(giro ? X : X + 48, giro ? Z + 48 : Z + 16); q.tick(3000); as.deepEqual(q.errores, [])
+    as.deepEqual(q.cmds.filter(c => /represa/.test(c)).sort(), vivido ? [] : [`place template apocalypse:cutler_represa_0 ${X} 47 ${Z} ${giro ? 'clockwise_90' : 'none'}`, `place template apocalypse:cutler_represa_1 ${giro ? X : X + 48} 47 ${giro ? Z + 48 : Z} ${giro ? 'clockwise_90' : 'none'}`])
+  }
+})

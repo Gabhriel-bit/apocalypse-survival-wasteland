@@ -11,6 +11,7 @@ StartupEvents.registry('block', event => {
     b.soundType(som).hardness(dureza).notSolid().noItem().displayName(RUA_NOMES.find(q => id.indexOf(q[0]) == 0)[1])
     b.lootTable = null   // noItem() também registra o bloco sem loot; assim vale a tabela de data/apocalypse/loot_tables/blocks
     if (id.indexOf('leaf_litter') == 0) b.mapColor('plant')   // o Weather2 levanta folhas ao vento a partir do que é planta
+    if (/^(leaf_litter|dead_tree)/.test(id)) b.color(0, 'foliage')   // a cor da folhagem, que muda com a estação
     if (partes > 1) b.property($RUAParte.create('part', 0, partes - 1))
     if (!caixas.length) b.noCollision()
     caixas.forEach(q => b.box(q[0], q[1], q[2], q[3], q[4], q[5]))
