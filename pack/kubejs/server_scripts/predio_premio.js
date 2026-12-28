@@ -55,22 +55,23 @@ function ppOnde(level, c, q) {
 }
 // pelo servidor: level.runCommandSilent roda com a permissão de cada jogador, e quem não é operador não põe bloco nem toca som
 function ppManda(level, cmd) { level.getServer().runCommandSilent('execute in ' + String(level.getDimension()) + ' run ' + cmd) }
-// em que condição parou a última vez de cada pessoa, para as provas
+// em que condição parou a última vez de cada pessoa, para as provas: spectator (ou jogo em paz), not_clean (nem um dos oito, ou ainda sujo), given (já deu),
+// cave (debaixo do prédio), no_roof (sem teto), no_spot (sem lugar para o baú), not_placed (o bloco não ficou), placed
 const PPA = { porque: {} }
 function ppPara(p, m) { PPA.porque[String(p.username)] = m; return null }
 ServerEvents.unloaded(event => { PPA.porque = {} })
 function ppPremia(p) {
   var level = p.getLevel(), b = p.blockPosition(), c = [b.getX(), b.getY(), b.getZ()], d = level.getServer().persistentData
-  if (p.isSpectator() || String(level.getDifficulty()) == 'PEACEFUL') return ppPara(p, 'espectador ou jogo em paz')
-  var q = ppLimpo(level, c[0] >> 4, c[2] >> 4); if (!q) return ppPara(p, 'não está num dos oito prédios, ou ele ainda não está limpo')
+  if (p.isSpectator() || String(level.getDifficulty()) == 'PEACEFUL') return ppPara(p, 'spectator')
+  var q = ppLimpo(level, c[0] >> 4, c[2] >> 4); if (!q) return ppPara(p, 'not_clean')
   var k = String(level.getDimension()) + '|' + q.lote + '|' + q.x + ',' + q.z
   if (!d.contains('premio_predios')) d.put('premio_predios', {})
-  if (d.getCompound('premio_predios').contains(k)) return ppPara(p, 'o prédio já deu o seu')
-  if (c[1] < ppFundo(level, c[0], c[2])) return ppPara(p, 'a pessoa está numa caverna debaixo do prédio')
-  if (!ppCoberto(level, c[0], c[1], c[2])) return ppPara(p, 'a pessoa não está debaixo de um teto')
-  var o = ppOnde(level, c, q); if (!o) return ppPara(p, 'não há onde pôr o baú')
+  if (d.getCompound('premio_predios').contains(k)) return ppPara(p, 'given')
+  if (c[1] < ppFundo(level, c[0], c[2])) return ppPara(p, 'cave')
+  if (!ppCoberto(level, c[0], c[1], c[2])) return ppPara(p, 'no_roof')
+  var o = ppOnde(level, c, q); if (!o) return ppPara(p, 'no_spot')
   ppManda(level, 'setblock ' + o[0] + ' ' + o[1] + ' ' + o[2] + ' lootr:lootr_chest[facing=' + o[3] + ']{LootTable:"apocalypse:registro/premio_' + PP_LUGAR[q.lote] + '"}')
-  if (String(level.getBlock(o[0], o[1], o[2]).id) != 'lootr:lootr_chest') return ppPara(p, 'o baú não ficou no lugar ' + o.join(' '))
+  if (String(level.getBlock(o[0], o[1], o[2]).id) != 'lootr:lootr_chest') return ppPara(p, 'not_placed ' + o.join(' '))
   d.getCompound('premio_predios').putBoolean(k, true)
   // o som e o brilho saem do baú: dizem para que lado procurar
   ppManda(level, 'playsound minecraft:block.chest.open block @a ' + o[0] + ' ' + o[1] + ' ' + o[2] + ' 1.5 0.8')
@@ -79,7 +80,7 @@ function ppPremia(p) {
     if (a.getLevel() != level) return
     var e = Math.sqrt(Math.pow(a.x - o[0] - 0.5, 2) + Math.pow(a.z - o[2] - 0.5, 2)); if (e <= 48) a.tell(Text.translate('apocalypse.search.prize', String(Math.max(1, Math.round(e)))).green())
   })
-  ppPara(p, 'posto em ' + o.join(' ')); return o
+  ppPara(p, 'placed ' + o.join(' ')); return o
 }
 ServerEvents.tick(event => {
   if (Number(event.server.getTickCount()) % PP_PASSO != 20 || !Platform.isLoaded('lostsouls')) return

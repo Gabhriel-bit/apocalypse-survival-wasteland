@@ -44,11 +44,11 @@ test('nada antes de limpar, num prédio sem infestação, em outro prédio, na r
 })
 test('sem lugar agora, fica para depois: não se perde', () => {
   const r = mundo({ cheio: true }), p = r.pessoa(170, 340); assert.equal(r.s.ppPremia(p), null)
-  const f = mundo({ falha: true }), q = f.pessoa(170, 340); assert.equal(f.s.ppPremia(q), null); assert.equal(f.s.ppPremia(q), null); assert.deepEqual(f.ditos, []); assert.match(f.s.v('PPA.porque.Alguem'), /não ficou no lugar/); assert.match(r.s.v('PPA.porque.Alguem'), /não há onde/)
+  const f = mundo({ falha: true }), q = f.pessoa(170, 340); assert.equal(f.s.ppPremia(q), null); assert.equal(f.s.ppPremia(q), null); assert.deepEqual(f.ditos, []); assert.match(f.s.v('PPA.porque.Alguem'), /^not_placed /); assert.match(r.s.v('PPA.porque.Alguem'), /^no_spot$/)
 })
 test('numa caverna debaixo do prédio não aparece; nos porões sim', () => {
   // o mesmo lugar, com o prédio 12 blocos acima: tem teto e paredes, mas não é o prédio
-  const r = mundo({ nivel: 4 }); assert.equal(r.s.ppPremia(r.pessoa(170, 340)), null); assert.match(r.s.v('PPA.porque.Alguem'), /caverna/); assert.deepEqual(r.cmds, []); assert.equal(r.s.ppOnde(r.level, [170, 64, 340], { lote: 'escuela', x: 10, z: 20 }), null)
+  const r = mundo({ nivel: 4 }); assert.equal(r.s.ppPremia(r.pessoa(170, 340)), null); assert.match(r.s.v('PPA.porque.Alguem'), /^cave$/); assert.deepEqual(r.cmds, []); assert.equal(r.s.ppOnde(r.level, [170, 64, 340], { lote: 'escuela', x: 10, z: 20 }), null)
   const p = mundo({ nivel: 4, poroes: 2 }); assert.ok(p.s.ppPremia(p.pessoa(170, 340)))
 })
 test('nunca ao lado de uma porta', () => { const r = mundo(); for (const [x, z] of [[183, 340], [185, 344], [181, 345]]) assert.equal(r.s.ppServe(r.level, 183, 64, 344), null, x + ',' + z); assert.ok(r.s.ppServe(r.level, 183, 64, 340)) })
