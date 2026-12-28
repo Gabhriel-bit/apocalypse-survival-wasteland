@@ -61,6 +61,11 @@ const PT_FORTES = ['delegacia', 'militar', 'cofre', 'laboratorio', 'esconderijo'
 const PT_AABB = Java.loadClass('net.minecraft.world.phys.AABB'), PT_Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3'), PT_Clip = Java.loadClass('net.minecraft.world.level.ClipContext')
 const PT_ClipBloco = Java.loadClass('net.minecraft.world.level.ClipContext$Block'), PT_ClipAgua = Java.loadClass('net.minecraft.world.level.ClipContext$Fluid')
 
+// chama: os recém-nascidos que ainda não perseguem quem abriu, [infectado, pessoa, ticks que faltam]. nota: o que deu o último baú, para as provas
+const PTA = { chama: [], nota: null }
+// pelo servidor: level.runCommandSilent roda com a permissão de cada jogador, e quem não é operador não toca som nem põe bloco
+function ptManda(level, cmd) { level.getServer().runCommandSilent('execute in ' + String(level.getDimension()) + ' run ' + cmd) }
+
 function ptQuantos(tabela, faltam) { return Math.min(faltam, PT_FORTES.indexOf(String(tabela)) >= 0 ? PT_ACORDA.forte : PT_ACORDA.comum) }
 // de que prédio é o lugar: o primeiro chunk dele, ou '' onde não há prédio. Pelo nome não serve: cada pedaço tem o seu, e nem sempre com o mesmo fim
 function ptLote(level, x, z) {
@@ -84,36 +89,44 @@ function ptVisto(level, x, y, z) {
   })
   return r
 }
-// onde nasce um: [x, y, z], ou null. sorte dá um número de 0 a 1
-function ptOnde(level, c, lote, sorte) {
+// onde nasce um: [x, y, z], ou null. sorte dá um número de 0 a 1; nota conta por que cada lugar não serviu
+function ptOnde(level, c, lote, sorte, nota) {
   for (var i = 0; i < PT_ACORDA.tentativas; i++) {
     var a = sorte() * 6.283185, d = PT_ACORDA.min + sorte() * (PT_ACORDA.max - PT_ACORDA.min), x = Math.floor(c[0] + 0.5 + Math.cos(a) * d), z = Math.floor(c[2] + 0.5 + Math.sin(a) * d)
-    if (ptLote(level, x, z) != lote) continue
+    if (ptLote(level, x, z) != lote) { nota.fora++; continue }
+    var chao = false
     // o andar do baú primeiro, depois um pouco acima e abaixo
     for (var k = 0; k <= PT_ACORDA.alto * 2; k++) {
       var y = c[1] + (k % 2 ? (k + 1) / 2 : -k / 2)
-      if (ptLivre(level, x, y, z)) { if (!ptVisto(level, x, y, z)) return [x, y, z]; break }
+      if (ptLivre(level, x, y, z)) { if (!ptVisto(level, x, y, z)) return [x, y, z]; chao = true; break }
     }
+    if (chao) nota.visto++; else nota.semChao++
   }
   return null
 }
 // a vítima fica anotada como quem bateu por último: sem isso o Mob Senses cancela o alvo no escuro
 function ptChama(e, p) { e.setLastHurtByMob(p); e.setTarget(p) }
+// num recém-nascido isso ainda não vale: o Mob Senses pede um golpe depois do tick 0. Chama de novo nos ticks seguintes, até ele vir
+function ptInsiste() {
+  PTA.chama = PTA.chama.filter(q => { if (!q[0].isAlive() || !q[1].isAlive() || q[0].getTarget() == q[1]) return false; ptChama(q[0], q[1]); return --q[2] > 0 })
+}
+ServerEvents.tick(event => { if (PTA.chama.length) try { ptInsiste() } catch (e) { PTA.chama = []; console.error('[Apocalypse] baú de prédio infestado: ' + e) } })
+ServerEvents.unloaded(event => { PTA.chama = []; PTA.nota = null })
 function ptAcorda(p, c, quantos) {
-  var level = p.getLevel(), lote = ptLote(level, c[0], c[2]), r = 0, novos = 0, i, m = PT_ACORDA.max
+  var level = p.getLevel(), lote = ptLote(level, c[0], c[2]), r = 0, novos = 0, i, m = PT_ACORDA.max, nota = PTA.nota = { quer: quantos, perto: 0, fora: 0, semChao: 0, visto: 0, quem: [] }
   level.getEntitiesWithin(new PT_AABB(c[0] - m, c[1] - 6, c[2] - m, c[0] + m + 1, c[1] + 7, c[2] + m + 1)).forEach(e => {
     if (r >= quantos || !e.isAlive() || !e.setTarget) return
     var dele = false; e.getTags().forEach(t => { if (String(t).indexOf('_ls_/') == 0) dele = true })
-    if (dele && ptLote(level, Math.floor(e.x), Math.floor(e.z)) == lote) { ptChama(e, p); r++ }
+    if (dele && ptLote(level, Math.floor(e.x), Math.floor(e.z)) == lote) { ptChama(e, p); nota.quem.push(e); nota.perto++; r++ }
   })
   if (r >= quantos) return r
   var mobs = Java.loadClass('mcjty.lostsouls.setup.Config').getDefaultSettings().getMobs()      // a lista do pack, em lostsouls-server.toml
   for (i = r; i < quantos; i++) {
-    var q = ptOnde(level, c, lote, () => Math.random()); if (q == null) break
+    var q = ptOnde(level, c, lote, () => Math.random(), nota); if (q == null) break
     var e = level.createEntity(String(Java.loadClass('mcjty.lostsouls.varia.Tools').getRandomFromList(level.getRandom(), mobs))); if (e == null) continue
     e.setPos(q[0] + 0.5, q[1], q[2] + 0.5); e.addTag('_ls_/' + String(level.getDimension()) + '/' + ptRaiz(level, c[0], c[2]).join('/'))
-    e.spawn(); ptChama(e, p); r++
-    if (++novos == 1) level.runCommandSilent('playsound minecraft:entity.zombie.ambient hostile @a ' + q[0] + ' ' + q[1] + ' ' + q[2] + ' 1.2 0.8')
+    e.spawn(); ptChama(e, p); PTA.chama.push([e, p, 20]); nota.quem.push(e); r++
+    if (++novos == 1) ptManda(level, 'playsound minecraft:entity.zombie.ambient hostile @a ' + q[0] + ' ' + q[1] + ' ' + q[2] + ' 1.2 0.8')
   }
   return r
 }

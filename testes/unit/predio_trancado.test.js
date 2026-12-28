@@ -20,19 +20,19 @@ function predio(o = {}) {
     'mcjty.lostsouls.data.LostSoulData': { getSoulData: () => { if (o.quebra) throw 'mudou'; return { isHaunted: () => o.infestado !== false, getTotalMobs: () => 34, getNumberKilled: () => o.mortos || 0 } } }
   } })
   const duro = (x, y, z) => y <= 63 || y == 70 || !!(o.parede && o.parede(x, z))
-  const chama = e => Object.assign(e, { isAlive: () => true, setLastHurtByMob(p) { this.bateu = p }, setTarget(p) { assert.equal(this.bateu, p, 'sem quem bateu o Mob Senses cancela o alvo'); this.alvo = p }, getTags: () => e.tags })
+  const chama = e => Object.assign(e, { isAlive: () => true, age: e.velho ? 50 : 0, setLastHurtByMob(p) { this.bateu = p; this.quando = this.age }, getTarget() { return this.alvo }, setTarget(p) { assert.equal(this.bateu, p, 'sem quem bateu o Mob Senses cancela o alvo'); if (this.quando > 0) this.alvo = p }, getTags: () => e.tags })
   const level = {
     isClientSide: () => !!o.cliente, getDifficulty: () => o.dificuldade || 'NORMAL', getDimension: () => 'minecraft:overworld', getRandom: () => 0,
     getBlockState: p => ({ blocksMotion: () => duro(p.x, p.y, p.z), isAir: () => !duro(p.x, p.y, p.z) }), getHeight: () => 71, getServer: () => srv,
     clip: q => { for (let i = 1; i < 60; i++) { const f = i / 60, x = Math.floor(q.de.x + (q.ate.x - q.de.x) * f), z = Math.floor(q.de.z + (q.ate.z - q.de.z) * f); if (o.parede && o.parede(x, z)) return { getType: () => 'BLOCK' } } return { getType: () => 'MISS' } },
     getEntitiesWithin: () => (o.perto || []).map(q => chama({ x: q[0], y: 64, z: q[1], tags: q[2] ? ['_ls_/minecraft:overworld/1/1'] : [] , velho: true })),
     createEntity: id => chama({ id, tags: [], setPos(x, y, z) { this.x = x; this.y = y; this.z = z }, addTag(t) { this.tags.push(t) }, spawn() { nascidos.push(this) } }),
-    runCommandSilent: c => sons.push(c)
+    runCommandSilent: () => assert.fail('roda com a permissão do jogador: sem operador não faz nada')
   }
-  const srv = { players: [], persistentData: new Tag({ infest_baus: {} }) }
-  const pes = { x: 24, y: 64, z: 26, getLevel: () => level, isSpectator: () => !!o.espectador, isCreative: () => !!o.criativo, isFake: () => false, shiftKeyDown: !!o.agachado, getMainHandItem: () => ({ isEmpty: () => !o.mao }), getOffhandItem: () => ({ isEmpty: () => !o.outra }), getEyePosition: () => new P(24, 65.6, 26), setStatusMessage: t => ditos.push(String(t)) }
+  const srv = { runCommandSilent: c => sons.push(c), players: [], persistentData: new Tag({ infest_baus: {} }) }
+  const pes = { isAlive: () => true, x: 24, y: 64, z: 26, getLevel: () => level, isSpectator: () => !!o.espectador, isCreative: () => !!o.criativo, isFake: () => false, shiftKeyDown: !!o.agachado, getMainHandItem: () => ({ isEmpty: () => !o.mao }), getOffhandItem: () => ({ isEmpty: () => !o.outra }), getEyePosition: () => new P(24, 65.6, 26), setStatusMessage: t => ditos.push(String(t)) }
   srv.players.push(pes)
-  const clica = (tabela = 'apocalypse:chests/casa', x = 24, mao = 'MAIN_HAND', be = new Bau(tabela)) => { nascidos.length = 0; s.dispara('BlockEvents.rightClicked', { level, server: srv, hand: mao, player: pes, block: { getEntity: () => be, getPos: () => new Proxy({}, { get: (t, k) => () => ({ getX: x, getY: 64, getZ: 24 })[k] }) } }); return nascidos.slice() }
+  const clica = (tabela = 'apocalypse:chests/casa', x = 24, mao = 'MAIN_HAND', be = new Bau(tabela)) => { nascidos.length = 0; s.dispara('BlockEvents.rightClicked', { level, server: srv, hand: mao, player: pes, block: { getEntity: () => be, getPos: () => new Proxy({}, { get: (t, k) => () => ({ getX: x, getY: 64, getZ: 24 })[k] }) } }); for (let t = 1; t < 4; t++) { nascidos.forEach(e => { e.age = t }); s.dispara('ServerEvents.tick', { server: { getTickCount: () => 1, players: [] } }) } return nascidos.slice() }
   return { s, clica, sons, ditos, pes, erros: s.log.error }
 }
 // dois muros que escondem as pontas do prédio de quem está no meio
@@ -45,7 +45,7 @@ test('um baú comum acorda 2 e um com armas 4, a 8 a 16 blocos, no prédio, fora
       const d = Math.hypot(e.x - 24.5, e.z - 24.5); assert.ok(d > 7 && d < 17, String(d)); assert.ok(e.x > 0 && e.x < 48 && e.z > 0 && e.z < 48); assert.ok(e.x < 18 || e.x > 31, 'à vista')
       assert.equal(e.y, 64); assert.equal(e.alvo, r.pes); assert.deepEqual(e.tags, ['_ls_/minecraft:overworld/0/0'], 'o primeiro chunk do prédio, como o mod')
     }
-    assert.equal(r.sons.length, 1); assert.deepEqual(r.ditos, ['§eThe noise woke the infected. Left in the building: 34'])
+    assert.equal(r.sons.length, 1); assert.match(r.sons[0], /^execute in minecraft:overworld run playsound /); assert.deepEqual(r.ditos, ['§eThe noise woke the infected. Left in the building: 34'])
   }
 })
 test('num prédio de um chunk só a etiqueta é a dele', () => { const l = predio({ ...MUROS, solto: true }).clica(); assert.ok(l.length > 0); for (const e of l) assert.deepEqual(e.tags, ['_ls_/minecraft:overworld/1/1']) })
@@ -54,6 +54,10 @@ test('os do prédio que já estão perto contam primeiro; os de fora do Lost Sou
   assert.equal(predio({ ...MUROS, perto: [[20, 20, true]] }).clica().length, 1); assert.equal(predio({ ...MUROS, perto: [[20, 20, true], [22, 20, true]] }).clica().length, 0)
   assert.equal(predio({ ...MUROS, perto: [[20, 20, false]] }).clica().length, 2); assert.equal(predio({ ...MUROS, perto: [[60, 20, true]] }).clica().length, 2)
 })
+test('um recém-nascido não aceita o alvo no tick 0: o script insiste, e para quando ele vem', () => {
+  const r = predio(MUROS), l = r.clica(); assert.equal(l.length, 2); l.forEach(e => assert.equal(e.alvo, r.pes)); assert.equal(r.s.v('PTA.chama.length'), 0); assert.deepEqual(r.erros, [])
+})
+test('conta por que um lugar não serviu', () => { const r = predio(); r.clica(); const n = r.s.v('PTA.nota'); assert.equal(n.quem.length, 0); assert.equal(n.fora + n.semChao + n.visto, 90); assert.ok(n.visto > 0) })
 test('nunca acordam mais do que os que faltam', () => { assert.equal(predio({ ...MUROS, mortos: 33 }).clica('apocalypse:chests/militar').length, 1) })
 test('uma vez por baú; outro baú acorda de novo', () => { const r = predio(MUROS); assert.deepEqual([r.clica().length, r.clica().length, r.clica(undefined, 25).length], [2, 0, 2]) })
 test('sem lugar escondido não nasce ninguém e o baú abre igual', () => { const r = predio(); assert.equal(r.clica().length, 0); assert.deepEqual(r.erros, []); assert.deepEqual(r.ditos, []) })
