@@ -21,7 +21,7 @@ TAG = os.path.join(K, 'data', 'minecraft', 'tags', 'blocks', 'snow_layer_can_sur
 NEVE = 'minecraft:block/snow'
 LAJES_MOD = ['tfmg:asphalt_slab', 'doomsday_decoration:ironsheetsteps_1', 'doomsday_decoration:ironsheetsteps_4', 'doomsday_decoration:carvedwoodenboardsteps']
 ESCADAS_MOD = ['tfmg:asphalt_stairs', 'doomsday_decoration:ironsheetstaircase_1', 'doomsday_decoration:ironsheetstaircase_4']
-MONTES = {'apocalypse:rubble_mid': ('monte_medio', 3, 6), 'apocalypse:rubble_high': ('monte_alto', 6, 11)}
+MONTES = {'apocalypse:rubble_mid': ('monte_medio', 4, 5.5), 'apocalypse:rubble_high': ('monte_alto', 7.5, 10)}
 PISO = ['apocalypse:' + n for n in ('floor_grime', 'ground_coal', 'ground_coal_thin', 'ground_moss', 'ground_moss_thin', 'ground_mud', 'ground_mud_thin', 'ground_rust', 'ground_rust_thin', 'ground_soil', 'ground_soil_thin', 'leaf_litter', 'leaf_litter_thin', 'leaf_litter_thick', 'puddle', 'oil_stain', 'skid_marks', 'flat_carton', 'debris_card', 'debris_panel', 'debris_plank', 'debris_rag', 'debris_shard', 'debris_sheet', 'debris_tile', 'rubble_low')] \
     + ['doomsday_decoration:' + n for n in ('newspaper', 'newspaper_2', 'wastepaper_1', 'wastepaper_2')] \
     + ['minecraft:' + n for n in ('grass', 'fern', 'dead_bush', 'moss_carpet', 'dandelion', 'poppy', 'blue_orchid', 'allium', 'azure_bluet', 'red_tulip', 'orange_tulip', 'white_tulip', 'pink_tulip', 'oxeye_daisy', 'cornflower', 'lily_of_the_valley', 'brown_mushroom', 'red_mushroom', 'sweet_berry_bush')]
@@ -56,10 +56,16 @@ QUAD = {(0, 0): 'no', (8, 0): 'ne', (0, 8): 'so', (8, 8): 'se'}
 
 
 def degrau(alto, n):
-    """neve de n camadas sobre uma escada: alto = quartos (x, z) da parte de cima; laje = nenhum. A casa da neve é a de cima, por isso y negativo"""
-    r = []
-    for q in QUAD: y = 0 if q in alto else -8; r.append(((q[0], y, q[1]), (q[0] + 8, y + 2 * n, q[1] + 8), ('up', *LADOS)))
-    return r if alto else [((0, -8, 0), (16, -8 + 2 * n, 16), ('up', *LADOS))]
+    """neve de n camadas sobre uma escada: alto = quartos (x, z) da parte de cima; laje = nenhum. A casa da neve é a de cima, por isso y negativo.
+    Quartos da mesma altura viram uma caixa só, e o lado que encosta em neve igual ou mais alta não entra"""
+    h = {q: 0 if q in alto else -8 for q in QUAD}; falta = set(QUAD); r = []
+    for w, d in ((16, 16), (16, 8), (8, 16), (8, 8)):
+        for x, z in sorted(QUAD):
+            dentro = {(a, b) for a, b in QUAD if x <= a < x + w and z <= b < z + d}
+            if x + w > 16 or z + d > 16 or not dentro <= falta or len({h[q] for q in dentro}) > 1: continue
+            falta -= dentro; y = h[x, z]; lado = {'north': [(a, z - 8) for a, b in dentro], 'south': [(a, z + d) for a, b in dentro], 'west': [(x - 8, b) for a, b in dentro], 'east': [(x + w, b) for a, b in dentro]}
+            r.append(((x, y, z), (x + w, y + 2 * n, z + d), ('up', *(k for k in LADOS if any(h.get(q, -99) < y for q in lado[k])))))
+    return r
 
 
 # frente de cada direção e o seu lado esquerdo; o jogo chama de outer_left o canto da frente à esquerda
@@ -73,15 +79,9 @@ def quartos(facing, shape):
     return frozenset({'straight': f, 'outer_left': f & e, 'outer_right': f & d, 'inner_left': f | e, 'inner_right': f | d}[shape])
 
 
-def monte(sem, lo, hi):
-    """neve amontoada entre os pedaços: 4 x 4 colunas de altura desigual, mais baixa que as pedras"""
-    r = np.random.default_rng(sem); H = np.round(lo + (hi - lo) * r.beta(1.6, 1.6, (4, 4)), 1); C = []
-    for i in range(4):
-        for j in range(4):
-            v = {'west': (i - 1, j), 'east': (i + 1, j), 'north': (i, j - 1), 'south': (i, j + 1)}
-            F = ['up'] + [k for k, (a, b) in v.items() if not (0 <= a < 4 and 0 <= b < 4) or H[a, b] < H[i, j]]
-            C.append(((4 * i, -16, 4 * j), (4 * i + 4, float(H[i, j]) - 16, 4 * j + 4), F))
-    return C
+def monte(lo, hi):
+    """neve amontoada entre os pedaços: um piso e dois montes, mais baixos que as pedras. Poucas caras: numa rua há centenas"""
+    m = (lo + hi) / 2; return [((x, b - 16, z), (X, y - 16, Z), ('up', *LADOS)) for x, z, X, Z, b, y in ((0, 0, 16, 16, 0, lo), (4, 0, 12, 8, lo, hi), (0, 8, 8, 16, lo, m))]
 
 
 # ---------------------------------------------------------------- texturas próprias
@@ -129,7 +129,7 @@ def main():
     grava(TAG, {'replace': False, 'values': [v if v.startswith(('minecraft:', 'apocalypse:')) else {'id': v, 'required': False} for v in [*lajes, *escadas, *MONTES]]})
 
     neve_rala('neve_rala', 5, .16); neve_rala('neve_funda', 6, .05); arbusto(); R, F = ('apocalypse:block/snow/neve_rala', 'apocalypse:block/snow/neve_funda')
-    modelo('piso', [((0, 0, 0), (16, 2, 16), ('up',), R), ((0, 0, 0), (16, 1.3, 16), ('up',), F), ((0, 0, 0), (16, 1.6, 16), LADOS, NEVE)], rala=True)
+    modelo('piso', [((0, 0, 0), (16, 2, 16), ('up',), R), ((0, 0, 0), (16, 1.3, 16), ('up',), F)], rala=True)
     modelo('trilho', [((0, 0, 0), (16, .8, 16), ('up', *LADOS), F)], rala=True)
     grava(os.path.join(MOD, 'arbusto.json'), {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout', 'textures': {'cross': 'apocalypse:block/snow/snowy_dead_bush'}})
 
@@ -139,8 +139,8 @@ def main():
     nome = lambda q: 'escada_' + '_'.join(sorted(QUAD[i] for i in q))
     baixo = lambda blocos, **p: {'type': 'match_state', 'ignore_missing': True, 'blocks': blocos, 'properties': p, 'offset': [0, -1, 0]}
     regra = [('laje', baixo(lajes, type='bottom'))] + [(nome(q), {'type': 'or', 'predicates': [baixo(escadas, half='bottom', facing=f, shape=s) for f, s in L]}) for q, L in formas.items()]
-    for i, (b, (n, lo, hi)) in enumerate(MONTES.items()):
-        modelo(n, monte(40 + i, lo, hi)); regra.append((n, {'type': 'match_block', 'blocks': [b], 'offset': [0, -1, 0]}))
+    for b, (n, lo, hi) in MONTES.items():
+        modelo(n, monte(lo, hi)); regra.append((n, {'type': 'match_block', 'blocks': [b], 'offset': [0, -1, 0]}))
     for n in (1, 2, 3):
         modelo(f'laje_{n}', degrau((), n)); [modelo(f'{nome(q)}_{n}', degrau(q, n)) for q in formas]
         grava(os.path.join(REGRA, f'neve_baixa_{n}.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': str(n)}}], 'default_model_overrides': [{'model': 'apocalypse:block/snow/' + (m if m.startswith('monte') else f'{m}_{n}'), 'conditions': [c]} for m, c in regra]})
