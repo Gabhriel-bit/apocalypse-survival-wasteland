@@ -162,7 +162,7 @@ function psPose(e, d, pose) {
 }
 // entre ellas no se empujan: una sentada en un paso angosto dejaba a la otra del otro lado, caminando contra ella. A los demás sí los empujan, como siempre
 PS.EQUIPO = 'apoc_people'
-function psEquipo(server) { ['add ' + PS.EQUIPO, 'modify ' + PS.EQUIPO + ' collisionRule pushOwnTeam', 'empty ' + PS.EQUIPO].forEach(q => { server.runCommandSilent('team ' + q) }) }          // pushOwnTeam, al revés de su nombre, es la que NO empuja a los del mismo equipo
+function psEquipo(server) { server.runCommandSilent('team add ' + PS.EQUIPO); server.runCommandSilent('team modify ' + PS.EQUIPO + ' collisionRule pushOwnTeam'); server.runCommandSilent('team empty ' + PS.EQUIPO) }          // pushOwnTeam, al revés de su nombre, es la que NO empuja a los del mismo equipo
 function psNace(server, d, x, y, z) {
   var level = server.overworld(), q = psDe(server, d.id), e = level.createEntity('minecraft:wandering_trader')
   e.setPos(x, y, z)
