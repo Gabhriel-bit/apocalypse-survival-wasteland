@@ -106,7 +106,7 @@ function iePredio(c, dias) {
       d.setNumberKilled(0); Relogio.timeout = 0
       L.getEntities().forEach(e => { var ls = false; e.getTags().forEach(t => { if (String(t).indexOf('_ls_/') == 0) ls = true }); if (ls && Number(e.age) > 2) e.discard() })
       bots.forEach((n, i) => intLeva(INT.bots[n], alvo[0] * 16 + 4 + i * 4, y + 2 + i * 5, alvo[1] * 16 + 8))
-      if (IE.l.filter(q => q.ls).length < IE.N && Number(S.getTickCount()) - c.v.ini < 1000) c.i--
+      if (IE.l.filter(q => q.ls).length < IE.N && Number(S.getTickCount()) - c.v.ini < 2000) c.i--     // conforme o prédio saem de 0,14 a 0,2 por tick
     }])
     passos.push([1, () => { var l = IE.l.filter(q => q.ls); ieSolta(); console.info('[MAOS] ' + l.length + ' do Lost Souls em ' + (Number(S.getTickCount()) - c.v.ini) + ' ticks'); ieConfere(c, 'prédio', dia, l) }])
   })
