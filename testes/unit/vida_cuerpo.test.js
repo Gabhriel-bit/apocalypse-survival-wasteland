@@ -222,3 +222,24 @@ test('las personas comparten un equipo que no las deja empujarse; al irse, salen
   assert.deepEqual(l().slice(0, 3), ['team add apoc_people', 'team modify apoc_people collisionRule pushOwnTeam', 'team empty apoc_people']); assert.equal(l().filter(c => /^team join apoc_people /.test(c)).length, Object.keys(M.PS.vivos).length)
   M.PS.quita(S, 'farrow'); assert.equal(l().filter(c => /^team leave /.test(c)).length, 1)
 })
+test('Toby vive en la casa de Odell aunque la historia lo ponga en la otra punta del patio: de noche los dos están bajo techo y se conocen', () => {
+  for (let s = 1; s <= 6; s++) {
+    const M = arma('parada_real', s), Y = M.CU.y, techo = id => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].some(d => !M.G.LUGAR.cielo(Y[id].casa, Y[id].x + d[0], Y[id].y, Y[id].z + d[1]));          // al borde del alero también vale
+    M.jugador(-130, 73, 740)
+    M.S.t = 48000 + 11000; corre(M, 1800); assert.ok(Y.toby.casa && Y.toby.casa === Y.odell.casa, 'una sola casa'); assert.equal(M.G.cuOtro(Y.odell, 'toby'), Y.toby)
+    M.PS.fingeHorda = true; M.S.t = 48000 + 17500; corre(M, 600); const n = { odell: 0, toby: 0 }; corre(M, 1200, () => { for (const id in n) if (techo(id)) n[id]++ }); for (const id in n) assert.ok(n[id] > 900, id + ' bajo techo solo ' + n[id] + ' de 1200, semilla ' + s); assert.deepEqual(M.H.errores || [], [])
+  }
+})
+test('la casa compartida se deshace cuando quien lo cuida no está, va con el jugador o se mudó lejos', () => {
+  const M = arma('parada_real', 1), S = M.S.server, c = [-139, 73, 755], de = () => M.G.cuHogar(S, 'toby', c).id; M.jugador(-130, 73, 740); corre(M, 600); const o = M.PS.dato(S, 'odell'), c0 = o.c
+  assert.equal(de(), 'odell'); o.m = 3; assert.equal(de(), 'toby'); delete o.m; o.sigue = 'j1'; assert.equal(de(), 'toby'); delete o.sigue; o.c = [c0[0] + 60, c0[1], c0[2]]; assert.equal(de(), 'toby'); o.c = c0; assert.equal(M.G.cuHogar(S, 'odell', c0).id, 'odell')
+})
+test('con infectados en el patio la noche de la horda, huyen hacia otro techo: menos de la mitad del tiempo a la calle', () => {
+  let n = 0, fuera = 0
+  for (let s = 1; s <= 6; s++) {
+    const M = arma('parada_real', s), Y = M.CU.y; M.jugador(-130, 73, 740); M.S.t = 48000 + 11000; corre(M, 1800); M.PS.fingeHorda = true; M.S.t = 48000 + 17500
+    const C = Y.odell.casa, lejos = o => Math.abs(o.x - C.x) + Math.abs(o.z - C.z); [8, 12, 15].forEach(d => { const b = C.sit.lejos.reduce((a, o) => Math.abs(lejos(o) - d) < Math.abs(lejos(a) - d) ? o : a); M.zombi(b.x, b.y, b.z) })
+    corre(M, 600); corre(M, 700, () => { for (const id of ['odell', 'toby']) { n++; if (M.G.LUGAR.cielo(C, Y[id].x, Y[id].y, Y[id].z)) fuera++ } }); assert.deepEqual(M.H.errores || [], [])
+  }
+  assert.ok(fuera < n * 0.5, 'a la calle ' + fuera + ' de ' + n)
+})

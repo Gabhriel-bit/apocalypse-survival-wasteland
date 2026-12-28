@@ -59,6 +59,12 @@ function cuBloque(lv, x, y, z) {
   return CU.est[k] = b
 }
 function cuL(lv) { return { en: (x, y, z) => cuBloque(lv, x, y, z), cielo: (x, y, z) => !!lv.canSeeSky(new PS_Pos(x, y, z)), suelo: id => id == 'minecraft:farmland' ? 'huerta' : '' } }
+// Quien vive con otra persona (Toby con Odell) comparte su casa si la historia los puso cerca, aunque sea en puntas distintas del mismo lugar: con dos casas
+// separadas no se verían, no se avisarían y nadie la iría a buscar. Devuelve de quién es la casa y dónde está
+function cuHogar(server, id, c) {
+  var k = global.MENTE.gente[id].con, o = k && global.MENTE.gente[k] && PS.gente[k] ? PS.dato(server, k) : null
+  return o && o.c && !o.m && !o.sigue && Math.abs(o.c[1] - c[1]) <= 6 && Math.sqrt((o.c[0] - c[0]) * (o.c[0] - c[0]) + (o.c[2] - c[2]) * (o.c[2] - c[2])) <= 30 ? { id: k, c: o.c } : { id: id, c: c }
+}
 // el lugar donde vive: el que ya se recorrió si le sirve, o uno nuevo a la cola
 function cuCasa(server, id, c) {
   var g = global.MENTE.gente[id], R = g.radio || CU.R, i, q, o, x = Math.floor(c[0]), y = Math.floor(c[1]), z = Math.floor(c[2]), ya = Number(server.getTickCount())
@@ -166,13 +172,14 @@ var W = {
   ocupado: (s, y) => { var k; if (!s.id || s.gente) return false; for (k in CU.res) if (k != y.id && CU.res[k] == s.id && CU.y[k] && cuEsta(y, CU.y[k])) return true; if (s.cama && s.cama.px !== undefined && !CU.lejos) return !!W.lv.getBlockState(new PS_Pos(s.cama.px, s.by, s.cama.pz)).getValue(PS_Cama.OCCUPIED); return false },
   reserva: (y, s) => { if (s && s.id) CU.res[y.id] = s.id; else delete CU.res[y.id] },
   afuera: s => !s.gente && !s.aca && !!s.cielo,
+  aire: y => { var S = y.casa && y.casa.sit; return !!S && (S.reparo || []).length + (S.escondite || []).length > 0 && LU.cielo(y.casa, y.x, y.y, y.z) },
   mira: (y, q) => { y.ojos = q; y.ojosA = null },
   paso: id => !!(global.HIST && typeof hwCtxMundo == 'function' && global.HIST.cumple(hwCtxMundo(W.server), { mundo: id })),
   sitios: (y, t) => {
     var C = y.casa, o, l; if (!C) return []
     if (t == 'compa' || t == 'cuida' || t == 'con') { o = t == 'compa' ? W.compa(y) : cuOtro(y, y.m[t]); return o ? [{ id: 'p:' + o.id, gente: true, x: o.x, y: o.y, z: o.z, sigue: o.id }] : [] }
     if (t == 'puerta_abierta') return (C.sit.puerta || []).filter(p => cuAbierta(W.lv, p, CU.n))
-    if (t == 'huida') return (C.sit.escondite || []).concat(C.sit.cama || [], C.sit.lejos || [])
+    if (t == 'huida') return (C.sit.escondite || []).concat(C.sit.cama || [], C.sit.lejos || [], W.horda ? C.sit.reparo || [] : [])
     if (t == 'reparo') return (C.sit.reparo || []).concat((C.sit.silla || []).filter(s => !s.cielo))
     if (t == 'mula') return cuMula(y)
     return C.sit[t] || []
@@ -351,12 +358,12 @@ function cuMejorCama(y) {
 // ---------- un momento de su vida ----------
 // lo llama psPiensa. true: se encargó
 PS.cuerpo = (server, v, q, ya) => {
-  var id = v.d.id, MN = global.MENTE, y, C, e = v.e, dt, x, t0
+  var id = v.d.id, MN = global.MENTE, y, C, e = v.e, dt, x, t0, h
   if (!MN.gente[id] || CU.apagado) return false
   y = cuY(server, id); cuPon(server, CU.T)
-  y.x = Number(e.x); y.y = Number(e.y); y.z = Number(e.z)
-  if (W.distA(y, q.c[0], q.c[2]) > (MN.gente[id].radio || CU.R) + 8) { if (y.puesto) cuLevanta(y, e); y.casa = null; v.meta = v.meta || { x: q.c[0], y: q.c[1], z: q.c[2] }; return false }      // la historia la mudó cerca: va caminando
-  C = cuCasa(server, id, q.c)
+  y.x = Number(e.x); y.y = Number(e.y); y.z = Number(e.z); h = cuHogar(server, id, q.c)
+  if (W.distA(y, h.c[0], h.c[2]) > (MN.gente[h.id].radio || CU.R) + 8 && W.distA(y, q.c[0], q.c[2]) > 8) { if (y.puesto) cuLevanta(y, e); y.casa = null; v.meta = v.meta || { x: q.c[0], y: q.c[1], z: q.c[2] }; return false }      // la historia la mudó cerca: va caminando
+  C = cuCasa(server, h.id, h.c)
   // hasta que se conozca la casa, la rutina simple: su tarea, su cama y huir. Y si así se acostó, no se la despierta para cambiar
   if (!C.fin || v.cama && String(e.persistentData.getString('apoc_pose')) == 'sleep' && mvNoche(W) && !PS.horda(server)) { if (y.puesto) cuLevanta(y, e); return false }
   if (v.cama !== undefined || v.meta) { v.cama = undefined; delete v.busca; v.meta = null }
@@ -396,12 +403,12 @@ function cuAlcanza(server, y, n) {
 // antes de que aparezca. null: no es de las que tienen mente; false: todavía no; o el punto donde aparece
 // `tarda`: ya hizo esperar demasiado. Aparece en su lugar como esté (null); quieta hasta que se conozca la casa, y PS.cuerpo la pone al día
 PS.prepara = (server, d, q, tarda) => {
-  var y, C, ya = Number(server.getTickCount())
+  var y, C, h, ya = Number(server.getTickCount())
   if (!global.MENTE.gente[d.id] || CU.apagado || q.quieta || q.herida || q.sigue || q.sale || q.libre || String(q.l).indexOf('muro_') == 0) return null
-  y = cuY(server, d.id); C = cuCasa(server, d.id, q.c); if (tarda && !(C.fin && y.alcanza == 'ya')) return cuApura(y); if (!C.fin) return false
+  y = cuY(server, d.id); h = cuHogar(server, d.id, q.c); C = cuCasa(server, h.id, h.c); if (tarda && !(C.fin && y.alcanza == 'ya')) return cuApura(y); if (!C.fin) return false
   if (y.alcanza == 'ya' && CU.T - y.t > 1200 && !tarda) { y.alcanza = 'si'; CU.alcanzan.push(y); return false }        // esperó demasiado para aparecer: se pone al día otra vez
   if (y.alcanza) return y.alcanza == 'ya' ? { x: y.x, y: y.y, z: y.z } : false
-  y.casa = C; y.plan = null; y.puesto = null; y.alerta = null; y.pel = []; y.va = null; if (y.nueva || W.distA(y, q.c[0], q.c[2]) > C.R + 4) { y.x = q.c[0] + 0.5; y.y = q.c[1]; y.z = q.c[2] + 0.5 }
+  y.casa = C; y.plan = null; y.puesto = null; y.alerta = null; y.pel = []; y.va = null; if (y.nueva || W.distA(y, h.c[0], h.c[2]) > C.R + 4 && W.distA(y, q.c[0], q.c[2]) > 4) { y.x = q.c[0] + 0.5; y.y = q.c[1]; y.z = q.c[2] + 0.5 }
   if (y.nueva) y.t = CU.T - CU.ATRASO * 600
   y.nueva = false; y.alcanza = 'si'; CU.alcanzan = CU.alcanzan || []; CU.alcanzan.push(y); return false
 }

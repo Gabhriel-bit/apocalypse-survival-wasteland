@@ -5,6 +5,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), { mundo } 
 const RAIZ = process.env.APOC_RAIZ || path.join(__dirname, '../../..'), D = path.join(RAIZ, 'pack/kubejs/server_scripts')
 const azar = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
 const LUGAR = { parada_9001: { gente: { odell: [-164, 73, 743], toby: [-167, 73, 742] } }, casa_9001: { gente: { ruth: [-272, 73, 399] } }, escuela: { gente: { nadine: [41, 2, 5], farrow: [40, 2, 7] } },
+  parada_real: { gente: { odell: [-154, 73, 734], toby: [-139, 73, 755] } },          // donde los pone la historia en un mundo nuevo: el patio, a cielo abierto
   camion: { gente: { lou: [3, 1, 12] }, id: '%campo/valle_camion:3,12' }, lenador: { gente: { renner: [10, 3, 10] }, id: '%ridge/stonebrook_lenador:10,10' } }          // las piezas de verdad (pieza.py), con la esquina en 0, 0
 function arma(nombre, semilla, otros) {
   const L = mundo(nombre), R = azar(semilla || 1), cambios = new Map(), ents = [], jugadores = [], log = [], k3 = (x, y, z) => x + ',' + y + ',' + z, H = {}
@@ -62,7 +63,7 @@ function arma(nombre, semilla, otros) {
   }; G.MENTE.azar = R; G.MENTE.todo = true
   if (LUGAR[nombre].id) { const [z, p] = LUGAR[nombre].id.slice(1).split(/[/:]/); G.VZ_PIEZAS = [[p]]; G.VD = { r: { pueblos: {}, lugares: [], zonas: { [z]: { m: [[0, 0, 0, 'c']] } } } } }
   const casa = LUGAR[nombre].gente; PS.donde = (s, d) => { const c = casa[d.id] || (d.con && casa[d.con]); return c ? { id: LUGAR[nombre].id || 'prueba', x: c[0], z: c[2], c } : null }; PS.orden = PS.orden.filter(i => casa[i] || PS.gente[i].con && casa[PS.gente[i].con]); PS.orden.forEach(i => { delete PS.gente[i].empieza })
-  if (nombre == 'parada_9001') for (let x = -154; x <= -133; x += 3) for (let z = 741; z <= 761; z += 4) { const s = new Ent('minecraft:armor_stand'); s.setPos(x + 0.5, 72, z + 0.5); s.tags = ['apoc_standing']; ents.push(s) }
+  if (/^parada/.test(nombre)) for (let x = -154; x <= -133; x += 3) for (let z = 741; z <= 761; z += 4) { const s = new Ent('minecraft:armor_stand'); s.setPos(x + 0.5, 72, z + 0.5); s.tags = ['apoc_standing']; ents.push(s) }
   dispara('ServerEvents.loaded', { server: S.server })
   const jugador = (x, y, z) => { const p = new Ent('player'); Object.assign(p, { uuid: 'j' + nid, username: 'j', mano: 'minecraft:air', isPlayer: () => true, isCreative: () => false, isCrouching: () => false, getMainHandItem: () => ({ getId: () => p.mano, isEmpty: () => p.mano == 'minecraft:air', isEdible: () => true, getCount: () => 1, setCount() {} }), displayClientMessage() {}, getInventory: () => ({}) }); p.setPos(x, y, z); jugadores.push(p); return p }
   const zombi = (x, y, z) => { const e = new Zombi(x, y, z); ents.push(e); return e }

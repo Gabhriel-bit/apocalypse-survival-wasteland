@@ -67,14 +67,16 @@ MN.cuentan = (a, b, w) => { var o = []; [[a, b], [b, a]].forEach(q => { var id, 
 
 // ---------- decidir ----------
 // el sitio de un paso: el primero de la lista de tipos que este lugar tenga libre, sin peligro y al que no falló en llegar hoy
-function mnSitio(y, w, paso, plan) {
+// `techo`: solo sitios cubiertos. En la noche de la horda tampoco vale quedarse donde está si está a cielo abierto y tiene dónde meterse
+function mnSitio(y, w, paso, plan, techo) {
   if (!paso.en) return { id: '', x: y.x, y: y.y, z: y.z, aca: true }
   var i, l, c = MN.cerca(y, w), b, o = y.alerta && w.meta ? w.meta(y) : null          // con miedo, el lugar se elige cerca de adonde va su gente
   for (i = 0; i < paso.en.length; i++) {
-    if (paso.en[i] == 'aca') return { id: '', x: y.x, y: y.y, z: y.z, aca: true }
+    if (paso.en[i] == 'aca') { if (techo && w.horda && w.aire && w.aire(y)) continue; return { id: '', x: y.x, y: y.y, z: y.z, aca: true } }
     if (y.no['*' + paso.en[i]] > w.t) continue
-    l = w.sitios(y, paso.en[i]).filter(s => !(y.no[s.id] > w.t) && !w.ocupado(s, y) && (!c || s.gente || mnLejos(c, s) >= Math.min(9, c.d)) && !(paso.lejos && c && c.d < 4 && w.distA(y, s.x, s.z) < 3))          // si la alcanza, quedarse en el mismo rincón no es salir
+    l = w.sitios(y, paso.en[i]).filter(s => !(y.no[s.id] > w.t) && !w.ocupado(s, y) && !(techo && w.afuera(s)) && (!c || s.gente || mnLejos(c, s) >= Math.min(9, c.d)) && !(paso.lejos && c && c.d < 4 && w.distA(y, s.x, s.z) < 3))          // si la alcanza, quedarse en el mismo rincón no es salir
     if (!l.length) continue
+    if (paso.lejos && w.horda && l.some(s => !w.afuera(s))) l = l.filter(s => !w.afuera(s))          // en la noche de la horda huye hacia otro techo; a la calle, solo si no queda ninguno
     b = null; l.forEach(s => { s.tipo = paso.en[i]; s.d = (paso.lejos && c ? mnLejos(c, s) - w.distA(y, s.x, s.z) * 0.3 - (w.afuera(s) && !w.dia ? 4 : 0) : w.distA(y, s.x, s.z)) + (plan && plan.antes == s.id ? 6 : 0) + (paso.lejos ? -2 : 1) * mnEntre(0, 2) + (o ? (paso.lejos ? -1.6 : 1.6) * Math.sqrt((o.x - s.x) * (o.x - s.x) + (o.z - s.z) * (o.z - s.z)) : 0); if (!b || (paso.lejos ? s.d > b.d : s.d < b.d)) b = s })
     return b
   }
@@ -87,8 +89,9 @@ MN.opciones = (y, w) => {
   MN.ac.forEach(a => {
     if (a.de && a.de.indexOf(y.id) < 0 || a.no && a.no.indexOf(y.id) >= 0) return
     if (a.unavez && y.hoy.indexOf(a.id) >= 0 || (w.horda || y.alerta) && !a.horda || !w.dia && a.dia || a.si && !a.si(y, w)) return
-    var s = mnSitio(y, w, a.pasos[0]), nota, k, v, m = 0, por = 'costumbre', i; if (!s) return
-    if (w.afuera(s) && (w.h > (a.tarde ? 12300 : 11000) || y.cerro > w.t - 12000 || y.mal && w.t - y.mal.t < 3000)) return          // nada empieza afuera con la casa cerrada, de noche o recién asustada
+    // nada empieza afuera con la casa cerrada, de noche o recién asustada, y nadie se echa a dormir a la intemperie
+    var techo = a.id == 'dormir' || w.horda || w.h > (a.tarde ? 12300 : 11000) || y.cerro > w.t - 12000 || !!y.mal && w.t - y.mal.t < 3000
+    var s = mnSitio(y, w, a.pasos[0], null, techo), nota, k, v, m = 0, por = 'costumbre', i; if (!s) return
     nota = a.base || 0
     for (k in a.nec) { v = mnPesa(y, k) * ((y.animo || {})[k] || 1) * y.n[k] * y.n[k] * a.nec[k]; nota += v; if (v > m) { m = v; por = k } }
     if (a.hora) { v = 0; a.hora.forEach(q => { v = Math.max(v, q[2] * MN.hora(w.h, q[0], q[1])) }); nota += v; if (v > m) { m = v; por = 'hora' } }
