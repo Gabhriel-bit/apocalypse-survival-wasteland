@@ -3283,7 +3283,7 @@
     },
     {
       "char": "倻",
-      "block": "doomsday_decoration:oldtv_2[facing=east]"
+      "block": "doomsday_decoration:oldtv_3[facing=east]"
     },
     {
       "char": "值",
@@ -4003,7 +4003,7 @@
     },
     {
       "char": "僯",
-      "block": "doomsday_decoration:oldtv_2[facing=west]"
+      "block": "doomsday_decoration:oldtv_3[facing=west]"
     },
     {
       "char": "僰",
