@@ -127,3 +127,18 @@ test('Lou manda al remolque solo desde su camión, y una frase callada tampoco s
     M.PS.dato(S, 'lou').hogar = [0, 0, 0]; assert.deepEqual(sale(), ['lou.low2'], 'vive en la base y habla de su remolque')
   } finally { G.cuDice = era; delete M.PS.dato(S, 'lou').hogar }
 })
+test('nadie de la historia hace esperar más de dos segundos: ni con la casa sin recorrer, ni con el jugador mirando su lugar', () => {
+  for (const n of ['parada_9001', 'escuela', 'casa_9001']) for (const caso of ['casa sin fin', 'lo miran', 'poniéndose al día']) {
+    const M = arma(n, 1), ids = M.PS.orden.slice(), c = Object.values(LUGAR[n].gente)[0], paso = M.G.LUGAR.paso, alcanza = M.G.cuAlcanza, mira = M.G.psLoVe, q = n + ', ' + caso
+    ids.forEach(i => { M.PS.gente[i].historia = M.PS.gente[i].historia || true })
+    if (caso == 'casa sin fin') M.G.LUGAR.paso = () => false
+    if (caso == 'lo miran') M.G.psLoVe = () => true
+    if (caso == 'poniéndose al día') M.G.cuAlcanza = () => false
+    corre(M, 100); const j = M.jugador(c[0] + 4, c[1], c[2] + 1); let t = 0; while (t < 400 && !ids.every(i => M.PS.vivos[i])) { M.tic(); t++ }
+    assert.ok(t <= 65, q + ': ' + t + ' ticks'); for (const i of ids) { const e = M.PS.vivos[i].e; assert.ok(Math.hypot(e.x - c[0], e.z - c[2]) < 26, q + ' ' + i) }
+    // y cuando por fin se conoce la casa, vive como todos
+    M.G.LUGAR.paso = paso; M.G.cuAlcanza = alcanza; M.G.psLoVe = mira; j.setPos(c[0] + 15, c[1], c[2] + 1); corre(M, 1500)
+    for (const i of ids) { assert.ok(M.PS.vivos[i] && M.CU.y[i].casa && M.CU.y[i].casa.fin && !M.CU.y[i].alcanza, q + ' ' + i); assert.ok(M.CU.y[i].diario.some(e => e.c == 'hace'), q + ' ' + i + ' no hace nada') }
+    assert.deepEqual(M.H.errores || [], [], q)
+  }
+})

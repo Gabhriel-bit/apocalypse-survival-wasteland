@@ -181,7 +181,7 @@ function psNace(server, d, x, y, z) {
   return PS.vivos[d.id]
 }
 function psQuita(server, id) { var v = PS.vivos[id]; if (!v) return; try { if (v.e.isAlive()) { psDe(server, id).vida = Number(v.e.getHealth()); v.e.discard() } } catch (e) { } delete PS.vivos[id]; PS.sucio = true }
-PS.quita = psQuita
+PS.quita = psQuita; PS.espera = {}; PS.TARDA = 40
 function psCerca(server, x, z, r, y) { var m = null, d = r * r; server.players.forEach(p => { if (String(p.level.dimension) != 'minecraft:overworld' || p.isSpectator()) return; var q = Math.pow(Number(p.x) - x, 2) + Math.pow(Number(p.z) - z, 2) + (y === undefined ? 0 : Math.pow(Number(p.y) - y, 2)); if (q < d) { d = q; m = p } }); return m }
 
 // ¿lo vería aparecer? No, si recién entró al mundo (la persona ya estaba ahí) o si queda a su espalda y no al lado
@@ -194,7 +194,7 @@ function psLoVe(server, p, x, z) {
 function psRonda(server) {
   var level = server.overworld()
   PS.orden.forEach(id => {
-    var d = PS.gente[id], q = psDe(server, id), v = PS.vivos[id], l, c, p
+    var d = PS.gente[id], q = psDe(server, id), v = PS.vivos[id], l, c, p, n, w
     if (q.m) return
     if (v) {
       if (v.e.isRemoved() || !v.e.isAlive()) { delete PS.vivos[id]; return }
@@ -213,10 +213,12 @@ function psRonda(server) {
       if (!c) { q.no = q.no || {}; q.no[l.id] = 1; console.warn('[Personas] ' + id + ': sin piso en ' + l.id + ', busca otro lugar'); PS.sucio = true; return }      // punto vacío: al siguiente
       q.l = l.id; q.c = [Math.floor(c.x), Math.floor(c.y), Math.floor(c.z)]; delete q.cama; PS.sucio = true
     }
-    l = PS.prepara ? PS.prepara(server, d, q) : null; if (l === false) return          // su mente se está poniendo al día
+    // desde cuándo hay un jugador cerca y todavía no está. Nadie de la historia puede tardar más de dos segundos
+    n = Number(server.getTickCount()); w = PS.espera[id]; if (!w || n < w.ya || n - w.ya > 60) w = PS.espera[id] = { t: n }; w.ya = n
+    l = PS.prepara ? PS.prepara(server, d, q, n - w.t >= PS.TARDA) : null; if (l === false) return          // su mente se está poniendo al día
     p = psCerca(server, l ? l.x : q.c[0], l ? l.z : q.c[2], 12, l ? l.y : q.c[1])
-    if (p && !d.fijo && !PS.finge && psLoVe(server, p, l ? l.x : q.c[0], l ? l.z : q.c[2])) return            // no aparece delante de nadie: espera a que se aleje o mire otra cosa
-    if (l) { psNace(server, d, l.x, l.y, l.z); PS.alNacer(id) } else psNace(server, d, q.c[0] + 0.5, q.quieta && q.alto ? q.alto : q.c[1], q.c[2] + 0.5)
+    if (p && !d.fijo && !PS.finge && n - w.t < (d.historia ? PS.TARDA : PS.TARDA * 5) && psLoVe(server, p, l ? l.x : q.c[0], l ? l.z : q.c[2])) return            // no aparece delante de nadie: espera a que se aleje o mire otra cosa
+    if (l) { psNace(server, d, l.x, l.y, l.z); PS.alNacer(id); delete PS.espera[id] } else { delete PS.espera[id]; psNace(server, d, q.c[0] + 0.5, q.quieta && q.alto ? q.alto : q.c[1], q.c[2] + 0.5) }
   })
 }
 

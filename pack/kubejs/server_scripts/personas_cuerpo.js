@@ -362,15 +362,22 @@ function cuAlcanza(server, y, n) {
   return y.t >= CU.T
 }
 // antes de que aparezca. null: no es de las que tienen mente; false: todavía no; o el punto donde aparece
-PS.prepara = (server, d, q) => {
+// `tarda`: ya hizo esperar demasiado. Aparece en su lugar como esté (null); quieta hasta que se conozca la casa, y PS.cuerpo la pone al día
+PS.prepara = (server, d, q, tarda) => {
   var y, C, ya = Number(server.getTickCount())
   if (!global.MENTE.gente[d.id] || CU.apagado || q.quieta || q.herida || q.sigue || q.sale || String(q.l).indexOf('muro_') == 0) return null
-  y = cuY(server, d.id); C = cuCasa(server, d.id, q.c); if (!C.fin) return false
-  if (y.alcanza == 'ya' && CU.T - y.t > 1200) { y.alcanza = 'si'; CU.alcanzan.push(y); return false }        // esperó demasiado para aparecer: se pone al día otra vez
+  y = cuY(server, d.id); C = cuCasa(server, d.id, q.c); if (tarda && !(C.fin && y.alcanza == 'ya')) return cuApura(y); if (!C.fin) return false
+  if (y.alcanza == 'ya' && CU.T - y.t > 1200 && !tarda) { y.alcanza = 'si'; CU.alcanzan.push(y); return false }        // esperó demasiado para aparecer: se pone al día otra vez
   if (y.alcanza) return y.alcanza == 'ya' ? { x: y.x, y: y.y, z: y.z } : false
   y.casa = C; y.plan = null; y.puesto = null; y.alerta = null; y.pel = []; y.va = null; if (y.nueva || W.distA(y, q.c[0], q.c[2]) > C.R + 4) { y.x = q.c[0] + 0.5; y.y = q.c[1]; y.z = q.c[2] + 0.5 }
   if (y.nueva) y.t = CU.T - CU.ATRASO * 600
   y.nueva = false; y.alcanza = 'si'; CU.alcanzan = CU.alcanzan || []; CU.alcanzan.push(y); return false
+}
+function cuApura(y) {
+  if (CU.alcanzan) CU.alcanzan = CU.alcanzan.filter(o => o !== y); delete y.alcanza
+  y.casa = null; y.plan = null; y.puesto = null; y.alerta = null; y.pel = []; y.va = null
+  if (y.nueva) { y.nueva = false; y.t = CU.T - 3600 }          // con seis pasos ya tiene un día empezado
+  return null
 }
 PS.alNacer = id => { var y = CU.y[id]; if (y) { delete y.alcanza; y.t = CU.T; if (y.plan) y.plan.llego = false; if (y.casa && y.casa.quiere !== undefined && W.server) { cuLuz(W.server, y.casa, y.casa.quiere); delete y.casa.quiere } } }
 
