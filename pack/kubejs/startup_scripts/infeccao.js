@@ -434,9 +434,10 @@ function infEspirais(J) {
   if (E.dado == null) return
   var agora = dados.get(E.dado)
   if (E.posta == null || Number(agora) != E.posta) E.real = agora        // veio do servidor
-  // Integer.valueOf: um número solto do Rhino chegaria como Double, e o jogo fecharia ao ler o dado
+  // Integer.valueOf: um número solto do Rhino chegaria como Double, e o jogo fecharia ao ler o dado.
+  // Vai como texto: com um número o KubeJS escolhe a versão de texto e manda "0.0", que não é inteiro
   var sem = infCorDe(outros)
-  var quer = primeira ? J.Inteiro.valueOf(sem) : E.real
+  var quer = primeira ? J.Inteiro.valueOf(String(sem)) : E.real
   E.posta = primeira ? sem : null
   if (Number(agora) != Number(quer)) dados.set(E.dado, quer)
 }

@@ -111,6 +111,12 @@ describe('startup_scripts/infeccao.js: espirais em primeira pessoa', () => {
   const efeito = (id, cor, nivel, visivel) => ({ getDescriptionId: () => id, getEffect: () => ({ getColor: () => cor }), getAmplifier: () => nivel || 0, isVisible: () => visivel !== false })
   const INF = efeito('effect.hordes.infected', INFECTADO), VEN = efeito('effect.minecraft.poison', VENENO)
   const lista = l => ({ l, size: () => l.length, get: i => l[i], isEmpty: () => !l.length, add: e => l.push(e), iterator: () => { let i = 0; return { hasNext: () => i < l.length, next: () => l[i++] } } })
+  // no KubeJS, Integer.valueOf(número) cai na versão de texto e o número chega como "0.0": só um texto de inteiro passa
+  const inteiroDoKubejs = v => {
+    const t = typeof v == 'number' && Number.isInteger(v) ? v + '.0' : String(v)
+    if (!/^-?\d+$/.test(t)) throw new Error('NumberFormatException: For input string: "' + t + '"')
+    return { inteiro: +t, valueOf: () => +t }
+  }
   // o jogador com os dados sincronizados: 1 é o ar (outro número), 10 a cor
   const monta = (efeitos, real) => {
     const s = carrega(['startup_scripts/infeccao.js'])
@@ -124,7 +130,7 @@ describe('startup_scripts/infeccao.js: espirais em primeira pessoa', () => {
     m.servidor = real
     const J = {
       mc: { player: p, options: { getCameraType: () => ({ isFirstPerson: () => m.primeira }) }, getCameraEntity: () => m.camera || p },
-      Lista: function () { return lista([]) }, Inteiro: { valueOf: n => ({ inteiro: n, valueOf: () => n }) }, Dado: function (id, serializer) { this.id = id; this.serializer = serializer }, Tipos: { INT: 'int' }
+      Lista: function () { return lista([]) }, Inteiro: { valueOf: inteiroDoKubejs }, Dado: function (id, serializer) { this.id = id; this.serializer = serializer }, Tipos: { INT: 'int' }
     }
     m.chega = cor => { m.dados[10] = m.servidor = cor }
     m.passa = () => s.infEspirais(J)
