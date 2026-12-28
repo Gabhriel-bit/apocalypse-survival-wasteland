@@ -317,21 +317,34 @@ function vlSobreP(C, P, cam, g, fin) {
     }))
   }]).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
 }
-// Un puente cortado por mundo: [x, z, largo, 1], o null. Nunca en la ruta 9 ni al lado de ella: primero en un camino de tierra y, si no hay, en uno estatal. El más cercano a Larkin que no esté pegado a un pueblo ni a un puesto, para que alguien lo encuentre
-var VL_CORTE = { MIN: 40, MAX: 260, PUEBLO: 500, RUTA9: 120 }
-function vlCorte(cam, P, so, g) {
-  var ciudades = Object.keys(P).map(k => P[k]).filter(c => c && c.length == 2 && !c[0].length), nueve = cam.filter(c => c.t == 0), me = null, nota = 1e9
+// Un puente cortado por mundo: [x, z, largo, 1], o null. Nunca en la ruta 9 ni al lado de ella: primero en un camino de tierra y, si no hay, en uno estatal. El más cercano a Larkin que no esté pegado a un pueblo ni a un puesto, para que alguien lo encuentre.
+// libre(x, z): si ahí no hay ciudad, autopista ni puente de Lost Cities, que lo taparían. Es caro, así que se pregunta al final y del cruce más cercano al más lejano; en cada uno, del medio hacia las orillas
+// El largo va del último punto seco del camino al primero del otro lado (uno cada 32 bloques), así que el río es más angosto que eso: libre también mira que haya agua de verdad
+var VL_CORTE = { MAX: 480, PUEBLO: 500, RUTA9: 120, ORILLA: 20, PASO: 8 }
+function vlCorte(cam, P, so, g, libre) {
+  var ciudades = Object.keys(P).map(k => P[k]).filter(c => c && c.length == 2 && !c[0].length), nueve = cam.filter(c => c.t == 0), me = null
   var cerca9 = p => nueve.some(c => { for (var i = 1; i < c.p.length; i++) if (vlDist(c.p[i], p) < VL_CORTE.RUTA9) return true; return false })
   ;[2, 1].forEach(t => {
-    if (me) return
+    var cr = []; if (me) return
     cam.filter(c => c.t == t).forEach(c => {
-      for (var p = c.p, i = 0, de = -1, k, m, L, d; i <= p.length; i++) {
+      for (var p = c.p, i = 0, de = -1, k, L, d; i <= p.length; i++) {
         if (i < p.length && g.agua[vlIndice(g, p[i][0], p[i][1])]) { if (de < 0) de = i; continue }
         if (de < 0) continue
-        k = i - 1; L = vlDist(p[de], p[k]); m = p[(de + k) >> 1]; d = de; de = -1; if (d == 0 || i == p.length || L < VL_CORTE.MIN || L > VL_CORTE.MAX) continue
-        d = vlDist(m, P.haven); if (d >= nota || ciudades.some(q => vlDist(q, m) < VL_CORTE.PUEBLO) || (so.controles || []).some(q => vlDist(q, m) < 150) || cerca9(m)) continue
-        nota = d; me = [Math.round(m[0]), Math.round(m[1]), Math.round(L), 1]
+        k = i - 1; L = vlDist(p[de], p[k]); d = de; de = -1; if (d == 0 || i == p.length || L > VL_CORTE.MAX) continue
+        cr.push([vlDist(p[(d + k) >> 1], P.haven), p, d - 1, k + 1])
       }
+    })
+    cr.sort((a, b) => a[0] - b[0]).some(c => {
+      var p = c[1], l = [], S = 0, i, j, n, m, a, k
+      for (i = c[2]; i < c[3]; i++) { a = vlDist(p[i], p[i + 1]); for (; S < a; S += VL_CORTE.PASO) l.push([p[i][0] + (p[i + 1][0] - p[i][0]) * S / a, p[i][1] + (p[i + 1][1] - p[i][1]) * S / a]); S -= a }
+      l.push(p[c[3]]); n = l.length >> 1; k = l.length - 1
+      for (j = 0; j <= k * 2; j++) {
+        i = n + (j & 1 ? -1 : 1) * ((j + 1) >> 1); if (i < 0 || i > k) continue
+        m = l[i]; if (j && Math.min(vlDist(m, l[0]), vlDist(m, l[k])) < VL_CORTE.ORILLA) continue
+        if (!libre && !g.agua[vlIndice(g, m[0], m[1])] || ciudades.some(q => vlDist(q, m) < VL_CORTE.PUEBLO) || (so.controles || []).some(q => vlDist(q, m) < 150) || cerca9(m) || libre && !libre(m[0], m[1])) continue
+        me = [Math.round(m[0]), Math.round(m[1]), Math.min(260, Math.round(vlDist(l[0], l[k]))), 1]; return true
+      }
+      return false
     })
   })
   return me
