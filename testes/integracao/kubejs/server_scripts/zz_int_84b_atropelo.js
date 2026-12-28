@@ -7,9 +7,10 @@ intSuite('atropelo', ctx => {
   // o husk não queima ao sol; com 200 de vida dá para medir o golpe
   var husk = (z, arm) => { var e = L.createEntity('minecraft:husk'); e.setPosition(X + 0.5, Y, z); e.setNoAi(true); e.spawn(); e.setMaxHealth(200); e.setHealth(200); base(e, 'minecraft:generic.armor', arm || 0); return e }
   var SUV = [['car:green_suv_body', 1], ['car:engine_6_cylinder', 1], ['car:big_wheel', 4], ['car:medium_tank', 1]], MOTO = [['kubejs:motorcycle_frame', 1], ['car:engine_3_cylinder', 1], ['car:big_wheel', 2], ['car:small_tank', 1]]
+  // o atrito tira 0,02 da velocidade antes do golpe
   var pega = (nome, pecas, kmh, dist, espera, gasto, arm) => {
     passos.push([5, () => { v.c = monta(pecas); v.h = husk(Z + 0.5 + dist, arm); v.atras = husk(Z - 4) }]); passos.push([15, () => { P().startRiding(v.c, true) }])
-    passos.push([10, () => { v.d0 = Number(v.c.getDamage()); v.vida = Number(v.h.getHealth()); v.c.setSpeed(kmh / 72) }])
+    passos.push([10, () => { v.d0 = Number(v.c.getDamage()); v.vida = Number(v.h.getHealth()); v.c.setSpeed(kmh / 72 + 0.02) }])
     passos.push([3, () => { v.c.setSpeed(0); var tirou = r(v.vida - v.h.getHealth()); console.info('[ATROPELO] ' + nome + ' ' + kmh + ' km/h' + (arm ? ', armadura ' + arm : '') + ': tirou ' + tirou + ', carro gastou ' + r(v.c.getDamage() - v.d0)); ctx.ok(nome + ' a ' + kmh + ' km/h', Math.abs(tirou - espera) <= Math.max(0.6, espera * 0.12), tirou + ', esperado ' + espera); ctx.igual(nome + ' a ' + kmh + ' km/h: gasto do veículo', r(v.c.getDamage() - v.d0), gasto); ctx.igual('quem está atrás fica inteiro', r(v.atras.getHealth()), 200) }])
     passos.push([2, () => { P().stopRiding(); v.c.discard(); v.h.discard(); v.atras.discard() }])
   }
@@ -24,5 +25,6 @@ intSuite('atropelo', ctx => {
   passos.push([20, () => { if (!tem) return; v.c.setDamage(0); P().heal(100); var vida = Number(P().getHealth()); P().attack(DS().explosion(null, null), 4); ctx.ok('explosão passa pela lataria', Number(P().getHealth()) < vida, P().getHealth() + ' de ' + vida) }])
   passos.push([5, () => { P().heal(100); L.getBlock(X, Y, Z + 5).set('minecraft:oak_fence'); L.getBlock(X, Y, Z + 3).set('minecraft:glass'); v.c.setSpeed(0.55) }])
   passos.push([10, () => { ctx.igual('a cerca e o vidro continuam ali', cerca() + ' ' + L.getBlock(X, Y, Z + 3).id, 'minecraft:oak_fence minecraft:glass'); ctx.igual('nenhum erro escondido', global.VZO.apagado, false) }])
-  return [[0, () => { intPlataforma(s, X, Y, Z, 10); intBot(s, 'Volante', X + 5, Y, Z + 1); base(P(), 'attributeslib:crit_chance', 0) }], [60, () => {}]].concat(passos).concat([[0, () => { P().stopRiding(); v.c.discard(); v.h.discard(); intSai(s, 'Volante') }]])
+  // todo golpe do jogador sai crítico e com fogo: se o atropelo herdar isso, os números saem da tabela
+  return [[0, () => { intPlataforma(s, X, Y, Z, 10); intBot(s, 'Volante', X + 5, Y, Z + 1); base(P(), 'attributeslib:crit_chance', 1); base(P(), 'attributeslib:fire_damage', 5) }], [60, () => {}]].concat(passos).concat([[0, () => { base(P(), 'attributeslib:crit_chance', 0.05); base(P(), 'attributeslib:fire_damage', 0); P().stopRiding(); v.c.discard(); v.h.discard(); intSai(s, 'Volante') }]])
 })

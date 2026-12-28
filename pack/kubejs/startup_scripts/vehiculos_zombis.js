@@ -3,7 +3,7 @@
 // 2) La chapa cubre: el golpe cuerpo a cuerpo a quien va adentro lo recibe el auto, hasta que su dano llega a VZO.roto y los vidrios ya no estan. En moto, siempre alcanza a quien maneja.
 // No rompe ningun bloque: los cercos frenan al auto como cualquier pared.
 global.VZO = {
-  apagado: false, golpes: 0, tapados: 0,
+  apagado: false, golpes: 0, tapados: 0, golpe: 0,
   minimo: 3,                          // bloques por segundo; mas despacio empuja sin lastimar
   fuerza: 0.22, tope: 40,             // golpe = fuerza x velocidad al cuadrado, en puntos de vida (2 = un corazon), hasta el tope
   moto: 0.45,                         // la moto pega con menos de la mitad
@@ -38,16 +38,29 @@ function vzoVale(e) {
   return !(e.isLeashed && e.isLeashed())
 }
 
+// El golpe lo da el auto y lo firma quien maneja: la muerte cuenta para el jugador, pero el critico, el fuego, el frio y el robo de vida de su arma y sus talentos no entran
+function vzoFuente(p, auto) {
+  var DS = Java.loadClass('net.minecraft.world.damagesource.DamageSource')
+  return new DS(auto.level.damageSources().playerAttack(p).typeHolder(), auto, p)
+}
+
+function vzoPega(e, fuente, dano) {
+  var V = global.VZO
+  V.golpe = dano
+  try { return e.attack(fuente, dano) } finally { V.golpe = 0 }
+}
+
 function vzoAtropella(p, auto) {
   var v = Number(auto.getSpeed()), V = global.VZO
   if (Math.abs(v) * 20 < V.minimo) return 0
   var T = vzoMide(auto)
   if (T == null) return 0
-  var s = v > 0 ? 1 : -1, r = Number(auto.getYaw()) * 0.0174532925, fx = -Math.sin(r) * s, fz = Math.cos(r) * s, x = Number(auto.getX()), z = Number(auto.getZ()), dano = vzoGolpe(v, T.dos_ruedas), n = 0
+  var s = v > 0 ? 1 : -1, r = Number(auto.getYaw()) * 0.0174532925, fx = -Math.sin(r) * s, fz = Math.cos(r) * s, x = Number(auto.getX()), z = Number(auto.getZ()), dano = vzoGolpe(v, T.dos_ruedas), n = 0, fuente = null
   auto.level.getEntitiesWithin(auto.getBoundingBox().inflate(T.medio[1] + 1, 0.5, T.medio[1] + 1)).forEach(function (e) {
     if (!vzoVale(e) || e.invulnerableTime > 10) return
     if (!vzoToca(Number(e.getX()) - x, Number(e.getZ()) - z, fx, fz, T.medio, v, Number(e.getBbWidth()) / 2)) return
-    if (!e.attack(auto.level.damageSources().playerAttack(p), dano)) return
+    if (fuente == null) fuente = vzoFuente(p, auto)
+    if (!vzoPega(e, fuente, dano)) return
     e.addMotion(fx * Math.abs(v) * 0.9, 0.25, fz * Math.abs(v) * 0.9); n++
   })
   if (n > 0) {
@@ -76,6 +89,12 @@ if (Platform.isLoaded('car')) {
       auto = p.getVehicle()
       if (auto != null && auto.getPartInventory && String(auto.getControllingPassenger()) == String(p)) vzoAtropella(p, auto)
     } catch (e) { V.apagado = true; console.warn('[Apocalypse] zombis y vehiculos: ' + e) }
+  })
+  // el critico de Apothic Attributes mira a quien firma el golpe y llega antes (prioridad alta): se vuelve al numero de la tabla. Si algo lo bajo, queda bajo
+  ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', function (event) {
+    var V = global.VZO, q
+    if (!(V.golpe > 0) || V.apagado) return
+    try { q = event.getSource().getImmediate(); if (q != null && q.getPartInventory && Number(event.getAmount()) > V.golpe) event.setAmount(V.golpe) } catch (e) { V.apagado = true; console.warn('[Apocalypse] zombis y vehiculos, golpe: ' + e) }
   })
   ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingAttackEvent', function (event) {
     var V = global.VZO, p = event.getEntity()
