@@ -66,9 +66,13 @@ function vrHallazgo(lv, q) {
       lv.setBlock(new VR_Pos(x, y + sube, z), piso, 18)
     }
     if (i < n) return false
-    lv.getServer().runCommandSilent('place template apocalypse:route/' + q[0] + '_' + q[1] + ' ' + q[2] + ' ' + (y + 1) + ' ' + q[3] + ' ' + VH.GIRO[q[4]]); return true
+    vrMolde(lv, 'route/' + q[0] + '_' + q[1], q[2], y + 1, q[3], q[4]); return true
   }
 }
+// Pone un molde girado (0 a 3). Los bloques del pack no giran su facing con `place template`, y un vagón girado queda como una fila de chapas de canto: los tipos que
+// los llevan tienen un molde por giro, con el facing ya puesto (scripts/gen_pecas_giradas.py). testes/py/test_pecas_giradas.py avisa si falta un tipo acá
+var VR_GIRADOS = /^(freight\/car|route\/(army_stop|hit_pole|overturned_truck|route_sign|waiting_camp))_/
+function vrMolde(lv, id, x, y, z, g) { lv.getServer().runCommandSilent('place template apocalypse:' + id + (g && VR_GIRADOS.test(id) ? '_g' + g : '') + ' ' + x + ' ' + y + ' ' + z + ' ' + VH.GIRO[g]) }
 // Un vagón del tren de carga parado (a_carguero_datos.js): se despeja y se empareja a los dos lados de la vía, que ya está puesta, y va la plantilla. y: la capa del riel
 function vrVagon(lv, w, y) {
   var i = 0, q = [0, 0, w[1], w[2], w[3]], n = 17 * w[4], aire = vrBloque('minecraft:air'), mira = true, natural = ['grass_block', 'dirt', 'coarse_dirt', 'podzol', 'sand', 'gravel', 'moss_block', 'stone', 'snow_block'].map(b => vrBloque('minecraft:' + b))
@@ -83,7 +87,23 @@ function vrVagon(lv, w, y) {
       lv.setBlock(new VR_Pos(x, piso, z), vrBloque(d ? 'minecraft:grass_block' : r < 45 ? 'minecraft:gravel' : r < 80 ? 'minecraft:coarse_dirt' : 'minecraft:grass_block'), 18)
     }
     if (i < n) return false
-    lv.getServer().runCommandSilent('place template apocalypse:freight/car_' + w[0] + ' ' + w[1] + ' ' + y + ' ' + w[2] + ' ' + VH.GIRO[w[3]]); return true
+    vrMolde(lv, 'freight/car_' + w[0], w[1], y, w[2], w[3]); return true
+  }
+}
+// Media represa (vdRepresa). n: 0 u 1. Primero la bajada en la punta que da a tierra, para subir a la calzada caminando, y después la plantilla
+function vrRepresa(lv, q, n) {
+  var F = VD_REPRESA, y = F.Y + 22, i = 0, L = 10, aire = vrBloque('minecraft:air'), en = (a, b) => vhEn([0, 0, q[0], q[1], q[2]], a, b), mira = true
+  return () => {
+    if (mira) { mira = false; for (var c = 0; c < 6; c++) { var e = en(n * 48 + (c % 3) * 16 + 8, c > 2 ? 24 : 8); if (Number(lv.getChunk(Math.floor(e[0] / 16), Math.floor(e[1] / 16)).getInhabitedTime()) > 2400) return true } }   // alguien ya vivió ahí
+    for (var m = 0; m < 10 && i < L * 16; m++, i++) {
+      var d = i % L + 1, w = en(n ? 95 + d : -d, 9 + Math.floor(i / L)), x = w[0], z = w[1], ys = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1, h, meta = ys > y ? Math.min(ys, y + d) : Math.max(ys, y - d)
+      if (meta == ys) continue
+      for (h = Number(lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z)); h > meta; h--) if (!lv.getBlockState(new VR_Pos(x, h, z)).isAir()) lv.setBlock(new VR_Pos(x, h, z), aire, 18)
+      for (h = Math.max(ys, meta - 12); h < meta; h++) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:dirt'), 18)
+      lv.setBlock(new VR_Pos(x, meta, z), vrBloque((x * 7 + z * 13) % 3 ? 'minecraft:grass_block' : 'minecraft:coarse_dirt'), 18)
+    }
+    if (i < L * 16) return false
+    var o = en(n * 48, 0); lv.getServer().runCommandSilent('place template apocalypse:' + F.PIEZAS[n] + ' ' + o[0] + ' ' + F.Y + ' ' + o[1] + ' ' + VH.GIRO[q[2]]); return true
   }
 }
 // controles y señales: una sola vez, al acercarse alguien y con la ruta de ese tramo ya puesta
@@ -95,6 +115,7 @@ function vrSobre(s, lv) {
   o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, 'evac_route') }) })
   ;(VD.r.hallazgos || []).forEach((q, i) => { cerca(vhEn(q, 8, 6), 'h' + i, () => { VR.obras.push(vrHallazgo(lv, q)) }, 2) })
   if (VD.r.tren && global.TREM_DE_CARGA) vvVagones(VD.r.tren, global.TREM_DE_CARGA).forEach(w => { cerca(vhEn([0, 0, w[1], w[2], w[3]], 4, w[4] / 2), 't' + w[0], () => { VR.obras.push(vrVagon(lv, w, VD.r.tren.y)) }) })
+  if (VD.r.represa) [0, 1].forEach(i => { var q = VD.r.represa; cerca(vhEn([0, 0, q[0], q[1], q[2]], i * 48 + 24, 16), 'd' + i, () => { VR.obras.push(vrRepresa(lv, q, i)) }, 2) })
   if (h.length != n) s.persistentData.putString('apoc_sobre', h.join(';'))
 }
 // un punto cada 'paso' bloques a lo largo del camino
@@ -108,6 +129,15 @@ function vrPerfil(h) {
   var o = h.map((v, i) => { var s = 0, n = 0; for (var k = -3; k <= 3; k++) if (h[i + k] !== undefined) { s += Math.max(63, h[i + k]) * (4 - Math.abs(k)); n += 4 - Math.abs(k) } return s / n }), i
   for (i = 1; i < o.length; i++) o[i] = Math.min(o[i - 1] + 3.2, o[i]); for (i = o.length - 2; i >= 0; i--) o[i] = Math.min(o[i + 1] + 3.2, o[i])
   return o.map(v => Math.round(v * 10) / 10)
+}
+// el camino queda a la altura f[3] entre las x f[0] y f[1], sobre la línea z f[2], y de ahí vuelve a la suya con la misma pendiente máxima. q: sus puntos cada 16 bloques
+function vrFija(h, q, f) {
+  var o = h.slice(), i, a = -1, b = -1, pone = (i, d) => { o[i] = Math.max(f[3] - 3.2 * d, Math.min(f[3] + 3.2 * d, o[i])) }
+  for (i = 0; i < q.length && i < o.length; i++) if (q[i][0] >= f[0] && q[i][0] <= f[1] && Math.abs(q[i][1] - f[2]) <= 6) { o[i] = f[3]; if (a < 0) a = i; b = i }
+  if (a < 0) return o
+  for (i = a - 1; i >= 0; i--) pone(i, a - i)
+  for (i = b + 1; i < o.length; i++) pone(i, i - b)
+  return o
 }
 // índice por chunk: qué tramos de 16 bloques pasan por ahí
 function vrIndice(cam, mas) {
@@ -128,6 +158,17 @@ function vrColumna(tr, tipos, x, z, mas) {
   for (i = 0; i < tr.length; i++) { s = tr[i]; ti = tipos[s[0]]; dx = s[4] - s[2]; dz = s[5] - s[3]; L = dx * dx + dz * dz || 1; t = Math.max(0, Math.min(1, ((x - s[2]) * dx + (z - s[3]) * dz) / L)); dx = x - s[2] - dx * t; dz = z - s[3] - dz * t; d = Math.sqrt(dx * dx + dz * dz)
     if (mas ? ti < 2 && d <= VR_ANCHO[ti] + mas && (!r || d - VR_ANCHO[ti] < r[1] - VR_ANCHO[r[0]]) : d <= VR_PUENTE[ti] && (!r || ti < r[0] || (ti == r[0] && d < r[1]))) r = [ti, d, s[6] + (s[7] - s[6]) * t, (s[1] + t) * 16, dx, dz] }
   return r
+}
+// dónde cruza un camino los bloques del eje de la vía: { bloque: altura de la calzada en el medio del cruce }. Si el camino va a lo largo de la vía no es un cruce
+function vrCruces(l) {
+  var ix = vrIndice(VD.r.caminos), ti = VD.r.caminos.map(c => c.t), o = {}, de = -1, y = [], i, k, c, m, j
+  for (i = 0; i <= l.length; i++) {
+    m = null; if (i < l.length && ix[Math.floor(l[i][0] / 16) + ',' + Math.floor(l[i][1] / 16)]) for (k = -2; k <= 2; k += 2) { c = ix[Math.floor((l[i][0] + k * l[i][3]) / 16) + ',' + Math.floor((l[i][1] + k * l[i][2]) / 16)]; c = c && vrColumna(c, ti, l[i][0] + k * l[i][3], l[i][1] + k * l[i][2]); if (c && c[1] <= VR_ANCHO[c[0]]) m = c }
+    if (m) { if (de < 0) de = i; y.push(Math.round(m[2]) - 1); continue }
+    if (de >= 0 && y.length <= 24) for (j = de; j < i; j++) o[j] = y[y.length >> 1]
+    de = -1; y = []
+  }
+  return o
 }
 function vrPrepara() {
   if (!VD.r) return
@@ -189,11 +230,11 @@ function vrBloque(id) {
   return VR.b[id] = q.indexOf('[') < 0 ? Block.getBlock(q).defaultBlockState() : VR_Lee.parseForBlock(VR_Reg.BLOCK.asLookup(), q, false).blockState()
 }
 // ---------- la vía ----------
-// VR.via: por chunk, los bloques del eje que tiene cerca, [x, z, altura del balasto, recorrido, forma del riel, dx, dz, recto]. VR.corr: los chunks de Larkin por donde pasa; 1 campo, 2 calle o avenida que cruza, 3 la punta de la pieza de arte-edificios
+// VR.via: por chunk, los bloques del eje que tiene cerca, [x, z, altura del balasto, recorrido, forma de la vía o null, dx, dz, recto, media losa]. VR.une: por bloque de vía, las curvas y rampas que empiezan o terminan ahí. VR.corr: los chunks de Larkin por donde pasa; 1 campo, 2 calle o avenida que cruza, 3 la punta de la pieza de arte-edificios
 function vrVia(via, k) {
-  VR.via = {}; VR.corr = {}
-  var mete = (l, ys) => { l.forEach((c, i) => { var e = [c[0], c[1], ys[i], i, vvForma(l, i, ys), c[2], c[3], c[4]], ya = {}, a, b, q; for (a = -3; a <= 3; a += 3) for (b = -3; b <= 3; b += 3) { q = Math.floor((c[0] + a) / 16) + ',' + Math.floor((c[1] + b) / 16); if (!ya[q]) { ya[q] = 1; (VR.via[q] = VR.via[q] || []).push(e) } } }) }
-  if (via && via.h) { var l = vvCeldas(via.p); mete(l, vvAlturas(l, via.h)) }
+  VR.via = {}; VR.corr = {}; VR.une = {}
+  var mete = (l, ys) => { var tr = ys.rampas ? vvTramos(l, ys) : [], fo = vvForma(l, tr), lo = ys.losa || {}; tr.forEach(t => { var u = t.map(i => [l[i][0], ys[i] + 1, l[i][1], l[i][2], l[i][3], fo[i]]); u.forEach(e => { var q = e[0] + ',' + e[2]; (VR.une[q] = VR.une[q] || []).push(u) }) }); l.forEach((c, i) => { var e = [c[0], c[1], ys[i], i, fo[i], c[2], c[3], c[4], lo[i]], ya = {}, a, b, q; for (a = -3; a <= 3; a += 3) for (b = -3; b <= 3; b += 3) { q = Math.floor((c[0] + a) / 16) + ',' + Math.floor((c[1] + b) / 16); if (!ya[q]) { ya[q] = 1; (VR.via[q] = VR.via[q] || []).push(e) } } }) }
+  if (via && via.h) { var l = vvCeldas(via.p); mete(l, vvAlturas(l, via.h, vrCruces(l))) }
   if (!k || !k.v || k.via === null || k.via === undefined || !k.m.some(m => m[3] == 'via')) return
   var y = vnPiso(k.via), x, z, t; for (x = -11; x <= -9; x++) for (z = -16; z <= 16; z++) if (z % 8 == 0 || Math.abs(z) > 11) VR.corr[(k.c[0] + x) + ',' + (k.c[1] + z)] = z % 4 == 0 ? 2 : 1
   if (via) for (x = -10; x <= -9; x++) VR.corr[(k.c[0] + x) + ',' + (k.c[1] + 11 * via.s)] = 3   // la punta de la pieza termina con 10 bloques sin riel: por donde sale el tren se completan
@@ -212,9 +253,18 @@ function vrViaPone(lv, v, x, z, ys, agua, cruza, techo) {
   if (puente) { b = 'minecraft:light_gray_concrete'; if (e[3] % 16 < 2 && d < 2) for (h = y - 1; h > Math.max(ys - 3, y - 40); h--) lv.setBlock(p(h), vrBloque(b), 18) }
   else {
     for (h = Math.max(ys, y - 5); h < y; h++) lv.setBlock(p(h), vrBloque('minecraft:coarse_dirt'), 18)
-    b = cruza || (e[7] && e[3] % 2 == 0 && d < 2 && a < 90 ? '@durmiente' : d == 2 && a < 30 ? 'minecraft:coarse_dirt' : a < 55 ? 'minecraft:gravel' : a < 72 ? 'minecraft:andesite' : 'minecraft:cobblestone')
+    b = cruza || (d == 2 && a < 30 ? 'minecraft:coarse_dirt' : a < 55 ? 'minecraft:gravel' : a < 72 ? 'minecraft:andesite' : 'minecraft:cobblestone')
   }
-  lv.setBlock(p(y), vrBloque(b), 18); return e[0] == x && e[1] == z ? [p(y + 1), '@riel[shape=' + e[4] + ']'] : null
+  lv.setBlock(p(y), vrBloque(b), 18); if (e[8]) lv.setBlock(p(y + 1), vrBloque(cruza || puente ? 'minecraft:smooth_stone_slab' : a < 60 ? 'minecraft:andesite_slab' : 'minecraft:cobblestone_slab'), 18)
+  return e[0] == x && e[1] == z && e[4] ? [p(y + 1), 'create:track[shape=' + e[4] + ']', x + ',' + z] : null
+}
+// las vías de un chunk, y las curvas y rampas que ya tienen sus dos puntas puestas: si falta una, Create borra el tramo. La otra punta puede estar en un chunk que todavía no se construyó; cuando le toque, vuelve a pasar por acá
+function vrRieles(lv, rieles) {
+  rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) })
+  var va = []; rieles.forEach(r => { (VR.une[r[2]] || []).forEach(u => {
+    var hay = e => { var k = Math.floor(e[0] / 16) + ',' + Math.floor(e[2] / 16); return !!VR.hechas[k] && String(lv.getBlockState(new VR_Pos(e[0], e[1], e[2])).toString()).indexOf('create:track') >= 0 }
+    if (va.indexOf(u) >= 0) return; va.push(u); if (hay(u[0]) && hay(u[1])) u.forEach((e, i) => { lv.getServer().runCommandSilent('setblock ' + e.slice(0, 3).join(' ') + ' create:track[shape=' + e[5] + ',turn=true]' + vvUnion(u[0], u[1], i)) })
+  }) })
 }
 // un chunk de Larkin por donde pasa la vía: en el campo, pasto crecido; en una calle o avenida solo se toca la franja de los rieles
 function vrCorredor(lv, k, cx, cz) {
@@ -228,7 +278,7 @@ function vrCorredor(lv, k, cx, cz) {
       lv.setBlock(new VR_Pos(x, y, z), vrBloque(a < 62 ? 'minecraft:grass_block' : a < 84 ? 'minecraft:coarse_dirt' : 'minecraft:podzol'), 18); if (a % 9 < 2) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque(a % 9 ? 'minecraft:grass' : 'minecraft:dead_bush'), 18)
     }
     if (i < 256) return false
-    rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) }); return true
+    vrRieles(lv, rieles); return true
   }
 }
 // ---------- la orilla ----------
@@ -297,7 +347,7 @@ function vrChunk(lv, k) {
       lv.setBlock(new VR_Pos(x, y, z), vrBloque('minecraft:' + b), 18); if (reg) vrEncima(lv, x, y + 1, z, reg, bo)
     }
     if (i < 256) return false
-    rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) }); vrCosas(lv, cx, cz, tr); if (VR.valla[k]) vrValla(lv, k, tr); return true
+    vrRieles(lv, rieles); vrCosas(lv, cx, cz, tr); if (VR.valla[k]) vrValla(lv, k, tr); return true
   }
 }
 ServerEvents.tick(event => {

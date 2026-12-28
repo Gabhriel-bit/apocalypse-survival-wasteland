@@ -1,9 +1,9 @@
-// Integração: num mundo com Larkin, o Lost Souls não faz nascer ninguém na parada nem na praça (lotes_abertos.js), e todos os outros lotes da cidade continuam como o mod os sorteou.
+// Integração: num mundo com Larkin, o Lost Souls não faz nascer ninguém na parada, na praça, num baldio nem num trecho curto de via (lotes_abertos.js), e todos os outros lotes da cidade continuam como o mod os sorteou.
 // Rodar: roda.py --raiz <worktree> --sementes 5514070140349808270,-3590386801903754608 --suites lotes
 
 intSuite('lotes', c => {
   var L = c.level, S = c.server, T = 1300, k = VD.antes && VD.antes.k, alto = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES
-  var usos = ['parada', 'plaza', 'hotel'], lote = uso => k ? k.m.filter(q => q[3] == uso)[0] : null, bot = uso => 'BotLote_' + uso
+  var usos = ['parada', 'plaza', 'baldio', 'hotel'], lote = uso => k ? k.m.filter(q => q[3] == uso)[0] : null, bot = uso => 'BotLote_' + uso
   // os do Lost Souls levam a etiqueta _ls_/dimensão/chunk x/chunk z, com o chunk de quem estava ali
   var deles = uso => {
     var m = lote(uso), n = 0; if (m == null) return -1
@@ -15,7 +15,7 @@ intSuite('lotes', c => {
     k.m.forEach(m => { for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
       var x = Number(m[1]) + i, z = Number(m[2]) + j, b = info.getChunkInfo(x, z).getBuildingType(), n = b == null ? '' : String(b)
       if (n.indexOf(String(m[0]) + '_') < 0 || !D.getSoulData(L, x, z, info).isHaunted()) continue
-      if (!LS.contains(b)) { r.outros++; r.usos[m[3]] = 1 } else if (nossos.indexOf(n) >= 0) { r.livres++; if (LA_USOS.indexOf(String(m[3])) < 0) r.fora.push(n) }
+      if (!LS.contains(b)) { r.outros++; r.usos[m[3]] = 1 } else if (nossos.indexOf(n) >= 0) { r.livres++; if (LA_USOS.indexOf(String(m[3])) < 0 && LA_LOTES.indexOf(String(m[0])) < 0) r.fora.push(n) }
     } })
     return r
   }
@@ -32,7 +32,7 @@ intSuite('lotes', c => {
     [T, () => {
       usos.forEach(u => { var n = deles(u); console.info('[LOTES] semente ' + L.getSeed() + ' ' + u + ': ' + n + ' do Lost Souls em ' + T / 20 + ' s'); if (u != 'hotel') c.igual(u + ' sem infestação', n, 0) })      // no hotel é só anotado: o mod nem sempre acha onde pôr alguém
       var q = sorteio(); console.info('[LOTES] semente ' + L.getSeed() + ' chunks sorteados como infestados: ' + q.livres + ' livrados, ' + q.outros + ' continuam (' + Object.keys(q.usos).join(', ') + ')')
-      c.igual('só a parada e a praça mudaram', q.fora.join(' '), ''); c.igual('os 18 pedaços ficaram livres', q.livres, 18); c.ok('os prédios continuam infestados', q.outros > 0, q.outros)
+      c.igual('só os lotes abertos mudaram', q.fora.join(' '), ''); c.igual('os 63 pedaços abertos de Larkin ficaram livres', q.livres, 63); c.ok('os prédios continuam infestados', q.outros > 0, q.outros)
       usos.forEach(u => intSai(S, bot(u)))
     }]
   ]

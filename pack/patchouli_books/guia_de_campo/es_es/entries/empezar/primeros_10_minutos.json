@@ -33,12 +33,17 @@
     {
       "type": "patchouli:text",
       "title": "Dónde hay piedra",
-      "text": "$(li)$(l)Haz primero un pico de madera.$() Sin pico, la piedra se rompe y no suelta nada.$(li)$(l)Busca junto a las vías.$() El tren pasa sobre piedra.$(li)$(l)Mira las casas.$() Muchas tienen adoquín."
+      "text": "$(li)$(l)A mano:$() montones de escombros. Mira la página siguiente.$(li)$(l)Con un pico de madera:$() el suelo de las vías y las paredes de muchas casas. Sin pico, la piedra se rompe y no suelta nada."
     },
     {
       "type": "patchouli:text",
       "title": "Usos del escombro",
-      "text": "Para construir. Tapa con ellos puertas, ventanas y huecos. Ninguna receta los usa.$(li)Los bloques piden un pico. Los montones salen a mano.$(li)Cada tamaño se junta solo con los iguales."
+      "text": "Cuatro, de cualquier tamaño, hacen 2 adoquines en tu inventario. También tapan puertas, ventanas y huecos.$(li)Los bloques piden un pico. Los montones salen a mano.$(li)Cada tamaño se junta solo con los iguales."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Hierro de los muebles",
+      "text": "Revísalo primero y después haz clic derecho con una herramienta para desarmarlo.$(li)$(l)Destornillador:$() casilleros, estantes, heladeras.$(li)$(l)Palanca o llave:$() autos.$(br2)Funde cada chapa en un lingote. Romper solo da pepitas."
     },
     {
       "type": "patchouli:text",

@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/tela_evac_0","particle":"apocalypse:block/city/tela_evac_0"},"elements":[{"from":[0.3,0.0,0.0],"to":[0.45,2.973,16.0],"faces":{"east":{"uv":[8.0,0,10.667,4.074],"texture":"#0"}}}]}
