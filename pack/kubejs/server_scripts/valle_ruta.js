@@ -67,9 +67,13 @@ function vrHallazgo(lv, q) {
       lv.setBlock(new VR_Pos(x, y + sube, z), piso, 18)
     }
     if (i < n) return false
-    lv.getServer().runCommandSilent('place template apocalypse:route/' + q[0] + '_' + q[1] + ' ' + q[2] + ' ' + (y + 1) + ' ' + q[3] + ' ' + VH.GIRO[q[4]]); return true
+    vrMolde(lv, 'route/' + q[0] + '_' + q[1], q[2], y + 1, q[3], q[4]); return true
   }
 }
+// Pone un molde girado (0 a 3). Los bloques del pack no giran su facing con `place template`, y un vagón girado queda como una fila de chapas de canto: los tipos que
+// los llevan tienen un molde por giro, con el facing ya puesto (scripts/gen_pecas_giradas.py). testes/py/test_pecas_giradas.py avisa si falta un tipo acá
+var VR_GIRADOS = /^(freight\/car|route\/(army_stop|hit_pole|overturned_truck|route_sign|waiting_camp))_/
+function vrMolde(lv, id, x, y, z, g) { lv.getServer().runCommandSilent('place template apocalypse:' + id + (g && VR_GIRADOS.test(id) ? '_g' + g : '') + ' ' + x + ' ' + y + ' ' + z + ' ' + VH.GIRO[g]) }
 // Un vagón del tren de carga parado (a_carguero_datos.js): se despeja y se empareja a los dos lados de la vía, que ya está puesta, y va la plantilla. y: la capa del riel
 function vrVagon(lv, w, y) {
   var i = 0, q = [0, 0, w[1], w[2], w[3]], n = 17 * w[4], aire = vrBloque('minecraft:air'), mira = true, natural = ['grass_block', 'dirt', 'coarse_dirt', 'podzol', 'sand', 'gravel', 'moss_block', 'stone', 'snow_block'].map(b => vrBloque('minecraft:' + b))
@@ -84,7 +88,23 @@ function vrVagon(lv, w, y) {
       lv.setBlock(new VR_Pos(x, piso, z), vrBloque(d ? 'minecraft:grass_block' : r < 45 ? 'minecraft:gravel' : r < 80 ? 'minecraft:coarse_dirt' : 'minecraft:grass_block'), 18)
     }
     if (i < n) return false
-    lv.getServer().runCommandSilent('place template apocalypse:freight/car_' + w[0] + ' ' + w[1] + ' ' + y + ' ' + w[2] + ' ' + VH.GIRO[w[3]]); return true
+    vrMolde(lv, 'freight/car_' + w[0], w[1], y, w[2], w[3]); return true
+  }
+}
+// Media represa (vdRepresa). n: 0 u 1. Primero la bajada en la punta que da a tierra, para subir a la calzada caminando, y después la plantilla
+function vrRepresa(lv, q, n) {
+  var F = VD_REPRESA, y = F.Y + 22, i = 0, L = 10, aire = vrBloque('minecraft:air'), en = (a, b) => vhEn([0, 0, q[0], q[1], q[2]], a, b), mira = true
+  return () => {
+    if (mira) { mira = false; for (var c = 0; c < 6; c++) { var e = en(n * 48 + (c % 3) * 16 + 8, c > 2 ? 24 : 8); if (Number(lv.getChunk(Math.floor(e[0] / 16), Math.floor(e[1] / 16)).getInhabitedTime()) > 2400) return true } }   // alguien ya vivió ahí
+    for (var m = 0; m < 10 && i < L * 16; m++, i++) {
+      var d = i % L + 1, w = en(n ? 95 + d : -d, 9 + Math.floor(i / L)), x = w[0], z = w[1], ys = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1, h, meta = ys > y ? Math.min(ys, y + d) : Math.max(ys, y - d)
+      if (meta == ys) continue
+      for (h = Number(lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z)); h > meta; h--) if (!lv.getBlockState(new VR_Pos(x, h, z)).isAir()) lv.setBlock(new VR_Pos(x, h, z), aire, 18)
+      for (h = Math.max(ys, meta - 12); h < meta; h++) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:dirt'), 18)
+      lv.setBlock(new VR_Pos(x, meta, z), vrBloque((x * 7 + z * 13) % 3 ? 'minecraft:grass_block' : 'minecraft:coarse_dirt'), 18)
+    }
+    if (i < L * 16) return false
+    var o = en(n * 48, 0); lv.getServer().runCommandSilent('place template apocalypse:' + F.PIEZAS[n] + ' ' + o[0] + ' ' + F.Y + ' ' + o[1] + ' ' + VH.GIRO[q[2]]); return true
   }
 }
 // controles y señales: una sola vez, al acercarse alguien y con la ruta de ese tramo ya puesta
@@ -96,6 +116,7 @@ function vrSobre(s, lv) {
   o.senales.forEach((c, i) => { cerca(c, 's' + i, () => { var x = Math.round(c[0] - 6 * c[3]), z = Math.round(c[1] + 6 * c[2]), y = Number(lv.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, x, z)); vrLetrero(lv, new VR_Pos(x, y + 1, z), Math.round(Math.atan2(c[2], -c[3]) / 0.3926991 + 16) % 16, 'evac_route') }) })
   ;(VD.r.hallazgos || []).forEach((q, i) => { cerca(vhEn(q, 8, 6), 'h' + i, () => { VR.obras.push(vrHallazgo(lv, q)) }, 2) })
   if (VD.r.tren && global.TREM_DE_CARGA) vvVagones(VD.r.tren, global.TREM_DE_CARGA).forEach(w => { cerca(vhEn([0, 0, w[1], w[2], w[3]], 4, w[4] / 2), 't' + w[0], () => { VR.obras.push(vrVagon(lv, w, VD.r.tren.y)) }) })
+  if (VD.r.represa) [0, 1].forEach(i => { var q = VD.r.represa; cerca(vhEn([0, 0, q[0], q[1], q[2]], i * 48 + 24, 16), 'd' + i, () => { VR.obras.push(vrRepresa(lv, q, i)) }, 2) })
   if (h.length != n) s.persistentData.putString('apoc_sobre', h.join(';'))
 }
 // un punto cada 'paso' bloques a lo largo del camino
