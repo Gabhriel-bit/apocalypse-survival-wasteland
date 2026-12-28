@@ -10,16 +10,16 @@
      "weight": 3,
      "functions": [
       {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:556x45\"}"
+      },
+      {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 6,
         "max": 15
        }
-      },
-      {
-       "function": "minecraft:set_nbt",
-       "tag": "{AmmoId:\"tacz:556x45\"}"
       }
      ],
      "conditions": [
@@ -38,16 +38,16 @@
      "weight": 3,
      "functions": [
       {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:762x39\"}"
+      },
+      {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 6,
         "max": 15
        }
-      },
-      {
-       "function": "minecraft:set_nbt",
-       "tag": "{AmmoId:\"tacz:762x39\"}"
       }
      ],
      "conditions": [
@@ -66,16 +66,16 @@
      "weight": 2,
      "functions": [
       {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:545x39\"}"
+      },
+      {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 6,
         "max": 15
        }
-      },
-      {
-       "function": "minecraft:set_nbt",
-       "tag": "{AmmoId:\"tacz:545x39\"}"
       }
      ],
      "conditions": [
@@ -93,6 +93,10 @@
      "name": "tacz:ammo",
      "weight": 1,
      "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"tacz:300blk\"}"
+      },
       {
        "function": "minecraft:set_count",
        "count": {
@@ -100,10 +104,6 @@
         "min": 5,
         "max": 12
        }
-      },
-      {
-       "function": "minecraft:set_nbt",
-       "tag": "{AmmoId:\"tacz:300blk\"}"
       }
      ],
      "conditions": [
@@ -121,17 +121,17 @@
      "name": "tacz:ammo",
      "weight": 1,
      "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 6,
-        "max": 15
-       }
-      },
       {
        "function": "minecraft:set_nbt",
        "tag": "{AmmoId:\"tacz:57x28\"}"
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 6,
+        "max": 15
+       }
       }
      ],
      "conditions": [
@@ -149,34 +149,10 @@
      "name": "tacz:ammo",
      "weight": 1,
      "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 6,
-        "max": 15
-       }
-      },
       {
        "function": "minecraft:set_nbt",
        "tag": "{AmmoId:\"tacz:46x30\"}"
-      }
-     ],
-     "conditions": [
-      {
-       "condition": "minecraft:entity_properties",
-       "entity": "this",
-       "predicate": {
-        "nbt": "{Tags:[\"cap3_ok\"]}"
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "tacz:ammo",
-     "weight": 1,
-     "functions": [
+      },
       {
        "function": "minecraft:set_count",
        "count": {
@@ -184,10 +160,34 @@
         "min": 6,
         "max": 15
        }
-      },
+      }
+     ],
+     "conditions": [
+      {
+       "condition": "minecraft:entity_properties",
+       "entity": "this",
+       "predicate": {
+        "nbt": "{Tags:[\"cap3_ok\"]}"
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "tacz:ammo",
+     "weight": 1,
+     "functions": [
       {
        "function": "minecraft:set_nbt",
        "tag": "{AmmoId:\"tacz:58x42\"}"
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 6,
+        "max": 15
+       }
       }
      ],
      "conditions": [
@@ -205,17 +205,17 @@
      "name": "tacz:ammo",
      "weight": 1,
      "functions": [
-      {
-       "function": "minecraft:set_count",
-       "count": {
-        "type": "minecraft:uniform",
-        "min": 5,
-        "max": 10
-       }
-      },
       {
        "function": "minecraft:set_nbt",
        "tag": "{AmmoId:\"daffas_arsenal:939\"}"
+      },
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 5,
+        "max": 10
+       }
       }
      ],
      "conditions": [
@@ -234,16 +234,16 @@
      "weight": 1,
      "functions": [
       {
+       "function": "minecraft:set_nbt",
+       "tag": "{AmmoId:\"daffas_arsenal:acp45\"}"
+      },
+      {
        "function": "minecraft:set_count",
        "count": {
         "type": "minecraft:uniform",
         "min": 5,
         "max": 10
        }
-      },
-      {
-       "function": "minecraft:set_nbt",
-       "tag": "{AmmoId:\"daffas_arsenal:acp45\"}"
       }
      ],
      "conditions": [

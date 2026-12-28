@@ -138,7 +138,7 @@ lockedOptions = []
   hideJREMI = true
   hideJREMIHint = true
   fontShadows = true
-  fastLanguageReload = true
+  fastLanguageReload = false
 
   # Settings screen style
   # Accepted values are: [SODIUM, CHLORIDE, VANILLA, TEXTRUE, POPULI]
