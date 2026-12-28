@@ -213,6 +213,7 @@ function vrLeeHechas(pd) { var s = String(pd.getString('apoc_ruta')), n = pd.get
 function vrCalles() {
   VR.calle = {}; var ca, k, p, x, z, R = 26, q; try { ca = vdPerfil(Utils.server.overworld()).getStreetPlanner() } catch (e) { return } if (!ca) return
   for (k in VG_REGION) { p = VD.r.pueblos[k]; if (!p || !p.length) continue; for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { if (x * x + z * z > R * R) continue; q = [Math.floor(p[0] / 16) + x, Math.floor(p[1] / 16) + z]; if (String(ca.getRoadType(q[0], q[1])) == 'NONE') continue; q = q.join(','); VR.calle[q] = 1; if (!VR.cerca[q]) VR.cerca[q] = [] } }
+  ;(VD.r.paso || []).forEach(p => { q = p.join(); VR.calle[q] = 1; if (!VR.cerca[q]) VR.cerca[q] = [] })   // las calles que se piden para la ruta
 }
 var VR_PISO = ['gray_concrete', 'smooth_stone', 'black_concrete', 'gravel']
 function vrGasta(lv, cx, cz, nivel) {
