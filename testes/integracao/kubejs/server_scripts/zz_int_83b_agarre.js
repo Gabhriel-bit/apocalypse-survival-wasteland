@@ -1,5 +1,14 @@
 // Integração: agarrão com mordida, com dois jogadores conectados e zumbis de verdade. O que importa: ninguém fica preso, aconteça o que acontecer.
 const IGA = { x: 0, y: 200, z: 0 }
+const IGA_Atr = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes'), IGA_Lso = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.CapabilityUtil'), IGA_Parte = Java.loadClass('sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum')
+const IGA_CORPO = ['HEAD', 'RIGHT_ARM', 'LEFT_ARM', 'CHEST', 'RIGHT_LEG', 'RIGHT_FOOT', 'LEFT_LEG', 'LEFT_FOOT']
+function igaVel(p) { return Number(p.getAttributeValue(IGA_Atr.MOVEMENT_SPEED)) }
+// quem mexe na velocidade: nome e conta de cada modificador
+function igaQuem(p) { var t = []; p.getAttribute(IGA_Atr.MOVEMENT_SPEED).getModifiers().forEach(m => { t.push(String(m.getName()) + ' ' + Number(m.getAmount()).toFixed(3)) }); return t }
+// o pé mais ferido, de 0 a 1: com 0,2 ou menos o Legendary Survival põe Lentidão, venha o golpe de onde vier
+function igaPe(p) { var b = IGA_Lso.getBodyDamageCapability(p); return Math.min(Number(b.getBodyPartHealthRatio(IGA_Parte.RIGHT_FOOT)), Number(b.getBodyPartHealthRatio(IGA_Parte.LEFT_FOOT))) }
+function igaCorpo(p) { var b = IGA_Lso.getBodyDamageCapability(p); IGA_CORPO.forEach(n => { b.setBodyPartDamage(IGA_Parte.valueOf(n), 0) }) }
+function igaDiz(p) { return igaVel(p).toFixed(4) + ', pé ' + igaPe(p).toFixed(2) + ', modificadores: ' + (igaQuem(p).join(' + ') || 'nenhum') }
 function igaZ(c, x, z) { var e = intMob(c.level, 'minecraft:zombie', IGA.x + x, IGA.y, IGA.z + z, { PersistenceRequired: true, NoAI: true, HandItems: [{}, {}], ArmorItems: [{}, {}, {}, {}] }); e.setBaby(false); return e }
 function igaPronto(p) {        // de pé, no lugar, olhando para +Z, sem descanso nem proteção
   var u = agaU(p)
@@ -7,7 +16,8 @@ function igaPronto(p) {        // de pé, no lugar, olhando para +Z, sem descans
   if (AGA.de[u]) agaFin(u, 'corta')
   delete AGA.libre[u]
   if (String(p.level.getDimension()) == 'minecraft:overworld') p.teleportTo(IGA.x + 0.5, IGA.y, IGA.z + 0.5)
-  p.setYaw(0); p.setOnGround(true); p.setHealth(p.getMaxHealth()); p.invulnerableTime = 0; p.removeAllEffects(); p.setGameMode('survival')
+  p.setDeltaMovement(new AGA_Vec(0, 0, 0))        // o jogador de prova não tem cliente: o empurrão do golpe anterior o arrastaria
+  igaCorpo(p); p.setYaw(0); p.setOnGround(true); p.setHealth(p.getMaxHealth()); p.invulnerableTime = 0; p.removeAllEffects(); p.setGameMode('survival')
 }
 // um golpe corpo a corpo de verdade, com a sorte a favor do agarrão
 function igaPega(c, p) {
@@ -20,7 +30,9 @@ function igaLivre(c, p, nome) {
   var u = agaU(p)
   c.ok(nome + ': livre', !global.agaDe(p) && AGA.de[u] === undefined)
   c.igual(nome + ': sem resto', Object.keys(AGA.de).length + '/' + Object.keys(AGA.zombi).length, '0/0')
-  c.ok(nome + ': anda na velocidade de sempre', Math.abs(Number(p.getAttributeValue('minecraft:generic.movement_speed')) - c.v.vel) < 0.001, p.getAttributeValue('minecraft:generic.movement_speed'))
+  // só um pé ferido pela mordida pode deixá-lo mais lento, como com qualquer golpe; o agarrão em si não põe nada
+  var pe = igaPe(p) <= 0.2 && igaQuem(p).every(m => m.indexOf('slowness') >= 0)
+  c.ok(nome + ': anda na velocidade de sempre', Math.abs(igaVel(p) - c.v.vel) < 0.001 || (c.v.mordeu && pe), igaDiz(p))
 }
 function igaToques(c, p) { for (var i = 0; i < 12; i++) { AGA.de[agaU(p)].ult = -9; AGR.tecla(AGA.de[agaU(p)], true, AGA.tick) } }
 
@@ -32,7 +44,7 @@ intSuite('agarre', c => [
   }],
   // quem acaba de aparecer não recebe dano durante 60 ticks
   [70, () => {
-    igaPronto(c.v.a); c.v.vel = Number(c.v.a.getAttributeValue('minecraft:generic.movement_speed')); c.v.z = igaZ(c, 0, 1.3); var n = 0
+    igaPronto(c.v.a); c.v.vel = igaVel(c.v.a); c.v.z = igaZ(c, 0, 1.3); var n = 0
     AGA.azar = () => Math.random(); for (var i = 0; i < 6000; i++) if (agaPuede(c.v.a, c.v.z)) n++
     c.ok('6 % dos golpes', n > 6000 * 0.047 && n < 6000 * 0.073, (n / 60).toFixed(2) + ' %')
     intDia(c.server, 1, 6000); AGA.azar = () => 0; c.ok('no dia 1 não', !agaPuede(c.v.a, c.v.z)); intDia(c.server, 2, 0); c.ok('no dia 2 sim', agaPuede(c.v.a, c.v.z)); intDia(c.server, 5, 6000)
@@ -41,6 +53,9 @@ intSuite('agarre', c => [
     AGA.azar = () => 1; var g = pega(() => c.v.z.doHurtTarget(c.v.a)), m = pega(() => { AGA.morde = true; c.v.a.attack(c.v.a.damageSources().mobAttack(c.v.z), AGR.MORDIDA); AGA.morde = false })
     c.ok('infecta igual a um golpe comum', Math.abs(g - m) < 12, 'golpe ' + g + ' %, mordida ' + m + ' %'); c.v.a.removeAllEffects()
   }],
+  // 800 golpes ferem o corpo: a lentidão que sobra é do pé, não do agarrão, e some quando o corpo sara
+  [45, () => { c.igual('nenhum agarrão até aqui', Object.keys(AGA.de).length + Object.keys(AGA.libre).length, 0); c.ok('lento sem agarrão nenhum, só com o pé ferido', igaPe(c.v.a) > 0.2 || igaVel(c.v.a) < c.v.vel - 0.001, igaDiz(c.v.a)); igaPronto(c.v.a) }],
+  [45, () => { c.ok('com o corpo são, a velocidade volta', Math.abs(igaVel(c.v.a) - c.v.vel) < 0.001, igaDiz(c.v.a)) }],
   // ---- 12 toques
   [5, () => { c.ok('um golpe vira agarrão', igaPega(c, c.v.a)); c.igual('agarrar não tira vida', c.v.a.getHealth(), c.v.a.getMaxHealth()); c.v.a.setYaw(20) }],
   [12, () => {
@@ -61,7 +76,7 @@ intSuite('agarre', c => [
     c.ok('agarra de novo', igaPega(c, c.v.a)); c.v.h = Number(c.v.a.getHealth()) }],
   [58, () => { c.igual('até os 3 s não há dano', c.v.a.getHealth(), c.v.h) }],
   [10, () => { var q = c.v.h - Number(c.v.a.getHealth()); c.ok('perdeu: mordida', q >= 5 && q <= 9.1, q + ' de vida, dificuldade ' + c.level.getDifficulty()); c.ok('a mordida não o joga para trás', c.v.empurra !== undefined && c.v.empurra < 0.01, c.v.empurra); c.v.h = Number(c.v.a.getHealth()) }],
-  [16, () => { igaLivre(c, c.v.a, 'mordido'); c.ok('morde uma vez só', Number(c.v.a.getHealth()) >= c.v.h - 0.01, c.v.a.getHealth()) }],
+  [16, () => { c.v.mordeu = true; igaLivre(c, c.v.a, 'mordido'); c.v.mordeu = false; c.ok('morde uma vez só', Number(c.v.a.getHealth()) >= c.v.h - 0.01, c.v.a.getHealth()) }],
   // ---- manter a tecla
   [5, () => { igaPega(c, c.v.a); AGR.tecla(AGA.de[agaU(c.v.a)], true, AGA.tick); AGA.azar = () => 0.5 }],
   [64, () => { igaLivre(c, c.v.a, 'manter a tecla'); c.igual('sem dano', c.v.a.getHealth(), c.v.a.getMaxHealth()) }],
@@ -107,10 +122,11 @@ intSuite('agarre', c => [
   [5, () => { igaPega(c, c.v.a); var z = igaZ(c, 6, 1.3), b = c.v.b; b.setYaw(0); b.setOnGround(true); b.invulnerableTime = 0; b.teleportTo(IGA.x + 6.5, IGA.y, IGA.z + 0.5); AGA.azar = () => 0; z.doHurtTarget(b); AGA.azar = () => 1; c.v.z2 = z; c.igual('dois jogadores, dois zumbis', Object.keys(AGA.de).length, 2) }],
   [10, () => { igaToques(c, c.v.a) }],
   [5, () => { c.ok('um se solta e o outro continua', !global.agaDe(c.v.a) && global.agaDe(c.v.b)) }],
-  [75, () => { igaLivre(c, c.v.b, 'o outro') }],
+  [75, () => { c.v.mordeu = true; igaLivre(c, c.v.b, 'o outro'); c.v.mordeu = false }],
   [0, () => {
     // quanto custa sem ninguém agarrado
-    var t = Java.loadClass('java.lang.System').nanoTime(), i; for (i = 0; i < 20000; i++) agaPuede(c.v.a, c.v.z2); c.ok('custo por golpe', true, ((Java.loadClass('java.lang.System').nanoTime() - t) / 20000000).toFixed(4) + ' ms')
+    var U = Java.loadClass('net.minecraft.Util'), t = Number(U.getNanos()), i;        // java.lang.System é proibido pelo KubeJS
+    for (i = 0; i < 20000; i++) agaPuede(c.v.a, c.v.z2); c.ok('custo por golpe', true, ((Number(U.getNanos()) - t) / 20000000).toFixed(4) + ' ms')
     AGA.azar = () => Math.random(); c.v.z2.discard(); c.v.z.discard(); intSai(c.server, 'BotAna'); intSai(c.server, 'BotBeto'); c.server.runCommandSilent('gamerule doMobSpawning true'); c.level.setDayTime(c.v.dt); intLimpa(c.level, IGA.x, IGA.y, IGA.z, 20)
   }]
 ])
