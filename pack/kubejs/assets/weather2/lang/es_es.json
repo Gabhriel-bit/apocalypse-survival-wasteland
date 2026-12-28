@@ -9,5 +9,6 @@
  "block.weather2.wind_vane": "Veleta",
  "item.weather2.weather_item": "Objeto meteorológico",
  "item.weather2.sand_layer_placeable": "Capa de arena",
- "item.weather2.pocket_sand": "¡Arena de bolsillo!"
+ "item.weather2.pocket_sand": "¡Arena de bolsillo!",
+ "entity.weather2.lightning_bolt": "Rayo"
 }
