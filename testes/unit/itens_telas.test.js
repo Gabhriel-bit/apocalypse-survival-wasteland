@@ -23,8 +23,9 @@ describe('armas_eventos.js', () => {
     const g = new Pilha('g', 1, {})
     s.coatingLore(g, 'minecraft:strong_poison', 2)
     const l = () => g.tag.getCompound('display').getList('Lore').simples()
-    assert.equal(JSON.parse(l()[0]).text, 'Coated: strong poison (2 rounds)')
-    s.coatingLore(g, 'minecraft:strong_poison', 1); assert.equal(JSON.parse(l()[0]).text, 'Coated: strong poison (1 round)')
+    const c = i => { const j = JSON.parse(l()[i]); return [j.translate, j.with[0].translate, j.with[0].extra[0], j.with[1]] }      // por chave: cada jogador lê no seu idioma
+    assert.deepEqual(c(0), ['apocalypse.objetos.coated_rounds', 'item.minecraft.potion.effect.poison', ' II', '2'])
+    s.coatingLore(g, 'minecraft:strong_poison', 1); assert.deepEqual(c(0), ['apocalypse.objetos.coated_round', 'item.minecraft.potion.effect.poison', ' II', '1'])
     s.coatingLore(g, 'minecraft:strong_poison', 0); assert.deepEqual(l(), [])
   })
 })
