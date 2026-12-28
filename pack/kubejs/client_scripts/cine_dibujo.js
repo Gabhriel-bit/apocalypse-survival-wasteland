@@ -10,7 +10,7 @@ const CineJ = {
   GL30: Java.loadClass('org.lwjgl.opengl.GL30'), GL11: Java.loadClass('org.lwjgl.opengl.GL11'), Orden: Java.loadClass('com.mojang.blaze3d.vertex.VertexSorting'), Lado: Java.loadClass('net.minecraft.core.Direction'),
   Estado: Java.loadClass('net.minecraft.commands.arguments.blocks.BlockStateParser'), Reg: Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 }
-const CINED = { malla: {}, modelo: {}, tex: [], fila: [], rt: null, mundo: null, hud: null, quad: null, cubo: null, escala: 2, mide: null }
+const CINED = { sin: {}, malla: {}, modelo: {}, tex: [], fila: [], rt: null, mundo: null, hud: null, quad: null, cubo: null, escala: 2, mide: null }
 const CINE_RAD = 0.017453292
 
 function cineRL(p) { return new CineJ.RL('kubejs', p) }
@@ -44,7 +44,7 @@ function cinePide(nombre, sinImagen) {
   if (!sinImagen) { cinePideTex(nombre); cinePideTex(nombre + '_luz') }
   var st = { v: null, i: 0, b: null }
   CINED.fila.push(function () {
-    if (st.v == null) { st.v = cineLee(nombre).v; st.b = cineBuilder(st.v.length / 8); return false }
+    if (st.v == null) { st.v = cineLee(nombre).v; if (CINED.sin[nombre]) st.v = CINED.sin[nombre](st.v); st.b = cineBuilder(st.v.length / 8); return false }
     var v = st.v, i = st.i, fim = Math.min(v.length, i + 8 * 3200), b = st.b
     for (; i < fim; i += 8) {
       var t = v[i + 7] / 255
@@ -192,7 +192,7 @@ global.cineLibera = () => {
   if (CINED.quad != null) CINED.quad.close()
   ;['rt', 'mundo', 'hud'].forEach(k => { if (CINED[k] != null) CINED[k].destroyBuffers(); CINED[k] = null })
   CINED.tex.forEach(r => Client.getTextureManager().release(r))       // fora da cena não ocupa memória da placa
-  CINED.malla = {}; CINED.modelo = {}; CINED.fila = []; CINED.tex = []; CINED.cubo = null; CINED.quad = null
+  CINED.sin = {}; CINED.malla = {}; CINED.modelo = {}; CINED.fila = []; CINED.tex = []; CINED.cubo = null; CINED.quad = null
 }
 
 function cineCubo() {

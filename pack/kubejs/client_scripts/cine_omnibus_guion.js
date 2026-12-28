@@ -14,6 +14,43 @@ const BUSG = {
 function busSuave(x) { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10) }
 function busSilla(i) { return [BUSG.lado[i] * BUSG.asiento[i], 0, -3.2 + 0.82 * i] }
 function busAzar(n) { var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s) }
+// ---------- o que se ouve na estrada ----------
+// A hora sai de BUSV, a mesma tabela que move a imagem: se um carro muda de hora, o som vai com ele. Cada fila de saída é
+// [segundo de estrada, som, volume, tom, lado de -1 esquerda a 1 direita, corte em segundos]. Volume até 1: o jogo não passa disso.
+const BUSO = {
+  MOTOR: 0.6,                                                          // com o resto soando, o motor baixa para deixar ouvir
+  LLUVIA: [['bus_lluvia_1', 1, 0.8, -0.3], ['bus_lluvia_2', 1, 0.7, 0.3]],
+  // por tipo de BUSV.pasa: som, volume, tom e quanto dura o arquivo. O carro está ao lado bem na metade
+  PASA: { 1: ['bus_auto', 0.8, 1, 7], 2: ['bus_ambulancia', 0.7, 1, 13], 3: ['bus_auto', 0.8, 0.86, 7], 4: ['bus_camion', 0.9, 1, 8] },
+  CHISPAS: [44.28, 49.65, 57.28, 64.56, 68.01],                           // o tubo do teto falha
+  RADIO: [[19.2, 1.2], [36.4, 1.3], [61, 1.3]]                         // só chiado, e só o começo do arquivo: ninguém fala no rádio
+}
+var busHechos = null
+// tudo o que soa numa volta: [hora do que se vê, adianto, som, volume, tom, lado, corte]
+function busOidos() {
+  if (busHechos != null) return busHechos
+  var o = []
+  BUSV.pasa.forEach((q, i) => { var s = BUSO.PASA[q[1]], k = s[2] * (q[1] == 3 ? 1 : 0.95 + 0.1 * busAzar(i + 41)); o.push([q[0], -s[3] / k / 2, s[0], s[1], k, -0.45, s[3] / k]) })
+  BUSV.baches.forEach((b, i) => { o.push([b, 0.02, 'bus_golpe', 0.75, 0.62 + 0.08 * busAzar(i + 51), 0.1, 0]); o.push([b, 0.1, 'bus_valijas', 1, 0.72 + 0.1 * busAzar(i + 61), i % 2 == 0 ? 0.5 : -0.5, 0]) })
+  BUSV.curvas.forEach(q => { [[0.22, 0.9, 0.62, -0.4], [0.36, 1, 0.7, 0.4], [0.8, 0.8, 0.58, 0]].forEach(c => { o.push([q[0], q[1] * c[0], 'bus_correa', c[1], c[2], c[3], 0]) }) })
+  BUSO.CHISPAS.forEach(h => { o.push([h, 0, 'bus_chispa', 0.35, 0.9, 0.2, 0]) })
+  BUSO.RADIO.forEach(q => { o.push([q[0], 0, 'bus_estatica', 0.22, 0.9, -0.35, q[1]]) })
+  // o cervo corre ao lado: cresce, passa e se perde
+  for (var i = 0; i < 11; i++) { var w = Math.sin(3.141592653589793 * (i + 0.6) / 11.2), h = BUSV.ciervo[0] + 2.3 + i * 0.34; o.push([h, 0, 'bus_galope', 0.3 * w, 1.12, 0.6, 0]); o.push([h, 0.05, 'bus_pasto', w, 0.9, 0.6, 0]) }
+  busHechos = o
+  return o
+}
+// o que começa depois do segundo de estrada a e até b. Passado LARGO o caminho se repete, e o som com ele
+function busSuena(a, b) {
+  var r = []
+  busOidos().forEach(q => {
+    var h = q[0] + q[1], n = q[0] >= BUSV.LARGO - BUSV.VUELVE ? Math.max(0, Math.floor((a - h) / BUSV.VUELVE)) : -1
+    if (n < 0) { if (h > a && h <= b) r.push([h, q[2], q[3], q[4], q[5], q[6]]); return }
+    for (; h + n * BUSV.VUELVE <= b; n++) if (h + n * BUSV.VUELVE > a) r.push([h + n * BUSV.VUELVE, q[2], q[3], q[4], q[5], q[6]])
+  })
+  return r.sort((x, y) => x[0] - y[0])
+}
+global.BUSO = BUSO; global.busSuena = busSuena
 // onde a câmera para para olhar cada um. aire: quanto empurra a pessoa para um lado e deixa lugar para a ficha
 function busPlano(i, aire) {
   var s = busSilla(i), l = BUSG.lado[i], cerca = BUSG.asiento[i] < 0.7
