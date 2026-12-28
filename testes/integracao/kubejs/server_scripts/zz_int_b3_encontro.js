@@ -56,7 +56,8 @@ intSuite('maos_rua', c => {
   passos.push([2, () => {
     intDia(S, 0, 18000)
     var espada = [{ id: 'minecraft:diamond_sword', Count: 1 }, {}]
-    c.v.achou = intMob(L, 'minecraft:zombie', X, Y, Z, { HandItems: espada, HandDropChances: [2, 0.085] })
+    c.v.achou = intMob(L, 'minecraft:zombie', X, Y, Z, { HandItems: espada })
+    c.v.achou.setGuaranteedDrop(IE_Mao.MAINHAND)   // como o jogo marca o que o mob recolhe; por NBT, número de JS vira double e o jogo ignora
     c.v.jogador = intMob(L, 'hordes:zombie_player', X + 3, Y, Z, { HandItems: espada })
     c.v.comum = intMob(L, 'minecraft:zombie', X + 6, Y, Z, { HandItems: espada })
   }])
@@ -85,10 +86,10 @@ intSuite('maos_rua', c => {
   return passos
 })
 
-// Lost Souls de verdade: só se apressa o relógio dele e o teto de vizinhos, para não esperar 10 s por infectado. De tarde: às 18000 do dia 21 começaria uma horda
+// Lost Souls de verdade: só se zera o relógio dele a cada tick, para não esperar 10 s por infectado; o teto de vizinhos não chega a valer, porque cada um sai do mundo logo. A configuração não se toca: número de JS entra nela como Double e derruba o servidor. De tarde: às 18000 do dia 21 começaria uma horda
 function iePredio(c, dias) {
-  var L = c.level, S = c.server, k = VD.antes && VD.antes.k, D = Java.loadClass('mcjty.lostsouls.data.LostSoulData'), Cfg = Java.loadClass('mcjty.lostsouls.setup.Config'), info = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(L)
-  var alvo = null, d = null, y = 0, bots = ['BotMaos1', 'BotMaos2', 'BotMaos3'], salvo = {}, passos = []
+  var L = c.level, S = c.server, k = VD.antes && VD.antes.k, D = Java.loadClass('mcjty.lostsouls.data.LostSoulData'), Relogio = Java.loadClass('mcjty.lostsouls.ForgeEventHandlers'), info = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(L)
+  var alvo = null, d = null, y = 0, bots = ['BotMaos1', 'BotMaos2', 'BotMaos3'], passos = []
   passos.push([0, () => {
     c.folga = 600000; c.v.hora = L.getDayTime()
     ;(k ? k.m : []).forEach(m => { if (alvo != null || m[3] != 'hotel') return
@@ -97,20 +98,19 @@ function iePredio(c, dias) {
     c.ok('há um hotel infestado', alvo != null); if (alvo == null) { c.passos.splice(1); return }
     for (var i = -2; i <= 2; i++) for (var j = -2; j <= 2; j++) L.getChunk(alvo[0] + i, alvo[1] + j)
     S.runCommandSilent('forceload add ' + (alvo[0] * 16 - 32) + ' ' + (alvo[1] * 16 - 32) + ' ' + (alvo[0] * 16 + 47) + ' ' + (alvo[1] * 16 + 47))
-    ;[['SERVERTICK_TIMEOUT', 1], ['SPAWN_MAX_NEARBY', 200]].forEach(q => { salvo[q[0]] = Cfg[q[0]].get(); Cfg[q[0]].set(q[1]) })
     bots.forEach((n, i) => { var p = intBot(S, n, alvo[0] * 16 + 4 + i * 4, y + 2 + i * 5, alvo[1] * 16 + 8); p.setGameMode('creative'); p.getAbilities().flying = true; L.getChunkSource().move(p) })
   }])
   dias.forEach(dia => {
     passos.push([10, () => { intDia(S, dia, 15500); c.v.ini = Number(S.getTickCount()); ieEscuta() }])
     passos.push([1, () => {
-      d.setNumberKilled(0)
+      d.setNumberKilled(0); Relogio.timeout = 0
       L.getEntities().forEach(e => { var ls = false; e.getTags().forEach(t => { if (String(t).indexOf('_ls_/') == 0) ls = true }); if (ls && Number(e.age) > 2) e.discard() })
       bots.forEach((n, i) => intLeva(INT.bots[n], alvo[0] * 16 + 4 + i * 4, y + 2 + i * 5, alvo[1] * 16 + 8))
       if (IE.l.filter(q => q.ls).length < IE.N && Number(S.getTickCount()) - c.v.ini < 1000) c.i--
     }])
     passos.push([1, () => { var l = IE.l.filter(q => q.ls); ieSolta(); console.info('[MAOS] ' + l.length + ' do Lost Souls em ' + (Number(S.getTickCount()) - c.v.ini) + ' ticks'); ieConfere(c, 'prédio', dia, l) }])
   })
-  passos.push([1, () => { Object.keys(salvo).forEach(n => Cfg[n].set(salvo[n])); bots.forEach(n => intSai(S, n)); L.setDayTime(c.v.hora) }])
+  passos.push([1, () => { bots.forEach(n => intSai(S, n)); L.setDayTime(c.v.hora) }])
   return passos
 }
 intSuite('maos_predio_a', c => iePredio(c, [0, 1, 2]))
