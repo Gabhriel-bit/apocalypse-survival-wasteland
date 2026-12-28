@@ -72,5 +72,18 @@
  "block.immersiveengineering.herbicide_fluid_block": "Herbicida",
  "block.immersiveengineering.phenolic_resin_fluid_block": "Resina fenólica",
  "block.immersiveengineering.plantoil_fluid_block": "Aceite vegetal",
- "block.immersiveengineering.redstone_acid_fluid_block": "Ácido de redstone"
+ "block.immersiveengineering.redstone_acid_fluid_block": "Ácido de redstone",
+ "entity.immersiveengineering.explosive": "Carga explosiva",
+ "entity.immersiveengineering.fluorescent_tube": "Tubo fluorescente",
+ "entity.immersiveengineering.skyline_hook": "Gancho del ingeniero",
+ "entity.immersiveengineering.bulwark": "Blindado",
+ "entity.immersiveengineering.commando": "Comando",
+ "entity.immersiveengineering.fusilier": "Fusilero",
+ "entity.immersiveengineering.chemthrower_shot": "Gota del lanzador químico",
+ "entity.immersiveengineering.railgun_shot": "Varilla de cañón de riel",
+ "entity.immersiveengineering.revolver_shot": "Bala",
+ "entity.immersiveengineering.revolver_shot_flare": "Bengala",
+ "entity.immersiveengineering.revolver_shot_homing": "Bala teledirigida",
+ "entity.immersiveengineering.revolver_shot_wolfpack": "Bala de racimo",
+ "entity.immersiveengineering.sawblade": "Hoja de sierra"
 }
