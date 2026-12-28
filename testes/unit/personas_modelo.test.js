@@ -59,6 +59,20 @@ test('mudar de ideia no meio continua de onde estava', () => {
 test('falar e trabalhar não andam aos trancos', () => {
   for (const anim of ['talk', 'work']) { const w = mundo(); let a = w.quadro(anim, 0, '7'), pior = 0; for (let i = 1; i < 140; i++) { const b = w.quadro(anim, i / FPS, '7'); pior = Math.max(pior, salto(a, b)); a = b } assert.ok(pior < 3.2, anim + ' ' + pior.toFixed(1)) }
 })
+test('escrever, vigiar e esquentar as mãos também não andam aos trancos', () => {
+  for (const anim of ['anota', 'otea', 'calienta_manos']) { const w = mundo(); let a = w.quadro(anim, 0, '7'), pior = 0; for (let i = 1; i < 390; i++) { const b = w.quadro(anim, i / FPS, '7'); pior = Math.max(pior, salto(a, b)); a = b } assert.ok(pior < 1.3, anim + ' ' + pior.toFixed(1)) }
+})
+test('andando, o pé apoiado quase não treme contra o chão', () => {
+  // o corpo avança a cada quadro do jogo e as pernas vão por quadros guardados: a diferença é o tremor do pé
+  for (const v of [1.2, 1.6, 2]) {
+    const w = mundo(), M = w.M; w.quadro('walk', 0, '7'); const A = M.an.anims.walk; let a = null, treme = []
+    for (let i = 0; i < 240; i++) {
+      const d = v * i / FPS, b = w.quadro('walk', d / A.metros * A.dur, '7').corpo.map(p => [p[0], p[1], p[2] - d])
+      if (a) { let k = 0; b.forEach((p, j) => { if (p[1] + a[j][1] < b[k][1] + a[k][1]) k = j }); treme.push(Math.abs(b[k][2] - a[k][2]) * 100) } a = b      // o ponto mais baixo é o que apoia
+    }
+    const meio = treme.sort((x, y) => x - y)[120]; assert.ok(meio < 1.6, `a ${v} m/s o pé treme ${meio.toFixed(1)} cm`)
+  }
+})
 test('parado na mesma pose não monta o corpo de novo', () => {
   const w = mundo(); for (let i = 0; i < 300; i++) w.quadro('talk', undefined, '7')
   const n = w.montou(); for (let i = 0; i < 300; i++) w.quadro('talk', undefined, '7'); assert.equal(w.montou(), n)

@@ -9,7 +9,7 @@ const CINEA = {
   SALTA: 1000,                      // ms com ESPAÇO apertado para pular
   CARGA: 30000,                     // ms que espera a cena carregar antes de passar à versão parada
   RITMO: 1,                         // duração da saída dos olhos: 1 = 4 segundos, 1.5 = 6 segundos
-  t0: 0, entrou: 0, sai: 0, tecla: 0, som: null, seg: -1, min: false, listo: false, debug: null, txt: {}, falla: {}, pend: null, quem: null, prepara: 0, parejo: 0,
+  t0: 0, entrou: 0, sai: 0, tecla: 0, som: null, otros: [], seg: -1, min: false, listo: false, debug: null, txt: {}, falla: {}, pend: null, quem: null, prepara: 0, parejo: 0,
   cam: null, livre: 1, k: 0, m: 0, ojo: null, textos: null, aberto: false, cierra: false, luego: null,
   PASO0: 1.03, anda: null, ta: 0,       // PASO0: segundos que já leva andando quando amanhece; assim as pisadas caem com o som
   // Larkin, montado com os blocos do pack (cinePideLote). LAMPARA: o refletor preso à torre. PIES: as 48 marcas do chão, as mesmas que o mundo usa (cine_larkin.js)
@@ -129,6 +129,8 @@ function cLinha(g, c, x, y, esc, cor, centro) {
   cineLetra(g, c, centro ? -cineLargo(c) / 2 : 0, 0, cor)
   p.popPose()
 }
+// fundo escuro atrás de uma linha, para as cenas que têm letreiros próprios por baixo
+function cPlaca(g, x, y, larg, u, a) { g.fill(Math.round(x - 5 * u), Math.round(y - 3 * u), Math.round(x + larg + 5 * u), Math.round(y + 12 * u), cAlfa(0.72 * a, 0x080706)) }
 function cLang(k) { return String(Text.translate(k).getString()) }
 // uma linha centrada; se não couber na largura, parte em duas no espaço mais perto do meio
 function cCentro(g, s, fonte, W, y, esc, cor) {
@@ -153,6 +155,7 @@ function cLetras(g, t, c, lista) {
       if (CINEA.sai > 0) return
       var seg = CINEA.tecla > 0 ? Math.min(1, (Date.now() - CINEA.tecla) / CINEA.SALTA) : 0, al = Math.max(seg > 0 ? 1 : 0, 0.55 * cSua(i, i + 0.6, t) * (1 - cSua(f - 0.6, f, t)))
       var larg = cineLargo(cTxt(s, 'texto')) * u, x = W - 16 * u - larg, y = H - 19 * u
+      if (c.placa && al > 0.03) cPlaca(g, x, y, larg, u, Math.min(1, al * 1.8))
       cLinha(g, cTxt(s, 'texto'), x, y, u, cAlfa(al, cor), false)
       if (seg > 0) {
         g.fill(Math.round(x), Math.round(y + 12 * u), Math.round(x + larg), Math.round(y + 13 * u + 1), cAlfa(0.35, cor))
@@ -168,7 +171,7 @@ function cLetras(g, t, c, lista) {
     else if (tipo == 'negro' || tipo == 'luz') cCentro(g, cEscribe(s.replace('%s', String(Client.player.getGameProfile().getName())), i, t, 24), 'mono', W, H / 2 - 5 * u, 1.3 * u, cAlfa(a, cor))
     else if (tipo == 'titulo') cLinha(g, cTxt(cEscribe(s, i, t, 16), 'mono'), W / 2 - 236 * u, H / 2 - 38 * u, 1.75 * u, cAlfa(a, cor), false)
     else if (tipo == 'titulo2') cLinha(g, cTxt(s, 'mono'), W / 2 - 236 * u, H / 2 - 16 * u, 1.1 * u, cAlfa(a, cor), false)
-    else if (tipo == 'sonido') { if (Client.options.showSubtitles().get()) cCentro(g, s, 'texto', W, b / 2 - 5 * u, 1.1 * u, cAlfa(a, cor)) }
+    else if (tipo == 'sonido') { if (c.placa) { var la = cineLargo(cTxt(s, 'texto')) * 1.1 * u; cPlaca(g, W / 2 - la / 2, b / 2 - 5 * u, la, 1.1 * u, a) } if (c.oye || CINEA.min || Client.options.showSubtitles().get()) cCentro(g, s, 'texto', W, b / 2 - 5 * u, 1.1 * u, cAlfa(a, cor)) }
     else {
       var y0 = CINEA.min ? H / 2 - 10 * u : H - b, p = s.indexOf(': ')
       if (tipo == 'voz' && p > 0) { cLinha(g, cTxt(s.substring(0, p), 'mono'), W / 2, y0 + 4 * u, 0.8 * u, cAlfa(a * 0.9, 0xFFB54A), true); cCentro(g, s.substring(p + 2), 'texto', W, y0 + 15 * u, 1.6 * u, cAlfa(a, cor)) }
@@ -228,7 +231,9 @@ global.cineCuerpo = e => { if (CINEA.k > 0 && CINEA.lejos < 0.65 && e.getEntity(
 
 // ---------- som: o mundo baixa, fica em pausa enquanto dura a cena e volta a subir ----------
 function cGanho(v) { Client.getSoundManager().updateSourceVolume($CineFonte.MASTER, Number(Client.options.getSoundSourceVolume($CineFonte.MASTER)) * v) }
-function cPara() { if (CINEA.som != null) { Client.getSoundManager().stop(CINEA.som); CINEA.som = null } }
+function cParaPrincipal() { if (CINEA.som != null) { Client.getSoundManager().stop(CINEA.som); CINEA.som = null } }
+// a cena pode ter outros sons longos por cima do principal: cada um com a hora em que se corta, ou nunca se dá voltas
+function cPara() { cParaPrincipal(); CINEA.otros.forEach(o => { Client.getSoundManager().stop(o.s) }); CINEA.otros = [] }
 function cOido(t, c) {
   var C = global.CINE, sm = Client.getSoundManager()
   if (!(c.pausa === undefined ? c.k >= 0.5 : c.pausa)) {
@@ -297,12 +302,13 @@ function cAbre(t, nome) {
   if (!CINEA.min) { cPideTodo(); if (!CINEA.c.fica) cMideLugar() }
   if (Client.screen != null) Client.setScreen(null)      // com outra tela aberta, o quadro seguinte cortaria a cena
   C.tela = cTela()
+  Client.getToasts().clear()                              // o aviso que já estava à vista não fica em cima da cena; os novos esperam (cine_motor.js)
   C.activa = true; C.tapa = false; CINEA.prepara = 0
   if (CINEA.c.fica) Client.player.sendData(C.CANAL, { a: 'abriu' })       // até receber isto o servidor repete o pedido
   console.info('[Cine] empieza ' + CINEA.c.nome + ' en t=' + t.toFixed(2) + ' lugar=' + CINEA.livre.toFixed(2) + (CINEA.min ? ' (minima)' : ''))
 }
 function cLimpa() {
-  global.CINE.activa = false; global.CINE.tela = null
+  global.CINE.activa = false; global.CINE.tela = null; CINEA.livreEm = Date.now()
   cSolta()
   CINEA.cam = null; CINEA.quem = null; CINEA.k = 0; CINEA.pend = null
   cOidoNormal()
@@ -369,9 +375,20 @@ function cPinta(g) {
   g.flush()
 }
 
+// os avisos que chegaram durante a cena (conquistas, missões, receitas) saem um segundo e meio depois dela
+function cAvisos() {
+  var l = global.CINE.avisos
+  if (!l || l.length == 0) return
+  if (Client.player == null) { global.CINE.avisos = []; return }
+  if (Date.now() - (CINEA.livreEm || 0) < 1500) return
+  global.CINE.avisos = []
+  l.forEach(a => { Client.getToasts().addToast(a) })
+}
+
 ClientEvents.tick(event => {
   var C = global.CINE
   if (!C.activa) {
+    cAvisos()
     if (CINEA.prepara > 0 && Client.player != null) cPrepara()
     if (CINEA.luego != null && Client.player != null && Date.now() > CINEA.luego.t) { Client.player.displayClientMessage(Text.translate(CINEA.luego.k), true); CINEA.luego.t += 2000; if (--CINEA.luego.n <= 0) CINEA.luego = null }
     if (CINEA.pend == null || Client.player == null) return

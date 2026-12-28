@@ -66,9 +66,13 @@ function vrHallazgo(lv, q) {
       lv.setBlock(new VR_Pos(x, y + sube, z), piso, 18)
     }
     if (i < n) return false
-    lv.getServer().runCommandSilent('place template apocalypse:route/' + q[0] + '_' + q[1] + ' ' + q[2] + ' ' + (y + 1) + ' ' + q[3] + ' ' + VH.GIRO[q[4]]); return true
+    vrMolde(lv, 'route/' + q[0] + '_' + q[1], q[2], y + 1, q[3], q[4]); return true
   }
 }
+// Pone un molde girado (0 a 3). Los bloques del pack no giran su facing con `place template`, y un vagón girado queda como una fila de chapas de canto: los tipos que
+// los llevan tienen un molde por giro, con el facing ya puesto (scripts/gen_pecas_giradas.py). testes/py/test_pecas_giradas.py avisa si falta un tipo acá
+var VR_GIRADOS = /^(freight\/car|route\/(army_stop|hit_pole|overturned_truck|route_sign|waiting_camp))_/
+function vrMolde(lv, id, x, y, z, g) { lv.getServer().runCommandSilent('place template apocalypse:' + id + (g && VR_GIRADOS.test(id) ? '_g' + g : '') + ' ' + x + ' ' + y + ' ' + z + ' ' + VH.GIRO[g]) }
 // Un vagón del tren de carga parado (a_carguero_datos.js): se despeja y se empareja a los dos lados de la vía, que ya está puesta, y va la plantilla. y: la capa del riel
 function vrVagon(lv, w, y) {
   var i = 0, q = [0, 0, w[1], w[2], w[3]], n = 17 * w[4], aire = vrBloque('minecraft:air'), mira = true, natural = ['grass_block', 'dirt', 'coarse_dirt', 'podzol', 'sand', 'gravel', 'moss_block', 'stone', 'snow_block'].map(b => vrBloque('minecraft:' + b))
@@ -83,7 +87,7 @@ function vrVagon(lv, w, y) {
       lv.setBlock(new VR_Pos(x, piso, z), vrBloque(d ? 'minecraft:grass_block' : r < 45 ? 'minecraft:gravel' : r < 80 ? 'minecraft:coarse_dirt' : 'minecraft:grass_block'), 18)
     }
     if (i < n) return false
-    lv.getServer().runCommandSilent('place template apocalypse:freight/car_' + w[0] + ' ' + w[1] + ' ' + y + ' ' + w[2] + ' ' + VH.GIRO[w[3]]); return true
+    vrMolde(lv, 'freight/car_' + w[0], w[1], y, w[2], w[3]); return true
   }
 }
 // Media represa (vdRepresa). n: 0 u 1. Primero la bajada en la punta que da a tierra, para subir a la calzada caminando, y después la plantilla
