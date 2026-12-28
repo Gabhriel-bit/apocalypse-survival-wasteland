@@ -29,7 +29,7 @@ function jogador(o) {
   const inv = Object.assign(new Caixa(41, o.itens), { setChanged() {}, add(p) { if (o.cheio) return false; const i = inv.s.findIndex(q => q.isEmpty()); inv.s[i] = p.copy(); p.n = 0; return true } })
   const p = {
     uuid, getUuid: () => uuid, getUsername: () => 'Ana', persistentData: new Tag(), server: servidor({ dia: o.dia || 0 }), chao, falas, attrs, inv,
-    getInventory: () => inv, tell: t => falas.push(String(t)), isCreative: () => !!o.criativo, isAlive: () => true, playSound() {}, vida: 20,
+    getInventory: () => inv, getMainHandItem: () => Object.assign(new Pilha('minecraft:air', 0), { hasTag: () => false }), tell: t => falas.push(String(t)), isCreative: () => !!o.criativo, isAlive: () => true, playSound() {}, vida: 20,
     getHealth: () => p.vida, setHealth: v => { p.vida = Math.min(v, p.getMaxHealth()) },
     getMaxHealth: () => 20 + Object.values((attrs['minecraft:generic.max_health'] || { m: {} }).m).reduce((a, x) => a + x.quanto, 0),
     give: i => { inv.add(i) }, level: { getDimension: () => 'minecraft:overworld' }, block: { popItem: i => chao.push([i.id, i.n]) },
@@ -91,9 +91,9 @@ describe('escolha', () => {
     const k = C.classe('marksman').kit, arma = k.find(i => i[0] == 'tacz:modern_kinetic_gun')
     assert.match(arma[2], /GunId:"tacz:glock_17"/); assert.equal(Number(/GunCurrentAmmoCount:(\d+)/.exec(arma[2])[1]), 17); assert.equal(k.find(i => i[0] == 'tacz:ammo')[1], 60)
   })
-  test('toda classe começa com luz: 8 tochas, e o Miner com 32', () => {
+  test('toda classe começa com luz: 8 tochas, o Miner com 32 e o Electrician com 2 lanternas', () => {
     const n = id => (C.classe(id).kit.find(k => k[0] == 'minecraft:torch') || [0, 0])[1]
-    assert.deepEqual(['athlete', 'marksman', 'medic', 'scavenger', 'miner'].map(n), [8, 8, 8, 8, 32])
+    assert.deepEqual(['athlete', 'marksman', 'medic', 'scavenger', 'miner', 'ex_con', 'carpenter', 'diner_cook'].map(n), [8, 8, 8, 8, 32, 8, 8, 8]); assert.ok(C.classe('electrician').kit.some(k => k[0] == 'minecraft:lantern'))
   })
   test('uma recusa não grava nem entrega nada', () => {
     const p = jogador()

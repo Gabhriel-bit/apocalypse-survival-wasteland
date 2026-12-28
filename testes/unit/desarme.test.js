@@ -134,3 +134,22 @@ test('cama: de noite o clique é para dormir; a do jogador nunca se desmonta por
   const cama = (op, dono) => { const m = mundo(op); m.pon('minecraft:red_bed'); m.datos.registro['vd|0,0,0'] = true; if (dono) { delete m.datos.registro['vd|0,0,0']; m.datos.registro['pd|0,0,0'] = 'yo' } m.mano.id = 'minecraft:shears'; const c = m.clic().cancelado; m.corre(999); return [c, m.blocos['0,0,0']] }
   assert.deepEqual(cama({}), [true, 'apocalypse:wrecked_bed']); assert.deepEqual(cama({ hora: 14000 }), [false, 'minecraft:red_bed']); assert.deepEqual(cama({}, true), [false, 'minecraft:red_bed'])
 })
+
+// Carpenter e Electrician (classes.js): o bônus está na primeira vez que um móvel do mundo é desfeito, e em nenhuma outra
+const { carrega } = require('./ambiente'), CLS = carrega(['startup_scripts/classes.js', 'server_scripts/classes.js'])
+function comClasse(classe, op) { const m = mundo(op); CLS.global.CLS_MEM.yo = { classe, extras: {} }; m.player.getUuid = () => 'yo'; m.g.clsMovel = CLS.global.clsMovel; m.c.Math.random = () => 0; return m }
+const soma = (m, id) => m.caidos.filter(i => i.id === id).reduce((a, i) => a + i.n, 0), TABUA = 'minecraft:oak_planks', FIO = 'createaddition:copper_wire'
+const desmonta = (m, movel, ferr) => { m.pon(DD + movel); m.datos.registro['v|d|0,0,0'] = 1; m.mano.id = ferr; m.clic(); m.corre(99) }
+test('Carpenter: o dobro de madeira ao desmontar e ao quebrar; Electrician: mais peças; outra classe, o de sempre', o, () => {
+  const faz = (c, movel, ferr, id) => { const m = comClasse(c); m.g.REGISTRO.TIPO = {}; desmonta(m, movel, ferr); return soma(m, id) }, bate = (c, movel, id) => { const m = comClasse(c); m.pon(DD + movel); m.rompe(); return soma(m, id) }
+  assert.deepEqual([faz('miner', 'table', 'minecraft:iron_axe', TABUA), faz('carpenter', 'table', 'minecraft:iron_axe', TABUA)], [1, 2]); assert.deepEqual([bate('miner', 'table', 'minecraft:stick'), bate('carpenter', 'table', 'minecraft:stick')], [1, 2])
+  assert.deepEqual([faz('miner', 'fridge_2', 'tfmg:screwdriver', FIO), faz('electrician', 'fridge_2', 'tfmg:screwdriver', FIO)], [1, 2])
+})
+test('sem material infinito: levar inteiro, pôr e desmontar rende o de sempre, e o resto não rende nada', o, () => {
+  for (const [c, movel, ferr, id] of [['carpenter', 'table', 'minecraft:iron_axe', TABUA], ['electrician', 'fridge_2', 'tfmg:screwdriver', FIO]]) {
+    const m = comClasse(c); m.g.REGISTRO.TIPO = {}; m.player.shiftKeyDown = true; desmonta(m, movel, ferr); assert.equal(m.caidos.length, 1, 'levou o móvel e só ele'); assert.match(m.caidos[0].id, /^doomsday/)
+    m.player.shiftKeyDown = false; m.caidos.length = 0; m.datos.registro['pd|0,0,0'] = 'yo'; desmonta(m, movel, ferr); assert.equal(soma(m, id), 1, c + ' ganhou em móvel posto'); assert.match(m.blocos['0,0,0'], /^apocalypse:wrecked/)
+    const n = m.caidos.length; m.clic(); m.rompe(); m.corre(99); assert.equal(m.caidos.length, n)
+    const q = comClasse(c); q.pon(DD + movel); q.datos.registro['pd|0,0,0'] = 'yo'; q.rompe(); assert.ok(q.caidos.every(i => i.n === 1), 'quebrar um móvel posto')
+  }
+})

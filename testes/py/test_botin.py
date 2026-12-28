@@ -37,7 +37,7 @@ PROPRIO = {'hospital': 'descartable venda ficha', 'clinica': 'descartable venda 
            'estacion': 'ferreteria estopa metal repuesto_auto', 'deposito': 'ferreteria estopa metal', 'comisaria': 'ficha bala_policia', 'supermercado': 'envase lata seco bebida',
            'mina': 'estopa carbon trabajo ficha descartable', 'biblioteca': 'libro ficha escolar'}
 # nomes que são prédio e também cômodo de outro prédio: `tipo|gimnasio` pegaria a quadra da escola
-DOIS_SENTIDOS = ('taller', 'lavanderia', 'gimnasio')
+DOIS_SENTIDOS = ('taller', 'lavanderia', 'gimnasio', 'armeria', 'radio')
 PROJETO = {'alto_forno': 'cap2', 'torre': 'cap2', 'armas_t3': 'cap3', 'mekanism': 'cap3', 'escavadeira': 'cap3', 'oficina': 'cap3', 'reforcador': 'cap3',
            'armas_t4': 'cap5', 'rede_me': 'cap5'}
 
@@ -57,7 +57,7 @@ def erros(G, R):
         for g in v:
             if g in NUNCA.get(k.split('|')[0], ()):
                 r.append('fora de lugar: %s em %s' % (g, k))
-        if not k.startswith('cofre|') and sum(v.values()) > 950:
+        if not k.startswith(('cofre|', 'premio|', 'armero')) and sum(v.values()) > 950:
             r.append('quase nunca vazio: ' + k)
     return r
 
@@ -139,6 +139,13 @@ class Botin(unittest.TestCase):
             self.assertEqual(set(v) & (BELICO | COMER | MEDICO | {'metal', 'chatarra', 'construccion', 'ferreteria', 'chucheria'}), set(), k)      # nem peça
             self.assertLess(sum(v.values()), 500, k)      # duas rolagens: uma coisa por barril, em média menos
 
+    def test_premio_por_limpar_nao_da_arma_de_fogo_municao_nem_peca_adiantada(self):
+        linhas = {k: v for k, v in R['TABLA'].items() if k.startswith('premio|')}
+        self.assertEqual(sorted(k[7:] for k in linhas), ['aceria', 'bomberos', 'deposito', 'escuela', 'estacion_tren', 'gasolinera', 'iglesia', 'mina'])
+        for k, v in linhas.items():
+            self.assertEqual(sum(v.values()), 1000, k)      # nunca vazio
+            self.assertEqual(set(v) & (BELICO | {'plano', 'mecanismo', 'motor', 'injecao', 'estimulante', 'quirurgico', 'proteccion'}), set(), k)
+
     def test_a_revisao_pega_o_que_deve(self):
         for estraga, texto in ((lambda g, r: r['TABLA']['heladera'].update(arma_corta=5), 'fora de lugar'), (lambda g, r: g['arma_militar'][0].update(portao=''), 'sem portão'),
                                (lambda g, r: g['valor'].append(dict(g['valor'][0], id='minecraft:diamond')), 'proibido'), (lambda g, r: r['TABLA']['caja'].update(papel=900), 'quase nunca vazio')):
@@ -206,6 +213,34 @@ class Botin(unittest.TestCase):
     def test_predio_com_nome_de_comodo_so_tem_linha_por_comodo(self):
         """a linha geral de um prédio valeria também para o cômodo de mesmo nome nos outros prédios"""
         self.assertEqual([k for k in R['TABLA'] if k.split('|')[-1] in DOIS_SENTIDOS], [])
+
+    def test_suporte_que_mostra_armas_da_sempre_uma(self):
+        for k in [k for k in R['TABLA'] if k.split('|')[0] == 'armero']:
+            self.assertEqual((sum(R['TABLA'][k].values()), {g[:5] for g in R['TABLA'][k]}), (1000, {'arma_'}), k)
+        self.assertEqual([c['id'] for c in G['arma_policia'] if c['portao']], [])        # a que o registro.js dá quando a sorteada ainda espera um capítulo
+
+    def test_so_nasce_cheio_o_suporte_que_vai_dar_arma(self):
+        """armeria: um dos três. Posto militar e acampamento: às vezes. Todos os outros nascem saqueados"""
+        cheios, todos = {}, 0
+        for p in glob.glob(os.path.join(DADOS, 'apocalypse', 'lostcities', 'palettes', '*.json')):
+            with open(p, encoding='utf-8') as f:
+                for e in json.load(f)['palette']:
+                    bs = e.get('blocks') or [{'random': 128, 'block': e.get('block', '')}]
+                    if any('weapon_rack' in b['block'] for b in bs):
+                        todos += 1
+                        self.assertEqual(sum(b['random'] for b in bs), 128, p)
+                        n = sum(b['random'] for b in bs if not b['block'].startswith('doomsday_decoration:weapon_rack_4'))
+                        if n:
+                            cheios.setdefault(os.path.basename(p)[:-5], []).append(n)
+        self.assertEqual((todos, cheios), (12, {'cinder_armeria': [128], 'cinder_campamento': [4], 'pueblo_puesto': [13], 'puesto': [13]}))
+
+    def test_predio_que_copia_outro_fica_com_as_linhas_dele(self):
+        T = R['TABLA']
+        self.assertEqual(T['cajon|cantera'], T['cajon|mina'])
+        self.assertEqual(T['alacena|campamento_militar'], T['alacena|cuartel'])
+        self.assertEqual(T['papeles|campamento_militar'], T['papeles|puesto'])
+        self.assertEqual(T['herramientas|radio.torre'], T['herramientas|subestacion'])
+        self.assertNotEqual(T['gondola|ferreteria'], T['gondola'])
 
     def test_cada_linha_da_matriz_tem_uma_chave_so(self):
         """`a|x,a|y  grupos` viraria uma chave que nenhum móvel procura, sem erro nenhum"""

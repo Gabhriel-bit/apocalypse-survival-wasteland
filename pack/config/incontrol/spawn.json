@@ -1,5 +1,12 @@
 [
   {
+    "when": "onjoin",
+    "mob": [
+      "rottencreatures:scarab"
+    ],
+    "result": "deny"
+  },
+  {
     "dimension": [
       "minecraft:overworld",
       "lostcities:lostcity"
@@ -14,6 +21,17 @@
       "rottencreatures:dead_beard"
     ],
     "maxdaycount": 20,
+    "result": "deny"
+  },
+  {
+    "dimension": [
+      "minecraft:overworld",
+      "lostcities:lostcity"
+    ],
+    "mob": [
+      "mutantszombies:zombie_brute"
+    ],
+    "maxdaycount": 21,
     "result": "deny"
   },
   {

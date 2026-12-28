@@ -19,10 +19,10 @@ test('a caixa fica do lado de Larkin, no lugar certo em qualquer direção e tam
 })
 test('o papel sai só ali, uma vez por mundo, e nunca em outra dimensão nem num mundo sem a ponte', () => {
   const nada = { 'mcjty.lostcities.LostCities': { lostCitiesImp: { getLostInfo: () => ({ getChunkInfo: () => ({ getMultiBuildingInfo: () => null }) }) } } }
-  const monta = sobre => { const c = carrega(['server_scripts/notas_datos.js', 'server_scripts/notas_lugares.js'], { java: nada, globais: { VD: { r: { sobre } }, Platform: { isLoaded: () => true } } })
+  const monta = (sobre, represa) => { const c = carrega(['server_scripts/notas_datos.js', 'server_scripts/notas_lugares.js'], { java: nada, globais: { VD: { r: { sobre, represa } }, Platform: { isLoaded: () => true } } })
     c.roda('var DADOS = {}; notaGuarda = () => ({ contains: k => k in DADOS, putString: (k, v) => { DADOS[k] = v } }); notaLivro = k => k; var regGuarda = () => ({ contains: () => false }), regChave = (l, x, y, z) => [x, y, z].join()'); c.global.REGISTRO = { TIPO: {} }
     return [(x, z, dim) => c.global.notaDoLugar({ getServer: () => ({}), getDimension: () => dim || 'minecraft:overworld', getBlock: () => ({ id: 'minecraft:air' }) }, x, 71, z, null), c] }
-  const [p, c] = monta({ controles: [[100, 100, 1, 0]], cortado: [2000, -300, 60, 1] })
+  const [p, c] = monta({ controles: [[100, 100, 1, 0]], cortado: [2000, -300, 60, 1] }, [3008, 320, 0])     // com represa no mesmo mundo, que não olha a posição
   as.equal(p(2020, -300), null); as.equal(p(2009, -299, 'minecraft:the_nether'), null); as.equal(p(2009, -299), 'cut_bridge'); as.equal(p(2009, -299), null); as.equal(c.global.NOTAS.avisou, false)
   const [v, d] = monta({ controles: [[100, 100, 1, 0]] }); as.equal(v(2009, -299), null); as.equal(d.global.NOTAS.avisou, false)
 })

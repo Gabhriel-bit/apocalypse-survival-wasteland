@@ -105,3 +105,99 @@ describe('startup_scripts/infeccao.js: lista no cliente', () => {
     assert.equal(s.INF.vivos.b.partes, null)
   })
 })
+
+describe('startup_scripts/infeccao.js: espirais em primeira pessoa', () => {
+  const INFECTADO = 0x440002, VENENO = 0x87A363, MISTURA = 0x655132      // os três medidos no jogo
+  const efeito = (id, cor, nivel, visivel) => ({ getDescriptionId: () => id, getEffect: () => ({ getColor: () => cor }), getAmplifier: () => nivel || 0, isVisible: () => visivel !== false })
+  const INF = efeito('effect.hordes.infected', INFECTADO), VEN = efeito('effect.minecraft.poison', VENENO)
+  const lista = l => ({ l, size: () => l.length, get: i => l[i], isEmpty: () => !l.length, add: e => l.push(e), iterator: () => { let i = 0; return { hasNext: () => i < l.length, next: () => l[i++] } } })
+  // no KubeJS, Integer.valueOf(número) cai na versão de texto e o número chega como "0.0": só um texto de inteiro passa
+  const inteiroDoKubejs = v => {
+    const t = typeof v == 'number' && Number.isInteger(v) ? v + '.0' : String(v)
+    if (!/^-?\d+$/.test(t)) throw new Error('NumberFormatException: For input string: "' + t + '"')
+    return { inteiro: +t, valueOf: () => +t }
+  }
+  // o jogador com os dados sincronizados: 1 é o ar (outro número), 10 a cor
+  const monta = (efeitos, real) => {
+    const s = carrega(['startup_scripts/infeccao.js'])
+    const m = { efeitos, primeira: true, dados: { 1: 300, 8: 0x440002, 10: real }, escritas: [] }
+    const data = {
+      getNonDefaultValues: () => lista(Object.keys(m.dados).filter(k => m.dados[k]).map(k => ({ id: () => +k, serializer: () => (k == 8 ? 'float' : 'int'), value: () => Object(+m.dados[k]) }))),
+      get: d => m.dados[d.id],
+      set: (d, v) => { assert.ok(v && v.inteiro !== undefined || typeof v == 'number' && v === m.servidor, 'só Integer, ou o valor que veio do servidor'); m.dados[d.id] = v.inteiro !== undefined ? v.inteiro : v; m.escritas.push(m.dados[d.id]) }
+    }
+    const p = { hasEffect: () => m.efeitos.indexOf(INF) >= 0, getEntityData: () => data, getActiveEffects: () => lista(m.efeitos) }
+    m.servidor = real
+    const J = {
+      mc: { player: p, options: { getCameraType: () => ({ isFirstPerson: () => m.primeira }) }, getCameraEntity: () => m.camera || p },
+      Lista: function () { return lista([]) }, Inteiro: { valueOf: inteiroDoKubejs }, Dado: function (id, serializer) { this.id = id; this.serializer = serializer }, Tipos: { INT: 'int' }
+    }
+    m.chega = cor => { m.dados[10] = m.servidor = cor }
+    m.passa = () => s.infEspirais(J)
+    m.s = s
+    return m
+  }
+
+  test('só com a infecção, some a espiral', () => {
+    const m = monta([INF], INFECTADO)
+    m.passa()
+    assert.equal(m.dados[10], 0)
+    assert.deepEqual([m.dados[1], m.dados[8]], [300, 0x440002])
+  })
+  test('com outro efeito, fica a cor do outro', () => {
+    const m = monta([INF, VEN], MISTURA)
+    m.passa()
+    assert.equal(m.dados[10], VENENO)
+  })
+  test('a conta da cor é a do jogo: o nível pesa e efeito sem partícula não entra', () => {
+    const cor = l => monta([], 0).s.infCorDe(lista(l))
+    assert.deepEqual([cor([]), cor([INF]), cor([INF, VEN]), cor([INF, efeito('x', 0x00FF00, 0, false)])], [0, INFECTADO, MISTURA, INFECTADO])
+    assert.equal(cor([efeito('a', 0xFF0000, 2), efeito('b', 0x0000FF, 0)]), 0xBF003F)
+  })
+  test('não chama PotionUtils.getColor: o KubeJS não sabe escolher entre as três e a correção não fazia nada no jogo', () => {
+    const t = require('fs').readFileSync(require('path').join(require('./ambiente').RAIZ, 'startup_scripts/infeccao.js'), 'utf8').replace(/\/\/.*/g, '')
+    assert.ok(!/PotionUtils|alchemy/.test(t))
+  })
+  test('sem infecção não toca em nada', () => {
+    const m = monta([VEN], VENENO)
+    m.passa()
+    assert.deepEqual(m.escritas, [])
+  })
+  test('em terceira pessoa volta a cor do servidor, e some de novo ao voltar', () => {
+    const m = monta([INF], INFECTADO)
+    m.passa(); m.primeira = false; m.passa()
+    assert.equal(m.dados[10], INFECTADO)
+    m.passa(); m.primeira = true; m.passa()
+    assert.equal(m.dados[10], 0)
+    assert.equal(m.escritas.length, 3)
+  })
+  test('com a câmera em outra entidade é como terceira pessoa', () => {
+    const m = monta([INF], INFECTADO)
+    m.camera = {}; m.passa()
+    assert.deepEqual(m.escritas, [])
+  })
+  test('uma cor nova do servidor no meio também perde a infecção', () => {
+    const m = monta([INF], INFECTADO)
+    m.passa(); m.efeitos = [INF, VEN]; m.chega(MISTURA); m.passa()
+    assert.equal(m.dados[10], VENENO)
+    m.primeira = false; m.passa()
+    assert.equal(m.dados[10], MISTURA)
+  })
+  test('espera a cor chegar do servidor', () => {
+    const m = monta([INF], 0)
+    m.passa()
+    assert.deepEqual(m.escritas, [])
+    m.chega(INFECTADO); m.passa()
+    assert.equal(m.dados[10], 0)
+  })
+  test('aceita o arredondamento diferente do servidor', () => {
+    const m = monta([INF, VEN], MISTURA + 0x010001)
+    m.passa()
+    assert.equal(m.dados[10], VENENO)
+  })
+  test('parado, escreve uma vez só', () => {
+    const m = monta([INF], INFECTADO)
+    for (let i = 0; i < 100; i++) m.passa()
+    assert.equal(m.escritas.length, 1)
+  })
+})
