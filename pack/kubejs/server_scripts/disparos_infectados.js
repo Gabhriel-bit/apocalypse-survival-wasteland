@@ -6,7 +6,7 @@
 const DIS = {
   CADA: 24000,       // ticks do servidor entre dois disparos que atraem: 20 minutos. Provisório
   ALCANCE: 96,       // blocos do disparo ao infectado que o ouve, se quem chama não diz outro
-  MAX: 12,           // quantos vão, os mais próximos do disparo
+  MAX: 6,            // quantos vão, os mais próximos do disparo
   DURA: 1200,        // ticks que caminham, no máximo: 60 segundos
   CHEGA: 8,          // blocos do ponto em que param
   PASSO: 14,         // de quantos em quantos blocos se pede o caminho: mais longe o jogo não o encontra

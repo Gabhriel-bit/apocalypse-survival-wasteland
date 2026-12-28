@@ -64,7 +64,7 @@ function idpSuite(nome, dist, meio) {
       })
       console.info('[DISPAROS] ' + nome + ': ' + c.v.antes + ' infectados, ' + c.v.rua + ' na rua | por direção ' + (c.v.dir || []).join(' ') + ' | foram ' + c.v.vao.length + ', andaram 10 ou mais ' + andou.filter(n => n >= 10).length + ', sumiram ' + sumiu + ', blocos ' + andou.join(' ') +
         ' | dos que foram, atrás do jogador: ' + c.v.meio + ' aos 30 s, ' + atras + ' no fim | atrás do jogador entre todos: ' + c.v.atras0 + ' antes, ' + idpAtras(L, p) + ' no fim')
-      if (dist) c.ok('ninguém fora dos 12', c.v.vao.length <= 12, c.v.vao.length)
+      if (dist) c.ok('ninguém além do limite', c.v.vao.length <= DIS.MAX, c.v.vao.length)
       c.igual('o disparo terminou', DIS.vai, null)
       idpPerto(L, p).forEach(e => e.discard()); intSai(S, 'BotDisparo'); S.getPlayerList().setViewDistance(8); S.getPlayerList().setSimulationDistance(6); L.setDayTime(c.v.hora)
     }])
@@ -97,11 +97,13 @@ const IDC = { l: null }
 ServerEvents.tick(event => { if (IDC.l) IDC.l.push(Number(event.server.tickTimes[(event.server.getTickCount() + 99) % 100]) / 1e6) })
 function idrConta(L, p) { var l = idpPerto(L, p); return { n: l.length, rua: l.filter(e => disServe(e, 'minecraft:overworld')), atras: idpAtras(L, p) } }
 function idrMeio(l) { var q = l.slice().sort((a, b) => a - b); return q.length ? q[Math.floor(q.length / 2)] : 0 }
+// a mediana não vê o trabalho que cai em um tick por segundo; a média sim
+function idrMedia(l) { return l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0 }
 function idrSuite(nome, hora) {
   return c => {
     if (!global.tirosSoa) return [[0, () => { c.ok('sem o som neste ramo, nada a medir', true) }]]
     var S = c.server, L = c.level, P = () => INT.bots.BotDisparo, passos = [], i
-    var tot = { disparos: 0, rua: 0, foram: 0, andaram: 0, viram: 0, atras: 0, atrasSem: 0, msCom: [], msSem: [], ordem: [] }
+    var tot = { mediaSem: [], mediaCom: [], maior: 0, disparos: 0, rua: 0, foram: 0, andaram: 0, viram: 0, atras: 0, atrasSem: 0, msCom: [], msSem: [], ordem: [] }
     passos.push([0, () => {
       var r = idpLugar(S)
       if (!idpPronto(c, r)) return
@@ -116,29 +118,29 @@ function idrSuite(nome, hora) {
     var semDisparo = () => { limpa(); c.v.a = idrConta(L, P()); tot.rua += c.v.a.rua.length; IDC.l = [] }
     var atira = () => {
       var ms = idrMeio(IDC.l), b = idrConta(L, P()), foi = c.v.a.rua.filter(e => e.isAlive() && e.getTarget() == P()).length
-      tot.msSem.push(ms); tot.atrasSem += b.atras
+      tot.msSem.push(ms); tot.mediaSem.push(idrMedia(IDC.l)); tot.atrasSem += b.atras
       console.info('[DISPAROS] ' + nome + ' sem disparo: ' + c.v.a.n + ' infectados antes e ' + b.n + ' depois, ' + c.v.a.rua.length + ' na rua, ' + foi + ' deles atrás do jogador; ' + ms.toFixed(2) + ' ms por tick')
       limpa(); DIS.vai = null; DIS.ultimo = null; c.v.a = idrConta(L, P())
       c.v.d = global.tirosSoa(S, [{ p: P(), x: c.v.x, z: c.v.z }], 'dois', true); c.v.vai = DIS.vai
       c.v.vao = DIS.vai ? DIS.vai.l.map(q => ({ e: q.e, k: Math.sqrt(q.k) })) : []; IDC.l = []
     }
     var meio = () => {
-      c.v.ms = idrMeio(IDC.l); IDC.l = null; c.v.b = idrConta(L, P())
+      c.v.ms = idrMeio(IDC.l); c.v.media = idrMedia(IDC.l); IDC.l = null; c.v.b = idrConta(L, P())
       // mandar o grupo andar acontece uma vez por segundo
       if (DIS.vai) { var t = vdNanos(); disAnda(Number(S.getTickCount())); tot.ordem.push((vdNanos() - t) / 1e6) }
     }
     var fecha = n => {
       var p = P(), b = idrConta(L, p), v = c.v.vai, l = c.v.vao, andou = 0, atras = 0
       l.forEach(q => { if (q.e.isRemoved() || !q.e.isAlive()) return; if (q.e.getTarget() == p) atras++; if (q.k - Math.sqrt(Math.pow(Number(q.e.x) - c.v.d.x, 2) + Math.pow(Number(q.e.z) - c.v.d.z, 2)) >= 10) andou++ })
-      if (c.v.d) { tot.disparos++; tot.foram += l.length; tot.andaram += andou; tot.viram += v ? v.alvo : 0; tot.atras += atras; tot.msCom.push(c.v.ms) }
+      if (c.v.d) { tot.disparos++; tot.foram += l.length; tot.maior = Math.max(tot.maior, l.length); tot.andaram += andou; tot.viram += v ? v.alvo : 0; tot.atras += atras; tot.msCom.push(c.v.ms); tot.mediaCom.push(c.v.media) }
       console.info('[DISPAROS] ' + nome + ' disparo ' + n + ': ' + (c.v.d ? 'a ' + Math.round(Math.sqrt(Math.pow(c.v.d.x - c.v.x, 2) + Math.pow(c.v.d.z - c.v.z, 2))) + ' blocos' : 'sem lugar') + ', ' + c.v.a.n + ' infectados antes, ' + c.v.b.n + ' aos 30 s e ' + b.n + ' no fim, ' + c.v.a.rua.length + ' na rua, foram ' + l.length + ', andaram 10 ou mais ' + andou + ', viram o jogador ' + (v ? v.alvo : 0) + ', atrás no fim ' + atras + '; atrás entre todos ' + c.v.b.atras + ' aos 30 s e ' + b.atras + ' no fim; ' + c.v.ms.toFixed(2) + ' ms por tick')
     }
     passos.push([400, semDisparo])
     for (i = 1; i <= 3; i++) (n => { passos.push([600, atira]); passos.push([600, meio]); passos.push([640, () => { fecha(n); if (n < 3) semDisparo() }]) })(i)
     passos.push([1, () => {
       var a = tot.msSem.reduce((x, y) => x + y, 0) / 3, b = tot.msCom.reduce((x, y) => x + y, 0) / 3
-      console.info('[DISPAROS] ' + nome + ' total: ' + JSON.stringify(tot)); console.info('[DISPAROS] ' + nome + ' custo: ' + a.toFixed(2) + ' ms sem disparo, ' + b.toFixed(2) + ' ms com disparo, ' + ((b / a - 1) * 100).toFixed(1) + '%')
-      c.igual('três disparos', tot.disparos, 3); if (nome == 'noite') c.ok('havia infectados na rua', tot.rua > 0, tot.rua); c.ok('nunca mais de 12 por disparo', tot.foram <= 36, tot.foram); c.igual('o último terminou', DIS.vai, null)
+      console.info('[DISPAROS] ' + nome + ' total: ' + JSON.stringify(tot)); console.info('[DISPAROS] ' + nome + ' custo: ' + a.toFixed(2) + ' ms sem disparo, ' + b.toFixed(2) + ' ms com disparo, ' + ((b / a - 1) * 100).toFixed(1) + '%; pela média ' + ((idrMedia(tot.mediaCom) / idrMedia(tot.mediaSem) - 1) * 100).toFixed(1) + '%')
+      c.igual('três disparos', tot.disparos, 3); if (nome != 'dia') c.ok('havia infectados na rua', tot.rua > 0, tot.rua); c.ok('nunca mais de ' + DIS.MAX + ' por disparo', tot.maior <= DIS.MAX, tot.maior); c.igual('o último terminou', DIS.vai, null)
       idpPerto(L, P()).forEach(e => e.discard()); IDC.l = null; intSai(S, 'BotDisparo'); S.getPlayerList().setViewDistance(8); S.getPlayerList().setSimulationDistance(6); L.setDayTime(c.v.hora)
     }])
     return passos
@@ -146,6 +148,7 @@ function idrSuite(nome, hora) {
 }
 intSuite('disparos_dia', idrSuite('dia', 2000))
 intSuite('disparos_noite', idrSuite('noite', 14000))
+intSuite('disparos_noite2', idrSuite('noite2', 14000))      // mais três pares: três só não separam 4 % de 5 %
 // a horda não cresce: com os mesmos infectados ao lado, o disparo leva gente numa noite comum e ninguém na noite de horda, e em nenhum caso nasce alguém
 intSuite('disparos_horda', c => {
   var S = c.server, L = c.level, X = 2352, Z = 2112, v = c.v, d = { x: X + 60, z: Z, alcance: 96, dim: 'minecraft:overworld' }

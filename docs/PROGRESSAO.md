@@ -88,7 +88,7 @@ Testes: `testes/unit/tablet.test.js` e a suíte `tablet` no servidor.
 
 ## Disparos ao longe (`disparos_infectados.js`)
 
-Quando soa um disparo longe, até 12 infectados da rua, os mais próximos dele e a 96 blocos ou menos, caminham até lá por 60 segundos no máximo.
+Quando soa um disparo longe, até 6 infectados da rua, os mais próximos dele e a 96 blocos ou menos, caminham até lá por 60 segundos no máximo.
 Se veem um jogador no caminho, perseguem-no como sempre. Não nasce nenhum, e atrai no máximo um disparo a cada 20 minutos.
 Não vão os dos prédios infestados, os chefes nem os que têm nome, e em noite de horda não vai ninguém. Os números estão no alto do script.
 

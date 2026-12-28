@@ -21,10 +21,10 @@ function monta() {
 }
 
 describe('server_scripts/disparos_infectados.js', () => {
-  test('vão os 12 mais próximos, e só até 96 blocos', () => {
+  test('vão os 6 mais próximos, e só até 96 blocos', () => {
     const m = monta(); for (let i = 1; i <= 20; i++) m.zumbi(i * 6, 0)
-    assert.equal(m.tiro(), 12)
-    m.passa(20); assert.deepEqual(m.mobs.map(e => !!e.vai), m.mobs.map(e => e.x > 8 && e.x <= 78))
+    assert.equal(m.tiro(), 6)
+    m.passa(20); assert.deepEqual(m.mobs.map(e => !!e.vai), m.mobs.map(e => e.x > 8 && e.x <= 42))
     const o = monta(); o.zumbi(97, 0); o.zumbi(0, 95); assert.equal(o.tiro(), 1)
   })
   test('pede o caminho de 14 em 14 blocos e para a 8 do ponto', () => {
