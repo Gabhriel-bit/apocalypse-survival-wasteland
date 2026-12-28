@@ -46,3 +46,5 @@ Uma casa inteira desmontada dá uns 9 lingotes de ferro, 39 tábuas e 7 tecidos,
 - `global.roturaSonido` e `global.herramientaSonido`: sons, se existirem.
 - `global.herramientaMano(player, ferramenta, ticks)`: gesto da mão, se existir.
 - `global.oficioLeccion(player, oficio, coisa)`: uma vez por tipo de coisa e por jogador, se existir.
+
+Carpenter e Electrician ganham mais madeira e mais peças, só em móvel que ninguém pôs: ver docs/CLASSES.md.

@@ -27,7 +27,7 @@ function entra(nome, o) {
     getUuid: () => nome, getUsername: () => nome, isPlayer: () => true, isAlive: () => p.vivo, isSpectator: () => false, isPassenger: () => false, isSleeping: () => false, isOnFire: () => false, isInLava: () => false, isInWater: () => false, isCreative: () => false,
     onGround: () => p.chao, getAbilities: () => ({ flying: false }), getLastHurtByMob: () => null, getLastHurtByMobTimestamp: () => 0, extinguish() {}, setAirSupply() {}, getMaxAirSupply: () => 300, getBoundingBox: () => ({ inflate: () => 0 }), closeMenu() {},
     getX: () => p.x, getY: () => p.y, getZ: () => p.z, getYaw: () => 0, teleportTo(x, y, z) { p.x = x; p.y = y; p.z = z }, connection: { teleport(x, y, z) { p.x = x; p.y = y; p.z = z } }, getFoodData: () => p.comida,
-    getHealth: () => p.vida, setHealth(v) { p.vida = v }, getMaxHealth: () => 20, give: i => p.kit.push(i.id), tell: t => p.falas.push(String(t)), setStatusMessage() {},
+    getMainHandItem: () => ({ hasTag: () => false }), getHealth: () => p.vida, setHealth(v) { p.vida = v }, getMaxHealth: () => 20, give: i => p.kit.push(i.id), tell: t => p.falas.push(String(t)), setStatusMessage() {},
     getAttribute: id => { const a = attrs[id] = attrs[id] || {}; return { getModifier: u => a[u] || null, removeModifier: u => { delete a[u] }, addTransientModifier: x => { a[x.uuid] = x }, addPermanentModifier: x => { a[x.uuid] = x } } },
     sendData: (c, d) => p.dedo.push(Object.assign({ canal: c }, d)) })
   sv.on[nome] = p
@@ -100,7 +100,7 @@ describe('a classe se escolhe só no ônibus', () => {
     const p = entra('a'); carregou(p); passa(2); escolhe(p, 'medic'); manda(p, CINE, { a: 'fim', modo: 'vista' }); passa(10); const M = s.global.CLASSES.MANUAL, pilha = { n: 2, getId: () => M, shrink(q) { this.n -= q } }, kit = p.kit.length
     p.getInventory = () => ({ getContainerSize: () => 1, getItem: () => pilha.n > 0 ? pilha : { getId: () => 'minecraft:air' } }); const usa = () => s.dispara('ItemEvents.rightClicked', { player: p }, M), pede = (c, x) => { p.dedo.length = 0; manda(p, CLASSES, { a: 'escolher', classe: c, extras: x }); return p.dedo.filter(d => d.canal == CLASSES).pop() }
     usa(); assert.equal(velha(p), 1); assert.equal(pilha.n, 2); passa(30); assert.equal(dano(p), true, 'o manual não protege'); assert.equal(pilha.n, 2); assert.equal(classe(p), 'medic'); assert.equal(onibus(p), 1)
-    assert.equal(pede('medic', 'lucky,critical_eye').texto, 'Nothing changed.'); assert.equal(pede('miner', 'critical_eye,evasive').a, 'erro'); assert.equal(pede('electrician', '').a, 'erro'); assert.equal(pilha.n, 2)
+    assert.equal(pede('medic', 'lucky,critical_eye').texto, 'Nothing changed.'); assert.equal(pede('miner', 'critical_eye,evasive').a, 'erro'); assert.equal(pede('ninja', '').a, 'erro'); assert.equal(pilha.n, 2)
     assert.equal(pede('miner', 'lucky').a, 'feito'); assert.equal(pilha.n, 1); assert.equal(classe(p), 'miner'); assert.equal(p.kit.length, kit); usa(); assert.equal(velha(p), 0, 'ainda não passaram 3 dias'); assert.equal(pede('medic', '').a, 'erro'); assert.equal(pilha.n, 1)
     sv.hora += 72000; p.dedo.length = 0; usa(); assert.equal(velha(p), 1)
   })

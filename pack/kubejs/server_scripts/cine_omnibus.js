@@ -5,8 +5,8 @@
 // Repetir personagem é permitido: os outros só são avisados de quem já o tem.
 // global.cinePersonaje(player) devolve o id escolhido ou ''. server.persistentData.apoc_cine_elegidos: { uuid: 'id|nome' }
 
-// as cinco classes de classes.js. Ex-con, carpenter, electrician e diner cook ainda não têm: aparecem, mas não podem ser escolhidos
-const CELIGE = ['marksman', 'medic', 'miner', 'scavenger', 'athlete']
+// os nove assentos, e cada um é uma classe de classes.js
+const CELIGE = ['marksman', 'medic', 'miner', 'scavenger', 'athlete', 'ex_con', 'carpenter', 'electrician', 'diner_cook']
 CINES.SOLO.bus = 900
 // Quem não tem classe vê o ônibus, sempre: mundo novo, mundo antigo, volta depois de fechar o jogo ou de morrer.
 // Quem já tem (um mundo de antes desta versão) não escolhe de novo. Nenhuma outra tela pergunta a classe.

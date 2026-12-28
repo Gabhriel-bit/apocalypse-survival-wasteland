@@ -18,6 +18,17 @@
   },
   {
     "dimension": [
+      "minecraft:overworld",
+      "lostcities:lostcity"
+    ],
+    "mob": [
+      "mutantszombies:zombie_brute"
+    ],
+    "maxdaycount": 21,
+    "result": "deny"
+  },
+  {
+    "dimension": [
       "minecraft:overworld"
     ],
     "area": "apoc_z0",
