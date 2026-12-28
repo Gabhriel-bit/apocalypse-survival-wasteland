@@ -1,0 +1,50 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 6,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_lata",
+     "weight": 200
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_bebida",
+     "weight": 200
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_cura",
+     "weight": 200
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_golosina",
+     "weight": 150
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_libro",
+     "weight": 100
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_abrigo",
+     "weight": 80
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_mochila",
+     "weight": 40
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_luz",
+     "weight": 30
+    }
+   ]
+  }
+ ]
+}

@@ -48,6 +48,7 @@ EXCECOES = [
     ('personas_vidas_muestra.js', r'.*'),                               # idem; testes/unit/vida_mente.test.js garante que nada dali chega ao jogador
     ('personas_vidas_resto.js', r'.*'),                                 # idem; testes/unit/vida_mente.test.js garante que nada dali chega ao jogador
     ('mapa_jugador.js', r'^\(net\.minecraft\.'),                   # assinatura de método
+    ('veiculos_moto.js', r'^\{cor:"$'),                            # chave do NBT que guarda a cor do quadro da moto
 ]
 
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`"""

@@ -28,7 +28,9 @@ const IDI = {
     'ftbquests', 'ftbultimine', 'guideme', 'gunsmithlib', 'healingsoup', 'hordes', 'immersive_aircraft', 'immersiveengineering', 'ironfurnaces', 'jade', 'jei', 'just_barricades', 'legendarysurvivaloverhaul', 'lrtactical',
     'manure', 'mekanism', 'mekanismtools', 'minecraft', 'mutantmonsters', 'mutantszombies', 'nolandoapocalypse', 'playertrackingcompass', 'radiotowers', 'rationcraft', 'rottencreatures', 'securitycraft', 'shadowmounts', 'simple_hearts',
     'snad', 'sophisticatedbackpacks', 'sophisticatedcore', 'sophisticatedstorage', 'spiritcompanions', 'spookyjams', 'tacz', 'tfmg', 'voidlessframework', 'voidvanguards',
-    'weather2']
+    'weather2',
+    // do próprio pack: o agarrão
+    'apocalypse_agarre']
 }
 
 // o KubeJS recusa texto vazio com exceção, e alguns mods têm (ModernFix): esses ficam como estão

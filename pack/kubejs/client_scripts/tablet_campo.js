@@ -145,7 +145,7 @@ function tbcDesenha(g, x, y) {
   var ato = d.atos[tbcAtual(d)].n
   TBC_MARCAS.forEach(m => { if (ato >= m.ato) aptImg(g, 'tablet_marcas', x + m.x, y + m.y, m.w, m.h, m.u, m.v, 128, 64) })
   aptTxt(g, aptT('tablet.titulo'), x + 18, y + 15, APT_COR.fraco)
-  aptTxtDir(g, aptT(d.horda == 0 ? 'tablet.dia.hoje' : d.horda == 1 ? 'tablet.dia.amanha' : 'tablet.dia', d.dia, d.horda), x + 362, y + 15, d.horda <= 1 ? APT_COR.rojo : APT_COR.osso)
+  aptTxtDir(g, aptT(d.horda < 0 ? 'tablet.dia.sem' : d.horda == 0 ? 'tablet.dia.hoje' : d.horda == 1 ? 'tablet.dia.amanha' : 'tablet.dia', d.dia, d.horda), x + 362, y + 15, d.horda == 0 || d.horda == 1 ? APT_COR.rojo : APT_COR.osso)
   var abas = TBC_ABAS.slice()
   if (global.mapaAbrir) abas.push('map')
   abas.forEach((a, i) => {
