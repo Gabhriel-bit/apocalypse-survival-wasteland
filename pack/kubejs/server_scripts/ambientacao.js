@@ -57,8 +57,8 @@ function lsTextosPorIdioma() {
 ServerEvents.loaded(event => {
   lsTextosPorIdioma()
   // "add" não faz nada se o placar já existe; o "modify" troca o nome em português dos mundos até a 26.12.6.0
-  event.server.runCommandSilent('scoreboard objectives add ' + PREDIOS_OBJ + ' dummy "Cleared buildings"')
-  event.server.runCommandSilent('scoreboard objectives modify ' + PREDIOS_OBJ + ' displayname "Cleared buildings"')
+  event.server.runCommandSilent('scoreboard objectives add ' + PREDIOS_OBJ + ' dummy {"translate":"apocalypse.avisos.cleared_buildings"}')
+  event.server.runCommandSilent('scoreboard objectives modify ' + PREDIOS_OBJ + ' displayname {"translate":"apocalypse.avisos.cleared_buildings"}')
   ambAtualiza(event.server, true)
 })
 

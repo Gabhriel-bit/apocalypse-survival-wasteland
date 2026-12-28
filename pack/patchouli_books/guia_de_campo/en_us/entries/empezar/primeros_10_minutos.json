@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Open the quest book$() from your inventory. The first quest gives you 6 loaves of bread and 16 torches just for reading it.$(li)3. $(l)Crouch whenever you can.$() You make 75% less noise, and they see you from 40% less distance."
+      "text": "$(li)2. $(l)Open the quest book$() from your inventory. The first quest gives you 6 loaves of bread and 16 torches just for reading it.$(li)3. $(l)Crouch whenever you can.$() You make 75%% less noise, and they see you from 40%% less distance."
     },
     {
       "type": "patchouli:text",
@@ -27,11 +27,31 @@
     },
     {
       "type": "patchouli:text",
+      "title": "How to see a recipe",
+      "text": "There's no recipe book here. Open your inventory and type in the box at the bottom right. Click an item to see how it's made.$(br2)Or hover over anything: $(l)R$() shows its recipe, $(l)U$() what it's used for."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Where to get stone",
+      "text": "$(li)$(l)Make a wooden pickaxe first.$() Without one, stone breaks and drops nothing.$(li)$(l)Look along the railway.$() The track bed is stone.$(li)$(l)Look at the houses.$() Many have cobblestone."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What rubble is for",
+      "text": "Building. Use it to plug doors, windows and holes. No recipe takes it.$(li)Blocks need a pickaxe. Piles come up by hand.$(li)Each size stacks only with its own."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(li)3. $(l)Search one house, not five.$() Opening doors and breaking blocks makes noise: a broken block carries 18 blocks.$(br2)$(4)Found a gun? Don't fire it yet. A shot carries 64 blocks.$()"
     },
     {
       "type": "patchouli:text",
       "text": "$(l)Water comes before food$()$(br2)Thirst kills faster than hunger, and raw water makes you sick.$(li)1. $(l)Boil it.$() Put water bottles in a furnace, or over a campfire, to purify them.$(li)2. $(l)Make a Canteen$() as soon as you can. It holds 10 drinks."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Leather from zombies",
+      "text": "The Canteen takes 1 iron ingot and 5 leather. Put Rotten Flesh in a furnace: each piece turns into leather in 10 seconds. Zombies drop it, and old fridges often have some."
     },
     {
       "type": "patchouli:text",
