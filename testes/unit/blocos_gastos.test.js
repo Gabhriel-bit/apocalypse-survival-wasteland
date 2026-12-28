@@ -30,9 +30,6 @@ test('toda textura nossa existe e nada do mod foi copiado', () => {
 test('texturas quadradas, em potência de 2, e auto queimado com 32 pontos por bloco', () => {
   for (const f of fs.readdirSync(`${K}/textures/block/worn`)) { const b = fs.readFileSync(`${K}/textures/block/worn/${f}`), l = b.readUInt32BE(16); assert.equal(l, b.readUInt32BE(20), f); assert.equal(l & (l - 1), 0, f); if (f.startsWith('burnt_')) assert.equal(l, 512, f) }
 })
-test('papel de parede: pelo menos três desenhos, para a mancha não virar estampa', () => {
-  for (const b of ['wallpaper', 'wallpaper_4', 'wallpaper_5']) { const v = lista(Object.values(le(`${D}/${b}.json`).variants)[0]); assert.ok(v.length >= 3, b); assert.equal(new Set(v.map(x => JSON.stringify(modelo(x.model).children))).size, v.length, b) }
-})
 test('o estado mais gasto tem manchas grandes, que se notam a três blocos, e a bolsa tem o mesmo tecido fechada e revistada', () => {
   const primeiro = f => JSON.stringify(modelo(lista(Object.values(le(f).variants)[0])[0].model))
   for (const b of ['toolbox', 'redluggage', 'jar', 'trashcan_2', 'trashcan_3', 'classroomdesk', 'cup', 'classroomchairs', 'parkbenches', 'indoorgarbagebin', 'subwayseats', 'closestool', 'knapsack']) assert.match(primeiro(`${D}/${b}.json`), /worn\/soil/, b)
@@ -46,7 +43,7 @@ test('a armadilha em forma de forno fica igual ao forno apagado que imita', () =
   }
 })
 test('o véu translúcido não vai em paredes inteiras', () => {
-  for (const f of WORN.filter(f => /^(planking|wallpaper|blackandwhite)/.test(f))) assert.ok(!fs.readFileSync(`${K}/models/block/worn/${f}`, 'utf8').includes('translucent'), f)
+  for (const f of WORN.filter(f => /^(planking|blackandwhite)/.test(f))) assert.ok(!fs.readFileSync(`${K}/models/block/worn/${f}`, 'utf8').includes('translucent'), f)
 })
 // as nossas texturas saem sem filtro de linha: dá para ler os pontos direto
 const pontos = f => { const b = fs.readFileSync(f), l = b.readUInt32BE(16), p = []; let i = 8, d = []; while (i < b.length) { const n = b.readUInt32BE(i); if (b.toString('latin1', i + 4, i + 8) === 'IDAT') d.push(b.subarray(i + 8, i + 8 + n)); i += n + 12 } const r = require('zlib').inflateSync(Buffer.concat(d)); for (let y = 0; y < l; y++) for (let x = 0; x < l; x++) { const o = y * (l * 4 + 1) + 1 + x * 4; p.push((.2126 * r[o] + .7152 * r[o + 1] + .0722 * r[o + 2]) / 255) } return p }

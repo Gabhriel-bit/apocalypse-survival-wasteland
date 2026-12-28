@@ -1,1 +1,0 @@
-{"loader":"forge:composite","textures":{"particle":"apocalypse:block/worn/paper_wall_sprig_4"},"children":{"a0":{"parent":"doomsday_decoration:block/wallpaper_5","textures":{"all":"apocalypse:block/worn/paper_wall_sprig_4","particle":"apocalypse:block/worn/paper_wall_sprig_4"}}}}

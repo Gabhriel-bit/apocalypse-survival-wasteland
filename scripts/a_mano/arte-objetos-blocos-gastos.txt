@@ -45,9 +45,6 @@ pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blocks
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/toolbox.json
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/trashcan_2.json
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/trashcan_3.json
-pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/wallpaper.json
-pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/wallpaper_4.json
-pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/wallpaper_5.json
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/washbasin.json
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/washingmachine.json
 pack/resourcepacks/Apocalypse Survival - World/assets/doomsday_decoration/blockstates/wastepaper_1.json
