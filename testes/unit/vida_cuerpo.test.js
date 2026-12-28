@@ -187,3 +187,33 @@ test('una cama nueva y el farol en el punto donde va a vivir: los dos se acuesta
   }
   console.log('el último en acostarse, a los', peor, 'tics')
 })
+test('el primer golpe es un aviso que cancela el daño, y se recuerda igual; también a quien nadie puede herir', () => {
+  for (const id of ['farrow', 'nadine']) for (const fijo of [false, true]) {
+    const { M, j } = listo('escuela', 1), e = M.PS.vivos[id].e, S = M.S.server, antes = M.PS.gente[id].fijo; let cancelo = 0
+    M.PS.gente[id].fijo = fijo; M.dispara('EntityEvents.hurt', { entity: e, server: S, damage: 1, source: { getActual: () => j }, cancel() { cancelo++ } }); M.PS.gente[id].fijo = antes
+    assert.equal(cancelo, 1); assert.ok(M.PS.sabe.recuerda(S, j, id, 'pego'), id + ' fijo ' + fijo); assert.equal(M.MN.trato(M.CU.y[id], j.uuid), 'mal')
+  }
+})
+test('un camino con un salto que no se puede volver a subir solo lo toma quien escapa', () => {
+  const { M } = listo('escuela', 1), camino = (...h) => ({ getNodeCount: () => h.length, getNodePos: i => ({ getY: () => h[i] }) })
+  assert.equal(M.G.cuSalto(camino(73, 74, 72)), true); assert.equal(M.G.cuSalto(camino(73, 74, 73, 72, 71)), false); assert.equal(M.G.cuSalto(camino(72, 73, 74)), false); assert.equal(M.G.cuSalto(camino()), false)
+  const y = M.CU.y.farrow, v = M.PS.vivos.farrow, nav = v.e.getNavigation(), crea = nav.createPath; y.va = null; y.puesto = null
+  const s = { id: 'x@1', x: y.x + 4, y: y.y, z: y.z }; nav.createPath = () => Object.assign(camino(73, 74, 72), { canReach: () => true, c: [], i: 0 })
+  assert.equal(M.G.cuVa(y, s, 'anda'), 'no'); y.va = null; assert.equal(M.G.cuVa(y, s, 'corre'), 'anda'); nav.createPath = crea
+})
+test('quien quedó afuera sin camino a nada vuelve a su sitio, y nunca delante de un jugador', () => {
+  const { M, j } = listo('escuela', 1), y = M.CU.y.farrow, v = M.PS.vivos.farrow, C = y.casa
+  const lejos = () => { v.e.setPos(C.x + 12.5, C.y, C.z + 0.5); y.x = C.x + 12.5; y.z = C.z + 0.5; y.puesto = null; y.alerta = null }
+  lejos(); y.malas = 5; j.setPos(C.x + 10, C.y, C.z); assert.equal(M.G.cuVuelve(y), false, 'con el jugador al lado')
+  j.setPos(C.x + 60, C.y, C.z); y.malas = 4; assert.equal(M.G.cuVuelve(y), false, 'todavía busca'); y.malas = 5; y.alerta = {}; assert.equal(M.G.cuVuelve(y), false, 'asustada'); y.alerta = null
+  assert.equal(M.G.cuVuelve(y), true); assert.deepEqual([v.e.x, v.e.y, v.e.z], [C.x + 0.5, C.y, C.z + 0.5]); assert.equal(y.malas, 0)
+  y.malas = 9; assert.equal(M.G.cuVuelve(y), false, 'ya está en su sitio')
+})
+test('en un mundo de antes, Nadine deja el marcador de afuera y se vuelve a ubicar dentro de la escuela', () => {
+  const fs = require('node:fs'), path = require('node:path'), t = fs.readFileSync(path.join(__dirname, '../../pack/kubejs/server_scripts/historia_mundo.js'), 'utf8'), i = t.indexOf('function hwBase('), f = t.slice(i, t.indexOf('\n}\n', i) + 2)
+  const lee = (guardado, de) => new Function('HW', 'hwLee', 'hwDelLugar', f + '; return hwBase(null, "escuela")')({ base: {} }, () => guardado ? JSON.stringify(guardado) : '', () => de)
+  const de = [['m:tazas', { en: [1, 1, 1] }], ['p:nadine:1', { en: [41, 2, 5] }], ['p:farrow:0', { busca: [] }]], g = { '@lote': [0, 0, 0, 0], 'm:tazas': [1, 1, 1, 2], 'p:nadine:1': [9, 9, 9, 2], 'p:farrow:0': [5, 5, 5, 2] }
+  assert.deepEqual(Object.keys(lee(g, de)), ['@lote', 'm:tazas', 'p:farrow:0']); assert.ok(lee({ ...g, 'p:nadine:1': [41, 2, 5] }, de)['p:nadine:1'], 'ya ubicada, no se toca')
+  assert.ok(lee({ ...g, '@lote': null }, de)['p:nadine:1'], 'sin la escuela no hay dónde'); assert.equal(lee(null, de), null)
+  const l = fs.readFileSync(path.join(__dirname, '../../pack/kubejs/server_scripts/historia_lugares.js'), 'utf8'); assert.match(l, /id: 'nadine'.*lugar: 'escuela', en: \[41, 2, 5\]/)
+})
