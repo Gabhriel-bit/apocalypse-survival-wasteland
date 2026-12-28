@@ -29,11 +29,11 @@
     {
       "type": "patchouli:text",
       "title": "O que eles farejam",
-      "text": "Com menos de 50% de vida você deixa um rastro de sangue, e eles sentem a 14 blocos. Primeiro se cure, depois ande."
+      "text": "Com menos de 50%% de vida você deixa um rastro de sangue, e eles sentem a 14 blocos. Primeiro se cure, depois ande."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Como usar a seu favor$()$(li)1. $(l)Agache.$() Você faz 75% menos barulho, e eles te veem a uma distância 40% menor.$(li)2. $(l)Jogue alguma coisa.$() Lance um item longe de você e eles vão olhar aquilo."
+      "text": "$(l)Como usar a seu favor$()$(li)1. $(l)Agache.$() Você faz 75%% menos barulho, e eles te veem a uma distância 40%% menor.$(li)2. $(l)Jogue alguma coisa.$() Lance um item longe de você e eles vão olhar aquilo."
     },
     {
       "type": "patchouli:text",

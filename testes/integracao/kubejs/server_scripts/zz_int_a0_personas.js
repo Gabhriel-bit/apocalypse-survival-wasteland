@@ -65,6 +65,25 @@ intSuite('personas', c => [
   [80, () => { c.igual('sin nadie cerca no hay cuerpos', Object.keys(PS.vivos).length, 0) }],
   [0, () => { var m = PS.mide; PS.mide = null; c.ok('cuesta poco por tick', m.t / m.n < 800, Math.round(m.t / m.n) + ' us de media, ' + Math.round(m.max) + ' de máximo, ' + m.n + ' ticks'); ipDevuelve(c) }]
 ])
+// Eli murió el día 0 a 75 bloques de alguien que no lo conocía, y Toby contestaba de espaldas. Con un infectado y un cuerpo de verdad
+function ipPegaZumbi(c) { var e = PS.vivos.dace.e, z = c.level.createEntity('minecraft:zombie'); z.setPos(e.x + 1, e.y, e.z); e.invulnerableTime = 0; e.attack(z.damageSources().mobAttack(z), 90) }
+function ipDeFrente(e, p) { var g = Math.atan2(Number(p.z) - Number(e.z), Number(p.x) - Number(e.x)) * 57.29578 - 90; return [Number(e.getYaw()), Number(e.getYHeadRot())].map(y => { var d = Math.abs((g - y) % 360); return Math.round(d > 180 ? 360 - d : d) }) }
+intSuite('personas_a_salvo', c => [
+  [0, () => { ipCasa(c); intDia(c.server, 1, 3000) }],
+  [40, () => { ipLimpio(c); ipFinge(c); c.v.a = intBot(c.server, 'ipana', IPX + 14, IPY, IPZ + 14) }],
+  [60, () => { c.ok('Dace está', !!PS.vivos.dace); intLeva(c.v.a, IPX + 95, IPY, IPZ) }],
+  [5, () => { var v = PS.vivos.dace, d = Math.sqrt(Number(v.e.distanceToEntitySqr(c.v.a))); c.ok('el jugador está a más de 60 bloques', d > 60 && d < 100, d); c.v.vida = Number(v.e.getHealth()); ipPegaZumbi(c) }],
+  [30, () => { var v = PS.vivos.dace; c.ok('lejos, un infectado no lo mata', !!v && v.e.isAlive() && !PS.dato(c.server, 'dace').m); if (v) c.igual('ni lo lastima', Number(v.e.getHealth()), c.v.vida) }],
+  // de espaldas: primero gira, después contesta, y se queda mirando
+  [0, () => { var e = PS.vivos.odell.e; PS.vivos.odell.habla = null; intLeva(c.v.a, Number(e.x), Number(e.y), Number(e.z) - 3) }],
+  [3, () => { var e = PS.vivos.odell.e, u = String(c.v.a.uuid), p = PS.dato(c.server, 'odell').p; e.getNavigation().stop(); psGiro(e, 0); c.v.n = p && p[u] ? p[u].n : 0; PS.llama(c.server, c.v.a, 'odell', false); p = PS.dato(c.server, 'odell').p; c.igual('de espaldas todavía no contesta', p && p[u] ? p[u].n : 0, c.v.n) }],
+  [14, () => { var g = ipDeFrente(PS.vivos.odell.e, c.v.a); c.igual('ya contestó', PS.dato(c.server, 'odell').p[String(c.v.a.uuid)].n, c.v.n + 1); c.ok('de frente', g[0] < 15 && g[1] < 15, g.join(' y ')) }],
+  [70, () => { var g = ipDeFrente(PS.vivos.odell.e, c.v.a); c.ok('y sigue mirándolo', g[0] < 15 && g[1] < 15, g.join(' y ')) }],
+  // con alguien cerca que lo ve, el peligro es el de siempre
+  [0, () => { var e = PS.vivos.dace.e; intLeva(c.v.a, Number(e.x) + 4, Number(e.y), Number(e.z)) }],
+  [5, () => { ipPegaZumbi(c) }],
+  [40, () => { c.ok('cerca y a la vista, muere', PS.dato(c.server, 'dace').m > 0); c.igual('por los infectados', PS.dato(c.server, 'dace').por, 'muertos'); ipDevuelve(c) }]
+])
 // En el mundo de verdad de esta semilla: dónde cae cada persona. Ninguna en un punto vacío
 intSuite('personas_mundo', c => {
   var pasos = [[0, () => { c.v.t = 0; PS.finge = null; PS.d = {}; intDia(c.server, 1, 3000); c.v.p = intBot(c.server, 'ipmira', 0, 200, 0); c.v.p.setGameMode('spectator') }]], i
