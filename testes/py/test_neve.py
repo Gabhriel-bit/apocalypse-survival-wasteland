@@ -98,5 +98,13 @@ class Neve(unittest.TestCase):
                 self.assertEqual({b for q in nos(desce) for b in q.get('blocks', [])}, ETIQUETA); self.assertEqual({tuple(q['offset']) for q in nos(eu) if 'offset' in q}, {(0, -1, 0)})
 
 
+    def test_lados_nao_ficam_no_plano_do_bloco_de_baixo(self):
+        """dois desenhos no mesmo plano piscam: a neve do entulho sai um pouco para fora, a saia da neve alta entra um pouco"""
+        plano = lambda e, f: {'north': e['from'][2], 'south': e['to'][2], 'west': e['from'][0], 'east': e['to'][0]}[f]
+        for m in ('monte_medio', 'monte_alto', 'saia'):
+            for e in le(os.path.join(N.MOD, m + '.json'))['elements']:
+                for f in set(e['faces']) & set(N.LADOS): self.assertGreater(min(plano(e, f) % 4, 4 - plano(e, f) % 4), .04, (m, f))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -54,13 +54,14 @@ def modelo(n, caixas, textura=NEVE, rala=False, para=(0, 0)):
     for c in caixas:
         (x, y, z), (X, Y, Z), F = c[:3]; t = '#' + str(T.index(c[3] if len(c) > 3 else textura)); h = min(16, Y - y)
         uv = {'up': [x, z, X, Z], 'north': [16 - X, 16 - h, 16 - x, 16], 'south': [x, 16 - h, X, 16], 'west': [z, 16 - h, Z, 16], 'east': [16 - Z, 16 - h, 16 - z, 16]}
-        a, b = para[0] * 16, para[1] * 16; E.append({'from': [x + a, y, z + b], 'to': [X + a, Y, Z + b], 'faces': {f: {'uv': uv[f], 'texture': t} for f in F}})
+        uv = {k: [round(min(16, max(0, q)), 3) for q in v] for k, v in uv.items()}; a, b = para[0] * 16, para[1] * 16; E.append({'from': [x + a, y, z + b], 'to': [X + a, Y, Z + b], 'faces': {f: {'uv': uv[f], 'texture': t} for f in F}})
     d = {'loader': 'fusion:model', 'type': 'base', 'parent': 'minecraft:block/block', 'textures': {'particle': NEVE, **{str(i): t for i, t in enumerate(T)}}, 'elements': E}
     if rala: d['render_type'] = 'minecraft:cutout'
     grava(os.path.join(MOD, n + '.json'), d)
 
 
 LADOS = ('north', 'south', 'west', 'east')
+FOLGA = .05
 QUAD = {(0, 0): 'no', (8, 0): 'ne', (0, 8): 'so', (8, 8): 'se'}
 
 
@@ -89,8 +90,10 @@ def quartos(facing, shape):
 
 
 def monte(lo, hi):
-    """neve amontoada entre os pedaços: um piso e dois montes, mais baixos que as pedras. Poucas caras: numa rua há centenas"""
-    m = (lo + hi) / 2; return [((x, b - 16, z), (X, y - 16, Z), ('up', *LADOS)) for x, z, X, Z, b, y in ((0, 0, 16, 16, 0, lo), (4, 0, 12, 8, lo, hi), (0, 8, 8, 16, lo, m))]
+    """neve amontoada entre os pedaços: um piso e dois montes, mais baixos que as pedras. Poucas caras: numa rua há centenas.
+    Os lados saem FOLGA para fora: no mesmo plano dos lados do entulho, os dois desenhos piscavam. O topo do piso fica na medida para não cruzar com o do vizinho"""
+    m, e = (lo + hi) / 2, FOLGA; return [((0, lo - 16, 0), (16, lo - 16, 16), ('up',)), ((-e, -16, -e), (16 + e, lo - 16, 16 + e), LADOS)] \
+        + [((x - e, b - 16, z - e), (X + e, y - 16, Z + e), ('up', *LADOS)) for x, z, X, Z, b, y in ((4, 0, 12, 8, lo, hi), (0, 8, 8, 16, lo, m))]
 
 
 # ---------------------------------------------------------------- texturas próprias
@@ -160,8 +163,8 @@ def main():
     for n in (1, 2, 3):
         modelo(f'laje_{n}', degrau((), n)); [modelo(f'{nome(q)}_{n}', degrau(q, n)) for q in formas]
         grava(os.path.join(REGRA, f'neve_baixa_{n}.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': str(n)}}], 'default_model_overrides': [{'model': 'apocalypse:block/snow/' + (m if m.startswith('monte') else f'{m}_{n}'), 'conditions': [c]} for m, c in regra], 'append_models': [lado(f, n) for f in PASSO]})
-    # neve alta: o desenho do jogo fica e a saia fecha o vão até a superfície
-    modelo('saia', [((0, -8, 0), (16, 0, 16), LADOS)]); grava(os.path.join(REGRA, 'neve_alta.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': [str(n) for n in range(4, 8)]}}], 'append_models': [{'model': 'apocalypse:block/snow/saia', 'conditions': [{'type': 'or', 'predicates': [c for _, c in regra]}]}]})
+    # neve alta: o desenho do jogo fica e a saia fecha o vão até a superfície, um pouco para dentro para não piscar com o lado da escada ou do entulho
+    modelo('saia', [((FOLGA, -12, FOLGA), (16 - FOLGA, 0, 16 - FOLGA), LADOS)]); grava(os.path.join(REGRA, 'neve_alta.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': [str(n) for n in range(4, 8)]}}], 'append_models': [{'model': 'apocalypse:block/snow/saia', 'conditions': [{'type': 'or', 'predicates': [c for _, c in regra]}]}]})
 
     camada = lambda m, *c: [{'model': 'apocalypse:block/snow/' + m, 'conditions': [{'type': 'and', 'predicates': [perto, *c]}]}]
     # a neve de oeste e a de leste sempre se estendem; a de norte e a de sul, só se as outras duas faltam. Assim nunca há mais de duas camadas
