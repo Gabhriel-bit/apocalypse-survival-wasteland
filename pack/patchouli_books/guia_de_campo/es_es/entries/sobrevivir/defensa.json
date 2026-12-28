@@ -20,7 +20,7 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Bolsas de arena y alambre",
+      "title": "Bolsas y alambre",
       "text": "Cuánto aguanta cada cosa a un solo zombi:$(li)$(l)Caballo de frisa:$() 3 minutos.$(li)$(l)Muro de bolsas de arena:$() casi 3 minutos.$(li)$(l)Barrera Hesco:$() 15 minutos."
     },
     {
