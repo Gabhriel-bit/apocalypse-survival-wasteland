@@ -23,7 +23,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Get something in your hands$()$(li)1. $(l)Get wood$() and craft a crafting table.$(li)2. $(l)Make a stone axe and a stone pickaxe.$() With an axe, cutting one log brings the whole tree down."
+      "text": "$(l)Get something in your hands$()$(li)1. $(l)Get wood$() and craft a crafting table.$(li)2. $(l)Make a Chipped Firewood Axe and a Rusty Pickaxe,$() with cobblestone. With an axe, cutting one log brings the whole tree down."
     },
     {
       "type": "patchouli:text",
@@ -33,7 +33,7 @@
     {
       "type": "patchouli:text",
       "title": "Where to get stone",
-      "text": "$(li)$(l)By hand:$() rubble piles. See the next page.$(li)$(l)With a wooden pickaxe:$() the railway bed and the walls of many houses. Without one, stone breaks and drops nothing."
+      "text": "$(li)$(l)By hand:$() rubble piles. See the next page.$(li)$(l)With a Worn Brick Hammer,$() made of planks: the railway bed and the walls of many houses. Without one, stone breaks and drops nothing."
     },
     {
       "type": "patchouli:text",
