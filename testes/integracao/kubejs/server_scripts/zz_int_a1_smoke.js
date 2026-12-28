@@ -2,6 +2,7 @@
 // SÓ NO SERVIDOR DE TESTE. R1 Smoke Off Route 9 por todas sus salidas, sobre una casa y una parada de mentira.
 function ismPrepara(c, quien) {
   ipCasa(c); ipLimpio(c); PS.fingeHorda = false
+  c.v.hb = hwLee(c.server, 'b:parada')
   c.v.hl = global.histLugar; global.histLugar = (s, id) => id == 'parada' ? { x: IPX + 26, z: IPZ + 26, hay: true, zf: IPZ + 30 } : c.v.hl(s, id)
   PS.finge = q => q == 'casa' ? { id: 'casa', x: IPX, z: IPZ } : null
   c.v.lug = { odell: [PS.gente.odell.lugar], ruth: [PS.gente.ruth.lugar], dace: [PS.gente.dace.lugar] }; PS.gente.odell.lugar = []; PS.gente.dace.lugar = []; PS.gente.ruth.lugar = ['casa']
@@ -13,7 +14,8 @@ function ismPrepara(c, quien) {
 }
 function ismCero(c) { hwPD(c.server).remove('m'); delete HW.mem.m }
 function ismOlvida(c, p) { var x = hwCtx(p); ['j:' + x.uuid, 'g:' + x.g].forEach(k => { hwPD(c.server).remove(k); delete HW.mem[k] }) }
-function ismFin(c, nombres) { global.histLugar = c.v.hl; ipDevuelve(c); nombres.forEach(n => intSai(c.server, n)); ismCero(c) }
+// la historia puede haber puesto sus marcas en la parada de mentira: vuelve lo que había, para que la de verdad se busque después
+function ismFin(c, nombres) { global.histLugar = c.v.hl; if (c.v.hb === '') hwPD(c.server).remove('b:parada'); else if (c.v.hb) hwGuarda(c.server, 'b:parada', c.v.hb); delete HW.base.parada; ipDevuelve(c); nombres.forEach(n => intSai(c.server, n)); ismCero(c) }
 function ismHabla(c, p, id, agachado) { PS.habla(c.server, p, id, !!agachado); var v = PS.vivos[id]; if (v && v.habla) v.habla.t0 -= 100 }
 // un reinicio: se olvida lo que estaba en memoria. Las dos juntas, porque cada ctx guarda la memoria con la que nació
 function ismReinicia() { HW.mem = {}; HW.ctx = {} }
