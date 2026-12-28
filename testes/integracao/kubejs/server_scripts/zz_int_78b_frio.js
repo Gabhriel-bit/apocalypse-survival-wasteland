@@ -26,7 +26,7 @@ intSuite('frio', c => {
   }
   var diz = r => r.em < 0 ? 'nunca (mínimo ' + um(r.min) + ')' : um(r.em) + ' s'
   p.push([0, () => {
-    v.peso = Number(FRI_Conf.wetMultiplier); c.igual('estar molhado esfria 5 graus', v.peso, -5); v.r = {}
+    v.peso = Number(FRI_Conf.wetMultiplier); c.igual('estar molhado esfria 5 graus', v.peso, -5); v.r = {}; v.a = {}
     intPlataforma(c.server, FRI.X, FRI.Y, FRI.Z, 7); cmd('fill ' + (FRI.X - 7) + ' ' + (FRI.Y + 13) + ' ' + (FRI.Z - 7) + ' ' + (FRI.X + 7) + ' ' + (FRI.Y + 100) + ' ' + (FRI.Z + 7) + ' air')
     cmd('fillbiome ' + (FRI.X - 8) + ' ' + (FRI.Y - 4) + ' ' + (FRI.Z - 8) + ' ' + (FRI.X + 8) + ' ' + (FRI.Y + 16) + ' ' + (FRI.Z + 8) + ' minecraft:plains')
     cmd('weather clear 100000'); intBot(c.server, 'frio', FRI.X, FRI.Y, FRI.Z)
@@ -35,15 +35,17 @@ intSuite('frio', c => {
     p.push([5, () => { cmd('time set ' + e[1]) }])
     p.push([5, () => { cmd('season set ' + e[0]); ['head helmet', 'chest chestplate', 'legs leggings', 'feet boots'].forEach(s => { s = s.split(' '); cmd('item replace entity frio armor.' + s[0] + ' with ' + (e[2] ? 'minecraft:' + e[2] + '_' + s[1] : 'air')) }) }])
     p.push([20, () => {
-      var a = mede(e[3], -10), n = mede(e[3], -5); FRI_Conf.wetMultiplier = v.peso; v.r[e.join(' ')] = n
+      var a = mede(e[3], -10), n = mede(e[3], -5); FRI_Conf.wetMultiplier = v.peso; v.r[e.join(' ')] = n; v.a[e.join(' ')] = a
       console.info('[FRIO] ' + e[0] + ' | ' + (e[1] == 6000 ? 'meio-dia' : 'meia-noite') + ' | ' + (e[2] || 'sem abrigo') + ' | ' + e[3] + ' | seco ' + um(n.seco) + ' | com -10: ' + diz(a) + ' | com -5: ' + diz(n) + ' | molhado ' + n.molhado)
       if (e[3] == 'chuva') c.ok('molha: ' + e.join(' '), n.molhado > 200 || n.em >= 0, n.molhado)
     }])
   })
   p.push([1, () => {
     ;['early_spring 6000  chuva', 'early_spring 18000  chuva', 'mid_spring 18000  chuva'].forEach(k => c.ok('na primavera a chuva não congela: ' + k, v.r[k].em < 0, diz(v.r[k])))
-    c.ok('o inverno continua perigoso: meia-noite sem abrigo', v.r['mid_winter 18000  seco'].em >= 0 || v.r['mid_winter 18000  seco'].seco < FRI.CONGELA, diz(v.r['mid_winter 18000  seco']))
-    c.ok('no inverno sair da água congela', v.r['mid_winter 6000  agua'].em >= 0, diz(v.r['mid_winter 6000  agua']))
+    // o frio seco do inverno não depende deste valor (quanto falta para congelar: suíte frio_inverno), e sair da água continua esfriando
+    var seco = 'mid_winter 18000  seco', agua = 'mid_winter 6000  agua'
+    c.igual('o inverno seco não muda', um(v.r[seco].min), um(v.a[seco].min))
+    c.ok('sair da água no inverno esfria, menos que antes', v.r[agua].min < v.r[agua].seco - 1 && v.r[agua].min > v.a[agua].min, um(v.a[agua].min) + ' -> ' + um(v.r[agua].min) + ', seco ' + um(v.r[agua].seco))
     intSai(c.server, 'frio'); cmd('forceload remove ' + (FRI.X - 7) + ' ' + (FRI.Z - 7) + ' ' + (FRI.X + 7) + ' ' + (FRI.Z + 7)); cmd('season set early_spring'); cmd('weather clear'); cmd('time set 1000')
   }])
   return p
