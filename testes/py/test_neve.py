@@ -42,7 +42,7 @@ class Neve(unittest.TestCase):
     def test_onde_a_neve_pousa_o_desenho_desce(self):
         """bloco na etiqueta e sem regra deixaria a neve flutuando; regra sem etiqueta nunca seria usada"""
         for n in ('neve_baixa_1', 'neve_baixa_2', 'neve_baixa_3', 'neve_alta'):
-            self.assertEqual({b for q in nos(REGRAS[n]) for b in q.get('blocks', [])}, ETIQUETA, n)
+            self.assertEqual({b for q in nos(REGRAS[n].get('default_model_overrides', REGRAS[n].get('append_models'))) for b in q.get('blocks', [])}, ETIQUETA, n)
 
     def test_todas_as_camadas_tem_regra(self):
         c = []
@@ -85,8 +85,17 @@ class Neve(unittest.TestCase):
                 (x, z), _ = N.ESTENDE[f]
                 if (-x, -z) not in neve: continue
                 if any((o[0] - x, o[2] - z) in neve for q in nos(m) if q.get('type') == 'not' for o in q['predicate']['offsets']): continue
-                e = le(os.path.join(N.MOD, f'estende_{f}.json'))['elements'][0]; self.assertEqual((e['from'][0], e['from'][2]), (16 * x, 16 * z)); self.assertEqual(e['faces']['up']['uv'], [0, 0, 16, 16]); alt.append(e['to'][1])
+                e = le(os.path.join(N.MOD, f'estende_{f}.json'))['elements'][0]; self.assertLess(2 - e['to'][1], .02); self.assertEqual((e['from'][0], e['from'][2]), (16 * x, 16 * z)); self.assertEqual(e['faces']['up']['uv'], [0, 0, 16, 16]); alt.append(e['to'][1])
             self.assertEqual(len(alt), len(set(alt))); self.assertLessEqual(len(alt), 2); self.assertEqual(bool(alt), bool(neve))
+
+    def test_neve_ao_lado_de_neve_que_desceu_mostra_o_lado(self):
+        """o jogo tira a face entre duas neves; sem estas o jogador vê através do chão"""
+        for n in (1, 2, 3):
+            L = REGRAS[f'neve_baixa_{n}']['append_models']; self.assertEqual(len(L), 4)
+            for m in L:
+                f = m['model'].split('_')[-2]; e = le(os.path.join(N.MOD, f'lado_{f}_{n}.json'))['elements'][0]; self.assertEqual((list(e['faces']), e['to'][1]), ([f], 2 * n)); self.assertNotIn('cullface', e['faces'][f])
+                viz, desce, eu = m['conditions'][0]['predicates']; x, z = N.FRENTE[f]; self.assertEqual(viz['offset'], [x, 0, z]); self.assertEqual({tuple(q['offset']) for q in nos(desce) if 'offset' in q}, {(x, -1, z)})
+                self.assertEqual({b for q in nos(desce) for b in q.get('blocks', [])}, ETIQUETA); self.assertEqual({tuple(q['offset']) for q in nos(eu) if 'offset' in q}, {(0, -1, 0)})
 
 
 if __name__ == '__main__':

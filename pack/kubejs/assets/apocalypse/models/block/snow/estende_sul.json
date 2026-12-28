@@ -1,1 +1,1 @@
-{"loader":"fusion:model","type":"base","parent":"minecraft:block/block","textures":{"particle":"minecraft:block/snow","0":"apocalypse:block/snow/rala"},"elements":[{"from":[0,0,16],"to":[16,2,32],"faces":{"up":{"uv":[0,0,16,16],"texture":"#0"}}}],"render_type":"minecraft:cutout"}
+{"loader":"fusion:model","type":"base","parent":"minecraft:block/block","textures":{"particle":"minecraft:block/snow","0":"minecraft:block/snow"},"elements":[{"from":[0,0,16],"to":[16,2,32],"faces":{"up":{"uv":[0,0,16,16],"texture":"#0"}}}]}

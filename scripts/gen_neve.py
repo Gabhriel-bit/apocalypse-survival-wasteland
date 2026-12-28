@@ -5,7 +5,7 @@ Uso:  python scripts/gen_neve.py --vanilla CLIENTE_1.20.1.jar      (Pillow e num
 A neve do jogo só pousa em cima de um bloco de face inteira e numa casa vazia. São dois casos, sem nenhum bloco novo:
 1. Laje, escada e entulho alto têm a casa de cima vazia. A etiqueta snow_layer_can_survive_on deixa a neve do próprio jogo pousar ali;
    ela cai, se acumula e derrete como sempre. O Fusion (já está no pack) só abaixa o desenho até a superfície de verdade.
-2. Papel, folha seca, mancha, mato e entulho baixo ocupam a casa. Quando há neve ao lado, é ela que estende uma camada rala por cima.
+2. Papel, folha seca, mancha, mato e entulho baixo ocupam a casa. Quando há neve ao lado, é ela que estende uma camada por cima.
    É só desenho: nenhum bloco muda, e some quando a neve do lado derrete. Quem desenha é a neve, e não o mato, por causa da luz: o shader
    escolhe a luz pelo bloco dono do desenho, e neve desenhada pelo mato sai com luz de folha, bem mais clara que a neve ao redor.
    Só onde a neve encosta apenas na diagonal ou em outra altura o próprio bloco desenha a camada, com a textura escurecida para compensar.
@@ -37,10 +37,10 @@ livre = lambda x=0, z=0: {'type': 'match_block', 'blocks': AR, 'offset': [x, 1, 
 
 
 nao = lambda c: {'type': 'not', 'predicate': c}
-# para onde a neve se estende e a que altura; alturas diferentes para duas camadas na mesma casa não piscarem
-ESTENDE = {'leste': ((1, 0), 2), 'oeste': ((-1, 0), 1.9), 'sul': ((0, 1), 2), 'norte': ((0, -1), 1.9)}
-# luz da textura: desenhada pela neve; pelo entulho e pelos papéis; pelo mato, que o shader clareia
-RALA = {'': 1, '_piso': .975, '_mato': .87}
+# para onde a neve se estende e a que altura: rente à neve do lado, senão aparece um risco escuro na emenda; o centésimo evita que duas camadas pisquem
+ESTENDE = {'leste': ((1, 0), 2), 'oeste': ((-1, 0), 1.99), 'sul': ((0, 1), 2), 'norte': ((0, -1), 1.99)}
+# luz da textura quando quem desenha é o entulho ou o papel, e quando é o mato, que o shader clareia
+RALA = {'_piso': .975, '_mato': .87}
 
 
 def grava(p, d):
@@ -78,7 +78,7 @@ def degrau(alto, n):
 
 
 # frente de cada direção e o seu lado esquerdo; o jogo chama de outer_left o canto da frente à esquerda
-FRENTE = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
+PASSO = FRENTE = {'north': (0, -1), 'east': (1, 0), 'south': (0, 1), 'west': (-1, 0)}
 
 
 def quartos(facing, shape):
@@ -139,7 +139,7 @@ def main():
 
     for n, luz in RALA.items(): neve_rala('rala' + n, 6, .03, luz)
     arbusto(); rala = lambda n: 'apocalypse:block/snow/rala' + n
-    for f, (d, alto) in ESTENDE.items(): modelo('estende_' + f, [((0, 0, 0), (16, alto, 16), ('up',), rala(''))], rala=True, para=d)
+    for f, (d, alto) in ESTENDE.items(): modelo('estende_' + f, [((0, 0, 0), (16, alto, 16), ('up',))], para=d)
     for n in ('piso', 'mato'): modelo(n, [((0, 0, 0), (16, 2, 16), ('up',), rala('_' + n))], rala=True)
     modelo('trilho', [((0, 0, 0), (16, .8, 16), ('up', *LADOS), rala('_piso'))], rala=True)
     grava(os.path.join(MOD, 'arbusto.json'), {'parent': 'minecraft:block/cross', 'render_type': 'minecraft:cutout', 'textures': {'cross': 'apocalypse:block/snow/snowy_dead_bush'}})
@@ -148,13 +148,18 @@ def main():
     for f in FRENTE:
         for s in ('straight', 'outer_left', 'outer_right', 'inner_left', 'inner_right'): formas.setdefault(quartos(f, s), []).append((f, s))
     nome = lambda q: 'escada_' + '_'.join(sorted(QUAD[i] for i in q))
-    baixo = lambda blocos, **p: {'type': 'match_state', 'ignore_missing': True, 'blocks': blocos, 'properties': p, 'offset': [0, -1, 0]}
+    baixo = lambda blocos, em=(0, 0), **p: {'type': 'match_state', 'ignore_missing': True, 'blocks': blocos, 'properties': p, 'offset': [em[0], -1, em[1]]}
     regra = [('laje', baixo(lajes, type='bottom'))] + [(nome(q), {'type': 'or', 'predicates': [baixo(escadas, half='bottom', facing=f, shape=s) for f, s in L]}) for q, L in formas.items()]
     for b, (n, lo, hi) in MONTES.items():
         modelo(n, monte(lo, hi)); regra.append((n, {'type': 'match_block', 'blocks': [b], 'offset': [0, -1, 0]}))
+    # o jogo não desenha o lado da neve que encosta em outra neve; se a do lado desceu para uma laje ou para o entulho, ali se via através do chão
+    desce = lambda x=0, z=0: {'type': 'or', 'predicates': [baixo(lajes, (x, z), type='bottom'), baixo(escadas, (x, z), half='bottom'), {'type': 'match_block', 'blocks': [*MONTES], 'offset': [x, -1, z]}]}
+    def lado(f, n):
+        x, z = PASSO[f]; modelo(f'lado_{f}_{n}', [((0, 0, 0), (16, 2 * n, 16), (f,))])
+        return {'model': f'apocalypse:block/snow/lado_{f}_{n}', 'conditions': [{'type': 'and', 'predicates': [{'type': 'match_block', 'blocks': ['minecraft:snow'], 'offset': [x, 0, z]}, desce(x, z), nao(desce())]}]}
     for n in (1, 2, 3):
         modelo(f'laje_{n}', degrau((), n)); [modelo(f'{nome(q)}_{n}', degrau(q, n)) for q in formas]
-        grava(os.path.join(REGRA, f'neve_baixa_{n}.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': str(n)}}], 'default_model_overrides': [{'model': 'apocalypse:block/snow/' + (m if m.startswith('monte') else f'{m}_{n}'), 'conditions': [c]} for m, c in regra]})
+        grava(os.path.join(REGRA, f'neve_baixa_{n}.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': str(n)}}], 'default_model_overrides': [{'model': 'apocalypse:block/snow/' + (m if m.startswith('monte') else f'{m}_{n}'), 'conditions': [c]} for m, c in regra], 'append_models': [lado(f, n) for f in PASSO]})
     # neve alta: o desenho do jogo fica e a saia fecha o vão até a superfície
     modelo('saia', [((0, -8, 0), (16, 0, 16), LADOS)]); grava(os.path.join(REGRA, 'neve_alta.json'), {'targets': [{'block': 'minecraft:snow', 'properties': {'layers': [str(n) for n in range(4, 8)]}}], 'append_models': [{'model': 'apocalypse:block/snow/saia', 'conditions': [{'type': 'or', 'predicates': [c for _, c in regra]}]}]})
 
