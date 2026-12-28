@@ -9,7 +9,10 @@ intSuite('predio', c => {
   var toca = () => { IP.disse = []; var p = c.v.p; p.gameMode.useItemOn(p, L, p.getMainHandItem(), IP_Mao.MAIN_HAND, new IP_Toque(new IP_Vec3(alvo[0] + 0.5, y + 0.5, alvo[1] + 0.5), IP_Dir.UP, new INT_BlockPos(alvo[0], y, alvo[1]), false)) }
   var notas = () => (mjsLee(c.v.p).cambios || []).filter(q => q[0] == 'safe'), raiz = () => { var x = alvo[0] >> 4, z = alvo[1] >> 4, m = info.getChunkInfo(x, z).getMultiBuildingInfo(); return m ? [x - m.offsetX(), z - m.offsetZ()] : [x, z] }
   var mata = () => { var e = L.createEntity('minecraft:zombie'); e.setPosition(alvo[0] + 0.5, y + 1, alvo[1] + 0.5); e.setNoAi(true); e.getTags().add('_ls_/minecraft:overworld/' + raiz()[0] + '/' + raiz()[1]); e.spawn(); e.attack(L.damageSources().playerAttack(c.v.p), 5000) }
+  var espera = 0
   return [
+    // o mapa só anota depois que o vale está pronto (mapa_cambios.js): num mundo novo leva uns quatro minutos
+    [20, () => { if ((!VD.r || VD.C || VD.falta) && ++espera < 400) c.i-- }],
     [0, () => {
       intDia(S, 0, 1000)
       ;(k ? k.m : []).forEach(m => { if (alvo != null || m[3] != 'hotel') return
