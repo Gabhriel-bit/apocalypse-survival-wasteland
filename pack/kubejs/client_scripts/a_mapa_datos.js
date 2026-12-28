@@ -92,6 +92,12 @@ function mdHueco(p, w, h, d, cajas, dentro) {
     if (v < m) { m = v; b = [o[0], o[1] + h / 2] }
   }); return b
 }
+// Un dibujo de lado l que cae sobre algo escrito se corre lo menos posible, hasta dos veces su tamaño. Si no hay sitio, se queda donde va
+function mdCorre(p, l, cajas, dentro) {
+  var libre = (x, y) => dentro(x, y) && !cajas.some(r => x - l / 2 < r[0] + r[2] && x + l / 2 > r[0] && y - l / 2 < r[1] + r[3] && y + l / 2 > r[1]), d, i, o; if (libre(p[0], p[1])) return p
+  for (d = 1; d <= 8; d++) for (i = 0; i < 8; i++) { o = [[0, -1], [0, 1], [1, 0], [-1, 0], [1, -1], [-1, -1], [1, 1], [-1, 1]][i]; if (libre(p[0] + o[0] * d * l / 4, p[1] + o[1] * d * l / 4)) return [p[0] + o[0] * d * l / 4, p[1] + o[1] * d * l / 4] }
+  return p
+}
 // Dónde va cada nombre del plano de Larkin, sin pisar un rótulo, un ícono, una nota ni otro nombre. Todo en medidas de la hoja.
 // k: el pueblo; o: su centro en la hoja; K: hoja por bloque; h: alto de una línea; cajas: lo que ya está impreso, [x, y, w, h]
 // calles: [ancho, de oeste a este, bloque]. Van a la izquierda del pueblo o arriba y giradas; si ahí no entran, del otro lado. edificios: [ancho, x, z, alto]. El que no entra no se dibuja

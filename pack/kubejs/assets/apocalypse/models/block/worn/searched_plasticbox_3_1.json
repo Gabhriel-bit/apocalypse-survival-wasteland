@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/worn/crate_blue_1"},"transform":{"origin":"corner","translation":[0.2,0.0,0.22],"scale":[0.6,0.64,0.56]},"children":{"a0":{"parent":"apocalypse:block/searched/plasticbox_3","textures":{"azul":"apocalypse:block/worn/crate_blue_1_piece"}}}}

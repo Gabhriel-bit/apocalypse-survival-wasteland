@@ -4,7 +4,7 @@
 // jogo, a figura ficava invisível depois de recarregar os recursos (troca de idioma). Cada quadro da animação é montado uma vez, com todos os
 // ossos no lugar, e sai numa chamada só (ItemRenderer.renderQuadList), na mesma passada dos outros seres: recebe luz, sombra e shader.
 
-// CUADROS: quadros de animação por segundo; variantes: nome -> { osso: true } dos ossos que não são desenhados
+// CUADROS: quadros de animação por segundo (uma animação pode pedir os seus com `cuadros`); variantes: nome -> { osso: true } dos ossos que não são desenhados
 global.CINE3D = { variantes: { '': null }, CUADROS: 20, d: {}, q: {}, t: {}, j: null }
 
 function c3J() {
@@ -70,7 +70,7 @@ function c3Hornea(n, a, t, oculta) {
 }
 // Desenha o modelo n (origem nos pés, frente para -Z) numa chamada só. variante: nome em CINE3D.variantes ou ''.
 global.cine3dDesenha = (n, anim, t, pose, buf, luz, overlay, variante) => {
-  var G = global.CINE3D, J = c3J(), a = c3Le(n).anims[anim], q = a ? Math.max(1, Math.round(a.dur * G.CUADROS)) : 1
+  var G = global.CINE3D, J = c3J(), a = c3Le(n).anims[anim], q = a ? Math.max(1, Math.round(a.dur * (a.cuadros || G.CUADROS))) : 1
   var i = a ? (a.bucle ? Math.floor(t % a.dur / a.dur * q) % q : Math.min(q - 1, Math.floor(t / a.dur * q))) : 0, k = n + '/' + anim + '/' + variante + '/' + i
   if (!G.q[k]) G.q[k] = c3Hornea(n, a, a ? (i + 0.5) / q * a.dur : 0, G.variantes[variante])
   J.MC.getInstance().getItemRenderer().renderQuadList(pose, buf.getBuffer(c3Tipo(n)), G.q[k], J.Vazio, luz, overlay)

@@ -1,11 +1,13 @@
 // O Rhino do KubeJS prende `var` ao bloco (ou ao for) onde foi declarado: usar o nome fora dali é "undeclared variable" só dentro do jogo.
-// node --expose-internals testes/junto/escopo.js ARQ...   -> uma linha por uso fora do bloco; sai com 1 se achar algum
+// E no cabeçalho do for uma variável não vê as outras: em `for (var p = x, n = p.length; ...)` o `p` é undeclared, ou o `p` de fora se houver um.
+// node --expose-internals testes/junto/escopo.js ARQ_OU_PASTA...   -> uma linha por uso fora do bloco; sai com 1 se achar algum
+// Uma pasta vale por todos os .js dela: a lista inteira dos scripts já não cabe numa linha de comando do Windows
 const fs = require('fs')
 let acorn
 try { acorn = require('internal/deps/acorn/acorn/dist/acorn') } catch (e) { console.error('rode com node --expose-internals'); process.exit(2) }
 
 function analisa(src) {
-  const arvore = acorn.parse(src, { ecmaVersion: 2022, locations: true, allowReturnOutsideFunction: true }), fora = [], usos = []
+  const arvore = acorn.parse(src, { ecmaVersion: 2022, locations: true, allowReturnOutsideFunction: true }), fora = [], usos = [], cabeca = []
   const novo = (pai, f) => ({ pai, f: f || pai.f, v: new Map() })
   const nomes = (p, r = []) => {
     if (!p) return r
@@ -16,6 +18,7 @@ function analisa(src) {
     else if (p.type == 'RestElement') nomes(p.argument, r)
     return r
   }
+  const dentro = (s, ate, x) => { for (; s && s != ate; s = s.pai) if (s.v.has(x)) return false; return true }      // o nome não é de uma função de dentro
   const topo = { pai: null, v: new Map() }; topo.f = topo
   function anda(n, e) {
     if (!n || typeof n.type != 'string') return
@@ -26,6 +29,12 @@ function analisa(src) {
       n.params.forEach(p => { if (p.type != 'Identifier') filhos(p, s) })
       if (n.body.type == 'BlockStatement') n.body.body.forEach(x => anda(x, s)); else anda(n.body, s)
       return
+    }
+    if (n.type == 'ForStatement' && n.init && n.init.type == 'VariableDeclaration') {      // cada valor do cabeçalho é calculado fora do for: não vê as outras variáveis dele
+      const s = novo(e), daqui = n.init.declarations.flatMap(d => nomes(d.id))
+      n.init.declarations.forEach(d => { const c = usos.length; anda(d.init, e); usos.splice(c).forEach(u => { if (daqui.includes(u[0].name) && dentro(u[1], e, u[0].name)) cabeca.push([u[0].loc.start.line, u[0].name]); else usos.push(u) }) })
+      n.init.declarations.forEach(d => nomes(d.id).forEach(x => { s.v.set(x, n); s.f.todas = (s.f.todas || new Set()).add(x) }))
+      ;[n.test, n.update, n.body].forEach(x => anda(x, s)); return
     }
     if (n.type == 'BlockStatement' || /^For/.test(n.type) || n.type == 'SwitchStatement') return filhos(n, novo(e))
     if (n.type == 'CatchClause') { const s = novo(e); nomes(n.param).forEach(x => s.v.set(x, n)); return n.body.body.forEach(x => anda(x, s)) }
@@ -44,11 +53,14 @@ function analisa(src) {
     if (achou) continue
     for (let f = e.f; f; f = f.pai && f.pai.f) if (f.todas && f.todas.has(n.name)) { fora.push([n.loc.start.line, n.name]); break }
   }
-  return fora
+  return fora.concat(cabeca)
 }
-module.exports = { analisa }
+const expande = a => fs.statSync(a).isDirectory() ? fs.readdirSync(a, { withFileTypes: true }).sort((x, y) => x.name < y.name ? -1 : 1).flatMap(d => d.isDirectory() || d.name.endsWith('.js') ? expande(a + '/' + d.name) : []) : [a]
+module.exports = { analisa, expande }
 if (require.main === module) {
   let n = 0
-  for (const a of process.argv.slice(2)) for (const [l, v] of analisa(fs.readFileSync(a, 'utf8'))) { n++; console.log(a.replace(/\\/g, '/') + ':' + l + ' usa ' + v + ' fora do bloco onde foi declarada') }
+  const arqs = process.argv.slice(2).flatMap(expande)
+  if (!arqs.length) { console.error('nenhum script para conferir'); process.exit(2) }
+  for (const a of arqs) for (const [l, v] of analisa(fs.readFileSync(a, 'utf8'))) { n++; console.log(a.replace(/\\/g, '/') + ':' + l + ' usa ' + v + ' fora do bloco onde foi declarada') }
   process.exit(n ? 1 : 0)
 }
