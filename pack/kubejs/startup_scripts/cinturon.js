@@ -7,6 +7,7 @@
 global.CINTURON = true
 global.CINTURON_DEMO = false
 global.CINTURON_AMEACA = 1
+global.HORDA_DIAS = -1        // dias até a próxima horda, do servidor (horda_aviso.js): 0 = esta noite, -1 = não há ou ainda não se sabe
 const CIN_ITENS = {
   'nolandoapocalypse:radio': 'radio', 'kubejs:amuleto_alerta': 'detector', 'mekanism:geiger_counter': 'geiger', 'minecraft:clock': 'reloj', 'minecraft:compass': 'brujula',
   'kubejs:flashlight': 'linterna', 'legendarysurvivaloverhaul:thermometer': 'termo'
@@ -78,11 +79,7 @@ function cinLista(ent) {
 global.cintoLista = cinLista
 
 // ---- leituras puras (testadas no Node)
-function cinHorda(dia) {        // dias até a próxima horda; 0 = hoje
-  if (dia > 0 && dia % 7 == 0) return 0
-  return 7 - dia % 7
-}
-function cinRadio(dia) { return { a: 'DAY ' + dia, b: cinHorda(dia) == 0 ? 'TONIGHT' : 'HORDE-' + cinHorda(dia), hoje: cinHorda(dia) == 0 } }
+function cinRadio(dia, horda) { return { a: 'DAY ' + dia, b: horda < 0 ? '' : horda == 0 ? 'TONIGHT' : 'HORDE-' + horda, hoje: horda == 0 } }
 function cinPonteiros(t) { var h = (t / 1000 + 6) % 24; return { h: (h % 12) * 30, m: (h % 1) * 360 } }
 function cinAmeaca(linhas) {    // o número do Tier (1 a 5) na linha do painel de dias
   for (var i = 0; i < linhas.length; i++) { var m = /Tier (\d)/.exec(String(linhas[i])); if (m) return Math.max(1, Math.min(5, Number(m[1]))) }
@@ -91,7 +88,7 @@ function cinAmeaca(linhas) {    // o número do Tier (1 a 5) na linha do painel 
 global.cintoAmeaca = cinAmeaca
 function cinAvisos(d) {
   var a = {}
-  if (cinHorda(d.dia) == 0) a.radio = d.hora >= 9000 ? 3 : 2; else if (cinHorda(d.dia) == 1) a.radio = 1
+  if (d.horda == 0) a.radio = d.hora >= 9000 ? 3 : 2; else if (d.horda == 1) a.radio = 1
   if (d.estado == 'EXPOSED' || d.ruido >= 0.75) a.detector = 2
   if (d.rad >= 0.4) a.geiger = d.rad >= 0.8 ? 3 : 2
   if (Math.abs(d.temp) >= 0.6) a.termo = 2
@@ -117,7 +114,7 @@ function cinTem(n) { return CIN.tenho.indexOf(n) >= 0 }
 
 function cinLe(J) {
   var p = J.mc.player, t = Number(J.mc.level.getDayTime())
-  var d = { dia: Math.floor(t / 24000), hora: t % 24000, ameaca: Number(global.CINTURON_AMEACA) || 1, rad: 0, ruido: 0, luz: 0, estado: '', temp: 0, alvo: 0, aceso: CIN.linterna }
+  var d = { dia: Math.floor(t / 24000), horda: Number(global.HORDA_DIAS), hora: t % 24000, ameaca: Number(global.CINTURON_AMEACA) || 1, rad: 0, ruido: 0, luz: 0, estado: '', temp: 0, alvo: 0, aceso: CIN.linterna }
   if (J.Rad != null && cinTem('geiger')) try { d.rad = Number(J.Rad.get().getClientScale().ordinal()) / 5 } catch (e) { cinErro('radiacao', e) }
   if (J.MS != null && cinTem('detector')) try { var h = J.MS.hud(); d.ruido = cinFracao(h.noisePercent()); d.luz = cinFracao(h.lightPercent()); d.estado = String(h.statusKey()).toUpperCase() } catch (e) { cinErro('sentidos', e) }
   if (J.lso != null && cinTem('termo')) try { d.temp = Math.max(-1, Math.min(1, (Number(J.lso.getTempCapability(p).getTemperatureLevel()) - 20) / 20)) } catch (e) { cinErro('temperatura', e) }
@@ -180,9 +177,9 @@ function cinAparelho(g, J, n, x, y, k, d) {
   g.pose().scale(k, k, 1)
   g.blit(J.tex, 0, 0, s[0], s[1], s[2], s[3], 512, 256)
   if (n == 'radio') {
-    var L = T.lcd, r = cinRadio(d.dia), X = Math.round(L[0]), Y = Math.round(L[1]), tinta = 0xFF222A1A | 0, ra = global.TS(r.a), rb = global.TS(r.b)
+    var L = T.lcd, r = cinRadio(d.dia, d.horda), X = Math.round(L[0]), Y = Math.round(L[1]), tinta = 0xFF222A1A | 0, ra = global.TS(r.a), rb = global.TS(r.b)
     if (r.hoje) g.fill(X, Y, X + Math.round(L[2]), Y + Math.round(L[3]), 0xFFC4582C | 0)
-    cinTexto(g, J, ra, X + cinCentro(J, ra, L[2]), Y + 2, tinta); cinTexto(g, J, rb, X + cinCentro(J, rb, L[2]), Y + 11, tinta)
+    cinTexto(g, J, ra, X + cinCentro(J, ra, L[2]), Y + 2, tinta); if (rb != '') cinTexto(g, J, rb, X + cinCentro(J, rb, L[2]), Y + 11, tinta)
     for (i = 0; i < 5; i++) g.fill(X + 3 + 7 * i, Y + 22, X + 8 + 7 * i, Y + 26, i < d.ameaca ? tinta : 0x40222A1A)
   } else if (n == 'geiger') {
     var tremor = d.rad > 0.05 ? Math.sin(Date.now() / 37) * 5 * d.rad + Math.sin(Date.now() / 91) * 4 * d.rad : 0

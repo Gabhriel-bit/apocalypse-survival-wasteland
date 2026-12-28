@@ -322,6 +322,15 @@ function vlSobreP(C, P, cam, g, fin) {
     if (me >= 0) { for (k = 0; k < 2 * n; k++) { i = me + (k & 1 ? -1 : 1) * ((k + 1) >> 1); if (i > 1 && i < n - 2 && vlDist(p[i], p[me]) < 300 && campo(p[i])) break } if (k < 2 * n && con.length < 6 && con.every(c => vlDist(c, p[i]) > 400)) { u = rumbo(p, i); con.push([Math.round(p[i][0]), Math.round(p[i][1]), u[0], u[1]]) } }
     for (i = 0; i <= n; i++) { d = i < n && g.agua[vlIndice(g, p[i][0], p[i][1])]; if (d && mojado < 0) mojado = i; if (!d && mojado >= 0) { k = (mojado + i - 1) >> 1; if (vlDist(p[mojado], p[Math.max(mojado, i - 1)]) > 40 && pte.every(c => vlDist(c, p[k]) > 90)) pte.push([Math.round(p[k][0]), Math.round(p[k][1]), Math.round(vlDist(p[mojado], p[i - 1]))]); mojado = -1 } }
     })])
-  }).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
+  }).concat([() => {
+    // siempre hay un puesto 3, que tiene su papel (notas_lugares.js): si el agua o las ciudades dejaron menos de tres cruces, se completan en el campo, lo más al medio posible de una ruta 9
+    ;[400, 150].forEach(lejos => cam.filter(q => q.t == 0).forEach(q => {
+      // declaradas antes del for: en el Rhino del pack, el valor de una variable del encabezado no ve las otras del mismo encabezado
+      var p = q.p, n = p.length, j, i, u; for (j = 0, i = 0; j < n - 6 && con.length < 3; j++) {
+        i = (n >> 1) + (j & 1 ? -1 : 1) * ((j + 1) >> 1); if (i < 3 || i > n - 4 || !campo(p[i]) || con.some(c => vlDist(c, p[i]) < lejos) || sen.some(c => vlDist(c, p[i]) < 60) || pte.some(c => vlDist(c, p[i]) < c[2] / 2 + 40)) continue
+        u = rumbo(p, i); con.push([Math.round(p[i][0]), Math.round(p[i][1]), u[0], u[1]])
+      }
+    }))
+  }]).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
 }
 if (typeof module !== 'undefined') module.exports = { vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
