@@ -148,7 +148,7 @@ intSuite('agarre', c => [
   [0, () => {
     // quanto custa sem ninguém agarrado
     var U = Java.loadClass('net.minecraft.Util'), t = Number(U.getNanos()), i;        // java.lang.System é proibido pelo KubeJS
-    for (i = 0; i < 20000; i++) agaPuede(c.v.a, c.v.z2); c.ok('custo por golpe', true, ((Number(U.getNanos()) - t) / 20000000).toFixed(4) + ' ms')
+    for (i = 0; i < 20000; i++) agaPuede(c.v.a, c.v.z2); c.ok('custo por golpe', true, ((Number(U.getNanos()) - t) / 20000000).toFixed(2) + ' µs')
     intSai(c.server, 'BotAna'); intSai(c.server, 'BotBeto')        // o resto quem devolve é igaDevolve
   }]
 ])
