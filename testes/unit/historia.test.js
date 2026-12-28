@@ -42,15 +42,19 @@ describe('datos', () => {
 // Los edificios propios contra las marcas: si uno cambia un mueble por otro, la historia quedaría en fila frente a la puerta sin avisar
 const LC = path.join(process.env.HIST_LC || path.join(H.raiz, 'pack/kubejs/data/apocalypse'), 'lostcities'), lc = (d, n) => JSON.parse(fs.readFileSync(path.join(LC, d, String(n).replace(/^.*:/, '') + '.json'), 'utf8'))
 function edificio(n) {
+  if (n == 'aerodromo') {      // ocho piezas de 32x32 que el mapa pone juntas
+    const B = {}; for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) { const q = edificio('aerodromo_' + i + '_' + j).B; for (const k in q) { const [x, y, z] = k.split(',').map(Number); B[[x + 32 * i, y, z + 32 * j]] = q[k] } }
+    return { B, w: 64, d: 128 }
+  }
   const B = {}, pal = {}, m = lc('multibuildings', n); lc('palettes', n).palette.forEach(e => { pal[e.char] = String(e.block || JSON.stringify(e.blocks)).split('[')[0] })
   m.buildings.forEach((f, a) => f.forEach((id, b) => { let y0 = 0; lc('buildings', id).parts.forEach(p => { const s = lc('parts', p.part).slices; s.forEach((c, y) => c.forEach((l, z) => [...l].forEach((ch, x) => { const v = pal[ch]; if (v && v != 'minecraft:air') B[[a * 16 + x, y0 + y, b * 16 + z]] = v }))); y0 += s.length }) }))
   return { B, w: m.buildings.length * 16, d: m.buildings[0].length * 16 }
 }
 const igual = (v, n) => v == n || v == n.replace('doomsday_decoration:', 'apocalypse:low_')
-const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', n + '.json'))
+const hayPieza = n => fs.existsSync(path.join(LC, 'multibuildings', (n == 'aerodromo' ? 'aerodromo_1_3' : n) + '.json'))
 describe('las marcas y los edificios del pack', () => {
   const con = hayPieza('larkin_parada_0_1n') && hayPieza('estacion_tren')
-  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
+  for (const [lugar, n] of [['parada', 'larkin_parada_0_1n'], ['tren', 'estacion_tren'], ['escuela', 'escuela'], ['hospital', 'hospital'], ['mina', 'mina'], ['museo', 'museo'], ['prision', 'prision'], ['aerodromo', 'aerodromo']]) test('el lote de ' + lugar + ' se reconoce y sus marcas tienen lugar', { skip: !hayPieza(n) && 'el edificio no está en el pack' }, () => {
     const { B, w, d } = edificio(n), L = H.lugares[lugar], [b, ax, ay, az] = L.ancla, lotes = []
     assert.deepEqual([w, d], [...L.lote])
     for (const k in B) if (igual(B[k], b)) { const [x, y, z] = k.split(',').map(Number); if (x == ax && z == az) lotes.push([y - ay, 0]); if (x == w - 1 - ax && z == d - 1 - az) lotes.push([y - ay, 1]) }
@@ -60,6 +64,22 @@ describe('las marcas y los edificios del pack', () => {
     Object.values(H.marcas).filter(m => m.lugar == lugar && m.en).forEach(m => { const q = en(m.en); if (m.en[3]) assert.ok(B[q], m.id + ': no hay mueble en ' + q); assert.ok(!macizo(B[[q[0], q[1] + 1, q[2]]]), m.id + ': tapada en ' + q) })
     Object.values(H.personas).forEach(p => p.esta.filter(e => e.lugar == lugar && e.en).forEach(e => { const q = en(e.en); assert.ok(!macizo(B[q]) && !macizo(B[[q[0], q[1] + 1, q[2]]]), p.id + ': dentro de una pared en ' + q); assert.ok(B[[q[0], q[1] - 1, q[2]]], p.id + ': sin piso en ' + q) }))
     ;[...lista(L.puertas)].forEach(p => assert.equal(B[en(p.en)], 'minecraft:iron_door'))
+  })
+  // o porto olha para a água: a mesma peça existe virada para os quatro lados e a história descobre qual saiu pelo bloco de referência. Roda hwReparte do jogo.
+  for (const [l, g] of [['s', 0], ['n', 1], ['o', 2], ['e', 3]]) test('o porto virado para ' + l + ': cada marca e cada pessoa no seu lugar', { skip: !hayPieza('puerto_' + l) && 'el edificio no está en el pack' }, () => {
+    const { B, w, d } = edificio('puerto_' + l), L = H.lugares.puerto, t = fs.readFileSync(path.join(H.raiz, 'pack/kubejs/server_scripts/historia_mundo.js'), 'utf8'), O = [-320, 58, 1600], vi = [], g_ = {}
+    assert.deepEqual([w, d], g > 1 ? [48, 112] : [112, 48])
+    for (const k in B) if (B[k] == L.ancla[0]) { const q = k.split(',').map(Number); vi.push([q[0] + O[0], q[1] + O[1], q[2] + O[2]]) }
+    assert.equal(vi.length, 1)
+    const s = { Number, Math, String, JSON, console: { info() {}, warn() {} }, HWM: H, HW: { base: {} }, hwBase: () => null, hwLee: () => '1', hwGuarda: (_, k, v) => { g_[k] = JSON.parse(v) }, hwSuelo: () => { throw Error('marcador simple') }, hwCabe: () => false }
+    s.global = { histLugar: () => ({ x: O[0] + w / 2, z: O[2] + d / 2, hay: true, zf: 0 }) }; vm.createContext(s)
+    for (const f of ['hwGira', 'hwDelLugar', 'hwReparte']) { const a = t.indexOf('\nfunction ' + f + '('), una = t.slice(a + 1, t.indexOf('\n', a + 1)).trim(); vm.runInContext(una.endsWith('}') ? una : t.slice(a, t.indexOf('\n}', a) + 2), s) }
+    s.hwReparte({ overworld: () => ({}) }, { id: 'puerto', suelo: 71, vi: { [L.ancla[0]]: vi } })
+    const r = g_['b:puerto'], en = k => { const q = r[k]; assert.ok(q, k); return [q[0] - O[0], q[1] - O[1], q[2] - O[2]] }, b = (q, y) => B[[q[0], q[1] + (y || 0), q[2]]] || 'minecraft:air'
+    assert.deepEqual([...r['@lote']], [O[0], O[1] - 1, O[2], g])      // o y do desenho começa em 1
+    assert.equal(b(en('m:faroles')), 'apocalypse:sock_lantern'); assert.ok(igual(b(en('m:carta_corvane')), 'doomsday_decoration:table')); assert.equal(b(en('m:carta_corvane'), 1), 'minecraft:air')
+    for (const k of ['p:deegan:1', 'p:tully:0', 'm:telon']) { const q = en(k); assert.notEqual(b(q, -1), 'minecraft:air', k + ' sem chão'); for (const y of [0, 1]) assert.match(b(q, y), /air|grime|rubble_low/, k + ' dentro de um bloco') }
+    const m = en('m:lancha'), agua = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => [2, 3, 4].some(n => /water/.test(B[[m[0] + i * n, 3, m[2] + j * n]]))); assert.ok(agua, 'a lancha fica na água')
   })
   for (const [lugar, n] of [['aceria', 'aceria'], ['hospital', 'hospital'], ['escuela', 'escuela'], ['puesto', 'puesto'], ['base', 'puesto'], ['gasolinera', 'pueblo_estacion_0_2n']]) test('cada marca de ' + lugar + ' encuentra su mueble', { skip: !(con && hayPieza(n)) && 'el edificio no está en el pack' }, () => {
     const { B, w, d } = edificio(n), hay = new Set()
@@ -84,9 +104,14 @@ describe('dónde queda cada lugar', () => {
     assert.deepEqual([r.x, r.z, r.hay, r.zf], [88, 88, true, 68]); assert.equal(l.g['l:tren'], '88,88,1,68')
   })
   test('si el mapa no la pudo poner, hay un marcador al sur de la acería', () => { const r = lugares(aceria()).de('tren'); assert.deepEqual([r.x, r.z, r.hay], [56, 96, false]) })
+  test('el museo también va donde el mapa lo puso; si no lo puso, al este de la acería', () => {
+    const r = lugares(aceria([['apocalypse:aceria', 0, 0], ['apocalypse:museo', 9, 4]])).de('museo'); assert.deepEqual([r.x, r.z, r.hay], [160, 80, true])
+    const s = lugares(aceria()).de('museo'); assert.deepEqual([s.x, s.z, s.hay], [156, 24, false])
+  })
   test('con el valle sin calcular espera, y no guarda un sitio equivocado', () => { const l = lugares({}, { 'l:aceria': '56,24,1,50' }); assert.equal(l.de('tren'), null); assert.equal(l.g['l:tren'], undefined) })
   test('lo guardado no se muda aunque el valle cambie', () => { const r = lugares(aceria([['apocalypse:estacion_tren', 90, 90]]), { 'l:tren': '88,88,1,68' }).de('tren'); assert.deepEqual([r.x, r.z], [88, 88]) })
   test('un lugar sin sitio en el valle queda siempre en el mismo punto', () => { const a = lugares(aceria()).de('mina'), b = lugares(aceria()).de('mina'); assert.deepEqual(a, b); assert.equal(a.hay, false); assert.ok(Math.abs(Math.hypot(a.x, a.z) - 420) < 2) })
+  test('REGRESIÓN: un mundo que guardó NaN,NaN vuelve a calcular el lugar', () => { const r = lugares(aceria(), { 'l:mina': 'NaN,NaN,0,NaN' }).de('mina'); assert.deepEqual(r, lugares(aceria()).de('mina')); assert.ok(r.x === r.x) })
   test('el laboratorio sale de su propio cálculo', () => { const r = lugares({}).de('lab'); assert.deepEqual([r.x, r.z, r.hay], [5000, 6000, true]) })
 })
 

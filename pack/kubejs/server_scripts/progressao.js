@@ -62,7 +62,7 @@ let progTick = 0
 function progStage(player, stage, aviso) {
   if (player.stages.has(stage)) return false
   player.stages.add(stage)
-  if (aviso) player.tell(Text.of('§a✔ §7' + aviso))
+  if (aviso) player.tell(Text.of('§a✔ ').append(Text.of(global.TR(aviso)).gray()))
   console.info('[Apocalypse] stage ' + stage + ' -> ' + player.username)
   return true
 }
@@ -97,7 +97,7 @@ function progDaProjeto(player, origem) {
   let pd = player.persistentData
   let recebidos = pd.contains('apoc_projetos') ? String(pd.getString('apoc_projetos')) : ''
   if (recebidos.indexOf(id + ';') < 0) pd.putString('apoc_projetos', recebidos + id + ';')
-  player.tell(Text.of('§b📜 ' + origem + ': §f').append(Item.of(id).getHoverName()))
+  player.tell(Text.of('§b📜 ').append(Text.of(global.TR(origem)).aqua()).append(Text.of(': ').aqua()).append(Item.of(id).getHoverName()))
   console.info('[Apocalypse] projeto ' + id + ' -> ' + player.username + ' (' + origem + ')')
 }
 
@@ -117,7 +117,7 @@ function progPredios(server, player) {
     if (Math.random() < PROG_PREDIO_CHANCE_PROJETO) progDaProjeto(player, 'Found in the cleared building')
   }
   PROG_PREDIOS.forEach(k => {
-    if (n >= k) progStage(player, 'predios_' + k, k + (k == 1 ? ' building cleared' : ' buildings cleared'))
+    if (n >= k) progStage(player, 'predios_' + k, k == 1 ? k + ' building cleared' : k + ' buildings cleared')
   })
 }
 

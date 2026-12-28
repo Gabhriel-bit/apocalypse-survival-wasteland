@@ -1,8 +1,8 @@
 // priority: 48
 // Lo que cambió en el mundo, anotado a mano sobre lo impreso. No es un radar: solo lo escribe quien lo vio de cerca y lleva un papel. Va en los datos de cada jugador, en 'cambios': [qué, x, z, de quién habla]
-// cut: puente cortado. gone: edificio caído. post: control caído. clear: zona despejada. home: la base propia. moved: gente que se mudó (la llama la historia con global.mapaAnota)
+// cut: puente cortado. gone: edificio caído. post: control caído. clear: zona despejada. home: la base propia. moved: gente que se mudó (la llama la historia con global.mapaAnota). body: donde quedó su cuerpo (server_scripts/cuerpo.js)
 var MC = { MAX: 40, VE: 60, CAE: 0.45, VUELVE: 0.8, LIMPIA: 20, CALMA: 1200, DIAS: 3, masa: null, muertes: {}, pend: [] }
-var MC_VALE = ['cut', 'gone', 'post', 'clear', 'home', 'moved']
+var MC_VALE = ['cut', 'gone', 'post', 'clear', 'home', 'moved', 'body']
 
 // ---------- las notas de cada uno ----------
 function mcBusca(d, q, r) { var i, l = d.cambios || []; for (i = 0; i < l.length; i++) if (l[i][0] == q && l[i][3] == r) return i; return -1 }

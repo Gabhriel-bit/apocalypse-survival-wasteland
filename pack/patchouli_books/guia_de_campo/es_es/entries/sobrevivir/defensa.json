@@ -1,0 +1,40 @@
+{
+  "name": "Defender la base",
+  "icon": "minecraft:iron_bars",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Ningún muro dura para siempre. Te da tiempo: para disparar, para reparar o para irte.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Los puntos débiles",
+      "text": "Los zombis rompen vidrios, portones y puertas de madera.$(li)$(l)Tapa las ventanas$() de la planta baja.$(li)$(l)Deja una sola entrada,$() y defiende esa."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tranca la puerta",
+      "text": "$(li)$(l)Tranca de puerta:$() 2 lingotes de hierro y 3 tablones. Necesita pared firme a los dos lados de la puerta.$(li)Aguanta a un zombi cerca de un minuto. Varios juntos la rompen mucho antes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bolsas y alambre",
+      "text": "Cuánto aguanta cada cosa a un solo zombi:$(li)$(l)Caballo de frisa:$() 3 minutos.$(li)$(l)Muro de bolsas de arena:$() casi 3 minutos.$(li)$(l)Barrera Hesco:$() 15 minutos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Las bolsas de arena son baratas:$() lana o tela de cáñamo con 4 bloques de tierra, grava o arena da 4. Con 7 haces un muro de 2 bloques de alto.$(li)$(l)Empieza por la entrada$() y después cierra lo demás."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Reparar",
+      "text": "$(li)$(l)Clic derecho con la mano vacía$() para ver cuánto le queda y con qué se repara.$(li)$(l)Clic derecho con ese material$() para repararlo. Hazlo de mañana, antes de la noche siguiente."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Ten siempre una segunda salida. Si el muro cae, vas a querer irte.$()$(br2)Qué hacer esa noche: $(l:patchouli:empezar/primera_horda)Tu primera horda$(/l)."
+    }
+  ]
+}

@@ -18,6 +18,19 @@ guardados e sem trabalho por tick, para as ruas das cidades não ficarem vazias.
 
 Testes: `testes/py/test_objetos_de_rua.py` e a suíte `rua` em `testes/integracao/kubejs/server_scripts/zz_int_66_rua.js`.
 
+## Trem de carga parado
+
+O lugar dos textos `apocalypse.place.train.*`: uma locomotiva e dez vagões, com os números 1, 30, 31, 32 e 80 pintados. As mantas
+estão nos vagões 31 e 32, e o bilhete do maquinista, colado na cabine: clicar nele entrega o livro, uma vez por jogador que não o tenha.
+
+- Uma plantilha por vagão: `pack/kubejs/data/apocalypse/structures/freight/car_<n>.nbt`, de 9 x 9 e o comprimento da lista
+  `global.TREM_DE_CARGA` (`server_scripts/a_carguero_datos.js`). Somam 204 blocos.
+- A via corre em z por x = 4, na camada y 0. As plantilhas não trazem trilho nem chão e deixam a célula do trilho livre.
+- Um degrau da via cai entre dois vagões, nunca no meio de um.
+- Blocos: `startup_scripts/trem_de_carga.js`. Bilhete: `server_scripts/nota_maquinista.js`.
+
+Testes: `testes/py/test_trem_de_carga.py` e `testes/unit/nota_maquinista.test.js`.
+
 ## Nas ruas
 
 As 208 peças retas do Lost Cities (`pack/kubejs/data/apocalypse/lostcities/parts/street/*_straight_*`) levam os objetos: um fechamento
@@ -37,3 +50,6 @@ com o tamanho de cada uma está em `pack/kubejs/server_scripts/a_achados_datos.j
 Medida de cada plantilha: 16 x 12 x 16. A estrada corre de oeste a leste: z 0 a 5 é meia pista, com uma faixa de 3 blocos sempre livre;
 z 6 e 7, o acostamento; z 8 a 15, o campo. A camada y 0 é a primeira livre acima do chão; a plantilha não traz chão. A barraca militar
 (`relief_tent`) está em `pack/kubejs/startup_scripts/achados_de_estrada.js`. Teste: `testes/py/test_achados_de_estrada.py`.
+
+Nenhuma peça usa cerca de madeira do Minecraft como poste ou galho (`testes/py/test_postes_proprios.py`). Poste em pé é o do Immersive
+Engineering com dois isoladores; o resto é `power_pole_damaged`, `_leaning`, `_fallen`, `_stump` e `dead_tree_1` a `_3`.

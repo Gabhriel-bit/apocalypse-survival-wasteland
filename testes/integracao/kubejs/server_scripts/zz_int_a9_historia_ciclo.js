@@ -29,6 +29,7 @@ intSuite('historia_lugares', c => [
       l = global.histLugar(c.server, id)
       if (calcula) { c.ok(id + ': con el valle a medias, su edificio o nada', l == null || l.hay); continue }
       v = VD.r.lugares.filter(q => q.id == HWM.lugares[id].valle)[0]
+      if (!v || !v.f) { console.info('[LUGARES] ' + id + ': el valle no le encontró sitio; la historia usa marcadores simples') ; continue }   // no es una falla, pero tiene que verse
       if (v && v.f && !hwAvanzo(c.server, id)) c.ok(id + ': sobre su edificio', l != null && l.hay && Math.abs(l.x - v.x) < 1 && Math.abs(l.z - v.z) < 1, JSON.stringify(l))
     }
   }]

@@ -29,11 +29,11 @@
     {
       "type": "patchouli:text",
       "title": "O que eles farejam",
-      "text": "Com menos de 50% de vida você deixa um rastro de sangue, e eles sentem a 14 blocos. Primeiro se cure, depois ande."
+      "text": "Com menos de 50%% de vida você deixa um rastro de sangue, e eles sentem a 14 blocos. Primeiro se cure, depois ande."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Como usar a seu favor$()$(li)1. $(l)Agache.$() Você faz 75% menos barulho, e eles te veem a uma distância 40% menor.$(li)2. $(l)Jogue alguma coisa.$() Lance um item longe de você e eles vão olhar aquilo."
+      "text": "$(l)Como usar a seu favor$()$(li)1. $(l)Agache.$() Você faz 75%% menos barulho, e eles te veem a uma distância 40%% menor.$(li)2. $(l)Jogue alguma coisa.$() Lance um item longe de você e eles vão olhar aquilo."
     },
     {
       "type": "patchouli:text",
@@ -41,7 +41,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Veja quanta atenção você chama$()$(br2)O painel Caution / Noise / Light começa desligado. Amuleto de Alerta: use num espaço de amuleto do Curios (Alt + G) e o painel aparece. É uma das melhores coisas pra fabricar no começo."
+      "text": "$(l)Veja quanta atenção você chama$()$(br2)Amuleto de Alerta: segure na mão, agache e clique com o botão direito pra pendurar no cinto. Depois segure o N: as barras mostram o seu barulho e a sua luz. É uma das melhores coisas pra fabricar no começo."
     }
   ]
 }

@@ -77,4 +77,12 @@ class TiposTest {
     }
     /** Con shader no se veia nada a 15 bloques. */
     @Test void conShaderElBrilloSube() { for (float b : new float[]{.2f, .42f, .8f, 1}) for (boolean o : new boolean[]{true, false}) { assertTrue(Tipos.ajusta(b, true, o) > Tipos.ajusta(b, false, o) || Tipos.ajusta(b, true, o) == 1); assertTrue(Tipos.ajusta(b, true, o) <= 1); } assertTrue(Tipos.ajusta(.42f, true, true) > .8f); assertEquals(0, Tipos.ajusta(0, true, true)); }
+
+    /** La escupida se ve venir: junta aire echado atras, la cabeza va adelante cuando sale, y no hay salto entre un aviso del mob y el otro. */
+    @Test void laEscupidaSeVeVenir() {
+        float[] nada = Tipos.escupe(-1, -1), aire = Tipos.escupe(8.5f, -1), sale = Tipos.escupe(-1, 1.5f), fin = Tipos.escupe(-1, 10); assertEquals(0, nada[0]); assertArrayEquals(new float[]{1, 1}, aire, .01f); assertArrayEquals(new float[]{1, -1}, sale, .01f); assertEquals(0, fin[0]); assertEquals(0, Tipos.escupe(-1, 500)[0]);
+        assertArrayEquals(Tipos.escupe(10, -1), Tipos.escupe(-1, 0), .001f); assertArrayEquals(Tipos.escupe(10, -1), Tipos.escupe(13, -1), .001f);      // si el aviso llega tarde, espera
+        float a = 0; for (int k = 0; k <= 200; k++) { float t = k / 10f; float[] g = t < 10 ? Tipos.escupe(t, -1) : Tipos.escupe(-1, t - 10); float h = g[0] * g[1]; assertTrue(Math.abs(h - a) < .17f, "salto en " + t); a = h; }
+        assertEquals(10, Tipos.golpe("_spitter")[0], "el daño de cerca cae en el tick 10");
+    }
 }

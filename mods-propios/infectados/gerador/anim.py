@@ -90,3 +90,5 @@ CLIPS = dict(quieto=(quieto, 32, True, 4.2, 0), ataque=(ATAQUE, 20, False, .75, 
     golpe_der=(GOLPE_DER, 12, False, .45, 0), golpe_pierna=(GOLPE_PIERNA, 12, False, .5, 0), muere_frente=(MUERE_FRENTE, 28, False, 1., 0), muere_atras=(MUERE_ATRAS, 28, False, .9, 0), golpea=(GOLPEA, 28, True, 1.15, 0), gatea=(gatea, 32, True, 1.6, .55))
 import marcha as _m
 CLIPS.update(_m.CLIPS)
+import caidas as _c
+CLIPS.update(_c.para_anim())

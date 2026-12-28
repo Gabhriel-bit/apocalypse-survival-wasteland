@@ -1,0 +1,20 @@
+{
+  "advancements.mutantmonsters.hulk_smash.description": "Mata a un Zombi Mutante con un Martillo Mutante",
+  "entity.mutantmonsters.mutant_zombie": "Zombi Mutante",
+  "entity.mutantmonsters.mutant_zombie_villager": "Aldeano Zombi Mutante",
+  "item.mutantmonsters.mutant_zombie_spawn_egg": "Huevo generador de Zombi Mutante",
+  "item.mutantmonsters.mutant_zombie_villager_spawn_egg": "Huevo generador de Aldeano Zombi Mutante",
+  "subtitles.mutantmonsters.entity.mutant_zombie.ambient": "Zombi Mutante refunfuña",
+  "subtitles.mutantmonsters.entity.mutant_zombie.attack": "Zombi Mutante ataca",
+  "subtitles.mutantmonsters.entity.mutant_zombie.death": "Zombi Mutante muere",
+  "subtitles.mutantmonsters.entity.mutant_zombie.grunt": "Gruñidos de Zombi Mutante",
+  "subtitles.mutantmonsters.entity.mutant_zombie.hurt": "Zombi Mutante herido",
+  "subtitles.mutantmonsters.entity.mutant_zombie.roar": "Rugido de Zombi Mutante",
+  "advancements.mutantmonsters.burn_zombie_burn.title": "Arde, zombi, arde",
+  "advancements.mutantmonsters.burn_zombie_burn.description": "Prende fuego con un mechero a un Zombi Mutante cuando esté caído",
+  "advancements.mutantmonsters.gunpowder_spice.title": "Pólvora, especias...",
+  "advancements.mutantmonsters.gunpowder_spice.description": "...y muchas cosas bonitas. Consigue una poción de Sustancia X.",
+  "advancements.mutantmonsters.soul_catcher.title": "Atrapaalmas",
+  "advancements.mutantmonsters.soul_catcher.description": "Mata a un Enderman Mutante con un bloque que te haya lanzado",
+  "entity.mutantmonsters.endersoul_clone": "Clon de Alma de Ender"
+}
