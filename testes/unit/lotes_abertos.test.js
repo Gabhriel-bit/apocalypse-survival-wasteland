@@ -13,7 +13,9 @@ const ABERTOS = ['pueblo_baldio_0_1', 'pueblo_baldio_0_2', 'pueblo_baldio_1_1', 
 test('os seis lotes abertos ficam fora em qualquer cidade, inteiros, e mais nenhum', () => {
   const { fora } = liga()
   for (const l of ABERTOS) { const m = le('multibuildings/' + l + '.json').buildings.flat(); assert.equal(m.length, 9, l); m.forEach(n => assert.ok(fora.has(n), n)) }
-  assert.equal(fora.size, 18 + 6 * 9)
+  // além dos que o pack usa hoje, só os dois nomes de cada pedaço de via: o dos mundos já criados e o de quando a via cruza a cidade
+  for (const l of ['larkin_via_2_2', 'larkin_via_3_2']) for (let n = 0; n < 9; n++) for (const fim of ['', '_0_0']) assert.ok(fora.has(`apocalypse:${l}_${Math.floor(n / 3)}_${n % 3}${fim}`))
+  assert.equal(fora.size, 18 + 6 * 9 + 2 * 9)
 })
 test('os prédios de verdade continuam infestados', () => { const { s, fora } = liga(); for (const q of s.global.CIUDAD.filter(q => !/^(parada|plaza)$/.test(q.uso) && !ABERTOS.includes(q.id.split(':')[1]))) assert.ok(![...fora].some(n => n.startsWith(q.id + '_')), q.id) })
 test('se o mod mudar, avisa e o servidor liga igual', () => { const { s } = liga({ quebra: 1 }); assert.equal(s.log.error.length, 1) })
