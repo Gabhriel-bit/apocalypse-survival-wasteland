@@ -180,9 +180,9 @@ function cinAparelho(g, J, n, x, y, k, d) {
   g.pose().scale(k, k, 1)
   g.blit(J.tex, 0, 0, s[0], s[1], s[2], s[3], 512, 256)
   if (n == 'radio') {
-    var L = T.lcd, r = cinRadio(d.dia), X = Math.round(L[0]), Y = Math.round(L[1]), tinta = 0xFF222A1A | 0
+    var L = T.lcd, r = cinRadio(d.dia), X = Math.round(L[0]), Y = Math.round(L[1]), tinta = 0xFF222A1A | 0, ra = global.TS(r.a), rb = global.TS(r.b)
     if (r.hoje) g.fill(X, Y, X + Math.round(L[2]), Y + Math.round(L[3]), 0xFFC4582C | 0)
-    cinTexto(g, J, r.a, X + cinCentro(J, r.a, L[2]), Y + 2, tinta); cinTexto(g, J, r.b, X + cinCentro(J, r.b, L[2]), Y + 11, tinta)
+    cinTexto(g, J, ra, X + cinCentro(J, ra, L[2]), Y + 2, tinta); cinTexto(g, J, rb, X + cinCentro(J, rb, L[2]), Y + 11, tinta)
     for (i = 0; i < 5; i++) g.fill(X + 3 + 7 * i, Y + 22, X + 8 + 7 * i, Y + 26, i < d.ameaca ? tinta : 0x40222A1A)
   } else if (n == 'geiger') {
     var tremor = d.rad > 0.05 ? Math.sin(Date.now() / 37) * 5 * d.rad + Math.sin(Date.now() / 91) * 4 * d.rad : 0

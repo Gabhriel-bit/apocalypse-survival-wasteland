@@ -185,28 +185,28 @@ GUN_T4 = TACZ_GUN('tacz:m95', 'BOLT')
 cap('dia_zero', '0 · Day Zero', 'minecraft:crafting_table', 'campanha', 'Survive the first week', [
     (None, [
         ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. Here is your survival plan and, in the end, the way to the cure.', [C('Got it')], [IT('minecraft:bread', 6), IT('minecraft:torch', 16), IT(GUIA)], {'forma': 'gear', 'tamanho': 1.5}),
-        ('bancada', 'First steps', 'Craft a crafting table.', [I('minecraft:crafting_table')], [XP(10)], {}),
-        ('pedra', 'Stone tools', 'A stone axe and a stone pickaxe.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
-        ('ferro', 'Iron', 'Iron is everything: tools, armor, the first machines and the tier 1 guns.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
+        ('bancada', 'First steps', 'Hit a tree or any wooden planks until they drop. Four planks make a crafting table. To see any recipe, type its name in the box at the bottom right of your inventory.', [I('minecraft:crafting_table')], [XP(10)], {}),
+        ('pedra', 'Stone tools', 'A stone axe and a stone pickaxe: six cobblestone in all. Make a wooden pickaxe first, or stone drops nothing. Look along the railway, or in the walls of old houses.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
+        ('ferro', 'Iron', 'Iron is everything: tools, armor, the first machines and the tier 1 guns. Break wrecked cars and metal furniture: they drop nuggets, and nine make an ingot. There is ore under the city too.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
         ('ferramentas', 'Iron tools', 'An iron pickaxe and an iron sword.', [I('minecraft:iron_pickaxe'), I('minecraft:iron_sword')], [XP(30)], {}),
         ('armadura', 'Iron armor', 'An iron chestplate and helmet: zombies hit harder and harder as the days go by.', [I('minecraft:iron_chestplate'), I('minecraft:iron_helmet')], [XP(40)], {}),
         ('escudo', 'Basic defense', 'A shield holds back the first horde. You can\'t sleep through the horde!', [I('minecraft:shield')], [XP(30)], {}),
         ('horda1', 'Survive the first horde', 'Hold out through the night of day 7. The task completes when day 8 dawns with you in the world.', [S('dia_8', 'Reach day 8')], [XP(150), TAB('municao_leve'), STG('cap0_ok')], {'forma': 'hexagon', 'tamanho': 1.5, 'dep': ['abrigo', 'bandagem', 'agua']}),
     ]),
     ('inicio', [
-        ('cantil', 'Canteen', 'Thirst kills faster than hunger. Craft a canteen (Legendary Survival Overhaul).', [I('legendarysurvivaloverhaul:canteen')], [XP(20)], {}),
+        ('cantil', 'Canteen', 'Thirst kills faster than hunger. A canteen takes one iron ingot and five leather. No animals around? Cook rotten flesh in a furnace: each piece turns into leather.', [I('legendarysurvivaloverhaul:canteen')], [XP(20)], {}),
         ('agua', 'Purified water', 'Raw water makes you sick. Boil water bottles in a furnace or on a campfire to purify them.', [I('legendarysurvivaloverhaul:purified_water_bottle', 4)], [XP(30), IT('legendarysurvivaloverhaul:purified_water_bottle', 4)], {}),
         ('comida', 'Real food', 'Bread: the backbone of a farm.', [I('minecraft:bread', 8)], [XP(20)], {}),
         ('purificador', 'Water purifier', 'The LSO purifier cleans water without a furnace.', [I('legendarysurvivaloverhaul:water_purifier')], [XP(50)], {'opcional': True}),
     ]),
     ('inicio', [
-        ('bandagem', 'Bandage', 'Damage is localized: each body part has its own health. Bandages stop the bleeding.', [I('legendarysurvivaloverhaul:bandage', 4)], [XP(20), IT('legendarysurvivaloverhaul:bandage', 2)], {}),
+        ('bandagem', 'Bandage', 'Damage is localized: each body part has its own health. Bandages stop the bleeding. Look in first aid boxes and bathroom mirrors, or craft them.', [I('legendarysurvivaloverhaul:bandage', 4)], [XP(20), IT('legendarysurvivaloverhaul:bandage', 2)], {}),
         ('tala', 'Splint', 'The plaster cast mends broken limbs.', [I('legendarysurvivaloverhaul:plaster', 2)], [XP(30)], {}),
         ('medkit', 'Medkit', 'The medkit heals a lot more at once.', [I('legendarysurvivaloverhaul:medkit')], [XP(60)], {}),
         ('costura', 'Sewing table', 'At the sewing table you can line your armor against cold and heat.', [I('legendarysurvivaloverhaul:sewing_table')], [XP(40)], {'opcional': True}),
     ]),
     ('ferro', [
-        ('abrigo', 'Locked shelter', 'An iron door and iron bars: zombies break through wood.', [I('minecraft:iron_door'), I('minecraft:iron_bars', 16)], [XP(40)], {}),
+        ('abrigo', 'Locked shelter', 'An iron door and iron bars: zombies break through wood. Many buildings already have iron bars. Any pickaxe takes them down.', [I('minecraft:iron_door'), I('minecraft:iron_bars', 16)], [XP(40)], {}),
         ('mochila', 'Backpack', 'A Sophisticated Backpack is a must for looting runs.', [I('sophisticatedbackpacks:backpack')], [XP(40), TAB('sobrevivencia')], {}),
         ('cama', 'Respawn point', 'Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done.', [C('I slept here')], [XP(20)], {}),
     ]),
@@ -625,11 +625,11 @@ cap('mineracao_infinita', 'Infinite Mining', 'create:crushing_wheel', 'referenci
         ('t2', 'Modifier: block of brass', 'Block of brass underneath: + deepslate. Deepslate in the crushing wheels = Deep Gravel; washed, it gives redstone, coal, lapis and crushed iron, copper and zinc ore.', [I('kubejs:cascalho_profundo', 64)], [XP(150)], dict(OPC, dep=['engrenagens/latao'])),
         ('t3', 'Modifier: block of steel (TFMG)', 'TFMG block of steel underneath: + calcite. Calcite in the crushing wheels = Limestone Dust; washed, it gives crushed bauxite, lead, nickel, aluminum and lithium.', [I('kubejs:po_calcario', 64)], [XP(200)], dict(OPC, dep=['aco_petroleo/aco'])),
         ('t4', 'Modifier: block of steel (IE)', 'Immersive Engineering block of steel underneath: + blackstone. Blackstone in the crushing wheels = Black Sand; washed, it gives glowstone, certus, quartz and crushed tin, silver and gold.', [I('kubejs:areia_negra', 64)], [XP(250)], dict(OPC, dep=['engenharia_guerra/chapas'])),
-        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + end stone. End stone in the crushing wheels = End Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
+        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + pale stone. Pale stone in the crushing wheels = Pale Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
         ('sem_fim', 'Endless mine', 'A diamond out of the washing. From now on, your base never has to go out mining again.', [I('minecraft:diamond')], [XP(500), TAB('industria')], dict(OPC, forma='hexagon', tamanho=1.25)),
     ]),
     ('lavagem', [
-        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with soul soil underneath (or the modifier of the tier instead of the soul soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
+        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with dark soil underneath (or the modifier of the tier instead of the dark soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
         ('lavagem2', 'Second washing', 'Crushed ore washed again becomes nuggets; it can also go in the furnace or in Mekanism.', [I('create:crushed_raw_iron', 16)], [XP(80)], OPC),
     ]),
 ])

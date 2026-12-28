@@ -41,7 +41,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Se você joga com amigos$()$(br2)Cada jogador atrai uma horda, mas cada onda encolhe 25% pra cada amigo por perto. Juntos é mais seguro do que separados. Mais em Jogar com outros."
+      "text": "$(l)Se você joga com amigos$()$(br2)Cada jogador atrai uma horda, mas cada onda encolhe 25%% pra cada amigo por perto. Juntos é mais seguro do que separados. Mais em Jogar com outros."
     },
     {
       "type": "patchouli:text",

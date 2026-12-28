@@ -17,7 +17,7 @@ const PODE = {
   getGameTime: [/getLevelData\(\)$/],                                    // LevelData. No level é getTime()
   level: [/amuleto_alerta\.js .*\binst$/, /loot_armas\.js .*\.tier\(\)$/],  // gema do Apotheosis e nível da arma. Na entidade é .level, sem parênteses
   getTag: [/ammo_refill\.js .*\bkey$/],                                  // chave do AE2. No item é getNbt()
-  getDirection: [/cine_dibujo\.js .*\bq$/],                              // face de um modelo. Na entidade é getHorizontalFacing()
+  getDirection: [/cine_dibujo\.js .*\bq$/, /tala_se_nota\.js .*\bh$/],     // face de um modelo e do bloco mirado. Na entidade é getHorizontalFacing()
   distanceTo: [/cinturon_corpo\.js .*\bo$/],                             // dois pontos. Entre entidades é distanceToEntity()
   hurt: [/EntityEvents$/]                                                // o evento do KubeJS
 }
@@ -51,6 +51,24 @@ function quantos(s, i) {
   }
   return -1
 }
+// onde um objeto usa a forma curta { a, b }: o Rhino recusa o arquivo inteiro ("invalid object initializer") e o node aceita
+function abreviados(s) {
+  const pilha = [], ruins = []
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i], topo = pilha[pilha.length - 1]
+    if (c == '(' || c == '[' || c == '{') pilha.push({ objeto: c == '{' && /([(,[=:?&|]|\breturn)\s*$/.test(s.slice(Math.max(0, i - 40), i)), desde: i + 1, achados: [] })
+    else if (topo && (c == ',' || c == '}') && topo.objeto) {
+      const m = s.slice(topo.desde, i).match(/^(\s*)[A-Za-z_$][\w$]*\s*$/)
+      if (m) topo.achados.push(topo.desde + m[1].length)
+      topo.desde = i + 1
+    }
+    if (c == ')' || c == ']' || c == '}') {
+      const f = pilha.pop()
+      if (f && !/^\s*(=(?!=)|\)\s*(=>|\{))/.test(s.slice(i + 1, i + 40))) ruins.push(...f.achados)   // depois de "=" ou "=>" é desestruturação
+    }
+  }
+  return ruins
+}
 function acusa(arquivo, texto) {
   const s = limpa(texto), ruins = []
   const poe = (i, oque) => ruins.push(arquivo + ':' + s.slice(0, i).split('\n').length + ' ' + oque)
@@ -67,6 +85,7 @@ function acusa(arquivo, texto) {
   }
   // a lista de jogadores e de entidades é do Java: o forEach dela dá só o elemento, e o índice vem undefined
   for (const m of s.matchAll(/(\.players|getPlayers\(\)|getEntities\(\)|\.entities)\.forEach\(\s*(\(\s*\w+\s*,|function\s*\(\s*\w+\s*,)/g)) poe(m.index, 'o forEach de uma lista do Java não dá o índice')
+  for (const i of abreviados(s)) poe(i, 'o Rhino não lê { a, b }: escreva { a: a, b: b }')
   return ruins
 }
 
@@ -82,10 +101,12 @@ test('nem as provas que rodam dentro do servidor', () => {
 })
 test('a busca acusa cada falha que já aconteceu, e deixa passar o que está certo', () => {
   const ruim = ['Number(e.tickCount)', 'p.clearFire()', 'p.closeContainer()', 'Client.level.players().forEach(p => 0)', 'e.getYRot()', 'e.setXRot(v.pitch)', 'event.source.getEntity()', 'event.source.entity', 'z.hurt(a, f(1, 2))',
-    'pilha.hasTag()', 'pilha.getTag()', 'e.level().isClientSide()', 'p.push(0, 1, 0)', 'e.setDeltaMovement(0, 0, 0)', 'a.isAlliedTo(b)', 's.players.forEach((p, i) => 0)', 'e.level.getGameTime()', 'e.getUUID()']
+    'pilha.hasTag()', 'pilha.getTag()', 'e.level().isClientSide()', 'p.push(0, 1, 0)', 'e.setDeltaMovement(0, 0, 0)', 'a.isAlliedTo(b)', 's.players.forEach((p, i) => 0)', 'e.level.getGameTime()', 'e.getUUID()',
+    'module.exports = { tsnAvanza }', 'f({ a: 1, b })', 'return { b, c: [1, 2] }']
   for (const l of ruim) assert.equal(acusa('x.js', l).length, 1, l)
   const bom = ['Number(e.age)', 'l.push(a)', 'l.push(f(a, b), "x, y")', "i.hasTag('forge:ingots')", 'event.getEntity()', 'e.entity.level', 'EntityEvents.hurt("minecraft:player", e => 0)', 'e.getType()', 's.players.forEach(p => 0)',
-    'nossos.forEach((p, i) => 0)', "x('a.tickCount') // p.clearFire()", 'lv.getLevelData().getGameTime()', "'http://a' + e.age"]
+    'nossos.forEach((p, i) => 0)', "x('a.tickCount') // p.clearFire()", 'lv.getLevelData().getGameTime()', "'http://a' + e.age",
+    'x = { a: a, b: [c, d], e: f(g, h) }', 'if (a) { b }', 'x => { y }', 'const { a, b } = c', '[a, b]', 'x = {}']
   for (const l of bom) assert.deepEqual(acusa('x.js', l), [], l)
 })
 test('a lista foi tirada das versões do KubeJS e do Rhino que estão no pack', () => {
