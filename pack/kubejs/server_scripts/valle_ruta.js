@@ -131,8 +131,30 @@ function vrColumna(tr, tipos, x, z, mas) {
     if (mas ? ti < 2 && d <= VR_ANCHO[ti] + mas && (!r || d - VR_ANCHO[ti] < r[1] - VR_ANCHO[r[0]]) : d <= VR_PUENTE[ti] && (!r || ti < r[0] || (ti == r[0] && d < r[1]))) r = [ti, d, s[6] + (s[7] - s[6]) * t, (s[1] + t) * 16, dx, dz] }
   return r
 }
+// la caja del puente cortado, con el papel de quien vivía al lado (notas_lugares.js): [x, z, giro], a nueve bloques del corte por el lado de Larkin, entre la barrera y el borde roto. null si el mundo no tiene ese puente
+var VR_CAJA = 9
+function vrCaja(co, cam, casa) {
+  if (!co) return null
+  var me = null, nota = 1e9
+  cam.forEach(c => {
+    if (!c.t) return
+    for (var i = 1; i < c.p.length; i++) { var a = c.p[i - 1], b = c.p[i], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.sqrt(dx * dx + dz * dz), t, d; if (!L) continue
+      t = Math.max(0, Math.min(1, ((co[0] - a[0]) * dx + (co[1] - a[1]) * dz) / (L * L))); d = Math.pow(a[0] + dx * t - co[0], 2) + Math.pow(a[1] + dz * t - co[1], 2)
+      if (d < nota) { nota = d; me = [c.p, i, a[0] + dx * t, a[1] + dz * t] } }
+  })
+  if (!me || nota > 64) return null
+  var anda = s => {                                                // camina por la línea hasta quedar a VR_CAJA del corte: el camino puede doblar
+    var p = me[0], i = s > 0 ? me[1] : me[1] - 1, x = me[2], z = me[3], k, dx, dz, L
+    for (k = 0; k < 80 && p[i]; k++) { dx = p[i][0] - x; dz = p[i][1] - z; L = Math.sqrt(dx * dx + dz * dz); if (L < 0.5) { i += s; continue }
+      x += dx / L * 0.5; z += dz / L * 0.5; if (Math.sqrt((x - co[0]) * (x - co[0]) + (z - co[1]) * (z - co[1])) >= VR_CAJA) return [Math.round(x - dz / L), Math.round(z + dx / L), Math.abs(dx) > Math.abs(dz) ? 'north' : 'east'] }
+    return null
+  }
+  var l = [anda(1), anda(-1)].filter(q => q), lejos = q => Math.pow(q[0] - casa[0], 2) + Math.pow(q[1] - casa[1], 2)
+  return !l.length ? null : l.length > 1 && lejos(l[1]) < lejos(l[0]) ? l[1] : l[0]
+}
 function vrPrepara() {
   if (!VD.r) return
+  VR.caja = VD.r.sobre ? vrCaja(VD.r.sobre.cortado, VD.r.caminos, VD.r.pueblos.haven) : null
   VR.cerca = vrIndice(VD.r.caminos, VR_ORILLA + 5); VR.valla = VD.r.sobre ? vrIndice([{ p: VD.r.sobre.cordon, h: [] }]) : {}; for (var kv in VR.valla) if (!VR.cerca[kv]) VR.cerca[kv] = []
   vrVia(VD.r.via, VD.r.larkin); [VR.via, VR.corr].forEach(o => { for (var kv in o) if (!VR.cerca[kv]) VR.cerca[kv] = [] })
   vrCalles(); VR.tipos = VD.r.caminos.map(c => c.t); VR.hechas = {}; VR.cola = []; VR.obras = []; VR.tarea = null
@@ -300,6 +322,7 @@ function vrChunk(lv, k) {
       else for (h = Math.max(ys, y - 5); h < y; h++) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:coarse_dirt'), 18)
       if (Math.floor(dc) == VR_CORTE + 6 && c[1] <= VR_PUENTE[c[0]] - 1.1) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque(a < 70 ? 'doomsday_decoration:isolationbarrier_1[facing=' + (Math.abs(x - co[0]) > Math.abs(z - co[1]) ? 'east' : 'north') + ']' : 'doomsday_decoration:trafficcone'), 18)   // y una barrera antes de llegar, de los dos lados
       lv.setBlock(new VR_Pos(x, y, z), vrBloque('minecraft:' + b), 18); if (reg) vrEncima(lv, x, y + 1, z, reg, bo)
+      if (VR.caja && x == VR.caja[0] && z == VR.caja[1]) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque('doomsday_decoration:plasticbox[facing=' + VR.caja[2] + ']'), 18)
     }
     if (i < 256) return false
     rieles.forEach(r => { lv.setBlock(r[0], vrBloque(r[1]), 18) }); vrCosas(lv, cx, cz, tr); if (VR.valla[k]) vrValla(lv, k, tr); return true

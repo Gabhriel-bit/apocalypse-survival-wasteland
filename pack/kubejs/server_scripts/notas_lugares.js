@@ -69,10 +69,18 @@ function notaPosto(level, x, z) {
   return { lotes: [['checkpoint', 0, 0, 21, 21, []]], x: Number(c[0]) - 10, y: 0, z: Number(c[1]) - 10, giro: 0 }
 }
 
+// a ponte cortada (valle_ruta.js): a caixa ao lado da borda é o único móvel dali
+function notaPonte(level, x, z) {
+  if (String(level.getDimension()) != 'minecraft:overworld' || typeof VD == 'undefined' || VD.r == null || !VD.r.sobre || !VD.r.sobre.cortado) return null
+  var c = VD.r.sobre.cortado
+  if (Math.abs(x - Number(c[0])) > 12 || Math.abs(z - Number(c[1])) > 12) return null
+  return { lotes: [['cut_bridge', 0, 0, 25, 25, []]], x: Number(c[0]) - 12, y: 0, z: Number(c[1]) - 12, giro: 0 }
+}
+
 // o livro do lugar deste móvel, ou null. Um erro aqui nunca corta o saque
 global.notaDoLugar = function (level, x, y, z, quem) {
   try {
-    var o = notaPredio(level, x, z) || notaRepresa(level) || notaPosto(level, x, z)
+    var o = notaPredio(level, x, z) || notaRepresa(level) || notaPosto(level, x, z) || notaPonte(level, x, z)
     if (o == null) return null
     var server = level.getServer(), g = notaGuarda(server), d = regGuarda(server), onde = String(level.getDimension()) + '|' + o.x + ',' + o.z + '|', aqui = notaDesgira(o.giro, x - o.x, z - o.z)
     var chave = notaEscolhe(o.lotes, aqui[0], y - o.y, aqui[1], k => g.contains(k),
