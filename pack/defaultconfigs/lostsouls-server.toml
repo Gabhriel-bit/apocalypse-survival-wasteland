@@ -105,7 +105,7 @@
 	#If this is true then the player will be notified when a building is cleared
 	announceCleared = true
 	#If this is true then the player will be notified when he or she enters a haunted building
-	announceEnter = true
+	announceEnter = false
 	#If this is true then the player will get a message when he/she tries to open a locked chest
 	announceChestLocked = true
 	#If this is true then all chests will be locked until the building is cleared

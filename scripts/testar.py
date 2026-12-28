@@ -64,9 +64,9 @@ def main():
         return sintaxe()
     if a.indice:
         os.environ['APOC_INDICE'] = '1'
-    tarefas = [('lógica dos scripts', ['node', '--expose-internals', '--test', 'testes/unit/*.test.js'], '.'),
+    tarefas = [('lógica dos scripts', ['node', '--expose-internals', '--test', '--test-concurrency=6', 'testes/unit/*.test.js'], '.'),
                ('sintaxe dos scripts', PY + [os.path.abspath(__file__), '_sintaxe'], '.'),
-               ('variável usada fora do bloco (só quebra no jogo)', ['node', '--expose-internals', 'testes/junto/escopo.js'] + scripts(), '.'),
+               ('variável usada fora do bloco (só quebra no jogo)', ['node', '--expose-internals', 'testes/junto/escopo.js'] + sorted(glob.glob(os.path.join(RAIZ, 'pack', 'kubejs', '*_scripts'))), '.'),
                ('textos em inglês', PY + ['scripts/confere_ingles.py'], '.')]
     tarefas += [(os.path.basename(p)[:-3], PY + ['-m', 'unittest', os.path.basename(p)[:-3]], 'testes/py') for p in sorted(glob.glob(os.path.join(RAIZ, 'testes', 'py', 'test_*.py')))]
     with cf.ThreadPoolExecutor(5) as ex:

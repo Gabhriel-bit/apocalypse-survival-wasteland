@@ -1,4 +1,7 @@
 {
+ "apocalypse.death.wake.name": "%s.",
+ "apocalypse.death.wake.night": "La noche siguió sin ti.",
+ "apocalypse.death.wake.place": "%1$s. %2$s",
  "apocalypse.character.athlete.bonus1": "+15% de velocidad",
  "apocalypse.character.athlete.bonus2": "+20% velocidad al nadar",
  "apocalypse.character.athlete.bonus3": "-50% de daño por caída",
@@ -97,6 +100,7 @@
  "cine.seventh_night.five_thirty.late_2": "ODELL: Tuviste fiebre. Muy larga. Come algo.",
  "cine.seventh_night.five_thirty.odell": "ODELL: Perdiste el de las cinco y media.",
  "cine.seventh_night.five_thirty.s_bird": "[Viento. Un pájaro, lejos]",
+ "cine.seventh_night.five_thirty.s_leave": "[Pasos que se alejan]",
  "cine.seventh_night.five_thirty.s_card": "[Cartón contra un botón]",
  "cine.seventh_night.five_thirty.s_water": "[Agua]",
  "cine.seventh_night.five_thirty.s_wind": "[El viento mueve la ropa]",
@@ -134,7 +138,6 @@
  "cine.seventh_night.thursday.s_click": "[Un botón]",
  "cine.seventh_night.thursday.s_door": "[Se abre una puerta]",
  "cine.seventh_night.thursday.s_engine": "[Motor del autobús. Nadie habla]",
- "cine.seventh_night.thursday.s_pen": "[Un bolígrafo sobre papel]",
  "cine.seventh_night.thursday.s_steps": "[Pasos lentos sobre el pasto]",
  "cine.seventh_night.thursday.sign_in": "DE TURNO: %s",
  "cine.seventh_night.thursday.test_tone": "[Tres notas iguales y una grave]",

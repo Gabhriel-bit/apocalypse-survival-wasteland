@@ -1,21 +1,21 @@
-// Apocalypse Survival - Cinemáticas: *Five-Thirty*, o despertar. 30 segundos e controle.
+// Apocalypse Survival - Cinemáticas: *Five-Thirty*, o despertar. 33 segundos e controle.
 // Terceira parte da viagem de ônibus: mesma tela e mesma proteção, sem um quadro de mundo no meio. Também vê quem pula o prólogo.
 // Tudo é visto dos olhos de quem acorda, sentado na grama. O segundo da animação das pessoas é o segundo da cena.
 // Textos: assets/kubejs/cine/five_thirty_textos.json e assets/apocalypse_cine/lang.
 
 const CDES = {
-  DUR: 30.3, on: false, t0: 0, textos: null, FOV: 58,
+  DUR: 32.8, SE_VAN: 30, on: false, t0: 0, pasos: false, textos: null, FOV: 58,
   // Larkin de verdade: o servidor manda (cine_larkin.js). x, y, z: onde senta; g: para onde olha; e: -1 se o lote está espelhado; i, j: onde senta, no desenho do lote; fx, fz: para onde olha, visto no desenho do lote; de: quantas pessoas de pé já existem no mundo
   real: null, sabe: false, llego: 0, ESPERA: 8, FILAS: { X: [3, 6, 9, 12, 15, 18, 21, 24], Z: [6, 10, 14, 18, 22, 26], MAX: 18 }, filas: null,
   O: [7, 0, 12],                     // onde está sentado, na Larkin de The Last Watch. Só para os mundos em que esse lugar não existe
   GENTE: [['june', 0, -1.55, 0, 'escena'], ['odell', -1.45, -2.0, 14, 'pie'], ['abrigo', 0, 0, 180, 'escena']],      // quem, x, z, giro e animação
   // quem entra no mundo depois do primeiro dia não vê a June: Odell dá a água, e mais ninguém. O olhar não vai procurá-lo de pé
   TARDE: { GENTE: [['odell', 0, -1.55, 0, 'cuida'], ['abrigo', 0, 0, 180, 'escena']], TEXTO: { june_1: 'late_1', june_2: 'late_2' }, MIRA: { 19.6: [0, 0.93, -1.5], 21.4: [0, 0.93, -1.5] }, CAM: null },
-  // segundo, olhos e para onde olham, medidos a partir de O
-  CAM: [[0, 0, 0.62, 0.12, 0.10, 3.2, -1.3], [4.6, 0, 0.62, 0.12, 0.02, 3.0, -1.5], [6.6, 0, 0.86, 0, -0.10, 0.95, -1.5], [11.2, 0, 0.86, 0, -0.12, 0.90, -1.5], [12.5, 0, 0.80, -0.36, -0.05, 0.88, -1.5], [13.3, 0, 0.80, -0.36, -0.05, 0.88, -1.5],
+  // segundo, olhos e para onde olham, medidos a partir de O. Abaixo de 0.74 a câmera fica dentro do peito de quem acorda e só se vê pano escuro
+  CAM: [[0, 0, 0.78, 0.06, 0.10, 3.2, -1.3], [4.6, 0, 0.78, 0.06, 0.02, 3.0, -1.5], [6.6, 0, 0.86, 0, -0.10, 0.95, -1.5], [11.2, 0, 0.86, 0, -0.12, 0.90, -1.5], [12.5, 0, 0.80, -0.36, -0.05, 0.88, -1.5], [13.3, 0, 0.80, -0.36, -0.05, 0.88, -1.5],
     [14.5, 0, 0.86, 0, 0.05, 0.52, -0.9], [16.4, 0, 0.86, 0, 0.07, 0.50, -0.9], [18.4, 0, 0.86, 0, 0.10, 0.50, -0.9], [19.6, 0, 0.86, 0, -0.62, 1.12, -1.7], [21.4, 0, 0.86, 0, -0.55, 1.10, -1.7], [22.6, 0, 0.86, 0, -0.38, 0.98, -1.5], [24.4, 0, 0.86, 0, -0.34, 0.98, -1.5], [25.4, 0, 0.86, 0, -0.10, 0.93, -1.5], [28.2, 0, 0.86, 0, -0.10, 0.93, -1.5], [30.2, 0, 0.88, 0, 0.45, 1.10, -3.0]],
   // pálpebras: segundo e quanto abrem
-  OJOS: [[0, 0], [0.3, 0.12], [1.0, 0.42], [1.5, 0.36], [1.75, 0.05], [1.95, 0.05], [2.6, 0.80], [2.95, 0.72], [3.5, 1], [9.9, 1], [9.98, 0], [10.1, 1], [18.9, 1], [18.98, 0], [19.1, 1], [29.5, 1], [30.0, 0], [31, 0]]
+  OJOS: [[0, 0], [0.3, 0.12], [1.0, 0.42], [1.5, 0.36], [1.75, 0.05], [1.95, 0.05], [2.6, 0.80], [2.95, 0.72], [3.5, 1], [9.9, 1], [9.98, 0], [10.1, 1], [18.9, 1], [18.98, 0], [19.1, 1], [29.2, 1], [29.9, 0], [40, 0]]      // no fim fecha os olhos: June e Odell se afastam no escuro, ninguém some à vista
 }
 function cdClave(k, t) {
   var i = 0
@@ -26,7 +26,7 @@ function cdClave(k, t) {
 }
 // carrega aos poucos enquanto corre o prólogo
 function cdCarga() {
-  CDES.on = false; CDES.t0 = 0; CDES.real = null; CDES.sabe = false; CDES.filas = null; CDES.llego = 0
+  CDES.pasos = false; CDES.on = false; CDES.t0 = 0; CDES.real = null; CDES.sabe = false; CDES.filas = null; CDES.llego = 0
   if (CINEA.min) return
   cinePideLote('larkin'); ['still_0', 'still_1', 'still_2', 'still_3', 'still_4', 'still_5'].forEach(n => cinePideModelo(n)); ['june', 'abrigo'].forEach(id => cbPideGente('bus_' + id))
 }
@@ -39,6 +39,7 @@ function cdEmpieza() {
 function cdTempo() { return CDES.t0 == 0 ? 0 : cTempo() - CDES.t0 }
 function cdPaso() {
   if (CDES.t0 == 0) { if (!CINEA.min && (!global.cineCarga(30) || !cdPisa())) return false; CDES.t0 = cTempo(); cbToca('five_thirty_1', false, true) }
+  if (cdTempo() >= CDES.SE_VAN && !CDES.pasos) { CDES.pasos = true; cbToca('five_thirty_2', false, false) }
   return cdTempo() >= CDES.DUR
 }
 // já está parado em Larkin e com o lugar desenhado? Se em 8 segundos não chegou, usa o cenário
@@ -57,7 +58,9 @@ function cdReal() {
   var x = e.cam[0] - O[0], z = e.cam[2] - O[2], dx = e.mira[0] - e.cam[0], dy = e.mira[1] - e.cam[1], dz = e.mira[2] - e.cam[2], wx = -c * dx + s * dz, wz = -s * dx - c * dz
   return [r.x - c * x + s * z, r.y + e.cam[1] - O[1], r.z - s * x - c * z, Math.atan2(-wx, wz) / CINE_RAD, -Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)) / CINE_RAD, CDES.FOV]
 }
-global.cdMide = () => ({ real: CDES.real != null, sabe: CDES.sabe, t: cdTempo(), x: Math.round(Number(Client.player.getX())), z: Math.round(Number(Client.player.getZ())), g: CDES.real == null ? 0 : Math.round(CDES.real.g), filas: CDES.filas == null ? 0 : CDES.filas.length })
+// a cena está desenhando as pessoas dela? historia_de_pie.js esconde as do mundo enquanto isto diz que sim. Ao fechar os olhos já não: abrem com as do mundo no lugar
+function cdViva() { return global.CINE.activa === true && CDES.on && CINEA.sai == 0 && cdTempo() < CDES.SE_VAN }
+global.cdMide = () => ({ real: CDES.real != null && cdViva(), sabe: CDES.sabe, t: cdTempo(), x: Math.round(Number(Client.player.getX())), z: Math.round(Number(Client.player.getZ())), g: CDES.real == null ? 0 : Math.round(CDES.real.g), filas: CDES.filas == null ? 0 : CDES.filas.length })
 // quem espera, cada um na sua marca do chão. Ficam livres os lugares da June, do Odell e de quem acorda
 function cdFilas() {
   if (CDES.filas != null && CDES.filasDe == CDES.real) return CDES.filas
@@ -115,10 +118,18 @@ function cdParpado(g, W, H, abre) {
   var p = Math.max(1, Math.round(H / 60)), a = Math.ceil(H * 0.52 * (1 - abre) / p) * p
   if (abre < 0.998) { g.fill(0, 0, W, a, 0xFF000000 | 0); g.fill(0, H - a, W, H, 0xFF000000 | 0) }
 }
+// pulou o prólogo e ainda falta carregar: uma luz que pisca e duas palavras, para ninguém achar que travou
+function cdAguarda(g, W, H) {
+  var d = Date.now() - CDES.llego, u = Math.min(H / 360, W / 640), q = Math.round(4 * u), x = Math.round(W / 2), y = Math.round(H / 2 - 30 * u), a = cSua(600, 1000, d)
+  if (a < 0.03) return
+  g.fill(x - q, y - q, x + q, y + q, cAlfa(a * (Math.floor(d / 590) % 2 == 0 ? 1 : 0.25), 0xFFB54A)); cCentro(g, cLang('apocalypse.character.ui.wait'), 'mono', W, H / 2 - 5 * u, 1.3 * u, cAlfa(a, CINE_COR.negro))
+}
 function cdLetras(g) {
   var t = cdTempo(), W = Number(g.guiWidth()), H = Number(g.guiHeight())
-  if (CINEA.sai > 0) return
+  // a volta: olhos fechados, e se abrem já no mundo. Quem pula com os olhos abertos os fecha primeiro
+  if (CINEA.sai > 0) { if (!CINEA.min && CDES.t0 != 0) cdParpado(g, W, H, Math.max(cdClave(CDES.OJOS, t)[0] * (1 - cSua(0, 0.18, CINEA.s)), cSua(0.5, 1.25, CINEA.s))); return }
   if (CINEA.min || CDES.t0 == 0) g.fill(0, 0, W, H, 0xFF000000 | 0)
   else cdParpado(g, W, H, cdClave(CDES.OJOS, t)[0])
+  if (CDES.t0 == 0) { cdAguarda(g, W, H); return }
   cLetras(g, t, { peso: 1 }, CBUS.tarde ? CDES.textos.map(l => { var k = String(l[0]), i = k.lastIndexOf('.') + 1, n = CDES.TARDE.TEXTO[k.substring(i)]; return n === undefined ? l : [k.substring(0, i) + n].concat(l.slice(1)) }) : CDES.textos)
 }

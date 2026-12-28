@@ -1,5 +1,6 @@
 // O Rhino do KubeJS prende `var` ao bloco (ou ao for) onde foi declarado: usar o nome fora dali é "undeclared variable" só dentro do jogo.
-// node --expose-internals testes/junto/escopo.js ARQ...   -> uma linha por uso fora do bloco; sai com 1 se achar algum
+// node --expose-internals testes/junto/escopo.js ARQ_OU_PASTA...   -> uma linha por uso fora do bloco; sai com 1 se achar algum
+// Uma pasta vale por todos os .js dela: a lista inteira dos scripts já não cabe numa linha de comando do Windows
 const fs = require('fs')
 let acorn
 try { acorn = require('internal/deps/acorn/acorn/dist/acorn') } catch (e) { console.error('rode com node --expose-internals'); process.exit(2) }
@@ -46,9 +47,12 @@ function analisa(src) {
   }
   return fora
 }
-module.exports = { analisa }
+const expande = a => fs.statSync(a).isDirectory() ? fs.readdirSync(a, { withFileTypes: true }).sort((x, y) => x.name < y.name ? -1 : 1).flatMap(d => d.isDirectory() || d.name.endsWith('.js') ? expande(a + '/' + d.name) : []) : [a]
+module.exports = { analisa, expande }
 if (require.main === module) {
   let n = 0
-  for (const a of process.argv.slice(2)) for (const [l, v] of analisa(fs.readFileSync(a, 'utf8'))) { n++; console.log(a.replace(/\\/g, '/') + ':' + l + ' usa ' + v + ' fora do bloco onde foi declarada') }
+  const arqs = process.argv.slice(2).flatMap(expande)
+  if (!arqs.length) { console.error('nenhum script para conferir'); process.exit(2) }
+  for (const a of arqs) for (const [l, v] of analisa(fs.readFileSync(a, 'utf8'))) { n++; console.log(a.replace(/\\/g, '/') + ':' + l + ' usa ' + v + ' fora do bloco onde foi declarada') }
   process.exit(n ? 1 : 0)
 }

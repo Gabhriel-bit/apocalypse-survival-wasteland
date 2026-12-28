@@ -6,8 +6,8 @@ com tradução para espanhol e português conforme o idioma do jogo.
 | Cena | Quando | Duração |
 |---|---|---|
 | Ônibus | primeira entrada num mundo; cada jogador escolhe um entre nove personagens | a que ele quiser |
-| Thursday | ao descer do ônibus, sobre preto | 42 s |
-| *Five-Thirty* | em seguida: acorda sentado na grama de Larkin | 30 s |
+| Thursday | ao descer do ônibus, diante do painel da rádio | 24 s |
+| *Five-Thirty* | em seguida: acorda sentado na grama de Larkin | 33 s |
 | *The Last Watch* | na primeira meia-noite, para todos ao mesmo tempo | 36 s |
 | *The Tone* | na primeira noite de horda de cada um, às 18000; não tira o controle | 8 s |
 | *The Roster* | quando a história pede, no ato 8 | 16 s |
@@ -19,7 +19,9 @@ com tradução para espanhol e português conforme o idioma do jogo.
   bônus e itens de sempre (docs/CLASSES.md). Os 3 pontos de extras se gastam ali mesmo, numa segunda passagem, antes de descer: a classe
   e os pontos são gravados juntos, ou nada é gravado. Nenhuma outra tela pergunta a classe.
 - O Retraining Manual abre a mesma passagem, sem a viagem (`CINE_BOLETO`): classe, extras e confirmar. ESC fecha sem gastá-lo.
-- Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos.
+- Ex-con, carpenter, electrician e diner cook aparecem, mas ainda não têm classe e não podem ser escolhidos: a ficha diz que a classe não está pronta e que nada no
+  jogo a libera.
+- Conquistas, missões e receitas que chegam durante uma cena ficam guardadas e aparecem um segundo e meio depois dela (`cAvisos`).
 - Dois jogadores podem escolher a mesma pessoa. Quem sai ou morre antes de confirmar vê o ônibus de novo. Escolher não tem limite de
   tempo: enquanto isso ele não leva dano nem sente fome ou sede, e os outros jogadores do servidor seguem jogando.
 - ESC pula a caminhada e deixa nos assentos; apertado outra vez abre o menu do jogo, e ao fechá-lo o ônibus continua no mesmo assento.
@@ -45,6 +47,17 @@ Há duas qualidades. A máxima tem foco, poeira, reflexos e a luz de fora entran
 fica abaixo de 28 quadros por segundo, passa sozinha à leve, com as mesmas pessoas e os mesmos acontecimentos.
 Malas, mochila, urso, jornal, rádio e xícara são os modelos dos mods instalados (`bus_cosas.json`); o que não existir não se desenha.
 
+## Thursday e Five-Thirty
+
+Quem joga é o operador de plantão: vê o painel da rádio com os próprios olhos, e a história sai escrita na tela dele. O painel é o de
+*The Last Watch* sem o papel das semanas nem o microfone (`CPRO_FORA`). A regra é não passar 3 segundos sem algo que se mova ou se leia,
+e que se entenda sem som: por isso ali o que se ouve está sempre escrito, mesmo com as legendas do jogo desligadas. Se o lugar do
+despertar ainda não carregou, a espera acontece aos 19,4 s, com o painel à vista e o cursor piscando, no máximo 12 segundos.
+Sem shaders ficam os mesmos textos sobre preto, com a luz que pisca.
+
+O despertar termina de olhos fechados: June e Odell se afastam, e ao abrir os olhos já é o mundo. Enquanto a cena desenha as pessoas de
+pé, as do mundo esperam escondidas (`global.cdMide`, lido por `historia_de_pie.js`); isso acaba quando os olhos se fecham.
+
 ## The Tone
 
 O mundo se cala, tocam quatro notas e aparece o aviso da rede. Na nota grave os infectados a menos de 28 blocos freiam 1 segundo, viram
@@ -56,6 +69,11 @@ gasta. Criaturas com a etiqueta `apoc_standing` ficam fora.
 Só texto, sem shader: passam os 36 postos da rede com a hora de entrada e de saída, e um deles não tem saída. Depois vem a ficha de
 quem joga, com o nome dele. Nada a dispara sozinha: `global.cineSolo(player, 'roster')`.
 
+## O despertar junto ao rádio
+
+6 segundos depois de morrer: abre os olhos no chão de uma cabana, com o rádio aceso ao lado e os sulcos de quem o arrastou. Diz o nome
+de quem joga, a cidade em que está e a hora; longe das cidades, só a hora. A morte pede com `global.cineSolo(player, 'radio')`.
+
 ## Larkin
 
 O cenário é montado com os blocos dos mods instalados, lidos no jogo na hora: nada deles é copiado. Se o mundo tem a parada de
@@ -66,6 +84,23 @@ em que já se viveu ali nem se o terreno em volta ainda não existe. Por isso o 
 primeiro o quinto lugar da fila 3, virado para a torre; se um tronco ou uma copa tapa a vista, vira até 30 graus ou olha para a rua
 do outro lado; se nem assim há 10 blocos livres, ou se há copa em cima, vai para o corredor mais próximo entre as filas. Cada jogador
 recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os números estão em `CLARV`.
+
+## Sons da viagem
+
+A hora de cada som sai de `BUSV` (`cine_omnibus_guion.js`), a mesma tabela que move a imagem: mudar um carro, um buraco ou uma curva
+muda o som junto. Volume, tom e lado estão em `BUSO`; `busSuena(a, b)` diz o que começa entre dois segundos de estrada. Com eles o
+motor toca a 60 %. Na versão parada e sem shader ficam só o motor e a chuva, porque a estrada não se vê. Ao escolher não passa mais
+ninguém, e a chuva segue até o prólogo.
+
+| Som | De onde vem | Licença |
+|---|---|---|
+| `bus_auto`, `bus_camion`, `bus_ambulancia` | próprios, síntese por código, sem gravação de ninguém | do pack |
+| chuva no teto | AmbientSounds, `weather/rain1` e `rain2` | LGPL-3.0; só o nome, o arquivo fica no mod |
+| tubo que falha | Immersive Engineering, `spark0` a `spark2` | Blu's License of Common Sense; só o nome |
+| interferência | RadioTowers, `fm-radio-static-82334`, o primeiro segundo | o mod não declara; só o nome |
+| buraco, malas, correias, galope | Minecraft | só o nome |
+
+Nenhum arquivo de mod nem do jogo está no repositório. Se um desses mods sair do pack, o som dele deixa de tocar e a cena segue igual.
 
 ## Arquivos
 
@@ -79,6 +114,7 @@ recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os nú
 | `client_scripts/cine_prologo.js`, `cine_despertar.js` | Thursday e *Five-Thirty* |
 | `client_scripts/cine_tono.js`, `server_scripts/cine_tono.js` | *The Tone* |
 | `client_scripts/cine_roster.js`, `server_scripts/cine_roster.js` | *The Roster* |
+| `client_scripts/cine_radio.js`, `server_scripts/cine_radio.js` | o despertar junto ao rádio |
 | `server_scripts/cine.js` | quando, para quem, relógio e proteção |
 | `server_scripts/cine_omnibus.js`, `cine_larkin.js` | escolha e classe; lugar em Larkin |
 | `assets/kubejs/cine/*_textos.json` | segundo em que cada texto entra e sai |
@@ -94,7 +130,7 @@ recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os nú
 
 ## Comandos (operador)
 
-`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
+`/cine opening`, `/cine bus`, `/cine tone`, `/cine roster`, `/cine radio`: ver de novo. `/cine everyone`: *The Last Watch* para todos.
 
 ## Testes
 
