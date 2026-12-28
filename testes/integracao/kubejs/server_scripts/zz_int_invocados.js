@@ -1,6 +1,10 @@
 // SÓ NO SERVIDOR DE TESTE. O que os mobs permitidos trazem com eles: a múmia chama escaravelhos ao lutar e ao morrer, o Dead Beard
 // chama tripulantes. O pack só tem zumbis e mutantes, então nada fora da lista do In Control pode aparecer em volta deles.
 
+// quem tentou entrar no mundo, antes de o In Control decidir
+const INV = { tenta: null }
+EntityEvents.spawned(event => { if (INV.tenta) { var t = String(event.entity.type); INV.tenta[t] = (INV.tenta[t] || 0) + 1 } })
+
 intSuite('invocados', c => {
   var X = 2300, Y = 200, Z = 2300, MOB = Java.loadClass('net.minecraft.world.entity.Mob')
   var regras = JSON.parse(String(JsonIO.readString('config/incontrol/spawn.json'))), BONS = []
@@ -48,18 +52,30 @@ intSuite('invocados', c => {
   // 2. o escaravelho por qualquer outro caminho
   passos.push([5, () => { c.v.esc = intMob(c.level, 'rottencreatures:scarab', X, Y, Z + 5, {}) }])
   passos.push([5, () => { olha(); var e = estranhos(); c.ok('um escaravelho invocado não entra no mundo', e == '', e); intLimpa(c.level, X, Y, Z, 30) }])
-  // 3. Dead Beard, três vezes: cada tripulante sai zumbi ou esqueleto, ao acaso
-  passos.push([5, () => { c.v.barba = [-7, 0, 7].map(d => nasce('rottencreatures:dead_beard', d, 9)); c.v.trip = 0 }])
-  for (var i = 0; i < 24; i++) passos.push([10, () => { olha(); intPerto(c.level, X, Y, Z, 30).forEach(e => { if (String(e.getType()) == 'rottencreatures:zombie_lackey') c.v.trip++ }) }])
+  // 3. o tripulante zumbi entra no mundo; e os Dead Beard os chamam. Cada chamada traz de 1 a 4, metade zumbi e metade esqueleto ao acaso: uma em
+  // quatro vem sem zumbi. Com oito chamando ao mesmo tempo, nenhuma trazer é uma vez em 50 mil; com três era uma em 57
+  passos.push([5, () => { c.v.trip = intMob(c.level, 'rottencreatures:zombie_lackey', X, Y, Z + 5, {}) }])
+  passos.push([5, () => { c.ok('o tripulante zumbi entra no mundo', intPerto(c.level, X, Y, Z, 30).some(e => String(e.getType()) == 'rottencreatures:zombie_lackey'), String(c.v.trip.getType())); intLimpa(c.level, X, Y, Z, 30) }])
+  passos.push([5, () => { visto = {}; INV.tenta = {}; c.v.barba = [-7, -5, -3, -1, 1, 3, 5, 7].map(d => nasce('rottencreatures:dead_beard', d, 7)); c.v.trip = 0; c.v.chama = 0; c.v.alvo = 0 }])
+  for (var i = 0; i < 24; i++) passos.push([5, () => {
+    olha()
+    c.v.barba.forEach(e => { if (e.isAlive() && e.getTarget() != null) c.v.alvo++; if (e.isCastingSpell()) c.v.chama++ })
+    intPerto(c.level, X, Y, Z, 30).forEach(e => { if (String(e.getType()) == 'rottencreatures:zombie_lackey') c.v.trip++ })
+  }])
   passos.push([1, () => {
-    var e = estranhos()
-    c.ok('Dead Beard chama zumbis', c.v.trip > 0, c.v.trip + ' leituras')
+    var e = estranhos(), n = INV.tenta; INV.tenta = null
+    console.info('[INVOCADOS] Dead Beard: vivos ' + c.v.barba.filter(q => q.isAlive() && !q.isRemoved()).length + ' de 8, com alvo ' + c.v.alvo + ' e chamando ' + c.v.chama + ' de 192 leituras, tentaram entrar ' + JSON.stringify(n))
+    c.ok('os Dead Beard fazem a chamada', c.v.chama > 0, c.v.chama + ' leituras, com alvo ' + c.v.alvo)
+    c.ok('Dead Beard chama zumbis', c.v.trip > 0, c.v.trip + ' leituras; tentaram entrar ' + (n['rottencreatures:zombie_lackey'] || 0) + ' zumbis e ' + (n['rottencreatures:skeleton_lackey'] || 0) + ' esqueletos')
     c.ok('e nenhum esqueleto', e == '', e)
     intLimpa(c.level, X, Y, Z, 30)
   }])
-  // 4. cada um dos outros, ao alcance do jogador, lutando e morrendo
+  // 4. cada um dos outros, ao alcance do jogador, lutando e morrendo. Um nome da lista que o mod não registra faz o jogo criar um porco no lugar: fica fora e no log
   BONS.filter(id => FORA.indexOf(id) < 0 && id != 'rottencreatures:mummy' && id != 'rottencreatures:dead_beard').forEach(id => {
-    passos.push([4, () => { visto = {}; c.v.l = [nasce(id, -4, 4), nasce(id, 4, 4)] }])
+    passos.push([4, () => {
+      visto = {}; c.v.l = [nasce(id, -4, 4), nasce(id, 4, 4)]
+      if (String(c.v.l[0].getType()) != id) { console.info('[INVOCADOS] não existe no jogo: ' + id + ' (nasceu ' + c.v.l[0].getType() + ')'); c.v.l.forEach(e => e.discard()); c.v.l = [] }
+    }])
     olhadas(5, 10).forEach(q => passos.push(q))
     passos.push([1, () => mata(c.v.l)])
     olhadas(4, 5).forEach(q => passos.push(q))
