@@ -1,5 +1,5 @@
 {
-  "name": "Seus primeiros 10 minutos",
+  "name": "Primeiros 10 minutos",
   "icon": "minecraft:torch",
   "category": "patchouli:empezar",
   "sortnum": 0,
@@ -37,7 +37,7 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Pra que serve o entulho",
+      "title": "Usos do entulho",
       "text": "Quatro, de qualquer tamanho, fazem 2 pedregulhos no seu inventário. Também tampa portas, janelas e buracos.$(li)Os blocos pedem picareta. Os montes saem na mão.$(li)Cada tamanho só se junta com os iguais."
     },
     {

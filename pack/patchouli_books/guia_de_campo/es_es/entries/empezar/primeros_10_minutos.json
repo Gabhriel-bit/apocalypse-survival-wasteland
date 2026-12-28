@@ -1,5 +1,5 @@
 {
-  "name": "Tus primeros 10 minutos",
+  "name": "Primeros 10 minutos",
   "icon": "minecraft:torch",
   "category": "patchouli:empezar",
   "sortnum": 0,
@@ -32,12 +32,12 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Dónde conseguir piedra",
+      "title": "Dónde hay piedra",
       "text": "$(li)$(l)A mano:$() montones de escombros. Mira la página siguiente.$(li)$(l)Con un pico de madera:$() el suelo de las vías y las paredes de muchas casas. Sin pico, la piedra se rompe y no suelta nada."
     },
     {
       "type": "patchouli:text",
-      "title": "Para qué sirven los escombros",
+      "title": "Usos del escombro",
       "text": "Cuatro, de cualquier tamaño, hacen 2 adoquines en tu inventario. También tapan puertas, ventanas y huecos.$(li)Los bloques piden un pico. Los montones salen a mano.$(li)Cada tamaño se junta solo con los iguales."
     },
     {
