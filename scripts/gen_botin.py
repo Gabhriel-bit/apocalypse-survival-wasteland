@@ -83,6 +83,12 @@ def bloco(b):
     return b if ':' in b else 'doomsday_decoration:' + b
 
 
+def comodos(k):
+    """'alacena|radio.estudio,bano' -> as duas chaves"""
+    a, _, b = k.partition('.')
+    return [a + '.' + c for c in b.split(',')] if b else [k]
+
+
 def le_matriz():
     s = linhas('matriz.txt')
     r = {'TIPO': {}, 'ABRE': {}, 'MODO': {}, 'TIRADAS': {}, 'TABLA': {}, 'BAUS': {}}
@@ -101,9 +107,22 @@ def le_matriz():
                 r['ABRE'][bloco(b)] = bloco(aberto)
     for l in s['tabela']:
         k, *v = l.split()
-        if k in r['TABLA']:
-            sys.exit('ERRO: linha repetida: ' + k)
-        r['TABLA'][k] = {g: int(p) for g, p in zip(v[::2], v[1::2])}
+        for k in comodos(k):
+            if k in r['TABLA']:
+                sys.exit('ERRO: linha repetida: ' + k)
+            r['TABLA'][k] = {g: int(p) for g, p in zip(v[::2], v[1::2])}
+    proprias = dict(r['TABLA'])
+    for l in s['iguais']:
+        novo, _, de = l.partition(' = ')
+        for m in de.split():
+            suas = [(k.split('|')[0], k.split('|')[1][len(m):], v) for k, v in proprias.items() if '|' in k and k.split('|')[1].split('.')[0] == m and k.split('|')[0] not in ROLAGENS]
+            if not suas:
+                sys.exit('ERRO: %s copia um lugar sem linhas: %s' % (novo, m))
+            for t, c, v in suas:
+                if c and '.' in novo:
+                    sys.exit('ERRO: cômodo de cômodo: %s = %s' % (novo, m))
+                for k in comodos(t + '|' + novo + c):
+                    r['TABLA'].setdefault(k, v)
     for l in s['baus']:
         k, _, v = l.partition(' = ')
         r['BAUS'][k] = v
