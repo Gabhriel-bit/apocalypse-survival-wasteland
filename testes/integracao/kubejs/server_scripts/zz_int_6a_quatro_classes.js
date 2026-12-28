@@ -134,7 +134,7 @@ intSuite('quatro_classes', c => {
     }],
     // afixo que quebra em área: cada móvel ao lado é desfeito uma vez, com o resto no lugar
     [2, () => {
-      var a = c.v.a; qclVira(a, 'carpenter'); a.getInventory().clearContent(); dsmMao(a, 'minecraft:iron_axe'); a.moveTo(DSM.x + 20.5, DSM.y, DSM.z + 2.5, 180, 20)
+      var a = c.v.a; qclVira(a, 'carpenter'); a.getInventory().clearContent(); dsmMao(a, 'minecraft:iron_axe'); a.setPositionAndRotation(DSM.x + 20.5, DSM.y, DSM.z + 2.5, 180, 20)
       ;[19, 20, 21].forEach(i => dsmPoe(c, i, 'doomsday_decoration:table'))
       Java.loadClass('dev.shadowsoffire.apotheosis.adventure.affix.effect.RadialAffix').breakBlockRadius(a, new INT_BlockPos(DSM.x + 20, DSM.y, DSM.z), 3, 1, 0, 0, 50)
     }],
