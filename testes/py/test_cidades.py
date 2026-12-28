@@ -71,7 +71,7 @@ class Cidades(unittest.TestCase):
 
     def test_so_blocos_de_mods_do_pack(self):
         usa = {str(e.get('block', '')).split(':')[0] for p in self.paleta.values() for e in p['palette'] if e.get('block')}
-        self.assertLessEqual(usa, {'minecraft', 'apocalypse', 'doomsday_decoration', 'create', 'immersiveengineering', 'nolandoapocalypse', 'just_barricades'})
+        self.assertLessEqual(usa, {'minecraft', 'apocalypse', 'doomsday_decoration', 'create', 'immersiveengineering', 'nolandoapocalypse', 'just_barricades', 'tfmg'})
 
     def test_placas_tem_texto_nos_tres_idiomas(self):
         l = [json.loads(le(KJ, 'assets', 'apocalypse_signs', 'lang', i + '.json')) for i in ('en_us', 'es_es', 'pt_br')]
