@@ -15,5 +15,6 @@
   "advancements.mutantmonsters.gunpowder_spice.title": "Pólvora, especias...",
   "advancements.mutantmonsters.gunpowder_spice.description": "...y muchas cosas bonitas. Consigue una poción de Sustancia X.",
   "advancements.mutantmonsters.soul_catcher.title": "Atrapaalmas",
-  "advancements.mutantmonsters.soul_catcher.description": "Mata a un Enderman Mutante con un bloque que te haya lanzado"
+  "advancements.mutantmonsters.soul_catcher.description": "Mata a un Enderman Mutante con un bloque que te haya lanzado",
+  "entity.mutantmonsters.endersoul_clone": "Clon de Alma de Ender"
 }

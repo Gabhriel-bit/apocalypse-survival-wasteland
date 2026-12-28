@@ -1,4 +1,10 @@
 {
+ "entity.lrtactical.effect_grenade": "Granada de Gás",
+ "entity.lrtactical.explode_grenade": "Granada de Fragmentação",
+ "entity.lrtactical.smoke_grenade": "Granada de Fumaça",
+ "entity.lrtactical.sp_effect_cloud": "Nuvem de Gás",
+ "entity.lrtactical.sticky_grenade_entity": "Granada Adesiva",
+ "entity.lrtactical.stun_grenade": "Granada Atordoante",
  "item.lrtactical.ai2": "Kit Médico AI-2",
  "item.lrtactical.amoxycillin": "Amoxicilina",
  "item.lrtactical.baseball_bat": "Taco de Beisebol",
