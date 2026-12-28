@@ -136,6 +136,11 @@ undead_knight) nasciam e eram negados. Agora (`pack/kubejs/data/apotheosis/`):
 
 As quests de boss/miniboss/elite pedem os stages, não um tipo de mob.
 
+### Montarias do Improved Mobs
+
+Desligadas: `Phantom Chance` e `Guardian Chance` em 0 (`pack/config/improvedmobs/common.toml`). De fábrica, metade dos infectados
+que não chegavam ao jogador chamava um Phantom para voar ou um Guardian para nadar.
+
 ## Projetos (blueprints)
 
 Itens `kubejs:projeto_*` (até 16 por pilha). Na receita o Projeto é **catalisador**: volta inteiro

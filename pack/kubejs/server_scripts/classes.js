@@ -242,7 +242,7 @@ NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
       clsAbreAtributos(player)
     } else if (a == 'gastar') {
       var motivo = clsGasta(player, String(d.getString('extra')))
-      if (motivo != null) player.setStatusMessage(Text.of('§c' + motivo))
+      if (motivo != null) player.setStatusMessage(Text.of(global.TR(motivo)).red())
       if (global.clsMem(player).dep) clsManda(player, global.clsMem(player))
     }
   } catch (e) { clsErro('pedido do cliente', e) }

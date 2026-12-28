@@ -4,7 +4,9 @@ import glob
 import json
 import os
 import re
+import struct
 import unittest
+import zlib
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PACK = os.path.join(RAIZ, 'pack')
@@ -23,7 +25,55 @@ def arquivos(idioma, tipo):
             for p in glob.glob(os.path.join(d, '**', '*.json'), recursive=True)}
 
 
+
+def larguras_da_letra():
+    """Largura de cada letra, como o jogo mede: a última coluna pintada mais 1. A letra comum vem do pack Interface."""
+    with open(os.path.join(PACK, 'resourcepacks', 'Apocalypse Survival - Interface', 'assets', 'minecraft', 'textures', 'font', 'ascii.png'), 'rb') as f:
+        d = f.read()
+    w, h, bits, cor = struct.unpack('>IIBB', d[16:26])
+    assert (w, h, bits, cor) == (128, 128, 8, 6), 'ascii.png mudou de formato'
+    pos, junto = 8, b''
+    while pos < len(d):
+        n = struct.unpack('>I', d[pos:pos + 4])[0]
+        if d[pos + 4:pos + 8] == b'IDAT':
+            junto += d[pos + 8:pos + 8 + n]
+        pos += n + 12
+    cru, linhas, antes = zlib.decompress(junto), [], bytearray(w * 4)
+    for y in range(h):
+        i = y * (w * 4 + 1)
+        filtro, l = cru[i], bytearray(cru[i + 1:i + 1 + w * 4])
+        for x in range(len(l)):
+            a, b, c = l[x - 4] if x > 3 else 0, antes[x], antes[x - 4] if x > 3 else 0
+            p = a + b - c
+            perto = min((abs(p - a), 0, a), (abs(p - b), 1, b), (abs(p - c), 2, c))[2]
+            l[x] = (l[x] + (0, a, b, (a + b) // 2, perto)[filtro]) & 255
+        linhas.append(l)
+        antes = l
+    larg = {}
+    for n in range(33, 127):
+        x0, y0 = n % 16 * 8, n // 16 * 8
+        larg[chr(n)] = max(x for x in range(8) for y in range(8) if linhas[y0 + y][(x0 + x) * 4 + 3]) + 2
+    larg[' '] = 4
+    # acentos: medidos na letra do Minecraft 1.20.1, que o pack não troca
+    larg.update({c: 6 for c in 'áéóúñüàâãçêôõÁÉÓÚÑÀÂÃÇÊÔÕ¿'})
+    larg.update({'í': 3, 'Í': 4, '¡': 2})
+    return larg
+
+
 class GuiaDeCampo(unittest.TestCase):
+    def test_titulos_cabem_na_pagina(self):
+        # o Patchouli centra o título numa página de 116 pixels e não corta nem diminui: o que passa cai na página do lado
+        larg = larguras_da_letra()
+        mede = lambda t: sum(larg[c] for c in t)
+        self.assertEqual([mede('How to see a recipe'), mede('Cómo ver una receta')], [100, 106])    # medidos em foto do jogo
+        longos = []
+        for i in IDIOMAS:
+            for nome, e in arquivos(i, 'entries').items():
+                for t in [e['name']] + [p['title'] for p in e['pages'] if p.get('title')]:
+                    if mede(t) > 115:
+                        longos.append('%s %s: "%s" mede %d' % (i, nome, t, mede(t)))
+        self.assertEqual(longos, [])
+
     def test_nome_e_capa_nos_tres_idiomas(self):
         livro = le(LIVRO, 'book.json')
         for i in IDIOMAS:
