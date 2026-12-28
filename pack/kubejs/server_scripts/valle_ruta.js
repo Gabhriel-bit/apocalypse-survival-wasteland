@@ -352,6 +352,7 @@ function vrFrutal(lv, x, y, z) {
   for (h = 2; h <= 4; h++) for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) { if (h == 4 && a && b) continue; if (a && b && vgAzar(x + a, z + b, 161 + h) < 0.35) continue; p = new VR_Pos(x + a, y + h, z + b); if (lv.getBlockState(p).isAir()) lv.setBlock(p, vrBloque('minecraft:oak_leaves[persistent=true]'), 18) }
   for (h = 0; h < 3; h++) lv.setBlock(new VR_Pos(x, y + h, z), vrBloque('minecraft:oak_log'), 18)
 }
+function vrFirme(lv, x, y, z) { var q = lv.getBlockState(new VR_Pos(x, y, z)); return !q.isAir() && q.getFluidState().isEmpty() }
 function vrChunk(lv, k) {
   var q = k.split(','), cx = Number(q[0]), cz = Number(q[1]), tr = VR.cerca[k], inf = VD_LC.lostCitiesImp.getLostInfo(lv), i = 0, aire = vrBloque('minecraft:air'), via = VR.via[k] || [], rieles = []
   if (VR.corr[k]) return Number(lv.getChunk(cx, cz).getInhabitedTime()) > 24000 ? null : vrCorredor(lv, k, cx, cz)   // Larkin es donde empieza la partida: hay que darle más tiempo
@@ -366,6 +367,7 @@ function vrChunk(lv, k) {
       if (agua) { y = Math.max(y, ys + 1); ys = lv.getHeight(VR_Tipo.OCEAN_FLOOR, x, z) - 1 }   // sobre agua siempre es puente, con pilares hasta el fondo: rellenar cortaba el río
       if (!puente && c[1] > VR_ANCHO[c[0]]) continue
       b = c[0] == 2 ? (a < 45 ? 'coarse_dirt' : a < 75 ? 'gravel' : 'dirt_path') : c[1] > VR_ANCHO[c[0]] - 1.2 ? (a < 70 ? 'gravel' : 'coarse_dirt') : c[0] == 0 && c[1] < 0.55 && c[3] % 8 < 4.5 && a < 82 ? 'yellow_terracotta' : a < 5 ? 'gravel' : 'gray_concrete'
+      if (b == 'gravel' && (puente || (ys >= y && !vrFirme(lv, x, y - 1, z)))) b = 'gray_concrete'   // la grava sin nada debajo se cae y deja un agujero en la calzada; con ys < y se rellena más abajo
       for (h = Math.min(ys, y + 9); h > y; h--) if (!lv.getBlockState(new VR_Pos(x, h, z)).isAir()) lv.setBlock(new VR_Pos(x, h, z), aire, 18)
       var bo = c[1] > VR_ANCHO[c[0]] - 2, reg = puente ? null : vgCual(VD.r.pueblos, x, z)
       if (puente) { if (c[0] == 2) b = 'spruce_planks'; if (c[1] > VR_PUENTE[c[0]] - 1.1) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque('@baranda[facing=' + (Math.abs(c[4]) >= Math.abs(c[5]) ? c[4] > 0 ? 'west' : 'east' : c[5] > 0 ? 'north' : 'south') + ']'), 3); if (c[3] % 16 < 1.6) for (h = y - 1; h > Math.max(ys - 3, y - 40); h--) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:light_gray_concrete'), 18) }
