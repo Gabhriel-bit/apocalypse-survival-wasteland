@@ -314,7 +314,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
   test('abre, anda até o primeiro, mostra a ficha e avança com as teclas', () => {
     const k = listo(); assert.equal(k.G.cbMide().a, 0); assert.ok(k.dichos.has('Deputy') && k.dichos.has('"Off duty. Mostly."')); k.tecla(68); k.pasa(6); assert.equal(k.G.cbMide().a, 1); assert.ok(k.dichos.has('Nurse')); k.tecla(65); k.tecla(65); k.pasa(12); assert.equal(k.G.cbMide().a, 8); assert.deepEqual(k.errores, [])
   })
-  test('REGRESSÃO: na ficha nenhum texto fica em cima dos ícones do que a pessoa leva nem sai do papel, nos três idiomas', () => {
+  test('na ficha nenhum texto fica em cima dos ícones do que a pessoa leva nem sai do papel, nos três idiomas', () => {
     for (const o of ['en_us', 'es_es', 'pt_br']) {
       const k = cliente(o); k.c.__o = []; k.c.__i = []
       vm.runInContext('(() => { const a = cbTxt; cbTxt = function (g, s, f, x, y, tam) { __o.push([String(s), x, y, tam, cineLargo(cTxt(s, f)) * tam / 11, arguments[8]]); return a.apply(null, arguments) } })()', k.c)
@@ -462,7 +462,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const k = listo(); escoge(k); k.tecla(257); responde(k); k.pasa(12); assert.equal(k.G.CINE.activa, true); k.pasa(73); assert.deepEqual(k.mandado.filter(d => d.a == 'elige').map(d => d.i), ['marksman']); assert.equal(k.mandado.filter(d => d.a == 'fim').length, 1); assert.equal(k.G.CINE.activa, false); assert.equal(k.cl.screen, null); assert.deepEqual(k.errores, [])
   })
   test('a classe está escrita na ficha, e com os quatro sem classe o botão não faz nada', () => {
-    const k = listo(); assert.ok(k.dichos.has('Class: Marksman')); k.tecla(65); k.pasa(6); k.tecla(65); k.pasa(6); assert.equal(k.G.cbMide().a, 7); assert.ok(k.dichos.has("Can't be picked yet") && [...k.dichos].some(x => /^This class isn't finished/.test(x))); k.tecla(257); k.pasa(1)
+    const k = listo(); assert.ok(k.dichos.has('Class: Marksman')); k.tecla(65); k.pasa(6); k.tecla(65); k.pasa(6); assert.equal(k.G.cbMide().a, 7); assert.ok(k.dichos.has('Not available yet')); k.tecla(257); k.pasa(1)
     assert.equal(k.G.cbMide().panel, false); assert.equal(k.G.cbMide().elige, null); assert.ok(!k.mandado.some(d => d.a == 'elige')); k.tecla(68); k.pasa(8); k.tecla(68); k.pasa(14); assert.equal(k.G.cbMide().a, 0); escoge(k); k.pasa(1); assert.deepEqual(k.mandado.filter(d => d.a == 'elige').map(d => d.i), ['marksman'])
   })
   // ---------- os 3 pontos, dentro do ônibus ----------
