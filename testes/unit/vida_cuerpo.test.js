@@ -1,0 +1,129 @@
+// El cuerpo de las personas sobre tres lugares de verdad (mundo_falso.js): node --test testes/unit/vida_cuerpo.test.js
+const test = require('node:test'), assert = require('node:assert/strict'), { explora } = require('./apoio_vida/lugar.js'), { arma, LUGAR } = require('./apoio_vida/mundo_falso.js')
+const corre = (M, n, f) => { for (let i = 0; i < n; i++) { M.tic(); if (f) f(i) } }
+function listo(n, sem, t) { const M = arma(n, sem || 1), c = Object.values(LUGAR[n].gente)[0], j = M.jugador(c[0] + 45, c[1], c[2] + 1); if (t !== undefined) M.S.t = t; corre(M, 500); j.setPos(c[0] + 15, c[1], c[2] + 1); corre(M, 200); return { M, c, j } }
+const hizo = (y, ...ids) => y.diario.map(e => e.q).filter(q => ids.some(i => q.includes(i)))
+
+test('recorre las tres casas: camas, sillas, cocina y la puerta que da afuera; nada inalcanzable', () => {
+  for (const [n, c, min] of [['parada_9001', [-164, 73, 743], { cama: 1, silla: 1, cocina: 1, puerta: 1, omnibus: 4 }], ['casa_9001', [-272, 73, 399], { cama: 3, silla: 3, cocina: 2, puerta: 1, lampara: 2, huerta: 5 }], ['escuela', [41, 2, 5], { cama: 2, silla: 1, cocina: 1, puerta: 1 }]]) {
+    const { C, LG } = explora(n, c, 14); for (const t in min) assert.ok((C.sit[t] || []).length >= min[t], n + ' ' + t + ' ' + (C.sit[t] || []).length)
+    for (const t in C.sit) for (const s of C.sit[t]) assert.ok(LG.cuarto(C, s.x, s.y, s.z) >= 0, n + ' ' + s.id)
+    assert.ok(C.dentro && C.sit.escondite.length >= 3, n)
+    // con la puerta cerrada, lo de afuera no llega; con la puerta abierta, sí
+    const y = { x: c[0] + 0.5, y: c[1], z: c[2] + 0.5 }, f = C.sit.lejos[0]; assert.equal(LG.separado(C, y, f, () => false), true, n); assert.equal(LG.separado(C, y, f, () => true), false, n)
+  }
+})
+test('aparecen en medio de algo, y en un día nadie se traba, se repite ni falla', () => {
+  for (const n of Object.keys(LUGAR).filter(k => !LUGAR[k].id)) for (const s of [1, 2, 3]) {
+    const { M } = listo(n, s), fijo = {}; let trab = 0
+    corre(M, 24000, () => { for (const id in M.PS.vivos) { const v = M.PS.vivos[id], y = M.CU.y[id]; if (y.va && y.plan && !y.plan.llego && v.e.x == v.ax && v.e.z == v.az) { if ((fijo[id] = (fijo[id] || 0) + 1) == 100) trab++ } else fijo[id] = 0; v.ax = v.e.x; v.az = v.e.z } })
+    assert.deepEqual(M.H.errores || [], [], n); assert.equal(trab, 0, n + ' ' + s); assert.equal(Object.keys(M.PS.vivos).length, 2, n)
+    for (const id in M.CU.y) { const y = M.CU.y[id], l = y.diario.filter(e => e.c == 'hace').map(e => e.q); assert.ok(new Set(l).size >= 8, id + ' hace solo ' + new Set(l).size + ' cosas'); for (let i = 1; i < l.length; i++) assert.ok(l[i] != l[i - 1] || /techo|acuesta|echa/.test(l[i]), id + ': ' + l[i]) }
+  }
+})
+test('con un infectado cerca: Ruth va a Caleb, y si el jugador lo mata lo agradecen', () => {
+  const { M, c, j } = listo('casa_9001', 1); corre(M, 2300); const z = M.zombi(c[0] + 16.5, c[1] - 1, c[2] + 6.5); z.meta = c; corre(M, 1200)
+  const r = M.CU.y.ruth, k = M.CU.y.caleb; assert.ok(r.diario.some(e => e.c == 'miedo'), 'no se enteró'); assert.ok(M.PS.vivos.ruth.e.distanceToEntitySqr(M.PS.vivos.caleb.e) < 40, 'lejos de Caleb')
+  z.vivo = false; M.ents.splice(M.ents.indexOf(z), 1); M.dispara('EntityEvents.death', { entity: z, server: M.S.server, source: { getActual: () => j } }); corre(M, 200)
+  assert.equal(M.MN.trato(r, j.uuid), 'bien'); assert.ok(hizo(r, 'asiente').length); assert.ok((M.H.dicho || []).some(d => /ruth\.saved/.test(d[1][0])) || (M.H.dicho || []).some(d => /ruth\./.test(d[1][0])))
+})
+// un infectado que entra a una casa de una sola puerta puede llegar a rozarlos: lo que no puede pasar es que se queden quietos a su lado
+test('con el infectado adentro un minuto y nadie que ayude: salen de al lado, y Ruth y Caleb no se separan', () => {
+  let toques = 0, quieto = 0, peor = 0; const juntos = []
+  for (let s = 1; s <= 12; s++) {
+    let cerca = 0; const { M, c } = listo('casa_9001', s); corre(M, 2300); const z = M.zombi(c[0] + 16.5, c[1] - 1, c[2] + 6.5), a = {}, n = {}; z.meta = c
+    corre(M, 1200, () => { if (M.PS.vivos.ruth.e.distanceToEntitySqr(M.PS.vivos.caleb.e) < 25) cerca++; for (const id of ['ruth', 'caleb']) { const e = M.PS.vivos[id].e, p = a[id] || [0, 0], q = Math.hypot(e.x - p[0], e.z - p[1]) < 0.01 && z.distanceToEntitySqr(e) < 3; a[id] = [e.x, e.z]; n[id] = q ? (n[id] || 0) + 1 : 0; if (q) quieto++; peor = Math.max(peor, n[id]) } })
+    toques += M.H.toca || 0; juntos.push(Math.round(cerca / 12))
+  }
+  console.log('12 sustos: toques', toques, '; tics quietos al lado', quieto, '; el peor rato', peor, '; juntos %', juntos.join(' '))
+  assert.ok(toques <= 24, 'toques ' + toques); assert.ok(peor <= 40, 'quieto al lado ' + peor + ' tics'); assert.ok(Math.min(...juntos) >= 75, 'separados')
+})
+test('en la silla: a la altura del asiento, sin caerse, y de pie vuelve a pisar', () => {
+  const { M } = listo('casa_9001', 1); const v = new Set(); let de = 0
+  corre(M, 24000, () => { for (const id in M.PS.vivos) { const e = M.PS.vivos[id].e, y = M.CU.y[id], s = y.puesto; if (s && s.tipo == 'silla') { v.add(id); assert.ok(e.flota, id); const pies = (e.y - s.by) * 16; assert.ok(pies > -1 && pies < 3.8, id + ' ' + pies) } else { de++; assert.ok(!e.flota, id + ' flota de pie') } } })
+  assert.ok(v.size && de, 'nadie se sentó')
+  const esc = JSON.parse(require('node:fs').readFileSync(M.RAMA + '/pack/kubejs/assets/kubejs/cine/p_anims.json', 'utf8')).esc; for (const id in esc) assert.equal(M.CU.ESC[id] || 1, esc[id], id)
+})
+test('al mirar de nuevo el lugar, nadie se congela ni suelta lo que hacía', () => {
+  const { M } = listo('casa_9001', 1), vio = new Set(); let sin = 0
+  corre(M, 30000, () => { const C = M.CU.y.ruth.casa; vio.add(C); if (!C || !C.fin) sin++ })
+  assert.ok(vio.size >= 3, 'no se volvió a mirar: ' + vio.size); assert.equal(sin, 0); assert.ok(M.CU.casas.length <= 2, 'quedan casas viejas: ' + M.CU.casas.length)
+})
+test('las demás personas: cada una hace lo suyo, sin errores ni trabas', () => {
+  const de = { kovalik: 'forja', pickering: 'escucha', deegan: 'lancha', tully: 'desarma', arlo: 'cajones', ana: 'cuenta', boyle: 'ronda', reese: 'bisagras', rosa: 'camas', sayre: 'firma', soldado_1: 'guardia', dace: 'sitio', june: 'lista', nora: 'compania', tess: 'botes', abel: 'utileria', pell: 'nombres', beal: 'pizarra', mina: 'cartel', greta: 'abanico', tran: 'golpear', voss: 'maletin', oakes: 'sellar', okafor: 'anotar', priya: 'mapa', sam: 'llave', tull: 'servir' }, ids = Object.keys(de), era = LUGAR.escuela.gente
+  try {
+    for (let i = 0; i < ids.length; i += 2) {
+      const par = ids.slice(i, i + 2); LUGAR.escuela.gente = Object.fromEntries(par.map(q => [q, [41, 2, 5]])); const { M } = listo('escuela', 3); corre(M, 30000); assert.deepEqual(M.H.errores || [], [], par.join())
+      for (const id of par) { const y = M.CU.y[id], n = M.MN.ac.find(a => a.id == de[id] && a.de.includes(id)); assert.ok(y && M.PS.vivos[id], id); assert.ok(new Set(y.diario.filter(e => e.c == 'hace').map(e => e.q)).size >= 8, id + ' hace poco'); assert.ok(y.hist.includes(de[id]) || y.hoy.includes(de[id]) || (y.ayer || []).includes(de[id]) || y.diario.some(e => typeof n.que == 'string' && e.q == n.que), id + ' nunca: ' + de[id]) }
+    }
+  } finally { LUGAR.escuela.gente = era }
+})
+test('la séptima noche: cenan antes, cierran, sin luz y sin dormir', () => {
+  const { M } = listo('casa_9001', 2, 24000 * 7 + 6000); corre(M, 12800); assert.equal(M.CU.y.ruth.casa.luz, false); for (const id of ['ruth', 'caleb']) { const y = M.CU.y[id]; assert.ok(!(y.plan && y.plan.a.id == 'dormir'), id + ' duerme'); assert.ok(hizo(y, 'cena temprano', 'algo caliente', 'algo frío').length, id + ' no cenó') }
+  assert.ok(!M.dato(-272, 73, 401).abierta, 'la puerta quedó abierta')
+})
+test('si la séptima noche los encuentra con la lámpara encendida, la apagan antes que nada', () => {
+  const { M } = listo('casa_9001', 1, 24000 + 12000), C = M.CU.y.ruth.casa; M.CU.y.ruth.casa.luz = false
+  for (let i = 0; i < 4000 && C.luz !== true; i++) M.tic()
+  assert.equal(C.luz, true, 'la encienden al oscurecer'); M.PS.fingeHorda = true; corre(M, 900); assert.equal(C.luz, false); assert.deepEqual(M.H.errores || [], [])
+})
+test('al jugador: le pega, le revuelve, le regala; lo recuerda después de guardar y volver', () => {
+  const { M, j } = listo('escuela', 1), y = M.CU.y.nadine, e = M.PS.vivos.nadine.e, u = j.uuid, S = M.S.server
+  M.dispara('EntityEvents.hurt', { entity: e, server: S, source: { getActual: () => j }, cancel() {} }); assert.equal(M.MN.trato(y, u), 'mal'); assert.ok(M.PS.sabe.recuerda(S, j, 'nadine', 'pego'))
+  j.mano = 'minecraft:bread'; M.PS.regala(S, j, 'nadine', true); assert.equal(y.conf[u], -12); assert.equal(M.PS.regala(S, j, 'nadine', true), false, 'uno por día')
+  M.CU.guarda(S); M.dispara('ServerEvents.loaded', { server: S }); M.PS.vivos = {}; assert.ok(!M.CU.y.nadine); M.PS.prepara(S, M.PS.gente.nadine, { c: [41, 2, 5], l: 'x' }); assert.equal(M.CU.y.nadine.conf[u], -12)
+})
+test('si el sol está detenido o alguien cambia la hora, siguen viviendo', () => {
+  const { M } = listo('casa_9001', 1), t = M.S.t; corre(M, 3000, () => { M.S.t = t }); const n = M.CU.y.ruth.diario.length; assert.ok(M.CU.y.ruth.diario.some(e => e.t > t + 1000)); M.S.t = t - 5000; corre(M, 3000); assert.ok(M.CU.y.ruth.diario.length > n); M.S.t += 9000; corre(M, 1500); assert.deepEqual(M.H.errores || [], [])
+})
+// un mundo con lo justo: dos edificios propios, una iglesia y dos rutas que se cruzan en el campo
+test('las que viven sin misión: cada una en su lugar o en ninguno, y sin prometer nada', () => {
+  const { M, j } = listo('escuela', 1), PS = M.PS, G = M.G, S = M.S.server, era = [PS.finge, G.VD, G.VZ_PIEZAS]
+  const lugar = id => JSON.parse(JSON.stringify(PS.lugares(S, PS.gente[id]).map(l => [l.x, l.z])))
+  try {
+    PS.finge = null; G.VZ_PIEZAS = [['vandermark_comercios'], ['cinder_correo']]; G.vlHay = l => !!l.hay
+    G.VD = { r: { lugares: [{ id: 'puerto', q: 'harbor', x: 500, z: 600, hay: 1 }], larkin: { m: [['i', 10, 20, 'iglesia', 1, 3, 3]] }, zonas: { mills: { m: [[0, 4, -2, 'p']] }, gap: { m: [] } }, pueblos: { haven: [0, 0], mills: [3000, 0] },
+      caminos: [{ t: 0, p: [[0, 0], [500, 0], [1000, 0], [1500, 0], [2000, 0], [2500, 0], [3000, 0]] }, { t: 1, p: [[1500, 4], [1500, 500], [1500, 900], [1500, 1200], [1500, 1500]] }, { t: 2, p: [[2000, 0], [2000, 800]] }] } }
+    assert.deepEqual(lugar('mina'), [[4 * 16 + 39, -2 * 16 + 40]]); assert.deepEqual(lugar('voss'), [[500, 600]]); assert.deepEqual(lugar('pell'), [[184, 344]]); assert.deepEqual(lugar('priya'), [[1509, 13]])
+    for (const id of ['oakes', 'greta', 'okafor', 'beal', 'tran', 'tull']) assert.deepEqual(lugar(id), [], id + ' aparece sin su lugar')
+    // el camión y la cabaña no están en todos los mundos: con lote, en su punto; sin lote, en ningún lado
+    G.VZ_PIEZAS = [['valle_camion'], ['stonebrook_lenador'], ['cinder_cabana']]; G.VD.r.zonas = { campo: { m: [[2, 9, 9, 'p'], [0, 20, -5, 'p']] }, ridge: { m: [[1, -30, 7, 'p']] } }
+    assert.deepEqual(lugar('lou'), [[20 * 16 + 3, -5 * 16 + 12]]); assert.deepEqual(lugar('renner'), [[-30 * 16 + 10, 7 * 16 + 10]])
+    G.VD.r.zonas = { campo: { m: [[2, 9, 9, 'p']] }, ridge: { m: [] } }
+    for (const id of ['lou', 'renner']) { assert.deepEqual(lugar(id), [], id + ' aparece sin su lugar'); assert.ok(!PS.donde(S, PS.gente[id]), id) }
+    G.VD.r.zonas = undefined; assert.deepEqual(lugar('mina'), [], 'mundo de antes')
+  } finally { [PS.finge, G.VD, G.VZ_PIEZAS] = era }
+  for (const id of ['duarte', 'sloan']) assert.ok(!PS.gente[id], id + ' todavía no tiene lugar')
+  for (const k in PS.CALLA) assert.ok(!M.CU.dice(k.split('.')[0]).some(o => o.t[0].endsWith(k)), k); assert.ok(M.CU.dice('greta').length > 20)
+})
+test('matar a un infectado no es un favor: el agradecimiento por ayudar sale solo si el jugador ayudó', () => {
+  const { M, j } = listo('escuela', 1), y = M.CU.y.nadine, f = M.CU.y.farrow, u = j.uuid, S = M.S.server
+  M.CU.rec(y, 'mato', u, 25); assert.equal(M.MN.trato(y, u), 'bien'); assert.ok(!M.PS.sabe.recuerda(S, j, 'nadine', 'ayudo')); M.CU.rec(y, 'regalo', u, 18); assert.ok(!M.PS.sabe.recuerda(S, j, 'nadine', 'ayudo'), 'la frase de Nadine nombra una carga')
+  M.CU.rec(f, 'regalo', u, 18); assert.ok(M.PS.sabe.recuerda(S, j, 'farrow', 'ayudo'))
+})
+test('le hablan sentada: se levanta, se da vuelta, contesta de frente y después sigue con lo suyo', () => {
+  const { M, c, j } = listo('casa_9001', 1); let y = null; for (let i = 0; i < 40000 && !y; i++) { M.tic(); y = ['ruth', 'caleb'].map(k => M.CU.y[k]).find(q => q.puesto && !q.alerta && M.PS.vivos[q.id]) }
+  assert.ok(y, 'nadie se sentó'); const v = M.PS.vivos[y.id], e = v.e, s = y.puesto, a = e.getYaw() / 57.29578; j.setPos(s.x + Math.sin(a) * 2, s.y, s.z - Math.cos(a) * 2); const n = (M.H.dicho || []).length
+  M.PS.llama(M.S.server, j, y.id, false); assert.equal(y.puesto, null, 'sigue en el asiento'); assert.equal(e.x, s.x); corre(M, 14); assert.ok(!v.gira && v.habla, 'no atendió')
+  const g = Math.atan2(j.z - e.z, j.x - e.x) * 57.29578 - 90, d = Math.abs(((g - e.getYaw()) % 360 + 540) % 360 - 180); assert.ok(d < 15, 'a ' + d + ' grados'); assert.ok((M.H.dicho || []).length >= n)
+  j.setPos(c[0] + 30, c[1], c[2] + 1); corre(M, 400); assert.ok(!v.habla); assert.deepEqual(M.H.errores || [], [])
+})
+test('Lou vive en su camión y Renner en su cabaña: llegan a sus sitios, y Renner no usa la silla con polvo', () => {
+  const espera = { camion: ['volante', 'motor', 'dormir'], lenador: ['lena', 'hacha', 'dormir'] }
+  for (const n in espera) {
+    const M = arma(n, 1), id = Object.keys(LUGAR[n].gente)[0], c = LUGAR[n].gente[id], j = M.jugador(c[0] + 45, c[1], c[2] + 1), hace = new Set(), puesto = {}; corre(M, 500); j.setPos(c[0] - 9, 1, c[2] + 9)
+    corre(M, 26000, () => { const v = M.PS.vivos[id], y = M.CU.y[id]; if (!v || !y) return; if (y.plan && y.plan.llego) hace.add(y.plan.a.id); if (y.puesto) puesto[y.puesto.cama ? 'cama' : 'silla'] = [v.e.x, v.e.y, v.e.z, v.e.yaw].map(a => Math.round(a * 100) / 100) })
+    espera[n].forEach(k => assert.ok(hace.has(k), id + ' nunca hizo ' + k + ': ' + [...hace])); assert.deepEqual(M.H.errores || [], [])
+    if (n == 'camion') { assert.deepEqual(puesto.silla, [8.25, 2.08, 14.19, 90]); assert.deepEqual(puesto.cama, [9.34, 2.07, 13.5, 0]) }
+    else { assert.ok(M.CU.y.renner.casa.sit.silla.every(q => q.bx != 12)); assert.equal(M.CU.y.renner.casa.sit.puerta.length, 1, 'la puerta con escalón') }
+  }
+})
+test('Lou manda al remolque solo desde su camión, y una frase callada tampoco sale en un susto', () => {
+  const M = arma('camion', 1), c = LUGAR.camion.gente.lou, S = M.S.server, G = M.G, era = G.cuDice; M.jugador(c[0] + 6, c[1], c[2] + 1); corre(M, 500)
+  const y = M.CU.y.lou, sale = () => { const l = new Set(); G.cuDice = (_, t) => l.add(t[0]); for (let i = 0; i < 60; i++) { y.dijo = {}; G.cuMurmura(y, 'susto') } return [...l].sort() }
+  try {
+    assert.deepEqual(sale(), ['lou.low1', 'lou.low2'])
+    M.PS.CALLA['lou.low1'] = 1; assert.deepEqual(sale(), ['lou.low2']); delete M.PS.CALLA['lou.low1']
+    M.PS.dato(S, 'lou').hogar = [0, 0, 0]; assert.deepEqual(sale(), ['lou.low2'], 'vive en la base y habla de su remolque')
+  } finally { G.cuDice = era; delete M.PS.dato(S, 'lou').hogar }
+})

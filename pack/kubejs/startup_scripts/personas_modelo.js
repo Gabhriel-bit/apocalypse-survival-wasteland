@@ -4,7 +4,7 @@
 // Archivos: cine/p_<id>.json, cine/p_anims.json (poses de todos) y textures/cine/p_<id>.png.
 // FPS: las poses quietas avanzan a 8 cuadros por segundo; las de VIVA mueven las manos y van a los 20 de CINE3D.
 // CAMBIO: milisegundos para pasar de una pose a otra. PASO: cada cuánto se rearma el cuerpo en ese rato (armarlo cuesta, por eso no es cada cuadro)
-global.PERSM = { an: null, uso: {}, erro: false, cuello: {}, FPS: 8, QUIETA: { sleep: 1, hide: 1 }, VIVA: { walk: 1, talk: 1, work: 1 }, CAMBIO: 350, PASO: 33, va: {}, falla: {} }
+global.PERSM = { an: null, uso: {}, erro: false, cuello: {}, FPS: 8, QUIETA: { sleep: 1, hide: 1, come: 1, cose: 1, cabecea: 1, silencio: 1, asoma: 1, cierra: 1 }, VIVA: { walk: 1, talk: 1, work: 1, come: 1, cose: 1, cabecea: 1, silencio: 1, asoma: 1, cierra: 1 }, CAMBIO: 350, PASO: 33, va: {}, falla: {} }
 
 function pmLe(id) {
   var G = global.CINE3D, M = global.PERSM, n = 'p_' + id, d
@@ -43,14 +43,17 @@ function pmMezcla(a, b, u) {
   return o
 }
 function pmParte(v, ya) { var u = Math.max(0, Math.min(1, (ya - v.desde) / global.PERSM.CAMBIO)); return u * u * (3 - 2 * u) }
+// gestos de una sola vez (bucle: false): el tiempo corre desde que la persona tomó la pose, y al final se queda en el último cuadro
+function pmSigue(v, id, anim) { return v && v.id == id && v.anim == anim }
+function pmUnaVez(a, quien, id, anim, ya) { var v = global.PERSM.va[quien]; return pmSigue(v, id, anim) ? Math.min((ya - v.entra) / 1000, a.dur - 0.001) : 0 }
 // anota la pose de este cuadro; devuelve v si está cambiando, o null si ya está en la suya
 function pmCambia(quien, id, anim, t, ya) {
   var M = global.PERSM, v = M.va[quien]
-  if (!v || v.id != id || ya - v.ya > 500 || ya < v.ya || anim == 'sleep' || v.anim == 'sleep') { M.va[quien] = { id: id, anim: anim, t: t, ya: ya, de: null }; return null }
+  if (!v || v.id != id || ya - v.ya > 500 || ya < v.ya || anim == 'sleep' || v.anim == 'sleep') { M.va[quien] = { id: id, anim: anim, t: t, ya: ya, de: null, entra: pmSigue(v, id, anim) ? v.entra : ya }; return null }
   if (v.anim != anim) {
     var sale = pmPose(id, v.anim, v.t)
     v.de = v.de ? pmMezcla(v.de, sale, pmParte(v, v.ya)) : sale
-    v.libre = M.QUIETA[v.anim] ? 0 : 1; v.anim = anim; v.desde = ya; v.n = -1
+    v.libre = M.QUIETA[v.anim] ? 0 : 1; v.anim = anim; v.desde = ya; v.entra = ya; v.n = -1
   }
   v.t = t; v.ya = ya
   if (v.de && ya - v.desde >= M.CAMBIO) { v.de = null; v.lista = null }
@@ -71,6 +74,7 @@ global.persDibuja = (id, anim, t, pose, buf, luz, tapa, giro, baja, quien) => {
   pmLe(id); M.uso[id] = ya
   a = M.an.anims[anim]; if (!a) { anim = 'idle'; a = M.an.anims.idle }
   esc = M.an.esc[id] || 1
+  if (a.bucle === false && quien != null) t = pmUnaVez(a, quien, id, anim, ya)
   if (!M.VIVA[anim]) t = Math.floor(t * M.FPS) / M.FPS
   t = t % a.dur; if (t < 0) t += a.dur
   q = Math.max(1, Math.round(a.dur * global.CINE3D.CUADROS)); i = Math.floor(t / a.dur * q) % q

@@ -8,11 +8,13 @@ function ipLimpio(c) { Object.keys(PS.vivos).forEach(k => PS.quita(c.server, k))
 function ipFinge(c) {
   // tres lugares de mentira: una casa con techo, una vereda y uno que existe en la lista pero no tiene piso
   var L = { casa: [IPX, IPZ], calle: [IPX + 20, IPZ], vacio: [IPX + 400, IPZ + 400] }
+  // esta suite mira la rutina simple, la de quien no tiene mente. Las que la tienen, en zz_int_c0_vidas.js
+  global.CUERPO.apagado = true
   PS.finge = q => L[q] ? { id: q, x: L[q][0], z: L[q][1] } : null
   c.v.lug = {}; ['odell', 'ruth', 'dace'].forEach(k => { c.v.lug[k] = [PS.gente[k].lugar, PS.gente[k].recorre] })
   PS.gente.odell.lugar = ['casa']; PS.gente.ruth.lugar = ['noexiste', 'casa']; PS.gente.dace.lugar = ['calle']
 }
-function ipDevuelve(c) { PS.finge = null; delete PS.fingeHorda; Object.keys(c.v.lug).forEach(k => { PS.gente[k].lugar = c.v.lug[k][0] }); ipLimpio(c); intSai(c.server, 'ipana'); intSai(c.server, 'ipbeto') }
+function ipDevuelve(c) { PS.finge = null; global.CUERPO.apagado = false; delete PS.fingeHorda; Object.keys(c.v.lug).forEach(k => { PS.gente[k].lugar = c.v.lug[k][0] }); ipLimpio(c); intSai(c.server, 'ipana'); intSai(c.server, 'ipbeto') }
 function ipCasa(c) {
   var r = t => c.server.runCommandSilent(t), y, a = (IPX - 48) + ' ', b = ' ' + (IPZ - 48) + ' ' + (IPX + 48) + ' ', z = ' ' + (IPZ + 48)
   // un `fill` admite 32768 bloques: de a tres capas. Con uno solo no limpiaba nada y quedaban cosas de la suite anterior
