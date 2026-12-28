@@ -52,7 +52,7 @@ intSuite('premio', c => {
           solta([]); if (++IPR.t > 10) { o.sujo = baus(m).length; d = D.getSoulData(L, m[1], m[2], info); d.setNumberKilled(o.total); IPR.fase = 'limpo'; IPR.t = 0 }
         } else if (IPR.fase == 'limpo') {
           if (++IPR.t > 24) {
-            o.baus = baus(m); if (o.baus.length) { var a = o.baus[0]; o.longe = Math.round(Math.sqrt(Math.pow(a[0] - o.eu[0], 2) + Math.pow(a[2] - o.eu[2], 2)) * 10) / 10; o.um = abre('BotPrUm', a); o.dois = abre('BotPrDois', a); o.tabela = String(L.getBlock(a[0], a[1], a[2]).getEntity().getTable()) }
+            o.baus = baus(m); if (o.baus.length) { var a = o.baus[0], block = L.getBlock(a[0], a[1], a[2]); o.longe = Math.round(Math.sqrt(Math.pow(a[0] - o.eu[0], 2) + Math.pow(a[2] - o.eu[2], 2)) * 10) / 10; o.um = abre('BotPrUm', a); o.dois = abre('BotPrDois', a); o.tabela = String(block.getEntity().getTable()) }
             IPR.fase = 'fim'
           }
         }
