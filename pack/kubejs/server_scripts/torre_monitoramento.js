@@ -977,7 +977,7 @@ global.torreTexto = function (m, chave) {
     if (!d) return ''
     if (d.tipo == 'ia') return '§dOn'
     if (d.tipo == 'alcance') return '§b' + (TMS.ALCANCE_BASE + d.alcance) + ' m'
-    if (d.tipo == 'eficiencia') return '§a-' + Math.round(d.economia * 100) + '%%'
+    if (d.tipo == 'eficiencia') return '§a-' + Math.round(d.economia * 100) + '%'
     if (d.tipo == 'reparo') return rt.reparo == 2 ? '§6Fixing' : rt.reparo == 3 ? '§cNo FE' : '§7Idle'
     return ''
   }
@@ -994,9 +994,8 @@ global.torreTexto = function (m, chave) {
   }
   if (chave == 'energia') {
     var en = m.getTraitByName('energy').storage
-    // %% porque o LDLib passa o texto do LabelWidget por String.format ("Format error" com um % sozinho)
     return '§e⚡ §f' + tmsK(en.getEnergyStored()) + '§7/' + tmsK(en.getMaxEnergyStored()) + ' FE §8· §7-' + tmsNum(rt.feT) + ' FE/t' +
-      (rt.upg && rt.upg.economia > 0 ? ' §8· saves ' + Math.round(rt.upg.economia * 100) + '%%' : '')
+      (rt.upg && rt.upg.economia > 0 ? ' §8· saves ' + Math.round(rt.upg.economia * 100) + '%' : '')
   }
   var fi = Number(chave.charAt(1))
   var fc = rt.faces[fi]

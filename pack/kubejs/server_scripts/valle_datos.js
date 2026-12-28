@@ -49,6 +49,7 @@ function vdEmpieza(server) {
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
     C.cuida('town buildings', () => { vdPropias(C, lv, inf) }),
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
+    C.cuida('structures over buildings', () => { vdDespeja(C, lv) }),
     C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
     () => { VD.fase = 'ferrocarril'; vdVia(C) },
     () => { VD.fase = 'zonas'; vdZonas(C, lv, inf) },
@@ -522,16 +523,21 @@ function vdPropias(C, lv, inf) {
     var p = VD.r.pueblos[k], c, ms = [], li = [], a, b, z = { c: null, m: [] }; if (!p || !p.length) return
     c = [0, 1].map(i => Math.round((p[i] / 16 - Number(av[i])) / 8) * 8 + Number(av[i])); z.c = c
     for (a = -R; a < R; a++) for (b = -R; b < R; b++) if ([[0, 0], [2, 0], [0, 2], [2, 2]].every(e => ciu(c[0] + 4 * a + 1 + e[0], c[1] + 4 * b + 1 + e[1]))) ms.push([a, b])
+    var sub = VZ_PROPIAS[k].some(q => q[1] == 'subsuelo')
     var cerca = q => { var l = VD.r.lugares.filter(l => l.q == q && l.f && vlDist([l.x, l.z], p) < 1100)[0]; return l ? (m => Math.max(Math.abs((l.x / 16 - c[0] - 2) / 4 - m[0]), Math.abs((l.z / 16 - c[1] - 2) / 4 - m[1]))) : () => null }, fa = cerca('mill'), cu = cerca('army')
     var pon = (i, x, z0, sub) => { var t = VZ_PIEZAS[i], n, e, h; z.m.push([i, x, z0, sub]); for (n = 0; n < t[2]; n++) for (e = 0; e < t[3]; e++) { h = vlIndice(g, (x + n) * 16 + 8, (z0 + e) * 16 + 8); if (!g.agua[h]) g.casa[h] = true } vdOcupa([0, x, z0], t[2], t[3]) }
     C.luego([C.partes(ms.length, 1, i => {
-      var m = ms[i], x0 = c[0] + 4 * m[0] + 1, z0 = c[1] + 4 * m[1] + 1, x, z, n = null, v, pa = 1, ru = 0
+      var m = ms[i], x0 = c[0] + 4 * m[0] + 1, z0 = c[1] + 4 * m[1] + 1, x, z, n = null, v, pa = 1, ru = 0, ag = 9, tr = 0
       for (x = 0; x < 3; x++) for (z = 0; z < 3; z++) { if (vdMoja(x0 + x, z0 + z) || !vdLibre(lv, inf, x0 + x, z0 + z)) return; v = Number(vdInfo(inf, x0 + x, z0 + z).getCityLevel()); if (n !== null && v != n) pa = 0; n = v }
       if (g.usadas) for (x = -1; x < 4; x++) for (z = -1; z < 4; z++) if (g.usadas[(x0 + x) + ',' + (z0 + z)]) ru = 1
-      li.push({ a: m[0], b: m[1], pa: pa, ru: ru, bo: [[-5, 1], [7, 1], [1, -5], [1, 7]].some(e => !ciu(x0 + e[0], z0 + e[1])) ? 1 : 0, fa: fa(m), cu: cu(m) })
+      if (sub) {                                                  // solo donde hace falta: el tren por abajo y el agua a seis chunks o menos, de a dos, que es el paso de la grilla
+        for (x = 0; x < 3; x++) for (z = 0; z < 3; z++) if (!vdSinTren(vdInfo(inf, x0 + x, z0 + z))) tr = 1
+        for (x = -6; x < 10; x += 2) for (z = -6; z < 10; z += 2) if (vdCelda('agua', x0 + x, z0 + z)) ag = Math.min(ag, Math.max(-x, x - 2, -z, z - 2, 0))
+      }
+      li.push({ a: m[0], b: m[1], ag: ag, tr: tr, pa: pa, ru: ru, bo: [[-5, 1], [7, 1], [1, -5], [1, 7]].some(e => !ciu(x0 + e[0], z0 + e[1])) ? 1 : 0, fa: fa(m), cu: cu(m) })
     }), () => {
       var az = vzAzar((Math.abs(Number(vdPerfil(lv).getSeed())) % 1000003) + c[0] * 31 + c[1] * 7), fuera = []
-      vzPropias(li, VZ_PROPIAS[k], hay, az, fuera).forEach(q => { pon(q[0], c[0] + 4 * q[1] + 1, c[1] + 4 * q[2] + 1, 'p') })
+      vzPropias(li, VZ_PROPIAS[k], hay, az, fuera).forEach(q => { pon(q[0], c[0] + 4 * q[1] + 1 + q[3], c[1] + 4 * q[2] + 1 + q[4], 'p') })
       VD.r.zonas[k] = z; C.luego(VZ_PROPIAS[k].filter(q => q[1] == 'campo' && hay(q[0])).map(q => vdCampoLibre(lv, inf, c, vzIndice(q[0]), z.m, (i, x, z0) => { if (i < 0) fuera.push(q[0]); else pon(i, x, z0, 'c') })).concat([() => { console.info('[Apocalypse] valle, ' + k + ': ' + z.m.length + ' edificios propios en ' + li.length + ' manzanas libres de ' + ms.length + (fuera.length ? '. Sin sitio: ' + fuera.join(', ') : '')) }]))
     }])
   }))
@@ -764,6 +770,28 @@ function vdPisa(k, s) {
 function vdSinEvitadas(lv, k) {
   var o = [], conj, todas = vdConjuntos(lv); for (conj in todas) { try { var n = vdAnula(lv, k, conj, todas[conj], 8, s => vdPisa(k, s)); if (n) o.push(conj + ' ' + n) } catch (e) { console.error('[Apocalypse] Larkin, ' + conj + ': ' + e) } }   // una estructura mide hasta 8 chunks desde donde empieza
   if (o.length) console.info('[Apocalypse] Larkin: structures cleared: ' + o.join(', ')); return o.length
+}
+// Lo mismo para los edificios fijos de las demás ciudades y del campo, pieza por pieza: ninguna estructura de superficie encima. Y ningún portal en ruinas dentro de una ciudad, que caía en la calle con su lava.
+// Va antes de leer las estructuras que el papel usa como lugares (vdSueltas), para que no cuente una que ya no está. Un conjunto por paso y después un chunk por paso. Donde ya nació el terreno no se toca nada
+function vdDespeja(C, lv) {
+  var P = [], R = Number(global.CIUDAD_RADIO || 289), k = VD.antes && VD.antes.k, z, todas = vdConjuntos(lv), n = {}, gs = lv.getChunkSource().getGeneratorState(), sem = gs.getLevelSeed(), ra = lv.registryAccess()
+  var pieza = (x, z0, w, d) => { if (!k || Math.max(Math.abs(x - k.c[0]), Math.abs(z0 - k.c[1])) * 16 > R - 48) P.push([x, z0, w, d]) }      // Larkin ya se despejó al nacer el mundo
+  VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(f => { var m = vdMulti(lv, String(f[0])); if (m != null) pieza(f[1], f[2], Number(m.getDimX()), Number(m.getDimZ())) }) })
+  for (z in (VD.r.zonas || {})) VD.r.zonas[z].m.forEach(q => { pieza(q[1], q[2], VZ_PIEZAS[q[0]][2], VZ_PIEZAS[q[0]][3]) })
+  var pisa = b => { var x0 = Number(b.minX()) - 16, x1 = Number(b.maxX()) + 16, z0 = Number(b.minZ()) - 16, z1 = Number(b.maxZ()) + 16; return P.some(q => x0 < (q[0] + q[2]) * 16 && x1 >= q[0] * 16 && z0 < (q[1] + q[3]) * 16 && z1 >= q[1] * 16) }
+  C.luego(Object.keys(todas).map(conj => () => {
+    var pl = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(conj)).placement(), portal = conj == 'minecraft:ruined_portals', l = [], ya = {}, S, a, b; if (!pl.getPotentialStructureChunk) return
+    var mira = (x, z0) => { var p = pl.getPotentialStructureChunk(sem, x, z0), c = Number(p.x) + ',' + Number(p.z); if (ya[c]) return; ya[c] = 1; if (!pl.isStructureChunk || pl.isStructureChunk(gs, Number(p.x), Number(p.z))) l.push([Number(p.x), Number(p.z)]) }
+    S = Math.max(1, Math.min(16, Number(pl.spacing())))
+    if (portal) { S = Math.max(4, Number(pl.spacing())); for (a = -300; a < 300 + S; a += S) for (b = -200; b < 200 + S; b += S) mira(a, b); l = l.filter(q => [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1]].some(e => vdCelda('ciudad', q[0] + e[0], q[1] + e[1]))) }
+    else { P.forEach(q => { for (a = q[0] - 8; a < q[0] + q[2] + 8 + S; a += S) for (b = q[1] - 8; b < q[1] + q[3] + 8 + S; b += S) mira(a, b) }); l = l.filter(c => P.some(q => c[0] >= q[0] - 8 && c[0] < q[0] + q[2] + 8 && c[1] >= q[1] - 8 && c[1] < q[1] + q[3] + 8)) }
+    var que = todas[conj].map(e => ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e))).filter(e => e != null)
+    C.luego([C.partes(l.length, 1, i => {
+      if (vdHecho(lv, l[i][0], l[i][1])) return
+      var c = lv.getChunkSource().getChunk(l[i][0], l[i][1], VD_Est.STRUCTURE_STARTS, true); if (c == null || c.getStatus().isOrAfter(VD_Est.FEATURES)) return
+      que.forEach(e => { var s = c.getStartForStructure(e); if (s != null && s.isValid() && (portal || pisa(s.getBoundingBox()))) { c.setStartForStructure(e, VD_Inicio.INVALID_START); n[conj] = (n[conj] || 0) + 1 } })
+    })])
+  }).concat([() => { var o = Object.keys(n).map(c => c + ' ' + n[c]); if (o.length) console.info('[Apocalypse] valley: structures cleared from towns: ' + o.join(', ')) }]))
 }
 // anula los comienzos de una estructura en Larkin y hasta `mas` chunks afuera, antes de que nadie los construya. toca(comienzo): cuáles; sin eso, todos
 function vdAnula(lv, k, conj, ests, mas, toca) {

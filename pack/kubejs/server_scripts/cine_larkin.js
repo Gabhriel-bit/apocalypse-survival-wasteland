@@ -3,7 +3,7 @@
 // pés de terra grossa e o lugar do jogador, o quinto da fila 3, que tem um bloco de caminho ao lado.
 // Procura uma vez e fica gravado no mundo. Sem Larkin (mundos antigos) o despertar usa o cenário da cena e ninguém sai do lugar.
 
-const CLAR = { L: 48, X: [3, 6, 9, 12, 15, 18, 21, 24], Z: [6, 10, 14, 18, 22, 26], YO: [15, 14], MIN: 32, PD: 'apoc_cine_larkin', TIPO: Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES }
+const CLAR = { L: 48, X: [3, 6, 9, 12, 15, 18, 21, 24], Z: [6, 10, 14, 18, 22, 26], YO: [15, 14], MIN: 32, SOLAS: 40, PD: 'apoc_cine_larkin', TIPO: Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types').MOTION_BLOCKING_NO_LEAVES }
 
 // v: 0 a 7. Os quatro giros e, a partir de 4, os mesmos espelhados
 function clarGira(v, x, z) {
@@ -11,14 +11,17 @@ function clarGira(v, x, z) {
   for (var i = 0; i < v % 4; i++) { var a = x; x = CLAR.L - 1 - z; z = a }
   return [x, z]
 }
+// um ponto entre cada quatro marcas: no lote o chão ali é outro, num campo de terra é igual
+function clarEntre(v) { var l = []; CLAR.X.forEach(x => { CLAR.Z.forEach(z => { l.push(clarGira(v, x + 1, z + 2)) }) }); return l }
 // esq: canto de menor x e z do lote. id: função (x, y, z) -> bloco; alto: função (x, z) -> primeiro lugar livre
 function clarMira(esq, id, alto) {
   var me = null
   for (var v = 0; v < 8; v++) {
     var o = clarGira(v, CLAR.YO[0], CLAR.YO[1]), y = alto(esq[0] + o[0], esq[1] + o[1]) - 1, n = 0, c = clarGira(v, CLAR.YO[0], CLAR.YO[1] + 1)
-    if (id(esq[0] + c[0], y, esq[1] + c[1]) != 'minecraft:dirt_path') continue
+    // o caminho junto ao jogador pode ter virado terra ou grama: sem ele, só com quase todas as marcas no lugar
+    var min = id(esq[0] + c[0], y, esq[1] + c[1]) == 'minecraft:dirt_path' ? CLAR.MIN : CLAR.SOLAS
     CLAR.X.forEach(x => CLAR.Z.forEach(z => { var p = clarGira(v, x, z); if (id(esq[0] + p[0], y, esq[1] + p[1]) == 'minecraft:coarse_dirt') n++ }))
-    if (n >= CLAR.MIN && (me == null || n > me.n)) me = { x: esq[0], z: esq[1], y: y + 1, v: v, n: n }
+    if (n >= min && (min == CLAR.MIN || clarEntre(v).filter(p => id(esq[0] + p[0], y, esq[1] + p[1]) == 'minecraft:coarse_dirt').length <= n / 2) && (me == null || n > me.n)) me = { x: esq[0], z: esq[1], y: y + 1, v: v, n: n }
   }
   return me
 }

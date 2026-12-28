@@ -4,8 +4,9 @@
 
 const $TabQuests = Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile')
 const $TabEnvia = Java.loadClass('dev.ftb.mods.ftbquests.net.SubmitTaskMessage')
+const $TabPremios = Java.loadClass('dev.ftb.mods.ftbquests.net.ClaimAllRewardsMessage')
 const $TabLingua = Java.loadClass('net.minecraft.locale.Language')
-const TBC = { d: null, aba: 'now', pedido: 0, ato: -1, tq: {}, marcou: {} }
+const TBC = { d: null, aba: 'now', pedido: 0, ato: -1, tq: {}, marcou: {}, premio: 0, premioN: -1 }
 const TBC_G = { w: 380, h: 228, x: 92, y: 32, lw: 272 }
 const TBC_ABAS = ['now', 'story', 'crew']
 
@@ -50,6 +51,15 @@ function tbcMarca(id) {
   TBC.pedido = 0      // pede os dados de novo já
 }
 
+// prêmios: o mesmo pacote do botão "pegar tudo" do livro. Se um clique não baixou a conta, o seguinte abre o livro
+function tbcPremios(n) {
+  if (TBC.premio > Date.now() - 2000) return
+  if (TBC.premioN == n) { TBC.premioN = -1; $TabQuests.openGui(); return }
+  TBC.premio = Date.now(); TBC.premioN = n
+  new $TabPremios().sendToServer()
+  TBC.pedido = 0
+}
+
 function tbcAgora(g, x, y, d) {
   var w = TBC_G.lw, o = d.obj
   if (d.novo) {
@@ -84,7 +94,8 @@ function tbcAgora(g, x, y, d) {
   })
   var a = d.atos[tbcAtual(d)]
   aptBotao(g, aptT('tablet.now.livro'), x, y + 142, 132, 18, true, () => { $TabQuests.openGui() })
-  if (d.premios > 0) aptTxt(g, aptT(d.premios == 1 ? 'tablet.now.premio1' : 'tablet.now.premios', d.premios), x + 142, y + 147, APT_COR.verde)
+  if (d.premios > 0) aptBotao(g, aptT(d.premios == 1 ? 'tablet.now.premio1' : 'tablet.now.premios', d.premios), x + 140, y + 142, 132, 18, true, () => { tbcPremios(d.premios) })
+  else TBC.premioN = -1
   aptTxt(g, aptCabe(aptT('tablet.now.capitulo', a.n, a.nome), w - 40), x, y + 167, APT_COR.fraco)
   aptTxtDir(g, a.feitas + '/' + a.total, x + w, y + 167, APT_COR.fraco)
   aptBarra(g, x, y + 178, w, 5, a.total ? a.feitas / a.total : 0, APT_COR.ambar)
