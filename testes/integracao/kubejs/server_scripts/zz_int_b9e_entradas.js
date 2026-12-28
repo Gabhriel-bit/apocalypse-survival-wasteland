@@ -23,6 +23,7 @@ intSuite('entradas', c => {
     var q = l[c.v.p], v = c.v, a, b, k, h, x, z; if (!q) return
     if (v.e == 0) {                                                 // a estrada mais perto, e o chão entre ela e o lugar carregado
       var m = [q[1] + q[3] / 2, q[2] + q[4] / 2], me = null, nota = 1e9; VD.r.caminos.forEach(w => { vrMuestras(w.p, 8).forEach(p => { var d = vlDist(p, m); if (d < nota) { nota = d; me = p } }) })
+      v.solto = nota > 200; if (v.solto) me = [q[1] - 40, m[1]]    // longe de qualquer estrada: basta entrar a pé por um dos quatro lados, saindo de 40 blocos
       v.de = [Math.round(me[0]), Math.round(me[1])]; v.r = [Math.min(v.de[0], q[1]) - 56, Math.min(v.de[1], q[2]) - 56, Math.max(v.de[0], q[1] + q[3]) + 56, Math.max(v.de[1], q[2] + q[4]) + 56]; v.ch = []
       for (a = Math.floor(v.r[0] / 16); a <= Math.floor(v.r[2] / 16); a++) for (b = Math.floor(v.r[1] / 16); b <= Math.floor(v.r[3] / 16); b++) { v.ch.push([a, b]); L.setChunkForced(a, b, true) }
       intLeva(INT.bots[BOT], v.de[0], 140, v.de[1]); v.e = 1; v.n = 0; c.i--; return
@@ -31,7 +32,9 @@ intSuite('entradas', c => {
     if (v.e == 2) {                                                 // a obra do lugar terminada
       h = String(c.server.persistentData.getString('apoc_sobre')).split(';'); if (h.indexOf('e' + q[0]) < 0 && ++v.n < 180) { c.i--; return }
       c.ok(q[0] + ': a entrada foi vista', h.indexOf('e' + q[0]) >= 0, v.n * 0.5 + ' s')
-      v.y = Number(L.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, v.de[0], v.de[1])); v.f = [[v.de[0], v.de[1], v.y]]; v.i = 0; v.v = {}; v.v[v.de[0] + ',' + v.de[1]] = 1; v.ok = null; v.perto = 0; v.e = 3; c.i--; return
+      v.y = Number(L.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, v.de[0], v.de[1])); v.f = [[v.de[0], v.de[1], v.y]]; v.i = 0; v.v = {}
+      if (v.solto) [[q[1] + q[3] + 40, v.de[1]], [Math.round(q[1] + q[3] / 2), q[2] - 40], [Math.round(q[1] + q[3] / 2), q[2] + q[4] + 40]].forEach(w => { v.f.push([w[0], w[1], Number(L.getHeight(VR_Tipo.MOTION_BLOCKING_NO_LEAVES, w[0], w[1]))]) })
+      v.f.forEach(w => { v.v[w[0] + ',' + w[1]] = 1 }); v.ok = null; v.perto = 0; v.e = 3; c.i--; return
     }
     for (k = 0; k < 2500 && v.i < v.f.length && !v.ok; k++, v.i++) {
       a = v.f[v.i]; if (a[0] >= q[1] && a[0] < q[1] + q[3] && a[1] >= q[2] && a[1] < q[2] + q[4]) { v.perto++; if (porta(L.getBlockState(new INT_BlockPos(a[0], Math.floor(a[2] + 0.01), a[1])))) v.ok = a }
@@ -39,7 +42,7 @@ intSuite('entradas', c => {
     }
     if (!v.ok && v.i < v.f.length) { c.i--; return }
     // o caminhão e o helicóptero não têm porta: basta andar pelo lugar
-    c.ok(q[0] + ': dá para chegar a pé da estrada', !!v.ok || !/lenador|basural|granero|parador/.test(q[0]) && v.perto > 100, 'da estrada em ' + v.de.join(' ') + ' ' + v.y + ' a ' + q.slice(1, 3).join(' ') + (v.ok ? ', porta em ' + v.ok.join(' ') : '') + '; casas andadas ' + v.f.length + ', dentro ' + v.perto)
+    c.ok(q[0] + ': dá para chegar a pé da estrada', !!v.ok || !/lenador|basural|granero|parador/.test(q[0]) && v.perto > 100, (v.solto ? 'de 40 blocos, primeiro lado em ' : 'da estrada em ') + v.de.join(' ') + ' ' + v.y + ' a ' + q.slice(1, 3).join(' ') + (v.ok ? ', porta em ' + v.ok.join(' ') : '') + '; casas andadas ' + v.f.length + ', dentro ' + v.perto)
     v.ch.forEach(k => { L.setChunkForced(k[0], k[1], false) }); v.p++; v.e = 0; if (v.p < l.length) c.i--
   }])
   return pasos
