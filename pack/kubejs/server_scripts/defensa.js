@@ -7,9 +7,10 @@
 
 const DEF_PASO = 10, DEF_TOPE = 120, DEF_RADIO = 32
 const DEF_Pos = Java.loadClass('net.minecraft.core.BlockPos'), DEF_Mano = Java.loadClass('net.minecraft.world.InteractionHand'), DEF_Evento = Java.loadClass('net.minecraft.world.level.gameevent.GameEvent')
+const DEF_Clip = Java.loadClass('net.minecraft.world.level.ClipContext'), DEF_ClipB = Java.loadClass('net.minecraft.world.level.ClipContext$Block'), DEF_ClipF = Java.loadClass('net.minecraft.world.level.ClipContext$Fluid'), DEF_V = Java.loadClass('net.minecraft.world.phys.Vec3')
 const DEF_DIR = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }
-global.DEF_CONTA = { pasadas: 0, mobs: 0, golpes: 0, ms: 0 }
-var defVuelta = 0
+global.DEF_CONTA = { pasadas: 0, mobs: 0, golpes: 0, lejos: 0, ms: 0 }
+var defVuelta = 0, defTocadas = {}, defLejos = []      // de la pasada: piezas ya golpeadas y mobs que no llegaron a nada
 
 // ---------- cálculo puro (testes/unit/defensa.test.js)
 function defForma(P, h) { var i; for (i = 0; i < P.f.length; i++) if (h > P.f[i][0]) return i; return -1 }
@@ -33,6 +34,17 @@ function defDelante(x, z, dx, dz) {
   l = [[x + dx * 0.85, z + dz * 0.85]]
   if (Math.abs(dx) > 0.35) l.push([x + (dx > 0 ? 0.8 : -0.8), z])
   if (Math.abs(dz) > 0.35) l.push([x, z + (dz > 0 ? 0.8 : -0.8)])
+  return l
+}
+// de lejos: el camino termina en el bloque pegado al muro, y a veces el mob frena en el borde, a 1,0 del muro. Llega a 1,05, pero solo a un bloque vecino del suyo
+function defDelanteLejos(x, z, dx, dz) {
+  var d = Math.sqrt(dx * dx + dz * dz), l = [], i, c
+  if (d < 0.5) return l
+  dx /= d; dz /= d
+  c = [[x + dx * 1.05, z + dz * 1.05]]
+  if (Math.abs(dx) > 0.35) c.push([x + (dx > 0 ? 1.05 : -1.05), z])
+  if (Math.abs(dz) > 0.35) c.push([x, z + (dz > 0 ? 1.05 : -1.05)])
+  for (i = 0; i < c.length; i++) if (Math.abs(Math.floor(c[i][0]) - Math.floor(x)) <= 1 && Math.abs(Math.floor(c[i][1]) - Math.floor(z)) <= 1) l.push(c[i])
   return l
 }
 
@@ -79,7 +91,7 @@ function defCambia(server, b, n, mob) {
 global.defensaCambia = defCambia
 
 function defMob(server, level, e) {
-  var x = e.getX(), y = Math.floor(e.getY() + 0.1), z = e.getZ(), T = global.DEFENSA.PIEZA, b = level.getBlock(Math.floor(x), y, Math.floor(z)), P = T[String(b.id)], t, c, i, j, q
+  var x = e.getX(), y = Math.floor(e.getY() + 0.1), z = e.getZ(), T = global.DEFENSA.PIEZA, b = level.getBlock(Math.floor(x), y, Math.floor(z)), P = T[String(b.id)], t
   if (P && P.pua !== undefined) {
     if (P.pua && global.DEF_CONTA.pasadas % 2 == 0) e.attack(P.pua)
     defCambia(server, b, 0.25, e)
@@ -87,15 +99,30 @@ function defMob(server, level, e) {
   }
   t = e.getTarget()
   if (!t || !t.isAlive()) return
-  c = defDelante(x, z, t.getX() - x, t.getZ() - z)
+  if (!defGolpea(server, level, e, defDelante(x, z, t.getX() - x, t.getZ() - z), y, false)) defLejos.push(e)
+}
+// golpea la primera pieza de esas columnas. De lejos, solo si nadie pegado la golpea en esta pasada (una horda no gasta más rápido) y si no hay otro bloque en medio
+function defGolpea(server, level, e, c, y, lejos) {
+  var T = global.DEFENSA.PIEZA, i, j, q, k
   for (i = 0; i < c.length; i++) for (j = 0; j < 2; j++) {
     q = defBloque(level, Math.floor(c[i][0]), y + j, Math.floor(c[i][1]))
     if (!q || !T[String(q.id)] || T[String(q.id)].pua !== undefined) continue
+    k = defClave(q)
+    if (lejos && (defTocadas[k] || !defLibre(level, e, c[i][0], y + j + 0.5, c[i][1], k))) continue
+    if (!lejos) defTocadas[k] = true
     defCambia(server, q, e.getMaxHealth() >= 80 ? 2 : 0.5, e)
-    global.DEF_CONTA.golpes++
+    global.DEF_CONTA.golpes++; if (lejos) global.DEF_CONTA.lejos++
     if (Math.random() < 0.5) { e.swing(DEF_Mano.MAIN_HAND); defSuena(q, global.DEFENSA.SONIDO[T[String(q.id)] ? T[String(q.id)].son : 'arena'][0], 0.6, 0.8) }
-    return
+    return true
   }
+  return false
+}
+// nada entre el mob y ese punto, salvo la propia pieza (clave k)
+function defLibre(level, e, x, y, z, k) {
+  var h = level.clip(new DEF_Clip(new DEF_V(e.getX(), Math.max(e.getY() + 0.25, y), e.getZ()), new DEF_V(x, y, z), DEF_ClipB.COLLIDER, DEF_ClipF.NONE, e)), p, q
+  if (String(h.getType()) != 'BLOCK') return true
+  p = h.getBlockPos(); q = defBloque(level, p.getX(), p.getY(), p.getZ())
+  return !!q && defClave(q) == k
 }
 
 function defPasada(server) {
@@ -110,8 +137,12 @@ function defPasada(server) {
       vistos[e.getId()] = 1; l.push(e)
     }
   }
-  n = Math.min(l.length, DEF_TOPE)
+  n = Math.min(l.length, DEF_TOPE); defTocadas = {}; defLejos = []
   for (i = 0; i < n; i++) { e = l[(defVuelta + i) % l.length]; defMob(server, e.level, e) }
+  for (i = 0; i < defLejos.length; i++) {
+    e = defLejos[i]; p = e.getTarget()
+    defGolpea(server, e.level, e, defDelanteLejos(e.getX(), e.getZ(), p.getX() - e.getX(), p.getZ() - e.getZ()), Math.floor(e.getY() + 0.1), true)
+  }
   defVuelta = l.length > DEF_TOPE ? (defVuelta + DEF_TOPE) % l.length : 0
   global.DEF_CONTA.pasadas++; global.DEF_CONTA.mobs += n; global.DEF_CONTA.ms += Date.now() - t0
 }
@@ -248,6 +279,7 @@ ServerEvents.recipes(event => {
   event.shaped('2x ' + DD + 'wiremesh_2', ['AAA', 'R R'], { R: 'minecraft:iron_bars', A: 'createaddition:iron_wire' }).id(R + 'malla')
   event.shapeless(DD + 'wiremesh_3', [DD + 'wiremesh_2']).id(R + 'malla_baja')
   event.shapeless(DD + 'cornerwiremesh', [DD + 'wiremesh_2', DD + 'wiremesh_2']).id(R + 'malla_esquina')
-  event.shaped('2x ' + DD + 'woodenpallets', ['TTT', 'P P'], { T: '#minecraft:wooden_slabs', P: 'minecraft:stick' }).id(R + 'pale')
+  // desarmarlo devuelve hasta 4 tablones o 4 pepitas (3 y una de premio del oficio): cuesta eso, para que hacerlo y desarmarlo nunca dé ganancia
+  event.shaped(DD + 'woodenpallets', ['NTN', 'T T', 'NTN'], { T: '#minecraft:planks', N: 'minecraft:iron_nugget' }).id(R + 'pale')
   event.shaped('apocalypse:door_bar', ['H H', 'TTT'], { H: 'minecraft:iron_ingot', T: '#minecraft:planks' }).id(R + 'tranca')
 })

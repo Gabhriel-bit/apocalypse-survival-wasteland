@@ -21,4 +21,7 @@ NetworkEvents.dataReceived('apoc_hud', event => {
   cincLimpa()
 })
 
+// dias até a próxima horda deste jogador, para o aviso da tela e o rádio (server_scripts/horda_aviso.js)
+NetworkEvents.dataReceived('apoc_horda', event => { global.HORDA_DIAS = Number(event.data.getInt('d')) })
+
 ClientEvents.tick(event => { if (++CINC.t % 10 == 0) cincLimpa() })

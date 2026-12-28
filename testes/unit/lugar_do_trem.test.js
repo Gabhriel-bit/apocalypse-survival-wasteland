@@ -34,7 +34,7 @@ test('os lugares vêm do melhor para o pior: primeiro o trecho folgado e plano, 
 })
 test('sem as peças do trem o vale fica como estava', () => { const q = vale({ ciudad: cidade }); as.ok(q.v('VD.r.via')); as.equal(q.v('VD.r.tren'), undefined) })
 test('cada vagão é colocado uma vez só, com a via já feita e os lados livres; ao reabrir o mundo não se repete', () => {
-  const t = plano.v('VD.r.tren'), w = plano.v('vvVagones(VD.r.tren, global.TREM_DE_CARGA)'), ordem = v => `place template apocalypse:freight/car_${v[0]} ${v[1]} ${t.y} ${v[2]} ${['none', 'clockwise_90', '180', 'counterclockwise_90'][v[3]]}`
+  const t = plano.v('VD.r.tren'), w = plano.v('vvVagones(VD.r.tren, global.TREM_DE_CARGA)'), ordem = v => `place template apocalypse:freight/car_${v[0]}${v[3] ? '_g' + v[3] : ''} ${v[1]} ${t.y} ${v[2]} ${['none', 'clockwise_90', '180', 'counterclockwise_90'][v[3]]}`
   const abre = () => { const q = servidor(base({ pd: plano.pd })); q.da('carga', {}); for (const v of w) { const c = q.ctx.vhEn([0, 0, v[1], v[2], v[3]], 4, v[4] / 2); q.jug.length = 0; q.jugador(c[0], c[1]); q.tick(1500) } as.deepEqual(q.errores, []); return q }
   const q = abre(); for (const v of w) as.equal(q.cmds.filter(c => c == ordem(v)).length, 1, 'vagão ' + v[0])
   for (const v of w) for (let b = 1; b < v[4]; b += 3) for (let a = 0; a <= 8; a++) { const c = q.ctx.vhEn([0, 0, v[1], v[2], v[3]], a, b), r = q.bloques.get([c[0], t.y + 1, c[1]].join()); if (Math.abs(a - 4) > 2) as.ok(q.bloques.has([c[0], t.y - 1, c[1]].join()), 'sem chão em ' + c); as.ok(!r || /air/.test(String(r)), 'tapado em ' + c + ' ' + r) }

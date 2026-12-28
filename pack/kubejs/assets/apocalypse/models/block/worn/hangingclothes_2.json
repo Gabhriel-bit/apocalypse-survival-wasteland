@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/worn/clothes_green"},"children":{"a0":{"parent":"doomsday_decoration:block/hangingclothes","render_type":"minecraft:cutout","textures":{"all":"apocalypse:block/worn/clothes_green","particle":"apocalypse:block/worn/clothes_green","2":"apocalypse:block/worn/clothes_green"}}}}

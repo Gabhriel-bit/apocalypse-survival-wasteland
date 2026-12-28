@@ -8,5 +8,8 @@
  "item.car.big_warped_body": "Big Green Wood Body",
  "item.car.warped_bumper": "Green Wood Bumper",
  "car_variant.crimson": "Maroon",
- "car_variant.warped": "Green"
+ "car_variant.warped": "Green",
+ "item.car.hammer": "Mechanic's Hammer",
+ "item.car.screw_driver": "Mechanic's Screwdriver",
+ "item.car.wrench": "Combination Wrench"
 }

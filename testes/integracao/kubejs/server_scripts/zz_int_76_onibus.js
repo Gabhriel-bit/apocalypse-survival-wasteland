@@ -33,11 +33,13 @@ intSuite('onibus', c => {
       c.ok('os dois esperam o ônibus', global.cineFalta(c.v.a) && global.cineFalta(c.v.b))
       icManda(c.v.a, { a: 'listo' }); icManda(c.v.b, { a: 'listo' })
     }],
-    // ---------- dois ao mesmo tempo; os quatro sem classe ----------
+    // ---------- dois ao mesmo tempo; um nome que não existe ----------
     [30, () => {
       c.ok('os dois veem o ônibus ao mesmo tempo', icCena(c.v.a) !== undefined && icCena(c.v.a).cena == 'bus' && icCena(c.v.b) !== undefined && icCena(c.v.b).cena == 'bus')
-      ;['ex_con', 'carpenter', 'electrician', 'diner_cook', 'astronauta'].forEach(i => icManda(c.v.a, { a: 'elige', i: i, x: PONTOS }))
-      c.igual('quem não tem classe não pode ser escolhido', global.cinePersonaje(c.v.a), '')
+      c.v.nove = global.CLASSES.CLASSES.map(k => String(k.id))
+      c.igual('os nove assentos do ônibus são as nove classes', c.v.nove.length + ' ' + c.v.nove.filter(i => CELIGE.indexOf(i) < 0).join() + CELIGE.filter(i => c.v.nove.indexOf(i) < 0).join(), '9 ')
+      ;['', 'astronauta', 'Ex_Con', 'ex-con', 'toString'].forEach(i => icManda(c.v.a, { a: 'elige', i: i, x: PONTOS }))
+      c.igual('um nome que não existe não é aceito', global.cinePersonaje(c.v.a) + clsClasse(c.v.a), '')
       ;['', 'lucky', 'critical_eye,evasive', 'inventado,lucky,camel'].forEach(x => icManda(c.v.a, { a: 'elige', i: 'miner', x: x }))
       c.ok('sem gastar os 3 pontos não há classe', clsClasse(c.v.a) == '' && global.cineFalta(c.v.a) && global.cinePersonaje(c.v.a) == '')
       c.igual('escolhendo não leva dano', icBate(c.v.a), 0)
@@ -56,8 +58,8 @@ intSuite('onibus', c => {
     }],
     [30, () => {
       c.ok('e vê o ônibus de novo', icCena(c.v.b) !== undefined && icCena(c.v.b).cena == 'bus')
-      icManda(c.v.a, { a: 'elige', i: 'medic', x: PONTOS }); icManda(c.v.a, { a: 'elige', i: 'miner', x: PONTOS })
-      c.igual('escolhe uma vez só', global.cinePersonaje(c.v.a), 'medic')
+      icManda(c.v.a, { a: 'elige', i: 'medic', x: PONTOS }); c.v.nove.forEach(i => icManda(c.v.a, { a: 'elige', i: i, x: PONTOS }))
+      c.igual('escolhe uma vez só, e depois nenhuma das nove', global.cinePersonaje(c.v.a) + ' ' + clsClasse(c.v.a), 'medic medic')
       icManda(c.v.b, { a: 'elige', i: 'medic', x: 'lucky,camel,brawler' })
       c.igual('dois podem ter a mesma classe', global.cinePersonaje(c.v.b), 'medic')
       c.ok('a classe, os extras e o kit entram juntos', clsClasse(c.v.a) == 'medic' && clsExtras(c.v.a).join() == PONTOS && intConta(c.v.a, 'legendarysurvivaloverhaul:bandage') == 4, clsClasse(c.v.a) + ' ' + clsExtras(c.v.a).join())
@@ -108,8 +110,8 @@ intSuite('onibus', c => {
       c.ok('quem já tem classe não é perguntado de novo', clsClasse(c.v.v) != '' && icCena(c.v.v) === undefined && icEspera(c.v.v) === undefined && !global.cineFalta(c.v.v))
       c.ok('quem jogava sem classe também escolhe no ônibus', icCena(c.v.s) !== undefined && icCena(c.v.s).cena == 'bus' && global.cineFalta(c.v.s))
       c.v.w = { x: Number(c.v.s.getX()), z: Number(c.v.s.getZ()) }
-      icManda(c.v.s, { a: 'elige', i: 'miner', x: PONTOS }); icManda(c.v.s, { a: 'baja' })
-      c.igual('fica com a classe', clsClasse(c.v.s), 'miner')
+      icManda(c.v.s, { a: 'elige', i: 'ex_con', x: PONTOS }); icManda(c.v.s, { a: 'baja' })
+      c.igual('fica com a classe e os itens dela', clsClasse(c.v.s) + ' ' + intConta(c.v.s, 'kubejs:crowbar'), 'ex_con 1')
       icManda(c.v.s, { a: 'fim', modo: 'vista' })
       c.ok('e continua onde estava, sem Larkin e sem The Last Watch', perto(c.v.s, c.v.w) && icEspera(c.v.s) === undefined, c.v.s.getX() + ' ' + c.v.s.getZ())
       intSai(S, 'BotVelho'); intSai(S, 'BotSemClasse')
@@ -120,7 +122,8 @@ intSuite('onibus', c => {
     // o cliente dele nunca avisa que carregou: aos 5 segundos o servidor começa igual
     [200, () => {
       c.ok('REGRESSÃO: sem aviso do cliente, o ônibus começa igual; e quem chega outro dia também o vê', icCena(c.v.t) !== undefined && icCena(c.v.t).cena == 'bus')
-      icManda(c.v.t, { a: 'elige', i: 'miner', x: PONTOS })
+      icManda(c.v.t, { a: 'elige', i: 'electrician', x: PONTOS })
+      c.igual('Electrician também se escolhe', clsClasse(c.v.t) + ' ' + global.cinePersonaje(c.v.t), 'electrician electrician')
       icManda(c.v.t, { a: 'fim', modo: 'vista' })
       c.ok('e não fica esperando The Last Watch', icEspera(c.v.t) === undefined && Number(cineDados(c.v.t).getInt('opening')) == 1)
       intSai(S, 'BotTarde')
