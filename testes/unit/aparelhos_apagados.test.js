@@ -1,5 +1,5 @@
 // A cidade não tem luz: o mapa não põe televisor, monitor nem lâmpada acesos fora da lista abaixo.  node --test testes/unit/aparelhos_apagados.test.js
-const { test } = require('node:test'), as = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib')
+const { test } = require('node:test'), as = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), vm = require('node:vm')
 const DADOS = path.join(__dirname, '../../pack/kubejs/data')
 // luz que cada bloco dá (0 a 15), lida do registro de cada mod. Os do Doomsday Decoration não têm estado: aceso e apagado são blocos diferentes
 const LUZ = { crt_2: 6, oldtv_2: 6, fridge_2: 5, watch: 5, exit: 5, exit_2: 5, exit_3: 5, tablelamp: 10, tablelamp_2: 10, parkstreetlights: 10, fluorescentlamp_1: 15, spotlight: 15, streetlamp_1: 15, streetlamp_2: 15,
@@ -52,6 +52,7 @@ function acesos() {
       if (Object.keys(letras).length) for (const c of d.slices.flat(2).join('')) for (const b of letras[c] || []) soma(b, id, 1)
     }
     for (const f of arquivos(`${DADOS}/${mod}/structures`, '.nbt')) {
+      if (/_g[123]\.nbt$/.test(f)) continue // cópia girada do mesmo desenho: quem a confere é testes/py/test_pecas_giradas.py
       const d = nbt(fs.readFileSync(`${DADOS}/${mod}/structures/${f}`)); estruturas++
       const nomes = (d.palette || d.palettes[0]).map(q => q.Name + (q.Properties ? `[${Object.entries(q.Properties).map(([k, v]) => k + '=' + v)}]` : ''))
       for (const q of d.blocks) if (aceso(nomes[q.state])) soma(nomes[q.state], `nbt ${mod}:${f.slice(0, -4)}`, 1)
@@ -97,4 +98,12 @@ test('o televisor de cima da barricada tem um móvel de um bloco embaixo, não o
     for (let y = 2; y < s.length; y++) for (let z = 0; z < 16; z++) for (let x = 0; x < 16; x++) if (/:oldtv/.test(pal[s[y][z][x]])) { n++; as.ok(!/:oldtv/.test(pal[s[y - 1][z][x]]), `${f} ${x},${y},${z}`) }
   }
   as.ok(n >= 18, n + ' televisores')
+})
+test('móvel nenhum fica aceso depois de revistado', () => {
+  const g = {}, tirados = [], b = {}, cx = { global: g, BlockEvents: { modification: f => f({ modify: (id, q) => { const x = { lightEmission: 15 }; q(x); if (x.lightEmission === 0) tirados.push(id) } }) } }
+  vm.runInNewContext(fs.readFileSync(path.join(DADOS, '../startup_scripts/moveis_sem_luz.js'), 'utf8'), cx)
+  vm.runInNewContext(fs.readFileSync(path.join(DADOS, '../server_scripts/registro_datos.js'), 'utf8'), { global: b })
+  const abre = Object.values(b.REGISTRO.ABRE); as.ok(abre.length > 200, abre.length + ' móveis que mudam')
+  as.deepEqual([...new Set(abre)].filter(id => aceso(id) && !tirados.includes(id)), [])
+  as.deepEqual(tirados, ['doomsday_decoration:fridge_2'])
 })

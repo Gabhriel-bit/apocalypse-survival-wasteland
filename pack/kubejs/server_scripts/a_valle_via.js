@@ -33,18 +33,26 @@ function vlViaP(C, g, punta, a, s, meta, cam, fin) {
   }])
 }
 function vvSig(n) { return n > 0 ? 1 : n < 0 ? -1 : 0 }
-// los bloques del eje, uno por uno y pegados por un lado: [x, z, dx, dz, recto]
+// los bloques del eje, uno por uno y pegados por un lado: [x, z, dx, dz, recto]. La esquina cortada es un cuarto de círculo, el mismo que dibuja la vía de Create entre los dos bloques de las puntas
 function vvCeldas(p) {
   var o = [], i, n, x = p[0][0], z = p[0][1], dx, dz, k
   for (i = 1; i < p.length; i++) {
     dx = vvSig(p[i][0] - x); dz = vvSig(p[i][1] - z); n = Math.max(Math.abs(p[i][0] - x), Math.abs(p[i][1] - z))
     var antes = o.length ? o[o.length - 1] : null, porX = antes ? antes[2] != 0 : dx != 0         // en la esquina sigue primero para donde venía
-    for (k = 0; k < n; k++) {
-      if (dx && dz) { o.push([x, z, porX ? dx : 0, porX ? 0 : dz, 0]); if (porX) x += dx; else z += dz; o.push([x, z, porX ? 0 : dx, porX ? dz : 0, 0]); if (porX) z += dz; else x += dx }
-      else { o.push([x, z, dx, dz, 1]); x += dx; z += dz }
-    }
+    if (dx && dz) { vvArco(x, z, porX ? [dx, 0] : [0, dz], porX ? [0, dz] : [dx, 0], n).forEach(c => { o.push(c) }); x += dx * n; z += dz * n; continue }
+    for (k = 0; k < n; k++) { o.push([x, z, dx, dz, 1]); x += dx; z += dz }
   }
   o.push([x, z, dx, dz, 1]); return o
+}
+// los bloques por donde pasa la curva que sale de (x, z) hacia u y termina, n bloques más allá en los dos sentidos, yendo hacia v. El último bloque no va
+function vvArco(x, z, u, v, n) {
+  var o = [[x, z, u[0], u[1], 0]], r = n - 0.5, m = n * 8, k, a, b, c, X, Z, e, g
+  for (k = 1; k < m; k++) {
+    g = k / m * 1.5707963; a = 0.5 + r * Math.sin(g); b = r * (1 - Math.cos(g)); X = Math.floor(x + 0.5 + u[0] * a + v[0] * b); Z = Math.floor(z + 0.5 + u[1] * a + v[1] * b); e = o[o.length - 1]; if (e[0] == X && e[1] == Z) continue
+    c = k * 2 < m ? u : v; if (e[0] != X && e[1] != Z) o.push(c[0] ? [X, e[1], c[0], c[1], 0] : [e[0], Z, c[0], c[1], 0])
+    o.push([X, Z, c[0], c[1], 0])
+  }
+  return o
 }
 // la altura del eje cada 16 bloques, con los puntos obligados: { n: altura }. Sube 1 cada 8 como mucho
 function vvPerfil(h, fijo) {
@@ -53,40 +61,63 @@ function vvPerfil(h, fijo) {
   for (i = 1; i < o.length; i++) o[i] = Math.max(o[i - 1] - 2, Math.min(o[i - 1] + 2, o[i])); for (i = o.length - 2; i >= 0; i--) o[i] = Math.max(o[i + 1] - 2, Math.min(o[i + 1] + 2, o[i]))
   return o.map(v => Math.round(v * 10) / 10)
 }
-// a qué altura va el balasto en cada bloque del eje. El riel solo sube en recta, de a uno, y nunca en la orilla de un chunk: ahí le faltaría el apoyo del que todavía no se construyó
-function vvAlturas(l, h) {
-  var o = [], y = Math.round(h[0]) - 1, i, m, t, c, desde = 0
+// a qué altura va el balasto en cada bloque del eje. La vía solo sube en recta, de a uno, en una rampa de ocho bloques: VV_RAMPA antes del escalón y los demás después.
+// cruces: { bloque: altura de la calzada } donde pasa un camino (vrCruces). Ahí no hay rampa, y la de antes ya busca esa altura, así el auto cruza a ras.
+// Lo que devuelve lleva además .rampas, los bloques de cada escalón, y .losa, dónde va media losa encima para que la vía no quede en el aire
+var VV_RAMPA = 4
+function vvAlturas(l, h, cruces) {
+  var o = [], y = Math.round(h[0]) - 1, i, m, t, k, s, desde = 0, recto = 0, cr = cruces || {}, libre; o.rampas = []; o.losa = {}
   for (i = 0; i < l.length; i++) {
-    c = l[i]; t = i / 16; m = Math.min(h.length - 1, Math.floor(t)); m = h[m] + ((h[m + 1] === undefined ? h[m] : h[m + 1]) - h[m]) * (t - m) - 1
-    var u = (c[2] ? c[0] : c[1]) & 15; if (i > 2 && c[4] && l[i - 1][4] && l[i - 2][4] && i - desde > 3 && u > 2 && u < 13 && Math.abs(m - y) > 0.6) { y += m > y ? 1 : -1; desde = i }
-    o.push(y)
+    // en la curva no hay escalones: el último de antes ya apunta a la altura del medio de la curva
+    if (!l[i][4]) t = i / 16; else { for (k = 1; k < 3 * VV_RAMPA && l[i + k] && l[i + k][4]; k++); t = (l[i + k] && !l[i + k][4] ? i + k + VV_CORTE * 0.8 : i) / 16 }
+    m = Math.min(h.length - 1, Math.floor(t)); m = h[m] + ((h[m + 1] === undefined ? h[m] : h[m + 1]) - h[m]) * (t - m) - 1
+    for (k = 0; k < 5 * VV_RAMPA; k++) if (cr[i + k] !== undefined) { m = cr[i + k]; break }
+    recto = l[i][4] ? recto + 1 : 0
+    if (recto > VV_RAMPA + 1 && i - desde >= 2 * VV_RAMPA && Math.abs(m - y) > 0.6 && i + VV_RAMPA <= l.length) {
+      libre = true; for (k = -VV_RAMPA - 1; k <= VV_RAMPA; k++) if ((k > 0 && k < VV_RAMPA && !l[i + k][4]) || cr[i + k] !== undefined) libre = false
+      if (libre) { s = m > y ? 1 : -1; y += s; desde = i; o.rampas.push(i); for (k = 0; k < 2; k++) { if (s > 0) { o[i + k] = y - 1; o.losa[i + k] = 1 } else { o[i - 1 - k] = y; o.losa[i - 1 - k] = 1 } } }
+    }
+    if (o[i] === undefined) o.push(y)
   }
   return o
 }
 // Dónde va el tren de carga parado (global.TREM_DE_CARGA): un tramo recto y parejo, sin caminos ni agua, lo más cerca posible de Vandermark pero a más de VV_ANDEN bloques de la punta, que no se vea desde el andén.
-// l: los bloques del eje; h: la altura cada 16; malo(i): ¿ese bloque no sirve?; largo: el del tren. Devuelve [bloque de la trompa, altura] o null. La trompa mira a Vandermark
-var VV_ANDEN = 260, VV_LUGAR = 32
-function vvTren(l, h, malo, largo) {
-  var n = 0, c = [], i, k, a, b, lo, hi, v, me = null
+// l: los bloques del eje; h: la altura cada 16, ya suavizada por vvPerfil (la cruda sube y baja tanto que casi ningún mundo tenía un tramo parejo); cruda: la del terreno, para preferir donde menos haya que cavar;
+// malo(i): ¿ese bloque no sirve?; largo: el del tren. Devuelve hasta 12 lugares, del mejor al peor: [bloque de la trompa, altura, margen libre en cada punta]. La trompa mira a Vandermark.
+// Primero los tramos holgados y parejos; si no hay ninguno que sirva, los justos o en terreno más movido
+var VV_ANDEN = 260, VV_LUGAR = 32, VV_TREN = [[VV_LUGAR, 9], [20, 16]], VV_RELLENO = 7, VV_CORTA = 13   // lo que saben rellenar y cavar vrVagon y vrViaPone (valle_ruta.js)
+function vvTren(l, h, malo, largo, cruda) {
+  var n = 0, c = [], i, k, a, b, lo, hi, v, w, o = [], t, lejos
   for (i = 0; i < l.length; i++) { n = !l[i][4] || malo(i) ? 0 : n && l[i][2] == l[i - 1][2] && l[i][3] == l[i - 1][3] ? n + 1 : 1; c.push(n) }
-  for (i = l.length - 1 - VV_ANDEN; i - largo - VV_LUGAR > 130; i -= 4) {
-    if (c[i + VV_LUGAR] < largo + 2 * VV_LUGAR) continue
-    a = Math.floor((i - largo) / 16); b = Math.min(h.length - 1, Math.ceil(i / 16)); lo = 1e9; hi = -1e9; v = 0; for (k = a; k <= b; k++) { lo = Math.min(lo, h[k]); hi = Math.max(hi, h[k]); v += h[k] }
-    if (lo < 64 || hi - lo > 9) continue; k = (hi - lo) * 60 + l.length - i; if (!me || k < me[0]) me = [k, i, Math.round(v / (b - a + 1))]
-  }
-  return me ? [me[1], me[2]] : null
+  VV_TREN.forEach((p, orden) => {
+    t = []
+    for (i = l.length - 1 - VV_ANDEN; i - largo - p[0] > 130; i -= 4) {
+      if (c[i + p[0]] < largo + 2 * p[0]) continue
+      a = Math.floor((i - largo) / 16); b = Math.min(h.length - 1, Math.ceil(i / 16)); lo = 1e9; hi = -1e9; v = 0; lejos = 0; for (k = a; k <= b; k++) { lo = Math.min(lo, h[k]); hi = Math.max(hi, h[k]); v += h[k] }
+      if (lo < 64 || hi - lo > p[1]) continue; v = Math.round(v / (b - a + 1)); w = 0; if (cruda) for (k = a; k <= b; k++) { w += Math.abs(cruda[k] - v) / (b - a + 1); if (v - cruda[k] > VV_RELLENO || cruda[k] - v > VV_CORTA) lejos = 1 }
+      if (lejos) continue
+      t.push([orden * 1e6 + (hi - lo) * 60 + w * 40 + l.length - i, i, v, p[0]])
+    }
+    t.sort((x, y) => x[0] - y[0]); t.forEach(q => { if (o.length < 6 * (orden + 1) && !o.some(e => Math.abs(e[1] - q[1]) < 48)) o.push(q) })
+  })
+  return o.map(q => [q[1], q[2], q[3]])
 }
 // cada vagón: [número, x, z de la esquina 0 0 de su plantilla, giro, largo]. En la plantilla la vía corre en z por x = 4 y la trompa mira al norte
 function vvVagones(t, tren) {
   var o = [], s = 0; tren.forEach(e => { var w = vhEn([0, 0, t.x, t.z, t.g], -4, s); o.push([e.n, w[0], w[1], t.g, e.length]); s += e.length }); return o
 }
-// cómo se apoya el riel en cada bloque
-function vvForma(l, i, ys) {
-  var a = l[Math.max(0, i - 1)], c = l[i], x, z, sube = n => ys[n] !== undefined && ys[n] > ys[i]
-  if (i == 0 || (a[2] == c[2] && a[3] == c[3])) {
-    if (sube(i + 1)) return 'ascending_' + (c[2] > 0 ? 'east' : c[2] < 0 ? 'west' : c[3] > 0 ? 'south' : 'north'); if (i > 0 && sube(i - 1)) return 'ascending_' + (c[2] > 0 ? 'west' : c[2] < 0 ? 'east' : c[3] > 0 ? 'north' : 'south')
-    return c[2] ? 'east_west' : 'north_south'
-  }
-  z = a[3] ? (a[3] > 0 ? 'north' : 'south') : c[3] > 0 ? 'south' : 'north'; x = a[2] ? (a[2] > 0 ? 'west' : 'east') : c[2] > 0 ? 'east' : 'west'; return z + '_' + x
+// las curvas y las rampas: [primer bloque, último]. Entre los dos no va vía: la dibuja Create desde el primero
+function vvTramos(l, ys) {
+  var o = ys.rampas.map(i => [i - VV_RAMPA, i + VV_RAMPA - 1]), i, a = -1
+  for (i = 1; i < l.length; i++) { if (!l[i][4] && l[i - 1][4]) a = i; if (l[i][4] && a >= 0) { o.push([a, i]); a = -1 } }
+  return o
 }
-if (typeof module !== 'undefined') module.exports = { vlViaP: vlViaP, vvCeldas: vvCeldas, vvPerfil: vvPerfil, vvAlturas: vvAlturas, vvForma: vvForma, vvTren: vvTren, vvVagones: vvVagones }
+// el bloque de vía de cada bloque del eje, o null en medio de una curva o de una rampa
+function vvForma(l, tramos) { var o = l.map(c => c[2] ? 'xo' : 'zo'); tramos.forEach(t => { for (var i = t[0] + 1; i < t[1]; i++) o[i] = null }); return o }
+// lo que guarda el primer bloque del tramo que va de a hasta b: [x, y, z, dx, dz]. Con vuelta, lo que guarda el último: sin eso Create lo dibuja, pero un tren no lo encuentra viniendo del otro lado
+function vvUnion(a, b, vuelta) {
+  if (vuelta) { var q = a; a = [b[0], b[1], b[2], -b[3], -b[4]]; b = [q[0], q[1], q[2], -q[3], -q[4]] }
+  var v = (x, y, z) => '{V:[' + [x, y, z].map(n => n.toFixed(1) + 'd').join(',') + ']}', x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2]
+  return '{Connections:[{Positions:[{X:0,Y:0,Z:0},{X:' + x + ',Y:' + y + ',Z:' + z + '}],Starts:[' + v(0.5 + a[3] / 2, 0, 0.5 + a[4] / 2) + ',' + v(x + 0.5 - b[3] / 2, y, z + 0.5 - b[4] / 2) + '],Axes:[' + v(a[3], 0, a[4]) + ',' + v(-b[3], 0, -b[4]) + '],Normals:[' + v(0, 1, 0) + ',' + v(0, 1, 0) + '],Primary:' + (vuelta ? 0 : 1) + 'b,Girder:0b}]}'
+}
+if (typeof module !== 'undefined') module.exports = { vlViaP: vlViaP, vvCeldas: vvCeldas, vvPerfil: vvPerfil, vvAlturas: vvAlturas, vvForma: vvForma, vvTramos: vvTramos, vvUnion: vvUnion, vvTren: vvTren, vvVagones: vvVagones }

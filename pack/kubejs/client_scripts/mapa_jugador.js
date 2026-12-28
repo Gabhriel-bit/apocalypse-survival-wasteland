@@ -103,7 +103,7 @@ function mjLote(q) {
 }
 function mjTira(vb, tex, m) { if (!vb) return; $MjRS.enableBlend(); $MjRS.defaultBlendFunc(); $MjRS.setShaderTexture(0, tex); vb.bind(); vb.drawWithShader(m, $MjRS.getProjectionMatrix(), $MjGR.getPositionTexColorShader()); $MjVB.unbind() }
 function mjPinta(g, n, x, y, w, h, u, v, uw, vh, tw, th) {       // pedazo de una textura suelta
-  var p = g.pose(); p.pushPose(); p.translate(x, y, 0); p.scale(w / uw, h / vh, 1)
+  var p = g.pose(); p.pushPose(); p.translate(x, y, 0); p.scale(w / uw, h / vh, 1); $MjRS.enableBlend(); $MjRS.defaultBlendFunc()   // el texto dibujado antes la deja apagada: los bordes suaves salían negros y la mancha del dedo, maciza
   g.blit(mjTex(n), 0, 0, Math.round(uw), Math.round(vh), u, v, Math.round(uw), Math.round(vh), tw, th); p.popPose()
 }
 // rótulos e íconos de la hoja a un acercamiento: se acomodan una vez y quedan en la gráfica
@@ -130,7 +130,8 @@ function mjDibujos() {
 function mjTxt(k) { return Text.translate('apocalypse.map.' + k) }
 var MJ_NOTA = 2.6, MJ_LAPIZ = 2.3                               // tamaño de las notas de Odell y de lo que escribe el jugador
 function mjToby() {                                              // un solo lugar para todos los acercamientos y todos los actos
-  var i = mjIdioma(), a = MJ.agua.agua; if (!MJ.toby[i]) MJ.toby[i] = mrFilas(MAPA_REF, i, MJ.valle, mjNotas(0, true), (x, z) => a[Math.max(0, Math.min(200, Math.round((z + 3200) / 32))) * 301 + Math.max(0, Math.min(300, Math.round((x + 4800) / 32)))] == 1)
+  var i = mjIdioma(), g = MJ.agua, en = v => (x, z) => v[Math.max(0, Math.min(200, Math.round((z + 3200) / 32))) * 301 + Math.max(0, Math.min(300, Math.round((x + 4800) / 32)))] == 1
+  if (!MJ.toby[i]) MJ.toby[i] = mrFilas(MAPA_REF, i, MJ.valle, mjNotas(0, true), en(g.agua), en(g.bosque), mjDibujos())
   return MJ.toby[i]
 }
 function mjNotas(e, todas) { return MJ_NOTAS.filter(n => n[0] == e && (todas || MJ.acto >= n[1])).map(n => { var p = mrHoja(MAPA_REF, e, MJ.valle.pueblos[n[3]][0], MJ.valle.pueblos[n[3]][1]); return { k: n[2], x: p[0], y: p[1], w: mjAncho(mjTxt('hand.' + n[2]).font('apocalypse:nota')) * MJ_NOTA, h: 28 } }) }
@@ -186,7 +187,7 @@ function mjLarkin(g, e, r, a) {
     if (l) { l.forEach(q => { g.fill(x + q[0], z + q[1], x + q[0] + 11, z + q[1] + 13, al(225) | c[2]) }); return }
     if (m[3] == 'plaza') { g.fill(x + 3, z + 3, x + w - 3, z + d - 3, al(230) | 0x7C9A5A); return }
     if (m[3] == 'parada') { g.fill(x + 3, z + 3, x + w - 3, z + d - 3, al(230) | 0x7C9A5A); g.fill(x + 7, z + 20, x + 19, z + 32, al(240) | c[3]); g.fill(x + 18, z + 7, x + 30, z + 12, al(240) | c[1]); return }   // pasto, la caseta de radio y el refugio
-    if (m[3] == 'via') { for (i = z - 8; i < z + d + 8; i += 7) g.fill(x + 19, i, x + 29, i + 2, al(235) | c[1]); g.fill(x + 21, z - 10, x + 23, z + d + 10, al(235) | c[1]); g.fill(x + 25, z - 10, x + 27, z + d + 10, al(235) | c[1]); return }   // la vía corre de norte a sur
+    if (m[3] == 'via') { x += w - 48; for (i = z - 8; i < z + d + 8; i += 7) g.fill(x + 19, i, x + 29, i + 2, al(235) | c[1]); g.fill(x + 21, z - 10, x + 23, z + d + 10, al(235) | c[1]); g.fill(x + 25, z - 10, x + 27, z + d + 10, al(235) | c[1]); return }   // la vía corre de norte a sur
     if (m[3] == 'comercios') { g.fill(x + 1, z + 1, x + w - 1, z + 17, al(235) | c[3]); g.fill(x + 1, z + d - 17, x + w - 1, z + d - 1, al(235) | c[3]); return }
     g.fill(x + 3, z + 3, x + w - 3, z + d - 3, al(240) | c[3])
   })
@@ -221,19 +222,22 @@ function mjMarca(g, m, parte) {
   if (m.t) mjTexto(g, mjMano(m.t), x + 22 * k, y, k * MJ_LAPIZ, 0xE82C2A2C)
 }
 // Lo que cambió en el mundo desde que se imprimió la hoja (server_scripts/mapa_cambios.js), escrito con la misma mano que las marcas. El texto va del lado donde no tapa un nombre impreso
-var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota', body: 'nota' }
+var MJ_CAMBIO = { cut: 'peligro', gone: 'peligro', post: 'peligro', clear: 'visto', home: 'refugio', moved: 'nota', body: 'nota', safe: 'visto' }
 function mjCambios(L, e, n) {
   var k = 'c' + e + '|' + n + '|' + mjIdioma(); if (MJ.lotes[k]) return MJ.lotes[k]
-  var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h])
-  return MJ.lotes[k] = (MJ.d.cambios || []).filter(c => MJ_CAMBIO[c[0]]).map(c => {
-    var p = mrHoja(MAPA_REF, e, c[1], c[2]), t = mjTxt('hand.' + c[0]).font('apocalypse:mano'), w = mjAncho(t) * MJ_LAPIZ * s, h = 22 * s, d = 22 * s, b
-    b = mdHueco(p, w, h, d, cajas, (x, y) => mrDentro(MAPA_REF, e, x, y)); cajas.push([p[0] + b[0], p[1] + b[1] - h / 2, w, h]); return { k: MJ_CAMBIO[c[0]], x: p[0], y: p[1], t: t, dx: b[0] / s, dy: b[1] / s }
+  var z = MJ_NIVEL[n], s = 1.05 * Math.pow(z, 0.35) / z, cajas = L.d.ro.map(r => [r.x, r.y, r.w, r.h]), sel = [], l = 34 * s, en = (x, y) => mrDentro(MAPA_REF, e, x, y), todas = (MJ.d.cambios || []).filter(c => MJ_CAMBIO[c[0]]), casa = c => c[0] == 'safe', juntos = []
+  // los edificios limpios van al final: el visto se corre si cae sobre un nombre o sobre otra nota, y de lejos no dice nada y uno solo vale por los vecinos
+  return MJ.lotes[k] = todas.filter(c => !casa(c)).concat(todas.filter(c => { if (!casa(c)) return false; if (n > 2) return true; var p = mrHoja(MAPA_REF, e, c[1], c[2]); if (juntos.some(q => Math.abs(q[0] - p[0]) < l * 1.5 && Math.abs(q[1] - p[1]) < l * 1.5)) return false; juntos.push(p); return true })).map(c => {
+    var p = mrHoja(MAPA_REF, e, c[1], c[2]), ocup = casa(c) ? cajas.concat(sel) : cajas, t = null, b = [0, 0], w, h = 22 * s
+    if (casa(c)) p = mdCorre(p, l, ocup, en)
+    if (!casa(c) || n > 2) { t = mjTxt('hand.' + c[0]).font('apocalypse:mano'); w = mjAncho(t) * MJ_LAPIZ * s; b = mdHueco(p, w, h, h, ocup, en); cajas.push([p[0] + b[0], p[1] + b[1] - h / 2, w, h]) }
+    sel.push([p[0] - l / 2, p[1] - l / 2, l, l]); return { k: MJ_CAMBIO[c[0]], x: p[0], y: p[1], t: t, dx: b[0] / s, dy: b[1] / s }
   })
 }
 function mjCambio(g, q) {
   var x = mjX(q.x), y = mjY(q.y), k = mjEscala(), l = 34 * k; if (!mjDentro(x, y, -300, -60, MJ.r.W + 400, MJ.r.H + 120)) return
   if (q.k == 'visto') mjPinta(g, 'visto', x - l / 2, y - l / 2, l, l, 0, 0, 48, 48, 48, 48); else mjPinta(g, 'sello_' + q.k, x - l / 2, y - l / 2, l, l, 0, 0, 96, 96, 96, 96)
-  mjTexto(g, q.t, x + q.dx * k, y + q.dy * k, k * MJ_LAPIZ, 0xE82C2A2C)
+  if (q.t) mjTexto(g, q.t, x + q.dx * k, y + q.dy * k, k * MJ_LAPIZ, 0xE82C2A2C)
 }
 function mjCerca(mx, my) {
   var b = null, bd = 22 * mjEscala()
@@ -325,7 +329,7 @@ function mjDibuja(g, mx, my) {
     var tx = mjTxt('hand.' + q.k).font('apocalypse:nota'), nx = mjX(q.x), ny = mjY(q.y + q.h / 2), nk = MJ_NOTA * r.S * q.s, al = Math.round(a * 235) << 24, o = nk * 0.75
     ;[[-1, 0], [1, 0], [0, -1], [0, 1], [-0.7, -0.7], [0.7, 0.7]].forEach(v => { mjTexto(g, tx, nx + v[0] * o, ny + v[1] * o, nk, al | (e == 0 ? 0xF0E2BE : 0xE8DEC4)) }); mjTexto(g, tx, nx, ny, nk, al | (e == 2 ? 0x1E1A1A : 0x182C7C))
   })
-  if (e == 0) { x = mjToby(); mjPinta(g, 'filas', mjX(x[0]), mjY(x[1]), x[2] * r.S, x[3] * r.S, 0, 0, 200, 124, 200, 124) }
+  if (e == 0) { x = mjToby(); mjPinta(g, 'filas', mjX(x[0]), mjY(x[1]), x[2] * r.S, x[3] * r.S, 0, 0, 400, 248, 400, 248) }
   L.d.ic.forEach(i => { if (i.v) { x = i.s * 1.3 * r.S; mjPinta(g, 'visto', mjX(i.x + i.s * 0.35), mjY(i.y - i.s * 1.35), x, x, 0, 0, 48, 48, 48, 48) } })
   mjCambios(L, e, n).forEach(q => { mjCambio(g, q) }); mjPosicion(g); MJ.d.marcas.forEach(q => { mjMarca(g, q, 1) })
   if (mjAhora() - MJ.pide > 2000) { MJ.pide = mjAhora(); mjMugre(); Client.player.sendData('apoc_mapa', { op: 'donde' }) }

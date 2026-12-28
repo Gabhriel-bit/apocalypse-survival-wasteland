@@ -125,11 +125,13 @@ function regSaca(level, x, y, z, tipo, player) {
   var local = q && !lugar && q.cuarto == 'local'                       // salão de um comércio pequeno com moradia em cima
   var cuarto = lugar || local ? String(q.cuarto) : REG_CUARTOS.some(c => R.TABLA[tipo + '|' + c])
     ? regCuarto(R, x, y, z, (a, b, c) => String(level.getBlock(a, b, c).id)) : ''
-  var fin = lugar || local ? '' : regFinDe(level, x, y, z)
+  var fin = lugar || local || tipo == 'armero' ? '' : regFinDe(level, x, y, z)
   for (var i = 0; i < (R.TIRADAS[tipo] || 1); i++) {
     var g = regElige(R, tipo, cuarto, fin, () => Math.random(), lugar)
     if (g) Utils.rollChestLoot('apocalypse:registro/grupo_' + g, player).forEach(s => { if (!s.isEmpty()) r.push(s) })
   }
+  // o suporte com armas à mostra dá sempre uma: se a sorteada ainda espera um capítulo, sai uma da polícia, que não espera nenhum
+  if (tipo == 'armero' && !r.length) Utils.rollChestLoot('apocalypse:registro/grupo_arma_policia', player).forEach(s => { if (!s.isEmpty()) r.push(s) })
   global.REG.conta.abre++
   if (!r.length) global.REG.conta.vacio++
   // o papel de quem viveu ali (notas_lugares.js): soma ao saque, e um erro nele não corta o resto.

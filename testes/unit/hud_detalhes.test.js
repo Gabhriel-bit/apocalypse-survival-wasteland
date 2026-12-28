@@ -5,7 +5,7 @@ const ARQ = path.join(__dirname, '../../pack/kubejs/startup_scripts/hud_detalhes
 function item(max, dano, barra) {
   return { isEmpty: () => max === 0 && !barra, isDamageableItem: () => max > 0, isBarVisible: () => dano > 0 || !!barra, getDamageValue: () => dano, getMaxDamage: () => max }
 }
-function jogo(guardado, jadeQuebra) {
+function jogo(guardado, jadeQuebra, dono) {
   const j = { barras: [], jade: [], erros: [], avisos: [], ev: {}, itens: [], arquivo: guardado, espectador: false, agora: 1000 }
   const g = { fill: (t, x0, y0, x1, y1, cor) => j.barras.push({ x0, y0, x1, y1, cor }) }
   const nota = n => (a, b) => { if (jadeQuebra) throw 'mudou'; j.jade.push([n, b === undefined ? a : b]) }
@@ -15,7 +15,9 @@ function jogo(guardado, jadeQuebra) {
     'snownee.jade.Jade': { CONFIG: { get: () => ({ getGeneral: () => ({ setItemModNameTooltip: nota('dica') }) }), save: () => {} } }, 'snownee.jade.impl.config.PluginConfig': { INSTANCE: { set: nota('plugin'), save: () => {} } },
     'snownee.jade.api.Identifiers': { UNIVERSAL_ITEM_STORAGE: 'jade:item_storage' },
     'snownee.jade.impl.WailaClientRegistration': { INSTANCE: { addTooltipCollectedCallback: (n, f) => { if (jadeQuebra) throw 'mudou'; j.bauNovo = f }, tooltipCollectedCallback: { sort: () => { j.bau = (j.bau || []).concat(j.bauNovo) } },
-      addRayTraceCallback: (n, f) => { j.miraNova = f }, rayTraceCallback: { sort: () => { j.mira = (j.mira || []).concat(j.miraNova) } } } }
+      addRayTraceCallback: (n, f) => { j.miraNova = f }, rayTraceCallback: { sort: () => { j.mira = (j.mira || []).concat(j.miraNova) } },
+      blockAccessor: () => { const o = {}, b = { blockState: e => { o.estado = e; return b }, hit: h => { o.onde = h; return b }, build: () => o }; return b } } },
+    'com.raiiiden.doomsday_decoration.block.CollisionHelpers': { pickOwner: (l, p, q) => { if (dono == 'quebra') throw 'mudou'; return q == 'ana' && dono ? dono : null } }
   }
   const c = vm.createContext({
     global: {}, console: { error: m => j.erros.push(m), warn: m => j.avisos.push(m) }, Date: { now: () => j.agora }, Platform: { isClientEnvironment: () => true, isLoaded: () => true },
@@ -99,4 +101,14 @@ test('se o Jade mudar por dentro, o desgaste continua', () => {
   assert.strictEqual(j.barras.length, 2)
   assert.strictEqual(j.avisos.length, 2)      // um por ajuste do Jade, uma vez só
   assert.deepStrictEqual(j.erros, [])
+})
+
+test('móvel grande: a etiqueta mostra o bloco dono da cela, e não "Vehicle"', () => {
+  const alvo = id => ({ getTarget: () => null, getBlockState: () => 'cela', getPosition: () => ({ getX: () => 1, getY: () => 65, getZ: () => 2 }), getPlayer: () => 'ana', getHitResult: () => ({ withPosition: p => 'mira em ' + p }),
+    getLevel: () => ({ getBlock: (x, y, z) => { assert.deepStrictEqual([x, y, z], [1, 65, 2]); return { id } }, getBlockState: p => 'estado de ' + p }) }), CELA = 'doomsday_decoration:vehicle_collision'
+  const com = (dono, a) => { const j = jogo({ cartel: 1 }, false, dono); j.quadro(); return [j.mira[0](null, a, a), j] }
+  assert.deepStrictEqual({ ...com('armeiro', alvo(CELA))[0] }, { estado: 'estado de armeiro', onde: 'mira em armeiro' })
+  let a = alvo('minecraft:stone'); assert.strictEqual(com('armeiro', a)[0], a)
+  a = alvo(CELA); assert.strictEqual(com(null, a)[0], a)                    // cela sem dono: fica como está
+  const [r, j] = com('quebra', a); assert.strictEqual(r, a); j.mira[0](null, a, a); assert.strictEqual(j.erros.length, 1); assert.strictEqual(j.global.HUD_DETALHES, true)      // se o mod mudar, avisa uma vez e o resto segue
 })

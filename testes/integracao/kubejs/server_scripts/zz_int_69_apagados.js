@@ -1,6 +1,6 @@
 // Integração: os aparelhos que o mapa põe estão apagados. Pergunta ao jogo quanta luz dá cada bloco (a tabela de aparelhos_apagados.test.js) e procura televisor, geladeira e abajur acesos nas ruas de Larkin
-const APG_LUZ = { oldtv_2: 6, crt_2: 6, fridge_2: 5, tablelamp: 10, streetlamp_1: 15, streetlamp_2: 15, floodlight: 15, floodlight_2: 15, floodlight_3: 15, spotlight: 15, roundlamps: 15, fluorescentlamp_1: 15 }
-const APG_APAGADOS = 'oldtv oldtv_3 crt crt_3 fridge tablelamp_3 tablelamp_4 streetlamp_3 streetlamp_4 floodlight_4 floodlight_5 floodlight_6 spotlight_2 roundlamps_2 roundlamps_3 fluorescentlamp_2 fluorescentlamp_3 trafficlight trafficlight_2 vendingmachine vendingmachine_4 arcadegame atm atm_2 monitor microwaveoven radio cashregister theserver'.split(' ')
+const APG_LUZ = { oldtv_2: 6, crt_2: 6, tablelamp: 10, streetlamp_1: 15, streetlamp_2: 15, floodlight: 15, floodlight_2: 15, floodlight_3: 15, spotlight: 15, roundlamps: 15, fluorescentlamp_1: 15 }
+const APG_APAGADOS = 'oldtv oldtv_3 crt crt_3 fridge fridge_2 tablelamp_3 tablelamp_4 streetlamp_3 streetlamp_4 floodlight_4 floodlight_5 floodlight_6 spotlight_2 roundlamps_2 roundlamps_3 fluorescentlamp_2 fluorescentlamp_3 trafficlight trafficlight_2 vendingmachine vendingmachine_4 arcadegame atm atm_2 monitor microwaveoven radio cashregister theserver'.split(' ')
 function apgLuz(id) { return Number(Block.getBlock(id).defaultBlockState().getLightEmission()) }
 function apgNome(e) { return String(e.getBlock().getId()) }
 

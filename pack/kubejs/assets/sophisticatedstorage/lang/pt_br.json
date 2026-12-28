@@ -21,5 +21,7 @@
  "item.sophisticatedstorage.stack_upgrade_tier_3_to_tier_5_conversion": "Conversão da Melhoria de Pilha: Nível 3 para Nível 5",
  "item.sophisticatedstorage.stack_upgrade_tier_4_to_tier_5_conversion": "Conversão da Melhoria de Pilha: Nível 4 para Nível 5",
  "wood_name.sophisticatedstorage.crimson": " Bordô",
- "wood_name.sophisticatedstorage.warped": " Verde"
+ "wood_name.sophisticatedstorage.warped": " Verde",
+ "item.sophisticatedstorage.storage_tool": "Chave de boca",
+ "item.sophisticatedstorage.paintbrush": "Trincha de parede"
 }
