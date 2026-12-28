@@ -64,3 +64,9 @@ test('a lixeira revistada continua azul e o sofá claro não leva a mancha dura'
   for (const m of lista(Object.values(le(`${K}/blockstates/searched_indoorgarbagebin.json`).variants)[0])) assert.match(JSON.stringify(modelo(m.model)), /worn\/bin_piece/, m.model)
   for (const f of [`${D}/sofa.json`, `${D}/sofa_2.json`, `${K}/blockstates/searched_sofa.json`, `${K}/blockstates/searched_sofa_2.json`]) { const s = JSON.stringify(modelo(lista(Object.values(le(f).variants)[0])[2].model)); assert.match(s, /soil_light/, f); assert.ok(!/grime/.test(s), f) }
 })
+test('o sofá marrom e o verde, que dão saque, aparecem num cômodo escuro', () => {
+  for (const [c, i] of [['brown', 0], ['green', 1]]) {
+    const m = media(pontos(`${K}/textures/block/worn/couch_${c}.png`)); assert.ok(m > .3, `${c}: ${m.toFixed(3)}`)      // a lã do pack dá 0,18 e 0,25
+    for (const f of [`${D}/sofa.json`, `${D}/sofa_2.json`, `${K}/blockstates/searched_sofa.json`, `${K}/blockstates/searched_sofa_2.json`]) { const s = JSON.stringify(modelo(lista(Object.values(le(f).variants)[0])[i].model)); assert.match(s, new RegExp('worn/couch_' + c), f); assert.ok(!/_wool/.test(s), f) }
+  }
+})
