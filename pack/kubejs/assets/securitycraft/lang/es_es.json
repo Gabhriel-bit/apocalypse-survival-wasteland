@@ -86,5 +86,7 @@
  "block.securitycraft.secret_sign_standing": "Cartel de roble secreto",
  "block.securitycraft.secret_sign_wall": "Cartel de roble secreto",
  "block.securitycraft.secret_spruce_sign_standing": "Cartel de abeto secreto",
- "block.securitycraft.secret_spruce_sign_wall": "Cartel de abeto secreto"
+ "block.securitycraft.secret_spruce_sign_wall": "Cartel de abeto secreto",
+ "entity.securitycraft.bouncingbetty": "Mina saltarina",
+ "entity.securitycraft.securitycamera": "Cámara de seguridad"
 }
