@@ -109,6 +109,7 @@ global.cineBaja = (p, m) => {
   if (!m.nuevo) m.vuelta = [Number(p.getX()), Number(p.getY()), Number(p.getZ()), Number(p.getYaw())]        // vista de novo com o comando: ao terminar volta para onde estava
   m.p = [q.x, q.y, q.z]
   p.connection.teleport(q.x, q.y, q.z, q.g, 0)
+  if (m.nuevo && global.paradaAbre) global.paradaAbre(p, m.p)      // desde já: enquanto lê o prólogo não se junta ninguém em volta
   p.level.getEntitiesWithin(p.getBoundingBox().inflate(32, 8, 32)).forEach(e => { if (e.getTags().contains('apoc_standing')) de++ })
   p.sendData(global.CINE.CANAL, { a: 'larkin', x: q.x, y: q.y, z: q.z, g: q.g, e: q.e, i: q.i, j: q.j, fx: q.fx, fz: q.fz, de: de, no: 0 })
   console.info('[Cine] ' + p.getUsername() + ' acorda em ' + q.i + ', ' + q.j + ' do lote da parada: ' + q.livre + ' blocos livres à frente, ' + q.copa + ' de 9 colunas com copa em cima')
