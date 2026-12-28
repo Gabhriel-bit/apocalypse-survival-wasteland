@@ -1,4 +1,4 @@
-# Projetos relacionados da 26.12.6.1
+# Projetos relacionados da 26.12.6.2
 
 Gerado por `scripts/gen_curseforge.py`. São os 137 projetos que o arquivo desta versão deve ter no CurseForge, todos como **Include**.
 
