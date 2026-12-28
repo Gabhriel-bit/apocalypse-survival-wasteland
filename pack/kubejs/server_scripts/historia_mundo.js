@@ -562,7 +562,7 @@ ServerEvents.commandRegistry(event => {
       if (m) { l = hwBase(s, m.lugar); q = l && l['m:' + id] } else { l = global.histSitio(s, id); q = l && [Math.floor(l.x), l.y, Math.floor(l.z)] }
       if (!q) return di(c, 'No spot yet: go to the place first')
       f = hwFrente(s.overworld(), q)
-      s.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + (f[0] + 0.5) + ' ' + f[1] + ' ' + (f[2] + 0.5) + ' facing ' + (q[0] + 0.5) + ' ' + (q[1] + (m ? 0.6 : 1.5)) + ' ' + (q[2] + 0.5))
+      s.runCommandSilent('execute in minecraft:overworld anchored eyes run tp ' + p.username + ' ' + (f[0] + 0.5) + ' ' + f[1] + ' ' + (f[2] + 0.5) + ' facing ' + (q[0] + 0.5) + ' ' + (q[1] + (m ? 0.6 : 1.5)) + ' ' + (q[2] + 0.5))
       return 1
     })))
     .then(C.literal('etapa').then(C.argument('nombre', A.STRING.create(event)).executes(c => { progStage(c.source.getPlayerOrException(), String(A.STRING.getResult(c, 'nombre')), null); return 1 })))
