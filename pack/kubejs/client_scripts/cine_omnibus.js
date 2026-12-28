@@ -380,7 +380,7 @@ function cbInterfaz(g, W, H) {
   cbTxt(g, p.oficio ? cbT('ui.trade').replace('%s', cbT('trade.' + p.oficio)) : cbT('ui.no_trade'), 'texto', x, y, 10.4, C.tinta, a); y += 15
   if (it.length > 0) {
     cbTxt(g, cbT('ui.carries').toUpperCase(), 'mono', x, y, 8, C.gris, a); y += 10
-    if (a > 0.9) it.forEach((s, n) => { g.renderFakeItem(s, x + n * 20, y); g.renderItemDecorations(Client.font, s, x + n * 20, y) })
+    if (a > 0.9) it.forEach((s, n) => { g.renderFakeItem(s, x + n * 20, y); g.renderItemDecorations(Client.font, s, x + n * 20, y) }); y += 19      // a nota vai debaixo dos ícones, não em cima
   }
   nota.forEach(s => { cbTxt(g, s, 'texto', x, y, 9.4, C.gris, a); y += 12 })
   // título, atalho e frase do lado livre
