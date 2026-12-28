@@ -25,8 +25,7 @@ const COM_MOTIVO = [
 const A_DECIDIR = [
   ['doomsday_decoration:streetlamp_1', /^apocalypse:street\//, 124], ['doomsday_decoration:streetlamp_2', /^apocalypse:street\//, 16],
   ['doomsday_decoration:floodlight', /^apocalypse:street\//, 11], ['doomsday_decoration:floodlight_3', /^apocalypse:street\//, 3],
-  ['doomsday_decoration:fridge_2', /^apocalypse:street\//, 10], ['doomsday_decoration:tablelamp', /^apocalypse:street\//, 3],
-  ['doomsday_decoration:fridge_2', /^nbt apocalypse:route\/overturned_truck/, 3], ['doomsday_decoration:floodlight', /^nbt apocalypse:route\/army_stop/, 1], ['doomsday_decoration:floodlight_2', /^nbt apocalypse:route\/army_stop/, 5],
+  ['doomsday_decoration:floodlight', /^nbt apocalypse:route\/army_stop/, 1], ['doomsday_decoration:floodlight_2', /^nbt apocalypse:route\/army_stop/, 5],
   ['doomsday_decoration:floodlight_3', /^nbt apocalypse:map\/the_queue$/, 1], ['immersiveengineering:lantern', /^lcmt:railway\//, 23],
   ['minecraft:sea_lantern', /^lostcities:oilrig01$/, 6], ['minecraft:redstone_wall_torch', /^lostcities:oilrig01$/, 1]
 ]

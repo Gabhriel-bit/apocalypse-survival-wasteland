@@ -307,7 +307,7 @@
     },
     {
       "char": "Ō",
-      "block": "doomsday_decoration:tablelamp[facing=east]"
+      "block": "doomsday_decoration:tablelamp_3[facing=east]"
     },
     {
       "char": "ō",
@@ -719,7 +719,7 @@
     },
     {
       "char": "τ",
-      "block": "doomsday_decoration:tablelamp[facing=west]"
+      "block": "doomsday_decoration:tablelamp_3[facing=west]"
     },
     {
       "char": "υ",
@@ -2371,7 +2371,7 @@
     },
     {
       "char": "佗",
-      "block": "doomsday_decoration:fridge_2[facing=west]"
+      "block": "doomsday_decoration:fridge[facing=west]"
     },
     {
       "char": "佘",
@@ -5263,7 +5263,7 @@
     },
     {
       "char": "刪",
-      "block": "doomsday_decoration:fridge_2[facing=east]"
+      "block": "doomsday_decoration:fridge[facing=east]"
     },
     {
       "char": "别",
