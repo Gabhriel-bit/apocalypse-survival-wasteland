@@ -13,7 +13,9 @@ intSuite('maquinas', ctx => [
     ctx.igual('forno comum', ctx.level.getBlock(3202, 150, 3000).id, 'minecraft:furnace')
     ctx.igual('forno de ferro', ctx.level.getBlock(3203, 150, 3000).id, 'ironfurnaces:iron_furnace')
     ctx.igual('forno de obsidiana', ctx.level.getBlock(3204, 150, 3000).id, 'ironfurnaces:obsidian_furnace')
-    ctx.level.getBlock(3202, 150, 3000).mergeEntityData({ Items: [{ Slot: 0, id: 'minecraft:raw_iron', Count: 1 }, { Slot: 1, id: 'minecraft:coal', Count: 1 }] })
+    var f = ctx.level.getBlock(3202, 150, 3000)      // pela entrada de verdade: escrito no NBT, o forno não calcula o tempo da receita e nunca termina
+    // por cima entra o que se funde, pelo lado o combustível
+    ctx.ok('o minério e o carvão entram', f.getInventory('up').insertItem(0, Item.of('minecraft:raw_iron'), false).isEmpty() && f.getInventory('north').insertItem(0, Item.of('minecraft:coal'), false).isEmpty())
   }],
   [260, () => {
     var d = String(ctx.level.getBlock(3202, 150, 3000).entityData)

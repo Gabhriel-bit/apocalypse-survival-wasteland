@@ -1,0 +1,8 @@
+{
+ "entity.lrtactical.effect_grenade": "Gas Grenade",
+ "entity.lrtactical.explode_grenade": "Frag Grenade",
+ "entity.lrtactical.smoke_grenade": "Smoke Grenade",
+ "entity.lrtactical.sp_effect_cloud": "Gas Cloud",
+ "entity.lrtactical.sticky_grenade_entity": "Sticky Grenade",
+ "entity.lrtactical.stun_grenade": "Stun Grenade"
+}

@@ -2,7 +2,7 @@
 
 Pedido do dono (25/12/2026): liberar a invocação do Wither e o Wither Skeleton, invocar com itens que combinam com o
 pack, dar drops de tier 3 e 4 do Mekanism e de fabricação de armas e munição, e fazer o Wither ser um robô voador.
-Sem mod novo. Todo texto que o jogador lê está em inglês.
+Sem mod novo. Todo texto que o jogador lê sai no idioma dele: inglês, espanhol ou português.
 
 | Parte | Arquivo |
 |---|---|

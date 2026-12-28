@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)What happens when you die$()$(li)$(l)You wake up in your bed.$() If you never slept in one, you go back to where you started.$(li)$(l)You keep all your hearts.$() Dying doesn't take any away."
+      "text": "$(l)What happens when you die$()$(li)$(l)You wake up in your bed.$() If you never slept in one, you go back to where you started: in a new world, the square in Larkin.$(li)$(l)You keep all your hearts.$() Dying doesn't take any away."
     },
     {
       "type": "patchouli:text",
@@ -22,7 +22,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Forgot where?$() Alt + U opens the list of your deaths, with the place of each one.$(li)3. $(l)Go back prepared.$() Whatever killed you is probably still there. Take a weapon, water and a bandage."
+      "text": "$(li)2. $(l)Forgot where?$() When you wake up, a notice tells you how far, and which way. Hold N to see it again. Alt + U opens the list of your deaths.$(li)3. $(l)Go back prepared.$() Whatever killed you is probably still there. Take a weapon, water and a bandage."
     },
     {
       "type": "patchouli:text",

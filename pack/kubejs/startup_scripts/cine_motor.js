@@ -7,7 +7,7 @@
 // Os eventos chamam funções de client_scripts por global, assim dá para corrigir com F3+T sem reiniciar.
 // Regras do Rhino: var dentro das funções, nada de Math.PI, Date.now() como relógio.
 
-global.CINE = { CANAL: 'apoc_cine', sh: null, post: null, cabina: null, activa: false, tela: null, muda: false, tono: false, n: 0, erro: {} }
+global.CINE = { CANAL: 'apoc_cine', sh: null, post: null, cabina: null, activa: false, tela: null, muda: false, tono: false, tapa: false, n: 0, erro: {} }
 
 global.cineErro = (onde, e) => {
   if (global.CINE.erro[onde]) return
@@ -39,7 +39,7 @@ if (Platform.isClientEnvironment()) {
   ForgeModEvents.onEvent('net.minecraftforge.client.event.RegisterShadersEvent', event => {
     try { cineShaders(event) } catch (e) { global.cineErro('shaders', e) }
   })
-  // com a cena aberta nenhuma outra tela a tapa (a escolha de classe de classes.js é pedida de novo sozinha)
+  // com a cena aberta nenhuma outra tela a tapa
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Opening', event => {
     try { if (global.cineAoAbrir) global.cineAoAbrir(event) } catch (e) { global.cineErro('abrir', e) }
   })
@@ -62,6 +62,11 @@ if (Platform.isClientEnvironment()) {
   cineOuve('net.minecraftforge.client.event.MovementInputUpdateEvent', 'quieto', e => global.cineQuieto(e))
   cineOuve('net.minecraftforge.client.event.InputEvent$InteractionKeyMappingTriggered', 'clic', e => { e.setSwingHand(false); e.setCanceled(true) })
   cineOuve('net.minecraftforge.client.event.InputEvent$Key', 'tecla', e => { if (Number(e.getAction()) < 2) global.cineTecla(Number(e.getKey()), Number(e.getAction()) == 1) })
+  // ao entrar no mundo, preto sobre a interface até o servidor dizer se há cena: sem isto o mundo aparecia um segundo antes do ônibus
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', event => {
+    if (!global.CINE.tapa || global.CINE.activa) return
+    try { global.cineTapaPinta(event.getGuiGraphics()) } catch (e) { global.CINE.tapa = false; global.cineErro('tapa', e) }
+  })
   // sem nomes flutuando sobre as cabeças
   cineOuve('net.minecraftforge.client.event.RenderNameTagEvent', 'nombre', e => e.setResult(Java.loadClass('net.minecraftforge.eventbus.api.Event$Result').DENY))
   // cenas que não tiram o controle: sem tela, embaixo da interface

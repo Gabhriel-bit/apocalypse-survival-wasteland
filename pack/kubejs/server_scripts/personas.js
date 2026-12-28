@@ -12,6 +12,8 @@ const PS_Pos = Java.loadClass('net.minecraft.core.BlockPos'), PS_Dir = Java.load
 const PS_Alto = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types'), PS_Cama = Java.loadClass('net.minecraft.world.level.block.BedBlock')
 const PS_Flota = Java.loadClass('net.minecraft.world.entity.ai.goal.FloatGoal'), PS_Evita = Java.loadClass('net.minecraft.world.entity.ai.goal.AvoidEntityGoal'), PS_Puerta = Java.loadClass('net.minecraft.world.entity.ai.goal.OpenDoorGoal')
 const PS_Bicho = Java.loadClass('net.minecraft.world.entity.monster.Monster'), PS_Elige = Java.loadClass('net.minecraft.world.entity.EntitySelector')
+// hacia dónde mira un bloque: x, z y giro. Por nombre: en un servidor los métodos de Direction no se ven desde KubeJS
+const PS_LADO = { south: [0, 1, 0], west: [-1, 0, 90], north: [0, -1, 180], east: [1, 0, 270] }
 const PS_Mano = Java.loadClass('net.minecraft.world.InteractionHand').MAIN_HAND
 
 PS.persona = d => { if (PS.gente[d.id]) { console.error('[Personas] repetida: ' + d.id); return } PS.gente[d.id] = d; PS.orden.push(d.id) }
@@ -37,7 +39,7 @@ PS.dia = psDia; PS.hora = psHora; PS.horda = psHorda
 // 'parada': por id del valle. '?gas': el más cercano de ese tipo (primero el de su pueblo). '@gap': el centro de un pueblo. Devuelve { id, x, z } o null
 PS.lugar = (server, cual, pueblo) => {
   if (PS.finge) return PS.finge(cual)              // solo las pruebas
-  if (typeof VD == 'undefined' || !VD.r) return null
+  if (typeof VD == 'undefined' || !VD.r || VD.C) return null              // mientras se calcula, los lugares todavía no tienen su edificio
   var l = null, c = String(cual), p = pueblo ? VD.r.pueblos[pueblo] : null, m = 1e18
   if (c.charAt(0) == '@') { l = VD.r.pueblos[c.substring(1)]; return l ? { id: c, x: Math.round(l[0]), z: Math.round(l[1]) } : null }   // los pueblos son [x, z]
   if (c.charAt(0) == '#') {                      // '#uso:n': la pieza n de ese uso en el plano de Larkin
@@ -99,7 +101,7 @@ function psCama(level, c, radio, id) {
     if (!(b.getBlock() instanceof PS_Cama) || String(b.getValue(PS_Cama.PART)) != 'head' || b.getValue(PS_Cama.OCCUPIED)) continue
     k = (c[0] + x) + ',' + (c[1] + y) + ',' + (c[2] + z); if (ya[k]) continue
     d = x * x + y * y + z * z; if (m && m.d <= d) continue
-    f = b.getValue(PS_Cama.FACING); m = { d: d, k: k, x: c[0] + x + 0.5 - Number(f.getStepX()) * 0.5, y: c[1] + y + 0.5625, z: c[2] + z + 0.5 - Number(f.getStepZ()) * 0.5, giro: Number(f.toYRot()) + 180 }
+    f = PS_LADO[String(b.getValue(PS_Cama.FACING))]; m = { d: d, k: k, x: c[0] + x + 0.5 - f[0] * 0.5, y: c[1] + y + 0.5625, z: c[2] + z + 0.5 - f[1] * 0.5, giro: f[2] + 180 }
   }
   return m
 }
@@ -128,7 +130,7 @@ function psPose(e, d, pose) {
 function psNace(server, d, x, y, z) {
   var level = server.overworld(), q = psDe(server, d.id), e = level.createEntity('minecraft:wandering_trader')
   e.setPos(x, y, z)
-  e.mergeNbt({ Silent: true, PersistenceRequired: true, Invulnerable: !!d.fijo || !!q.quieta, DespawnDelay: 0 })
+  e.mergeNbt({ Silent: true, PersistenceRequired: true, Invulnerable: !!d.fijo || !!q.quieta, NoAI: !!q.quieta && !!q.alto, DespawnDelay: 0 })          // en un techo, sin moverse por su cuenta: si huye, se cae
   e.persistentData.putString('apoc_persona', d.id)
   psPose(e, d, q.herida ? 'hurt' : 'idle')
   PS.creando = true; try { e.spawn() } finally { PS.creando = false }
@@ -183,7 +185,8 @@ function psMonstruo(e, r) {
   for (i = 0; i < l.size(); i++) { o = l.get(i); if (psEnemigo(o)) return o }
   return null
 }
-function psGiro(e, g) { e.setYRot(g); e.setYBodyRot(g); e.setYHeadRot(g) }
+// nombres de KubeJS: setYaw, getActual, distanceToEntitySqr (con los de Minecraft falla en el juego)
+function psGiro(e, g) { e.setYaw(g); e.setYBodyRot(g); e.setYHeadRot(g) }
 // camina hasta un punto. true: ya llegó
 function psVa(server, v, x, y, z, ritmo) {
   var e = v.e, d = Math.pow(e.x - x, 2) + Math.pow(e.z - z, 2) + Math.pow(e.y - y, 2), ya = Number(server.getTickCount()), k = Math.floor(x) + ',' + Math.floor(y) + ',' + Math.floor(z)
@@ -194,21 +197,54 @@ function psVa(server, v, x, y, z, ritmo) {
   if (e.getNavigation().isDone()) e.getNavigation().moveTo(x, y, z, ritmo || 0.5)
   return false
 }
+// con cinco números hay una sola forma de llamarlo; con la entidad, KubeJS no sabe cuál elegir
+function psMira(v, p, r, ya) { v.ojo = { p: p, r: r, n: ya } }
+// Mirar a un punto dura 2 ticks: después la cabeza vuelve sola hacia donde apunta el cuerpo. Como cada persona piensa cada 10, nunca terminaba de darse vuelta. Acá se sostiene entre una vez y la otra
+function psSostiene(v, n) { var o = v.ojo; if (!o) return; if (n - o.n > 11 || !o.p.isAlive()) { v.ojo = null; return } v.e.getLookControl().setLookAt(Number(o.p.x), Number(o.p.y) + 1.6, Number(o.p.z), o.r, o.r) }
+// cuántos grados le faltan para quedar de frente a p, de -180 a 180
+function psFalta(e, p) { var g = (Math.atan2(Number(p.z) - Number(e.z), Number(p.x) - Number(e.x)) * 57.29578 - 90 - Number(e.getYaw())) % 360; return g > 180 ? g - 360 : g < -180 ? g + 360 : g }
+// Se da vuelta con todo el cuerpo, GIRA grados por tick: media vuelta en menos de medio segundo. true: ya está de frente
+PS.GIRA = 24
+function psVuelta(e, p) { var f = psFalta(e, p); if (Math.abs(f) > 2) psGiro(e, Number(e.getYaw()) + Math.max(-PS.GIRA, Math.min(PS.GIRA, f))); return Math.abs(f) <= PS.GIRA }
+// Alguien le habla: primero deja lo que hacía y se da vuelta, después contesta
+PS.llama = (server, p, id, agachado) => {
+  var v = PS.vivos[id]; if (!v) { PS.habla(server, p, id, agachado); return }
+  if (v.gira) return
+  if (PS.atiende) PS.atiende(v)
+  if (Math.abs(psFalta(v.e, p)) <= 20) { PS.habla(server, p, id, agachado); return }
+  v.gira = { p: p, a: agachado, hasta: Number(server.getTickCount()) + 14 }
+}
+// en cada tick, lo que no puede esperar a que piense
+function psCuello(server, id, v, n) {
+  var g = v.gira, f
+  if (g) {
+    if (!g.p.isAlive() || !v.e.isAlive()) { v.gira = null; return }
+    v.e.getNavigation().stop(); if (!psVuelta(v.e, g.p) && n < g.hasta) return
+    v.gira = null; PS.habla(server, g.p, id, g.a); return
+  }
+  if (v.habla && v.habla.p.isAlive()) {         // si quien le habla camina alrededor, lo sigue
+    f = Math.abs(psFalta(v.e, v.habla.p)); if (f > 45) v.sigueVuelta = true
+    if (v.sigueVuelta && psVuelta(v.e, v.habla.p)) v.sigueVuelta = false
+  }
+  psSostiene(v, n)
+}
 function psPiensa(server, v) {
   var e = v.e, d = v.d, q = psDe(server, d.id), ya = Number(server.getTickCount()), h = psHora(server), c = q.c, p, m, cama, noche = h >= 13000 && h < 23200, i, a, r
   if (!e.isAlive() || !c) return
+  if (v.gira) { e.getNavigation().stop(); return }
   if (v.habla) {
-    if (ya < v.habla.hasta && v.habla.p.isAlive()) { e.getNavigation().stop(); psPose(e, d, q.herida ? 'hurt' : 'talk'); e.getLookControl().setLookAt(v.habla.p, 30, 30); return }
+    if (ya < v.habla.hasta && v.habla.p.isAlive()) { e.getNavigation().stop(); psPose(e, d, q.herida ? 'hurt' : 'talk'); psMira(v, v.habla.p, 30, ya); return }
     v.habla = null
   }
   m = d.fijo ? null : psMonstruo(e, 10)
   if (m) psAviso(server, v, m)
   if (q.quieta) { psPose(e, d, q.quieta); e.getNavigation().stop(); return }        // arriba de un auto, por ejemplo
+  if (e.isNoAi()) e.setNoAi(false)          // ya puede bajar
   if (q.sigue) { psSigue(server, v, q); return }
   if (String(q.l).indexOf('muro_') == 0) { if (psVa(server, v, c[0] + 0.5, c[1], c[2] + 0.5, 0.65)) psPose(e, d, d.muro || 'otea'); return }       // vino a ayudar: ni duerme ni se esconde
   if (q.herida) { psPose(e, d, 'hurt'); e.getNavigation().stop(); return }
   if (q.sale) { psVa(server, v, q.sale[0] + 0.5, q.sale[1], q.sale[2] + 0.5, 0.6); return }        // se despidió y se va caminando
-  if (m && Number(e.distanceToSqr(m)) < 64) { psPose(e, d, 'idle'); return }      // ya corre solo (AvoidEntityGoal)
+  if (m && Number(e.distanceToEntitySqr(m)) < 64) { psPose(e, d, 'idle'); return }      // ya corre solo (AvoidEntityGoal)
   if (psHorda(server)) { if (psVa(server, v, c[0] + 0.5, c[1], c[2] + 0.5, 0.65)) psPose(e, d, d.valiente ? 'work' : 'hide'); return }
   if (noche) {
     if (v.cama === undefined) { cama = psCama(server.overworld(), c, 7, d.id); v.cama = cama; if (cama) { q.cama = cama.k; PS.sucio = true } }
@@ -229,7 +265,7 @@ function psPiensa(server, v) {
     if (psVa(server, v, v.meta.x + 0.5, v.meta.y, v.meta.z + 0.5)) psPose(e, d, v.tarea)
   }
   p = psCerca(server, e.x, e.z, 7, e.y)
-  if (p && e.getNavigation().isDone()) e.getLookControl().setLookAt(p, 20, 20)
+  if (p && e.getNavigation().isDone()) psMira(v, p, 20, ya)
 }
 function psPisoEn(level, x, y, z) { var i, l = [0, 1, -1, 2, -2]; if (!psCargado(level, x, z)) return null; for (i = 0; i < l.length; i++) if (psPiso(level, x, y + l[i], z)) return { x: x, y: y + l[i], z: z }; return null }
 // va con alguien. Si lo dejan atrás se sienta y espera: nadie se pierde por ir despacio
@@ -237,7 +273,7 @@ function psSigue(server, v, q) {
   var e = v.e, p = null, d
   server.players.forEach(o => { if (String(o.uuid) == q.sigue) p = o })
   if (!p || String(p.level.dimension) != 'minecraft:overworld') { e.getNavigation().stop(); psPose(e, v.d, 'sit'); return }
-  d = Math.sqrt(Number(e.distanceToSqr(p)))
+  d = Math.sqrt(Number(e.distanceToEntitySqr(p)))
   if (d > 40) { e.getNavigation().stop(); psPose(e, v.d, 'sit'); if (!v.lejos) { v.lejos = true; psDice(server, p, v.d, ['apocalypse.side.wait_for_me']) } return }
   v.lejos = false; psPose(e, v.d, 'idle')
   if (d > 3.5) e.getNavigation().moveTo(p, q.herida || q.coja ? 0.42 : d > 12 ? 0.75 : 0.6); else e.getNavigation().stop()
@@ -247,17 +283,28 @@ PS.sigue = (server, id, player) => { var q = psDe(server, id); if (player) q.sig
 PS.vive = (server, id, x, y, z) => { var q = psDe(server, id); q.hogar = [Math.floor(x), Math.floor(y), Math.floor(z)]; q.c = q.hogar.slice(); q.l = 'hogar'; delete q.sigue; delete q.cama; if (PS.vivos[id]) { PS.vivos[id].cama = undefined; PS.vivos[id].meta = null } psGuarda(server) }
 
 // ---------- peligro y muerte ----------
+// ¿ese jugador ya sabe quién es? Le habló, le pegó o van juntos
+PS.conoce = (server, p, id) => { var q = psDe(server, id), u = String(p.uuid); return !!(q.p && q.p[u] && q.p[u].n > 0 || q.golpe && q.golpe[u] || q.sigue == u) }
+// Nadie muere sin que un jugador haya podido hacer algo: hace falta uno a menos de TESTIGO bloques que lo conozca o lo esté viendo.
+// Sin eso no le hace daño nada, ni los infectados ni una caída. Lo que hace un jugador y lo que mata la historia quedan igual
+PS.TESTIGO = 32
+function psTestigo(server, e, id) {
+  var hay = false
+  server.players.forEach(p => { if (hay || p.isSpectator() || String(p.level.dimension) != String(e.level.dimension) || Number(p.distanceToEntitySqr(e)) > PS.TESTIGO * PS.TESTIGO) return; hay = PS.conoce(server, p, id) || !!p.hasLineOfSight(e) })
+  return hay
+}
 function psAviso(server, v, m) {
   var ya = Number(server.getTickCount()), e = v.e
   if (PS.avisos[v.d.id] && ya - PS.avisos[v.d.id] < 1200) return
   PS.avisos[v.d.id] = ya
-  server.players.forEach(p => { if (Number(p.distanceToSqr(e)) < 72 * 72) p.displayClientMessage(Text.translate('apocalypse.side.shouts', Text.of(v.d.nombre)).gold(), false) })
+  server.players.forEach(p => { if (Number(p.distanceToEntitySqr(e)) < 72 * 72) p.displayClientMessage((PS.conoce(server, p, v.d.id) ? Text.translate('apocalypse.side.shouts', Text.of(v.d.nombre)) : Text.translate('apocalypse.side.shouts_someone')).gold(), false) })
 }
 EntityEvents.hurt(event => {
   var e = event.entity, id = String(e.persistentData.getString('apoc_persona')), d = PS.gente[id], a, q
   if (!d) return
   if (d.fijo) { event.cancel(); return }
-  a = event.source.getEntity(); if (!a || !a.isPlayer()) return
+  a = event.source.getActual()
+  if (!a || !a.isPlayer()) { if (Number(e.y) > -70 && Number(event.damage) < 1000000 && !psTestigo(event.server, e, id)) event.cancel(); return }      // el comando de matar y el fondo del mundo sí valen
   q = psDe(event.server, id); q.golpe = q.golpe || {}
   if (!q.golpe[String(a.uuid)]) { q.golpe[String(a.uuid)] = 1; PS.sucio = true; psDice(event.server, a, d, ['apocalypse.side.dont']); event.cancel() }      // el primer golpe es un aviso
 })
@@ -265,10 +312,10 @@ EntityEvents.death(event => {
   var e = event.entity, id = String(e.persistentData.getString('apoc_persona')), d = PS.gente[id], q, s = event.server, a, it
   if (!d) return
   if (d.fijo) { event.cancel(); return }
-  q = psDe(s, id); a = event.source.getEntity(); q.m = psDia(s) + 1; q.por = a && a.isPlayer() ? 'jugador' : 'muertos'; q.donde = [Math.floor(e.x), Math.floor(e.y), Math.floor(e.z)]; delete q.sigue
+  q = psDe(s, id); a = event.source.getActual(); q.m = psDia(s) + 1; q.por = a && a.isPlayer() ? 'jugador' : 'muertos'; q.donde = [Math.floor(e.x), Math.floor(e.y), Math.floor(e.z)]; delete q.sigue
   delete PS.vivos[id]; psGuarda(s)
   if (d.deja) { it = Item.of(d.deja[0]).withName(Text.translate(d.deja[1]).white().italic(false)); it.setCount(1); e.block.popItem(it) }
-  s.players.forEach(p => { if (Number(p.distanceToSqr(e)) < 96 * 96) p.displayClientMessage(Text.translate('apocalypse.side.died', Text.of(d.nombre)).gray(), false) })
+  s.players.forEach(p => { if (Number(p.distanceToEntitySqr(e)) < 96 * 96 && PS.conoce(s, p, id)) p.displayClientMessage(Text.translate('apocalypse.side.died', Text.of(d.nombre)).gray(), false) })
   if (global.histMuere) global.histMuere(s, id)
   if (PS.alMorir) PS.alMorir(s, id)
 })
@@ -331,7 +378,7 @@ ItemEvents.entityInteracted(event => {
   var e = event.target
   if (!e || String(e.type) != 'minecraft:wandering_trader') return
   var id = String(e.persistentData.getString('apoc_persona')); if (!PS.gente[id]) return
-  if (String(event.hand) == String(PS_Mano)) try { PS.habla(event.server, event.player, id, event.player.isCrouching()) } catch (x) { console.error('[Personas] hablar con ' + id + ': ' + x) }
+  if (String(event.hand) == String(PS_Mano)) try { PS.llama(event.server, event.player, id, event.player.isCrouching()) } catch (x) { console.error('[Personas] hablar con ' + id + ': ' + x) }
   event.cancel()
 })
 
@@ -343,6 +390,7 @@ ServerEvents.tick(event => {
   try {
     if (n % 20 == 5) psRonda(s)
     if (n % 5 == 2) Object.keys(PS.vivos).forEach((id, i) => { if ((n / 5 | 0) % 2 == i % 2) psPiensa(s, PS.vivos[id]) })
+    Object.keys(PS.vivos).forEach(id => { if (PS.vivos[id]) psCuello(s, id, PS.vivos[id], n) })
     if (n % 100 == 61 && PS.sucio) psGuarda(s)
     if (PS.mide) { t0 = (Number(Java.loadClass('net.minecraft.Util').getNanos()) - t0) / 1000; PS.mide.n++; PS.mide.t += t0; PS.mide.max = Math.max(PS.mide.max, t0) }
   } catch (e) { if (!PS.queja || n - PS.queja > 1200) { PS.queja = n; console.error('[Personas] ' + e + (e.stack ? ' ' + e.stack : '')) } }

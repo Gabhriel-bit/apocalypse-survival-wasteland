@@ -65,7 +65,7 @@ final class Estado {
     private static Object SUELO, TIRA, RUGE; private static boolean busque;
     /** Aviso del golpe en curso: {tipo 0 nada, 1 golpazo, 2 rugido, 3 escupida; peso; altura}. Los tiempos son los del mob: el daño cae cuando los brazos llegan abajo. */
     static float[] gesto(Monster e, float pt) {
-        String t = tipo(e); if (t.equals("_spitter")) { if (pideF(e, "getAttackProgress", pt) instanceof Float f && f >= 0) { float[] g = Tipos.golpazo(f * 20, 10, 12, 14, 20); return new float[]{3, g[0], g[1]}; } return NADA; }
+        String t = tipo(e); if (t.equals("_spitter") && !(pideF(e, "getAttackProgress", pt) instanceof Float c && c >= 0)) { float x = e.tickCount + pt; if (!(pideF(e, e.isCrouching() ? "getWindupAge" : "getSpitAge", x) instanceof Float f)) return NADA; float[] g = e.isCrouching() ? Tipos.escupe(Math.max(0, f), -1) : Tipos.escupe(-1, f); return new float[]{3, g[0], g[1]}; }
         int[] k0 = Tipos.golpe(t); if (k0 != null) { if (pideF(e, "getAttackProgress", pt) instanceof Float f && f >= 0) { float[] g = Tipos.golpe(k0, f); return new float[]{k0[2], g[0], g[1]}; } return NADA; }
         if (!t.equals("_mutant_zombie") && !t.equals("_patient_zero")) return NADA; Object a = pide(e, "getAnimation"); if (a == null || !(pide(e, "getAnimationTick") instanceof Integer k)) return NADA; float x = k + pt;
         if (!busque) { busque = true; SUELO = campo(e, "SLAM_GROUND_ANIMATION"); TIRA = campo(e, "THROW_ANIMATION"); RUGE = campo(e, "ROAR_ANIMATION"); }

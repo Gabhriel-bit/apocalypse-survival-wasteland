@@ -14,7 +14,18 @@ OSSOS = {'head', 'torso', 'body', 'right_arm', 'left_arm', 'right_leg', 'left_le
 class Gestos(unittest.TestCase):
     def test_nomes_usados_existem(self):
         usados = set(re.findall(r"'(bandage_\w+|open_door|search)'", CLIENTE + SERVIDOR))
+        lista = re.search(r'GJS_TRABALHO = \{([^}]*)\}', SERVIDOR).group(1)
+        usados |= {'work_' + n for n in re.findall(r'(\w+):', lista)}
         self.assertEqual(usados, set(CLIPES))
+
+    def test_uma_por_ferramenta(self):
+        mao = (K / 'startup_scripts/herramienta_mano.js').read_text(encoding='utf-8')
+        periodo = {n: int(v) for n, v in re.findall(r'(\w+): (\d+)', re.search(r'HER_PERIODO = \{([^}]*)\}', mao).group(1))}
+        for nome, ms in periodo.items():
+            c = CLIPES['work_' + nome]
+            self.assertTrue(c['loop'], nome)
+            voltas = c['animation_length'] * 1000 / ms
+            self.assertGreater(voltas, 1.9, nome)                       # várias repetições por volta: não parece máquina
 
     def test_ossos_e_chaves(self):
         for nome, c in CLIPES.items():
@@ -28,8 +39,13 @@ class Gestos(unittest.TestCase):
                         self.assertIn('vector', v, (nome, osso, canal, t))     # lista solta fica em degraus
 
     def test_ciclos(self):
-        for nome in ('search', 'bandage_loop'):
+        for nome in ['search', 'bandage_loop'] + [n for n in CLIPES if n.startswith('work_')]:
             self.assertTrue(CLIPES[nome]['loop'], nome)
+            for osso, canais in CLIPES[nome]['bones'].items():              # a volta começa onde termina
+                for canal, chaves in canais.items():
+                    v = [chaves[t]['vector'] for t in sorted(chaves, key=float)]
+                    for a, b in zip(v[0], v[-1]):
+                        self.assertAlmostEqual((a - b + 180) % 360, 180, delta=0.01, msg=(nome, osso, canal))
 
     def test_so_com_player_animator(self):
         for s in (CLIENTE, SERVIDOR):

@@ -87,6 +87,14 @@ describe('escolha', () => {
     assert.equal(s.clsKit(p, 'scavenger'), false)
     assert.equal(s.clsClasse(p), 'scavenger')
   })
+  test('a arma do começo vem com o carregador cheio: 17 balas na Glock 17, e a reserva continua a mesma', () => {
+    const k = C.classe('marksman').kit, arma = k.find(i => i[0] == 'tacz:modern_kinetic_gun')
+    assert.match(arma[2], /GunId:"tacz:glock_17"/); assert.equal(Number(/GunCurrentAmmoCount:(\d+)/.exec(arma[2])[1]), 17); assert.equal(k.find(i => i[0] == 'tacz:ammo')[1], 60)
+  })
+  test('toda classe começa com luz: 8 tochas, e o Miner com 32', () => {
+    const n = id => (C.classe(id).kit.find(k => k[0] == 'minecraft:torch') || [0, 0])[1]
+    assert.deepEqual(['athlete', 'marksman', 'medic', 'scavenger', 'miner'].map(n), [8, 8, 8, 8, 32])
+  })
   test('uma recusa não grava nem entrega nada', () => {
     const p = jogador()
     assert.match(s.clsEscolhe(p, 'medic', ['lucky']), /Spend all/)
@@ -199,15 +207,16 @@ describe('bônus por tick', () => {
     s.clsEscolhe(p, 'miner', ['evasive', 'lucky'])
     assert.deepEqual([dano(p), dano(z, p)], [false, false])
   })
-  test('sem classe: volta ao lugar se anda, pode cair e a tela é pedida a cada 2 segundos', () => {
+  test('sem classe: volta ao lugar se anda, pode cair, não tem fome nem sede, e nenhuma tela é pedida', () => {
     const p = jogador(), envios = []
     const pos = { x: 0, y: 70, z: 0 }
     Object.assign(p, { getX: () => pos.x, getY: () => pos.y, getZ: () => pos.z, teleportTo: (x, y, z) => { Object.assign(pos, { x, y, z }) }, sendData: (c, d) => envios.push(d.a) })
     const m = s.clsCarrega(p); m.pendente = true; m.lugar = [0, 70, 0]
-    pos.y = 64; s.clsSegura(p, m); pos.x = 3; s.clsSegura(p, m)
+    const f = { n: 20, s: 5, e: 0, getFoodLevel() { return this.n }, setFoodLevel(v) { this.n = v }, getSaturationLevel() { return this.s }, setSaturation(v) { this.s = v }, setExhaustion(v) { this.e = v } }; p.getFoodData = () => f
+    pos.y = 64; s.clsSegura(p, m); f.n = 12; f.s = 0; f.e = 4; pos.x = 3; s.clsSegura(p, m)
     assert.deepEqual([pos.x, pos.y], [0, 64])
     for (let i = 0; i < 78; i++) s.clsSegura(p, m)
-    assert.deepEqual(envios, ['escolher', 'escolher'])
+    assert.deepEqual(envios, []); assert.deepEqual([f.n, f.s, f.e], [20, 5, 0])
     s.clsEscolhe(p, 'miner', ['evasive', 'lucky']); s.clsSegura(p, m)
     assert.equal(m.pendente, false)
   })

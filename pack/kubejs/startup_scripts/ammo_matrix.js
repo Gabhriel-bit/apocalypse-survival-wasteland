@@ -39,16 +39,47 @@ function amNum(n) {
 
 function amTips(lines) {
   const l = new AM_ArrayList()
-  lines.forEach(s => l.add(Text.of(s)))
+  lines.forEach(s => l.add(Text.of(typeof s == 'string' ? global.TR(s) : s)))
   return l
 }
+
+// Tooltip dos slots: quem desenha é só o JEI. O renderer que o LDLib 1.0.52.a dá ao JEI devolve um texto vazio, e o JEI
+// abria o cartel só com o que ele mesmo soma (nome do mod, "Recipe By"). Ligar o do LDLib (shouldRenderTooltips) punha
+// dois cartéis um em cima do outro. Aqui o texto completo do slot entra no cartel do JEI, antes do que ele soma.
+// O fundo do slot (vazio: a moldura já está na imagem) anota qual está debaixo do mouse; o JEI desenha o cartel depois,
+// no mesmo quadro.
+const AM_MIRA = { slot: null, t: 0 }
 
 function amSlot(x, y, id) {
   const s = new AM_SlotWidget()
   s.setSelfPosition(x, y)
-  s.setBackgroundTexture(AM_IGuiTexture.EMPTY)   // a moldura do slot já está no fundo
+  s.setBackgroundTexture((graphics, mouseX, mouseY, px, py, width, height) => {
+    if (mouseX >= px && mouseY >= py && mouseX < px + width && mouseY < py + height) { AM_MIRA.slot = s; AM_MIRA.t = Date.now() }
+    else if (AM_MIRA.slot === s) AM_MIRA.slot = null
+  })
   s.setId(id)
   return s
+}
+
+// els: linhas do cartel (Either). O nome vai primeiro; a imagem do item, que o JEI já pôs na frente, fica logo depois dele
+function amJunta(els, textos, imagem, Either) {
+  var n = 0
+  textos.forEach(x => { els.add(n == 0 ? 0 : n + (imagem ? 1 : 0), Either.left(x)); n++ })
+}
+
+if (Platform.isClientEnvironment()) {
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderTooltipEvent$GatherComponents', event => {
+    var s = AM_MIRA.slot
+    if (s == null) return
+    AM_MIRA.slot = null
+    try {
+      var st = event.getItemStack(), els = event.getTooltipElements()
+      if (Date.now() - AM_MIRA.t > 250 || String(st.id) != String(s.getItem().id)) return
+      amJunta(els, s.getFullTooltipTexts(), els.size() > 0 && st.getTooltipImage().isPresent(), Java.loadClass('com.mojang.datafixers.util.Either'))
+    } catch (err) {
+      console.error('[Apocalypse] Round Assembler: tooltip do JEI: ' + err)
+    }
+  })
 }
 
 // Texto centrado numa caixa (TextTexture centra na largura do widget), cor de osso (pack Interface), sem sombra
@@ -63,11 +94,6 @@ function amJeiUI(recipe) {
   var j = AM_JEI
   var ui = new AM_WidgetGroup(0, 0, j.size[0], j.size[1])
   try {
-    // Tooltip dos slots: o JEI 15.75 chama getTooltip(builder, ingrediente, player, flag), que o renderer do LDLib
-    // 1.0.52.a não implementa (só a versão antiga, sem player), e os slots ficavam sem tooltip (a saída só com
-    // "Recipe By"). O próprio LDLib desenha o tooltip completo do slot (item + dicas) com shouldRenderTooltips ligado
-    // no ModularWrapper; o fundo (vazio) do slot de receita liga isso no desenho de fundo, que vem antes do de
-    // frente (onde o tooltip é montado), quando a UI já está dentro do wrapper do JEI.
     ui.addWidget(new AM_ImageWidget(0, 0, j.size[0], j.size[1], amJeiTex(0, 0, j.size[0], j.size[1])))
     var feList = recipe.inputs.get(AM_FE)
     var feT = 0
@@ -76,14 +102,9 @@ function amJeiUI(recipe) {
     var seg = (ticks / 20).toFixed(2)
     var bar = new AM_ImageWidget(j.energy[0], j.energy[1], j.energy[2], j.energy[3],
       amJeiTex(j.texEnergy[0], j.texEnergy[1], j.energy[2], j.energy[3]))
-    bar.setHoverTooltips(amTips(['§eEnergy: ' + amNum(feT) + ' FE/t', '§7' + amNum(feT * ticks) + ' FE per batch, without upgrades']))
+    bar.setHoverTooltips(amTips([Text.translate('apocalypse.matrix.energy', amNum(feT)).yellow(), '§7' + amNum(feT * ticks) + ' FE per batch, without upgrades']))
     ui.addWidget(bar)
     var pat = amSlot(j.pattern[0], j.pattern[1], '@item_import_0')
-    pat.setBackgroundTexture((graphics, mouseX, mouseY, x, y, width, height) => {
-      var mui = ui.getGui()
-      var wrapper = mui ? mui.getModularUIGui() : null
-      if (wrapper && wrapper.setShouldRenderTooltips && !wrapper.isShouldRenderTooltips()) wrapper.setShouldRenderTooltips(true)
-    })
     pat.setHoverTooltips(amTips(['§6Recipe slot: one is used per batch']))
     ui.addWidget(pat)
     for (var i = 0; i < 9; i++) {
@@ -109,7 +130,7 @@ function amJeiUI(recipe) {
       return um
     })
     ui.addWidget(amText(j.count, '×' + qtd))
-    out['appendHoverTooltips(java.util.List)'](amTips(['§eMakes ' + qtd + (qtd == 1 ? ' round' : ' rounds') + ' per batch']))   // sobrecarga explícita (List vs varargs)
+    out['appendHoverTooltips(java.util.List)'](amTips([(qtd == 1 ? Text.translate('apocalypse.matrix.makes_one') : Text.translate('apocalypse.matrix.makes', String(qtd))).yellow()]))   // sobrecarga explícita (List vs varargs)
   } catch (err) {
     console.error('[Apocalypse] Round Assembler: erro montando a receita no JEI (' + recipe.id + '): ' + err)
   }

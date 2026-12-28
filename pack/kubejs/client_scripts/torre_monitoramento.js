@@ -222,7 +222,7 @@ MBDMachineEvents.onRegisterCustomRenderers(event => {
   })
 })
 
-// ---------- JEI: explicação da torre (em inglês, como o resto da torre) ----------
+// ---------- JEI: explicação da torre ----------
 JEIEvents.information(event => {
   event.addItem(TMC.ID, [
     Text.translate('apocalypse.torre.monitoring_tower_defends_your_base_on'),
