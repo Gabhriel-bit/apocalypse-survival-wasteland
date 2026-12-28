@@ -8,11 +8,13 @@ function ipLimpio(c) { Object.keys(PS.vivos).forEach(k => PS.quita(c.server, k))
 function ipFinge(c) {
   // tres lugares de mentira: una casa con techo, una vereda y uno que existe en la lista pero no tiene piso
   var L = { casa: [IPX, IPZ], calle: [IPX + 20, IPZ], vacio: [IPX + 400, IPZ + 400] }
+  // esta suite mira la rutina simple, la de quien no tiene mente. Las que la tienen, en zz_int_c0_vidas.js
+  global.CUERPO.apagado = true
   PS.finge = q => L[q] ? { id: q, x: L[q][0], z: L[q][1] } : null
   c.v.lug = {}; ['odell', 'ruth', 'dace'].forEach(k => { c.v.lug[k] = [PS.gente[k].lugar, PS.gente[k].recorre] })
   PS.gente.odell.lugar = ['casa']; PS.gente.ruth.lugar = ['noexiste', 'casa']; PS.gente.dace.lugar = ['calle']
 }
-function ipDevuelve(c) { PS.finge = null; delete PS.fingeHorda; Object.keys(c.v.lug).forEach(k => { PS.gente[k].lugar = c.v.lug[k][0] }); ipLimpio(c); intSai(c.server, 'ipana'); intSai(c.server, 'ipbeto') }
+function ipDevuelve(c) { PS.finge = null; global.CUERPO.apagado = false; delete PS.fingeHorda; Object.keys(c.v.lug).forEach(k => { PS.gente[k].lugar = c.v.lug[k][0] }); ipLimpio(c); intSai(c.server, 'ipana'); intSai(c.server, 'ipbeto') }
 function ipCasa(c) {
   var r = t => c.server.runCommandSilent(t), y, a = (IPX - 48) + ' ', b = ' ' + (IPZ - 48) + ' ' + (IPX + 48) + ' ', z = ' ' + (IPZ + 48)
   // un `fill` admite 32768 bloques: de a tres capas. Con uno solo no limpiaba nada y quedaban cosas de la suite anterior
@@ -66,6 +68,14 @@ intSuite('personas', c => [
   [0, () => { var m = PS.mide; PS.mide = null; c.ok('cuesta poco por tick', m.t / m.n < 800, Math.round(m.t / m.n) + ' us de media, ' + Math.round(m.max) + ' de máximo, ' + m.n + ' ticks'); ipDevuelve(c) }]
 ])
 // Eli murió el día 0 a 75 bloques de alguien que no lo conocía, y Toby contestaba de espaldas. Con un infectado y un cuerpo de verdad
+// Un golpe que mata, sin que lo dé un jugador. Devuelve todo lo que puede hacer que no entre: así la falla dice sola por qué
+function ipMata(c, id, p) {
+  var v = PS.vivos[id], e, o; if (!v) return 'sin cuerpo'
+  e = v.e; e.setInvulnerable(false); e.invulnerableTime = 0
+  o = { removido: !!e.isRemoved(), vivo: !!e.isAlive(), vida: Number(e.getHealth()), testigo: psTestigo(c.server, e, id), conoce: PS.conoce(c.server, p, id), ve: !!p.hasLineOfSight(e), lejos: Math.round(Math.sqrt(Number(p.distanceToEntitySqr(e)))), mira: !!p.isSpectator(), en: [e.x, e.y, e.z].map(n => Number(n).toFixed(1)).join(','), cuerpos: ipCuerpos(c, id).length, pose: ipPose(id) }
+  o.entra = !!e.attack(p.damageSources().generic(), 90); o.queda = Number(e.getHealth()); o.m = PS.dato(c.server, id).m || 0
+  return JSON.stringify(o)
+}
 function ipPegaZumbi(c) { var e = PS.vivos.dace.e, z = c.level.createEntity('minecraft:zombie'); z.setPos(e.x + 1, e.y, e.z); e.invulnerableTime = 0; e.attack(z.damageSources().mobAttack(z), 90) }
 function ipDeFrente(e, p) { var g = Math.atan2(Number(p.z) - Number(e.z), Number(p.x) - Number(e.x)) * 57.29578 - 90; return [Number(e.getYaw()), Number(e.getYHeadRot())].map(y => { var d = Math.abs((g - y) % 360); return Math.round(d > 180 ? 360 - d : d) }) }
 intSuite('personas_a_salvo', c => [

@@ -109,7 +109,7 @@
 	#If this is true then the player will get a message when he/she tries to open a locked chest
 	announceChestLocked = true
 	#If this is true then all chests will be locked until the building is cleared
-	lockChestsUntilCleared = true
+	lockChestsUntilCleared = false
 	#This option is only useful when 'lockChestsUntilCleared'. If true only vanilla chests will be locked. Otherwise all tile entities are locked
 	lockOnlyChests = true
 

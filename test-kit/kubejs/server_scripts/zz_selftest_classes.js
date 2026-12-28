@@ -41,7 +41,7 @@ function stcAtributos(server) {
   global.CLASSES.CLASSES.forEach(c => testa(c.nome, () => clsGrava(f, c.id, []), c.attrs))
   global.CLASSES.EXTRAS.forEach(x => testa(x.nome, () => clsGrava(f, 'athlete', [x.id]), x.attrs))
   // 100 trocas seguidas não deixam resto
-  for (var i = 0; i < 100; i++) clsGrava(f, global.CLASSES.CLASSES[i % 5].id, [global.CLASSES.EXTRAS[i % 15].id])
+  for (var i = 0; i < 100; i++) clsGrava(f, global.CLASSES.CLASSES[i % 9].id, [global.CLASSES.EXTRAS[i % 15].id])
   clsGrava(f, 'medic', ['lucky'])
   stCheck('classes: 100 trocas não acumulam', stcPerto(stcValor(f, 'minecraft:generic.max_health'), 24) && stcPerto(stcValor(f, 'minecraft:generic.luck'), 1) &&
     stcPerto(stcValor(f, 'minecraft:generic.armor'), 0), stcValor(f, 'minecraft:generic.max_health') + ' ' + stcValor(f, 'minecraft:generic.luck'))

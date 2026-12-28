@@ -31,7 +31,7 @@ function vhCerca(p, l, d) { for (var i = 1; i < l.length; i++) if (vhSegmento(p,
 function vhPlanP(C, r, g, semilla, tipos, alto, fin) {
   var az = vzAzar(semilla), l = [], uso = {}, bolsa = [], puntos = {}, s = r.sobre || {}, cam = r.caminos.filter(c => c.t < 3 && c.h && c.h.length)
   var va = c => c.t == 2 ? 2 : c.a == 'mills' || c.b == 'mills' ? 0 : 1; cam = cam.map((c, i) => [va(c), c.t, i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(e => e[3])   // primero las rutas de Vandermark, y las principales antes que las demás. Los caminos de tierra al final, y solo con lo que va en el campo
-  var fijos = (s.controles || []).map(c => [c[0], c[1], 70]).concat((s.senales || []).map(c => [c[0], c[1], 34])).concat((s.puentes || []).map(c => [c[0], c[1], c[2] / 2 + 30])).concat(r.lugares.filter(q => vlHay(q)).map(q => [q.x, q.z, 90]))
+  var fijos = (s.controles || []).map(c => [c[0], c[1], 70]).concat((s.senales || []).map(c => [c[0], c[1], 34])).concat((s.puentes || []).map(c => [c[0], c[1], c[2] / 2 + 30])).concat(r.lugares.filter(q => vlHay(q)).map(q => [q.x, q.z, 90])).concat(((r.zonas || {}).campo || { m: [] }).m.map(q => [q[1] * 16 + 16, q[2] * 16 + 16, 90]))
   var campo = (x, z) => { for (var a = -32; a <= 32; a += 32) for (var b = -32; b <= 32; b += 32) { var n = vlIndice(g, x + a, z + b); if (g.agua[n] || g.ciudad[n]) return false } return true }
   // ningún camino le pasa por encima ni pegado: se miran los puntos de todos, también los de la propia ruta. b0: desde qué fila ocupa
   var libre = (q, b0) => {
@@ -58,7 +58,7 @@ function vhPlanP(C, r, g, semilla, tipos, alto, fin) {
     var m = vrMuestras(c.p, VH.PASO), tierra = c.t == 2, mas = tierra ? 10 : 0, i = Math.round((VH.MIN + az() * (VH.MAX - VH.MIN)) / VH.PASO) + mas, tope = i + (VH.MAX - VH.MIN) / VH.PASO / 2, pend = null
     C.luego([() => {
       if (pend) {                                                   // leer la altura de verdad cuesta: un lado por paso. Se queda con el primero parejo, o con el mejor de los dos
-        var o = pend.l.shift(), e = salto(o, pend.y), w, q; if (!pend.w || e < pend.w[0]) pend.w = [e, o]; if (e > 1.6 && pend.l.length) return false
+        var o = pend.l[0], e = salto(o, pend.y), w, q; pend.l.shift(); if (!pend.w || e < pend.w[0]) pend.w = [e, o]; if (e > 1.6 && pend.l.length) return false
         o = pend; pend = null; if (o.w[0] > 3.6) { i++; return false }
         if (bolsa.length < 4) bolsa = bolsa.concat(vhBolsa(az)); q = vhElige(tipos, bolsa, l, o.c[0], o.c[1], az, uso, tierra ? VH.TIERRA : o.eje >= 0 ? null : VH.CAMPO); if (!q) { i += 10; return false } bolsa.splice(q[2], 1)
         w = o.w[1]; l.push({ c: o.c, q: [q[0], q[1], w[2], w[3], w[4], o.y].concat(o.eje < 0 ? [1] : []) }); i += Math.round((VH.MIN + az() * (VH.MAX - VH.MIN)) / VH.PASO) + mas; tope = i + (VH.MAX - VH.MIN) / VH.PASO / 2; return false

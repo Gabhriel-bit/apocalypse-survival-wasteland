@@ -14,6 +14,10 @@ Retraining Manual abre a mesma passagem, sem a viagem. Todo texto do jogo é em 
 | Miner | +25% velocidade de mineração, +1 bloco de alcance, 10% de chance de minério extra | picareta de ferro, capacete de couro, 32 tochas, 4 pães |
 | Medic | +2 corações, +20% cura recebida, resistência à infecção de 25% para 50% | espada de pedra, 4 bandagens, 1 medkit, 4 águas purificadas, 8 tochas, 4 pães |
 | Scavenger | 20% de chance de 1 item extra por baú de loot, 10% de chance de dobrar os drops de zumbi, +10% XP | mochila básica, machado de pedra, pé de cabra, 8 tochas, 4 pães |
+| Ex-Con | +20% dano corpo a corpo, −25% desgaste da arma ao bater, +15% resistência a empurrão | pé de cabra, peitoral de couro, 2 bandagens, 8 tochas, 4 pães |
+| Carpenter | +30% velocidade ao cortar madeira, o dobro de madeira dos móveis, +10% velocidade de ataque com machado | machado de ferro, 8 barricadas de carvalho, 8 tochas, 4 pães |
+| Electrician | −50% dano de choque e de fogo, 20% mais peças dos móveis, +1 bloco de alcance | espada de pedra, chave de fenda, carretel de cobre, 2 lanternas, 4 pães |
+| Diner Cook | a comida enche 20% mais, −20% consumo de sede, +1 coração | espada de pedra, defumador, cantil (cheio, água purificada), 8 tochas, 8 pães |
 
 - **Minério extra:** 1 unidade do que o minério larga, com a ferramenta certa. Não conta com toque suave.
 - **Item extra do baú:** sai da tabela do próprio baú, uma vez por baú e jogador (o Lootr guarda quem já abriu).
@@ -21,6 +25,17 @@ Retraining Manual abre a mesma passagem, sem a viagem. Todo texto do jogo é em 
   zumbis de jogador, Mutant Core, amostras do Lázaro, itens que não empilham e o que o zumbi tinha na mão.
 - **+10% XP:** o Apothic Attributes corta a fração (5 XP × 1,1 = 5). O script guarda a fração e paga quando completa 1 ponto:
   100 zumbis de 5 XP dão 550.
+
+- **Desgaste do Ex-Con:** só o que a mão gasta batendo. Cavar ou cortar gasta o de sempre. Com Caretaker, 25% e depois 25% do que sobra.
+- **Corte do Carpenter:** tudo que é de machado (`minecraft:mineable/axe`), com ou sem machado na mão. O script entra por último no evento,
+  porque o Tree Harvester refaz a velocidade ao derrubar uma árvore.
+- **Madeira e peças:** valem para o que um móvel do mundo larga, ao desmontar e ao quebrar (docs/DESMONTAR.md). As listas são `MADEIRAS` e
+  `PECAS`. O Electrician ganha uma peça a mais com 20% de chance por peça. **Um móvel posto por um jogador rende o de sempre:** senão levar,
+  pôr e desmontar daria material. Mesa de reciclagem do Apotheosis e receitas não mudam com a classe.
+- **Choque e fogo:** os tipos de dano estão em `data/apocalypse/tags/damage_type/shock_and_fire.json`: todo o fogo do jogo e dos mods, raio,
+  fio e cerca eletrificados, bobinas de Tesla e as armadilhas elétricas do SecurityCraft.
+- **Comida do Diner Cook:** mede o que a barra subiu, venha de onde vier, e guarda a fração até completar um ponto. Com Camel, a sede cai 20%
+  e depois 20% do que sobra.
 
 ## Extras
 
@@ -116,7 +131,7 @@ gasto ao confirmar. Pode manter a classe e mudar só os extras. Não dá itens i
 | `test-kit/.../zz_selftest_classes.js` | autoteste: `/kubejs custom_command apoc_selftest_classes` |
 
 Dados do jogador: `KubeJSPersistentData.apoc_classes` (formato no cabeçalho de `startup_scripts/classes.js`). Para mudar um valor,
-edite `global.CLASSES`. Para um extra novo, acrescente uma linha com um número de UUID nunca usado e um ícone em `extras()` do
+edite `global.CLASSES`. Para um extra novo, acrescente uma linha com um número de UUID nunca usado (classes: até 17; extras: 21 a 32) e um ícone em `extras()` do
 gerador; o custo total e o máximo de compras se recalculam.
 
 O depósito de XP repete a ideia do Experience Holder do Just Dire Things (MIT), com código próprio e sem a taxa de 1 nível.

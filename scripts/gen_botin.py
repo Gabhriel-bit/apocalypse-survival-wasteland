@@ -6,7 +6,7 @@ Fontes, editadas à mão:
   scripts/botin/grupos.txt    o que sai junto, com peso, quantidade e portão de dia ou capítulo
   scripts/botin/matriz.txt    que móvel é cada bloco, o que ele guarda em cada lugar e que baús do mapa trocam de tabela
 Saídas, sobrescritas a cada execução:
-  kubejs/data/apocalypse/loot_tables/registro/{grupo,cofre,barril}_*.json    um achado de cada grupo; baús individuais; barris e baús que o mapa deixa vazios
+  kubejs/data/apocalypse/loot_tables/registro/{grupo,cofre,barril,premio}_*.json    um achado de cada grupo; baús individuais; barris e baús que o mapa deixa vazios; prêmio por limpar um prédio
   kubejs/data/<mod>/loot_tables/...                                   os baús da seção [baus]
   kubejs/server_scripts/registro_datos.js                             global.REGISTRO, lido pelo registro.js
 
@@ -22,7 +22,7 @@ FONTE = os.path.join(RAIZ, 'scripts', 'botin')
 A = 'apocalypse:registro/'
 CHAVE = {'tacz:ammo': 'AmmoId', 'tacz:modern_kinetic_gun': 'GunId', 'tacz:attachment': 'AttachmentId',
          'lrtactical:consumable': 'ConsumableId', 'lrtactical:throwable': 'ThrowableId', 'lrtactical:melee': 'MeleeWeaponId', 'minecraft:potion': 'Potion'}
-ROLAGENS = {'cofre': 4, 'barril': 2}
+ROLAGENS = {'cofre': 4, 'barril': 2, 'premio': 6}
 
 # grupos de pouco valor: o fim da casa não muda a chance deles. Todos os outros são "bons"
 COMUM = set('abrigo agua_sucia caliente cambio capilla carbon chatarra chucheria cocina construccion descartable disco electrico envase escolar estopa '
@@ -83,6 +83,12 @@ def bloco(b):
     return b if ':' in b else 'doomsday_decoration:' + b
 
 
+def comodos(k):
+    """'alacena|radio.estudio,bano' -> as duas chaves"""
+    a, _, b = k.partition('.')
+    return [a + '.' + c for c in b.split(',')] if b else [k]
+
+
 def le_matriz():
     s = linhas('matriz.txt')
     r = {'TIPO': {}, 'ABRE': {}, 'MODO': {}, 'TIRADAS': {}, 'TABLA': {}, 'BAUS': {}}
@@ -101,9 +107,22 @@ def le_matriz():
                 r['ABRE'][bloco(b)] = bloco(aberto)
     for l in s['tabela']:
         k, *v = l.split()
-        if k in r['TABLA']:
-            sys.exit('ERRO: linha repetida: ' + k)
-        r['TABLA'][k] = {g: int(p) for g, p in zip(v[::2], v[1::2])}
+        for k in comodos(k):
+            if k in r['TABLA']:
+                sys.exit('ERRO: linha repetida: ' + k)
+            r['TABLA'][k] = {g: int(p) for g, p in zip(v[::2], v[1::2])}
+    proprias = dict(r['TABLA'])
+    for l in s['iguais']:
+        novo, _, de = l.partition(' = ')
+        for m in de.split():
+            suas = [(k.split('|')[0], k.split('|')[1][len(m):], v) for k, v in proprias.items() if '|' in k and k.split('|')[1].split('.')[0] == m and k.split('|')[0] not in ROLAGENS]
+            if not suas:
+                sys.exit('ERRO: %s copia um lugar sem linhas: %s' % (novo, m))
+            for t, c, v in suas:
+                if c and '.' in novo:
+                    sys.exit('ERRO: cômodo de cômodo: %s = %s' % (novo, m))
+                for k in comodos(t + '|' + novo + c):
+                    r['TABLA'].setdefault(k, v)
     for l in s['baus']:
         k, _, v = l.partition(' = ')
         r['BAUS'][k] = v

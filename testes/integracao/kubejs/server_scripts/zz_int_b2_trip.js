@@ -15,10 +15,13 @@ function ivPuerto(p) { intLeva(p, IVP[0], IPY, IVP[2] + 6) }
 function ivNora(c, p) { var v = PS.vivos.nora; if (v) intLeva(p, Number(v.e.x) + 1.5, IPY, Number(v.e.z)); ismHabla(c, p, 'nora') }
 function ivFin(c, l) { ivBorra(c); global.TRIP.finge = null; ivCubo(c, [IPX - 21, IPY - 4, IPZ - 17], [IPX - 7, IPY - 2, IPZ + 17], 'air'); irFin(c, l) }
 
+// por qué no aparece quien falta
+function ivFalta(c) { return global.TRIP.GENTE.filter(id => !PS.vivos[id]).map(id => { var q = PS.dato(c.server, id), w = PS.espera[id], y = CU.de(id), n = Number(c.server.getTickCount()); return id + ' lugar ' + q.l + ' ' + q.c + ' espera ' + (w ? n - w.t : '-') + ' casa ' + (y && y.casa ? !!y.casa.fin : '-') + ' cargado ' + (q.c ? psCargado(c.level, q.c[0], q.c[2]) : '-') }).join(' | ') }
+
 intSuite('trip_remo', c => [
   [0, () => { ivPrepara(c, 'ivaa') }],
   [80, () => { c.ok('Deegan le da la espalda a algo', ismHecho(c.v.a, 'trip_see')); c.igual('la cubierta, medida', global.TRIP.datos(c.server).y, IPY); ivPide(c.v.a, true); c.igual('va solo', SC.dato(c.v.a, 'trip'), 'solo'); ivIsla(c.v.a) }],
-  [80, () => { c.ok('los tres están', global.TRIP.GENTE.every(id => !!PS.vivos[id])); ivNora(c, c.v.a); c.ok('Nora explica', ismHecho(c.v.a, 'trip_meet')); intDia(c.server, 5, 14000); ivIsla(c.v.a) }],
+  [80, () => { c.ok('los tres están', global.TRIP.GENTE.every(id => !!PS.vivos[id]), ivFalta(c)); ivNora(c, c.v.a); c.ok('Nora explica', ismHecho(c.v.a, 'trip_meet')); intDia(c.server, 5, 14000); ivIsla(c.v.a) }],
   [60, () => { c.v.a.setItemInHand('main_hand', Item.of('minecraft:torch')); ivMedio(c.v.a) }],
   [60, () => { ivPuerto(c.v.a) }],
   [60, () => { c.ok('con una antorcha se vuelven', !global.TRIP.datos(c.server).casa); c.v.a.setItemInHand('main_hand', Item.of('minecraft:air')); ivIsla(c.v.a) }],
@@ -26,7 +29,7 @@ intSuite('trip_remo', c => [
   [60, () => { ivPuerto(c.v.a) }],
   [80, () => {
     c.igual('sin luz, llegan', global.TRIP.datos(c.server).casa, 'remo'); c.ok('paso del remo', ismHecho(c.v.a, 'trip_row')); global.TRIP.D = null; ismReinicia(); ismHasta(c.v.a, 'deegan', 'trip_home'); c.ok('Deegan los cuenta, también tras un reinicio', ismHecho(c.v.a, 'trip_home')); c.igual('un bote', intConta(c.v.a, 'minecraft:oak_chest_boat'), 1)
-    global.TRIP.GENTE.forEach(id => { var v = PS.vivos[id]; c.ok(id + ' en el puerto', v && Math.abs(Number(v.e.x) - IVP[0]) < 14, v ? Number(v.e.x) : 'sin cuerpo') }); c.v.b = intBot(c.server, 'ivab', IVP[0], IPY, IVP[2] + 7); ismOlvida(c, c.v.b); inHaz(c.v.b, 'a4_deegan'); ['trip_see', 'trip_ask', 'trip_meet'].forEach(k => inHaz(c.v.b, k))
+    global.TRIP.GENTE.forEach(id => { var v = PS.vivos[id]; c.ok(id + ' en el puerto', v && Math.abs(Number(v.e.x) - IVP[0]) < 14, v ? Number(v.e.x) : ivFalta(c)) }); c.v.b = intBot(c.server, 'ivab', IVP[0], IPY, IVP[2] + 7); ismOlvida(c, c.v.b); inHaz(c.v.b, 'a4_deegan'); ['trip_see', 'trip_ask', 'trip_meet'].forEach(k => inHaz(c.v.b, k))
   }],
   [80, () => { ismHasta(c.v.b, 'deegan', 'trip_home'); c.ok('el segundo jugador también termina', ismHecho(c.v.b, 'trip_home')); var q = PS.dato(c.server, 'deegan'); q.l = 'puerto'; q.c = IVP.slice(); intDia(c.server, 9, 7650); ivPuerto(c.v.a) }],
   [300, () => { c.ok('todavía no son las dos', !ismHecho(c.v.a, 'trip_show')) }],                    // 7650 + 300: la función es a las 8000

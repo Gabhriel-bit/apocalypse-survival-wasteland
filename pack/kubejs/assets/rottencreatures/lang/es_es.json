@@ -7,5 +7,6 @@
  "block.rottencreatures.mummy_wall_head": "Cabeza de momia",
  "block.rottencreatures.swampy_wall_head": "Cabeza de pantanoso",
  "block.rottencreatures.undead_miner_wall_head": "Cabeza de minero no muerto",
- "block.rottencreatures.zap_wall_head": "Cabeza de electrocutado"
+ "block.rottencreatures.zap_wall_head": "Cabeza de electrocutado",
+ "item.rottencreatures.spear": "Lanza de caño y cuchillo"
 }

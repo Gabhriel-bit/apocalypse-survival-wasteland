@@ -1,0 +1,15 @@
+{
+  "values": [
+    "#minecraft:is_fire",
+    "minecraft:lightning_bolt",
+    { "id": "immersiveengineering:wire_shock", "required": false },
+    { "id": "immersiveengineering:razor_shock", "required": false },
+    { "id": "immersiveengineering:tesla", "required": false },
+    { "id": "immersiveengineering:tesla_primary", "required": false },
+    { "id": "createaddition:tesla_coil", "required": false },
+    { "id": "securitycraft:electricity", "required": false },
+    { "id": "securitycraft:taser", "required": false },
+    { "id": "attributeslib:fire_damage", "required": false },
+    { "id": "tfmg:blast_furnace", "required": false }
+  ]
+}

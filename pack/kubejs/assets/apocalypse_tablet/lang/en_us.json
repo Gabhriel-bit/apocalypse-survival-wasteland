@@ -4,6 +4,7 @@
   "apoc.tablet.dia": "Day %s, horde in %s days",
   "apoc.tablet.dia.hoje": "Day %s, horde tonight",
   "apoc.tablet.dia.amanha": "Day %s, horde tomorrow",
+  "apoc.tablet.dia.sem": "Day %s",
   "apoc.tablet.aba.now": "Now",
   "apoc.tablet.aba.story": "Story",
   "apoc.tablet.aba.crew": "Crew",

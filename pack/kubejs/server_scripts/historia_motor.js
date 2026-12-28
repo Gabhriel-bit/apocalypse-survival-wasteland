@@ -111,7 +111,7 @@ HM.pendientes = ctx => HM.orden.filter(id => HM.listo(ctx, HM.pasos[id])).map(id
 
 // ---------- hacer un paso ----------
 // Primero se guarda, después se muestra: si el juego se cierra en medio del diálogo el paso ya está, y la persona lo repite.
-// como: 'normal' o 'tarde'. opcion: índice en s.elige
+// como: 'normal' o 'tarde' (con `tarde_vacia`, vencido no da el premio ni dice lo de la opción). opcion: índice en s.elige
 HM.hace = (ctx, s, como, opcion) => {
   if (HM.hecho(ctx, s.id) || (s.alterna && HM.hecho(ctx, s.alterna))) return false
   var a = HM.avance(ctx), yo = HM.jugador(ctx), m = HM.mundo(ctx), dia = ctx.dia(), primera = m.h[s.id] === undefined, op = s.elige ? s.elige[opcion || 0] : null, k
@@ -120,6 +120,7 @@ HM.hace = (ctx, s, como, opcion) => {
   // en el mundo queda lo primero que se decidió; en el grupo, lo suyo
   if (s.pone_si_nadie && m.h[s.pone_si_nadie[0]] === undefined) hmPone(m, s.pone_si_nadie[1])
   hmPone(a, s.pone); hmPone(yo, s.pone); if (primera) hmPone(m, s.pone)
+  if (como == 'tarde' && s.tarde_vacia) { k = {}; k['sin_da_' + s.id] = 1; hmPone(a, k); hmPone(yo, k) }          // se cerró porque ya no se podía hacer: sin premio para el grupo
   if (op) { hmPone(a, op.pone); hmPone(yo, op.pone); if (primera) hmPone(m, op.pone) }
   hmGuarda(ctx, 'j'); hmGuarda(ctx, 'g'); hmGuarda(ctx, 'm')
   ctx.paso(s, como || 'normal', op, primera)
@@ -132,7 +133,7 @@ HM.lineas = (ctx, s, como, op) => {
     v = g.dato !== undefined ? String(HM.dato(ctx, g.dato)) : HM.cumple(ctx, g.vivo !== undefined ? { vivo: g.vivo } : { mundo: g.mundo }) ? 'si' : 'no'
     r = r.concat(hmLista(g[v] !== undefined ? g[v] : g.sino))
   })
-  return op ? r.concat(hmLista(op.dice)) : r
+  return op && !(como == 'tarde' && s.tarde_vacia) ? r.concat(hmLista(op.dice)) : r
 }
 // estar en un lugar de la historia la despierta
 HM.despierta = ctx => { var a = HM.avance(ctx), d = ctx.dia(); if (a.v == d) return; a.v = d; HM.jugador(ctx).v = d; hmGuarda(ctx, 'j'); hmGuarda(ctx, 'g') }
@@ -140,7 +141,7 @@ function hmPone(o, d) { if (d) for (var k in d) o.d[k] = d[k] }
 // premio: una vez por jugador, aunque repita el paso con otro grupo
 HM.premia = ctx => {
   var a = HM.avance(ctx), yo = HM.jugador(ctx), n = 0, id, s
-  for (id in a.h) { s = HM.pasos[id]; if (!s || yo.p[id]) continue; yo.p[id] = 1; n++; if (s.da) ctx.da(s, s.da); if (s.da_segun && s.da_segun[HM.dato(ctx, s.da_segun.dato)]) ctx.da(s, s.da_segun[HM.dato(ctx, s.da_segun.dato)]) }
+  for (id in a.h) { s = HM.pasos[id]; if (!s || yo.p[id] || a.d['sin_da_' + id]) continue; yo.p[id] = 1; n++; if (s.da) ctx.da(s, s.da); if (s.da_segun && s.da_segun[HM.dato(ctx, s.da_segun.dato)]) ctx.da(s, s.da_segun[HM.dato(ctx, s.da_segun.dato)]) }
   if (n) hmGuarda(ctx, 'j')
   return n
 }

@@ -6,14 +6,14 @@
 // 'Uno ' + n + ' dos' queda como "Uno %1$s dos". Un texto con singular y plural da dos claves. La clave sale de las primeras palabras: si el ingles cambia mucho, cambia la clave y se nota.
 const fs = require('fs'), path = require('path'), acorn = require('internal/deps/acorn/acorn/dist/acorn')
 const COLOR = 'of black darkBlue darkGreen darkAqua darkRed darkPurple gold gray darkGray blue green aqua red lightPurple yellow white string literal'.split(' ')
-const NO = /receita|projetos\.js|zz_|selftest|unific|tiers_armas|idiomas\.js|^textos|ambientacao\.js|^valle_|^a_(valle|mapa|lugares)|_datos\.js|^zonas_sonido/, PALABRA = /[A-Za-z][a-z]{2,}/, TECNICO = /^(\[|execute |playsound |particle |scoreboard |gamerule |title |effect |dbg |ambience_mini|erro|minecraft:|kubejs:|[a-z_0-9]+:[a-z_0-9\/]+$)/
+const NO = /receita|projetos\.js|zz_|selftest|unific|tiers_armas|idiomas\.js|^textos|ambientacao\.js|^valle_|^a_(valle|mapa|lugares)|_datos\.js|^zonas_sonido|^personas_(mente|cuerpo|quince|vidas)/, PALABRA = /[A-Za-z][a-z]{2,}/, TECNICO = /^(\[|execute |playsound |particle |scoreboard |gamerule |title |effect |dbg |ambience_mini|erro|minecraft:|kubejs:|[a-z_0-9]+:[a-z_0-9\/]+$)/
 const PARTE = [[/_jei\.js$/, 'jei'], [/classes/, 'clases'], [/estatisticas/, 'estadisticas'], [/torre_monitoramento/, 'torre'], [/ammo_refill/, 'recarga'], [/hud|senses/, 'hud'], [/_itens\.js$|amuleto|armas_eventos|ammo_matrix\.js/, 'objetos'], [/./, 'avisos']]
 // palabras que en el pack solo aparecen en textos internos en portugues o español
 const OTRA = /\b(das|dos|de|los|las|una|uma|em|con|sem|para|fora|zona|vermelha|negra|areia|cascalho|fundo|profundo|mundo|respuesta|hilo|perfil|plano|valle|nacer|rueda|toca)\b/i
 // textos cortos o armados de a pedazos que ninguna regla general distingue de un dato interno
 const SUELTOS = { 'server_scripts/lazaro.js': ['The pustules shield Patient Zero. Kill the %1$s glowing pustules!', 'Patient Zero flies into a rage. Every hit infects you!', '%1$s died'],
   'server_scripts/drone_wither.js': ['Blocks of Steel %1$s/4', 'Encased Fans %1$s/4'], 'startup_scripts/cinturon.js': ['DAY %1$s', 'TONIGHT', 'HORDE-%1$s'],
-  'client_scripts/classes.js': ['%1$s free'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE', 'No FE', ' §8· saves %1$s%%'],
+  'client_scripts/classes.js': ['%1$s free', '1 free', '1 point', '%1$s points'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE', 'No FE', ' §8· saves %1$s%%'],
   'startup_scripts/torre_monitoramento.js': ['AI: §f%1$s', 'AI: §8locked', 'RS: §f%1$s', '%1$s: On', 'north', 'east', 'south', 'west'],
   'server_scripts/classes.js': ['%1$s day', '%1$s days', '%1$s hour', '%1$s hours', '%1$s day and %2$s hour', '%1$s day and %2$s hours', '%1$s days and %2$s hour', '%1$s days and %2$s hours'] }
 // lo que se queda en inglés a propósito: nombres de personas y lugares, y mensajes que solo ve quien arma la historia o el operador
@@ -22,7 +22,8 @@ const PROPIOS = new Set(['Marisol Vega', 'Pete Gorman', 'June Pask', 'Odell Prui
 const INTERNOS = new Set(['%1$s: no such step %2$s', '%1$s: no such person %2$s', '%1$s: unknown condition %2$s', '%1$s: no such mark %2$s', '%1$s: nobody to hand it to', '%1$s: no such place %2$s', '%1$s: asks for a step that does not exist, %2$s',
   '%1$s: a decision needs two options or more', '%1$s: depends on a step that does not exist', '%1$s: `alterna` goes in both steps', '%1$s: asks for %2$s, which may never happen', '%1$s: %2$s can die and the step has no way out for that',
   '%1$s: missing text %2$s', 'mark %1$s: no such place %2$s', 'mark %1$s: missing text %2$s', 'door %1$s: missing text %2$s', 'person %1$s: no such place %2$s', 'search at %1$s', 'old marks', 'standing at %1$s', 'map note at %1$s',
-  'No such place, or the valley is still being worked out', 'No spot yet: go to the place first', 'No such step', 'Story reset'])
+  'No such place, or the valley is still being worked out', 'No spot yet: go to the place first', 'No such step', 'Story reset',
+  'wet %1$s cold %2$s rain in %3$s drips %4$s steam %5$s ash %6$s %7$s %8$s error %9$s'])
 // un archivo que ya trae sus textos en tres idiomas se resuelve solo
 const TRILINGUE = c => /\bes(_es)?['"]?\s*:\s*[\[{'"]/.test(c) && /\bpt(_br)?['"]?\s*:\s*[\[{'"]/.test(c)
 const parteDe = f => PARTE.find(p => p[0].test(f))[1]
