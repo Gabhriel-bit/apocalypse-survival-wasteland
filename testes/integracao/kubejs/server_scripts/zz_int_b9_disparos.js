@@ -1,18 +1,32 @@
 // Disparos ao longe em Larkin, de noite, com os infectados que o jogo cria sozinho e a distância de simulação do pack (8 chunks).
 // Por disparo: quantos ouvem, quantos andaram de verdade (10 blocos ou mais para o ponto) e quantos acabam atrás do jogador. disparos_nada é a mesma conta sem disparo.
 // disparos_meio: o jogador vai parar no caminho deles, a meia distância do ponto.
-// Rodar: roda.py --raiz <worktree> --sementes -3590386801903754608 --suites disparos_nada,disparos_90,disparos_125,disparos_160,disparos_meio
+// Rodar: roda.py --raiz <worktree> --exclusivo --sementes -3590386801903754608 --suites disparos_mapa,disparos_nada,disparos_90,disparos_125,disparos_160,disparos_meio
 const IDP = { SIM: 8, PD: 'apoc_cine_larkin' }
 function idpPerto(L, p) { return intPerto(L, Number(p.x), Number(p.y), Number(p.z), 128).filter(e => DIF_ZUMBIS[String(e.type)] && e.isAlive()) }
 function idpAtras(L, p) { return idpPerto(L, p).filter(e => e.getTarget() == p).length }
 function idpForte(S) { S.runCommandSilent('effect give BotDisparo minecraft:resistance 600 4 true'); S.runCommandSilent('effect give BotDisparo minecraft:regeneration 600 4 true'); S.runCommandSilent('effect give BotDisparo minecraft:saturation 600 0 true') }
+// o ponto da cena do ônibus; num mundo onde ela ainda não tocou, o cruzamento de Larkin, que já existe quando o mundo nasce
+function idpLugar(S) { var g = String(S.persistentData.getString(IDP.PD)); return g != '' ? JSON.parse(g) : VD.antes ? { x: VD.antes.haven[0], z: VD.antes.haven[1] } : null }
+// sem lugar ou com o mapa ainda por fazer, a suíte acaba aqui: o que viesse depois não mediria a rua
+function idpPronto(c, r) {
+  c.ok('Larkin está no lugar', r != null, r ? r.x + ' ' + r.z : 'sem cruzamento'); c.ok('o mapa do vale já estava pronto', hwListo(), VD.fase)
+  if (r != null && hwListo()) return true
+  c.passos = c.passos.slice(0, c.i + 1); return false
+}
+// antes de medir tempo: o cálculo do mapa do vale gasta parte de cada tick e tem de acabar primeiro
+intSuite('disparos_mapa', c => {
+  var n = 0, olha = () => { if (hwListo() || ++n > 120) c.ok('o mapa do vale terminou', hwListo(), VD.fase + ', ' + n * 2 + ' s'); else { vdApura(c.server); c.passos.push([40, olha]) } }
+  return [[20, olha]]
+})
 function idpSuite(nome, dist, meio) {
   return c => {
     var S = c.server, L = c.level, P = () => INT.bots.BotDisparo, passos = []
     passos.push([0, () => {
-      var g = String(S.persistentData.getString(IDP.PD)), r = g != '' ? JSON.parse(g) : null
-      c.ok('Larkin está no lugar', r != null, g); c.v.hora = L.getDayTime(); intDia(S, 3, 18000)
-      c.v.x = r ? Math.floor(r.x) : 0; c.v.z = r ? Math.floor(r.z) : 0
+      var r = idpLugar(S)
+      if (!idpPronto(c, r)) return
+      c.v.hora = L.getDayTime(); intDia(S, 3, 18000)
+      c.v.x = Math.floor(r.x); c.v.z = Math.floor(r.z)
       S.getPlayerList().setViewDistance(10); S.getPlayerList().setSimulationDistance(IDP.SIM)
       intBot(S, 'BotDisparo', c.v.x, 200, c.v.z); P().setNoGravity(true); L.getChunkSource().move(P()); idpForte(S); DIS.vai = null; DIS.ultimo = null
     }])
@@ -87,18 +101,19 @@ function idrSuite(nome, hora) {
   return c => {
     if (!global.tirosSoa) return [[0, () => { c.ok('sem o som neste ramo, nada a medir', true) }]]
     var S = c.server, L = c.level, P = () => INT.bots.BotDisparo, passos = [], i
-    var tot = { disparos: 0, foram: 0, andaram: 0, viram: 0, atras: 0, atrasSem: 0, msCom: [], msSem: [], ordem: [] }
+    var tot = { disparos: 0, rua: 0, foram: 0, andaram: 0, viram: 0, atras: 0, atrasSem: 0, msCom: [], msSem: [], ordem: [] }
     passos.push([0, () => {
-      var g = String(S.persistentData.getString(IDP.PD)), r = g != '' ? JSON.parse(g) : null
-      c.ok('Larkin está no lugar', r != null, g); c.v.hora = L.getDayTime(); intDia(S, 3, hora)
-      c.v.x = r ? Math.floor(r.x) : 0; c.v.z = r ? Math.floor(r.z) : 0
+      var r = idpLugar(S)
+      if (!idpPronto(c, r)) return
+      c.v.hora = L.getDayTime(); intDia(S, 3, hora)
+      c.v.x = Math.floor(r.x); c.v.z = Math.floor(r.z)
       S.getPlayerList().setViewDistance(10); S.getPlayerList().setSimulationDistance(IDP.SIM)
       intBot(S, 'BotDisparo', c.v.x, 200, c.v.z); P().setNoGravity(true); L.getChunkSource().move(P()); idpForte(S); DIS.vai = null; DIS.ultimo = null
     }])
     passos.push([200, () => { P().setNoGravity(false); intLeva(P(), c.v.x, Number(L.getHeight(DIS_Alto, c.v.x, c.v.z)), c.v.z); L.getChunkSource().move(P()); idpForte(S) }])
     // quem já o persegue sai: cada janela começa sem os de antes
     var limpa = () => { idpPerto(L, P()).forEach(e => { if (e.getTarget() == P()) e.discard() }); idpForte(S) }
-    var semDisparo = () => { limpa(); c.v.a = idrConta(L, P()); IDC.l = [] }
+    var semDisparo = () => { limpa(); c.v.a = idrConta(L, P()); tot.rua += c.v.a.rua.length; IDC.l = [] }
     var atira = () => {
       var ms = idrMeio(IDC.l), b = idrConta(L, P()), foi = c.v.a.rua.filter(e => e.isAlive() && e.getTarget() == P()).length
       tot.msSem.push(ms); tot.atrasSem += b.atras
@@ -123,7 +138,7 @@ function idrSuite(nome, hora) {
     passos.push([1, () => {
       var a = tot.msSem.reduce((x, y) => x + y, 0) / 3, b = tot.msCom.reduce((x, y) => x + y, 0) / 3
       console.info('[DISPAROS] ' + nome + ' total: ' + JSON.stringify(tot)); console.info('[DISPAROS] ' + nome + ' custo: ' + a.toFixed(2) + ' ms sem disparo, ' + b.toFixed(2) + ' ms com disparo, ' + ((b / a - 1) * 100).toFixed(1) + '%')
-      c.igual('três disparos', tot.disparos, 3); c.ok('nunca mais de 12 por disparo', tot.foram <= 36, tot.foram); c.igual('o último terminou', DIS.vai, null)
+      c.igual('três disparos', tot.disparos, 3); if (nome == 'noite') c.ok('havia infectados na rua', tot.rua > 0, tot.rua); c.ok('nunca mais de 12 por disparo', tot.foram <= 36, tot.foram); c.igual('o último terminou', DIS.vai, null)
       idpPerto(L, P()).forEach(e => e.discard()); IDC.l = null; intSai(S, 'BotDisparo'); S.getPlayerList().setViewDistance(8); S.getPlayerList().setSimulationDistance(6); L.setDayTime(c.v.hora)
     }])
     return passos
