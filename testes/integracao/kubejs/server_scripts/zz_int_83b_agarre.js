@@ -97,7 +97,7 @@ intSuite('agarre', c => [
     AGA.azar = () => 1; var solto = emp(false); c.v.empurra = emp(true); c.ok('um golpe comum empurra', solto > 0.05, solto)
     c.ok('agarra de novo', igaPega(c, c.v.a)); c.v.h = Number(c.v.a.getHealth()) }],
   [58, () => { c.igual('até os 3 s não há dano', c.v.a.getHealth(), c.v.h) }],
-  [10, () => { var q = c.v.h - Number(c.v.a.getHealth()); c.ok('perdeu: mordida', q >= 5 && q <= 9.1, q + ' de vida, dificuldade ' + c.level.getDifficulty()); c.ok('a mordida não o joga para trás', c.v.empurra !== undefined && c.v.empurra < 0.01, c.v.empurra); c.v.h = Number(c.v.a.getHealth()) }],
+  [10, () => { var q = c.v.h - Number(c.v.a.getHealth()), dif = String(c.level.getDifficulty()), quer = { EASY: 4, NORMAL: 6, HARD: 9 }[dif]; c.ok('perdeu: mordida', Math.abs(q - quer) <= 0.1, q + ' de vida, esperado ' + quer + ', dificuldade ' + dif); c.ok('a mordida não o joga para trás', c.v.empurra !== undefined && c.v.empurra < 0.01, c.v.empurra); c.v.h = Number(c.v.a.getHealth()) }],
   [16, () => { c.v.mordeu = true; igaLivre(c, c.v.a, 'mordido'); c.v.mordeu = false; c.ok('morde uma vez só', Number(c.v.a.getHealth()) >= c.v.h - 0.01, c.v.a.getHealth()) }],
   // ---- manter a tecla
   [5, () => { igaPega(c, c.v.a); AGR.tecla(AGA.de[agaU(c.v.a)], true, AGA.tick); AGA.azar = () => 0.5 }],
