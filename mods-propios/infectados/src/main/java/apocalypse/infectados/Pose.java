@@ -42,7 +42,7 @@ public final class Pose {
     /** vuelo: cae con los brazos abiertos, que buscan de donde agarrarse. agacha: toca el piso, dobla las rodillas y casi apoya las manos; las piernas las acomoda despues pierna(). */
     public void caida(float vuelo, float agacha, float tiempo) {
         busca(); if (vuelo > .02f) { float s = (float) Math.sin(tiempo * 11), c = (float) Math.cos(tiempo * 9); for (int l = 0; l < 2; l++) { int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; frena(b, vuelo); frena(b + 1, vuelo); gira(b, vuelo * (-38 + 16 * (l == 0 ? s : c)), 0); ladea(b, vuelo * g * (62 + 12 * (l == 0 ? c : s))); gira(b + 1, vuelo * (-26 + 10 * c), 0); } gira(pecho, 8 * vuelo, 0); gira(cuello, 10 * vuelo, 0); }
-        if (agacha > .02f) { raiz[1] -= .36f * agacha; raiz[2] -= .10f * agacha; gira(espina, 24 * agacha, 0); gira(pecho, 18 * agacha, 0); gira(cuello, -16 * agacha, 0); for (int l = 0; l < 2; l++) { int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; frena(b, agacha); frena(b + 1, agacha); gira(b, -46 * agacha, 0); ladea(b, g * 12 * agacha); gira(b + 1, -10 * agacha, 0); } }
+        if (agacha > .02f) { raiz[1] -= .28f * agacha; raiz[2] -= .10f * agacha; gira(espina, 17 * agacha, 0); gira(pecho, 13 * agacha, 0); gira(cuello, -16 * agacha, 0); for (int l = 0; l < 2; l++) { int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1; frena(b, agacha); frena(b + 1, agacha); gira(b, -46 * agacha, 0); ladea(b, g * 26 * agacha); gira(b + 1, -10 * agacha, 0); } }
     }
 
     /** Metros que avanza en un ciclo el que anda en cuatro patas. */
@@ -73,14 +73,49 @@ public final class Pose {
             brazo(b, j, hx, hy, hz, tx, ty, tz, per.punta(b + 1), new double[]{g * .8, .1, -1});
         }
     }
+    /** Metros por ciclo del que se arrastra sin una pierna: dos brazadas. */
+    public static final float CICLO_GATEA = .7f;
+    /** Medio ancho de la caja del antebrazo. De largo mide seis pixeles. No sirve mirar la malla: puede llevar algo en la mano. */
+    private static final float ANCHO = 2 * .9375f / 16;
+    /** El tronco del que se arrastra, antes de resuelve: se retuerce menos que en el clip, que llevaba el hombro 25 cm de lado a lado y lo metia en la cabeza. golpe y alto: los de tira; levanta el pecho y se tira encima. cae: 0 a 1, deja caer la cabeza al morir. */
+    public void gatea(float fase, float tiempo, int falta, float golpe, float alto, float cae) {
+        busca(); pon(Datos.CLIPS.get("gatea"), fase); int c = Datos.h("head"), p = Datos.h("pelvis"); frena(p, .7f); gira(p, 84 * .7f, 0); frena(espina, .7f); gira(espina, -7 * .7f, 0); frena(pecho, .7f); gira(pecho, -15 * .7f, 0);
+        float vive = 1 - cae, r = (float) Math.sin(tiempo * 2.2f) * vive, w = (float) Math.sin(tiempo * .9f) * vive; gira(pecho, 2.5f * r - golpe * (3 + 3 * alto), 0); gira(c, golpe * (3 + 3 * alto), 7 * w * (1 - golpe)); gira(p, 0, 1.5f * w); ladea(Datos.h("thigh_l"), 2 * r); ladea(Datos.h("thigh_r"), 2 * w);
+        frena(cuello, .75f); gira(cuello, -26 * .75f + 26 * cae, 0); frena(c, .75f); gira(c, -36 * .75f + 24 * cae, 0); gira(cuello, 8 * golpe, Datos.falta(falta, Datos.ANTE_D) ? 8 * golpe : -8 * golpe);   // aparta la cara del hombro que pega
+    }
+    /** Los brazos del que se arrastra: una mano queda clavada en el piso y tira, la otra va a buscar mas adelante. Va despues de resuelve. fase en ciclos, sin el vaiven de respirar; el brazo cortado no se toca.
+     *  golpe: peso del zarpazo, con la derecha si la tiene; alto: 1 arriba, -1 abajo; cae: 0 a 1 al morir. El brazo llega a 40 cm por delante del hombro: mas lejos, la mano resbala. */
+    public void tira(Datos.Persona per, float fase, int falta, float golpe, float alto, float cae) {
+        busca(); float[] j = per.junta; int pega = Datos.falta(falta, Datos.ANTE_D) ? 0 : 1, pc = pecho * 12; double lejos = -.19 + .95 * (j[brazoI * 3 + 1] - j[Datos.h("pelvis") * 3 + 1]);   // donde quedan los hombros, sin el vaiven del cuerpo: si no, arrastra la mano apoyada
+        noHunde(per.nivel[1], 0); float hombros = 0; for (int b : new int[]{brazoI, brazoD}) hombros += (m[pc + 4] * j[b * 3] + m[pc + 5] * j[b * 3 + 1] + m[pc + 6] * j[b * 3 + 2] + m[pc + 7]) / 2; if (hombros > .40f) baja(hombros - .40f);   // al que lleva un bolso o una campera gruesa lo levantaba, y el brazo no llegaba al piso
+        piernas(per, falta);
+        for (int l = 0; l < 2; l++) {
+            if (Datos.falta(falta, l == 0 ? Datos.ANTE_I : Datos.ANTE_D)) continue; int b = l == 0 ? brazoI : brazoD, g = l == 0 ? 1 : -1, s = (b + 1) * 12; float f = fase + (l == 0 ? 0 : .5f); f -= (float) Math.floor(f); double medio = CICLO_GATEA / 4, v = f < .5f ? 0 : (f - .5f) * 2;
+            double a = .12, u0 = (v - a) / (1 - 2 * a), lado = medio + a * CICLO_GATEA / 2, z = f < .5f ? medio - f * CICLO_GATEA : u0 <= 0 ? -medio - v * CICLO_GATEA / 2 : u0 >= 1 ? medio + (1 - v) * CICLO_GATEA / 2 : -lado + 2 * lado * (u0 * u0 * (3 - 2 * u0)) - CICLO_GATEA / 2 * (1 - 2 * a) * u0 * (1 - u0) * (1 - 2 * u0);   // la que vuelve sube y baja casi derecho
+            double hx = m[pc] * j[b * 3] + m[pc + 1] * j[b * 3 + 1] + m[pc + 2] * j[b * 3 + 2] + m[pc + 3], hy = m[pc + 4] * j[b * 3] + m[pc + 5] * j[b * 3 + 1] + m[pc + 6] * j[b * 3 + 2] + m[pc + 7], hz = m[pc + 8] * j[b * 3] + m[pc + 9] * j[b * 3 + 1] + m[pc + 10] * j[b * 3 + 2] + m[pc + 11];
+            double x = g * (Math.abs(j[b * 3]) + .08), y = .10 * Math.pow(Math.max(0, Math.sin(v * Math.PI)), v < .5 ? 1 : .6) * (1 - cae), k = l == pega ? 1 - golpe : 1; z += lejos;
+            double px = x, py = y, pz = z; if (k < 1) { double e = Math.max(0, (golpe - .4) / .6), u = (1 - alto) / 2, arco = 4 * golpe * k; px = mez(px, hx + g * (.34 - .30 * u), e) + g * .15 * arco; py = mez(py, hy + .5 - .45 * u, golpe) + .12 * arco + .2 * k * Math.min(1, golpe * 5); pz = mez(pz, hz + .32 + .3 * u, e); }
+            float bajo = j[b * 3 + 4] - 3 * ANCHO, x0 = j[b * 3 + 3], z0 = j[b * 3 + 5] - ANCHO; double[] codo = {g, 0, -1}; brazo(b, j, hx, hy, hz, px, py, pz, bajo, codo, k);
+            for (int i = 0; i < 5; i++) { px += k * (x - (m[s] * x0 + m[s + 1] * bajo + m[s + 2] * z0 + m[s + 3])); py += k * (y - (m[s + 4] * x0 + m[s + 5] * bajo + m[s + 6] * z0 + m[s + 7])); pz += k * (z - (m[s + 8] * x0 + m[s + 9] * bajo + m[s + 10] * z0 + m[s + 11])); brazo(b, j, hx, hy, hz, px, py, pz, bajo, codo, k); }   // toca siempre el mismo borde del puno, y ese borde es el que queda quieto
+        }
+    }
+    /** Las piernas que le quedan se apoyan: si el pie quedo debajo del piso, la pierna entera gira en la cadera lo justo. */
+    private void piernas(Datos.Persona per, int falta) {
+        float[] j = per.junta; for (String n : new String[]{"thigh_l", "thigh_r"}) { int b = Datos.h(n), o = b * 12; float hy = m[o + 4] * j[b * 3] + m[o + 5] * j[b * 3 + 1] + m[o + 6] * j[b * 3 + 2] + m[o + 7], hz = m[o + 8] * j[b * 3] + m[o + 9] * j[b * 3 + 1] + m[o + 10] * j[b * 3 + 2] + m[o + 11];
+            for (int v = 0; v < 4; v++) { float y = 9, z = 0; for (Datos.Malla k : per.nivel[1]) for (int i = 0; i < k.nv; i++) { int h = k.h0[i]; if (h != b + 1 && h != b + 2) continue; int s = h * 12 + 4, e = i * 3; float q = m[s] * k.xyz[e] + m[s + 1] * k.xyz[e + 1] + m[s + 2] * k.xyz[e + 2] + m[s + 3]; if (q < y) { y = q; z = m[s + 4] * k.xyz[e] + m[s + 5] * k.xyz[e + 1] + m[s + 6] * k.xyz[e + 2] + m[s + 7]; } }
+                if (y >= -.002f) break; double r = Math.hypot(y - hy, z - hz), g = Math.asin(Math.max(-1, Math.min(1, (hy - y) / r))) - Math.asin(Math.max(-1, Math.min(1, hy / r))); float c = (float) Math.cos(g), w = (float) Math.sin(g);
+                for (int h = b; h <= b + 2; h++) for (int k = 0; k < 4; k++) { int s = h * 12 + 4 + k; float y0 = m[s] - (k == 3 ? hy : 0), z0 = m[s + 4] - (k == 3 ? hz : 0); m[s] = y0 * c - z0 * w + (k == 3 ? hy : 0); m[s + 4] = z0 * c + y0 * w + (k == 3 ? hz : 0); } } }
+    }
     private static double mez(double a, double b, double w) { return a + (b - a) * w; }
 
     /** Pone codo y mano para que la punta llegue a ese lugar. Escribe directo las matrices del brazo, el antebrazo y la mano. bajo: altura de la punta con el brazo colgando. */
-    private void brazo(int b, float[] j, double hx, double hy, double hz, double tx, double ty, double tz, float bajo, double[] codo) {
+    private void brazo(int b, float[] j, double hx, double hy, double hz, double tx, double ty, double tz, float bajo, double[] codo) { brazo(b, j, hx, hy, hz, tx, ty, tz, bajo, codo, 0); }
+    /** dorso: con 1, el antebrazo lleva el dorso para arriba, y asi apoya siempre el mismo borde. */
+    private void brazo(int b, float[] j, double hx, double hy, double hz, double tx, double ty, double tz, float bajo, double[] codo, double dorso) {
         int c = b + 1; double[] a = {j[b * 3], j[b * 3 + 1], j[b * 3 + 2]}, e = {j[c * 3], j[c * 3 + 1], j[c * 3 + 2]}, r1 = {e[0] - a[0], e[1] - a[1], e[2] - a[2]}, r2 = {0, bajo - e[1], 0}, d = {tx - hx, ty - hy, tz - hz}; double L1 = largo(r1), L2 = largo(r2), n = largo(d), D = Math.max(Math.abs(L1 - L2) + .02, Math.min((L1 + L2) * .995, n)); for (int i = 0; i < 3; i++) d[i] /= n;
         double pk = codo[0] * d[0] + codo[1] * d[1] + codo[2] * d[2]; double[] k = {codo[0] - d[0] * pk, codo[1] - d[1] * pk, codo[2] - d[2] * pk}; double lk = largo(k), ca = Math.max(-1, Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))), sa = Math.sqrt(1 - ca * ca); double[] E = new double[3], x1 = new double[3], x2 = new double[3];
         for (int i = 0; i < 3; i++) { k[i] /= lk; x1[i] = d[i] * L1 * ca + k[i] * L1 * sa; x2[i] = d[i] * D - x1[i]; } E[0] = hx + x1[0]; E[1] = hy + x1[1]; E[2] = hz + x1[2]; double[] f = {0, 0, 1};
-        hueso(b, base(x1, frente(x1, d, k)), base(r1, f), a, new double[]{hx, hy, hz}); hueso(c, base(x2, frente(x2, d, k)), base(r2, f), e, E); System.arraycopy(m, c * 12, m, (c + 1) * 12, 12);
+        hueso(b, base(x1, frente(x1, d, k)), base(r1, f), a, new double[]{hx, hy, hz}); double[] fr = frente(x2, d, k); if (dorso > 0) { double r = largo(fr); for (int i = 0; i < 3; i++) fr[i] = fr[i] / r * (1 - dorso) + (i == 1 ? dorso : 0); } hueso(c, base(x2, fr), base(r2, f), e, E); System.arraycopy(m, c * 12, m, (c + 1) * 12, 12);
     }
     /** Frente del hueso x, siempre del mismo lado del plano del brazo (d: hombro a mano, k: hacia el codo). Con -k a secas se daba vuelta cuando el brazo pasaba hacia atras. */
     private static double[] frente(double[] x, double[] d, double[] k) { double a = x[0] * d[0] + x[1] * d[1] + x[2] * d[2], b = x[0] * k[0] + x[1] * k[1] + x[2] * k[2]; return new double[]{d[0] * b - k[0] * a, d[1] * b - k[1] * a, d[2] * b - k[2] * a}; }

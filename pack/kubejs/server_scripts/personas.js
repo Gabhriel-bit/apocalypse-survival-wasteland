@@ -242,6 +242,13 @@ function psVa(server, v, x, y, z, ritmo) {
   if (e.getNavigation().isDone()) e.getNavigation().moveTo(x, y, z, ritmo || 0.5)
   return false
 }
+// Dos camas pegadas: quien ya duerme en la primera le tapa el paso a la otra persona, que queda parada al lado de la suya. Si lleva 5 segundos sin avanzar a menos de 3 bloques, se acuesta igual
+function psAlBorde(v, c, ya) {
+  var x = Number(v.e.x), z = Number(v.e.z), o = v.borde
+  if (Math.pow(x - c.x, 2) + Math.pow(z - c.z, 2) > 9 || Math.abs(Number(v.e.y) - c.y) > 1.5) { v.borde = null; return false }
+  if (!o || Math.pow(x - o.x, 2) + Math.pow(z - o.z, 2) > 0.5) o = v.borde = { x: x, z: z, n: ya }
+  return ya - o.n > 100
+}
 // con cinco números hay una sola forma de llamarlo; con la entidad, KubeJS no sabe cuál elegir
 function psMira(v, p, r, ya) { v.ojo = { p: p, r: r, n: ya } }
 // Mirar a un punto dura 2 ticks: después la cabeza vuelve sola hacia donde apunta el cuerpo. Como cada persona piensa cada 10, nunca terminaba de darse vuelta. Acá se sostiene entre una vez y la otra
@@ -297,7 +304,7 @@ function psPiensa(server, v) {
   if (noche) {
     if (v.cama === undefined) { cama = psCama(server.overworld(), c, 7, d.id, v); if (cama === undefined) return; v.cama = cama; if (cama) { q.cama = cama.k; PS.sucio = true } }
     if (!v.cama) { if (psVa(server, v, c[0] + 0.5, c[1], c[2] + 0.5)) psPose(e, d, d.vela ? 'work' : 'sit'); return }
-    if (String(e.persistentData.getString('apoc_pose')) != 'sleep') { if (!psVa(server, v, v.cama.x, v.cama.y, v.cama.z)) return; e.setPos(v.cama.x, v.cama.y, v.cama.z) }
+    if (String(e.persistentData.getString('apoc_pose')) != 'sleep') { if (!psVa(server, v, v.cama.x, v.cama.y, v.cama.z) && !psAlBorde(v, v.cama, ya)) return; v.borde = null; e.setPos(v.cama.x, v.cama.y, v.cama.z) }
     e.getNavigation().stop(); psGiro(e, v.cama.giro); psPose(e, d, 'sleep'); return
   }
   if (v.cama !== undefined) { v.cama = undefined; v.hasta = 0 }

@@ -1,16 +1,21 @@
 // priority: 48
 // Lo que cambió en el mundo, anotado a mano sobre lo impreso. No es un radar: solo lo escribe quien lo vio de cerca y lleva un papel. Va en los datos de cada jugador, en 'cambios': [qué, x, z, de quién habla]
-// cut: puente cortado. gone: edificio caído. post: control caído. clear: zona despejada. home: la base propia. moved: gente que se mudó (la llama la historia con global.mapaAnota). body: donde quedó su cuerpo (server_scripts/cuerpo.js)
-var MC = { MAX: 40, VE: 60, CAE: 0.45, VUELVE: 0.8, LIMPIA: 20, CALMA: 1200, DIAS: 3, masa: null, muertes: {}, pend: [] }
-var MC_VALE = ['cut', 'gone', 'post', 'clear', 'home', 'moved', 'body']
+// cut: puente cortado. gone: edificio caído. post: control caído. clear: zona despejada. home: la base propia. moved: gente que se mudó (la llama la historia con global.mapaAnota). body: donde quedó su cuerpo (server_scripts/cuerpo.js). safe: edificio infestado que ya quedó limpio
+var MC = { MAX: 40, CASAS: 24, CASA: 24, casas: {}, VE: 60, CAE: 0.45, VUELVE: 0.8, LIMPIA: 20, CALMA: 1200, DIAS: 3, masa: null, muertes: {}, pend: [] }
+var MC_VALE = ['cut', 'gone', 'post', 'clear', 'home', 'moved', 'body', 'safe']
 
 // ---------- las notas de cada uno ----------
 function mcBusca(d, q, r) { var i, l = d.cambios || []; for (i = 0; i < l.length; i++) if (l[i][0] == q && l[i][3] == r) return i; return -1 }
+// los edificios limpios tienen su propio tope y son lo primero que se borra: nunca le quitan el lugar a otra nota
+function mcSobra(l, q) { var s = l.filter(c => c[0] == 'safe').length, i; while (l.length >= MC.MAX || q == 'safe' && s >= MC.CASAS) { for (i = 0; i < l.length && l[i][0] != 'safe'; i++); if (i == l.length) { if (q == 'safe') return false; i = 0 } else s--; l.splice(i, 1) } return true }
+// si el edificio cayó, esa nota manda y el visto se borra
+var mcCaida = (c, x, z) => (c[0] == 'gone' || c[0] == 'post') && Math.abs(c[1] - x) <= MC.CASA && Math.abs(c[2] - z) <= MC.CASA
 function mcPone(p, q, x, z, r, dia) {
   var d = mjsLee(p), i; if (!d.hojas.length || MC_VALE.indexOf(q) < 0 || !(Math.abs(x) <= 4800 && Math.abs(z) <= 3200)) return false
   d.cambios = d.cambios || []; r = String(r); i = mcBusca(d, q, r); x = Math.round(x); z = Math.round(z)
   if (i >= 0) { if (d.cambios[i][1] == x && d.cambios[i][2] == z && q != 'clear') return false; d.cambios.splice(i, 1) }
-  while (d.cambios.length >= MC.MAX) d.cambios.shift(); d.cambios.push(q == 'clear' ? [q, x, z, r, dia] : [q, x, z, r]); mjsGuarda(p, d); mjsManda(p); if (i < 0) p.sendData('apoc_anota', { k: q }); return true
+  if (q == 'safe' && d.cambios.some(c => mcCaida(c, x, z))) return false
+  d.cambios = d.cambios.filter(c => c[0] != 'safe' || !mcCaida([q, x, z], c[1], c[2])); if (!mcSobra(d.cambios, q)) return false; d.cambios.push(q == 'clear' ? [q, x, z, r, dia] : [q, x, z, r]); mjsGuarda(p, d); mjsManda(p); if (i < 0) p.sendData('apoc_anota', { k: q }); return true
 }
 function mcSaca(p, q, r) { var d = mjsLee(p), i = mcBusca(d, q, String(r)); if (i < 0) return false; d.cambios.splice(i, 1); mjsGuarda(p, d); mjsManda(p); return true }
 // para la historia: la gente de un lugar se fue. Con quién: un jugador; x, z: el lugar
@@ -77,11 +82,28 @@ EntityEvents.death(event => {
   l = VD.r.lugares.filter(q => vlHay(q) && Math.abs(q.x - e.x) < MC.VE && Math.abs(q.z - e.z) < MC.VE)[0]; if (!l) return
   k = p.username + '|' + l.id; if (!MC.muertes[k]) MC.muertes[k] = { n: 0, t: 0, x: l.x, z: l.z }; MC.muertes[k].n++; MC.muertes[k].t = event.server.getTickCount()
 })
+// ---------- edificio infestado que ya quedó limpio ----------
+// Lost Souls marca a los suyos con "_ls_/dimensión/x/z", la primera casilla del edificio, y lleva la cuenta. Acá solo se anota cuál mirar: se le pregunta al terminar el tic, cuando ya contó esta muerte
+EntityEvents.death(event => {
+  var e = event.entity, l, i, q; if (String(e.level.dimension) != 'minecraft:overworld' || !e.getTags) return
+  l = e.getTags().toArray(); for (i = 0; i < l.length; i++) { q = String(l[i]).split('/'); if (q[0] == '_ls_' && q.length > 3) MC.casas[q[q.length - 2] + ',' + q[q.length - 1]] = 1 }
+})
+// el centro del edificio si ya no queda ninguno, o null
+function mcLimpio(lv, x, z) {
+  var info = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(lv), d, m; if (info == null) return null
+  d = Java.loadClass('mcjty.lostsouls.data.LostSoulData').getSoulData(lv, x, z, info); if (!d.isHaunted() || !(Number(d.getTotalMobs()) > 0) || Number(d.getNumberKilled()) < Number(d.getTotalMobs())) return null
+  m = info.getChunkInfo(x, z).getMultiBuildingInfo(); return [x * 16 + (m ? Number(m.w()) : 1) * 8, z * 16 + (m ? Number(m.h()) : 1) * 8]
+}
+function mcCasas(server) {
+  var l = MC.casas, k, q, c; MC.casas = {}
+  for (k in l) { q = k.split(','); c = mcLimpio(server.overworld(), Number(q[0]), Number(q[1])); if (c) server.players.forEach(p => { if (String(p.level.dimension) == 'minecraft:overworld' && Math.abs(c[0] - p.x) < MC.VE && Math.abs(c[1] - p.z) < MC.VE) mcPone(p, 'safe', c[0], c[1], k) }) }
+}
 // uno por vez: cada jugador mira a su alrededor cada cinco segundos
 ServerEvents.tick(event => {
   var s = event.server, t = s.getTickCount(); if (!VD.r || VD.C || VD.falta) return
+  if (Object.keys(MC.casas).length) try { mcCasas(s) } catch (e) { MC.casas = {}; if (!MC.queja2) { MC.queja2 = 1; console.error('mapa, edificio limpio: ' + e + ' ' + (e.stack || '')) } }
   if (t % 100 == 53) { MC.pend = []; s.players.forEach(p => { MC.pend.push(p) }) }
   if (!MC.pend.length) return
   try { mcMira(s, MC.pend.shift()) } catch (e) { if (!MC.queja) { MC.queja = 1; console.error('mapa, lo que cambió: ' + e + ' ' + (e.stack || '')) } }
 })
-ServerEvents.loaded(event => { MC.masa = null; MC.muertes = {}; MC.pend = [] })
+ServerEvents.loaded(event => { MC.masa = null; MC.muertes = {}; MC.casas = {}; MC.pend = [] })

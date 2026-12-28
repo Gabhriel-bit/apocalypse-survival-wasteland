@@ -1,2 +1,11 @@
 # sirene de tornado
 pack/resourcepacks/Apocalypse Survival - World/assets/weather2/models/block/tornado_siren.json
+# gota, cortina de água, floco e respingo da chuva
+pack/resourcepacks/Apocalypse Survival - World/assets/coroutil/textures/particles/downfall3.png
+pack/resourcepacks/Apocalypse Survival - World/assets/coroutil/textures/particles/rain_white.png
+pack/resourcepacks/Apocalypse Survival - World/assets/coroutil/textures/particles/snow.png
+pack/resourcepacks/Apocalypse Survival - World/assets/coroutil/textures/particles/snow2.png
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/particle/splash_0.png
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/particle/splash_1.png
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/particle/splash_2.png
+pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/particle/splash_3.png

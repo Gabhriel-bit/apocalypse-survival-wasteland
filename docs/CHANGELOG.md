@@ -62,6 +62,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   novo (#180).
 - Larkin e os lugares marcados no mapa não aparecem mais engolidos por crateras. Só em terreno novo (#184).
 - Os nomes das ruas e dos prédios de Larkin não se cobrem mais no mapa de papel, e as abas não tapam o folheto (#177).
+- Quem limpa um prédio infestado com o mapa de papel no bolso ganha um visto no lugar dele; de perto, a nota diz que aquele já está limpo.
 - Sirenes nos postes das cidades avisam quando um tornado se forma por perto. Só em terreno novo (#124).
 - A mina No. 9 agora é um lugar de verdade, com torre, superfície e seis níveis embaixo da terra. Em mundos já explorados, só
   aparece onde ninguém passou (#140).
@@ -220,6 +221,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   ler o barulho e a luz no cinto (#284).
 
 ### Correções
+- Com duas camas encostadas, quem se muda pra Larkin não fica mais de pé à noite ao lado da sua: deita, mesmo com o jogador olhando.
 - Fabricar um palé e desmontar dava madeira e ferro sem fim. Agora ele custa 4 tábuas e 4 pepitas de ferro. Os palés dos prédios
   continuam rendendo o mesmo.
 - Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
