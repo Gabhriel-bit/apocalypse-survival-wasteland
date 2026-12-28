@@ -3,12 +3,13 @@
 // El servidor (personas.js) manda quién es y qué hace dentro del nombre: el campo `insertion` del estilo dice "persona:<id>:<pose>".
 // Archivos: cine/p_<id>.json, cine/p_anims.json (poses de todos) y textures/cine/p_<id>.png.
 // FPS: las poses quietas avanzan a 8 cuadros por segundo; las de VIVA mueven las manos y van a los 20 de CINE3D.
+// ANDAR: caminando, 40. El cuerpo avanza en cada cuadro del juego: con 20 el pie apoyado vibraba 4 cm contra el piso
 // CAMBIO: milisegundos para pasar de una pose a otra. PASO: cada cuánto se rearma el cuerpo en ese rato (armarlo cuesta, por eso no es cada cuadro)
-global.PERSM = { an: null, uso: {}, erro: false, cuello: {}, FPS: 8, QUIETA: { sleep: 1, hide: 1, come: 1, cose: 1, cabecea: 1, silencio: 1, asoma: 1, cierra: 1 }, VIVA: { walk: 1, talk: 1, work: 1, come: 1, cose: 1, cabecea: 1, silencio: 1, asoma: 1, cierra: 1 }, CAMBIO: 350, PASO: 33, va: {}, falla: {} }
+global.PERSM = { an: null, uso: {}, erro: false, cuello: {}, FPS: 8, QUIETA: { sleep: 1, hide: 1, come: 1, cose: 1, cabecea: 1, silencio: 1, asoma: 1, cierra: 1 }, ANDAR: 40, VIVA: { walk: 1, talk: 1, work: 1, come: 1, cose: 1, cabecea: 1, silencio: 1, asoma: 1, cierra: 1, anota: 1, otea: 1, calienta_manos: 1 }, CAMBIO: 350, PASO: 33, va: {}, falla: {} }
 
 function pmLe(id) {
   var G = global.CINE3D, M = global.PERSM, n = 'p_' + id, d
-  if (!M.an) M.an = JSON.parse(String(JsonIO.readString('kubejs/assets/kubejs/cine/p_anims.json')))
+  if (!M.an) { M.an = JSON.parse(String(JsonIO.readString('kubejs/assets/kubejs/cine/p_anims.json'))); M.an.anims.walk.cuadros = M.ANDAR }
   if (G.d[n + '_c']) return
   d = JSON.parse(String(JsonIO.readString('kubejs/assets/kubejs/cine/' + n + '.json')))
   d.anims = M.an.anims
@@ -77,7 +78,7 @@ global.persDibuja = (id, anim, t, pose, buf, luz, tapa, giro, baja, quien) => {
   if (a.bucle === false && quien != null) t = pmUnaVez(a, quien, id, anim, ya)
   if (!M.VIVA[anim]) t = Math.floor(t * M.FPS) / M.FPS
   t = t % a.dur; if (t < 0) t += a.dur
-  q = Math.max(1, Math.round(a.dur * global.CINE3D.CUADROS)); i = Math.floor(t / a.dur * q) % q
+  q = Math.max(1, Math.round(a.dur * (a.cuadros || global.CINE3D.CUADROS))); i = Math.floor(t / a.dur * q) % q
   if (esc != 1) pose.scale(esc, esc, esc)
   v = quien == null ? null : pmCambia(quien, id, anim, t, ya); libre = M.QUIETA[anim] ? 0 : 1
   if (v) { pmArma(v, id, ya); libre = v.libre + (libre - v.libre) * pmParte(v, ya); J.MC.getInstance().getItemRenderer().renderQuadList(pose, buf.getBuffer(c3Tipo('p_' + id)), v.lista, J.Vazio, luz, tapa) }
