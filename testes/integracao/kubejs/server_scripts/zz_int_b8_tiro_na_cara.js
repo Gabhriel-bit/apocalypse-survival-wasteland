@@ -56,19 +56,25 @@ intSuite('tiro_na_cara', c => {
       c.ok(q[0] + ': na barriga é corpo e machuca', corpo > 0, corpo); c.ok(q[0] + ': na cara é cabeça', cara > corpo * 1.35, (cara / corpo).toFixed(2))
     }])
   })
-  // andando na direção dele, à altura da cara
+  // andando na direção dele, à altura da cara. Os dois tiros na barriga do final são a medida: o mesmo tipo pode nascer
+  // com outra armadura, e aí o que ficou parado não serve de comparação. Vale o maior dos dois, porque andando um pode errar
   ;['minecraft:zombie_villager', 'rottencreatures:frostbitten', 'mutantszombies:spitter', 'mutantszombies:zombie_brute', 'mutantszombies:mutant_brute'].forEach(id => {
-    var a = { cara: [], passo: [] }, alto = ITC_LISTA.filter(q => q[0] == id)[0]
+    var a = { cara: [], passo: [], corpo: [] }, alto = ITC_LISTA.filter(q => q[0] == id)[0]
     passos.push([1, () => { c.v.e = itcNasce(c, id, X, Y, Z + 11, true) }])
     passos.push([4, () => { itcPrepara(c.v.e, a); c.v.e.getNavigation().moveTo(X + 0.5, Y, Z - 2, 1) }])
     for (var k = 0; k < 6; k++) {
       passos.push([5, () => { var e = c.v.e; e.setHealth(e.getMaxHealth()); c.v.antes = Number(e.getHealth()); c.v.z = Number(e.getZ()); itcTira(P(), e, alto[1], alto[2]) }])
       passos.push([4, () => { a.cara.push(c.v.antes - Number(c.v.e.getHealth())); a.passo.push(Math.abs(c.v.z - Number(c.v.e.getZ())) * 5) }])
     }
+    for (var j = 0; j < 2; j++) {
+      passos.push([5, () => { var e = c.v.e; e.setHealth(e.getMaxHealth()); c.v.antes = Number(e.getHealth()); itcTira(P(), e, Number(e.getBbHeight()) * 0.4) }])
+      passos.push([4, () => { a.corpo.push(c.v.antes - Number(c.v.e.getHealth())) }])
+    }
     passos.push([0, () => {
-      var corpo = Math.min.apply(null, ITC.r[id].corpo), n = a.cara.filter(d => d > corpo * 1.35).length
+      var corpo = Math.max.apply(null, a.corpo), arm = Number(c.v.e.getAttributeValue(ITC.At.ARMOR)), n = a.cara.filter(d => d > corpo * 1.35).length
       c.v.e.discard()
-      console.info('[TIRO] andando ' + id + ': ' + n + ' de 6 na cabeça, danos ' + a.cara.map(d => d.toFixed(2)).join(' ') + ', m/s ' + a.passo.map(d => d.toFixed(1)).join(' '))
+      console.info('[TIRO] andando ' + id + ': ' + n + ' de 6 na cabeça, danos ' + a.cara.map(d => d.toFixed(2)).join(' ') + ', corpo ' + a.corpo.map(d => d.toFixed(2)).join(' ') + ', armadura ' + arm.toFixed(1) + ' (parado ' + ITC.r[id].arm.toFixed(1) + '), m/s ' + a.passo.map(d => d.toFixed(1)).join(' '))
+      c.ok(id + ' andando: na barriga é corpo e machuca', corpo > 0, corpo)
       c.ok(id + ' andando: 4 ou mais de 6 na cabeça', n >= 4, n)
     }])
   })
