@@ -54,9 +54,13 @@ intSuite('agarre', c => [
     c.ok('o zumbi sai empurrado', d > 0.95 && d < 1.2, d); c.ok('e fica tonto', c.v.z.hasEffect('minecraft:slowness')); AGA.azar = () => 0; c.v.z.doHurtTarget(c.v.a); c.ok('20 s sem outro agarrão', !global.agaDe(c.v.a)); AGA.azar = () => 1
   }],
   // ---- mordida
-  [25, () => { c.ok('agarra de novo', igaPega(c, c.v.a)); c.v.h = Number(c.v.a.getHealth()) }],
+  [25, () => {
+    // o mesmo golpe, com e sem a mordida: só o golpe comum empurra
+    var emp = m => { var a = c.v.a, v; igaPronto(a); a.setDeltaMovement(new AGA_Vec(0, 0, 0)); AGA.morde = m; try { a.attack(a.damageSources().mobAttack(c.v.z), 1) } finally { AGA.morde = false }; v = a.getDeltaMovement(); a.setDeltaMovement(new AGA_Vec(0, 0, 0)); return Math.abs(Number(v.x())) + Math.abs(Number(v.z())) }
+    AGA.azar = () => 1; var solto = emp(false); c.v.empurra = emp(true); c.ok('um golpe comum empurra', solto > 0.05, solto)
+    c.ok('agarra de novo', igaPega(c, c.v.a)); c.v.h = Number(c.v.a.getHealth()) }],
   [58, () => { c.igual('até os 3 s não há dano', c.v.a.getHealth(), c.v.h) }],
-  [10, () => { var q = c.v.h - Number(c.v.a.getHealth()); c.ok('perdeu: mordida', q >= 5 && q <= 9.1, q + ' de vida, dificuldade ' + c.level.getDifficulty()); c.v.h = Number(c.v.a.getHealth()) }],
+  [10, () => { var q = c.v.h - Number(c.v.a.getHealth()); c.ok('perdeu: mordida', q >= 5 && q <= 9.1, q + ' de vida, dificuldade ' + c.level.getDifficulty()); c.ok('a mordida não o joga para trás', c.v.empurra !== undefined && c.v.empurra < 0.01, c.v.empurra); c.v.h = Number(c.v.a.getHealth()) }],
   [16, () => { igaLivre(c, c.v.a, 'mordido'); c.ok('morde uma vez só', Number(c.v.a.getHealth()) >= c.v.h - 0.01, c.v.a.getHealth()) }],
   // ---- manter a tecla
   [5, () => { igaPega(c, c.v.a); AGR.tecla(AGA.de[agaU(c.v.a)], true, AGA.tick); AGA.azar = () => 0.5 }],

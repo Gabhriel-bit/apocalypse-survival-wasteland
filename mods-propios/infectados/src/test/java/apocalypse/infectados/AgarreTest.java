@@ -38,5 +38,17 @@ class AgarreTest {
         for (int t = 0; t <= 24; t++) { p.pon(Datos.CLIPS.get("muerde"), Math.min(.9999f, t / 24f)); p.resuelve(per.junta, per.rigida); p.punto(c, per.junta, c, s); z[t] = s[2]; }
         float max = 0; for (float v : z) max = Math.max(max, v); assertTrue(z[5] > max - .03f, "a los 5 ticks " + z[5] + " de " + max); assertTrue(z[0] < max - .1f, "sale desde atras " + z[0] + " de " + max);
     }
+    /** En primera persona el ojo del agarrado esta a .68 de los pies del zombi (AGR.DIST): la cara queda siempre a mas de .30, y se mueve sin saltos. */
+    @Test void laCaraNoEntraEnLaCamara() {
+        Pose p = new Pose(); int c = Datos.h("head"), o = c * 12; float cerca = 9, lejos = 0, salto = 0;
+        for (int n : new int[]{0, 17}) for (String clip : new String[]{"agarra", "muerde", "suelta"}) { Datos.Persona per = Datos.personas[Quien.PRIMERA + n]; Datos.Clip k = Datos.CLIPS.get(clip); int cu = (int) (k.segundos * 80); float ant = Float.NaN;
+            for (int t = 0; t < cu; t++) {
+                p.pon(k, t / (float) cu); p.resuelve(per.junta, per.rigida); Toma.aparta(p, per, .38f, 1); float z = -9; float[] j = per.junta;
+                for (int i = 0; i < 4; i++) z = Math.max(z, p.m[o + 8] * (j[c * 3] + (i < 2 ? -.24f : .24f)) + p.m[o + 9] * (j[c * 3 + 1] + (i % 2) * .47f) + p.m[o + 10] * (j[c * 3 + 2] + .27f) + p.m[o + 11]);
+                cerca = Math.min(cerca, .68f - z); lejos = Math.max(lejos, .68f - z); if (t > 0) salto = Math.max(salto, Math.abs(z - ant)); ant = z;
+            } }
+        System.out.println("cara a la camara: de " + cerca + " a " + lejos + " m, mayor paso " + salto); assertTrue(cerca > .30f, "cerca " + cerca); assertTrue(salto < .06f, "salto " + salto);
+        for (float z = -1; z < 2; z += .01f) assertTrue(Toma.atras(z + .01f, .38f) >= Toma.atras(z, .38f) - 1e-6f && z - Toma.atras(z, .38f) <= z + 1e-6f);
+    }
     @Test void siElAvisoNoLlegaTerminaSolo() { Toma t = new Toma(10); assertFalse(t.acabo(75)); assertTrue(t.acabo(10 + Toma.ESPERA + Toma.SALE)); t = new Toma(10); t.pasa("muerde", 70); t.pasa("mordido", 85); assertEquals(1, t.peso(93), 1e-6); assertTrue(t.acabo(94.1 + Toma.SALE)); }
 }

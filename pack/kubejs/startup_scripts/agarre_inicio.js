@@ -21,7 +21,7 @@ if (Platform.isClientEnvironment()) {
     i.leftImpulse = 0; i.forwardImpulse = 0; i.jumping = false; i.shiftKeyDown = false; i.up = false; i.down = false; i.left = false; i.right = false
   })
   agcOuve('net.minecraftforge.client.event.ViewportEvent$ComputeCameraAngles', (e, yo) => {
-    if (!global.AGC.op.camera || !global.AGC.op.scene) return
+    if (!global.AGC.op.camera || !global.AGC.op.scene || e.getCamera().getEntity() != Client.player) return
     var c = global.agcCamara(yo.t + Number(e.getPartialTick()), yo.muerde)
     e.setPitch(Number(e.getPitch()) + c.cabeceo); e.setRoll(Number(e.getRoll()) + c.vuelco)
   })
@@ -52,6 +52,8 @@ if (Platform.isClientEnvironment()) {
     if (agcGuardada) Object.keys(global.AGC.op).forEach(n => { if (agcGuardada[n] != null) global.AGC.op[n] = String(agcGuardada[n]) == 'true' })
   } catch (e) { console.warn('agarre: opciones ilegibles, uso las normales') }
 }
+// la mordida no lo empuja: sigue agarrado hasta que el zombi lo suelta
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingKnockBackEvent', event => { if (global.AGA && global.AGA.morde == true) event.setCanceled(true) })
 // el agarrado no dispara ni pega con el arma, en el servidor y en su pantalla
 if (Platform.isLoaded('tacz')) ['GunShootEvent', 'GunFireEvent', 'GunMeleeEvent'].forEach(n => ForgeEvents.onEvent('com.tacz.guns.api.event.common.' + n, event => {
   try {

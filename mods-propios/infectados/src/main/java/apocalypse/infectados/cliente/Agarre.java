@@ -1,5 +1,7 @@
 package apocalypse.infectados.cliente;
 
+import apocalypse.infectados.Datos;
+import apocalypse.infectados.Pose;
 import apocalypse.infectados.Toma;
 import java.util.Iterator;
 import java.util.Map;
@@ -23,6 +25,11 @@ public final class Agarre {
     /** Sangre en el hombro mordido. Respeta la opcion de sangre del mod. */
     public static void sangra(Entity z, Entity v) { if (!(z instanceof Monster m) || !(v.level() instanceof net.minecraft.client.multiplayer.ClientLevel l)) return; double a = Math.toRadians(((LivingEntity) v).yBodyRot), k = .33 * Vida.de(m).espejo; Cliente.gotas(l, v.position().add(k * Math.cos(a), 1.38, k * Math.sin(a)), new net.minecraft.world.phys.Vec3(-Math.sin(a) * .06, .02, Math.cos(a) * .06), 14); }
     static Toma de(Entity z) { if (TODOS.isEmpty()) return null; Par p = TODOS.get(z); return p == null ? null : p.toma; }
+    /** Si el agarrado soy yo y miro con mis ojos, que la cara no se meta en la camara. */
+    static void aparta(Entity z, Pose p, Datos.Persona per, float esc, float w, float pt) {
+        Par x = TODOS.get(z); Minecraft mc = Minecraft.getInstance(); if (x == null || x.victima != mc.player || mc.getCameraEntity() != mc.player || !mc.options.getCameraType().isFirstPerson()) return;
+        double dx = Mth.lerp(pt, x.victima.xo, x.victima.getX()) - Mth.lerp(pt, z.xo, z.getX()), dz = Mth.lerp(pt, x.victima.zo, x.victima.getZ()) - Mth.lerp(pt, z.zo, z.getZ()); Toma.aparta(p, per, (float) (Math.sqrt(dx * dx + dz * dz) - .30) / esc, w);
+    }
     static void olvida() { TODOS.clear(); }
 
     /** Los dos cuerpos, uno frente al otro. */

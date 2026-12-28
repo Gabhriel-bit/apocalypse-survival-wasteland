@@ -68,7 +68,7 @@ final class RenderInfectado {
         boolean pisa = !suelo && !cae, tumba = !suelo && cae; if (pisa || tumba) p.raiz[1] += (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc; p.resuelve(junta, per.rigida); if (patas) { float[] g = cae ? null : Estado.gesto(e, pt); p.apoya(per.nivel[1], true); p.manos(per, faseP, enc, vue, mue, g == null ? 0 : g[1], g == null ? 1 : g[2]); }
         if (tumba) a.cae(p, per, cual.equals("muere_frente"), tc - (cual.equals("muere_atras") ? .24f : .05f), Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt, vi.corre);
         float cad = ag > 0 ? p.m[7] : 0; if (pisa) a.piernas(p, per, Mth.lerp(pt, e.xo + vi.axA, e.getX() + vi.ax), cy, Mth.lerp(pt, e.zo + vi.azA, e.getZ() + vi.az), Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot) + Vida.mezcla(vi.giraA, vi.gira, pt), esc, pt);
-        if (pisa && ag > 0) Toma.piernas(p, per, ag, cad);
+        if (pisa && ag > 0) { Toma.piernas(p, per, ag, cad); Agarre.aparta(e, p, per, esc, ag, pt); }
         if (pisa && grandes && (per.oficio.equals("_mutante") || gg[0] == 1 && gg[1] > 0)) { p.punos(per, (float) (Mth.lerp(pt, a.pisoA, a.piso) - cy) / esc); } return p;
     }
 

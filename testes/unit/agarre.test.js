@@ -100,7 +100,7 @@ function tela(op) {
     ForgeEvents: { onEvent: (n, f) => { (nat[n.split(/[.$]/).pop()] ||= []).push(f) } }, ClientEvents: { tick: f => { ev.tick = f } }, NetworkEvents: { dataReceived: (_, f) => { ev.dado = f } }, Client: { player: p, screen: null, level: { getEntity: i => i == 1 ? z : i == 2 ? p : null } },
     GJ: { Capa: class { replaceAnimationWithFade(f, a) { clips.push(a && a.n) } }, Acceso: { getPlayerAnimLayer: () => ({ addAnimLayer() {} }) }, Lista: { getAnimation: r => r.n }, RL: class { constructor(a, n) { this.n = n } }, Toca: class { constructor(n) { this.n = n } }, Funde: { standardFadeIn: () => 0 }, Ease: {} } }
   vm.createContext(ctx); vm.runInContext(le('startup_scripts/agarre_inicio.js'), ctx); vm.runInContext(le('client_scripts/agarre_cliente.js'), ctx)
-  return { ctx, C: ctx.global.AGC, p, z, mandou, erros, mod, clips, avisa: a => ev.dado({ data: { getString: () => a, getInt: k => k == 'z' ? 1 : 2 } }), tick: n => { for (let i = 0; i < (n || 1); i++) ev.tick({}) },
+  return { ctx, nat, C: ctx.global.AGC, p, z, mandou, erros, mod, clips, avisa: a => ev.dado({ data: { getString: () => a, getInt: k => k == 'z' ? 1 : 2 } }), tick: n => { for (let i = 0; i < (n || 1); i++) ev.tick({}) },
     anda: pulo => { const i = { forwardImpulse: 1, jumping: pulo, up: true }; nat.MovementInputUpdateEvent.forEach(f => f({ getInput: () => i })); return i } }
 }
 test('agarrado não anda nem pula, e a tecla vai ao servidor só quando muda', () => {
@@ -115,4 +115,12 @@ test('as três opções', () => {
   let t = tela(); t.avisa('ini'); t.tick(60); t.avisa('muerde'); t.tick(4); assert.ok(!t.mod.includes('sangue')); t.tick(); assert.ok(t.mod.includes('sangue'), 'no momento do dano'); assert.deepEqual(t.clips, ['grab_m', 'grab_bite_m']); t.tick(30); assert.equal(t.clips.pop(), null, 'a animação sai')
   t = tela({ blood: false, camera: false, scene: true }); t.avisa('ini'); t.tick(10); t.avisa('muerde'); t.tick(10); assert.ok(!t.mod.includes('sangue')); assert.equal(t.p.yaw, 90, 'a câmera não se mexe')
   t = tela({ blood: true, camera: true, scene: false }); t.avisa('ini'); t.tick(3); assert.deepEqual([t.mod, t.clips], [[], []]); assert.equal(t.anda(true).jumping, false, 'o esforço continua')
+})
+test('a câmera só balança na tela de quem está agarrado, vista pelos seus olhos', () => {
+  const t = tela(), olha = e => { const c = { cabeceo: 0, vuelco: 0 }; t.nat.ComputeCameraAngles.forEach(f => f({ getCamera: () => ({ getEntity: () => e }), getPartialTick: () => 0, getPitch: () => 0, getRoll: () => 0, setPitch: v => { c.cabeceo = v }, setRoll: v => { c.vuelco = v } })); return Math.abs(c.cabeceo) + Math.abs(c.vuelco) }
+  t.avisa('ini'); t.tick(20); assert.ok(olha(t.p) > 0.2); assert.equal(olha({}), 0, 'outra câmera fica quieta'); assert.deepEqual(t.erros, [])
+})
+test('a mordida não empurra o jogador; os outros golpes sim', () => {
+  const t = tela(), golpe = () => { let c = false; t.nat.LivingKnockBackEvent.forEach(f => f({ setCanceled: v => { c = v } })); return c }
+  assert.equal(golpe(), false); t.ctx.global.AGA = { morde: false }; assert.equal(golpe(), false); t.ctx.global.AGA.morde = true; assert.equal(golpe(), true)
 })
