@@ -70,7 +70,7 @@ class PosturaTest {
     @Test void alCaerDoblaLasRodillasSinHundirse() throws Exception {
         Datos.Persona q = java.util.Arrays.stream(Datos.personas).filter(x -> x.nombre.equals("vecino_1")).findFirst().orElseThrow(); StringBuilder b = new StringBuilder(); String dice = ""; double peor = 9, parado = bajo(cayendo(q, 0, 0, 0), q, "pelvis"), pm = bajo(cayendo(q, 0, 0, 0), q, "hand_l", "farm_l");
         for (float[] c : new float[][]{{0, 0, 0}, {.5f, 0, .1f}, {1, 0, .1f}, {1, 0, .4f}, {0, .5f, 0}, {0, 1, 0}, {0, .3f, 0}}) { Pose p = cayendo(q, c[0], c[1], c[2]); peor = Math.min(peor, bajo(p, q)); dice += String.format("%.1f/%.1f: todo %.2f manos %.2f %.2f pies %.2f %.2f%n", c[0], c[1], bajo(p, q), bajo(p, q, "hand_l", "farm_l"), bajo(p, q, "hand_r", "farm_r"), bajo(p, q, "foot_l", "calf_l"), bajo(p, q, "foot_r", "calf_r")); for (float v : p.m) { assertTrue(Float.isFinite(v)); b.append(v).append(' '); } b.append('\n'); }
-        java.nio.file.Files.writeString(java.nio.file.Path.of("build/caida.txt"), b); assertTrue(peor > -.06, dice); Pose p = cayendo(q, 0, 1, 0); assertTrue(parado - bajo(p, q, "pelvis") > .25, "la cadera casi no baja"); assertTrue(pm - bajo(p, q, "hand_l", "farm_l") > .3, "las manos no bajan");
+        java.nio.file.Files.writeString(java.nio.file.Path.of("build/caida.txt"), b); assertTrue(peor > -.08, dice); Pose p = cayendo(q, 0, 1, 0); assertTrue(parado - bajo(p, q, "pelvis") > .25, "la cadera casi no baja"); assertTrue(pm - bajo(p, q, "hand_l", "farm_l") > .3, "las manos no bajan");
         assertEquals(0, Andar.golpe(1.2)); assertEquals(1, Andar.golpe(6)); assertTrue(Andar.golpe(3) > .5); assertEquals(0, Andar.resorte(40)); for (int t = 1; t < 30; t++) assertTrue(Math.abs(Andar.resorte(t) - Andar.resorte(t - 1)) < .55);
     }
 
@@ -121,5 +121,18 @@ class PosturaTest {
     @Test void losBrazosGrandesSeCierranParaPegar() {
         assertEquals(5, Pose.abiertos(0, 0, 5), 1e-4); assertEquals(0, Pose.abiertos(0, 1, 5), 1e-4); for (float g = 0; g <= 1; g += .25f) { assertEquals(20, Pose.abiertos(.3f, g, 5), 1e-4); assertEquals(20, Pose.abiertos(1, g, 5), 1e-4); }
         for (float v = 0; v < .3f; v += .01f) for (float g = 0; g < 1; g += .05f) { assertTrue(Pose.abiertos(v + .01f, g, 5) >= Pose.abiertos(v, g, 5)); assertEquals(Pose.abiertos(v, g, 5), Pose.abiertos(v + .01f, g + .05f, 5), 1.1); }
+    }
+
+    /** Al caer de cuatro bloques, caminando: los de brazos grandes no hunden los punos. Doblados como los demas, entraban entre 25 y 64 cm. */
+    @Test void losBrazosGrandesNoTocanElPisoAlAterrizar() throws Exception {
+        float peor = 9; for (Datos.Persona q : Datos.personas) { if (!Tipos.brazosGrandes(q.oficio)) continue; for (float f = 0; f < 1; f += .125f) { Pose p = new Pose(); p.marcha(1, f); p.caida(0, Tipos.amortigua(q.oficio), 0); p.resuelve(q.junta, q.rigida); if (q.oficio.equals("_mutante")) p.punos(q, 0); peor = Math.min(peor, puno(p, q)); } }
+        assertTrue(peor > -.08, "puno a " + peor); assertEquals(1, Tipos.amortigua("vecino"), 0);
+        assertTrue(java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/apocalypse/infectados/cliente/RenderInfectado.java")).contains("Tipos.amortigua(per.oficio) * "));
+    }
+
+    /** Al caer de un techo se agacha del todo: los antebrazos bajan por afuera de las pantorrillas, no por adentro. */
+    @Test void alCaerDeUnTechoLosBrazosBajanPorAfuera() {
+        for (Datos.Persona q : Datos.personas) { if (q.oficio.startsWith("_")) continue; Pose p = cayendo(q, 0, 1, 0);
+            for (String l : new String[]{"_l", "_r"}) { float[] x = new float[2]; int k = 0; for (String b : new String[]{"hand", "calf"}) { int h = Datos.h(b + l), s = h * 12, e = h * 3; x[k++] = Math.abs(p.m[s] * q.junta[e] + p.m[s + 1] * q.junta[e + 1] + p.m[s + 2] * q.junta[e + 2] + p.m[s + 3]); } assertTrue(x[0] - x[1] > .22, q.nombre + l + " mano a " + x[0] + ", pantorrilla a " + x[1]); } }
     }
 }

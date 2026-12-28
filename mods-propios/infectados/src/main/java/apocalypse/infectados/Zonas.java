@@ -15,7 +15,7 @@ public final class Zonas {
 
     private Zonas() {}
 
-    private static float[] calcula(String clip, Datos.Persona q) { Pose p = new Pose(); p.pon(Datos.CLIPS.get(clip), .25f); if (clip.equals("gatea")) p.raiz[1] += q.alza(clip, 0); p.resuelve(q.junta, q.rigida); return p.m.clone(); }
+    private static float[] calcula(String clip, Datos.Persona q) { Pose p = new Pose(); boolean g = clip.equals("gatea"); if (g) { p.gatea(.25f, 0, 0, 0, 0, 0); p.raiz[1] += q.alza(clip, 0); } else p.pon(Datos.CLIPS.get(clip), .25f); p.resuelve(q.junta, q.rigida); if (g) p.tira(q, .25f, 0, 0, 0, 0); return p.m.clone(); }
 
     /** Devuelve la pieza alcanzada, o -1 si el rayo pasa lejos. Primero justo sobre las cajas; si no toca ninguna, con dos pixeles de margen. */
     public static int busca(Datos.Persona q, int espejo, Vec3 pos, float giro, float escala, int falta, Vec3 origen, Vec3 dir) {
