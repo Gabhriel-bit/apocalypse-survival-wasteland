@@ -237,10 +237,12 @@ function cuVuelve(y) {
   y.malas = 0; y.no = {}; y.va = null; y.puesto = null; v.e.getNavigation().stop(); v.e.setNoGravity(false); v.e.setPos(C.x + 0.5, C.y, C.z + 0.5); y.x = C.x + 0.5; y.y = C.y; y.z = C.z + 0.5
   global.MENTE.anota(y, W, 'encuentra por dónde volver a su lugar', '', 'calma'); return true
 }
+// `freno`: por qué no pudo llegar y desde dónde, para el diario
+function cuFreno(y, q) { y.freno = q + ' en ' + [y.x, y.y, y.z].map(n => n.toFixed(1)).join(','); return 'no' }
 function cuVa(y, s, modo) {
   if (CU.lejos) return 'llego'
   var v = cuV(y), e = v.e, nav = e.getNavigation(), o, x = s.x, z = s.z, h = s.y, d, c, n, p, q, i
-  if (s.sigue) { o = CU.y[s.sigue]; if (!cuOtro(y, s.sigue)) return 'no'; x = o.x; z = o.z; h = o.y } else if (s.e) { x = Number(s.e.x); z = Number(s.e.z); h = Number(s.e.y) }
+  if (s.sigue) { o = CU.y[s.sigue]; if (!cuOtro(y, s.sigue)) return cuFreno(y, 'ya no está'); x = o.x; z = o.z; h = o.y } else if (s.e) { x = Number(s.e.x); z = Number(s.e.z); h = Number(s.e.y) }
   cuLevanta(y, e)
   d = Math.sqrt((y.x - x) * (y.x - x) + (y.z - z) * (y.z - z))
   if (d < (s.gente ? 2.1 : 0.9) && Math.abs(h - y.y) < 1.3) { nav.stop(); y.va = null; return 'llego' }
@@ -249,12 +251,12 @@ function cuVa(y, s, modo) {
   if (q) q.u = CU.n
   if (c && q && !nav.isDone()) {
     p = nav.getPath(); n = p ? Math.min(Number(p.getNextNodeIndex()) + 2, Number(p.getNodeCount()) - 1) : -1
-    if (n >= 0) { p = p.getNodePos(n); i = Math.sqrt(Math.pow(Number(p.getX()) + 0.5 - c.x, 2) + Math.pow(Number(p.getZ()) + 0.5 - c.z, 2)); if (i < Math.min(y.corta > W.t ? 0.7 : y.plan.a.arriesga ? 1.6 : 4, c.d) && !c.tras) { nav.stop(); y.plan.quieto++; y.va = null; return y.plan.quieto > 3 ? 'no' : 'anda' } }
+    if (n >= 0) { p = p.getNodePos(n); i = Math.sqrt(Math.pow(Number(p.getX()) + 0.5 - c.x, 2) + Math.pow(Number(p.getZ()) + 0.5 - c.z, 2)); if (i < Math.min(y.corta > W.t ? 0.7 : y.plan.a.arriesga ? 1.6 : 4, c.d) && !c.tras) { nav.stop(); y.plan.quieto++; y.va = null; return y.plan.quieto > 3 ? cuFreno(y, 'peligro en el camino') : 'anda' } }
   }
   if (q && q.id == s.id && (q.x - y.x) * (q.x - y.x) + (q.z - y.z) * (q.z - y.z) > 0.25) { q.x = y.x; q.z = y.z; q.n = CU.n }
-  if (q && q.id == s.id && CU.n - q.n > 60) { nav.stop(); y.va = null; return 'no' }        // tres segundos sin avanzar: por acá no es
+  if (q && q.id == s.id && CU.n - q.n > 60) { nav.stop(); y.va = null; return cuFreno(y, 'tres segundos sin avanzar') }        // tres segundos sin avanzar: por acá no es
   if (!q || q.id != s.id || nav.isDone() || s.gente && CU.n - q.pedido > 30) {
-    p = nav.createPath(x, h, z, s.gente ? 1 : 0); if (!p || !p.canReach() || modo != 'corre' && cuSalto(p)) { y.va = null; nav.stop(); return 'no' }
+    p = nav.createPath(x, h, z, s.gente ? 1 : 0); if (!p || !p.canReach() || modo != 'corre' && cuSalto(p)) { y.va = null; nav.stop(); return cuFreno(y, !p ? 'sin camino' : p.canReach() ? 'el camino baja un salto' : 'el camino no llega') }
     nav.moveTo(p, modo == 'corre' ? CU.CORRE : CU.ANDA); y.va = { id: s.id, x: q && q.id == s.id ? q.x : y.x, z: q && q.id == s.id ? q.z : y.z, n: q && q.id == s.id ? q.n : CU.n, pedido: CU.n, u: CU.n }
   }
   return 'anda'

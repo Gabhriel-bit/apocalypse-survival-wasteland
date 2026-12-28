@@ -243,3 +243,12 @@ test('con infectados en el patio la noche de la horda, huyen hacia otro techo: m
   }
   assert.ok(fuera < n * 0.5, 'a la calle ' + fuera + ' de ' + n)
 })
+test('en la noche de la horda nadie se esconde quieto a cielo abierto si hay un techo cerca, aunque el infectado solo se oiga', () => {
+  let n = 0, fuera = 0
+  for (let s = 1; s <= 8; s++) {
+    const M = arma('parada_real', s), Y = M.CU.y; M.jugador(-130, 73, 740); M.S.t = 48000 + 11000; corre(M, 1800); M.PS.fingeHorda = true; M.S.t = 48000 + 17500; const z = M.zombi(-163.5, 73, 734.5); z.nav.moveTo = () => {}
+    ;['odell', 'toby'].forEach((id, i) => { const e = M.PS.vivos[id].e; M.G.cuLevanta(Y[id], e); Y[id].plan = null; Y[id].pausa = 0; e.nav.stop(); e.setPos(-153.5 + i, 73, 734.5); Y[id].alerta = { t: M.CU.T, ya: {}, esc: 0 }; e.hasLineOfSight = o => o !== z })
+    corre(M, 300); corre(M, 600, () => { for (const id of ['odell', 'toby']) { n++; if (M.G.LUGAR.cielo(Y[id].casa, Y[id].x, Y[id].y, Y[id].z)) fuera++ } }); assert.deepEqual(M.H.errores || [], [])
+  }
+  assert.ok(fuera < n * 0.1, 'a cielo abierto ' + fuera + ' de ' + n)
+})

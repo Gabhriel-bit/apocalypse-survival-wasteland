@@ -110,12 +110,14 @@ MN.decide = (y, w) => {
   return l[i]
 }
 // con peligro: cada una una sola vez por susto; las que no se pueden hacer (no hay puerta, está del otro lado) no se ofrecen
-MN.decideAnte = (y, w, c) => {
+// en la noche de la horda no se esconde ni se planta a cielo abierto: primero un techo, y si no hay ninguno que sirva, donde pueda
+MN.decideAnte = (y, w, c) => w.horda && mnAnte(y, w, c, true) || mnAnte(y, w, c, false)
+function mnAnte(y, w, c, techo) {
   var m = null
   MN.ante.forEach(a => {
     if (y.alerta.ya[a.id] || a.si && !a.si(y, w, c)) return
     var p = (y.m.ante || {})[a.id], s, nota = (p === undefined ? 1 : p) * a.nota(y, w, c) * mnEntre(0.85, 1.15); if (nota <= 0) return
-    s = mnSitio(y, w, a.pasos[0]); if (s && (!m || nota > m.nota)) m = { a: a, s: s, nota: nota, por: c ? c.como == 've' ? 'lo ve' : 'lo oye' : 'por si acaso' }
+    s = mnSitio(y, w, a.pasos[0], null, techo && !a.pasos[0].lejos); if (s && (!m || nota > m.nota)) m = { a: a, s: s, nota: nota, por: c ? c.como == 've' ? 'lo ve' : 'lo oye' : 'por si acaso' }
   })
   return m
 }
@@ -227,7 +229,7 @@ MN.vive = (y, w, dt) => {
       y.no[p.s.id] = w.t + (y.alerta ? 60 : p.s.gente ? 300 : 6000)          // una persona se mueve: enseguida se puede volver a intentar
       if (y.alerta) { if (c && c.d < 6) y.corta = w.t + 80; else y.no['*' + p.s.tipo] = w.t + 200 }          // acorralada: la próxima vez pasa por al lado
       else if (y.fallo && y.fallo.tipo == p.s.tipo && w.t - y.fallo.t < 6000) y.no['*' + p.s.tipo] = w.t + 6000; y.fallo = { tipo: p.s.tipo, t: w.t }      // dos del mismo tipo: por ahora no va a ninguno
-      MN.anota(y, w, 'no puede llegar (' + p.s.id + ') y cambia de idea', '', 'traba'); MN.suelta(y, w); if (y.alerta) delete y.alerta.ya.huir; y.pausa = w.t + (y.corta > w.t ? 0 : 20); return
+      MN.anota(y, w, 'no puede llegar (' + p.s.id + ') y cambia de idea', y.freno || '', 'traba'); MN.suelta(y, w); if (y.alerta) delete y.alerta.ya.huir; y.pausa = w.t + (y.corta > w.t ? 0 : 20); return
     }
     if (r != 'llego') { w.pose(y, 'walk'); return }
     p.llego = true; p.hasta = w.t + (p.paso.dura ? mnEntre(p.paso.dura[0], p.paso.dura[1]) : 0); if (p.paso.hace) w.hace(y, p.paso.hace, p.s); if (y.plan !== p) return
