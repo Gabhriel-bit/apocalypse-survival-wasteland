@@ -13,7 +13,7 @@ function mundo() {
     EntityEvents: pega('E'), ItemEvents: pega('I'), ServerEvents: pega('S'), PlayerEvents: pega('P'), BlockEvents: pega('B'), LevelEvents: pega('L') }
   b.global = b; vm.createContext(b); ['personas_mente.js', 'personas.js'].filter(f => fs.existsSync(path.join(D, f))).forEach(f => vm.runInContext(lee(path.join(D, f)), b, { filename: f })); const PS = b.PERS; ctxDe.set(PS, b)
   let n = 1000; const jug = [], nivel = { dimension: 'minecraft:overworld', getEntitiesWithin: () => ({ size: () => 0 }), getDayTime: () => 3000, isRaining: () => false, hasChunk: () => false }
-  const server = { getTickCount: () => n, overworld: () => nivel, players: jug, persistentData: { getString: () => '', putString() {} } }
+  const server = { getTickCount: () => n, runCommandSilent() {}, overworld: () => nivel, players: jug, persistentData: { getString: () => '', putString() {} } }
   const d2 = (a, c) => (a.x - c.x) ** 2 + (a.y - c.y) ** 2 + (a.z - c.z) ** 2
   const jugador = (u, x, z, ve = true) => { const p = { uuid: u, x, y: 64, z, server, level: nivel, username: u, isSpectator: () => false, isPlayer: () => true, isAlive: () => true, isCrouching: () => false, hasLineOfSight: () => ve, distanceToEntitySqr: e => d2(p, e), displayClientMessage: t => chat.push([u, t.k]) }; jug.push(p); return p }
   const persona = (id, extra, yaw = 0) => {

@@ -225,7 +225,15 @@ function hwBarre(server) {
 }
 
 // ---------- dónde queda cada marca y cada persona dentro del lugar ----------
-function hwBase(server, id) { if (HW.base[id] === undefined) { var t = hwLee(server, 'b:' + id); HW.base[id] = t == '' ? null : JSON.parse(t) } return HW.base[id] }
+// en un mundo de antes, quien quedó en el marcador de afuera y ahora tiene su punto adentro del lote se vuelve a ubicar
+function hwBase(server, id) {
+  if (HW.base[id] === undefined) {
+    var t = hwLee(server, 'b:' + id), b = t == '' ? null : JSON.parse(t)
+    if (b && b['@lote']) hwDelLugar(id).forEach(o => { if (o[0].charAt(0) == 'p' && o[1].en && b[o[0]] && Number(b[o[0]][3]) == 2) delete b[o[0]] })
+    HW.base[id] = b
+  }
+  return HW.base[id]
+}
 function hwDelLugar(id) {
   var r = [], k
   for (k in HWM.marcas) if (HWM.marcas[k].lugar == id) r.push(['m:' + k, HWM.marcas[k]])

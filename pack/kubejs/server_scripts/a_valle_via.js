@@ -2,7 +2,9 @@
 // El ferrocarril fuera de Larkin: sale por una punta de la vía del pueblo y llega al borde de Vandermark. Un riel en diagonal se ve en zigzag, así que va en tramos rectos con esquinas cortadas a 45. Puro.
 var VV_PASO = 64, VV_CORTE = 24, VV_X = [32, 38]                 // dónde están las dos vías dentro de la pieza de 48 de arte-edificios; afuera sigue la primera
 // g: la grilla del valle; punta: donde termina la vía del pueblo; a: [x, z] donde la vía sale de la ciudad, derecho desde la punta; s: 1 hacia el sur, -1 hacia el norte; meta: [x, z]; fin(puntos) o fin(null) si no hay paso
-function vlViaP(C, g, punta, a, s, meta, cam, fin) {
+// tapado(x0, z0, x1, z1): ¿hay un edificio fijo en ese tramo?; cruza: puede pasar por la ciudad, que cuesta como VV_CIUDAD casillas de campo. Sin eso no entra en ninguna
+var VV_CIUDAD = 12
+function vlViaP(C, g, punta, a, s, meta, cam, fin, tapado, cruza) {
   var X = i => a[0] + i * VV_PASO, Z = j => a[1] + j * VV_PASO, nx = Math.ceil(2 * -g.x0 / VV_PASO) + 2, i0 = Math.ceil((g.x0 + 160 - a[0]) / VV_PASO), i1 = Math.floor((-g.x0 - 160 - a[0]) / VV_PASO), j0 = Math.ceil((g.z0 + 160 - a[1]) / VV_PASO), j1 = Math.floor((-g.z0 - 160 - a[1]) / VV_PASO)
   var D = [[1, 0], [-1, 0], [0, 1], [0, -1]], G = {}, de = {}, ya = {}, q = [], ruta = {}, llega = null, en = (i, j) => vlIndice(g, X(i), Z(j)), clave = (i, j, d) => ((j - j0) * nx + (i - i0)) * 4 + d
   cam.forEach(c => { c.p.forEach(p => { ruta[Math.round((p[0] - a[0]) / VV_PASO) + ',' + Math.round((p[1] - a[1]) / VV_PASO)] = 1 }) })
@@ -18,9 +20,9 @@ function vlViaP(C, g, punta, a, s, meta, cam, fin) {
       if (vlDist([X(i), Z(j)], meta) < 900 && !g.agua[en(i, j)] && g.ciudad[vlIndice(g, X(i) + D[d][0] * VV_PASO, Z(j) + D[d][1] * VV_PASO)]) { llega = [i, j, d]; return true }
       for (t = 0; t < 4; t++) {
         if ((t ^ 1) == d) continue                                 // un tren no da la vuelta en el lugar
-        var I = i + D[t][0], J = j + D[t][1], e, w, k; if (I < i0 || I > i1 || J < j0 || J > j1) continue
-        e = en(I, J); if (g.ciudad[e] || g.ciudad[vlIndice(g, (X(i) + X(I)) / 2, (Z(j) + Z(J)) / 2)]) continue
-        w = G[c] + 1 + (g.agua[e] ? 5 : 0) + (ruta[I + ',' + J] ? 1.2 : 0) + (t != d ? 3 : 0) + Math.abs(g.alto[e] - g.alto[en(i, j)]) * 0.15; k = clave(I, J, t)
+        var I = i + D[t][0], J = j + D[t][1], e, w, k, ci; if (I < i0 || I > i1 || J < j0 || J > j1) continue
+        e = en(I, J); ci = g.ciudad[e] || g.ciudad[vlIndice(g, (X(i) + X(I)) / 2, (Z(j) + Z(J)) / 2)]; if ((ci && !cruza) || (tapado && (tapado(X(i), Z(j), X(I), Z(J)) || (t != d && tapado(X(i) - D[d][0] * VV_CORTE, Z(j) - D[d][1] * VV_CORTE, X(i) + D[t][0] * VV_CORTE, Z(j) + D[t][1] * VV_CORTE))))) continue      // en la curva, todo el cuadro que corta
+        w = G[c] + 1 + (ci ? VV_CIUDAD : 0) + (g.agua[e] ? 5 : 0) + (ruta[I + ',' + J] ? 1.2 : 0) + (t != d ? 3 : 0) + Math.abs(g.alto[e] - g.alto[en(i, j)]) * 0.15; k = clave(I, J, t)
         if (!ya[k] && (G[k] === undefined || w < G[k])) { G[k] = w; de[k] = [i, j, d]; mete([w + falta(I, J), I, J, t]) }
       }
     }

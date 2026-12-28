@@ -18,7 +18,7 @@ const IGUAIS = new Set([
   'Extras', 'Normal', '☣ Apocalypse Survival', 'Apocalypse Survival', 'Round Assembler', 'Ammo Refill: ', 'Ammo Refill Card', 'Ammo Refill Card (interface)', 'Monitoring Tower', 'Laboratory Zero', 'Project Lazarus', '9 · Project Lazarus',
   'Blueprints', 'Blueprint: Monitoring Tower', 'ExtendedAE', 'Fluix', 'Dragonfly', 'IMS', 'Ranger', 'Claymores', '§7Weaponized Infantry-Tracking Heavy Extermination', '§7Weaponized Infantry-Tracking Heavy Extermination Rig.', '.22 Winchester Magnum', "Daffa's Phone Battery",
   // a mesma palavra no outro idioma
-  'Buses', 'Cables', 'Jetpack', 'Interface', 'Circuit Slicer', 'Capacitor', 'Elite', 'Laser', 'Hotel', 'Radio', 'HOSPITAL', 'DIESEL', 'METAL', 'NADINE: Oh.',
+  'Buses', 'Cables', 'Jetpack', 'Interface', 'Circuit Slicer', 'Capacitor', 'Elite', 'Laser', 'Hotel', 'Radio', 'HOSPITAL', 'DIESEL', 'METAL', 'NADINE: Oh.', 'TOBY: No.', 'REESE: Terrible.', 'ABEL: No.', 'NORA: No.', 'RENNER: No.', 'PRIYA: No.', 'PRIYA: Sam.', 'ODELL: ...Honk.', 'TRAN: ...',
   // pessoas, lugares e indicativos da história; placas pintadas no cenário
   'LARKIN RELAY', 'HARROW BASIN', '1st Cordon', '2nd Cordon', 'Ashe & Son', 'Tamarack Field', 'C Block', 'Camp Ellery', 'Dennis Ashe', 'Carol Dunn', 'Neil Osborne', 'Paul Dunn', 'Pearl, Duchess, Gravy', 'The Seventh Night', 'THE SEVENTH NIGHT',
   '- ODELL', 'DOYLE', 'PINE', 'LABORATORY', 'ZERO', '10:00 VANCE', 'KOVALIK', '- LUND', 'SITE BELOW', 'BASIN GARRISON', 'BASIN RADIO', 'LARKIN', 'C BLOCK', 'WEEMS', 'BASIN STONE', 'BIRCH', 'HOLLOW', 'MEDEVAC 2', 'TAMARACK FIELD', 'HANGAR 1', 'HANGAR 2', 'CINDER GAP',

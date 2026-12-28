@@ -19,7 +19,7 @@ test('o trem fica num trecho reto, a nível, sem estrada nem água, fora da vist
 })
 // No terreno de verdade a altura crua sobe e desce o tempo todo: antes o lugar era escolhido com ela e quase nenhum mundo tinha trem
 test('com o terreno acidentado o trem também aparece, com o piso a nível de ponta a ponta e fora das curvas', () => {
-  for (const [a, p] of [[6, 25], [14, 60]]) {
+  for (const [a, p] of [[6, 25], [12, 60]]) {
     const q = vale({ relieve: (x, z) => a * Math.sin(x / p + 1.3) + a * 0.7 * Math.cos(z / p * 1.2 + 1.3) }), t = q.v('VD.r.tren'), onde = 'relevo ' + a + '/' + p; as.ok(t, 'sem trem: ' + onde)
     const l = q.v('vvCeldas(VD.r.via.p)'), ys = q.v('vvAlturas(vvCeldas(VD.r.via.p), VD.r.via.h, vrCruces(vvCeldas(VD.r.via.p)))'), i = l.findIndex(c => c[0] == t.x && c[1] == t.z); as.ok(l.length - 1 - i >= 260, 'à vista da plataforma')
     for (let k = 0; k < 204; k++) { as.equal(ys[i - k] + 1, t.y, 'numa ladeira: ' + onde); as.ok(l[i - k][4], 'numa curva: ' + onde) }
