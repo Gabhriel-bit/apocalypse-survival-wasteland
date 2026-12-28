@@ -1,5 +1,5 @@
 {
-  "name": "Seus primeiros 10 minutos",
+  "name": "Primeiros 10 minutos",
   "icon": "minecraft:torch",
   "category": "patchouli:empezar",
   "sortnum": 0,
@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Abra o livro de missões$() pelo seu inventário. A primeira te dá 6 pães e 16 tochas só por ler.$(li)3. $(l)Se agache sempre que der.$() Você faz 75% menos barulho, e eles te veem a uma distância 40% menor."
+      "text": "$(li)2. $(l)Abra o livro de missões$() pelo seu inventário. A primeira te dá 6 pães e 16 tochas só por ler.$(li)3. $(l)Se agache sempre que der.$() Você faz 75%% menos barulho, e eles te veem a uma distância 40%% menor."
     },
     {
       "type": "patchouli:text",
@@ -37,7 +37,7 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Pra que serve o entulho",
+      "title": "Usos do entulho",
       "text": "Pra construir. Tampe portas, janelas e buracos com ele. Nenhuma receita usa entulho.$(li)Os blocos pedem picareta. Os montes saem na mão.$(li)Cada tamanho só se junta com os iguais."
     },
     {

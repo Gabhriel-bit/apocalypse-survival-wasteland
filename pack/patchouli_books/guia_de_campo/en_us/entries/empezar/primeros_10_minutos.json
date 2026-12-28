@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Open the quest book$() from your inventory. The first quest gives you 6 loaves of bread and 16 torches just for reading it.$(li)3. $(l)Crouch whenever you can.$() You make 75% less noise, and they see you from 40% less distance."
+      "text": "$(li)2. $(l)Open the quest book$() from your inventory. The first quest gives you 6 loaves of bread and 16 torches just for reading it.$(li)3. $(l)Crouch whenever you can.$() You make 75%% less noise, and they see you from 40%% less distance."
     },
     {
       "type": "patchouli:text",
@@ -50,7 +50,7 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Leather without animals",
+      "title": "Leather from zombies",
       "text": "The Canteen takes 1 iron ingot and 5 leather. Put Rotten Flesh in a furnace: each piece turns into leather in 10 seconds. Zombies drop it, and old fridges often have some."
     },
     {
