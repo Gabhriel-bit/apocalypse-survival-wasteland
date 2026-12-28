@@ -84,5 +84,7 @@
  "block.securitycraft.secret_sign_standing": "Secret Oak Sign",
  "block.securitycraft.secret_sign_wall": "Secret Oak Sign",
  "block.securitycraft.secret_spruce_sign_standing": "Secret Spruce Sign",
- "block.securitycraft.secret_spruce_sign_wall": "Secret Spruce Sign"
+ "block.securitycraft.secret_spruce_sign_wall": "Secret Spruce Sign",
+ "entity.securitycraft.bouncingbetty": "Bouncing Betty",
+ "entity.securitycraft.securitycamera": "Security Camera"
 }

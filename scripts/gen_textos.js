@@ -11,9 +11,18 @@ const PARTE = [[/_jei\.js$/, 'jei'], [/classes/, 'clases'], [/estatisticas/, 'es
 // palabras que en el pack solo aparecen en textos internos en portugues o español
 const OTRA = /\b(das|dos|de|los|las|una|uma|em|con|sem|para|fora|zona|vermelha|negra|areia|cascalho|fundo|profundo|mundo|respuesta|hilo|perfil|plano|valle|nacer|rueda|toca)\b/i
 // textos cortos o armados de a pedazos que ninguna regla general distingue de un dato interno
-const SUELTOS = { 'client_scripts/classes.js': ['%1$s free'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE', 'No FE', ' §8· saves %1$s%%'],
+const SUELTOS = { 'server_scripts/lazaro.js': ['The pustules shield Patient Zero. Kill the %1$s glowing pustules!', 'Patient Zero flies into a rage. Every hit infects you!', '%1$s died'],
+  'server_scripts/drone_wither.js': ['Blocks of Steel %1$s/4', 'Encased Fans %1$s/4'], 'startup_scripts/cinturon.js': ['DAY %1$s', 'TONIGHT', 'HORDE-%1$s'],
+  'client_scripts/classes.js': ['%1$s free'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE', 'No FE', ' §8· saves %1$s%%'],
   'startup_scripts/torre_monitoramento.js': ['AI: §f%1$s', 'AI: §8locked', 'RS: §f%1$s', '%1$s: On', 'north', 'east', 'south', 'west'],
   'server_scripts/classes.js': ['%1$s day', '%1$s days', '%1$s hour', '%1$s hours', '%1$s day and %2$s hour', '%1$s day and %2$s hours', '%1$s days and %2$s hour', '%1$s days and %2$s hours'] }
+// lo que se queda en inglés a propósito: nombres de personas y lugares, y mensajes que solo ve quien arma la historia o el operador
+const PROPIOS = new Set(['Marisol Vega', 'Pete Gorman', 'June Pask', 'Odell Pruitt', 'Toby Pruitt', 'Nadine Haddad', 'Imelda Farrow', 'Stan Kovalik', 'Hal Pickering', 'Walter Deegan', 'Arlo Kessinger', 'Ana Reyes', 'Dot Boyle',
+  'Lonnie Reese', 'Rosa Vitale', 'Renata Sayre', 'Ruth Marsh', 'Caleb Marsh', 'Nora Whitlock', 'Abel Crane', 'Tess Moody', 'Cinder Gap', '9 Mill Street', 'Camp Ellery'])
+const INTERNOS = new Set(['%1$s: no such step %2$s', '%1$s: no such person %2$s', '%1$s: unknown condition %2$s', '%1$s: no such mark %2$s', '%1$s: nobody to hand it to', '%1$s: no such place %2$s', '%1$s: asks for a step that does not exist, %2$s',
+  '%1$s: a decision needs two options or more', '%1$s: depends on a step that does not exist', '%1$s: `alterna` goes in both steps', '%1$s: asks for %2$s, which may never happen', '%1$s: %2$s can die and the step has no way out for that',
+  '%1$s: missing text %2$s', 'mark %1$s: no such place %2$s', 'mark %1$s: missing text %2$s', 'door %1$s: missing text %2$s', 'person %1$s: no such place %2$s', 'search at %1$s', 'old marks', 'standing at %1$s', 'map note at %1$s',
+  'No such place, or the valley is still being worked out', 'No spot yet: go to the place first', 'No such step', 'Story reset'])
 // un archivo que ya trae sus textos en tres idiomas se resuelve solo
 const TRILINGUE = c => /\bes(_es)?['"]?\s*:\s*[\[{'"]/.test(c) && /\bpt(_br)?['"]?\s*:\s*[\[{'"]/.test(c)
 const parteDe = f => PARTE.find(p => p[0].test(f))[1]
@@ -85,7 +94,8 @@ function convierte(codigo, parte, claves, tabla, extra) {
     const limpio = t.replace(/§./g, '').replace(/%\d+\$s/g, ' ').replace(/%%/g, '%').trim(), visible = pantalla ? /[A-Z][a-z]|[a-z]{2,} [a-z]{2,}|^[+-]\d/ : /§|[a-z]{3,},? [a-z]{2,}|[A-Z][a-z]+ [A-Z]/
     if (!/^(On|Off)$/.test(limpio) && (!PALABRA.test(limpio) || TECNICO.test(limpio) || OTRA.test(limpio) || !visible.test(t.replace(/%\d+\$s/g, ' ')) || /[ãõçáéíóúâêô]|[{}_\/\\]|^\w*[a-z][A-Z]\w*$|\w+\.\w+\.\w+|^[A-Z_]+$/.test(limpio))) return
     const cod = (t.match(/^(§.)+/) || [''])[0], q = t.slice(cod.length)       // los colores del principio no hacen otro texto
-    if (k > 0 && limpio.length < 4) return
+    if (/^(?:[\w.$]*[a-z.][A-Z][\w.$]*(?: |$))+$/.test(limpio)) return      // una lista de clases de Java
+    if (k > 0 && limpio.length < 4 || PROPIOS.has(q) || INTERNOS.has(q)) return
     tabla[q] = nombres[q] || clave(q); falta.push(t)      // el nombre de un objeto ya tiene su clave
   })
   sueltos.forEach(q => { tabla[q] = clave(q); falta.push(q) })
@@ -99,7 +109,7 @@ function embudo(c, f) {
   }
   return c
 }
-module.exports = { convierte, parteDe, TRILINGUE, embudo, EMBUDO }
+module.exports = { NO, SUELTOS, PROPIOS, INTERNOS, convierte, parteDe, TRILINGUE, embudo, EMBUDO }
 if (require.main === module) {
   const A = process.argv.slice(2), K = A[0], op = x => A.includes(x), dir = op('--claves') && A[A.indexOf('--claves') + 1], P = {}, T = {}; let faltan = 0, total = 0
   const lee = p => fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {}, previas = lee(path.join(K, 'assets/apocalypse/lang/en_us.json'))

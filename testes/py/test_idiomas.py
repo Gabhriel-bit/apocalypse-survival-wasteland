@@ -150,6 +150,29 @@ class Arquivos(unittest.TestCase):
         # o nome do líquido e o do material entram no lugar do parâmetro
         self.assertEqual(ler('expatternprovider', 'pt_br')['item.expatternprovider.infinity_cell_name'].count('%s'), 1)
 
+    def test_entidades_e_aeronaves(self):
+        """o que aparece na mira e nos avisos de morte: sem o código da entidade, e a aeronave com o mesmo nome do objeto que a coloca"""
+        ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
+        # os mods não dão nome a estas em idioma nenhum: sem isto sai "entity.hordes.zombie_player"
+        sem_nome = """champions:arctic_bullet champions:enkindling_bullet civilian_aviation:basicbomb gunsmithlib:magic_laser gunsmithlib:rangefinder_marker hordes:drowned_player hordes:husk_player
+            hordes:zombie_player immersive_aircraft:bullet immersive_aircraft:tiny_tnt immersiveengineering:explosive immersiveengineering:fluorescent_tube immersiveengineering:skyline_hook lrtactical:effect_grenade
+            lrtactical:explode_grenade lrtactical:smoke_grenade lrtactical:sp_effect_cloud lrtactical:sticky_grenade_entity lrtactical:stun_grenade securitycraft:bouncingbetty securitycraft:securitycamera
+            sophisticatedbackpacks:everlasting_backpack_item tacz:bullet weather2:lightning_bolt""".split()
+        for i in ('en_us', 'es_es', 'pt_br'):
+            with self.subTest(i):
+                self.assertEqual([e for e in sem_nome if not ler(e.split(':')[0], i).get('entity.' + e.replace(':', '.'), '').strip()], [])
+        # o arquivo em espanhol e em português do Civilian Aviation vem todo em inglês
+        ingles = re.compile(r'\b(plane|helicopter|floatplane|gun|bomb|bullet|red|black|blue|green|white|yellow|brown|gray|orange|blank|stripe|police|cow|snail|rusty|silver|butter|coffee|tan|sea|sky)\b', re.I)
+        es, pt, en = (ler('civilian_aviation', i) for i in ('es_es', 'pt_br', 'en_us'))
+        self.assertGreaterEqual(len(es), 184)
+        self.assertEqual(sorted(set(es) ^ set(pt)), [])
+        for i, t in (('es_es', es), ('pt_br', pt), ('en_us', en)):
+            with self.subTest('aeronaves ' + i):
+                if i != 'en_us':
+                    self.assertEqual([k for k, v in t.items() if ingles.search(v)], [])
+                    self.assertEqual(len(set(v for k, v in t.items() if k.startswith('item.'))), sum(k.startswith('item.') for k in t))
+                self.assertEqual([k for k, v in t.items() if k.startswith('entity.') and t.get(k.replace('entity.', 'item.', 1), v) != v], [])
+
     def test_blocos_renomeados(self):
         """nome novo e nome original nos três idiomas, sem dois objetos iguais nem textos com o nome velho"""
         assets = os.path.join(RAIZ, 'pack', 'kubejs', 'assets')
