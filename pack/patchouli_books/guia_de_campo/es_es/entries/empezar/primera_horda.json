@@ -46,12 +46,12 @@
     {
       "type": "patchouli:text",
       "title": "Si juegas con amigos",
-      "text": "Cada jugador atrae una horda, pero cada oleada se achica 25 % por cada amigo que esté cerca. Es más seguro estar juntos. Más en Jugar con otros."
+      "text": "Cada jugador atrae una horda, pero cada oleada se achica 25 %% por cada amigo que esté cerca. Es más seguro estar juntos. Más en Jugar con otros."
     },
     {
       "type": "patchouli:text",
       "title": "La mañana siguiente",
-      "text": "Revisa tus heridas, repara las barricadas y recoge lo que soltaron. Algunos llevan piezas para armas, y unos pocos, un Mutant Core. La próxima llega el día 14 y es más grande: mira Hordas y días."
+      "text": "Revisa tus heridas, repara las barricadas y recoge lo que soltaron. Algunos llevan piezas para armas, y unos pocos, un Núcleo mutante. La próxima llega el día 14 y es más grande: mira Hordas y días."
     }
   ]
 }
