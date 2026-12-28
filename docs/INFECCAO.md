@@ -65,6 +65,19 @@ O visual some ao curar, ao morrer e no espectador.
   infecção, 2,9 ms com um infectado e 6,8 ms com oito; sem shader, 1,2, 1,5 e 3,2 ms.
 - Se algo falhar, o erro sai uma vez no log do KubeJS (`[Apocalypse] infeccao: ...`) e só aquela parte desliga.
 
+## Espirais em primeira pessoa
+
+O The Hordes aplica `hordes:infected` com partículas visíveis, e o jogo solta as espirais de poção na cor do efeito (vermelho
+escuro, `0x440002`). Em primeira pessoa elas nascem na frente da câmera e, com shader, deixam um rastro de quadrados. O script
+tira a infecção da cor que o cliente usa, só para o próprio jogador e só em primeira pessoa:
+
+- os outros efeitos continuam com as espirais deles;
+- em terceira pessoa, e para os outros jogadores, tudo fica como antes;
+- o servidor não muda: o efeito, os tempos e a cura são os mesmos.
+
+O aviso para quem se infecta é o coração da interface (`startup_scripts/coracao_hud.js`), que muda de desenho desde a fase 1, mais o
+som do contágio. A borda da tela só aparece nas fases 3 e 4.
+
 ## Limites conhecidos
 
 - Com armadura completa sobram à vista só os olhos (fases 3 e 4) e o que a armadura deixar aberto.

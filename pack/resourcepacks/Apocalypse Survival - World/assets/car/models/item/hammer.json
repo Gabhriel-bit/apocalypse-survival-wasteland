@@ -1,0 +1,1 @@
+{"credit": "Apocalypse Survival: Wasteland","loader":"forge:separate_transforms","textures":{"particle":"car:item/apoc/hammer"},"base":{"parent":"car:item/apoc/hammer"},"perspectives":{"ground":{"parent":"car:item/apoc/hammer_leve"},"thirdperson_righthand":{"parent":"car:item/apoc/hammer_leve"},"thirdperson_lefthand":{"parent":"car:item/apoc/hammer_leve"}}}

@@ -16,18 +16,20 @@ function vpLote(uso) {
 function vpEmpieza(lv, l, uso) {
   VP.troncos = vpHash(VP_AR.map(a => a + '_log').concat(['mushroom_stem', 'red_mushroom_block', 'brown_mushroom_block', 'bee_nest', 'melon', 'pumpkin', 'bamboo', 'cactus', 'cocoa', 'mossy_cobblestone']))       // la última es la roca suelta de la taiga
   VP.hojas = vpHash(VP_AR.map(a => a + '_leaves').concat(['azalea_leaves', 'flowering_azalea_leaves', 'vine', 'mangrove_propagule'])); VP.nieve = vpHash(['snow', 'moss_carpet'])
-  return { lv: lv, l: l, i: 0, troncos: VP.troncos, n: l[2] * l[3], cola: [], sacados: 0, aire: vrBloque('minecraft:air'), tierra: vrBloque('minecraft:' + (uso == 'parada' ? 'coarse_dirt' : 'grass_block')), mangle: Block.getBlock('minecraft:mangrove_log').hashCode(), raiz: Block.getBlock('minecraft:mangrove_roots').hashCode(), dirt: Block.getBlock('minecraft:dirt').hashCode(), roca: Block.getBlock('minecraft:mossy_cobblestone').hashCode() }
+  return { lv: lv, l: l, i: 0, troncos: VP.troncos, n: l[2] * l[3], cola: [], sacados: 0, aire: vrBloque('minecraft:air'), sigue: vpHash(VP_AR.map(a => a + '_log').concat(['mushroom_stem', 'red_mushroom_block', 'brown_mushroom_block'])), tierra: vrBloque('minecraft:' + (uso == 'parada' ? 'coarse_dirt' : 'grass_block')), mangle: Block.getBlock('minecraft:mangrove_log').hashCode(), raiz: Block.getBlock('minecraft:mangrove_roots').hashCode(), dirt: Block.getBlock('minecraft:dirt').hashCode(), roca: Block.getBlock('minecraft:mossy_cobblestone').hashCode() }
 }
 function vpHoja(st) { return VP.hojas[st.getBlock().hashCode()] === 1 && String(st).indexOf('persistent=true') < 0 }
 // 18: avisa al cliente y no a los vecinos. Lo que quedaba apoyado encima (nieve) se va con el bloque
-// raiz: lo sacado es un mangle, y sus vecinos pueden ser raíces suyas
-function vpSaca(t, x, y, z, raiz) {
+// raiz: lo sacado es un mangle, y sus vecinos pueden ser raíces suyas. tronco: qué madera era, para seguirla afuera del lote; las ramas también se tocan en diagonal
+function vpSaca(t, x, y, z, raiz, tronco) {
   var p = new VR_Pos(x, y, z), a = new VR_Pos(x, y + 1, z), s = t.lv.getBlockState(a)
   t.lv.setBlock(p, t.aire, 18); t.sacados++
   if (VP.nieve[s.getBlock().hashCode()] === 1) t.lv.setBlock(a, t.aire, 18)
-  VP_LADOS.forEach(d => { t.cola.push([x + d[0], y + d[1], z + d[2], raiz]) })
+  VP_LADOS.forEach(d => { t.cola.push([x + d[0], y + d[1], z + d[2], raiz, tronco]) })
+  if (tronco) for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) for (var k = -1; k <= 1; k++) if (Math.abs(i) + Math.abs(j) + Math.abs(k) > 1) t.cola.push([x + i, y + j, z + k, false, tronco, true])
 }
-// una columna del lote, o un vecino de algo sacado. Fuera del lote solo se siguen las hojas de esas mismas copas, para que no queden en el aire.
+// una columna del lote, o un vecino de algo sacado. Fuera del lote se siguen las hojas de esas mismas copas y el resto del mismo tronco, para que no queden en el aire:
+// un árbol nace entre dos chunks, la calle de al lado le borra la parte de abajo al armarse y acá se saca solo la mitad de adentro.
 // Adentro, solo las raíces de mangle: la plaza tiene raíces propias, y se distinguen porque no tocan un mangle sacado
 function vpPaso(t) {
   var l = t.l, q, x, y, z, st, h, b
@@ -36,7 +38,8 @@ function vpPaso(t) {
     if (y < l[4]) return true
     if (x >= l[0] && x < l[0] + l[2] && z >= l[1] && z < l[1] + l[3]) { if (q[3] && t.lv.getBlockState(new VR_Pos(x, y, z)).getBlock().hashCode() == t.raiz) vpSaca(t, x, y, z, true); return true }       // lo demás ya lo mira su columna
     if (x < l[0] - VP.BORDE || z < l[1] - VP.BORDE || x >= l[0] + l[2] + VP.BORDE || z >= l[1] + l[3] + VP.BORDE) return true
-    if (vpHoja(t.lv.getBlockState(new VR_Pos(x, y, z)))) vpSaca(t, x, y, z)
+    st = t.lv.getBlockState(new VR_Pos(x, y, z)); h = st.getBlock().hashCode()
+    if (q[4] && h == q[4]) vpSaca(t, x, y, z, false, h); else if (!q[5] && vpHoja(st)) vpSaca(t, x, y, z)
     return true
   }
   if (t.i >= t.n) return false
@@ -45,7 +48,7 @@ function vpPaso(t) {
     st = t.lv.getBlockState(new VR_Pos(x, y, z)); if (st.isAir()) continue
     h = st.getBlock().hashCode(); b = t.troncos[h] === 1
     if (!b && !vpHoja(st)) continue
-    vpSaca(t, x, y, z, h == t.mangle)
+    vpSaca(t, x, y, z, h == t.mangle, t.sigue[h] === 1 ? h : 0)
     // el árbol cambia la tierra que pisa por la común, y la roca por más roca: vuelve la gruesa, que es la de las marcas de la fila; en la plaza, el pasto
     if (b && y == l[4]) { q = new VR_Pos(x, y - 1, z); h = t.lv.getBlockState(q).getBlock().hashCode(); if (h == t.dirt || h == t.roca) t.lv.setBlock(q, t.tierra, 18) }
   }
