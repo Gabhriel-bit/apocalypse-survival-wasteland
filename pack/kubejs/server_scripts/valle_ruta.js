@@ -138,6 +138,9 @@ function vrSobre(s, lv) {
   ;(VD.r.hallazgos || []).forEach((q, i) => { obra(vhEn(q, 8, 6), 'h' + i, vrPuntos(q, 3, 7, 3, 7, 1, 1), () => vrHallazgo(lv, q), 2) })
   if (VD.r.tren && global.TREM_DE_CARGA) vvVagones(VD.r.tren, global.TREM_DE_CARGA).forEach(w => { var q = [0, 0, w[1], w[2], w[3]]; obra(vhEn(q, 4, w[4] / 2), 't' + w[0], vrPuntos(q, 2, 8, 3, w[4] >> 1, 0, 0), () => vrVagon(lv, w, VD.r.tren.y), 1) })
   if (VD.r.represa) [0, 1].forEach(i => { var r = VD.r.represa, q = [0, 0, r[0], r[1], r[2]]; obra(vhEn(q, i * 48 + 24, 16), 'd' + i, vrPuntos(q, 3, 16, 2, 16, i * 48 + 8, 8), () => vrRepresa(lv, r, i), 2) })
+  // después de las rutas y de lo demás, que cambian el suelo por donde se llega. Mira 24 bloques alrededor del lugar
+  if (VD.r.zonas && VR.lugDe !== VD.r.zonas) { VR.lugDe = VD.r.zonas; VR.lug = veLugares(VD.r.zonas) }
+  if (VD.r.zonas) VR.lug.forEach(l => { var m = [l[1] + l[3] / 2, l[2] + l[4] / 2]; obra(m, 'e' + l[0], [m], () => vrEscalera(lv, l), Math.ceil((Math.max(l[3], l[4]) / 2 + VE.MARGEN) / 16)) })
   if (h.length != n) s.persistentData.putString('apoc_sobre', h.join(';'))
 }
 // un punto cada 'paso' bloques a lo largo del camino
