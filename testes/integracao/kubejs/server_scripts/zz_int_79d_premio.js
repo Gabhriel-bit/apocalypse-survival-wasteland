@@ -13,9 +13,10 @@ intSuite('premio', c => {
     // o nome do lote sai do Lost Cities: vale o que o jogo pôs ali
     return l.filter(m => { var q = ppLote(ppTipo(L, Number(m[1]), Number(m[2])), Number(m[1]), Number(m[2])); if (!q || ya[q.lote]) return false; m.push(q); m[1] = q.x; m[2] = q.z; return ya[q.lote] = true })
   }
-  // quem está em pé no meio do prédio: a primeira coluna coberta com lugar para um corpo
+  // quem está em pé no meio do prédio: a primeira coluna coberta com lugar para um corpo, do andar mais baixo para cima (debaixo pode haver cavernas)
   var dentro = m => {
-    for (var y = 58; y < 110; y++) for (var i = 4; i < m[3] * 16 - 4; i += 3) for (var j = 4; j < m[4] * 16 - 4; j += 3) {
+    var fundo = ppFundo(L, m[1] * 16, m[2] * 16)
+    for (var y = fundo; y < fundo + 50; y++) for (var i = 4; i < m[3] * 16 - 4; i += 3) for (var j = 4; j < m[4] * 16 - 4; j += 3) {
       var x = m[1] * 16 + i, z = m[2] * 16 + j, ar = a => L.getBlockState(new PP_Pos(x, a, z)).isAir()
       if (ar(y) && ar(y + 1) && L.getBlockState(new PP_Pos(x, y - 1, z)).blocksMotion() && ppCoberto(L, x, y, z) && ppOnde(L, [x, y, z], m[5])) return [x, y, z]
     }

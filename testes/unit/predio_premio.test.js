@@ -9,7 +9,7 @@ function mundo(o = {}) {
   const tipo = 'tipo' in o ? o.tipo : (x, z) => x >= 10 && x < 13 && z >= 20 && z < 23 ? 'apocalypse:escuela_' + (x - 10) + '_' + (z - 20) : null
   const s = carrega(['server_scripts/predio_premio.js'], { java: {
     'net.minecraft.core.BlockPos': P, 'net.minecraft.world.level.levelgen.Heightmap$Types': { MOTION_BLOCKING_NO_LEAVES: 'a' },
-    'mcjty.lostsouls.setup.ModSetup': { lostCities: { getLostInfo: () => ({ getChunkInfo: (x, z) => ({ getBuildingType: () => tipo(x, z) }) }) } },
+    'mcjty.lostsouls.setup.ModSetup': { lostCities: { getLostInfo: () => ({ getRealHeight: n => 51 + n * 6, getChunkInfo: (x, z) => ({ getBuildingType: () => tipo(x, z), getCityLevel: () => o.nivel || 2, getNumCellars: () => o.poroes || 0 }) }) } },
     'mcjty.lostsouls.data.LostSoulData': { getSoulData: () => ({ isHaunted: () => o.infestado !== false, getTotalMobs: () => 40, getNumberKilled: () => 'mortos' in o ? o.mortos : 40 }) }
   } })
   const id = (x, y, z) => {
@@ -45,6 +45,11 @@ test('nada antes de limpar, num prédio sem infestação, em outro prédio, na r
 test('sem lugar agora, fica para depois: não se perde', () => {
   const r = mundo({ cheio: true }), p = r.pessoa(170, 340); assert.equal(r.s.ppPremia(p), null)
   const f = mundo({ falha: true }), q = f.pessoa(170, 340); assert.equal(f.s.ppPremia(q), null); assert.equal(f.s.ppPremia(q), null); assert.deepEqual(f.ditos, []); assert.match(f.s.v('PPA.porque.Alguem'), /não ficou no lugar/); assert.match(r.s.v('PPA.porque.Alguem'), /não há onde/)
+})
+test('numa caverna debaixo do prédio não aparece; nos porões sim', () => {
+  // o mesmo lugar, com o prédio 12 blocos acima: tem teto e paredes, mas não é o prédio
+  const r = mundo({ nivel: 4 }); assert.equal(r.s.ppPremia(r.pessoa(170, 340)), null); assert.match(r.s.v('PPA.porque.Alguem'), /caverna/); assert.deepEqual(r.cmds, []); assert.equal(r.s.ppOnde(r.level, [170, 64, 340], { lote: 'escuela', x: 10, z: 20 }), null)
+  const p = mundo({ nivel: 4, poroes: 2 }); assert.ok(p.s.ppPremia(p.pessoa(170, 340)))
 })
 test('nunca ao lado de uma porta', () => { const r = mundo(); for (const [x, z] of [[183, 340], [185, 344], [181, 345]]) assert.equal(r.s.ppServe(r.level, 183, 64, 344), null, x + ',' + z); assert.ok(r.s.ppServe(r.level, 183, 64, 340)) })
 test('os oito lotes existem no pack, não têm baú próprio, e cada um tem a sua tabela', () => {

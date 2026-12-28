@@ -23,6 +23,11 @@ function ppLimpo(level, x, z) {
   var d = Java.loadClass('mcjty.lostsouls.data.LostSoulData').getSoulData(level, x, z, info)
   return d.isHaunted() && Number(d.getTotalMobs()) > 0 && Number(d.getNumberKilled()) >= Number(d.getTotalMobs()) ? q : null
 }
+// o chão do andar mais baixo do prédio, com os porões (a mina tem seis): abaixo disso é caverna, que também tem teto mas não é o prédio
+function ppFundo(level, x, z) {
+  var info = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(level), q = info.getChunkInfo(x >> 4, z >> 4)
+  return Number(info.getRealHeight(q.getCityLevel())) - 6 * Number(q.getNumCellars())
+}
 // debaixo de um teto, com os quatro lados também. Não é o ptDentro do aviso: numa nave grande as paredes ficam longe demais para ele
 function ppCoberto(level, x, y, z) { return [[0, 0]].concat(PP_LADO.map(l => [l[1], l[2]])).every(l => Number(level.getHeight(PP_Alto, x + l[0], z + l[1])) > y + 2) }
 // para que lado olha um baú posto ali, ou null: chão firme, ar em cima, parede atrás e passo livre na frente. Nunca ao lado de uma porta
@@ -43,7 +48,7 @@ function ppOnde(level, c, q) {
   l.sort((a, b) => a[0] - b[0])
   for (k = 0; k < 3; k++) for (i = 0; i < l.length; i++) {              // o andar da pessoa primeiro, depois um degrau acima ou abaixo
     var x = c[0] + l[i][1], y = c[1] + [0, 1, -1][k], z = c[2] + l[i][2], t = ppLote(ppTipo(level, x >> 4, z >> 4), x >> 4, z >> 4)
-    if (!t || t.lote != q.lote || t.x != q.x || t.z != q.z) continue
+    if (!t || t.lote != q.lote || t.x != q.x || t.z != q.z || y < ppFundo(level, x, z)) continue
     var lado = ppServe(level, x, y, z); if (lado) return [x, y, z, lado]
   }
   return null
@@ -61,6 +66,7 @@ function ppPremia(p) {
   var k = String(level.getDimension()) + '|' + q.lote + '|' + q.x + ',' + q.z
   if (!d.contains('premio_predios')) d.put('premio_predios', {})
   if (d.getCompound('premio_predios').contains(k)) return ppPara(p, 'o prédio já deu o seu')
+  if (c[1] < ppFundo(level, c[0], c[2])) return ppPara(p, 'a pessoa está numa caverna debaixo do prédio')
   if (!ppCoberto(level, c[0], c[1], c[2])) return ppPara(p, 'a pessoa não está debaixo de um teto')
   var o = ppOnde(level, c, q); if (!o) return ppPara(p, 'não há onde pôr o baú')
   ppManda(level, 'setblock ' + o[0] + ' ' + o[1] + ' ' + o[2] + ' lootr:lootr_chest[facing=' + o[3] + ']{LootTable:"apocalypse:registro/premio_' + PP_LUGAR[q.lote] + '"}')
