@@ -6,5 +6,7 @@
  "block.sophisticatedstorage.netherite_tank": "Tanque de netherita",
  "block.sophisticatedstorage.tank": "Tanque",
  "wood_name.sophisticatedstorage.crimson": "bordó",
- "wood_name.sophisticatedstorage.warped": "verde"
+ "wood_name.sophisticatedstorage.warped": "verde",
+ "item.sophisticatedstorage.storage_tool": "Llave de boca",
+ "item.sophisticatedstorage.paintbrush": "Brocha de pared"
 }

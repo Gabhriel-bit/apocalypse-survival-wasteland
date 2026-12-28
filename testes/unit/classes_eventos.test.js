@@ -153,7 +153,7 @@ describe('outros bônus', () => {
   test('Light Eater e Camel descontam do jogador o que clsEconomia mandou', () => {
     const p = jogador('miner'), m = {}, comida = { v: 0, getExhaustionLevel: () => comida.v, setExhaustion: v => { comida.v = v } }
     p.getFoodData = () => comida; sede.v = 0
-    s.clsFome(p, m); s.clsSede(p, m); comida.v = 1; sede.v = 2; s.clsFome(p, m); s.clsSede(p, m)
+    s.clsFome(p, m); s.clsSede(p, m, C.SEDE); comida.v = 1; sede.v = 2; s.clsFome(p, m); s.clsSede(p, m, C.SEDE)
     assert.ok(Math.abs(comida.v - 0.8) < 1e-9 && Math.abs(sede.v - 1.6) < 1e-9, comida.v + ' ' + sede.v)
   })
   test('Quiet Steps baixa só os barulhos do dono e não mexe em outro mundo', () => {

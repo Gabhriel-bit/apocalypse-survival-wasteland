@@ -35,6 +35,7 @@
  "apocalypse.map.hand.home": "Home.",
  "apocalypse.map.hand.moved": "They left.",
  "apocalypse.map.hand.body": "My things.",
+ "apocalypse.map.hand.safe": "This one is clear.",
  "apocalypse.map.ui.wait": "Damp. The folds are stuck together.",
  "apocalypse.map.ui.wait2": "%s: put it away. It will open when it is ready.",
  "apocalypse.map.ui.none": "No map yet. Find a paper one and read it.",
