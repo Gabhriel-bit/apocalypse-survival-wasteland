@@ -217,3 +217,8 @@ test('en un mundo de antes, Nadine deja el marcador de afuera y se vuelve a ubic
   assert.ok(lee({ ...g, '@lote': null }, de)['p:nadine:1'], 'sin la escuela no hay dónde'); assert.equal(lee(null, de), null)
   const l = fs.readFileSync(path.join(__dirname, '../../pack/kubejs/server_scripts/historia_lugares.js'), 'utf8'); assert.match(l, /id: 'nadine'.*lugar: 'escuela', en: \[41, 2, 5\]/)
 })
+test('las personas comparten un equipo que no las deja empujarse; al irse, salen de él', () => {
+  const { M } = listo('escuela', 1), S = M.S.server, l = () => M.log.map(q => q[1]).filter(c => /^team /.test(c))
+  assert.deepEqual(l().slice(0, 3), ['team add apoc_people', 'team modify apoc_people collisionRule pushOwnTeam', 'team empty apoc_people']); assert.equal(l().filter(c => /^team join apoc_people /.test(c)).length, Object.keys(M.PS.vivos).length)
+  M.PS.quita(S, 'farrow'); assert.equal(l().filter(c => /^team leave /.test(c)).length, 1)
+})

@@ -160,6 +160,9 @@ function psPose(e, d, pose) {
   e.persistentData.putString('apoc_pose', pose)
   e.setCustomName(Text.of(d.nombre).insertion('persona:' + d.id + ':' + pose)); e.setCustomNameVisible(false)
 }
+// entre ellas no se empujan: una sentada en un paso angosto dejaba a la otra del otro lado, caminando contra ella. A los demás sí los empujan, como siempre
+PS.EQUIPO = 'apoc_people'
+function psEquipo(server) { ['add ' + PS.EQUIPO, 'modify ' + PS.EQUIPO + ' collisionRule pushOwnTeam', 'empty ' + PS.EQUIPO].forEach(q => { server.runCommandSilent('team ' + q) }) }          // pushOwnTeam, al revés de su nombre, es la que NO empuja a los del mismo equipo
 function psNace(server, d, x, y, z) {
   var level = server.overworld(), q = psDe(server, d.id), e = level.createEntity('minecraft:wandering_trader')
   e.setPos(x, y, z)
@@ -169,6 +172,7 @@ function psNace(server, d, x, y, z) {
   e.persistentData.putString('apoc_persona', d.id)
   psPose(e, d, q.herida ? 'hurt' : 'idle')
   PS.creando = true; try { e.spawn() } finally { PS.creando = false }
+  server.runCommandSilent('team join ' + PS.EQUIPO + ' ' + e.uuid)
   // se quedan flotar y huir de los zombis; vender, pasear solo y tomar pociones, no
   // huir, de cualquier monstruo menos de la gente de pie. Si la meta propia no se puede crear, queda la del comerciante
   var evita = null, mente = !!global.CUERPO && !global.CUERPO.apagado && !!global.MENTE.gente[d.id]        // con mente, de qué hacer ante un infectado se ocupa ella; mientras no manda (va con el jugador, está herida), huye sola: psHuye
@@ -181,7 +185,7 @@ function psNace(server, d, x, y, z) {
   return PS.vivos[d.id]
 }
 function psHuye(v, si) { if (!v.evita || v.huye == si) return; v.huye = si; if (si) v.e.goalSelector.addGoal(1, v.evita); else v.e.goalSelector.removeGoal(v.evita) }
-function psQuita(server, id) { var v = PS.vivos[id]; if (!v) return; try { if (v.e.isAlive()) { psDe(server, id).vida = Number(v.e.getHealth()); v.e.discard() } } catch (e) { } delete PS.vivos[id]; PS.sucio = true }
+function psQuita(server, id) { var v = PS.vivos[id]; if (!v) return; try { if (v.e.isAlive()) { psDe(server, id).vida = Number(v.e.getHealth()); v.e.discard() } server.runCommandSilent('team leave ' + v.e.uuid) } catch (e) { } delete PS.vivos[id]; PS.sucio = true }
 PS.quita = psQuita; PS.espera = {}; PS.TARDA = 40
 function psCerca(server, x, z, r, y) { var m = null, d = r * r; server.players.forEach(p => { if (String(p.level.dimension) != 'minecraft:overworld' || p.isSpectator()) return; var q = Math.pow(Number(p.x) - x, 2) + Math.pow(Number(p.z) - z, 2) + (y === undefined ? 0 : Math.pow(Number(p.y) - y, 2)); if (q < d) { d = q; m = p } }); return m }
 
@@ -447,7 +451,7 @@ ItemEvents.entityInteracted(event => {
 })
 
 // ---------- reloj ----------
-ServerEvents.loaded(event => { PS.d = null; PS.vivos = {}; PS.llego = {}; PS.avisos = {}; PS.suelo = {}; PS.buscan = {}; psDatos(event.server) })
+ServerEvents.loaded(event => { PS.d = null; PS.vivos = {}; PS.llego = {}; PS.avisos = {}; PS.suelo = {}; PS.buscan = {}; psDatos(event.server); psEquipo(event.server) })
 ServerEvents.unloaded(event => { psGuarda(event.server) })
 PlayerEvents.loggedOut(event => { delete PS.llego[String(event.player.uuid)] })
 ServerEvents.tick(event => {

@@ -10,6 +10,7 @@ function ivEspera(c, vezes, cada, pronto, nome) {
   return l
 }
 function ivDiario(c, id, desde) { var y = CU.y[id]; if (!y) return []; var l = y.diario.slice(-40).filter(q => q.t >= desde); l.forEach(q => { var h = Math.floor((((q.t - CU.extra) % 24000) + 24000) % 24000 * 0.06) + 360; console.info('[Vidas] ' + id + ' ' + (Math.floor(h / 60) % 24) + ':' + (h % 60 < 10 ? '0' : '') + (h % 60) + ' ' + q.q + (q.por ? ' (' + q.por + ')' : '')) }); return l }
+function ivEmpurra(id, o) { return !!Java.loadClass('net.minecraft.world.entity.EntitySelector').pushableBy(PS.vivos[id].e).test(o) }
 function ivTudo(ids) { return ids.every(id => PS.vivos[id] && CU.y[id] && CU.y[id].casa && CU.y[id].casa.fin) }
 function ivZumbi(c, d) {
   var q = CU.y[c.v.ids[0]].casa, l = q.sit.lejos.filter(s => s.cielo), s = l[0], e; l.forEach(o => { if (Math.abs(Math.abs(o.x - q.x) + Math.abs(o.z - q.z) - d) < Math.abs(Math.abs(s.x - q.x) + Math.abs(s.z - q.z) - d)) s = o }); if (!s) return null
@@ -35,6 +36,7 @@ function ivVida(nome, ids) {
     p.push([5, () => {
       var y = CU.y[ids[0]], S = y.casa.sit; c.v.t0 = y.t - 21600; PS.mide = { n: 0, t: 0, max: 0 }
       c.ok('o lugar', y.casa.n > 30, y.casa.n + ' casas, ' + y.casa.reg.length + ' cômodos, dentro ' + y.casa.dentro + '; ' + Object.keys(S).map(k => k + ' ' + S[k].length).join(', '))
+      c.ok('não se empurram entre elas, e ao jogador sim', !ivEmpurra(ids[0], PS.vivos[ids[1]].e) && ivEmpurra(ids[0], c.v.b))
       c.ok('tem onde dormir ou sentar', S.cama.length + (S.silla || []).length > 0); ids.forEach(id => c.ok(id + ' aparece fazendo algo', !!CU.y[id].plan, CU.y[id].plan ? CU.y[id].plan.a.id : 'nada')); ivLeva(c.v.b, c.v.l.x + 24, 130, c.v.l.z)
     }])
     // 1. um dia normal
