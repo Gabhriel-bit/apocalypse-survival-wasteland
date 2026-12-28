@@ -7,7 +7,7 @@ const TIR = {
   DIA: [14400, 30000], NOITE: [8400, 16800],     // ticks entre uma série e outra: 12 a 25 minutos de dia, 7 a 14 de noite
   PRIMEIRO: 12000, CALMA: 600, DEPOIS: 600,      // 10 minutos jogados antes do primeiro; 30 s sem levar dano; se não dá agora, tenta de novo em 30 s
   PERTO: [90, 160], LONGE: [190, 380], OUVE: 480, ATRAI: 0.34, ALCANCE: 96, FUNDO: 10,
-  prox: null, antes: '', lado: null, tick: 0, dano: {}, erro: ''
+  azar: null, soma: 0, volta: 0, antes: '', lado: null, tick: 0, dano: {}, erro: ''
 }
 // as séries: [segundo, arma, quem atira]; quem = 1 está a uns 40 blocos do primeiro. p = peso de dia e de noite
 const TIR_SERIES = {
@@ -72,18 +72,18 @@ if (typeof module === 'undefined') {
     return d
   }
 
-  ServerEvents.loaded(event => { TIR.prox = null; TIR.antes = ''; TIR.lado = null; TIR.dano = {}; TIR.erro = ''; global.DISPAROS.ultimo = null })
+  ServerEvents.loaded(event => { TIR.azar = null; TIR.soma = 0; TIR.volta = 0; TIR.antes = ''; TIR.lado = null; TIR.dano = {}; TIR.erro = ''; global.DISPAROS.ultimo = null })
   EntityEvents.hurt('minecraft:player', event => { TIR.dano[String(event.entity.getUuid())] = Number(event.server.getTickCount()) })
   ServerEvents.tick(event => {
     if (++TIR.tick % 20 || TIR.erro) return
     try {
-      var s = event.server, agora = Number(s.getTickCount()), l
-      if (TIR.prox == null) { TIR.prox = agora + tirEspera(false, Math.random()); return }
-      if (agora < TIR.prox) return
-      l = tirQuem(s)
-      if (tirNao(s, l) != '') { TIR.prox = agora + TIR.DEPOIS; return }
-      var noite = PS.hora(s) >= 13000 && PS.hora(s) < 23000, d = tirSoa(s, l, tirSerie(noite, TIR.antes, Math.random()), Math.random() < TIR.ATRAI)
-      TIR.prox = agora + (d ? tirEspera(noite, Math.random()) : TIR.DEPOIS)
+      var s = event.server, agora = Number(s.getTickCount()), h = PS.hora(s), noite = h >= 13000 && h < 23000, l, d
+      if (TIR.azar == null) TIR.azar = Math.random()
+      // a espera corre no passo da hora que é: a noite dura só 8 minutos, e uma espera sorteada de dia a pularia inteira
+      TIR.soma += 20 / tirEspera(noite, TIR.azar)
+      if (TIR.soma < 1 || agora < TIR.volta) return
+      l = tirQuem(s); d = tirNao(s, l) == '' ? tirSoa(s, l, tirSerie(noite, TIR.antes, Math.random()), Math.random() < TIR.ATRAI) : null
+      if (d) { TIR.soma = 0; TIR.azar = Math.random() } else TIR.volta = agora + TIR.DEPOIS
     } catch (e) { TIR.erro = '' + e; console.error('tiros ao longe: ' + e) }
   })
   // /apoc_disparo [série] [perto|longe]: só para operador

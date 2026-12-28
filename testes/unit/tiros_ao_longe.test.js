@@ -39,9 +39,9 @@ test('toda arma das séries tem as seis gravações, em mono, com legenda nos tr
 function mundo(op = {}) {
   const ouve = {}, erros = [], recebe = []; let agora = 0
   const ev = n => new Proxy({}, { get: (_, q) => (a, f) => { (ouve[n + '.' + q] = ouve[n + '.' + q] || []).push(f || a) } })
-  const jog = (nome, x, z, q = {}) => ({ x, y: q.y ?? 70, z, stats: { getPlayTime: () => q.jogado ?? 99999 }, level: { dimension: q.dim || 'minecraft:overworld', getHeight: () => 70 }, isAlive: () => true, isSpectator: () => false, isSleeping: () => !!q.dorme, getUuid: () => nome, sendData: (c, d) => recebe.push([nome, c, d]) })
+  const jog = (nome, x, z, q = {}) => ({ x, y: q.y ?? 70, z, stats: { getPlayTime: () => q.jogado ?? 99999 }, level: { dimension: q.dim || 'minecraft:overworld', getHeight: () => 70 }, isAlive: () => true, isSpectator: () => false, isSleeping: () => !!q.dorme, getUuid: () => nome, sendData: (c, d) => recebe.push([nome, c, d, agora]) })
   const server = { getTickCount: () => agora, players: op.players ? op.players(jog) : [jog('a', 0, 0)] }, global = { cineOcupado: () => !!op.cena, ENC: { a: op.encontro || null } }
-  const c = { global, Math: Object.create(Math, { random: { value: sorte(op.sorte || 5) } }), JSON, Number, String, console: { info() {}, error: e => erros.push(String(e)) }, Java: { loadClass: () => ({ MOTION_BLOCKING_NO_LEAVES: 1 }) }, PS: { horda: () => !!op.horda, hora: () => op.hora ?? 6000 }, ServerEvents: ev('S'), EntityEvents: ev('E') }
+  const c = { global, Math: Object.create(Math, { random: { value: sorte(op.sorte || 5) } }), JSON, Number, String, console: { info() {}, error: e => erros.push(String(e)) }, Java: { loadClass: () => ({ MOTION_BLOCKING_NO_LEAVES: 1 }) }, PS: { horda: () => !!op.horda, hora: () => op.relogio ? agora % 24000 : op.hora ?? 6000 }, ServerEvents: ev('S'), EntityEvents: ev('E') }
   Object.getOwnPropertyNames(Math).forEach(k => { if (k != 'random') Object.defineProperty(c.Math, k, { value: Math[k] }) }); vm.runInNewContext(SV, c)
   const chamadas = []; global.DISPAROS.oyen.push((s, d) => chamadas.push(d)); if (op.quebra) global.DISPAROS.oyen.unshift(() => { throw Error('x') })
   return { erros, recebe, chamadas, server, fere: nome => ouve['E.hurt'].forEach(f => f({ entity: { getUuid: () => nome }, server })), anda(t) { for (const fim = agora + t; agora < fim; agora++) ouve['S.tick'].forEach(f => f({ server })) } }
@@ -57,4 +57,8 @@ test('não soa em combate, e volta depois', () => {
 })
 test('quem está a mais de 480 blocos não ouve, e uma escuta que falha não cala as outras', () => {
   const m = mundo({ players: j => [j('a', 0, 0), j('longe', 5000, 0, { y: 30 })], quebra: true }); m.anda(720000); as.ok(m.recebe.every(r => r[0] == 'a')); as.ok(m.chamadas.length > 0); as.ok(m.erros.every(e => e.includes('escuta')))
+})
+test('com o relógio andando, por minuto de noite soa mais que por minuto de dia', () => {
+  const m = mundo({ relogio: true }); m.anda(24000 * 200); const n = m.recebe.filter(r => r[3] % 24000 >= 13000 && r[3] % 24000 < 23000).length, d = m.recebe.length - n, noite = n / (200 * 10000 / 72000), dia = d / (200 * 14000 / 72000)
+  as.ok(noite > dia * 1.4 && noite < 7 && dia > 2.5, 'por hora: noite ' + noite.toFixed(1) + ', dia ' + dia.toFixed(1)); console.log('por hora: noite ' + noite.toFixed(1) + ', dia ' + dia.toFixed(1))
 })
