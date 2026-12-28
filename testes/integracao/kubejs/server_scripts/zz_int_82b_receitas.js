@@ -13,13 +13,21 @@ intSuite('receitas', ctx => {
       if (chapa != null) ctx.igual('a chapa não dá experiência', Number(chapa.getExperience()), 0)
       var i = INT.bots.RecUm.inventoryMenu, T = ['full', 'high', 'mid', 'low']
       T.forEach((t, k) => { i.getSlot(k + 1).set(Item.of('apocalypse:rubble_' + t)) })
-      v.sai = i.getSlot(0).getItem()
-      ctx.igual('quatro entulhos diferentes dão dois pedregulhos no inventário', String(v.sai.id) + ' x' + v.sai.count, 'minecraft:cobblestone x2')
+    }],
+    // o FastWorkbench só calcula o resultado a cada dois ticks
+    [6, () => {
+      var i = INT.bots.RecUm.inventoryMenu, sai = i.getSlot(0).getItem()
+      ctx.igual('quatro entulhos diferentes dão dois pedregulhos no inventário', String(sai.id) + ' x' + sai.count, 'minecraft:cobblestone x2')
       i.getSlot(4).set(Item.of('minecraft:air'))
+    }],
+    [6, () => {
+      var i = INT.bots.RecUm.inventoryMenu
       ctx.ok('três não dão nada', i.getSlot(0).getItem().isEmpty())
       ;[1, 2, 3].forEach(k => { i.getSlot(k).set(Item.of('minecraft:air')) })
       F.forEach(f => {
         var b = ctx.level.getBlock(f[0], 150, 3300)
+        // posto com setblock, o forno do Iron Furnaces nasce com os lados fechados; é isto que o mod chama quando um jogador coloca
+        if (f[1].indexOf('ironfurnaces:') == 0) b.entity.placeConfig()
         s.runCommandSilent('item replace block ' + f[0] + ' 150 3300 container.1 with minecraft:coal 2')      // o lado do combustível muda de um forno para outro
         ctx.ok(f[2] + ' entra em ' + f[1], b.getInventory('up').insertItem(0, Item.of(f[2]), false).isEmpty())
       })
