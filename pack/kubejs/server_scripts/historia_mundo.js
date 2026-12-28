@@ -448,15 +448,23 @@ function hwSeFueron(server, id) {
 
 // ---------- puertas de hierro con llave ----------
 // La llave no es un objeto: la tiene el mundo desde que alguien hizo el paso. Así nadie la pierde y el que entra tarde también pasa.
+// la puerta con llave que hay en ese bloque ({ q: puerta, y: mitad de abajo }), o null. También la usa interagir.js
+function hwPuerta(level, x, y, z) {
+  var s = level.getServer(), va = null, id, L, b
+  if (String(level.dimension) != 'minecraft:overworld') return null
+  x = Number(x); y = Number(y); z = Number(z)
+  for (id in HWM.lugares) {
+    L = HWM.lugares[id]; b = L.puertas ? (hwBase(s, id) || {})['@lote'] : null
+    if (b) L.puertas.forEach(q => { if (b[0] + (b[3] ? L.lote[0] - 1 - q.en[0] : q.en[0]) == x && b[2] + (b[3] ? L.lote[1] - 1 - q.en[2] : q.en[2]) == z && (y == b[1] + q.en[1] || y == b[1] + q.en[1] + 1)) va = { q: q, y: b[1] + q.en[1] } })
+  }
+  return va
+}
 BlockEvents.rightClicked('minecraft:iron_door', event => {
   if (event.level.isClientSide() || String(event.hand) != 'MAIN_HAND' || String(event.level.dimension) != 'minecraft:overworld') return
   try {
-    var s = event.server, lv = event.level, x = Number(event.block.x), y = Number(event.block.y), z = Number(event.block.z), id, L, b, va = null, st, u = String(event.player.getUuid())
-    for (id in HWM.lugares) {
-      L = HWM.lugares[id]; b = L.puertas ? (hwBase(s, id) || {})['@lote'] : null
-      if (b) L.puertas.forEach(q => { if (b[0] + (b[3] ? L.lote[0] - 1 - q.en[0] : q.en[0]) == x && b[2] + (b[3] ? L.lote[1] - 1 - q.en[2] : q.en[2]) == z && (y == b[1] + q.en[1] || y == b[1] + q.en[1] + 1)) { va = q; y = b[1] + q.en[1] } })
-    }
+    var s = event.server, lv = event.level, x = Number(event.block.x), z = Number(event.block.z), y, b, va = hwPuerta(lv, x, event.block.y, z), st, u = String(event.player.getUuid())
     if (va == null) return
+    y = va.y; va = va.q
     if (!HWM.cumple(hwCtxMundo(s), va.si)) { hwDice(hwCtx(event.player), [va.cerrada]); return }
     st = lv.getBlockState(new HW_BP(x, y, z)); b = String(st).indexOf('open=true') >= 0
     st.getBlock().setOpen(event.player, lv, st, new HW_BP(x, y, z), !b)
@@ -554,7 +562,7 @@ ServerEvents.commandRegistry(event => {
       if (m) { l = hwBase(s, m.lugar); q = l && l['m:' + id] } else { l = global.histSitio(s, id); q = l && [Math.floor(l.x), l.y, Math.floor(l.z)] }
       if (!q) return di(c, 'No spot yet: go to the place first')
       f = hwFrente(s.overworld(), q)
-      s.runCommandSilent('execute in minecraft:overworld run tp ' + p.username + ' ' + (f[0] + 0.5) + ' ' + f[1] + ' ' + (f[2] + 0.5) + ' facing ' + (q[0] + 0.5) + ' ' + (q[1] + (m ? 0.6 : 1.5)) + ' ' + (q[2] + 0.5))
+      s.runCommandSilent('execute in minecraft:overworld anchored eyes run tp ' + p.username + ' ' + (f[0] + 0.5) + ' ' + f[1] + ' ' + (f[2] + 0.5) + ' facing ' + (q[0] + 0.5) + ' ' + (q[1] + (m ? 0.6 : 1.5)) + ' ' + (q[2] + 0.5))
       return 1
     })))
     .then(C.literal('etapa').then(C.argument('nombre', A.STRING.create(event)).executes(c => { progStage(c.source.getPlayerOrException(), String(A.STRING.getResult(c, 'nombre')), null); return 1 })))
