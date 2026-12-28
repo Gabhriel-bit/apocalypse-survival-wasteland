@@ -314,6 +314,22 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
   test('abre, anda até o primeiro, mostra a ficha e avança com as teclas', () => {
     const k = listo(); assert.equal(k.G.cbMide().a, 0); assert.ok(k.dichos.has('Deputy') && k.dichos.has('"Off duty. Mostly."')); k.tecla(68); k.pasa(6); assert.equal(k.G.cbMide().a, 1); assert.ok(k.dichos.has('Nurse')); k.tecla(65); k.tecla(65); k.pasa(12); assert.equal(k.G.cbMide().a, 8); assert.deepEqual(k.errores, [])
   })
+  test('REGRESSÃO: na ficha nenhum texto fica em cima dos ícones do que a pessoa leva nem sai do papel, nos três idiomas', () => {
+    for (const o of ['en_us', 'es_es', 'pt_br']) {
+      const k = cliente(o); k.c.__o = []; k.c.__i = []
+      vm.runInContext('(() => { const a = cbTxt; cbTxt = function (g, s, f, x, y, tam) { __o.push([String(s), x, y, tam, cineLargo(cTxt(s, f)) * tam / 11, arguments[8]]); return a.apply(null, arguments) } })()', k.c)
+      const g = new Proxy(k.g, { get: (q, n) => n == 'renderFakeItem' ? (s, x, y) => k.c.__i.push([x, y]) : q[n] })
+      k.dato({ a: 'tomados', l: '{}' }); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(9)
+      for (let n = 0; n < 9; n++) {
+        const id = k.G.BUSG.ids[k.G.cbMide().a]; k.c.__o.length = k.c.__i.length = 0; k.rect.length = 0; k.v('cbInterfaz')(g, 491, 276)
+        const papel = k.rect.find(r => r[2] - r[0] == 186 && r[3] - r[1] > 100), dentro = k.c.__o.filter(q => q[1] >= papel[0] && q[1] < papel[2] && q[2] > papel[1] && q[2] < 276 - 31)        // mais abaixo estão os botões
+        assert.ok(k.c.__i.length > 0, o + ' ' + id + ' sem ícones')
+        for (const [s, , y, tam] of dentro) { for (const [, iy] of k.c.__i) assert.ok(y + tam <= iy || y >= iy + 16, o + ' ' + id + ': "' + s + '" em cima dos ícones'); assert.ok(y + tam <= papel[3], o + ' ' + id + ': "' + s + '" sai do papel') }
+        k.tecla(68); k.pasa(9)
+      }
+      assert.deepEqual(k.errores, [])
+    }
+  })
   test('Larkin de The Last Watch: é montada com os blocos do pack, a luz se apaga onde não chega e ninguém pisa na câmera', () => {
     const k = cliente(), d = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/larkin.json', 'utf8')), L = k.v('cineLuzEn'), [X, Y, Z] = d.dim, B = []
     k.G.cineActor = carrega('startup_scripts/cine_paso.js').c.global.cineActor; assert.equal(d.luz.length, X * Y * Z * 4); assert.ok(d.pal.every(s => /^(minecraft|doomsday_decoration|immersiveengineering|apocalypse|supplementaries|create|tfmg):[a-z0-9_]+(\[[a-z0-9_=,]+\])?$/.test(s)), d.pal.find(s => !/^\w+:/.test(s)))
