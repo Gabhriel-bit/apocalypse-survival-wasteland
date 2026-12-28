@@ -54,8 +54,9 @@ intSuite('aviso_horda', c => {
     [60, () => { c.ok('e a horda não sai', !ahHorda(INT.bots.HordaDois).isActive()); intDia(s, 16, 13000) }],
     [30, () => { console.info('[INT] aviso_horda: cama no dia 16 com as hordas apagadas: ' + ahDorme(INT.bots.HordaDois)); if (INT.bots.HordaDois.isSleeping()) INT.bots.HordaDois.stopSleeping(); jueves('on') }],
     [70, () => {
-      diz('acesas de novo, o aviso volta', 'HordaDois', 0)
+      diz('acesas de novo no dia 16, o aviso volta e conta até o 21', 'HordaDois', 5)      // e não a atrasada do dia 14 (horda_descanso.js)
       if (v.jueves === undefined) delete HWM.mundo(hwCtxMundo(s)).d.jueves; else jueves(v.jueves)
+      s.persistentData.remove('apoc_horda_minima')      // senão as suítes seguintes não teriam horda antes do dia 21
       intSai(s, 'HordaDois'); intLimpa(L, AH.X, 64, AH.Z, 300)
       s.runCommandSilent('forceload remove ' + (AH.X - 100) + ' ' + (AH.Z - 100) + ' ' + (AH.X + 100) + ' ' + (AH.Z + 100)); L.setDayTime(v.dt)
     }]
