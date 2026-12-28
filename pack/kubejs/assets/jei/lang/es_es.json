@@ -5,5 +5,12 @@
  "gui.jei.category.tagInformation": "Etiquetas de %s",
  "gui.jei.category.tagInformation.block": "Etiquetas de bloque",
  "gui.jei.category.tagInformation.fluid": "Etiquetas de fluido",
- "gui.jei.category.tagInformation.item": "Etiquetas de objeto"
+ "gui.jei.category.tagInformation.item": "Etiquetas de objeto",
+ "jei.tooltip.ingredient.list.show.always.hotkey": "%s: mostrar siempre los objetos.",
+ "jei.tooltip.config.open.quick": "Haz clic para abrir el menú rápido de JEI.",
+ "jei.tooltip.config.open.full": "Haz clic otra vez para abrir la configuración.",
+ "jei.tooltip.config.open.full.direct": "Haz clic para abrir la configuración.",
+ "jei.tooltip.show.all.recipes.hotkey": "%s para ver todas las recetas.",
+ "jei.key.mouse.left": "CLIC",
+ "jei.key.mouse.right": "CLIC DERECHO"
 }

@@ -6,7 +6,8 @@ import unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 JEI = os.path.join(RAIZ, 'pack', 'config', 'jei')
-CHAVE = 'jei.tooltip.ingredient.list.hidden.when.not.searching'
+# as linhas do aviso da engrenagem, vistas em inglês no jogo
+CHAVES = ['jei.tooltip.' + k for k in ('ingredient.list.hidden.when.not.searching', 'ingredient.list.show.always.hotkey', 'config.open.quick', 'config.open.full', 'config.open.full.direct')]
 
 
 class Lista(unittest.TestCase):
@@ -22,7 +23,10 @@ class Lista(unittest.TestCase):
     def test_o_aviso_esta_traduzido(self):
         for lang in ('es_es', 'pt_br'):
             with open(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', 'jei', 'lang', lang + '.json'), encoding='utf-8') as f:
-                self.assertTrue(json.load(f)[CHAVE], lang)
+                m = json.load(f)
+            for k in CHAVES:
+                self.assertTrue(m.get(k), lang + ': ' + k)
+            self.assertEqual(m[CHAVES[1]].count('%s'), 1)
 
 
 if __name__ == '__main__':

@@ -1,5 +1,10 @@
 {
  "jei.tooltip.ingredient.list.hidden.when.not.searching": "Busque para ver os itens.",
  "key.jei.toggleHideIngredientsWhenNotSearching": "Mostrar a lista só ao buscar",
- "key.jei.toggleHideIngredientsWhenNotSearching.description": "Mostra ou esconde a lista de itens quando a busca está vazia."
+ "key.jei.toggleHideIngredientsWhenNotSearching.description": "Mostra ou esconde a lista de itens quando a busca está vazia.",
+ "jei.tooltip.ingredient.list.show.always.hotkey": "%s: mostrar sempre os itens.",
+ "jei.tooltip.config.open.quick": "Clique para abrir o menu rápido do JEI.",
+ "jei.tooltip.config.open.full": "Clique de novo para abrir a configuração.",
+ "jei.tooltip.config.open.full.direct": "Clique para abrir a configuração.",
+ "jei.tooltip.show.all.recipes.hotkey": "%s para ver todas as receitas."
 }
