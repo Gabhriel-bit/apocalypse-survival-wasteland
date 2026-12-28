@@ -34,6 +34,8 @@
  "apocalypse.map.hand.clear": "Despejado, por ahora.",
  "apocalypse.map.hand.home": "Casa.",
  "apocalypse.map.hand.moved": "Se fueron.",
+ "apocalypse.map.hand.body": "Mis cosas.",
+ "apocalypse.map.hand.safe": "Este ya está limpio.",
  "apocalypse.map.ui.wait": "Húmedo. Los pliegues están pegados.",
  "apocalypse.map.ui.wait2": "%s: guardarlo. Se va a poder abrir cuando esté listo.",
  "apocalypse.map.ui.none": "Todavía falta un mapa. Hay que encontrar uno de papel y leerlo.",

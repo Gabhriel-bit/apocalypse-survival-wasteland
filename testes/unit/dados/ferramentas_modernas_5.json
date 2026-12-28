@@ -1,0 +1,10 @@
+{
+ "minecraft:bow": 1.02,
+ "minecraft:crossbow": 1.08,
+ "minecraft:trident": 1.5,
+ "minecraft:fishing_rod": 0.92,
+ "minecraft:spyglass": 0.26,
+ "minecraft:brush": 0.42,
+ "createbigcannons:cannon_welder": 0.63,
+ "createbigcannons:worm": 2.0
+}

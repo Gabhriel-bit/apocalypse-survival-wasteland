@@ -58,16 +58,18 @@ function mrColoca(ref, e, idi, d, vistos, z, notas, dibujo) {
   o.libre = r => !fuera(r) && !pisa(r) && !ruta(r)
   return o
 }
-// El dibujo de Toby: seis filas de gente de pie, cerca de Larkin. Va en tierra firme y sin tapar nada; si cerca no hay lugar, al pie del folleto. agua(x, z) en bloques. Devuelve [x, y, ancho, alto]
-function mrFilas(ref, idi, d, notas, agua) {
-  var o = mrColoca(ref, 0, idi, { pueblos: d.pueblos, lugares: d.lugares, caminos: d.caminos, menores: [], sobre: d.sobre }, [], 1, notas), c = mrHoja(ref, 0, d.pueblos.haven[0], d.pueblos.haven[1]), k, w, h, m, a, x, y, i, j, q, ok
-  for (k = 1; k > 0.6; k -= 0.15) for (m = 70; m < 470; m += 12) for (a = 0; a < 24; a++) {
+// El dibujo de Toby: seis filas de puntos de crayón, cerca de Larkin. Va en tierra firme y sin pisar rutas, nombres ni íconos; si cerca no hay lugar, al pie del folleto.
+// agua(x, z) y monte(x, z) en bloques; dibujos: [x, y, ancho, alto] de las casas y lomas impresas. De los lugares libres gana el que menos árboles, casas y lomas deja debajo, y entre iguales el más cercano. Devuelve [x, y, ancho, alto]
+function mrFilas(ref, idi, d, notas, agua, monte, dibujos) {
+  var o = mrColoca(ref, 0, idi, { pueblos: d.pueblos, lugares: d.lugares, caminos: d.caminos, menores: [], sobre: d.sobre }, [], 1, notas), c = mrHoja(ref, 0, d.pueblos.haven[0], d.pueblos.haven[1]), k, w, h, m, a, x, y, i, j, q, ok, n, me = null, md
+  for (k = 1; !me && k > 0.6; k -= 0.15) for (md = 1e9, m = 70; m < 470 && m / 90 < md; m += 12) for (a = 0; a < 24; a++) {   // 90 unidades más lejos valen lo mismo que un dibujo tapado
     w = 100 * k; h = 62 * k; x = c[0] + m * Math.cos(a * 0.2618) - w / 2; y = c[1] + m * Math.sin(a * 0.2618) - h / 2
     i = Math.max(x - c[0], 0, c[0] - x - w); j = Math.max(y - c[1], 0, c[1] - y - h); if (i * i + j * j < 3000 || !o.libre([x - 4, y - 4, x + w + 4, y + h + 4])) continue   // lejos del plano de Larkin
-    ok = true; for (i = 0; ok && i <= 8; i++) for (j = 0; ok && j <= 5; j++) { q = mrMundo(ref, 0, x - 3 + (w + 6) * i / 8, y - 3 + (h + 6) * j / 5); ok = !agua(q[0], q[1]) }
-    if (ok) return [x, y, w, h]
+    ok = true; n = m / 90; for (i = 0; ok && n < md && i <= 8; i++) for (j = 0; ok && j <= 5; j++) { q = mrMundo(ref, 0, x - 3 + (w + 6) * i / 8, y - 3 + (h + 6) * j / 5); ok = !agua(q[0], q[1]); if (monte && monte(q[0], q[1])) n += 0.25 }   // 54 lecturas; en ese pedazo de monte entran unos 13 árboles
+    if (ok && dibujos) for (i = 0; i < dibujos.length; i++) { q = dibujos[i]; if (q[0] < x + w && q[0] + q[2] > x && q[1] < y + h && q[1] + q[3] > y) n++ }
+    if (ok && n < md) { md = n; me = [x, y, w, h] }
   }
-  return [396, 1014, 74, 46]
+  return me || [381, 1014, 74, 46]                                         // entre el texto del pie, que en inglés llega a 371, y el pliegue de 460
 }
 // lo que el mapa de ruta imprime según el mundo: en qué casilla queda lo más cercano de cada cosa y las millas entre pueblos
 function mrCasillas(ref, d) {

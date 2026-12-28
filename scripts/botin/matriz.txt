@@ -135,14 +135,14 @@ caja|comisaria.evidencias  chucheria 132 ficha 179 papel 49 trapo 90 bala 70 her
 estante|comisaria.evidencias  chucheria 120 ficha 158 papel 42 metal 30 bala 60 herramienta 60 arma_corta 10
 caja|comisaria.archivo  papel 182 ficha 338
 herramientas|comisaria.cochera  chucheria 156 ficha 104 metal 60 herramienta 260
-heladera|tienda.salon  podrido 330 envase 80 bebida 120 lata 10
+heladera|tienda.salon  podrido 330 envase 82 bebida 120 lata 8
 heladera|tienda.camara  podrido 520 bebida 60
-caja|tienda.salon  papel 44 envase 156 seco 130 lata 60
-alacena|tienda.salon  envase 120 seco 130 lata 90 bebida 60
+caja|tienda.salon  papel 44 envase 196 seco 103 lata 47
+alacena|tienda.salon  envase 166 seco 103 lata 71 bebida 60
 cajonera|tienda.salon  papel 104 envase 270 chucheria 76
-caja|tienda.deposito  papel 68 envase 102 seco 90 lata 110 bebida 90 metal 40
-estante|tienda.deposito  papel 48 envase 192 lata 120 herramienta 40
-ropero|tienda  trapo 130 envase 66 chucheria 44 abrigo 40 seco 40
+caja|tienda.deposito  papel 68 envase 144 seco 71 lata 87 bebida 90 metal 40
+estante|tienda.deposito  papel 48 envase 217 lata 95 herramienta 40
+ropero|tienda  trapo 130 envase 74 chucheria 44 abrigo 40 seco 32
 alacena|laboratorio  descartable 156 laboratorio 52 vajilla 52 cura 60 electro 90 traje 12
 alacena|laboratorio.maquinas  metal 200 electro 160 herramienta 60
 cajonera|laboratorio  papel 57 ficha 133 descartable 96 laboratorio 32 vajilla 32 cura 40 electro 90
@@ -185,13 +185,13 @@ caja|deposito  metal 109 ferreteria 144 estopa 175 papel 42 lata 40 herramienta 
 herramientas|deposito  ferreteria 156 estopa 160 metal 55 herramienta 279
 cajonera|deposito  papel 147 ferreteria 124 estopa 249
 escritorio|deposito  papel 133 ferreteria 116 estopa 231
-escritorio|escuela  papel 144 escolar 212 chucheria 54
-cajonera|escuela  papel 144 escolar 228 chucheria 78
-alacena|escuela  papel 108 escolar 156 vajilla 120 trapo 36
-alacena|escuela.cocina  vajilla 236 podrido 80 golosina 94 lata 70 bebida 30
-ropero|escuela  papel 86 escolar 187 chucheria 78 trapo 54 abrigo 15 golosina 20
-valija|escuela  papel 117 escolar 181 chucheria 78 golosina 54
-caja|escuela.gimnasio  escolar 144 chucheria 120 trapo 96
+escritorio|escuela  papel 144 escolar 212 chucheria 54 golosina 25 bebida 20 cura 10
+cajonera|escuela  papel 144 escolar 228 chucheria 78 golosina 25 cura 45
+alacena|escuela  papel 108 escolar 156 vajilla 120 trapo 36 cura 60
+alacena|escuela.cocina  vajilla 236 podrido 80 golosina 94 lata 130 bebida 60
+ropero|escuela  papel 86 escolar 187 chucheria 78 trapo 54 abrigo 15 golosina 30 bebida 60 cura 15 luz 8
+valija|escuela  papel 117 escolar 181 chucheria 78 golosina 70 bebida 110 cura 20
+caja|escuela.gimnasio  escolar 144 chucheria 120 trapo 96 bebida 60 cura 80
 caja|escuela.refugio  trapo 78 escolar 52 lata 90 bebida 60 cura 50
 herramientas|estacion  ferreteria 152 estopa 154 metal 55 herramienta 289
 cajonera|estacion  papel 98 ferreteria 120 estopa 222
@@ -201,13 +201,13 @@ caja|estacion.taller  metal 71 ferreteria 78 estopa 151 herramienta 30
 heladera|estacion  podrido 160 bebida 80 estopa 72 vajilla 48
 alacena|estacion  ferreteria 48 estopa 72 seco 120 lata 50 bebida 20
 estante|estacion  metal 80 ferreteria 143 estopa 107 herramienta 70
-cajonera|hotel  chucheria 56 huesped 76 papel 42 trapo 16
+cajonera|hotel  chucheria 56 huesped 76 papel 42 trapo 16 golosina 15 cura 55 bebida 30 luz 22
 cajonera|hotel.recepcion  papel 216 huesped 195 chucheria 119
 cajonera|hotel.oficina  papel 240 huesped 190 chucheria 70
 alacena|hotel  vajilla 240 seco 40 bebida 30
-alacena|hotel.cuarto  trapo 28 huesped 42 vajilla 70 bebida 8
-alacena|hotel.cocina  vajilla 260 seco 90 podrido 90 lata 70
-ropero|hotel  trapo 44 huesped 84 chucheria 42 abrigo 20
+alacena|hotel.cuarto  trapo 28 huesped 42 vajilla 70 bebida 165 golosina 50
+alacena|hotel.cocina  vajilla 260 seco 90 podrido 90 lata 110
+ropero|hotel  trapo 44 huesped 84 chucheria 42 abrigo 20 bebida 50 cura 40 luz 10
 botiquin|hotel  vajilla 160 papel 36 huesped 24 cura 60
 caja|hotel  trapo 96 huesped 144 vajilla 90
 alacena|iglesia  vajilla 180 trapo 84 capilla 96 papel 40
@@ -217,14 +217,14 @@ cajonera|iglesia  papel 120 capilla 260
 escritorio|iglesia  papel 210 capilla 210
 heladera|supermercado  podrido 380 bebida 90 envase 60
 heladera|supermercado.camara  podrido 540 bebida 40
-cajonera|supermercado  papel 92 envase 264 chucheria 84 seco 30
+cajonera|supermercado  papel 92 envase 271 chucheria 84 seco 23
 cajonera|supermercado.enfermeria  papel 72 envase 108 cura 60
-alacena|supermercado  envase 120 seco 120 lata 80 bebida 50
+alacena|supermercado  envase 169 seco 91 lata 60 bebida 50
 alacena|supermercado.enfermeria  envase 140 trapo 130 cura 100
-caja|supermercado  papel 60 envase 190 seco 100 lata 60
-caja|supermercado.deposito  papel 68 envase 102 lata 110 seco 90 bebida 80 metal 30
+caja|supermercado  papel 60 envase 229 seco 76 lata 45
+caja|supermercado.deposito  papel 68 envase 151 lata 83 seco 68 bebida 80 metal 30
 caja|supermercado.camara  podrido 400 envase 80
-estante|supermercado  papel 52 envase 198 lata 110 herramienta 30
+estante|supermercado  papel 52 envase 225 lata 83 herramienta 30
 ropero|supermercado  trapo 140 envase 72 chucheria 48 abrigo 40
 escritorio|supermercado  papel 152 envase 300 chucheria 48
 caja|cocina  vajilla 220 seco 50 lata 45 papel 90 bebida 20 cocina 20
@@ -237,19 +237,19 @@ biblioteca|living  papel 270 libro 60 chucheria 20 disco 2
 biblioteca|dormitorio  papel 250 libro 70 juguete 25
 biblioteca|estudio  papel 250 libro 60 oficina 25
 lavarropas|lavadero  trapo 200 chucheria 60 limpieza 20
-ropero|aceria  estopa 206 ferreteria 44 trabajo 60 abrigo 15
-ropero|aceria.vestuario  estopa 206 ferreteria 44 trabajo 90 seco 20 cura 10
-ropero|aceria.oficina  papel 63 ferreteria 76 estopa 141 abrigo 30
-herramientas|aceria  ferreteria 138 estopa 154 chatarra 108 herramienta 240
-caja|aceria  chatarra 156 ferreteria 85 estopa 138 construccion 60 papel 21 electrico 20
-caja|aceria.panol  chatarra 96 ferreteria 45 estopa 99 trabajo 70 electrico 60 herramienta 40
-cajonera|aceria  papel 105 ferreteria 108 estopa 207 oficina 30
-cajonera|aceria.pagador  papel 133 ferreteria 76 estopa 171 oficina 40 cambio 60
-escritorio|aceria  papel 119 ferreteria 104 estopa 207 oficina 30 caliente 15
+ropero|aceria  estopa 206 ferreteria 44 trabajo 60 abrigo 15 herramienta 40 bebida 45 seco 30
+ropero|aceria.vestuario  estopa 206 ferreteria 44 trabajo 90 seco 70 cura 30 herramienta 40 bebida 70
+ropero|aceria.oficina  papel 63 ferreteria 76 estopa 141 abrigo 30 bebida 50 seco 35
+herramientas|aceria  ferreteria 138 estopa 154 chatarra 108 herramienta 300
+caja|aceria  chatarra 156 ferreteria 85 estopa 138 construccion 60 papel 21 electrico 20 herramienta 55
+caja|aceria.panol  chatarra 96 ferreteria 45 estopa 99 trabajo 70 electrico 60 herramienta 110
+cajonera|aceria  papel 105 ferreteria 108 estopa 207 oficina 30 herramienta 35 cura 30
+cajonera|aceria.pagador  papel 133 ferreteria 76 estopa 171 oficina 40 cambio 60 cura 20 bebida 30
+escritorio|aceria  papel 119 ferreteria 104 estopa 207 oficina 30 caliente 60
 escritorio|aceria.pagador  papel 115 ferreteria 66 estopa 149 oficina 40 cambio 50 llave 8
-alacena|aceria  chatarra 102 ferreteria 48 estopa 68 electrico 60 trabajo 50 vajilla 32
+alacena|aceria  chatarra 102 ferreteria 48 estopa 68 electrico 60 trabajo 50 vajilla 32 herramienta 60 bebida 40
 basura|aceria  papel 70 ferreteria 65 estopa 203 podrido 140 vajilla 68 chatarra 54
-valija|aceria  estopa 257 vajilla 44 seco 40 trabajo 40 papel 31 ferreteria 18
+valija|aceria  estopa 257 vajilla 44 seco 80 trabajo 40 papel 31 ferreteria 18 bebida 80 cura 40
 # mina: carvão, estopa, roupa de trabalho e papéis da empresa
 cajon|mina  estopa 130 carbon 110 ferreteria 20 construccion 170 metal 130 lata 20
 tanque|mina  combustible 130 estopa 60
@@ -620,11 +620,11 @@ valija|clinica  trapo 42 descartable 233 ficha 105 venda 70
 valija|comisaria  trapo 130 papel 52 ficha 150 chucheria 78 cambio 40 llave 10
 valija|bomberos  trapo 108 estopa 148 cura 90 ferreteria 14 trabajo 40
 valija|estacion  estopa 165 papel 35 ferreteria 20 seco 70 repuesto_auto 25 bebida 50
-valija|hotel  trapo 60 huesped 171 abrigo 45 papel 72 chucheria 77 libro 30 cura 30 valor 6
+valija|hotel  trapo 60 huesped 171 abrigo 45 papel 72 chucheria 77 libro 30 cura 85 valor 6 seco 30 bebida 95
 valija|iglesia  trapo 96 capilla 124 abrigo 50 papel 60 seco 60 lata 50 bebida 40
 valija|laboratorio  papel 57 ficha 133 trapo 60 descartable 60 laboratorio 60 llave 20
-valija|supermercado  trapo 110 papel 36 envase 54 seco 90 lata 50 bebida 50
-valija|tienda  trapo 110 papel 44 envase 66 seco 80 lata 50 bebida 50
+valija|supermercado  trapo 110 papel 36 envase 88 seco 68 lata 38 bebida 50
+valija|tienda  trapo 110 papel 44 envase 93 seco 63 lata 40 bebida 50
 valija|deposito  estopa 190 papel 38 ferreteria 22 seco 50 herramienta 25
 botiquin|escuela  vajilla 160 papel 36 escolar 44 cura 130
 botiquin|comisaria  vajilla 150 papel 21 ficha 39 cura 160
@@ -645,7 +645,7 @@ escritorio|estacion  papel 105 ferreteria 108 estopa 207 repuesto_auto 12 golosi
 escritorio|hotel  papel 198 huesped 159 oficina 30 chucheria 63 llave 10
 escritorio|tienda  papel 140 envase 210 oficina 25 cambio 60
 caja|puesto  trapo 120 papel 42 ficha 78 racion 60 bala_policia 40 vajilla 80
-caja|tienda  papel 76 envase 204 podrido 80 seco 70 lata 40
+caja|tienda  papel 76 envase 227 podrido 80 seco 55 lata 32
 cajonera|puesto  papel 102 ficha 232 chucheria 66 cura 20 bala_policia 15
 herramientas|laboratorio  descartable 210 metal 110 electrico 110 herramienta 180
 herramientas|comisaria  chucheria 144 ficha 96 metal 100 herramienta 250
@@ -654,32 +654,32 @@ lavarropas|hospital  trapo 84 descartable 196
 alacena|comisaria  vajilla 221 seco 50 caliente 40 lata 20 papel 31 ficha 58
 alacena|bomberos  vajilla 230 seco 70 lata 60 bebida 30
 valija|estacion_tren  trapo 170 papel 49 ficha 143 chucheria 78 abrigo 35 seco 30 cura 15 lata 12 bebida 20 juguete 15 libro 15
-valija|estacion_tren.cuadra  trapo 150 papel 28 ficha 52 racion 90 bala_policia 20 cura 40
+valija|estacion_tren.cuadra  trapo 150 papel 28 ficha 62 racion 90 bala_policia 10 cura 40
 caja|estacion_tren  trapo 140 papel 52 ficha 130 vajilla 120 chucheria 48 seco 25
 caja|estacion_tren.comedor  vajilla 250 podrido 90 seco 50 lata 40
-caja|estacion_tren.cuadra  trapo 120 racion 70 vajilla 90 bala_policia 25
+caja|estacion_tren.cuadra  trapo 120 racion 70 vajilla 90 bala_policia 12 ficha 13
 basura|estacion_tren  papel 91 ficha 169 podrido 220 vajilla 200
 horno|estacion_tren  podrido 190 vajilla 210
 heladera|estacion_tren  podrido 440 vajilla 90 bebida 80
 alacena|estacion_tren  papel 80 ficha 182 vajilla 120 chucheria 48
 alacena|estacion_tren.comedor  vajilla 260 podrido 80 seco 70 lata 50 caliente 30
 alacena|estacion_tren.enfermeria  vajilla 140 trapo 130 cura 120
-alacena|estacion_tren.mando  papel 59 ficha 111 racion 70 electro 30 bala_policia 25
+alacena|estacion_tren.mando  papel 59 ficha 124 racion 70 electro 30 bala_policia 12
 alacena|estacion_tren.telegrafo  papel 59 ficha 111 electro 50 electrico 80 radio 20
 cajonera|estacion_tren  papel 126 ficha 270 oficina 30 chucheria 54
 cajonera|estacion_tren.boleteria  papel 130 ficha 240 cambio 110
 cajonera|estacion_tren.enfermeria  papel 56 ficha 104 trapo 100 cura 90
 escritorio|estacion_tren  papel 130 ficha 276 oficina 30 chucheria 54
-escritorio|estacion_tren.mando  papel 119 ficha 221 bala_policia 20 llave 12 racion 30
+escritorio|estacion_tren.mando  papel 119 ficha 231 bala_policia 10 llave 12 racion 30
 biblioteca|estacion_tren  papel 133 ficha 247 libro 30
-ropero|estacion_tren  trapo 130 chucheria 54 ficha 36 abrigo 40 racion 45 bala_policia 20
+ropero|estacion_tren  trapo 130 chucheria 54 ficha 46 abrigo 40 racion 45 bala_policia 10
 estante|estacion_tren  trapo 120 papel 38 ficha 72 metal 110 herramienta 40
 herramientas|estacion_tren  chucheria 138 ficha 92 metal 130 electrico 60 herramienta 220
-caja_armas|estacion_tren  trapo 200 metal 100 arma_policia 40 bala_policia 90
-caja_balas|estacion_tren  metal 200 papel 80 bala_policia 170
+caja_armas|estacion_tren  trapo 200 metal 147 arma_policia 40 bala_policia 43
+caja_balas|estacion_tren  metal 289 papel 80 bala_policia 81
 exhibidor|laboratorio  descartable 132 laboratorio 274 vajilla 44 cura 60
 armero|laboratorio  chucheria 100 bala_policia 60 arma_policia 40 proteccion 40
-gondola|aceria  chatarra 120 ferreteria 97 estopa 35 trabajo 80 metal 38 electrico 50 herramienta 30
+gondola|aceria  chatarra 120 ferreteria 97 estopa 35 trabajo 80 metal 38 electrico 50 herramienta 80
 cama|laboratorio  papel 33 ficha 77 trapo 65 descartable 125 llave 8
 cama|clinica  ficha 63 descartable 178 trapo 39 venda 10
 cama|supermercado  papel 36 envase 90 trapo 130 chucheria 24 cura 10
@@ -692,12 +692,12 @@ alacena|cuartel  vajilla 200 racion 110 seco 60 bebida 50 caliente 30
 estante|cuartel  metal 140 racion 60 combustible 40 herramienta 50 proteccion 20
 exhibidor  podrido 420 vajilla 60 bebida 110
 exhibidor|supermercado  podrido 400 bebida 120 huerta 20
-exhibidor|tienda  podrido 370 bebida 130 golosina 40
+exhibidor|tienda  podrido 378 bebida 130 golosina 32
 exhibidor|estacion  podrido 260 bebida 130 golosina 60
 exhibidor|hospital  podrido 360 bebida 100 seco 30
 gondola  papel 130 vajilla 130 seco 80 lata 60
-gondola|supermercado  papel 56 envase 204 seco 90 lata 70 bebida 40 limpieza 40
-gondola|tienda  papel 56 envase 194 seco 90 lata 70 golosina 50
+gondola|supermercado  papel 56 envase 243 seco 68 lata 53 bebida 40 limpieza 40
+gondola|tienda  papel 56 envase 238 seco 71 lata 55 golosina 40
 gondola|estacion  papel 46 ferreteria 26 estopa 124 golosina 90 repuesto_auto 25 vajilla 44
 gondola|hospital.farmacia  ficha 119 descartable 163 vajilla 28 venda 110 quirurgico 10
 gondola|clinica  ficha 119 descartable 163 vajilla 28 venda 90
@@ -744,9 +744,9 @@ estuche|comisaria  papel 46 ficha 84 bala_policia 90 arma_policia 20 accesorio 1
 estuche|laboratorio  electro 90 laboratorio 160 papel 33 ficha 77 mecanismo 15
 cajon  construccion 170 metal 130 trapo 90 papel 60 lata 20
 cajon|deposito  construccion 189 metal 55 ferreteria 80 estopa 151 papel 35 lata 20 repuesto_auto 20
-cajon|tienda  papel 52 envase 198 lata 60 seco 60 bebida 40
-cajon|supermercado  papel 52 envase 78 huerta 40 podrido 150 lata 60 seco 60
-cajon|aceria  chatarra 156 ferreteria 73 estopa 101 construccion 110 carbon 60
+cajon|tienda  papel 52 envase 224 lata 47 seco 47 bebida 40
+cajon|supermercado  papel 52 envase 108 huerta 40 podrido 150 lata 45 seco 45
+cajon|aceria  chatarra 156 ferreteria 73 estopa 101 construccion 110 carbon 60 herramienta 45
 cajon|puesto  racion 100 trapo 150 bala_policia 50 construccion 90 vajilla 70
 cajon|cuartel  racion 110 trapo 140 bala_policia 50 construccion 90 explosivo 10
 papeles  papel 460 oficina 30 libro 20
@@ -843,9 +843,9 @@ perchero|laboratorio  trapo 110 descartable 110 abrigo 90 cambio 40 costurero 8
 frascos|laboratorio  descartable 156 laboratorio 52 vajilla 52 cura 130
 dispensador|laboratorio  agua 210 descartable 120 laboratorio 40 vajilla 40
 aparato|laboratorio  electro 60 electrico 90 descartable 90 disco 4
-carrito|supermercado  papel 56 envase 214 seco 60 lata 30 bebida 30 trapo 50
-cochecito|supermercado  trapo 210 juguete 60 envase 90 seco 40 cura 15
-carrito|tienda  papel 56 envase 214 seco 60 lata 30 bebida 30 trapo 50
+carrito|supermercado  papel 56 envase 236 seco 45 lata 23 bebida 30 trapo 50
+cochecito|supermercado  trapo 210 juguete 60 envase 100 seco 30 cura 15
+carrito|tienda  papel 56 envase 233 seco 47 lata 24 bebida 30 trapo 50
 perchero|bomberos  trapo 132 estopa 88 abrigo 90 cambio 40 costurero 8
 cajon|bomberos  construccion 170 metal 130 trapo 54 estopa 36 papel 24 ficha 36 lata 20
 papeles|hotel  papel 276 huesped 184 oficina 30 libro 20
