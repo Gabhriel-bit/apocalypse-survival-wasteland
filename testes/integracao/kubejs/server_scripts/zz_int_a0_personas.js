@@ -68,6 +68,14 @@ intSuite('personas', c => [
   [0, () => { var m = PS.mide; PS.mide = null; c.ok('cuesta poco por tick', m.t / m.n < 800, Math.round(m.t / m.n) + ' us de media, ' + Math.round(m.max) + ' de máximo, ' + m.n + ' ticks'); ipDevuelve(c) }]
 ])
 // Eli murió el día 0 a 75 bloques de alguien que no lo conocía, y Toby contestaba de espaldas. Con un infectado y un cuerpo de verdad
+// Un golpe que mata, sin que lo dé un jugador. Devuelve todo lo que puede hacer que no entre: así la falla dice sola por qué
+function ipMata(c, id, p) {
+  var v = PS.vivos[id], e, o; if (!v) return 'sin cuerpo'
+  e = v.e; e.setInvulnerable(false); e.invulnerableTime = 0
+  o = { removido: !!e.isRemoved(), vivo: !!e.isAlive(), vida: Number(e.getHealth()), testigo: psTestigo(c.server, e, id), conoce: PS.conoce(c.server, p, id), ve: !!p.hasLineOfSight(e), lejos: Math.round(Math.sqrt(Number(p.distanceToEntitySqr(e)))), mira: !!p.isSpectator(), en: [e.x, e.y, e.z].map(n => Number(n).toFixed(1)).join(','), cuerpos: ipCuerpos(c, id).length, pose: ipPose(id) }
+  o.entra = !!e.attack(p.damageSources().generic(), 90); o.queda = Number(e.getHealth()); o.m = PS.dato(c.server, id).m || 0
+  return JSON.stringify(o)
+}
 function ipPegaZumbi(c) { var e = PS.vivos.dace.e, z = c.level.createEntity('minecraft:zombie'); z.setPos(e.x + 1, e.y, e.z); e.invulnerableTime = 0; e.attack(z.damageSources().mobAttack(z), 90) }
 function ipDeFrente(e, p) { var g = Math.atan2(Number(p.z) - Number(e.z), Number(p.x) - Number(e.x)) * 57.29578 - 90; return [Number(e.getYaw()), Number(e.getYHeadRot())].map(y => { var d = Math.abs((g - y) % 360); return Math.round(d > 180 ? 360 - d : d) }) }
 intSuite('personas_a_salvo', c => [

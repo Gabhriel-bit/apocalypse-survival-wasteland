@@ -171,15 +171,16 @@ function psNace(server, d, x, y, z) {
   PS.creando = true; try { e.spawn() } finally { PS.creando = false }
   // se quedan flotar y huir de los zombis; vender, pasear solo y tomar pociones, no
   // huir, de cualquier monstruo menos de la gente de pie. Si la meta propia no se puede crear, queda la del comerciante
-  var evita = null, mente = !!global.CUERPO && !global.CUERPO.apagado && !!global.MENTE.gente[d.id]        // con mente, de qué hacer ante un infectado se ocupa ella
-  if (!d.fijo && !mente) try { evita = new PS_Evita(e, PS_Bicho, o => psEnemigo(o), 8, 0.5, 0.5, PS_Elige.NO_CREATIVE_OR_SPECTATOR) } catch (x) { console.warn('[Personas] huir: ' + x) }
+  var evita = null, mente = !!global.CUERPO && !global.CUERPO.apagado && !!global.MENTE.gente[d.id]        // con mente, de qué hacer ante un infectado se ocupa ella; mientras no manda (va con el jugador, está herida), huye sola: psHuye
+  if (!d.fijo) try { evita = new PS_Evita(e, PS_Bicho, o => psEnemigo(o), 8, 0.5, 0.5, PS_Elige.NO_CREATIVE_OR_SPECTATOR) } catch (x) { console.warn('[Personas] huir: ' + x) }
   e.goalSelector.removeAllGoals(g => !(g instanceof PS_Flota) && (!!d.fijo || !!evita || mente || !(g instanceof PS_Evita)))
-  if (evita) e.goalSelector.addGoal(1, evita)
+  if (evita && !mente) e.goalSelector.addGoal(1, evita)
   try { e.getNavigation().setCanOpenDoors(true); e.goalSelector.addGoal(1, new PS_Puerta(e, true)) } catch (x) { console.warn('[Personas] puertas: ' + x) }
   if (q.vida) e.setHealth(q.vida)
-  PS.vivos[d.id] = { e: e, d: d, modo: '', hasta: 0, meta: null, t: 0, habla: null, desde: Number(server.getTickCount()) }
+  PS.vivos[d.id] = { e: e, d: d, modo: '', hasta: 0, meta: null, t: 0, habla: null, desde: Number(server.getTickCount()), evita: evita, huye: !mente }
   return PS.vivos[d.id]
 }
+function psHuye(v, si) { if (!v.evita || v.huye == si) return; v.huye = si; if (si) v.e.goalSelector.addGoal(1, v.evita); else v.e.goalSelector.removeGoal(v.evita) }
 function psQuita(server, id) { var v = PS.vivos[id]; if (!v) return; try { if (v.e.isAlive()) { psDe(server, id).vida = Number(v.e.getHealth()); v.e.discard() } } catch (e) { } delete PS.vivos[id]; PS.sucio = true }
 PS.quita = psQuita; PS.espera = {}; PS.TARDA = 40
 function psCerca(server, x, z, r, y) { var m = null, d = r * r; server.players.forEach(p => { if (String(p.level.dimension) != 'minecraft:overworld' || p.isSpectator()) return; var q = Math.pow(Number(p.x) - x, 2) + Math.pow(Number(p.z) - z, 2) + (y === undefined ? 0 : Math.pow(Number(p.y) - y, 2)); if (q < d) { d = q; m = p } }); return m }
@@ -290,8 +291,9 @@ function psPiensa(server, v) {
     v.habla = null
   }
   if (!q.quieta && e.isNoAi()) e.setNoAi(false)          // ya puede bajar
-  i = PS.cuerpo && global.MENTE.gente[d.id] && !global.CUERPO.apagado && !q.quieta && !q.sigue && !q.herida && !q.sale && String(q.l).indexOf('muro_') != 0
-  if (i && PS.cuerpo(server, v, q, ya)) return
+  i = PS.cuerpo && global.MENTE.gente[d.id] && !global.CUERPO.apagado && !q.quieta && !q.sigue && !q.herida && !q.sale && !q.libre && String(q.l).indexOf('muro_') != 0          // libre: recién bajó del techo y espera que le hablen, ahí mismo
+  if (i && PS.cuerpo(server, v, q, ya)) { psHuye(v, false); return }
+  psHuye(v, true)
   m = d.fijo ? null : psMonstruo(e, 10)
   if (m) psAviso(server, v, m)
   if (q.quieta) { psPose(e, d, q.quieta); e.getNavigation().stop(); return }        // arriba de un auto, por ejemplo

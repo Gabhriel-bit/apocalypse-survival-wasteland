@@ -41,7 +41,13 @@ intSuite('smoke_larkin', c => [
     c.igual('dos camas a la vista', n, 4); c.ok('premio una vez', intConta(c.v.a, 'minecraft:white_wool') == 6, intConta(c.v.a, 'minecraft:white_wool'))
   }],
   [0, () => { intDia(c.server, 3, 15000) }],
-  [420, () => { c.ok('duermen en sus camas', ipPose('ruth') == 'sleep' && ipPose('caleb') == 'sleep', ipPose('ruth') + ' ' + ipPose('caleb') + ' ' + ['ruth', 'caleb'].map(k => { var v = PS.vivos[k], q = PS.dato(c.server, k); return k + ' en ' + (v ? [v.e.x, v.e.y, v.e.z].map(n => Number(n).toFixed(1)).join(',') : '-') + ' cama ' + q.cama + ' lugar ' + q.c }).join(' | ')) }],
+  // cada uno se acuesta cuando tiene sueño, no a la misma hora: se mira un minuto y pico, y cada uno tiene que haber estado acostado en una cama
+  [20, () => {
+    c.v.dur = c.v.dur || {}; c.v.nd = (c.v.nd || 0) + 1
+    ;['ruth', 'caleb'].forEach(k => { var v = PS.vivos[k], x, z, n = 0; if (!v || ipPose(k) != 'sleep') return; for (x = -1; x <= 1; x++) for (z = -1; z <= 1; z++) if (String(c.level.getBlockState(new INT_BlockPos(Math.floor(v.e.x) + x, Math.floor(v.e.y), Math.floor(v.e.z) + z)).getBlock().getId()) == 'minecraft:gray_bed') n++; if (n) c.v.dur[k] = c.v.nd })
+    if (!(c.v.dur.ruth && c.v.dur.caleb) && c.v.nd < 75) { c.passos.splice(c.i + 1, 0, c.passos[c.i]); return }
+    c.ok('duermen en sus camas', !!c.v.dur.ruth && !!c.v.dur.caleb, JSON.stringify(c.v.dur) + ' ' + ['ruth', 'caleb'].map(k => { var v = PS.vivos[k], y = CU.de(k); return k + ' ' + ipPose(k) + ' en ' + (v ? [v.e.x, v.e.y, v.e.z].map(n => Number(n).toFixed(1)).join(',') : '-') + ' ' + (y ? 'sueño ' + Number(y.n.sueno).toFixed(2) + ' casa ' + !!(y.casa && y.casa.fin) + ' hace ' + (y.plan ? y.plan.a.id : '-') : 'sin mente') }).join(' | '))
+  }],
   [0, () => { ismFin(c, ['isma']) }]
 ])
 intSuite('smoke_casa', c => [
@@ -63,8 +69,8 @@ intSuite('smoke_abandono', c => [
   [70, () => { ismCura(c, c.v.a); ismElige(c, c.v.a, 0) }],
   [40, () => { c.ok('salen', !!ismRuth(c).sigue); intDia(c.server, 6, 2000) }],
   [60, () => { c.ok('a los tres días vuelven a su casa', !ismRuth(c).sigue && ismRuth(c).l == 'casa', JSON.stringify(ismRuth(c))); c.ok('vivos los dos', !ismRuth(c).m && !PS.dato(c.server, 'caleb').m); ismHabla(c, c.v.a, 'ruth') }],
-  [40, () => { c.ok('y se puede retomar', !!ismRuth(c).sigue) ; PS.vivos.ruth.e.attack(c.v.a.damageSources().generic(), 90) }],
-  [30, () => { c.ok('Ruth muere', !!ismRuth(c).m); ismHabla(c, c.v.a, 'caleb'); intLeva(c.v.a, IPX + 26, IPY, IPZ + 26) }],
+  [40, () => { c.ok('y se puede retomar', !!ismRuth(c).sigue) ; c.v.golpe = ipMata(c, 'ruth', c.v.a) }],
+  [30, () => { c.ok('Ruth muere', !!ismRuth(c).m, c.v.golpe); ismHabla(c, c.v.a, 'caleb'); intLeva(c.v.a, IPX + 26, IPY, IPZ + 26) }],
   [400, () => { c.igual('Caleb llega solo a Larkin', PS.dato(c.server, 'caleb').l, 'hogar'); c.ok('sin premio por Ruth', intConta(c.v.a, 'minecraft:white_wool') == 0); ismFin(c, ['ismd']) }],
   // nadie fue nunca
   [20, () => { ismPrepara(c, 'isme'); intLeva(c.v.a, IPX + 600, IPY + 20, IPZ); intDia(c.server, 28, 2000) }],

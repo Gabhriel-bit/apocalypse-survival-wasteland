@@ -331,8 +331,11 @@ PS.cuerpo = (server, v, q, ya) => {
   if (!MN.gente[id] || CU.apagado) return false
   y = cuY(server, id); cuPon(server, CU.T)
   y.x = Number(e.x); y.y = Number(e.y); y.z = Number(e.z)
-  if (W.distA(y, q.c[0], q.c[2]) > (MN.gente[id].radio || CU.R) + 8) { y.casa = null; if (y.puesto) cuLevanta(y, e); psVa(server, v, q.c[0] + 0.5, q.c[1], q.c[2] + 0.5, 0.6); return true }      // la historia la mudó cerca: va caminando
-  C = cuCasa(server, id, q.c); if (!C.fin) { if (y.casa !== C) { e.getNavigation().stop(); psPose(e, v.d, 'idle') } return true }
+  if (W.distA(y, q.c[0], q.c[2]) > (MN.gente[id].radio || CU.R) + 8) { if (y.puesto) cuLevanta(y, e); y.casa = null; v.meta = v.meta || { x: q.c[0], y: q.c[1], z: q.c[2] }; return false }      // la historia la mudó cerca: va caminando
+  C = cuCasa(server, id, q.c)
+  // hasta que se conozca la casa, la rutina simple: su tarea, su cama y huir. Y si así se acostó, no se la despierta para cambiar
+  if (!C.fin || v.cama && String(e.persistentData.getString('apoc_pose')) == 'sleep' && mvNoche(W) && !PS.horda(server)) { if (y.puesto) cuLevanta(y, e); return false }
+  if (v.cama !== undefined || v.meta) { v.cama = undefined; delete v.busca; v.meta = null }
   if (y.casa !== C) cuMuda(y, C)
   dt = CU.T - y.t; if (dt < 0) { y.pausa = 0; y.habla = 0; y.gHasta = 0; y.no = {}; y.alerta = null; y.pel = []; delete y.mal; delete y.cerro; if (y.plan) MN.suelta(y, W); dt = 10 }      // alguien atrasó el reloj
   if (dt > 1500) { cuAlcanza(server, y, 6); cuPon(server, CU.T); if (y.plan) { y.plan.llego = false; y.puesto = null } y.x = Number(e.x); y.y = Number(e.y); y.z = Number(e.z); dt = 10 }         // durmieron en una cama: pasó la noche
@@ -365,7 +368,7 @@ function cuAlcanza(server, y, n) {
 // `tarda`: ya hizo esperar demasiado. Aparece en su lugar como esté (null); quieta hasta que se conozca la casa, y PS.cuerpo la pone al día
 PS.prepara = (server, d, q, tarda) => {
   var y, C, ya = Number(server.getTickCount())
-  if (!global.MENTE.gente[d.id] || CU.apagado || q.quieta || q.herida || q.sigue || q.sale || String(q.l).indexOf('muro_') == 0) return null
+  if (!global.MENTE.gente[d.id] || CU.apagado || q.quieta || q.herida || q.sigue || q.sale || q.libre || String(q.l).indexOf('muro_') == 0) return null
   y = cuY(server, d.id); C = cuCasa(server, d.id, q.c); if (tarda && !(C.fin && y.alcanza == 'ya')) return cuApura(y); if (!C.fin) return false
   if (y.alcanza == 'ya' && CU.T - y.t > 1200 && !tarda) { y.alcanza = 'si'; CU.alcanzan.push(y); return false }        // esperó demasiado para aparecer: se pone al día otra vez
   if (y.alcanza) return y.alcanza == 'ya' ? { x: y.x, y: y.y, z: y.z } : false

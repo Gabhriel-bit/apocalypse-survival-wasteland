@@ -142,3 +142,20 @@ test('nadie de la historia hace esperar más de dos segundos: ni con la casa sin
     assert.deepEqual(M.H.errores || [], [], q)
   }
 })
+test('de noche y con la casa todavía sin recorrer, igual se acuestan; y al conocerla no se los despierta', () => {
+  const M = arma('casa_9001', 1), c = Object.values(LUGAR.casa_9001.gente)[0], paso = M.G.LUGAR.paso, ids = ['ruth', 'caleb'], pose = id => M.PS.vivos[id] && String(M.PS.vivos[id].e.persistentData.getString('apoc_pose'))
+  M.S.t = 24000 * 3 + 15000; M.G.LUGAR.paso = () => false; M.jugador(c[0] + 15, c[1], c[2] + 1); corre(M, 700)
+  for (const id of ids) assert.equal(pose(id), 'sleep', id)
+  M.G.LUGAR.paso = paso; let de = 0; corre(M, 1500, () => { if (ids.some(id => pose(id) != 'sleep')) de++ }); assert.ok(M.CU.casas.some(q => q.fin), 'no recorrió la casa'); assert.equal(de, 0, 'se levantó')
+  M.S.t = 24000 * 4 + 200; corre(M, 1500); for (const id of ids) { assert.notEqual(pose(id), 'sleep', id + ' no se levanta'); assert.ok(M.CU.y[id].casa.fin && M.CU.y[id].diario.some(e => e.c == 'hace'), id) }
+  assert.deepEqual(M.H.errores || [], [])
+})
+test('quien va con el jugador, está herida o espera que le hablen, huye sola; con la mente al mando, no hay dos que manden', () => {
+  const { M, c, j } = listo('casa_9001', 1), v = M.PS.vivos.ruth, q = M.PS.dato(M.S.server, 'ruth'), huye = () => v.evita && v.e.metas.has(v.evita)
+  assert.ok(v.evita && !huye(), 'manda la mente')
+  for (const k of ['herida', 'libre']) { q[k] = 1; corre(M, 20); assert.ok(huye(), k); delete q[k]; corre(M, 20); assert.ok(!huye(), k + ' ya no') }
+  M.PS.sigue(M.S.server, 'ruth', j); corre(M, 20); assert.ok(huye(), 'lo sigue')
+  // lejos espera sentada, y cuando el jugador vuelve lo sigue otra vez
+  j.setPos(c[0] + 90, c[1], c[2] + 1); corre(M, 100); assert.equal(String(v.e.persistentData.getString('apoc_pose')), 'sit'); j.setPos(c[0] + 15, c[1], c[2] + 1); const d = v.e.distanceToEntitySqr(j); corre(M, 300); assert.ok(v.e.distanceToEntitySqr(j) < Math.max(20, d * 0.5), 'no volvió a seguirlo')
+  assert.deepEqual(M.H.errores || [], [])
+})
