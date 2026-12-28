@@ -21,6 +21,7 @@ test('todo móvel tem tabela, tempo e som, e nenhuma versão aberta pode ser rev
 })
 test('nenhuma tabela passa de 1000 com nenhum fim de casa, e cada grupo tem o seu arquivo', () => {
   for (const t in R.TABLA) {
+    if (t.startsWith('armero')) continue                             // o fim da casa não mexe nele: soma 1000 em qualquer lugar
     const lugar = (t.split('|')[1] || '').split('.')[0], casa = ['', 'cocina', 'dormitorio', 'living', 'garaje', 'estudio', 'bano', 'lavadero'].includes(lugar)
     for (const f in R.FINAL) {
       let s = 0
@@ -35,13 +36,22 @@ test('os móveis baixos dos prédios (moveis_medida.js) se revistam como os do m
   for (const b of baixos) assert.equal(R.TIPO['apocalypse:low_' + b], R.TIPO['doomsday_decoration:' + b], b)
   assert.equal(R.TIPO['apocalypse:low_desk'], 'escritorio')
 })
+test('suporte com armas à mostra: sai sempre uma arma, também se a sorteada ainda espera um capítulo', () => {
+  const roda = abre => { const c = carrega(), pediu = []; c.global.REG = { conta: { abre: 0, vacio: 0, celdas: 0 } }; c.global.cuartoDe = () => ({ lugar: 'hogar', cuarto: 'living' }); c.regFinDe = () => 'saqueada'; c.regCuarto = () => 'living'
+    c.Utils = { rollChestLoot: t => { const g = t.split('grupo_')[1]; pediu.push(g); return abre(g) ? [{ g, isEmpty: () => false }] : [] } }
+    return tipo => { pediu.length = 0; const r = c.regSaca({}, 0, 0, 0, tipo); return [r.map(s => s.g), pediu.slice()] } }
+  const tudo = roda(() => true), nada = roda(g => g == 'arma_policia')
+  for (let i = 0; i < 300; i++) { const [r] = tudo('armero'); assert.equal(r.length, 1); assert.match(r[0], /^arma_(larga|corta)$/); assert.equal(nada('armero')[0].join(), 'arma_policia') }
+  assert.ok(Array.from({ length: 60 }, () => nada('cajonera')[1]).every(p => !p.includes('arma_policia')))       // só o suporte tem esse direito
+})
 test('uma casa saqueada dá menos, e a de um doente dá mais ataduras', () => {
   assert.ok(conta('heladera', '', '', 'saqueada', 'lata') < conta('heladera', '', '', 'caminaron', 'lata') / 2)
   assert.ok(conta('botiquin', '', '', 'enfermo', 'cura') > conta('botiquin', '', '', 'evacuada', 'cura') * 1.8)
 })
 test('arma só sai de móvel comum uma vez em cada cem, fora dos armários de polícia e exército', () => {
-  const bons = { 'alacena|comisaria.armeria': 40, 'escritorio|comisaria.jefe': 25, 'caja_fuerte': 25, 'caja_fuerte|comisaria': 40, 'estuche|comisaria': 20, 'estuche|cuartel': 20 }
-  const deArmas = /^(armero|caja_armas)\|(comisaria|puesto|cuartel|laboratorio|estacion_tren)$/
+  const bons = { 'alacena|comisaria.armeria': 40, 'escritorio|comisaria.jefe': 25, 'caja_fuerte': 25, 'caja_fuerte|comisaria': 40, 'estuche|comisaria': 20, 'estuche|cuartel': 20, 'estuche|campamento_militar': 20 }
+  for (const c of ['venta', 'carpinteria', 'caja_fuerte']) Object.assign(bons, { ['caja_armas|armeria.' + c]: 90, ['caja_fuerte|armeria.' + c]: 40 })
+  const deArmas = /^armero|^caja_armas\|(comisaria|puesto|cuartel|campamento_militar|estacion_tren)$/
   for (const t in R.TABLA) { const a = R.TABLA[t]; if (!deArmas.test(t)) assert.ok(['arma_corta', 'arma_larga', 'arma_policia', 'arma_militar', 'arma_pesada'].reduce((s, g) => s + (a[g] || 0), 0) <= (bons[t] || 10), t) }
 })
 test('lugar sem polícia não dá bala, e mira ou carregador só em comissaria ou lugar militar', () => {
@@ -50,7 +60,7 @@ test('lugar sem polícia não dá bala, e mira ou carregador só em comissaria o
     const k = Object.keys(R.TABLA).filter(t => t.split('|')[1] && t.split('|')[1].split('.')[0] === l); assert.ok(k.length >= 4, l)
     for (const t of k) for (const g of ['bala', 'bala_policia', 'bala_fusil', 'arma_corta', 'arma_policia', 'accesorio']) assert.equal(R.TABLA[t][g], undefined, t + ' ' + g)
   }
-  for (const t in R.TABLA) if (R.TABLA[t].accesorio) assert.match(t, /\|(comisaria|puesto|cuartel)/, t)
+  for (const t in R.TABLA) if (R.TABLA[t].accesorio) assert.match(t, /\|(comisaria|puesto|cuartel|campamento_militar|armeria\.)/, t)
 })
 test('a rádio do cinto sai rara na comissaria, no posto militar e na estação', () => {
   const k = Object.keys(R.TABLA).filter(t => R.TABLA[t].radio)
