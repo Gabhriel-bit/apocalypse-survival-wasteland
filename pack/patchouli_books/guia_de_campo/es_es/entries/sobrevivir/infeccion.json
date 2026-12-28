@@ -19,7 +19,7 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Qué vas a ver y sentir",
+      "title": "Qué vas a notar",
       "text": "Avanza en 4 etapas de 5 minutos. Tu cuerpo muestra en cuál estás, y los demás jugadores también lo ven.$(li)$(l)Primera:$() una mordida y venas hinchadas en un brazo. Por ahora, nada más."
     },
     {
@@ -41,7 +41,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Cada cura hace que la próxima infección sea un poco más rápida: 5 % menos de tiempo por etapa. La mejor cura sigue siendo que no te peguen.$()"
+      "text": "$(4)Cada cura hace que la próxima infección sea un poco más rápida: 5 %% menos de tiempo por etapa. La mejor cura sigue siendo que no te peguen.$()"
     },
     {
       "type": "patchouli:text",
@@ -49,7 +49,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Baja tus probabilidades$()$(br2)Tú ya resistes 25 % sin nada puesto. La armadura suma, y cuanto mejor es, más suma."
+      "text": "$(l)Baja tus probabilidades$()$(br2)Tú ya resistes 25 %% sin nada puesto. La armadura suma, y cuanto mejor es, más suma."
     },
     {
       "type": "patchouli:text",

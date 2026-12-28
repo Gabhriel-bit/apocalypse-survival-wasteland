@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Água sem tratar e água limpa$()$(li)$(l)Água sem tratar$() te dá 3 pontos de água, e 75% das vezes te deixa com mais sede.$(li)$(l)Água limpa$() te dá 6, e é sempre segura."
+      "text": "$(l)Água sem tratar e água limpa$()$(li)$(l)Água sem tratar$() te dá 3 pontos de água, e 75%% das vezes te deixa com mais sede.$(li)$(l)Água limpa$() te dá 6, e é sempre segura."
     },
     {
       "type": "patchouli:text",

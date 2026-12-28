@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Raw water and clean water$()$(li)$(l)Raw water$() gives you 3 points of water, and 75% of the time it makes you thirstier.$(li)$(l)Clean water$() gives you 6, and it's always safe."
+      "text": "$(l)Raw water and clean water$()$(li)$(l)Raw water$() gives you 3 points of water, and 75%% of the time it makes you thirstier.$(li)$(l)Clean water$() gives you 6, and it's always safe."
     },
     {
       "type": "patchouli:text",

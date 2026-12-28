@@ -79,7 +79,7 @@ function lzJogadores(server) {
 function lzStage(player, stage, aviso) {
   if (player.stages.has(stage)) return false
   player.stages.add(stage)
-  if (aviso) player.tell(Text.of(aviso))
+  if (aviso) player.tell(Text.of(global.TR(aviso)))
   console.info('[Apocalypse] lázaro: stage ' + stage + ' -> ' + player.username)
   return true
 }
@@ -186,7 +186,7 @@ function lzLab(server) {
 
 function lzBussola(server) {
   let c = lzLab(server)
-  let nome = JSON.stringify({ text: 'Laboratory Zero Signal', color: 'aqua', italic: false })
+  let nome = JSON.stringify({ translate: 'apocalypse.avisos.laboratory_zero_signal', color: 'aqua', italic: false })
   let lore = JSON.stringify({ text: 'X ' + c[0] + '  Z ' + c[1], color: 'gray', italic: false })
   return Item.of('minecraft:compass', '{LodestoneDimension:"minecraft:overworld",LodestoneTracked:0b,LodestonePos:{X:' + c[0] +
     ',Y:80,Z:' + c[1] + '},display:{Name:\'' + nome + '\',Lore:[\'' + lore + '\']}}')
@@ -267,7 +267,7 @@ function lzInvoca(level, id, x, y, z, pustula) {
   e.persistentData.putBoolean('apoc_pz_lacaio', true)
   if (pustula) {
     e.persistentData.putBoolean('apoc_pz_pustula', true)
-    e.mergeNbt({ CustomName: JSON.stringify({ text: 'Pustule', color: 'gold' }), CustomNameVisible: true, PersistenceRequired: true, Glowing: true })
+    e.mergeNbt({ CustomName: JSON.stringify({ translate: 'apocalypse.avisos.pustule', color: 'gold' }), CustomNameVisible: true, PersistenceRequired: true, Glowing: true })
   }
   e.spawn()
   return e
@@ -292,7 +292,7 @@ function lzSpawnChefe(server, level) {
   pd.putInt('pz_fase', 1)
   e.mergeNbt({
     Lives: 0, PersistenceRequired: true, CustomNameVisible: true,
-    CustomName: JSON.stringify({ text: 'Patient Zero', color: 'dark_red', bold: true })
+    CustomName: JSON.stringify({ translate: 'apocalypse.avisos.patient_zero', color: 'dark_red', bold: true })
   })
   e.spawn()
   e.getAttribute(LZ_Attributes.MAX_HEALTH).setBaseValue(PZ_VIDA_REAL)
@@ -372,7 +372,7 @@ function lzCicloChefe(server, level, chefe, t) {
 
 function lzAvisa(server, chefe, msg) {
   lzJogadores(server).forEach(p => {
-    if (p.level == chefe.level && lzDist2(p.x, p.z, chefe.x, chefe.z) < 80 * 80) p.tell(Text.of(msg))
+    if (p.level == chefe.level && lzDist2(p.x, p.z, chefe.x, chefe.z) < 80 * 80) p.tell(Text.of(global.TR(msg)))
   })
 }
 
