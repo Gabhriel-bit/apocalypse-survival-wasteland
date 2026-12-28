@@ -361,7 +361,7 @@ function cbInterfaz(g, W, H) {
   if (CBUS.quieta && CBUS.elige == null) a = 1
   if (CINEA.sai > 0 || a < 0.03) return
   if (CBUS.panel) { cbExtras(g, W, H); return }
-  var p = CBUS.datos[id], C = CBUS_COR, an = 186, mar = 12, izq = i % 2 == 0, pas = cbParte(cbT(id + '.past'), 'texto', 9.4, an - 2 * mar), it = man ? [] : cbItems(id), nota = man ? cbParte(cbTS('Retraining gives no items'), 'texto', 9.4, an - 2 * mar) : cbPuede(id) ? [] : cbParte(cbT('ui.no_class_why'), 'texto', 9.4, an - 2 * mar), puede = cbPuede(id), al = 22 + 22 + 16 + pas.length * 12 + 8 + 42 + 8 + 14 + (it.length > 0 ? 29 : 0) + nota.length * 12 + 6
+  var p = CBUS.datos[id], C = CBUS_COR, an = 186, mar = 12, izq = i % 2 == 0, pas = cbParte(cbT(id + '.past'), 'texto', 9.4, an - 2 * mar), it = man ? [] : cbItems(id), nota = man ? cbParte(cbTS('Retraining gives no items'), 'texto', 9.4, an - 2 * mar) : [], puede = cbPuede(id), al = 22 + 22 + 16 + pas.length * 12 + 8 + 42 + 8 + 14 + (it.length > 0 ? 29 : 0) + nota.length * 12 + 6
   var x0 = izq ? 16 : W - 16 - an, y0 = Math.round(Math.max(8, (H - 40 - al) / 2)), x = x0 + mar, y = y0 + 22, f = (x1, y1, x2, y2, cor) => g.fill(Math.round(x1), Math.round(y1), Math.round(x2), Math.round(y2), cAlfa(a * ((cor >>> 24) || 255) / 255, cor & 0xFFFFFF))
   f(x0 + 2, y0 + 3, x0 + an + 3, y0 + al + 3, 0x80000000); f(x0, y0, x0 + an, y0 + al, C.papel); f(x0, y0, x0 + an, y0 + 15, 0xF6000000 + C.rojo)
   var k
@@ -380,7 +380,7 @@ function cbInterfaz(g, W, H) {
   cbTxt(g, p.oficio ? cbT('ui.trade').replace('%s', cbT('trade.' + p.oficio)) : cbT('ui.no_trade'), 'texto', x, y, 10.4, C.tinta, a); y += 15
   if (it.length > 0) {
     cbTxt(g, cbT('ui.carries').toUpperCase(), 'mono', x, y, 8, C.gris, a); y += 10
-    if (a > 0.9) it.forEach((s, n) => { g.renderFakeItem(s, x + n * 20, y); g.renderItemDecorations(Client.font, s, x + n * 20, y) }); y += 19      // a nota vai debaixo dos ícones, não em cima
+    if (a > 0.9) it.forEach((s, n) => { g.renderFakeItem(s, x + n * 20, y); g.renderItemDecorations(Client.font, s, x + n * 20, y) })
   }
   nota.forEach(s => { cbTxt(g, s, 'texto', x, y, 9.4, C.gris, a); y += 12 })
   // título, atalho e frase do lado livre
