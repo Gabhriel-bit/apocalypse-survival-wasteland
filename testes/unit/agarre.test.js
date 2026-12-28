@@ -72,6 +72,10 @@ test('se perde: 6 de dano, uma vez, quando os dentes chegam ao ombro', () => {
   const { w, p, z } = agarrado(); w.passa(60); assert.equal(p.vida, 20); assert.ok(p.msgs.includes('muerde')); w.passa(4); assert.equal(p.vida, 20); w.passa(1); assert.equal(p.vida, 14)
   assert.ok(w.bate(p, z), 'enquanto morde não bate também'); w.passa(20); livre(w, p); assert.equal(p.vida, 14)
 })
+test('sem a queda e o resgate: a mordida que mata é uma morte comum, sem resto nem erro', () => {
+  const { w, p, z } = agarrado(); assert.equal(w.ctx.global.mtCaido, undefined); assert.equal(w.ctx.global.mtProtegido, undefined); p.vida = 4; w.passa(65); assert.equal(p.vivo, false, 'morre pela mordida')
+  w.passa(1); livre(w, p); w.passa(500); p.vivo = true; p.vida = 20; livre(w, p); assert.equal(z.fora, false); assert.ok(w.bate(p, z), 'renascido, pode ser agarrado de novo depois do descanso'); assert.deepEqual(w.erros, [])
+})
 test('ninguém fica preso', () => {
   const fim = { 'o zumbi morre': (w, p, z) => { z.vivo = false }, 'o zumbi some com a região': (w, p, z) => { z.fora = true }, 'o zumbi muda de mundo': (w, p, z) => { z.level = w.nether }, 'o jogador muda de mundo': (w, p) => { p.level = w.nether }, 'o jogador morre': (w, p) => { p.vivo = false }, 'o jogador é levado longe': (w, p) => { p.x = 50 },
     'o jogador sai': (w, p) => { w.sai(p) }, 'caiu no chão': (w, p) => { w.ctx.global.agaSuelta(p) }, 'começa uma cena': w => { w.ctx.global.cineProtegido = () => true }, 'vira espectador': (w, p) => { p.isSpectator = () => true } }

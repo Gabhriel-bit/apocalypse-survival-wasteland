@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"apocalypse:block/props/first_aid_box"},"facing=east":{"model":"apocalypse:block/props/first_aid_box","y":90},"facing=south":{"model":"apocalypse:block/props/first_aid_box","y":180},"facing=west":{"model":"apocalypse:block/props/first_aid_box","y":270}}}

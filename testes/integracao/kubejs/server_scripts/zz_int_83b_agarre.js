@@ -88,6 +88,16 @@ intSuite('agarre', c => [
   [25, () => { c.ok('agarra', igaPega(c, c.v.a)) }],
   [10, () => { c.v.a = intRenasce(c.server, 'BotAna') }],
   [3, () => { igaLivre(c, c.v.a, 'morreu'); intLeva(c.v.a, IGA.x, IGA.y, IGA.z) }],
+  // ---- a mordida mata: sem a queda de 45 s (muerte.js), é a morte de sempre, com o cadáver e o renascer de sempre
+  [70, () => { c.ok('agarra', igaPega(c, c.v.a)); c.v.queda = !!global.mtCaido; c.v.a.give('minecraft:iron_ingot') }],
+  [50, () => { c.v.a.setHealth(1) }],
+  [20, () => {
+    if (c.v.queda) return
+    c.ok('a mordida mata', !c.v.a.isAlive(), c.v.a.getHealth()); c.igual('morto: sem resto', Object.keys(AGA.de).length + '/' + Object.keys(AGA.zombi).length, '0/0')
+    var q = 0; c.level.getEntities().forEach(e => { if (String(e.type) == 'corpse:corpse' && Math.abs(Number(e.getX()) - IGA.x) < 4 && Math.abs(Number(e.getZ()) - IGA.z) < 4) q++ }); c.ok('deixa o cadáver de sempre', q > 0, q)
+  }],
+  [5, () => { c.v.a = intRenasce(c.server, 'BotAna'); intLeva(c.v.a, IGA.x, IGA.y, IGA.z) }],
+  [5, () => { igaLivre(c, c.v.a, 'renasceu'); c.ok('vivo e inteiro', c.v.a.isAlive() && Number(c.v.a.getHealth()) > 1, c.v.a.getHealth()) }],
   // ---- cai a conexão
   [70, () => { c.ok('agarra', igaPega(c, c.v.a)) }],
   [10, () => { intSai(c.server, 'BotAna') }],

@@ -1,6 +1,6 @@
 // priority: 890
 // Agarre con mordida, de frente: un infectado común, en vez de pegar, agarra. Números en agarre_regla.js; dibujo en client_scripts/agarre_cliente.js.
-// Después de muerte.js (prioridad 1000), que decide quién está en el piso. Los dos se hablan por global y cada uno funciona sin el otro.
+// Funciona solo. Si algún día hay un sistema de caída y rescate (global.mtCaido, global.mtProtegido), lo respeta: por eso la prioridad menor que 1000.
 // No se le cambia nada al jugador (ni velocidad ni efectos): si algo falla, no queda nada que deshacer. Sin nadie agarrado no hay trabajo por tick.
 const AGA = { de: {}, zombi: {}, sale: [], libre: {}, prot: {}, pantalla: {}, tick: 0, morde: false, azar: () => Math.random() }
 global.AGA = AGA

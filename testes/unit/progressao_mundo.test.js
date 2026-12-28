@@ -239,11 +239,13 @@ describe('drops.js', () => {
 
 describe('hordas_guarda.js', () => {
   const monta = () => {
-    const chave = {}
-    const s = carrega(['server_scripts/hordas_guarda.js'], { java: { 'net.smileycorp.hordes.common.capability.HordesCapabilities': { HORDESPAWN: chave } } })
+    const chave = {}, Persegue = class {}
+    const s = carrega(['server_scripts/hordas_guarda.js'], { java: { 'net.smileycorp.hordes.common.capability.HordesCapabilities': { HORDESPAWN: chave }, 'net.smileycorp.hordes.common.ai.HordeTrackPlayerGoal': Persegue } })
     const mob = dono => {
       const cap = { d: dono, getPlayerUUID: () => cap.d, setPlayerUUID: v => { cap.d = v } }
-      return { cap, isLiving: () => true, isPlayer: () => false, level: { isClientSide: () => false }, getCapability: () => new Optional(dono === null ? undefined : cap) }
+      const m = { cap, tarefas: [new Persegue(), 'anda', new Persegue()], isLiving: () => true, isPlayer: () => false, level: { isClientSide: () => false }, getCapability: () => new Optional(dono === null ? undefined : cap) }
+      m.goalSelector = { getAvailableGoals: () => m.tarefas.map(g => ({ getGoal: () => g })), removeGoal: g => { m.tarefas = m.tarefas.filter(x => x !== g) } }
+      return m
     }
     const jogador = id => ({ username: id, getProfile: () => ({ getId: () => id }) })
     return { s, mob, jogador }
@@ -265,6 +267,7 @@ describe('hordas_guarda.js', () => {
     const meus = [mob('a'), mob('b'), mob('a')]
     s.dispara('PlayerEvents.loggedOut', { player: jogador('a'), server: { players: [], getAllLevels: () => [{ getEntities: () => meus }] } })
     assert.deepEqual(meus.map(m => m.cap.d), ['', 'b', ''])
+    assert.deepEqual(meus.map(m => m.tarefas.length), [1, 3, 1], 'só os dele param de persegui-lo, e guardam as outras tarefas')
     assert.match(s.log.info[0], /2 mobs/)
   })
 })
