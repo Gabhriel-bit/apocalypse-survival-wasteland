@@ -33,12 +33,17 @@
     {
       "type": "patchouli:text",
       "title": "Where to get stone",
-      "text": "$(li)$(l)Make a Worn Brick Hammer first,$() with planks. Without one, stone breaks and drops nothing.$(li)$(l)Look along the railway.$() The track bed is stone.$(li)$(l)Look at the houses.$() Many have cobblestone."
+      "text": "$(li)$(l)By hand:$() rubble piles. See the next page.$(li)$(l)With a Worn Brick Hammer,$() made of planks: the railway bed and the walls of many houses. Without one, stone breaks and drops nothing."
     },
     {
       "type": "patchouli:text",
       "title": "What rubble is for",
-      "text": "Building. Use it to plug doors, windows and holes. No recipe takes it.$(li)Blocks need a pickaxe. Piles come up by hand.$(li)Each size stacks only with its own."
+      "text": "Any four, of any size, make 2 cobblestone right in your inventory. It also plugs doors, windows and holes.$(li)Blocks need a pickaxe. Piles come up by hand.$(li)Each size stacks only with its own."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Iron from furniture",
+      "text": "Search it first, then right-click it with a tool to take it apart.$(li)$(l)Screwdriver:$() lockers, metal shelves, fridges.$(li)$(l)Crowbar or wrench:$() cars.$(br2)Smelt each iron sheet into an ingot. Breaking gives only nuggets."
     },
     {
       "type": "patchouli:text",

@@ -725,7 +725,7 @@
   "apocalypse.quest.dia_zero.escudo.title": "2ba7519f",
   "apocalypse.quest.dia_zero.ferramentas.desc": "27ab6b96",
   "apocalypse.quest.dia_zero.ferramentas.title": "6d0531f4",
-  "apocalypse.quest.dia_zero.ferro.desc": "13d784a9",
+  "apocalypse.quest.dia_zero.ferro.desc": "80803992",
   "apocalypse.quest.dia_zero.ferro.title": "8564fe3b",
   "apocalypse.quest.dia_zero.horda1.desc": "edcc30c9",
   "apocalypse.quest.dia_zero.horda1.task1": "79654f58",
@@ -737,7 +737,7 @@
   "apocalypse.quest.dia_zero.medkit.title": "2c538f77",
   "apocalypse.quest.dia_zero.mochila.desc": "e4b43956",
   "apocalypse.quest.dia_zero.mochila.title": "0ccf90eb",
-  "apocalypse.quest.dia_zero.pedra.desc": "36e12f69",
+  "apocalypse.quest.dia_zero.pedra.desc": "283715a4",
   "apocalypse.quest.dia_zero.pedra.title": "a8af00a3",
   "apocalypse.quest.dia_zero.purificador.desc": "ac21077b",
   "apocalypse.quest.dia_zero.purificador.title": "d5a6c750",
@@ -1265,6 +1265,7 @@
   "apocalypse.recarga.wireless_terminal_or_wireless_crafting_terminal": "6f14d3d2",
   "apocalypse.recarga.with_a_sound_at_most_every": "25ae1bab",
   "apocalypse.recarga.with_ammo_from_the_me_network": "4704c31f",
+  "apocalypse.tala.arvore_inteira": "e993e33d",
   "apocalypse.torre.100_fe_per_point_4_points": "acf15853",
   "apocalypse.torre.active": "de94b3d4",
   "apocalypse.torre.ai": "5d306f9b",
@@ -1372,8 +1373,7 @@
   "apocalypse.torre.west_2": "d63eba28",
   "apocalypse.torre.works_only_with_a_signal": "1233b8c3",
   "apocalypse.torre.works_only_without_a_signal": "308ea81c",
-  "apocalypse.torre.zombie": "490b3246",
-  "apocalypse.tala.arvore_inteira": "e993e33d"
+  "apocalypse.torre.zombie": "490b3246"
  },
  "pt_br": {
   "Butcher": "bad03472",
@@ -2101,7 +2101,7 @@
   "apocalypse.quest.dia_zero.escudo.title": "2ba7519f",
   "apocalypse.quest.dia_zero.ferramentas.desc": "27ab6b96",
   "apocalypse.quest.dia_zero.ferramentas.title": "6d0531f4",
-  "apocalypse.quest.dia_zero.ferro.desc": "13d784a9",
+  "apocalypse.quest.dia_zero.ferro.desc": "80803992",
   "apocalypse.quest.dia_zero.ferro.title": "8564fe3b",
   "apocalypse.quest.dia_zero.horda1.desc": "edcc30c9",
   "apocalypse.quest.dia_zero.horda1.task1": "79654f58",
@@ -2113,7 +2113,7 @@
   "apocalypse.quest.dia_zero.medkit.title": "2c538f77",
   "apocalypse.quest.dia_zero.mochila.desc": "e4b43956",
   "apocalypse.quest.dia_zero.mochila.title": "0ccf90eb",
-  "apocalypse.quest.dia_zero.pedra.desc": "36e12f69",
+  "apocalypse.quest.dia_zero.pedra.desc": "283715a4",
   "apocalypse.quest.dia_zero.pedra.title": "a8af00a3",
   "apocalypse.quest.dia_zero.purificador.desc": "ac21077b",
   "apocalypse.quest.dia_zero.purificador.title": "d5a6c750",
@@ -2641,6 +2641,7 @@
   "apocalypse.recarga.wireless_terminal_or_wireless_crafting_terminal": "6f14d3d2",
   "apocalypse.recarga.with_a_sound_at_most_every": "25ae1bab",
   "apocalypse.recarga.with_ammo_from_the_me_network": "4704c31f",
+  "apocalypse.tala.arvore_inteira": "e993e33d",
   "apocalypse.torre.100_fe_per_point_4_points": "acf15853",
   "apocalypse.torre.active": "de94b3d4",
   "apocalypse.torre.ai": "5d306f9b",
@@ -2748,7 +2749,6 @@
   "apocalypse.torre.west_2": "d63eba28",
   "apocalypse.torre.works_only_with_a_signal": "1233b8c3",
   "apocalypse.torre.works_only_without_a_signal": "308ea81c",
-  "apocalypse.torre.zombie": "490b3246",
-  "apocalypse.tala.arvore_inteira": "e993e33d"
+  "apocalypse.torre.zombie": "490b3246"
  }
 }
