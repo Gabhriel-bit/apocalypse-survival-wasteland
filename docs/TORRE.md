@@ -17,8 +17,9 @@ Feita como as outras máquinas do pack (sem jar novo): **Multiblocked2 + KubeJS 
 
 ## Player guide (English)
 
-The whole tower is in English in game (also with the game in Portuguese): items, screen, face states, tooltips,
-the Blueprint, the quests and the JEI page.
+Items, screen, face states, tooltips, tower messages, the Blueprint, the quests and the JEI page are in English, Spanish
+and Portuguese and follow the player's language. "Monitoring Tower" and "Blueprint" stay as names in the three languages.
+This guide uses the English texts.
 
 **Monitoring Tower.** Defends your base on its own against zombies and mutants. Put up to **4 TaCZ guns** in it
 (one per face: **N, E, S, W**), ammo for those guns in the **Ammo** slots and power (**FE**) from the top or the
@@ -91,8 +92,19 @@ and airdrops; it is not consumed by the recipe.
 
 ## GUI
 
-**Tudo em inglês** (pedido do dono, 26.12.6.0): os textos ficam fixos no código e nas chaves `*.torre*` de
-`en_us.json` **e** `pt_br.json` (as duas em inglês), então o jogo mostra inglês mesmo com o idioma em pt_br.
+**Nos três idiomas** (decisão do dono, 26.12.8.0; substitui o "tudo em inglês" da 26.12.6.0). O inglês continua sendo a
+base e não mudou. Em espanhol e português a tela, os objetos, as dicas, o JEI e os avisos usam os textos de `lang/es_es.json`
+e `lang/pt_br.json`: `apocalypse.torre.*` em `assets/apocalypse`, `gui.kubejs.torre.*` e `item.kubejs.upgrade_torre_*` em
+`assets/kubejs`. "Monitoring Tower" fica como nome próprio.
+
+- Botões e dicas são desenhados no cliente e passam por `global.TS`.
+- Os rótulos (estado, alvo, energia, letra da face, coluna de melhorias) o servidor manda já escritos. Por isso passam por
+  `global.TL(jogador, texto)` e `global.TK(jogador, chave)` (`startup_scripts/textos.js`), que usam o idioma que o jogador
+  informou ao servidor. O nome do mob na linha do alvo vem do servidor: num servidor dedicado ele sai em inglês.
+- As letras das faces são N, E, S, W em inglês, N, E, S, O em espanhol e N, L, S, O em português.
+- `testes/unit/torre_textos.test.js` mede cada texto com a fonte do pack e reprova se um não couber ou ficar em inglês. Alguns textos
+  são mais curtos que a frase completa por causa do espaço: *Reparación/Reparo* na linha de estado, *Etiqueta* no filtro
+  de nome em espanhol, *Repara* e *Espera* na coluna de melhorias e *Balas* no título da munição em espanhol.
 
 Tela de 288x256 medida para a fonte do LAST DAYS, que saiu na 26.12.6.0 (letras de 7 px, mais largas que as do
 vanilla), sem nada sobreposto: cabeçalho com o título e o **liga/desliga geral**; 4 linhas de face (letra, slot da
@@ -184,7 +196,7 @@ Roteiro em `tools/teste_server/kubejs/server_scripts/zz_teste_torre.js` (fora do
   para fora da própria face e giram para o alvo; LEDs por estado; GUI com estado de cada face, munição, upgrades,
   botões e energia; quem coloca vira dono e outro jogador recebe "Esta torre é de ..." ao tentar abrir.
 
-### Teste 2 (inglês, layout e botões novos; servidor dedicado + cliente, 24/12/2026)
+### Teste 2 (antes da tradução: inglês, layout e botões novos; servidor dedicado + cliente, 24/12/2026)
 
 - Com o jogo em **pt_br**, tudo da torre aparece em inglês: título, estados das faces (*Ready, Firing, Face off,
   Not accepted*...), botões, tooltips, caixa de informações, nomes e tooltips dos itens, o Blueprint, a página do

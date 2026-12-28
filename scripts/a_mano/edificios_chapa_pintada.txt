@@ -1,0 +1,6 @@
+# chapa pintada gasta, desenhada à mão: branca, amarela, laranja e azul-clara
+pack/resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/textures/block/metal/sheetmetal_white.png*
+pack/resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/textures/block/metal/sheetmetal_yellow.png*
+pack/resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/textures/block/metal/sheetmetal_orange.png*
+pack/resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/textures/block/metal/sheetmetal_light_blue.png*
+pack/resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/models/block/*sheetmetal_colored_*

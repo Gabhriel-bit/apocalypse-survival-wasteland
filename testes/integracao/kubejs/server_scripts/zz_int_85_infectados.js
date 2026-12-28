@@ -21,11 +21,11 @@ intSuite('infectados', c => {
     return e
   }
   var corta = (e, peca) => c.server.runCommandSilent('infectados corta ' + e.getStringUuid() + ' ' + peca)
-  // o bot fica a 2 blocos, de frente, e mira na altura pedida; o golpe vale `parte` da vida máxima
+  // o bot fica a 2 blocos, de frente, com o olho na altura pedida e olhando reto; o golpe vale `parte` da vida máxima
   var bate = (e, altura, parte) => {
     var p = INT.bots.BotInfectado
-    p.setPositionAndRotation(e.getX(), e.getY(), e.getZ() + 2, 180, Math.atan2(1.62 - altura, 2) * 180 / Math.PI)
-    p.setYaw(180); p.setPitch(Math.atan2(1.62 - altura, 2) * 180 / Math.PI)      // a linha de cima só leva a posição: sem esta o bot olha reto e acerta a cabeça
+    p.setPositionAndRotation(e.getX(), e.getY() + altura - 1.62, e.getZ() + 2, 180, 0)      // o jogador de teste não abaixa a cabeça (o pitch volta a 0): quem sobe e desce é ele
+    p.setYaw(180)
     e.invulnerableTime = 0
     var o = p.getEyePosition(), d = p.getLookAngle()
     c.v.mira = 'olho ' + (Number(o.y()) - Number(e.getY())).toFixed(2) + ', direção ' + [d.x(), d.y(), d.z()].map(n => Number(n).toFixed(2)).join(' ') + ', distância ' + (Number(o.z()) - Number(e.getZ())).toFixed(2) + ', corpo a ' + Number(e.yBodyRot).toFixed(0) + '°, ' + oficio(e)

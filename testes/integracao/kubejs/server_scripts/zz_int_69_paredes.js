@@ -33,7 +33,8 @@ intSuite('paredes', c => {
     var m = v.l[n], w, d, tot = {}, me = -9, ok = -1, ar = 0, q
     if (!m || !v.pronto) { if (m) c.ok(parNome(m[0]) + ' foi gerado', false, 'sem chunks'); return }
     w = parParedes(parNome(m[0]), m[1], m[2])
-    for (d = -1; d <= 1; d++) { q = w.filter((e, i) => i % 7 == 0 && String(c.level.getBlock(e[0], e[1] + d, e[2]).id) == e[3]).length; if (q > ok) { ok = q; me = d } }
+    // o chão do lote sobe 6 blocos por nível da cidade
+    for (d = -7; d <= 43; d++) { q = w.filter((e, i) => i % 7 == 0 && String(c.level.getBlock(e[0], e[1] + d, e[2]).id) == e[3]).length; if (q > ok) { ok = q; me = d } }
     ok = 0
     w.forEach(e => { var b = String(c.level.getBlock(e[0], e[1] + me, e[2]).id); if (b == e[3]) ok++; else { tot[b] = (tot[b] || 0) + 1; if (b == 'minecraft:air') ar++ } })
     c.ok(parNome(m[0]) + ' nasce com as suas paredes', w.length > 300 && ok / w.length > 0.97, ok + ' de ' + w.length + ', desnível ' + me + ', ar ' + ar + '; no lugar: ' + Object.keys(tot).slice(0, 6).map(b => b + ' ' + tot[b]).join(', '))
