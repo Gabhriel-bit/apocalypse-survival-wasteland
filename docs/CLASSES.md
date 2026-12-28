@@ -9,10 +9,10 @@ Retraining Manual abre a mesma passagem, sem a viagem. Todo texto do jogo é em 
 
 | Classe | Bônus | Itens iniciais |
 |---|---|---|
-| Athlete | +15% velocidade, +20% nado, −50% dano de queda | espada de pedra, botas de couro, cantil (cheio, água purificada), 8 pães |
-| Marksman | −20% recuo, +15% velocidade de recarga, +20% dano na cabeça | Glock 17 com o carregador cheio (17), 60 balas 9mm, espada de pedra, 4 pães |
+| Athlete | +15% velocidade, +20% nado, −50% dano de queda | espada de pedra, botas de couro, cantil (cheio, água purificada), 8 tochas, 8 pães |
+| Marksman | −20% recuo, +15% velocidade de recarga, +20% dano na cabeça | Glock 17 com o carregador cheio (17), 60 balas 9mm, espada de pedra, 8 tochas, 4 pães |
 | Miner | +25% velocidade de mineração, +1 bloco de alcance, 10% de chance de minério extra | picareta de ferro, capacete de couro, 32 tochas, 4 pães |
-| Medic | +2 corações, +20% cura recebida, resistência à infecção de 25% para 50% | espada de pedra, 4 bandagens, 1 medkit, 4 águas purificadas, 4 pães |
+| Medic | +2 corações, +20% cura recebida, resistência à infecção de 25% para 50% | espada de pedra, 4 bandagens, 1 medkit, 4 águas purificadas, 8 tochas, 4 pães |
 | Scavenger | 20% de chance de 1 item extra por baú de loot, 10% de chance de dobrar os drops de zumbi, +10% XP | mochila básica, machado de pedra, pé de cabra, 8 tochas, 4 pães |
 
 - **Minério extra:** 1 unidade do que o minério larga, com a ferramenta certa. Não conta com toque suave.

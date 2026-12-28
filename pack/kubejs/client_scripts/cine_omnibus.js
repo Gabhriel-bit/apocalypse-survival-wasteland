@@ -53,7 +53,7 @@ function cbFoto(g, l0, l1, H, izq) {
   try { g.blit(cineRL('textures/cine/omnibus_quieto_' + CBUS.a + '.png'), x, y, n, n, izq ? 226 : 14, 8, 240, 240, 480, 270) } catch (e) { global.cineErro('foto', e) }
 }
 function cbCarga() {
-  CBUS.de = -1; CBUS.a = -1; CBUS.t0 = 0; CBUS.gestos = {}; CBUS.luz = undefined; CBUS.elige = null; CBUS.zonas = []; CBUS.sale = 0; CBUS.listo = 0; CBUS.hecho = ''; CBUS.cola = -9; CBUS.pro = false; CBUS.suena = false; CBUS.antes = undefined; CBUS.lentos = 0; CBUS.volvio = false
+  CBUS.de = -1; CBUS.a = -1; CBUS.t0 = 0; CBUS.gestos = {}; CBUS.luz = undefined; CBUS.elige = null; CBUS.zonas = []; CBUS.sale = 0; CBUS.listo = 0; CBUS.hecho = ''; CBUS.cola = -9; CBUS.pro = false; CBUS.suena = false; CBUS.oyo = 0; CBUS.antes = undefined; CBUS.lentos = 0; CBUS.volvio = false
   CBUS.panel = false; CBUS.pide = null; CBUS.aviso = ''; CINE_OMNIBUS.luego = null
   CBUS.quieta = global.CINE_QUIETA === true || CBUS.vuelve != null; CDES.on = false; CPRO.suelta = false
   cbDatos()
@@ -125,9 +125,29 @@ function cbDibuja(n, m, vp, sh) {
 }
 // ---------- som: o motor roda sem fim; ao escolher entra a freada ----------
 const $CineAtenua = Java.loadClass('net.minecraft.client.resources.sounds.SoundInstance$Attenuation')
-function cbToca(n, gira, fijo) {
+// lado: -1 esquerda, 1 direita. Só os sons de um canal se movem; os estéreo ficam como são
+function cbSom(n, gira, vol, tono, lado) { return new $CineSom(new CineJ.RL('kubejs', 'cine.' + n), $CineFonte.MASTER, vol, tono, Client.player.getRandom(), gira, 0, $CineAtenua.NONE, lado, 0, lado == 0 ? 0 : -Math.sqrt(1 - lado * lado), true) }
+// por cima do motor. dura: segundos até cortar; 0 = termina sozinho e é curto; -1 = até sair do ônibus
+function cbTocaOtro(n, vol, tono, lado, dura) {
   try {
-    var s = new $CineSom(new CineJ.RL('kubejs', 'cine.' + n), $CineFonte.MASTER, 1, 1, Client.player.getRandom(), gira, 0, $CineAtenua.NONE, 0, 0, 0, true)
+    var s = cbSom(n, dura < 0, vol, tono, lado)
+    if (dura != 0) CINEA.otros.push({ s: s, fin: dura < 0 ? -1 : cTempo() + dura })
+    Client.getSoundManager().play(s)
+  } catch (e) { global.cineErro('sonido', e) }
+}
+// uma vez por tick, com a hora da estrada: ao frear não passa ninguém mais, e o que já vinha passando termina de passar
+function cbOidos(t) {
+  var ya = cTempo(), van = CINEA.otros.filter(o => o.fin >= 0 && ya >= o.fin)
+  if (van.length > 0) { CINEA.otros = CINEA.otros.filter(o => o.fin < 0 || ya < o.fin); van.forEach(o => { Client.getSoundManager().stop(o.s) }) }
+  if (!CBUS.suena) return
+  var de = CBUS.oyo; CBUS.oyo = t
+  // parado ou sem shader não se vê a estrada: ficam o motor e a chuva. E depois de um tranco não soa tudo junto
+  if (CBUS.elige != null || CBUS.quieta || CINEA.min || t - de > 0.6) return
+  busSuena(de, t).forEach(q => { cbTocaOtro(q[1], q[2], q[3], q[4], q[5]) })
+}
+function cbToca(n, gira, fijo, vol) {
+  try {
+    var s = cbSom(n, gira, vol === undefined ? 1 : vol, 1, 0)
     if (fijo) CINEA.som = s                              // o que para ao fechar a cena
     Client.getSoundManager().play(s)
   } catch (e) { global.cineErro('sonido', e) }
@@ -199,7 +219,7 @@ function cbBaja() {
   if (CBUS.elige != null) return
   CBUS.panel = false; CBUS.pide = null; CBUS.vuelve = null
   CBUS.elige = { i: CBUS.a, t0: cbReloj() }
-  cPara(); cbToca('bus_sello', false, false); cbToca('bus_2', false, true)
+  cParaPrincipal(); cbToca('bus_sello', false, false); cbToca('bus_2', false, true)      // a chuva segue até o prólogo
 }
 // sem limite de tempo para escolher tem de haver como sair do mundo: ao fechar o menu o ônibus volta, já sentado no mesmo lugar
 function cbMenu() {
@@ -235,7 +255,10 @@ function cbPaso() {
   cbMideCalidad(); cbInsiste()
   var t = cbReloj()
   if (!CBUS.suena && global.CINE.muda) {        // antes de o mundo ficar em pausa: o motor pararia junto
-    CBUS.suena = true; cbToca('bus_1', true, true) }
+    CBUS.suena = true; CBUS.oyo = t; cbToca('bus_1', true, true, BUSO.MOTOR)
+    BUSO.LLUVIA.forEach(q => { cbTocaOtro(q[0], q[1], q[2], q[3], -1) })
+  }
+  cbOidos(t)
   if (CBUS.a < 0 && t > (CBUS.quieta ? 0 : 2.6)) cbIr(CBUS.vuelve != null ? CBUS.vuelve.a : 0, t)
   if (CBUS.salta > 0 && cbLlego(t)) { var n = (CBUS.a + CBUS.salta) % 9; CBUS.salta = 0; cbIr(n, t); return }
   if (CBUS.cola > -9 && cbLlego(t)) { var d = CBUS.cola; CBUS.cola = -9; cbVa(d); return }
@@ -244,6 +267,7 @@ function cbPaso() {
     cbToca('bus_hoja', false, false)
     if (BUSG.ids[CBUS.a] == 'electrician' && CBUS.luz === undefined) CBUS.luz = t + 0.86
   }
+  if (CBUS.elige != null && !CINEA.min && CBUS.modo != 'viejo') { cpCarga(); global.cineCarga(3) }      // o painel do prólogo, enquanto desce
   if (CBUS.elige != null && CINEA.sai == 0 && t - CBUS.elige.t0 > (CBUS.quieta ? 0.6 : BUSB.FIN)) {
     if (CBUS.modo == 'viejo') CINEA.sai = Date.now()          // já jogava neste mundo: volta para onde estava
     else { CBUS.pro = true; CINE_OMNIBUS.luego = 'cine.seventh_night.five_thirty.waiting'; cpEmpieza() }
@@ -257,6 +281,7 @@ function cbCurvas(tl, s) {
 }
 function cbEstado() {
   if (CDES.on) return cdEstado()
+  if (CBUS.pro && cpVe()) return cpEstado()
   var t = CBUS.listo == 0 ? 0 : cbReloj(), g = {}
   Object.keys(CBUS.gestos).forEach(i => { g[i] = CBUS.gestos[i] })
   var e = global.busEstado({ t: t, de: CBUS.de, a: CBUS.a, t0: CBUS.t0, antes: CBUS.antes, gestos: g, aire: 1, sujetaLuz: CBUS.luz, calidad: CBUS.calidad, quieta: CBUS.quieta && CBUS.a >= 0, elige: CBUS.elige == null || CBUS.quieta ? undefined : CBUS.elige })
@@ -275,7 +300,7 @@ function cbMinima(g) {
 }
 function cbPinta(g, e, w, h) {
   // versão parada: a imagem é feita uma vez por assento e reaproveitada; o custo por quadro fica em quase nada
-  if (CBUS.pro) { if (CDES.on) cdPinta(g, e, w, h); return }      // o prólogo vai sobre preto: não há nada para desenhar
+  if (CBUS.pro) { if (CDES.on) cdPinta(g, e, w, h); else if (e.set == 'panel') cineEscena(g, e, cpTempo(), w, h); return }
   var clave = CBUS.quieta && CBUS.a >= 0 ? CBUS.a + ':' + w + 'x' + h + ':' + (CBUS.gestos[CBUS.a] && cbReloj() - CBUS.gestos[CBUS.a].t0 > BUSG.GESTO ? 1 : 0) : ''
   if (clave != '' && clave == CBUS.hecho && CINED.rt != null) return
   CBUS.hecho = clave

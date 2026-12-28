@@ -78,7 +78,7 @@ ServerEvents.recipes(event => {
   if (ARMAS.length == 0) console.warn('[Apocalypse] global.APOC_ARMAS vazio: receita de revestimento sem GunId no JEI')
   const armaRevestidaExemplo = Item.of('tacz:modern_kinetic_gun', {
     GunId: 'tacz:glock_17', GunFireMode: 'SEMI',
-    display: { Lore: [JSON.stringify({ text: 'The gun in the grid, coated (' + COATING_SHOTS + ' rounds)', color: 'dark_purple', italic: false })] }
+    display: { Lore: [JSON.stringify({ translate: 'apocalypse.objetos.the_gun_in_the_grid_coated', with: [String(COATING_SHOTS)], color: 'dark_purple', italic: false })] }
   })
   const revestir = (entrada, prefixo) => ['minecraft:potion', 'minecraft:splash_potion', 'minecraft:lingering_potion'].forEach((pot, i) => {
     event.shapeless(armaRevestidaExemplo, [entrada, pot])
@@ -97,7 +97,7 @@ ServerEvents.recipes(event => {
         tag.put('ApocPotion', c)
         const display = out.getOrCreateTagElement('display')
         const lore = new ListTag()
-        lore.add(StringTag.valueOf(JSON.stringify({ text: 'Coated: ' + potionId.replace('minecraft:', '').replace(/_/g, ' ') + ' (' + COATING_SHOTS + ' rounds)', color: 'dark_purple', italic: false })))
+        lore.add(StringTag.valueOf(global.apocRevestida(potionId, COATING_SHOTS)))
         display.put('Lore', lore)
         return out
       })
