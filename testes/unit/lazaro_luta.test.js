@@ -1,7 +1,7 @@
 // Projeto Lázaro: vacinas, bússola, fases do Paciente Zero, infecção pelo golpe, prêmio da vitória, NG+ e imunidade.
 const { test, describe } = require('node:test')
 const assert = require('node:assert/strict')
-const { carrega, simples, servidor, stages, Tag, Pilha } = require('./ambiente')
+const { carrega, simples, servidor, stages, Tag, Pilha, traduz } = require('./ambiente')
 
 const s = carrega(['server_scripts/lazaro.js'], { java: {
   'net.minecraft.resources.ResourceLocation': class { constructor(t) { this.t = t } },
@@ -61,7 +61,7 @@ describe('caminho até o laboratório', () => {
     assert.equal(p.itens.length, 1)
     assert.match(p.itens[0].txt, /LodestonePos:\{X:3600,Y:80,Z:-400\}/)
     const [, nome, lore] = /Name:'(.+?)',Lore:\['(.+?)'\]/.exec(p.itens[0].txt)
-    assert.deepEqual([JSON.parse(nome).text, JSON.parse(lore).text], ['Laboratory Zero Signal', 'X 3600  Z -400'])
+    assert.deepEqual([traduz(JSON.parse(nome).translate, []), JSON.parse(lore).text], ['Laboratory Zero Signal', 'X 3600  Z -400'])
     assert.match(p.falas[0], /X 3600, Z -400/)
   })
 })

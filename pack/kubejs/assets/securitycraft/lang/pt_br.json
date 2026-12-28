@@ -669,5 +669,11 @@
  "block.securitycraft.secret_sign_wall": "Placa de Carvalho Secreta",
  "block.securitycraft.secret_spruce_sign_standing": "Placa de Abeto Secreta",
  "block.securitycraft.secret_spruce_sign": "Placa de Abeto Secreta",
- "block.securitycraft.secret_spruce_sign_wall": "Placa de Abeto Secreta"
+ "block.securitycraft.secret_spruce_sign_wall": "Placa de Abeto Secreta",
+ "entity.securitycraft.bouncingbetty": "Mina Saltadora",
+ "entity.securitycraft.securitycamera": "Câmera de Segurança",
+ "entity.securitycraft.bullet": "Bala da Torreta",
+ "entity.securitycraft.imsbomb": "Bomba do I.M.S.",
+ "entity.securitycraft.security_sea_boat": "Bote de Segurança",
+ "entity.securitycraft.sentry": "Torreta"
 }

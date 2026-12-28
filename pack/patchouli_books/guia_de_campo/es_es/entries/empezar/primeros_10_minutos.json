@@ -1,5 +1,5 @@
 {
-  "name": "Tus primeros 10 minutos",
+  "name": "Primeros 10 minutos",
   "icon": "minecraft:torch",
   "category": "patchouli:empezar",
   "sortnum": 0,
@@ -32,12 +32,12 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Dónde conseguir piedra",
+      "title": "Dónde hay piedra",
       "text": "$(li)$(l)Haz primero una Piqueta de albañil gastada,$() con tablones. Sin ella, la piedra se rompe y no suelta nada.$(li)$(l)Busca junto a las vías.$() El tren pasa sobre piedra.$(li)$(l)Mira las casas.$() Muchas tienen adoquín."
     },
     {
       "type": "patchouli:text",
-      "title": "Para qué sirven los escombros",
+      "title": "Usos del escombro",
       "text": "Para construir. Tapa con ellos puertas, ventanas y huecos. Ninguna receta los usa.$(li)Los bloques piden un pico. Los montones salen a mano.$(li)Cada tamaño se junta solo con los iguales."
     },
     {

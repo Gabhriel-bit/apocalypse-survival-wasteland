@@ -1,15 +1,1 @@
-{
- "item.car.crimson_license_plate_holder": "Soporte para matrícula de madera bordó",
- "item.car.crimson_body": "Carrocería de madera bordó",
- "item.car.big_crimson_body": "Carrocería grande de madera bordó",
- "item.car.crimson_bumper": "Parachoques de madera bordó",
- "item.car.warped_license_plate_holder": "Soporte para matrícula de madera verde",
- "item.car.warped_body": "Carrocería de madera verde",
- "item.car.big_warped_body": "Carrocería grande de madera verde",
- "item.car.warped_bumper": "Parachoques de madera verde",
- "car_variant.crimson": "Bordó",
- "car_variant.warped": "Verde",
- "item.car.hammer": "Martillo de mecánico",
- "item.car.screw_driver": "Destornillador de mecánico",
- "item.car.wrench": "Llave combinada"
-}
+{"item.car.crimson_license_plate_holder": "Soporte para matrícula de madera bordó", "item.car.crimson_body": "Carrocería de madera bordó", "item.car.big_crimson_body": "Carrocería grande de madera bordó", "item.car.crimson_bumper": "Parachoques de madera bordó", "item.car.warped_license_plate_holder": "Soporte para matrícula de madera verde", "item.car.warped_body": "Carrocería de madera verde", "item.car.big_warped_body": "Carrocería grande de madera verde", "item.car.warped_bumper": "Parachoques de madera verde", "car_variant.crimson": "Bordó", "car_variant.warped": "Verde", "item.car.iron_license_plate_holder": "Soporte para matrícula de hierro", "item.car.hammer": "Martillo de mecánico", "item.car.screw_driver": "Destornillador de mecánico", "item.car.wrench": "Llave combinada"}
