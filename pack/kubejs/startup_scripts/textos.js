@@ -24,8 +24,11 @@ global.TR = x => {
   var r = TXT.busca(x)
   if (r == null) return String(x)
   var c = r[2].length ? Text.translate(r[1], r[2].map(a => global.TR(a))) : Text.translate(r[1])
-  return r[0] ? Text.of(r[0]).append(c) : c
+  // el color va en el estilo: un "§7" en un trozo aparte no pinta el trozo siguiente
+  for (var i = 0; i < r[0].length; i += 2) { var m = TXT.COR[r[0].charAt(i + 1)]; if (m) c = c[m]() }
+  return c
 }
+TXT.COR = { 0: 'black', 1: 'darkBlue', 2: 'darkGreen', 3: 'darkAqua', 4: 'darkRed', 5: 'darkPurple', 6: 'gold', 7: 'gray', 8: 'darkGray', 9: 'blue', a: 'green', b: 'aqua', c: 'red', d: 'lightPurple', e: 'yellow', f: 'white', l: 'bold', o: 'italic', n: 'underlined', m: 'strikethrough', k: 'obfuscated' }
 global.TS = x => String(x)       // el cliente la reemplaza (client_scripts/textos.js)
 // Traduce una cadena entera. da(clave) devuelve el texto en el idioma que toca, o null si no lo tiene
 TXT.arma = (s, da) => {
