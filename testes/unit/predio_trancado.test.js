@@ -25,6 +25,52 @@ test('não diz nada quando o Lost Souls deixa abrir', () => {
 })
 test('se o mod mudar, avisa no log e o clique segue', () => { const r = clica({ quebra: 1 }); assert.equal(r.disse, null); assert.equal(r.erros.length, 1) })
 
+// ---- o aviso de prédio infestado: só dentro
+// mundo de mentira: solido(x, y, z) diz onde há bloco; o chão é y < 64 e a pessoa fica em y 64
+function rua(solido, o = {}) {
+  const dito = [], relogio = { t: 1000 }, opcao = { v: true }, dado = {}
+  const s = carrega(['server_scripts/predio_trancado.js'], { java: {
+    'net.minecraft.core.BlockPos': class { constructor(x, y, z) { this.x = x; this.y = y; this.z = z } },
+    'net.minecraft.world.level.levelgen.Heightmap$Types': { MOTION_BLOCKING_NO_LEAVES: 'sem folhas' },
+    'mcjty.lostsouls.setup.ModSetup': { lostCities: { getLostInfo: () => ({ getChunkInfo: () => ({ getBuildingType: () => 'apocalypse:hotel_0_0' }) }) } },
+    'mcjty.lostsouls.setup.Config': { getExcludedBuildings: () => ({ contains: () => false }), MESSAGE_INTERVAL: { get: () => 12000 }, ANNOUNCE_ENTER: { get: () => opcao.v, set: v => { opcao.v = v } } },
+    'mcjty.lostsouls.data.LostSoulData': { getSoulData: (l, x) => dado[x >> 2] = dado[x >> 2] || { isHaunted: () => o.infestado !== false, getTotalMobs: () => 34, getNumberKilled: () => 0, hashCode: () => 7 + (x >> 2) } }
+  } })
+  const bloco = (x, y, z) => y < 64 || solido(x, y, z)
+  const level = { getDifficulty: () => 'NORMAL', getLevelData: () => ({ getGameTime: () => relogio.t }), getBlockState: p => ({ blocksMotion: () => bloco(p.x, p.y, p.z) }), getHeight: (t, x, z) => { assert.equal(t, 'sem folhas'); let y = 90; while (!bloco(x, y - 1, z)) y--; return y } }
+  const avisa = (x, z, u = 'a', y = 64) => s.ptAvisa({ uuid: u, isSpectator: () => !!o.espectador, getLevel: () => level, blockPosition: () => ({ getX: () => x, getY: () => y, getZ: () => z }), tell: t => dito.push(String(t)) })
+  return { s, dito, relogio, opcao, avisa, dentro: (x, z, y = 64) => s.ptDentro(level, x, y, z) }
+}
+// casa de 13 x 11 com teto em y 68, porta no meio da frente (z 0) e um toldo de 2 blocos sobre a calçada
+const casa = (x, y, z) => (y == 68 && x >= 0 && x <= 12 && z >= 0 && z <= 10) || (y >= 64 && y < 68 && x >= 0 && x <= 12 && z >= 0 && z <= 10 && (x == 0 || x == 12 || z == 0 || z == 10) && !(x == 6 && z == 0 && y < 66)) || (y == 67 && z < 0 && z >= -2 && x >= 0 && x <= 12)
+
+test('o aviso de prédio infestado sai dentro, não na calçada, no quintal nem embaixo do toldo', () => {
+  const r = rua(casa)
+  assert.ok(r.dentro(6, 5)); assert.ok(r.dentro(6, 2)); assert.ok(r.dentro(3, 3))
+  for (const [x, z] of [[6, -1], [6, -2], [6, -8], [-3, 5], [6, 13]]) assert.ok(!r.dentro(x, z), x + ',' + z)
+  assert.equal(r.avisa(6, -8), false); assert.equal(r.avisa(6, -1), false); assert.deepEqual(r.dito, [])
+  assert.equal(r.avisa(6, 5), true); assert.equal(r.dito.length, 1); assert.match(r.dito[0], /infested/)
+})
+test('a cobertura de um posto não é dentro, e no terraço também não', () => {
+  const posto = rua((x, y, z) => (y == 69 && x >= 0 && x <= 14 && z >= 0 && z <= 14) || ((x == 0 || x == 14) && (z == 0 || z == 14) && y < 69))
+  assert.ok(!posto.dentro(7, 7)); assert.ok(!rua(casa).dentro(6, 5, 69))
+})
+test('o vão de um passo entre dois beirais é rua', () => {
+  const r = rua((x, y, z) => casa(x, y, z) || casa(x - 17, y, z) || (y == 68 && z >= 0 && z <= 10 && (x == 13 || x == 14 || x == 16)))
+  assert.ok(!r.dentro(14, 5)); assert.ok(!r.dentro(15, 5)); assert.ok(!r.dentro(16, 5)); assert.ok(r.dentro(6, 5))
+})
+test('uma vez por pessoa e por prédio; repete depois do intervalo do mod e avisa em outro prédio', () => {
+  const dois = (x, y, z) => casa(x, y, z) || casa(x - 200, y, z), r = rua(dois)
+  assert.deepEqual([r.avisa(6, 5), r.avisa(6, 5), r.avisa(6, 5, 'b'), r.avisa(206, 5), r.avisa(6, 5)], [true, false, true, true, false])
+  r.relogio.t += 12000; assert.equal(r.avisa(6, 5), true)
+})
+test('prédio limpo ou espectador: nada', () => { assert.equal(rua(casa, { infestado: false }).avisa(6, 5), false); assert.equal(rua(casa, { espectador: true }).avisa(6, 5), false) })
+test('o texto do mod fica desligado, também num mundo já criado; a infestação e a tranca não mudam', () => {
+  const r = rua(casa); r.s.dispara('ServerEvents.loaded', {}); assert.equal(r.opcao.v, false)
+  const toml = fs.readFileSync(path.join(RAIZ, '../defaultconfigs/lostsouls-server.toml'), 'utf8')
+  for (const l of ['announceEnter = false', 'announceChestLocked = true', 'lockChestsUntilCleared = true', 'hauntedChance = 0.6', 'minMobs = 10', 'maxMobs = 30', 'serverTickTimeout = 200']) assert.ok(toml.includes('\t' + l), l)
+})
+
 test('as quatro mensagens do Lost Souls são chaves com texto nos três idiomas', () => {
   const toml = fs.readFileSync(path.join(RAIZ, '../defaultconfigs/lostsouls-server.toml'), 'utf8')
   const lang = ['en_us', 'es_es', 'pt_br'].map(l => JSON.parse(fs.readFileSync(path.join(RAIZ, 'assets/apocalypse/lang', l + '.json'), 'utf8')))

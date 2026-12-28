@@ -83,7 +83,7 @@ test('o que é escrito à mão não tapa um nome impresso nem sai da folha', () 
   const t = lee('client_scripts/mapa_jugador.js'), k = [...lee('server_scripts/mapa_cambios.js').match(/MC_VALE = \[(.*?)\]/)[1].matchAll(/'(\w+)'/g)].map(m => m[1]), en_us = JSON.parse(lee('assets/apocalypse_mapa/lang/en_us.json')); as.equal(k.length, 8); for (const q of k) { as.match(t, new RegExp('MJ_CAMBIO = \\{[^}]*' + q + ':')); as.ok(en_us['apocalypse.map.hand.' + q], q) }
 })
 test('se uma parte opcional falha, o vale termina mesmo assim e avisa', () => {
-  const casos = [["vdSueltas = () => { throw new Error('sin registro') }", /loose structures/], ["vdSueltas = C => { C.luego([() => { C.luego([() => { throw new Error('tarde') }]) }]) }", /loose structures/], ["VD_Regs = null", /loose structures/], ["vhElige = () => { throw new Error('lista rota') }", /road finds/]]
+  const casos = [["vdSueltas = () => { throw new Error('sin registro') }", /loose structures/], ["vdSueltas = C => { C.luego([() => { C.luego([() => { throw new Error('tarde') }]) }]) }", /loose structures/], ["VD_Regs = null", /loose structures|structures over buildings/], ["vdDespeja = () => { throw new Error('sem registro') }", /structures over buildings/], ["vhElige = () => { throw new Error('lista rota') }", /road finds/]]
   for (const [t, r] of casos) { const q = servidor({ ciudad: [listaH] }); q.v(t); q.da('carga', {}); for (let i = 0; i < 40000 && q.v('VD.C != null || VD.falta > 0'); i++) q.tick(1); as.equal(q.v('VD.fase'), 'listo', t); as.ok(q.errores.length >= 1 && q.errores.every(e => r.test(e)), t + ' ' + q.errores[0]); as.equal(q.v('VD.r.lugares.length') >= R.lugares.length, true) }
 })
 test('o que o exército imprimiu é construído uma vez só: cerca, posto com placa e barreiras', () => {

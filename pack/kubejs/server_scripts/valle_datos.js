@@ -49,6 +49,7 @@ function vdEmpieza(server) {
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
     C.cuida('town buildings', () => { vdPropias(C, lv, inf) }),
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
+    C.cuida('structures over buildings', () => { vdDespeja(C, lv) }),
     C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
     () => { VD.fase = 'ferrocarril'; vdVia(C) },
     () => { VD.fase = 'zonas'; vdZonas(C, lv, inf) },
@@ -769,6 +770,28 @@ function vdPisa(k, s) {
 function vdSinEvitadas(lv, k) {
   var o = [], conj, todas = vdConjuntos(lv); for (conj in todas) { try { var n = vdAnula(lv, k, conj, todas[conj], 8, s => vdPisa(k, s)); if (n) o.push(conj + ' ' + n) } catch (e) { console.error('[Apocalypse] Larkin, ' + conj + ': ' + e) } }   // una estructura mide hasta 8 chunks desde donde empieza
   if (o.length) console.info('[Apocalypse] Larkin: structures cleared: ' + o.join(', ')); return o.length
+}
+// Lo mismo para los edificios fijos de las demás ciudades y del campo, pieza por pieza: ninguna estructura de superficie encima. Y ningún portal en ruinas dentro de una ciudad, que caía en la calle con su lava.
+// Va antes de leer las estructuras que el papel usa como lugares (vdSueltas), para que no cuente una que ya no está. Un conjunto por paso y después un chunk por paso. Donde ya nació el terreno no se toca nada
+function vdDespeja(C, lv) {
+  var P = [], R = Number(global.CIUDAD_RADIO || 289), k = VD.antes && VD.antes.k, z, todas = vdConjuntos(lv), n = {}, gs = lv.getChunkSource().getGeneratorState(), sem = gs.getLevelSeed(), ra = lv.registryAccess()
+  var pieza = (x, z0, w, d) => { if (!k || Math.max(Math.abs(x - k.c[0]), Math.abs(z0 - k.c[1])) * 16 > R - 48) P.push([x, z0, w, d]) }      // Larkin ya se despejó al nacer el mundo
+  VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(f => { var m = vdMulti(lv, String(f[0])); if (m != null) pieza(f[1], f[2], Number(m.getDimX()), Number(m.getDimZ())) }) })
+  for (z in (VD.r.zonas || {})) VD.r.zonas[z].m.forEach(q => { pieza(q[1], q[2], VZ_PIEZAS[q[0]][2], VZ_PIEZAS[q[0]][3]) })
+  var pisa = b => { var x0 = Number(b.minX()) - 16, x1 = Number(b.maxX()) + 16, z0 = Number(b.minZ()) - 16, z1 = Number(b.maxZ()) + 16; return P.some(q => x0 < (q[0] + q[2]) * 16 && x1 >= q[0] * 16 && z0 < (q[1] + q[3]) * 16 && z1 >= q[1] * 16) }
+  C.luego(Object.keys(todas).map(conj => () => {
+    var pl = ra.registryOrThrow(VD_Regs.STRUCTURE_SET).get(new VD_RL(conj)).placement(), portal = conj == 'minecraft:ruined_portals', l = [], ya = {}, S, a, b; if (!pl.getPotentialStructureChunk) return
+    var mira = (x, z0) => { var p = pl.getPotentialStructureChunk(sem, x, z0), c = Number(p.x) + ',' + Number(p.z); if (ya[c]) return; ya[c] = 1; if (!pl.isStructureChunk || pl.isStructureChunk(gs, Number(p.x), Number(p.z))) l.push([Number(p.x), Number(p.z)]) }
+    S = Math.max(1, Math.min(16, Number(pl.spacing())))
+    if (portal) { S = Math.max(4, Number(pl.spacing())); for (a = -300; a < 300 + S; a += S) for (b = -200; b < 200 + S; b += S) mira(a, b); l = l.filter(q => [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1]].some(e => vdCelda('ciudad', q[0] + e[0], q[1] + e[1]))) }
+    else { P.forEach(q => { for (a = q[0] - 8; a < q[0] + q[2] + 8 + S; a += S) for (b = q[1] - 8; b < q[1] + q[3] + 8 + S; b += S) mira(a, b) }); l = l.filter(c => P.some(q => c[0] >= q[0] - 8 && c[0] < q[0] + q[2] + 8 && c[1] >= q[1] - 8 && c[1] < q[1] + q[3] + 8)) }
+    var que = todas[conj].map(e => ra.registryOrThrow(VD_Regs.STRUCTURE).get(new VD_RL(e))).filter(e => e != null)
+    C.luego([C.partes(l.length, 1, i => {
+      if (vdHecho(lv, l[i][0], l[i][1])) return
+      var c = lv.getChunkSource().getChunk(l[i][0], l[i][1], VD_Est.STRUCTURE_STARTS, true); if (c == null || c.getStatus().isOrAfter(VD_Est.FEATURES)) return
+      que.forEach(e => { var s = c.getStartForStructure(e); if (s != null && s.isValid() && (portal || pisa(s.getBoundingBox()))) { c.setStartForStructure(e, VD_Inicio.INVALID_START); n[conj] = (n[conj] || 0) + 1 } })
+    })])
+  }).concat([() => { var o = Object.keys(n).map(c => c + ' ' + n[c]); if (o.length) console.info('[Apocalypse] valley: structures cleared from towns: ' + o.join(', ')) }]))
 }
 // anula los comienzos de una estructura en Larkin y hasta `mas` chunks afuera, antes de que nadie los construya. toca(comienzo): cuáles; sin eso, todos
 function vdAnula(lv, k, conj, ests, mas, toca) {
