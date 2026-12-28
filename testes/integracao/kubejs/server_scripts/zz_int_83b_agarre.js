@@ -1,6 +1,6 @@
 // Integração: agarrão com mordida, com dois jogadores conectados e zumbis de verdade. O que importa: ninguém fica preso, aconteça o que acontecer.
 const IGA = { x: 0, y: 200, z: 0 }
-const IGA_Atr = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes'), IGA_Lso = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.CapabilityUtil'), IGA_Parte = Java.loadClass('sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum')
+const IGA_Atr = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes'), IGA_Lso = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.CapabilityUtil'), IGA_Parte = Java.loadClass('sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum'), IGA_Regras = Java.loadClass('net.minecraft.world.level.GameRules')
 const IGA_CORPO = ['HEAD', 'RIGHT_ARM', 'LEFT_ARM', 'CHEST', 'RIGHT_LEG', 'RIGHT_FOOT', 'LEFT_LEG', 'LEFT_FOOT']
 function igaVel(p) { return Number(p.getAttributeValue(IGA_Atr.MOVEMENT_SPEED)) }
 // quem mexe na velocidade: nome e conta de cada modificador
@@ -9,6 +9,28 @@ function igaQuem(p) { var t = []; p.getAttribute(IGA_Atr.MOVEMENT_SPEED).getModi
 function igaPe(p) { var b = IGA_Lso.getBodyDamageCapability(p); return Math.min(Number(b.getBodyPartHealthRatio(IGA_Parte.RIGHT_FOOT)), Number(b.getBodyPartHealthRatio(IGA_Parte.LEFT_FOOT))) }
 function igaCorpo(p) { var b = IGA_Lso.getBodyDamageCapability(p); IGA_CORPO.forEach(n => { b.setBodyPartDamage(IGA_Parte.valueOf(n), 0) }) }
 function igaDiz(p) { return igaVel(p).toFixed(4) + ', pé ' + igaPe(p).toFixed(2) + ', modificadores: ' + (igaQuem(p).join(' + ') || 'nenhum') }
+// O que a suíte troca no mundo e nos scripts. Volta quando ela deixa de ser a atual: acabou, um passo quebrou ou passou do tempo. O da base corre antes, no mesmo tick
+var IGA_ANTES = null
+function igaNascem(l) { try { return l.getGameRules().getBoolean(IGA_Regras.RULE_DOMOBSPAWNING) == true } catch (e) { console.warn('[INT] agarre: doMobSpawning ilegível, fica ligado: ' + e); return true } }
+function igaGuarda(c) {
+  if (IGA_ANTES != null) return
+  IGA_ANTES = { level: c.level, server: c.server, hora: Number(c.level.getDayTime()), nascem: igaNascem(c.level), azar: AGA.azar, cena: global.cineProtegido, pen: typeof penFalta == 'function' ? penFalta : null }
+}
+function igaDevolve() {
+  var g = IGA_ANTES
+  IGA_ANTES = null
+  // cada coisa na sua vez: se uma falhar, as outras voltam igual
+  ;[() => { if (g.pen != null) penFalta = g.pen },
+    () => { if (g.cena) global.cineProtegido = g.cena; else delete global.cineProtegido },
+    () => { Object.keys(AGA.de).forEach(u => agaFin(u, 'corta')); AGA.azar = g.azar; AGA.morde = false; AGA.de = {}; AGA.zombi = {}; AGA.sale = []; AGA.libre = {}; AGA.prot = {}; AGA.pantalla = {} },
+    () => { g.server.runCommandSilent('gamerule doMobSpawning ' + g.nascem) },
+    () => { g.level.setDayTime(g.hora) },
+    () => { intLimpa(g.level, IGA.x, IGA.y, IGA.z, 20) }
+  ].forEach(f => { try { f() } catch (e) { console.error('[INT] agarre não devolveu: ' + e) } })
+}
+ServerEvents.tick(event => { if (IGA_ANTES != null && (INT.atual == null || INT.atual.nome != 'agarre')) igaDevolve() })
+// o jogador de prova é gravado ao sair: sem isto entraria na suíte seguinte mordido e com o pé ferido
+PlayerEvents.loggedOut(event => { if (IGA_ANTES == null || !event.player.isAlive()) return; try { igaCorpo(event.player); event.player.removeAllEffects(); event.player.setHealth(event.player.getMaxHealth()) } catch (e) { console.error('[INT] agarre: ' + e) } })
 function igaZ(c, x, z) { var e = intMob(c.level, 'minecraft:zombie', IGA.x + x, IGA.y, IGA.z + z, { PersistenceRequired: true, NoAI: true, HandItems: [{}, {}], ArmorItems: [{}, {}, {}, {}] }); e.setBaby(false); return e }
 function igaPronto(p) {        // de pé, no lugar, olhando para +Z, sem descanso nem proteção
   var u = agaU(p)
@@ -38,7 +60,7 @@ function igaToques(c, p) { for (var i = 0; i < 12; i++) { AGA.de[agaU(p)].ult = 
 
 intSuite('agarre', c => [
   [0, () => {
-    intPlataforma(c.server, IGA.x, IGA.y, IGA.z, 12); c.v.dt = Number(c.level.getDayTime()); intDia(c.server, 5, 6000); c.server.runCommandSilent('gamerule doMobSpawning false')
+    igaGuarda(c); intPlataforma(c.server, IGA.x, IGA.y, IGA.z, 12); intDia(c.server, 5, 6000); c.server.runCommandSilent('gamerule doMobSpawning false')
     c.v.a = intBot(c.server, 'BotAna', IGA.x, IGA.y, IGA.z); c.v.b = intBot(c.server, 'BotBeto', IGA.x + 6, IGA.y, IGA.z)
     if (typeof penFalta == 'function') penFalta = () => false       // o primeiro encontro tem a prova dele
   }],
@@ -97,9 +119,9 @@ intSuite('agarre', c => [
   [25, () => { c.ok('agarra', igaPega(c, c.v.a)) }],
   [10, () => { c.v.a.setGameMode('spectator') }],
   [3, () => { igaLivre(c, c.v.a, 'espectador') }],
-  [25, () => { c.ok('agarra', igaPega(c, c.v.a)); c.v.cena = global.cineProtegido }],
+  [25, () => { c.ok('agarra', igaPega(c, c.v.a)) }],
   [10, () => { global.cineProtegido = p => true }],
-  [3, () => { igaLivre(c, c.v.a, 'começou uma cena'); delete AGA.libre[agaU(c.v.a)]; AGA.azar = () => 0; c.ok('em cena não agarra', !agaPuede(c.v.a, c.v.z)); global.cineProtegido = c.v.cena; AGA.azar = () => 1 }],
+  [3, () => { igaLivre(c, c.v.a, 'começou uma cena'); delete AGA.libre[agaU(c.v.a)]; AGA.azar = () => 0; c.ok('em cena não agarra', !agaPuede(c.v.a, c.v.z)); global.cineProtegido = IGA_ANTES.cena; AGA.azar = () => 1 }],
   [25, () => { c.ok('agarra', igaPega(c, c.v.a)) }],
   [10, () => { c.v.a = intRenasce(c.server, 'BotAna') }],
   [3, () => { igaLivre(c, c.v.a, 'morreu'); intLeva(c.v.a, IGA.x, IGA.y, IGA.z) }],
@@ -127,6 +149,6 @@ intSuite('agarre', c => [
     // quanto custa sem ninguém agarrado
     var U = Java.loadClass('net.minecraft.Util'), t = Number(U.getNanos()), i;        // java.lang.System é proibido pelo KubeJS
     for (i = 0; i < 20000; i++) agaPuede(c.v.a, c.v.z2); c.ok('custo por golpe', true, ((Number(U.getNanos()) - t) / 20000000).toFixed(4) + ' ms')
-    AGA.azar = () => Math.random(); c.v.z2.discard(); c.v.z.discard(); intSai(c.server, 'BotAna'); intSai(c.server, 'BotBeto'); c.server.runCommandSilent('gamerule doMobSpawning true'); c.level.setDayTime(c.v.dt); intLimpa(c.level, IGA.x, IGA.y, IGA.z, 20)
+    intSai(c.server, 'BotAna'); intSai(c.server, 'BotBeto')        // o resto quem devolve é igaDevolve
   }]
 ])
