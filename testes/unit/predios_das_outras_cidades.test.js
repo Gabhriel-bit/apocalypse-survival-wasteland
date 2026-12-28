@@ -2,7 +2,7 @@
 const { test } = require('node:test'), as = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { servidor, lee, B } = require('./apoio_mapa')
 const Z = require(path.join(B, 'server_scripts/a_valle_zona.js')), M = path.join(B, 'data/apocalypse/lostcities/multibuildings'), D = {}
 fs.readdirSync(M).forEach(f => { const j = JSON.parse(fs.readFileSync(path.join(M, f), 'utf8')); D['apocalypse:' + f.slice(0, -5)] = [j.dimx, j.dimz] })
-const PREFIXO = { mills: /^(vandermark_|subestacion$)/, landing: /^cutler_/, gap: /^cinder_/, ridge: /^(stonebrook_|funeraria$)/ }, nome = i => Z.VZ_PIEZAS[i][0]
+const PREFIXO = { mills: /^(vandermark_|subestacion$)/, landing: /^cutler_/, gap: /^cinder_/, ridge: /^(stonebrook_|funeraria$)/, campo: /^valle_/ }, nome = i => Z.VZ_PIEZAS[i][0]
 const malha = (R, muda) => { const l = []; for (let a = -R; a < R; a++) for (let b = -R; b < R; b++) l.push(Object.assign({ a, b, pa: 1, ru: 0, bo: a == -R || b == -R || a == R - 1 || b == R - 1 ? 1 : 0, fa: null, cu: null, ag: 9, tr: 0 }, muda ? muda(a, b) : {})); return l }
 const reparte = (k, li, hay = () => true, s = 7) => { const fora = [], o = Z.vzPropias(li, Z.VZ_PROPIAS[k], hay, Z.vzAzar(s), fora); return { o, fora } }
 
@@ -54,7 +54,7 @@ test('no vale nada pisa nada: nem outro prédio próprio, nem os da história, n
     const p = Z.VZ_PIEZAS[q[0]], c = r.z[k].c; n++; tudo.push(['apocalypse:' + p[0], q[1], q[2], p[2], p[3]]); as.match(p[0], PREFIXO[k])
     // inteira dentro do quarteirão: a rua é o resto 0
     if (q[3] == 'p') for (let i = 0; i < p[2]; i++) for (let j = 0; j < p[3]; j++) as.ok((q[1] + i - c[0]) % 4 && (q[2] + j - c[1]) % 4, p[0] + ' em cima da rua')
-    as.ok(Math.hypot(q[1] * 16 - r.p[k][0], q[2] * 16 - r.p[k][1]) < 1000, p[0] + ' longe da sua cidade')
+    if (k != 'campo') as.ok(Math.hypot(q[1] * 16 - r.p[k][0], q[2] * 16 - r.p[k][1]) < 1000, p[0] + ' longe da sua cidade')
   }
   as.ok(n >= 30, 'só ' + n + ' prédios próprios'); tudo.forEach(([id, x, z, w, d]) => { for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const c = (x + i) + ',' + (z + j); as.ok(!ya[c], id + ' em cima de ' + ya[c]); ya[c] = id; if (!/puerto|barcaza|cutler_(chalet|flotante)/.test(id)) as.ok(!agua((x + i) * 16 + 8, (z + j) * 16 + 8), id + ' na água') } })
 })

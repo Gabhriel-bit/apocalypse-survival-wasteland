@@ -31,7 +31,7 @@ function vhCerca(p, l, d) { for (var i = 1; i < l.length; i++) if (vhSegmento(p,
 function vhPlanP(C, r, g, semilla, tipos, alto, fin) {
   var az = vzAzar(semilla), l = [], uso = {}, bolsa = [], puntos = {}, s = r.sobre || {}, cam = r.caminos.filter(c => c.t < 3 && c.h && c.h.length)
   var va = c => c.t == 2 ? 2 : c.a == 'mills' || c.b == 'mills' ? 0 : 1; cam = cam.map((c, i) => [va(c), c.t, i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(e => e[3])   // primero las rutas de Vandermark, y las principales antes que las demás. Los caminos de tierra al final, y solo con lo que va en el campo
-  var fijos = (s.controles || []).map(c => [c[0], c[1], 70]).concat((s.senales || []).map(c => [c[0], c[1], 34])).concat((s.puentes || []).map(c => [c[0], c[1], c[2] / 2 + 30])).concat(r.lugares.filter(q => vlHay(q)).map(q => [q.x, q.z, 90]))
+  var fijos = (s.controles || []).map(c => [c[0], c[1], 70]).concat((s.senales || []).map(c => [c[0], c[1], 34])).concat((s.puentes || []).map(c => [c[0], c[1], c[2] / 2 + 30])).concat(r.lugares.filter(q => vlHay(q)).map(q => [q.x, q.z, 90])).concat(((r.zonas || {}).campo || { m: [] }).m.map(q => [q[1] * 16 + 16, q[2] * 16 + 16, 90]))
   var campo = (x, z) => { for (var a = -32; a <= 32; a += 32) for (var b = -32; b <= 32; b += 32) { var n = vlIndice(g, x + a, z + b); if (g.agua[n] || g.ciudad[n]) return false } return true }
   // ningún camino le pasa por encima ni pegado: se miran los puntos de todos, también los de la propia ruta. b0: desde qué fila ocupa
   var libre = (q, b0) => {

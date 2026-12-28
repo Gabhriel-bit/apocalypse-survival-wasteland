@@ -58,6 +58,8 @@ public final class Tipos {
     private static final java.util.Set<String> GRANDES = java.util.Set.of("_mutante", "_zombie_brute", "_mutant_brute", "_mutant_zombie", "_patient_zero", "_rotten_mutant");
     /** Antebrazos tan anchos que rozan el muslo. */
     public static boolean brazosGrandes(String oficio) { return GRANDES.contains(oficio); }
+    /** Cuanto se dobla al tocar el piso. Los de brazos grandes, un quinto: con el cuerpo tan bajo hundian los punos y al levantarse saltaba el pie. */
+    public static float amortigua(String oficio) { return brazosGrandes(oficio) ? .2f : 1; }
     /** Grados que los lleva separados siempre. Zombie Brute y Mutant Zombie ya los llevan bien: mas abiertos rozan la cabeza. */
     public static float separa(String oficio) { return oficio.equals("_zombie_brute") || oficio.equals("_mutant_zombie") ? 0 : 5; }
     public static boolean rastrero(Tipo t) { return t != null && t.oficio.equals("_crawler"); }

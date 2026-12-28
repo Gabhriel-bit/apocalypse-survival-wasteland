@@ -23,6 +23,22 @@ function vlCola() {
   return c
 }
 // el papel, los carteles y las visitas cuentan solo los lugares donde hay algo construido: un edificio fijo, una pieza de Larkin o uno del propio mundo
+// El camino que pasa por (x, z) más o menos de oeste a este se endereza sobre la línea zn entre x0 y x1, con 40 bloques para llegar y 40 para volver a la suya.
+// Devuelve [línea nueva, las cuatro puntas], o null si ahí da vueltas, termina o tendría que torcerse demasiado
+function vlArrima(p, x, z, x0, x1, zn) {
+  var A = x0 - 48, B = x1 + 48, i, k, a, b, l, en = (u, v, X) => Math.round(u[1] + (v[1] - u[1]) * (X - u[0]) / (v[0] - u[0]))
+  for (i = 1; i < p.length; i++) if (p[i][0] != p[i - 1][0] && (p[i][0] - x) * (p[i - 1][0] - x) <= 0 && Math.abs(en(p[i - 1], p[i], x) - z) <= 2) break
+  if (i >= p.length) return null
+  k = p[i][0] > p[i - 1][0] ? 1 : -1; a = i - 1; b = i
+  while (a >= 0 && p[a][0] > A && p[a][0] < B) a--
+  while (b < p.length && p[b][0] > A && p[b][0] < B) b++
+  if (a < 0 || b >= p.length) return null
+  for (i = a + 1; i <= b; i++) if ((p[i][0] - p[i - 1][0]) * k <= 0) return null
+  l = [[A, k > 0 ? en(p[a], p[a + 1], A) : en(p[b - 1], p[b], A)], [x0 - 8, zn], [x1 + 8, zn], [B, k > 0 ? en(p[b - 1], p[b], B) : en(p[a], p[a + 1], B)]]
+  if (Math.abs(l[0][1] - zn) > 24 || Math.abs(l[3][1] - zn) > 24) return null
+  if (k < 0) l.reverse()
+  return [p.slice(0, a + 1).concat(l, p.slice(b)), l]
+}
 function vlHay(l) { return !!(l.f || l.p || l.real) }
 // lo mismo que vlSuave, de a unas filas
 function vlSuaveP(C, a, nx, nz, r, fin) {
@@ -121,12 +137,42 @@ function vlCruzaMar(g, p) {
   for (i = 0; i < p.length - 1; i++) { d = vlDist(p[i], p[i + 1]); n = Math.max(1, Math.round(d / g.paso)); for (k = 0; k < n; k++) { seg = g.agua[vlIndice(g, p[i][0] + (p[i + 1][0] - p[i][0]) * k / n, p[i][1] + (p[i + 1][1] - p[i][1]) * k / n)] > 0 ? seg + d / n : 0; if (seg > 480) return true } }
   return false
 }
+// ---------- alrededor de una casa ----------
+// g.lote: los chunks donde Larkin ya tiene un edificio. g.cajas: esos mismos lotes, [x0, z0, x1, z1] con su margen: más ancho en las casas sueltas, y en el pueblo menos que media calle. El terreno se mira cada 64 bloques y la línea después se suaviza: sin esto cortaba la esquina de una casa
+function vlCruzaCaja(a, b, c) {                                  // ¿el tramo entra en la caja? Ir por el borde no es entrar
+  var t0 = 0, t1 = 1, i, d, u, v, e = 0.01; for (i = 0; i < 2; i++) { d = b[i] - a[i]; if (Math.abs(d) < 1e-9) { if (a[i] <= c[i] + e || a[i] >= c[i + 2] - e) return false; continue } u = (c[i] + e - a[i]) / d; v = (c[i + 2] - e - a[i]) / d; t0 = Math.max(t0, Math.min(u, v)); t1 = Math.min(t1, Math.max(u, v)) }
+  return t0 < t1
+}
+function vlRodea(l, cajas) {
+  if (!cajas || !cajas.length) return l
+  // solo se miran los tramos que andan cerca de alguna caja: del primero al último
+  var T = [1e9, 1e9, -1e9, -1e9], i0, i1, rango = () => { var i, a, b; i0 = -1; i1 = -2; for (i = 0; i < l.length - 1; i++) { a = l[i]; b = l[i + 1]; if (Math.max(a[0], b[0]) < T[0] || Math.min(a[0], b[0]) > T[2] || Math.max(a[1], b[1]) < T[1] || Math.min(a[1], b[1]) > T[3]) continue; if (i0 < 0) i0 = i; i1 = i } }
+  cajas.forEach(c => { T[0] = Math.min(T[0], c[0]); T[1] = Math.min(T[1], c[1]); T[2] = Math.max(T[2], c[2]); T[3] = Math.max(T[3], c[3]) }); rango(); if (i0 < 0) return l
+  for (var vez = 0, hubo = true; vez < 3 && hubo; vez++) { hubo = false; cajas.forEach(c => {
+    var i, a = -1, b = -1, e, m, n, k, d, L, ok, s, dentro = p => p[0] > c[0] && p[0] < c[2] && p[1] > c[1] && p[1] < c[3]
+    for (i = i0; i <= i1; i++) if (vlCruzaCaja(l[i], l[i + 1], c)) { if (a < 0) a = i; b = i + 1 } if (a < 0 || dentro(l[a]) || dentro(l[b])) return      // empieza o termina ahí
+    e = [[c[0], c[1]], [c[2], c[1]], [c[2], c[3]], [c[0], c[3]]]; m = null
+    // la vuelta más corta por las esquinas, para un lado o para el otro, y mejor si no se mete en otra
+    for (i = 0; i < 4; i++) for (s = 1; s < 4; s += 2) for (n = 1; n < 4; n++) { L = [l[a]]; for (k = 0; k < n; k++) L.push(e[(i + k * s) % 4]); L.push(l[b]); d = 0; ok = true; for (k = 1; k < L.length; k++) { d += vlDist(L[k - 1], L[k]); if (vlCruzaCaja(L[k - 1], L[k], c)) ok = false } if (!ok || (m && d >= m[0])) continue; for (k = 1; k < L.length; k++) cajas.forEach(o => { if (o !== c && vlCruzaCaja(L[k - 1], L[k], o)) d += 1000 }); if (!m || d < m[0]) m = [d, L] }
+    if (m) { l = l.slice(0, a).concat(m[1], l.slice(b + 1)); hubo = true; rango() }
+  }) }
+  return l
+}
+// donde la calle empalma con el campo, o con la vuelta a una casa, la línea podía avanzar unos pasos y volver sobre sí misma. Ese punto sobra, si el atajo no pisa una casa
+function vlSinPuntas(l, cajas) {
+  var i = 1, a, b, c, m, n; l = l.slice()
+  while (i < l.length - 1) {
+    a = l[i - 1]; b = l[i]; c = l[i + 1]; m = vlDist(a, b); n = vlDist(b, c)
+    if (Math.min(m, n) <= 48 && (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) <= -0.6 * m * n && !(cajas || []).some(q => vlCruzaCaja(a, c, q) && !vlCruzaCaja(a, b, q) && !vlCruzaCaja(b, c, q))) { l.splice(i, 1); if (i > 1) i-- } else i++
+  }
+  return l
+}
 // ---------- dentro de una ciudad ----------
-// La ruta se traza por el terreno, pero en una ciudad ya hay calles: ahí la línea del papel sigue las verdaderas. g.calle(cx, cz): 0 no es calle, 1 calle, 2 avenida; sin plano de calles no se toca nada.
+// La ruta se traza por el terreno, pero en una ciudad ya hay calles: ahí la línea del papel sigue las verdaderas. g.calle(cx, cz): 0 no es calle, 1 calle, 2 avenida; sin plano de calles no se toca nada. Una pieza grande de Larkin tapa las calles que tendría debajo.
 // he.calle: las calles que ya usa otra ruta, que valen la mitad para que las dos vayan juntas
 function vlCallesP(C, g, c, he, fin) {
-  if (!g.calle || c.length < 2) { fin(c); return }
-  var en = p => g.ciudad[vlIndice(g, p[0], p[1])] > 0, sirve = (x, z) => en([x * 16 + 8, z * 16 + 8]) && g.calle(x, z), o = [], i = 0, j, tr = [], u = he.calle = he.calle || {}
+  if (!g.calle || c.length < 2) { fin(vlRodea(c, g.cajas)); return }
+  var lote = (x, z) => !!(g.lote && g.lote[x + ',' + z]), en = p => g.ciudad[vlIndice(g, p[0], p[1])] > 0 || lote(Math.floor(p[0] / 16), Math.floor(p[1] / 16)), sirve = (x, z) => en([x * 16 + 8, z * 16 + 8]) && !lote(x, z) && g.calle(x, z), o = [], i = 0, j, tr = [], u = he.calle = he.calle || {}
   while (i < c.length) { j = i; while (j + 1 < c.length && en(c[j + 1]) == en(c[i])) j++; tr.push([en(c[i]), c.slice(i, j + 1)]); i = j + 1 }
   // la calle más cercana a un punto, hasta 4 chunks
   var cerca = p => { var x = Math.floor(p[0] / 16), z = Math.floor(p[1] / 16), a, b, d, m = 1e9, r = null; for (a = -4; a <= 4; a++) for (b = -4; b <= 4; b++) { d = vlDist([(x + a) * 16 + 8, (z + b) * 16 + 8], p); if (d < m && sirve(x + a, z + b)) { m = d; r = [x + a, z + b] } } return r }
@@ -135,25 +181,30 @@ function vlCallesP(C, g, c, he, fin) {
     // por donde entra y por donde sale: medido desde el borde, para que la ruta del campo llegue hasta la primera calle
     a = cerca(n ? [(p[0][0] + tr[n - 1][1][tr[n - 1][1].length - 1][0]) / 2, (p[0][1] + tr[n - 1][1][tr[n - 1][1].length - 1][1]) / 2] : p[0]) || cerca(p[0]); b = cerca(n < tr.length - 1 ? [(p[p.length - 1][0] + tr[n + 1][1][0][0]) / 2, (p[p.length - 1][1] + tr[n + 1][1][0][1]) / 2] : p[p.length - 1]) || cerca(p[p.length - 1])
     if (!a || !b) { o = o.concat(p); return }
-    vlPorCalles(C, g, sirve, a, b, p, u, l => { o = o.concat(l || p) })
-  }).concat([() => { fin(o.filter((q, k) => !k || q[0] != o[k - 1][0] || q[1] != o[k - 1][1])) }]))
+    vlPorCalles(C, g, sirve, a, b, p, u, null, l => {
+      if (l) { o = o.concat(l); return }
+      // las calles no llegan de una a otra (un río, un parque, el borde): se cruza lo menos posible, y nunca un edificio de Larkin
+      vlPorCalles(C, g, sirve, a, b, p, u, (x, z) => lote(x, z) ? 0 : g.ciudad[vlIndice(g, x * 16 + 8, z * 16 + 8)] > 0 ? 12 : g.agua[vlIndice(g, x * 16 + 8, z * 16 + 8)] > 0 ? 5 : 2.5, l => { o = o.concat(l || p) })
+    })
+  }).concat([() => { fin(vlSinPuntas(vlRodea(vlSinPuntas(o.filter((q, k) => !k || q[0] != o[k - 1][0] || q[1] != o[k - 1][1]), g.cajas), g.cajas), g.cajas)) }]))
 }
 // de una calle a otra, de chunk en chunk. Prefiere avenidas, no doblar y no apartarse de la línea que ya había. Devuelve el medio de la calzada cada dos chunks y en cada esquina, o null si no se llega
-function vlPorCalles(C, g, sirve, a, b, p, u, fin) {
+// fuera(cx, cz): lo que cuesta un chunk que no es calle, o 0 si no se puede; null: solo calles
+function vlPorCalles(C, g, sirve, a, b, p, u, fuera, fin) {
   var q = [[0, a[0], a[1], -1]], G = {}, de = {}, ya = {}, f = null, cl = (x, z, d) => x + ',' + z + ',' + d, D = [[1, 0], [-1, 0], [0, 1], [0, -1]], n = 0
   var lejos = (x, z) => { var m = 1e9, i, d; for (i = 0; i < p.length; i += 2) { d = Math.abs(p[i][0] - x * 16 - 8) + Math.abs(p[i][1] - z * 16 - 8); if (d < m) m = d } return m / 16 }
   var mete = e => { var i = q.length, h, t; q.push(e); while (i > 0) { h = (i - 1) >> 1; if (q[h][0] <= q[i][0]) break; t = q[h]; q[h] = q[i]; q[i] = t; i = h } }
   var saca = () => { var r = q[0], z = q.pop(), i = 0, h; if (q.length) { q[0] = z; for (;;) { h = 2 * i + 1; if (h >= q.length) break; if (h + 1 < q.length && q[h + 1][0] < q[h][0]) h++; if (q[i][0] <= q[h][0]) break; z = q[i]; q[i] = q[h]; q[h] = z; i = h } } return r }
   C.luego([() => {
     for (var m = 0; m < 6; m++) {
-      if (!q.length || n++ > 6000) return true
-      var e = saca(), k = cl(e[1], e[2], e[3]), d, x, z, s, w, v; if (ya[k]) continue; ya[k] = 1; if (e[1] == b[0] && e[2] == b[1]) { f = k; return true }
-      for (d = 0; d < 4; d++) { x = e[1] + D[d][0]; z = e[2] + D[d][1]; v = cl(x, z, d); if (ya[v]) continue; s = sirve(x, z); if (!s) continue; w = e[0] + (s == 2 ? 1 : 1.25) * (u[x + ',' + z] ? 0.5 : 1) * (1 + 0.12 * lejos(x, z)) + (e[3] >= 0 && e[3] != d ? 2 : 0); if (G[v] === undefined || w < G[v]) { G[v] = w; de[v] = k; mete([w, x, z, d]) } }
+      if (!q.length || n++ > (fuera ? 12000 : 6000)) return true
+      var e = saca(), k = cl(e[1], e[2], e[3]), d, x, z, s, w, v, c; if (ya[k]) continue; ya[k] = 1; if (e[1] == b[0] && e[2] == b[1]) { f = k; return true }
+      for (d = 0; d < 4; d++) { x = e[1] + D[d][0]; z = e[2] + D[d][1]; v = cl(x, z, d); if (ya[v]) continue; s = sirve(x, z); c = s == 2 ? 1 : s ? 1.25 : fuera ? fuera(x, z) : 0; if (!c) continue; w = e[0] + c * (u[x + ',' + z] ? 0.5 : 1) * (1 + 0.12 * lejos(x, z)) + (e[3] >= 0 && e[3] != d ? 2 : 0); if (G[v] === undefined || w < G[v]) { G[v] = w; de[v] = k; mete([w, x, z, d]) } }
     }
     return false
   }, () => {
     var l = [], o = [], i, k, t; if (!f) { fin(null); return }
-    for (k = f; k !== undefined; k = de[k]) { t = k.split(','); l.push([Number(t[0]), Number(t[1])]) } l.reverse(); l.forEach(t => { u[t[0] + ',' + t[1]] = 1 })
+    for (k = f; k !== undefined; k = de[k]) { t = k.split(','); l.push([Number(t[0]), Number(t[1])]) } l.reverse(); l.forEach(t => { if (!fuera || sirve(t[0], t[1])) u[t[0] + ',' + t[1]] = 1 })
     for (i = 0; i < l.length; i++) if (i == 0 || i == l.length - 1 || i % 2 == 0 || l[i + 1][0] - l[i][0] != l[i][0] - l[i - 1][0] || l[i + 1][1] - l[i][1] != l[i][1] - l[i - 1][1]) o.push([l[i][0] * 16 + 8, l[i][1] * 16 + 8])
     fin(o)
   }])
