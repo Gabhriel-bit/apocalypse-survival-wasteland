@@ -1,4 +1,6 @@
 {
  "wood_name.sophisticatedstorage.crimson": "Maroon",
- "wood_name.sophisticatedstorage.warped": "Green"
+ "wood_name.sophisticatedstorage.warped": "Green",
+ "item.sophisticatedstorage.storage_tool": "Open-End Wrench",
+ "item.sophisticatedstorage.paintbrush": "Wall Paintbrush"
 }

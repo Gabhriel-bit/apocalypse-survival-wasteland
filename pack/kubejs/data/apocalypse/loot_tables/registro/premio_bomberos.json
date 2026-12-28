@@ -1,0 +1,45 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 6,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_herramienta",
+     "weight": 280
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_cura",
+     "weight": 220
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_trabajo",
+     "weight": 150
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_bebida",
+     "weight": 140
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_luz",
+     "weight": 100
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_golpe",
+     "weight": 60
+    },
+    {
+     "type": "minecraft:loot_table",
+     "name": "apocalypse:registro/grupo_campo",
+     "weight": 50
+    }
+   ]
+  }
+ ]
+}

@@ -678,7 +678,7 @@ herramientas|estacion_tren  chucheria 138 ficha 92 metal 130 electrico 60 herram
 caja_armas|estacion_tren  trapo 200 metal 147 arma_policia 40 bala_policia 43
 caja_balas|estacion_tren  metal 289 papel 80 bala_policia 81
 exhibidor|laboratorio  descartable 132 laboratorio 274 vajilla 44 cura 60
-armero|laboratorio  chucheria 100 bala_policia 60 arma_policia 40 proteccion 40
+armero|laboratorio  arma_policia 1000
 gondola|aceria  chatarra 120 ferreteria 97 estopa 35 trabajo 80 metal 38 electrico 50 herramienta 80
 cama|laboratorio  papel 33 ficha 77 trapo 65 descartable 125 llave 8
 cama|clinica  ficha 63 descartable 178 trapo 39 venda 10
@@ -787,10 +787,11 @@ cuerpo|hospital  trapo 220 papel 120 cambio 40
 cuerpo|comisaria  trapo 160 papel 80 chucheria 80 bala_policia 40 llave 12
 cuerpo|puesto  trapo 170 papel 80 racion 30 bala_policia 45 llave 12
 cuerpo|cuartel  trapo 170 papel 80 racion 30 bala_policia 45 llave 12
-armero  chucheria 120 golpe 15
-armero|comisaria  chucheria 100 arma_policia 90 accesorio 15 bala_policia 60
-armero|puesto  chucheria 100 arma_policia 40 arma_militar 60 bala_policia 60
-armero|cuartel  chucheria 100 arma_policia 30 arma_militar 90 arma_pesada 25 bala_policia 50
+# o suporte que mostra armas dá sempre uma: as linhas somam 1000 e o registro.js cobre a arma que ainda não abriu. Os outros nascem já saqueados (weapon_rack_4, nas paletas dos prédios)
+armero  arma_larga 600 arma_corta 400
+armero|comisaria  arma_policia 1000
+armero|puesto  arma_policia 400 arma_militar 600
+armero|cuartel  arma_policia 207 arma_militar 621 arma_pesada 172
 caja_balas  metal 220 papel 80 bala 90
 caja_balas|comisaria  metal 200 papel 80 bala_policia 210
 caja_balas|puesto  metal 200 bala_policia 200 bala_fusil 90
@@ -883,6 +884,62 @@ barril|casa  vajilla 200 envase 140 trapo 120
 barril|loja  envase 300 trapo 120
 barril|deposito  estopa 240 envase 140 trapo 50
 barril|aldeia  trapo 180 vajilla 180 capilla 70
+# prêmio por limpar um prédio que não tem outro baú (server_scripts/predio_premio.js): 6 rolagens, sem armas de fogo nem munição
+premio|aceria  herramienta 260 metal 200 mecanica 140 construccion 120 trabajo 120 electrico 100 combustible 60
+premio|escuela  lata 200 bebida 200 cura 200 golosina 150 libro 100 abrigo 80 mochila 40 luz 30
+premio|estacion_tren  lata 180 bebida 180 abrigo 140 cura 130 racion 100 herramienta 100 clima 60 mochila 50 radio 30 valor 30
+premio|bomberos  herramienta 280 cura 220 trabajo 150 bebida 140 luz 100 golpe 60 campo 50
+premio|mina  herramienta 260 luz 240 metal 200 carbon 120 lata 100 bebida 80
+premio|deposito  metal 200 construccion 180 herramienta 160 lata 140 electrico 120 repuesto_auto 100 combustible 60 mochila 40
+premio|iglesia  lata 280 bebida 240 cura 200 abrigo 120 luz 120 libro 40
+premio|gasolinera  combustible 240 repuesto_auto 220 bebida 160 golosina 140 herramienta 140 mecanica 100
+
+# dez prédios que usavam as linhas de uma casa. "armeria" e "radio" também são cômodos da prisão, do posto militar e do aeródromo: vão por cômodo
+caja_balas|armeria.venta,carpinteria,caja_fuerte  metal 200 papel 80 bala 210
+caja_armas|armeria.venta,carpinteria,caja_fuerte  trapo 200 metal 100 arma_larga 55 arma_corta 35 bala 90
+alacena|armeria.venta,carpinteria,caja_fuerte  papel 130 vajilla 120 bala 110 cura 15
+estante|armeria.venta,carpinteria,caja_fuerte  chucheria 150 metal 160 bala 80 herramienta 70 golpe 25
+caja_fuerte|armeria.venta,carpinteria,caja_fuerte  papel 210 valor 80 bala 90 arma_corta 40
+estuche|armeria.venta,carpinteria,caja_fuerte  metal 100 papel 90 bala 90 accesorio 15
+cajon|armeria.venta,carpinteria,caja_fuerte  trapo 130 metal 130 papel 90 bala 70 construccion 60
+caja|armeria.venta,carpinteria,caja_fuerte  papel 170 chucheria 130 metal 80 bala 60
+# a do cuartel, com um pouco mais de arma militar: o suporte do acampamento quase sempre nasce vazio
+caja_armas|campamento_militar  trapo 180 metal 90 arma_policia 30 arma_militar 145 arma_pesada 40 explosivo 40 accesorio 30
+gondola|ferreteria  ferreteria 210 estopa 150 metal 50 herramienta 15 trabajo 60 electrico 20
+caja|ferreteria  ferreteria 180 estopa 200 metal 60 herramienta 15 electrico 20
+carrito|ferreteria  ferreteria 180 estopa 200 metal 60 herramienta 15
+gondola|vivero  estopa 190 vajilla 120 huerta 70 trabajo 50
+caja|vivero  estopa 200 vajilla 90 huerta 45 metal 50
+alacena|vivero  estopa 170 vajilla 120 huerta 50 papel 60 cura 15
+carrito|vivero  estopa 200 vajilla 90 huerta 60
+alacena|planta_agua  vajilla 140 estopa 110 agua 190 papel 60 cura 15
+estante|planta_agua  estopa 200 trabajo 50 metal 260 herramienta 160 agua 120
+dispensador|planta_agua  agua 420 vajilla 100
+alacena|planta_agua.laboratorio  descartable 170 vajilla 90 laboratorio 60 papel 40 cura 60 electro 40 agua 100
+cajonera|planta_agua.laboratorio  ficha 170 descartable 110 papel 80 laboratorio 40 cura 40
+escritorio|planta_agua.laboratorio  ficha 250 papel 120 descartable 80 electro 20
+aparato|radio.transmisor,estudio,control,recepcion,torre,bano  electro 120 electrico 110 chucheria 70 radio 30
+computadora|radio.transmisor,estudio,control,recepcion,torre,bano  electro 90 electrico 90 chucheria 60 radio 15
+alacena|radio.transmisor,estudio,control,recepcion,torre,bano  electrico 110 electro 80 vajilla 110 papel 70 cura 15
+computadora|antena  electro 90 electrico 90 chucheria 60 radio 30
+tablero|antena  electrico 210 electro 40 radio 15
+caja|correo  papel 150 chucheria 110 trapo 110 abrigo 30 seco 30 juguete 25 herramienta 25 cura 25 electro 20
+estante|correo  papel 190 chucheria 120 metal 60 seco 30 herramienta 25 cura 20
+gondola|correo  papel 200 chucheria 110 trapo 70 seco 35 abrigo 25 cura 15
+cajon|correo  papel 130 trapo 130 metal 70 construccion 70 abrigo 40 lata 25 herramienta 20
+escritorio|correo  ficha 240 papel 190 oficina 50 bebida 25 cura 15
+cajonera|correo  ficha 200 papel 170 oficina 50 cura 15 herramienta 10
+
+[iguais]
+# prédio = de quem ele copia as linhas que não tem, do primeiro ao último
+campamento_militar = cuartel puesto
+cantera = mina
+ferreteria = subestacion
+aserradero = subestacion
+antena = subestacion
+planta_agua = subestacion
+vivero = subestacion
+radio.transmisor,estudio,control,recepcion,torre,bano = subestacion
 
 [baus]
 # baús do mapa que trocam de tabela: tabela original = cofre, ou @grupo para um achado só (areia de escovar)

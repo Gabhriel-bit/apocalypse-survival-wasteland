@@ -72,7 +72,8 @@ public final class Miembros {
     private static void modifica(LivingEntity e, Attribute a, UUID id, double v) { AttributeInstance i = e.getAttribute(a); if (i == null) return; i.removeModifier(id); if (v != 0) i.addTransientModifier(new AttributeModifier(id, "infectados", v, AttributeModifier.Operation.MULTIPLY_TOTAL)); }
 
     @SubscribeEvent
-    public void entra(EntityJoinLevelEvent ev) { if (!ev.loadedFromDisk() && ev.getLevel() instanceof net.minecraft.server.level.ServerLevel w && aplica(ev.getEntity())) Lugares.nace(ev.getEntity(), w); if (!ev.getLevel().isClientSide && aplica(ev.getEntity()) && !Reglas.partes()) ev.getEntity().getPersistentData().remove(FALTA); if (!ev.getLevel().isClientSide && aplica(ev.getEntity()) && falta(ev.getEntity()) != 0) consecuencias((LivingEntity) ev.getEntity(), falta(ev.getEntity())); }
+    public void entra(EntityJoinLevelEvent ev) { if (Tipos.de(ev.getEntity()) == Tipos.cero()) ev.getEntity().refreshDimensions();   // recien aca tiene su nombre
+        if (!ev.loadedFromDisk() && ev.getLevel() instanceof net.minecraft.server.level.ServerLevel w && aplica(ev.getEntity())) Lugares.nace(ev.getEntity(), w); if (!ev.getLevel().isClientSide && aplica(ev.getEntity()) && !Reglas.partes()) ev.getEntity().getPersistentData().remove(FALTA); if (!ev.getLevel().isClientSide && aplica(ev.getEntity()) && falta(ev.getEntity()) != 0) consecuencias((LivingEntity) ev.getEntity(), falta(ev.getEntity())); }
 
     /** Elige quien es (por el lugar o a mano) y avisa a los que lo ven. */
     public static void viste(Entity e, int persona) { e.getPersistentData().putInt(Quien.GUARDADO, persona); Red.CANAL.send(PacketDistributor.TRACKING_ENTITY.with(() -> e), new Red.Viste(e.getId(), persona)); }
@@ -82,7 +83,7 @@ public final class Miembros {
 
     @SubscribeEvent
     public void tamano(EntityEvent.Size ev) {
-        if (!aplica(ev.getEntity())) return; if (Datos.sinPierna(falta(ev.getEntity()))) { ev.setNewSize(EntityDimensions.scalable(.8f, .6f)); ev.setNewEyeHeight(.38f); }
+        if (!aplica(ev.getEntity())) { ev.setNewEyeHeight(Tipos.ojos(Tipos.de(ev.getEntity()), ev.getNewEyeHeight())); return; } if (Datos.sinPierna(falta(ev.getEntity()))) { ev.setNewSize(EntityDimensions.scalable(.8f, .6f)); ev.setNewEyeHeight(.38f); }
         else if (Math.abs(ev.getNewEyeHeight() - DE_PIE) < .05f) ev.setNewEyeHeight(OJOS);   // los bebes y los que otro mod agranda quedan como estan
     }
 }

@@ -4,6 +4,7 @@
   "apoc.tablet.dia": "Dia %s, horda em %s dias",
   "apoc.tablet.dia.hoje": "Dia %s, horda hoje à noite",
   "apoc.tablet.dia.amanha": "Dia %s, horda amanhã",
+  "apoc.tablet.dia.sem": "Dia %s",
   "apoc.tablet.aba.now": "Agora",
   "apoc.tablet.aba.story": "Relato",
   "apoc.tablet.aba.crew": "Grupo",

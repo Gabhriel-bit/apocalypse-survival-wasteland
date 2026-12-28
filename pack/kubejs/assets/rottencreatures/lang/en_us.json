@@ -7,5 +7,6 @@
  "block.rottencreatures.mummy_wall_head": "Mummy Head",
  "block.rottencreatures.swampy_wall_head": "Swampy Head",
  "block.rottencreatures.undead_miner_wall_head": "Undead Miner Head",
- "block.rottencreatures.zap_wall_head": "Zap Head"
+ "block.rottencreatures.zap_wall_head": "Zap Head",
+ "item.rottencreatures.spear": "Taped Knife Spear"
 }
