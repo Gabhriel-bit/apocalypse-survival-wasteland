@@ -29,12 +29,12 @@
     {
       "type": "patchouli:text",
       "title": "Qué huelen",
-      "text": "Con menos de 50 % de vida dejas un rastro de sangre, y lo huelen a 14 bloques. Primero cúrate y después muévete."
+      "text": "Con menos de 50 %% de vida dejas un rastro de sangre, y lo huelen a 14 bloques. Primero cúrate y después muévete."
     },
     {
       "type": "patchouli:text",
       "title": "Cómo aprovecharlo",
-      "text": "$(li)1. $(l)Agáchate.$() Haces 75 % menos ruido, y te ven desde una distancia 40 % menor.$(li)2. $(l)Tira algo.$() Lanza un objeto lejos de ti y van a mirar eso."
+      "text": "$(li)1. $(l)Agáchate.$() Haces 75 %% menos ruido, y te ven desde una distancia 40 %% menor.$(li)2. $(l)Tira algo.$() Lanza un objeto lejos de ti y van a mirar eso."
     },
     {
       "type": "patchouli:text",

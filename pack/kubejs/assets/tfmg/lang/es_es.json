@@ -309,5 +309,11 @@
  "item.tfmg.zinc_electrode": "Electrodo de zinc",
  "block.tfmg.blue_fire": "Fuego azul",
  "block.tfmg.green_fire": "Fuego verde",
- "block.tfmg.lithium_fire": "Fuego de litio"
+ "block.tfmg.lithium_fire": "Fuego de litio",
+ "entity.tfmg.lithium_spark": "Chispa de litio",
+ "entity.tfmg.zinc_grenade": "Granada de zinc",
+ "entity.tfmg.napalm_bomb_entity": "Bomba de napalm",
+ "entity.tfmg.napalm_potato": "Patata de napalm",
+ "entity.tfmg.pipe_bomb": "Bomba de tubo",
+ "entity.tfmg.dry_ice_flake": "Copo de hielo seco"
 }

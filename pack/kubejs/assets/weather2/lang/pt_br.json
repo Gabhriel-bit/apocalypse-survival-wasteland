@@ -9,6 +9,7 @@
   "block.weather2.weather_machine": "Máquina do Tempo (clique direito para alternar)",
   "block.weather2.wind_turbine": "Turbina Eólica",
   "block.weather2.wind_vane": "Cata-Vento",
+  "entity.weather2.lightning_bolt": "Raio",
   "item.weather2.pocket_sand": "Areia de Bolso!",
   "item.weather2.sand_layer_placeable": "Camada de Areia",
   "item.weather2.weather_item": "Item Meteorológico",

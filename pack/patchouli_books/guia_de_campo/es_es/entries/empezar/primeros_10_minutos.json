@@ -1,5 +1,5 @@
 {
-  "name": "Tus primeros 10 minutos",
+  "name": "Primeros 10 minutos",
   "icon": "minecraft:torch",
   "category": "patchouli:empezar",
   "sortnum": 0,
@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)2. $(l)Abre el libro de misiones$() desde tu inventario. La primera te da 6 panes y 16 antorchas solo por leerla.$(li)3. $(l)Agáchate siempre que puedas.$() Haces 75 % menos de ruido, y te ven desde una distancia 40 % menor."
+      "text": "$(li)2. $(l)Abre el libro de misiones$() desde tu inventario. La primera te da 6 panes y 16 antorchas solo por leerla.$(li)3. $(l)Agáchate siempre que puedas.$() Haces 75 %% menos de ruido, y te ven desde una distancia 40 %% menor."
     },
     {
       "type": "patchouli:text",
@@ -32,12 +32,12 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Dónde conseguir piedra",
+      "title": "Dónde hay piedra",
       "text": "$(li)$(l)Haz primero un pico de madera.$() Sin pico, la piedra se rompe y no suelta nada.$(li)$(l)Busca junto a las vías.$() El tren pasa sobre piedra.$(li)$(l)Mira las casas.$() Muchas tienen adoquín."
     },
     {
       "type": "patchouli:text",
-      "title": "Para qué sirven los escombros",
+      "title": "Usos del escombro",
       "text": "Para construir. Tapa con ellos puertas, ventanas y huecos. Ninguna receta los usa.$(li)Los bloques piden un pico. Los montones salen a mano.$(li)Cada tamaño se junta solo con los iguales."
     },
     {

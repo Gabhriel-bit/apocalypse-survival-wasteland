@@ -138,7 +138,8 @@ intSuite('desarme', c => [
     c.igual('o carro vira carcaça', dsmId(c, 10), 'apocalypse:stripped_car_2')
     c.ok('e ninguém leva o carro no bolso', !dsmChao(c, 10)['doomsday_decoration:discardredcar_2'], JSON.stringify(dsmChao(c, 10)))
     c.igual('a cama some inteira', dsmId(c, 0) + ' ' + String(c.level.getBlock(DSM.x, DSM.y, DSM.z - 1).id), 'apocalypse:wrecked_bed apocalypse:wrecked_bed')
-    c.igual('uma cama dá tábua e lã uma vez', dsmChao(c, 0)['minecraft:red_wool'] >= 1 && dsmChao(c, 0)['minecraft:red_wool'] <= 2, true)
+    var cama = dsmCaiu(c, 0, c.v.p)
+    c.ok('uma cama dá tábua e lã uma vez', cama['minecraft:red_wool'] >= 1 && cama['minecraft:red_wool'] <= 2, JSON.stringify(cama))
     // mão vazia no vidro: um terço das vezes corta. Vinte vidros
     c.v.p.setHealth(20); c.v.vida = 20; c.v.cortes = 0
     dsmMao(c.v.p, 'minecraft:air')
