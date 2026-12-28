@@ -78,5 +78,22 @@
  "block.immersiveengineering.herbicide_fluid_block": "Herbicida",
  "block.immersiveengineering.phenolic_resin_fluid_block": "Resina Fenólica",
  "block.immersiveengineering.plantoil_fluid_block": "Óleo Vegetal",
- "block.immersiveengineering.redstone_acid_fluid_block": "Ácido de Redstone"
+ "block.immersiveengineering.redstone_acid_fluid_block": "Ácido de Redstone",
+ "entity.immersiveengineering.explosive": "Carga Explosiva",
+ "entity.immersiveengineering.fluorescent_tube": "Tubo Fluorescente",
+ "entity.immersiveengineering.skyline_hook": "Gancho",
+ "entity.immersiveengineering.bulwark": "Blindado",
+ "entity.immersiveengineering.commando": "Comando",
+ "entity.immersiveengineering.fusilier": "Fuzileiro",
+ "entity.immersiveengineering.chemthrower_shot": "Gota do Lançador Químico",
+ "entity.immersiveengineering.railgun_shot": "Haste de Canhão Elétrico",
+ "entity.immersiveengineering.revolver_shot": "Bala",
+ "entity.immersiveengineering.revolver_shot_flare": "Sinalizador",
+ "entity.immersiveengineering.revolver_shot_homing": "Bala Teleguiada",
+ "entity.immersiveengineering.revolver_shot_wolfpack": "Bala Estilhaçante",
+ "entity.immersiveengineering.sawblade": "Lâmina de Serra",
+ "entity.immersiveengineering.cart_woodencrate": "Minecart com Caixa de Armazenamento de Madeira",
+ "entity.immersiveengineering.cart_reinforcedcrate": "Minecart com Caixa de Armazenamento Reforçada",
+ "entity.immersiveengineering.cart_woodenbarrel": "Carrinho com Barril de Madeira",
+ "entity.immersiveengineering.cart_metalbarrel": "Carrinho com Barril de Metal"
 }

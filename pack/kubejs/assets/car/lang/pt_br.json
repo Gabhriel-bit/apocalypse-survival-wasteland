@@ -245,5 +245,6 @@
  "item.car.glycerin_bucket": "Balde de Glicerina",
  "item.car.methanol_bucket": "Balde de Metanol",
  "car_variant.crimson": "Bordô",
- "car_variant.warped": "Verde"
+ "car_variant.warped": "Verde",
+ "entity.car.car": "Carro"
 }
