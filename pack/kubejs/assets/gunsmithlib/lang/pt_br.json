@@ -1,0 +1,7 @@
+{
+ "block.gunsmithlib.giga_ammo_block": "Bloco de Cartuchos Gigantes",
+ "block.gunsmithlib.gun_steel_block": "Bloco de Metal para Armas",
+ "entity.gunsmithlib.area_effect_cloud_3d": "Nuvem de Efeito",
+ "entity.gunsmithlib.magic_laser": "Raio Laser",
+ "entity.gunsmithlib.rangefinder_marker": "Marca do Telêmetro"
+}
