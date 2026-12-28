@@ -9,15 +9,11 @@ Branch `release/26.12.8.0`, aberta a partir da 26.12.7.0. Dois mods novos: playe
 Animations. Mais um feito para o pack: `infectados`.
 Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jogo nem em servidor está em cada PR.
 
-### Primeiras tarefas
-- As primeiras missões dizem com o que se faz cada coisa e onde achar: pedra, ferro, couro sem animais, bandagens e barras.
-- No tablet, os prêmios agora se pegam com um clique.
-- O guia de campo explica como ver uma receita, onde achar pedra e pra que serve o entulho. Cada tamanho de entulho tem o seu nome.
-
 ### Abertura e história
 - Nova abertura: você chega no ônibus da Route 9, escolhe quem é entre as pessoas a bordo e acorda em Larkin (#89, #90).
 - **A classe se escolhe uma vez só, no ônibus**; os 3 pontos de extras se gastam logo depois. Em mundo antigo, quem já tem
   classe não é perguntado de novo.
+- Athlete, Marksman e Medic também começam com 8 tochas. O Miner segue com 32 e o Scavenger com 8.
 - *The Last Watch*, na primeira meia-noite, e *The Tone*, na primeira noite de horda de cada jogador (#89, #91).
 - História "The Seventh Night": dez atos com seis decisões, em grupo ou sozinho, com capítulo próprio no livro. Quem você ajuda
   vem ajudar nas noites do Último Amanhecer (#60, #88).
@@ -93,6 +89,11 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   novo (#244).
 - Ao renascer, um aviso diz a que distância e em que direção ficaram as suas coisas, e o lugar aparece no mapa de papel. A
   tecla do cinto (N) mostra o aviso de novo (#206).
+- **Quarenta e nove lugares guardam um papel que alguém deixou**: cartas, avisos e cadernos, dentro de um móvel do prédio.
+  Cada um sai uma vez por mundo (#261).
+- Postes, colunas, mastros e pernas de mesa são postes de verdade, e não mais cercas, muros e grades. Só onde ninguém passou
+  (#262).
+- O gramado das filas da parada de Larkin parece pisado, em vez de um quadrado de terra por pessoa. Só em mundo novo (#278).
 
 ### Saque
 - Móveis, carros e corpos podem ser revistados, e o que sai depende do lugar e do cômodo (#84).
@@ -119,6 +120,9 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Três ferramentas novas: fita adesiva, extintor de mão e regador (#110).
 - Onze ferramentas e espadas do Minecraft com modelo 3D moderno: machado de bombeiro, facão, picareta de obra. Nome, dano e
   receita iguais (#120).
+- A pistola com que o Marksman começa vem carregada, com 17 balas (#271).
+- Cortar uma árvore com machado agora se nota: lascas e um estalo a cada avanço, e um aviso, uma vez só, de que cai a árvore inteira.
+  O tempo de corte não mudou.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
@@ -134,6 +138,9 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Os infectados apanham, caem, morrem e batem com animações mais fluidas. Vida, dano e alcance não mudam (#174).
 
 ### Tablet, livro e grupo
+- As primeiras missões dizem com o que se faz cada coisa e onde achar: pedra, ferro, couro sem animais, bandagens e barras.
+- No tablet, os prêmios agora se pegam com um clique.
+- O guia de campo explica como ver uma receita, onde achar pedra e pra que serve o entulho. Cada tamanho de entulho tem o seu nome.
 - Guia de campo: livro dentro do jogo com o básico para sobreviver, entregue pela primeira quest (#104).
 - O guia de campo já não diz que a fogueira não ferve água nem que a classe se escolhe numa tela ao entrar no mundo.
 - O guia de campo ganhou três entradas: armas de fogo (teclas, acessórios, arma emperrada e conserto), defender a base e guardar as coisas.
@@ -145,6 +152,13 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   vazio e tem título em português e espanhol (#212).
 - A primeira missão pode ser concluída no tablet, e os botões dizem o que está sendo marcado. A primeira abertura do jogo não
   mostra a tela de acessibilidade, e o narrador vem desligado (#220).
+- Missão opcional *Put it all away*, no capítulo 2, que ensina a usar o Storage Controller (#246).
+- Três entradas novas no guia de campo: armas de fogo, defender a base e guardar as coisas (#251).
+- A guia de campo já diz que a fogueira ferve água, usa os nomes traduzidos e explica o amuleto no cinto e o aviso de onde
+  ficaram as suas coisas (#281).
+- O tablet na mão ocupa menos espaço, e a tela dele se lê no escuro (#277).
+- Os avisos de conquista aparecem no canto esquerdo, um por vez, e não interrompem cenas nem o começo de uma luta. O botão do
+  Create no menu diz o que é (#286).
 
 ### Defesa
 - Sacos de areia, Hesco, cavalo de frisa e arames: receita, desgaste pelos zumbis e conserto. Tranca de porta (#85).
@@ -171,6 +185,9 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - As seis músicas tocam no mesmo volume (#73). Os sons de cada zona não estalam na repetição (#97).
 - Armas de golpe com som próprio para cada material, fornos com som de acender, trabalhar e apagar, e barulho ao quebrar móveis
   (#106). Sons do ônibus de abertura com volume parelho e sem corte seco (#108).
+- As cidades parecem mais gastas: mármore, coral vivo, taças e blocos de diamante saem, e o vidro quebrado tem desenho novo
+  (#268).
+- Chapa branca, amarela, laranja e azul-clara com a tinta desbotada e lascada, em barcos, trailers, torres e galpões (#269).
 
 ### Textos
 - Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
@@ -194,8 +211,14 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   variantes ("Fridge 2", "Wallpaper 5"). Os números saíram também do espanhol e do português. Olhar para uma caminhonete não mostra
   mais "block.doomsday_decoration.vehicle_collision", e outros 80 blocos sem nome ganharam um. A rachadura e os desenhos de criança
   na parede, que se chamavam estante e gaveta, têm o nome certo.
+- Aviões, helicópteros, bombas e granadas têm nome em espanhol e em português: o Civilian Aviation inteiro vinha em inglês. O jogador
+  que volta infectado, a mochila caída e outras 22 entidades mostravam o código ("entity.hordes.zombie_player") e ganharam nome nos
+  três idiomas.
+- A vacina protótipo, o soro bruto e o antígeno Lázaro têm nome em espanhol e português, e o Amuleto de Alerta explica como
+  ler o barulho e a luz no cinto (#284).
 
 ### Correções
+- Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
 - Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).
 - Laboratório Zero: a arena não se perde mais quando o jogador chega antes do terreno; mundos com a arena perdida se consertam
@@ -256,9 +279,24 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   em ruínas nasce no meio de uma rua. Só em mundo novo (#263).
 - **Na taiga de pinheiros gigantes, a fila da parada de Larkin aparece no lugar certo**, sem rochas em cima da parada; e as
   árvores não tapam mais as rampas de rua. Só onde ninguém passou (#264).
+- **A praça de Larkin, onde se aparece e se renasce, não fica mais coberta por árvores**, nem na selva (#267).
+- **As pessoas do vale não morrem mais longe do jogador**, e a morte só é avisada a quem as conhecia. Quem é chamado se vira
+  antes de responder (#287).
+- A Torre de Monitoramento e as suas melhorias agora saem em espanhol e português, também num servidor dedicado (#302).
+- A guia de campo não mostra mais "Format error" nas páginas com porcentagem (#306).
+- Ao acordar em Larkin já se vê o céu: antes a tela ficava quase preta por uns 5 segundos (#308).
+- As pessoas que esperam de pé em Larkin não ficam mais invisíveis depois da cena de acordar (#301).
+- O aviso de prédio infestado só aparece ao entrar no prédio, e não na calçada nem na rua (#283).
+- Quem espera em cima de um carro não desce antes da hora nem fica preso no teto (#270).
+- O escudo comum fica com um só desenho, em vez de trocar sem parar (#293).
+- Num servidor, quem sai no meio de uma horda consegue voltar logo (#294).
+- O teto do celeiro da granja de Larkin não tem mais duas frestas. Só em mundo novo (#274).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
+- Provas de servidor do clima, dos infectados, das cidades, das máquinas e das missões medem o que dizem, e `testar.py` usa
+  metade da memória (#266).
+- Cena de acordar junto ao rádio, pronta para a morte com resgate. Ainda não se dispara sozinha (#252).
 
 ## 26.12.7.0 — beta (em desenvolvimento)
 
