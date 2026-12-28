@@ -159,3 +159,16 @@ test('quien va con el jugador, está herida o espera que le hablen, huye sola; c
   j.setPos(c[0] + 90, c[1], c[2] + 1); corre(M, 100); assert.equal(String(v.e.persistentData.getString('apoc_pose')), 'sit'); j.setPos(c[0] + 15, c[1], c[2] + 1); const d = v.e.distanceToEntitySqr(j); corre(M, 300); assert.ok(v.e.distanceToEntitySqr(j) < Math.max(20, d * 0.5), 'no volvió a seguirlo')
   assert.deepEqual(M.H.errores || [], [])
 })
+test('quien se muda a un lugar ya recorrido conoce enseguida las camas que le acaban de poner', () => {
+  // recorrida: la casa ya se conocía sin camas, como la parada de Larkin cuando llegan Ruth y Caleb. a medias: se ponen mientras se recorre
+  for (const caso of ['recorrida', 'a medias', 'mirándola de nuevo']) for (const s of [1, 2]) {
+    const M = arma('casa_9001', s), c = Object.values(LUGAR.casa_9001.gente)[0], ids = ['ruth', 'caleb'], S = M.S.server, camas = [], q = caso + ' ' + s
+    for (let x = -14; x <= 14; x++) for (let z = -14; z <= 14; z++) for (let y = -2; y <= 5; y++) { const p = [c[0] + x, c[1] + y, c[2] + z], b = M.dato(...p); if (/_bed$|:mat$/.test(b.id || b.t || '')) { camas.push([p, { libre: undefined, piso: undefined, techo: undefined, ...b }]); M.pon(...p, { id: 'minecraft:air', libre: true, piso: false, techo: false }) } }
+    assert.ok(camas.length >= 2, 'no encontró camas en el lugar: ' + JSON.stringify(M.dato(...c)))
+    M.S.t = 24000 * 2 + 2000; M.jugador(c[0] + 15, c[1], c[2] + 1); corre(M, caso == 'a medias' ? 60 : 1500)
+    if (caso == 'mirándola de nuevo') { M.CU.casas.forEach(C => { C.vieja = 1 }); corre(M, 60) }
+    camas.forEach(([p, b]) => M.pon(...p, b)); ids.forEach(id => M.PS.vive(S, id, c[0], c[1], c[2])); corre(M, 500)
+    M.S.t = 24000 * 3 + 15000; const durmio = {}; corre(M, 1500, () => { for (const id of ids) if (M.PS.vivos[id] && String(M.PS.vivos[id].e.persistentData.getString('apoc_pose')) == 'sleep') durmio[id] = 1 })
+    assert.deepEqual(Object.keys(durmio).sort(), ['caleb', 'ruth'], q); assert.deepEqual(M.H.errores || [], [], q)
+  }
+})

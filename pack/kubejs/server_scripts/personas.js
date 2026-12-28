@@ -337,7 +337,7 @@ function psSigue(server, v, q) {
 }
 PS.sigue = (server, id, player) => { var q = psDe(server, id); if (player) q.sigue = String(player.uuid); else delete q.sigue; PS.sucio = true }
 // se queda a vivir ahí
-PS.vive = (server, id, x, y, z) => { var q = psDe(server, id); q.hogar = [Math.floor(x), Math.floor(y), Math.floor(z)]; q.c = q.hogar.slice(); q.l = 'hogar'; delete q.sigue; delete q.cama; if (PS.vivos[id]) { PS.vivos[id].cama = undefined; PS.vivos[id].meta = null } psGuarda(server) }
+PS.vive = (server, id, x, y, z) => { var q = psDe(server, id); q.hogar = [Math.floor(x), Math.floor(y), Math.floor(z)]; q.c = q.hogar.slice(); q.l = 'hogar'; delete q.sigue; delete q.cama; if (PS.vivos[id]) { PS.vivos[id].cama = undefined; PS.vivos[id].meta = null } if (global.CUERPO && global.CUERPO.cambia) global.CUERPO.cambia(Number(x), Number(z)); psGuarda(server) }
 
 // ---------- peligro y muerte ----------
 // ¿ese jugador ya sabe quién es? Le habló, le pegó o van juntos

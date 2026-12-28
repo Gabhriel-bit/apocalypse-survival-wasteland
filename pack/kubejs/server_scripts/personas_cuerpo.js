@@ -77,10 +77,18 @@ function cuCasa(server, id, c) {
   if (CU.casas.length > 14) { CU.casas.sort((a, b) => b.uso - a.uso); CU.casas.length = 12 }
   return q
 }
+// Pusieron muebles ahí (las camas de quien se muda): se mira de nuevo ya, no en diez minutos. Mientras tanto se vive con lo que se sabía
+CU.cambia = (x, z) => {
+  CU.casas.slice().forEach(q => {
+    if (q.de || Math.abs(q.x - x) > q.R + 8 || Math.abs(q.z - z) > q.R + 8) return
+    if (!q.fin) { q.cambio = true; return }
+    q.vieja = 1; if (q.otra) { CU.casas = CU.casas.filter(o => o !== q.otra); CU.cola = CU.cola.filter(o => o !== q.otra); q.otra = null }
+  })
+}
 // lo que solo se sabe en el juego: dónde se acuesta, qué lámparas se pueden apagar, la gente de la fila
 function cuCompleta(server, C) {
   var lv = server.overworld(), S = C.sit, ya = {}, l, i, o, a, n = Number(server.getTickCount())
-  C.vieja = n + 12000       // cada tanto se mira de nuevo: el jugador construye y rompe
+  C.vieja = C.cambio ? 1 : n + 12000       // cada tanto se mira de nuevo: el jugador construye y rompe
   S.cama = (S.cama || []).map(s => { s.cama = cuCama(lv, s); return s }).filter(s => { if (!s.cama || ya[s.cama.k]) return false; ya[s.cama.k] = 1; return true })
   S.lampara = (S.lampara || []).filter(s => { var st = lv.getBlockState(new PS_Pos(s.bx, s.by, s.bz)); s.lit = /lit=(true|false)/.exec(String(st)); if (s.lit) return true; return Number(st.getLightEmission()) == 0 && cuVacio(lv, s.bx, s.by + 1, s.bz) }).slice(0, 3)
   C.luz = S.lampara.length ? S.lampara.some(s => s.lit ? s.lit[1] == 'true' : String(lv.getBlockState(new PS_Pos(s.bx, s.by + 1, s.bz)).getBlock().getId()) == 'minecraft:light') : null
