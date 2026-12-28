@@ -274,7 +274,8 @@ function vlSobreP(C, P, cam, g, fin) {
   }).concat([() => {
     // siempre hay un puesto 3, que tiene su papel (notas_lugares.js): si el agua o las ciudades dejaron menos de tres cruces, se completan en el campo, lo más al medio posible de una ruta 9
     ;[400, 150].forEach(lejos => cam.filter(q => q.t == 0).forEach(q => {
-      for (var p = q.p, n = p.length, j = 0, i = 0, u; j < n - 6 && con.length < 3; j++) {
+      // declaradas antes del for: en el Rhino del pack, el valor de una variable del encabezado no ve las otras del mismo encabezado
+      var p = q.p, n = p.length, j, i, u; for (j = 0, i = 0; j < n - 6 && con.length < 3; j++) {
         i = (n >> 1) + (j & 1 ? -1 : 1) * ((j + 1) >> 1); if (i < 3 || i > n - 4 || !campo(p[i]) || con.some(c => vlDist(c, p[i]) < lejos) || sen.some(c => vlDist(c, p[i]) < 60) || pte.some(c => vlDist(c, p[i]) < c[2] / 2 + 40)) continue
         u = rumbo(p, i); con.push([Math.round(p[i][0]), Math.round(p[i][1]), u[0], u[1]])
       }
