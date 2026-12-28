@@ -1,4 +1,7 @@
 {
+ "apocalypse.death.wake.name": "%s.",
+ "apocalypse.death.wake.night": "La noche siguió sin ti.",
+ "apocalypse.death.wake.place": "%1$s. %2$s",
  "apocalypse.character.athlete.bonus1": "+15% de velocidad",
  "apocalypse.character.athlete.bonus2": "+20% velocidad al nadar",
  "apocalypse.character.athlete.bonus3": "-50% de daño por caída",

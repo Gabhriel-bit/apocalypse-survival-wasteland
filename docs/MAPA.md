@@ -134,7 +134,8 @@ Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com
 o chão e coloca a estrutura quando alguém chega perto. Sem `global.ACHADOS_DE_ESTRADA`, nada é colocado.
 
 O trem de carga parado (`global.TREM_DE_CARGA`) ocupa um trecho reto da via, a mais de 260 blocos da estação de Vandermark, sem estrada nem água por
-perto. A via fica a nível nesse trecho. O lugar sai em `VD.r.tren`: `x` e `z` do trilho sob a frente da locomotiva, `y` do trilho e `g`, para onde ela olha
+perto. A via fica a nível nesse trecho. A escolha usa a altura já suavizada da via e tenta até 12 trechos, do mais plano ao mais apertado, sem passar do que o vagão sabe
+aterrar (7 blocos) ou cavar (13); se nenhum serve, o mundo fica sem trem e o registro do servidor diz. O lugar sai em `VD.r.tren`: `x` e `z` do trilho sob a frente da locomotiva, `y` do trilho e `g`, para onde ela olha
 (0 norte, 1 leste, 2 sul, 3 oeste). Cada vagão entra quando alguém chega perto. Sem as peças, ou num mundo já criado, não há trem.
 
 A beira das estradas diz em que região se está, oito blocos para cada lado (`VG_ORILLA` em `a_valle_region.js`, colocada por `valle_ruta.js`):

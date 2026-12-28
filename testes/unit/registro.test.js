@@ -269,3 +269,13 @@ test('revistado quando ainda não tinha versão aberta: na versão nova não dá
     assert.equal(j.M['0,0,0'].id, 'apocalypse:searched_freezer'); assert.equal('vd|0,0,0' in j.tag, false)
   }
 })
+test('regressão: com a caixa cheia o papel do lugar espera o móvel seguinte e nenhum item se perde', () => {
+  const pilha = { isEmpty: () => false }
+  for (const [n, vem] of [[8, true], [9, false]]) {
+    const c = carrega(); c.global.REG = { conta: { abre: 0, vacio: 0, celdas: 0 } }; c.Utils = { rollChestLoot: () => Array(n).fill(pilha) }
+    let pedidos = 0; c.global.REGISTRO = { ...c.global.REGISTRO, TIRADAS: { cajonera: 1 } }; c.regElige = () => 'x'; c.regFinDe = () => ''; c.regCuarto = () => ''
+    c.global.cuartoDe = () => ({ lugar: 'hospital', cuarto: 'farmacia' }); c.global.notaDoLugar = () => { pedidos++; return 'papel' }
+    const r = c.regSaca({}, 0, 0, 0, 'cajonera')
+    assert.equal(r.length, 9); assert.equal(r[0] === 'papel', vem); assert.equal(pedidos, vem ? 1 : 0)
+  }
+})
