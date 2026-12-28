@@ -55,28 +55,29 @@ intSuite('predio', c => {
       var a = sitios[n]; if (!a) return
       PTA.nota = null; var abriu = toca(a), l = PTA.nota ? PTA.nota.quem.slice(PTA.nota.perto) : []
       // onde nasceram os novos, antes de andarem
-      IP.baus.push({ onde: a, forte: forte(n), abriu: abriu, longe: l.map(e => Math.round(longe(e, a) * 10) / 10), alto: l.map(e => Math.round(e.y - a[1])), lote: l.every(e => ptLote(L, Math.floor(e.x), Math.floor(e.z)) == ptLote(L, a[0], a[2])), marca: l.every(marcado) })
+      IP.baus.push({ onde: a, forte: forte(n), abriu: abriu, acordou: PTA.nota ? PTA.nota.quem.length : 0, longe: l.map(e => Math.round(longe(e, a) * 10) / 10), alto: l.map(e => Math.round(e.y - a[1])), lote: l.every(e => ptLote(L, Math.floor(e.x), Math.floor(e.z)) == ptLote(L, a[0], a[2])), marca: l.every(marcado) })
     }])
-    passos.push([4, () => {                                            // o recém-nascido só aceita o alvo depois do primeiro tick
+    passos.push([4, () => {                                            // o recém-nascido aceita o alvo nos ticks seguintes: aqui muitos ainda não. Fica só no registro
       var a = sitios[n], o = IP.baus[IP.baus.length - 1]; if (!a || !o) return
       o.vem = nossos().filter(e => e.getTarget() == c.v.p).length; o.porque = porque()
-      PTA.nota = null; o.denovo = toca(a); o.depois = nossos().length; c.v.p.closeMenu()
+      c.v.meus = PTA.nota ? PTA.nota.quem : []; PTA.nota = null; o.denovo = toca(a); o.depois = nossos().length; c.v.p.closeMenu()
     }])
-    passos.push([96, () => {                                          // cinco segundos depois, quantos chegaram perto ou mais perto
+    passos.push([96, () => {                                          // cinco segundos depois, a que distância estão os que este baú acordou e perseguem quem o abriu. Os que o mod criou por conta própria vão à parte
       var a = sitios[n], o = IP.baus[IP.baus.length - 1]; if (!a || !o) return
-      o.em5s = vem().map(e => Math.round(longe(e, a) * 10) / 10); o.vida = Number(c.v.p.getHealth())
+      var meus = c.v.meus || [], v = vem(), meu = e => meus.some(q => String(q.uuid) == String(e.uuid)) === true
+      o.em5s = v.filter(meu).map(e => Math.round(longe(e, a) * 10) / 10); o.alheios = v.length - o.em5s.length; o.vida = Number(c.v.p.getHealth())
     }])
   })(n)
   return passos.concat([
     [2, () => {
       if (!m) return
-      var B = IP.baus, com = B.filter(o => o.vem > 0)
+      var B = IP.baus, com = B.filter(o => o.em5s.length > 0)
       JsonIO.write('local/predio.json', { baus: B, total: Number(d.getTotalMobs()) })
       c.igual('todos os baús abriram, também da segunda vez', B.filter(o => o.abriu && o.denovo).length, IP.quer)
-      c.ok('quase todos acordam alguém', com.length >= B.length * 0.7, com.length + ' de ' + B.length)
-      c.igual('nunca mais do que 2, ou 4 com armas', B.filter(o => o.vem > (o.forte ? 4 : 2)).length, 0)
+      c.ok('em cinco segundos, quase todos têm alguém vindo', com.length >= B.length * 0.7, com.length + ' de ' + B.length + '; aos quatro ticks, ' + B.filter(o => o.vem > 0).length)
+      c.igual('nunca mais do que 2, ou 4 com armas', B.filter(o => o.acordou > (o.forte ? 4 : 2)).length, 0)
       c.igual('a segunda vez não acorda mais', B.filter(o => o.depois > 0).length, 0)
-      B.forEach(o => { if (o.vem < (o.forte ? 4 : 2)) console.info('[PREDIO] ' + o.onde.join(' ') + ': ' + o.porque) })
+      B.forEach(o => { if (o.em5s.length < (o.forte ? 4 : 2)) console.info('[PREDIO] ' + o.onde.join(' ') + ': aos 5 s vêm ' + o.em5s.length + ' de ' + o.acordou + ' (e ' + o.alheios + ' do mod); aos 4 ticks: ' + o.porque) })
       c.igual('a 7 blocos ou mais, no mesmo prédio', B.filter(o => !o.lote || o.longe.some(q => q < 7 || q > 17.5)).length, 0)
       c.igual('todos levam a etiqueta do prédio inteiro', B.filter(o => !o.marca).length, 0)
       // cada um que morre conta para limpar o prédio
