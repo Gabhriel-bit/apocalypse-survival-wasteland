@@ -69,7 +69,7 @@ function mrFilas(ref, idi, d, notas, agua, monte, dibujos) {
     if (ok && dibujos) for (i = 0; i < dibujos.length; i++) { q = dibujos[i]; if (q[0] < x + w && q[0] + q[2] > x && q[1] < y + h && q[1] + q[3] > y) n++ }
     if (ok && n < md) { md = n; me = [x, y, w, h] }
   }
-  return me || [396, 1014, 74, 46]
+  return me || [381, 1014, 74, 46]                                         // entre el texto del pie, que en inglés llega a 371, y el pliegue de 460
 }
 // lo que el mapa de ruta imprime según el mundo: en qué casilla queda lo más cercano de cada cosa y las millas entre pueblos
 function mrCasillas(ref, d) {

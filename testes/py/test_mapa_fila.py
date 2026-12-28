@@ -1,6 +1,7 @@
 """O desenho do Toby no folheto do vale: 47 pontinhos de giz e um lugar apagado, cada um no seu lugar."""
 import importlib.util
 import os
+import re
 import unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -44,6 +45,15 @@ class Fila(unittest.TestCase):
 
     def test_a_imagem_sai_do_gerador(self):
         self.assertLessEqual(int(np.abs(np.asarray(self.g.desenha()).astype(int) - self.a).max()), 2)
+
+    def test_no_pe_do_folheto_cabe_entre_o_texto_e_a_dobra(self):
+        """visto no jogo: sem terra livre perto de Larkin ele vai para o pé, e a última coluna caía em cima da água"""
+        with open(os.path.join(RAIZ, 'pack', 'kubejs', 'client_scripts', 'a_mapa_rotulos.js'), encoding='utf-8') as f:
+            x, y, w, h = map(int, re.search(r'return me \|\| \[(\d+), (\d+), (\d+), (\d+)\]', f.read()).groups())
+        self.assertLessEqual(x + w, 1840 // 4 - 4); self.assertLess(y + h, 1066)
+        for i in ('en', 'es', 'pt'):
+            t = np.asarray(Image.open(os.path.join(os.path.dirname(IMG), 'letras_0_%s.png' % i)).convert('RGBA'))[y:y + h, :1840 // 4, 3]
+            self.assertGreater(x, np.nonzero((t > 40).any(0))[0].max() + 6, i)
 
 
 if __name__ == '__main__':
