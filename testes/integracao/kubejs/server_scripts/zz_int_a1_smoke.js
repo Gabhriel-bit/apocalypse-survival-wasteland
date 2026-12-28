@@ -84,7 +84,11 @@ intSuite('smoke_abandono', c => [
   [400, () => { c.igual('Caleb llega solo a Larkin', PS.dato(c.server, 'caleb').l, 'hogar'); c.ok('sin premio por Ruth', ismSinPremio(c.v.a)); ismCerrada(c, c.v.a, 'muerta en el camino'); ismFin(c, ['ismd']) }],
   // nadie fue nunca
   [20, () => { ismPrepara(c, 'isme'); intLeva(c.v.a, IPX + 600, IPY + 20, IPZ); intDia(c.server, 28, 2000) }],
-  [60, () => { c.ok('el día 28 ya no están, y no murió nadie', ismRuth(c).ida == 1 && ismRuth(c).por == 'se fueron'); c.ok('no se ofrece', !PS.hay(c.server, 'ruth')); c.ok('ni aparece en el libro', !ismHecho(c.v.a, 'smoke_see')); intDia(c.server, 1, 2000); ismFin(c, ['isme']) }]
+  [60, () => { c.ok('el día 28 ya no están, y no murió nadie', ismRuth(c).ida == 1 && ismRuth(c).por == 'se fueron'); c.ok('no se ofrece', !PS.hay(c.server, 'ruth')); c.ok('ni aparece en el libro', !ismHecho(c.v.a, 'smoke_see') && !ismHecho(c.v.a, 'smoke_ruth')); intDia(c.server, 1, 2000); ismFin(c, ['isme']) }],
+  // vio el humo y no fue nunca
+  [20, () => { ismPrepara(c, 'isme2') }],
+  [70, () => { c.ok('ve el humo', ismHecho(c.v.a, 'smoke_see')); c.ok('y no le habló', !ismHecho(c.v.a, 'smoke_ruth')); intLeva(c.v.a, IPX + 600, IPY + 20, IPZ); intDia(c.server, 28, 2000) }],
+  [120, () => { c.ok('se fueron, y no murió nadie', ismRuth(c).ida == 1 && global.HIST.cumple(hwCtx(c.v.a), { vivo: 'ruth' })); ismCerrada(c, c.v.a, 'se fueron'); c.ok('sin premio', ismSinPremio(c.v.a)); intDia(c.server, 1, 2000); ismFin(c, ['isme2']) }]
 ])
 // Ruth muere antes de que el jugador decida: habló con ella una vez y nada más
 intSuite('smoke_muere_antes', c => [
