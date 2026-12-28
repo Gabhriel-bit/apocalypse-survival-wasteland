@@ -31,6 +31,10 @@ def do_pack(cap): return le(os.path.join(QUESTS, 'chapters', cap + '.snbt'))
 def snbt(cap): return cru(do_pack(cap))
 
 
+# textos do Civilian Aviation durante o voo e quantos valores cada um recebe
+AVISOS_DE_VOO = {'hud.civilian_aviation.' + k: n for k, n in dict(weapon_selected=3, weapon_all=0, weapon_only=1, weapon_none=0, weapon_switch_hint=2, lights_on=0, lights_off=0).items()}
+
+
 class Conversor(unittest.TestCase):
     def test_todo_texto_vira_chave_e_volta_igual(self):
         for cap, chaves in CAPS.items():
@@ -170,7 +174,14 @@ class Arquivos(unittest.TestCase):
             with self.subTest('aeronaves ' + i):
                 if i != 'en_us':
                     self.assertEqual([k for k, v in t.items() if ingles.search(v)], [])
-                    self.assertEqual(len(set(v for k, v in t.items() if k.startswith('item.'))), sum(k.startswith('item.') for k in t))
+                    nomes = [v for k, v in t.items() if k.startswith('item.') and not k.endswith('.description')]
+                    self.assertEqual(len(set(nomes)), len(nomes))
+                    # descrição, tela de cores, avisos e teclas também vinham em inglês
+                    self.assertEqual([k for k, v in t.items() if re.search(r'\b(the|and|your|its|weapon|lights?|press|switch|debug|storage|equipped|landing|color variant)\b', v, re.I)], [])
+                    self.assertEqual([k for k, n in AVISOS_DE_VOO.items() if t.get(k, '').count('%s') != n], [])
+                    self.assertEqual(sum(k.endswith('.description') for k in t), 92)
+                # a tela de cores e o objeto dão o mesmo nome à mesma aeronave
+                self.assertEqual([k for k, v in t.items() if k.startswith('variant.') and t.get(k.replace('variant.', 'item.', 1), v) != v], [])
                 self.assertEqual([k for k, v in t.items() if k.startswith('entity.') and t.get(k.replace('entity.', 'item.', 1), v) != v], [])
 
     def test_blocos_renomeados(self):
