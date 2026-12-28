@@ -33,12 +33,17 @@
     {
       "type": "patchouli:text",
       "title": "Onde achar pedra",
-      "text": "$(li)$(l)Faça primeiro uma picareta de madeira.$() Sem ela, a pedra quebra e não solta nada.$(li)$(l)Procure nos trilhos.$() O trem passa sobre pedra.$(li)$(l)Olhe as casas.$() Muitas têm pedregulho."
+      "text": "$(li)$(l)Na mão:$() montes de entulho. Veja a próxima página.$(li)$(l)Com uma picareta de madeira:$() o chão dos trilhos e as paredes de muitas casas. Sem ela, a pedra quebra e não solta nada."
     },
     {
       "type": "patchouli:text",
       "title": "Usos do entulho",
-      "text": "Pra construir. Tampe portas, janelas e buracos com ele. Nenhuma receita usa entulho.$(li)Os blocos pedem picareta. Os montes saem na mão.$(li)Cada tamanho só se junta com os iguais."
+      "text": "Quatro, de qualquer tamanho, fazem 2 pedregulhos no seu inventário. Também tampa portas, janelas e buracos.$(li)Os blocos pedem picareta. Os montes saem na mão.$(li)Cada tamanho só se junta com os iguais."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ferro dos móveis",
+      "text": "Vasculhe primeiro e depois clique com o direito, com a ferramenta, pra desmontar.$(li)$(l)Chave de fenda:$() armários, estantes, geladeiras.$(li)$(l)Pé de cabra ou chave:$() carros.$(br2)Funda cada chapa num lingote. Quebrar só dá pepitas."
     },
     {
       "type": "patchouli:text",
