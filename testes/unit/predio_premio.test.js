@@ -20,13 +20,13 @@ function mundo(o = {}) {
     if (i == 24) return j == 24 ? 'minecraft:oak_door' : 'minecraft:stone'
     return o.cheio ? 'minecraft:carpet' : 'minecraft:air'
   }
-  const duro = q => !/air|carpet|door/.test(q), srv = { players: [], persistentData: new Tag({ premio_predios: {} }) }
+  const duro = q => !/air|carpet|door/.test(q), srv = { players: [], persistentData: new Tag({ premio_predios: {} }), runCommandSilent: c => { assert.match(c, /^execute in minecraft:overworld run /); c = c.slice(35); cmds.push(c); const m = /^setblock (\S+) (\S+) (\S+) ([a-z_:]+)/.exec(c); if (m && !o.falha) postos[[+m[1], +m[2], +m[3]]] = m[4] } }
   const level = {
     getServer: () => srv, getDifficulty: () => o.dificuldade || 'NORMAL', getDimension: () => 'minecraft:overworld', getHeight: (t, x, z) => x >= X0 && x < X0 + 48 && z >= Z0 && z < Z0 + 48 ? 71 : 64,
     getBlock: (x, y, z) => ({ id: id(x, y, z) }), getBlockState: p => ({ isAir: () => id(p.x, p.y, p.z) == 'minecraft:air', blocksMotion: () => duro(id(p.x, p.y, p.z)), isCollisionShapeFullBlock: () => duro(id(p.x, p.y, p.z)) }),
-    runCommandSilent: c => { cmds.push(c); const m = /^setblock (\S+) (\S+) (\S+) ([a-z_:]+)/.exec(c); if (m && !o.falha) postos[[+m[1], +m[2], +m[3]]] = m[4] }
+    runCommandSilent: () => assert.fail('roda com a permissão do jogador: sem operador não põe nada')
   }
-  const pessoa = (x, z, y = 64) => { const p = { x: x + 0.5, y, z: z + 0.5, getLevel: () => level, isSpectator: () => !!o.espectador, blockPosition: () => ({ getX: () => x, getY: () => y, getZ: () => z }), tell: t => ditos.push(String(t)) }; srv.players.push(p); return p }
+  const pessoa = (x, z, y = 64) => { const p = { username: 'Alguem', x: x + 0.5, y, z: z + 0.5, getLevel: () => level, isSpectator: () => !!o.espectador, blockPosition: () => ({ getX: () => x, getY: () => y, getZ: () => z }), tell: t => ditos.push(String(t)) }; srv.players.push(p); return p }
   return { s, level, pessoa, ditos, cmds, id, baus: () => Object.keys(postos).map(k => k.split(',').map(Number)) }
 }
 
@@ -44,7 +44,7 @@ test('nada antes de limpar, num prédio sem infestação, em outro prédio, na r
 })
 test('sem lugar agora, fica para depois: não se perde', () => {
   const r = mundo({ cheio: true }), p = r.pessoa(170, 340); assert.equal(r.s.ppPremia(p), null)
-  const f = mundo({ falha: true }), q = f.pessoa(170, 340); assert.equal(f.s.ppPremia(q), null); f.level.runCommandSilent = () => {}; assert.equal(f.s.ppPremia(q), null); assert.deepEqual(f.ditos, [])
+  const f = mundo({ falha: true }), q = f.pessoa(170, 340); assert.equal(f.s.ppPremia(q), null); assert.equal(f.s.ppPremia(q), null); assert.deepEqual(f.ditos, []); assert.match(f.s.v('PPA.porque.Alguem'), /não ficou no lugar/); assert.match(r.s.v('PPA.porque.Alguem'), /não há onde/)
 })
 test('nunca ao lado de uma porta', () => { const r = mundo(); for (const [x, z] of [[183, 340], [185, 344], [181, 345]]) assert.equal(r.s.ppServe(r.level, 183, 64, 344), null, x + ',' + z); assert.ok(r.s.ppServe(r.level, 183, 64, 340)) })
 test('os oito lotes existem no pack, não têm baú próprio, e cada um tem a sua tabela', () => {

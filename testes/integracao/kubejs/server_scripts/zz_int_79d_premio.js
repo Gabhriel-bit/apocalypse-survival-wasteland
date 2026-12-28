@@ -21,7 +21,8 @@ intSuite('premio', c => {
     }
     return null
   }
-  var baus = m => { var r = []; for (var i = 0; i < m[3]; i++) for (var j = 0; j < m[4]; j++) L.getChunk(m[1] + i, m[2] + j).getBlockEntities().forEach((p, b) => { if (String(L.getBlock(p.getX(), p.getY(), p.getZ()).id) == 'lootr:lootr_chest') r.push([p.getX(), p.getY(), p.getZ()]) }); return r }
+  // só os de prêmio: debaixo de um prédio pode haver uma masmorra com os seus
+  var baus = m => { var r = []; for (var i = 0; i < m[3]; i++) for (var j = 0; j < m[4]; j++) L.getChunk(m[1] + i, m[2] + j).getBlockEntities().forEach((p, b) => { if (String(L.getBlock(p.getX(), p.getY(), p.getZ()).id) == 'lootr:lootr_chest' && String(b.getTable()).indexOf('apocalypse:registro/premio_') == 0) r.push([p.getX(), p.getY(), p.getZ()]) }); return r }
   var abre = (nome, a) => {
     var p = INT.bots[nome], l = []; p.closeMenu(); intLeva(p, a[0], a[1] + 1, a[2])
     p.gameMode.useItemOn(p, L, p.getMainHandItem(), IPR_Mao.MAIN_HAND, new IPR_Toque(new IPR_Vec3(a[0] + 0.5, a[1] + 0.5, a[2] + 0.5), IPR_Dir.UP, new INT_BlockPos(a[0], a[1], a[2]), false))
@@ -31,7 +32,7 @@ intSuite('premio', c => {
   }
   var solta = q => { L.getEntities().forEach(e => { var t = false; e.getTags().forEach(w => { if (String(w).indexOf('_ls_/') == 0) t = true }); if (t) q.push(e) }); q.forEach(e => e.discard()) }
   return [
-    [0, () => { c.folga = Math.max(Number(c.folga) || 0, 560000); intDia(S, 0, 1000); intBot(S, 'BotPrUm', 0, 200, 0); intBot(S, 'BotPrDois', 0, 200, 0); ['BotPrUm', 'BotPrDois'].forEach(n => INT.bots[n].setNoGravity(true)) }],
+    [0, () => { c.folga = Math.max(Number(c.folga) || 0, 560000); intDia(S, 0, 1000); intBot(S, 'BotPrUm', 0, 200, 0); intBot(S, 'BotPrDois', 0, 200, 0); ['BotPrUm', 'BotPrDois'].forEach(n => { INT.bots[n].setNoGravity(true); INT.bots[n].setInvulnerable(true) }) }],
     [20, () => {
       var l = lista(); if (l.length < 4 || !IPR.lotes || l.length != IPR.lotes.length) { IPR.lotes = l; IPR.igual = 0 } else IPR.igual++
       if (IPR.igual < 10 && IPR.t++ < 300) { c.i--; return }
@@ -52,7 +53,7 @@ intSuite('premio', c => {
           solta([]); if (++IPR.t > 10) { o.sujo = baus(m).length; d = D.getSoulData(L, m[1], m[2], info); d.setNumberKilled(o.total); IPR.fase = 'limpo'; IPR.t = 0 }
         } else if (IPR.fase == 'limpo') {
           if (++IPR.t > 24) {
-            o.baus = baus(m); if (o.baus.length) { var a = o.baus[0], block = L.getBlock(a[0], a[1], a[2]); o.longe = Math.round(Math.sqrt(Math.pow(a[0] - o.eu[0], 2) + Math.pow(a[2] - o.eu[2], 2)) * 10) / 10; o.um = abre('BotPrUm', a); o.dois = abre('BotPrDois', a); o.tabela = String(block.getEntity().getTable()) }
+            o.baus = baus(m); o.porque = String(PPA.porque.BotPrUm); if (o.baus.length) { var a = o.baus[0], block = L.getBlock(a[0], a[1], a[2]); o.longe = Math.round(Math.sqrt(Math.pow(a[0] - o.eu[0], 2) + Math.pow(a[2] - o.eu[2], 2)) * 10) / 10; o.um = abre('BotPrUm', a); o.dois = abre('BotPrDois', a); o.tabela = String(block.getEntity().getTable()) }
             IPR.fase = 'fim'
           }
         }
@@ -63,8 +64,9 @@ intSuite('premio', c => {
     [0, () => {
       JsonIO.write('local/premio.json', { r: IPR.r, erros: IPR.erros })
       var k = Object.keys(IPR.r), ve = (t, f) => c.igual(t, k.filter(n => !f(IPR.r[n])).join(' '), '')
+      k.forEach(n => { var o = IPR.r[n]; if (!o.baus || o.baus.length != 1) console.info('[PREMIO] ' + n + ' em ' + (o.eu ? o.eu.join(' ') : '?') + ': ' + o.porque) })
       c.igual('sem erros', IPR.erros.join(' | '), ''); ve('estavam infestados', o => o.infestado); ve('não tinham baú', o => o.baus0 === 0); ve('sujo, nada aparece', o => o.sujo === 0)
-      ve('limpo, aparece um só, a 12 blocos ou menos', o => o.baus && o.baus.length == 1 && o.longe <= 12.1); ve('com a tabela do lugar', o => String(o.tabela).indexOf('apocalypse:registro/premio_') == 0)
+      c.igual('limpo, aparece um só, a 12 blocos ou menos', k.filter(n => !(IPR.r[n].baus && IPR.r[n].baus.length == 1 && IPR.r[n].longe <= 12.1)).map(n => n + ' (' + IPR.r[n].porque + ')').join(' | '), ''); ve('com a tabela do lugar', o => String(o.tabela).indexOf('apocalypse:registro/premio_') == 0)
       ve('cada um acha as suas coisas', o => o.um && o.dois && o.um.length > 0 && o.dois.length > 0); c.ok('e não são as mesmas', k.some(n => IPR.r[n].um && IPR.r[n].um.join() != IPR.r[n].dois.join()))
       ;['BotPrUm', 'BotPrDois'].forEach(n => intSai(S, n))
     }]
