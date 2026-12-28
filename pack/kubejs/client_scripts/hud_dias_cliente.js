@@ -16,7 +16,7 @@ function hudcPainter() {
 
 function hudcConfere(forcar) {
   var d = HUDC.dados
-  if (d == null || Client.font == null) return
+  if (d == null || Client.font == null || global.CINTURON) return      // com o cinto não há fundo para corrigir
   try {
     var maior = 0
     for (var i = 0; i < d.linhas.length; i++) maior = Math.max(maior, Number(Client.font.width(d.linhas[i])))

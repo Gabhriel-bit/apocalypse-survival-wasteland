@@ -2,13 +2,13 @@
 //   global.cuartoDe(level, x, y, z) -> { lugar: 'hospital', cuarto: 'farmacia' }
 // Olha os blocos em volta e vota com pesos aprendidos do gerador dos prédios, que conhece o cômodo verdadeiro (cuartos_datos.js).
 // Um móvel já revistado conta como fechado (ABRE): senão, esvaziar um cômodo ia apagando as pistas dele.
-// O que está em cima de uma mesa baixa (apocalypse:low_X, moveis_medida.js) conta como o móvel do mod.
+// O que está em cima de uma mesa baixa (apocalypse:low_X, moveis_medida.js) e o já revistado (apocalypse:searched_X, searched_low_X) contam como o móvel do mod, mesmo que ABRE ainda não o conheça.
 // Roda uma vez por móvel revistado: no máximo 260 blocos. Para o prédio lê 11 camadas de 16x16 e lembra cada uma enquanto o servidor está ligado: outro móvel do mesmo chunk, em outra altura, lê só as que faltam.
 // `lugar` 'hogar' = casas e apartamentos. Dentro de funções chamadas várias vezes é var, não const/let (Rhino).
 global.CUARTO_LUGAR = {}      // 'dimensão|cx,cz,y' -> prédio
 global.CUARTO_CAPA = {}       // 'dimensão|cx,cz,y' -> os blocos diferentes dessa camada
 const CUA_PARED = /planking|wallpaper|cement|brick|marble|tiles|door/, CUA_MIO = /^apocalypse:(searched|wrecked|stripped|debris)_/, CUA_LADO = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]]
-const CUA_TOPE = 260, CUA_LEJOS = 7, CUA_MINIMO = 15
+const CUA_NOSSO = /^apocalypse:(searched_low_|searched_|low_)/, CUA_TOPE = 260, CUA_LEJOS = 7, CUA_MINIMO = 15, CUA_VENTAJA = 25
 
 // o mais votado; se empatam, o último em ordem alfabética, igual ao gerador
 function cuaGana(v) {
@@ -20,7 +20,7 @@ function cuaLugar(D, ids) {
   var v = {}, i, l, m
   for (i in ids) for (l in D.LUGAR[i]) v[l] = (v[l] || 0) + D.LUGAR[i][l]
   m = cuaGana(v)
-  return m != null && v[m] >= CUA_MINIMO ? m : 'hogar'
+  return m != null && v[m] >= CUA_MINIMO && v[m] - (v.hogar || 0) >= CUA_VENTAJA ? m : 'hogar'      // quase empatado com uma casa é casa: um banheiro solto não é delegacia
 }
 // 0: parede ou porta; 1: ar; 2: móvel ou cama, vê-se e passa-se. Calculado uma vez por bloco diferente
 global.CUARTO_PASA = {}
@@ -52,7 +52,7 @@ function cuaCuarto(P, x0, y0, z0, nome) {
 }
 global.cuartoDe = (level, x, y, z) => {
   x = Math.floor(x); y = Math.floor(y); z = Math.floor(z)
-  var nome = (a, b, c) => String(level.getBlock(a, b, c).id).replace('apocalypse:low_', 'doomsday_decoration:'), cx = Math.floor(x / 16), cz = Math.floor(z / 16), d = String(level.getDimension()) + '|' + cx + ',' + cz + ',', k = d + y
+  var nome = (a, b, c) => String(level.getBlock(a, b, c).id).replace(CUA_NOSSO, 'doomsday_decoration:'), cx = Math.floor(x / 16), cz = Math.floor(z / 16), d = String(level.getDimension()) + '|' + cx + ',' + cz + ',', k = d + y
   var l = global.CUARTO_LUGAR[k], ids = {}, i, j, h, n, c
   if (!l) {
     for (h = y - 5; h < y + 6; h++) {

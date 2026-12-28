@@ -240,15 +240,22 @@ describe('cine_omnibus_guion.js: a câmera do ônibus', () => {
     }
   })
   test('REGRESSÃO: na olhada nenhuma cabeça vizinha tapa a janela, e a câmera não atravessa ninguém', () => {
-    const G = g.BUSG, caja = (o, d, a, b) => { let t0 = 0, t1 = 99; for (let k = 0; k < 3; k++) { const p = (a[k] - o[k]) / d[k], q = (b[k] - o[k]) / d[k]; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q)) } return t0 < t1 ? t0 : 99 }, th = Math.tan(30 * Math.PI / 180)
+    const G = g.BUSG, caja = (o, d, a, b) => { let t0 = 0, t1 = 99; for (let k = 0; k < 3; k++) { const p = (a[k] - o[k]) / d[k], q = (b[k] - o[k]) / d[k]; t0 = Math.max(t0, Math.min(p, q)); t1 = Math.min(t1, Math.max(p, q)) } return t0 < t1 ? t0 : 99 }, th = Math.tan(30 * Math.PI / 180), SENT = [...G.ids.keys(), 9]       // o 9 é o motorista: a câmera entrava nele a partir dos dois assentos da frente
+    const cuerpo = (e, j) => { const [x, , z] = e.gente[j].p; return [[x - .42, .4, z - .3], [x + .42, 1.2, z + .3]] }
     const cabeza = (e, j) => { const [x, , z] = e.gente[j].p; return [[x - .27, 1.14, z - .32], [x + .27, 1.74, z + .3]] }
     for (let i = 0; i < 9; i++) for (const [h, l] of [[16.3, -1], [26, 1], [40.3, -1], [52.5, -1], [61.2, 1]]) {
       const e = g.busEstado({ t: h, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), y = Math.atan2(e.mira[0] - e.cam[0], e.mira[2] - e.cam[2]), F = [Math.sin(y), -.1, Math.cos(y)], R = [-Math.cos(y), 0, Math.sin(y)]; let ve = 0, n = 0
       // só a metade da tela que a ficha deixa livre
-      for (let a = -.9; a < .95; a += .06) { if (i % 2 ? a > .1 : a < -.1) continue; n++; const d = F.map((q, k) => q + R[k] * a * th * 16 / 9 + .0001), t = (l * 1.2 - e.cam[0]) / d[0], alto = e.cam[1] + d[1] * t; if (t > 0 && alto > .93 && alto < 1.62 && G.lado.every((_, j) => caja(e.cam, d, ...cabeza(e, j)) > t)) ve++ }
+      for (let a = -.9; a < .95; a += .06) { if (i % 2 ? a > .1 : a < -.1) continue; n++; const d = F.map((q, k) => q + R[k] * a * th * 16 / 9 + .0001), t = (l * 1.2 - e.cam[0]) / d[0], alto = e.cam[1] + d[1] * t; if (t > 0 && alto > .93 && alto < 1.62 && SENT.every(j => caja(e.cam, d, ...cabeza(e, j)) > t)) ve++ }
       assert.ok(ve / n > .7, `desde ${G.ids[i]} a los ${h} s se ve ${Math.round(100 * ve / n)} % de la ventanilla`)
-      for (let t = h - 2.5; t < h + 3; t += .05) { const u = g.busEstado({ t, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), c = u.cam; G.ids.forEach((id, j) => { const [a, b] = cabeza(u, j); assert.ok([0, 1, 2].some(k => c[k] < a[k] - .08 || c[k] > b[k] + .08), `desde ${G.ids[i]} la cámara entra en ${id} a los ${t.toFixed(2)} s: ${c.map(q => q.toFixed(2))}`) }) }
+      for (let t = h - 2.5; t < h + 3; t += .05) { const u = g.busEstado({ t, de: i, a: i, t0: 0, gestos: {}, aire: 1 }), c = u.cam; SENT.forEach(j => { for (const [a, b] of [cabeza(u, j), cuerpo(u, j)]) assert.ok([0, 1, 2].some(k => c[k] < a[k] - .08 || c[k] > b[k] + .08), `desde ${G.ids[i]} la cámara entra en ${u.gente[j].id} a los ${t.toFixed(2)} s: ${c.map(q => q.toFixed(2))}`) }) }
     }
+  })
+  test('REGRESSÃO: em nenhum caminho a câmera se enfia na roupa, no braço ou na cabeça de alguém', () => {
+    const { tapa, caminhos } = require('./apoio_onibus')(P, g, g.BUS_VISTAZOS), mal = []; assert.ok(caminhos.length > 400, caminhos.length)
+    // ao descer a câmera vai aos olhos do escolhido: o rosto dele enche parte da tela antes de sumir. Os outros, nunca
+    for (const [nome, f, de, ate] of caminhos) { let pior = [0]; const desce = /^desce/.test(nome); for (let t = de; t < ate; t += .16) { const e = f(t), r = tapa(e); if (r[0] > pior[0]) pior = [r[0], r[1], t.toFixed(2)] } if (pior[0] > (desce ? .3 : .2)) mal.push(`${nome}: ${pior[1]} tapa ${Math.round(pior[0] * 100)} % aos ${pior[2]} s`) }
+    assert.deepEqual(mal.slice(0, 12), [], mal.length + ' caminhos')
   })
   test('na curva se seguram com a mão livre sem perder o compasso; na reta, não', () => {
     const e = h => g.busEstado({ t: h, de: -1, a: -1, t0: 0, gestos: {}, aire: 1 }), c = e(46.9).gente.slice(0, 9), agarra = c.filter(q => q.clip == 'curva' && q.mezcla > .8); assert.ok(agarra.length >= 7, agarra.length + ' agarrados'); assert.ok(agarra.every(q => q.desde[0] == 'espera' && q.desde[1] == q.t)); assert.ok(c[1].clip != 'curva', 'la enfermera duerme')
@@ -274,7 +281,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const pila = [1]; r.letras = []; r.items = []; r.faltan = []
     const pose = { pushPose() { pila.push(pila[pila.length - 1]) }, popPose() { pila.pop(); assert.ok(pila.length > 0) }, scale(x) { pila[pila.length - 1] *= x }, translate() {} }, esc = r.esc = () => pila[pila.length - 1]
     const g = new Proxy({}, { get: (_, k) => k == 'guiWidth' ? () => r.W : k == 'guiHeight' ? () => r.H : k == 'pose' ? () => pose : k == 'renderFakeItem' ? (s, x) => r.items.push([s.i, x]) : k == 'fill' ? (...a) => { assert.ok(a.every(Number.isFinite), 'fill ' + a); r.rect.push(a.map((v, i) => i < 4 ? v * esc() : v)) } : cosa('g.' + String(k)) })
-    const pl = { isAlive: () => true, sendData: (c, d) => r.mandado.push(d), hurtTime: 0, containerMenu: { containerId: 0 }, input: {}, getRandom: () => 0, getGameProfile: () => ({ getName: () => 'Jogador_1234567' }), getYaw: () => 0, getPitch: () => 0, displayClientMessage: t => r.dichos.add('>' + t.getString()) }, cl = { player: pl, screen: null, options: { hideGui: false, showSubtitles: () => ({ get: () => true }), getSoundSourceVolume: () => 1, languageCode: idioma || 'en_us' }, getSoundManager: () => r.sm, getTextureManager: () => cosa('tm'),
+    const pl = { isAlive: () => true, getX: () => 0, getZ: () => 0, sendData: (c, d) => r.mandado.push(d), hurtTime: 0, containerMenu: { containerId: 0 }, input: {}, getRandom: () => 0, getGameProfile: () => ({ getName: () => 'Jogador_1234567' }), getYaw: () => 0, getPitch: () => 0, displayClientMessage: t => r.dichos.add('>' + t.getString()) }, cl = { player: pl, screen: null, options: { hideGui: false, showSubtitles: () => ({ get: () => true }), getSoundSourceVolume: () => 1, languageCode: idioma || 'en_us' }, getSoundManager: () => r.sm, getTextureManager: () => cosa('tm'),
       getMainRenderTarget: () => ({ width: 1280, height: 720, frameBufferId: 1, bindWrite() {} }), setScreen: x => { cl.screen = x }, getCameraEntity: () => pl, getWindow: () => ({ getWindow: () => 1 }), getFps: () => r.fps || 60, isWindowActive: () => !r.atras, isPaused: () => false, font: cosa('font'), level: { getDayTime: () => 23867 } }
     r.suena = []; r.sm = { play: s => r.suena.push(s.n), stop: s => r.suena.push('-' + s.n), pause: () => r.suena.push('-pausa'), resume() {}, updateSourceVolume() {} }
     const oye = n => new Proxy({}, { get: (_, k) => (...a) => { (r.ev[n + '.' + k] = r.ev[n + '.' + k] || []).push(a[a.length - 1]) } }), G = { CINE: { CANAL: 'x', activa: false, erro: {}, cabina: cosa('cabina'), sh: cosa('sh'), post: cosa('post') }, cineErro: (d, e) => r.errores.push(d + ': ' + (e.stack || e)) }
@@ -282,7 +289,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
       JsonIO: { readString: f => { const q = P + String(f).replace('kubejs/', ''); return fs.existsSync(q) ? fs.readFileSync(q, 'utf8') : JSON.stringify(faltan) } }, Text: { of: x => ({ s: String(x), font() { return this }, getVisualOrderText() { return this.s }, getString() { return this.s } }), translate: k => ({ getString: () => { assert.ok(lang[k] !== undefined, 'falta el texto ' + k); return lang[k] } }) } }
     Object.assign(G, CLASES.global(idioma || 'en_us'))
     vm.createContext(c); c.__r = r; vm.runInContext('Date.now = () => __r.ahora', c)
-    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar', 'cine_tono', 'cine_roster'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
+    vm.runInContext(['cine_dibujo', 'cine_paso', 'cine_abertura', 'cine_omnibus_guion', 'cine_omnibus', 'cine_prologo', 'cine_despertar', 'cine_radio', 'cine_tono', 'cine_roster'].map(n => P + 'client_scripts/' + n + '.js').filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8')).join('\n') + `
       ;cineLargo = c => { __r.dichos.add(c.s); return c.s.length * 4.6 }; cineLetra = (g, c) => { __r.dichos.add(c.s); __r.letras.push([c.s, __r.esc() * 11]) }; this.__v = n => eval(n)`, c)
     const pinta = () => c.__v('cPinta')(g), tick = () => { r.ev['C.tick'].forEach(f => f({})) }
     return Object.assign(r, { c, v: n => c.__v(n), g, cl, G, dato: d => r.ev['N.dataReceived'].forEach(f => f({ data: { getString: k => d[k] || '', getDouble: k => d[k] || 0 } })), tecla: k => { G.cineTecla(k, true); G.cineTecla(k, false) },
@@ -293,6 +300,13 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
   const marca = (k, l) => l.forEach(id => k.v('cbMarca')(k.G.CLASSES.EXTRAS.findIndex(e => e.id == id))), responde = k => k.dato({ a: 'elegido', i: k.mandado.filter(d => d.a == 'elige').pop().i })
   const escoge = k => { k.tecla(257); marca(k, k.v('CBUS').extras.length ? [] : ['critical_eye', 'lucky']); k.tecla(257); responde(k) }
 
+  test('REGRESSÃO: entre a carga e o ônibus não se vê o mundo, e quem não tem cena não fica no preto', () => {
+    const negro = k => { const n = k.rect.length; if (k.G.CINE.tapa) k.G.cineTapaPinta(k.g); return k.rect.length > n && k.rect[n].slice(0, 4).join() == '0,0,640,360' }, entra = () => { const k = cliente(); k.ev['C.loggedIn'].forEach(f => f({})); assert.equal(k.mandado.pop().a, 'listo'); assert.ok(negro(k)); return k }
+    let k = entra(); k.pasa(2); assert.ok(negro(k)); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); assert.ok(negro(k)); k.pasa(.1); assert.ok(k.G.CINE.activa && !k.G.CINE.tapa)
+    for (const a of ['nada', 'espera']) { k = entra(); k.dato({ a }); assert.ok(!negro(k), a) }
+    k = entra(); k.pasa(5.1); assert.ok(!negro(k), 'sem resposta não descobre'); k = entra(); k.ev['C.loggedOut'].forEach(f => f({})); assert.ok(!negro(k)); assert.deepEqual(k.errores, [])
+    const motor = fs.readFileSync(P + 'startup_scripts/cine_motor.js', 'utf8'); assert.match(motor, /RenderGuiEvent\$Post', event => \{\s+if \(!global\.CINE\.tapa \|\| global\.CINE\.activa\) return/)
+  })
   test('abre, anda até o primeiro, mostra a ficha e avança com as teclas', () => {
     const k = listo(); assert.equal(k.G.cbMide().a, 0); assert.ok(k.dichos.has('Deputy') && k.dichos.has('"Off duty. Mostly."')); k.tecla(68); k.pasa(6); assert.equal(k.G.cbMide().a, 1); assert.ok(k.dichos.has('Nurse')); k.tecla(65); k.tecla(65); k.pasa(12); assert.equal(k.G.cbMide().a, 8); assert.deepEqual(k.errores, [])
   })
@@ -339,12 +353,12 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     for (const l of ['en_us', 'es_es', 'pt_br']) for (const [w, h] of [[640, 360], [480, 270], [427, 240]]) { const k = listo(l); k.W = w; k.H = h; k.tecla(256); for (let i = 0; i < 9; i++) { k.pasa(.3); k.rect.forEach(q => assert.ok(q[0] >= -1 && q[1] >= -1 && q[2] <= w + 1 && q[3] <= h + 1, `${l} ${w}x${h} asiento ${i}: ${q}`)); k.tecla(68) } assert.deepEqual(k.errores, []) }
   })
   test('despertar em Larkin: a câmera do jogo vê o mesmo que a cena, e ninguém de pé tapa June nem Odell', () => {
-    for (const e of [1, -1]) for (const g of [-101, 0, 79, 169]) {
-      const k = cliente(); k.cl.player.getX = () => 100.5; k.cl.player.getZ = () => -40.5; k.v('CBUS').tarde = false; k.v('CBUS').quieta = true; const D = k.v('CDES'); D.on = true; D.sabe = true; D.real = { x: 100.5, y: 70, z: -40.5, g, e, i: 15, de: 0, desde: 0 }; D.llego = 1; assert.equal(k.v('cdReal')(), null); D.t0 = 1; k.v('CINEA').debug = 9
+    for (const e of [1, -1]) for (const g of [-101, 0, 79, 169]) for (const [i, j, fx, fz] of [[15, 14, 26, -5], [12, 16, 12, 32], [24, 12, 17, -3]]) {
+      const k = cliente(); k.cl.player.getX = () => 100.5; k.cl.player.getZ = () => -40.5; k.v('CBUS').tarde = false; k.v('CBUS').quieta = true; const D = k.v('CDES'); D.on = true; D.sabe = true; D.real = { x: 100.5, y: 70, z: -40.5, g, e, i, j, fx: fx / Math.hypot(fx, fz), fz: fz / Math.hypot(fx, fz), de: 0, desde: 0 }; D.llego = 1; assert.equal(k.v('cdReal')(), null); D.t0 = 1; k.v('CINEA').debug = 9
       const c = k.v('cdReal')(), E = k.v('cdEstado')(), a = g * Math.PI / 180, f = [-Math.sin(a), Math.cos(a)], d = [-Math.cos(a), -Math.sin(a)], O = D.O, W = q => [100.5 + d[0] * (q[0] - O[0]) - f[0] * (q[2] - O[2]), 70 + q[1] - O[1], -40.5 + d[1] * (q[0] - O[0]) - f[1] * (q[2] - O[2])]
-      assert.ok(E.real && !E.cielo && E.niebla == 0 && E.sombras.length > 10); const w = W(E.cam); [0, 1, 2].forEach(i => assert.ok(Math.abs(w[i] - c[i]) < 1e-5))
+      assert.ok(E.real && !E.cielo && E.niebla == 0 && E.sombras.length > (i == 15 ? 10 : 4)); const w = W(E.cam); [0, 1, 2].forEach(i => assert.ok(Math.abs(w[i] - c[i]) < 1e-5))
       const m = W(E.mira), v = [m[0] - c[0], m[1] - c[1], m[2] - c[2]], n = Math.hypot(...v), y = c[3] * Math.PI / 180, p = c[4] * Math.PI / 180, z = [-Math.sin(y) * Math.cos(p), -Math.sin(p), Math.cos(y) * Math.cos(p)]; [0, 1, 2].forEach(i => assert.ok(Math.abs(v[i] / n - z[i]) < 1e-5, 'la mirada del juego y la de la escena no coinciden'))
-      const F = k.v('cdFilas')(); assert.equal(F.length, 18); F.forEach(q => assert.ok(Math.hypot(q[0], q[1] + 1.55) > 1 && Math.hypot(q[0] + 1.45, q[1] + 2) > .95 && Math.hypot(q[0], q[1]) > 1, 'alguien de pie encima de June, de Odell o del jugador: ' + q))
+      const F = k.v('cdFilas')(); assert.ok(F.length >= (i == 15 ? 18 : 3) && F.length <= 18, F.length); F.forEach(q => assert.ok(Math.hypot(q[0], q[1] + 1.55) > 1 && Math.hypot(q[0] + 1.45, q[1] + 2) > .95 && Math.hypot(q[0], q[1]) > 1, 'alguien de pie encima de June, de Odell o del jugador: ' + q))
       D.real.de = 5; assert.equal(k.v('cdEstado')().objetos.length, 0); D.real = null; const V = k.v('cdEstado')(); assert.ok(!V.real && V.cielo && V.lote == 'larkin' && V.objetos.length == 18); assert.notEqual(k.v('cdFilas')(), F, 'las filas del decorado no son las del mundo'); assert.deepEqual(k.errores, [])
     }
   })
@@ -539,14 +553,33 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     }
     const k = cliente(); k.dato({ a: 'abre', c: 'roster', t: 0, max: 10 }); k.pasa(2); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); k.pasa(1.5); assert.equal(k.G.CINE.activa, false); assert.equal(k.mandado.filter(d => d.a == 'fim')[0].modo, 'salta')
   })
+  test('despertar junto ao rádio: 6 s, diz o nome, a cidade e a hora, só a hora fora das cidades, e uma tecla a corta a partir do segundo 2', () => {
+    for (const [l, hora, noite] of [['en_us', '5:52 AM', 'The night'], ['es_es', '5:52', 'La noche'], ['pt_br', '5:52', 'A noite']]) for (const [lugar, diz] of [['Vandermark', 'VANDERMARK. ' + hora], ["Cutler's Landing", "CUTLER'S LANDING. " + hora], ['', hora]]) {
+      const k = cliente(l); k.dato({ a: 'radio', l: lugar }); k.dato({ a: 'abre', c: 'radio', t: 0, max: 10 }); k.pasa(5.8); assert.equal(k.G.CINE.activa, true); k.pasa(3); assert.equal(k.G.CINE.activa, false); assert.deepEqual(k.errores, [])
+      const d = [...k.dichos]; assert.ok(k.dichos.has('Jogador_1234567.'), d.join('|')); assert.ok(k.dichos.has(diz), d.join('|')); assert.ok(d.some(q => q.startsWith(noite)), d.join('|')); assert.ok(!d.some(q => q.includes('LARKIN')))
+    }
+    const k = cliente(); k.dato({ a: 'abre', c: 'radio', t: 0, max: 10 }); k.pasa(1.5); k.tecla(69); k.pasa(.3); assert.equal(k.G.CINE.activa, true); k.pasa(.6); k.tecla(69); k.pasa(1.6); assert.equal(k.G.CINE.activa, false)
+  })
   describe('Five-Thirty, o despertar', () => {
     const despierta = (o, q) => { const k = listo(o); if (q) k.tecla(256); escoge(k); k.pasa(10); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); assert.ok(k.G.cbMide().des >= 0 && k.G.cbMide().des < 1); return k }
+    test('REGRESSÃO: quem espera de pé em Larkin não fica invisível depois da cena, nem se ela foi pulada', () => {
+      for (const pula of [false, true]) {
+        const k = despierta(), D = k.v('CDES'), poe = () => { D.real = { g: 0 }; D.filas = [1, 2, 3] }; poe(); assert.equal(k.G.cdMide().real, true, 'na cena desenha as dela')
+        const pie = carrega('startup_scripts/historia_de_pie.js', { global: k.G, Platform: { isClientEnvironment: () => false }, StartupEvents: { registry() {} } }).c.global; assert.equal(pie.dpTapa(k.ahora), true)
+        if (pula) { k.pasa(6); k.G.cineTecla(32, true) } else { while (k.G.cbMide().des < 30.05) k.pasa(.05); poe(); assert.equal(k.G.cdMide().real, false, 'com os olhos fechados já não') }
+        while (k.G.CINE.activa) k.pasa(.05); k.pasa(1); poe(); assert.equal(pie.dpTapa(k.ahora), false, 'depois da cena'); assert.deepEqual(k.errores, [])
+      }
+    })
     test('diz todos os textos nos três idiomas e nenhum passa rápido demais', () => { for (const l of ['en_us', 'es_es', 'pt_br']) { const k = despierta(l), F = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/five_thirty_textos.json', 'utf8')), L = JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8')); k.pasa(29.5)
       const d = [...k.dichos].join('|'); for (const [c, tipo, a, b] of F) { assert.ok(d.includes(L[c].split('%s')[0].split(': ').pop().split(' ')[0]), l + ' ' + c); if (tipo != 'saltar') assert.ok(L[c].length / (b - a) <= 17, l + ' ' + c) } assert.deepEqual(k.errores, []) } })
     test('abre e fecha os olhos: preto no começo e no fim, nada tapado no meio', () => { const k = despierta(), tapa = () => k.rect.filter(q => q[4] == -16777216 && q[2] == 640).reduce((s, q) => s + q[3] - q[1], 0) >= 360; k.v('CDES').t0 = k.v('cTempo')(); k.rect = []; k.v('cPinta')(k.g); assert.ok(tapa()); let v = 0; for (let i = 0; i < 24; i++) { k.pasa(1); if (k.G.cbMide().des > 5 && !tapa()) v++ } assert.ok(v > 15); while (k.G.cbMide().des < 30.1) k.pasa(.05); assert.ok(tapa()) })
     test('ao terminar devolve o controle e Odell explica os que esperam', () => { const k = despierta(); k.pasa(36); assert.equal(k.G.CINE.activa, false); assert.equal(k.cl.screen, null); assert.equal(k.mandado.filter(d => d.a == 'fim').length, 1); assert.ok(k.dichos.has(">ODELL: Don't mind them. They're waiting.")) })
     test('a câmera não entra na June nem passa do chão, e a versão parada não a move entre planos', () => { const k = despierta(), E = k.v('cdEstado'), O = k.v('CDES').O, D = k.v('CDES'); for (let t = 0; t < 30.3; t += .05) { D.t0 = k.v('cTempo')() - t; const e = E(); assert.ok(Math.hypot(e.cam[0] - O[0], e.cam[2] - O[2] + 1.55) > .75 && e.cam[1] > .5, 't=' + t) }
       const q = despierta('en_us', true), Q = q.v('CDES'), P2 = new Set(); for (let t = 0; t < 30.3; t += .05) { Q.t0 = q.v('cTempo')() - t; P2.add(q.v('cdEstado')().mira.map(n => n.toFixed(3)).join()) } assert.ok(P2.size <= Q.CAM.length) })
+    test('REGRESSÃO: ao abrir os olhos se vê o céu e June, não o próprio abrigo (a câmera nascia dentro do peito: 5 segundos de preto)', () => {
+      const ap = require('./apoio_onibus.js')(P, { BUSG: { ids: ['june', 'abrigo'] }, busDura: () => 1, busEstado() {} }, [[1, 1], [1, 1], [1, 1], [1, 1]]), k = despierta(), D = k.v('CDES'), O = D.O
+      for (const tarde of [false, true]) { k.v('CBUS').tarde = tarde; for (let t = 0; t < 12; t += .25) { D.t0 = k.v('cTempo')() - t; const e = k.v('cdEstado')(); e.gente = (tarde ? D.TARDE.GENTE : D.GENTE).map(q => ({ id: q[0], p: [O[0] + q[1], O[1], O[2] + q[2]], giro: q[3], clip: q[4], t })); const r = ap.tapa(e); assert.ok(r[0] < .15, `${r[1]} tapa ${Math.round(r[0] * 100)} % aos ${t} s`) } }
+    })
     test('os que esperam não se sobrepõem com June, Odell nem entre si', () => { const k = cliente(), D = k.v('CDES'), p = k.v('cdFilas')().map(f => [f[0], f[1]]).concat(D.GENTE.map(q => [q[1], q[2]])); p.forEach((a, i) => p.slice(i + 1).forEach(b => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) > .9, a + ' / ' + b))) })
   })
   test('som: o motor arranca uma vez, para ao escolher e nada fica tocando', () => { const k = listo(); k.pasa(20); const a = k.suena.length; escoge(k); assert.equal(k.suena.length - a, 6, 'papel ao abrir e em cada ponto, o motor para, carimbo e freada'); k.suena.splice(a, 3); k.pasa(90); const n = k.suena.filter(x => x[0] != '-').length, c = k.suena.filter(x => x[0] == '-').length; assert.equal(n, 6, k.suena.join()); assert.equal(c, 5) })
@@ -599,7 +632,7 @@ describe('cine_tono.js: a primeira horda', () => {
     const sv = { overworld: () => ({ getDayTime: () => w.hora }), getPlayerList: () => ({ getPlayer: u => w.on[u] || null, getPlayers: () => Object.values(w.on) }) }
     const s = carrega('server_scripts/cine_tono.js', { cineDados: p => p.d, CINES: { s: {}, LIBRE: {}, ORDEN: {} }, $CineUUID: { fromString: u => u } }); s.c.global.cineOcupado = p => p.ocupado
     const gente = (n, q) => w.on[n] = Object.assign({ d: new Tag(), dedo: [], x: 0, z: 0, vivo: true, crea: false, level: nivel, getUuid: () => n, getUsername: () => n, isAlive() { return this.vivo }, isCreative() { return this.crea }, isSpectator: () => false, getX() { return this.x }, getZ() { return this.z }, getBoundingBox: () => ({ inflate: () => 0 }), sendData(c, d) { this.dedo.push(d) } }, q)
-    const bicho = (x, z, q) => { const b = Object.assign({ x, z, yaw: 0, frena: 0, alvo: null, level: nivel, tags: [], isLiving: () => true, isMonster: () => true, isAlive: () => true, isPassenger: () => false, getTags() { return { contains: t => this.tags.includes(t) } }, getX() { return this.x }, getZ() { return this.z }, getYaw() { return this.yaw }, setYaw(v) { this.yaw = v }, setYBodyRot() {}, setYHeadRot(v) { this.cab = v }, setTarget(p) { this.alvo = p }, getNavigation() { return { stop: () => this.frena++ } } }, q); w.bichos.push(b); return b }
+    const bicho = (x, z, q) => { const b = Object.assign({ x, z, yaw: 0, frena: 0, alvo: null, level: nivel, tags: [], isLiving: () => true, isMonster: () => true, isAlive: () => true, isPassenger: () => false, getTags() { return { contains: t => this.tags.includes(t) } }, getX() { return this.x }, getZ() { return this.z }, getYaw() { return this.yaw }, setYaw(v) { this.yaw = v }, setYBodyRot() {}, setYHeadRot(v) { this.cab = v }, golpe: null, setLastHurtByMob(p) { this.golpe = p }, setTarget(p) { if (p == null || this.golpe === p) this.alvo = p }, getNavigation() { return { stop: () => this.frena++ } } }, q); w.bichos.push(b); return b }
     return Object.assign(w, { s, gente, bicho, pasa: n => { for (let i = 0; i < n; i++) { w.hora++; s.ev['S.tick']({ server: sv }) } } })
   }
   test('toca uma vez só, às 18000 de um dia de horda, para todos os do Overworld', () => {
@@ -625,8 +658,13 @@ describe('cine_tono.js: a primeira horda', () => {
 })
 
 // Nada maior do que na vida real. A tabela, com as fontes, está em apoio_cine/escala.json
+test('cine_radio.js: o servidor diz em que cidade acorda, a mais próxima, ou nenhuma', () => {
+  const s = carrega('server_scripts/cine_radio.js', { CINES: { SOLO: {}, ABRE: {} } }), P = { haven: [0, 0], mills: [900, 0], landing: [], gap: [150, 0] }, manda = (x, z, dim) => { let d; s.c.CINES.ABRE.radio({ level: { dimension: dim || 'minecraft:overworld' }, getX: () => x, getZ: () => z, sendData: (c, q) => { d = q } }); assert.equal(d.a, 'radio'); return d.l }
+  assert.equal(manda(0, 0), '', 'sem o mapa do vale não falha'); s.c.VD = { r: { pueblos: P } }
+  assert.deepEqual([manda(10, -20), manda(120, 5), manda(890, 150), manda(450, 450), manda(900, 0, 'minecraft:the_nether')], ['Larkin', 'Cinder Gap', 'Vandermark', '', '']); assert.equal(s.c.CINES.SOLO.radio, 7)
+})
 describe('cine_larkin.js: o despertar na parada de verdade', () => {
-  const s = carrega('server_scripts/cine_larkin.js', { CINES: { ORDEN: {} }, Java: { loadClass: n => /Types$/.test(n) ? { MOTION_BLOCKING_NO_LEAVES: 1 } : /TicketType$/.test(n) ? { PORTAL: 'P' } : class { constructor(x, y, z) { this.x = x; this.z = z === undefined ? y : z } } } }), C = s.v('CLAR')
+  const s = carrega('server_scripts/cine_larkin.js', { CINES: { ORDEN: {} }, Java: { loadClass: n => /Types$/.test(n) ? { MOTION_BLOCKING_NO_LEAVES: 1, MOTION_BLOCKING: 2 } : /TicketType$/.test(n) ? { PORTAL: 'P' } : class { constructor(x, y, z) { this.x = x; this.z = z === undefined ? y : z } } } }), C = s.v('CLAR')
   // o lote como é construído no mundo: 48 marcas, o caminho ao lado da quinta da fila 3 e terra grossa solta por todo lado
   const lote = (v, x0, z0) => {
     const m = new Map(), pon = (x, z, b) => { const p = s.v('clarGira')(v, x, z); m.set([x0 + p[0], z0 + p[1]].join(), b) }
@@ -636,27 +674,51 @@ describe('cine_larkin.js: o despertar na parada de verdade', () => {
   test('reconhece nos quatro giros e espelhada, e senta cada um na sua marca, de frente para a torre', () => {
     for (let v = 0; v < 8; v++) {
       const m = lote(v, -96, 160), r = s.v('clarMira')([-96, 160], (x, y, z) => y == 71 ? m.get([x, z].join()) || 'minecraft:stone' : 'minecraft:air', () => 72); assert.ok(r && r.v == v && r.n == 48 && r.y == 72, `vista ${v}: ${JSON.stringify(r)}`)
-      const vistos = new Set(); for (let i = 0; i < 8; i++) {
-        const q = s.v('clarPuesto')(r, i), t = s.v('clarGira')(v, 41, 9), a = q.g * Math.PI / 180, y = s.v('clarGira')(v, 15, 14), d = [t[0] - y[0], t[1] - y[1]], n = Math.hypot(...d); vistos.add(q.x + ',' + q.z)
-        assert.equal(m.get([Math.floor(q.x), Math.floor(q.z)].join()), 'minecraft:coarse_dirt'); assert.ok(-Math.sin(a) * d[0] / n + Math.cos(a) * d[1] / n > .9999)
-      } assert.equal(vistos.size, 8)
+      const vistos = [], limpo = i => s.v('clarPuesto')(r, i, () => false, () => 72); for (let i = 0; i < 8; i++) {
+        const q = limpo(i), t = s.v('clarGira')(v, 41, 9), a = q.g * Math.PI / 180, d = [r.x + t[0] + .5 - q.x, r.z + t[1] + .5 - q.z], n = Math.hypot(...d)
+        assert.ok(-Math.sin(a) * d[0] / n + Math.cos(a) * d[1] / n > (i ? .86 : .9999), 'com o lote limpo todos olham para a torre'); assert.equal(q.livre, 10)
+        if (i == 0) assert.deepEqual([q.i, q.j, m.get([Math.floor(q.x), Math.floor(q.z)].join())], [15, 14, 'minecraft:coarse_dirt'])
+        else assert.ok(!C.X.includes(q.i) || !C.Z.includes(q.j), 'nas outras marcas já tem gente de pie')
+        vistos.forEach(p => assert.ok(Math.hypot(p.x - q.x, p.z - q.z) >= 2)); vistos.push(q)
+      }
     }
     assert.equal(s.v('clarMira')([0, 0], () => 'minecraft:coarse_dirt', () => 72), null)       // un campo de tierra no es la parada
+    // sin el bloque de camino bastan casi todas las marcas; con pocas, no
+    for (let v = 0; v < 8; v++) for (const faltan of [0, 6, 14]) {
+      const m = lote(v, 0, 0), g = (x, z) => s.v('clarGira')(v, x, z).join(); m.set(g(15, 15), 'minecraft:grass_block'); C.X.flatMap(x => C.Z.map(z => [x, z])).slice(0, faltan).forEach(p => m.set(g(...p), 'minecraft:podzol'))
+      const r = s.v('clarMira')([0, 0], (x, y, z) => m.get([x, z].join()), () => 72); if (faltan > 8) assert.equal(r, null); else assert.ok(r && r.v == v && r.n == 48 - faltan, `vista ${v}: ${JSON.stringify(r)}`)
+    }
+  })
+  // árvores: [x, z] do tronco no desenho do lote, com copa de 5 x 5 entre 2 e 5 blocos do chão, como as que o terreno planta em cima
+  const bosque = (v, ts) => { const no = (x, z) => { const p = s.v('clarGira')(v, x, z); return p[0] + ',' + p[1] }, tr = new Set(), co = new Set(); ts.forEach(([x, z]) => { tr.add(no(x, z)); for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) co.add(no(x + i, z + j)) }); return { r: { x: 0, y: 72, z: 0, v, n: 48 }, tapa: (x, y, z) => y >= 72 && (y < 77 && tr.has(x + ',' + z) || y > 73 && y < 78 && co.has(x + ',' + z)), teto: (x, z) => co.has(x + ',' + z) ? 78 : 72 } }
+  const olha = (b, i) => s.v('clarPuesto')(b.r, i, b.tapa, b.teto)
+  test('com um tronco na frente vira para onde está livre, e debaixo de uma copa muda de lugar', () => {
+    for (let v = 0; v < 8; v++) {
+      const f = olha(bosque(v, [[20, 13]]), 0); assert.deepEqual([f.i, f.j, f.livre, f.copa], [15, 14, 10, 0], 'fica no seu lugar e só vira'); assert.ok(Math.abs(Math.atan2(f.fz, f.fx) - Math.atan2(-5, 26)) > .2)
+      const c = olha(bosque(v, [[16, 13]]), 0); assert.ok(c.i != 15 || c.j != 14); assert.deepEqual([c.livre, c.copa], [10, 0])
+      const g = c.g * Math.PI / 180, b = bosque(v, [[16, 13]]); for (let d = 1; d <= 10; d++) assert.ok(!b.tapa(Math.floor(c.x - d * Math.sin(g)), 73, Math.floor(c.z + d * Math.cos(g))), 'o giro que recebe o jogador é o que foi medido')
+    }
+  })
+  test('com dois jogadores entre árvores cada um tem seu lugar, e num bosque fechado sempre responde', () => {
+    const b = bosque(2, [[16, 13], [24, 10], [9, 17]]), p = [0, 1, 2, 3].map(i => olha(b, i)); assert.equal(new Set(p.map(q => q.x + ',' + q.z)).size, 4); p.forEach(q => assert.deepEqual([q.livre, q.copa], [10, 0]))
+    const t = []; for (let x = 1; x < 48; x += 3) for (let z = 1; z < 48; z += 3) t.push([x, z]); const c = bosque(5, t); for (let i = 0; i < 60; i++) { const q = olha(c, i); assert.ok(Number.isFinite(q.x + q.z + q.g) && !c.tapa(Math.floor(q.x), 72, Math.floor(q.z)), 'nunca dentro de um tronco') }
   })
   test('sem Larkin responde que não; com Larkin o leva, cuida dele ali e, se era uma repetição, o devolve', () => {
     // como o jogo: a altura de um chunk que ninguém pediu é -64
     const pronto = new Set(), pedido = []
-    const m = lote(3, 32, 48), pd = new Tag(), nivel = { dimension: 'minecraft:overworld', getChunk: (x, z) => { pronto.add(x + ',' + z) }, getChunkSource: () => ({ addRegionTicket: (t, c, raio) => pedido.push([t, c.x, c.z, raio]) }), getHeight: (t, x, z) => pronto.has(Math.floor(x / 16) + ',' + Math.floor(z / 16)) ? 72 : -64, getBlock: (x, y, z) => ({ id: m.get([x, z].join()) || 'minecraft:stone' }), getEntitiesWithin: () => [{ getTags: () => ({ contains: k => k == 'apoc_standing' }) }] }
+    const m = lote(3, 32, 48), pd = new Tag(), nivel = { dimension: 'minecraft:overworld', getChunk: (x, z) => { pronto.add(x + ',' + z) }, getChunkSource: () => ({ addRegionTicket: (t, c, raio) => pedido.push([t, c.x, c.z, raio]) }), getHeight: (t, x, z) => pronto.has(Math.floor(x / 16) + ',' + Math.floor(z / 16)) ? 72 : -64, getBlock: (x, y, z) => ({ id: m.get([x, z].join()) || 'minecraft:stone', blockState: { blocksMotion: () => y < 72 } }), getEntitiesWithin: () => [{ getTags: () => ({ contains: k => k == 'apoc_standing' }) }] }
     const sv = { persistentData: pd, overworld: () => nivel }, G = s.c.global; s.c.cineTomados = () => '{"miner":"Ana"}'
-    const gente = () => { const p = { x: 1, y: 2, z: 3, dedo: [], server: sv, level: nivel, getUuid: () => 'a', getX: () => p.x, getY: () => p.y, getZ: () => p.z, getYaw: () => 40, getBoundingBox: () => ({ inflate: () => 0 }), connection: { teleport(x, y, z) { p.x = x; p.y = y; p.z = z } }, sendData: (_, d) => p.dedo.push(d) }; return p }
+    const gente = () => { const p = { x: 1, y: 2, z: 3, dedo: [], server: sv, level: nivel, getUuid: () => 'a', getUsername: () => 'Ana', getX: () => p.x, getY: () => p.y, getZ: () => p.z, getYaw: () => 40, getBoundingBox: () => ({ inflate: () => 0 }), connection: { teleport(x, y, z) { p.x = x; p.y = y; p.z = z } }, sendData: (_, d) => p.dedo.push(d) }; return p }
     const a = gente(), ma = { nuevo: true }; assert.equal(G.cinePrepara(sv), false); assert.equal(G.cineBaja(a, ma), false); assert.equal(a.dedo[0].no, 1); assert.equal(a.x, 1)
     G.valleLugares = () => JSON.stringify({ k: { m: [['larkin_plaza', 9, 9, 'plaza'], ['larkin_parada_0_1n', 2, 3, 'parada']] } })
     assert.equal(G.cinePrepara(sv), true); assert.deepEqual(pedido, [['P', 3, 4, 4]]); assert.equal(pronto.size, 0)      // pede sem esperar
-    const b = gente(), mb = { nuevo: true }; assert.equal(G.cineBaja(b, mb), true); assert.equal(G.cineBaja(b, mb), false); assert.deepEqual([...mb.p], [b.x, b.y, b.z]); assert.equal(b.y, 72); assert.ok(b.dedo[0].de == 1 && b.dedo[0].no == 0 && b.dedo[0].i == 12, 'el segundo que llega va a otro lugar de la fila')
+    const b = gente(), mb = { nuevo: true }; assert.equal(G.cineBaja(b, mb), true); assert.equal(G.cineBaja(b, mb), false); assert.deepEqual([...mb.p], [b.x, b.y, b.z]); assert.equal(b.y, 72); assert.ok(b.dedo[0].de == 1 && b.dedo[0].no == 0 && b.dedo[0].i == 15 && b.dedo[0].j == 12 && b.dedo[0].fx > .9, 'el segundo que llega va al pasillo de al lado')
     G.cineVuelve(b, mb); assert.notEqual(b.x, 1); delete G.valleLugares
     // escolheu depressa: o vale ainda não está pronto (null), mas Larkin já foi reservada quando o mundo nasceu
+    // quem desce depressa: o lote é limpo de árvores com o terreno já pronto e antes de reconhecer as marcas; se a limpeza falha, desce igual
+    let limpou = 0; s.c.console = Object.assign({}, console, { info() {}, warn() {} }); G.valleParadaLimpia = (q, todo) => { limpou++; assert.ok(q === sv && todo === true && pronto.size == 9 && pd.getString('apoc_cine_larkin') == ''); throw new Error('falha') }
     pd.putString('apoc_cine_larkin', ''); G.valleLugares = () => 'null'; s.c.VD = { antes: { k: { m: [['larkin_parada_0_1n', 2, 3, 'parada']] } } }
-    assert.equal(G.cinePrepara(sv), true); assert.equal(G.cineBaja(gente(), { nuevo: true }), true); delete G.valleLugares; delete s.c.VD
+    assert.equal(G.cinePrepara(sv), true); assert.equal(G.cineBaja(gente(), { nuevo: true }), true); assert.equal(limpou, 1); delete G.valleParadaLimpia; delete G.valleLugares; delete s.c.VD
     const c = gente(), mc = { nuevo: false }; assert.equal(G.cineBaja(c, mc), true); assert.equal(c.dedo[0].i, 15); G.cineVuelve(c, mc); assert.deepEqual([c.x, c.y, c.z], [1, 2, 3])       // quedó guardada en el mundo
   })
 })
