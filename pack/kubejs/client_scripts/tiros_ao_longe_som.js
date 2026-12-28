@@ -28,5 +28,5 @@ if (typeof module === 'undefined') {
       TIS.fila = resta
     } catch (e) { TIS.erro = true; console.error('tiros ao longe: ' + e) }
   })
-  global.tirosSom = () => 'played ' + TIS.tocou + ' queued ' + TIS.fila.length + ' error ' + TIS.erro
+  global.tirosSom = () => JSON.stringify({ n: TIS.tocou, fila: TIS.fila.length, erro: TIS.erro })
 } else module.exports = { tisComo: tisComo, tisQual: tisQual }

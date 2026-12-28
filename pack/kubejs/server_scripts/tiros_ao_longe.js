@@ -55,7 +55,7 @@ if (typeof module === 'undefined') {
     server.players.forEach(p => {
       if (global.cineOcupado(p)) m = 'cena'; else if (p.isSleeping()) m = 'dorme'; else if (agora - (TIR.dano[String(p.getUuid())] || -9999) < TIR.CALMA) m = 'combate'
     })
-    return m || (l.length ? '' : 'nobody hears')
+    return m || (l.length ? '' : 'vazio')
   }
   var tirQuem = server => {
     var l = []
