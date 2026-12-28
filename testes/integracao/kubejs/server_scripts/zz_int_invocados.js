@@ -17,12 +17,14 @@ intSuite('invocados', c => {
   })
   var olhadas = (n, cada) => { var l = []; for (var i = 0; i < n; i++) l.push([cada, olha]); return l }
   var estranhos = () => { var l = Object.keys(visto).map(k => k + ' x' + visto[k]); visto = {}; return l.join(', ') }
-  var nasce = (id, dx, dz) => {
-    var e = intMob(c.level, id, X + dx, Y, Z + dz, { PersistenceRequired: true })
-    e.setLastHurtByMob(INT.bots.BotInvocado)      // o Mob Senses recusa, de noite, um alvo que o mob não tenha notado
-    e.setTarget(INT.bots.BotInvocado)
-    return e
-  }
+  var nasce = (id, dx, dz) => intMob(c.level, id, X + dx, Y, Z + dz, { PersistenceRequired: true })
+  // o Mob Senses recusa, de noite, um alvo que o mob não tenha notado. Um golpe recente vale como notado, mas não o do tick em que ele nasce:
+  // por isso o alvo se dá nas leituras, a quem estiver sem nenhum. Devolve quantos ficaram com alvo
+  var provoca = l => l.filter(e => {
+    if (!e.isAlive()) return false
+    if (e.getTarget() == null) { e.setLastHurtByMob(INT.bots.BotInvocado); e.setTarget(INT.bots.BotInvocado) }
+    return e.getTarget() != null
+  }).length
   // o bot aguenta tudo, mas continua sendo um alvo de verdade
   var forte = () => { ['resistance 600 4', 'regeneration 600 4', 'saturation 600 1'].forEach(q => c.server.runCommandSilent('effect give BotInvocado minecraft:' + q + ' true')) }
   var mata = l => l.forEach(e => { if (e.isAlive()) e.attack(c.level.damageSources().playerAttack(INT.bots.BotInvocado), 100000) })
@@ -38,7 +40,7 @@ intSuite('invocados', c => {
     // 1. a múmia luta: o feitiço sai uns 15 ticks depois de ela ver o jogador
     [40, () => { c.v.mumias = [-6, -3, 3, 6].map(d => nasce('rottencreatures:mummy', d, 7)); c.v.lancou = 0; visto = {} }]
   ]
-  for (var i = 0; i < 24; i++) passos.push([5, () => { olha(); c.v.mumias.forEach(e => { if (e.isCastingSpell()) c.v.lancou++ }) }])
+  for (var i = 0; i < 24; i++) passos.push([5, () => { olha(); provoca(c.v.mumias); c.v.mumias.forEach(e => { if (e.isCastingSpell()) c.v.lancou++ }) }])
   passos.push(
     [1, () => {
       c.ok('as múmias entram no mundo e lutam', c.v.mumias.every(e => e.isAlive() && !e.isRemoved()), c.v.mumias.length + ' múmias')
@@ -59,7 +61,7 @@ intSuite('invocados', c => {
   passos.push([5, () => { visto = {}; INV.tenta = {}; c.v.barba = [-7, -5, -3, -1, 1, 3, 5, 7].map(d => nasce('rottencreatures:dead_beard', d, 7)); c.v.trip = 0; c.v.chama = 0; c.v.alvo = 0 }])
   for (var i = 0; i < 24; i++) passos.push([5, () => {
     olha()
-    c.v.barba.forEach(e => { if (e.isAlive() && e.getTarget() != null) c.v.alvo++; if (e.isCastingSpell()) c.v.chama++ })
+    c.v.alvo += provoca(c.v.barba); c.v.barba.forEach(e => { if (e.isCastingSpell()) c.v.chama++ })
     intPerto(c.level, X, Y, Z, 30).forEach(e => { if (String(e.getType()) == 'rottencreatures:zombie_lackey') c.v.trip++ })
   }])
   passos.push([1, () => {
@@ -73,11 +75,11 @@ intSuite('invocados', c => {
   // 4. cada um dos outros, ao alcance do jogador, lutando e morrendo. Um nome da lista que o mod não registra faz o jogo criar um porco no lugar: fica fora e no log
   BONS.filter(id => FORA.indexOf(id) < 0 && id != 'rottencreatures:mummy' && id != 'rottencreatures:dead_beard').forEach(id => {
     passos.push([4, () => {
-      visto = {}; c.v.l = [nasce(id, -4, 4), nasce(id, 4, 4)]
+      visto = {}; c.v.alvo = 0; intLeva(INT.bots.BotInvocado, X, Y, Z); c.v.l = [nasce(id, -4, 4), nasce(id, 4, 4)]
       if (String(c.v.l[0].getType()) != id) { console.info('[INVOCADOS] não existe no jogo: ' + id + ' (nasceu ' + c.v.l[0].getType() + ')'); c.v.l.forEach(e => e.discard()); c.v.l = [] }
     }])
-    olhadas(5, 10).forEach(q => passos.push(q))
-    passos.push([1, () => mata(c.v.l)])
+    for (var k = 0; k < 10; k++) passos.push([5, () => { olha(); c.v.alvo += provoca(c.v.l) }])
+    passos.push([1, () => { if (c.v.l.length && c.v.alvo < 10) console.info('[INVOCADOS] ' + id + ': com alvo só ' + c.v.alvo + ' de 20 leituras'); mata(c.v.l) }])
     olhadas(4, 5).forEach(q => passos.push(q))
     passos.push([1, () => { var e = estranhos(); c.ok(id + ' não traz nada de fora da lista', e == '', e); intLimpa(c.level, X, Y, Z, 30) }])
   })
@@ -88,7 +90,7 @@ intSuite('invocados', c => {
     c.v.l = []; for (var i = 0; i < 12; i++) c.v.l.push(nasce('minecraft:zombie', i * 2 - 11, 8))
     c.v.montou = 0
   }])
-  for (var i = 0; i < 30; i++) passos.push([10, () => { olha(); c.v.l.forEach(e => { if (e.isAlive() && !e.getTarget()) e.setTarget(INT.bots.BotInvocado); if (e.isPassenger()) c.v.montou++ }) }])
+  for (var i = 0; i < 30; i++) passos.push([10, () => { olha(); provoca(c.v.l); c.v.l.forEach(e => { if (e.isPassenger()) c.v.montou++ }) }])
   passos.push([1, () => { var e = estranhos(); c.igual('com o jogador no alto, ninguém monta', c.v.montou, 0); c.ok('e nada de fora da lista aparece', e == '', e) }])
   passos.push([1, () => { intLimpa(c.level, X, Y, Z, 30); c.level.setDayTime(c.v.hora); intSai(c.server, 'BotInvocado') }])
   return passos
