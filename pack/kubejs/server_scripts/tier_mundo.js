@@ -65,6 +65,12 @@ function tierTexto(tier) {
   return tier + ' ' + TIER_NOMES[tier - 1]
 }
 
+// para o chat e o título: o nome no idioma do jogador
+const TIER_CHAVES = ['apocalypse.avisos.tier_haven', 'apocalypse.avisos.tier_frontier', 'apocalypse.avisos.tier_ascent', 'apocalypse.avisos.tier_summit', 'apocalypse.avisos.tier_pinnacle', 'apocalypse.avisos.tier_abyss']
+function tierNome(tier) {
+  return Text.of(tier + ' ').append(Text.translate(TIER_CHAVES[tier - 1]))
+}
+
 function tierSorte(tier) {
   return TIER_SORTE[tier - 1]
 }
@@ -88,9 +94,9 @@ function tierAtualiza(server, anunciar) {
     pd.putInt('apoc_tier', tier)
     if (anunciar && antes > 0) {
       let subiu = tier > antes
-      server.tell(Text.of((subiu ? (subiu ? Text.translate('apocalypse.avisos.the_world_just_got_more_dangerous', global.TR(tierTexto(tier)), global.TR(tierSorte(tier))) : Text.translate('apocalypse.avisos.the_world_just_got_more_dangerous_2', global.TR(tierTexto(tier)), global.TR(tierSorte(tier)))) : (subiu ? Text.translate('apocalypse.avisos.the_world_tier_dropped_tier_luck', global.TR(tierTexto(tier)), global.TR(tierSorte(tier))) : Text.translate('apocalypse.avisos.the_world_tier_dropped_tier_luck_2', global.TR(tierTexto(tier)), global.TR(tierSorte(tier)))))))
+      server.tell(Text.of((subiu ? (subiu ? Text.translate('apocalypse.avisos.the_world_just_got_more_dangerous', tierNome(tier), global.TR(tierSorte(tier))) : Text.translate('apocalypse.avisos.the_world_just_got_more_dangerous_2', tierNome(tier), global.TR(tierSorte(tier)))) : (subiu ? Text.translate('apocalypse.avisos.the_world_tier_dropped_tier_luck', tierNome(tier), global.TR(tierSorte(tier))) : Text.translate('apocalypse.avisos.the_world_tier_dropped_tier_luck_2', tierNome(tier), global.TR(tierSorte(tier)))))))
       if (subiu) {
-        server.runCommandSilent('title @a subtitle {"translate":"apocalypse.avisos.world_tier","with":["' + tierTexto(tier) + '"],"color":"light_purple"}')
+        server.runCommandSilent('title @a subtitle {"translate":"apocalypse.avisos.world_tier","with":[{"text":"' + tier + ' ","extra":[{"translate":"' + TIER_CHAVES[tier - 1] + '"}]}],"color":"light_purple"}')
         server.runCommandSilent('title @a title {"text":"☣","color":"gold"}')
       }
     }
@@ -104,7 +110,7 @@ ServerEvents.loaded(event => { tierAtualiza(event.server, false) })
 
 PlayerEvents.loggedIn(event => {
   let tier = tierAtualiza(event.server, false)
-  event.player.tell(Text.of(Text.translate('apocalypse.avisos.world_tier_luck_it_goes_up', global.TR(tierTexto(tier)), global.TR(tierSorte(tier)))))
+  event.player.tell(Text.of(Text.translate('apocalypse.avisos.world_tier_luck_it_goes_up', tierNome(tier), global.TR(tierSorte(tier)))))
 })
 
 PlayerEvents.respawned(event => { tierAplica(event.player, tierAtual(event.server)) })

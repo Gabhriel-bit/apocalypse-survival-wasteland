@@ -142,5 +142,15 @@
   "block.legendarysurvivaloverhaul.ice_fern_crop": "Samambaia gelada",
   "block.legendarysurvivaloverhaul.sun_fern_gold": "Samambaia solar dourada",
   "block.legendarysurvivaloverhaul.ice_fern_gold": "Samambaia gelada dourada",
-  "block.legendarysurvivaloverhaul.water_plant_crop": "Planta de água"
+  "block.legendarysurvivaloverhaul.water_plant_crop": "Planta de água",
+  "block.legendarysurvivaloverhaul.cooler": "Caixa de gelo",
+  "block.legendarysurvivaloverhaul.heater": "Caldeira",
+  "item.legendarysurvivaloverhaul.snow_helmet": "Gorro de Neve",
+  "item.legendarysurvivaloverhaul.snow_chestplate": "Túnica de Neve",
+  "item.legendarysurvivaloverhaul.snow_leggings": "Calças de Neve",
+  "item.legendarysurvivaloverhaul.snow_boots": "Botas de Neve",
+  "item.legendarysurvivaloverhaul.desert_helmet": "Gorro do Deserto",
+  "item.legendarysurvivaloverhaul.desert_chestplate": "Camisa do Deserto",
+  "item.legendarysurvivaloverhaul.desert_leggings": "Túnica do Deserto",
+  "item.legendarysurvivaloverhaul.desert_boots": "Sandálias do Deserto"
 }

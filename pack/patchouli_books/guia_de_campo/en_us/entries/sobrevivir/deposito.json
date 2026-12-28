@@ -1,0 +1,30 @@
+{
+  "name": "Storing Your Things",
+  "icon": "minecraft:chest",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)A tidy base saves your life: when the alarm sounds, you know where the ammo is.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "At the start",
+      "text": "$(li)$(l)One chest for each thing:$() food, medicine, weapons, materials.$(li)$(l)Keep the ones you use in a hurry$() next to the way out: ammo, bandages and water."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "All in one place",
+      "text": "The Storage Controller, from Sophisticated Storage, joins chests and barrels from that mod.$(li)1. $(l)Put them side by side,$() touching each other.$(li)2. $(l)Place the controller$() touching one of them."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Right-click with an item$() and it goes where it belongs.$(li)$(l)Double right-click$() puts away everything you carry that is already stored there.$(br2)Regular chests and barrels do not connect."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Careful with the double click: if there is a gun in storage, the one you carry goes in too.$()"
+    }
+  ]
+}
