@@ -153,6 +153,9 @@ Fora da pista, da água, das cidades e do que já foi construído. Os objetos s�
 Teste sem abrir o jogo: `node --test testes/unit/mapa_e_mundo.test.js`.
 Para o trem: `node --test testes/unit/lugar_do_trem.test.js`.
 
+Quem mudar um vagão (`structures/freight`) ou um achado de estrada (`structures/route`) roda depois `python scripts/gen_pecas_giradas.py`:
+`place template` não gira o `facing` dos blocos do pack, então cada desenho que os usa tem uma cópia por giro (`_g1`, `_g2`, `_g3`).
+
 ## Onde se nasce
 
 Um mundo novo começa na praça de Larkin (`VD_INICIO_EN_LARKIN`, em `valle_datos.js`). Se a semente não deu lugar para a praça, começa onde o
