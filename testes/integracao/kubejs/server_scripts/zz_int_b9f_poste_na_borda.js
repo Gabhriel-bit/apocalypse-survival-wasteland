@@ -27,6 +27,22 @@ intSuite('poste_na_borda', c => {
       var a = L.getBlockState(p).getShape(L, p).bounds().minZ, b = L.getBlockState(p).getShape(reg, p).bounds().minZ
       c.ok('com vizinho, o poste continua ligado', a == 0 && b == 0, a + ' no mundo, ' + b + ' na região')
     }],
+    // tudo o que é do Immersive Engineering no terreno em volta do início, bloco a bloco: a lista tem de sair igual com e sem o conserto no mesmo mundo
+    [0, () => { v.c = []; v.ie = []; var q = L.getSharedSpawnPos(), a = q.getX() >> 4, b = q.getZ() >> 4; for (var i = -7; i <= 7; i++) for (var j = -7; j <= 7; j++) v.c.push([a + i, b + j]) }],
+    [0, () => {
+      var t = Date.now()
+      while (v.c.length && Date.now() - t < 40) {
+        var q = v.c.pop(), h = L.getChunk(q[0], q[1]), ss = h.getSections(), i, x, y, z, e, y0 = L.getMinBuildHeight()
+        for (i = 0; i < ss.length; i++) if (!ss[i].hasOnlyAir() && ss[i].maybeHas(e => String(e).indexOf('immersiveengineering:') >= 0)) for (y = 0; y < 16; y++) for (x = 0; x < 16; x++) for (z = 0; z < 16; z++) {
+          e = String(ss[i].getBlockState(x, y, z)); if (e.indexOf('immersiveengineering:') >= 0) v.ie.push((q[0] * 16 + x) + ' ' + (y0 + i * 16 + y) + ' ' + (q[1] * 16 + z) + ' ' + e)
+        }
+      }
+      if (v.c.length) c.i--
+    }],
+    [0, () => {
+      v.ie.sort(); JsonIO.write('local/ie_no_terreno.json', { blocos: v.ie }); console.info('[POSTE] Immersive Engineering no terreno: ' + v.ie.length + ' blocos, ' + v.ie.filter(q => q.indexOf('_post') > 0).length + ' de poste')
+      c.ok('há postes no terreno para comparar', v.ie.some(q => q.indexOf('_post') > 0), v.ie.length)
+    }],
     // os outros blocos: a forma de cada estado, nos dois cantos do chunk
     [5, () => { v.b = []; PNB.Blocos.BLOCK.iterator().forEachRemaining(b => { v.b.push(b) }); v.i = 0; v.n = 0; v.olham = []; v.reg = pnbRegiao(L) }],
     [0, () => {
