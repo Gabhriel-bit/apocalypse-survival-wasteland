@@ -85,6 +85,23 @@ primeiro o quinto lugar da fila 3, virado para a torre; se um tronco ou uma copa
 do outro lado; se nem assim há 10 blocos livres, ou se há copa em cima, vai para o corredor mais próximo entre as filas. Cada jogador
 recebe um lugar diferente, nunca uma das 47 marcas que têm gente de pie. Os números estão em `CLARV`.
 
+## Sons da viagem
+
+A hora de cada som sai de `BUSV` (`cine_omnibus_guion.js`), a mesma tabela que move a imagem: mudar um carro, um buraco ou uma curva
+muda o som junto. Volume, tom e lado estão em `BUSO`; `busSuena(a, b)` diz o que começa entre dois segundos de estrada. Com eles o
+motor toca a 60 %. Na versão parada e sem shader ficam só o motor e a chuva, porque a estrada não se vê. Ao escolher não passa mais
+ninguém, e a chuva segue até o prólogo.
+
+| Som | De onde vem | Licença |
+|---|---|---|
+| `bus_auto`, `bus_camion`, `bus_ambulancia` | próprios, síntese por código, sem gravação de ninguém | do pack |
+| chuva no teto | AmbientSounds, `weather/rain1` e `rain2` | LGPL-3.0; só o nome, o arquivo fica no mod |
+| tubo que falha | Immersive Engineering, `spark0` a `spark2` | Blu's License of Common Sense; só o nome |
+| interferência | RadioTowers, `fm-radio-static-82334`, o primeiro segundo | o mod não declara; só o nome |
+| buraco, malas, correias, galope | Minecraft | só o nome |
+
+Nenhum arquivo de mod nem do jogo está no repositório. Se um desses mods sair do pack, o som dele deixa de tocar e a cena segue igual.
+
 ## Arquivos
 
 | Arquivo | O que faz |

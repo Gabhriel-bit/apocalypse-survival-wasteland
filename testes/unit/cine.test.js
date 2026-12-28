@@ -284,9 +284,13 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const g = new Proxy({}, { get: (_, k) => k == 'guiWidth' ? () => r.W : k == 'guiHeight' ? () => r.H : k == 'pose' ? () => pose : k == 'renderFakeItem' ? (s, x) => r.items.push([s.i, x]) : k == 'fill' ? (...a) => { assert.ok(a.every(Number.isFinite), 'fill ' + a); r.rect.push(a.map((v, i) => i < 4 ? v * esc() : v)) } : cosa('g.' + String(k)) })
     const pl = { isAlive: () => true, getX: () => 0, getZ: () => 0, sendData: (c, d) => r.mandado.push(d), hurtTime: 0, containerMenu: { containerId: 0 }, input: {}, getRandom: () => 0, getGameProfile: () => ({ getName: () => 'Jogador_1234567' }), getYaw: () => 0, getPitch: () => 0, displayClientMessage: t => r.dichos.add('>' + t.getString()) }, cl = { player: pl, screen: null, options: { hideGui: false, showSubtitles: () => ({ get: () => r.legendas !== false }), getSoundSourceVolume: () => 1, languageCode: idioma || 'en_us' }, getSoundManager: () => r.sm, getToasts: () => ({ clear: () => r.toasts.push('-'), addToast: a => r.toasts.push(a) }), getTextureManager: () => cosa('tm'),
       getMainRenderTarget: () => ({ width: 1280, height: 720, frameBufferId: 1, bindWrite() {} }), setScreen: x => { cl.screen = x }, getCameraEntity: () => pl, getWindow: () => ({ getWindow: () => 1 }), getFps: () => r.fps || 60, isWindowActive: () => !r.atras, isPaused: () => false, font: cosa('font'), level: { getDayTime: () => 23867 } }
-    r.toasts = []; r.suena = []; r.sm = { play: s => r.suena.push(s.n), stop: s => r.suena.push('-' + s.n), pause: () => r.suena.push('-pausa'), resume() {}, updateSourceVolume() {} }
+    // cada som com o nome, o volume, o tom e o lado, e a hora em que toca ou se corta
+    class RL { constructor(e, n) { this.s = n === undefined ? e : n } toString() { return this.s } }
+    class Som { constructor(rl, _f, vol, tono, _r, gira, _d, _a, x, y, z) { Object.assign(this, { n: String(rl), vol, tono, gira, x, y, z }) } static forUI() { return { n: 'cine.parte' } } }
+    const clase = n => n.endsWith('.SimpleSoundInstance') ? Som : n.endsWith('.ResourceLocation') ? RL : cosa(n)
+    r.toasts = []; r.toca = []; r.suena = []; r.sm = { play: s => { r.toca.push({ s, t: r.ahora }); r.suena.push(s.n) }, stop: s => { r.toca.filter(q => q.s === s).forEach(q => { q.fin = r.ahora }); r.suena.push('-' + s.n) }, pause: () => r.suena.push('-pausa'), resume() {}, updateSourceVolume() {} }
     const oye = n => new Proxy({}, { get: (_, k) => (...a) => { (r.ev[n + '.' + k] = r.ev[n + '.' + k] || []).push(a[a.length - 1]) } }), G = { CINE: { CANAL: 'x', activa: false, avisos: [], erro: {}, cabina: cosa('cabina'), sh: cosa('sh'), post: cosa('post') }, cineErro: (d, e) => r.errores.push(d + ': ' + (e.stack || e)) }
-    const faltan = { v: [0, 0, 0, 0, 0, 0, 0, 255] }, c = { global: G, console: { info() {}, warn() {}, error(m) { r.errores.push(m) } }, Client: cl, Java: { loadClass: cosa }, Item: { exists: () => false, of: (i, n) => ({ i, n, withNBT() { return this }, isEmpty: () => r.faltan.includes(i) }) }, ClientEvents: oye('C'), NetworkEvents: oye('N'),
+    const faltan = { v: [0, 0, 0, 0, 0, 0, 0, 255] }, c = { global: G, console: { info() {}, warn() {}, error(m) { r.errores.push(m) } }, Client: cl, Java: { loadClass: clase }, Item: { exists: () => false, of: (i, n) => ({ i, n, withNBT() { return this }, isEmpty: () => r.faltan.includes(i) }) }, ClientEvents: oye('C'), NetworkEvents: oye('N'),
       JsonIO: { readString: f => { const q = P + String(f).replace('kubejs/', ''); return fs.existsSync(q) ? fs.readFileSync(q, 'utf8') : JSON.stringify(faltan) } }, Text: { of: x => ({ s: String(x), font() { return this }, getVisualOrderText() { return this.s }, getString() { return this.s } }), translate: k => ({ getString: () => { assert.ok(lang[k] !== undefined, 'falta el texto ' + k); return lang[k] } }) } }
     Object.assign(G, CLASES.global(idioma || 'en_us'))
     vm.createContext(c); c.__r = r; vm.runInContext('Date.now = () => __r.ahora', c)
@@ -638,7 +642,54 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     })
     test('os que esperam não se sobrepõem com June, Odell nem entre si', () => { const k = cliente(), D = k.v('CDES'), p = k.v('cdFilas')().map(f => [f[0], f[1]]).concat(D.GENTE.map(q => [q[1], q[2]])); p.forEach((a, i) => p.slice(i + 1).forEach(b => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) > .9, a + ' / ' + b))) })
   })
-  test('som: o motor arranca uma vez, para ao escolher e nada fica tocando', () => { const k = listo(); k.pasa(20); const a = k.suena.length; escoge(k); assert.equal(k.suena.length - a, 6, 'papel ao abrir e em cada ponto, o motor para, carimbo e freada'); k.suena.splice(a, 3); k.c.__s = []; k.v('{ const o = cbToca; cbToca = (a, b, c) => { __s.push(a); o(a, b, c) } }'); k.pasa(90); assert.deepEqual([...k.c.__s], ['thursday_1', 'thursday_2', 'five_thirty_1', 'five_thirty_2']); const n = k.suena.filter(x => x[0] != '-').length, c = k.suena.filter(x => x[0] == '-').length; assert.equal(n, 8, k.suena.join()); assert.equal(c, 6) })
+  test('som: o motor arranca uma vez, para ao escolher e nada fica tocando', () => {
+    const k = listo(), cuenta = n => k.suena.filter(x => x == n).length; k.pasa(20); const a = k.suena.length; escoge(k)
+    assert.equal(k.suena.slice(a).join(), 'cine.bus_hoja,cine.bus_hoja,cine.bus_hoja,-cine.bus_1,cine.bus_sello,cine.bus_2', 'papel ao abrir e em cada ponto, o motor para, carimbo e freada')
+    k.pasa(90); for (const n of ['bus_1', 'bus_2', 'bus_sello', 'thursday_1', 'thursday_2', 'five_thirty_1', 'five_thirty_2']) assert.equal(cuenta('cine.' + n), 1, n)
+    k.toca.filter(q => q.s.gira || /bus_(1|2|lluvia|auto|camion|ambul|estatica)|thursday|five_thirty_1/.test(q.s.n)).forEach(q => assert.ok(q.fin !== undefined, 'fica tocando: ' + q.s.n))
+  })
+  describe('os sons da viagem', () => {
+    const cosas = k => k.toca.filter(q => /^cine\.bus_(?!1$|2$|hoja|sello)/.test(q.s.n))
+    const G = (() => { const c = { global: {}, Math }; vm.createContext(c); vm.runInContext(fs.readFileSync(P + 'client_scripts/cine_omnibus_guion.js', 'utf8'), c); return c.global })(), V = G.BUSV
+    const DURA = { 'bus_auto': 7, 'bus_camion': 8, 'bus_ambulancia': 13 }, SOM = { 1: 'bus_auto', 2: 'bus_ambulancia', 3: 'bus_auto', 4: 'bus_camion' }
+    test('cada carro soa quando se vê passar, também depois que o caminho se repete', () => {
+      const s = G.busSuena(0, 400).filter(q => DURA[q[1]]), pasa = (de, ate) => { const r = []; let antes = null; for (let t = de; t < ate; t += .02) { const a = G.busVida(t, t, 1).auto; if (antes && a[0] == antes[0] && antes[1] < 0 && a[1] >= 0 && a[1] - antes[1] < 3) r.push([t, a[0]]); antes = a } return r }
+      const visto = pasa(0, 396), oido = s.map(q => [q[0] + DURA[q[1]] / q[3] / 2, q[1]]).filter(q => q[0] < 396)
+      assert.ok(visto.length > 40, visto.length); assert.equal(oido.length, visto.length); visto.forEach((v, i) => { assert.equal(oido[i][1], SOM[v[1]]); assert.ok(Math.abs(oido[i][0] - v[0]) < .1, v + ' / ' + oido[i]) })
+    })
+    test('os buracos e as curvas soam com o golpe e com o empurrão, e o tubo quando falha', () => {
+      const s = G.busSuena(0, 300)
+      s.filter(q => q[1] == 'bus_golpe').forEach(q => { const m = Math.max(...[0, .02, .04, .06, .08, .1].map(d => Math.abs(G.busVida(q[0] + d, 0, 1).vida[3]))); assert.ok(m > .008, q[0] + ': ' + m) })
+      assert.ok(s.filter(q => q[1] == 'bus_golpe').length > V.baches.length * 2); assert.equal(s.filter(q => q[1] == 'bus_golpe').length, s.filter(q => q[1] == 'bus_valijas').length)
+      s.filter(q => q[1] == 'bus_correa').forEach(q => assert.ok(Math.abs(G.busVida(q[0], 0, 1).curva) > .2, 'correa sem curva aos ' + q[0]))
+      G.BUSO.CHISPAS.forEach(h => { let m = 1; for (let d = 0; d < .06; d += .02) m = Math.min(m, G.busVida(h + d, h + d, 1).tubos); assert.ok(m < .9, 'o tubo não falha aos ' + h) })
+      s.filter(q => q[1] == 'bus_galope').forEach(q => assert.ok(G.busVida(q[0], q[0], 1).fuera[3] != 999, 'galope sem cervo aos ' + q[0]))
+    })
+    test('em pedaços de um tick sai o mesmo que de uma vez: nada se perde nem se repete', () => { const r = []; for (let i = 0; i < 6000; i++) r.push(...G.busSuena(i * .05, (i + 1) * .05)); const todo = G.busSuena(0, 300); assert.equal(r.length, todo.length); r.forEach((q, i) => assert.equal(q.join(), todo[i].join())) })
+    test('volume até 1, tom que o jogo aceita, lado entre as janelas', () => G.busSuena(0, 300).forEach(q => { assert.ok(q[2] > 0 && q[2] <= 1 && q[3] >= .5 && q[3] <= 2 && Math.abs(q[4]) <= 1, q.join()) }))
+    test('no jogo: chuva e motor a viagem inteira, e cada som uma vez na sua hora', () => {
+      const k = listo(), t0 = k.v('CBUS').listo - k.v('cTempo')() + k.ahora / 1000; k.pasa(140); assert.deepEqual(k.errores, [])
+      const c = cosas(k), hora = q => q.t / 1000 - t0, esp = G.busSuena(0, 148.5), v = c.filter(q => !/lluvia/.test(q.s.n)); assert.equal(k.toca.find(q => q.s.n == 'cine.bus_1').s.vol, .6)
+      assert.equal(c.filter(q => /lluvia/.test(q.s.n) && q.s.gira && q.fin === undefined).length, 2)
+      esp.forEach((q, i) => { assert.equal(v[i].s.n, 'cine.' + q[1]); assert.ok(Math.abs(hora(v[i]) - q[0]) < .11, q + ' / ' + hora(v[i])); assert.ok(Math.abs(v[i].s.x - q[4]) < 1e-9 && Math.abs(Math.hypot(v[i].s.x, v[i].s.z) - (q[4] == 0 ? 0 : 1)) < 1e-9) })
+      v.filter(q => /estatica/.test(q.s.n)).forEach(q => assert.ok(q.fin - q.t <= 1400 && q.fin - q.t >= 1100, 'o chiado se corta')); assert.ok(k.v('CINEA').otros.length < 8, 'os que terminaram saem da lista')
+    })
+    test('ao escolher, a chuva segue até o prólogo e não passa mais ninguém; ao sair pelo menu não fica nada', () => {
+      const k = listo(); k.pasa(20); escoge(k); const n = cosas(k).length, ll = cosas(k).filter(q => /lluvia/.test(q.s.n)); assert.ok(ll.every(q => q.fin === undefined))
+      while (!k.v('CBUS').pro) k.pasa(.05); assert.ok(ll.every(q => q.fin !== undefined), 'a chuva entra no prólogo'); assert.equal(cosas(k).length, n); assert.equal(k.v('CINEA').otros.length, 0)
+      const m = listo(); m.pasa(39); m.v('cbMenu')(); assert.equal(m.G.CINE.activa, false); cosas(m).filter(q => /lluvia|auto|camion|ambul/.test(q.s.n)).forEach(q => assert.ok(q.fin !== undefined, q.s.n))
+    })
+    test('parado ou sem shader: só o motor e a chuva; e depois de um tranco não soa tudo junto', () => {
+      const k = cliente(); k.G.CINE.cabina = null; k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(40); assert.equal(cosas(k).map(q => q.s.n).join(), 'cine.bus_lluvia_1,cine.bus_lluvia_2')
+      const l = listo(), a = cosas(l).length; l.ahora += 30000; l.pasa(.05); assert.equal(cosas(l).length, a)
+    })
+    test('o Retraining Manual não traz a estrada', () => { const k = cliente(); assert.equal(k.v('CINE_BOLETO').paso.toString().includes('cbPasoManual'), true); assert.ok(!/cbOidos|LLUVIA/.test(k.v('cbPasoManual').toString())) })
+    test('os sons que o jogo pede estão em sounds.json, e os de outros mods vão só por nome', () => {
+      const J = JSON.parse(fs.readFileSync(P + 'assets/kubejs/sounds.json', 'utf8')), pide = new Set(G.busSuena(0, 124).map(q => q[1]).concat(G.BUSO.LLUVIA.map(q => q[0])))
+      assert.equal(pide.size, 12); pide.forEach(n => { const s = J['cine.' + n]; assert.ok(s, n); s.sounds.forEach(q => { const [e, r] = q.name.split(':'); if (e == 'kubejs') assert.ok(fs.existsSync(P + 'assets/kubejs/sounds/' + r + '.ogg'), r); else assert.ok(['minecraft', 'ambientsounds', 'immersiveengineering', 'radiotowers'].includes(e), e) }) })
+      for (const n of ['auto', 'camion', 'ambulancia']) { const b = fs.readFileSync(P + 'assets/kubejs/sounds/cine/bus_' + n + '.ogg'), i = b.indexOf('\x01vorbis', 0, 'latin1'); assert.equal(b[i + 11], 1, 'um canal: com dois o jogo não o põe de um lado') }
+    })
+  })
   test('sem shader o motor também toca: arranca depois de pausar o mundo', () => { const k = cliente(); k.G.CINE.cabina = null; k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(2); assert.equal(k.suena[0], '-pausa'); assert.ok(k.suena.length >= 2) })
   test('os botões respondem ao clique', () => { const k = listo(), z = k.v('CBUS').zonas[2]; const e = k.v('CBUS').z; assert.ok(e > 1.2); k.G.cineClic((z.x + 5) * e, (z.y + 5) * e); k.pasa(6); assert.equal(k.G.cbMide().a, 1) })
 })
