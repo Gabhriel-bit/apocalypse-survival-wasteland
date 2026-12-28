@@ -12,6 +12,7 @@
 
 - **Desmontar:** clique direito com a ferramenta, depois de revistar. De 1 a 16 segundos. Os zumbis ouvem a 8 ou 12 blocos.
 - **Quebrar:** como qualquer bloco. Na hora, os zumbis ouvem a 18 blocos e sai pouco material. O que há dentro sempre cai.
+- **O que se fabrica nunca rende mais do que custa.** Hoje só o palé se fabrica: custa 4 tábuas e 4 pepitas, o máximo que devolve. Prova: `testes/unit/desmonte_sem_lucro.test.js`.
 - **Agachado com a ferramenta:** leva o móvel inteiro. Só os do Doomsday Decoration, que não têm receita.
 - Fica um resto no lugar. O resto não dá nada: cada móvel rende uma vez só. Placas, semáforos, lousas e aparelhos pequenos saem sem deixar resto.
 - Carros e geradores grandes não se levam inteiros.
