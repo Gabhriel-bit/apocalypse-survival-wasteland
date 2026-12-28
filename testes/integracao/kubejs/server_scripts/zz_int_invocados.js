@@ -65,8 +65,7 @@ intSuite('invocados', c => {
     olhadas(4, 5).forEach(q => passos.push(q))
     passos.push([1, () => { var e = estranhos(); c.ok(id + ' não traz nada de fora da lista', e == '', e); intLimpa(c.level, X, Y, Z, 30) }])
   })
-  // 5. só mede, não reprova: com o jogador no alto o Improved Mobs dá montaria a quem não chega até ele ("Phantom Chance" em
-  // config/improvedmobs/common.toml). Tirar ou deixar essa montaria ainda não foi decidido
+  // 5. com o jogador no alto, ninguém ganha montaria: as duas chances do Improved Mobs estão em zero
   passos.push([5, () => {
     c.server.runCommandSilent('fill ' + X + ' ' + Y + ' ' + Z + ' ' + X + ' ' + (Y + 9) + ' ' + Z + ' stone')
     intLeva(INT.bots.BotInvocado, X, Y + 10, Z); forte(); visto = {}
@@ -74,7 +73,7 @@ intSuite('invocados', c => {
     c.v.montou = 0
   }])
   for (var i = 0; i < 30; i++) passos.push([10, () => { olha(); c.v.l.forEach(e => { if (e.isAlive() && !e.getTarget()) e.setTarget(INT.bots.BotInvocado); if (e.isPassenger()) c.v.montou++ }) }])
-  passos.push([1, () => { var e = estranhos(); console.info('[INVOCADOS] torre: montados ' + c.v.montou + ' | ' + e) }])
+  passos.push([1, () => { var e = estranhos(); c.igual('com o jogador no alto, ninguém monta', c.v.montou, 0); c.ok('e nada de fora da lista aparece', e == '', e) }])
   passos.push([1, () => { intLimpa(c.level, X, Y, Z, 30); c.level.setDayTime(c.v.hora); intSai(c.server, 'BotInvocado') }])
   return passos
 })

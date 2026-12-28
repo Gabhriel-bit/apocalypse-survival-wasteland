@@ -1,5 +1,12 @@
 [
   {
+    "when": "onjoin",
+    "mob": [
+      "rottencreatures:scarab"
+    ],
+    "result": "deny"
+  },
+  {
     "dimension": [
       "minecraft:overworld",
       "lostcities:lostcity"
