@@ -1,14 +1,15 @@
 // Tiro na cara dos infectados especiais com um fuzil de verdade do TaCZ (hk416d): conta como cabeça à altura dos olhos desenhados.
-// Cada tipo leva três tiros na cara e três na barriga, parado, e quatro deles também andando. O menor dano dos três é o que vale: tira os críticos do sorteio.
+// Cada tipo leva três tiros na cara e três na barriga, parado, e quatro deles também andando. Quem atira fica sem
+// acerto crítico: com três tiros ao acaso, os três da barriga saíram críticos no Burned e pareceram iguais aos da cara.
 // Fica a uns 800 blocos do centro, na zona Z1, no dia 3: a mesma conta de tiros para matar do estudo. Precisa do jar do mod infectados.
 const ITC = { Op: null, Gun: null, Num: Java.loadClass('java.lang.Float'), Mao: Java.loadClass('net.minecraft.world.entity.EquipmentSlot'), At: Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes'), r: {} }
-// [mob, altura da cara desenhada]
+// [mob, altura da cara desenhada, quanto a cara fica à frente do centro]. O terceiro só importa em quem tem a caixa muito larga
 const ITC_LISTA = [['minecraft:zombie_villager', 1.43], ['hordes:zombie_player', 1.43], ['hordes:husk_player', 1.43], ['hordes:drowned_player', 1.43], ['rottencreatures:swampy', 1.42], ['rottencreatures:undead_miner', 1.42],
   ['rottencreatures:zap', 1.43], ['rottencreatures:zombie_lackey', 1.44], ['rottencreatures:burned', 1.45], ['rottencreatures:frostbitten', 1.39], ['rottencreatures:immortal', 1.48], ['rottencreatures:dead_beard', 1.6], ['rottencreatures:mummy', 1.65],
   ['mutantszombies:mutant_zombie', 1.42], ['mutantszombies:blister_zombie', 1.78], ['mutantszombies:split_head_zombie', 1.78], ['mutantszombies:spitter', 1.75], ['mutantszombies:rotten_mutant', 1.99], ['mutantszombies:zombie_brute', 1.96],
-  ['mutantszombies:mutant_brute', 2.82], ['mutantmonsters:mutant_zombie', 2.23], ['Patient Zero', 2.4]]
-function itcTira(p, e, alto) {
-  var g = p.getMainHandItem(), dx = Number(e.getX()) - Number(p.getX()), dz = Number(e.getZ()) - Number(p.getZ()), k = Math.sqrt(dx * dx + dz * dz)
+  ['mutantszombies:mutant_brute', 2.82, 0.55], ['mutantmonsters:mutant_zombie', 2.23], ['Patient Zero', 2.4]]
+function itcTira(p, e, alto, frente) {
+  var g = p.getMainHandItem(), dx = Number(e.getX()) - Number(p.getX()), dz = Number(e.getZ()) - Number(p.getZ()), k = Math.sqrt(dx * dx + dz * dz) - (frente || 0)
   var yaw = ITC.Num.valueOf(String(Math.atan2(-dx, dz) * 57.29578)), pitch = ITC.Num.valueOf(String(-Math.atan2(Number(e.getY()) + alto - Number(p.getEyeY()), k) * 57.29578))
   ITC.Gun.getIGunOrNull(g).setCurrentAmmoCount(g, 30)
   return String(ITC.Op.fromLivingEntity(p).shoot(() => pitch, () => yaw))
@@ -33,6 +34,8 @@ intSuite('tiro_na_cara', c => {
   }])
   passos.push([20, () => {
     var p = P(); p.setGameMode('creative')
+    clsInst(p, 'attributeslib:crit_chance').setBaseValue(-10)
+    c.igual('quem atira não tem acerto crítico', Number(clsInst(p, 'attributeslib:crit_chance').getValue()), 0)
     p.setItemSlot(ITC.Mao.MAINHAND, Item.of('tacz:modern_kinetic_gun', '{GunId:"tacz:hk416d",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,GunFireMode:"SEMI"}'))
     ITC.Op.fromLivingEntity(p).draw(() => P().getMainHandItem())
   }])
@@ -41,8 +44,8 @@ intSuite('tiro_na_cara', c => {
     var r = ITC.r[q[0]] = { cara: [], corpo: [], dis: [] }
     passos.push([i ? 1 : 20, () => { c.v.e = itcNasce(c, q[0], X, Y, Z, false) }])
     passos.push([4, () => { itcPrepara(c.v.e, r) }])
-    ;[['cara', q[1]], ['cara', q[1]], ['cara', q[1]], ['corpo', 0], ['corpo', 0], ['corpo', 0]].forEach(t => {
-      passos.push([0, () => { var e = c.v.e; e.setHealth(e.getMaxHealth()); c.v.antes = Number(e.getHealth()); r.dis.push(itcTira(P(), e, t[1] || Number(e.getBbHeight()) * 0.4)) }])
+    ;[['cara', q[1], q[2]], ['cara', q[1], q[2]], ['cara', q[1], q[2]], ['corpo', 0], ['corpo', 0], ['corpo', 0]].forEach(t => {
+      passos.push([0, () => { var e = c.v.e; e.setHealth(e.getMaxHealth()); c.v.antes = Number(e.getHealth()); r.dis.push(itcTira(P(), e, t[1] || Number(e.getBbHeight()) * 0.4, t[2])) }])
       passos.push([4, () => { r[t[0]].push(c.v.antes - Number(c.v.e.getHealth())) }])
     })
     passos.push([0, () => {
@@ -54,12 +57,12 @@ intSuite('tiro_na_cara', c => {
     }])
   })
   // andando na direção dele, à altura da cara
-  ;['minecraft:zombie_villager', 'rottencreatures:frostbitten', 'mutantszombies:spitter', 'mutantszombies:zombie_brute'].forEach(id => {
-    var a = { cara: [], passo: [] }, alto = ITC_LISTA.filter(q => q[0] == id)[0][1]
+  ;['minecraft:zombie_villager', 'rottencreatures:frostbitten', 'mutantszombies:spitter', 'mutantszombies:zombie_brute', 'mutantszombies:mutant_brute'].forEach(id => {
+    var a = { cara: [], passo: [] }, alto = ITC_LISTA.filter(q => q[0] == id)[0]
     passos.push([1, () => { c.v.e = itcNasce(c, id, X, Y, Z + 11, true) }])
     passos.push([4, () => { itcPrepara(c.v.e, a); c.v.e.getNavigation().moveTo(X + 0.5, Y, Z - 2, 1) }])
     for (var k = 0; k < 6; k++) {
-      passos.push([5, () => { var e = c.v.e; e.setHealth(e.getMaxHealth()); c.v.antes = Number(e.getHealth()); c.v.z = Number(e.getZ()); itcTira(P(), e, alto) }])
+      passos.push([5, () => { var e = c.v.e; e.setHealth(e.getMaxHealth()); c.v.antes = Number(e.getHealth()); c.v.z = Number(e.getZ()); itcTira(P(), e, alto[1], alto[2]) }])
       passos.push([4, () => { a.cara.push(c.v.antes - Number(c.v.e.getHealth())); a.passo.push(Math.abs(c.v.z - Number(c.v.e.getZ())) * 5) }])
     }
     passos.push([0, () => {

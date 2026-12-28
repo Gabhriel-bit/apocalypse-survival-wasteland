@@ -12,6 +12,7 @@ Mod próprio do pack, para Minecraft 1.20.1 com Forge. Troca o desenho e a anima
   - explosão forte: arranca até dois membros.
 - **Tiro na cara dos especiais**: o TaCZ conta como cabeça 25 cm acima e abaixo dos olhos do mob. Com o corpo novo, encurvado, a cara
   ficava fora dessa faixa. Agora os olhos ficam à altura da cara desenhada, em todos menos no Crawler. Vida e dano não mudam.
+  O Mutant Brute, com 3,4 m de largura, tem além disso uma caixa própria para o TaCZ (`pack/kubejs/server_scripts/cabeca_do_mutant_brute.js`).
 - **Sem o mod**, os zumbis voltam a ser os de antes. Cada zumbi guarda só dois números (quem ele é e o que perdeu), que o jogo ignora.
 
 Precisa estar no cliente e no servidor.
