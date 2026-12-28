@@ -1,0 +1,1 @@
+{"credit": "Apocalypse Survival: Wasteland","loader":"forge:separate_transforms","textures":{"particle":"minecraft:item/apoc/bow_pulling_1"},"base":{"parent":"minecraft:item/apoc/bow_pulling_1"},"perspectives":{"gui":{"parent":"minecraft:item/apoc/bow_pulling_1_gui"}}}
