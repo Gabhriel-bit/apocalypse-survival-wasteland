@@ -2371,7 +2371,11 @@
     },
     {
       "char": "佗",
-      "block": "doomsday_decoration:fridge[facing=west]"
+      "block": "apocalypse:wrecked_fridge[facing=west]"
+    },
+    {
+      "char": "啤",
+      "block": "apocalypse:wrecked_fridge[facing=north]"
     },
     {
       "char": "佘",
@@ -5263,7 +5267,7 @@
     },
     {
       "char": "刪",
-      "block": "doomsday_decoration:fridge[facing=east]"
+      "block": "apocalypse:wrecked_fridge[facing=east]"
     },
     {
       "char": "别",
