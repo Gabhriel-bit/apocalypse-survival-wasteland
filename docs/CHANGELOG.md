@@ -220,6 +220,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   ler o barulho e a luz no cinto (#284).
 
 ### Correções
+- Com duas camas encostadas, quem se muda pra Larkin não fica mais de pé à noite ao lado da sua: deita, mesmo com o jogador olhando.
 - Fabricar um palé e desmontar dava madeira e ferro sem fim. Agora ele custa 4 tábuas e 4 pepitas de ferro. Os palés dos prédios
   continuam rendendo o mesmo.
 - Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
