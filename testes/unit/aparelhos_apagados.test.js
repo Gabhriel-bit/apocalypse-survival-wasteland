@@ -53,6 +53,7 @@ function acesos() {
       if (Object.keys(letras).length) for (const c of d.slices.flat(2).join('')) for (const b of letras[c] || []) soma(b, id, 1)
     }
     for (const f of arquivos(`${DADOS}/${mod}/structures`, '.nbt')) {
+      if (/_g[123]\.nbt$/.test(f)) continue // cópia girada do mesmo desenho: quem a confere é testes/py/test_pecas_giradas.py
       const d = nbt(fs.readFileSync(`${DADOS}/${mod}/structures/${f}`)); estruturas++
       const nomes = (d.palette || d.palettes[0]).map(q => q.Name + (q.Properties ? `[${Object.entries(q.Properties).map(([k, v]) => k + '=' + v)}]` : ''))
       for (const q of d.blocks) if (aceso(nomes[q.state])) soma(nomes[q.state], `nbt ${mod}:${f.slice(0, -4)}`, 1)

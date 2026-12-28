@@ -24,6 +24,19 @@ intSuite('trem', c => {
       c.igual('o piso segura no meio do vagão, sobre a via', chao, 4); c.igual('e há altura para ficar de pé', passa, 4)
       cmd('fill ' + X + ' ' + Y + ' ' + Z + ' ' + (X + 8) + ' ' + (Y + 8) + ' ' + (Z + 18) + ' air'); intLimpa(c.level, X, Y, Z, 24)
     }],
+    // girado: cada pedaço no lugar girado e com o facing girado junto. Sem isso o vagão vira uma fileira de chapas de perfil
+    [2, () => {
+      var LADO = ['north', 'east', 'south', 'west'], le = (x, z, y) => { var q = String(c.level.getBlockState(new INT_BlockPos(X + x, Y + y, Z + z))), m = /apocalypse:([a-z_0-9]+)\}\[.*facing=(\w+)(?:,part=(\d+))?/.exec(q); return m ? [m[1] + '.' + m[3], LADO.indexOf(String(m[2]))] : null }
+      var reto = [], x, y, z, g, mal, n, tira = () => { for (y = 0; y < 9; y++) cmd('fill ' + (X - 19) + ' ' + (Y + y) + ' ' + (Z - 19) + ' ' + (X + 19) + ' ' + (Y + y) + ' ' + (Z + 19) + ' air') }
+      cmd('forceload add ' + (X - 20) + ' ' + (Z - 20) + ' ' + (X + 20) + ' ' + (Z + 20)); tira(); vrMolde(c.level, 'freight/car_7', X, Y, Z, 0)
+      for (x = 0; x < 9; x++) for (y = 0; y < 9; y++) for (z = 0; z < 19; z++) { var q = le(x, z, y); if (q) reto.push([x, y, z, q]) }
+      for (g = 1; g < 4; g++) {
+        tira(); vrMolde(c.level, 'freight/car_7', X, Y, Z, g); mal = 0; n = 0
+        reto.forEach(r => { var p = vhEn([0, 0, 0, 0, g], r[0], r[2]), k = le(p[0], p[1], r[1]); if (k && k[0] == r[3][0] && k[1] == (r[3][1] + g) % 4) n++; else mal++ })
+        c.ok('o vagão girado ' + g * 90 + ' graus gira inteiro', mal == 0 && n > 200, n + ' certos e ' + mal + ' errados')
+      }
+      tira(); intLimpa(c.level, X, Y, Z, 24)
+    }],
     [2, () => { for (var i = 0; i < 40; i++) { cmd('setblock ' + X + ' ' + Y + ' ' + Z + ' apocalypse:rolling_stock_1'); c.level.destroyBlock(new INT_BlockPos(X, Y, Z), true); cmd('setblock ' + X + ' ' + Y + ' ' + Z + ' apocalypse:blanket_bale_1'); c.level.destroyBlock(new INT_BlockPos(X, Y, Z), true) } }],
     [2, () => {
       var q = intItensNoChao(c.level, X, Y, Z, 14)
