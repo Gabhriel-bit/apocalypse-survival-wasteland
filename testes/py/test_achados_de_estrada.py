@@ -59,7 +59,8 @@ class AchadosDeEstrada(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.lista = lista()
-        cls.p = {os.path.basename(f)[:-4]: le_nbt(f) for f in glob.glob(PASTA + '/*.nbt')}
+        cls.p = {os.path.basename(f)[:-4]: le_nbt(f) for f in glob.glob(PASTA + '/*.nbt')
+                 if not re.search(r'_g[123]\.nbt$', f)}  # as giradas: test_pecas_giradas.py
 
     def test_a_lista_e_as_plantilhas_sao_as_mesmas(self):
         self.assertEqual({f'{t}_{i}' for t, (_, n) in self.lista.items() for i in range(1, n + 1)}, set(self.p))
