@@ -49,6 +49,7 @@ function vdEmpieza(server) {
     () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && !l.f && !l.real && !l.p && inf) C.luego(vdPuertoLejos(lv, l)) }) },
     () => { VD.r.lugares.forEach(l => { if (!l.f && !l.real && !l.p && inf && (l.q == 'airfield' || l.q == 'prison')) C.luego(l.q == 'airfield' ? vdAerodromoLejos(lv, inf, l) : vdPrisionLejos(lv, inf, l)) }) },
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
+    C.cuida('broken bridge', () => { var q = vlCorte(VD.r.caminos, VD.r.pueblos, VD.r.sobre, VD.g, (x, z) => vdHayRio(lv, x, z) && vdDespejado(lv, inf, x, z)); if (q) { VD.r.sobre.cortado = q; VD.r.sobre.puentes.push(q) } }),
     C.cuida('town buildings', () => { vdPropias(C, lv, inf) }),
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
     C.cuida('structures over buildings', () => { vdDespeja(C, lv) }),
@@ -143,6 +144,17 @@ function vdMulti(lv, id) { try { return VD_Reg.MULTI_BUILDINGS.getOrThrow(lv, id
 // Lost Cities se detiene con error si el edificio que sortea para un chunk está roto (una paleta que pide un bloque que no existe). Ese chunk se salta y el valle sigue; el motivo queda una vez en el registro
 function vdInfo(inf, cx, cz) {
   try { return inf.getChunkInfo(cx, cz) } catch (e) { var t = String(e).split('\n')[0]; VD.rotos = VD.rotos || {}; if (!VD.rotos[t]) { VD.rotos[t] = 1; console.error('[Apocalypse] valle: un edificio de la ciudad está roto y Lost Cities no puede usarlo. ' + t) } return null }
+}
+// la grilla mira el agua cada 32 bloques: acá, que de verdad la haya en el punto y a 12 bloques para los cuatro lados: ahí van las barreras y la caja
+function vdHayRio(lv, x, z) { var m = VD.mira || vdMira(lv); return [[0, 0], [12, 0], [-12, 0], [0, 12], [0, -12]].every(e => m.agua(Math.round(x + e[0]), Math.round(z + e[1]))) }
+// a 32 bloques de un punto no hay ciudad, autopista ni puente de avenida de Lost Cities. Ese puente cruza el agua en línea recta entre dos ciudades, por una avenida (una cada 8 chunks), con hasta 12 chunks de largo (plannedPrimaryBridgeMaxLength del perfil)
+function vdDespejado(lv, inf, x, z) {
+  if (!inf) return true
+  var av = global.ciudadAvenidas ? global.ciudadAvenidas(lv) : null, x1 = Math.floor((x + 32) / 16), z1 = Math.floor((z + 32) / 16), a, b, c, ciu = (cx, cz) => { var q = vdInfo(inf, cx, cz); return q != null && q.isCity() }
+  for (a = Math.floor((x - 32) / 16); a <= x1; a++) for (b = Math.floor((z - 32) / 16); b <= z1; b++) { c = vdInfo(inf, a, b); if (c == null || c.isCity() || c.getMaxHighwayLevel() >= 0) return false }
+  var punta = (cx, cz, dx, dz) => { for (var i = 1; i <= 12; i++) if (ciu(cx + dx * i, cz + dz * i)) return i; return 99 }, une = (cx, cz, dx, dz) => punta(cx, cz, dx, dz) + punta(cx, cz, -dx, -dz) <= 13
+  if (av) { for (a = Math.floor((x - 32) / 16); a <= x1; a++) if ((a - av[0]) % 8 == 0 && une(a, Math.floor(z / 16), 0, 1)) return false; for (b = Math.floor((z - 32) / 16); b <= z1; b++) if ((b - av[1]) % 8 == 0 && une(Math.floor(x / 16), b, 1, 0)) return false }
+  return true
 }
 function vdLibre(lv, inf, cx, cz) {                              // ciudad, sin autopista elevada y todavía sin generar
   if (VD.g && VD.g.ciudad[vlIndice(VD.g, cx * 16 + 8, cz * 16 + 8)] === 0) return false   // preguntar cuesta: si la grilla dice campo, alcanza
