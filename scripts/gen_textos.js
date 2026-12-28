@@ -6,7 +6,7 @@
 // 'Uno ' + n + ' dos' queda como "Uno %1$s dos". Un texto con singular y plural da dos claves. La clave sale de las primeras palabras: si el ingles cambia mucho, cambia la clave y se nota.
 const fs = require('fs'), path = require('path'), acorn = require('internal/deps/acorn/acorn/dist/acorn')
 const COLOR = 'of black darkBlue darkGreen darkAqua darkRed darkPurple gold gray darkGray blue green aqua red lightPurple yellow white string literal'.split(' ')
-const NO = /receita|projetos\.js|zz_|selftest|unific|tiers_armas|idiomas\.js|^textos|ambientacao\.js|^valle_|^a_(valle|mapa|lugares)|_datos\.js|^zonas_sonido/, PALABRA = /[A-Za-z][a-z]{2,}/, TECNICO = /^(\[|execute |playsound |particle |scoreboard |gamerule |title |effect |dbg |ambience_mini|erro|minecraft:|kubejs:|[a-z_0-9]+:[a-z_0-9\/]+$)/
+const NO = /receita|projetos\.js|zz_|selftest|unific|tiers_armas|idiomas\.js|^textos|ambientacao\.js|^valle_|^a_(valle|mapa|lugares)|_datos\.js|^zonas_sonido|^personas_(mente|cuerpo|quince|vidas)/, PALABRA = /[A-Za-z][a-z]{2,}/, TECNICO = /^(\[|execute |playsound |particle |scoreboard |gamerule |title |effect |dbg |ambience_mini|erro|minecraft:|kubejs:|[a-z_0-9]+:[a-z_0-9\/]+$)/
 const PARTE = [[/_jei\.js$/, 'jei'], [/classes/, 'clases'], [/estatisticas/, 'estadisticas'], [/torre_monitoramento/, 'torre'], [/ammo_refill/, 'recarga'], [/hud|senses/, 'hud'], [/_itens\.js$|amuleto|armas_eventos|ammo_matrix\.js/, 'objetos'], [/./, 'avisos']]
 // palabras que en el pack solo aparecen en textos internos en portugues o español
 const OTRA = /\b(das|dos|de|los|las|una|uma|em|con|sem|para|fora|zona|vermelha|negra|areia|cascalho|fundo|profundo|mundo|respuesta|hilo|perfil|plano|valle|nacer|rueda|toca)\b/i
