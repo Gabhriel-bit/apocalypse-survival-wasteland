@@ -523,5 +523,6 @@
   "advancements.apotheosis.enchantment.desc": "Consigue un banco de electrónica y comienza a revelar el misterio.",
   "advancements.apotheosis.infuse_seashelf.desc": "Consigue una Librería Oceánica Infundida en el Banco de Electrónica.",
   "advancements.apotheosis.infuse_hellshelf.desc": "Consigue una Librería Infernal Infundida en el Banco de Electrónica.",
-  "info.apotheosis.enchanting": "Los bancos de electrónica ahora pueden superar el nivel 30. Algunos encantamientos solo pueden aparecer después del nivel 30."
+  "info.apotheosis.enchanting": "Los bancos de electrónica ahora pueden superar el nivel 30. Algunos encantamientos solo pueden aparecer después del nivel 30.",
+  "item.apotheosis.inert_trident": "Fisga sin puntas"
 }

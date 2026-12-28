@@ -126,7 +126,27 @@ def brasoes():
     moch.ret(5, 5.5, 19, 21.5, 3.4).ret(9.2, 1.8, 14.8, 7, 2).ret(10.8, 3.4, 13.2, 6, 1, 0)
     moch.ret(7.4, 12.6, 16.6, 13.8, 0, 0).ret(7.4, 12.6, 8.6, 19.4, 0, 0).ret(15.4, 12.6, 16.6, 19.4, 0, 0).ret(7.4, 18.2, 16.6, 19.4, 0, 0)
     moch.ret(10.9, 11.4, 13.1, 15.4, .5).ret(2.4, 11, 4.2, 19, .8).ret(19.8, 11, 21.6, 19, .8)
-    return [corre, mira, pic, cruz, moch]
+    # Ex-Con: punho fechado visto de frente, com a faixa do pulso
+    punho = Pic(24)
+    for i in range(4):
+        punho.ret(4.2 + 3.7 * i, 4.6 - (.7 if i in (1, 2) else 0), 7.5 + 3.7 * i, 12, 1.5)
+    punho.ret(4.2, 9.4, 18.6, 16.4, 2).ret(9.4, 10.6, 20.4, 14, 1.7).ret(9.4, 13.9, 17.6, 14.7, 0, 0)
+    punho.ret(6.4, 17.6, 16.8, 22, 1)
+    # Carpenter: serrote na diagonal
+    serra = Pic(24)
+    serra.pol((2, 18.6), (15.4, 5.2), (19.2, 9), (5.2, 21.4))
+    for i in range(6):
+        x, y = 7.2 + 2 * i, 19.8 - 2 * i
+        serra.pol((x - 1.3, y + 1.1), (x + 1.3, y - 1.5), (x + 1.7, y + 1.5))
+    serra.ret(14.2, 1.8, 22.4, 10, 2.6).ret(17, 4.4, 20, 7.4, 1.2, 0)
+    # Electrician: raio
+    raio = Pic(24)
+    raio.pol((14.6, 1.4), (4.6, 13.4), (10.8, 13.4), (8.6, 22.8), (19.6, 9.6), (13, 9.6), (17.4, 1.4))
+    # Diner Cook: frigideira com ovo
+    ovo = Pic(24)
+    ovo.bola(9.6, 13.6, 8.2).bola(9.6, 13.6, 6.6, 0).bola(9.2, 13.8, 4.6, ry=3.9).bola(10.2, 13.2, 1.9, 0).bola(10.2, 13.2, 1.1)
+    ovo.linha(2.8, (16, 7.6), (21.6, 2.4))
+    return [corre, mira, pic, cruz, moch, punho, serra, raio, ovo]
 
 
 def extras():
