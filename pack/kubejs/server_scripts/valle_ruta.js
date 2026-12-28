@@ -130,6 +130,15 @@ function vrPerfil(h) {
   for (i = 1; i < o.length; i++) o[i] = Math.min(o[i - 1] + 3.2, o[i]); for (i = o.length - 2; i >= 0; i--) o[i] = Math.min(o[i + 1] + 3.2, o[i])
   return o.map(v => Math.round(v * 10) / 10)
 }
+// el camino queda a la altura f[3] entre las x f[0] y f[1], sobre la línea z f[2], y de ahí vuelve a la suya con la misma pendiente máxima. q: sus puntos cada 16 bloques
+function vrFija(h, q, f) {
+  var o = h.slice(), i, a = -1, b = -1, pone = (i, d) => { o[i] = Math.max(f[3] - 3.2 * d, Math.min(f[3] + 3.2 * d, o[i])) }
+  for (i = 0; i < q.length && i < o.length; i++) if (q[i][0] >= f[0] && q[i][0] <= f[1] && Math.abs(q[i][1] - f[2]) <= 6) { o[i] = f[3]; if (a < 0) a = i; b = i }
+  if (a < 0) return o
+  for (i = a - 1; i >= 0; i--) pone(i, a - i)
+  for (i = b + 1; i < o.length; i++) pone(i, i - b)
+  return o
+}
 // índice por chunk: qué tramos de 16 bloques pasan por ahí
 function vrIndice(cam, mas) {
   var o = {}
