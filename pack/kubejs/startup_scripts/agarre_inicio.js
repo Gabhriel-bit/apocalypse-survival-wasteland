@@ -21,7 +21,7 @@ if (Platform.isClientEnvironment()) {
     i.leftImpulse = 0; i.forwardImpulse = 0; i.jumping = false; i.shiftKeyDown = false; i.up = false; i.down = false; i.left = false; i.right = false
   })
   agcOuve('net.minecraftforge.client.event.ViewportEvent$ComputeCameraAngles', (e, yo) => {
-    if (!global.AGC.op.camera || !global.AGC.op.scene || e.getCamera().getEntity() != Client.player) return
+    if (!global.AGC.op.camera || !global.AGC.op.scene || Client.getCameraEntity() != Client.player) return
     var c = global.agcCamara(yo.t + Number(e.getPartialTick()), yo.muerde)
     e.setPitch(Number(e.getPitch()) + c.cabeceo); e.setRoll(Number(e.getRoll()) + c.vuelco)
   })

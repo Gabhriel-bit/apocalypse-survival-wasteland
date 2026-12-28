@@ -117,7 +117,7 @@ test('as três opções', () => {
   t = tela({ blood: true, camera: true, scene: false }); t.avisa('ini'); t.tick(3); assert.deepEqual([t.mod, t.clips], [[], []]); assert.equal(t.anda(true).jumping, false, 'o esforço continua')
 })
 test('a câmera só balança na tela de quem está agarrado, vista pelos seus olhos', () => {
-  const t = tela(), olha = e => { const c = { cabeceo: 0, vuelco: 0 }; t.nat.ComputeCameraAngles.forEach(f => f({ getCamera: () => ({ getEntity: () => e }), getPartialTick: () => 0, getPitch: () => 0, getRoll: () => 0, setPitch: v => { c.cabeceo = v }, setRoll: v => { c.vuelco = v } })); return Math.abs(c.cabeceo) + Math.abs(c.vuelco) }
+  const t = tela(), olha = e => { const c = { cabeceo: 0, vuelco: 0 }; t.ctx.Client.getCameraEntity = () => e; t.nat.ComputeCameraAngles.forEach(f => f({ getPartialTick: () => 0, getPitch: () => 0, getRoll: () => 0, setPitch: v => { c.cabeceo = v }, setRoll: v => { c.vuelco = v } })); return Math.abs(c.cabeceo) + Math.abs(c.vuelco) }
   t.avisa('ini'); t.tick(20); assert.ok(olha(t.p) > 0.2); assert.equal(olha({}), 0, 'outra câmera fica quieta'); assert.deepEqual(t.erros, [])
 })
 test('a mordida não empurra o jogador; os outros golpes sim', () => {
