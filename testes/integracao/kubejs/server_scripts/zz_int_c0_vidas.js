@@ -108,6 +108,9 @@ function ivUma(nome, ids, minimo) { intSuite('vidas_' + nome, c => {
   p = p.concat(ivEspera(c, 60, 60, () => typeof VD != 'undefined' && !!VD.r && VD.fase == 'listo', 'o vale está pronto'))
   ids.forEach(id => {
     var a = null
+    // quien es de la historia no tiene sitio hasta que alguien se acerca a su lugar y se busca adónde va
+    p.push([5, () => { var q = PS.gente[id].historia && global.HIST && global.HIST.personas[id], e = q && q.esta.filter(o => o.lugar != 'muro').pop(), l = e && global.histLugar(c.server, e.lugar); c.v.h = l && !PS.donde(c.server, PS.gente[id]) ? 1 : 0; if (id == 'kovalik') intDia(c.server, 2, 14500); if (c.v.h) ivLeva(c.v.b, l.x + 34, 130, l.z) }])
+    p = p.concat(ivEspera(c, 90, 40, () => !c.v.h || !!PS.donde(c.server, PS.gente[id]), id + ' tem o seu sítio'))
     p.push([5, () => { var l = PS.donde(c.server, PS.gente[id]); c.v.l = l; c.ok(id + ' tem mente', !!global.MENTE.gente[id]); console.info('[Vidas] ' + id + ' lugar: ' + (l ? l.id + ' ' + Math.round(l.x) + ' ' + Math.round(l.z) : 'nenhum agora')); if (!l) return; com++; intDia(c.server, 2, id == 'kovalik' ? 14500 : 2000); delete PS.dato(c.server, id).herida; ivLeva(c.v.b, l.x + 34, 130, l.z) }])
     p = p.concat(ivEspera(c, 180, 20, () => !c.v.l || ivTudo([id]), id + ' aparece, com a casa percorrida'))
     p.push([5, () => { if (!c.v.l || !PS.vivos[id]) return; ivLeva(c.v.b, c.v.l.x + 24, 130, c.v.l.z); a = { poses: {}, and: 0, x: Number(PS.vivos[id].e.x), z: Number(PS.vivos[id].e.z), t: CU.y[id].t } }])

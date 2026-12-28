@@ -56,7 +56,10 @@ function arma(nombre, semilla, otros) {
   ;['ServerEvents', 'EntityEvents', 'ItemEvents', 'BlockEvents', 'PlayerEvents'].forEach(n => { G[n] = ev(n) }); G.global = G; vm.createContext(G)
   fs.readdirSync(D).filter(f => /^personas(_(mente|voces|vidas\w*|lugar|vida|cuerpo|datos|smoke|historia|trip|techo|quince))?\.js$/.test(f)).map(f => [f, fs.readFileSync(path.join(D, f), 'utf8')]).sort((a, b) => /priority: (-?\d+)/.exec(b[1])[1] - /priority: (-?\d+)/.exec(a[1])[1]).forEach(q => vm.runInContext(q[1], G, { filename: q[0] }))
   ;(otros || []).forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), G, { filename: f }))
-  const PS = G.PERS, CU = G.CUERPO, dispara = (n, e) => (oye[n] || []).forEach(f => f(e)); G.MENTE.azar = R; G.MENTE.todo = true
+  const PS = G.PERS, CU = G.CUERPO, CORTA = {}, dispara = (n, e) => {          // como en KubeJS: cancel() corta el guion que lo llama y a todos los que vienen detrás
+    const c = e.cancel; if (c) e.cancel = () => { c.call(e); throw CORTA }
+    try { (oye[n] || []).forEach(f => f(e)) } catch (x) { if (x !== CORTA) throw x } finally { if (c) e.cancel = c }
+  }; G.MENTE.azar = R; G.MENTE.todo = true
   if (LUGAR[nombre].id) { const [z, p] = LUGAR[nombre].id.slice(1).split(/[/:]/); G.VZ_PIEZAS = [[p]]; G.VD = { r: { pueblos: {}, lugares: [], zonas: { [z]: { m: [[0, 0, 0, 'c']] } } } } }
   const casa = LUGAR[nombre].gente; PS.donde = (s, d) => { const c = casa[d.id] || (d.con && casa[d.con]); return c ? { id: LUGAR[nombre].id || 'prueba', x: c[0], z: c[2], c } : null }; PS.orden = PS.orden.filter(i => casa[i] || PS.gente[i].con && casa[PS.gente[i].con]); PS.orden.forEach(i => { delete PS.gente[i].empieza })
   if (nombre == 'parada_9001') for (let x = -154; x <= -133; x += 3) for (let z = 741; z <= 761; z += 4) { const s = new Ent('minecraft:armor_stand'); s.setPos(x + 0.5, 72, z + 0.5); s.tags = ['apoc_standing']; ents.push(s) }

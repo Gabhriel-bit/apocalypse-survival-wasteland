@@ -184,7 +184,7 @@ var W = {
   sabeDe: (o, c) => o.pel.some(p => p.id == c.id),
   enCharla: y => CU.charlas.some(x => x.a === y || x.b === y),
   charla: (y, o) => CU.lejos || W.enCharla(y) || W.enCharla(o) ? null : global.MENTE.eligeCharla(y, o, cuPar(y, o), c => cuVale(c, y), W.t),
-  va: (y, s, modo) => cuVa(y, s, modo),
+  va: (y, s, modo) => { var r = cuVuelve(y) ? 'no' : cuVa(y, s, modo); if (r == 'llego') y.malas = 0; else if (r == 'no') y.malas = (y.malas || 0) + 1; return r },
   pose: (y, p, s) => cuPose(y, p, s),
   hace: (y, q, s) => cuHace(y, q, s)
 }
@@ -221,6 +221,15 @@ function cuPeligros(y) {
 
 // ---------- piernas ----------
 CU.ANDA = 0.5; CU.CORRE = 0.75
+// un salto de dos bloques se baja pero no se sube: por una ventana rota saldría y no podría volver. Solo lo hace quien escapa
+function cuSalto(p) { var i, n = Number(p.getNodeCount()), a, b; for (i = 0; i < n; i++) { b = Number(p.getNodePos(i).getY()); if (i && a - b > 1) return true; a = b } return false }
+// afuera y sin camino a nada, cinco veces seguidas: vuelve a su sitio cuando no hay nadie que lo vea
+function cuVuelve(y) {
+  if (CU.lejos || !(y.malas >= 5) || y.alerta || !y.casa) return false
+  var C = y.casa, v = cuV(y); if (Math.abs(y.x - C.x) + Math.abs(y.z - C.z) < 3 || psCerca(W.server, y.x, y.z, 24, y.y) || psCerca(W.server, C.x, C.z, 24, C.y)) return false
+  y.malas = 0; y.no = {}; y.va = null; y.puesto = null; v.e.getNavigation().stop(); v.e.setNoGravity(false); v.e.setPos(C.x + 0.5, C.y, C.z + 0.5); y.x = C.x + 0.5; y.y = C.y; y.z = C.z + 0.5
+  global.MENTE.anota(y, W, 'encuentra por dónde volver a su lugar', '', 'calma'); return true
+}
 function cuVa(y, s, modo) {
   if (CU.lejos) return 'llego'
   var v = cuV(y), e = v.e, nav = e.getNavigation(), o, x = s.x, z = s.z, h = s.y, d, c, n, p, q, i
@@ -238,7 +247,7 @@ function cuVa(y, s, modo) {
   if (q && q.id == s.id && (q.x - y.x) * (q.x - y.x) + (q.z - y.z) * (q.z - y.z) > 0.25) { q.x = y.x; q.z = y.z; q.n = CU.n }
   if (q && q.id == s.id && CU.n - q.n > 60) { nav.stop(); y.va = null; return 'no' }        // tres segundos sin avanzar: por acá no es
   if (!q || q.id != s.id || nav.isDone() || s.gente && CU.n - q.pedido > 30) {
-    p = nav.createPath(x, h, z, s.gente ? 1 : 0); if (!p || !p.canReach()) { y.va = null; nav.stop(); return 'no' }
+    p = nav.createPath(x, h, z, s.gente ? 1 : 0); if (!p || !p.canReach() || modo != 'corre' && cuSalto(p)) { y.va = null; nav.stop(); return 'no' }
     nav.moveTo(p, modo == 'corre' ? CU.CORRE : CU.ANDA); y.va = { id: s.id, x: q && q.id == s.id ? q.x : y.x, z: q && q.id == s.id ? q.z : y.z, n: q && q.id == s.id ? q.n : CU.n, pedido: CU.n, u: CU.n }
   }
   return 'anda'
@@ -418,11 +427,8 @@ EntityEvents.death(event => {
     global.MENTE.anota(y, W, 've que un jugador mata al infectado y lo mira', '', 'jugador'); cuRec(y, 'mato', String(a.uuid), 25)
   }
 })
-EntityEvents.hurt(event => {
-  var e = event.entity, id = String(e.persistentData.getString('apoc_persona')), y = CU.y[id], a; if (!y) return
-  a = event.source.getActual(); if (!a || !a.isPlayer()) return
-  cuPon(event.server, CU.T); if (cuRec(y, 'pego', String(a.uuid), -30)) global.MENTE.anota(y, W, 'un jugador le pega', '', 'jugador')
-})
+// lo llama personas.js cuando un jugador le pega, también si el golpe no hace daño
+PS.pega = (server, id, a) => { var y = CU.y[id]; if (!y) return; cuPon(server, CU.T); if (cuRec(y, 'pego', String(a.uuid), -30)) global.MENTE.anota(y, W, 'un jugador le pega', '', 'jugador') }
 // abrir los muebles de donde vive, a la vista. La primera vez se da cuenta y mira; la segunda ya no le gusta. En la base del jugador, los cofres son del jugador
 BlockEvents.rightClicked(event => {
   var p = event.player, b = event.block, id, y, v, u; if (!p || !p.isPlayer() || LU.clase(String(b.getId())).indexOf('despensa') < 0) return

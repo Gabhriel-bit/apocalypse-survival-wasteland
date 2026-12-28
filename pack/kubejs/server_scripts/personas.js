@@ -359,8 +359,9 @@ function psAviso(server, v, m) {
 EntityEvents.hurt(event => {
   var e = event.entity, id = String(e.persistentData.getString('apoc_persona')), d = PS.gente[id], a, q
   if (!d) return
-  if (d.fijo) { event.cancel(); return }
   a = event.source.getActual()
+  if (a && a.isPlayer() && PS.pega) PS.pega(event.server, id, a)          // antes de cancelar: cancel() corta también lo que escuchan los demás guiones
+  if (d.fijo) { event.cancel(); return }
   if (!a || !a.isPlayer()) { if (Number(e.y) > -70 && Number(event.damage) < 1000000 && !psTestigo(event.server, e, id)) event.cancel(); return }      // el comando de matar y el fondo del mundo sí valen
   q = psDe(event.server, id); q.golpe = q.golpe || {}
   if (!q.golpe[String(a.uuid)]) { q.golpe[String(a.uuid)] = 1; PS.sucio = true; psDice(event.server, a, d, ['apocalypse.side.dont']); event.cancel() }      // el primer golpe es un aviso
