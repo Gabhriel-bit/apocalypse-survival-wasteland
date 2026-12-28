@@ -244,6 +244,7 @@ function cbPaso() {
     cbToca('bus_hoja', false, false)
     if (BUSG.ids[CBUS.a] == 'electrician' && CBUS.luz === undefined) CBUS.luz = t + 0.86
   }
+  if (CBUS.elige != null && !CINEA.min && CBUS.modo != 'viejo') { cpCarga(); global.cineCarga(3) }      // o painel do prólogo, enquanto desce
   if (CBUS.elige != null && CINEA.sai == 0 && t - CBUS.elige.t0 > (CBUS.quieta ? 0.6 : BUSB.FIN)) {
     if (CBUS.modo == 'viejo') CINEA.sai = Date.now()          // já jogava neste mundo: volta para onde estava
     else { CBUS.pro = true; CINE_OMNIBUS.luego = 'cine.seventh_night.five_thirty.waiting'; cpEmpieza() }
@@ -257,6 +258,7 @@ function cbCurvas(tl, s) {
 }
 function cbEstado() {
   if (CDES.on) return cdEstado()
+  if (CBUS.pro && cpVe()) return cpEstado()
   var t = CBUS.listo == 0 ? 0 : cbReloj(), g = {}
   Object.keys(CBUS.gestos).forEach(i => { g[i] = CBUS.gestos[i] })
   var e = global.busEstado({ t: t, de: CBUS.de, a: CBUS.a, t0: CBUS.t0, antes: CBUS.antes, gestos: g, aire: 1, sujetaLuz: CBUS.luz, calidad: CBUS.calidad, quieta: CBUS.quieta && CBUS.a >= 0, elige: CBUS.elige == null || CBUS.quieta ? undefined : CBUS.elige })
@@ -275,7 +277,7 @@ function cbMinima(g) {
 }
 function cbPinta(g, e, w, h) {
   // versão parada: a imagem é feita uma vez por assento e reaproveitada; o custo por quadro fica em quase nada
-  if (CBUS.pro) { if (CDES.on) cdPinta(g, e, w, h); return }      // o prólogo vai sobre preto: não há nada para desenhar
+  if (CBUS.pro) { if (CDES.on) cdPinta(g, e, w, h); else if (e.set == 'panel') cineEscena(g, e, cpTempo(), w, h); return }
   var clave = CBUS.quieta && CBUS.a >= 0 ? CBUS.a + ':' + w + 'x' + h + ':' + (CBUS.gestos[CBUS.a] && cbReloj() - CBUS.gestos[CBUS.a].t0 > BUSG.GESTO ? 1 : 0) : ''
   if (clave != '' && clave == CBUS.hecho && CINED.rt != null) return
   CBUS.hecho = clave

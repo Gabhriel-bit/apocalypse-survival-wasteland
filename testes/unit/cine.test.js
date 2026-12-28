@@ -279,12 +279,12 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const r = { ahora: 5e6, errores: [], dichos: new Set(), mandado: [], ev: {}, dibujos: 0, rect: [], W: 640, H: 360 }, A = P + 'assets/', lang = JSON.parse(fs.readFileSync(A + 'apocalypse_cine/lang/' + (idioma || 'en_us') + '.json', 'utf8'))
     // a escala da tela é seguida de verdade: os retângulos ficam anotados em pixels de interface, e as letras com o tamanho
     const pila = [1]; r.letras = []; r.items = []; r.faltan = []
-    const pose = { pushPose() { pila.push(pila[pila.length - 1]) }, popPose() { pila.pop(); assert.ok(pila.length > 0) }, scale(x) { pila[pila.length - 1] *= x }, translate() {} }, esc = r.esc = () => pila[pila.length - 1]
+    const pose = { pushPose() { pila.push(pila[pila.length - 1]) }, popPose() { pila.pop(); assert.ok(pila.length > 0) }, scale(x) { pila[pila.length - 1] *= x }, translate() {}, setIdentity() { pila[pila.length - 1] = 1 }, mulPoseMatrix() {}, mulPose() {}, last: () => cosa('last') }, esc = r.esc = () => pila[pila.length - 1]
     const g = new Proxy({}, { get: (_, k) => k == 'guiWidth' ? () => r.W : k == 'guiHeight' ? () => r.H : k == 'pose' ? () => pose : k == 'renderFakeItem' ? (s, x) => r.items.push([s.i, x]) : k == 'fill' ? (...a) => { assert.ok(a.every(Number.isFinite), 'fill ' + a); r.rect.push(a.map((v, i) => i < 4 ? v * esc() : v)) } : cosa('g.' + String(k)) })
-    const pl = { isAlive: () => true, getX: () => 0, getZ: () => 0, sendData: (c, d) => r.mandado.push(d), hurtTime: 0, containerMenu: { containerId: 0 }, input: {}, getRandom: () => 0, getGameProfile: () => ({ getName: () => 'Jogador_1234567' }), getYaw: () => 0, getPitch: () => 0, displayClientMessage: t => r.dichos.add('>' + t.getString()) }, cl = { player: pl, screen: null, options: { hideGui: false, showSubtitles: () => ({ get: () => true }), getSoundSourceVolume: () => 1, languageCode: idioma || 'en_us' }, getSoundManager: () => r.sm, getTextureManager: () => cosa('tm'),
+    const pl = { isAlive: () => true, getX: () => 0, getZ: () => 0, sendData: (c, d) => r.mandado.push(d), hurtTime: 0, containerMenu: { containerId: 0 }, input: {}, getRandom: () => 0, getGameProfile: () => ({ getName: () => 'Jogador_1234567' }), getYaw: () => 0, getPitch: () => 0, displayClientMessage: t => r.dichos.add('>' + t.getString()) }, cl = { player: pl, screen: null, options: { hideGui: false, showSubtitles: () => ({ get: () => r.legendas !== false }), getSoundSourceVolume: () => 1, languageCode: idioma || 'en_us' }, getSoundManager: () => r.sm, getToasts: () => ({ clear: () => r.toasts.push('-'), addToast: a => r.toasts.push(a) }), getTextureManager: () => cosa('tm'),
       getMainRenderTarget: () => ({ width: 1280, height: 720, frameBufferId: 1, bindWrite() {} }), setScreen: x => { cl.screen = x }, getCameraEntity: () => pl, getWindow: () => ({ getWindow: () => 1 }), getFps: () => r.fps || 60, isWindowActive: () => !r.atras, isPaused: () => false, font: cosa('font'), level: { getDayTime: () => 23867 } }
-    r.suena = []; r.sm = { play: s => r.suena.push(s.n), stop: s => r.suena.push('-' + s.n), pause: () => r.suena.push('-pausa'), resume() {}, updateSourceVolume() {} }
-    const oye = n => new Proxy({}, { get: (_, k) => (...a) => { (r.ev[n + '.' + k] = r.ev[n + '.' + k] || []).push(a[a.length - 1]) } }), G = { CINE: { CANAL: 'x', activa: false, erro: {}, cabina: cosa('cabina'), sh: cosa('sh'), post: cosa('post') }, cineErro: (d, e) => r.errores.push(d + ': ' + (e.stack || e)) }
+    r.toasts = []; r.suena = []; r.sm = { play: s => r.suena.push(s.n), stop: s => r.suena.push('-' + s.n), pause: () => r.suena.push('-pausa'), resume() {}, updateSourceVolume() {} }
+    const oye = n => new Proxy({}, { get: (_, k) => (...a) => { (r.ev[n + '.' + k] = r.ev[n + '.' + k] || []).push(a[a.length - 1]) } }), G = { CINE: { CANAL: 'x', activa: false, avisos: [], erro: {}, cabina: cosa('cabina'), sh: cosa('sh'), post: cosa('post') }, cineErro: (d, e) => r.errores.push(d + ': ' + (e.stack || e)) }
     const faltan = { v: [0, 0, 0, 0, 0, 0, 0, 255] }, c = { global: G, console: { info() {}, warn() {}, error(m) { r.errores.push(m) } }, Client: cl, Java: { loadClass: cosa }, Item: { exists: () => false, of: (i, n) => ({ i, n, withNBT() { return this }, isEmpty: () => r.faltan.includes(i) }) }, ClientEvents: oye('C'), NetworkEvents: oye('N'),
       JsonIO: { readString: f => { const q = P + String(f).replace('kubejs/', ''); return fs.existsSync(q) ? fs.readFileSync(q, 'utf8') : JSON.stringify(faltan) } }, Text: { of: x => ({ s: String(x), font() { return this }, getVisualOrderText() { return this.s }, getString() { return this.s } }), translate: k => ({ getString: () => { assert.ok(lang[k] !== undefined, 'falta el texto ' + k); return lang[k] } }) } }
     Object.assign(G, CLASES.global(idioma || 'en_us'))
@@ -309,6 +309,22 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
   })
   test('abre, anda até o primeiro, mostra a ficha e avança com as teclas', () => {
     const k = listo(); assert.equal(k.G.cbMide().a, 0); assert.ok(k.dichos.has('Deputy') && k.dichos.has('"Off duty. Mostly."')); k.tecla(68); k.pasa(6); assert.equal(k.G.cbMide().a, 1); assert.ok(k.dichos.has('Nurse')); k.tecla(65); k.tecla(65); k.pasa(12); assert.equal(k.G.cbMide().a, 8); assert.deepEqual(k.errores, [])
+  })
+  test('na ficha nenhum texto fica em cima dos ícones do que a pessoa leva nem sai do papel, nos três idiomas', () => {
+    for (const o of ['en_us', 'es_es', 'pt_br']) {
+      const k = cliente(o); k.c.__o = []; k.c.__i = []
+      vm.runInContext('(() => { const a = cbTxt; cbTxt = function (g, s, f, x, y, tam) { __o.push([String(s), x, y, tam, cineLargo(cTxt(s, f)) * tam / 11, arguments[8]]); return a.apply(null, arguments) } })()', k.c)
+      const g = new Proxy(k.g, { get: (q, n) => n == 'renderFakeItem' ? (s, x, y) => k.c.__i.push([x, y]) : q[n] })
+      k.dato({ a: 'tomados', l: '{}' }); k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(9)
+      for (let n = 0; n < 9; n++) {
+        const id = k.G.BUSG.ids[k.G.cbMide().a]; k.c.__o.length = k.c.__i.length = 0; k.rect.length = 0; k.v('cbInterfaz')(g, 491, 276)
+        const papel = k.rect.find(r => r[2] - r[0] == 186 && r[3] - r[1] > 100), dentro = k.c.__o.filter(q => q[1] >= papel[0] && q[1] < papel[2] && q[2] > papel[1] && q[2] < 276 - 31)        // mais abaixo estão os botões
+        assert.ok(k.c.__i.length > 0, o + ' ' + id + ' sem ícones')
+        for (const [s, , y, tam] of dentro) { for (const [, iy] of k.c.__i) assert.ok(y + tam <= iy || y >= iy + 16, o + ' ' + id + ': "' + s + '" em cima dos ícones'); assert.ok(y + tam <= papel[3], o + ' ' + id + ': "' + s + '" sai do papel') }
+        k.tecla(68); k.pasa(9)
+      }
+      assert.deepEqual(k.errores, [])
+    }
   })
   test('Larkin de The Last Watch: é montada com os blocos do pack, a luz se apaga onde não chega e ninguém pisa na câmera', () => {
     const k = cliente(), d = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/larkin.json', 'utf8')), L = k.v('cineLuzEn'), [X, Y, Z] = d.dim, B = []
@@ -525,11 +541,45 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
   })
   test('ESC não tira ninguém sem escolher', () => { const k = listo(); k.tecla(256); k.pasa(2); assert.equal(k.G.CINE.activa, true); assert.equal(k.G.cbMide().quieta, true) })
   test('sem a placa ou sem shader dá para escolher igual', () => { const k = cliente(); k.G.CINE.cabina = null; k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(2); assert.ok(k.dichos.has('Deputy')); escoge(k); k.pasa(78); assert.equal(k.G.CINE.activa, false); assert.deepEqual(k.errores, []) })
-  test('o prólogo segue o ônibus sem mostrar o mundo: preto inteiro, nome do jogador e todos os textos', () => {
-    for (const l of ['en_us', 'es_es', 'pt_br']) { const k = listo(l), F = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/thursday_textos.json', 'utf8')), L = JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8')); escoge(k); k.pasa(7.6)
-      for (let i = 0; i < 40; i++) { k.pasa(1); assert.equal(k.G.CINE.activa, true, 'segundo ' + i); assert.deepEqual([...k.rect[0]].slice(0, 5), [0, 0, 640, 360, -16777216], 'segundo ' + i) }
-      const d = [...k.dichos].join('|'); for (const [c, tipo, a, b] of F) { if (tipo == 'negro' || tipo == 'luz') continue; assert.ok(d.includes(L[c].replace('%s', '').split(': ').pop().split(' ')[0]), l + ' ' + c); if (tipo != 'saltar') assert.ok(L[c].length / (b - a) <= 17, l + ' ' + c) }
-      assert.ok(d.includes('Jogador_1234567')); k.pasa(6); assert.ok(k.G.cbMide().des > 0, 'sigue el despertar'); k.pasa(31); assert.equal(k.G.CINE.activa, false); assert.deepEqual(k.errores, []) }
+  // ---------- o prólogo diante do painel ----------
+  const atePrologo = k => { let i = 0; while (!k.v('CPRO').t0 && i++ < 400) k.pasa(.05); assert.ok(i < 400) }, FT = n => JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/' + n + '_textos.json', 'utf8')), LG = l => JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8'))
+  const semPlaca = l => { const k = cliente(l); k.G.CINE.cabina = null; k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(2); return k }
+  test('o prólogo segue o ônibus sem mostrar o mundo: nome do jogador e todos os textos, com o painel e sem ele', () => {
+    for (const l of ['en_us', 'es_es', 'pt_br']) for (const min of [false, true]) { const k = min ? semPlaca(l) : listo(l), L = LG(l); escoge(k); atePrologo(k); let painel = 0
+      while (k.G.cbMide().des < 0 && k.G.CINE.activa) { k.pasa(.25); if (k.G.cbMide().des >= 0) break; const e = k.v('cpVe')() ? k.v('cpEstado')() : null; if (e && e.fundido > 0) { painel++; e.textos.forEach(q => k.dichos.add(q.c.s)) } else assert.deepEqual([...k.rect[0]].slice(0, 5), [0, 0, 640, 360, -16777216]) }
+      assert.ok(min ? painel == 0 : painel > 70, l + ' ' + painel); const d = [...k.dichos].join('|')
+      for (const [c, tipo, a, b] of FT('thursday')) { const x = L[c].replace('%s', 'Jogador_1234567'); if (tipo == 'negro' || tipo == 'luz') assert.ok(x.split(': ').every(q => d.includes(q)), l + ' ' + c); else assert.ok(d.includes(L[c].replace('%s', '').split(': ').pop().split(' ')[0]), l + ' ' + c); if (tipo != 'saltar') assert.ok(L[c].length / (b - a) <= 17, l + ' ' + c) }
+      k.pasa(2); assert.ok(k.G.cbMide().des > 0, 'sigue el despertar'); k.pasa(37); assert.equal(k.G.CINE.activa, false); assert.deepEqual(k.errores, []) }
+  })
+  test('REGRESSÃO: no prólogo nunca passam 3 segundos sem algo que se mova ou se leia, com as legendas do jogo desligadas (parecia travado)', () => {
+    for (const min of [false, true]) { const k = min ? semPlaca() : listo(); k.legendas = false; escoge(k); k.pasa(7); let ant = '', ult = k.ahora, t0 = k.ahora, pior = 0
+      while (k.G.cbMide().des < 0 && k.G.CINE.activa) { k.letras.length = 0; k.pasa(.05); if (!k.v('CPRO').t0) { ult = t0 = k.ahora; continue }
+        const e = k.v("typeof cpVe == 'function' && cpVe()") ? k.v('cpEstado')() : null, ve = e && e.fundido > .1, now = [k.letras.map(q => q[0]).filter(x => !/SPACE/.test(x)).join('|'), k.rect.slice(1).filter(q => q[3] < 340).map(q => q[4]).join(), ve ? e.textos.map(q => q.c.s).join('|') + e.cam.map(n => n.toFixed(3)) : ''].join('#')
+        if (now != ant) { pior = Math.max(pior, k.ahora - ult); ult = k.ahora; ant = now } else pior = Math.max(pior, k.ahora - ult) }
+      assert.ok(pior <= 3050, (min ? 'mínima' : 'com painel') + ': ' + pior / 1000 + ' s sem nada'); assert.ok(k.ahora - t0 < 26000, 'dura ' + (k.ahora - t0) / 1000); assert.deepEqual(k.errores, []) }
+  })
+  test('o que se ouve no prólogo também está escrito, mesmo com as legendas do jogo desligadas; nas outras cenas manda a opção', () => {
+    const k = listo(), L = LG('en_us'); k.legendas = false; escoge(k); atePrologo(k); k.pasa(24); for (const q of FT('thursday')) if (q[1] == 'sonido') assert.ok(k.dichos.has(L[q[0]]), q[0]); k.pasa(35); assert.ok(!k.dichos.has(L['cine.seventh_night.five_thirty.s_bird']))
+  })
+  test('se ainda falta carregar, o prólogo espera com o painel à vista, e não mais de 12 segundos', () => {
+    for (const falta of [4, 60]) { const k = listo(); k.c.__s = []; k.v('{ const o = cbToca; cbToca = (a, b, c) => { __s.push(a); o(a, b, c) } }'); escoge(k); atePrologo(k); const F = k.v('CINED'), fila = F.fila; F.fila = { length: 1, forEach() {}, push(x) { fila.push(x) }, shift: () => fila.shift() }; const lee = k.G.cineCarga; k.G.cineCarga = () => false
+      k.pasa(19.6); let n = 0, blk = new Set(); while (!k.v('CPRO').sigue && n < 400) { n++; k.pasa(.05); const e = k.v('cpEstado')(); assert.ok(e.fundido > .99); blk.add(e.textos.map(q => q.c.s).join()); if (n == falta * 20) F.fila = [] }
+      assert.ok(Math.abs(n / 20 - Math.min(falta, 11.8)) < .4, falta + ': ' + n / 20); assert.ok(blk.size >= 2, 'o cursor pisca'); assert.equal(k.c.__s.filter(x => x == 'thursday_2').length, 1); F.fila = fila; k.G.cineCarga = lee }
+  })
+  test('o que está escrito cabe na tela do painel em qualquer idioma, com o nome mais comprido e em telas largas ou quadradas', () => {
+    for (const l of ['en_us', 'es_es', 'pt_br']) for (const [w, h] of [[1920, 1080], [1024, 768], [2560, 1080]]) { const k = listo(l), rt = k.cl.getMainRenderTarget(); k.cl.getMainRenderTarget = () => ({ ...rt, width: w, height: h }); k.cl.player.getGameProfile = () => ({ getName: () => 'WWWWWWWWWWWWWWWW' }); escoge(k); atePrologo(k)
+      const C = k.v('CPRO'); C.t0 = k.v('cTempo')() - 19.3; const e = k.v('cpEstado')(), larg = Math.max(...e.textos.map(q => k.v('cineLargo')(q.c) * q.esc)), fundo = Math.max(...e.textos.map(q => (q.y + 9) * q.esc)); assert.ok(larg <= .505 && fundo <= .25, [l, w, larg, fundo].join())
+      for (const p of [C.TELA, C.LUZ, [C.TELA[0] + larg, C.TELA[1] - fundo, C.TELA[2]]]) { const q = k.v('cpEn')(e, p, w, h); assert.ok(q[0] > 0 && q[0] < w && q[1] > 0 && q[1] < h, [l, w, h, p, q].join(' ')) } }
+  })
+  test('um ano antes o painel não tem o papel com as semanas nem o microfone da June, e não falta mais nada', () => {
+    const v = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/panel.json', 'utf8')).v, k = cliente(), o = k.v('cpSin')(v), B = k.v('CPRO_FORA'), caras = q => { const r = []; for (let i = 0; i < q.length; i += 32) r.push([0, 8, 16, 24].map(j => q.slice(i + j, i + j + 3))); return r }
+    const dentro = c => B.some(b => c.every(p => p.every((n, i) => n >= b[i] && n <= b[i + 3]))), a = caras(v), d = caras(o); assert.equal(d.filter(dentro).length, 0); assert.equal(d.length, a.filter(c => !dentro(c)).length); assert.ok(a.length > d.length && a.length - d.length < 40, a.length + ' -> ' + d.length)
+  })
+  test('REGRESSÃO: durante a cena não aparece nenhum aviso de conquista; saem depois, com o jogo de volta', () => {
+    const k = listo(); assert.deepEqual(k.toasts, ['-'], 'o que já estava à vista sai'); k.G.CINE.avisos.push('conquista'); escoge(k); k.pasa(20); assert.deepEqual(k.toasts, ['-']); while (k.G.CINE.activa) k.pasa(.05); k.pasa(1); assert.deepEqual(k.toasts, ['-'], 'cedo demais'); k.pasa(1); assert.deepEqual(k.toasts, ['-', 'conquista']); assert.equal(k.G.CINE.avisos.length, 0); assert.deepEqual(k.errores, [])
+    // no motor o aviso é cancelado e guardado só enquanto há cena
+    const ev = {}, m = carrega('startup_scripts/cine_motor.js', { global: {}, Platform: { isClientEnvironment: () => true }, ForgeEvents: { onEvent: (n, f) => { ev[n] = f } }, Java: { loadClass: () => new Proxy(function () {}, { get: () => () => ({}) }) }, ForgeModEvents: { onEvent() {} } }).c.global, toca = () => { const e = { c: false, setCanceled(v) { this.c = v }, getToast: () => 'x' }; ev['net.minecraftforge.client.event.ToastAddEvent'](e); return e.c }
+    assert.equal(toca(), false); assert.equal(m.CINE.avisos.length, 0); m.CINE.activa = true; assert.equal(toca(), true); assert.deepEqual([...m.CINE.avisos], ['x'])
   })
   test('o prólogo se pula segurando ESPAÇO, e não com um toque', () => { const k = listo(); escoge(k); k.pasa(10); k.tecla(32); k.pasa(3); assert.equal(k.G.CINE.activa, true); k.G.cineTecla(32, true); k.pasa(4); assert.ok(k.G.cbMide().des > 0, 'quien lo salta también despierta'); assert.equal(k.G.CINE.activa, true, 'la misma pulsación no salta las dos cosas')
     k.G.cineTecla(32, true); k.pasa(3); assert.equal(k.G.CINE.activa, true); k.G.cineTecla(32, false); k.G.cineTecla(32, true); k.pasa(4); assert.equal(k.G.CINE.activa, false); assert.equal(k.mandado.filter(d => d.a == 'elige').length, 1); assert.deepEqual(k.errores, []) })
@@ -561,6 +611,14 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const k = cliente(); k.dato({ a: 'abre', c: 'radio', t: 0, max: 10 }); k.pasa(1.5); k.tecla(69); k.pasa(.3); assert.equal(k.G.CINE.activa, true); k.pasa(.6); k.tecla(69); k.pasa(1.6); assert.equal(k.G.CINE.activa, false)
   })
   describe('Five-Thirty, o despertar', () => {
+    test('a cena se despede de olhos fechados e os abre no mundo; quem pula com eles abertos os fecha primeiro', () => {
+      const tapa = k => k.rect.filter(q => q[4] == -16777216 && q[2] == 640).reduce((s, q) => s + q[3] - q[1], 0)
+      for (const pula of [false, true]) { const k = despierta(); if (pula) { k.pasa(8); k.G.cineTecla(32, true) } while (k.v('CINEA').sai == 0) k.pasa(.05); k.G.cineTecla(32, false); const h = []; while (k.G.CINE.activa) { k.pasa(.05); if (k.G.CINE.activa) h.push(tapa(k)) }
+        const p = h.findIndex(x => x >= 360); assert.ok(p >= 0 && p <= 5, 'fecha em ' + p); assert.ok(h[h.length - 1] < 60, 'termina aberto: ' + h[h.length - 1]); assert.deepEqual(k.errores, []) }
+    })
+    test('se pulou o prólogo e ainda carrega, o preto mostra uma luz que pisca e duas palavras', () => {
+      const k = listo(); escoge(k); k.pasa(10); const lee = k.G.cineCarga; k.G.cineCarga = () => false; k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); k.dichos.clear(); const luz = new Set(); for (let i = 0; i < 60; i++) { k.pasa(.05); k.rect.filter(q => q[2] - q[0] < 20).forEach(q => luz.add(q[4])) } assert.ok(k.dichos.has('One moment...')); assert.ok(luz.size > 2, 'pisca'); k.G.cineCarga = lee; k.pasa(3); assert.ok(k.G.cbMide().des > 1); assert.deepEqual(k.errores, [])
+    })
     const despierta = (o, q) => { const k = listo(o); if (q) k.tecla(256); escoge(k); k.pasa(10); k.G.cineTecla(32, true); k.pasa(1.2); k.G.cineTecla(32, false); assert.ok(k.G.cbMide().des >= 0 && k.G.cbMide().des < 1); return k }
     test('REGRESSÃO: quem espera de pé em Larkin não fica invisível depois da cena, nem se ela foi pulada', () => {
       for (const pula of [false, true]) {
@@ -570,19 +628,19 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
         while (k.G.CINE.activa) k.pasa(.05); k.pasa(1); poe(); assert.equal(pie.dpTapa(k.ahora), false, 'depois da cena'); assert.deepEqual(k.errores, [])
       }
     })
-    test('diz todos os textos nos três idiomas e nenhum passa rápido demais', () => { for (const l of ['en_us', 'es_es', 'pt_br']) { const k = despierta(l), F = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/five_thirty_textos.json', 'utf8')), L = JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8')); k.pasa(29.5)
+    test('diz todos os textos nos três idiomas e nenhum passa rápido demais', () => { for (const l of ['en_us', 'es_es', 'pt_br']) { const k = despierta(l), F = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/five_thirty_textos.json', 'utf8')), L = JSON.parse(fs.readFileSync(P + 'assets/apocalypse_cine/lang/' + l + '.json', 'utf8')); k.pasa(32)
       const d = [...k.dichos].join('|'); for (const [c, tipo, a, b] of F) { assert.ok(d.includes(L[c].split('%s')[0].split(': ').pop().split(' ')[0]), l + ' ' + c); if (tipo != 'saltar') assert.ok(L[c].length / (b - a) <= 17, l + ' ' + c) } assert.deepEqual(k.errores, []) } })
-    test('abre e fecha os olhos: preto no começo e no fim, nada tapado no meio', () => { const k = despierta(), tapa = () => k.rect.filter(q => q[4] == -16777216 && q[2] == 640).reduce((s, q) => s + q[3] - q[1], 0) >= 360; k.v('CDES').t0 = k.v('cTempo')(); k.rect = []; k.v('cPinta')(k.g); assert.ok(tapa()); let v = 0; for (let i = 0; i < 24; i++) { k.pasa(1); if (k.G.cbMide().des > 5 && !tapa()) v++ } assert.ok(v > 15); while (k.G.cbMide().des < 30.1) k.pasa(.05); assert.ok(tapa()) })
-    test('ao terminar devolve o controle e Odell explica os que esperam', () => { const k = despierta(); k.pasa(36); assert.equal(k.G.CINE.activa, false); assert.equal(k.cl.screen, null); assert.equal(k.mandado.filter(d => d.a == 'fim').length, 1); assert.ok(k.dichos.has(">ODELL: Don't mind them. They're waiting.")) })
-    test('a câmera não entra na June nem passa do chão, e a versão parada não a move entre planos', () => { const k = despierta(), E = k.v('cdEstado'), O = k.v('CDES').O, D = k.v('CDES'); for (let t = 0; t < 30.3; t += .05) { D.t0 = k.v('cTempo')() - t; const e = E(); assert.ok(Math.hypot(e.cam[0] - O[0], e.cam[2] - O[2] + 1.55) > .75 && e.cam[1] > .5, 't=' + t) }
-      const q = despierta('en_us', true), Q = q.v('CDES'), P2 = new Set(); for (let t = 0; t < 30.3; t += .05) { Q.t0 = q.v('cTempo')() - t; P2.add(q.v('cdEstado')().mira.map(n => n.toFixed(3)).join()) } assert.ok(P2.size <= Q.CAM.length) })
+    test('abre e fecha os olhos: preto no começo e no fim, nada tapado no meio', () => { const k = despierta(), tapa = () => k.rect.filter(q => q[4] == -16777216 && q[2] == 640).reduce((s, q) => s + q[3] - q[1], 0) >= 360; k.v('CDES').t0 = k.v('cTempo')(); k.rect = []; k.v('cPinta')(k.g); assert.ok(tapa()); let v = 0; for (let i = 0; i < 24; i++) { k.pasa(1); if (k.G.cbMide().des > 5 && !tapa()) v++ } assert.ok(v > 15); while (k.G.cbMide().des < 30) k.pasa(.05); while (k.G.cbMide().des < 32.6) { k.pasa(.05); assert.ok(tapa()) } })
+    test('ao terminar devolve o controle e Odell explica os que esperam', () => { const k = despierta(); k.pasa(39); assert.equal(k.G.CINE.activa, false); assert.equal(k.cl.screen, null); assert.equal(k.mandado.filter(d => d.a == 'fim').length, 1); assert.ok(k.dichos.has(">ODELL: Don't mind them. They're waiting.")) })
+    test('a câmera não entra na June nem passa do chão, e a versão parada não a move entre planos', () => { const k = despierta(), E = k.v('cdEstado'), O = k.v('CDES').O, D = k.v('CDES'); for (let t = 0; t < 32.8; t += .05) { D.t0 = k.v('cTempo')() - t; const e = E(); assert.ok(Math.hypot(e.cam[0] - O[0], e.cam[2] - O[2] + 1.55) > .75 && e.cam[1] > .5, 't=' + t) }
+      const q = despierta('en_us', true), Q = q.v('CDES'), P2 = new Set(); for (let t = 0; t < 32.8; t += .05) { Q.t0 = q.v('cTempo')() - t; P2.add(q.v('cdEstado')().mira.map(n => n.toFixed(3)).join()) } assert.ok(P2.size <= Q.CAM.length) })
     test('REGRESSÃO: ao abrir os olhos se vê o céu e June, não o próprio abrigo (a câmera nascia dentro do peito: 5 segundos de preto)', () => {
       const ap = require('./apoio_onibus.js')(P, { BUSG: { ids: ['june', 'abrigo'] }, busDura: () => 1, busEstado() {} }, [[1, 1], [1, 1], [1, 1], [1, 1]]), k = despierta(), D = k.v('CDES'), O = D.O
       for (const tarde of [false, true]) { k.v('CBUS').tarde = tarde; for (let t = 0; t < 12; t += .25) { D.t0 = k.v('cTempo')() - t; const e = k.v('cdEstado')(); e.gente = (tarde ? D.TARDE.GENTE : D.GENTE).map(q => ({ id: q[0], p: [O[0] + q[1], O[1], O[2] + q[2]], giro: q[3], clip: q[4], t })); const r = ap.tapa(e); assert.ok(r[0] < .15, `${r[1]} tapa ${Math.round(r[0] * 100)} % aos ${t} s`) } }
     })
     test('os que esperam não se sobrepõem com June, Odell nem entre si', () => { const k = cliente(), D = k.v('CDES'), p = k.v('cdFilas')().map(f => [f[0], f[1]]).concat(D.GENTE.map(q => [q[1], q[2]])); p.forEach((a, i) => p.slice(i + 1).forEach(b => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) > .9, a + ' / ' + b))) })
   })
-  test('som: o motor arranca uma vez, para ao escolher e nada fica tocando', () => { const k = listo(); k.pasa(20); const a = k.suena.length; escoge(k); assert.equal(k.suena.length - a, 6, 'papel ao abrir e em cada ponto, o motor para, carimbo e freada'); k.suena.splice(a, 3); k.pasa(90); const n = k.suena.filter(x => x[0] != '-').length, c = k.suena.filter(x => x[0] == '-').length; assert.equal(n, 6, k.suena.join()); assert.equal(c, 5) })
+  test('som: o motor arranca uma vez, para ao escolher e nada fica tocando', () => { const k = listo(); k.pasa(20); const a = k.suena.length; escoge(k); assert.equal(k.suena.length - a, 6, 'papel ao abrir e em cada ponto, o motor para, carimbo e freada'); k.suena.splice(a, 3); k.c.__s = []; k.v('{ const o = cbToca; cbToca = (a, b, c) => { __s.push(a); o(a, b, c) } }'); k.pasa(90); assert.deepEqual([...k.c.__s], ['thursday_1', 'thursday_2', 'five_thirty_1', 'five_thirty_2']); const n = k.suena.filter(x => x[0] != '-').length, c = k.suena.filter(x => x[0] == '-').length; assert.equal(n, 8, k.suena.join()); assert.equal(c, 6) })
   test('sem shader o motor também toca: arranca depois de pausar o mundo', () => { const k = cliente(); k.G.CINE.cabina = null; k.dato({ a: 'abre', c: 'bus', t: 0, max: 10 }); k.pasa(2); assert.equal(k.suena[0], '-pausa'); assert.ok(k.suena.length >= 2) })
   test('os botões respondem ao clique', () => { const k = listo(), z = k.v('CBUS').zonas[2]; const e = k.v('CBUS').z; assert.ok(e > 1.2); k.G.cineClic((z.x + 5) * e, (z.y + 5) * e); k.pasa(6); assert.equal(k.G.cbMide().a, 1) })
 })
@@ -795,6 +853,11 @@ test('as pessoas de pé são seis corpos de caixas, da altura do jogador, e toda
 })
 
 
+test('os sons do prólogo e da despedida existem e duram o que a cena pode chegar a durar', () => {
+  const S = JSON.parse(fs.readFileSync(P + 'assets/kubejs/sounds.json', 'utf8')), dur = n => { const b = fs.readFileSync(P + 'assets/kubejs/sounds/cine/' + n + '.ogg'), i = b.lastIndexOf('OggS'), h = b.indexOf('\x01vorbis', 0, 'latin1'); assert.ok(S['cine.' + n], n); return Number(b.readBigInt64LE(i + 6)) / b.readUInt32LE(h + 12) }
+  const js = f => fs.readFileSync(P + 'client_scripts/' + f + '.js', 'utf8'), num = (t, k) => Number(new RegExp('\\b' + k + ': ([0-9.]+)').exec(t)[1]), p = js('cine_prologo'), d = js('cine_despertar')
+  assert.ok(dur('thursday_1') >= num(p, 'ESPERA') + num(p, 'TOPE') - .1, 'a espera fica muda'); assert.ok(dur('thursday_2') >= num(p, 'DUR') - num(p, 'ESPERA')); assert.ok(dur('five_thirty_2') >= num(d, 'DUR') - num(d, 'SE_VAN') - .3)
+})
 test('nenhum som passa de -1 dBTP', { skip: !fs.existsSync(FFMPEG) && 'no hay ffmpeg' }, () => {
   const d = path.join(P, 'assets/kubejs/sounds/cine')
   const altos = fs.readdirSync(d).filter(f => f.endsWith('.ogg')).map(f => [f, Number(/Peak:\s+(-?[\d.]+)/.exec(require('node:child_process').spawnSync(FFMPEG, ['-hide_banner', '-i', path.join(d, f), '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr)[1])])
