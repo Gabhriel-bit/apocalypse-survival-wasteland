@@ -226,6 +226,7 @@ function vdPiezas(lv, inf, cr, k, sirveCampo, seco) {                 // una tar
       if (!o) o = vlAnillos(m.busca || 7)
       for (var n = 0; n < 4 && i < o.length; n++, i++) {
         var q = { id: m.id, uso: m.uso, ruina: m.ruina, w: m.w, d: m.d, cx: m.cx + o[i][0], cz: m.cz + o[i][1] }
+        if (q.cx - cr[0] < -8 && q.cx + q.w - cr[0] > -10 && Math.abs(q.cz - cr[1]) < 21) continue      // por ahí sale la vía (vdVia)
         if (k.m.some(e => e[3] == 'suelta' && Math.abs(e[1] - q.cx) < 5 && Math.abs(e[2] - q.cz) < 5)) continue
         if (sirveCampo(q.cx * 16 + q.w * 8, q.cz * 16 + q.d * 8, q.w * 8) && pon(q, (x, z) => vdCampo(lv, inf, x, z) && (!m.sotano || vdSinTren(vdInfo(inf, x, z))))) return true
       }
@@ -853,17 +854,17 @@ function vdCorredor() { var o = [], x, z; for (x = -11; x <= -9; x++) for (z = 1
 function vdVia(C, inf) {
   var k = VD.r.larkin, m, x, va, s0; if (!k || !k.v || k.via === null || k.via === undefined) return
   m = VD.r.lugares.filter(l => l.q == 'mill' && l.f)[0]; m = m ? [m.x, m.z] : VD.r.pueblos.mills; if (!m || !m.length) return; x = (k.c[0] - 9) * 16; s0 = m[1] >= k.c[1] * 16 ? 1 : -1
-  // un edificio fijo a menos de 5 bloques del eje. Las calles por las que pasa una ruta también están en VD.usados, y esas se pueden cruzar
-  var ruta = (VD.g && VD.g.usadas) || {}, tapado = (x0, z0, x1, z1) => {
-    for (var a = Math.floor((Math.min(x0, x1) - 5) / 16); a <= Math.floor((Math.max(x0, x1) + 5) / 16); a++) for (var b = Math.floor((Math.min(z0, z1) - 5) / 16); b <= Math.floor((Math.max(z0, z1) + 5) / 16); b++) if (VD.usados && VD.usados[a + ',' + b] && !ruta[a + ',' + b]) return true
+  // un edificio fijo a menos de 5 bloques del eje, también en el campo: ahí están las casas sueltas de Larkin. Las calles y el campo por donde pasa una ruta (2) también están en VD.usados, y esos se pueden cruzar
+  var ruta = (VD.g && VD.g.usadas) || {}, lote = (VD.g && VD.g.lote) || {}, tapado = (x0, z0, x1, z1) => {
+    for (var a = Math.floor((Math.min(x0, x1) - 5) / 16); a <= Math.floor((Math.max(x0, x1) + 5) / 16); a++) for (var b = Math.floor((Math.min(z0, z1) - 5) / 16); b <= Math.floor((Math.max(z0, z1) + 5) / 16); b++) if (lote[a + ',' + b] || (VD.usados && VD.usados[a + ',' + b] && VD.usados[a + ',' + b] != 2 && !ruta[a + ',' + b])) return true
     return false
   }
-  // primero sin tocar ninguna ciudad, por las dos puntas; si no se puede, cruzando la que está pegada a Larkin
+  // primero sin tocar ninguna ciudad, por las dos puntas; si no se puede, cruzando la que está pegada a Larkin; y si los edificios fijos cierran todo, por el campo sin mirarlos, antes que un mundo sin vía
   va = n => {
-    if (n > 3) { console.warn('[Apocalypse] valle: la vía no encontró paso hasta Vandermark'); return }
+    if (n > 5) { console.warn('[Apocalypse] valle: la vía no encontró paso hasta Vandermark'); return }
     var s = n % 2 ? -s0 : s0
     if (!k.m.some(q => q[3] == 'via' && q[2] == k.c[1] + (s > 0 ? 9 : -11))) { va(n + 1); return }
-    vlViaP(C, VD.g, [x, s > 0 ? (k.c[1] + 12) * 16 - 10 : (k.c[1] - 11) * 16 + 9], [x, s > 0 ? (k.c[1] + 17) * 16 : (k.c[1] - 16) * 16 - 1], s, m, VD.r.caminos, p => { if (!p) { va(n + 1); return } VD.r.via = { via: 1, s: s, p: p }; vdViaCiudad(C, inf) }, n > 1 ? tapado : null, n > 1)
+    vlViaP(C, VD.g, [x, s > 0 ? (k.c[1] + 12) * 16 - 10 : (k.c[1] - 11) * 16 + 9], [x, s > 0 ? (k.c[1] + 17) * 16 : (k.c[1] - 16) * 16 - 1], s, m, VD.r.caminos, p => { if (!p) { va(n + 1); return } VD.r.via = { via: 1, s: s, p: p }; vdViaCiudad(C, inf) }, n > 3 ? null : tapado, n == 2 || n == 3)
   }
   va(0)
 }

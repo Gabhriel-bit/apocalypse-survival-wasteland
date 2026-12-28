@@ -24,3 +24,12 @@ test('no vale: com a cidade colada nas duas saídas a via existe, reserva os qua
   const ruas = [...q.fundadas.values()].find(f => /larkin/.test(JSON.stringify(f.a[4]) + f.a.join())).a[6]; for (const c of v.calles) as.ok([...ruas].some(r => { const a = r.a || [r.x, r.z]; return a[0] == c[0] - K[0] && a[1] == c[1] - K[1] }), 'Lost Cities não sabe do quarteirão ' + c)
   const ys = JSON.parse(q.v('JSON.stringify(vvAlturas(vvCeldas(VD.r.via.p), VD.r.via.h, vrCruces(vvCeldas(VD.r.via.p))))')); for (let i = 1; i < ys.length; i++) as.ok(Math.abs(ys[i] - ys[i - 1]) <= 1)
 })
+test('no campo: a via desvia da casa solta de Larkin que ficou no caminho', () => {
+  const eixo = q => JSON.parse(q.v('JSON.stringify(vvCeldas(VD.r.via.p))')).slice(96), pisa = (q, m) => eixo(q).some(c => c[0] + 5 >= m[1] * 16 && c[0] - 5 < (m[1] + m[5]) * 16 && c[1] + 5 >= m[2] * 16 && c[1] - 5 < (m[2] + m[6]) * 16)
+  // um terreno do trajeto a uns 20 chunks da saída: ali vai uma casa, e o mundo nasce de novo com ela
+  const c = eixo(livre)[200], casa = { x: Math.floor(c[0] / 16) - K[0], z: Math.floor(c[1] / 16) - K[1], w: 2, d: 2, id: 'apocalypse:pueblo_suelta_1_1', ruina: 1, busca: 0 }
+  const q = mundo({ ciudad: cidade.concat('global.CIUDAD_SUELTAS = [' + JSON.stringify(casa) + ']') }), m = JSON.parse(q.v("JSON.stringify(VD.r.larkin.m.filter(e => e[3] == 'suelta'))"))
+  as.equal(m.length, 1); as.ok(pisa(livre, m[0]), 'a casa não ficou no caminho'); as.ok(q.v('!!VD.r.via'), 'sem via'); as.ok(!pisa(q, m[0]), 'a via passa por cima da casa')
+  as.ok(eixo(q).length < eixo(livre).length + 500, 'volta longa: ' + eixo(q).length + ' em vez de ' + eixo(livre).length)      // uma estrada no campo não é obstáculo
+  for (const e of JSON.parse(livre.v('JSON.stringify(VD.r.larkin.m)'))) as.ok(!pisa(livre, e), 'a via pisa ' + e[0])
+})

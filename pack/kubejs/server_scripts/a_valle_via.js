@@ -21,7 +21,7 @@ function vlViaP(C, g, punta, a, s, meta, cam, fin, tapado, cruza) {
       for (t = 0; t < 4; t++) {
         if ((t ^ 1) == d) continue                                 // un tren no da la vuelta en el lugar
         var I = i + D[t][0], J = j + D[t][1], e, w, k, ci; if (I < i0 || I > i1 || J < j0 || J > j1) continue
-        e = en(I, J); ci = g.ciudad[e] || g.ciudad[vlIndice(g, (X(i) + X(I)) / 2, (Z(j) + Z(J)) / 2)]; if ((ci && !cruza) || (tapado && tapado(X(i), Z(j), X(I), Z(J)))) continue
+        e = en(I, J); ci = g.ciudad[e] || g.ciudad[vlIndice(g, (X(i) + X(I)) / 2, (Z(j) + Z(J)) / 2)]; if ((ci && !cruza) || (tapado && (tapado(X(i), Z(j), X(I), Z(J)) || (t != d && tapado(X(i) - D[d][0] * VV_CORTE, Z(j) - D[d][1] * VV_CORTE, X(i) + D[t][0] * VV_CORTE, Z(j) + D[t][1] * VV_CORTE))))) continue      // en la curva, todo el cuadro que corta
         w = G[c] + 1 + (ci ? VV_CIUDAD : 0) + (g.agua[e] ? 5 : 0) + (ruta[I + ',' + J] ? 1.2 : 0) + (t != d ? 3 : 0) + Math.abs(g.alto[e] - g.alto[en(i, j)]) * 0.15; k = clave(I, J, t)
         if (!ya[k] && (G[k] === undefined || w < G[k])) { G[k] = w; de[k] = [i, j, d]; mete([w + falta(I, J), I, J, t]) }
       }
