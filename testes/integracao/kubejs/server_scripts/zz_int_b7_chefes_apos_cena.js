@@ -28,7 +28,8 @@ intSuite('chefes_apos_cena', c => {
     c.ok('nasceram zumbis', conta.a[0] > 1000, conta.a[0]); c.igual('nenhum chefe na espera', conta.a[1], 0); c.igual('nenhum minichefe na espera', conta.a[2], 0)
     CHE.ate = Number(L.getLevelData().getGameTime())
   }])
-  passos.push([20, () => { c.igual('as regras voltam todas', Number(CHE_REGRAS.size()), c.v.regras) }])
+  // entre um chefe e outro o Apotheosis espera 3600 ticks, e as suítes de antes também fazem nascer chefes
+  passos.push([3620, () => { c.igual('as regras voltam todas', Number(CHE_REGRAS.size()), c.v.regras) }])
   leva('d')
   passos.push([1, () => {
     console.info('[CHEFES] depois: ' + conta.d.join(' / '))
