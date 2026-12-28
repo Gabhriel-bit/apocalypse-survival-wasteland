@@ -248,6 +248,7 @@ ServerEvents.recipes(event => {
   event.shaped('2x ' + DD + 'wiremesh_2', ['AAA', 'R R'], { R: 'minecraft:iron_bars', A: 'createaddition:iron_wire' }).id(R + 'malla')
   event.shapeless(DD + 'wiremesh_3', [DD + 'wiremesh_2']).id(R + 'malla_baja')
   event.shapeless(DD + 'cornerwiremesh', [DD + 'wiremesh_2', DD + 'wiremesh_2']).id(R + 'malla_esquina')
-  event.shaped('2x ' + DD + 'woodenpallets', ['TTT', 'P P'], { T: '#minecraft:wooden_slabs', P: 'minecraft:stick' }).id(R + 'pale')
+  // desarmarlo devuelve hasta 4 tablones o 4 pepitas (3 y una de premio del oficio): cuesta eso, para que hacerlo y desarmarlo nunca dé ganancia
+  event.shaped(DD + 'woodenpallets', ['NTN', 'T T', 'NTN'], { T: '#minecraft:planks', N: 'minecraft:iron_nugget' }).id(R + 'pale')
   event.shaped('apocalypse:door_bar', ['H H', 'TTT'], { H: 'minecraft:iron_ingot', T: '#minecraft:planks' }).id(R + 'tranca')
 })

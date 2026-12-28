@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/worn/paper_a"},"children":{"a0":{"parent":"doomsday_decoration:block/wastepaper_1","textures":{"all":"apocalypse:block/worn/paper_a","particle":"apocalypse:block/worn/paper_a","0":"apocalypse:block/worn/paper_a"}}}}

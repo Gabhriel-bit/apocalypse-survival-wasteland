@@ -54,6 +54,17 @@ function rstJade() {      // uma vez por instalação: tira o nome do mod em azu
 // gente de pé da história (historia_de_pie.js): por baixo é um suporte de armadura sem nome, e a etiqueta mostrava o desenho dele
 function rstDePe(e) { var s = e != null && e.hasCustomName && e.hasCustomName() ? e.getCustomName().getStyle().getInsertion() : null; return s != null && String(s).indexOf('de_pie:') == 0 }
 
+// Carros e móveis grandes: quase todo o desenho é tocado por celas invisíveis do mod, e a etiqueta dizia "Vehicle" até num suporte de armas ou num corpo.
+// Passa a mostrar o bloco dono da cela, com o nome dele. null = não é uma cela ou não tem dono
+function rstDono(R, alvo) {
+  var p, l, o
+  if (alvo == null || !alvo.getBlockState) return null
+  p = alvo.getPosition(); l = alvo.getLevel()
+  if (String(l.getBlock(p.getX(), p.getY(), p.getZ()).id) != 'doomsday_decoration:vehicle_collision') return null
+  o = Java.loadClass('com.raiiiden.doomsday_decoration.block.CollisionHelpers').pickOwner(l, p, alvo.getPlayer())
+  return o == null ? null : R.blockAccessor().blockState(l.getBlockState(o)).hit(alvo.getHitResult().withPosition(o)).build()
+}
+
 function rstEtiqueta() {      // baú de saque ainda fechado: o Jade avisa "Inventory isn't generated", que não diz nada ao jogador. Sai só essa linha
   var R, I
   RST.etiqueta = true
@@ -62,6 +73,7 @@ function rstEtiqueta() {      // baú de saque ainda fechado: o Jade avisa "Inve
   R.addTooltipCollectedCallback(0, (caixa, alvo) => { if (global.HUD_DETALHES && alvo.getServerData().getBoolean('Loot')) caixa.remove(I) })
   R.addRayTraceCallback(0, (mira, alvo, original) => {
     try { if (global.HUD_DETALHES && alvo != null && rstDePe(alvo.getTarget())) return null } catch (e) { rstErro('standing people', e) }
+    if (!RST.semDono) try { return rstDono(R, alvo) || alvo } catch (e) { RST.semDono = true; console.error('[Apocalypse] nome dos móveis grandes: ' + e) }
     return alvo
   })
   R.tooltipCollectedCallback.sort(); R.rayTraceCallback.sort()      // o Jade fecha as listas ao carregar: sem isto o que entra depois não vale
