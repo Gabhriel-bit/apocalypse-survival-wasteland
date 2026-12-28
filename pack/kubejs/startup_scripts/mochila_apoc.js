@@ -54,8 +54,8 @@ function mocUsa(s) {
 
 function mocAvisos(d) {
   var a = {}
-  if (d.dia > 0 && d.dia % 7 == 0) a.horda = d.hora < 9000 ? 2 : 3
-  else if (d.dia % 7 == 6) a.horda = 1
+  if (d.horda == 0) a.horda = d.hora < 9000 ? 2 : 3       // dias até a próxima, contados pelo servidor (horda_aviso.js)
+  else if (d.horda == 1) a.horda = 1
   if (d.temp == 'COLD') a.frio = 1
   if (d.temp == 'FROSTBITE') a.frio = 3
   if (d.temp == 'HOT') a.calor = 1
@@ -74,7 +74,7 @@ function mocFrase(nome, nivel) {
 
 function mocLe(mc, J) {
   var p = mc.player, t = Number(mc.level.getDayTime()), b
-  var d = { dia: Math.floor(t / 24000), hora: t % 24000, temp: 'NORMAL', ferida: 0, ar: Number(p.getAirSupply()) / Math.max(1, Number(p.getMaxAirSupply())) }
+  var d = { horda: Number(global.HORDA_DIAS), hora: t % 24000, temp: 'NORMAL', ferida: 0, ar: Number(p.getAirSupply()) / Math.max(1, Number(p.getMaxAirSupply())) }
   if (J.lso != null) {
     d.temp = String(J.lso.getTempCapability(p).getTemperatureEnum().name())
     b = J.lso.getBodyDamageCapability(p)
@@ -92,7 +92,7 @@ function mocTipo(id) {
 
 function mocTick() {
   var J = mocJ(), mc = J.mc, a, agora, lista, i, n, f
-  if (mc.player == null || mc.level == null) { MOC.est = null; MOC.nivel = {}; MOC.tela = null; return }
+  if (mc.player == null || mc.level == null) { MOC.est = null; MOC.nivel = {}; MOC.tela = null; global.HORDA_DIAS = -1; return }
   MOC.tick++
   if (MOC.tick % 20 == 1) MOC.tipo = mocTipo(global.cintoCostas ? String(global.cintoCostas(mc.player)) : '')
   if (MOC.est != null && MOC.tick % 5 != 0) return
@@ -100,7 +100,7 @@ function mocTick() {
   for (i = 0; i < MOC_AVISOS.length; i++) {
     n = MOC_AVISOS[i]
     if (!a[n]) { delete MOC.nivel[n]; continue }
-    if (!MOC.nivel[n] || a[n] > MOC.nivel[n]) MOC.desde[n] = agora
+    if (!MOC.nivel[n] || a[n] > MOC.nivel[n] || (n == 'horda' && a[n] != MOC.nivel[n])) MOC.desde[n] = agora      // a horda que passa para a noite seguinte volta a dizer o texto
     MOC.nivel[n] = a[n]
     f = mocFrase(n, a[n])
     lista.push({ n: n, i: i, v: a[n], t: J.C.translatable('hud.apocalypse.' + f[0]), s: J.C.translatable('hud.apocalypse.' + f[1]) })
