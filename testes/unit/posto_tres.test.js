@@ -43,3 +43,12 @@ test('o papel sai só na guarita do posto 3, uma vez, e nunca em outra dimensão
   for (const [x, z] of [[101, 108], [901, 108], [51, 2008], [-700, 420]]) as.equal(pede(x, z), null, x + ' ' + z)
   as.equal(pede(-692, 400, 'minecraft:the_nether'), null); as.equal(pede(-692, 400), 'checkpoint'); as.ok(dados.checkpoint); as.equal(pede(-692, 400), null); as.equal(c.global.NOTAS.avisou, false)
 })
+test('num mundo com represa, o posto 3 e a represa dão cada um o seu papel', () => {
+  const nada = { 'mcjty.lostcities.LostCities': { lostCitiesImp: { getLostInfo: () => ({ getChunkInfo: () => ({ getMultiBuildingInfo: () => null }) }) } } }
+  const c = carrega(['server_scripts/notas_datos.js', 'server_scripts/notas_lugares.js'], { java: nada, globais: { VD: { r: { sobre: { controles: [[100, 100, 1, 0], [900, 100, 1, 0], [-700, 400, 0, 1], [50, 2000, 1, 0]] }, represa: [3008, 320, 1] } }, Platform: { isLoaded: () => true } } })
+  const dados = c.roda('var DADOS = {}; notaGuarda = () => ({ contains: k => k in DADOS, putString: (k, v) => { DADOS[k] = v } }); notaLivro = k => k; var regGuarda = () => ({ contains: () => false }), regChave = (l, x, y, z) => [x, y, z].join(); DADOS')
+  c.global.REGISTRO = { TIPO: {} }
+  const pede = (x, z, dim) => c.global.notaDoLugar({ getServer: () => ({}), getDimension: () => dim || 'minecraft:overworld', getBlock: () => ({ id: 'minecraft:air' }) }, x, 71, z, null)
+  const [k, x0, z0, x1, z1] = c.global.NOTAS_SITIO.cutler_represa[0], w = c.roda(`notaGira(1, ${(x0 + x1) >> 1}, ${(z0 + z1) >> 1})`)
+  as.equal(pede(-692, 400), 'checkpoint'); as.equal(pede(3008 + w[0], 320 + w[1]), k); as.equal(pede(500, 500), null); as.equal(c.global.NOTAS.avisou, false)
+})

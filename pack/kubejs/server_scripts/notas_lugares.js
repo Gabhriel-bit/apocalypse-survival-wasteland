@@ -72,7 +72,7 @@ function notaPosto(level, x, z) {
 // o livro do lugar deste móvel, ou null. Um erro aqui nunca corta o saque
 global.notaDoLugar = function (level, x, y, z, quem) {
   try {
-    var o = notaPredio(level, x, z) || notaRepresa(level) || notaPosto(level, x, z)
+    var o = notaPredio(level, x, z) || notaPosto(level, x, z) || notaRepresa(level)     // a represa não olha a posição, só os lotes: tem de ser a última
     if (o == null) return null
     var server = level.getServer(), g = notaGuarda(server), d = regGuarda(server), onde = String(level.getDimension()) + '|' + o.x + ',' + o.z + '|', aqui = notaDesgira(o.giro, x - o.x, z - o.z)
     var chave = notaEscolhe(o.lotes, aqui[0], y - o.y, aqui[1], k => g.contains(k),
