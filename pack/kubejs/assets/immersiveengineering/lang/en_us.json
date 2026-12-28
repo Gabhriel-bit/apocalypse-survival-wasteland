@@ -12,5 +12,8 @@
  "block.immersiveengineering.herbicide_fluid_block": "Herbicide",
  "block.immersiveengineering.phenolic_resin_fluid_block": "Phenolic Resin",
  "block.immersiveengineering.plantoil_fluid_block": "Plant Oil",
- "block.immersiveengineering.redstone_acid_fluid_block": "Redstone Acid"
+ "block.immersiveengineering.redstone_acid_fluid_block": "Redstone Acid",
+ "entity.immersiveengineering.explosive": "Explosive Charge",
+ "entity.immersiveengineering.fluorescent_tube": "Fluorescent Tube",
+ "entity.immersiveengineering.skyline_hook": "Engineer's Skyhook"
 }
