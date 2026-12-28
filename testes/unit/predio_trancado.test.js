@@ -14,7 +14,7 @@ function predio(o = {}) {
     'net.minecraft.world.level.ClipContext': class { constructor(de, ate) { this.de = de; this.ate = ate } },
     'net.minecraft.world.level.block.ChestBlock': { isChestBlockedAt: () => !!o.tampado },
     'noobanidus.mods.lootr.api.blockentity.ILootBlockEntity': Bau,
-    'mcjty.lostsouls.setup.ModSetup': { lostCities: { getLostInfo: () => ({ getChunkInfo: (x, z) => ({ getBuildingType: () => 'tipo' in o ? o.tipo : x >= 0 && x < 3 && z >= 0 && z < 3 ? 'apocalypse:hotel_' + x + '_' + z : null }) }) } },
+    'mcjty.lostsouls.setup.ModSetup': { lostCities: { getLostInfo: () => ({ getChunkInfo: (x, z) => ({ getBuildingType: () => 'tipo' in o ? o.tipo : x >= 0 && x < 3 && z >= 0 && z < 3 ? 'apocalypse:hotel_' + x + '_' + z : null, getMultiBuildingInfo: () => o.solto ? null : { offsetX: () => x, offsetZ: () => z } }) }) } },
     'mcjty.lostsouls.setup.Config': { getExcludedBuildings: () => ({ contains: t => t == o.fora }), getDefaultSettings: () => ({ getMobs: () => 'lista' }) },
     'mcjty.lostsouls.varia.Tools': { getRandomFromList: (r, l) => { assert.equal(l, 'lista'); return 'minecraft:husk' } },
     'mcjty.lostsouls.data.LostSoulData': { getSoulData: () => { if (o.quebra) throw 'mudou'; return { isHaunted: () => o.infestado !== false, getTotalMobs: () => 34, getNumberKilled: () => o.mortos || 0 } } }
@@ -43,11 +43,12 @@ test('um baú comum acorda 2 e um com armas 4, a 8 a 16 blocos, no prédio, fora
     const r = predio(MUROS), l = r.clica('apocalypse:chests/' + t); assert.deepEqual(r.erros, []); assert.equal(l.length, n, t)
     for (const e of l) {
       const d = Math.hypot(e.x - 24.5, e.z - 24.5); assert.ok(d > 7 && d < 17, String(d)); assert.ok(e.x > 0 && e.x < 48 && e.z > 0 && e.z < 48); assert.ok(e.x < 18 || e.x > 31, 'à vista')
-      assert.equal(e.y, 64); assert.equal(e.alvo, r.pes); assert.deepEqual(e.tags, ['_ls_/minecraft:overworld/1/1'])
+      assert.equal(e.y, 64); assert.equal(e.alvo, r.pes); assert.deepEqual(e.tags, ['_ls_/minecraft:overworld/0/0'], 'o primeiro chunk do prédio, como o mod')
     }
     assert.equal(r.sons.length, 1); assert.deepEqual(r.ditos, ['§eThe noise woke the infected. Left in the building: 34'])
   }
 })
+test('num prédio de um chunk só a etiqueta é a dele', () => { for (const e of predio({ ...MUROS, solto: true }).clica()) assert.deepEqual(e.tags, ['_ls_/minecraft:overworld/1/1']) })
 test('os do prédio que já estão perto contam primeiro; os de fora do Lost Souls não', () => {
   assert.equal(predio({ ...MUROS, perto: [[20, 20, true]] }).clica().length, 1); assert.equal(predio({ ...MUROS, perto: [[20, 20, true], [22, 20, true]] }).clica().length, 0)
   assert.equal(predio({ ...MUROS, perto: [[20, 20, false]] }).clica().length, 2); assert.equal(predio({ ...MUROS, perto: [[60, 20, true]] }).clica().length, 2)

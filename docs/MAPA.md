@@ -126,7 +126,8 @@ O papel do jogador só mostra o que existe. O que o próprio jogo espalha (pris�
 Apocalypse) é lido do mundo antes de ser impresso, em `valle_datos.js` (`VD_SUELTAS`).
 
 O papel muda quando alguém que leva uma folha vê a mudança de perto (`mapa_cambios.js`): ponte cortada, prédio ou posto caído, zona limpa
-(20 mortos e um minuto de calma; vence em três dias) e a própria cama. A história anota gente que se mudou com
+(20 mortos e um minuto de calma; vence em três dias), prédio infestado
+que já ficou limpo e a própria cama. A história anota gente que se mudou com
 `global.mapaAnota(jogador, 'moved', x, z)`.
 
 Os achados de estrada têm o lugar decidido em `a_valle_hallazgos.js`, junto com o resto do vale: sempre os mesmos para um mesmo mundo, um a cada

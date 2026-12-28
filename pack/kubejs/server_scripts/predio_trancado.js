@@ -67,6 +67,11 @@ function ptLote(level, x, z) {
   var t = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(level).getChunkInfo(x >> 4, z >> 4).getBuildingType()
   return t == null ? '' : String(t).replace(/_\d+_\d+$/, '')
 }
+// o primeiro chunk do prédio: é o que o Lost Souls escreve na etiqueta dos seus, e o mapa de papel anota o prédio limpo por ele (mapa_cambios.js)
+function ptRaiz(level, x, z) {
+  var m = Java.loadClass('mcjty.lostsouls.setup.ModSetup').lostCities.getLostInfo(level).getChunkInfo(x >> 4, z >> 4).getMultiBuildingInfo()
+  return m == null ? [x >> 4, z >> 4] : [(x >> 4) - Number(m.offsetX()), (z >> 4) - Number(m.offsetZ())]
+}
 function ptLivre(level, x, y, z) {
   var duro = a => level.getBlockState(new PT_Pos(x, a, z)).blocksMotion()
   return duro(y - 1) && level.getBlockState(new PT_Pos(x, y, z)).isAir() && level.getBlockState(new PT_Pos(x, y + 1, z)).isAir() && Number(level.getHeight(PT_Alto, x, z)) > y + 1
@@ -106,7 +111,7 @@ function ptAcorda(p, c, quantos) {
   for (i = r; i < quantos; i++) {
     var q = ptOnde(level, c, lote, () => Math.random()); if (q == null) break
     var e = level.createEntity(String(Java.loadClass('mcjty.lostsouls.varia.Tools').getRandomFromList(level.getRandom(), mobs))); if (e == null) continue
-    e.setPos(q[0] + 0.5, q[1], q[2] + 0.5); e.addTag('_ls_/' + String(level.getDimension()) + '/' + (c[0] >> 4) + '/' + (c[2] >> 4))
+    e.setPos(q[0] + 0.5, q[1], q[2] + 0.5); e.addTag('_ls_/' + String(level.getDimension()) + '/' + ptRaiz(level, c[0], c[2]).join('/'))
     e.spawn(); ptChama(e, p); r++
     if (++novos == 1) level.runCommandSilent('playsound minecraft:entity.zombie.ambient hostile @a ' + q[0] + ' ' + q[1] + ' ' + q[2] + ' 1.2 0.8')
   }
