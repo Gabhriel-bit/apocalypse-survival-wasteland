@@ -27,6 +27,16 @@ test('não toca no que é do desenho, nem na árvore vizinha, nem nas folhas pos
   const fica = { [chave(X + 5, P, Z + 5)]: 'minecraft:dark_oak_wood', [chave(X + 6, P, Z + 5)]: 'minecraft:stripped_oak_log[axis=y]', [chave(X + 7, P, Z + 5)]: 'apocalypse:dead_tree_1_1', [chave(X + 8, P, Z + 5)]: 'minecraft:azalea_leaves[distance=7,persistent=true]', ...arvore(X - 12, Z + 5, 'oak') }
   const w = mundo({ ...fica }); as.equal(w.limpa(), true); as.deepEqual(Object.fromEntries(w.m), fica); as.equal(w.puts(), 0)
 })
+// a árvore grande da selva nasce entre dois chunks; a rua ao lado apaga o pé dela, e o que sobra fora do lote ficava no ar
+test('o tronco que passa da beirada sai inteiro, com os galhos em diagonal; a árvore vizinha da mesma madeira fica', () => {
+  const L = 48, log = 'minecraft:jungle_log[axis=y]', viz = arvore(X + 12, Z + L + 5), o = { ...viz }
+  for (let y = 0; y < 24; y++) for (const x of [20, 21]) { o[chave(X + x, P + y, Z + L - 1)] = log; if (y > 8) o[chave(X + x, P + y, Z + L)] = log }
+  o[chave(X + 19, P + 18, Z + L + 1)] = log; o[chave(X + 18, P + 19, Z + L + 2)] = log; o[chave(X + 18, P + 20, Z + L + 2)] = 'minecraft:jungle_leaves[distance=1,persistent=false]'
+  const w = mundo(o); as.equal(w.limpa(), true); as.deepEqual(w.errores, []); as.deepEqual(Object.fromEntries(w.m), viz)
+})
+test('fora do lote só se segue tronco: rocha, bambu e abóbora do vizinho ficam', () => {
+  for (const id of ['mossy_cobblestone', 'bamboo', 'pumpkin']) { const w = mundo({ [chave(X, P, Z + 5)]: 'minecraft:' + id, [chave(X - 1, P, Z + 5)]: 'minecraft:' + id }); w.limpa(); as.deepEqual([...w.m.keys()], [chave(X - 1, P, Z + 5)], id) }
+})
 test('a neve apoiada numa folha sai com ela; a do chão fica', () => {
   const w = mundo({ [chave(X + 3, P + 4, Z + 3)]: 'minecraft:spruce_leaves[persistent=false]', [chave(X + 3, P + 5, Z + 3)]: 'minecraft:snow[layers=1]', [chave(X + 9, P, Z + 3)]: 'minecraft:snow[layers=1]' })
   w.limpa(); as.deepEqual([...w.m.keys()], [chave(X + 9, P, Z + 3)])
