@@ -1,0 +1,15 @@
+{
+ "item.appmek.chemical_cell_housing": "Carcasa de celda química ME",
+ "item.appmek.chemical_p2p_tunnel": "Túnel P2P químico",
+ "item.appmek.chemical_storage_cell_16k": "Celda de almacenamiento químico ME de 16k",
+ "item.appmek.chemical_storage_cell_1k": "Celda de almacenamiento químico ME de 1k",
+ "item.appmek.chemical_storage_cell_256k": "Celda de almacenamiento químico ME de 256k",
+ "item.appmek.chemical_storage_cell_4k": "Celda de almacenamiento químico ME de 4k",
+ "item.appmek.chemical_storage_cell_64k": "Celda de almacenamiento químico ME de 64k",
+ "item.appmek.creative_chemical_cell": "Celda química ME creativa",
+ "item.appmek.portable_chemical_storage_cell_16k": "Celda química portátil de 16k",
+ "item.appmek.portable_chemical_storage_cell_1k": "Celda química portátil de 1k",
+ "item.appmek.portable_chemical_storage_cell_256k": "Celda química portátil de 256k",
+ "item.appmek.portable_chemical_storage_cell_4k": "Celda química portátil de 4k",
+ "item.appmek.portable_chemical_storage_cell_64k": "Celda química portátil de 64k"
+}

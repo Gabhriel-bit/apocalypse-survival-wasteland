@@ -12,7 +12,7 @@ function iteFin(c, n) { EN.a = null; EN.finge = null; EN.apagado = false; c.serv
 intSuite('techo_larkin', c => [
   [0, () => { itePrepara(c, 'itea'); EN.arranca(c.server, c.v.a, iteRoof(), 'marisol') }],
   [100, () => {
-    var v = PS.vivos.marisol; c.igual('una sola Marisol', ipCuerpos(c, 'marisol').length, 1); c.ok('arriba del auto, no adentro', v && Number(v.e.y) > IPY + 0.8, v ? v.e.y : 'sin cuerpo'); c.igual('agachada', ipPose('marisol'), 'hide')
+    var v = PS.vivos.marisol; c.igual('una sola Marisol', ipCuerpos(c, 'marisol').length, 1); c.ok('arriba del auto, no adentro', v && Math.abs(Number(v.e.y) - EN.a.alto) < 0.2 && Number(v.e.y) > IPY + 0.8, v ? [v.e.x, v.e.y, v.e.z, 'techo', EN.a.tx, EN.a.alto, EN.a.tz].join(' ') : 'sin cuerpo'); c.igual('agachada', ipPose('marisol'), 'hide')
     c.ok('con muertos alrededor', rfMuertos(c.server, EN.a) >= 3, rfMuertos(c.server, EN.a)); c.ok('llama', !!EN.a.grito); c.ok('no empieza otro a la vez', EN.elige(c.server, c.v.a) == null); iteMata(c)
   }],
   [120, () => { var v = PS.vivos.marisol; c.ok('sin muertos, baja', v && Number(v.e.y) < IPY + 0.6, v ? v.e.y : 'sin cuerpo'); iteElige(c, 'marisol', 0); c.igual('da un paquete de Create', intConta(c.v.a, 'create:cardboard_package_10x8'), 1); c.ok('sigue al jugador', !!PS.dato(c.server, 'marisol').sigue) }],

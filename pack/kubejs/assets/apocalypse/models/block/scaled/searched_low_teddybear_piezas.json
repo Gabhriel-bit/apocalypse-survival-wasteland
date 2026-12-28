@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/hueco"},"transform":{"origin":"corner","translation":[0.3,-0.25,0.3],"scale":[0.4,0.4,0.4]},"children":{"a":{"parent":"apocalypse:block/searched/teddybear"}}}

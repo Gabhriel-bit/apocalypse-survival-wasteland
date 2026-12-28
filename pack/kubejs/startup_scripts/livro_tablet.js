@@ -1,10 +1,11 @@
 // Livro de quests como a tela do tablet de campo. Só no cliente, só aparência: não lê nem grava tarefas, prêmios ou posições guardadas.
 // O tema (assets/ftbquests/ftb_quests_theme.txt) põe fundo, moldura, cartões e cores. Este script acrescenta o que o tema não pode:
-// cabeçalho com avanço e legenda, casas dos itens, lugar e zoom do capítulo. global.LIVRO = false desliga e fica só o tema.
+// cabeçalho com avanço e legenda, casas dos itens, lugar e zoom do capítulo, e em que capítulo o livro abre (o do objetivo que
+// o tablet mostra). global.LIVRO = false desliga e fica só o tema.
 // Armadilhas: o Rhino perde um `var` ao sair do bloco (tudo se declara no alto) e drawString é ambíguo (vai drawWordWrap).
 
 global.LIVRO = true
-var LIB = { j: null, erro: '', cap: '', clave: '', ult: 0, abre: 0, vista: { ok: false }, prog: { t: 0, a: 0, b: 0, c: '' }, tit: '', ns: 0, n: 0 }
+var LIB = { j: null, erro: '', cap: '', clave: '', ult: 0, abre: 0, vista: { ok: false }, prog: { t: 0, a: 0, b: 0, c: '' }, tit: '', ns: 0, n: 0, visto: 0, conta: false, vis: 0, arq: null, alvo: '', obj: null, fins: [], quests: {}, semAlvo: false }
 const LIB_Y = 30, LIB_PIE = 10, LIB_COL = 20, LIB_MARCA = -4321
 
 function libErro(onde, e) {
@@ -21,7 +22,7 @@ function libJ() {
   t = {};
   ['boton', 'boton_sobre', 'casilla', 'rejilla', 'check', 'lock', 'alert'].forEach(n => { t[n] = new RL('apocalypse', 'textures/gui/livro/' + n + '.png') })
   j = { mc: Java.loadClass('net.minecraft.client.Minecraft').getInstance(), RS: Java.loadClass('com.mojang.blaze3d.systems.RenderSystem'), C: Java.loadClass('net.minecraft.network.chat.Component'),
-    W: Java.loadClass('dev.ftb.mods.ftblibrary.ui.Widget'), SW: Java.loadClass('dev.ftb.mods.ftblibrary.ui.ScreenWrapper'), Capa: Java.loadClass('dev.ftb.mods.ftblibrary.ui.Widget$DrawLayer'), t: t }
+    W: Java.loadClass('dev.ftb.mods.ftblibrary.ui.Widget'), SW: Java.loadClass('dev.ftb.mods.ftblibrary.ui.ScreenWrapper'), Tag: Java.loadClass('net.minecraft.nbt.CompoundTag'), Arq: Java.loadClass('dev.ftb.mods.ftbquests.client.ClientQuestFile'), Capa: Java.loadClass('dev.ftb.mods.ftblibrary.ui.Widget$DrawLayer'), t: t }
   LIB.j = j
   return j
 }
@@ -118,9 +119,57 @@ function libTitulos(q, cap) {      // o mod escreve os grupos em cinza fixo e os
   lista.alignWidgets()
 }
 
-function libCaixa(q) {      // caixa das quests na folha, em pixels do zoom de agora
-  var ws = q.questPanel.getWidgets(), r = [1e9, 1e9, -1e9, -1e9], i, w
-  for (i = 0; i < ws.size(); i++) { w = ws.get(i); r[0] = Math.min(r[0], Number(w.posX)); r[1] = Math.min(r[1], Number(w.posY)); r[2] = Math.max(r[2], Number(w.posX) + Number(w.width)); r[3] = Math.max(r[3], Number(w.posY) + Number(w.height)) }
+// O capítulo e a quest em que o jogador está: a conta de tabObjetivo (server_scripts/tablet_campo.js) feita com a cópia do livro que o cliente tem.
+function libGuarda(o) { var J = libJ(), t = new J.Tag(); o.writeData(t); return t }
+function libLeLivro(arq) {      // fins de capítulo (prêmio capN_ok) e quests por código: uma vez por livro recebido do servidor
+  var cs, qs, rs, i, k, n, m
+  if (LIB.arq == arq) return
+  LIB.arq = arq; LIB.alvo = ''; LIB.clave = ''; LIB.obj = null; LIB.fins = []; LIB.quests = {}
+  cs = arq.getAllChapters()
+  for (i = 0; i < cs.size(); i++) {
+    qs = cs.get(i).getQuests()
+    for (k = 0; k < qs.size(); k++) {
+      LIB.quests[String(qs.get(k).getCodeString())] = qs.get(k)
+      rs = qs.get(k).getRewards()
+      for (n = 0; n < rs.size(); n++) { m = /^cap(\d+)_ok$/.exec(String(libGuarda(rs.get(n)).getString('stage'))); if (m) LIB.fins.push({ n: Number(m[1]), q: qs.get(k) }) }
+    }
+  }
+  LIB.fins.sort((a, b) => a.n - b.n)
+}
+function libCaminho(eq, q, visto) {      // primeira quest que dá para fazer agora no caminho até q
+  var id = String(q.getCodeString()), ds, i, o, r
+  if (visto[id] || eq.isCompleted(q)) return null
+  visto[id] = true
+  if (eq.canStartTasks(q)) return q
+  ds = libGuarda(q).getList('dependencies', 8)
+  for (i = 0; i < ds.size(); i++) { o = LIB.quests[String(ds.getString(i))]; r = o ? libCaminho(eq, o, visto) : null; if (r != null) return r }
+  return null
+}
+function libObjetivo(eq) {
+  var eu = libJ().mc.player, k, i, r
+  if (!eq.getPinnedQuestIds(eu).isEmpty()) for (k in LIB.quests) if (eq.isQuestPinned(eu, LIB.quests[k].id) && !eq.isCompleted(LIB.quests[k])) return LIB.quests[k]
+  for (i = 0; i < LIB.fins.length; i++) { r = libCaminho(eq, LIB.fins[i].q, {}); if (r != null) return r }
+  return null
+}
+function libAbre(q) {      // ao abrir: vai ao capítulo do objetivo. Se ele não mudou desde a última vez, fica onde o jogador deixou
+  var arq = libJ().Arq.INSTANCE, cap, id
+  if (arq == null) return
+  libLeLivro(arq)
+  LIB.obj = libObjetivo(arq.selfTeamData)
+  if (LIB.obj == null || q.isViewingQuest()) return      // aberto já numa quest (aviso, link): respeita
+  cap = LIB.obj.getChapter(); id = String(cap.id)
+  if (LIB.alvo == id) return
+  LIB.alvo = id
+  q.open(cap, false)
+}
+function libTentaAbrir(q) {      // se falhar, o livro abre onde o mod quiser e a tela do tablet continua
+  try { libAbre(q) } catch (e) { LIB.obj = null; if (!LIB.semAlvo) { LIB.semAlvo = true; console.error('[Apocalypse] livro: capitulo do objetivo: ' + e) } }
+}
+
+function libVisiveis(q) { var ws = q.questPanel.getWidgets(), i, n = 0; for (i = 0; i < ws.size(); i++) if (ws.get(i).shouldDraw()) n++; return n }
+function libCaixa(q) {      // caixa das quests à vista na folha, em pixels do zoom de agora; as escondidas também são widgets e não contam
+  var ws = q.questPanel.getWidgets(), r = [1e9, 1e9, -1e9, -1e9], i, w, todas = libVisiveis(q) == 0
+  for (i = 0; i < ws.size(); i++) { w = ws.get(i); if (!todas && !w.shouldDraw()) continue; r[0] = Math.min(r[0], Number(w.posX)); r[1] = Math.min(r[1], Number(w.posY)); r[2] = Math.max(r[2], Number(w.posX) + Number(w.width)); r[3] = Math.max(r[3], Number(w.posY) + Number(w.height)) }
   return r
 }
 
@@ -130,11 +179,25 @@ function libLugar(q) {      // o mod muda a folha de lugar ao trocar de zoom ou 
   p.setScrollX(Number(p.getScrollX()) + x - px); p.setScrollY(Number(p.getScrollY()) + y - py); p.setPosAndSize(x, y, w, h)
 }
 
-function libEncaja(q) {      // o maior zoom em que o capítulo cabe, centrado
-  var p = q.questPanel, r = libCaixa(q), z0 = Number(q.getZoom()), w = Number(p.width) - 12, h = Number(p.height) - 12, zs = [28, 24, 20, 16, 12], i, k, z = 12
+function libFoco(q) {      // centro da quest em que o jogador está neste capítulo: o objetivo ou a primeira que dá para fazer
+  var ws = q.questPanel.getWidgets(), eq = libCapitulo(q).getQuestFile().selfTeamData, alvo = LIB.obj == null ? '' : String(LIB.obj.id), r = null, i, w, o
+  for (i = 0; i < ws.size(); i++) {
+    w = ws.get(i); o = w.moveAndDeleteFocus()
+    if (!w.shouldDraw() || LIB.quests[String(o.getCodeString ? o.getCodeString() : '')] == undefined) continue
+    if (String(o.id) != alvo && (r != null || eq.isCompleted(o) || !eq.canStartTasks(o))) continue
+    r = [Number(w.posX) + Number(w.width) / 2, Number(w.posY) + Number(w.height) / 2]
+    if (String(o.id) == alvo) return r
+  }
+  return r
+}
+function libEixo(a, b, tam, foco) { return b - a <= tam - 12 || foco == undefined ? (a + b) / 2 : Math.max(a + tam / 2 - 6, Math.min(b - tam / 2 + 6, foco)) }
+
+function libEncaja(q) {      // o maior zoom em que o que está à vista cabe, centrado; se nem no menor couber, em volta de onde o jogador está
+  var f, p = q.questPanel, r = libCaixa(q), z0 = Number(q.getZoom()), w = Number(p.width) - 12, h = Number(p.height) - 12, zs = [28, 24, 20, 16, 12], i, k, z = 12
   for (i = 0; i < 5; i++) { k = zs[i] / z0; if ((r[2] - r[0]) * k <= w && (r[3] - r[1]) * k <= h) { z = zs[i]; break } }
   if (z != z0) { q.addZoom((z - z0) / 4); libLugar(q); r = libCaixa(q) }
-  p.setScrollX((r[0] + r[2] - Number(p.width)) / 2); p.setScrollY((r[1] + r[3] - Number(p.height)) / 2)
+  f = libFoco(q) || []
+  p.setScrollX(libEixo(r[0], r[2], Number(p.width), f[0]) - Number(p.width) / 2); p.setScrollY(libEixo(r[1], r[3], Number(p.height), f[1]) - Number(p.height) / 2)
 }
 
 function libCasillas(q) {
@@ -165,6 +228,8 @@ function libAntes(ev) {
   q = s.getGui()
   if (q.questPanel == undefined || q.viewQuestPanel == undefined) return      // outra tela do FTB
   LIB.n++
+  if (agora - LIB.visto > 400) { LIB.conta = true; libTentaAbrir(q) }
+  LIB.visto = agora
   q.updateGui(ev.getMouseX(), ev.getMouseY(), ev.getPartialTick())            // se for preciso refazer os botões, que seja agora e não no meio do desenho
   ws = q.getWidgets()
   if (libFalta(ws, 0)) {
@@ -177,7 +242,8 @@ function libAntes(ev) {
   if (cap == undefined) return
   libTitulos(q, cap)
   libLugar(q)
-  chave = [String(cap.id), Number(q.width), Number(q.height), libIzq(q)].join('|')
+  if (LIB.conta || LIB.cap != String(cap.id)) { LIB.conta = false; LIB.cap = String(cap.id); LIB.vis = libVisiveis(q) }
+  chave = [String(cap.id), LIB.vis, Number(q.width), Number(q.height), libIzq(q)].join('|')
   if (agora - LIB.ult > 400) LIB.abre = agora                                  // recém-aberto: o mod repõe a vista dele no primeiro tick
   if (chave != LIB.clave) { LIB.clave = chave; V.ok = false; libEncaja(q) }
   else if (agora - LIB.abre < 150 && V.ok) {

@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/diario"},"transform":{"origin":"corner","translation":[0.1965,-0.25,0.1975],"scale":[0.607,0.607,0.605]},"children":{"a":{"parent":"apocalypse:block/searched/newspaper"}}}

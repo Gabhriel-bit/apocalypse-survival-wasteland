@@ -1,0 +1,17 @@
+{
+ "block.create.haunted_bell": "Sino de Alarme",
+ "block.create.peculiar_bell": "Sino de Latão",
+ "block.create.crimson_window": "Janela Bordô",
+ "block.create.crimson_window_pane": "Painel de Janela Bordô",
+ "block.create.warped_window": "Janela Verde",
+ "block.create.warped_window_pane": "Painel de Janela Verde",
+ "block.create.lectern_controller": "Controlador de Console",
+ "advancement.create.haunted_bell.desc": "Toque um Sino de Alarme",
+ "block.create.haunted_bell.tooltip.summary": "Um _Sino de Alarme_ que avisa dos cantos escuros.",
+ "create.subtitle.controller_take": "Console esvaziado",
+ "create.subtitle.haunted_bell_convert": "Sino de alarme acorda",
+ "create.subtitle.haunted_bell_use": "Sino de alarme toca",
+ "create.subtitle.peculiar_bell_use": "Sino de latão toca",
+ "item.create.linked_controller.tooltip.behaviour4": "Coloque o Controle no Console para ativação fácil. (Clique com Botão Direito enquanto Agachado para recuperá-lo)",
+ "item.create.linked_controller.tooltip.condition4": "Clique com Botão Direito no Console"
+}

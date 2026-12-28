@@ -10,20 +10,20 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Raw water and clean water$()$(li)$(l)Raw water$() gives you 3 points of water, and 75% of the time it makes you thirstier.$(li)$(l)Clean water$() gives you 6, and it's always safe."
+      "text": "$(l)Raw water and clean water$()$(li)$(l)Raw water$() gives you 3 points of water, and 75%% of the time it makes you thirstier.$(li)$(l)Clean water$() gives you 6, and it's always safe."
     },
     {
       "type": "patchouli:text",
       "title": "How to clean it",
-      "text": "$(li)1. $(l)Furnace.$() Put in water bottles, or a full canteen. A blast furnace does it faster.$(br2)$(4)A campfire doesn't work, even though the quest book says it does.$()"
+      "text": "$(li)1. $(l)Furnace.$() Put in water bottles, or a full canteen. A blast furnace does it faster.$(br2)$(l)No furnace yet?$() A campfire boils up to 4 bottles in 30 seconds. It can't clean a canteen."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)1. $(l)Water Purifier.$() Wear it in the head slot of your Curios (Alt + G). While it's on, raw water can't make you thirstier.$(li)2. $(l)A Create mixer$() turns water, a glass bottle and Charcoal into clean water, with no work from you."
+      "text": "$(li)2. $(l)Water Purifier.$() Wear it in the head slot of your Curios (Alt + G). While it's on, raw water can't make you thirstier.$(li)3. $(l)A Create mixer$() turns water, a glass bottle and Charcoal into clean water, with no work from you."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)3. $(l)Find it.$() Kitchens, markets and restaurants still have bottles. See loot by place."
+      "text": "$(li)4. $(l)Find it.$() Kitchens, markets and restaurants still have bottles. See loot by place."
     },
     {
       "type": "patchouli:text",

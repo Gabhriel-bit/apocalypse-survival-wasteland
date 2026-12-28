@@ -5,16 +5,15 @@ const { carrega, simples, servidor, Tag, Lista, Pilha } = require('./ambiente')
 
 describe('amuleto_alerta.js', () => {
   const s = carrega(['startup_scripts/amuleto_alerta.js'], { java: { 'java.util.UUID': { fromString: t => t } } })
-  test('amUuid é estável, válido e diferente por chave', () => {
+  // No jogo as letras da chave nunca contaram (charCodeAt no Rhino): só o tamanho. Fazer cada gema ter o seu UUID muda o equilíbrio do amuleto,
+  // e é uma decisão à parte. Os valores fixos estão em letras_no_rhino.test.js.
+  test('amUuid é estável e válido, e só o tamanho da chave conta', () => {
     s.amCarregar()
     const u = s.amUuid('a/1')
     assert.match(u, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
     assert.equal(s.amUuid('a/1'), u)
-    assert.equal(new Set([...Array(2000).keys()].map(i => s.amUuid('slot/' + i))).size, 2000)
-  })
-  test('amHash32 é o FNV-1a de 32 bits', () => {
-    assert.equal(s.amHash32('a', 2166136261), 0xe40c292c)
-    assert.equal(s.amHash32('foobar', 2166136261), 0xbf9cf968)
+    assert.equal(s.amUuid('b/2'), u)
+    assert.notEqual(s.amUuid('b/22'), u)
   })
 })
 
@@ -24,8 +23,9 @@ describe('armas_eventos.js', () => {
     const g = new Pilha('g', 1, {})
     s.coatingLore(g, 'minecraft:strong_poison', 2)
     const l = () => g.tag.getCompound('display').getList('Lore').simples()
-    assert.equal(JSON.parse(l()[0]).text, 'Coated: strong poison (2 rounds)')
-    s.coatingLore(g, 'minecraft:strong_poison', 1); assert.equal(JSON.parse(l()[0]).text, 'Coated: strong poison (1 round)')
+    const c = i => { const j = JSON.parse(l()[i]); return [j.translate, j.with[0].translate, j.with[0].extra[0], j.with[1]] }      // por chave: cada jogador lê no seu idioma
+    assert.deepEqual(c(0), ['apocalypse.objetos.coated_rounds', 'item.minecraft.potion.effect.poison', ' II', '2'])
+    s.coatingLore(g, 'minecraft:strong_poison', 1); assert.deepEqual(c(0), ['apocalypse.objetos.coated_round', 'item.minecraft.potion.effect.poison', ' II', '1'])
     s.coatingLore(g, 'minecraft:strong_poison', 0); assert.deepEqual(l(), [])
   })
 })
@@ -187,5 +187,10 @@ describe('hud_dias_cliente.js', () => {
     for (let i = 0; i < 40; i++) s.dispara('ClientEvents.tick', {})
     assert.equal(pintou.length, 1)
     assert.equal(pintou[0].apoc_hud_fundo.w, 41 + 8)
+    s.global.CINTURON = true      // com o cinto o servidor não desenha o fundo: não há o que corrigir
+    letra = 8
+    for (let i = 0; i < 40; i++) s.dispara('ClientEvents.tick', {})
+    s.dispara('NetworkEvents.dataReceived', { data: dados })
+    assert.equal(pintou.length, 1)
   })
 })

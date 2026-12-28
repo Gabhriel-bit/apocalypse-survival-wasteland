@@ -10,6 +10,21 @@ test('lugar, zoom, vista guardada, cores e casas, em três tamanhos de tela', ()
   assert.deepStrictEqual(JSON.parse(r), [])
 })
 
+test('abre no capítulo do objetivo, com as quests à vista', () => {
+  const c = vm.createContext({})
+  let r
+  for (const f of [path.join(__dirname, 'falso/livro.js'), JS, path.join(__dirname, 'falso/livro_abre.js')]) r = vm.runInContext(le(f), c, { filename: f })
+  assert.deepStrictEqual(JSON.parse(r), [])
+})
+
+test('todo título de capítulo tem o próprio texto nos três idiomas, e o da história está traduzido', () => {
+  const d = path.join(R, 'pack/config/ftbquests/quests/chapters'), T = {}
+  for (const l of ['en_us', 'es_es', 'pt_br']) { T[l] = {}; for (const p of fs.readdirSync(A)) { const f = path.join(A, p, 'lang', l + '.json'); if (fs.existsSync(f)) Object.assign(T[l], JSON.parse(le(f))) } }
+  for (const f of fs.readdirSync(d)) { const k = /^\ttitle: "\{([\w.]+)\}"/m.exec(le(path.join(d, f))); assert.ok(k, f); for (const l in T) assert.ok(T[l][k[1]], f + ' ' + l) }
+  const k = /^\ttitle: "\{([\w.]+)\}"/m.exec(le(path.join(d, 'historia.snbt')))[1]
+  assert.strictEqual(new Set(Object.values(T).map(t => t[k])).size, 3)
+})
+
 test('um erro desliga só o script, avisa uma vez e não derruba a tela', () => {
   const c = vm.createContext({})
   vm.runInContext(le(path.join(__dirname, 'falso/livro.js')), c); vm.runInContext(le(JS), c)

@@ -17,7 +17,7 @@ intSuite('cidades', c => [
     c.igual('avenidas deste mundo', global.ciudadAvenidas(c.level).length, 2)
     c.igual('todas as peças têm lugar', global.ciudadManzanas([0, 0]).length, global.CIUDAD.length)
     // cinco metros de trilho reto e um cômodo de banheiro fechado
-    c.server.runCommandSilent('fill -6 199 -6 6 199 6 stone')
+    intPlataforma(c.server, 0, 200, 0, 6)
     for (var i = -2; i < 3; i++) c.server.runCommandSilent('setblock ' + i + ' 200 -4 create:track[shape=xo,turn=false]')
     c.server.runCommandSilent('fill -3 200 0 3 203 5 doomsday_decoration:cement_2 hollow')
     c.server.runCommandSilent('setblock -2 201 1 doomsday_decoration:closestool[facing=south]')
