@@ -263,6 +263,30 @@ describe('cine_omnibus_guion.js: a câmera do ônibus', () => {
     for (const id of g.BUSG.ids) { const k = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/bus_' + id + '.json', 'utf8')).clips; assert.ok(k.curva && k.curva.n == k.espera.n && k.curva.bucle, id) }
   })
   test('a versão leve olha o mesmo, sem luzes de fora nem foco', () => { const e = c => g.busEstado({ t: 48, de: 2, a: 2, t0: 0, gestos: {}, aire: 1, calidad: c }), a = e(1), b = e(0); assert.deepEqual([...a.cam], [...b.cam]); assert.equal(b.vida[1], 0); assert.equal(b.enfoque[1], 0); assert.ok(a.enfoque[1] > 3 && a.enfoque[0] > .8 && a.enfoque[0] < 3) })
+  test('REGRESSÃO: ninguém salta de pose ao trocar de pessoa, seja qual for a pressa, nem no meio de uma curva', () => {
+    const G = g.BUSG, vuelta = x => ((x % 6) + 6) % 6
+    for (const [pausa, ida] of [[.02, 1], [.6, -1], [1.2, 1], [2.3, 1], [2.9, -1], [4.5, 1]]) {
+      let c = { de: -1, a: -1, t0: 0, gestos: {} }, antes = null, cortados = 0
+      const ir = (i, t) => { const s = c.gestos[c.a]; if (s) { s.fin = t + .2; if (s.fin - s.t0 < G.GESTO) cortados++ } c = { de: c.a, a: i, t0: t, gestos: c.gestos, antes: { de: c.de, a: c.a, t0: c.t0 } } }
+      for (let k = 0; k < 60 * 125; k++) {
+        const t = k / 60, d = g.busDura(c.de, c.a)
+        if (c.a < 0 ? t > 2.6 : t - c.t0 >= d + pausa) ir((c.a + ida + 9) % 9, t)
+        if (c.a >= 0 && t - c.t0 > g.busDura(c.de, c.a) - .15 && (!c.gestos[c.a] || c.gestos[c.a].fin !== undefined)) c.gestos[c.a] = { t0: t }
+        // quanto pesa cada movimento e em que segundo está; o fim do gesto é o começo de "queda"
+        const e = g.busEstado({ t, ...c, aire: 1 }), agora = e.gente.slice(0, 9).map(q => { const m = q.mezcla === undefined ? 1 : q.mezcla, r = { cabe: q.cabe[2] }; r[q.clip] = [m, q.t]; if (q.desde && m < 1) r[q.desde[0]] = [1 - m, q.desde[1]]; return r })
+        if (antes) agora.forEach((q, i) => {
+          const a = antes[i], onde = `${G.ids[i]}, pausa ${pausa}, segundo ${t.toFixed(2)}: ${JSON.stringify([a, q])}`, peso = (r, n) => r[n] ? r[n][0] : 0, passa = a.gesto && q.queda && !q.gesto && a.gesto[1] > G.GESTO - .05 && q.queda[1] < .05
+          for (const n of ['espera', 'gesto', 'queda', 'curva']) {
+            if (!(passa && (n == 'gesto' || n == 'queda'))) assert.ok(Math.abs(peso(q, n) - peso(a, n)) < .13, onde)
+            if (n != 'curva' && peso(q, n) > .1 && peso(a, n) > .1) { const dt = vuelta(q[n][1] - a[n][1]); assert.ok(dt < .04 || dt > 5.99, onde) }
+          }
+          if (passa) assert.ok(Math.abs(q.queda[0] - a.gesto[0]) < .13, onde)
+          assert.ok(Math.abs(q.cabe - a.cabe) < .13, onde)
+        }); antes = agora
+      }
+      assert.ok(pausa > 2.5 || cortados > 5, 'a prova já não corta nenhum gesto')
+    }
+  })
   test('a versão parada corta direto para o assento', () => { const a = g.busEstado({ t: 5, de: 0, a: 7, t0: 5, gestos: {}, aire: 1, quieta: true }), b = g.busEstado({ t: 5, de: 7, a: 7, t0: 0, gestos: {}, aire: 1 }); assert.ok(Math.hypot(...a.cam.map((q, i) => q - b.cam[i])) < .01) })
 })
 
