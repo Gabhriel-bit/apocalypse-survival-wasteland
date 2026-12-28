@@ -13,6 +13,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Nova abertura: você chega no ônibus da Route 9, escolhe quem é entre as pessoas a bordo e acorda em Larkin (#89, #90).
 - **A classe se escolhe uma vez só, no ônibus**; os 3 pontos de extras se gastam logo depois. Em mundo antigo, quem já tem
   classe não é perguntado de novo.
+- Athlete, Marksman e Medic também começam com 8 tochas. O Miner segue com 32 e o Scavenger com 8.
 - *The Last Watch*, na primeira meia-noite, e *The Tone*, na primeira noite de horda de cada jogador (#89, #91).
 - História "The Seventh Night": dez atos com seis decisões, em grupo ou sozinho, com capítulo próprio no livro. Quem você ajuda
   vem ajudar nas noites do Último Amanhecer (#60, #88).
@@ -210,11 +211,18 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   variantes ("Fridge 2", "Wallpaper 5"). Os números saíram também do espanhol e do português. Olhar para uma caminhonete não mostra
   mais "block.doomsday_decoration.vehicle_collision", e outros 80 blocos sem nome ganharam um. A rachadura e os desenhos de criança
   na parede, que se chamavam estante e gaveta, têm o nome certo.
+- Aviões, helicópteros, bombas e granadas têm nome em espanhol e em português: o Civilian Aviation inteiro vinha em inglês. O jogador
+  que volta infectado, a mochila caída e outras 22 entidades mostravam o código ("entity.hordes.zombie_player") e ganharam nome nos
+  três idiomas.
+- A descrição de cada aeronave, a tela de cores, os avisos de voo e as teclas do Civilian Aviation também saem em espanhol e em
+  português. Em inglês, as descrições chamam cada aeronave pelo mesmo nome do objeto.
 - A vacina protótipo, o soro bruto e o antígeno Lázaro têm nome em espanhol e português, e o Amuleto de Alerta explica como
   ler o barulho e a luz no cinto (#284).
 
 ### Correções
 - Com duas camas encostadas, quem se muda pra Larkin não fica mais de pé à noite ao lado da sua: deita, mesmo com o jogador olhando.
+- Fabricar um palé e desmontar dava madeira e ferro sem fim. Agora ele custa 4 tábuas e 4 pepitas de ferro. Os palés dos prédios
+  continuam rendendo o mesmo.
 - Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
 - Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).

@@ -130,6 +130,14 @@ undead_knight) nasciam e eram negados. Agora (`pack/kubejs/data/apotheosis/`):
 
 As quests de boss/miniboss/elite pedem os stages, não um tipo de mob.
 
+Os nomes dos chefes saem de `pack/config/apotheosis/names.cfg`: gente de Larkin ("Coach Whitaker the Quiet"), sem as piadas de fábrica
+e sem repetir ninguém da história. Só muda o nome; quem já nasceu conserva o seu. O nome é o mesmo nos três idiomas, porque o servidor o guarda no mob.
+
+### Montarias do Improved Mobs
+
+Desligadas: `Phantom Chance` e `Guardian Chance` em 0 (`pack/config/improvedmobs/common.toml`). De fábrica, metade dos infectados
+que não chegavam ao jogador chamava um Phantom para voar ou um Guardian para nadar.
+
 ## Projetos (blueprints)
 
 Itens `kubejs:projeto_*` (até 16 por pilha). Na receita o Projeto é **catalisador**: volta inteiro

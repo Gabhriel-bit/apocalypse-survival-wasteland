@@ -70,6 +70,8 @@ function cineTermina(p, modo) {
   if (m.cena == 'bus' && !sin && modo != 'tarde' && Number(cineDados(p).getInt('opening')) == 0) { cinePede(p, false); CINES.pend[String(p.getUuid())].noche = true; p.sendData(global.CINE.CANAL, { a: 'espera' }) }
   else if (m.vuelve && !sin && modo != 'tarde') { cinePede(p, false); CINES.pend[String(p.getUuid())].noche = true; p.sendData(global.CINE.CANAL, { a: 'espera' }) }
   m.fin = true
+  // num mundo sem a parada de Larkin ele acorda onde estava: a proteção dos primeiros minutos (parada_segura.js) vai ali
+  if (m.cena == 'bus' && m.nuevo && !sin && modo != 'tarde' && !cineViejo(p) && global.paradaAbre) global.paradaAbre(p, m.p)
   if (global.cineVuelve) global.cineVuelve(p, m)
   m.lim = CINES.tick + CINES.GRACA        // mais 5 segundos de proteção: volta aos olhos, olha em volta e só então podem bater nele
   console.info('[Cine] ' + p.getUsername() + ' termina: ' + modo)

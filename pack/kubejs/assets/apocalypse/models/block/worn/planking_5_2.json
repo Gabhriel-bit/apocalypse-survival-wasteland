@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/worn/siding_green_2"},"children":{"a0":{"parent":"doomsday_decoration:block/planking_5","textures":{"all":"apocalypse:block/worn/siding_green_2","particle":"apocalypse:block/worn/siding_green_2"}}}}

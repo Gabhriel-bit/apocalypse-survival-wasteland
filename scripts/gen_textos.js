@@ -22,7 +22,8 @@ const PROPIOS = new Set(['Marisol Vega', 'Pete Gorman', 'June Pask', 'Odell Prui
 const INTERNOS = new Set(['%1$s: no such step %2$s', '%1$s: no such person %2$s', '%1$s: unknown condition %2$s', '%1$s: no such mark %2$s', '%1$s: nobody to hand it to', '%1$s: no such place %2$s', '%1$s: asks for a step that does not exist, %2$s',
   '%1$s: a decision needs two options or more', '%1$s: depends on a step that does not exist', '%1$s: `alterna` goes in both steps', '%1$s: asks for %2$s, which may never happen', '%1$s: %2$s can die and the step has no way out for that',
   '%1$s: missing text %2$s', 'mark %1$s: no such place %2$s', 'mark %1$s: missing text %2$s', 'door %1$s: missing text %2$s', 'person %1$s: no such place %2$s', 'search at %1$s', 'old marks', 'standing at %1$s', 'map note at %1$s',
-  'No such place, or the valley is still being worked out', 'No spot yet: go to the place first', 'No such step', 'Story reset'])
+  'No such place, or the valley is still being worked out', 'No spot yet: go to the place first', 'No such step', 'Story reset',
+  'wet %1$s cold %2$s rain in %3$s drips %4$s steam %5$s ash %6$s %7$s %8$s error %9$s'])
 // un archivo que ya trae sus textos en tres idiomas se resuelve solo
 const TRILINGUE = c => /\bes(_es)?['"]?\s*:\s*[\[{'"]/.test(c) && /\bpt(_br)?['"]?\s*:\s*[\[{'"]/.test(c)
 const parteDe = f => PARTE.find(p => p[0].test(f))[1]
