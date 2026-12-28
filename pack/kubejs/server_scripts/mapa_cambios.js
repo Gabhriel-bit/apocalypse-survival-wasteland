@@ -45,7 +45,7 @@ function mcHueco(lv, b, px, pz) {
   for (a = -3; a <= 3; a++) for (c = -3; c <= 3; c++) {
     k = (Math.floor(px / 16) + a) + ',' + (Math.floor(pz / 16) + c); tr = VR.cerca && VR.cerca[k]; if (!tr) continue
     for (i = 0; i < tr.length; i++) {
-      s = tr[i]; if (VR.tipos[s[0]] != 0 || ya[s[0] + ',' + s[1]]) continue; ya[s[0] + ',' + s[1]] = 1; dx = s[4] - s[2]; dz = s[5] - s[3]; L = Math.sqrt(dx * dx + dz * dz); if (!L) continue
+      s = tr[i]; if (!VR.tipos[s[0]] == !!b[3] || ya[s[0] + ',' + s[1]]) continue; ya[s[0] + ',' + s[1]] = 1; dx = s[4] - s[2]; dz = s[5] - s[3]; L = Math.sqrt(dx * dx + dz * dz); if (!L) continue
       if (Math.abs(s[2] - b[0]) > b[2] / 2 + 16 || Math.abs(s[3] - b[1]) > b[2] / 2 + 16) continue
       nx = -dz / L; nz = dx / L
       for (n = 0; n < L; n++) {

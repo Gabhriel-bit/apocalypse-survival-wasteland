@@ -49,12 +49,15 @@ function vdEmpieza(server) {
     () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && !l.f && !l.real && !l.p && inf) C.luego(vdPuertoLejos(lv, l)) }) },
     () => { VD.r.lugares.forEach(l => { if (!l.f && !l.real && !l.p && inf && (l.q == 'airfield' || l.q == 'prison')) C.luego(l.q == 'airfield' ? vdAerodromoLejos(lv, inf, l) : vdPrisionLejos(lv, inf, l)) }) },
     C.cuida('river by the harbor', () => { VD.r.lugares.forEach(l => { if (l.q == 'harbor' && l.f && /_[neso]$/.test(l.f[0])) vdAgua(C, lv, inf, l) }) }),
+    C.cuida('broken bridge', () => { var q = vlCorte(VD.r.caminos, VD.r.pueblos, VD.r.sobre, VD.g, (x, z) => vdHayRio(lv, x, z) && vdDespejado(lv, inf, x, z)); if (q) { VD.r.sobre.cortado = q; VD.r.sobre.puentes.push(q) } }),
     C.cuida('town buildings', () => { vdPropias(C, lv, inf) }),
+    C.cuida('streets under the routes', () => { vdPaso(C, lv, inf, g) }),
     C.cuida('street levels', () => { vdCallesParejas(C, lv, g.usadas) }),
     C.cuida('structures over buildings', () => { vdDespeja(C, lv) }),
     C.cuida('loose structures', () => { VD.fase = 'estructuras'; vdSueltas(C, lv) }),
     () => { VD.fase = 'ferrocarril'; vdVia(C) },
     C.cuida('places in the open', () => { vdCampos(C, lv, inf) }),   // después de la vía, para no quedar debajo
+    C.cuida('streets under the moved routes', () => { if (VD.r.zonas && VD.r.zonas.campo) vdPaso(C, lv, inf, g) }),   // el camión endereza su tramo de ruta
     C.cuida('dam', () => { vdRepresa(C, lv) }),
     C.cuida('structures over buildings in the open', () => { if (VD.r.zonas && VD.r.zonas.campo) vdDespeja(C, lv, 'campo') }),
     () => { VD.fase = 'zonas'; vdZonas(C, lv, inf) },
@@ -143,6 +146,17 @@ function vdMulti(lv, id) { try { return VD_Reg.MULTI_BUILDINGS.getOrThrow(lv, id
 // Lost Cities se detiene con error si el edificio que sortea para un chunk está roto (una paleta que pide un bloque que no existe). Ese chunk se salta y el valle sigue; el motivo queda una vez en el registro
 function vdInfo(inf, cx, cz) {
   try { return inf.getChunkInfo(cx, cz) } catch (e) { var t = String(e).split('\n')[0]; VD.rotos = VD.rotos || {}; if (!VD.rotos[t]) { VD.rotos[t] = 1; console.error('[Apocalypse] valle: un edificio de la ciudad está roto y Lost Cities no puede usarlo. ' + t) } return null }
+}
+// la grilla mira el agua cada 32 bloques: acá, que de verdad la haya en el punto y a 12 bloques para los cuatro lados: ahí van las barreras y la caja
+function vdHayRio(lv, x, z) { var m = VD.mira || vdMira(lv); return [[0, 0], [12, 0], [-12, 0], [0, 12], [0, -12]].every(e => m.agua(Math.round(x + e[0]), Math.round(z + e[1]))) }
+// a 32 bloques de un punto no hay ciudad, autopista ni puente de avenida de Lost Cities. Ese puente cruza el agua en línea recta entre dos ciudades, por una avenida (una cada 8 chunks), con hasta 12 chunks de largo (plannedPrimaryBridgeMaxLength del perfil)
+function vdDespejado(lv, inf, x, z) {
+  if (!inf) return true
+  var av = global.ciudadAvenidas ? global.ciudadAvenidas(lv) : null, x1 = Math.floor((x + 32) / 16), z1 = Math.floor((z + 32) / 16), a, b, c, ciu = (cx, cz) => { var q = vdInfo(inf, cx, cz); return q != null && q.isCity() }
+  for (a = Math.floor((x - 32) / 16); a <= x1; a++) for (b = Math.floor((z - 32) / 16); b <= z1; b++) { c = vdInfo(inf, a, b); if (c == null || c.isCity() || c.getMaxHighwayLevel() >= 0) return false }
+  var punta = (cx, cz, dx, dz) => { for (var i = 1; i <= 12; i++) if (ciu(cx + dx * i, cz + dz * i)) return i; return 99 }, une = (cx, cz, dx, dz) => punta(cx, cz, dx, dz) + punta(cx, cz, -dx, -dz) <= 13
+  if (av) { for (a = Math.floor((x - 32) / 16); a <= x1; a++) if ((a - av[0]) % 8 == 0 && une(a, Math.floor(z / 16), 0, 1)) return false; for (b = Math.floor((z - 32) / 16); b <= z1; b++) if ((b - av[1]) % 8 == 0 && une(Math.floor(x / 16), b, 1, 0)) return false }
+  return true
 }
 function vdLibre(lv, inf, cx, cz) {                              // ciudad, sin autopista elevada y todavía sin generar
   if (VD.g && VD.g.ciudad[vlIndice(VD.g, cx * 16 + 8, cz * 16 + 8)] === 0) return false   // preguntar cuesta: si la grilla dice campo, alcanza
@@ -282,6 +296,29 @@ function vdManzana(ca, x, z, w, d, orilla) {
 // los chunks que pisa una ruta: se marcan antes de elegir el sitio de los lugares
 function vdPasan(C) {
   C.luego([C.partes(VD.r.caminos.length, 1, i => { vrMuestras(VD.r.caminos[i].p, 8).forEach(q => { for (var a = -4; a <= 4; a += 8) for (var b = -4; b <= 4; b += 8) { var k = Math.floor((q[0] + a) / 16) + ',' + Math.floor((q[1] + b) / 16); if (!VD.usados[k]) VD.usados[k] = 2 } }) })])   // 2: solo la ruta; 1: una pieza o una calle
+}
+// Dentro de una ciudad la ruta va por las calles, pero donde no llegan cruza manzanas, y ahí Lost Cities puede levantar un edificio. Esos chunks se piden como calle (PredefinedStreet), menos donde ya hay una pieza nuestra. VD.r.paso: [[cx, cz]]
+function vdPaso(C, lv, inf, g) {
+  VD.r.paso = VD.r.paso || []; if (!inf || !g.calle) return
+  var ya = {}, l = [], antes = VD.r.paso.length, pieza = vdPiezasPuestas(lv), calle = g.calle, es = {}, um = Number(vdPerfil(lv).getProfile().CITY_THRESHOLD)
+  C.luego([C.partes(VD.r.caminos.length, 1, i => { vrMuestras(VD.r.caminos[i].p, 4).forEach(q => { for (var a = -4; a <= 4; a += 4) for (var b = -4; b <= 4; b += 4) { var x = Math.floor((q[0] + a) / 16), z = Math.floor((q[1] + b) / 16), k = x + ',' + z; if (ya[k]) continue; ya[k] = 1; if (!pieza[k] && !calle(x, z)) l.push([x, z]) } }) }),
+    () => { C.luego([C.partes(l.length, 1, i => { var c = vdInfo(inf, l[i][0], l[i][1]), k = l[i].join(); if (c == null || !(c.isCity() || vdEnFija(l[i][0], l[i][1], um) || vdJuntoAFina(l[i][0], l[i][1]))) return; VD.r.paso.push(l[i]); es[k] = 1; VD.usados[k] = 1; g.usadas = g.usadas || {}; g.usadas[k] = 1 })]) },
+    () => { g.calle = (x, z) => calle(x, z) || (es[x + ',' + z] ? 1 : 0); if (VD.r.paso.length > antes) console.info('[Apocalypse] valley roads: ' + (VD.r.paso.length - antes) + ' town chunks kept as street') }])
+}
+// Lo que va a ser ciudad y Lost Cities todavía no sabe: una ciudad chica recién elegida (VD.r.fijas), con la misma cuenta que hace él y un poco de margen, porque en el borde se suma con las vecinas; y los chunks al este y al sur de una pieza fija de un solo chunk de ancho (vdTrozos)
+function vdEnFija(x, z, um) { return (VD.r.fijas || []).some(q => { var d = vlDist([x, z], [q[1], q[2]]) * 16, b, m; if (d >= q[3]) return false; b = String(VD.mira.bioma(x * 16 + 8, z * 16 + 8)); m = /ocean/.test(b) ? 0.1 : /river/.test(b) ? 0.3 : 1; return m == 1 || (q[3] - d) / q[3] * m > um * 0.5 }) }
+function vdJuntoAFina(x, z) {
+  var k = VD.antes ? VD.antes.k : VD.r.larkin, n, l = k ? k.m.map(m => [m[1], m[2], m[5], m[6]]) : []; for (n in (VD.r.zonas || {})) if (n != 'campo') VD.r.zonas[n].m.forEach(q => { l.push([q[1], q[2], VZ_PIEZAS[q[0]][2], VZ_PIEZAS[q[0]][3]]) })
+  return l.some(m => (m[2] == 1 || m[3] == 1) && x - m[0] >= 0 && x - m[0] < 2 && z - m[1] >= 0 && z - m[1] < 2)
+}
+function vdPasoCalles(x, z) { return ((VD.r && VD.r.paso) || []).map(q => [q[0] - x, q[1] - z]) }
+// los chunks que ocupa cada edificio fijo ya elegido
+function vdPiezasPuestas(lv) {
+  var o = {}, k = VD.antes ? VD.antes.k : VD.r.larkin, n, pon = (x, z, w, d) => { for (var a = 0; a < w; a++) for (var b = 0; b < d; b++) o[(x + a) + ',' + (z + b)] = 1 }, una = q => { var m = vdMulti(lv, String(q[0])); if (m != null) pon(q[1], q[2], Number(m.getDimX()), Number(m.getDimZ())) }
+  if (k) k.m.forEach(m => { pon(m[1], m[2], m[5], m[6]) })
+  VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(una) })
+  for (n in (VD.r.zonas || {})) VD.r.zonas[n].m.forEach(q => { una(['apocalypse:' + VZ_PIEZAS[q[0]][0], q[1], q[2]]) })
+  return o
 }
 function vdReserva(lv, inf, l) {
   VD.usados = VD.usados || {}
@@ -786,14 +823,20 @@ function vdTren(l, h, ix, ti, cruda) {
   r = vvTren(l, h, malo, L, cruda); if (!r.length) { console.warn('[Apocalypse] freight train: no straight level stretch of ' + L + ' blocks on this line'); return null } return r.map(q => [q[0], q[1], L, q[2]])
 }
 var VD_LEJOS = 1800000                                           // la ciudad que solo lleva la lista de los demás edificios fijos: fuera de todo, radio 1
-function vdAplica(lv, lista, larkin) {                           // lista: [id, cx, cz, no arruinar], sin Larkin, que entra sola
+// Para Lost Cities, los chunks al este, al sur y al sudeste de un edificio fijo de varios chunks siempre son ciudad (City.getCityFactor), aunque la pieza mida uno de fondo: en el campo aparecía ahí otro edificio, encima de la ruta.
+// Una pieza así (q[4]) entra chunk por chunk, como edificios sueltos. Devuelve [[id, cx, cz, de varios chunks]]
+function vdTrozos(lv, q) {
+  var m = q[4] ? vdMulti(lv, q[0]) : null, w = m ? Number(m.getDimX()) : 2, d = m ? Number(m.getDimZ()) : 2, o = [], a, b; if (w > 1 && d > 1) return [[q[0], q[1], q[2], true]]
+  for (a = 0; a < w; a++) for (b = 0; b < d; b++) o.push([String(m.getBuilding(a, b)), q[1] + a, q[2] + b, false]); return o
+}
+function vdAplica(lv, lista, larkin) {                           // lista: [id, cx, cz, no arruinar, en el campo], sin Larkin, que entra sola
   VD_LC.lostCitiesImp.getLostInfo(lv)                            // si Lost Cities tiene pendiente su limpieza de apertura, que sea ahora y no después de llenar las listas
   var k = larkin || (VD.antes ? VD.antes.k : VD.r ? VD.r.larkin : null), li, todo = lista; VD.nivel = vdNivelTodo(lv, k); if (VD.nivel.length) { VD.nivelI = 0; vdNivela(true) } else VD.nivel = null
   vdSinVias(lv, k, lista)
-  var pon = (c, x, z, l) => { c.clear(); l.forEach(q => { c.add(new VD_Fijo(q[0], q[1] - x, q[2] - z, true, q[3])) }) }
+  var pon = (c, x, z, l) => { c.clear(); l.forEach(q => { vdTrozos(lv, q).forEach(t => { c.add(new VD_Fijo(t[0], t[1] - x, t[2] - z, t[3], q[3])) }) }) }
   if (k && k.f) pon(vdFunda(lv, 'apocalypse:larkin', k.c[0], k.c[1], global.CIUDAD_RADIO || 289, 'apocalypse:larkin_center', k.v ? vdCorredor() : null), k.c[0], k.c[1], vdFijosLarkin(k)); else if (k) todo = vdFijosLarkin(k).concat(lista)
   ;(VD.r && VD.r.fijas || []).forEach(q => { vdFunda(lv, q[0], q[1], q[2], q[3], q[4]) })
-  pon(vdFunda(lv, 'apocalypse:valle_fijos', VD_LEJOS, VD_LEJOS, 1, 'lcmt:citystyle_standard'), VD_LEJOS, VD_LEJOS, todo)
+  pon(vdFunda(lv, 'apocalypse:valle_fijos', VD_LEJOS, VD_LEJOS, 1, 'lcmt:citystyle_standard', vdPasoCalles(VD_LEJOS, VD_LEJOS)), VD_LEJOS, VD_LEJOS, todo)
   VD_Reg.loadPredefinedStuff(lv); VD_Reg.PREDEFINED_CITIES.reset(); VD_Reg.PREDEFINED_CITIES.loadAll(lv); vdOlvida()
   VD.fijos = todo.length + (k && k.f ? k.m.length : 0); vdCalma(lv, k); vdCalla(lv, true); vdRevisa(lv)
 }
@@ -904,7 +947,7 @@ function vdAnula(lv, k, conj, ests, mas, toca) {
   }
   return n
 }
-function vdAplicaTodo(server) { var o = []; VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(f => { o.push([f[0], f[1], f[2], true]) }) }); var z = VD.r.zonas, k; for (k in z) z[k].m.forEach(q => { o.push(['apocalypse:' + paredeDaRegiao(VZ_PIEZAS[q[0]][0], k), q[1], q[2], true]) }); vdAplica(server.overworld(), o) }
+function vdAplicaTodo(server) { var o = []; VD.r.lugares.forEach(l => { if (l.f && !l.p) (l.fs || [l.f]).forEach(f => { o.push([f[0], f[1], f[2], true]) }) }); var z = VD.r.zonas, k; for (k in z) z[k].m.forEach(q => { o.push(['apocalypse:' + paredeDaRegiao(VZ_PIEZAS[q[0]][0], k), q[1], q[2], true, q[3] == 'c']) }); vdAplica(server.overworld(), o) }
 // ---------- guardar, leer, mandar ----------
 // los hallazgos de ruta (a_valle_hallazgos.js), si están instalados: su lista la define a_achados_datos.js
 function vdHallazgos(C, lv) {

@@ -6,6 +6,7 @@ var VR_BL = Java.loadClass('net.minecraft.world.level.block.Block')
 var VR_Pone = Java.loadClass('net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings'), VR_Giro = Java.loadClass('net.minecraft.world.level.block.Rotation')
 var VR_Lee = Java.loadClass('net.minecraft.commands.arguments.blocks.BlockStateParser'), VR_Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
 var VR_ANCHO = [4.6, 3.4, 2.1], VR_PUENTE = [4.6, 3.6, 3.3]      // medio ancho en bloques: ruta 9, estatal, tierra; los puentes dejan 4 libres entre barandas para el auto de 5,5 x 2
+var VR_CORTE = 5                                                  // a cuántos bloques del medio falta la calzada del puente cortado
 var VR_MAR = 68                                                  // a qué altura va el puente sobre un río o el mar
 
 // los vidrios de la garita se unen con lo que tienen al lado: al ponerlos por código hay que pedírselo
@@ -198,6 +199,7 @@ function vrCruces(l) {
 }
 function vrPrepara() {
   if (!VD.r) return
+  VR.caja = VD.r.sobre ? vrCaja(VD.r.sobre.cortado, VD.r.caminos, VD.r.pueblos.haven) : null
   VR.cerca = vrIndice(VD.r.caminos, VR_ORILLA + 5); VR.valla = VD.r.sobre ? vrIndice([{ p: VD.r.sobre.cordon, h: [] }]) : {}; for (var kv in VR.valla) if (!VR.cerca[kv]) VR.cerca[kv] = []
   vrVia(VD.r.via, VD.r.larkin); [VR.via, VR.corr].forEach(o => { for (var kv in o) if (!VR.cerca[kv]) VR.cerca[kv] = [] })
   vrCalles(); VR.tipos = VD.r.caminos.map(c => c.t); VR.hechas = {}; VR.cola = []; VR.obras = []; VR.curso = {}; VR.tarea = null
@@ -211,6 +213,7 @@ function vrLeeHechas(pd) { var s = String(pd.getString('apoc_ruta')), n = pd.get
 function vrCalles() {
   VR.calle = {}; var ca, k, p, x, z, R = 26, q; try { ca = vdPerfil(Utils.server.overworld()).getStreetPlanner() } catch (e) { return } if (!ca) return
   for (k in VG_REGION) { p = VD.r.pueblos[k]; if (!p || !p.length) continue; for (x = -R; x <= R; x++) for (z = -R; z <= R; z++) { if (x * x + z * z > R * R) continue; q = [Math.floor(p[0] / 16) + x, Math.floor(p[1] / 16) + z]; if (String(ca.getRoadType(q[0], q[1])) == 'NONE') continue; q = q.join(','); VR.calle[q] = 1; if (!VR.cerca[q]) VR.cerca[q] = [] } }
+  ;(VD.r.paso || []).forEach(p => { q = p.join(); VR.calle[q] = 1; if (!VR.cerca[q]) VR.cerca[q] = [] })   // las calles que se piden para la ruta
 }
 var VR_PISO = ['gray_concrete', 'smooth_stone', 'black_concrete', 'gravel']
 function vrGasta(lv, cx, cz, nivel) {
@@ -307,6 +310,28 @@ function vrCorredor(lv, k, cx, cz) {
     vrRieles(lv, rieles); return true
   }
 }
+// la caja del puente cortado, con el papel de quien vivía al lado (notas_lugares.js): [x, z, giro], a nueve bloques del corte por el lado de Larkin, entre la barrera y el borde roto. null si el mundo no tiene ese puente
+var VR_CAJA = 9
+function vrCaja(co, cam, casa) {
+  if (!co) return null
+  var me = null, nota = 1e9
+  cam.forEach(c => {
+    if (!c.t) return
+    var p = vrMuestras(c.p, 16)                                    // la misma línea con que se construye la calzada (vrIndice): en una esquina la del papel pasa por otro lado
+    for (var i = 1; i < p.length; i++) { var a = p[i - 1], b = p[i], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.sqrt(dx * dx + dz * dz), t, d; if (!L) continue
+      t = Math.max(0, Math.min(1, ((co[0] - a[0]) * dx + (co[1] - a[1]) * dz) / (L * L))); d = Math.pow(a[0] + dx * t - co[0], 2) + Math.pow(a[1] + dz * t - co[1], 2)
+      if (d < nota) { nota = d; me = [p, i, a[0] + dx * t, a[1] + dz * t] } }
+  })
+  if (!me || nota > 64) return null
+  var anda = s => {                                                // camina por la línea hasta quedar a VR_CAJA del corte: el camino puede doblar
+    var p = me[0], i = s > 0 ? me[1] : me[1] - 1, x = me[2], z = me[3], k, dx, dz, L
+    for (k = 0; k < 80 && p[i]; k++) { dx = p[i][0] - x; dz = p[i][1] - z; L = Math.sqrt(dx * dx + dz * dz); if (L < 0.5) { i += s; continue }
+      x += dx / L * 0.5; z += dz / L * 0.5; if (Math.sqrt((x - co[0]) * (x - co[0]) + (z - co[1]) * (z - co[1])) >= VR_CAJA) return [Math.round(x - dz / L * 0.7), Math.round(z + dx / L * 0.7), Math.abs(dx) > Math.abs(dz) ? 'north' : 'east'] }
+    return null
+  }
+  var l = [anda(1), anda(-1)].filter(q => q), lejos = q => Math.pow(q[0] - casa[0], 2) + Math.pow(q[1] - casa[1], 2)
+  return !l.length ? null : l.length > 1 && lejos(l[1]) < lejos(l[0]) ? l[1] : l[0]
+}
 // ---------- la orilla ----------
 var VR_ORILLA = 8, VR_SUELOS = ['grass_block', 'dirt', 'coarse_dirt', 'podzol', 'sand', 'gravel', 'moss_block', 'mud', 'rooted_dirt', 'stone', 'red_sand', 'snow_block'], VR_ALTAS = { tall_grass: 1, large_fern: 1 }, VR_HOR = ['north', 'east', 'south', 'west']
 function vrSuelo(lv, x, z, ref) {                                 // la altura del suelo natural en esa columna, o null: agua, tronco, algo construido o muy lejos de la altura de la ruta
@@ -352,6 +377,7 @@ function vrFrutal(lv, x, y, z) {
   for (h = 2; h <= 4; h++) for (a = -1; a <= 1; a++) for (b = -1; b <= 1; b++) { if (h == 4 && a && b) continue; if (a && b && vgAzar(x + a, z + b, 161 + h) < 0.35) continue; p = new VR_Pos(x + a, y + h, z + b); if (lv.getBlockState(p).isAir()) lv.setBlock(p, vrBloque('minecraft:oak_leaves[persistent=true]'), 18) }
   for (h = 0; h < 3; h++) lv.setBlock(new VR_Pos(x, y + h, z), vrBloque('minecraft:oak_log'), 18)
 }
+function vrFirme(lv, x, y, z) { var q = lv.getBlockState(new VR_Pos(x, y, z)); return !q.isAir() && q.getFluidState().isEmpty() }
 function vrChunk(lv, k) {
   var q = k.split(','), cx = Number(q[0]), cz = Number(q[1]), tr = VR.cerca[k], inf = VD_LC.lostCitiesImp.getLostInfo(lv), i = 0, aire = vrBloque('minecraft:air'), via = VR.via[k] || [], rieles = []
   if (VR.corr[k]) return Number(lv.getChunk(cx, cz).getInhabitedTime()) > 24000 ? null : vrCorredor(lv, k, cx, cz)   // Larkin es donde empieza la partida: hay que darle más tiempo
@@ -365,12 +391,17 @@ function vrChunk(lv, k) {
       var y = Math.round(c[2]) - 1, ys = lv.getHeight(VR_Tipo.WORLD_SURFACE, x, z) - 1, a = Math.abs((x * 73856093) ^ (z * 19349663)) % 100, b, h, agua = !lv.getBlockState(new VR_Pos(x, ys, z)).getFluidState().isEmpty(), puente = agua || ys < y - 5
       if (agua) { y = Math.max(y, ys + 1); ys = lv.getHeight(VR_Tipo.OCEAN_FLOOR, x, z) - 1 }   // sobre agua siempre es puente, con pilares hasta el fondo: rellenar cortaba el río
       if (!puente && c[1] > VR_ANCHO[c[0]]) continue
+      var co = puente && c[0] && VD.r.sobre ? VD.r.sobre.cortado : null, dc = co ? Math.sqrt((x - co[0]) * (x - co[0]) + (z - co[1]) * (z - co[1])) : 99   // el puente cortado: sin calzada en el medio, con el borde roto y pedazos en el fondo
+      if (dc < VR_CORTE + a % 3) { if (a < 24) lv.setBlock(new VR_Pos(x, ys + 1, z), vrBloque(c[0] == 2 ? 'minecraft:spruce_planks' : 'minecraft:light_gray_concrete'), 18); continue }
       b = c[0] == 2 ? (a < 45 ? 'coarse_dirt' : a < 75 ? 'gravel' : 'dirt_path') : c[1] > VR_ANCHO[c[0]] - 1.2 ? (a < 70 ? 'gravel' : 'coarse_dirt') : c[0] == 0 && c[1] < 0.55 && c[3] % 8 < 4.5 && a < 82 ? 'yellow_terracotta' : a < 5 ? 'gravel' : 'gray_concrete'
+      if (b == 'gravel' && (puente || (ys >= y && !vrFirme(lv, x, y - 1, z)))) b = 'gray_concrete'   // la grava sin nada debajo se cae y deja un agujero en la calzada; con ys < y se rellena más abajo
       for (h = Math.min(ys, y + 9); h > y; h--) if (!lv.getBlockState(new VR_Pos(x, h, z)).isAir()) lv.setBlock(new VR_Pos(x, h, z), aire, 18)
       var bo = c[1] > VR_ANCHO[c[0]] - 2, reg = puente ? null : vgCual(VD.r.pueblos, x, z)
       if (puente) { if (c[0] == 2) b = 'spruce_planks'; if (c[1] > VR_PUENTE[c[0]] - 1.1) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque('@baranda[facing=' + (Math.abs(c[4]) >= Math.abs(c[5]) ? c[4] > 0 ? 'west' : 'east' : c[5] > 0 ? 'north' : 'south') + ']'), 3); if (c[3] % 16 < 1.6) for (h = y - 1; h > Math.max(ys - 3, y - 40); h--) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:light_gray_concrete'), 18) }
       else for (h = Math.max(ys, y - 5); h < y; h++) lv.setBlock(new VR_Pos(x, h, z), vrBloque('minecraft:coarse_dirt'), 18)
+      if (Math.floor(dc) == VR_CORTE + 6 && c[1] <= VR_PUENTE[c[0]] - 1.1) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque(a < 70 ? 'doomsday_decoration:isolationbarrier_1[facing=' + (Math.abs(x - co[0]) > Math.abs(z - co[1]) ? 'east' : 'north') + ']' : 'doomsday_decoration:trafficcone'), 18)   // y una barrera antes de llegar, de los dos lados
       lv.setBlock(new VR_Pos(x, y, z), vrBloque('minecraft:' + b), 18); if (reg) vrEncima(lv, x, y + 1, z, reg, bo)
+      if (VR.caja && x == VR.caja[0] && z == VR.caja[1]) lv.setBlock(new VR_Pos(x, y + 1, z), vrBloque('doomsday_decoration:plasticbox[facing=' + VR.caja[2] + ']'), 18)
     }
     if (i < 256) return false
     vrRieles(lv, rieles); vrCosas(lv, cx, cz, tr); if (VR.valla[k]) vrValla(lv, k, tr); return true
