@@ -172,3 +172,16 @@ test('quien se muda a un lugar ya recorrido conoce enseguida las camas que le ac
     assert.deepEqual(Object.keys(durmio).sort(), ['caleb', 'ruth'], q); assert.deepEqual(M.H.errores || [], [], q)
   }
 })
+test('una cama nueva y el farol en el punto donde va a vivir: los dos se acuestan cada uno en la suya', () => {
+  // las dos camas en fila y el farol en el medio, como las deja SC.camas en un piso liso. Desde la casilla del farol no se llega a nada
+  const aire = { id: 'minecraft:air', libre: true, piso: false, techo: false, puerta: undefined, abierta: undefined, lado: undefined }, sol = Object.assign({}, aire, { id: 'minecraft:stone', libre: false, piso: true, techo: true }), cosa = o => Object.assign({}, aire, { libre: false }, o); let peor = 0
+  for (let s = 1; s <= 8; s++) {
+    const M = arma('casa_9001', s), c = Object.values(LUGAR.casa_9001.gente)[0], S = M.S.server, ids = ['ruth', 'caleb'], pone = (x, z, b) => M.pon(c[0] + x, c[1], c[2] + z, b), cama = (x, z) => { pone(x, z, cosa({ id: 'minecraft:gray_bed', lado: 0, parte: 'foot' })); pone(x, z + 1, cosa({ id: 'minecraft:gray_bed', lado: 0, parte: 'head' })) }
+    for (let x = -20; x <= 20; x++) for (let z = -20; z <= 20; z++) for (let y = -1; y <= 8; y++) M.pon(c[0] + x, c[1] + y, c[2] + z, y == -1 || y == 4 && Math.abs(x) <= 6 && Math.abs(z) <= 6 ? sol : aire)
+    M.S.t = 24000 * 2 + 2000; const j = M.jugador(c[0] + 3, c[1], c[2] + 3); corre(M, 60); ids.forEach(id => M.PS.sigue(S, id, j)); corre(M, 60)
+    cama(-1, -1); cama(-1, 1); pone(0, 0, cosa({ id: 'immersiveengineering:lantern' })); M.PS.vive(S, 'ruth', c[0], c[1], c[2]); M.PS.vive(S, 'caleb', c[0] + 1, c[1], c[2]); corre(M, 530); M.S.t = 24000 * 3 + 15000
+    const donde = {}; corre(M, 1500, i => { for (const id of ids) { const e = M.PS.vivos[id].e; if (!donde[id] && String(e.persistentData.getString('apoc_pose')) == 'sleep') { donde[id] = [e.x, e.z].join(); peor = Math.max(peor, i) } } })
+    assert.ok(donde.ruth && donde.caleb, 'semilla ' + s + ': ' + JSON.stringify(donde)); for (const id of ids) assert.ok(!M.CU.y[id].diario.some(e => e.c == 'traba'), id + ' no llega'); assert.deepEqual(M.H.errores || [], [])
+  }
+  console.log('el último en acostarse, a los', peor, 'tics')
+})

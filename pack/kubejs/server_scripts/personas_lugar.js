@@ -29,7 +29,7 @@ function lgMete(C, x, y, z, r) {
   var c = { x: x, y: y, z: z, r: r, cielo: !!C.L.cielo(x, y + 1, z) }; C.cel[k] = c; C.n++; C.cola.push(c); C.reg[r].n++; if (c.cielo) C.reg[r].cielo = true
 }
 function lgSitio(C, t, c, x, y, z, b) {
-  var k = t + '@' + x + ',' + y + ',' + z; if (C.m[k] || c.cielo && !LU.FUERA[t]) return
+  var k = t + '@' + x + ',' + y + ',' + z; if (c.tapada || C.m[k] || c.cielo && !LU.FUERA[t]) return
   C.m[k] = 1; C.sit[t] = C.sit[t] || []; if (C.sit[t].length < LU.POR_TIPO * 5) C.sit[t].push({ id: k, tipo: t, x: c.x + 0.5, y: c.y, z: c.z + 0.5, bx: x, by: y, bz: z, r: c.r, cielo: c.cielo, lado: b.lado, bloque: b.id })
 }
 // una casilla: sus cuatro lados
@@ -49,13 +49,14 @@ function lgCasilla(C, c) {
     tapa[i] = 1
     if (lgB(C, c.x, y + 2, c.z).libre && lgPisa(C, x, y + 1, z)) { tapa[i] = 0; lgMete(C, x, y + 1, z, c.r) }
   }
+  if (c.tapada) return
   if (!c.cielo) { if ((tapa[0] || tapa[1]) && (tapa[2] || tapa[3]) && !vent) C.rin.push(c); if ((c.x * 3 + c.z * 5 + 1000) % 7 == 0) C.tec.push(c) } else if (Math.max(Math.abs(c.x - C.x), Math.abs(c.z - C.z)) >= Math.min(11, C.R * 0.75) && (c.x + c.z) % 5 == 0) C.lej.push(c)
 }
 // Avanza hasta que `basta()` diga que por ahora alcanza. true: terminó
 LU.paso = (C, basta) => {
   var c, p, k, q, n = 0
   if (C.fin) return true
-  if (!C.reg.length) { C.reg.push({ n: 0, cielo: false }); lgMete(C, C.x, C.y, C.z, 0) }
+  if (!C.reg.length) { C.reg.push({ n: 0, cielo: false }); lgMete(C, C.x, C.y, C.z, 0); k = C.cel[C.x + ',' + C.y + ',' + C.z]; if (k && !lgPisa(C, C.x, C.y, C.z)) k.tapada = true }          // en su punto hay algo puesto (un farol): se recorre desde ahí, pero nadie se para ahí para usar nada
   while (true) {
     if (n++ % 2 == 1 && basta && basta()) return false
     if (C.i === undefined) C.i = 0

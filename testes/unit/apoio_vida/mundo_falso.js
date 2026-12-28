@@ -18,7 +18,7 @@ function arma(nombre, semilla, otros) {
   const pon = (x, y, z, c) => cambios.set(k3(x, y, z), Object.assign({}, dato(x, y, z), c)), dato = (x, y, z) => cambios.get(k3(x, y, z)) || L.en(x, y, z), estados = new Map()
   const crudo = (x, y, z) => { const m = L.m, i = [x - m.x, y - m.y, z - m.z]; return i[0] < 0 || i[1] < 0 || i[2] < 0 || i[0] >= m.n || i[2] >= m.n || i[1] >= m.h ? '' : m.pal[m.b[(i[1] * m.n + i[2]) * m.n + i[0]]] }
   const estado = (x, y, z) => {
-    const b = dato(x, y, z), t = b.id + '|' + (b.lado) + '|' + b.abierta + '|' + (/part=(\w+)/.exec(crudo(x, y, z)) || [])[1]; if (estados.has(t)) return estados.get(t)
+    const b = dato(x, y, z), t = b.id + '|' + (b.lado) + '|' + b.abierta + '|' + (b.parte || (/part=(\w+)/.exec(crudo(x, y, z)) || [])[1]); if (estados.has(t)) return estados.get(t)
     const lado = Object.entries({ south: 0, west: 90, north: 180, east: 270 }).find(q => q[1] === b.lado), n = estados.size + 1
     const s = { b, getBlock: () => blo(b.id), hashCode: () => n, toString: () => b.id + (lado ? '[facing=' + lado[0] + ']' : ''), getCollisionShape: () => ({ isEmpty: () => b.libre || !!(b.puerta && b.abierta), bounds: () => ({ maxY: 1 }) }), getFluidState: () => ({ isEmpty: () => true }), getLightEmission: () => 0,
       getValue: p => p == 'open' ? !!b.abierta : p == 'facing' ? lado[0] : p == 'part' ? t.split('|')[3] : false }
