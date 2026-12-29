@@ -50,7 +50,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   O aviso na tela aparece igual.
 - Odell, Kovalik, Tully e Sayre já não repetem a mesma conversa a cada clique enquanto esperam um dia ou uma etapa: contam outras
   coisas.
-- A primeira tarefa do tablet manda falar com June e ler o guia de campo da mochila.
+- A primeira tarefa do tablet manda falar com June, pegar os prêmios e ler o guia de campo que vem com eles.
 - Quem fecha o mundo com um trecho de estrada por fazer ao lado de uma aldeia já não o encontra faltando ao voltar.
 - O prólogo depois do ônibus mostra o painel da rádio e dura 24 segundos em vez de 42. Dá para entendê-lo sem som, e nenhum
   aviso aparece por cima das cenas (#299).
