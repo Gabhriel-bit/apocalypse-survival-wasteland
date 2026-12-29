@@ -389,6 +389,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Um infectado parado a um bloco de um muro de sacos de areia ou Hesco agora alcança e bate nele (#358).
 - As pessoas do vale não esquecem mais quem ajudou e quem bateu nelas: com umas vinte pessoas conhecidas, o jogo guardava um texto
   vazio no lugar da memória delas (#368).
+- Rampas de rua e trechos de estrada não ficam mais pela metade para sempre quando se sai do mundo logo depois de chegar (#368).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).

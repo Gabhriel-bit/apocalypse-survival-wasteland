@@ -40,3 +40,8 @@ test('uma árvore em cima da rampa sai, com o tronco inteiro, e dá para subir; 
     as.match(r.m.get(fica), /azalea/); as.equal(r.m.get(casa), 'minecraft:bricks'); as.ok(r.pone.filter(q => /:air$/.test(q[3])).every(q => q[4] == 3), 'os vizinhos têm de saber, para a copa secar')
   }
 })
+// o mundo guardava como feito o chunk que ainda esperava a vez: quem saía logo depois de chegar deixava a rampa cortada para sempre
+test('o que ainda está na fila não é guardado como feito, e volta a ser feito quando o mundo abre de novo', () => {
+  const s = servidor(); s.v("VR.hechas = { '1,1': 1, '2,2': 1, '3,3': 1, '4,4': 1 }; VR.cola = [['3,3', 5], ['4,4', 9]]; VR.k = '2,2'; VR.tarea = () => false")
+  as.equal(s.v("vrTerminados().join(';')"), '1,1'); s.v('VR.tarea = null'); as.equal(s.v("vrTerminados().join(';')"), '1,1;2,2'); s.v('VR.cola = []'); as.equal(s.v("vrTerminados().join(';')"), '1,1;2,2;3,3;4,4')
+})

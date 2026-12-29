@@ -64882,7 +64882,7 @@ hash = "e67d131cb668ed3f7e25889d6479b37cc529d327229e1df4b397e97fb96ab8c8"
 
 [[files]]
 file = "kubejs/server_scripts/valle_ruta.js"
-hash = "ea8cfe18ff53328a296fd2a4fbeba188e21afacdc25d5b6e0e2ecdea2a0975a9"
+hash = "d35d79ae74759c93d6463f033dde85906fa6da546b4edfd22bac1f3459d7f9f9"
 
 [[files]]
 file = "kubejs/server_scripts/veiculos.js"
