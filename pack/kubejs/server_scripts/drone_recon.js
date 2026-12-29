@@ -18,7 +18,7 @@ function drQuiere(f, l, u, yaw) {
   return [(l * c - f * s) * n, u * 0.25, (f * c + l * s) * n]
 }
 function drVista(p, e) { p.connection.send(new DR_Pk(e || p)); p.sendData(DR.CANAL, { id: e ? e.getId() : 0 }) }
-function drSuena(e, id, vol, tono) { e.level.runCommandSilent('playsound ' + id + ' neutral @a ' + e.getX() + ' ' + e.getY() + ' ' + e.getZ() + ' ' + vol + ' ' + tono) }
+function drSuena(e, id, vol, tono) { e.level.getServer().runCommandSilent('execute in ' + e.level.dimension + ' run playsound ' + id + ' neutral @a ' + e.getX() + ' ' + e.getY() + ' ' + e.getZ() + ' ' + vol + ' ' + tono) }
 
 function drTermina(p, v, enMano) {   // guarda la batería gastada en el objeto y lo entrega o lo deja en el lugar
   var s = v.e.getItemBySlot(DR_Slot.HEAD).copy()

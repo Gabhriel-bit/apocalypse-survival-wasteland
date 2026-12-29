@@ -58,7 +58,7 @@ global.somArmaCabe = (quem, tick) => {
 global.somArmaToca = (player, som, vol, longe, alcance) => {
   var level = player.getLevel(), x = Number(player.getX()).toFixed(2), y = Number(player.getY()).toFixed(2), z = Number(player.getZ()).toFixed(2)
   if (!global.somArmaCabe(String(player.getUuid()), Number(level.server.getTickCount()))) return false
-  level.runCommandSilent('playsound apocalypse_sons:melee.' + som + ' player @a[x=' + x + ',y=' + y + ',z=' + z + ',distance=' + (longe || '') + '..' + alcance + '] ' + x + ' ' + y + ' ' + z + ' ' + vol + ' ' + sarTom(0.07).toFixed(2))
+  level.server.runCommandSilent('execute in ' + level.dimension + ' run playsound apocalypse_sons:melee.' + som + ' player @a[x=' + x + ',y=' + y + ',z=' + z + ',distance=' + (longe || '') + '..' + alcance + '] ' + x + ' ' + y + ' ' + z + ' ' + vol + ' ' + sarTom(0.07).toFixed(2))
   return true
 }
 
