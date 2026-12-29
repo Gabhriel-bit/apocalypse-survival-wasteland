@@ -190,8 +190,12 @@ intSuite('quatro_classes', c => {
   var QP = [['diner_cook', []], ['athlete', ['camel', 'light_eater']], ['athlete', []]]
   QP.forEach((q, i) => {
     passos.push([2, () => { clsGrava(c.v.a, q[0], q[1]); clsAplica(c.v.a); c.v.a.setHealth(c.v.a.getMaxHealth()); c.v.a.getFoodData().setFoodLevel(10) }])
-    passos.push([20, () => { c.v.a.getFoodData().setExhaustion(0); clsJ().Sede.getThirstCapability(c.v.a).setExhaustion(0) }])
-    for (var n = 0; n < 40; n++) passos.push([3, () => { var s = clsJ().Sede.getThirstCapability(c.v.a), f = c.v.a.getFoodData(); s.setExhaustion(Number(s.getThirstExhaustion()) + 0.07); f.setExhaustion(Number(f.getExhaustionLevel()) + 0.07) }])
+    passos.push([20, () => {
+      // nada mais pode cansar o jogador, e a conta começa do zero: zerar à mão, sem isso, parece um ponto gasto
+      ;['effect clear BOT', 'effect give BOT legendarysurvivaloverhaul:temperature_immunity 60 0 true', 'effect give BOT resistance 60 4 true'].forEach(q => c.server.runCommandSilent(q.replace('BOT', c.v.a.getUsername())))
+      c.v.a.getFoodData().setExhaustion(0); clsJ().Sede.getThirstCapability(c.v.a).setExhaustion(0); var m = clsMemDe(c.v.a); m.fome = null; m.sede = null
+    }])
+    for (var n = 0; n < 30; n++) passos.push([3, () => { var s = clsJ().Sede.getThirstCapability(c.v.a), f = c.v.a.getFoodData(); s.setExhaustion(Number(s.getThirstExhaustion()) + 0.07); f.setExhaustion(Number(f.getExhaustionLevel()) + 0.07) }])
     passos.push([3, () => { c.v.pouco = c.v.pouco || []; c.v.pouco[i] = [Number(clsJ().Sede.getThirstCapability(c.v.a).getThirstExhaustion()), Number(c.v.a.getFoodData().getExhaustionLevel())] }])
   })
   passos.push([2, () => {
