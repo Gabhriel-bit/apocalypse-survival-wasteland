@@ -11,7 +11,7 @@ function mundo(op = {}) {
   const esc = new Proxy({}, { get: (t, k) => k === 'then' ? undefined : typeof k === 'symbol' ? undefined : (...a) => esc })
   const G = { EAT: 'bajo', CONTAINER_OPEN: 'medio', BLOCK_DESTROY: 'alto' }
   const c = { global: g, console, Math: Object.create(Math), Text: { translate: k => ({ k, gray() { return this }, red() { return this }, append() { return this } }), of: k => ({ k }), yellow: () => 0, darkGray: () => 0 }, Item: { of: (i, n) => ({ id: i, n: n || 1 }) }, Utils: { rollChestLoot: () => [] },
-    Java: { loadClass: n => n.endsWith('GameEvent') ? G : n.endsWith('BlockPos') || n.endsWith('Vec3') || n.endsWith('$Context') ? function (...a) { this.clase = n; this.a = a } : n.endsWith('FTBTeamsAPI') ? { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ arePlayersInSameTeam: (a, b) => !!op.equipo }) }) } : esc },
+    Java: { loadClass: n => n.endsWith('CollisionHelpers') ? { pickOwner: () => op.dono ? { getX: () => 0, getY: () => 0, getZ: () => 0 } : null } : n.endsWith('GameEvent') ? G : n.endsWith('BlockPos') || n.endsWith('Vec3') || n.endsWith('$Context') ? function (...a) { this.clase = n; this.a = a } : n.endsWith('FTBTeamsAPI') ? { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ arePlayersInSameTeam: (a, b) => !!op.equipo }) }) } : esc },
     StartupEvents: { registry() { } }, ServerEvents: { loaded() { } }, EntityEvents: { spawned() { } }, PlayerEvents: { loggedOut() { } },
     BlockEvents: { rightClicked: (i, f) => { if (f) (ev.clic[i] ||= []).push(f) }, broken: (i, f) => { if (f) (ev.rompe[i] ||= []).push(f) }, placed() { } } }
   vm.createContext(c)
@@ -29,7 +29,7 @@ function mundo(op = {}) {
   g.rotura = op.semAnim ? null : { paso: (l, x, y, z, n) => { pasos.push(n); return false }, cancela: () => pasos.push('x') }
   const fila = (l, e) => { for (const f of l || []) if (f(e), e.cancelado) break; return e }, E = b => ({ hand: 'MAIN_HAND', player, server, block: b, level, cancelado: false, cancel() { this.cancelado = true } })
   return { c, g, blocos, caidos, ruidos, pasos, player, mano, datos, server, bloco,
-    clic: () => fila(ev.clic[blocos['0,0,0']], E(bloco(0, 0, 0))), rompe: () => fila(ev.rompe[blocos['0,0,0']], E(bloco(0, 0, 0))), corre: n => { for (let i = 0; i < n && reloj.length; i++) reloj.shift()() }, pon: i => { blocos['0,0,0'] = i } }
+    clic: (x = 0) => fila(ev.clic[blocos[x + ',0,0']], E(bloco(x, 0, 0))), rompe: (x = 0) => fila(ev.rompe[blocos[x + ',0,0']], E(bloco(x, 0, 0))), corre: n => { for (let i = 0; i < n && reloj.length; i++) reloj.shift()() }, pon: i => { blocos['0,0,0'] = i } }
 }
 const DD = 'doomsday_decoration:', o = { skip: falta.length > 0 && 'falta no pack: ' + falta.join(', ') }
 
@@ -121,6 +121,15 @@ test('carros, máquinas e geladeiras de loja também se desmontam, cada metade c
   for (const t in g.DESARME.TIPO) { assert.ok(g.DESARME.DA[g.DESARME.TIPO[t]], t); assert.ok(Object.values(g.REGISTRO.TIPO).includes(t), t) }
   const m = mundo(); m.pon(DD + 'discardredcar_2'); m.g.REGISTRO.TIPO = {}; m.mano.id = 'create:wrench'; m.player.shiftKeyDown = true; m.clic(); m.corre(999); assert.equal(m.blocos['0,0,0'], 'apocalypse:stripped_car_2', 'carro não vai inteiro para a mochila')
   for (const i of ['bodybag', 'safe', 'packed_bag']) assert.equal(g.DES.resto(DD + i) || g.DES.resto('apocalypse:' + i), null, i)
+})
+test('regressão: carro golpeado ou desmontado de lado, pela celda invisível, rende igual e respeita o que é de outro', o, () => {
+  const celda = (op, h) => { const m = mundo({ dono: true, ...op }); m.g.REGISTRO.TIPO = {}; m.pon(DD + 'discardredcar_2'); m.blocos['1,0,0'] = DD + 'vehicle_collision'; if (h) m.mano.id = h; return m }
+  let m = celda(); assert.equal(m.rompe(1).cancelado, true, 'sem cancelar, o mod quebra o carro e não cai nada')
+  assert.equal(m.blocos['0,0,0'], 'apocalypse:stripped_car_2'); assert.ok(m.caidos.length && m.caidos.every(i => i.id === 'minecraft:iron_nugget'))
+  m = celda({}, 'create:wrench'); m.clic(1); m.corre(999); assert.equal(m.blocos['0,0,0'], 'apocalypse:stripped_car_2'); assert.ok(m.caidos.some(i => i.id === 'create:iron_sheet'))
+  m = celda(); m.datos.registro['pd|0,0,0'] = 'outro'; assert.equal(m.rompe(1).cancelado, true); assert.equal(m.blocos['0,0,0'], DD + 'discardredcar_2'); assert.equal(m.caidos.length, 0)
+  // celda sem dono, ou de uma coisa que não se desmonta: fica para o mod
+  m = celda({ dono: false }); assert.equal(m.rompe(1).cancelado, false); m.clic(1); assert.equal(m.caidos.length, 0)
 })
 test('placa, semáforo e lousa saem do lugar sem deixar resto, e soam', o, () => {
   for (const [i, h, mat] of [[DD + 'stop', 'immersiveengineering:screwdriver', 'chapa'], [DD + 'trafficlight', 'create:wrench', 'aparato'], [DD + 'blackboard', 'kubejs:crowbar', 'madera']]) for (const golpe of [false, true]) {
