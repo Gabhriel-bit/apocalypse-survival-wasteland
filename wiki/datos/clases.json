@@ -1,0 +1,964 @@
+{
+ "fuentes": [
+  "pack/kubejs/startup_scripts/classes.js",
+  "pack/kubejs/server_scripts/classes.js"
+ ],
+ "puntos": 3,
+ "espera_dias": 3,
+ "manual": "kubejs:retraining_manual",
+ "costo_total": 19,
+ "maximo_compras": 16,
+ "clases": [
+  {
+   "id": "athlete",
+   "nombre": {
+    "en_us": "Athlete",
+    "es_es": "Atleta",
+    "pt_br": "Atleta"
+   },
+   "bonos": [
+    {
+     "que": "movement_speed",
+     "valor": 0.15,
+     "formato": "pct"
+    },
+    {
+     "que": "swim_speed",
+     "valor": 0.2,
+     "formato": "pct"
+    },
+    {
+     "que": "caida",
+     "valor": 0.5,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "minecraft:stone_sword",
+     "n": 1
+    },
+    {
+     "item": "minecraft:leather_boots",
+     "n": 1
+    },
+    {
+     "item": "legendarysurvivaloverhaul:canteen",
+     "n": 1
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 8
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 8
+    }
+   ]
+  },
+  {
+   "id": "marksman",
+   "nombre": {
+    "en_us": "Marksman",
+    "es_es": "Puntería",
+    "pt_br": "Pontaria"
+   },
+   "bonos": [
+    {
+     "que": "vert_recoil",
+     "valor": 0.2,
+     "formato": "pct"
+    },
+    {
+     "que": "reload_speed",
+     "valor": 0.15,
+     "formato": "pct"
+    },
+    {
+     "que": "headshot_multiplier",
+     "valor": 0.2,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "tacz:glock_17",
+     "n": 1
+    },
+    {
+     "item": "tacz:9mm",
+     "n": 60
+    },
+    {
+     "item": "minecraft:stone_sword",
+     "n": 1
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 8
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "miner",
+   "nombre": {
+    "en_us": "Miner",
+    "es_es": "Minería",
+    "pt_br": "Mineração"
+   },
+   "bonos": [
+    {
+     "que": "mining_speed",
+     "valor": 0.25,
+     "formato": "pct"
+    },
+    {
+     "que": "block_reach",
+     "valor": 1,
+     "formato": "n"
+    },
+    {
+     "que": "mineral",
+     "valor": 0.1,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "minecraft:iron_pickaxe",
+     "n": 1
+    },
+    {
+     "item": "minecraft:leather_helmet",
+     "n": 1
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 32
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "medic",
+   "nombre": {
+    "en_us": "Medic",
+    "es_es": "Medicina",
+    "pt_br": "Medicina"
+   },
+   "bonos": [
+    {
+     "que": "max_health",
+     "valor": 2,
+     "formato": "n"
+    },
+    {
+     "que": "healing_received",
+     "valor": 0.2,
+     "formato": "pct"
+    },
+    {
+     "que": "infection_resistance",
+     "valor": 0.5,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "minecraft:stone_sword",
+     "n": 1
+    },
+    {
+     "item": "legendarysurvivaloverhaul:bandage",
+     "n": 4
+    },
+    {
+     "item": "legendarysurvivaloverhaul:medkit",
+     "n": 1
+    },
+    {
+     "item": "legendarysurvivaloverhaul:purified_water_bottle",
+     "n": 4
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 8
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "scavenger",
+   "nombre": {
+    "en_us": "Scavenger",
+    "es_es": "Búsqueda",
+    "pt_br": "Garimpo"
+   },
+   "bonos": [
+    {
+     "que": "experience_gained",
+     "valor": 0.1,
+     "formato": "pct"
+    },
+    {
+     "que": "cofre",
+     "valor": 0.2,
+     "formato": "pct"
+    },
+    {
+     "que": "doble",
+     "valor": 0.1,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "sophisticatedbackpacks:backpack",
+     "n": 1
+    },
+    {
+     "item": "minecraft:stone_axe",
+     "n": 1
+    },
+    {
+     "item": "kubejs:crowbar",
+     "n": 1
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 8
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "ex_con",
+   "nombre": {
+    "en_us": "Ex-Con",
+    "es_es": "Con antecedentes",
+    "pt_br": "Com antecedentes"
+   },
+   "bonos": [
+    {
+     "que": "attack_damage",
+     "valor": 0.2,
+     "formato": "pct"
+    },
+    {
+     "que": "knockback_resistance",
+     "valor": 0.15,
+     "formato": "pct"
+    },
+    {
+     "que": "desgaste_golpe",
+     "valor": 0.25,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "kubejs:crowbar",
+     "n": 1
+    },
+    {
+     "item": "minecraft:leather_chestplate",
+     "n": 1
+    },
+    {
+     "item": "legendarysurvivaloverhaul:bandage",
+     "n": 2
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 8
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "carpenter",
+   "nombre": {
+    "en_us": "Carpenter",
+    "es_es": "Carpintería",
+    "pt_br": "Carpintaria"
+   },
+   "bonos": [
+    {
+     "que": "attack_speed_machado",
+     "valor": 0.1,
+     "formato": "pct"
+    },
+    {
+     "que": "corte",
+     "valor": 0.3,
+     "formato": "pct"
+    },
+    {
+     "que": "madera_mueble",
+     "valor": 2,
+     "formato": "n"
+    }
+   ],
+   "kit": [
+    {
+     "item": "minecraft:iron_axe",
+     "n": 1
+    },
+    {
+     "item": "just_barricades:oak_barricade",
+     "n": 8
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 8
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "electrician",
+   "nombre": {
+    "en_us": "Electrician",
+    "es_es": "Electricista",
+    "pt_br": "Eletricista"
+   },
+   "bonos": [
+    {
+     "que": "block_reach",
+     "valor": 1,
+     "formato": "n"
+    },
+    {
+     "que": "choque",
+     "valor": 0.5,
+     "formato": "pct"
+    },
+    {
+     "que": "pieza_mueble",
+     "valor": 0.2,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "minecraft:stone_sword",
+     "n": 1
+    },
+    {
+     "item": "tfmg:screwdriver",
+     "n": 1
+    },
+    {
+     "item": "createaddition:copper_spool",
+     "n": 1
+    },
+    {
+     "item": "minecraft:lantern",
+     "n": 2
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "diner_cook",
+   "nombre": {
+    "en_us": "Diner Cook",
+    "es_es": "Cocina de cafetería",
+    "pt_br": "Cozinha de lanchonete"
+   },
+   "bonos": [
+    {
+     "que": "max_health",
+     "valor": 1,
+     "formato": "n"
+    },
+    {
+     "que": "comida",
+     "valor": 0.2,
+     "formato": "pct"
+    },
+    {
+     "que": "sed",
+     "valor": 0.2,
+     "formato": "pct"
+    }
+   ],
+   "kit": [
+    {
+     "item": "minecraft:stone_sword",
+     "n": 1
+    },
+    {
+     "item": "minecraft:smoker",
+     "n": 1
+    },
+    {
+     "item": "legendarysurvivaloverhaul:canteen",
+     "n": 1
+    },
+    {
+     "item": "minecraft:torch",
+     "n": 8
+    },
+    {
+     "item": "minecraft:bread",
+     "n": 8
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "critical_eye",
+   "nombre": {
+    "en_us": "Critical Eye",
+    "es_es": "Ojo crítico",
+    "pt_br": "Olho crítico"
+   },
+   "costo": 2,
+   "bonos": [
+    {
+     "que": "crit_chance",
+     "valor": 0.15,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "armor_breaker",
+   "nombre": {
+    "en_us": "Armor Breaker",
+    "es_es": "Rompearmaduras",
+    "pt_br": "Quebra-armadura"
+   },
+   "costo": 2,
+   "bonos": [
+    {
+     "que": "armor_shred",
+     "valor": 0.15,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "evasive",
+   "nombre": {
+    "en_us": "Evasive",
+    "es_es": "Esquiva",
+    "pt_br": "Esquiva"
+   },
+   "costo": 2,
+   "bonos": [
+    {
+     "que": "dodge_chance",
+     "valor": 0.08,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "bloodthirst",
+   "nombre": {
+    "en_us": "Bloodthirst",
+    "es_es": "Sed de sangre",
+    "pt_br": "Sede de sangue"
+   },
+   "costo": 2,
+   "bonos": [
+    {
+     "que": "life_steal",
+     "valor": 0.02,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "lucky",
+   "nombre": {
+    "en_us": "Lucky",
+    "es_es": "Buena suerte",
+    "pt_br": "Boa sorte"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "luck",
+     "valor": 1,
+     "formato": "n"
+    }
+   ]
+  },
+  {
+   "id": "brawler",
+   "nombre": {
+    "en_us": "Brawler",
+    "es_es": "Pelea",
+    "pt_br": "Briga"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "attack_damage",
+     "valor": 0.15,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "quick_hands",
+   "nombre": {
+    "en_us": "Quick Hands",
+    "es_es": "Manos rápidas",
+    "pt_br": "Mãos rápidas"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "attack_speed",
+     "valor": 0.1,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "thick_skin",
+   "nombre": {
+    "en_us": "Thick Skin",
+    "es_es": "Piel dura",
+    "pt_br": "Couro grosso"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "armor",
+     "valor": 2,
+     "formato": "n"
+    }
+   ]
+  },
+  {
+   "id": "heavy_footed",
+   "nombre": {
+    "en_us": "Heavy Footed",
+    "es_es": "Paso firme",
+    "pt_br": "Passo firme"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "knockback_resistance",
+     "valor": 0.25,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "weatherproof",
+   "nombre": {
+    "en_us": "Weatherproof",
+    "es_es": "A todo clima",
+    "pt_br": "Todo clima"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "heat_resistance",
+     "valor": 3,
+     "formato": "n"
+    }
+   ]
+  },
+  {
+   "id": "light_eater",
+   "nombre": {
+    "en_us": "Light Eater",
+    "es_es": "Come poco",
+    "pt_br": "Come pouco"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "hambre",
+     "valor": 0.2,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "camel",
+   "nombre": {
+    "en_us": "Camel",
+    "es_es": "Camello",
+    "pt_br": "Camelo"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "sed",
+     "valor": 0.2,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "quiet_steps",
+   "nombre": {
+    "en_us": "Quiet Steps",
+    "es_es": "Pasos callados",
+    "pt_br": "Passos leves"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "ruido",
+     "valor": 0.2,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "surefooted",
+   "nombre": {
+    "en_us": "Surefooted",
+    "es_es": "Buen pie",
+    "pt_br": "Pé firme"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "step_height_addition",
+     "valor": 0.4,
+     "formato": "pct"
+    }
+   ]
+  },
+  {
+   "id": "caretaker",
+   "nombre": {
+    "en_us": "Caretaker",
+    "es_es": "Buen cuidado",
+    "pt_br": "Bom cuidado"
+   },
+   "costo": 1,
+   "bonos": [
+    {
+     "que": "desgaste",
+     "valor": 0.25,
+     "formato": "pct"
+    }
+   ]
+  }
+ ],
+ "precios": [
+  {
+   "compra": 1,
+   "xp": 300,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 2
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 0
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "compra": 2,
+   "xp": 849,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 4
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 0
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "compra": 3,
+   "xp": 1559,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 6
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 0
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "compra": 4,
+   "xp": 2400,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 8
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 1
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "compra": 5,
+   "xp": 3354,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 10
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 2
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "compra": 6,
+   "xp": 4409,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 12
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 3
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "compra": 7,
+   "xp": 5556,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 14
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 4
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "compra": 8,
+   "xp": 6788,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 16
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 5
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "compra": 9,
+   "xp": 8100,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 18
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 6
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "compra": 10,
+   "xp": 9487,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 20
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 7
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "compra": 11,
+   "xp": 10945,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 22
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 8
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 8
+    }
+   ]
+  },
+  {
+   "compra": 12,
+   "xp": 12471,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 24
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 9
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "compra": 13,
+   "xp": 14062,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 26
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 10
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 12
+    }
+   ]
+  },
+  {
+   "compra": 14,
+   "xp": 15715,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 28
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 11
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 14
+    }
+   ]
+  },
+  {
+   "compra": 15,
+   "xp": 17428,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 30
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 12
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 16
+    }
+   ]
+  },
+  {
+   "compra": 16,
+   "xp": 19200,
+   "items": [
+    {
+     "item": "minecraft:diamond",
+     "n": 32
+    },
+    {
+     "item": "kubejs:nucleo_mutante",
+     "n": 13
+    },
+    {
+     "item": "mekanism:advanced_control_circuit",
+     "n": 18
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "fuentes": [
+  "pack/kubejs/server_scripts/lazaro.js",
+  "pack/kubejs/server_scripts/drone_wither.js",
+  "pack/kubejs/data/apotheosis/minibosses"
+ ],
+ "paciente_cero": {
+  "vida": 12000,
+  "dano_maximo_golpe": 60,
+  "dano_maximo_segundo": 150,
+  "dano": 22,
+  "fase2": 0.66,
+  "fase3": 0.33,
+  "pustulas": 4,
+  "revancha_s": 1200
+ },
+ "laboratorio": {
+  "desde": 3500,
+  "hasta": 4000
+ },
+ "ultimo_amanecer": {
+  "radio": 128,
+  "noches": 3,
+  "oleadas": 10,
+  "por_oleada": 30,
+  "mutantes": 2
+ },
+ "dron": {
+  "dano_maximo_segundo": 15,
+  "arranque_s": 11
+ },
+ "minijefes": [
+  {
+   "id": "alfa_mutante",
+   "nombre": {
+    "en_us": "Mutant Alpha",
+    "es_es": "Alfa mutante",
+    "pt_br": "Alfa Mutante"
+   },
+   "chance": 0.02,
+   "mobs": [
+    "mutantszombies:zombie_brute",
+    "mutantszombies:spitter",
+    "mutantszombies:split_head_zombie",
+    "rottencreatures:undead_miner"
+   ]
+  },
+  {
+   "id": "carniceiro",
+   "nombre": {
+    "en_us": "Butcher",
+    "es_es": "Carnicero",
+    "pt_br": "Carniceiro"
+   },
+   "chance": 0.01,
+   "mobs": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:zombie_villager",
+    "hordes:zombie_player"
+   ]
+  }
+ ]
+}

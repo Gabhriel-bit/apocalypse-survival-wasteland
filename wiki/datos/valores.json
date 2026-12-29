@@ -1,0 +1,982 @@
+{
+ "fuentes": [
+  "wiki/datos/*.json"
+ ],
+ "valores": {
+  "pack.version": {
+   "valor": "26.12.8.0",
+   "formato": "txt",
+   "que": "Versión del pack"
+  },
+  "pack.minecraft": {
+   "valor": "1.20.1",
+   "formato": "txt",
+   "que": "Versión de Minecraft"
+  },
+  "pack.forge": {
+   "valor": "47.4.32",
+   "formato": "txt",
+   "que": "Versión de Forge"
+  },
+  "pack.mods": {
+   "valor": 132,
+   "formato": "n",
+   "que": "Cantidad de mods"
+  },
+  "pack.misiones": {
+   "valor": 482,
+   "formato": "n",
+   "que": "Misiones del libro"
+  },
+  "pack.capitulos": {
+   "valor": 15,
+   "formato": "n",
+   "que": "Capítulos del libro"
+  },
+  "dia.minutos": {
+   "valor": 1200,
+   "formato": "min",
+   "que": "Minutos reales que dura un día del juego"
+  },
+  "horda.cada_dias": {
+   "valor": 7,
+   "formato": "n",
+   "que": "Días entre hordas"
+  },
+  "horda.primer_dia": {
+   "valor": 7,
+   "formato": "n",
+   "que": "Día de la primera horda"
+  },
+  "horda.segundo_dia": {
+   "valor": 14,
+   "formato": "n",
+   "que": "Día de la segunda horda"
+  },
+  "horda.hora": {
+   "valor": 0,
+   "formato": "hora",
+   "que": "Hora del juego en que empieza"
+  },
+  "horda.minutos": {
+   "valor": 300,
+   "formato": "min",
+   "que": "Minutos reales que dura"
+  },
+  "horda.oleadas": {
+   "valor": 6,
+   "formato": "n",
+   "que": "Oleadas por horda"
+  },
+  "horda.entre_oleadas": {
+   "valor": 50,
+   "formato": "seg",
+   "que": "Segundos entre oleadas"
+  },
+  "horda.primera.por_oleada": {
+   "valor": 28,
+   "formato": "n",
+   "que": "Zombis por oleada en la primera horda, a solas"
+  },
+  "horda.primera.total": {
+   "valor": 168,
+   "formato": "n",
+   "que": "Zombis en toda la primera horda, a solas"
+  },
+  "horda.segunda.por_oleada": {
+   "valor": 36,
+   "formato": "n",
+   "que": "Zombis por oleada en la segunda horda"
+  },
+  "horda.tope.por_oleada": {
+   "valor": 300,
+   "formato": "n",
+   "que": "Zombis por oleada como máximo"
+  },
+  "horda.tope.dia": {
+   "valor": 371,
+   "formato": "n",
+   "que": "Día en que se llega a ese máximo"
+  },
+  "horda.maximo_vivos": {
+   "valor": 250,
+   "formato": "n",
+   "que": "Zombis de horda vivos a la vez, por jugador"
+  },
+  "horda.menos_por_companero": {
+   "valor": 0.25,
+   "formato": "pct",
+   "que": "Cuánto encoge cada oleada por cada jugador cercano"
+  },
+  "horda.distancia": {
+   "valor": 75,
+   "formato": "n",
+   "que": "Bloques a los que aparece la horda"
+  },
+  "horda.cambio_1": {
+   "valor": 21,
+   "formato": "n",
+   "que": "Día en que cambia por 1.ª vez la mezcla de zombis de la horda"
+  },
+  "horda.cambio_2": {
+   "valor": 42,
+   "formato": "n",
+   "que": "Día en que cambia por 2.ª vez la mezcla de zombis de la horda"
+  },
+  "horda.cambio_3": {
+   "valor": 70,
+   "formato": "n",
+   "que": "Día en que cambia por 3.ª vez la mezcla de zombis de la horda"
+  },
+  "horda.cambio_4": {
+   "valor": 200,
+   "formato": "n",
+   "que": "Día en que cambia por 4.ª vez la mezcla de zombis de la horda"
+  },
+  "horda.cambio_5": {
+   "valor": 300,
+   "formato": "n",
+   "que": "Día en que cambia por 5.ª vez la mezcla de zombis de la horda"
+  },
+  "dificultad.paso_dias": {
+   "valor": 10,
+   "formato": "n",
+   "que": "Cada cuántos días nacen más fuertes"
+  },
+  "dificultad.techo_dia": {
+   "valor": 400,
+   "formato": "n",
+   "que": "Día en que dejan de crecer"
+  },
+  "dificultad.paso_vida": {
+   "valor": 0.1,
+   "formato": "pct",
+   "que": "Vida extra por paso"
+  },
+  "dificultad.paso_dano": {
+   "valor": 0.05,
+   "formato": "pct",
+   "que": "Daño extra por paso"
+  },
+  "dificultad.paso_armadura": {
+   "valor": 0.5,
+   "formato": "n",
+   "que": "Armadura extra por paso"
+  },
+  "dificultad.dia_30.vida": {
+   "valor": 0.3,
+   "formato": "pct",
+   "que": "Vida extra el día 30"
+  },
+  "dificultad.dia_30.dano": {
+   "valor": 0.15,
+   "formato": "pct",
+   "que": "Daño extra el día 30"
+  },
+  "dificultad.dia_30.armadura": {
+   "valor": 1.5,
+   "formato": "n",
+   "que": "Armadura extra el día 30"
+  },
+  "dificultad.dia_60.vida": {
+   "valor": 0.6,
+   "formato": "pct",
+   "que": "Vida extra el día 60"
+  },
+  "dificultad.dia_60.dano": {
+   "valor": 0.3,
+   "formato": "pct",
+   "que": "Daño extra el día 60"
+  },
+  "dificultad.dia_60.armadura": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Armadura extra el día 60"
+  },
+  "dificultad.dia_100.vida": {
+   "valor": 1,
+   "formato": "pct",
+   "que": "Vida extra el día 100"
+  },
+  "dificultad.dia_100.dano": {
+   "valor": 0.5,
+   "formato": "pct",
+   "que": "Daño extra el día 100"
+  },
+  "dificultad.dia_100.armadura": {
+   "valor": 5,
+   "formato": "n",
+   "que": "Armadura extra el día 100"
+  },
+  "dificultad.dia_150.vida": {
+   "valor": 1.5,
+   "formato": "pct",
+   "que": "Vida extra el día 150"
+  },
+  "dificultad.dia_150.dano": {
+   "valor": 0.75,
+   "formato": "pct",
+   "que": "Daño extra el día 150"
+  },
+  "dificultad.dia_150.armadura": {
+   "valor": 7.5,
+   "formato": "n",
+   "que": "Armadura extra el día 150"
+  },
+  "dificultad.dia_400.vida": {
+   "valor": 2.5,
+   "formato": "pct",
+   "que": "Vida extra el día 400"
+  },
+  "dificultad.dia_400.dano": {
+   "valor": 1.25,
+   "formato": "pct",
+   "que": "Daño extra el día 400"
+  },
+  "dificultad.dia_400.armadura": {
+   "valor": 12,
+   "formato": "n",
+   "que": "Armadura extra el día 400"
+  },
+  "elite.primer_dia": {
+   "valor": 0.01,
+   "formato": "pct",
+   "que": "Chance de élite al empezar"
+  },
+  "elite.maxima": {
+   "valor": 0.3,
+   "formato": "pct",
+   "que": "Chance de élite máxima"
+  },
+  "elite.maxima_dia": {
+   "valor": 300,
+   "formato": "n",
+   "que": "Día de la chance de élite máxima"
+  },
+  "zona.z0.hasta": {
+   "valor": 400,
+   "formato": "n",
+   "que": "Zona z0: hasta cuántos bloques del centro"
+  },
+  "zona.z0.vida": {
+   "valor": 0.19999999999999996,
+   "formato": "pct",
+   "que": "Zona z0: vida de menos"
+  },
+  "zona.z0.dano": {
+   "valor": 0.19999999999999996,
+   "formato": "pct",
+   "que": "Zona z0: daño de menos"
+  },
+  "zona.z1.hasta": {
+   "valor": 1200,
+   "formato": "n",
+   "que": "Zona z1: hasta cuántos bloques del centro"
+  },
+  "zona.z1.desde": {
+   "valor": 400,
+   "formato": "n",
+   "que": "Zona z1: desde cuántos bloques"
+  },
+  "zona.z2.hasta": {
+   "valor": 2500,
+   "formato": "n",
+   "que": "Zona z2: hasta cuántos bloques del centro"
+  },
+  "zona.z2.desde": {
+   "valor": 1200,
+   "formato": "n",
+   "que": "Zona z2: desde cuántos bloques"
+  },
+  "zona.z2.vida": {
+   "valor": 0.1499999999999999,
+   "formato": "pct",
+   "que": "Zona z2: vida de más"
+  },
+  "zona.z2.dano": {
+   "valor": 0.10000000000000009,
+   "formato": "pct",
+   "que": "Zona z2: daño de más"
+  },
+  "zona.z2.elite": {
+   "valor": 0.05,
+   "formato": "pct",
+   "que": "Zona z2: chance de élite que se suma"
+  },
+  "zona.z3.desde": {
+   "valor": 2500,
+   "formato": "n",
+   "que": "Zona z3: desde cuántos bloques"
+  },
+  "zona.z3.vida": {
+   "valor": 0.3500000000000001,
+   "formato": "pct",
+   "que": "Zona z3: vida de más"
+  },
+  "zona.z3.dano": {
+   "valor": 0.19999999999999996,
+   "formato": "pct",
+   "que": "Zona z3: daño de más"
+  },
+  "zona.z3.elite": {
+   "valor": 0.1,
+   "formato": "pct",
+   "que": "Zona z3: chance de élite que se suma"
+  },
+  "zona.z0.aparicion_negada": {
+   "valor": 0.5,
+   "formato": "pct",
+   "que": "Zona z0: parte de los zombis que no llega a aparecer"
+  },
+  "noche.refuerzo_1": {
+   "valor": 30,
+   "formato": "n",
+   "que": "Día desde el que aparecen más zombis de noche (1)"
+  },
+  "noche.refuerzo_2": {
+   "valor": 60,
+   "formato": "n",
+   "que": "Día desde el que aparecen más zombis de noche (2)"
+  },
+  "noche.refuerzo_3": {
+   "valor": 120,
+   "formato": "n",
+   "que": "Día desde el que aparecen más zombis de noche (3)"
+  },
+  "noche.refuerzo_4": {
+   "valor": 200,
+   "formato": "n",
+   "que": "Día desde el que aparecen más zombis de noche (4)"
+  },
+  "mutantes.desde_dia": {
+   "valor": 20,
+   "formato": "n",
+   "que": "Día desde el que aparecen los mutantes grandes"
+  },
+  "nucleo.horda": {
+   "valor": 0.03,
+   "formato": "pct",
+   "que": "Chance de Mutant Core de un zombi común en noche de horda"
+  },
+  "infeccion.etapas": {
+   "valor": 4,
+   "formato": "n",
+   "que": "Etapas de la infección"
+  },
+  "infeccion.etapa": {
+   "valor": 300,
+   "formato": "min",
+   "que": "Minutos por etapa"
+  },
+  "infeccion.total": {
+   "valor": 1200,
+   "formato": "min",
+   "que": "Minutos desde el contagio hasta el final"
+  },
+  "infeccion.resistencia": {
+   "valor": 0.25,
+   "formato": "pct",
+   "que": "Resistencia base del jugador al contagio"
+  },
+  "infeccion.chance.minecraft:zombie": {
+   "valor": 0.75,
+   "formato": "pct",
+   "que": "Chance de contagio de minecraft:zombie"
+  },
+  "infeccion.chance.minecraft:zombie_villager": {
+   "valor": 0.75,
+   "formato": "pct",
+   "que": "Chance de contagio de minecraft:zombie_villager"
+  },
+  "infeccion.chance.minecraft:husk": {
+   "valor": 0.8,
+   "formato": "pct",
+   "que": "Chance de contagio de minecraft:husk"
+  },
+  "infeccion.chance.minecraft:drowned": {
+   "valor": 0.7,
+   "formato": "pct",
+   "que": "Chance de contagio de minecraft:drowned"
+  },
+  "infeccion.chance.minecraft:zombie_horse": {
+   "valor": 0.7,
+   "formato": "pct",
+   "que": "Chance de contagio de minecraft:zombie_horse"
+  },
+  "infeccion.chance.minecraft:zombified_piglin": {
+   "valor": 0.7,
+   "formato": "pct",
+   "que": "Chance de contagio de minecraft:zombified_piglin"
+  },
+  "infeccion.chance.minecraft:zoglin": {
+   "valor": 0.5,
+   "formato": "pct",
+   "que": "Chance de contagio de minecraft:zoglin"
+  },
+  "infeccion.chance.hordes:zombie_player": {
+   "valor": 0.75,
+   "formato": "pct",
+   "que": "Chance de contagio de hordes:zombie_player"
+  },
+  "infeccion.chance.hordes:husk_player": {
+   "valor": 0.8,
+   "formato": "pct",
+   "que": "Chance de contagio de hordes:husk_player"
+  },
+  "infeccion.chance.hordes:drowned_player": {
+   "valor": 0.7,
+   "formato": "pct",
+   "que": "Chance de contagio de hordes:drowned_player"
+  },
+  "infeccion.menos_por_cura": {
+   "valor": 0.05,
+   "formato": "pct",
+   "que": "Cuánto se acorta la próxima infección por cada cura"
+  },
+  "inmunidad.minecraft:enchanted_golden_apple": {
+   "valor": 150,
+   "formato": "min",
+   "que": "Minutos de inmunidad de minecraft:enchanted_golden_apple"
+  },
+  "inmunidad.kubejs:vacina_prototipo": {
+   "valor": 1200,
+   "formato": "min",
+   "que": "Minutos de inmunidad de kubejs:vacina_prototipo"
+  },
+  "inmunidad.kubejs:cura_definitiva": {
+   "valor": 2400,
+   "formato": "min",
+   "que": "Minutos de inmunidad de kubejs:cura_definitiva"
+  },
+  "ruido.disparo": {
+   "valor": 64,
+   "formato": "n",
+   "que": "Bloques a los que se oye un disparo"
+  },
+  "ruido.silenciado": {
+   "valor": 16,
+   "formato": "n",
+   "que": "Bloques a los que se oye un disparo con silenciador"
+  },
+  "ruido.romper": {
+   "valor": 18,
+   "formato": "n",
+   "que": "Bloques a los que se oye romper un bloque"
+  },
+  "ruido.puerta": {
+   "valor": 14,
+   "formato": "n",
+   "que": "Bloques a los que se oye una puerta"
+  },
+  "ruido.pasos": {
+   "valor": 8,
+   "formato": "n",
+   "que": "Bloques a los que se oyen los pasos"
+  },
+  "ruido.agachado": {
+   "valor": 0.75,
+   "formato": "pct",
+   "que": "Cuánto menos ruido se hace agachado"
+  },
+  "ruido.motor": {
+   "valor": 24,
+   "formato": "n",
+   "que": "Bloques a los que se oye un motor"
+  },
+  "ruido.explosion": {
+   "valor": 48,
+   "formato": "n",
+   "que": "Bloques a los que se oye una explosión"
+  },
+  "vista.alcance": {
+   "valor": 16,
+   "formato": "n",
+   "que": "Bloques a los que ve un zombi"
+  },
+  "vista.agachado": {
+   "valor": 0.4,
+   "formato": "pct",
+   "que": "Cuánto menos lejos te ven agachado"
+  },
+  "olor.vida": {
+   "valor": 0.5,
+   "formato": "pct",
+   "que": "Vida por debajo de la que te huelen"
+  },
+  "olor.alcance": {
+   "valor": 14,
+   "formato": "n",
+   "que": "Bloques a los que huelen la sangre"
+  },
+  "temperatura.inmune_inicio": {
+   "valor": 90,
+   "formato": "seg",
+   "que": "Segundos sin frío ni calor al empezar"
+  },
+  "cantimplora.usos": {
+   "valor": 10,
+   "formato": "n",
+   "que": "Capacidad de la cantimplora"
+  },
+  "cantimplora.grande": {
+   "valor": 20,
+   "formato": "n",
+   "que": "Capacidad de la cantimplora grande"
+  },
+  "lazaro.desde": {
+   "valor": 3500,
+   "formato": "n",
+   "que": "Laboratory Zero: distancia mínima al inicio"
+  },
+  "lazaro.hasta": {
+   "valor": 4000,
+   "formato": "n",
+   "que": "Laboratory Zero: distancia máxima al inicio"
+  },
+  "paciente.vida": {
+   "valor": 12000,
+   "formato": "n",
+   "que": "Vida de Patient Zero"
+  },
+  "paciente.dano": {
+   "valor": 22,
+   "formato": "n",
+   "que": "Daño de Patient Zero"
+  },
+  "paciente.tope_golpe": {
+   "valor": 60,
+   "formato": "n",
+   "que": "Daño máximo que recibe por golpe"
+  },
+  "paciente.tope_segundo": {
+   "valor": 150,
+   "formato": "n",
+   "que": "Daño máximo que recibe por segundo"
+  },
+  "dron.tope_segundo": {
+   "valor": 15,
+   "formato": "n",
+   "que": "Daño máximo por segundo que recibe el dron"
+  },
+  "dron.arranque": {
+   "valor": 11,
+   "formato": "seg",
+   "que": "Segundos que tarda en arrancar el dron"
+  },
+  "armas.total": {
+   "valor": 102,
+   "formato": "n",
+   "que": "Armas de fuego del pack"
+  },
+  "armas.nivel_1": {
+   "valor": 19,
+   "formato": "n",
+   "que": "Armas de nivel 1"
+  },
+  "armas.nivel_2": {
+   "valor": 40,
+   "formato": "n",
+   "que": "Armas de nivel 2"
+  },
+  "armas.nivel_3": {
+   "valor": 32,
+   "formato": "n",
+   "que": "Armas de nivel 3"
+  },
+  "armas.nivel_4": {
+   "valor": 11,
+   "formato": "n",
+   "que": "Armas de nivel 4"
+  },
+  "airdrop.espera": {
+   "valor": 2400,
+   "formato": "min",
+   "que": "Minutos entre airdrops pedidos por radio"
+  },
+  "inicio.premio.minecraft:bread": {
+   "valor": 6,
+   "formato": "n",
+   "que": "Cuántos da la primera misión del libro: minecraft:bread"
+  },
+  "inicio.premio.minecraft:torch": {
+   "valor": 16,
+   "formato": "n",
+   "que": "Cuántos da la primera misión del libro: minecraft:torch"
+  },
+  "inicio.premio.patchouli:guide_book": {
+   "valor": 1,
+   "formato": "n",
+   "que": "Cuántos da la primera misión del libro: patchouli:guide_book"
+  },
+  "inicio.pide.minecraft:iron_ingot": {
+   "valor": 12,
+   "formato": "n",
+   "que": "Cuántos pide el capítulo 0: minecraft:iron_ingot"
+  },
+  "inicio.pide.legendarysurvivaloverhaul:purified_water_bottle": {
+   "valor": 4,
+   "formato": "n",
+   "que": "Cuántos pide el capítulo 0: legendarysurvivaloverhaul:purified_water_bottle"
+  },
+  "inicio.pide.minecraft:bread": {
+   "valor": 8,
+   "formato": "n",
+   "que": "Cuántos pide el capítulo 0: minecraft:bread"
+  },
+  "inicio.pide.legendarysurvivaloverhaul:bandage": {
+   "valor": 4,
+   "formato": "n",
+   "que": "Cuántos pide el capítulo 0: legendarysurvivaloverhaul:bandage"
+  },
+  "inicio.pide.legendarysurvivaloverhaul:plaster": {
+   "valor": 2,
+   "formato": "n",
+   "que": "Cuántos pide el capítulo 0: legendarysurvivaloverhaul:plaster"
+  },
+  "inicio.pide.minecraft:iron_bars": {
+   "valor": 16,
+   "formato": "n",
+   "que": "Cuántos pide el capítulo 0: minecraft:iron_bars"
+  },
+  "agua.cruda.agua": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Agua que da una botella sin tratar"
+  },
+  "agua.cruda.chance": {
+   "valor": 0.75,
+   "formato": "pct",
+   "que": "Chance de que el agua sin tratar dé más sed"
+  },
+  "agua.pura.agua": {
+   "valor": 6,
+   "formato": "n",
+   "que": "Agua que da una botella purificada"
+  },
+  "temperatura.inmune_muerte": {
+   "valor": 90,
+   "formato": "seg",
+   "que": "Segundos sin frío ni calor después de morir"
+  },
+  "estacion.dias": {
+   "valor": 21,
+   "formato": "n",
+   "que": "Días que dura cada estación"
+  },
+  "ruido.cofre": {
+   "valor": 12,
+   "formato": "n",
+   "que": "Bloques a los que se oye abrir un cofre"
+  },
+  "ruido.voz": {
+   "valor": 16,
+   "formato": "n",
+   "que": "Bloques a los que se oye la voz"
+  },
+  "ruido.comer": {
+   "valor": 8,
+   "formato": "n",
+   "que": "Bloques a los que se oye comer"
+  },
+  "ruido.corriendo": {
+   "valor": 0.75,
+   "formato": "pct",
+   "que": "Cuánto más ruido hacen los pasos al correr"
+  },
+  "vista.linterna": {
+   "valor": 24,
+   "formato": "n",
+   "que": "Bloques a los que se ve la luz de una linterna"
+  },
+  "barricada.capas": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Capas de una barricada entera"
+  },
+  "ultimine.bloques": {
+   "valor": 64,
+   "formato": "n",
+   "que": "Bloques que se rompen de una vez, como máximo"
+  },
+  "pocion.balas": {
+   "valor": 12,
+   "formato": "n",
+   "que": "Tiros que dura una poción puesta en un arma"
+  },
+  "caja.hierro": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Pilas de munición que guarda la Ammo Box de hierro"
+  },
+  "caja.oro": {
+   "valor": 6,
+   "formato": "n",
+   "que": "Pilas de munición que guarda la Ammo Box de oro"
+  },
+  "caja.diamante": {
+   "valor": 9,
+   "formato": "n",
+   "que": "Pilas de munición que guarda la Ammo Box de diamante"
+  },
+  "torre.armas": {
+   "valor": 4,
+   "formato": "n",
+   "que": "Armas que lleva la Monitoring Tower"
+  },
+  "torre.radio": {
+   "valor": 16,
+   "formato": "n",
+   "que": "Alcance de la torre, en bloques"
+  },
+  "torre.radio_max": {
+   "valor": 40,
+   "formato": "n",
+   "que": "Alcance de la torre con la mejor mejora"
+  },
+  "proyecto.edificio": {
+   "valor": 0.3,
+   "formato": "pct",
+   "que": "Chance de Blueprint al limpiar un edificio"
+  },
+  "proyecto.minijefe": {
+   "valor": 0.35,
+   "formato": "pct",
+   "que": "Chance de Blueprint de un minijefe"
+  },
+  "elite.nivel_2": {
+   "valor": 30,
+   "formato": "n",
+   "que": "Día en que empiezan los élites de nivel 2"
+  },
+  "mundo.nivel_2": {
+   "valor": 30,
+   "formato": "n",
+   "que": "Día en que el mundo sube solo al nivel 2"
+  },
+  "elite.nivel_3": {
+   "valor": 60,
+   "formato": "n",
+   "que": "Día en que empiezan los élites de nivel 3"
+  },
+  "mundo.nivel_3": {
+   "valor": 90,
+   "formato": "n",
+   "que": "Día en que el mundo sube solo al nivel 3"
+  },
+  "elite.nivel_4": {
+   "valor": 90,
+   "formato": "n",
+   "que": "Día en que empiezan los élites de nivel 4"
+  },
+  "mundo.nivel_4": {
+   "valor": 180,
+   "formato": "n",
+   "que": "Día en que el mundo sube solo al nivel 4"
+  },
+  "elite.nivel_5": {
+   "valor": 120,
+   "formato": "n",
+   "que": "Día en que empiezan los élites de nivel 5"
+  },
+  "mundo.nivel_5": {
+   "valor": 300,
+   "formato": "n",
+   "que": "Día en que el mundo sube solo al nivel 5"
+  },
+  "botin.nivel_3_dia": {
+   "valor": 180,
+   "formato": "n",
+   "que": "Día desde el que hay armas y munición de nivel 3 en cofres"
+  },
+  "amanecer.noches": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Noches del Last Dawn"
+  },
+  "amanecer.radio": {
+   "valor": 128,
+   "formato": "n",
+   "que": "Bloques de la base de los que no hay que salir"
+  },
+  "amanecer.oleadas": {
+   "valor": 10,
+   "formato": "n",
+   "que": "Oleadas por noche"
+  },
+  "amanecer.por_oleada": {
+   "valor": 30,
+   "formato": "n",
+   "que": "Zombis por oleada"
+  },
+  "paciente.pustulas": {
+   "valor": 4,
+   "formato": "n",
+   "que": "Pústulas de Patient Zero"
+  },
+  "ngplus.vida": {
+   "valor": 0.4,
+   "formato": "pct",
+   "que": "Vida extra en NG+"
+  },
+  "ngplus.dano": {
+   "valor": 0.2,
+   "formato": "pct",
+   "que": "Daño extra en NG+"
+  },
+  "ngplus.elite": {
+   "valor": 0.4,
+   "formato": "pct",
+   "que": "Chance de élite en NG+"
+  },
+  "radio.torres": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Torres de radio que pide la triangulación"
+  },
+  "estacion.hordas": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Hordas que caben en una estación"
+  },
+  "anio.dias": {
+   "valor": 84,
+   "formato": "n",
+   "que": "Días que dura un año"
+  },
+  "lluvia.apaga": {
+   "valor": 0.25,
+   "formato": "pct",
+   "que": "Cuánto apaga la lluvia el ruido que oyen los zombis"
+  },
+  "lluvia.tormenta": {
+   "valor": 0.45,
+   "formato": "pct",
+   "que": "Lo mismo con tormenta"
+  },
+  "fogata.segundos": {
+   "valor": 30,
+   "formato": "seg",
+   "que": "Segundos que tarda una fogata en hervir una botella"
+  },
+  "cinta.arregla": {
+   "valor": 0.3,
+   "formato": "pct",
+   "que": "Desgaste que quita la cinta adhesiva"
+  },
+  "cinta.veces": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Veces que se puede encintar la misma herramienta"
+  },
+  "desarme.suave": {
+   "valor": 8,
+   "formato": "n",
+   "que": "Bloques a los que se oye desmontar con herramienta silenciosa"
+  },
+  "desarme.medio": {
+   "valor": 12,
+   "formato": "n",
+   "que": "Bloques a los que se oye desmontar con palanca, martillo o hacha"
+  },
+  "desarme.golpe": {
+   "valor": 18,
+   "formato": "n",
+   "que": "Bloques a los que se oye romper un mueble a golpes"
+  },
+  "cinturon.trabajo": {
+   "valor": 2,
+   "formato": "n",
+   "que": "Lugares que suma el cinturón de trabajo"
+  },
+  "cinturon.militar": {
+   "valor": 4,
+   "formato": "n",
+   "que": "Lugares que suma el cinturón militar"
+  },
+  "dron_vigia.minutos": {
+   "valor": 240,
+   "formato": "min",
+   "que": "Minutos de vuelo del dron de reconocimiento"
+  },
+  "dron_vigia.alcance": {
+   "valor": 96,
+   "formato": "n",
+   "que": "Bloques a los que llega el dron de reconocimiento"
+  },
+  "armas.retiradas": {
+   "valor": 26,
+   "formato": "n",
+   "que": "Armas que ya no se fabrican"
+  },
+  "agarre.desde_dia": {
+   "valor": 2,
+   "formato": "n",
+   "que": "Día desde el que un zombi común puede agarrar"
+  },
+  "agarre.segundos": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Segundos para soltarse de un agarre"
+  },
+  "zombi.armado_dia": {
+   "valor": 2,
+   "formato": "n",
+   "que": "Día desde el que los zombis pueden llevar un arma en la mano"
+  },
+  "infestado.comun": {
+   "valor": 2,
+   "formato": "n",
+   "que": "Zombis que despierta un cofre común de un edificio infestado"
+  },
+  "infestado.fuerte": {
+   "valor": 4,
+   "formato": "n",
+   "que": "Lo mismo con el cofre de una comisaría, un lugar militar, un laboratorio, una caja fuerte o un escondite"
+  },
+  "parada.minutos": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Minutos sin zombis cerca y sin daño por clima al despertar en Larkin"
+  },
+  "parada.bloques": {
+   "valor": 40,
+   "formato": "n",
+   "que": "Bloques sin zombis alrededor de la parada en esos minutos"
+  },
+  "pack.ram": {
+   "valor": 8,
+   "formato": "n",
+   "que": "GB de memoria recomendados"
+  },
+  "clases.total": {
+   "valor": 9,
+   "formato": "n",
+   "que": "Clases que se pueden elegir"
+  },
+  "clases.extras": {
+   "valor": 15,
+   "formato": "n",
+   "que": "Extras de la pantalla de clases"
+  },
+  "clases.puntos": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Puntos para extras al elegir la clase"
+  },
+  "clases.compras": {
+   "valor": 16,
+   "formato": "n",
+   "que": "Puntos que se pueden comprar"
+  },
+  "clases.espera": {
+   "valor": 3,
+   "formato": "n",
+   "que": "Días del juego entre dos cambios de clase"
+  },
+  "carne.recetas": {
+   "valor": 13,
+   "formato": "n",
+   "que": "Recetas del pack para aprovechar la carne podrida"
+  }
+ }
+}

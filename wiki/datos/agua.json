@@ -1,0 +1,306 @@
+{
+ "fuentes": [
+  "data/*/legendarysurvivaloverhaul dentro del jar de Legendary Survival Overhaul"
+ ],
+ "bebidas": {
+  "legendarysurvivaloverhaul:apple_juice": [
+   {
+    "agua": 6,
+    "saturacion": 3
+   }
+  ],
+  "legendarysurvivaloverhaul:beetroot_juice": [
+   {
+    "agua": 8,
+    "saturacion": 4
+   }
+  ],
+  "legendarysurvivaloverhaul:cactus_juice": [
+   {
+    "agua": 9,
+    "saturacion": 3
+   }
+  ],
+  "legendarysurvivaloverhaul:canteen": [
+   {
+    "agua": 3,
+    "saturacion": 0,
+    "si": {
+     "legendarysurvivaloverhaul:HydrationPurity": "normal"
+    },
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 0.75,
+      "ticks": 300
+     }
+    ]
+   },
+   {
+    "agua": 6,
+    "saturacion": 1.5,
+    "si": {
+     "legendarysurvivaloverhaul:HydrationPurity": "purified"
+    }
+   }
+  ],
+  "legendarysurvivaloverhaul:carrot_juice": [
+   {
+    "agua": 4,
+    "saturacion": 2
+   }
+  ],
+  "legendarysurvivaloverhaul:chorus_fruit_juice": [
+   {
+    "agua": 12,
+    "saturacion": 14
+   }
+  ],
+  "legendarysurvivaloverhaul:glistering_melon_juice": [
+   {
+    "agua": 6,
+    "saturacion": 6
+   }
+  ],
+  "legendarysurvivaloverhaul:glow_berries_juice": [
+   {
+    "agua": 4,
+    "saturacion": 6
+   }
+  ],
+  "legendarysurvivaloverhaul:golden_apple_juice": [
+   {
+    "agua": 10,
+    "saturacion": 12
+   }
+  ],
+  "legendarysurvivaloverhaul:golden_carrot_juice": [
+   {
+    "agua": 8,
+    "saturacion": 6
+   }
+  ],
+  "legendarysurvivaloverhaul:large_canteen": [
+   {
+    "agua": 3,
+    "saturacion": 0,
+    "si": {
+     "legendarysurvivaloverhaul:HydrationPurity": "normal"
+    },
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 0.75,
+      "ticks": 300
+     }
+    ]
+   },
+   {
+    "agua": 6,
+    "saturacion": 1.5,
+    "si": {
+     "legendarysurvivaloverhaul:HydrationPurity": "purified"
+    }
+   }
+  ],
+  "legendarysurvivaloverhaul:melon_juice": [
+   {
+    "agua": 7,
+    "saturacion": 4
+   }
+  ],
+  "legendarysurvivaloverhaul:pumpkin_juice": [
+   {
+    "agua": 6,
+    "saturacion": 3.5
+   }
+  ],
+  "legendarysurvivaloverhaul:purified_water_bottle": [
+   {
+    "agua": 6,
+    "saturacion": 1.5
+   }
+  ],
+  "legendarysurvivaloverhaul:sweet_berries_juice": [
+   {
+    "agua": 9,
+    "saturacion": 5
+   }
+  ],
+  "legendarysurvivaloverhaul:water_plant_bag": [
+   {
+    "agua": 3,
+    "saturacion": 0
+   }
+  ],
+  "minecraft:apple": [
+   {
+    "agua": 2,
+    "saturacion": 0.5
+   }
+  ],
+  "minecraft:glow_berries": [
+   {
+    "agua": 2,
+    "saturacion": 0.5
+   }
+  ],
+  "minecraft:melon_slice": [
+   {
+    "agua": 2,
+    "saturacion": 1
+   }
+  ],
+  "minecraft:milk_bucket": [
+   {
+    "agua": 5,
+    "saturacion": 1
+   }
+  ],
+  "minecraft:potion": [
+   {
+    "agua": 3,
+    "saturacion": 0,
+    "si": {
+     "Potion": "minecraft:water"
+    },
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 0.75,
+      "ticks": 300
+     }
+    ]
+   },
+   {
+    "agua": 3,
+    "saturacion": 0,
+    "si": {
+     "Potion": "minecraft:mundane"
+    },
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 0.75,
+      "ticks": 300
+     }
+    ]
+   },
+   {
+    "agua": 3,
+    "saturacion": 0,
+    "si": {
+     "Potion": "minecraft:thick"
+    },
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 0.75,
+      "ticks": 300
+     }
+    ]
+   },
+   {
+    "agua": 3,
+    "saturacion": 0,
+    "si": {
+     "Potion": "minecraft:awkward"
+    },
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 0.75,
+      "ticks": 300
+     }
+    ]
+   },
+   {
+    "agua": 0,
+    "saturacion": 0,
+    "si": {
+     "Potion": "minecraft:empty"
+    }
+   },
+   {
+    "agua": 6,
+    "saturacion": 1.5
+   }
+  ],
+  "minecraft:rotten_flesh": [
+   {
+    "agua": -4,
+    "saturacion": 0,
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 1,
+      "ticks": 600
+     }
+    ]
+   }
+  ],
+  "minecraft:spider_eye": [
+   {
+    "agua": -4,
+    "saturacion": 0,
+    "efectos": [
+     {
+      "efecto": "legendarysurvivaloverhaul:thirst",
+      "chance": 1,
+      "ticks": 600
+     }
+    ]
+   }
+  ],
+  "minecraft:sweet_berries": [
+   {
+    "agua": 2,
+    "saturacion": 0.5
+   }
+  ]
+ },
+ "curas": {
+  "legendarysurvivaloverhaul:bandage": {
+   "healing_charges": 3,
+   "healing_time": 300,
+   "healing_value": 3,
+   "recovery_effect_amplifier": 1,
+   "recovery_effect_duration": 1200
+  },
+  "legendarysurvivaloverhaul:healing_herbs": {
+   "healing_charges": 1,
+   "healing_time": 600,
+   "healing_value": 2,
+   "recovery_effect_amplifier": 0,
+   "recovery_effect_duration": 600
+  },
+  "legendarysurvivaloverhaul:medkit": {
+   "healing_charges": 0,
+   "healing_time": 400,
+   "healing_value": 8,
+   "recovery_effect_amplifier": 2,
+   "recovery_effect_duration": 1400
+  },
+  "legendarysurvivaloverhaul:plaster": {
+   "healing_charges": 1,
+   "healing_time": 400,
+   "healing_value": 3,
+   "recovery_effect_amplifier": 0,
+   "recovery_effect_duration": 1200
+  },
+  "legendarysurvivaloverhaul:tonic": {
+   "healing_charges": 0,
+   "healing_time": 600,
+   "healing_value": 5,
+   "recovery_effect_amplifier": 1,
+   "recovery_effect_duration": 1400
+  },
+  "minecraft:enchanted_golden_apple": {
+   "healing_charges": 0,
+   "healing_time": 600,
+   "healing_value": 3,
+   "recovery_effect_amplifier": 0,
+   "recovery_effect_duration": 0
+  }
+ }
+}

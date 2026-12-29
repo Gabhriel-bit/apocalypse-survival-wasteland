@@ -1,0 +1,107 @@
+{
+ "fuentes": [
+  "pack/config/defaultoptions/keybindings.txt"
+ ],
+ "teclas": {
+  "iris.keybind.reload": {
+   "tecla": "key.keyboard.f6",
+   "con": null
+  },
+  "iris.keybind.shaderPackSelection": {
+   "tecla": "key.keyboard.f7",
+   "con": null
+  },
+  "key.immersive_aircraft.dismount": {
+   "tecla": "key.keyboard.x",
+   "con": null
+  },
+  "key.immersive_aircraft.boost": {
+   "tecla": "key.keyboard.caps.lock",
+   "con": null
+  },
+  "key.saveToolbarActivator": {
+   "tecla": "key.keyboard.unknown",
+   "con": null
+  },
+  "key.loadToolbarActivator": {
+   "tecla": "key.keyboard.unknown",
+   "con": null
+  },
+  "gui.xaero_new_waypoint": {
+   "tecla": "key.keyboard.j",
+   "con": null
+  },
+  "gui.xaero_enlarge_map": {
+   "tecla": "key.keyboard.z",
+   "con": "CONTROL"
+  },
+  "key.corpse.death_history": {
+   "tecla": "key.keyboard.u",
+   "con": "ALT"
+  },
+  "key.curios.open.desc": {
+   "tecla": "key.keyboard.g",
+   "con": "ALT"
+  },
+  "key.legendarysurvivaloverhaul.body_health": {
+   "tecla": "key.keyboard.h",
+   "con": "ALT"
+  },
+  "key.sophisticatedbackpacks.inventory_interaction": {
+   "tecla": "key.keyboard.c",
+   "con": "ALT"
+  },
+  "key.createbigcannons.pitch_mode": {
+   "tecla": "key.keyboard.v",
+   "con": "ALT"
+  },
+  "tfmg.keyinfo.transmission_shift_up": {
+   "tecla": "key.keyboard.up",
+   "con": null
+  },
+  "tfmg.keyinfo.transmission_shift_down": {
+   "tecla": "key.keyboard.down",
+   "con": null
+  },
+  "tfmg.keyinfo.custom_button": {
+   "tecla": "key.keyboard.right",
+   "con": null
+  },
+  "key.mekanism.head_mode": {
+   "tecla": "key.keyboard.v",
+   "con": "CONTROL"
+  },
+  "key.mekanism.chest_mode": {
+   "tecla": "key.keyboard.g",
+   "con": "CONTROL"
+  },
+  "key.mekanism.legs_mode": {
+   "tecla": "key.keyboard.j",
+   "con": "CONTROL"
+  },
+  "key.mekanism.feet_mode": {
+   "tecla": "key.keyboard.b",
+   "con": "CONTROL"
+  },
+  "key.mekanism.key_hud": {
+   "tecla": "key.keyboard.h",
+   "con": "CONTROL"
+  },
+  "key.incontrol.debug_mob": {
+   "tecla": "key.keyboard.unknown",
+   "con": null
+  },
+  "key.car_start": {
+   "tecla": "key.keyboard.r",
+   "con": "ALT"
+  },
+  "key.car_horn": {
+   "tecla": "key.keyboard.b",
+   "con": "ALT"
+  },
+  "key.car_gui": {
+   "tecla": "key.keyboard.i",
+   "con": "ALT"
+  }
+ }
+}

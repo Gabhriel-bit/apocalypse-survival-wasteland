@@ -1,0 +1,66 @@
+{
+ "fuentes": [
+  "pack/kubejs/startup_scripts/torre_monitoramento.js",
+  "pack/kubejs/server_scripts/progressao.js",
+  "pack/kubejs/server_scripts/receitas.js",
+  "pack/defaultconfigs/ftbultimine/ftbultimine-server.snbt",
+  "pack/config/sereneseasons/seasons.toml",
+  "pack/config/mobsenses-server.properties",
+  "pack/kubejs/server_scripts/projetos.js",
+  "pack/kubejs/server_scripts/herramientas_nuevas.js",
+  "pack/kubejs/server_scripts/desarme_datos.js",
+  "pack/kubejs/startup_scripts/cinturon.js",
+  "pack/kubejs/startup_scripts/drone_recon.js",
+  "scripts/cf_manifest.py"
+ ],
+ "torre": {
+  "armas": 4,
+  "alcance": 16,
+  "alcance_maximo": 40
+ },
+ "plano": {
+  "edificio": 0.3,
+  "minijefe": 0.35
+ },
+ "pocion_balas": 12,
+ "minado_bloques": 64,
+ "estacion_dias": 21,
+ "lluvia": {
+  "apaga": 0.25,
+  "tormenta": 0.45
+ },
+ "fogata_ticks": 600,
+ "cinta": {
+  "arregla": 0.3,
+  "veces": 3
+ },
+ "regadera_usos": 60,
+ "desarme": {
+  "suave": 8,
+  "medio": 12,
+  "golpe": 18
+ },
+ "cinturon": {
+  "kubejs:work_belt": 2,
+  "kubejs:military_belt": 4
+ },
+ "dron": {
+  "bateria_s": 240,
+  "alcance": 96
+ },
+ "agarre": {
+  "desde_dia": 2,
+  "segundos": 3,
+  "chance": 0.06
+ },
+ "armados_desde_dia": 2,
+ "infestado": {
+  "comun": 2,
+  "fuerte": 4
+ },
+ "parada": {
+  "minutos": 3,
+  "bloques": 40
+ },
+ "ram_mb": 8192
+}
