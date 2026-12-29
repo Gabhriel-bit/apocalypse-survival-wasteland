@@ -39,6 +39,17 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   rio, e *Twelve Names*, na mina No. 9 (#192, #194, #195, #200).
 - Ao acordar na parada de Larkin a vista fica livre, e não mais num tronco debaixo de uma árvore. Quem chega depois não
   acorda em cima de outra pessoa (#214, #227).
+- **As quatro classes que faltavam**: Ex-Con, Carpenter, Electrician e Diner Cook. Agora dá para escolher qualquer dos nove
+  passageiros do ônibus. As fichas já não falam de ofícios (#354).
+- O prólogo depois do ônibus mostra o painel da rádio e dura 24 segundos em vez de 42. Dá para entendê-lo sem som, e nenhum
+  aviso aparece por cima das cenas (#299).
+- A viagem de ônibus tem os sons do que se vê: chuva no teto, carros que cruzam, buracos e curvas (#315).
+- **As pessoas do vale têm rotina, medo, memória e conversa.** Comem, trabalham, dormem, apagam a luz na noite da horda e
+  lembram de quem ajudou. Treze moradores que eram só uma figura agora vivem no seu lugar (#350, #205, #204).
+- Nos primeiros 3 minutos na parada de Larkin, nenhum infectado nasce nem entra a menos de 40 blocos (#207).
+- Nenhum chefe nasce durante uma cena nem nos 3 minutos seguintes (#321).
+- O ferreiro do ônibus gira um martelo em vez de um gancho (#345).
+- No mapa de papel, a fila de Larkin é um desenho de giz de cera (#307).
 
 ### Mundo e mapa
 - Mundo novo: o vale Harrow Basin, com estradas, a cidade de Larkin, placas e som por lugar. Explosões e meteoritos ao acaso
@@ -99,6 +110,24 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Postes, colunas, mastros e pernas de mesa são postes de verdade, e não mais cercas, muros e grades. Só onde ninguém passou
   (#262).
 - O gramado das filas da parada de Larkin parece pisado, em vez de um quadrado de terra por pessoa. Só em mundo novo (#278).
+- **Oito lugares fora das cidades**, cada um com o seu papel: lanchonete, camping, parquinho, helicóptero caído, lixão,
+  celeiro, silos e represa. Só em mundo novo (#272, #275, #276).
+- **A ferrovia do vale tem curvas e rampas de verdade**, com a via do Create, e sai de Larkin mesmo com outra cidade colada.
+  Só em mundo novo (#279, #291).
+- Larkin ganha um pátio de trens, com vagões tombados, plataforma e torre do sinaleiro. Só em mundo novo (#280).
+- Os prédios em volta da praça de Larkin têm fachadas em camadas, cornijas, toldos e escadas de incêndio. Só em mundo novo
+  (#282).
+- A cabana de Renner fica numa clareira, e o caminhão de Lou, no acostamento da rota 9. Só em mundo novo (#289, #304).
+- Sempre há um posto de controle 3, com uma mesa que guarda um papel. Só em mundo novo (#290).
+- Há uma ponte cortada em alguma estrada menor do vale. Só em mundo novo (#300).
+- As rotas do vale não atravessam mais os prédios. Só em mundo novo (#292).
+- Os postes de rua estão apagados, menos os quatro que têm um gerador ao lado. Só em mundo novo (#353).
+- As quatro estações se reconhecem de longe, e o vento e o trovão avisam antes de a chuva chegar. Os beirais pingam e o chão
+  solta vapor (#344).
+- No inverno a neve cobre também lajes, escadas, entulho, papel e mato, sem buracos quadrados (#342).
+- **A noite de lua cheia é clara com o shader, e a de lua nova continua escura.** Estar molhado esfria a metade: quem começa
+  não congela mais na primavera (#311).
+- De vez em quando alguém atira do outro lado do vale. Às vezes, alguns infectados da rua vão ver o que foi (#343, #323).
 
 ### Saque
 - Móveis, carros e corpos podem ser revistados, e o que sai depende do lugar e do cômodo (#84).
@@ -118,6 +147,15 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   #150).
 - A mina, o museu, o porto, a prisão e o aeródromo têm saque próprio (#175).
 - O vaso sanitário das casas às vezes tem água suja. O total de bebida por casa não sobe (#145).
+- **Os baús de um prédio infestado abrem sempre**, mas abrir um deles acorda alguns infectados por perto (#328).
+- Limpar uma siderúrgica, escola, estação de trem, quartel de bombeiros, mina, depósito, igreja ou posto de gasolina faz
+  aparecer um baú com coisas do lugar (#329).
+- Dez lugares dão o que é deles: a loja de armas dá balas e armas; a ferragem, ferramentas. Um suporte que mostra armas dá
+  sempre uma (#338).
+- Hotel, escola e siderúrgica pagam como uma casa (#314).
+- No mapa de papel, o prédio infestado que já ficou limpo ganha um visto (#253).
+- Quatro entulhos dão dois pedregulhos, e uma chapa de ferro no forno dá um lingote (#297).
+- Fabricar um palé custa o mesmo que ele devolve ao desmontar (#296).
 
 ### Armas e ferramentas
 - **26 armas repetidas ou fora de lugar saíram das receitas e do JEI.** Quem já tem uma fica com ela. A AK SOPMOD agora é feita a
@@ -128,6 +166,13 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - A pistola com que o Marksman começa vem carregada, com 17 balas (#271).
 - Cortar uma árvore com machado agora se nota: lascas e um estalo a cada avanço, e um aviso, uma vez só, de que cai a árvore inteira.
   O tempo de corte não mudou.
+- **Os carros que andam têm a mesma cara e o mesmo tamanho dos da rua**, sobem um degrau e param na parede. Entra uma moto em
+  sete cores. Quem já tem um carro continua com ele (#92).
+- O carro atropela infectados e protege quem está dentro (#312).
+- Os helicópteros ficam no tamanho certo ao lado do personagem (#339).
+- Saem 90 ferramentas de fantasia ou repetidas: de ouro, bronze, ósmio, obsidiana e outras. As que você já tem continuam
+  funcionando (#326).
+- As ferramentas têm nomes de hoje, e as de diamante passam a ser de aço (#325).
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
@@ -141,6 +186,14 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - Mirar na cara do zumbi conta como tiro na cabeça também com o corpo novo. Em troca, ele enxerga de um pouco mais baixo e pode
   não ver por cima de algo de um metro e meio (#142).
 - Os infectados apanham, caem, morrem e batem com animações mais fluidas. Vida, dano e alcance não mudam (#174).
+- Desde o dia 2, um infectado comum às vezes agarra de frente e morde em vez de bater (#324).
+- **O primeiro encontro ficou mais justo**: nos dias 0 e 1 ninguém leva arma na mão, e o primeiro infectado que o persegue
+  rosna antes de bater. As armas deles melhoram com os dias (#298).
+- Acertar a cara de um infectado especial conta como tiro na cabeça (#322).
+- Os chefes têm nomes de gente de Larkin, sem piadas nem títulos medievais (#320).
+- A Mummy não chama mais Scarabs (#349).
+- Os infectados não montam mais Phantoms nem Guardians (#319).
+- Os infectados aterrissam e rastejam sem atravessar o chão nem o próprio corpo (#254).
 
 ### Tablet, livro e grupo
 - As primeiras missões dizem com o que se faz cada coisa e onde achar: pedra, ferro, couro sem animais, bandagens e barras.
@@ -193,6 +246,17 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - As cidades parecem mais gastas: mármore, coral vivo, taças e blocos de diamante saem, e o vidro quebrado tem desenho novo
   (#268).
 - Chapa branca, amarela, laranja e azul-clara com a tinta desbotada e lascada, em barcos, trailers, torres e galpões (#269).
+- **Ferramentas e objetos do saque com modelo 3D de hoje**: mais de cem, de machados a relógios (#185, #186, #187, #188,
+  #189, #232).
+- Os móveis das cidades aparecem em até três estados de desgaste (#351).
+- O papel de parede das casas está rasgado, e o reboco é mais claro (#273).
+- De dia, com o shader, os interiores e a sombra são mais claros (#340).
+- As cinco pedras coloridas do terreno têm tons de pedra (#313).
+- O kit de primeiros socorros, a munição, o lixo e os blocos reforçados combinam com o resto (#331).
+- Em terceira pessoa, os pés não escorregam ao andar, e agachar é suave (#178).
+- Quem dirige põe as mãos no volante (#181).
+- Uma cerca sozinha aparece como poste, e uma grade sozinha, como cano (#260).
+- Os lampiões do porto de Cutler's Landing têm uma meia por cima (#182).
 
 ### Textos
 - Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
@@ -223,6 +287,10 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   português. Em inglês, as descrições chamam cada aeronave pelo mesmo nome do objeto.
 - A vacina protótipo, o soro bruto e o antígeno Lázaro têm nome em espanhol e português, e o Amuleto de Alerta explica como
   ler o barulho e a luz no cinto (#284).
+- Aviões, helicópteros e 24 entidades que mostravam um código têm nome em espanhol e português, com descrições, cores e
+  avisos de voo (#318, #347).
+- Os avisos da busca do JEI saem em espanhol e português (#309).
+- A lista de itens não mostra mais blocos de piada, marcas de verdade nem cores de doce (#316).
 
 ### Correções
 - Com duas camas encostadas, quem se muda pra Larkin não fica mais de pé à noite ao lado da sua: deita, mesmo com o jogador olhando.
@@ -301,6 +369,23 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - O escudo comum fica com um só desenho, em vez de trocar sem parar (#293).
 - Num servidor, quem sai no meio de uma horda consegue voltar logo (#294).
 - O teto do celeiro da granja de Larkin não tem mais duas frestas. Só em mundo novo (#274).
+- **As espirais vermelhas da infecção não tapam mais a vista em primeira pessoa** (#210).
+- "[O] Interact" só aparece onde a tecla faz alguma coisa. Nos móveis já revistados, diz que estão vazios (#295).
+- O mapa do vale, a chegada a Larkin e a descida do ônibus travam bem menos o jogo (#364).
+- Baldios, trechos curtos de via e a praça das outras cidades não contam mais como prédio infestado (#327).
+- As copas de árvore sem tronco não ficam mais no ar em cima das ruas (#346).
+- Na parada de Larkin, a árvore que passa da beirada do lote sai inteira. Só em mundo novo (#341).
+- A geladeira revistada e os televisores das barricadas não dão mais luz (#336, #337).
+- Com duas camas encostadas em Larkin, os dois dormem (#333).
+- A represa, os achados da estrada e os vagões do trem de carga saem inteiros e com as paredes certas em qualquer direção. Só
+  em mundo novo (#356, #357).
+- Dá para chegar a pé à cabana de Renner, ao lixão e aos outros lugares de campo: há uma escada onde o terreno cai. Só em
+  mundo novo (#361).
+- Nenhum prédio do Lost Cities sai em cima de uma rota do vale, e as pontes não têm mais buracos na pista. Só em mundo novo
+  (#362, #363).
+- O aviso de horda diz a noite certa também para quem dormiu na noite do dia 7 ou entrou tarde num servidor (#359).
+- Depois de apagar as hordas no fim da história, dá para dormir (#360).
+- Um infectado parado a um bloco de um muro de sacos de areia ou Hesco agora alcança e bate nele (#358).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
