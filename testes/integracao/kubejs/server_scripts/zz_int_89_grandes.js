@@ -13,6 +13,8 @@ function graClica(c, p, q) {
   p.gameMode.useItemOn(p, c.level, p.getMainHandItem(), INT_Mao.MAIN_HAND, new INT_Toque(new INT_Vec3(q[0] + 0.5, q[1] + 0.5, q[2] + 0.5), INT_Dir.UP, new INT_BlockPos(q[0], q[1], q[2]), false))
   return global.REG.buscas[String(p.uuid)]
 }
+// o que fica no lugar de um móvel golpeado: o resto dele, igual ao golpe no próprio bloco; nada, se ele não se desmonta ou não tem resto
+function graFica(id) { var r = global.DES.resto(id); return !r || global.DESARME.DA[r].mat ? 'minecraft:air' : 'apocalypse:' + r }
 function graSolta(p) { delete global.REG.buscas[String(p.uuid)]; p.closeMenu() }
 
 intSuite('botin_grandes', c => {
@@ -67,14 +69,14 @@ intSuite('botin_grandes', c => {
       }
       for (var i = 0; i < lote.length; i++) if (ficha[lote[i]]) poe(i)
     }],
-    [3, () => {                                           // quebrado por uma celda: dá o que tinha e não deixa celda solta
+    [3, () => {                                           // quebrado por uma celda: dá o que tinha, deixa o mesmo resto que o golpe no bloco e nenhuma celda solta
       for (var i = 0; i < lote.length; i++) {
         if (!ficha[lote[i]]) continue
         var q = dono(i), l = graCeldas(c, q[0], q[1], q[2]), o = l[0], a = Number(global.REG.conta.abre)
         if (!o) { falhas.quebra.push(lote[i] + ' sem celdas'); continue }
         bot(i).teleportTo(o[0] + 0.5, o[1], o[2] + 1.5)
         bot(i).gameMode.destroyBlock(new INT_BlockPos(o[0], o[1], o[2]))
-        if (graId(c, q) != 'minecraft:air' || Number(global.REG.conta.abre) != a + 1) falhas.quebra.push(lote[i] + ' ' + graId(c, q) + ' ' + (Number(global.REG.conta.abre) - a))
+        if (graId(c, q) != graFica(lote[i]) || Number(global.REG.conta.abre) != a + 1) falhas.quebra.push(lote[i] + ' ' + graId(c, q) + ' ' + (Number(global.REG.conta.abre) - a))
       }
     }],
     [3, () => {
