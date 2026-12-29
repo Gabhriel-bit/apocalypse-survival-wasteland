@@ -39,7 +39,7 @@ function ivVida(nome, ids) {
   intSuite('vidas_' + nome, c => {
     var p = [], ant = {}, hrs = [[1000, 'manhã'], [6200, 'meio-dia'], [11300, 'tarde'], [15500, 'noite']]
     c.v.ids = ids
-    p.push([0, () => { delete PS.fingeHorda; PS.finge = null; CU.apagado = false; Object.keys(PS.vivos).forEach(k => PS.quita(c.server, k)); PS.d = {}; c.server.persistentData.remove('apoc_vidas'); CU.y = {}; CU.par = {}; CU.leido = false; CU.casas = []; CU.cola = []; CU.alcanzan = []; global.MENTE.duelo = undefined; intDia(c.server, 2, 1000); c.server.runCommandSilent('gamerule doMobSpawning false'); c.v.b = intBot(c.server, 'ivana', 0, 200, 0); c.v.b.setGameMode('creative'); c.v.b.setNoGravity(true) }])
+    p.push([0, () => { delete PS.fingeHorda; PS.finge = null; CU.apagado = false; Object.keys(PS.vivos).forEach(k => PS.quita(c.server, k)); PS.d = {}; c.server.persistentData.remove('apoc_vidas'); c.server.persistentData.remove('apoc_vidas_n'); CU.y = {}; CU.par = {}; CU.leido = false; CU.casas = []; CU.cola = []; CU.alcanzan = []; global.MENTE.duelo = undefined; intDia(c.server, 2, 1000); c.server.runCommandSilent('gamerule doMobSpawning false'); c.v.b = intBot(c.server, 'ivana', 0, 200, 0); c.v.b.setGameMode('creative'); c.v.b.setNoGravity(true) }])
     p = p.concat(ivEspera(c, 60, 60, () => typeof VD != 'undefined' && !!VD.r && VD.fase == 'listo', 'o vale está pronto'))
     p.push([5, () => { var d = PS.gente[ids[0]], l = d.historia ? global.histLugar(c.server, nome) : PS.lugares(c.server, d)[0]; c.ok('o mundo tem o lugar', !!l, l ? l.x + ' ' + l.z : 'nada'); c.v.l = l || { x: 0, z: 0 }; ids.forEach(id => { var q = PS.dato(c.server, id); delete q.herida }); ivLeva(c.v.b, c.v.l.x + 34, 130, c.v.l.z) }])
     p = p.concat(ivEspera(c, 180, 20, () => ivTudo(ids), 'aparecem, com a casa percorrida'))
@@ -94,7 +94,7 @@ function ivVida(nome, ids) {
     p.push([20, () => { ids.forEach(id => { var y = CU.y[id]; y.alerta = null; y.pel = []; y.conf = {}; y.rec = {}; y.salvo = null }); intDia(c.server, 3, 3000) }])
     p.push([200, () => { var e = PS.vivos[ids[0]].e, u = String(c.v.b.uuid), y = CU.y[ids[0]]; ivLeva(c.v.b, Math.floor(e.x) + 1, Math.floor(e.y) + 1, Math.floor(e.z)); c.v.b.setMainHandItem(Item.of('minecraft:bread')); c.ok('aceita comida', PS.regala(c.server, c.v.b, ids[0], true)); c.igual('gosta mais do jogador', global.MENTE.trato(y, u), 'bien'); c.v.b.setMainHandItem(Item.of('minecraft:air')); PS.habla(c.server, c.v.b, ids[0], false); c.ok('atende', !!PS.vivos[ids[0]].habla) }])
     p.push([30, () => { c.igual('fala olhando', String(PS.vivos[ids[0]].e.persistentData.getString('apoc_pose')).length > 0, true); PS.vivos[ids[0]].e.attack(c.v.b.damageSources().playerAttack(c.v.b), 1) }])
-    p.push([5, () => { var y = CU.y[ids[0]], u = String(c.v.b.uuid); c.ok('lembra que o jogador bateu', PS.sabe.recuerda(c.server, c.v.b, ids[0], 'pego'), JSON.stringify(y.rec)); cuRec(y, 'robo', u, -15); c.igual('desconfia', global.MENTE.trato(y, u), 'mal'); CU.guarda(c.server); c.ok('fica guardado', String(c.server.persistentData.getString('apoc_vidas')).indexOf('"pego"') > 0, String(c.server.persistentData.getString('apoc_vidas')).length + ' letras') }])
+    p.push([5, () => { var y = CU.y[ids[0]], u = String(c.v.b.uuid); c.ok('lembra que o jogador bateu', PS.sabe.recuerda(c.server, c.v.b, ids[0], 'pego'), JSON.stringify(y.rec)); cuRec(y, 'robo', u, -15); c.igual('desconfia', global.MENTE.trato(y, u), 'mal'); CU.guarda(c.server); c.ok('fica guardado', cuTexto(c.server.persistentData).indexOf('"pego"') > 0, cuTexto(c.server.persistentData).length + ' letras') }])
     p.push([0, () => { var m = PS.mide, k; PS.mide = null; c.ok('custa menos de 1 ms por tick', m.t / m.n < 1000, Math.round(m.t / m.n) + ' us em média, ' + Math.round(m.max) + ' no máximo, ' + m.n + ' ticks'); for (k in m.de) console.info('[Vidas] custo ' + k + ': ' + (m.de[k].t / m.n).toFixed(1) + ' us por tick, máximo ' + Math.round(m.de[k].max)); delete PS.fingeHorda; ivLimpa(c); intSai(c.server, 'ivana') }])
     return p
   })
@@ -163,3 +163,39 @@ function ivUma(nome, ids, minimo) { intSuite('vidas_' + nome, c => {
 ivUma('resto', ['kovalik', 'pickering', 'deegan', 'tully', 'arlo', 'ana', 'boyle', 'reese', 'rosa', 'sayre', 'soldado_1', 'soldado_2', 'dace', 'june'], 11)
 // as que vivem no seu lugar, sem missão
 ivUma('quince', ['pell', 'beal', 'tran', 'mina', 'greta', 'voss', 'oakes', 'okafor', 'tull', 'priya', 'sam', 'renner', 'lou'], 7)
+// o arquivo do mundo de verdade: com a vida de trinta pessoas, mais de 64 KB, o que está no disco depois de salvar é o que foi guardado
+intSuite('vidas_no_disco', c => {
+  var pd = c.server.persistentData, quem = 'gente_de_prova_'
+  return [
+    [0, () => {
+      cuLee(c.server); var i, k, d
+      for (i = 0; i < 30; i++) { d = []; for (k = 0; k < 40; k++) d.push({ t: k, q: 'sentarse un rato a mirar por la ventana', por: 'está cansada y ya es de tarde', c: 'hace' }); CU.guardadas[quem + i] = { conf: { alguien: i }, diario: d } }
+      CU.guarda(c.server); c.v.s = cuTexto(pd); c.ok('passa de 64 KB', c.v.s.length > 65535, c.v.s.length); c.server.runCommandSilent('save-all')
+    }],
+    [100, () => {
+      var t = NBTIO.read('world_teste/kubejs_persistent_data.nbt'); if (t == null) { c.ok('o arquivo do mundo existe', false); return }
+      c.ok('no disco está tudo', cuTexto(t) == c.v.s, cuTexto(t).length + ' de ' + c.v.s.length)
+      for (var i = 0; i < 30; i++) delete CU.guardadas[quem + i]
+      CU.guarda(c.server); c.ok('e sem elas não sobra parte solta', cuTexto(pd).indexOf(quem) < 0 && !pd.contains('apoc_vidas_' + Math.floor(c.v.s.length / CU_PARTE)))
+    }]
+  ]
+})
+// fechar e reabrir o mundo de verdade. `reabre`: o mesmo pack antes e depois. `vazio`: a primeira metade com a versão que gravava o texto vazio (roda.py --antes-com)
+var IV_QUEM = '11111111-2222-3333-4444-555555555555'
+function ivMuitos(c) {
+  var ids = PS.orden.slice(0, 26), k; cuLee(c.server)
+  ids.forEach(id => { var y = cuY(c.server, id); cuRec(y, 'pego', IV_QUEM, -12); y.diario = []; for (k = 0; k < 40; k++) y.diario.push({ t: k, q: 'sentarse un rato a mirar por la ventana', por: 'está cansada y ya es de tarde', c: 'hace' }) })
+  CU.guarda(c.server); c.igual('vinte e seis pessoas', ids.length, 26); return ids
+}
+var ivLembra = (s, id) => { var y = cuY(s, id); return !!(y.rec && y.rec.pego) && y.rec.pego[IV_QUEM] !== undefined }   // guarda o dia, e o dia 0 também é lembrança
+intSuite('vidas_reabre_antes', c => [[0, () => { ivMuitos(c); c.ok('passa de 64 KB', cuTexto(c.server.persistentData).length > 65535, cuTexto(c.server.persistentData).length) }], [40, () => {}]])
+intSuite('vidas_reabre_depois', c => [[40, () => { var ids = PS.orden.slice(0, 26), n = ids.filter(id => ivLembra(c.server, id)).length; c.igual('depois de fechar e reabrir, as vinte e seis lembram do jogador', n, 26) }]])
+intSuite('vidas_vazio_antes', c => [[0, () => { ivMuitos(c) }], [40, () => {}]])
+intSuite('vidas_vazio_depois', c => [
+  [40, () => {
+    var pd = c.server.persistentData, id = PS.orden[0]
+    c.ok('o mundo velho tinha perdido o texto', !pd.contains('apoc_vidas_n') && String(pd.getString('apoc_vidas')) == '', String(pd.getString('apoc_vidas')).length)
+    c.ok('abre sem erro e ninguém lembra', !ivLembra(c.server, id)); ivMuitos(c)
+    CU.y = {}; CU.leido = false; cuLee(c.server); c.igual('e daí em diante voltam a lembrar', PS.orden.slice(0, 26).filter(q => ivLembra(c.server, q)).length, 26)
+  }]
+])

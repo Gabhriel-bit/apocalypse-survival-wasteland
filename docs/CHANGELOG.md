@@ -387,6 +387,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - O aviso de horda diz a noite certa também para quem dormiu na noite do dia 7 ou entrou tarde num servidor (#359).
 - Depois de apagar as hordas no fim da história, dá para dormir (#360).
 - Um infectado parado a um bloco de um muro de sacos de areia ou Hesco agora alcança e bate nele (#358).
+- As pessoas do vale não esquecem mais quem ajudou e quem bateu nelas: com umas vinte pessoas conhecidas, o jogo guardava um texto
+  vazio no lugar da memória delas (#368).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
