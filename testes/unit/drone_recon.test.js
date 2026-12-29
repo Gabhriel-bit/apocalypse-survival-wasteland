@@ -30,13 +30,13 @@ function carga(archivos, mas) {
 test('servidor: el drone despega mirando como el jugador y después gira con su mirada', () => {
   const cola = [], clases = { MoverType: { SELF: 0 }, EquipmentSlot: { HEAD: 0 }, GameEvent: { BLOCK_DESTROY: 0 }, Vec3: function (x, y, z) { this.v = [x, y, z] }, ClientboundSetCameraPacket: function () {} }
   const { oye, errores } = carga(['startup_scripts/drone_recon.js', 'server_scripts/drone_recon.js'], { Java: { loadClass: n => clases[n.split('.').pop()] || {} } })
-  const server = pide('server', { scheduleInTicks: (n, f) => cola.push(f), getPlayers: () => ({ size: () => 1, get: () => jugador }) })
+  const sons = [], server = pide('server', { runCommandSilent: c => { sons.push(c) }, scheduleInTicks: (n, f) => cola.push(f), getPlayers: () => ({ size: () => 1, get: () => jugador }) })
   const lugar = (x, y, z) => ({ pos: [x, y, z], getX() { return this.pos[0] }, getY() { return this.pos[1] }, getZ() { return this.pos[2] } })
   const soporte = pide('ArmorStand', {
     ...giro(0, 0), ...lugar(0, 0, 0), cabeza: 0, setYHeadRot(v) { this.cabeza = v }, noPhysics: true, mergeNbt: nada, setPos(x, y, z) { this.pos = [x, y, z] }, setItemSlot: nada, vivo: false, spawn() { this.vivo = true },
     move(t, m) { this.pos = this.pos.map((n, i) => n + m.v[i]) }, blockPosition: nada, isInWater: () => false, isRemoved: () => false, gameEvent: nada, getId: () => 7, level: null
   })
-  const level = pide('level', { isThundering: () => false, createEntity: () => soporte, getServer: () => server, isRainingAt: () => false, runCommandSilent: nada })
+  const level = pide('level', { isThundering: () => false, createEntity: () => soporte, getServer: () => server, isRainingAt: () => false, dimension: 'minecraft:overworld' })
   soporte.level = level
   const jugador = pide('ServerPlayer', { ...giro(30, 10), ...lugar(0, 64, 0), getUuid: () => 'u', isFake: () => false, shiftKeyDown: false, getHealth: () => 20, isAlive: () => true, level, connection: { send: nada }, sendData: nada })
   const item = pide('ItemStack', { getDamageValue: () => 0, copy: () => item, shrink: nada })
@@ -51,6 +51,7 @@ test('servidor: el drone despega mirando como el jugador y después gira con su 
   assert.deepEqual(errores, [])          // el tick atrapa el error y suelta el drone: sin esto la falla no se ve
   assert.deepEqual([soporte.yaw, soporte.cabeza, soporte.pitch], [90, 90, -20])
   assert.ok(soporte.pos[0] < -0.2, 'avanza hacia donde se mira')
+  assert.ok(sons.length > 0); sons.forEach(c => assert.match(c, /^execute in minecraft:overworld run playsound \S+ neutral @a /))      // por el servidor: sin trucos también suena
 })
 
 test('cliente: manda la mirada en cada tick, también con una pantalla abierta', () => {

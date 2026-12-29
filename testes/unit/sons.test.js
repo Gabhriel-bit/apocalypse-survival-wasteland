@@ -38,8 +38,8 @@ class Som { constructor(...a) { [this.rl, this.cat, this.vol, this.tom, this.az,
 function mundo(lado) {
   // `players` é lista, como o KubeJS mostra o nível: chamar players() dá "It is not a function, it is object"
   const cliente = lado === 'cliente', m = { tick: 100, comandos: [], esperando: [], tocados: [], parados: [], soa: new Set(), agenda: [], enviados: [], lr: {}, blocos: {}, agora: 1e6 }
-  const server = { getTickCount: () => m.tick, scheduleInTicks: (t, f) => m.esperando.push([t, f]) }
-  m.level = { server, isClientSide: () => cliente, runCommandSilent: c => { m.comandos.push(anota(c)) }, getBlockState: p => p.estado, dimension: 'minecraft:overworld', get players() { return [m.p] }, getBlock: (x, y, z) => ({ id: (m.blocos[x + ' ' + y + ' ' + z] || {}).id || 'minecraft:air', properties: new Map(Object.entries({ lit: (m.blocos[x + ' ' + y + ' ' + z] || {}).lit })) }) }
+  const server = { getTickCount: () => m.tick, scheduleInTicks: (t, f) => m.esperando.push([t, f]), runCommandSilent: c => { assert.match(c, /^execute in minecraft:overworld run playsound /); m.comandos.push(anota(c)) } }
+  m.level = { server, isClientSide: () => cliente, runCommandSilent: () => assert.fail('roda com a permissão de cada jogador: sem operador não soa'), getBlockState: p => p.estado, dimension: 'minecraft:overworld', get players() { return [m.p] }, getBlock: (x, y, z) => ({ id: (m.blocos[x + ' ' + y + ' ' + z] || {}).id || 'minecraft:air', properties: new Map(Object.entries({ lit: (m.blocos[x + ' ' + y + ' ' + z] || {}).lit })) }) }
   m.pessoa = (id, uuid) => { const mao = id instanceof Pilha ? id : new Pilha(id); mao.getDestroySpeed = e => (e && e.cede ? 6 : 1); return { mao, getMainHandItem() { return this.mao }, getLevel: () => m.level, getUuid: () => uuid || 'u1', isCreative: () => false, getX: () => 10.5, getY: () => 64, getZ: () => -3.25, sendData: (c, d) => m.enviados.push(c) } }
   const Client = { get player() { return m.p }, get level() { return m.fora ? null : m.level }, scheduleInTicks: (t, f) => m.agenda.push([t, f]), soundManager: { play: s => { anota(s.rl); m.tocados.push(s); m.soa.add(s) }, stop: s => { m.parados.push(s); m.soa.delete(s) }, isActive: s => m.soa.has(s) } }
   const java = { 'net.minecraft.client.resources.sounds.SimpleSoundInstance': Som, 'net.minecraft.client.resources.sounds.SoundInstance$Attenuation': { LINEAR: 'L' }, 'net.minecraft.sounds.SoundSource': { PLAYERS: 'players', BLOCKS: 'blocks' }, 'net.minecraft.util.RandomSource': { create: () => 0 }, 'net.minecraft.resources.ResourceLocation': RL,
@@ -137,7 +137,7 @@ test('LesRaisins: bastão, adaga e karambit recebem os sons, e de novo depois de
 })
 
 test('três falhas e tudo volta ao som do jogo', () => {
-  const m = mundo('servidor'); let n = 0; m.level.runCommandSilent = () => { n++; throw new Error('x') }
+  const m = mundo('servidor'); let n = 0; m.level.server.runCommandSilent = () => { n++; throw new Error('x') }
   for (let i = 0; i < 5; i++) bate(m, 'minecraft:iron_sword', 'START')
   assert.equal(n, 3); assert.equal(m.erros().length, 3)
 })

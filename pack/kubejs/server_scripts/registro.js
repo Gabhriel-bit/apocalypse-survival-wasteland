@@ -178,7 +178,7 @@ function regSalva(srv, k, c) {
 function regMostra(player, c, titulo) {
   player.openMenu(new REG_Prov((id, inv, p) => new REG_Menu(REG_Tipo.GENERIC_9x1, id, inv, c, 1), titulo))
 }
-function regSom(level, x, y, z, som, vol, tom) { level.runCommandSilent('playsound minecraft:' + som + ' block @a ' + x + ' ' + y + ' ' + z + ' ' + vol + ' ' + tom) }
+function regSom(level, x, y, z, som, vol, tom) { level.getServer().runCommandSilent('execute in ' + level.dimension + ' run playsound minecraft:' + som + ' block @a ' + x + ' ' + y + ' ' + z + ' ' + vol + ' ' + tom) }
 // quem espalha o barulho é o Mob Senses, que já escuta os eventos do jogo e desconta parede, chuva e andar agachado.
 // Alcances em config/mobsenses-server.properties: comer 8, abrir um recipiente 12, quebrar um bloco 18
 const REG_GE = Java.loadClass('net.minecraft.world.level.gameevent.GameEvent')

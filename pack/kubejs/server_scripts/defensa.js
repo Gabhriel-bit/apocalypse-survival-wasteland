@@ -66,7 +66,7 @@ function defBloque(level, x, y, z) {
   return level.getBlock(p.getX(), p.getY(), p.getZ())
 }
 function defMarca(b, etapa) { b.level.destroyBlockProgress(-1 - (Math.abs(b.x * 31 + b.y * 1009 + b.z * 7919) % 1000000), new DEF_Pos(b.x, b.y, b.z), etapa) }
-function defSuena(b, id, vol, tono) { b.level.runCommandSilent('playsound ' + id + ' block @a ' + b.x + ' ' + b.y + ' ' + b.z + ' ' + vol + ' ' + tono) }
+function defSuena(b, id, vol, tono) { b.level.getServer().runCommandSilent('execute in ' + b.dimension + ' run playsound ' + id + ' block @a ' + b.x + ' ' + b.y + ' ' + b.z + ' ' + vol + ' ' + tono) }
 
 // n > 0 gasta, n < 0 repara. Devuelve lo que queda, o null si no es una pieza
 function defCambia(server, b, n, mob) {

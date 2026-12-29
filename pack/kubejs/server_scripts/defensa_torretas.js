@@ -46,7 +46,7 @@ EntityEvents.spawned('securitycraft:bullet', e => {
   pd = s.persistentData; t = e.server.getTickCount()
   if (t - pd.getInt('apocSinBalas') > 600 || t < pd.getInt('apocSinBalas') || !pd.contains('apocSinBalas')) {
     pd.putInt('apocSinBalas', t)
-    L.runCommandSilent('playsound minecraft:block.dispenser.fail block @a ' + s.getX() + ' ' + s.getY() + ' ' + s.getZ() + ' 1 1.4')
+    e.server.runCommandSilent('execute in ' + L.dimension + ' run playsound minecraft:block.dispenser.fail block @a ' + s.getX() + ' ' + s.getY() + ' ' + s.getZ() + ' 1 1.4')
     deftCerca(L, s.getX(), s.getY(), s.getZ(), 32, 'sentry_empty')
   }
   e.cancel()
@@ -83,7 +83,7 @@ function deftMira(level, be) {
   p = be.getBlockPos(); k = String(level.dimension) + p.toShortString()
   falta = be.energyStorage.getEnergyStored() < 64 ? 'turret_power' : (bala ? be.getInventory().get(0).isEmpty() : be.tank.isEmpty()) ? 'turret_empty' : ''
   if (falta && DEFT_estado[k] === '') {
-    level.runCommandSilent('playsound minecraft:block.note_block.bit block @a ' + p.getX() + ' ' + p.getY() + ' ' + p.getZ() + ' 1.5 0.6')
+    level.getServer().runCommandSilent('execute in ' + level.dimension + ' run playsound minecraft:block.note_block.bit block @a ' + p.getX() + ' ' + p.getY() + ' ' + p.getZ() + ' 1.5 0.6')
     deftCerca(level, p.getX(), p.getY(), p.getZ(), 48, falta, [String(p.getX()), String(p.getZ())])
   }
   DEFT_estado[k] = falta

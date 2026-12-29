@@ -64466,11 +64466,11 @@ hash = "26f2cf58cecfc6a2090b9fa8f624ad22daa9f8cfb98a46d3383e4461fc1b5eaa"
 
 [[files]]
 file = "kubejs/server_scripts/defensa.js"
-hash = "ae49b477207dba3e8f6ce4bc7509aa7e97f9eb6e6021cb1dd2199e0a2b59fb6e"
+hash = "618340c8fc739a00fe498a257618e9278f81bd5bf98eaa3cda828522023072f6"
 
 [[files]]
 file = "kubejs/server_scripts/defensa_torretas.js"
-hash = "129c2fde3995194aaff2ffc11dffd4ebadbae6dc47169d1eae3ed7efb4fe08ec"
+hash = "7670cd5106022979651070c90f0a3edd26346c609550d2dbc755b2cd32f8d20f"
 
 [[files]]
 file = "kubejs/server_scripts/desarme.js"
@@ -64490,7 +64490,7 @@ hash = "d93a65ef90c6c8fc12c6398cf2726824c1102152a547b273a3fef750deff6c60"
 
 [[files]]
 file = "kubejs/server_scripts/drone_recon.js"
-hash = "98f989dc8dc3c06635f5da726695d1b84dbdd5c3a888a3c82eda3e685ed95dab"
+hash = "39fc28cb1982f7abb1c64eed4572c40ae0daacd12aded2dab8a0dc6dbb7cd989"
 
 [[files]]
 file = "kubejs/server_scripts/drone_wither.js"
@@ -64774,7 +64774,7 @@ hash = "93fe72564389507406960280c603b811d31c3a584589c566ca415505d778d045"
 
 [[files]]
 file = "kubejs/server_scripts/registro.js"
-hash = "9f1b0e85467b2c066bf144ae9c43d19bdc9e85520f9c717d6b69a5cbf8ed02f6"
+hash = "54316edbd56e122957133d1acb32112025710cb401f08c090590762dd05d283b"
 
 [[files]]
 file = "kubejs/server_scripts/registro_datos.js"
@@ -65158,11 +65158,11 @@ hash = "e5915ab57974f5d7ebe168ffb16f2897e8754bd23ad8d02568af9f0117f4f105"
 
 [[files]]
 file = "kubejs/startup_scripts/sons_armas.js"
-hash = "ca9115de5dbd861f42f33feae4f68c92f0050909a378cd0460477456b8c4d4db"
+hash = "7bb6d9add3516acaa35c6cacbe1af35e8359cb51d903b3b7e214528e29ed37c6"
 
 [[files]]
 file = "kubejs/startup_scripts/sons_rotura.js"
-hash = "fb42299c0b983d142a59a10409969599805a097b4d629ebccbd5d31ef26f1086"
+hash = "b4a3f4b07ecf22180799449132299365cfcaf0eb705d3b73ef64870760a13279"
 
 [[files]]
 file = "kubejs/startup_scripts/spawners_zumbi.js"

@@ -22,7 +22,7 @@ function rotCabe(S, tick) {
 function rotToca(level, x, y, z, evento, ruido) {
   if (!rotCabe(global.ROTURA_SOM, Number(level.server.getTickCount()))) return
   var tono = (0.94 + Math.random() * 0.12).toFixed(2)
-  level.runCommandSilent('playsound apocalypse_sons:' + evento + ' block @a[x=' + x + ',y=' + y + ',z=' + z + ',distance=..' + ruido + '] ' + x + ' ' + y + ' ' + z + ' ' + (ruido / 8) + ' ' + tono)
+  level.server.runCommandSilent('execute in ' + level.dimension + ' run playsound apocalypse_sons:' + evento + ' block @a[x=' + x + ',y=' + y + ',z=' + z + ',distance=..' + ruido + '] ' + x + ' ' + y + ' ' + z + ' ' + (ruido / 8) + ' ' + tono)
 }
 global.roturaSonido = (level, x, y, z, paso, material, ruido) => {
   var S = global.ROTURA_SOM, n = Math.round(Number(paso)), m = S.MATERIAL[String(material)], p = S.PASO[n]
