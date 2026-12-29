@@ -46,6 +46,12 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - O bônus de dano do Ex-Con e do Brawler vale só no corpo a corpo, como diz a ficha: antes ia também para as balas. Afixos,
   gemas e poção de força continuam valendo nas balas.
 - Desmontar um carro pelo lado já não para no meio: a distância se mede do lado em que você tocou.
+- Num mundo novo, o calor e o frio não tiram vida nos três primeiros minutos com o controle na mão, o mesmo tempo sem infectados.
+  O aviso na tela aparece igual.
+- Odell, Kovalik, Tully e Sayre já não repetem a mesma conversa a cada clique enquanto esperam um dia ou uma etapa: contam outras
+  coisas.
+- A primeira tarefa do tablet manda falar com June e ler o guia de campo da mochila.
+- Quem fecha o mundo com um trecho de estrada por fazer ao lado de uma aldeia já não o encontra faltando ao voltar.
 - O prólogo depois do ônibus mostra o painel da rádio e dura 24 segundos em vez de 42. Dá para entendê-lo sem som, e nenhum
   aviso aparece por cima das cenas (#299).
 - A viagem de ônibus tem os sons do que se vê: chuva no teto, carros que cruzam, buracos e curvas (#315).

@@ -418,10 +418,11 @@ PS.cumple = (server, p, id, c) => {
   if (global.HIST && typeof hwCtx == 'function') return !!global.HIST.cumple(hwCtx(p), c)
   return false
 }
-// ¿la historia tiene un paso abierto que se cumple hablándole? Si no, habla de lo suyo en vez de repetir el último diálogo
+// ¿la historia tiene un paso abierto que se cumple hablándole ahora? Si no, habla de lo suyo en vez de repetir el último diálogo. Un paso que
+// además espera otra cosa (el día 6, una etapa) todavía no cuenta: con él, Odell repetía su bienvenida seis días seguidos
 function psEspera(p, id) {
   if (!global.histUsa || !global.HIST || typeof hwCtx != 'function') return false
-  var c = hwCtx(p); return global.HIST.pendientes(c).some(s => { var l = Array.isArray(s.cuando) ? s.cuando : [s.cuando]; return l.some(o => o && (o.habla == id || (o.entrega && o.a == id))) })
+  var c = hwCtx(p); return global.HIST.pendientes(c).some(s => { var l = Array.isArray(s.cuando) ? s.cuando : [s.cuando]; return l.some(o => o && (o.habla == id || (o.entrega && o.a == id))) && hmResto(c, s.cuando) })
 }
 // qué dice de lo suyo: la regla está en personas_mente.js, para que el simulador diga lo mismo que el juego
 PS.elige = (server, p, id, yo) => global.MENTE.frase(global.CUERPO ? global.CUERPO.dice(id) : PS.gente[id].dice, c => PS.cumple(server, p, id, c), yo, Number(server.overworld().getDayTime()))

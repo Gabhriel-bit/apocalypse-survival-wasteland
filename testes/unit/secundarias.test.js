@@ -28,6 +28,12 @@ test('quien la historia necesita no puede morir por un golpe', () => ['odell', '
 test('los tres idiomas tienen los mismos textos, sin vacíos y con los mismos %s', () => IDI.forEach(i => {
   assert.deepEqual(Object.keys(T[i]).sort(), Object.keys(T.en_us).sort()); for (const k in T[i]) { assert.ok(T[i][k].trim(), i + ' ' + k); assert.equal((T[i][k].match(/%s/g) || []).length, (T.en_us[k].match(/%s/g) || []).length, i + ' ' + k) }
 }))
+test('regresión: un paso que además espera un día o una etapa no hace repetir la última charla', () => {
+  let resto = false; const guarda = [H.pendientes, base.hwCtx, base.hmResto]
+  H.pendientes = () => [{ id: 'a1_decide', cuando: [{ dia: 6 }, { habla: 'odell' }] }]; base.hwCtx = p => p; base.hmResto = () => resto
+  assert.equal(base.psEspera({}, 'odell'), false, 'todavía no es el día 6'); resto = true; assert.equal(base.psEspera({}, 'odell'), true); assert.equal(base.psEspera({}, 'june'), false)
+  ;[H.pendientes, base.hwCtx, base.hmResto] = guarda
+})
 test('todo lo que dice una persona está escrito', () => PS.orden.forEach(id => lista(PS.gente[id].dice).forEach(d => d.t.forEach(k => assert.ok(T.en_us[k], id + ' ' + k)))))
 if (SC) {
   const pasos = H.misiones.flatMap(m => m.pasos), ids = new Set(pasos.map(p => p.id)), cap = lee(path.join(P, 'config/ftbquests/quests/chapters/secundarias.snbt')), libro = lee(path.join(D, 'historia_sec_libro.js'))

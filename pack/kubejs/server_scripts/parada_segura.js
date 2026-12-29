@@ -12,6 +12,8 @@ const PARADA = { DISTANCIA: 40, MINUTOS: 3, zonas: [], novos: [], tick: 0 }
 // - Com vários jogadores, a parada continua limpa enquanto sobrar tempo a algum deles; quem já gastou o seu volta a ser perseguido ali.
 // - Ficam: os que perseguem um jogador que não está protegido (também a horda dele), os que têm nome, os que nunca somem e os da história.
 // - Dentro dela nenhum infectado escolhe o protegido como alvo, a não ser que ele tenha batido primeiro.
+// - Nesse mesmo tempo o calor e o frio não tiram vida, onde quer que ele esteja: ele ainda não teve como achar sombra, água ou roupa. A tela
+//   avisa igual, e a sede e a fome seguem.
 // Gravado em player.persistentData.apoc_cine: parada_fica (ticks que faltam; 0 = já passou) e parada_x, parada_y, parada_z.
 
 const $ParadaCaixa = Java.loadClass('net.minecraft.world.phys.AABB')
@@ -68,6 +70,11 @@ function paradaVarre(server) {
 // startup_scripts/cine_motor.js pergunta antes de um mob escolher alvo
 global.paradaPoupa = (e, a) => paradaDele(String(a.getUuid())) && paradaDentro(a) && e.isMonster() && e.getLastHurtByMob() != a
 
+EntityEvents.hurt(event => {
+  if (PARADA.zonas.length == 0) return
+  var p = event.entity
+  if (p.isPlayer() && !p.level.isClientSide() && /hy(per|po)thermia$/.test(String(event.source.getType())) && Number(cineDados(p).getInt('parada_fica')) > 0) event.cancel()
+})
 // o que acaba de nascer se olha no fim do mesmo tick, quando já se sabe quem ele persegue: some antes de alguém o ver
 EntityEvents.spawned(event => { if (global.CINE.parada > 0 && event.entity.isLiving() && event.entity.isMonster()) PARADA.novos.push(event.entity) })
 ServerEvents.tick(event => {

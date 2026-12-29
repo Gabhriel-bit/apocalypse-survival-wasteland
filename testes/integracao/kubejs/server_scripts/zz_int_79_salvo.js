@@ -27,10 +27,19 @@ intSuite('salvo', c => {
       c.ok('o tempo anda', c.v.t - fica(c.v.a) >= 140 && c.v.t - fica(c.v.a) <= 180, c.v.t + ' -> ' + fica(c.v.a))
       c.igual('ninguém bateu nele', Number(c.v.a.getHealth()), Number(c.v.a.getMaxHealth()))
       c.igual('nenhum infectado solto a menos de 40 blocos', intPerto(L, X, Y, Z, 39).filter(e => e.isLiving() && e.isMonster() && !e.hasCustomName() && e.getTarget() == null && Math.pow(e.x - X, 2) + Math.pow(e.z - Z, 2) < 1500).length, 0)
+      // calor e frio: o aviso sai, a vida não baixa. O outro jogador, que já passou desse tempo, continua sofrendo
+      c.v.dano = (p, t) => { p.setHealth(20); p.invulnerableTime = 0; S.runCommandSilent('damage ' + p.getUsername() + ' 3 ' + t); var d = 20 - Number(p.getHealth()); p.setHealth(20); p.invulnerableTime = 0; return d }
+      ;['legendarysurvivaloverhaul:hyperthermia', 'legendarysurvivaloverhaul:hypothermia'].forEach(t => { c.igual(t + ' não fere quem acaba de acordar', c.v.dano(c.v.a, t), 0); c.ok(t + ' fere os outros', c.v.dano(c.v.b, t) > 0) })
+      c.ok('os outros danos continuam', c.v.dano(c.v.a, 'minecraft:cactus') > 0 && c.v.dano(c.v.a, 'legendarysurvivaloverhaul:dehydration') > 0)
+      S.runCommandSilent('effect clear BotSalvo'); S.runCommandSilent('effect give BotSalvo legendarysurvivaloverhaul:heat_stroke 60 1'); S.runCommandSilent('effect clear BotDeOutro'); S.runCommandSilent('effect give BotDeOutro legendarysurvivaloverhaul:heat_stroke 60 1')
+    }],
+    [140, () => {
+      c.ok('o golpe de calor de verdade está nele, e não tira vida', String(c.v.a.getActiveEffects()).indexOf('heat_stroke') >= 0 && Number(c.v.a.getHealth()) == 20, c.v.a.getHealth() + ' ' + c.v.a.getActiveEffects())
+      c.ok('ao outro tira', Number(c.v.b.getHealth()) < 20, c.v.b.getHealth())
       cineDados(c.v.a).putInt('parada_fica', 10)
     }],
     [20, () => {
-      c.igual('acabou o tempo', global.CINE.parada, 0); c.v.depois = zumbi(10, 0)
+      c.igual('acabou o tempo', global.CINE.parada, 0); c.ok('e o calor volta a ferir', c.v.dano(c.v.a, 'legendarysurvivaloverhaul:hyperthermia') > 0); S.runCommandSilent('effect clear BotSalvo'); c.v.depois = zumbi(10, 0)
     }],
     [10, () => {
       c.ok('e o jogo volta ao normal', vivo(c.v.depois)); intSai(S, 'BotSalvo'); intSai(S, 'BotDeOutro'); intLimpa(L, X, Y, Z, 80)

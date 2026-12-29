@@ -5246,15 +5246,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "efe1254328594093fc99ac63e1649a25e0c4e224e03a22e721233ece5e439505"
+hash = "7d2b5915beb7510f9128f5f56e308016bf3a136edd0a9c3b7e0ff15f422b2503"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "e82d00f3d5418de7dee9f1818d763c3816a8fcccba2b613528f9ef8f9ee7df87"
+hash = "c73ac0bb60a352a10d0c67a8854a8b6c5c1b2092023d62314d4e1451795346e0"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "4ded0afe385858b6c455215b653bdae8719fe1e35f6a9baa85375062143e49c7"
+hash = "380729c160492710dfbbf34fe5ea1b87cc3f05c7e052842e8f3c2302fcab2ce6"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -64678,11 +64678,11 @@ hash = "7b1630527b918e5033cd8d4e10358f362ff3214eeab368c91587ca662a8f2752"
 
 [[files]]
 file = "kubejs/server_scripts/parada_segura.js"
-hash = "e23995c9c95883a28b16c4555c4005afdd2ba0519907c08b716fad189eccb209"
+hash = "d8f51df56f595f0108557d114566063515a206b99226b365b2dc1c07f1e71801"
 
 [[files]]
 file = "kubejs/server_scripts/personas.js"
-hash = "81b8ec2fef5e2d22c6bb101f23204764882cc9de4e6307e5eec77baba1ccf5dc"
+hash = "3e7e877f55aa48ee3783a9f988f00a5d0ee4311a28ce04a4e9cfecd1c55e9192"
 
 [[files]]
 file = "kubejs/server_scripts/personas_cuerpo.js"
@@ -64882,7 +64882,7 @@ hash = "e67d131cb668ed3f7e25889d6479b37cc529d327229e1df4b397e97fb96ab8c8"
 
 [[files]]
 file = "kubejs/server_scripts/valle_ruta.js"
-hash = "d35d79ae74759c93d6463f033dde85906fa6da546b4edfd22bac1f3459d7f9f9"
+hash = "afe15cf738158dff9519508f813ce3efab0e00cd27eb74db56bb8064b9d0a5b3"
 
 [[files]]
 file = "kubejs/server_scripts/veiculos.js"
