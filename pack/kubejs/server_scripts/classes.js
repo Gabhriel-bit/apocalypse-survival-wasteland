@@ -330,7 +330,8 @@ BlockEvents.placed(event => { if (event.entity != null && event.entity.isPlayer(
 // entrou no tick; o que não cabe (cansaço já descontado) fica guardado para o próximo.
 function clsEconomia(agora, reg, parte) {
   var entrou = agora - reg.antes
-  if (entrou < 0) entrou += 4
+  // o jogo guarda o cansaço com menos casas que o Rhino: devolvido, ele volta um fio abaixo de antes, e isso não é um ponto gasto
+  if (entrou < -0.001) entrou += 4
   if (entrou > 0 && entrou < 40) reg.sobra += entrou * parte
   var tira = Math.min(agora, reg.sobra)
   reg.sobra -= tira

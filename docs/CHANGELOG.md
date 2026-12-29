@@ -41,6 +41,11 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   acorda em cima de outra pessoa (#214, #227).
 - **As quatro classes que faltavam**: Ex-Con, Carpenter, Electrician e Diner Cook. Agora dá para escolher qualquer dos nove
   passageiros do ônibus. As fichas já não falam de ofícios (#354).
+- O bônus de sede do Diner Cook e do Camel e o de fome do Light Eater poupam 20%, como diz a ficha. Um arredondamento fazia o
+  jogador quase não gastar nada.
+- O bônus de dano do Ex-Con e do Brawler vale só no corpo a corpo, como diz a ficha: antes ia também para as balas. Afixos,
+  gemas e poção de força continuam valendo nas balas.
+- Desmontar um carro pelo lado já não para no meio: a distância se mede do lado em que você tocou.
 - O prólogo depois do ônibus mostra o painel da rádio e dura 24 segundos em vez de 42. Dá para entendê-lo sem som, e nenhum
   aviso aparece por cima das cenas (#299).
 - A viagem de ônibus tem os sons do que se vê: chuva no teto, carros que cruzam, buracos e curvas (#315).

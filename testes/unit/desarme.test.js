@@ -127,6 +127,9 @@ test('regressão: carro golpeado ou desmontado de lado, pela celda invisível, r
   let m = celda(); assert.equal(m.rompe(1).cancelado, true, 'sem cancelar, o mod quebra o carro e não cai nada')
   assert.equal(m.blocos['0,0,0'], 'apocalypse:stripped_car_2'); assert.ok(m.caidos.length && m.caidos.every(i => i.id === 'minecraft:iron_nugget'))
   m = celda({}, 'create:wrench'); m.clic(1); m.corre(999); assert.equal(m.blocos['0,0,0'], 'apocalypse:stripped_car_2'); assert.ok(m.caidos.some(i => i.id === 'create:iron_sheet'))
+  // a distância se mede do lado tocado: a 4,4 blocos do centro do carro e 3,4 da celda continua; bem longe, para
+  m = celda({}, 'create:wrench'); m.clic(1); m.corre(3); m.player.x = 4.9; m.corre(999); assert.equal(m.blocos['0,0,0'], 'apocalypse:stripped_car_2', 'do lado do carro o trabalho não para')
+  m = celda({}, 'create:wrench'); m.clic(1); m.corre(3); m.player.x = 9; m.corre(999); assert.equal(m.blocos['0,0,0'], DD + 'discardredcar_2', 'longe, para')
   m = celda(); m.datos.registro['pd|0,0,0'] = 'outro'; assert.equal(m.rompe(1).cancelado, true); assert.equal(m.blocos['0,0,0'], DD + 'discardredcar_2'); assert.equal(m.caidos.length, 0)
   // celda sem dono, ou de uma coisa que não se desmonta: fica para o mod
   m = celda({ dono: false }); assert.equal(m.rompe(1).cancelado, false); m.clic(1); assert.equal(m.caidos.length, 0)

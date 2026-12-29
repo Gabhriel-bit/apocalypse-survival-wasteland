@@ -186,6 +186,47 @@ intSuite('quatro_classes', c => {
     passos.push([3, () => { var s = clsJ().Sede.getThirstCapability(c.v.a); s.setExhaustion(Number(s.getThirstExhaustion()) + 2) }])
     passos.push([2, () => { c.v.sede[k] = Number(clsJ().Sede.getThirstCapability(c.v.a).getThirstExhaustion()) }])
   })
+  // fome e sede em passos pequenos, como no jogo: o arredondamento do cansaço não pode virar economia
+  var QP = [['diner_cook', []], ['athlete', ['camel', 'light_eater']], ['athlete', []]]
+  QP.forEach((q, i) => {
+    passos.push([2, () => { clsGrava(c.v.a, q[0], q[1]); c.v.a.getFoodData().setExhaustion(0); clsJ().Sede.getThirstCapability(c.v.a).setExhaustion(0) }])
+    for (var n = 0; n < 40; n++) passos.push([3, () => { var s = clsJ().Sede.getThirstCapability(c.v.a), f = c.v.a.getFoodData(); s.setExhaustion(Number(s.getThirstExhaustion()) + 0.07); f.setExhaustion(Number(f.getExhaustionLevel()) + 0.07) }])
+    passos.push([3, () => { c.v.pouco = c.v.pouco || []; c.v.pouco[i] = [Number(clsJ().Sede.getThirstCapability(c.v.a).getThirstExhaustion()), Number(c.v.a.getFoodData().getExhaustionLevel())] }])
+  })
+  passos.push([2, () => {
+    var k = c.v.pouco, diz = JSON.stringify(k)
+    c.ok('Diner Cook: 20% menos sede também aos poucos', qclPerto(k[0][0] / k[2][0], 0.8, 0.03), diz)
+    c.ok('Camel: 20% menos sede aos poucos', qclPerto(k[1][0] / k[2][0], 0.8, 0.03), diz)
+    c.ok('Light Eater: 20% menos fome aos poucos', qclPerto(k[1][1] / k[2][1], 0.8, 0.03), diz)
+  }])
+  // tiros de verdade num golem parado: o bônus do Ex-Con e do Brawler não chega às balas; a poção de força e as gemas chegam iguais
+  passos.push([2, () => {
+    ITC.Op = Java.loadClass('com.tacz.guns.api.entity.IGunOperator'); ITC.Gun = Java.loadClass('com.tacz.guns.api.item.IGun')
+    var a = c.v.a; a.getInventory().clearContent(); clsInst(a, 'attributeslib:crit_chance').setBaseValue(-10); a.setGameMode('creative')
+    dsmMao(a, 'minecraft:air'); a.setItemSlot(ITC.Mao.MAINHAND, Item.of('tacz:modern_kinetic_gun', '{GunId:"tacz:glock_17",GunCurrentAmmoCount:17,HasBulletInBarrel:1b,GunFireMode:"SEMI"}'))
+    intLeva(a, DSM.x + 40, DSM.y, DSM.z - 4); ITC.Op.fromLivingEntity(a).draw(() => c.v.a.getMainHandItem())
+    c.v.golem = intMob(c.level, 'minecraft:iron_golem', DSM.x + 40, DSM.y, DSM.z, { NoAI: true, PersistenceRequired: true, Silent: true }); c.v.golem.getAttribute(ITC.At.MAX_HEALTH).setBaseValue(1000); c.v.bala = {}
+  }])
+  passos.push([50, () => { ITC.Op.fromLivingEntity(c.v.a).aim(true) }])
+  ;[['athlete', []], ['ex_con', []], ['athlete', ['brawler']], ['ex_con', ['brawler']]].forEach(q => ['nada', 'forca', 'soma', 'vezes'].forEach(o => {
+    var nome = q[0] + (q[1].length ? '+brawler' : '') + ' ' + o
+    passos.push([6, () => {
+      var a = c.v.a, D = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier'), g = clsInst(a, 'gunsmithlib:bullet_damage'), u = clsJ().UUID.fromString('00000000-0000-4000-8000-0000000000aa')
+      clsGrava(a, q[0], q[1]); clsAplica(a); g.removeModifier(u); c.server.runCommandSilent('effect clear BotQuatroA'); if (o == 'forca') c.server.runCommandSilent('effect give BotQuatroA minecraft:strength 60 0 true')
+      if (o == 'soma') g.addTransientModifier(new D(u, 'prova', 4, clsJ().Op.ADDITION)); if (o == 'vezes') g.addTransientModifier(new D(u, 'prova', 0.5, clsJ().Op.MULTIPLY_TOTAL))
+    }])
+    passos.push([2, () => { var g = c.v.golem; g.setHealth(g.getMaxHealth()); c.v.antes = Number(g.getHealth()); c.v.saiu = itcTira(c.v.a, g, 1) }])
+    passos.push([5, () => { c.v.bala[nome] = Math.round((c.v.antes - Number(c.v.golem.getHealth())) * 1000) / 1000; if (o == 'vezes') clsInst(c.v.a, 'gunsmithlib:bullet_damage').removeModifier(clsJ().UUID.fromString('00000000-0000-4000-8000-0000000000aa')) }])
+  }))
+  passos.push([2, () => {
+    var b = c.v.bala, diz = JSON.stringify(b), n = b['athlete nada']
+    c.ok('a força, a gema que soma e a que multiplica aumentam a bala', n > 0 && b['athlete forca'] > n + 1 && b['athlete soma'] > n + 1 && qclPerto(b['athlete vezes'] / n, 1.5, 0.02), diz)
+    ;['ex_con', 'athlete+brawler', 'ex_con+brawler'].forEach(k => c.ok(k + ': a bala dói o mesmo que sem o bônus, com e sem poção e gemas', ['nada', 'forca', 'soma', 'vezes'].every(o => b[k + ' ' + o] > 0 && qclPerto(b[k + ' ' + o], b['athlete ' + o], 0.02)), diz))
+    var a = c.v.a; c.v.golem.discard(); c.server.runCommandSilent('effect clear BotQuatroA'); a.setGameMode('survival'); clsInst(a, 'attributeslib:crit_chance').setBaseValue(0.05); a.getInventory().clearContent()
+    // e com a mão ele continua batendo 20% e 15% mais
+    clsGrava(a, 'athlete', []); clsAplica(a); var s = Number(clsInst(a, 'minecraft:generic.attack_damage').getValue()); clsGrava(a, 'ex_con', ['brawler']); clsAplica(a)
+    c.ok('corpo a corpo: os dois bônus continuam', qclPerto(Number(clsInst(a, 'minecraft:generic.attack_damage').getValue()) / s, 1.38, 0.001), s)
+  }])
   passos.push([2, () => {
     c.ok('Diner Cook: 20% menos sede', qclPerto(c.v.sede.diner_cook / c.v.sede.athlete, 0.8, 0.02), 'sem ' + c.v.sede.athlete + ', com ' + c.v.sede.diner_cook)
     // dois jogadores de classes diferentes, ao mesmo tempo

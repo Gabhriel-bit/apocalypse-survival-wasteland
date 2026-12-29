@@ -179,6 +179,24 @@ describe('bônus por tick', () => {
       assert.ok(r.sobra < 4 && r.cansaco >= 0)
     })
   })
+  // o jogo guarda o cansaço em float: o que o script devolve volta arredondado, às vezes um fio abaixo do que ele anotou
+  test('com os arredondamentos do jogo também poupa 20%, e não quase tudo', () => {
+    const f = Math.fround
+    ;[0.03, 0.005, 0.1].forEach(passo => {
+      const conta = parte => {
+        const reg = { antes: 0, sobra: 0 }
+        let cansaco = 0, pontos = 0
+        for (let t = 0; t < 72000; t++) {
+          if (t % 10 == 0) cansaco = f(cansaco + f(passo))
+          if (cansaco > 4) { cansaco = f(cansaco - 4); pontos++ }
+          if (parte && s.clsEconomia(cansaco, reg, parte) > 0) cansaco = f(reg.antes)
+        }
+        return pontos
+      }
+      const sem = conta(0), com = conta(0.2)
+      assert.ok(Math.abs(com - sem * 0.8) <= 1, passo + ' por vez, em uma hora: ' + sem + ' pontos sem o bônus, ' + com + ' com ele')
+    })
+  })
   test('comer ou parar não devolve cansaço que não entrou', () => {
     const reg = { antes: 0, sobra: 0 }
     assert.equal(s.clsEconomia(0, reg, 0.2), 0)

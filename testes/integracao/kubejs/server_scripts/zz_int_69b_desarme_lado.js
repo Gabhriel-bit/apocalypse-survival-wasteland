@@ -34,6 +34,10 @@ intSuite('desarme_lado', c => [
     c.v.p.setItemInHand(INT_Mao.MAIN_HAND, Item.of('create:wrench')); var q = c.v.l[1][0]; dslPerto(c.v.p, q)
     c.v.p.gameMode.useItemOn(c.v.p, c.level, c.v.p.getMainHandItem(), INT_Mao.MAIN_HAND, new INT_Toque(new INT_Vec3(q[0] + 0.5, q[1] + 0.5, q[2] + 1), INT_Dir.SOUTH, new INT_BlockPos(q[0], q[1], q[2]), false))
     c.igual('de lado, com a chave, o desmonte começa', Object.keys(global.DES.obras).length, 1)
+    // do lado de fora do carro, a mais de quatro blocos do centro dele e a menos de quatro do lado tocado
+    var o = global.DES.obras[String(c.v.p.getUuid())], dx = q[0] - DSL.x - 20, dz = q[2] - DSL.z, noX = Math.abs(dx) >= Math.abs(dz)
+    if (o) { intLeva(c.v.p, q[0] + (noX ? 3 * Math.sign(dx) : 0), DSL.y, q[2] + (noX ? 0 : 3 * Math.sign(dz))); c.v.longe = Math.sqrt(Math.pow(c.v.p.x - o.x - 0.5, 2) + Math.pow(c.v.p.z - o.z - 0.5, 2)) }
+    c.ok('quem trabalha está longe do centro do carro', c.v.longe > 4, c.v.longe)
   }],
   [5, () => {
     c.igual('golpeado de lado, fica o carro depenado', dslId(c, [DSL.x, DSL.y, DSL.z]), 'apocalypse:stripped_car_2')

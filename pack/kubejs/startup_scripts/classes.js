@@ -263,6 +263,28 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingChangeTargetEv
   } catch (e) { clsStErro('alvo', e) }
 })
 
+// Ex-Con e Brawler: o bônus é só do corpo a corpo. O gunsmithlib passa o dano de ataque inteiro para as balas, e assim
+// os afixos, as gemas e a poção de força valem nelas; daqui sai só a parte da classe. O que as gemas somam ao dano de bala
+// entra depois da multiplicação, por isso é posto de lado antes de dividir. Quem chama é armas_eventos.js.
+global.clsParteNoTiro = m => {
+  var f = 1, soma = l => { if (l[1] == 'minecraft:generic.attack_damage' && l[2] == 'vezes') f *= 1 + l[3] }
+  if (m == null) return f
+  global.CLASSES.CLASSES.forEach(c => { if (m.classe == c.id) c.attrs.forEach(soma) })
+  global.CLASSES.EXTRAS.forEach(x => { if (m.extras[x.id] === true) x.attrs.forEach(soma) })
+  return f
+}
+global.clsBala = (event, p) => {
+  try {
+    // golpe dado com a própria arma também passa por aqui, sem bala: esse é corpo a corpo
+    if (!clsEhJogador(p) || event.getBullet() == null || event.getBullet().isLiving()) return
+    var f = global.clsParteNoTiro(global.clsMem(p))
+    if (f == 1) return
+    if (!CLS_ST.gs) CLS_ST.gs = [Java.loadClass('mod.chloeprime.gunsmithlib.common.util.GsHelper'), Java.loadClass('net.minecraftforge.registries.ForgeRegistries').ATTRIBUTES.getValue(CLS_RL('gunsmithlib:bullet_damage'))]
+    var fixo = Number(CLS_ST.gs[0].getAttributeValueWithBase(p, CLS_ST.gs[1], 0)) * Number(CLS_ST.gs[0].getBuffCoefficient(event.getGunId(), false))
+    event.setBaseAmount(fixo + (Number(event.getBaseAmount()) - fixo) / f)
+  } catch (e) { clsStErro('bala', e) }
+}
+
 // Quiet Steps: marca quem atirou (o Mob Senses só percebe o tiro no fim do tick)
 ForgeEvents.onEvent('com.tacz.guns.api.event.common.GunFireEvent', event => {
   try {

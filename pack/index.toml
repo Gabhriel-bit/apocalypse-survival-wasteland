@@ -64438,7 +64438,7 @@ hash = "3b70a659970bfce516047f6cb70cef85db01e733b4c53b62ad3cd46fab5b8c48"
 
 [[files]]
 file = "kubejs/server_scripts/classes.js"
-hash = "67059a15fdec8ae2781e52a03742f675715eae80461e64f13c0a438d42292ec4"
+hash = "1382b79b64d10861f5aca43587a5491ff818a78a1c185bf185542040fe22448d"
 
 [[files]]
 file = "kubejs/server_scripts/classes_atributos.js"
@@ -64474,7 +64474,7 @@ hash = "129c2fde3995194aaff2ffc11dffd4ebadbae6dc47169d1eae3ed7efb4fe08ec"
 
 [[files]]
 file = "kubejs/server_scripts/desarme.js"
-hash = "8582cfe10ed3fc5fcec0afcfb105a0eb02694852c9439bbb400662d8a4faff3a"
+hash = "4b5eb1b492c33d7ceb6cf6c4bc022f7ed06d2256ca86ed2feb9fc1a5c47e6d33"
 
 [[files]]
 file = "kubejs/server_scripts/desarme_datos.js"
@@ -64934,7 +64934,7 @@ hash = "eeab55c6aa6233b9c2e59ac6be097c34ec5c707efc3e0fd700ab3dbe46b5ce92"
 
 [[files]]
 file = "kubejs/startup_scripts/armas_eventos.js"
-hash = "1619c390e04703fea3725bbce9a50853852bdd1691e1f581f77a523f1a0522d4"
+hash = "bc6f13011d65279125e030882d6e4c24d1432b771bcde892ad5c5f295606e452"
 
 [[files]]
 file = "kubejs/startup_scripts/atalhos_telas.js"
@@ -64978,7 +64978,7 @@ hash = "9a4f32bf420852b03150d5301f68b8328ce04e46640f9f6d15c0f081937e25a1"
 
 [[files]]
 file = "kubejs/startup_scripts/classes.js"
-hash = "810529b613ede6dc4563a2fa9776a90ac715894b5a09e378482164047fb7c5fd"
+hash = "0a95d0b91f72994fc034e221a25e2a3d261c6a7085fd734ac2806f0e21219bb9"
 
 [[files]]
 file = "kubejs/startup_scripts/classes_tela.js"
