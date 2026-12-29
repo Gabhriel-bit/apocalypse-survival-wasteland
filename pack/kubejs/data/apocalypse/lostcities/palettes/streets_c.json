@@ -455,7 +455,7 @@
   },
   {
    "char": "Μ",
-   "block": "doomsday_decoration:streetlamp_1[facing=north]"
+   "block": "doomsday_decoration:streetlamp_3[facing=north]"
   },
   {
    "char": "Ο",
@@ -547,7 +547,7 @@
   },
   {
    "char": "ν",
-   "block": "doomsday_decoration:streetlamp_2[facing=south]"
+   "block": "doomsday_decoration:streetlamp_4[facing=south]"
   },
   {
    "char": "ο",
@@ -863,7 +863,7 @@
   },
   {
    "char": "丟",
-   "block": "doomsday_decoration:streetlamp_2[facing=north]"
+   "block": "doomsday_decoration:streetlamp_4[facing=north]"
   },
   {
    "char": "丠",
@@ -935,7 +935,7 @@
   },
   {
    "char": "丿",
-   "block": "doomsday_decoration:streetlamp_1[facing=south]"
+   "block": "doomsday_decoration:streetlamp_3[facing=south]"
   },
   {
    "char": "乂",

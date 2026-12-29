@@ -463,7 +463,7 @@
     },
     {
       "char": "ų",
-      "block": "doomsday_decoration:streetlamp_1[facing=north]"
+      "block": "doomsday_decoration:streetlamp_3[facing=north]"
     },
     {
       "char": "Ŵ",
@@ -595,7 +595,7 @@
     },
     {
       "char": "Υ",
-      "block": "doomsday_decoration:streetlamp_2[facing=south]"
+      "block": "doomsday_decoration:streetlamp_4[facing=south]"
     },
     {
       "char": "Φ",
@@ -1035,7 +1035,7 @@
     },
     {
       "char": "三",
-      "block": "doomsday_decoration:streetlamp_2[facing=north]"
+      "block": "doomsday_decoration:streetlamp_4[facing=north]"
     },
     {
       "char": "上",
@@ -1167,7 +1167,7 @@
     },
     {
       "char": "个",
-      "block": "doomsday_decoration:streetlamp_1[facing=south]"
+      "block": "doomsday_decoration:streetlamp_3[facing=south]"
     },
     {
       "char": "丫",
@@ -5239,7 +5239,7 @@
     },
     {
       "char": "刣",
-      "block": "doomsday_decoration:floodlight[facing=east]"
+      "block": "doomsday_decoration:floodlight_4[facing=east]"
     },
     {
       "char": "判",
@@ -8574,6 +8574,10 @@
     {"char": "ꀂ", "block": "immersiveengineering:steel_post[horizontal_offset=none,post_slave=2]"},
     {"char": "ꀃ", "block": "immersiveengineering:steel_post[horizontal_offset=none,post_slave=3]"},
     {"char": "ꀄ", "block": "doomsday_decoration:pole[axis=z,waterlogged=false]"},
-    {"char": "ꀅ", "block": "doomsday_decoration:pole[axis=x,waterlogged=false]"}
+    {"char": "ꀅ", "block": "doomsday_decoration:pole[axis=x,waterlogged=false]"},
+    {
+      "char": "嘀",
+      "block": "doomsday_decoration:streetlamp_1[facing=north]"
+    }
   ]
 }
