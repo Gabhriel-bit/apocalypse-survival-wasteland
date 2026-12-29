@@ -70,7 +70,9 @@ function eqtSuite(ctx, sufixo, regras) {
       var g = eqtEstado(B('Ana'))
       ctx.ok('Beto entrou de verdade', String(eqtTime(B('Beto')).getId()) == String(eqtTime(B('Ana')).getId()))
       if (regras) {
-        ctx.ok('o grupo mantém o ritmo: entrar não soma o livro de quem chega', eqtFalta(v.ana, g) == 0 && eqtFalta(g, v.ana) == 0, v.ana.n + ' e ' + v.beto.n + ': grupo ' + g.n)
+        // um prêmio cobrado por Ana pode cumprir outra missão dela uns ticks depois; o que não pode aparecer é o que só Beto tinha feito
+        var deBeto = Object.keys(v.beto.feitas).filter(k => !v.ana.feitas[k])
+        ctx.ok('o grupo mantém o ritmo: entrar não soma o livro de quem chega', eqtFalta(v.ana, g) == 0 && !deBeto.some(k => !!g.feitas[k]), v.ana.n + ' e ' + v.beto.n + ': grupo ' + g.n + ', só de Beto ' + deBeto.length + ', novas ' + Object.keys(g.feitas).filter(k => !v.ana.feitas[k]).join(' '))
         ctx.ok('os prêmios que Beto já cobrou seguem cobrados', eqtEstado(B('Beto')).cobrados >= v.beto.cobrados, v.beto.cobrados)
       } else ctx.ok('hoje: entrar soma os dois livros', eqtFalta(v.ana, g) == 0 && eqtFalta(v.beto, g) == 0, v.ana.n + ' + ' + v.beto.n + ' = ' + g.n)
       eqtDiz('2_juntar' + sufixo, { ana: v.ana.n, beto: v.beto.n, grupo: g.n })

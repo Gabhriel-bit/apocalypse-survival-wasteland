@@ -59,14 +59,15 @@ intSuite('invocados', c => {
   passos.push([5, () => { c.v.trip = intMob(c.level, 'rottencreatures:zombie_lackey', X, Y, Z + 5, {}) }])
   passos.push([5, () => { c.ok('o tripulante zumbi entra no mundo', intPerto(c.level, X, Y, Z, 30).some(e => String(e.getType()) == 'rottencreatures:zombie_lackey'), String(c.v.trip.getType())); intLimpa(c.level, X, Y, Z, 30) }])
   passos.push([5, () => { visto = {}; INV.tenta = {}; c.v.barba = [-7, -5, -3, -1, 1, 3, 5, 7].map(d => nasce('rottencreatures:dead_beard', d, 7)); c.v.trip = 0; c.v.chama = 0; c.v.alvo = 0 }])
-  for (var i = 0; i < 24; i++) passos.push([5, () => {
+  // a chamada leva uns 80 ticks de gesto e só então os tripulantes nascem: com 24 leituras o teste acabava no meio do gesto
+  for (var i = 0; i < 48; i++) passos.push([5, () => {
     olha()
     c.v.alvo += provoca(c.v.barba); c.v.barba.forEach(e => { if (e.isCastingSpell()) c.v.chama++ })
     intPerto(c.level, X, Y, Z, 30).forEach(e => { if (String(e.getType()) == 'rottencreatures:zombie_lackey') c.v.trip++ })
   }])
   passos.push([1, () => {
     var e = estranhos(), n = INV.tenta; INV.tenta = null
-    console.info('[INVOCADOS] Dead Beard: vivos ' + c.v.barba.filter(q => q.isAlive() && !q.isRemoved()).length + ' de 8, com alvo ' + c.v.alvo + ' e chamando ' + c.v.chama + ' de 192 leituras, tentaram entrar ' + JSON.stringify(n))
+    console.info('[INVOCADOS] Dead Beard: vivos ' + c.v.barba.filter(q => q.isAlive() && !q.isRemoved()).length + ' de 8, com alvo ' + c.v.alvo + ' e chamando ' + c.v.chama + ' de 384 leituras, tentaram entrar ' + JSON.stringify(n))
     c.ok('os Dead Beard fazem a chamada', c.v.chama > 0, c.v.chama + ' leituras, com alvo ' + c.v.alvo)
     c.ok('Dead Beard chama zumbis', c.v.trip > 0, c.v.trip + ' leituras; tentaram entrar ' + (n['rottencreatures:zombie_lackey'] || 0) + ' zumbis e ' + (n['rottencreatures:skeleton_lackey'] || 0) + ' esqueletos')
     c.ok('e nenhum esqueleto', e == '', e)
