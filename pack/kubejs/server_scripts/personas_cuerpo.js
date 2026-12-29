@@ -16,17 +16,31 @@ CU.ESC = { toby: 0.82, caleb: 0.72, tess: 0.92 }          // estatura de los chi
 function cuNano() { return Number(CU_Util.getNanos()) }
 
 // ---------- guardado ----------
+// Va en partes: un texto de más de 64 KB no entra en el archivo del mundo y el juego guarda uno vacío, y con unas veinte personas ya se pasaba
+const CU_PARTE = 20000
+function cuTexto(pd) {
+  var n = pd.getInt('apoc_vidas_n'), s = '', i
+  if (!n) return String(pd.getString('apoc_vidas'))          // los mundos de antes
+  for (i = 0; i < n; i++) s += String(pd.getString('apoc_vidas_' + i))
+  return s
+}
+function cuEscribe(pd, s) {
+  var antes = pd.getInt('apoc_vidas_n'), n = Math.ceil(s.length / CU_PARTE), i
+  for (i = 0; i < n; i++) pd.putString('apoc_vidas_' + i, s.substring(i * CU_PARTE, (i + 1) * CU_PARTE))
+  for (i = n; i < antes; i++) pd.remove('apoc_vidas_' + i)
+  pd.putInt('apoc_vidas_n', n); pd.remove('apoc_vidas')
+}
 function cuLee(server) {
   if (CU.leido) return
   CU.leido = true; var d
-  try { d = JSON.parse(String(server.persistentData.getString('apoc_vidas')) || '{}') } catch (e) { console.error('[Personas] vidas ilegibles: ' + e); d = {} }
+  try { d = JSON.parse(cuTexto(server.persistentData) || '{}') } catch (e) { console.error('[Personas] vidas ilegibles: ' + e); d = {} }
   CU.guardadas = d.y || {}; CU.par = d.par || {}; CU.extra = d.extra || 0; global.MENTE.duelo = d.duelo
 }
 CU.guarda = server => {
   if (!CU.leido) return
   var o = CU.guardadas, id
   for (id in CU.y) { o[id] = {}; CU_GUARDA.forEach(k => { if (CU.y[id][k] !== undefined) o[id][k] = CU.y[id][k] }) }
-  server.persistentData.putString('apoc_vidas', JSON.stringify({ y: o, par: CU.par, extra: CU.extra, duelo: global.MENTE.duelo })); CU.sucio = false
+  cuEscribe(server.persistentData, JSON.stringify({ y: o, par: CU.par, extra: CU.extra, duelo: global.MENTE.duelo })); CU.sucio = false
 }
 function cuY(server, id) {
   var y = CU.y[id], g; if (y) return y

@@ -209,6 +209,8 @@ function vrPrepara() {
 }
 // los chunks hechos, en partes: un texto guardado no puede pasar de 65.535 letras, y con las calles de las cinco ciudades se llega
 function vrGuardaHechas(pd, s) { var l = vcParte(s, 30000); pd.putInt('apoc_ruta_n', l.length); l.forEach((q, i) => { pd.putString('apoc_ruta_' + i, q) }); pd.putString('apoc_ruta', '') }
+// solo los que ya están: uno anotado mientras esperaba en la cola quedaba sin hacer para siempre si se cerraba el mundo antes de su turno
+function vrTerminados() { var f = {}, o = [], k; VR.cola.forEach(e => { f[e[0]] = 1 }); if (VR.tarea) f[VR.k] = 1; for (k in VR.hechas) if (!f[k]) o.push(k); return o }
 function vrLeeHechas(pd) { var s = String(pd.getString('apoc_ruta')), n = pd.getInt('apoc_ruta_n'), i; if (n > 0) { s = ''; for (i = 0; i < n; i++) s += String(pd.getString('apoc_ruta_' + i)) } return s }
 // ---------- el suelo de cada región (a_valle_region.js) ----------
 // las calles de los cinco pueblos, para gastarlas a su manera cuando alguien se acerca. Las piezas de Lost Cities son las mismas en todas las ciudades: lo propio de cada región se pone encima
@@ -426,6 +428,6 @@ ServerEvents.tick(event => {
     }
   } catch (e) { console.error('ruta: ' + e); VR.tarea = null }
   if (VR.n % 20 == 3 && VD.r) try { vrSobre(s, lv) } catch (e) { if (!VR.queja) { VR.queja = 1; console.error('puestos de la ruta: ' + e) } }
-  if (VR.sucio && VR.n % 200 == 0) { VR.sucio = false; var o = []; for (var k in VR.hechas) o.push(k); vrGuardaHechas(s.persistentData, o.join(';')) }
+  if (VR.sucio && VR.n % 200 == 0) { VR.sucio = false; vrGuardaHechas(s.persistentData, vrTerminados().join(';')) }
 })
 if (typeof module !== 'undefined') module.exports = { vrMuestras: vrMuestras, vrPerfil: vrPerfil, vrIndice: vrIndice, vrLinea: vrLinea, vrColumna: vrColumna }

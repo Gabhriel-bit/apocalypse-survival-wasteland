@@ -73,6 +73,16 @@ test('al jugador: le pega, le revuelve, le regala; lo recuerda después de guard
   j.mano = 'minecraft:bread'; M.PS.regala(S, j, 'nadine', true); assert.equal(y.conf[u], -12); assert.equal(M.PS.regala(S, j, 'nadine', true), false, 'uno por día')
   M.CU.guarda(S); M.dispara('ServerEvents.loaded', { server: S }); M.PS.vivos = {}; assert.ok(!M.CU.y.nadine); M.PS.prepara(S, M.PS.gente.nadine, { c: [41, 2, 5], l: 'x' }); assert.equal(M.CU.y.nadine.conf[u], -12)
 })
+test('con treinta personas y sus diarios, lo guardado pasa de 64 KB y vuelve entero; y un mundo de antes, en un solo texto, se lee igual', () => {
+  const { M } = listo('escuela', 1), S = M.S.server, pd = S.persistentData, vuelve = () => { M.dispara('ServerEvents.loaded', { server: S }); M.PS.vivos = {}; M.PS.prepara(S, M.PS.gente.nadine, { c: [41, 2, 5], l: 'x' }); return M.CU.y.nadine }
+  M.CU.y.nadine.conf.alguien = -12
+  for (let i = 0; i < 30; i++) M.CU.guardadas['otra' + i] = { conf: { alguien: i }, diario: Array.from({ length: 40 }, (_, k) => ({ t: k, q: 'sentarse un rato a mirar por la ventana', por: 'está cansada y ya es de tarde', c: 'hace' })) }
+  M.CU.guarda(S); assert.equal(vuelve().conf.alguien, -12); assert.equal(M.CU.guardadas.otra29.conf.alguien, 29)
+  // menos gente: no quedan partes sueltas de la vez anterior
+  const n = pd.getInt('apoc_vidas_n'); for (let i = 0; i < 30; i++) delete M.CU.guardadas['otra' + i]
+  M.CU.guarda(S); assert.ok(n > 3 && pd.getInt('apoc_vidas_n') < n); assert.ok(!pd.contains('apoc_vidas_' + (n - 1))); assert.equal(vuelve().conf.alguien, -12)
+  for (let i = 0; i < n; i++) pd.remove('apoc_vidas_' + i); pd.remove('apoc_vidas_n'); pd.putString('apoc_vidas', JSON.stringify({ y: { nadine: { conf: { alguien: 7 } } } })); assert.equal(vuelve().conf.alguien, 7)
+})
 test('si el sol está detenido o alguien cambia la hora, siguen viviendo', () => {
   const { M } = listo('casa_9001', 1), t = M.S.t; corre(M, 3000, () => { M.S.t = t }); const n = M.CU.y.ruth.diario.length; assert.ok(M.CU.y.ruth.diario.some(e => e.t > t + 1000)); M.S.t = t - 5000; corre(M, 3000); assert.ok(M.CU.y.ruth.diario.length > n); M.S.t += 9000; corre(M, 1500); assert.deepEqual(M.H.errores || [], [])
 })
