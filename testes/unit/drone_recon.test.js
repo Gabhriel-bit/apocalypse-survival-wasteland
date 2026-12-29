@@ -28,9 +28,10 @@ function carga(archivos, mas) {
 }
 
 test('servidor: el drone despega mirando como el jugador y después gira con su mirada', () => {
-  const cola = [], clases = { MoverType: { SELF: 0 }, EquipmentSlot: { HEAD: 0 }, GameEvent: { BLOCK_DESTROY: 0 }, Vec3: function (x, y, z) { this.v = [x, y, z] }, ClientboundSetCameraPacket: function () {} }
-  const { oye, errores } = carga(['startup_scripts/drone_recon.js', 'server_scripts/drone_recon.js'], { Java: { loadClass: n => clases[n.split('.').pop()] || {} } })
-  const sons = [], server = pide('server', { runCommandSilent: c => { sons.push(c) }, scheduleInTicks: (n, f) => cola.push(f), getPlayers: () => ({ size: () => 1, get: () => jugador }) })
+  const cola = [], clases = { MoverType: { SELF: 0 }, EquipmentSlot: { HEAD: 0 }, GameEvent: { BLOCK_DESTROY: 0 }, Vec3: function (x, y, z) { this.v = [x, y, z] }, ClientboundSetCameraPacket: function () {},
+    ClientboundSetEntityDataPacket: function (id, l) { this.id = id; this.l = l }, SynchedEntityData$DataValue: function (n, t, v) { this.d = [n, t, v] }, EntityDataSerializers: { BOOLEAN: 'bool' }, ClientboundSoundEntityPacket: function (...a) { this.son = a }, BuiltInRegistries: { SOUND_EVENT: { wrapAsHolder: x => x } }, SoundEvents: { BEE_LOOP: 'zumbido' }, SoundSource: { NEUTRAL: 'neutral' } }
+  const { oye, errores } = carga(['startup_scripts/drone_recon.js', 'server_scripts/drone_recon.js'], { Java: { loadClass: n => clases[n.split('.').pop()] || {} }, Utils: { newList: () => ({ v: [], add(x) { this.v.push(x) } }) } })
+  const sons = [], zumba = [], datos = [], server = pide('server', { getTickCount: () => 9, runCommandSilent: c => { sons.push(c) }, scheduleInTicks: (n, f) => cola.push(f), getPlayers: () => ({ size: () => 1, get: () => jugador }) })
   const lugar = (x, y, z) => ({ pos: [x, y, z], getX() { return this.pos[0] }, getY() { return this.pos[1] }, getZ() { return this.pos[2] } })
   const soporte = pide('ArmorStand', {
     ...giro(0, 0), ...lugar(0, 0, 0), cabeza: 0, setYHeadRot(v) { this.cabeza = v }, noPhysics: true, mergeNbt: nada, setPos(x, y, z) { this.pos = [x, y, z] }, setItemSlot: nada, vivo: false, spawn() { this.vivo = true },
@@ -38,7 +39,7 @@ test('servidor: el drone despega mirando como el jugador y después gira con su 
   })
   const level = pide('level', { isThundering: () => false, createEntity: () => soporte, getServer: () => server, isRainingAt: () => false, dimension: 'minecraft:overworld' })
   soporte.level = level
-  const jugador = pide('ServerPlayer', { ...giro(30, 10), ...lugar(0, 64, 0), getUuid: () => 'u', isFake: () => false, shiftKeyDown: false, getHealth: () => 20, isAlive: () => true, level, connection: { send: nada }, sendData: nada })
+  const jugador = pide('ServerPlayer', { ...giro(30, 10), ...lugar(0, 64, 0), getUuid: () => 'u', isFake: () => false, shiftKeyDown: false, getHealth: () => 20, isAlive: () => true, level, connection: { send: x => { if (x && x.l) datos.push([x.id, x.l.v[0].d]); if (x && x.son) zumba.push([x.son, datos.length]) } }, sendData: nada })
   const item = pide('ItemStack', { getDamageValue: () => 0, copy: () => item, shrink: nada })
 
   oye['ItemEvents.rightClicked apocalypse:recon_drone']({ player: jugador, level, item })
@@ -52,6 +53,13 @@ test('servidor: el drone despega mirando como el jugador y después gira con su 
   assert.deepEqual([soporte.yaw, soporte.cabeza, soporte.pitch], [90, 90, -20])
   assert.ok(soporte.pos[0] < -0.2, 'avanza hacia donde se mira')
   assert.ok(sons.length > 0); sons.forEach(c => assert.match(c, /^execute in minecraft:overworld run playsound \S+ neutral @a /))      // por el servidor: sin trucos también suena
+
+  // zumbido: pegado al drone, una copia cada 40 ticks. La copia más larga dura 5,94 s / 1,8 = 66 ticks: nunca más de dos a la vez
+  for (let i = 5; i < 200; i++) oye['ServerEvents.tick']({ server })
+  assert.deepEqual(errores, []); assert.equal(zumba.length, 5)
+  zumba.forEach(([a, n], i) => { assert.deepEqual([a[0], a[1], a[3], a[4]], ['zumbido', 'neutral', 0.35, 1.8]); assert.ok(a[2] === soporte); assert.equal(n, i + 1) })      // el dato va antes que el sonido
+  datos.forEach(d => assert.deepEqual(d, [7, [4, 'bool', false]]))
+  assert.ok(!sons.some(x => /bee/.test(x)), 'sin copias sueltas por orden')
 })
 
 test('cliente: manda la mirada en cada tick, también con una pantalla abierta', () => {

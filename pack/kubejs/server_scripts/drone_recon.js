@@ -9,6 +9,9 @@
 const DR = global.DRONE_R, DR_ITEM = 'apocalypse:recon_drone', DR_VUELOS = {}
 const DR_Pk = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetCameraPacket'), DR_Slot = Java.loadClass('net.minecraft.world.entity.EquipmentSlot'), DR_Mover = Java.loadClass('net.minecraft.world.entity.MoverType')
 const DR_V = Java.loadClass('net.minecraft.world.phys.Vec3'), DR_Ev = Java.loadClass('net.minecraft.world.level.gameevent.GameEvent'), DR_Cap = Java.loadClass('net.minecraftforge.common.capabilities.ForgeCapabilities')
+const DR_Datos = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket'), DR_Dato = Java.loadClass('net.minecraft.network.syncher.SynchedEntityData$DataValue'), DR_Tipos = Java.loadClass('net.minecraft.network.syncher.EntityDataSerializers')
+const DR_Son = Java.loadClass('net.minecraft.network.protocol.game.ClientboundSoundEntityPacket'), DR_Canal = Java.loadClass('net.minecraft.sounds.SoundSource')
+const DR_Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries'), DR_Sonidos = Java.loadClass('net.minecraft.sounds.SoundEvents')
 const DR_RAD = 0.017453292519943295
 
 // velocidad pedida según teclas y mirada [x, y, z]; 0,4 m por tick = 8 m/s en llano (testes/unit/defensa.test.js)
@@ -19,6 +22,19 @@ function drQuiere(f, l, u, yaw) {
 }
 function drVista(p, e) { p.connection.send(new DR_Pk(e || p)); p.sendData(DR.CANAL, { id: e ? e.getId() : 0 }) }
 function drSuena(e, id, vol, tono) { e.level.getServer().runCommandSilent('execute in ' + e.level.dimension + ' run playsound ' + id + ' neutral @a ' + e.getX() + ' ' + e.getY() + ' ' + e.getZ() + ' ' + vol + ' ' + tono) }
+
+// zumbido pegado al drone: una copia cada 2 s, que dura de 2,3 a 3,3 s (nunca más de dos a la vez), y se corta cuando el drone se guarda.
+// El soporte es mudo y el cliente no toca sonidos de entidades mudas: el dato 4 (Silent) va en falso solo a los clientes; en el servidor sigue mudo y no hace ruido de pasos.
+function drZumba(server, p, e) {
+  var l = Utils.newList(), ps = server.getPlayers(), son = DR_Reg.SOUND_EVENT.wrapAsHolder(DR_Sonidos.BEE_LOOP), i, q, dx, dy, dz
+  l.add(new DR_Dato(4, DR_Tipos.BOOLEAN, false))
+  for (i = 0; i < ps.size(); i++) {
+    q = ps.get(i); dx = q.getX() - e.getX(); dy = q.getY() - e.getY(); dz = q.getZ() - e.getZ()
+    if (q != p && (q.level != e.level || dx * dx + dy * dy + dz * dz > 256)) continue      // quien pilotea oye desde la cámara, aunque su cuerpo esté lejos
+    q.connection.send(new DR_Datos(e.getId(), l))
+    q.connection.send(new DR_Son(son, DR_Canal.NEUTRAL, e, 0.35, 1.8, server.getTickCount()))
+  }
+}
 
 function drTermina(p, v, enMano) {   // guarda la batería gastada en el objeto y lo entrega o lo deja en el lugar
   var s = v.e.getItemBySlot(DR_Slot.HEAD).copy()
@@ -82,7 +98,7 @@ function drPaso(server, p, v) {
   v.m = [e.getX() - x0, e.getY() - y0, e.getZ() - z0]
   if (e.isInWater()) return drCae(p, v, 'drone_crash')
   if (v.gasto >= DR.BATERIA - 1) return drCae(p, v, 'drone_empty')
-  if (v.n % 4 == 0) drSuena(e, 'minecraft:entity.bee.loop', 0.35, 1.8)
+  if (v.n % 40 == 4) drZumba(server, p, e)
   if (v.n % 60 == 0) e.gameEvent(DR_Ev.BLOCK_DESTROY)
   if (v.n % 10 == 0 && v.ve) {
     dx = p.getX() - e.getX(); dz = p.getZ() - e.getZ()
