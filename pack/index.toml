@@ -64474,7 +64474,7 @@ hash = "129c2fde3995194aaff2ffc11dffd4ebadbae6dc47169d1eae3ed7efb4fe08ec"
 
 [[files]]
 file = "kubejs/server_scripts/desarme.js"
-hash = "6f4767f97a0ef027467935eac479c4dbd5331a0b9df295dbccded8136b279bdd"
+hash = "8582cfe10ed3fc5fcec0afcfb105a0eb02694852c9439bbb400662d8a4faff3a"
 
 [[files]]
 file = "kubejs/server_scripts/desarme_datos.js"
