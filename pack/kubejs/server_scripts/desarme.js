@@ -114,8 +114,8 @@
   }
   function toca(e) {
     if (String(e.hand) != 'MAIN_HAND' || e.player.isFake()) return
-    var b = regPe(e.block), id = String(b.id), resto = DES.resto(id), item = String(e.player.mainHandItem.id), h = DES.herramienta(item), u = String(e.player.uuid), g = regGuarda(e.server), k = regChave(b.level, b.x, b.y, b.z)
-    if (!h || h == 'mano' && D.DA[resto].h.indexOf('mano') < 0) return
+    var b = regPe(e.block, e.player), id = String(b.id), resto = DES.resto(id), item = String(e.player.mainHandItem.id), h = DES.herramienta(item), u = String(e.player.uuid), g = regGuarda(e.server), k = regChave(b.level, b.x, b.y, b.z)
+    if (!resto || !h || h == 'mano' && D.DA[resto].h.indexOf('mano') < 0) return
     if (global.REGISTRO.TIPO[id] && !g.contains('p' + k) && !g.contains('v' + k)) return   // primeiro se revista: quem atende é registro.js
     // cama, estante e vidro de um jogador, e qualquer cama de noite: o clique é o do Minecraft
     if (id.startsWith('minecraft:') && (regEhDeJogador(b.level, b.x, b.y, b.z, id) || REG_CAMA.test(id) && regHoraDeDormir(b.level))) return
@@ -143,8 +143,8 @@
     else gasta(p, 40)
   }
   function rompe(e) {
-    var p = e.player, b = regPe(e.block), id = String(b.id), resto = DES.resto(id)
-    if (!p || p.isFake() || p.isCreative()) return
+    var p = e.player, b = regPe(e.block, p), id = String(b.id), resto = DES.resto(id)
+    if (!resto || !p || p.isFake() || p.isCreative()) return
     var no = DES.impede(p, b)
     if (no) { p.displayClientMessage(tx(no).red(), true); return e.cancel() }
     // cama, estante ou vidro de um jogador, agachado ou com Toque Suave: como sempre no Minecraft
@@ -154,5 +154,7 @@
   global.DES_MUEBLE = {}
   var ids = DES.ids = Object.keys(RO.DE).concat(Object.keys(SEM))
   ids.forEach(i => { global.DES_MUEBLE[i] = 1; BlockEvents.rightClicked(i, toca); BlockEvents.broken(i, rompe) })
+  // carros e móveis grandes: de lado, o que se toca é a celda invisível; sem isto o mod quebra o dono e não cai nada
+  BlockEvents.rightClicked('doomsday_decoration:vehicle_collision', toca); BlockEvents.broken('doomsday_decoration:vehicle_collision', rompe)
   PlayerEvents.loggedOut(e => { delete DES.obras[String(e.player.uuid)] })
 })()

@@ -15,7 +15,7 @@ function dsmQuebra(c, p, i) { dsmPerto(p, i); p.gameMode.destroyBlock(new INT_Bl
 function dsmChao(c, i) { return intItensNoChao(c.level, DSM.x + i, DSM.y, DSM.z, 3) }
 // o que rolou até os pés do jogador foi parar no bolso dele: também caiu
 function dsmCaiu(c, i, p) {
-  var o = dsmChao(c, i)
+  var o = intItensNoChao(c.level, DSM.x + i, DSM.y, DSM.z, 5)
   p.getInventory().items.forEach(s => { if (!s.isEmpty() && s != p.getMainHandItem()) o[String(s.id)] = (o[String(s.id)] || 0) + Number(s.count) })
   return o
 }
@@ -25,7 +25,7 @@ intSuite('desarme', c => [
   [0, () => {
     intPlataforma(c.server, DSM.x + 40, DSM.y, DSM.z, 60)
     c.v.p = intBot(c.server, 'BotDesmonta', DSM.x, DSM.y, DSM.z + 2)
-    c.v.q = intBot(c.server, 'BotVizinho', DSM.x, DSM.y, DSM.z + 6)
+    c.v.q = intBot(c.server, 'BotVizinho', DSM.x, DSM.y, DSM.z + 16)      // longe: não recolhe o que rola
     c.v.p.getInventory().clearContent()
     c.ok('o desmonte ligou', !!global.DES && !!global.DES_MUEBLE)
     var ids = Object.keys(global.DES_MUEBLE), ruins = ids.filter(k => String(Block.getBlock(k).idLocation) != k)

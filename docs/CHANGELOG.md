@@ -142,7 +142,8 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - **Todo móvel do mapa rende material** depois de revistado. Com a ferramenta certa ele se desmonta com calma; no golpe
   quebra na hora, com muito barulho e pouco material. Agachado com a ferramenta, você leva o móvel inteiro. Os outros
   jogadores veem o movimento de cada ferramenta (#99, #127).
-- Carros, motos, contêineres e móveis grandes se revistam por qualquer lado (#211).
+- Carros, motos, contêineres e móveis grandes se revistam e se quebram por qualquer lado. Golpeado de lado, um carro sumia sem
+  soltar ferro (#211, #367).
 - Mais 36 móveis mostram que já foram revistados, e um móvel já revistado não dá saque outra vez ao atualizar o pack (#149,
   #150).
 - A mina, o museu, o porto, a prisão e o aeródromo têm saque próprio (#175).
