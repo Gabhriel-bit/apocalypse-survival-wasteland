@@ -64490,7 +64490,7 @@ hash = "d93a65ef90c6c8fc12c6398cf2726824c1102152a547b273a3fef750deff6c60"
 
 [[files]]
 file = "kubejs/server_scripts/drone_recon.js"
-hash = "39fc28cb1982f7abb1c64eed4572c40ae0daacd12aded2dab8a0dc6dbb7cd989"
+hash = "bdf2b31395b07cf84bc4499becdc3d4869e0e5bb0efc5ddacbb656682c5c7e67"
 
 [[files]]
 file = "kubejs/server_scripts/drone_wither.js"
