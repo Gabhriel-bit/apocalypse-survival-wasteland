@@ -1,0 +1,14 @@
+{
+ "fuentes": [
+  "pack/kubejs/server_scripts/*.js",
+  "pack/config/hordes-common.toml",
+  "pack/config/ftbquests/quests/chapters/dia_zero.snbt"
+ ],
+ "hechos": {
+  "agua_en_fogata": true,
+  "guia_en_mision": true,
+  "mapa_de_papel": true,
+  "infectado_zombi": false,
+  "infectado_se_lleva": false
+ }
+}

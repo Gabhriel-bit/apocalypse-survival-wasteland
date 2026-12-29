@@ -1,0 +1,173 @@
+{
+ "fuentes": [
+  "pack/kubejs/data/*/worldgen/structure_set",
+  "pack/config/lostcities/profiles/apocalipse.json",
+  "pack/config/radiotowers-common.toml"
+ ],
+ "conjuntos": [
+  {
+   "id": "apotheosis:tower_leaf",
+   "bloques": 416,
+   "minimo": 320,
+   "estructuras": [
+    {
+     "id": "apotheosis:tower_leaf",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "apotheosis:tower_main",
+   "bloques": 416,
+   "minimo": 240,
+   "estructuras": [
+    {
+     "id": "apotheosis:tower_main",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "apotheosis:tower_sand",
+   "bloques": 416,
+   "minimo": 320,
+   "estructuras": [
+    {
+     "id": "apotheosis:tower_sand",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "apotheosis:tower_spruce",
+   "bloques": 416,
+   "minimo": 320,
+   "estructuras": [
+    {
+     "id": "apotheosis:tower_spruce",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "nolandoapocalypse:commondistrict",
+   "bloques": 1920,
+   "minimo": 1280,
+   "estructuras": [
+    {
+     "id": "nolandoapocalypse:commondistrict",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "nolandoapocalypse:ferris_wheel",
+   "bloques": 2560,
+   "minimo": 1600,
+   "estructuras": [
+    {
+     "id": "nolandoapocalypse:ferris_wheel",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "nolandoapocalypse:generic_structures",
+   "bloques": 768,
+   "minimo": 448,
+   "estructuras": [
+    {
+     "id": "nolandoapocalypse:gas_station",
+     "parte": 0.25
+    },
+    {
+     "id": "nolandoapocalypse:crashed_airplane",
+     "parte": 0.25
+    },
+    {
+     "id": "nolandoapocalypse:shootingrange",
+     "parte": 0.25
+    },
+    {
+     "id": "nolandoapocalypse:police_station",
+     "parte": 0.25
+    }
+   ]
+  },
+  {
+   "id": "nolandoapocalypse:mirazad",
+   "bloques": 1920,
+   "minimo": 1280,
+   "estructuras": [
+    {
+     "id": "nolandoapocalypse:mirazad",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "nolandoapocalypse:prison",
+   "bloques": 2560,
+   "minimo": 1600,
+   "estructuras": [
+    {
+     "id": "nolandoapocalypse:prison",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "nolandoapocalypse:school",
+   "bloques": 2080,
+   "minimo": 1280,
+   "estructuras": [
+    {
+     "id": "nolandoapocalypse:school",
+     "parte": 1
+    }
+   ]
+  },
+  {
+   "id": "nolandoapocalypse:stonecities",
+   "bloques": 2240,
+   "minimo": 1440,
+   "estructuras": [
+    {
+     "id": "nolandoapocalypse:stonebrook",
+     "parte": 0.875
+    },
+    {
+     "id": "nolandoapocalypse:westwood",
+     "parte": 0.125
+    }
+   ]
+  },
+  {
+   "id": "radiotowers:radiotower",
+   "bloques": 544,
+   "minimo": 352,
+   "estructuras": [
+    {
+     "id": "radiotowers:radiotower",
+     "parte": 0.75
+    },
+    {
+     "id": "radiotowers:radiotower_2",
+     "parte": 0.25
+    }
+   ]
+  }
+ ],
+ "ciudades": {
+  "chance": 0.001,
+  "radio": [
+   160,
+   320
+  ]
+ },
+ "airdrop": {
+  "espera_min": 40,
+  "espera_catalogo_min": 60,
+  "puntos_maximos": 100
+ }
+}

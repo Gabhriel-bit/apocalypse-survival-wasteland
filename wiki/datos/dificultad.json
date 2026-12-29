@@ -1,0 +1,586 @@
+{
+ "fuentes": [
+  "pack/kubejs/server_scripts/dificuldade.js",
+  "pack/kubejs/server_scripts/tier_mundo.js",
+  "pack/config/incontrol/*.json"
+ ],
+ "paso_dias": 10,
+ "techo_dia": 400,
+ "dias": [
+  {
+   "dia": 0,
+   "vida": 0,
+   "dano": 0,
+   "armadura": 0,
+   "elite": 0.01
+  },
+  {
+   "dia": 10,
+   "vida": 0.1,
+   "dano": 0.05,
+   "armadura": 0.5,
+   "elite": 0.04
+  },
+  {
+   "dia": 20,
+   "vida": 0.2,
+   "dano": 0.1,
+   "armadura": 1,
+   "elite": 0.04
+  },
+  {
+   "dia": 30,
+   "vida": 0.3,
+   "dano": 0.15,
+   "armadura": 1.5,
+   "elite": 0.08
+  },
+  {
+   "dia": 40,
+   "vida": 0.4,
+   "dano": 0.2,
+   "armadura": 2,
+   "elite": 0.08
+  },
+  {
+   "dia": 50,
+   "vida": 0.5,
+   "dano": 0.25,
+   "armadura": 2.5,
+   "elite": 0.08
+  },
+  {
+   "dia": 60,
+   "vida": 0.6,
+   "dano": 0.3,
+   "armadura": 3,
+   "elite": 0.12
+  },
+  {
+   "dia": 70,
+   "vida": 0.7,
+   "dano": 0.35,
+   "armadura": 3.5,
+   "elite": 0.12
+  },
+  {
+   "dia": 80,
+   "vida": 0.8,
+   "dano": 0.4,
+   "armadura": 4,
+   "elite": 0.12
+  },
+  {
+   "dia": 90,
+   "vida": 0.9,
+   "dano": 0.45,
+   "armadura": 4.5,
+   "elite": 0.16
+  },
+  {
+   "dia": 100,
+   "vida": 1,
+   "dano": 0.5,
+   "armadura": 5,
+   "elite": 0.16
+  },
+  {
+   "dia": 110,
+   "vida": 1.1,
+   "dano": 0.55,
+   "armadura": 5.5,
+   "elite": 0.16
+  },
+  {
+   "dia": 120,
+   "vida": 1.2,
+   "dano": 0.6,
+   "armadura": 6,
+   "elite": 0.2
+  },
+  {
+   "dia": 130,
+   "vida": 1.3,
+   "dano": 0.65,
+   "armadura": 6.5,
+   "elite": 0.2
+  },
+  {
+   "dia": 140,
+   "vida": 1.4,
+   "dano": 0.7,
+   "armadura": 7,
+   "elite": 0.2
+  },
+  {
+   "dia": 150,
+   "vida": 1.5,
+   "dano": 0.75,
+   "armadura": 7.5,
+   "elite": 0.2
+  },
+  {
+   "dia": 160,
+   "vida": 1.54,
+   "dano": 0.77,
+   "armadura": 7.68,
+   "elite": 0.2
+  },
+  {
+   "dia": 170,
+   "vida": 1.58,
+   "dano": 0.79,
+   "armadura": 7.86,
+   "elite": 0.2
+  },
+  {
+   "dia": 180,
+   "vida": 1.62,
+   "dano": 0.81,
+   "armadura": 8.04,
+   "elite": 0.2
+  },
+  {
+   "dia": 190,
+   "vida": 1.66,
+   "dano": 0.83,
+   "armadura": 8.22,
+   "elite": 0.2
+  },
+  {
+   "dia": 200,
+   "vida": 1.7,
+   "dano": 0.85,
+   "armadura": 8.4,
+   "elite": 0.25
+  },
+  {
+   "dia": 210,
+   "vida": 1.74,
+   "dano": 0.87,
+   "armadura": 8.58,
+   "elite": 0.25
+  },
+  {
+   "dia": 220,
+   "vida": 1.78,
+   "dano": 0.89,
+   "armadura": 8.76,
+   "elite": 0.25
+  },
+  {
+   "dia": 230,
+   "vida": 1.82,
+   "dano": 0.91,
+   "armadura": 8.94,
+   "elite": 0.25
+  },
+  {
+   "dia": 240,
+   "vida": 1.86,
+   "dano": 0.93,
+   "armadura": 9.12,
+   "elite": 0.25
+  },
+  {
+   "dia": 250,
+   "vida": 1.9,
+   "dano": 0.95,
+   "armadura": 9.3,
+   "elite": 0.25
+  },
+  {
+   "dia": 260,
+   "vida": 1.94,
+   "dano": 0.97,
+   "armadura": 9.48,
+   "elite": 0.25
+  },
+  {
+   "dia": 270,
+   "vida": 1.98,
+   "dano": 0.99,
+   "armadura": 9.66,
+   "elite": 0.25
+  },
+  {
+   "dia": 280,
+   "vida": 2.02,
+   "dano": 1.01,
+   "armadura": 9.84,
+   "elite": 0.25
+  },
+  {
+   "dia": 290,
+   "vida": 2.06,
+   "dano": 1.03,
+   "armadura": 10.02,
+   "elite": 0.25
+  },
+  {
+   "dia": 300,
+   "vida": 2.1,
+   "dano": 1.05,
+   "armadura": 10.2,
+   "elite": 0.3
+  },
+  {
+   "dia": 310,
+   "vida": 2.14,
+   "dano": 1.07,
+   "armadura": 10.38,
+   "elite": 0.3
+  },
+  {
+   "dia": 320,
+   "vida": 2.18,
+   "dano": 1.09,
+   "armadura": 10.56,
+   "elite": 0.3
+  },
+  {
+   "dia": 330,
+   "vida": 2.22,
+   "dano": 1.11,
+   "armadura": 10.74,
+   "elite": 0.3
+  },
+  {
+   "dia": 340,
+   "vida": 2.26,
+   "dano": 1.13,
+   "armadura": 10.92,
+   "elite": 0.3
+  },
+  {
+   "dia": 350,
+   "vida": 2.3,
+   "dano": 1.15,
+   "armadura": 11.1,
+   "elite": 0.3
+  },
+  {
+   "dia": 360,
+   "vida": 2.34,
+   "dano": 1.17,
+   "armadura": 11.28,
+   "elite": 0.3
+  },
+  {
+   "dia": 370,
+   "vida": 2.38,
+   "dano": 1.19,
+   "armadura": 11.46,
+   "elite": 0.3
+  },
+  {
+   "dia": 380,
+   "vida": 2.42,
+   "dano": 1.21,
+   "armadura": 11.64,
+   "elite": 0.3
+  },
+  {
+   "dia": 390,
+   "vida": 2.46,
+   "dano": 1.23,
+   "armadura": 11.82,
+   "elite": 0.3
+  },
+  {
+   "dia": 400,
+   "vida": 2.5,
+   "dano": 1.25,
+   "armadura": 12,
+   "elite": 0.3
+  }
+ ],
+ "zonas": [
+  {
+   "id": "z0",
+   "desde": 0,
+   "hasta": 400,
+   "vida": 0.8,
+   "dano": 0.8,
+   "elite": 0,
+   "nivel_elite": 0,
+   "nombre_pack": "Z0 Abrigo",
+   "aparicion_negada": 0.5
+  },
+  {
+   "id": "z1",
+   "desde": 400,
+   "hasta": 1200,
+   "vida": 1,
+   "dano": 1,
+   "elite": 0,
+   "nivel_elite": 0,
+   "nombre_pack": "Z1 Subúrbio"
+  },
+  {
+   "id": "z2",
+   "desde": 1200,
+   "hasta": 2500,
+   "vida": 1.15,
+   "dano": 1.1,
+   "elite": 0.05,
+   "nivel_elite": 0,
+   "nombre_pack": "Z2 Cidade"
+  },
+  {
+   "id": "z3",
+   "desde": 2500,
+   "hasta": null,
+   "vida": 1.35,
+   "dano": 1.2,
+   "elite": 0.1,
+   "nivel_elite": 1,
+   "nombre_pack": "Z3 Zona vermelha"
+  }
+ ],
+ "elites": [
+  {
+   "dia": 0,
+   "chance": 0.01,
+   "niveles": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "dia": 10,
+   "chance": 0.04,
+   "niveles": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "dia": 30,
+   "chance": 0.08,
+   "niveles": [
+    0.75,
+    0.25,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "dia": 60,
+   "chance": 0.12,
+   "niveles": [
+    0.55,
+    0.3,
+    0.15,
+    0,
+    0
+   ]
+  },
+  {
+   "dia": 90,
+   "chance": 0.16,
+   "niveles": [
+    0.45,
+    0.3,
+    0.17,
+    0.08,
+    0
+   ]
+  },
+  {
+   "dia": 120,
+   "chance": 0.2,
+   "niveles": [
+    0.4,
+    0.28,
+    0.18,
+    0.1,
+    0.04
+   ]
+  },
+  {
+   "dia": 200,
+   "chance": 0.25,
+   "niveles": [
+    0.3,
+    0.27,
+    0.22,
+    0.14,
+    0.07
+   ]
+  },
+  {
+   "dia": 300,
+   "chance": 0.3,
+   "niveles": [
+    0.25,
+    0.25,
+    0.24,
+    0.16,
+    0.1
+   ]
+  }
+ ],
+ "piso_por_capitulo": [
+  {
+   "capitulo": 2,
+   "dia": 20
+  },
+  {
+   "capitulo": 3,
+   "dia": 40
+  },
+  {
+   "capitulo": 5,
+   "dia": 80
+  },
+  {
+   "capitulo": 7,
+   "dia": 130
+  },
+  {
+   "capitulo": 8,
+   "dia": 170
+  },
+  {
+   "capitulo": 9,
+   "dia": 200
+  },
+  {
+   "capitulo": 10,
+   "dia": 250
+  }
+ ],
+ "ng_plus": {
+  "vida": 0.4,
+  "dano": 0.2,
+  "armadura": 3,
+  "elite": 0.4
+ },
+ "niveles_mundo": [
+  {
+   "nivel": 1,
+   "nombre": "Haven",
+   "desde_dia": 0,
+   "por_capitulo": null,
+   "suerte": 0
+  },
+  {
+   "nivel": 2,
+   "nombre": "Frontier",
+   "desde_dia": 30,
+   "por_capitulo": 3,
+   "suerte": 2
+  },
+  {
+   "nivel": 3,
+   "nombre": "Ascent",
+   "desde_dia": 90,
+   "por_capitulo": 5,
+   "suerte": 4
+  },
+  {
+   "nivel": 4,
+   "nombre": "Summit",
+   "desde_dia": 180,
+   "por_capitulo": 7,
+   "suerte": 6
+  },
+  {
+   "nivel": 5,
+   "nombre": "Pinnacle",
+   "desde_dia": 300,
+   "por_capitulo": 8,
+   "suerte": 8
+  },
+  {
+   "nivel": 6,
+   "nombre": "Abyss",
+   "desde_dia": null,
+   "por_capitulo": null,
+   "suerte": 10
+  }
+ ],
+ "nocturnos": [
+  {
+   "desde": 30,
+   "mobs": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:zombie_villager",
+    "mutantszombies:crawler",
+    "rottencreatures:swampy"
+   ],
+   "grupo": [
+    2,
+    5
+   ],
+   "a_bloques": [
+    24,
+    64
+   ]
+  },
+  {
+   "desde": 60,
+   "mobs": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "hordes:zombie_player",
+    "mutantszombies:crawler",
+    "mutantszombies:split_head_zombie",
+    "mutantszombies:spitter",
+    "mutantszombies:zombie_brute"
+   ],
+   "grupo": [
+    3,
+    7
+   ],
+   "a_bloques": [
+    24,
+    64
+   ]
+  },
+  {
+   "desde": 120,
+   "mobs": [
+    "mutantszombies:zombie_brute",
+    "mutantszombies:rotten_mutant",
+    "mutantszombies:spitter",
+    "mutantszombies:blister_zombie",
+    "hordes:zombie_player"
+   ],
+   "grupo": [
+    1,
+    3
+   ],
+   "a_bloques": [
+    24,
+    64
+   ]
+  },
+  {
+   "desde": 200,
+   "mobs": [
+    "mutantszombies:mutant_zombie",
+    "mutantszombies:mutant_brute",
+    "mutantmonsters:mutant_zombie",
+    "rottencreatures:immortal"
+   ],
+   "grupo": [
+    1,
+    1
+   ],
+   "a_bloques": [
+    24,
+    64
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "fuentes": [
+  "pack/config/legendarysurvivaloverhaul/legendarysurvivaloverhaul-common.toml",
+  "pack/kubejs/data/rationcraft/legendarysurvivaloverhaul/thirst/consumables",
+  "pack/config/mobsenses-server.properties",
+  "pack/config/just_barricades-common.toml"
+ ],
+ "temperatura": true,
+ "sed": true,
+ "dano_por_partes": true,
+ "inmunidad_temperatura_inicio_s": 90,
+ "inmunidad_temperatura_muerte_s": 90,
+ "cantimplora": 10,
+ "cantimplora_grande": 20,
+ "disparo_cabeza": 2,
+ "corazones_perdidos_al_morir": 0,
+ "agua_raciones": [
+  {
+   "item": "rationcraft:can_of_condensed_milk",
+   "agua": 2,
+   "saturacion": 0.5
+  },
+  {
+   "item": "rationcraft:canned_apple_slices",
+   "agua": 2,
+   "saturacion": 0.5
+  },
+  {
+   "item": "rationcraft:canned_borscht",
+   "agua": 3,
+   "saturacion": 1
+  },
+  {
+   "item": "rationcraft:canned_melon",
+   "agua": 3,
+   "saturacion": 0.5
+  },
+  {
+   "item": "rationcraft:citrus_drink",
+   "agua": 6,
+   "saturacion": 3
+  },
+  {
+   "item": "rationcraft:covfefe",
+   "agua": 4,
+   "saturacion": 1
+  },
+  {
+   "item": "rationcraft:hot_chocolate",
+   "agua": 4,
+   "saturacion": 2
+  },
+  {
+   "item": "rationcraft:hot_tea",
+   "agua": 6,
+   "saturacion": 2
+  },
+  {
+   "item": "rationcraft:hot_water_cup",
+   "agua": 6,
+   "saturacion": 1.5
+  },
+  {
+   "item": "rationcraft:iced_tea",
+   "agua": 6,
+   "saturacion": 2
+  },
+  {
+   "item": "rationcraft:water_cup",
+   "agua": 3,
+   "saturacion": 0
+  }
+ ],
+ "barricada": {
+  "repara_con": "minecraft:stick",
+  "zombi_rompe": 0.01
+ },
+ "ruido": {
+  "disparo": 64,
+  "disparo_silenciado": 16,
+  "explosion": 48,
+  "romper_bloque": 18,
+  "puerta": 14,
+  "cofre": 12,
+  "pasos": 8,
+  "agachado": 0.25,
+  "corriendo": 1.75,
+  "motor": 24,
+  "comer": 8,
+  "voz": 16
+ },
+ "vista": {
+  "alcance": 16,
+  "linterna": 24,
+  "agachado": 0.6
+ },
+ "olor": {
+  "alcance": 14,
+  "vida_menor_a": 50
+ }
+}

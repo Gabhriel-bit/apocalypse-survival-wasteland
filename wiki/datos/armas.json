@@ -1,0 +1,1623 @@
+{
+ "fuentes": [
+  "índices y datos de armas dentro de los jars de TaCZ y sus complementos",
+  "pack/kubejs/server_scripts/tiers_armas.js"
+ ],
+ "retiradas": [
+  "daffas_arsenal:ak47",
+  "daffas_arsenal:ak472nd",
+  "daffas_arsenal:g36",
+  "daffas_arsenal:g36c_commando",
+  "daffas_arsenal:hk416",
+  "daffas_arsenal:p99_hak",
+  "daffas_arsenal:pego",
+  "daffas_arsenal:pego762",
+  "daffas_arsenal:pegomc",
+  "daffas_arsenal:pegont",
+  "daffas_arsenal:pegontmc",
+  "daffas_arsenal:samula3",
+  "daffas_arsenal:scarhahaha",
+  "daffas_arsenal:scarlalala",
+  "daffas_arsenal:southeastmomssecretweapon",
+  "daffas_arsenal:southeastmomssecretweapon2",
+  "daffas_arsenal:southeastmomssecretweapon3",
+  "daffas_arsenal:ss1_v5g",
+  "daffas_arsenal:taurus",
+  "daffas_arsenal:uji",
+  "daffas_arsenal:wawan20002",
+  "tacz:deagle_golden",
+  "tacz:hm50b",
+  "tacz:lonetrail",
+  "tacz:qr_24",
+  "tacz:timeless50"
+ ],
+ "armas": {
+  "daffas_arsenal:hk45": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:45acp",
+   "cargador": 10,
+   "dano": 13,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.2,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:hk45_sup": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:45acp",
+   "cargador": 10,
+   "dano": 13,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.2,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:p99_nohak": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:9mm",
+   "cargador": 15,
+   "dano": 9,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 305,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:sgputer": {
+   "clase": "shotgun",
+   "nivel": 1,
+   "municion": "tacz:12g",
+   "cargador": 6,
+   "dano": 50,
+   "perdigones": 8,
+   "cabeza": 1.4,
+   "perfora": 0.3,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:welrod": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:9mm",
+   "cargador": 5,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1.85,
+   "perfora": 0,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "tacz:b93r": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:9mm",
+   "cargador": 20,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.2,
+   "por_minuto": 900,
+   "modos": [
+    "burst",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:cz75": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:9mm",
+   "cargador": 16,
+   "dano": 5,
+   "perdigones": 1,
+   "cabeza": 1.3,
+   "perfora": 0.2,
+   "por_minuto": 900,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:db_long": {
+   "clase": "shotgun",
+   "nivel": 1,
+   "municion": "tacz:12g",
+   "cargador": 2,
+   "dano": 36,
+   "perdigones": 12,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 200,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:db_short": {
+   "clase": "shotgun",
+   "nivel": 1,
+   "municion": "tacz:12g",
+   "cargador": 2,
+   "dano": 32,
+   "perdigones": 16,
+   "cabeza": 1.25,
+   "perfora": 0.33,
+   "por_minuto": 150,
+   "modos": [
+    "burst",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:glock_17": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:9mm",
+   "cargador": 17,
+   "dano": 6,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0,
+   "por_minuto": 400,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:hk_mk23": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:45acp",
+   "cargador": 12,
+   "dano": 12,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.2,
+   "por_minuto": 50,
+   "modos": [
+    "semi",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m1866": {
+   "clase": "dmr",
+   "nivel": 1,
+   "municion": "tacz:45acp",
+   "cargador": 5,
+   "dano": 12,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0,
+   "por_minuto": 350,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m1897": {
+   "clase": "shotgun",
+   "nivel": 1,
+   "municion": "tacz:12g",
+   "cargador": 5,
+   "dano": 32,
+   "perdigones": 8,
+   "cabeza": 1.25,
+   "perfora": 0.25,
+   "por_minuto": 400,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m1911": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:45acp",
+   "cargador": 7,
+   "dano": 11,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 350,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m870": {
+   "clase": "shotgun",
+   "nivel": 1,
+   "municion": "tacz:12g",
+   "cargador": 5,
+   "dano": 36,
+   "perdigones": 9,
+   "cabeza": 1.33,
+   "perfora": 0.25,
+   "por_minuto": 180,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m9a4": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:9mm",
+   "cargador": 17,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.35,
+   "perfora": 0.25,
+   "por_minuto": 450,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:p320": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:45acp",
+   "cargador": 12,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.2,
+   "por_minuto": 450,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:taurus943": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:22wmr",
+   "cargador": 8,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0,
+   "por_minuto": 200,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:tec_9": {
+   "clase": "pistol",
+   "nivel": 1,
+   "municion": "tacz:9mm",
+   "cargador": 20,
+   "dano": 6,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.1,
+   "por_minuto": 1200,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "daffas_arsenal:aks74u": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:545x39",
+   "cargador": 15,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 650,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:aksopmod": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:762x39",
+   "cargador": 10,
+   "dano": 11,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 550,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:apacoba9": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:9mm",
+   "cargador": 15,
+   "dano": 6.75,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 820,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:apacoba9_sup": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:9mm",
+   "cargador": 15,
+   "dano": 6.75,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 820,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:auxur": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "daffas_arsenal:daffas_flechette",
+   "cargador": 30,
+   "dano": 6.5,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.9,
+   "por_minuto": 800,
+   "modos": [
+    "burst",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:g36c": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 15,
+   "dano": 8.5,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.3,
+   "por_minuto": 700,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:gerosa": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "daffas_arsenal:939",
+   "cargador": 10,
+   "dano": 12,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 550,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:harpa9": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:9mm",
+   "cargador": 15,
+   "dano": 6.5,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 980,
+   "modos": [
+    "auto",
+    "burst"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:hk416_sup": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 15,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.3,
+   "por_minuto": 850,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:makten_single": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:45acp",
+   "cargador": 15,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 900,
+   "modos": [
+    "auto"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:makten_single_taktis": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:45acp",
+   "cargador": 15,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 900,
+   "modos": [
+    "auto"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:mp5k": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:9mm",
+   "cargador": 15,
+   "dano": 6.5,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 900,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:nova": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:300blk",
+   "cargador": 15,
+   "dano": 9,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.3,
+   "por_minuto": 700,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:nova9": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:9mm",
+   "cargador": 15,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 880,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:sg550": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 15,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.35,
+   "por_minuto": 600,
+   "modos": [
+    "auto",
+    "burst",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:sg552": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 15,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.35,
+   "por_minuto": 750,
+   "modos": [
+    "auto",
+    "burst",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:ss1_v2": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 15,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.64,
+   "perfora": 0.2,
+   "por_minuto": 650,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:ss1_v5": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 15,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 700,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "tacz:ak12": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:545x39",
+   "cargador": 30,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.65,
+   "perfora": 0.25,
+   "por_minuto": 660,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:ak47": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:762x39",
+   "cargador": 30,
+   "dano": 9,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 600,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:ak74m": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:545x39",
+   "cargador": 30,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.65,
+   "perfora": 0.2,
+   "por_minuto": 650,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:aug": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 750,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:g36k": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 780,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:hk_mp5a5": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:9mm",
+   "cargador": 30,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 820,
+   "modos": [
+    "auto",
+    "burst",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:hk_mp7a1": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:46x30",
+   "cargador": 20,
+   "dano": 6,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.65,
+   "por_minuto": 950,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:hk416d": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 943,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m16a1": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 20,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 700,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m16a4": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.35,
+   "perfora": 0.25,
+   "por_minuto": 400,
+   "modos": [
+    "burst",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m4a1": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 7,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 800,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:mcx_spear_lt": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:300blk",
+   "cargador": 30,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 1000,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:mk18": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 750,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:p90": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:57x28",
+   "cargador": 50,
+   "dano": 6,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.7,
+   "por_minuto": 850,
+   "modos": [
+    "auto",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:qbz_191": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:58x42",
+   "cargador": 30,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.4,
+   "por_minuto": 750,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:qbz_95": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:58x42",
+   "cargador": 30,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.4,
+   "por_minuto": 660,
+   "modos": [
+    "auto",
+    "semi",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:scar_l": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.25,
+   "por_minuto": 625,
+   "modos": [
+    "auto",
+    "burst",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:type_81": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:762x39",
+   "cargador": 30,
+   "dano": 9,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 650,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:ump45": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:45acp",
+   "cargador": 25,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.2,
+   "por_minuto": 660,
+   "modos": [
+    "auto",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:urgi": {
+   "clase": "rifle",
+   "nivel": 2,
+   "municion": "tacz:556x45",
+   "cargador": 30,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 750,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:uzi": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:9mm",
+   "cargador": 20,
+   "dano": 8.5,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 600,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:vector45": {
+   "clase": "smg",
+   "nivel": 2,
+   "municion": "tacz:45acp",
+   "cargador": 20,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.25,
+   "perfora": 0.2,
+   "por_minuto": 1200,
+   "modos": [
+    "auto",
+    "burst",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "daffas_arsenal:hk417": {
+   "clase": "rifle",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 10,
+   "dano": 17,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 550,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:m79": {
+   "clase": "rpg",
+   "nivel": 3,
+   "municion": "daffas_arsenal:daffas_40mm",
+   "cargador": 1,
+   "dano": 12,
+   "perdigones": 1,
+   "cabeza": 1,
+   "perfora": 0,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:m79sohrt": {
+   "clase": "rpg",
+   "nivel": 3,
+   "municion": "daffas_arsenal:daffas_40mm",
+   "cargador": 1,
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1,
+   "perfora": 0,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:nova6": {
+   "clase": "dmr",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 10,
+   "dano": 22,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:rpd": {
+   "clase": "mg",
+   "nivel": 3,
+   "municion": "tacz:762x39",
+   "cargador": 100,
+   "dano": 11,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 550,
+   "modos": [
+    "auto"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:sgputer2": {
+   "clase": "shotgun",
+   "nivel": 3,
+   "municion": "tacz:12g",
+   "cargador": 6,
+   "dano": 50,
+   "perdigones": 8,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 800,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:sl8": {
+   "clase": "dmr",
+   "nivel": 3,
+   "municion": "tacz:556x45",
+   "cargador": 10,
+   "dano": 14,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.8,
+   "por_minuto": 400,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:spasi15": {
+   "clase": "shotgun",
+   "nivel": 3,
+   "municion": "tacz:12g",
+   "cargador": 5,
+   "dano": 45,
+   "perdigones": 8,
+   "cabeza": 1.25,
+   "perfora": 0.15,
+   "por_minuto": 150,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:ssg69": {
+   "clase": "sniper",
+   "nivel": 3,
+   "municion": "tacz:30_06",
+   "cargador": 5,
+   "dano": 25,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0.5,
+   "por_minuto": 350,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:ssg69s": {
+   "clase": "sniper",
+   "nivel": 3,
+   "municion": "tacz:30_06",
+   "cargador": 10,
+   "dano": 35,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 1,
+   "por_minuto": 500,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:wawan2000": {
+   "clase": "sniper",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 6,
+   "dano": 25,
+   "perdigones": 1,
+   "cabeza": 1.95,
+   "perfora": 0.4,
+   "por_minuto": 175,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "tacz:aa12": {
+   "clase": "shotgun",
+   "nivel": 3,
+   "municion": "tacz:12g",
+   "cargador": 8,
+   "dano": 30,
+   "perdigones": 10,
+   "cabeza": 1.33,
+   "perfora": 0,
+   "por_minuto": 350,
+   "modos": [
+    "semi",
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:deagle": {
+   "clase": "pistol",
+   "nivel": 3,
+   "municion": "tacz:50ae",
+   "cargador": 7,
+   "dano": 16,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.25,
+   "por_minuto": 300,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:fn_fal": {
+   "clase": "rifle",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 20,
+   "dano": 13,
+   "perdigones": 1,
+   "cabeza": 1.8,
+   "perfora": 0.4,
+   "por_minuto": 350,
+   "modos": [
+    "semi",
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:hcar": {
+   "clase": "rifle",
+   "nivel": 3,
+   "municion": "tacz:30_06",
+   "cargador": 20,
+   "dano": 18,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.4,
+   "por_minuto": 350,
+   "modos": [
+    "auto",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:hk_g3": {
+   "clase": "rifle",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 20,
+   "dano": 12,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 350,
+   "modos": [
+    "semi",
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:kar98": {
+   "clase": "sniper",
+   "nivel": 3,
+   "municion": "tacz:792x57",
+   "cargador": 4,
+   "dano": 26,
+   "perdigones": 1,
+   "cabeza": 1.85,
+   "perfora": 0.4,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m1014": {
+   "clase": "shotgun",
+   "nivel": 3,
+   "municion": "tacz:12g",
+   "cargador": 6,
+   "dano": 40,
+   "perdigones": 8,
+   "cabeza": 1.33,
+   "perfora": 0.25,
+   "por_minuto": 200,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m249": {
+   "clase": "mg",
+   "nivel": 3,
+   "municion": "tacz:556x45",
+   "cargador": 75,
+   "dano": 7.5,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.3,
+   "por_minuto": 750,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m320": {
+   "clase": "rpg",
+   "nivel": 3,
+   "municion": "tacz:40mm",
+   "cargador": 1,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1,
+   "perfora": 0,
+   "por_minuto": 150,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m700": {
+   "clase": "sniper",
+   "nivel": 3,
+   "municion": "tacz:30_06",
+   "cargador": 5,
+   "dano": 24,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0.5,
+   "por_minuto": 180,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:mk14": {
+   "clase": "dmr",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 10,
+   "dano": 16,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.5,
+   "por_minuto": 300,
+   "modos": [
+    "semi",
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:rhino357": {
+   "clase": "pistol",
+   "nivel": 3,
+   "municion": "tacz:357mag",
+   "cargador": 6,
+   "dano": 15,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0.3,
+   "por_minuto": 200,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:rpk": {
+   "clase": "mg",
+   "nivel": 3,
+   "municion": "tacz:762x39",
+   "cargador": 40,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.3,
+   "por_minuto": 600,
+   "modos": [
+    "auto",
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:scar_h": {
+   "clase": "rifle",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 20,
+   "dano": 14,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 570,
+   "modos": [
+    "semi",
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:scar_mk20": {
+   "clase": "dmr",
+   "nivel": 3,
+   "municion": "tacz:308",
+   "cargador": 10,
+   "dano": 18,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 275,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:sks_tactical": {
+   "clase": "dmr",
+   "nivel": 3,
+   "municion": "tacz:762x39",
+   "cargador": 10,
+   "dano": 12,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0.25,
+   "por_minuto": 510,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:spas_12": {
+   "clase": "shotgun",
+   "nivel": 3,
+   "municion": "tacz:12g",
+   "cargador": 5,
+   "dano": 48,
+   "perdigones": 8,
+   "cabeza": 1.33,
+   "perfora": 0.25,
+   "por_minuto": 200,
+   "modos": [
+    "semi",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:spr15hb": {
+   "clase": "dmr",
+   "nivel": 3,
+   "municion": "tacz:556x45",
+   "cargador": 15,
+   "dano": 10,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.3,
+   "por_minuto": 700,
+   "modos": [
+    "semi",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:springfield1873": {
+   "clase": "sniper",
+   "nivel": 3,
+   "municion": "tacz:45_70",
+   "cargador": 1,
+   "dano": 35,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.25,
+   "por_minuto": 90,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:svd": {
+   "clase": "sniper",
+   "nivel": 3,
+   "municion": "tacz:762x54",
+   "cargador": 10,
+   "dano": 19,
+   "perdigones": 1,
+   "cabeza": 1.75,
+   "perfora": 0.45,
+   "por_minuto": 180,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:taurus500": {
+   "clase": "pistol",
+   "nivel": 3,
+   "municion": "tacz:500mag",
+   "cargador": 5,
+   "dano": 40,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0.5,
+   "por_minuto": 120,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "daffas_arsenal:mg338": {
+   "clase": "mg",
+   "nivel": 4,
+   "municion": "tacz:338",
+   "cargador": 75,
+   "dano": 30,
+   "perdigones": 1,
+   "cabeza": 1.95,
+   "perfora": 0.6,
+   "por_minuto": 500,
+   "modos": [
+    "auto"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:migraine3": {
+   "clase": "mg",
+   "nivel": 4,
+   "municion": "tacz:308",
+   "cargador": 100,
+   "dano": 15,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 900,
+   "modos": [
+    "auto"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "daffas_arsenal:taurus2": {
+   "clase": "pistol",
+   "nivel": 4,
+   "municion": "daffas_arsenal:500",
+   "cargador": 5,
+   "dano": 50,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0.4,
+   "por_minuto": 90,
+   "modos": [
+    "semi"
+   ],
+   "jar": "daffas_arsenal-4.0.0.jar"
+  },
+  "tacz:ai_awp": {
+   "clase": "sniper",
+   "nivel": 4,
+   "municion": "tacz:338",
+   "cargador": 5,
+   "dano": 50,
+   "perdigones": 1,
+   "cabeza": 2,
+   "perfora": 0.6,
+   "por_minuto": 171,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:fn_evolys": {
+   "clase": "mg",
+   "nivel": 4,
+   "municion": "tacz:308",
+   "cargador": 75,
+   "dano": 12,
+   "perdigones": 1,
+   "cabeza": 1.6,
+   "perfora": 0.4,
+   "por_minuto": 750,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m107": {
+   "clase": "sniper",
+   "nivel": 4,
+   "municion": "tacz:50bmg",
+   "cargador": 10,
+   "dano": 55,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 250,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:m95": {
+   "clase": "sniper",
+   "nivel": 4,
+   "municion": "tacz:50bmg",
+   "cargador": 5,
+   "dano": 75,
+   "perdigones": 1,
+   "cabeza": 2.5,
+   "perfora": 0.75,
+   "por_minuto": 151,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:minigun": {
+   "clase": "mg",
+   "nivel": 4,
+   "municion": "tacz:308",
+   "cargador": "inventario",
+   "dano": 8,
+   "perdigones": 1,
+   "cabeza": 1.5,
+   "perfora": 0.5,
+   "por_minuto": 1200,
+   "modos": [
+    "auto",
+    "burst"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:mrad": {
+   "clase": "sniper",
+   "nivel": 4,
+   "municion": "tacz:338",
+   "cargador": 10,
+   "dano": 45,
+   "perdigones": 1,
+   "cabeza": 2.5,
+   "perfora": 0.75,
+   "por_minuto": 151,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:pkm": {
+   "clase": "mg",
+   "nivel": 4,
+   "municion": "tacz:762x54",
+   "cargador": 75,
+   "dano": 13,
+   "perdigones": 1,
+   "cabeza": 1.6,
+   "perfora": 0.45,
+   "por_minuto": 650,
+   "modos": [
+    "auto"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  },
+  "tacz:rpg7": {
+   "clase": "rpg",
+   "nivel": 4,
+   "municion": "tacz:rpg_rocket",
+   "cargador": 1,
+   "dano": 20,
+   "perdigones": 1,
+   "cabeza": 1,
+   "perfora": 0,
+   "por_minuto": 150,
+   "modos": [
+    "semi"
+   ],
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar"
+  }
+ }
+}

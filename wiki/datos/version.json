@@ -1,0 +1,1200 @@
+{
+ "fuentes": [
+  "pack/pack.toml",
+  "pack/mods/*.pw.toml"
+ ],
+ "nombre": "Apocalypse Survival",
+ "version": "26.12.8.0",
+ "minecraft": "1.20.1",
+ "forge": "47.4.32",
+ "mods": [
+  {
+   "archivo": "advanced-wall-climber-api",
+   "nombre": "Advanced Wall Climber API",
+   "jar": "awcapi-neoforge-1.20.1-1.0.3.jar",
+   "lado": "both",
+   "sha1": "fd56887079bb7813c25001e7159865c50139a9df",
+   "proyecto": 1425144,
+   "archivo_cf": 9013802
+  },
+  {
+   "archivo": "aeinfinitybooster",
+   "nombre": "AEInfinityBooster",
+   "jar": "aeinfinitybooster-forge-2.1.2-mc1.20.1.jar",
+   "lado": "both",
+   "sha1": "450f27d4892f9e0b82df135be728acfa437812ba",
+   "proyecto": 559313,
+   "archivo_cf": 9483350
+  },
+  {
+   "archivo": "alltheleaks",
+   "nombre": "AllTheLeaks (Memory Leak Fix)",
+   "jar": "alltheleaks-1.1.6-1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "e61dfd54696a2feaa836c14cb4f523b5d227d3d1",
+   "proyecto": 1091339,
+   "archivo_cf": 9640602
+  },
+  {
+   "archivo": "almanac-lib",
+   "nombre": "Almanac Lib",
+   "jar": "almanac-forge-1.20.1-1.26.11.1.jar",
+   "lado": "both",
+   "sha1": "b969a44446e2a4acbed231520682fc6037ce372c",
+   "proyecto": 1115285,
+   "archivo_cf": 9415971
+  },
+  {
+   "archivo": "almostunified",
+   "nombre": "Almost Unified",
+   "jar": "almostunified-forge-1.20.1-0.11.0.jar",
+   "lado": "both",
+   "sha1": "24943e5efe95c10367259a7bbd13874ca56ebf0a",
+   "proyecto": 633823,
+   "archivo_cf": 7430993
+  },
+  {
+   "archivo": "ambience-mini",
+   "nombre": "Ambience Mini",
+   "jar": "AmbienceMini-1.20.1-2.7.12.jar",
+   "lado": "both",
+   "sha1": "384ce7406e67da702fcf61050456e45d0d7a33cf",
+   "proyecto": 1311926,
+   "archivo_cf": 9322889
+  },
+  {
+   "archivo": "ambientsounds",
+   "nombre": "AmbientSounds 6",
+   "jar": "AmbientSounds_FORGE_v6.4.1_mc1.20.1.jar",
+   "lado": "client",
+   "sha1": "d58407d37a7079529c0b1185ea973bb0c9761dbd",
+   "proyecto": 254284,
+   "archivo_cf": 10453169
+  },
+  {
+   "archivo": "apocalypse-structures-radio-towers-and-airdrops",
+   "nombre": "Apocalypse Structures: Radio Towers and Airdrops",
+   "jar": "radiotowers-1.3.5-1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "7063c577beecafb8980a054ada09866488ba00bb",
+   "proyecto": 1193033,
+   "archivo_cf": 9703272
+  },
+  {
+   "archivo": "apotheosis-modern-ragnarok",
+   "nombre": "Apotheosis Modern Ragnarok: Zero",
+   "jar": "apotheosis_modern_ragnarok-forge-1.20.1-tacz1.2.0-8.0.1.jar",
+   "lado": "both",
+   "sha1": "50fc888601995ab83f1b3b84e2f2cc51d252cbc0",
+   "proyecto": 966582,
+   "archivo_cf": 10106373
+  },
+  {
+   "archivo": "apotheosis",
+   "nombre": "Apotheosis",
+   "jar": "Apotheosis-1.20.1-7.4.8.jar",
+   "lado": "both",
+   "sha1": "e508c4724a24f0c80836818fcdd3df6424b1fc40",
+   "proyecto": 313970,
+   "archivo_cf": 6461960
+  },
+  {
+   "archivo": "apothic-attributes",
+   "nombre": "Apothic Attributes",
+   "jar": "ApothicAttributes-1.20.1-1.3.7.jar",
+   "lado": "both",
+   "sha1": "1dc0744d17f0861fe6b067798d39abce9d8e0e86",
+   "proyecto": 898963,
+   "archivo_cf": 5634071
+  },
+  {
+   "archivo": "applied-energistics-2-wireless-terminals",
+   "nombre": "Applied Energistics 2 Wireless Terminals",
+   "jar": "ae2wtlib-15.3.3-forge.jar",
+   "lado": "both",
+   "sha1": "1a546af04844677542b6914191783c7de15364fc",
+   "proyecto": 459929,
+   "archivo_cf": 7251206
+  },
+  {
+   "archivo": "applied-energistics-2",
+   "nombre": "Applied Energistics 2",
+   "jar": "appliedenergistics2-forge-15.4.12.jar",
+   "lado": "both",
+   "sha1": "4e81984691e35c729880a11f72deb52dcc74d41f",
+   "proyecto": 223794,
+   "archivo_cf": 9357405
+  },
+  {
+   "archivo": "applied-mekanistics",
+   "nombre": "Applied Mekanistics",
+   "jar": "Applied-Mekanistics-1.4.3.jar",
+   "lado": "both",
+   "sha1": "8b37889d94b6c1ae5cd31ddde379a1c323c3c501",
+   "proyecto": 574300,
+   "archivo_cf": 7244744
+  },
+  {
+   "archivo": "architectury-api",
+   "nombre": "Architectury API",
+   "jar": "architectury-9.2.14-forge.jar",
+   "lado": "both",
+   "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
+   "proyecto": 419699,
+   "archivo_cf": 5137938
+  },
+  {
+   "archivo": "atlas-lib",
+   "nombre": "Atlas Lib",
+   "jar": "Atlas Lib-1.20.1-1.1.12.jar",
+   "lado": "both",
+   "sha1": "17534bfd6878afc2da5d990fe6fc348b2606530c",
+   "proyecto": 463826,
+   "archivo_cf": 5254550
+  },
+  {
+   "archivo": "badoptimizations",
+   "nombre": "BadOptimizations",
+   "jar": "BadOptimizations-3.0.1-1.20.1.jar",
+   "lado": "client",
+   "sha1": "959ca433a73c221422109a0dd02fd0a6ec75fd3a",
+   "proyecto": 949555,
+   "archivo_cf": 9858836
+  },
+  {
+   "archivo": "balm",
+   "nombre": "Balm",
+   "jar": "balm-forge-1.20.1-7.3.44.jar",
+   "lado": "both",
+   "sha1": "b3f8a6a5823d3b4f2dce19c8aea9373e24bcb443",
+   "proyecto": 531761,
+   "archivo_cf": 8969708
+  },
+  {
+   "archivo": "big-lost-city",
+   "nombre": "Big Lost City - Apocalyptic Structures!",
+   "jar": "big_lost_city-1.0.1-forge-1.20.1.jar",
+   "lado": "both",
+   "sha1": "17bbff748612b3498c58b130421d3aa813365aef",
+   "proyecto": 1472594,
+   "archivo_cf": 8110094
+  },
+  {
+   "archivo": "champions-unofficial",
+   "nombre": "Champions Unofficial",
+   "jar": "champions-forge-20.1.1.6.jar",
+   "lado": "both",
+   "sha1": "31a9703c9d8e2f028d1572a72c8229e0d46eb146",
+   "proyecto": 1074990,
+   "archivo_cf": 8825005
+  },
+  {
+   "archivo": "chloride",
+   "nombre": "(Sodium) Chloride",
+   "jar": "chloride-FORGE-mc1.20.1-v2.0.3.jar",
+   "lado": "client",
+   "sha1": "39d68a180dfa8d2cc80d5e2343c4eefbd8fdcd69",
+   "proyecto": 931925,
+   "archivo_cf": 10289803
+  },
+  {
+   "archivo": "chunky-pregenerator-forge",
+   "nombre": "Chunky (Forge/NeoForge)",
+   "jar": "Chunky-1.3.146.jar",
+   "lado": "both",
+   "sha1": "0b782d12b4ac3b03a94c28f32e9b2d5587d1dd50",
+   "proyecto": 485681,
+   "archivo_cf": 5320028
+  },
+  {
+   "archivo": "cinchs-abandoned-houses",
+   "nombre": "Cinch's Abandoned Houses",
+   "jar": "cinchsabandonedhouses-Forge-Fabric-1.20.x-2.1.0.jar",
+   "lado": "both",
+   "sha1": "7c345916b072442c85f431f4a7faac24c872203b",
+   "proyecto": 1278906,
+   "archivo_cf": 9694401
+  },
+  {
+   "archivo": "civilian-aviation",
+   "nombre": "Civilian Aviation - Immersive Aircraft - Planes and Helicopters",
+   "jar": "civilian_aviation-1.0.3-1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "4ed8c8b68570a75b538e26d5fb9fe07e8943bca2",
+   "proyecto": 1543732,
+   "archivo_cf": 9276186
+  },
+  {
+   "archivo": "cloth-config",
+   "nombre": "Cloth Config API (Fabric/Forge/NeoForge)",
+   "jar": "cloth-config-11.1.165-forge.jar",
+   "lado": "both",
+   "sha1": "9649282f21d2c8c5a9b7be819b42a68f16fb4194",
+   "proyecto": 348521,
+   "archivo_cf": 10271108
+  },
+  {
+   "archivo": "clumps",
+   "nombre": "Clumps",
+   "jar": "Clumps-forge-1.20.1-12.0.0.4.jar",
+   "lado": "both",
+   "sha1": "97cc669f68dbe812cb77cc3631339334fc28b877",
+   "proyecto": 256717,
+   "archivo_cf": 5278538
+  },
+  {
+   "archivo": "cobblegen",
+   "nombre": "CobbleGen [Fabric/(Neo)Forge]",
+   "jar": "cobblegen-5.4.12-1.20.1b5D9XBF.jar",
+   "lado": "both",
+   "sha1": "a6934af13061b3089376c58501ebea7f7623a1e6",
+   "proyecto": 581293,
+   "archivo_cf": 9826853
+  },
+  {
+   "archivo": "collective",
+   "nombre": "Collective",
+   "jar": "collective-1.20.1-9.7.jar",
+   "lado": "both",
+   "sha1": "5f85c09ab74b790b817ff69311a5f079eb80fab8",
+   "proyecto": 342584,
+   "archivo_cf": 10507202
+  },
+  {
+   "archivo": "controlling",
+   "nombre": "Controlling",
+   "jar": "Controlling-forge-1.20.1-12.0.2.jar",
+   "lado": "client",
+   "sha1": "f6d3cdd3ec68c5590cf5b2e89c38dbf031824bfd",
+   "proyecto": 250398,
+   "archivo_cf": 4646682
+  },
+  {
+   "archivo": "coroutil",
+   "nombre": "CoroUtil",
+   "jar": "coroutil-forge-1.20.1-1.3.7.jar",
+   "lado": "both",
+   "sha1": "7f5f0b62a638b6053c95919cbe8c2bea2e0c93d0",
+   "proyecto": 237749,
+   "archivo_cf": 5096038
+  },
+  {
+   "archivo": "corpse",
+   "nombre": "Corpse",
+   "jar": "corpse-forge-1.20.1-1.0.23.jar",
+   "lado": "both",
+   "sha1": "843b16ca88bc5c390bb22a2a84437e6bffdd43dd",
+   "proyecto": 316582,
+   "archivo_cf": 7018272
+  },
+  {
+   "archivo": "create-big-cannons",
+   "nombre": "Create Big Cannons",
+   "jar": "createbigcannons-5.11.4-mc.1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "d9be0ace572fe54be904da1bb0b0cc8711db3b70",
+   "proyecto": 646668,
+   "archivo_cf": 8169547
+  },
+  {
+   "archivo": "create-industry",
+   "nombre": "Create: The Factory Must Grow",
+   "jar": "tfmg-1.0.2f.jar",
+   "lado": "both",
+   "sha1": "48e6b058f0d515cbb0e673d823e6e4042f9b1d37",
+   "proyecto": 693815,
+   "archivo_cf": 7344584
+  },
+  {
+   "archivo": "create-tacz-automation",
+   "nombre": "Create: TaCZ Automation",
+   "jar": "createtaczauto-1.5.1-forge-1.20.1.jar",
+   "lado": "both",
+   "sha1": "0f7a7697a8f884a5524fc50f633c28c8b0f1dd77",
+   "proyecto": 1084197,
+   "archivo_cf": 6844334
+  },
+  {
+   "archivo": "create",
+   "nombre": "Create",
+   "jar": "create-1.20.1-6.0.8.jar",
+   "lado": "both",
+   "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+   "proyecto": 328085,
+   "archivo_cf": 7178761
+  },
+  {
+   "archivo": "createaddition",
+   "nombre": "Create Crafts & Additions",
+   "jar": "createaddition-1.20.1-1.3.3.jar",
+   "lado": "both",
+   "sha1": "c7d464c451fdc2979bc29a67d7eec2a30858af12",
+   "proyecto": 439890,
+   "archivo_cf": 7208610
+  },
+  {
+   "archivo": "creativecore",
+   "nombre": "CreativeCore",
+   "jar": "CreativeCore_FORGE_v2.12.44_mc1.20.1.jar",
+   "lado": "both",
+   "sha1": "a8f6599957530576aa1d36a259fa44bfec5ad932",
+   "proyecto": 257814,
+   "archivo_cf": 10405793
+  },
+  {
+   "archivo": "curios",
+   "nombre": "Curios API",
+   "jar": "curios-forge-5.14.1+1.20.1.jar",
+   "lado": "both",
+   "sha1": "452175b95ad3db6ff58bb8968f6bf7a9d1e0f480",
+   "proyecto": 309927,
+   "archivo_cf": 6418456
+  },
+  {
+   "archivo": "default-options",
+   "nombre": "Default Options",
+   "jar": "defaultoptions-forge-1.20.1-18.0.5.jar",
+   "lado": "both",
+   "sha1": "dddab6a5ff092b4535e9fdfb01e1e011afb90e57",
+   "proyecto": 232131,
+   "archivo_cf": 8286304
+  },
+  {
+   "archivo": "doomsday-decoration",
+   "nombre": "Doomsday Decoration",
+   "jar": "doomsday_decoration-forge-1.20.1-1.2.3.jar",
+   "lado": "both",
+   "sha1": "1b258481d35281077aa66b5ffb383e21960b3241",
+   "proyecto": 1180487,
+   "archivo_cf": 10209986
+  },
+  {
+   "archivo": "dynamic-fps",
+   "nombre": "Dynamic FPS",
+   "jar": "dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
+   "lado": "client",
+   "sha1": "43b3e0766a9e7a30651cc01756476657b865b7a2",
+   "proyecto": 335493,
+   "archivo_cf": 7546908
+  },
+  {
+   "archivo": "dynamiclights-reforged",
+   "nombre": "Sodium/Embeddium Dynamic Lights",
+   "jar": "sodium_dynamic_lights-2.0.2-1.20.1-forge.jar",
+   "lado": "client",
+   "sha1": "1d62983d056606921fb6bc94ce72c8014b9022ee",
+   "proyecto": 551736,
+   "archivo_cf": 10397574
+  },
+  {
+   "archivo": "embeddium",
+   "nombre": "Embeddium",
+   "jar": "embeddium-0.3.31+mc1.20.1.jar",
+   "lado": "client",
+   "sha1": "bb2fa8f3e493af16af9160d049f96c614a1faf2f",
+   "proyecto": 908741,
+   "archivo_cf": 5681725
+  },
+  {
+   "archivo": "entity-texture-features-fabric",
+   "nombre": "[ETF] Entity Texture Features - [Fabric & Forge]",
+   "jar": "entity_texture_features-7.2.11-1.20.1-forge.jar",
+   "lado": "client",
+   "sha1": "0a45d98560bad81d92bdb1049a6c7ea6c55919c3",
+   "proyecto": 568563,
+   "archivo_cf": 10460474
+  },
+  {
+   "archivo": "entityculling",
+   "nombre": "Entity Culling Fabric/Forge",
+   "jar": "entityculling-forge-1.12.3-mc1.20.1.jar",
+   "lado": "client",
+   "sha1": "07642eb0a0ad168c1299bf33ca41a8f044d9f42e",
+   "proyecto": 448233,
+   "archivo_cf": 10144385
+  },
+  {
+   "archivo": "esc-extra-special-core",
+   "nombre": "[ESC] Extra Special Core",
+   "jar": "extraspecialcore-2.1.1-1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "9b0c3f9677c3f88a791dface7ea72494311a187d",
+   "proyecto": 1535889,
+   "archivo_cf": 9702811
+  },
+  {
+   "archivo": "esl-extra-special-lib",
+   "nombre": "[ESL] Extra Special LIB",
+   "jar": "extraspeciallib-1.2.0+1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "ff27d33aefcc1c92340745a206d63e7b097babb8",
+   "proyecto": 1655957,
+   "archivo_cf": 9304460
+  },
+  {
+   "archivo": "esn-extra-special-network",
+   "nombre": "[ESN] Extra Special Network",
+   "jar": "esn-1.0.2+1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "1006cd32a1d0846d7d23a0b30c37f1eb66af4f74",
+   "proyecto": 1691622,
+   "archivo_cf": 8895575
+  },
+  {
+   "archivo": "extendedae",
+   "nombre": "ExtendedAE",
+   "jar": "ExtendedAE-1.20-1.4.22-forge.jar",
+   "lado": "both",
+   "sha1": "3b008bf1731497bb7f3c5c7160264ae7cf5d6f54",
+   "proyecto": 892005,
+   "archivo_cf": 9304849
+  },
+  {
+   "archivo": "fastfurnace",
+   "nombre": "FastFurnace",
+   "jar": "FastFurnace-1.20.1-8.0.2.jar",
+   "lado": "both",
+   "sha1": "b144b8599acd3fac3f8f9d31fa217a4a5b942f61",
+   "proyecto": 299540,
+   "archivo_cf": 5181098
+  },
+  {
+   "archivo": "fastsuite",
+   "nombre": "FastSuite",
+   "jar": "FastSuite-1.20.1-5.1.2.jar",
+   "lado": "both",
+   "sha1": "32ea4495b0e646f8f060e4e97d17044dd9fdefbd",
+   "proyecto": 475117,
+   "archivo_cf": 7527943
+  },
+  {
+   "archivo": "fastworkbench",
+   "nombre": "FastWorkbench",
+   "jar": "FastWorkbench-1.20.1-8.0.4.jar",
+   "lado": "both",
+   "sha1": "1a322a85e7c7024b8a0715c12d27b5ed0930d729",
+   "proyecto": 288885,
+   "archivo_cf": 5101229
+  },
+  {
+   "archivo": "ferritecore",
+   "nombre": "FerriteCore ((Neo)Forge)",
+   "jar": "ferritecore-6.0.1-forge.jar",
+   "lado": "both",
+   "sha1": "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
+   "proyecto": 429235,
+   "archivo_cf": 4810975
+  },
+  {
+   "archivo": "ftb-library-forge",
+   "nombre": "FTB Library (NeoForge)",
+   "jar": "ftb-library-forge-2001.2.13.jar",
+   "lado": "both",
+   "sha1": "a5427d5ff07eb044144ed0b54308370d88bce17e",
+   "proyecto": 404465,
+   "archivo_cf": 8226927
+  },
+  {
+   "archivo": "ftb-quests-forge",
+   "nombre": "FTB Quests (NeoForge)",
+   "jar": "ftb-quests-forge-2001.4.22.jar",
+   "lado": "both",
+   "sha1": "70f3bd771ab3b5921ce1ff5f14166fab694ca1aa",
+   "proyecto": 289412,
+   "archivo_cf": 8078538
+  },
+  {
+   "archivo": "ftb-teams-forge",
+   "nombre": "FTB Teams (NeoForge)",
+   "jar": "ftb-teams-forge-2001.3.2.jar",
+   "lado": "both",
+   "sha1": "c49023f5d471aa1ba7fc624d2565fe9e82b7117e",
+   "proyecto": 404468,
+   "archivo_cf": 7499810
+  },
+  {
+   "archivo": "ftb-ultimine-forge",
+   "nombre": "FTB Ultimine (NeoForge)",
+   "jar": "ftb-ultimine-forge-2001.1.8.jar",
+   "lado": "both",
+   "sha1": "c2a1eb72c36ad067faafbff4e1618c4db906de74",
+   "proyecto": 386134,
+   "archivo_cf": 7880472
+  },
+  {
+   "archivo": "fusion-connected-textures",
+   "nombre": "Fusion (Connected Textures)",
+   "jar": "fusion-1.3.18-forge-mc1.20.1.jar",
+   "lado": "client",
+   "sha1": "3668624aeef11db3764572744e22bfe6ceade2aa",
+   "proyecto": 854949,
+   "archivo_cf": 10397087
+  },
+  {
+   "archivo": "glitchcore",
+   "nombre": "GlitchCore",
+   "jar": "GlitchCore-forge-1.20.1-0.0.1.1.jar",
+   "lado": "both",
+   "sha1": "1a0aaf7c33b9acb26bf75899a43e8941cac1f6e7",
+   "proyecto": 955399,
+   "archivo_cf": 5787839
+  },
+  {
+   "archivo": "glodium",
+   "nombre": "Glodium",
+   "jar": "Glodium-1.20-1.5-forge.jar",
+   "lado": "both",
+   "sha1": "c7534db3248adfcf39a6158b423dfc9bfc99a378",
+   "proyecto": 957920,
+   "archivo_cf": 5226922
+  },
+  {
+   "archivo": "guideme",
+   "nombre": "GuideME",
+   "jar": "guideme-20.1.15.jar",
+   "lado": "both",
+   "sha1": "3d432fc99cefcfd17a12635d2d220f09a069f1c7",
+   "proyecto": 1173950,
+   "archivo_cf": 8204776
+  },
+  {
+   "archivo": "immediatelyfast",
+   "nombre": "ImmediatelyFast",
+   "jar": "ImmediatelyFast-Forge-1.5.6-1.20.4.jar",
+   "lado": "client",
+   "sha1": "a26bba8e847880a7cfb11aafbd81b0aabd85f19d",
+   "proyecto": 686911,
+   "archivo_cf": 10309432
+  },
+  {
+   "archivo": "immersive-aircraft",
+   "nombre": "Immersive Aircraft",
+   "jar": "immersive_aircraft-1.5.0+1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "dceb59fc5dbfa30625bfa56256480708e0c58419",
+   "proyecto": 666014,
+   "archivo_cf": 8865821
+  },
+  {
+   "archivo": "immersive-engineering",
+   "nombre": "Immersive Engineering",
+   "jar": "ImmersiveEngineering-1.20.1-10.2.0-183.jar",
+   "lado": "both",
+   "sha1": "b6e403e0e5be1802268be366ad1a7791f07fb793",
+   "proyecto": 231951,
+   "archivo_cf": 6206989
+  },
+  {
+   "archivo": "improved-mobs",
+   "nombre": "Improved Mobs (Forge, NeoForge)",
+   "jar": "improvedmobs-1.20.1-1.13.7-forge.jar",
+   "lado": "both",
+   "sha1": "88f2f837b5b218b8a4e04b09656568b90416af34",
+   "proyecto": 282639,
+   "archivo_cf": 8282565
+  },
+  {
+   "archivo": "in-control",
+   "nombre": "In Control!",
+   "jar": "incontrol-1.20-9.7.0.jar",
+   "lado": "both",
+   "sha1": "119e7f500bce24bfc4733003cbf4f33c6a04ec97",
+   "proyecto": 257356,
+   "archivo_cf": 10471847
+  },
+  {
+   "archivo": "inventory-sorter",
+   "nombre": "Inventory Sorter",
+   "jar": "inventorysorter-1.20.1-23.0.11.jar",
+   "lado": "both",
+   "sha1": "fe77bda0f98df034f00ecdcb9537b31bf3800477",
+   "proyecto": 240633,
+   "archivo_cf": 7188685
+  },
+  {
+   "archivo": "iris-flywheel-compat",
+   "nombre": "Iris & Oculus Flywheel Compat",
+   "jar": "oculus-flywheel-compat-Forge-2.0.3.jar",
+   "lado": "client",
+   "sha1": "a11227479ddcddcb0eed3f9c3717c53fd5a47222",
+   "proyecto": 659897,
+   "archivo_cf": 6694861
+  },
+  {
+   "archivo": "iron-furnaces",
+   "nombre": "Iron Furnaces",
+   "jar": "ironfurnaces-1.20.1-4.1.8.jar",
+   "lado": "both",
+   "sha1": "55386bfd5746bd8588df5d45f19cc964b666afe5",
+   "proyecto": 237664,
+   "archivo_cf": 7888952
+  },
+  {
+   "archivo": "jade",
+   "nombre": "Jade 🔍",
+   "jar": "Jade-1.20.1-Forge-11.13.4.jar",
+   "lado": "both",
+   "sha1": "bc2a19b911ac6c7c13db8454cd58e92639ec2bb5",
+   "proyecto": 324717,
+   "archivo_cf": 10373603
+  },
+  {
+   "archivo": "jei",
+   "nombre": "Just Enough Items (JEI)",
+   "jar": "jei-1.20.1-forge-15.75.0.244.jar",
+   "lado": "both",
+   "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
+   "proyecto": 238222,
+   "archivo_cf": 9882487
+  },
+  {
+   "archivo": "just-barricades",
+   "nombre": "Just Barricades",
+   "jar": "just_barricades-1.0.0.jar",
+   "lado": "both",
+   "sha1": "54dbb1e42a84a6e3341f17d7e221bdcff62d6820",
+   "proyecto": 1275383,
+   "archivo_cf": 6587146
+  },
+  {
+   "archivo": "kubejs",
+   "nombre": "KubeJS",
+   "jar": "kubejs-forge-2001.6.5-build.26.jar",
+   "lado": "both",
+   "sha1": "8b0cc9797d4ed00fd2d1002d58960af8b32012ae",
+   "proyecto": 238086,
+   "archivo_cf": 8020595
+  },
+  {
+   "archivo": "ldlib",
+   "nombre": "LDLib",
+   "jar": "ldlib-forge-1.20.1-1.0.52.a.jar",
+   "lado": "both",
+   "sha1": "b341bc49b53a1e1e2566e369339ab66bb53167c6",
+   "proyecto": 626676,
+   "archivo_cf": 8830518
+  },
+  {
+   "archivo": "legendary-survival-overhaul",
+   "nombre": "Legendary Survival Overhaul",
+   "jar": "legendarysurvivaloverhaul-1.20.1-2.4.7.jar",
+   "lado": "both",
+   "sha1": "f92ec8698f4aa48807b01ccfddf4b379cbc9d1e6",
+   "proyecto": 840254,
+   "archivo_cf": 8591693
+  },
+  {
+   "archivo": "let-me-despawn",
+   "nombre": "Let Me Despawn",
+   "jar": "letmedespawn-forge-1.20.1-1.26.11.1.jar",
+   "lado": "both",
+   "sha1": "131866d694899a5c53222aa922719f42145f08dc",
+   "proyecto": 663477,
+   "archivo_cf": 9415973
+  },
+  {
+   "archivo": "lootr",
+   "nombre": "Lootr (Forge & NeoForge)",
+   "jar": "lootr-forge-1.20-0.7.36.95.jar",
+   "lado": "both",
+   "sha1": "027865c6f6dd203dcdf60db92fda9668f6be08e7",
+   "proyecto": 361276,
+   "archivo_cf": 10492581
+  },
+  {
+   "archivo": "lost-cities-modern-tweaks",
+   "nombre": "Lost Cities Modern Tweaks",
+   "jar": "lostcities-modern-tweaks-v1.1.2.jar",
+   "lado": "both",
+   "sha1": "3b697329f838c64d0c8715c6992abb7925188576",
+   "proyecto": 1462483,
+   "archivo_cf": 8870064
+  },
+  {
+   "archivo": "lost-souls",
+   "nombre": "Lost Souls",
+   "jar": "lostsouls-1.20-4.1.8.jar",
+   "lado": "both",
+   "sha1": "a8f6b3d0c4b50a04a3f9b7e7c7dacfc52f9b7267",
+   "proyecto": 271998,
+   "archivo_cf": 10379003
+  },
+  {
+   "archivo": "mekanism-generators",
+   "nombre": "Mekanism Generators",
+   "jar": "MekanismGenerators-1.20.1-10.4.16.80.jar",
+   "lado": "both",
+   "sha1": "53fa707fd204ca1dd099a08995c2197145ff9a36",
+   "proyecto": 268566,
+   "archivo_cf": 6552914
+  },
+  {
+   "archivo": "mekanism-the-factory-must-grow-compatibility",
+   "nombre": "Mekanism The Factory Must Grow Compatibility",
+   "jar": "mekanism_tfmg_compat-1.2-1.20.1.jar",
+   "lado": "both",
+   "sha1": "31bd4ee82494bb78aae2cbebb9858e539009e8c0",
+   "proyecto": 1087826,
+   "archivo_cf": 8334080
+  },
+  {
+   "archivo": "mekanism-tools",
+   "nombre": "Mekanism Tools",
+   "jar": "MekanismTools-1.20.1-10.4.16.80.jar",
+   "lado": "both",
+   "sha1": "0d22b1cc01a33702f1b9e17b26cc55e233a4e7ff",
+   "proyecto": 268567,
+   "archivo_cf": 6552915
+  },
+  {
+   "archivo": "mekanism",
+   "nombre": "Mekanism",
+   "jar": "Mekanism-1.20.1-10.4.16.80.jar",
+   "lado": "both",
+   "sha1": "b7f12ae710888b01746507a0aa8cb375f5897158",
+   "proyecto": 268560,
+   "archivo_cf": 6552911
+  },
+  {
+   "archivo": "mezzconfig",
+   "nombre": "MezzConfig",
+   "jar": "mezz_config-1.20.1-forge-0.7.6.jar",
+   "lado": "both",
+   "sha1": "e41e9c7399c6ea24e3766f7c9f33f6e0711e2783",
+   "proyecto": 1689768,
+   "archivo_cf": 10459375
+  },
+  {
+   "archivo": "mmmmmmmmmmmm",
+   "nombre": "MmmMmmMmmMmm (Target Dummy)",
+   "jar": "dummmmmmy-1.20-2.0.12-forge.jar",
+   "lado": "both",
+   "sha1": "3b6da54436955ea2ca6e8891ef69d0f6621ab878",
+   "proyecto": 225738,
+   "archivo_cf": 7963208
+  },
+  {
+   "archivo": "mob-senses-mobs-hear-sound-light-voice-chat",
+   "nombre": "Mob Senses: Mobs Hear Sound, Guns, Light & Voice Chat",
+   "jar": "mob-senses-forge-neoforge-1.9.2-mc1.16.5-26.x.jar",
+   "lado": "both",
+   "sha1": "f715842d7e9afe2528e88e408c0e2f612f9e5fcf",
+   "proyecto": 1785961,
+   "archivo_cf": 10467769
+  },
+  {
+   "archivo": "modernfix",
+   "nombre": "ModernFix",
+   "jar": "modernfix-forge-5.28.14-mc1.20.1.jar",
+   "lado": "both",
+   "sha1": "569a4145486bb76048b1035cafadda3ef13a05a6",
+   "proyecto": 790626,
+   "archivo_cf": 10445078
+  },
+  {
+   "archivo": "multiblocked2",
+   "nombre": "Multiblocked2",
+   "jar": "multiblocked2-1.20.1-1.0.40.jar",
+   "lado": "both",
+   "sha1": "b065ae0efa569626ef2b29d5a2bf7f6aa0ddba38",
+   "proyecto": 1104057,
+   "archivo_cf": 9788394
+  },
+  {
+   "archivo": "mutant-monsters",
+   "nombre": "Mutant Monsters",
+   "jar": "MutantMonsters-v8.0.8-1.20.1-Forge.jar",
+   "lado": "both",
+   "sha1": "31bf95aa119e284e211b3242e92e01dfc72875e0",
+   "proyecto": 852665,
+   "archivo_cf": 7232503
+  },
+  {
+   "archivo": "mutants-and-zombies",
+   "nombre": "Mutants and Zombies",
+   "jar": "MutantsZombies-2.1.0-Forge-mc1.20.1.jar",
+   "lado": "both",
+   "sha1": "88726bbda10cbaf066a2518d01236c7e8c0479cf",
+   "proyecto": 1204883,
+   "archivo_cf": 10228828
+  },
+  {
+   "archivo": "nolando-apocalypse",
+   "nombre": "Nolando Apocalypse",
+   "jar": "nolandoapocalypse-1.1.4-1.20.1.jar",
+   "lado": "both",
+   "sha1": "9e4222a2e1e1124795e2173b8174242dd2d62e45",
+   "proyecto": 1325949,
+   "archivo_cf": 9451605
+  },
+  {
+   "archivo": "not-enough-animations",
+   "nombre": "Not Enough Animations",
+   "jar": "notenoughanimations-forge-1.12.8-mc1.20.1.jar",
+   "lado": "client",
+   "sha1": "2fbb5816449fa3762d9e0f47801f6e147201d257",
+   "proyecto": 433760,
+   "archivo_cf": 10158108
+  },
+  {
+   "archivo": "oculus",
+   "nombre": "Oculus",
+   "jar": "oculus-mc1.20.1-1.8.0.jar",
+   "lado": "client",
+   "sha1": "984f774e71790deaec674c7587bd24e0711871b2",
+   "proyecto": 581495,
+   "archivo_cf": 6020952
+  },
+  {
+   "archivo": "packet-fixer",
+   "nombre": "Packet Fixer",
+   "jar": "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
+   "lado": "both",
+   "sha1": "79ebc5e66a5ee3ce92afb340e693d506e97361a0",
+   "proyecto": 689467,
+   "archivo_cf": 7872374
+  },
+  {
+   "archivo": "patchouli",
+   "nombre": "Patchouli",
+   "jar": "Patchouli-1.20.1-85-FORGE.jar",
+   "lado": "both",
+   "sha1": "d4614507d6e4c7cb464bba5eca891978272062ef",
+   "proyecto": 306770,
+   "archivo_cf": 7731017
+  },
+  {
+   "archivo": "placebo",
+   "nombre": "Placebo",
+   "jar": "Placebo-1.20.1-8.6.3.jar",
+   "lado": "both",
+   "sha1": "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f",
+   "proyecto": 283644,
+   "archivo_cf": 6274231
+  },
+  {
+   "archivo": "platform",
+   "nombre": "Platform",
+   "jar": "Platform-forge-1.20.1-1.4.2.jar",
+   "lado": "both",
+   "sha1": "877808377db94106517625b7831f537f07e53b5d",
+   "proyecto": 997634,
+   "archivo_cf": 9318515
+  },
+  {
+   "archivo": "playeranimator",
+   "nombre": "playerAnimator",
+   "jar": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+   "lado": "both",
+   "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+   "proyecto": 658587,
+   "archivo_cf": 4587214
+  },
+  {
+   "archivo": "presence-footsteps-forge",
+   "nombre": "Presence Footsteps (Forge)",
+   "jar": "PresenceFootsteps-1.20.1-1.9.1-beta.1.jar",
+   "lado": "client",
+   "sha1": "6ccb76043763f929a11f1857a57b41bb70ab7512",
+   "proyecto": 433068,
+   "archivo_cf": 5015286
+  },
+  {
+   "archivo": "puzzles-lib",
+   "nombre": "Puzzles Lib",
+   "jar": "PuzzlesLib-v8.1.36-1.20.1-Forge.jar",
+   "lado": "both",
+   "sha1": "d2e79bc84f0f2e75e3212ab236af08528117b213",
+   "proyecto": 495476,
+   "archivo_cf": 9130247
+  },
+  {
+   "archivo": "rationcraft",
+   "nombre": "Rationcraft",
+   "jar": "rationcraft-1.3.7-forge-1.20.1.jar",
+   "lado": "both",
+   "sha1": "d5c7612d653b9bf55ce3a77d5a58b5441a306f5f",
+   "proyecto": 303156,
+   "archivo_cf": 6915131
+  },
+  {
+   "archivo": "rhino",
+   "nombre": "Rhino",
+   "jar": "rhino-forge-2001.2.3-build.10.jar",
+   "lado": "both",
+   "sha1": "c83c9b719a6bab33fbd2b3f2f680eb3adbfc1aa1",
+   "proyecto": 416294,
+   "archivo_cf": 6186971
+  },
+  {
+   "archivo": "ritchies-projectile-library",
+   "nombre": "Ritchie's Projectile Library",
+   "jar": "ritchiesprojectilelib-2.1.1-mc.1.20.1-forge.jar",
+   "lado": "both",
+   "sha1": "3e13ad86b2cc4107b8a18eec1d980ed19cdc37aa",
+   "proyecto": 1279407,
+   "archivo_cf": 7292523
+  },
+  {
+   "archivo": "rotten-creatures",
+   "nombre": "Rotten Creatures",
+   "jar": "rottencreatures-forge-1.20.1-1.1.0.jar",
+   "lado": "both",
+   "sha1": "def7db68bb8a89bdbbda7d9eee85778f93b5884c",
+   "proyecto": 371033,
+   "archivo_cf": 6336745
+  },
+  {
+   "archivo": "searchables",
+   "nombre": "Searchables",
+   "jar": "Searchables-forge-1.20.1-1.0.3.jar",
+   "lado": "client",
+   "sha1": "ed5a23ec30c90fd06b3f1d8140614028e1fafaee",
+   "proyecto": 858542,
+   "archivo_cf": 5284015
+  },
+  {
+   "archivo": "security-craft",
+   "nombre": "Security Craft",
+   "jar": "[1.20.1] SecurityCraft v1.10.2.1.jar",
+   "lado": "both",
+   "sha1": "6184ca6af68a0a4e8ca4dd28a542b5d1a6c2e3ab",
+   "proyecto": 64760,
+   "archivo_cf": 8336490
+  },
+  {
+   "archivo": "selene",
+   "nombre": "Moonlight Lib",
+   "jar": "moonlight-1.20-2.16.40-forge.jar",
+   "lado": "both",
+   "sha1": "4d136d57ce5f7903eba6b4d8e7cd21bf20e00962",
+   "proyecto": 499980,
+   "archivo_cf": 10493645
+  },
+  {
+   "archivo": "serene-seasons",
+   "nombre": "Serene Seasons",
+   "jar": "SereneSeasons-forge-1.20.1-9.1.0.3.jar",
+   "lado": "both",
+   "sha1": "e553c2a50dc08d7b8b2aee6da1db0dc156fe961a",
+   "proyecto": 291874,
+   "archivo_cf": 8246702
+  },
+  {
+   "archivo": "simple-hearts",
+   "nombre": "Simple Hearts",
+   "jar": "simple_hearts-2.2.jar",
+   "lado": "both",
+   "sha1": "c8042f8954bf276d88e3a18191bf6503e0eda23d",
+   "proyecto": 560419,
+   "archivo_cf": 6009563
+  },
+  {
+   "archivo": "snad",
+   "nombre": "Snad",
+   "jar": "Snad-20.1.0.jar",
+   "lado": "both",
+   "sha1": "84c931e90770cd7ae90a4f2986f0fd3805c60a34",
+   "proyecto": 241344,
+   "archivo_cf": 5432114
+  },
+  {
+   "archivo": "snassets-library-particles",
+   "nombre": "SnAssets Library - Particles",
+   "jar": "snassets_particles-1.0.3.jar",
+   "lado": "both",
+   "sha1": "7772b84cecb4d8dac838738d0de9a7b3b1fc2677",
+   "proyecto": 1627038,
+   "archivo_cf": 9265781
+  },
+  {
+   "archivo": "sodium-options-api",
+   "nombre": "Sodium/Embeddium Options API",
+   "jar": "sodium_options_api-2.2.0-1.20.1-forge.jar",
+   "lado": "client",
+   "sha1": "ef6be825726e6ce373e6f5925ce5a690d1159130",
+   "proyecto": 1103431,
+   "archivo_cf": 10500240
+  },
+  {
+   "archivo": "sophisticated-backpacks",
+   "nombre": "Sophisticated Backpacks",
+   "jar": "sophisticatedbackpacks-1.20.1-3.26.27.2293.jar",
+   "lado": "both",
+   "sha1": "70ec713232d99a9dffccc6a5c827d22facbb3774",
+   "proyecto": 422301,
+   "archivo_cf": 10219307
+  },
+  {
+   "archivo": "sophisticated-core",
+   "nombre": "Sophisticated Core",
+   "jar": "sophisticatedcore-1.20.1-1.5.50.2543.jar",
+   "lado": "both",
+   "sha1": "a83b3af76413d712a1189e678e721e004d1667c0",
+   "proyecto": 618298,
+   "archivo_cf": 10466961
+  },
+  {
+   "archivo": "sophisticated-storage",
+   "nombre": "Sophisticated Storage",
+   "jar": "sophisticatedstorage-1.20.1-1.5.32.2285.jar",
+   "lado": "both",
+   "sha1": "1e02f88c84bcf2fac4128b8c174e02b4f1c44532",
+   "proyecto": 619320,
+   "archivo_cf": 10466946
+  },
+  {
+   "archivo": "sound-culling",
+   "nombre": "Sound Culling",
+   "jar": "soundculling-2.1.0.jar",
+   "lado": "client",
+   "sha1": "3e5f4a77863e36ba138289c22b10cf09b9512596",
+   "proyecto": 1548142,
+   "archivo_cf": 9240903
+  },
+  {
+   "archivo": "sound-physics-remastered",
+   "nombre": "Sound Physics Remastered",
+   "jar": "sound-physics-remastered-forge-1.20.1-1.5.1.jar",
+   "lado": "client",
+   "sha1": "aef2c02392624f0a12475ada809366b12ac9ec52",
+   "proyecto": 535489,
+   "archivo_cf": 7032235
+  },
+  {
+   "archivo": "spark",
+   "nombre": "spark",
+   "jar": "spark-1.10.53-forge.jar",
+   "lado": "both",
+   "sha1": "231fb325368c0660954f47bfb03493f5246fa4d1",
+   "proyecto": 361579,
+   "archivo_cf": 4738952
+  },
+  {
+   "archivo": "structory",
+   "nombre": "Structory",
+   "jar": "Structory_1.20.x_v1.3.5.jar",
+   "lado": "both",
+   "sha1": "88c1d90ac79c98a50e3e4bd3a93c70431c716dd5",
+   "proyecto": 636540,
+   "archivo_cf": 5351581
+  },
+  {
+   "archivo": "tacz-addons-daffas-arsenal",
+   "nombre": "[TACZ Addons] Daffa's Arsenal",
+   "jar": "daffas_arsenal-4.0.0.jar",
+   "lado": "both",
+   "sha1": "b3edb5c8ba621c6bc4b500dc5eded4e81fc69e97",
+   "proyecto": 1254350,
+   "archivo_cf": 10430434
+  },
+  {
+   "archivo": "tacz-durability",
+   "nombre": "TACZ: Durability (Timeless and Classics Guns)",
+   "jar": "gundb-2.2.3-hotfix-1.20.1-all.jar",
+   "lado": "both",
+   "sha1": "186ca3d04c4aa21e6ccc98ad531c4debd264e375",
+   "proyecto": 1065328,
+   "archivo_cf": 10216339
+  },
+  {
+   "archivo": "tacz-lesraisins-tactical-equipements",
+   "nombre": "[TACZ] LesRaisins Tactical Equipements",
+   "jar": "lrtactical-forge-1.20.1-0.4.4.jar",
+   "lado": "both",
+   "sha1": "d70294302315d94c71b245f88d3e46b6ecab1c83",
+   "proyecto": 1273094,
+   "archivo_cf": 9522293
+  },
+  {
+   "archivo": "tenshilib",
+   "nombre": "TenshiLib (Forge/NeoForge)",
+   "jar": "tenshilib-1.20.1-1.7.6-forge.jar",
+   "lado": "both",
+   "sha1": "4a8f6ac745297430e64b50466f338c2b2aa8b101",
+   "proyecto": 312040,
+   "archivo_cf": 5240455
+  },
+  {
+   "archivo": "the-hordes",
+   "nombre": "The Hordes",
+   "jar": "The-Hordes-1.20.1-1.6.3j-all.jar",
+   "lado": "both",
+   "sha1": "1baf5218423c030337953650b2415ca34aa3933b",
+   "proyecto": 485779,
+   "archivo_cf": 10217307
+  },
+  {
+   "archivo": "the-lost-cities",
+   "nombre": "The Lost Cities",
+   "jar": "lostcities-1.20-7.5.13.jar",
+   "lado": "both",
+   "sha1": "8917f5ef03480c96918ac5992f8eaad94da09264",
+   "proyecto": 269024,
+   "archivo_cf": 10463124
+  },
+  {
+   "archivo": "timeless-and-classics-zero",
+   "nombre": "[TaCZ] Timeless and Classics Zero Guns",
+   "jar": "tacz-forge-1.20.1-1.2.0-hotfix2.jar",
+   "lado": "both",
+   "sha1": "8a92d49ebb38c53eb463a1662997e33e886c7d01",
+   "proyecto": 1028108,
+   "archivo_cf": 10115732
+  },
+  {
+   "archivo": "tree-harvester",
+   "nombre": "Tree Harvester",
+   "jar": "treeharvester-1.20.1-11.2.jar",
+   "lado": "both",
+   "sha1": "56cf504e360be75bbb866320f49375b117207c61",
+   "proyecto": 367178,
+   "archivo_cf": 10380268
+  },
+  {
+   "archivo": "ultimate-car-mod",
+   "nombre": "Ultimate Car Mod",
+   "jar": "car-forge-1.20.1-1.0.45.jar",
+   "lado": "both",
+   "sha1": "3605b62e492f1a9d00ee40aaf31ae5449b86d75f",
+   "proyecto": 267458,
+   "archivo_cf": 7141961
+  },
+  {
+   "archivo": "voidless-framework",
+   "nombre": "Voidless Framework",
+   "jar": "voidlessframework-1.3.4-forge-1.20.1.jar",
+   "lado": "both",
+   "sha1": "06e54baf0a35008deaa979f8917399654ac1320c",
+   "proyecto": 1071808,
+   "archivo_cf": 6747066
+  },
+  {
+   "archivo": "weather-storms-tornadoes",
+   "nombre": "Weather, Storms & Tornadoes",
+   "jar": "weather2-1.20.1-2.8.3.jar",
+   "lado": "both",
+   "sha1": "4ec7a372945874dd734a20fa61574f08d2b6763a",
+   "proyecto": 237746,
+   "archivo_cf": 5244118
+  },
+  {
+   "archivo": "xaeros-minimap",
+   "nombre": "Xaero's Minimap",
+   "jar": "xaerominimap-forge-1.20.1-26.6.0.jar",
+   "lado": "client",
+   "sha1": "ee73886f2f5f27bf28cffa7cc8f2b9b4540df2aa",
+   "proyecto": 263420,
+   "archivo_cf": 9067172
+  },
+  {
+   "archivo": "xaeros-world-map",
+   "nombre": "Xaero's World Map",
+   "jar": "xaeroworldmap-forge-1.20.1-1.47.0.jar",
+   "lado": "client",
+   "sha1": "6715c1d3758a3805589d82c41dc581537fe185cd",
+   "proyecto": 317780,
+   "archivo_cf": 9067273
+  }
+ ]
+}

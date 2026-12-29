@@ -1,0 +1,223 @@
+{
+ "fuentes": [
+  "pack/config/hordes-common.toml",
+  "pack/config/hordes/data/hordes/infection/*.json",
+  "pack/kubejs/server_scripts/lazaro.js"
+ ],
+ "resistencia_jugador": 0.25,
+ "etapas": 4,
+ "etapa_s": 300,
+ "menos_tiempo_por_cura": 0.05,
+ "frena": true,
+ "da_hambre": true,
+ "deja_zombi": false,
+ "contagian": [
+  {
+   "mob": "minecraft:zombie",
+   "chance": 0.75
+  },
+  {
+   "mob": "minecraft:zombie_villager",
+   "chance": 0.75
+  },
+  {
+   "mob": "minecraft:husk",
+   "chance": 0.8
+  },
+  {
+   "mob": "minecraft:drowned",
+   "chance": 0.7
+  },
+  {
+   "mob": "minecraft:zombie_horse",
+   "chance": 0.7
+  },
+  {
+   "mob": "minecraft:zombified_piglin",
+   "chance": 0.7
+  },
+  {
+   "mob": "minecraft:zoglin",
+   "chance": 0.5
+  },
+  {
+   "mob": "hordes:zombie_player",
+   "chance": 0.75
+  },
+  {
+   "mob": "hordes:husk_player",
+   "chance": 0.8
+  },
+  {
+   "mob": "hordes:drowned_player",
+   "chance": 0.7
+  }
+ ],
+ "curas": [
+  "minecraft:golden_apple",
+  "minecraft:enchanted_golden_apple",
+  "kubejs:vacina_prototipo",
+  "kubejs:cura_definitiva"
+ ],
+ "inmunidad": [
+  {
+   "item": "minecraft:enchanted_golden_apple",
+   "segundos": 150
+  },
+  {
+   "item": "kubejs:vacina_prototipo",
+   "segundos": 1200
+  },
+  {
+   "item": "kubejs:cura_definitiva",
+   "segundos": 2400
+  }
+ ],
+ "protege": [
+  {
+   "item": "minecraft:leather_boots",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:leather_leggings",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:leather_chestplate",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:leather_helmet",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:chainmail_boots",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:chainmail_leggings",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:chainmail_chestplate",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:chainmail_helmet",
+   "proteccion": 0.05,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:iron_boots",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:iron_leggings",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:iron_chestplate",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:iron_helmet",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:golden_boots",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:golden_leggings",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:golden_chestplate",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:golden_helmet",
+   "proteccion": 0.1,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:diamond_boots",
+   "proteccion": 0.15,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:diamond_leggings",
+   "proteccion": 0.15,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:diamond_chestplate",
+   "proteccion": 0.15,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:diamond_helmet",
+   "proteccion": 0.15,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:netherite_boots",
+   "proteccion": 0.2,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:netherite_leggings",
+   "proteccion": 0.2,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:netherite_chestplate",
+   "proteccion": 0.2,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:netherite_helmet",
+   "proteccion": 0.2,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:turtle_helmet",
+   "proteccion": 0.2,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:leather_horse_armor",
+   "proteccion": 0.3,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:iron_horse_armor",
+   "proteccion": 0.4,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:golden_horse_armor",
+   "proteccion": 0.4,
+   "operacion": "add_multiplied_total"
+  },
+  {
+   "item": "minecraft:diamond_horse_armor",
+   "proteccion": 0.5,
+   "operacion": "add_multiplied_total"
+  }
+ ]
+}
