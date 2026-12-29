@@ -4,6 +4,7 @@ function fmtEst(c, x, y, z) { return c.level.getBlockState(new INT_BlockPos(x, y
 intSuite('farol', c => [
   [0, () => {
     intPlataforma(c.server, 0, 200, 0, 8)
+    intLimpa(c.level, 0, 200, 0, 8)      // o que o jogador morto da suíte anterior deixou no chão
     c.server.runCommandSilent('setblock 0 200 0 apocalypse:sock_lantern')
     c.server.runCommandSilent('setblock 3 202 0 minecraft:stone')
     c.server.runCommandSilent('setblock 3 201 0 apocalypse:sock_lantern[hanging=true]')

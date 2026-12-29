@@ -7,7 +7,7 @@ intSuite('tecla', c => {
   return [
     [0, () => {
       c.igual('parede, cerca, escada e concreto não convidam', errados(['immersiveengineering:sheetmetal_colored_light_gray', 'immersiveengineering:sheetmetal_steel', 'immersiveengineering:concrete', 'minecraft:oak_fence', 'minecraft:stone_stairs',
-        'minecraft:iron_trapdoor', 'tfmg:concrete', 'apocalypse:rolling_stock', 'minecraft:stone'], false), '')
+        'minecraft:iron_trapdoor', 'tfmg:concrete', 'apocalypse:rolling_stock_46', 'minecraft:stone'], false), '')
       c.igual('o que abre ou responde continua', errados(['minecraft:chest', 'minecraft:oak_door', 'minecraft:oak_trapdoor', 'minecraft:lever', 'minecraft:crafting_table', 'minecraft:red_bed', 'minecraft:iron_door', 'immersiveengineering:crate',
         'lootr:lootr_chest', 'create:mechanical_crafter', 'mekanism:digital_miner', 'radiotowers:radio_panel', 'apocalypse:engineer_note', 'kubejs:war_drone_core', FR, CARRO, 'doomsday_decoration:vehicle_collision'], true), '')
       var R = global.REGISTRO, falta = Object.keys(R.TIPO).filter(i => mostra(i) !== true); c.igual('todo móvel que se revista aceita a tecla', falta.join(' '), '')
