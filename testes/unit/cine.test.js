@@ -93,11 +93,12 @@ describe('cine.js: quando começa e para quem', () => {
     const a = nuevo('a'); manda(a, { a: 'elige', i: 'miner' }); assert.equal(dato(a), ''); manda(a, { a: 'listo' }); pasa(1); manda(a, { a: 'elige', i: 'admin' }); assert.equal(dato(a), '')
     manda(a, { a: 'elige', i: 'miner' }); manda(a, { a: 'fim', modo: 'vista' }); manda(a, { a: 'elige', i: 'medic' }); assert.equal(dato(a), 'miner')
   })
-  test('os quatro sem classe aparecem mas não podem ser escolhidos, e a classe vai junto com os extras', () => {
+  test('os nove assentos podem ser escolhidos, e a classe vai junto com os extras', () => {
     const a = nuevo('a'), pide = []; s.c.clsClasse = p => p.clase || ''; s.c.clsEscolhe = (p, i, x) => { pide.push(i + ':' + x.join('+')); p.clase = i; return null }; manda(a, { a: 'listo' }); pasa(1)
-    for (const i of ['ex_con', 'carpenter', 'electrician', 'diner_cook']) { manda(a, { a: 'elige', i }); assert.equal(dato(a), '', i) }
     assert.equal(pide.length, 0); manda(a, { a: 'elige', i: 'athlete', x: 'lucky,camel,brawler' }); manda(a, { a: 'elige', i: 'medic', x: 'evasive,lucky' }); assert.equal(dato(a), 'athlete'); assert.deepEqual(pide, ['athlete:lucky+camel+brawler'])
-    const D = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/bus_personajes.json', 'utf8')); assert.equal(D.filter(p => p.clase).map(p => p.id).join(), s.v('CELIGE').join())
+    for (const i of s.v('CELIGE')) { const q = nuevo('q_' + i); manda(q, { a: 'listo' }); pasa(1); manda(q, { a: 'elige', i, x: 'lucky,camel,brawler' }); assert.equal(dato(q), i) }
+    const g = {}; try { vm.runInNewContext(fs.readFileSync(P + 'startup_scripts/classes.js', 'utf8'), { global: g, Math, StartupEvents: { registry() {} } }) } catch (e) {}
+    assert.deepEqual([...s.v('CELIGE')].sort(), [...g.CLASSES.CLASSES].map(c => c.id).sort())
   })
   test('mundo antigo: quem já tem classe não é perguntado de novo; quem não tem, vê o ônibus', () => {
     s.c.clsClasse = p => p.clase || ''; const a = nuevo('a', { clase: 'medic' }), b = nuevo('b', { jogado: 50000 }); for (const p of [a, b]) manda(p, { a: 'listo' }); pasa(5)
@@ -447,17 +448,14 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
       assert.ok(visto.vidrio.length > 10 && visto.vidrio.every(Boolean), escena + ': el vidrio sale opaco'); assert.ok(visto.fondo.length > 10 && !visto.fondo.some(Boolean), escena + ': el decorado sale transparente')
     }
   })
-  test('REGRESSÃO: os nove mostram o que levam mesmo sem classes.js, igual aos dados deles e sem buracos', () => {
-    const k = listo(), g = {}; k.faltan = ['kubejs:crowbar']
-    try { vm.runInNewContext(fs.readFileSync('pack/kubejs/startup_scripts/classes.js', 'utf8'), { global: g, Math, StartupEvents: { registry() {} } }) } catch (e) {}      // corta en los eventos de Forge, con las listas ya cargadas
-    const D = JSON.parse(fs.readFileSync(P + 'assets/kubejs/cine/bus_personajes.json', 'utf8')); let comunes = 0
-    k.v('CBUS').items = {}
-    D.forEach((p, i) => {
-      const c = g.CLASSES.classe(p.id); if (c) { comunes++; assert.deepEqual(p.kit, JSON.parse(JSON.stringify(c.kit)), p.id) }
+  test('REGRESSÃO: os nove mostram o que levam, sem buracos', () => {
+    const k = listo(); k.faltan = ['kubejs:crowbar']
+    k.v('CBUS').items = {}; assert.equal(k.G.CLASSES.CLASSES.length, 9)
+    k.G.CLASSES.CLASSES.forEach(p => {
       k.v('cbIr')(k.v('BUSG').ids.indexOf(p.id), k.v('cbReloj')()); k.pasa(9); k.items = []; k.pasa(.05)
       const x = k.items.map(q => q[1]); assert.ok(x.length >= 3, p.id + ' no muestra lo que lleva'); assert.ok(!k.items.some(q => q[0] == 'kubejs:crowbar')); x.forEach((v, n) => assert.equal(v - x[0], 20 * n, p.id + ' deja un hueco'))
     })
-    assert.equal(comunes, 5); assert.deepEqual(k.errores, [])
+    assert.deepEqual(k.errores, [])
   })
   test('REGRESSÃO: em 1080p a letra menor mede o mesmo nas três escalas de interface, e dá para ler', () => {
     for (const n of [2, 3, 4]) {
@@ -485,9 +483,9 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
   test('escolher manda o pedido uma vez só, termina sozinha e devolve a tela', () => {
     const k = listo(); escoge(k); k.tecla(257); responde(k); k.pasa(12); assert.equal(k.G.CINE.activa, true); k.pasa(73); assert.deepEqual(k.mandado.filter(d => d.a == 'elige').map(d => d.i), ['marksman']); assert.equal(k.mandado.filter(d => d.a == 'fim').length, 1); assert.equal(k.G.CINE.activa, false); assert.equal(k.cl.screen, null); assert.deepEqual(k.errores, [])
   })
-  test('a classe está escrita na ficha, e com os quatro sem classe o botão não faz nada', () => {
-    const k = listo(); assert.ok(k.dichos.has('Class: Marksman')); k.tecla(65); k.pasa(6); k.tecla(65); k.pasa(6); assert.equal(k.G.cbMide().a, 7); assert.ok(k.dichos.has('Not available yet')); k.tecla(257); k.pasa(1)
-    assert.equal(k.G.cbMide().panel, false); assert.equal(k.G.cbMide().elige, null); assert.ok(!k.mandado.some(d => d.a == 'elige')); k.tecla(68); k.pasa(8); k.tecla(68); k.pasa(14); assert.equal(k.G.cbMide().a, 0); escoge(k); k.pasa(1); assert.deepEqual(k.mandado.filter(d => d.a == 'elige').map(d => d.i), ['marksman'])
+  test('a classe está escrita na ficha, sem ofício, e o assento que antes não tinha classe também se escolhe', () => {
+    const k = listo(); assert.ok(k.dichos.has('Class: Marksman')); k.tecla(65); k.pasa(6); k.tecla(65); k.pasa(6); const id = k.v('BUSG').ids[k.G.cbMide().a], c = k.G.CLASSES.classe(id); assert.equal(k.G.cbMide().a, 7); assert.ok(k.dichos.has('Class: ' + c.nome))
+    assert.ok(![...k.dichos].some(x => /trade|Learns faster|picked yet|available/i.test(x))); escoge(k); k.pasa(1); assert.deepEqual(k.mandado.filter(d => d.a == 'elige').map(d => d.i), [id])
   })
   // ---------- os 3 pontos, dentro do ônibus ----------
   test('escolhida a pessoa, os 15 extras aparecem com o aspecto da passagem, e só desce com os 3 pontos gastos e a resposta do servidor', () => {
@@ -525,7 +523,7 @@ describe('o ônibus com o código real do cliente e um Minecraft simulado', () =
     const js = fs.readFileSync(P + 'client_scripts/classes.js', 'utf8'); assert.ok(!/setScreen\(CC|ModularUIGuiContainer|ccPasso|ccAbreEscolha/.test(js), 'a tela antiga voltou'); for (const n of [1, 2]) assert.ok(!fs.existsSync(P + 'assets/kubejs/textures/gui/classes_fundo_' + n + '.png'))
   })
   test('manual: só passa pelas cinco classes, voltam os pontos comprados, não obriga a gastá-los e pede uma vez só', () => {
-    const k = conManual(), vistos = []; for (let i = 0; i < 5; i++) { vistos.push(k.v('BUSG').ids[k.G.cbMide().a]); k.tecla(68); k.pasa(.1) } assert.deepEqual([...vistos].sort(), ['athlete', 'marksman', 'medic', 'miner', 'scavenger']); assert.equal(k.G.cbMide().a, k.v('BUSG').ids.indexOf('miner')); k.tecla(65); k.pasa(.1); assert.ok(k.v('cbPuede')(k.v('BUSG').ids[k.G.cbMide().a]))
+    const k = conManual(), vistos = []; for (let i = 0; i < 9; i++) { vistos.push(k.v('BUSG').ids[k.G.cbMide().a]); k.tecla(68); k.pasa(.1) } assert.deepEqual([...vistos].sort(), [...k.v('BUSG').ids].filter(i => k.G.CLASSES.classe(i)).sort()); assert.equal(new Set(vistos).size, 9); assert.equal(k.G.cbMide().a, k.v('BUSG').ids.indexOf('miner'))
     while (k.v('BUSG').ids[k.G.cbMide().a] != 'medic') { k.tecla(68); k.pasa(.1) }
     k.tecla(257); k.pasa(.1); assert.ok(k.dichos.has('Points left: 2 of 5') && k.dichos.has('Confirm') && k.dichos.has('Uses 1 Retraining Manual. You can retrain again after 3 in-game days.')); assert.equal(k.pide().length, 0)
     marca(k, ['lucky']); k.tecla(257); k.tecla(257); k.pasa(1); assert.deepEqual(k.pide().map(q => [q.classe, q.extras]), [['medic', 'critical_eye']]); assert.equal(k.G.CINE.activa, true, 'espera a resposta')

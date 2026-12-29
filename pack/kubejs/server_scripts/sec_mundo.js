@@ -40,7 +40,7 @@ SC.camas = (server, c, n) => {
     if (!libre(c.x + x, y, c.z + z) || !libre(c.x + x, y, c.z + z + 1) || !libre(c.x + x + 1, y, c.z + z) || !libre(c.x + x + 1, y, c.z + z + 1)) continue
     if (lv.canSeeSky(new PS_Pos(c.x + x, y + 1, c.z + z))) continue
     pon(c.x + x, y, c.z + z, 'minecraft:gray_bed[part=foot,facing=south]'); pon(c.x + x, y, c.z + z + 1, 'minecraft:gray_bed[part=head,facing=south]')
-    hechas.push([c.x + x, y, c.z + z]); if (!luz) { luz = true; pon(c.x + x + 1, y, c.z + z + 1, 'immersiveengineering:lantern') }
+    hechas.push([c.x + x, y, c.z + z]); if (!luz) { luz = true; pon(c.x + x + 1, y, c.z + z + (x == -1 && z == -1 ? 0 : 1), 'immersiveengineering:lantern') }          // nunca en el punto donde van a vivir
   }
   return hechas
 }

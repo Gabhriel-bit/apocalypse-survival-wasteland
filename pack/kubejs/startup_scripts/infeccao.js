@@ -24,7 +24,7 @@ const INF_CAIXA = {
 // camada de cima da skin: canto do UV (as mesmas medidas do membro)
 const INF_CAMADA = { head: [32, 0], body: [16, 32], right_arm: [40, 32], left_arm: [48, 48], right_leg: [0, 32], left_leg: [0, 48] }
 
-var INF = { vivos: {}, qtd: 0, j: null, kits: {}, skins: {}, texturas: [], tick: 0, borda: 0, hora: 0, dentro: false, erros: {} }
+var INF = { vivos: {}, qtd: 0, j: null, kits: {}, skins: {}, texturas: [], tick: 0, borda: 0, hora: 0, dentro: false, erros: {}, esp: { j: null, dado: null, dono: null, posta: null, real: null } }
 
 function infErro(onde, e) {
   if (INF.erros[onde]) return
@@ -374,6 +374,74 @@ function infBorda(event) {
   J.RS.enableDepthTest()
 }
 
+// ------------------------------------------------------------------ espirais do efeito em primeira pessoa
+// O jogo solta espirais da cor dos efeitos em volta de quem os tem. Em primeira pessoa elas nascem na frente da câmera e tapam a
+// vista. A cor é um dado sincronizado do jogador (0 = sem espiral): aqui, só neste cliente e só em primeira pessoa, ela fica
+// sem a parte da infecção. Os outros efeitos seguem com a cor deles, e em terceira pessoa ou para os outros jogadores nada muda.
+const INF_EFEITO = 'effect.hordes.infected'
+
+function infEspClasses() {
+  if (INF.esp.j) return INF.esp.j
+  INF.esp.j = {
+    mc: Java.loadClass('net.minecraft.client.Minecraft').getInstance(),
+    Lista: Java.loadClass('java.util.ArrayList'),
+    Inteiro: Java.loadClass('java.lang.Integer'),
+    Dado: Java.loadClass('net.minecraft.network.syncher.EntityDataAccessor'),
+    Tipos: Java.loadClass('net.minecraft.network.syncher.EntityDataSerializers')
+  }
+  return INF.esp.j
+}
+
+// A cor das espirais, com a conta do próprio jogo: média dos efeitos visíveis, cada um valendo o seu nível; 0 = nenhuma.
+// PotionUtils.getColor não serve: existe para item, poção e lista, e o KubeJS recusa a chamada por não saber escolher
+function infCorDe(efeitos) {
+  var it = efeitos.iterator(), r = 0, g = 0, b = 0, n = 0
+  while (it.hasNext()) {
+    var e = it.next()
+    if (!e.isVisible()) continue
+    var c = Number(e.getEffect().getColor()), k = Number(e.getAmplifier()) + 1
+    r += k * (c >> 16 & 255); g += k * (c >> 8 & 255); b += k * (c & 255); n += k
+  }
+  return n == 0 ? 0 : Math.floor(r / n) << 16 | Math.floor(g / n) << 8 | Math.floor(b / n)
+}
+
+// a mesma cor, com folga de 1 por canal: o servidor soma os efeitos em outra ordem e pode arredondar diferente
+function infMesmaCor(a, b) {
+  return Math.abs((a >> 16 & 255) - (b >> 16 & 255)) <= 1 && Math.abs((a >> 8 & 255) - (b >> 8 & 255)) <= 1 && Math.abs((a & 255) - (b & 255)) <= 1
+}
+
+// o dado da cor é privado no jogo: acha-se pelo valor, uma vez por sessão. null enquanto a cor não chega do servidor
+function infDadoDaCor(J, dados, cor) {
+  var l = dados.getNonDefaultValues()
+  if (l == null) return null
+  for (var i = 0; i < l.size(); i++) {
+    var d = l.get(i)
+    // typeof de um Integer do Java é 'object' no Rhino: o tipo se vê pelo serializador
+    if (d.serializer() == J.Tipos.INT && infMesmaCor(Number(d.value()), cor)) return new J.Dado(d.id(), d.serializer())
+  }
+  return null
+}
+
+function infEspirais(J) {
+  var E = INF.esp, p = J.mc.player
+  if (p == null || !p.hasEffect('hordes:infected')) { E.dono = null; return }
+  var primeira = J.mc.options.getCameraType().isFirstPerson() && J.mc.getCameraEntity() == p
+  if (E.dono != p) { E.dono = p; E.posta = null; E.real = null }
+  if (!primeira && E.posta == null) return
+  var dados = p.getEntityData(), outros = new J.Lista(), it = p.getActiveEffects().iterator(), e
+  while (it.hasNext()) { e = it.next(); if (String(e.getDescriptionId()) != INF_EFEITO) outros.add(e) }
+  if (E.dado == null) E.dado = infDadoDaCor(J, dados, infCorDe(p.getActiveEffects()))
+  if (E.dado == null) return
+  var agora = dados.get(E.dado)
+  if (E.posta == null || Number(agora) != E.posta) E.real = agora        // veio do servidor
+  // Integer.valueOf: um número solto do Rhino chegaria como Double, e o jogo fecharia ao ler o dado.
+  // Vai como texto: com um número o KubeJS escolhe a versão de texto e manda "0.0", que não é inteiro
+  var sem = infCorDe(outros)
+  var quer = primeira ? J.Inteiro.valueOf(String(sem)) : E.real
+  E.posta = primeira ? sem : null
+  if (Number(agora) != Number(quer)) dados.set(E.dado, quer)
+}
+
 function infTick() {
   if (INF.qtd == 0 || INF.erros.tick) return
   INF.tick++
@@ -404,6 +472,8 @@ if (Platform.isClientEnvironment()) {
     try { infBorda(event) } catch (e) { infErro('borda', e) }
   })
   ForgeEvents.onEvent('net.minecraftforge.event.TickEvent$ClientTickEvent', event => {
+    // no começo do tick, antes de o jogo soltar as espirais. Não espera a lista do servidor, que chega até 5 ticks depois
+    if (String(event.phase) == 'START' && !INF.erros.espirais) { try { infEspirais(infEspClasses()) } catch (e) { infErro('espirais', e) } }
     if (INF.qtd == 0 || String(event.phase) != 'END') return
     try { infTick() } catch (e) { infErro('tick', e) }
   })

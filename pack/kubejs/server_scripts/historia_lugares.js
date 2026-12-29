@@ -35,7 +35,7 @@ var HL = global.HIST
   { id: 'june', figura: 1, nombre: 'June Pask', esta: [{ lugar: 'parada', en: [35, 3, 24], si: { no: { dia: 1 } } }, { lugar: 'parada', en: [15, 2, 14], si: { mundo: 'a10_firma' } }] },
   { id: 'odell', figura: 2, nombre: 'Odell Pruitt', muere: true, esta: [{ lugar: 'muro', puesto: 0, si: [{ dato: 'muro', es: 'si' }, { vivo: 'odell' }] }, { lugar: 'parada', en: [25, 2, 33], si: { vivo: 'odell' } }] },
   { id: 'toby', figura: 3, nombre: 'Toby Pruitt', esta: [{ lugar: 'muro', puesto: 0, si: [{ dato: 'muro', es: 'si' }, { no: { vivo: 'odell' } }] }, { lugar: 'parada', en: [10, 2, 12] }] },
-  { id: 'nadine', figura: 4, nombre: 'Nadine Haddad', esta: [{ lugar: 'parada', en: [30, 2, 41], si: { mundo: 'a8_manana' } }, { lugar: 'escuela' }] },
+  { id: 'nadine', figura: 4, nombre: 'Nadine Haddad', esta: [{ lugar: 'parada', en: [30, 2, 41], si: { mundo: 'a8_manana' } }, { lugar: 'escuela', en: [41, 2, 5] }] },
   { id: 'farrow', figura: 5, nombre: 'Imelda Farrow', esta: [{ lugar: 'escuela', busca: ['doomsday_decoration:mat', 'doomsday_decoration:blackboard'] }] },
   { id: 'kovalik', figura: 6, nombre: 'Stan Kovalik', esta: [{ lugar: 'parada', en: [29, 2, 32], si: { dato: 'horno', es: 'no' } }, { lugar: 'aceria' }] },
   { id: 'pickering', figura: 7, nombre: 'Hal Pickering', esta: [{ lugar: 'museo', en: [18, 3, 15] }] },

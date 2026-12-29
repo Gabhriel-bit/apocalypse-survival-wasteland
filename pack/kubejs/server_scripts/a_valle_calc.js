@@ -15,14 +15,45 @@ function vlSuave(a, nx, nz, r) {
   return c
 }
 // cola de tareas: una tarea devuelve false si le falta; 'luego' mete tareas justo después de la actual
+// Una tarea puede quedar a medias: cuando se acaba el tiempo del tick, quien mira el mundo tira VL_PAUSA (vdRespira) y la tarea entera se repite en el próximo. Lo que ya miró está anotado y no cuesta.
+// Por eso una tarea escribe solo al final, después de la última mirada; lo que escribe antes va dentro de vlUna, que en la repetición no se hace otra vez y devuelve lo mismo.
+var VL_PAUSA = { pausa: 1 }, VL_U = null
+function vlUna(f) {
+  var p = VL_U, n; if (!p) return f({})
+  n = p.h[p.i] || (p.h[p.i] = { h: [], i: 0, ok: false }); p.i++; if (n.ok) return n.r
+  n.i = 0; VL_U = n; try { n.r = f(n) } finally { VL_U = p } n.ok = true; n.h = null; return n.r
+}
 function vlCola() {
-  var q = [], va = 0, c = { va: () => va, luego: l => { q = l.concat(q) }, quedan: () => q.length, paso: () => { if (!q.length) return false; var f = q.shift(); if (f() === false) q.unshift(f); return true } }
+  var q = [], va = 0, u = null, c = { va: () => va, luego: l => { q = l.concat(q) }, quedan: () => q.length, medio: () => u !== null }
+  c.paso = () => {
+    if (!q.length) return false
+    var f = q[0], antes = q, de = VL_U, r; q = q.slice(1); u = u || { h: [] }; u.i = 0; VL_U = u
+    try { r = f(); u = null } catch (e) { if (e !== VL_PAUSA) { u = null; throw e } q = antes; return true } finally { VL_U = de }
+    if (r === false) q = [f].concat(q)
+    return true
+  }
   // para lo que suma pero no es imprescindible: si algo falla se avisa y se sigue sin eso. Cuida también las tareas que esa tarea agregue
-  c.cuida = (que, f) => () => { var de = c.luego, r; c.luego = l => { de(l.map(q => c.cuida(que, q))) }; try { r = f() } catch (e) { r = true; console.error('[Apocalypse] valle: ' + que + ' falló y se saltea. ' + e) } finally { c.luego = de } return r }
+  c.cuida = (que, f) => () => { var de = c.luego, r; c.luego = l => { de(l.map(q => c.cuida(que, q))) }; try { r = f() } catch (e) { if (e === VL_PAUSA) throw e; r = true; console.error('[Apocalypse] valle: ' + que + ' falló y se saltea. ' + e) } finally { c.luego = de } return r }
   c.partes = (n, trozo, f, fin) => { var i = 0; return () => { var h = Math.min(n, i + trozo); for (; i < h; i++) f(i); va = n ? i / n : 1; if (i < n) return false; if (fin) fin(); return true } }
   return c
 }
 // el papel, los carteles y las visitas cuentan solo los lugares donde hay algo construido: un edificio fijo, una pieza de Larkin o uno del propio mundo
+// El camino que pasa por (x, z) más o menos de oeste a este se endereza sobre la línea zn entre x0 y x1, con 40 bloques para llegar y 40 para volver a la suya.
+// Devuelve [línea nueva, las cuatro puntas], o null si ahí da vueltas, termina o tendría que torcerse demasiado
+function vlArrima(p, x, z, x0, x1, zn) {
+  var A = x0 - 48, B = x1 + 48, i, k, a, b, l, en = (u, v, X) => Math.round(u[1] + (v[1] - u[1]) * (X - u[0]) / (v[0] - u[0]))
+  for (i = 1; i < p.length; i++) if (p[i][0] != p[i - 1][0] && (p[i][0] - x) * (p[i - 1][0] - x) <= 0 && Math.abs(en(p[i - 1], p[i], x) - z) <= 2) break
+  if (i >= p.length) return null
+  k = p[i][0] > p[i - 1][0] ? 1 : -1; a = i - 1; b = i
+  while (a >= 0 && p[a][0] > A && p[a][0] < B) a--
+  while (b < p.length && p[b][0] > A && p[b][0] < B) b++
+  if (a < 0 || b >= p.length) return null
+  for (i = a + 1; i <= b; i++) if ((p[i][0] - p[i - 1][0]) * k <= 0) return null
+  l = [[A, k > 0 ? en(p[a], p[a + 1], A) : en(p[b - 1], p[b], A)], [x0 - 8, zn], [x1 + 8, zn], [B, k > 0 ? en(p[b - 1], p[b], B) : en(p[a], p[a + 1], B)]]
+  if (Math.abs(l[0][1] - zn) > 24 || Math.abs(l[3][1] - zn) > 24) return null
+  if (k < 0) l.reverse()
+  return [p.slice(0, a + 1).concat(l, p.slice(b)), l]
+}
 function vlHay(l) { return !!(l.f || l.p || l.real) }
 // lo mismo que vlSuave, de a unas filas
 function vlSuaveP(C, a, nx, nz, r, fin) {
@@ -306,6 +337,47 @@ function vlSobreP(C, P, cam, g, fin) {
     if (me >= 0) { for (k = 0; k < 2 * n; k++) { i = me + (k & 1 ? -1 : 1) * ((k + 1) >> 1); if (i > 1 && i < n - 2 && vlDist(p[i], p[me]) < 300 && campo(p[i])) break } if (k < 2 * n && con.length < 6 && con.every(c => vlDist(c, p[i]) > 400)) { u = rumbo(p, i); con.push([Math.round(p[i][0]), Math.round(p[i][1]), u[0], u[1]]) } }
     for (i = 0; i <= n; i++) { d = i < n && g.agua[vlIndice(g, p[i][0], p[i][1])]; if (d && mojado < 0) mojado = i; if (!d && mojado >= 0) { k = (mojado + i - 1) >> 1; if (vlDist(p[mojado], p[Math.max(mojado, i - 1)]) > 40 && pte.every(c => vlDist(c, p[k]) > 90)) pte.push([Math.round(p[k][0]), Math.round(p[k][1]), Math.round(vlDist(p[mojado], p[i - 1]))]); mojado = -1 } }
     })])
-  }).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
+  }).concat([() => {
+    // siempre hay un puesto 3, que tiene su papel (notas_lugares.js): si el agua o las ciudades dejaron menos de tres cruces, se completan en el campo, lo más al medio posible de una ruta 9
+    ;[400, 150].forEach(lejos => cam.filter(q => q.t == 0).forEach(q => {
+      // declaradas antes del for: en el Rhino del pack, el valor de una variable del encabezado no ve las otras del mismo encabezado
+      var p = q.p, n = p.length, j, i, u; for (j = 0, i = 0; j < n - 6 && con.length < 3; j++) {
+        i = (n >> 1) + (j & 1 ? -1 : 1) * ((j + 1) >> 1); if (i < 3 || i > n - 4 || !campo(p[i]) || con.some(c => vlDist(c, p[i]) < lejos) || sen.some(c => vlDist(c, p[i]) < 60) || pte.some(c => vlDist(c, p[i]) < c[2] / 2 + 40)) continue
+        u = rumbo(p, i); con.push([Math.round(p[i][0]), Math.round(p[i][1]), u[0], u[1]])
+      }
+    }))
+  }]).concat([() => { fin({ cordon: co, evac: ev, punta: pu, controles: con, senales: sen, puentes: pte }) }]))
 }
-if (typeof module !== 'undefined') module.exports = { vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }
+// Un puente cortado por mundo: [x, z, largo, 1], o null. Nunca en la ruta 9 ni al lado de ella: primero en un camino de tierra y, si no hay, en uno estatal. El más cercano a Larkin que no esté pegado a un pueblo ni a un puesto, para que alguien lo encuentre.
+// libre(x, z): si ahí no hay ciudad, autopista ni puente de Lost Cities, que lo taparían. Es caro, así que se pregunta al final y del cruce más cercano al más lejano; en cada uno, del medio hacia las orillas
+// El largo va del último punto seco del camino al primero del otro lado (uno cada 32 bloques), así que el río es más angosto que eso: libre también mira que haya agua de verdad
+var VL_CORTE = { MAX: 480, PUEBLO: 500, RUTA9: 120, ORILLA: 20, PASO: 8 }
+function vlCorte(cam, P, so, g, libre) {
+  var ciudades = Object.keys(P).map(k => P[k]).filter(c => c && c.length == 2 && !c[0].length), nueve = cam.filter(c => c.t == 0), me = null
+  var cerca9 = p => nueve.some(c => { for (var i = 1; i < c.p.length; i++) if (vlDist(c.p[i], p) < VL_CORTE.RUTA9) return true; return false })
+  ;[2, 1].forEach(t => {
+    var cr = []; if (me) return
+    cam.filter(c => c.t == t).forEach(c => {
+      for (var p = c.p, i = 0, de = -1, k, L, d; i <= p.length; i++) {
+        if (i < p.length && g.agua[vlIndice(g, p[i][0], p[i][1])]) { if (de < 0) de = i; continue }
+        if (de < 0) continue
+        k = i - 1; L = vlDist(p[de], p[k]); d = de; de = -1; if (d == 0 || i == p.length || L > VL_CORTE.MAX) continue
+        cr.push([vlDist(p[(d + k) >> 1], P.haven), p, d - 1, k + 1])
+      }
+    })
+    cr.sort((a, b) => a[0] - b[0]).some(c => {
+      var p = c[1], l = [], S = 0, i, j, n, m, a, k
+      for (i = c[2]; i < c[3]; i++) { a = vlDist(p[i], p[i + 1]); for (; S < a; S += VL_CORTE.PASO) l.push([p[i][0] + (p[i + 1][0] - p[i][0]) * S / a, p[i][1] + (p[i + 1][1] - p[i][1]) * S / a]); S -= a }
+      l.push(p[c[3]]); n = l.length >> 1; k = l.length - 1
+      for (j = 0; j <= k * 2; j++) {
+        i = n + (j & 1 ? -1 : 1) * ((j + 1) >> 1); if (i < 0 || i > k) continue
+        m = l[i]; if (j && Math.min(vlDist(m, l[0]), vlDist(m, l[k])) < VL_CORTE.ORILLA) continue
+        if (!libre && !g.agua[vlIndice(g, m[0], m[1])] || ciudades.some(q => vlDist(q, m) < VL_CORTE.PUEBLO) || (so.controles || []).some(q => vlDist(q, m) < 150) || cerca9(m) || libre && !libre(m[0], m[1])) continue
+        me = [Math.round(m[0]), Math.round(m[1]), Math.min(260, Math.round(vlDist(l[0], l[k]))), 1]; return true
+      }
+      return false
+    })
+  })
+  return me
+}
+if (typeof module !== 'undefined') module.exports = { vlCorte: vlCorte, vlSobre: vlSobre, vlSobreP: vlSobreP, vlTodo: vlTodo, vlHaz: vlHaz, vlSuave: vlSuave, vlSuaveP: vlSuaveP, vlCola: vlCola, vlDist: vlDist, vlIndice: vlIndice }

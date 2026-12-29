@@ -17,7 +17,7 @@ intSuite('techo_larkin', c => [
   }],
   [120, () => { var v = PS.vivos.marisol; c.ok('sin muertos, baja', v && Number(v.e.y) < IPY + 0.6, v ? v.e.y : 'sin cuerpo'); iteElige(c, 'marisol', 0); c.igual('da un paquete de Create', intConta(c.v.a, 'create:cardboard_package_10x8'), 1); c.ok('sigue al jugador', !!PS.dato(c.server, 'marisol').sigue) }],
   [30, () => { c.ok('el encuentro cierra', EN.a == null); intLeva(c.v.a, IPX + 26, IPY, IPZ + 20) }],
-  [500, () => { var q = PS.dato(c.server, 'marisol'); c.ok('vive en Larkin', !!q.hogar && q.pueblo == 'larkin', JSON.stringify(q)); c.igual('un solo paquete', intConta(c.v.a, 'create:cardboard_package_10x8'), 1); c.ok('Marisol no vuelve a quedar en un techo', EN.quedan(c.server, iteRoof()).every(v => v.id != 'marisol')) }],
+  [500, () => { var v, q = PS.dato(c.server, 'marisol'); v = PS.vivos.marisol; c.ok('vive en Larkin', !!q.hogar && q.pueblo == 'larkin', (v ? 'en ' + [v.e.x, v.e.y, v.e.z].map(n => Number(n).toFixed(1)).join(',') + ' a ' + Math.round(Math.sqrt(Number(v.e.distanceToEntitySqr(c.v.a)))) + ' del jugador, pose ' + ipPose('marisol') + (v.e.isRemoved() ? ', removida' : '') + ' ' : 'sin cuerpo ') + JSON.stringify(q)); c.igual('un solo paquete', intConta(c.v.a, 'create:cardboard_package_10x8'), 1); c.ok('Marisol no vuelve a quedar en un techo', EN.quedan(c.server, iteRoof()).every(v => v.id != 'marisol')) }],
   [0, () => { intDia(c.server, 5, 3000); c.ok('ni pasa otro igual antes de nueve días', EN.elige(c.server, c.v.a) == null); intDia(c.server, 13, 3000); c.ok('después, sí, con otra persona', EN.elige(c.server, c.v.a) != null); iteFin(c, ['itea']) }]
 ])
 intSuite('techo_solo', c => [
@@ -33,8 +33,8 @@ intSuite('techo_solo', c => [
 intSuite('techo_nadie', c => [
   [0, () => { itePrepara(c, 'ited'); EN.arranca(c.server, c.v.a, iteRoof(), 'pete') }],
   [60, () => { EN.a.grito -= 5000 }],
-  [40, () => { c.ok('si nadie hace nada, salta', EN.a && EN.a.salto === true); var v = PS.vivos.pete; if (v) { v.e.setInvulnerable(false); v.e.attack(c.v.a.damageSources().generic(), 90) } }],
-  [50, () => { c.ok('puede morir de verdad', !!PS.dato(c.server, 'pete').m); c.ok('y el encuentro cierra', EN.a == null); iteFin(c, ['ited']) }],
+  [40, () => { c.ok('si nadie hace nada, salta', EN.a && EN.a.salto === true); c.v.golpe = ipMata(c, 'pete', c.v.a) }],
+  [50, () => { c.ok('puede morir de verdad', !!PS.dato(c.server, 'pete').m, c.v.golpe); c.ok('y el encuentro cierra', EN.a == null); iteFin(c, ['ited']) }],
   [10, () => { itePrepara(c, 'itee'); EN.arranca(c.server, c.v.a, iteRoof(), 'marisol') }],
   [60, () => { intLeva(c.v.a, IPX + 600, IPY + 20, IPZ); EN.a.solo = 46 }],
   [60, () => { c.ok('si el jugador se va, termina solo', EN.a == null); c.ok('y ella sigue viva', !PS.dato(c.server, 'marisol').m && !PS.dato(c.server, 'marisol').quieta); iteFin(c, ['itee']) }],

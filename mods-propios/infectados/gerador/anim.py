@@ -92,3 +92,5 @@ import marcha as _m
 CLIPS.update(_m.CLIPS)
 import caidas as _c
 CLIPS.update(_c.para_anim())
+import agarre as _a
+CLIPS.update(_a.para_anim())

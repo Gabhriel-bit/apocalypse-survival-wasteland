@@ -6,14 +6,14 @@
 // 'Uno ' + n + ' dos' queda como "Uno %1$s dos". Un texto con singular y plural da dos claves. La clave sale de las primeras palabras: si el ingles cambia mucho, cambia la clave y se nota.
 const fs = require('fs'), path = require('path'), acorn = require('internal/deps/acorn/acorn/dist/acorn')
 const COLOR = 'of black darkBlue darkGreen darkAqua darkRed darkPurple gold gray darkGray blue green aqua red lightPurple yellow white string literal'.split(' ')
-const NO = /receita|projetos\.js|zz_|selftest|unific|tiers_armas|idiomas\.js|^textos|ambientacao\.js|^valle_|^a_(valle|mapa|lugares)|_datos\.js|^zonas_sonido/, PALABRA = /[A-Za-z][a-z]{2,}/, TECNICO = /^(\[|execute |playsound |particle |scoreboard |gamerule |title |effect |dbg |ambience_mini|erro|minecraft:|kubejs:|[a-z_0-9]+:[a-z_0-9\/]+$)/
+const NO = /receita|projetos\.js|zz_|selftest|unific|tiers_armas|idiomas\.js|^textos|ambientacao\.js|^valle_|^a_(valle|mapa|lugares)|_datos\.js|^zonas_sonido|^personas_(mente|cuerpo|quince|vidas)/, PALABRA = /[A-Za-z][a-z]{2,}/, TECNICO = /^(\[|execute |playsound |particle |scoreboard |gamerule |title |effect |dbg |ambience_mini|erro|minecraft:|kubejs:|[a-z_0-9]+:[a-z_0-9\/]+$)/
 const PARTE = [[/_jei\.js$/, 'jei'], [/classes/, 'clases'], [/estatisticas/, 'estadisticas'], [/torre_monitoramento/, 'torre'], [/ammo_refill/, 'recarga'], [/hud|senses/, 'hud'], [/_itens\.js$|amuleto|armas_eventos|ammo_matrix\.js/, 'objetos'], [/./, 'avisos']]
 // palabras que en el pack solo aparecen en textos internos en portugues o español
 const OTRA = /\b(das|dos|de|los|las|una|uma|em|con|sem|para|fora|zona|vermelha|negra|areia|cascalho|fundo|profundo|mundo|respuesta|hilo|perfil|plano|valle|nacer|rueda|toca)\b/i
 // textos cortos o armados de a pedazos que ninguna regla general distingue de un dato interno
 const SUELTOS = { 'server_scripts/lazaro.js': ['The pustules shield Patient Zero. Kill the %1$s glowing pustules!', 'Patient Zero flies into a rage. Every hit infects you!', '%1$s died'],
   'server_scripts/drone_wither.js': ['Blocks of Steel %1$s/4', 'Encased Fans %1$s/4'], 'startup_scripts/cinturon.js': ['DAY %1$s', 'TONIGHT', 'HORDE-%1$s'],
-  'client_scripts/classes.js': ['%1$s free'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE', 'No FE', ' §8· saves %1$s%%'],
+  'client_scripts/classes.js': ['%1$s free', '1 free', '1 point', '%1$s points'], 'client_scripts/estatisticas.js': ['details'], 'server_scripts/torre_monitoramento.js': ['● NO POWER', '● OFF', '● IN COMBAT', '● ACTIVE', 'No FE', ' §8· saves %1$s%%'],
   'startup_scripts/torre_monitoramento.js': ['AI: §f%1$s', 'AI: §8locked', 'RS: §f%1$s', '%1$s: On', 'north', 'east', 'south', 'west'],
   'server_scripts/classes.js': ['%1$s day', '%1$s days', '%1$s hour', '%1$s hours', '%1$s day and %2$s hour', '%1$s day and %2$s hours', '%1$s days and %2$s hour', '%1$s days and %2$s hours'] }
 // lo que se queda en inglés a propósito: nombres de personas y lugares, y mensajes que solo ve quien arma la historia o el operador

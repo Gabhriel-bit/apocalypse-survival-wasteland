@@ -1,12 +1,15 @@
 // priority: 24
 // R1 · Smoke Off Route 9: lo que pasa en el mundo. Los pasos y los textos están en historia_sec_smoke.js.
 var SMOKE_HASTA = 28
+// se fueron: la historia lo sabe y cierra lo que quedó abierto. Vale también para un mundo de antes, donde ya no estaban
+function smokeIda(s) { var m = global.HIST.mundo(hwCtxMundo(s)); if (m.d.smoke_ida) return; m.d.smoke_ida = 1; hwGuarda(s, 'm', JSON.stringify(m)) }
 if (global.HIST) {
   // el humo: solo partículas, sin tocar la casa. Se ve de lejos porque es del tipo de las fogatas de señal
   SC.tick.smoke = (s, n) => {
     if (typeof VD != 'undefined' && !VD.r && !PS.finge) return
     var q = PS.dato(s, 'ruth'), k = PS.dato(s, 'caleb'), dia = PS.dia(s), h = PS.hora(s), l = global.histLugar(s, 'smoke_casa'), lv = s.overworld(), listo = !!q.hogar || SC.mundo(s, 'smoke_fix'), lark
-    if (!l || q.ida) return
+    if (q.ida) { smokeIda(s); return }
+    if (!l) return
     if (dia >= SMOKE_HASTA && !SC.mundo(s, 'smoke_ruth') && !q.m) { q.ida = 1; q.m = dia + 1; q.por = 'se fueron'; k.m = dia + 1; PS.quita(s, 'ruth'); PS.quita(s, 'caleb'); PS.guarda(s); return }      // nadie vino: se fueron con otro. Sin castigo y sin aviso
     if (!listo && !q.m && !q.sigue && h < 12500) s.players.forEach(p => {
       if (String(p.level.dimension) != 'minecraft:overworld') return

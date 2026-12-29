@@ -35,6 +35,13 @@ test('TS traduce exacto, con molde, anidado y deja lo desconocido', () => {
   const g = juego({ 'Attack Damage': 'a', '+15%% reload speed': 'b', '%1$s: On': 'c', 'Zombies': 'd' }, { a: 'Daño', b: '+15%% al recargar', c: '%1$s: activado', d: 'Zombis' })
   assert.strictEqual(g.TS('§6Attack Damage'), '§6Daño'); assert.strictEqual(g.TS('+15% reload speed'), '+15% al recargar'); assert.strictEqual(g.TS('§aZombies: On'), '§aZombis: activado'); assert.strictEqual(g.TS('Glock 17'), 'Glock 17'); assert.strictEqual(g.TS(12), '12')
 })
+test('los puntos de la clase salen en singular y plural en los tres idiomas', () => {
+  const T = {}; vm.runInNewContext(fs.readFileSync(path.join(PACK, 'startup_scripts/textos_claves.js'), 'utf8'), { global: T })
+  const dice = l => { const g = juego(T.TXT_CLAVES, JSON.parse(fs.readFileSync(path.join(PACK, 'assets/apocalypse/lang/' + l + '.json'), 'utf8'))); return ['§7Cost: 1 point', '§eClick + twice to spend 2 points.', '1 free', '0 free'].map(t => g.TS(t)) }
+  assert.deepStrictEqual(dice('en_us'), ['§7Cost: 1 point', '§eClick + twice to spend 2 points.', '1 free', '0 free'])
+  assert.deepStrictEqual(dice('es_es'), ['§7Costo: 1 punto', '§eHaz clic dos veces en + para gastar 2 puntos.', '1 libre', '0 libres'])
+  assert.deepStrictEqual(dice('pt_br'), ['§7Custo: 1 ponto', '§eClique duas vezes no + para gastar 2 pontos.', '1 livre', '0 livres'])
+})
 test('ningun texto con porcentaje o con valores sale como Format error, en ningun idioma', () => {
   const T = {}, D = path.join(PACK, 'assets/apocalypse/lang'); let n = 0
   vm.runInNewContext(fs.readFileSync(path.join(PACK, 'startup_scripts/textos_claves.js'), 'utf8'), { global: T })

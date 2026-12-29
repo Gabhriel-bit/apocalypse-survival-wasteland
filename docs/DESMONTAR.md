@@ -28,7 +28,7 @@
 | Sofá, cama | Tesoura | 7 a 9 s | Tecido, molas, tábua | Gravetos |
 | Maca, arquivo, estante de metal, carteira | Chave de fenda ou pé de cabra | 5 a 7 s | Pregos; às vezes uma chapa | Pregos |
 | Geladeira, fogão, lavadora, servidor | Chave de fenda ou chave inglesa | 8 a 10 s | Chapa e fio; às vezes uma peça | Pregos |
-| Gerador, carro abandonado | Chave inglesa, chave de fenda ou pé de cabra | 14 a 16 s | Chapas, fio, vidro ou borracha | Pregos |
+| Gerador, carro abandonado | Chave inglesa; no gerador também chave de fenda, no carro também pé de cabra | 14 a 16 s | Chapas, fio, vidro ou borracha | Pregos |
 | Louça de banheiro | Martelo | 4 s | Tijolo | Às vezes tijolo |
 | Janela | Chave de fenda | 3 s | Metade das vezes, o vidro | Nada; sem ferramenta, pode cortar a mão |
 | Placa de rua, caixa de correio | Chave de fenda ou pé de cabra | 3 s | Pregos; muitas vezes uma chapa | Prego |
@@ -46,3 +46,5 @@ Uma casa inteira desmontada dá uns 9 lingotes de ferro, 39 tábuas e 7 tecidos,
 - `global.roturaSonido` e `global.herramientaSonido`: sons, se existirem.
 - `global.herramientaMano(player, ferramenta, ticks)`: gesto da mão, se existir.
 - `global.oficioLeccion(player, oficio, coisa)`: uma vez por tipo de coisa e por jogador, se existir.
+
+Carpenter e Electrician ganham mais madeira e mais peças, só em móvel que ninguém pôs: ver docs/CLASSES.md.
