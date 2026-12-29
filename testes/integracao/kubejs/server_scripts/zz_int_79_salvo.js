@@ -31,9 +31,13 @@ intSuite('salvo', c => {
       c.v.dano = (p, t) => { p.setHealth(20); p.invulnerableTime = 0; S.runCommandSilent('damage ' + p.getUsername() + ' 3 ' + t); var d = 20 - Number(p.getHealth()); p.setHealth(20); p.invulnerableTime = 0; return d }
       ;['legendarysurvivaloverhaul:hyperthermia', 'legendarysurvivaloverhaul:hypothermia'].forEach(t => { c.igual(t + ' não fere quem acaba de acordar', c.v.dano(c.v.a, t), 0); c.ok(t + ' fere os outros', c.v.dano(c.v.b, t) > 0) })
       c.ok('os outros danos continuam', c.v.dano(c.v.a, 'minecraft:cactus') > 0 && c.v.dano(c.v.a, 'legendarysurvivaloverhaul:dehydration') > 0)
-      S.runCommandSilent('effect clear BotSalvo'); S.runCommandSilent('effect give BotSalvo legendarysurvivaloverhaul:heat_stroke 60 1'); S.runCommandSilent('effect clear BotDeOutro'); S.runCommandSilent('effect give BotDeOutro legendarysurvivaloverhaul:heat_stroke 60 1')
-    }],
-    [140, () => {
+      ;['BotSalvo', 'BotDeOutro'].forEach(n => S.runCommandSilent('effect clear ' + n))
+      // o corpo passa do limite de calor: quem põe o golpe de calor é o próprio mod
+      var T = Java.loadClass('sfiomn.legendarysurvivaloverhaul.util.CapabilityUtil'), $E = Java.loadClass('sfiomn.legendarysurvivaloverhaul.api.temperature.TemperatureEnum')
+      c.v.quente = () => { [c.v.a, c.v.b].forEach(p => T.getTempCapability(p).setTemperatureLevel(Number($E.getMax()))) }; c.v.quente()
+    }]
+  ].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28].map(() => [5, () => c.v.quente()]), [
+    [1, () => {
       c.ok('o golpe de calor de verdade está nele, e não tira vida', String(c.v.a.getActiveEffects()).indexOf('heat_stroke') >= 0 && Number(c.v.a.getHealth()) == 20, c.v.a.getHealth() + ' ' + c.v.a.getActiveEffects())
       c.ok('ao outro tira', Number(c.v.b.getHealth()) < 20, c.v.b.getHealth())
       cineDados(c.v.a).putInt('parada_fica', 10)
@@ -44,5 +48,5 @@ intSuite('salvo', c => {
     [10, () => {
       c.ok('e o jogo volta ao normal', vivo(c.v.depois)); intSai(S, 'BotSalvo'); intSai(S, 'BotDeOutro'); intLimpa(L, X, Y, Z, 80)
     }]
-  ]
+  ])
 })
