@@ -382,10 +382,19 @@ function vrFrutal(lv, x, y, z) {
   for (h = 0; h < 3; h++) lv.setBlock(new VR_Pos(x, y + h, z), vrBloque('minecraft:oak_log'), 18)
 }
 function vrFirme(lv, x, y, z) { var q = lv.getBlockState(new VR_Pos(x, y, z)); return !q.isAir() && q.getFluidState().isEmpty() }
+// Donde hay una aldea u otra estructura que Lost Cities esquiva, el terreno quedó natural. Lost Cities solo lo sabe mientras genera: al reabrir el mundo contesta "ciudad", y la ruta que esperaba en la cola quedaba sin hacer
+var VR_AV = { conf: null, aldea: null }
+function vrAldea(lv, cx, cz) {
+  var es = lv.registryAccess().registryOrThrow(VD_Regs.STRUCTURE), si = false
+  if (!VR_AV.conf) VR_AV.conf = Java.loadClass('mcjty.lostcities.setup.Config')
+  if (!VR_AV.aldea) { VR_AV.aldea = {}; es.getTagOrEmpty(Java.loadClass('net.minecraft.tags.StructureTags').VILLAGE).forEach(h => { VR_AV.aldea[String(es.getKey(h.value()))] = 1 }) }
+  lv.getChunk(cx, cz).getAllReferences().forEach((e, l) => { if (si || l.isEmpty()) return; var id = es.getKey(e); if (VR_AV.aldea[String(id)] || VR_AV.conf.isAvoidedStructure(id)) si = true })
+  return si
+}
 function vrChunk(lv, k) {
   var q = k.split(','), cx = Number(q[0]), cz = Number(q[1]), tr = VR.cerca[k], inf = VD_LC.lostCitiesImp.getLostInfo(lv), i = 0, aire = vrBloque('minecraft:air'), via = VR.via[k] || [], rieles = []
   if (VR.corr[k]) return Number(lv.getChunk(cx, cz).getInhabitedTime()) > 24000 ? null : vrCorredor(lv, k, cx, cz)   // Larkin es donde empieza la partida: hay que darle más tiempo
-  var ci = inf ? inf.getChunkInfo(cx, cz) : null; if (ci && ci.isCity()) return VR.calle[k] && Number(lv.getChunk(cx, cz).getInhabitedTime()) <= 24000 ? vrRampa(lv, cx, cz, ci, vrGasta(lv, cx, cz, Number(ci.getCityLevel()))) : null   // dentro de la ciudad ya hay calles: solo se gastan
+  var ci = inf ? inf.getChunkInfo(cx, cz) : null; if (ci && ci.isCity() && !(tr.length && vrAldea(lv, cx, cz))) return VR.calle[k] && Number(lv.getChunk(cx, cz).getInhabitedTime()) <= 24000 ? vrRampa(lv, cx, cz, ci, vrGasta(lv, cx, cz, Number(ci.getCityLevel()))) : null   // dentro de la ciudad ya hay calles: solo se gastan
   if (!tr.length && !via.length && !VR.valla[k]) return null
   if (Number(lv.getChunk(cx, cz).getInhabitedTime()) > 2400) return null
   return () => {

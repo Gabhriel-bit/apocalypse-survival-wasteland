@@ -59,6 +59,7 @@ ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Pre', e
     if (!event.getLogicalSide().isServer()) return
     var attacker = event.getAttacker()
     if (attacker == null || !attacker.isLiving()) return
+    if (global.clsBala) global.clsBala(event, attacker)   // antes da multiplicação daqui de baixo
     var attr = projectileDamage()
     if (attr == null) return
     var inst = attacker.getAttribute(attr)

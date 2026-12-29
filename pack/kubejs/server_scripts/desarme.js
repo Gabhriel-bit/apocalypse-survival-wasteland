@@ -88,7 +88,7 @@
   function sigue(server, u) { try { anda(server, u) } catch (e) { delete DES.obras[u]; console.error('[desarme] ' + e) } }
   function anda(server, u) {
     var o = DES.obras[u]; if (!o) return
-    var p = o.player, b = o.level.getBlock(o.x, o.y, o.z), dx = p.x - o.x - 0.5, dy = p.y + 1 - o.y, dz = p.z - o.z - 0.5
+    var p = o.player, b = o.level.getBlock(o.x, o.y, o.z), dx = p.x - o.mede[0] - 0.5, dy = p.y + 1 - o.mede[1], dz = p.z - o.mede[2] - 0.5
     if (!p.isAlive() || p.getLevel() != o.level || dx * dx + dy * dy + dz * dz > 16 || p.hurtTime > 0 || String(b.id) != o.id || String(p.mainHandItem.id) != o.item) {
       delete DES.obras[u]; if (global.rotura && global.rotura.cancela) global.rotura.cancela(o.level, o.x, o.y, o.z)
       gesto(p, o.h, 0); if (p.isAlive()) p.displayClientMessage(tx('stopped').gray(), true); return
@@ -125,12 +125,13 @@
     if (DES.obras[u]) return e.cancel()
     var no = DES.impede(e.player, b)
     if (no) { e.player.displayClientMessage(tx(no).red(), true); return e.cancel() }
-    DES.empieza(e.server, e.player, b, resto, h, pl, leva)
+    DES.empieza(e.server, e.player, b, resto, h, pl, leva, e.block)
     e.cancel()
   }
-  DES.empieza = (server, p, b, resto, h, pl, leva) => {
-    var u = String(p.uuid)
-    DES.obras[u] = { player: p, level: b.level, x: b.x, y: b.y, z: b.z, id: String(b.id), item: String(p.mainHandItem.id), resto: resto, h: h, total: pl[0], ruido: pl[1], leva: leva, t: 0, n: 0 }
+  // tocado: um carro ocupa vários blocos, e a distância até quem trabalha se mede do lado em que ele tocou
+  DES.empieza = (server, p, b, resto, h, pl, leva, tocado) => {
+    var u = String(p.uuid), q = tocado || b
+    DES.obras[u] = { player: p, level: b.level, x: b.x, y: b.y, z: b.z, mede: [q.x, q.y, q.z], id: String(b.id), item: String(p.mainHandItem.id), resto: resto, h: h, total: pl[0], ruido: pl[1], leva: leva, t: 0, n: 0 }
     gesto(p, h, pl[0])
     server.scheduleInTicks(PASO, () => sigue(server, u))
   }

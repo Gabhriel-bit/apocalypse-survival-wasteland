@@ -85,6 +85,18 @@ describe('os primeiros minutos na parada de Larkin', () => {
     const p = entra('a'); acorda(p); passa(6); const l = [bicho(p.x + 45, p.z), bicho(p.x, p.z, { y: 20 }), bicho(p.x + 5, p.z, { level: { dimension: 'minecraft:the_nether', isClientSide: () => false } })]; l.forEach(b => { b.setTarget = () => {} }); passa(1); assert.deepEqual(l.map(b => b.vivo), [true, true, true])
     p.x += 100; const b = bicho(p.x + 10, p.z); passa(6); assert.ok(b.vivo && p.golpes > 0, 'quem se afasta sai da proteção')
   })
+  test('calor e frio não ferem nesses 3 minutos, vendo ou saltando a abertura; depois sim, e voltar ao mundo não renova', () => {
+    const fere = (p, t) => { let c = false; s.dispara('EntityEvents.hurt', { entity: p, source: { getType: () => t, player: null }, cancel: () => { c = true } }); return !c }
+    const L = 'legendarysurvivaloverhaul.', T = [L + 'hyperthermia', L + 'hypothermia']
+    for (const modo of ['vista', 'salta']) {
+      novo(); const p = entra('a'), o = entra('velho', { x: 900 }); o.salvo.put('apoc_cine', new Tag({ personaje: 'medic', opening: 1 }))
+      desce(p); passa(modo == 'vista' ? 72 : 3); manda(p, { a: 'fim', modo }); passa(1)
+      assert.deepEqual(T.map(t => fere(p, t)), [false, false], modo); assert.deepEqual(T.map(t => fere(o, t)), [true, true], 'só quem acaba de chegar')
+      assert.ok(fere(p, L + 'dehydration') && fere(p, 'mob'), 'os outros danos continuam')
+      p.x += 300; passa(100); assert.equal(fere(p, T[0]), false, 'também longe da parada')
+      s.dispara('PlayerEvents.loggedOut', { player: p, server: sv }); delete sv.on.a; passa(5); const v = entra('a', { salvo: p.salvo, jogado: 5000, x: p.x, z: p.z }); passa(82); assert.ok(fere(v, T[0]), modo + ': passados os 3 minutos fere, mesmo tendo saído no meio')
+    }
+  })
   test('sem Larkin vale onde ele acorda; quem já jogava ou só olha a cena de novo não ganha nada', () => {
     novo({ larkin: false }); const p = entra('a', { x: 30, z: 30 }); acorda(p); assert.equal(fica(p), 3600); const b = bicho(50, 30); passa(1); assert.ok(!b.vivo)
     novo(); const v = entra('v', { jogado: 90000 }); acorda(v); assert.equal(fica(v), 0); assert.equal(s.global.CINE.parada, 0)

@@ -29,6 +29,8 @@ const s = carrega(['startup_scripts/classes.js', 'server_scripts/dificuldade.js'
   'noobanidus.mods.lootr.data.DataStorage': { isScored: (u, id) => abertos.has(u + id) },
   'net.minecraft.world.level.storage.loot.LootParams$Builder': Params,
   'sfiomn.legendarysurvivaloverhaul.util.CapabilityUtil': { getThirstCapability: () => sede },
+  // o dano de bala do gunsmithlib: o que as gemas somam entra na base e o conjunto se multiplica
+  'mod.chloeprime.gunsmithlib.common.util.GsHelper': { getAttributeValueWithBase: (p, a, base) => (base + p.gema) * p.gemaVezes, getBuffCoefficient: () => 2 },
   'net.minecraftforge.registries.ForgeRegistries': { ATTRIBUTES: { getValue: r => r } }
 } })
 const C = s.global.CLASSES
@@ -44,6 +46,31 @@ function jogador(classe, extras) {
   s.global.CLS_MEM[uuid] = { classe, extras: Object.fromEntries((extras || []).map(e => [e, true])) }
   return p
 }
+
+describe('Ex-Con e Brawler: o bônus é do corpo a corpo, não das balas', () => {
+  // o dano como o gunsmithlib o deixa: ataque (poção de força, classe) e depois dano de bala, com o coeficiente da arma
+  const tiro = (p, classe, forca, bala) => {
+    const e = { v: ((20 / 2 + forca) * classe + p.gema) * p.gemaVezes * 2, getBullet: () => bala, getGunId: () => 'x', getBaseAmount: () => e.v, setBaseAmount: v => { e.v = v } }
+    s.global.clsBala(e, p)
+    return e.v
+  }
+  const bala = { isLiving: () => false }
+  const atira = (classe, extras, bonus, o) => { o = Object.assign({ gema: 0, gemaVezes: 1, forca: 0 }, o); return tiro(Object.assign(jogador(classe, extras), o), bonus, o.forca, o.bala === undefined ? bala : o.bala) }
+  const perto = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-9, m + ': ' + a + ', devia ser ' + b)
+  test('a bala fica como a de quem não tem a classe, com poção de força e com gemas que somam ou multiplicam', () => {
+    ;[{}, { forca: 3 }, { gema: 4 }, { gemaVezes: 1.5 }, { forca: 3, gema: 4, gemaVezes: 1.5 }].forEach(o => {
+      const sem = atira('athlete', [], 1, o)
+      perto(atira('ex_con', [], 1.2, o), sem, 'Ex-Con ' + JSON.stringify(o))
+      perto(atira('athlete', ['brawler'], 1.15, o), sem, 'Brawler ' + JSON.stringify(o))
+      perto(atira('ex_con', ['brawler'], 1.2 * 1.15, o), sem, 'os dois ' + JSON.stringify(o))
+    })
+  })
+  test('a coronhada continua com o bônus', () => { perto(atira('ex_con', [], 1.2, { bala: { isLiving: () => true } }), 24, 'sem bala') })
+  test('quem não é jogador, ou ainda não tem dados, não muda nada', () => {
+    const e = { getBullet: () => bala, setBaseAmount: () => assert.fail('mexeu') }
+    s.global.clsBala(e, { isPlayer: () => false, level: nivel }); s.global.clsBala(e, { isPlayer: () => true, level: nivel, getUuid: () => 'ninguém' })
+  })
+})
 
 describe('minerador', () => {
   const bloco = (id, drops, o) => Object.assign({ id, hasTag: t => t === 'forge:ores' && /ore/.test(id), getBlockState: () => 0, getDrops: () => drops && new Lista2(drops), getX: () => 1, getY: () => 2, getZ: () => 3 }, o)

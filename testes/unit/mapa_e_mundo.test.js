@@ -41,6 +41,14 @@ test('um achado é colocado uma vez só, com o chão nivelado; onde alguém já 
     p.pd.m.delete('apoc_ruta_n'); p.pd.m.delete('apoc_sobre'); as.equal(pone({ habitado: () => 9000 }).cmds.filter(c => c == orden).length, 0)
   }
 })
+test('regressão: ao reabrir, o Lost Cities chama de cidade o chunk que uma aldeia deixou natural; a estrada que esperava a vez se faz igual', () => {
+  const pista = aldeia => {
+    const q = conPapel({ aldeia: () => aldeia }), c = q.v('VD.r.caminos')[0].p, ce = q.v('VR.cerca'), k = c.map(p => [Math.floor(p[0] / 16), Math.floor(p[1] / 16)]).find(e => (ce[e.join()] || []).length && !q.v('VR.calle')[e.join()] && !terreno(e[0] * 16 + 8, e[1] * 16 + 8).ciudad && !terreno(e[0] * 16 + 8, e[1] * 16 + 8).agua)
+    q.v(`VD_LC.lostCitiesImp.getLostInfo = () => ({ getChunkInfo: () => ({ isCity: () => true, getCityLevel: () => 0 }) })`)
+    const n = q.bloques.size, t = q.v(`vrChunk(Utils.server.overworld(), '${k.join()}')`); if (t) while (!t()) {} as.deepEqual(q.errores, []); return q.bloques.size - n
+  }
+  as.ok(pista(true) > 40, 'sem estrada ao lado da aldeia'); as.equal(pista(false), 0, 'dentro de uma cidade de verdade a rua já existe')
+})
 test('uma ponte cortada só é anotada por quem tem um papel e viu, e some quando é consertada', () => {
   const b = R.sobre.puentes[0], q = conPapel({ fiel: true }), p = lector(q, b[0], b[1]), sin = lector(q, b[0], b[1], []), lejos = lector(q, b[0] + 900, b[1]); q.tick(1500); as.deepEqual(q.errores, []); as.deepEqual(p.notas(), [], 'el puente entero no se anota')
   const quita = [...q.bloques].filter(([k]) => { const [x, , z] = k.split(',').map(Number); return Math.abs(x - b[0]) < 7 && Math.abs(z - b[1]) < 7 && terreno(x, z).agua }); as.ok(quita.length > 40, 'puente de ' + quita.length); quita.forEach(([k]) => q.bloques.delete(k)); q.tick(400)
