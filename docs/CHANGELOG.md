@@ -192,7 +192,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - **Quatro pás dobráveis que servem de pá, picareta e machado**: Pá de Camping (pedra), Pá Dobrável (ferro, no lugar do Machado
   Pulaski), Pá Dobrável com Serra (diamante, feita com aço) e Pá Dobrável Tática (netherita, na mesa de ferraria). As três
   primeiras se fazem com o machado, a picareta e a pá do mesmo nível e dois gravetos. Modelo 3D próprio, uma família só. Também
-  desmontam móveis, como o machado. Como arma ficam abaixo da espada e do machado do nível; os infectados não as usam.
+  desmontam móveis, como o machado. Como arma ficam abaixo da espada e do machado do nível; os infectados não as usam (#385).
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
