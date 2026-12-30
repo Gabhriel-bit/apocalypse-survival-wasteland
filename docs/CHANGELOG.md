@@ -244,6 +244,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - **Todos os fornos do Iron Furnaces com modelo 3D próprio**: Copper, Silver, Emerald, Crystal, Netherite e o Wireless Heat
   Transmitter se juntam a Iron, Gold, Diamond e Obsidian. Gold e Diamond ganharam uma parte de cima mais alta. O augment não muda
   o desenho, e nada muda em velocidade ou receita.
+- **A chama do forno fica na boca do forno**: a céu aberto, o vento a levava para o chão, a um ou dois blocos. A fumaça ainda vai com o vento.
 - Comidas, bebidas, remédios, materiais, metais e ferramentas com modelo 3D próprio, no tamanho real (#63, #69, #72).
 - Em terceira pessoa dá para ver recarga, golpes, comida e mapa na mão, curativo, portas e móveis (#64, #78).
 - HUD no clima do pack: vida, água e comida são um coração, um cantil e um pedaço de carne. `/heartbeat off` tira o
