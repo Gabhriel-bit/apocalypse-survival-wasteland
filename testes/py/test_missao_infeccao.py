@@ -2,13 +2,15 @@
 
 Se um destes números mudar na config, o texto dos três idiomas tem de mudar junto. No jogo: suíte `missao_infeccao`.
 """
+import csv
 import json
 import os
 import re
 import tomllib
 import unittest
 
-PACK = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'pack')
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PACK = os.path.join(RAIZ, 'pack')
 HORDES = 'config/hordes/data/hordes/'
 CHAVE = 'apocalypse.quest.dia_zero.infeccao.'
 
@@ -56,6 +58,15 @@ class MissaoInfeccao(unittest.TestCase):
 
     def test_as_curas_do_texto_sao_as_do_mod(self):
         self.assertEqual(sorted(json.loads(le(HORDES + 'tags/items/infection_cures.json'))['values']), ['minecraft:enchanted_golden_apple', 'minecraft:golden_apple'])
+
+    def test_a_fome_comeca_na_primeira_fase_no_guia_e_na_wiki(self):
+        """o mod gasta fome desde a fase 1 (medido na suíte missao_infeccao) e só tira velocidade a partir da 2"""
+        wiki = {l[0]: l[2:5] for l in csv.reader(open(os.path.join(RAIZ, 'wiki', 'textos', 'infeccion.csv'), encoding='utf-8')) if len(l) > 4}
+        for n, (idioma, um, dois, fome, lento) in enumerate((('en_us', 'First', 'Second', 'hungr', 'slower'), ('es_es', 'Primera', 'Segunda', 'hambre', 'más lento'), ('pt_br', 'Primeira', 'Segunda', 'fome', 'mais devagar'))):
+            guia = le('patchouli_books/guia_de_campo/%s/entries/sobrevivir/infeccion.json' % idioma)
+            fases = [re.search(r'\$\(l\)%s:\$\(\)([^"$]*)' % f, guia).group(1) for f in (um, dois)]
+            for a, b in (fases, [wiki['wiki.infeccion.sientes.' + f][n] for f in ('uno', 'dos')]):
+                self.assertEqual([fome in a, lento in a, fome in b, lento in b], [True, False, False, True], idioma)
 
 
 if __name__ == '__main__':
