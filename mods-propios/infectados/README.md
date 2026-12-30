@@ -14,6 +14,8 @@ Mod próprio do pack, para Minecraft 1.20.1 com Forge. Troca o desenho e a anima
   ficava fora dessa faixa. Agora os olhos ficam à altura da cara desenhada, em todos menos no Crawler. Vida e dano não mudam.
   O Mutant Brute, com 3,4 m de largura, tem além disso uma caixa própria para o TaCZ (`pack/kubejs/server_scripts/cabeca_do_mutant_brute.js`).
 - **Sem o mod**, os zumbis voltam a ser os de antes. Cada zumbi guarda só dois números (quem ele é e o que perdeu), que o jogo ignora.
+- **Entrada em servidores**: corrige uma falha do próprio Minecraft com Forge. Às vezes o cliente parava de escutar o servidor logo ao entrar,
+  ficava em "conectando" e caía aos 30 segundos (`mixin/ConexionQueLee.java`).
 
 Precisa estar no cliente e no servidor.
 
