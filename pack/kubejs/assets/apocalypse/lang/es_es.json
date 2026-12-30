@@ -752,7 +752,7 @@
   "apocalypse.quest.dia_zero.horda1.title": "Sobrevive a la primera horda",
   "apocalypse.quest.dia_zero.infeccao.desc": "Los infectados llevan una enfermedad, y un golpe que te hace daño puede contagiarte. La probabilidad depende del tipo. Ya resistes un 25%%, y la armadura suma un poco más. Un golpe detenido con el escudo no contagia.",
   "apocalypse.quest.dia_zero.infeccao.desc2": "Tiene 4 fases de 5 minutos: 20 minutos en total. Te da hambre mucho más rápido desde el principio y, a partir de la segunda fase, también te mueves más lento. Cuando termina la cuarta, mueres.",
-  "apocalypse.quest.dia_zero.infeccao.desc3": "La Manzana dorada la cura en cualquier fase: se fabrica con una manzana y 8 lingotes de oro alrededor. La Manzana dorada encantada también la cura, y te deja inmune durante 2,5 minutos. En los capítulos 9 y 10 fabricas la Vacuna prototipo y la Cura definitiva. La leche y las vendas no la curan.",
+  "apocalypse.quest.dia_zero.infeccao.desc3": "La Manzana dorada, que aquí parece un inyector, la cura en cualquier fase: se fabrica con una manzana y 8 lingotes de oro alrededor. La Manzana dorada encantada también la cura, y te deja inmune durante 2,5 minutos. En los capítulos 9 y 10 fabricas la Vacuna prototipo y la Cura definitiva. La leche y las vendas no la curan.",
   "apocalypse.quest.dia_zero.infeccao.desc4": "Cada infección curada con una Manzana dorada hace que la siguiente dure un 5%% menos, hasta que mueras. Marca esta misión, toma tu Manzana dorada y guárdala para cuando la necesites.",
   "apocalypse.quest.dia_zero.infeccao.task1": "Entendido",
   "apocalypse.quest.dia_zero.infeccao.title": "La infección",
