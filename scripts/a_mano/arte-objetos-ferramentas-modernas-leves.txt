@@ -131,11 +131,6 @@ pack/resourcepacks/Apocalypse Survival - World/assets/mekanism/textures/item/apo
 pack/resourcepacks/Apocalypse Survival - World/assets/mekanism/textures/item/apoc/meka_tool_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/mekanism/textures/item/apoc/network_reader.png
 pack/resourcepacks/Apocalypse Survival - World/assets/mekanism/textures/item/apoc/network_reader_leve.png
-pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/iron_paxel.json
-pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/iron_paxel_leve.json
-pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/iron_paxel.json
-pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/iron_paxel.png
-pack/resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/iron_paxel_leve.png
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/bow.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/bow_gui.json
 pack/resourcepacks/Apocalypse Survival - World/assets/minecraft/models/item/apoc/bow_leve.json

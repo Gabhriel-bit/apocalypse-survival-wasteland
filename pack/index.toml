@@ -33,6 +33,10 @@ file = "ambience_music/music_config.txt"
 hash = "4a5b92059f41cbc9729c696c13468ef17276e5788f636bde83a604ae6b4dc103"
 
 [[files]]
+file = "config/Mekanism/tools.toml"
+hash = "7b358f65318f4c69077bb1b84a53427bff23d9a3ae72cb21889b549c889e9b8f"
+
+[[files]]
 file = "config/Mekanism/world.toml"
 hash = "651569c881b09693419cb82d2d0843ac210fc14610138ae52327bac93baa687e"
 
@@ -390,7 +394,7 @@ hash = "6efb95f87c695d57861b3a6cf72c0e7e8ef852ddaf4a97fd45fd947c9ea9e6ad"
 
 [[files]]
 file = "config/improvedmobs/equipment.json"
-hash = "898ca8a5bf4788f9cc79b86e952c9ae9928288e3b51aff6f4cbedd2f5faa04b8"
+hash = "5ded0f57175a8fb054a97889bb9372aaf968cea93a2960c2a56d9089bae703fe"
 
 [[files]]
 file = "config/incontrol/areas.json"
@@ -29830,15 +29834,15 @@ hash = "593077b5faca0fb38c38c92b5444159f2ee2147089cb380f810ab48e50541dbe"
 
 [[files]]
 file = "kubejs/assets/apocalypse_nombres/lang/en_us.json"
-hash = "7c0f189c14596c40caa036f26a92d3d22ff6651c8facbc16fbd15a3394ebadef"
+hash = "e3fa3ccf364d489635e08b05c19ecce9e8a64ec63aee5901e085cf55cadb204f"
 
 [[files]]
 file = "kubejs/assets/apocalypse_nombres/lang/es_es.json"
-hash = "095cff61d18e84b1713fb930ae073620dcfebba66dfb6a318952809fe664a99d"
+hash = "e5a7267b6690d7a86ef4800f888ee3045de887a808c6e45a03d835eb82557312"
 
 [[files]]
 file = "kubejs/assets/apocalypse_nombres/lang/pt_br.json"
-hash = "fb58c1fac0e7f6cf70118875bf11b6326f447d0abc4d3b51957f4459366c9a82"
+hash = "598ea0f8700ad67f26c1485991887a09b72a9756ebbc26e66d811ff531ee02b0"
 
 [[files]]
 file = "kubejs/assets/apocalypse_objetos_de_rua/lang/en_us.json"
@@ -33438,15 +33442,15 @@ hash = "79111887504afcb69d036c1a1e9d716ae9f8cf84215bb6690d56edf1339d2c0c"
 
 [[files]]
 file = "kubejs/assets/mekanismtools/lang/en_us.json"
-hash = "37350422f1676728a9a56b34696345268cf43c1a84036dfcb135d4fee67a5132"
+hash = "775bd908fe82fc413b58996e792df730b85aadbee8582703a70a02cd61ff4e98"
 
 [[files]]
 file = "kubejs/assets/mekanismtools/lang/es_es.json"
-hash = "23c913be8a95ee51ee73a7258abdcfeef0e41bdd5a578631f6c892db32187b2f"
+hash = "c895eb5cba209d882da5287f240b0f554901006c9f09e07972cd7bef8f8a1c66"
 
 [[files]]
 file = "kubejs/assets/mekanismtools/lang/pt_br.json"
-hash = "f81da8f79129f6e0db990874b1f668d0182e16d0bbe493fbde3a01e234e2cf93"
+hash = "36851b9a37291156d8d5f9b4e0a85991f21eb6f15d477f526cf0743bbf310eb0"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
@@ -63849,6 +63853,18 @@ file = "kubejs/data/minecraft/tags/blocks/snow_layer_can_survive_on.json"
 hash = "addabf6ae22a60ceb87fdae3780671824125227e059eba2b0cbd603a4dac7c6b"
 
 [[files]]
+file = "kubejs/data/minecraft/tags/items/axes.json"
+hash = "52286d1fbb766b1b6424ae2889de70021d2b446e11b92a924c87f6ac33f561df"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/items/pickaxes.json"
+hash = "52286d1fbb766b1b6424ae2889de70021d2b446e11b92a924c87f6ac33f561df"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/items/shovels.json"
+hash = "52286d1fbb766b1b6424ae2889de70021d2b446e11b92a924c87f6ac33f561df"
+
+[[files]]
 file = "kubejs/data/minecraft/worldgen/placed_feature/lake_lava_surface.json"
 hash = "c3668d3d469308ed6f6232e4df9b6235cf8a6c5f35f99e08a00f12482de28db4"
 
@@ -64518,7 +64534,7 @@ hash = "4b5eb1b492c33d7ceb6cf6c4bc022f7ed06d2256ca86ed2feb9fc1a5c47e6d33"
 
 [[files]]
 file = "kubejs/server_scripts/desarme_datos.js"
-hash = "4244f3a4f5db8f457a4c5a1ba3297e76ff751aae5ac6fa63ae2eb1912e92db1c"
+hash = "2e2dde6df9800b13b1738989b39b81d7e19c5108fd9cca01ffe427500f6d9dd9"
 
 [[files]]
 file = "kubejs/server_scripts/dificuldade.js"
@@ -64570,7 +64586,7 @@ hash = "6bf76eba9845f7dc8b76e5ba01016dad2f794593ddb9a1ec21715a97bfdecf01"
 
 [[files]]
 file = "kubejs/server_scripts/ferramentas_retiradas.js"
-hash = "a408b4bde237084acb1d491a682c88d92f3ef85b63d2bf1804ec6f3b34c8417b"
+hash = "484e563621a80580e3b4c6825bd721007aa75d1a6b1dc09f8022943c9dfae48d"
 
 [[files]]
 file = "kubejs/server_scripts/ferro_fundido.js"
@@ -64942,7 +64958,7 @@ hash = "50f24b2dcaf0108afd0189f2cbb5351538d1e76ff03007f1f8ad1403c6b1040e"
 
 [[files]]
 file = "kubejs/startup_scripts/a_ferramentas_retiradas.js"
-hash = "2b4f374bbdb5e8a5877bae5e3adfb8c64993cedb1760d98f97c9a3f2503e8365"
+hash = "34b64daaf3e52532047b1d2fd1ea02c899298cd9e3ac190c4675e46209965d60"
 
 [[files]]
 file = "kubejs/startup_scripts/achados_de_estrada.js"
@@ -74401,24 +74417,56 @@ file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/lang/pt_p
 hash = "4baec23d112263999619d0109c6a5491e4944aa0cae015001a8951fde6fc641b"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/diamond_paxel.json"
+hash = "7297b71cb8f91edebf875b010e93a84aff601790ed019614c5658c99f43794a1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/diamond_paxel_leve.json"
+hash = "0f7c23ad5429d4fcb7bde4ff502e0630659fc913a5383bf9e55105619876accf"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/iron_paxel.json"
-hash = "add0d139383bf24d229a27e53dc8b85807dd4820ef3727fcbd9ae6eccc1e26b2"
+hash = "1ed40ba91a8e305c48d3efb998715992572b30ee4dbe64978b89d9aceb776c49"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/iron_paxel_leve.json"
-hash = "aa90dd8352ae1ca28d4db64b8c8c9f11e5daed14d392c37e4b04478e27ee0386"
+hash = "34d503c48cfb6615a5744f39ce8ca322ad57d79ea626fad8c8cfd5b6f674bf81"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/netherite_paxel.json"
+hash = "6f1221af0e9081cd69d7772b194350e6316052bb391bc99ce078e4296a2ab813"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/netherite_paxel_leve.json"
+hash = "0bdfeb75f610be4e6a91f72df06325e3b03bb037f8fdc2e593831001fcedae58"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/stone_paxel.json"
+hash = "3aa7f1eec2163daa121775cb677f186aa80f7b614abaff9213c8fd4806c53e69"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/apoc/stone_paxel_leve.json"
+hash = "c741ac26157f8c27f9838112d2cd99d3e7078b1ff00674e58fba1ed165a837d4"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/bronze_shield.json"
 hash = "d05ac25a70f7aaf019b6f37c99e1fcfabe358c9e682c41d581b29d51dac200c0"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/diamond_paxel.json"
+hash = "f5ff6b20f59bd0c78915dc49cc47cd5c6823adb1fc0508e7b2ec6be87da05a46"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/iron_paxel.json"
-hash = "f75aa8006fa8233c567e555ac1f4be2fb1d41094845a20eeb766944086762a82"
+hash = "5ade5c36aeffb60cbe3d0ab080854aaadaddc345a6f5812cc0d31e0e41c3bbb5"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/lapis_lazuli_shield.json"
 hash = "f658cb5b8b9c62dfb8e71223b3880238eb46b67c123b8095d4836bce762dcd4b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/netherite_paxel.json"
+hash = "1ef4b5ee668006a6cc771e983c1f99c46b6456020483b4fa237af5dedd9eb695"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/osmium_shield.json"
@@ -74435,6 +74483,10 @@ hash = "e6327bab2b6efdd6598846e7711dcf47e262ec08836d52a0f2b4916a116c2387"
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/steel_shield.json"
 hash = "0b48dda329178649279dbd15368389c3ca999d4e7d8a0996d13df251a136bac0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/models/item/stone_paxel.json"
+hash = "55c27de4a014d47ce8099dc94093c4e54ba13f386b6b02b2ee214f7d7b5b4066"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/entity/shield/bronze.png"
@@ -74457,12 +74509,68 @@ file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/
 hash = "2394479ed5a46e9ed189457c7cbe7e3686bd08f6ec393af833444c742fed882e"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/diamond_paxel.png"
+hash = "dbe839094fa29f73ab02447766e66ca80294841d1de5116a77c0f04f641b763c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/diamond_paxel_hoja.png"
+hash = "d15462f1bfb31617ad0622457fc5077f421692ec47604706c5a2c0a575cfec97"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/diamond_paxel_leve.png"
+hash = "e7ac52fb13905b70f535e186f28071473cb61f9a93bf586375871cacbceae205"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/diamond_paxel_leve_hoja.png"
+hash = "e971c6fe168d7bf44ac4e3da45102182f20871f1013d2ccb69152115d3522d0b"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/iron_paxel.png"
-hash = "a87932aab2786f63b2261ad693501b1bee368b5b5e38da13eaf8c0881b9a5ec8"
+hash = "94f12f55e37dc8fcb8999311d65e0bc26f8a5589bbd5251a8b964db563be8f12"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/iron_paxel_hoja.png"
+hash = "26c49e5fd71f849c2d36e369e6a9f333cdd061baef024b4fc0b6c47abda616eb"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/iron_paxel_leve.png"
-hash = "0b37cab1c08148686924c8da360b1b36827a382333767c2cd11a575693a22126"
+hash = "7c3e5064e356e2f613e3cbe3c8af26efda6328b42e353ed4316502a81b7a0e32"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/iron_paxel_leve_hoja.png"
+hash = "243b2a7d232a59f9e7b571acdf46423e460652fa56491e16d4a41742c82a4db3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/netherite_paxel.png"
+hash = "d7bb2fc0709f21d81e42685b7033c8fd95c20ce8612b90cd96a3a2f21ea91c5b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/netherite_paxel_hoja.png"
+hash = "5b6ca10ddaa486c68f11d049466b99de3c7cdfad43e7d1ade08975c15be3668f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/netherite_paxel_leve.png"
+hash = "8939a4ac538fabae13239bcb452feacc0fe892be15e7dc47d69e8b30c240b037"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/netherite_paxel_leve_hoja.png"
+hash = "669370cc4b5a0c91dacf2f0f979f96ed8b46cba9d7685f649c0f61e5f7d81242"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/stone_paxel.png"
+hash = "2d98d7dc017e4e946ff9dc942889b8137a0fd772a44f740215f13907fd573d73"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/stone_paxel_hoja.png"
+hash = "a64e4c20b207a9cc8525b83e71431b3e439e97534e834d90022be83282c1ece7"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/stone_paxel_leve.png"
+hash = "8c45b937161235f153991db8471b9a60f853153fe6662376e7235f4e704d4f99"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/apoc/stone_paxel_leve_hoja.png"
+hash = "b0e4339a7d1ce29c8c7f67976e58c596bc8926c4a30e6dc68ddc349c38adc185"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/mekanismtools/textures/item/bronze/axe.png"

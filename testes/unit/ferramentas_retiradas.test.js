@@ -1,4 +1,4 @@
-// As 90 ferramentas fora do pack: sem receita, sem saque, fora do JEI e da mão dos mobs; o id e quem já tem uma ficam em paz.  node --test testes/unit/ferramentas_retiradas.test.js
+// As 87 ferramentas fora do pack: sem receita, sem saque, fora do JEI e da mão dos mobs; o id e quem já tem uma ficam em paz.  node --test testes/unit/ferramentas_retiradas.test.js
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm')
 const R = path.join(__dirname, '../..'), le = p => fs.readFileSync(path.join(R, p), 'utf8')
 const LISTA = 'pack/kubejs/startup_scripts/a_ferramentas_retiradas.js', SCRIPT = 'pack/kubejs/server_scripts/ferramentas_retiradas.js', JEI = 'pack/kubejs/client_scripts/ferramentas_retiradas_jei.js'
@@ -14,8 +14,8 @@ const ctx = { global: g, console: { warn: m => avisos.push(m) }, Java: { loadCla
   ServerEvents: { recipes: f => f({ remove: r => tiradas.push(r.output) }), genericLootTables: f => f({ modify: (t, m) => { tabelas[t] = m } }) } }
 vm.runInNewContext(le(SCRIPT), ctx)
 
-test('a lista tem 90, sem repetir', () => { assert.equal(F.length, 90); assert.equal(new Set(F).size, 90) })
-test('as que ficam não estão na lista', () => ['minecraft:wooden_axe', 'minecraft:iron_sword', 'minecraft:diamond_axe', 'mekanismtools:iron_paxel', 'immersiveengineering:axe_steel', 'mekanism:atomic_disassembler'].forEach(i => assert.ok(!F.includes(i), i)))
+test('a lista tem 87, sem repetir', () => { assert.equal(F.length, 87); assert.equal(new Set(F).size, 87) })
+test('as que ficam não estão na lista', () => ['minecraft:wooden_axe', 'minecraft:iron_sword', 'minecraft:diamond_axe', 'mekanismtools:stone_paxel', 'mekanismtools:iron_paxel', 'mekanismtools:diamond_paxel', 'mekanismtools:netherite_paxel', 'immersiveengineering:axe_steel', 'mekanism:atomic_disassembler'].forEach(i => assert.ok(!F.includes(i), i)))
 test('nenhuma receita que dá uma delas fica, e o JEI esconde todas', () => {
   const some = []; vm.runInNewContext(le(JEI), { global: g, JEIEvents: { hideItems: f => f({ hide: i => some.push(i) }) } })
   assert.deepEqual(tiradas.slice().sort(), F.slice().sort()); assert.deepEqual(some.sort(), F.slice().sort())
@@ -36,8 +36,8 @@ test('o mob nasce com a peça que ficou; a de quem pegou do chão não muda', ()
 })
 test('os infectados não recebem nenhuma, e a chance de tudo o mais fica igual', () => {
   const e = JSON.parse(le('pack/config/improvedmobs/equipment.json')), m = Object.entries(e.MAINHAND)
-  Object.entries(e).filter(([k]) => k != '__comment').forEach(([k, v]) => assert.deepEqual(Object.keys(v).filter(i => F.includes(i)), [], k))
-  // o peso das 43 que saíram foi para a peça parecida que ficou: a soma é a de antes, e TNT, tridente e poção não ficam mais comuns
+  Object.entries(e).filter(([k]) => k != '__comment').forEach(([k, v]) => assert.deepEqual(Object.keys(v).filter(i => F.includes(i) || /_paxel$/.test(i)), [], k))   // as pás dobráveis são só do jogador
+  // o peso das 44 que saíram foi para a peça parecida que ficou: a soma é a de antes, e TNT, tridente e poção não ficam mais comuns
   assert.equal(m.reduce((s, [, [p]]) => s + p, 0), 381982); assert.ok(Math.abs(m.reduce((s, [, [, q]]) => s + q, 0) - 133.7) < .1)
   assert.deepEqual(e.MAINHAND['minecraft:tnt'].map(Math.round), [5593, 2]); assert.deepEqual(e.MAINHAND['minecraft:trident'].map(Math.round), [4793, 4])
 })

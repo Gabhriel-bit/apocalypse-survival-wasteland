@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mekanismtools:stone_paxel",
+    "mekanismtools:iron_paxel",
+    "mekanismtools:diamond_paxel",
+    "mekanismtools:netherite_paxel"
+  ]
+}

@@ -1,4 +1,4 @@
-// Apocalypse Survival - ferramentas e armas brancas de fantasia ou repetidas que saem do pack (90).
+// Apocalypse Survival - ferramentas e armas brancas de fantasia ou repetidas que saem do pack (87).
 // Sair é não aparecer: sem receita, sem saque, fora da mão dos infectados e da lista do JEI. O id continua existindo:
 // quem já tem uma num mundo antigo fica com ela, usa, conserta e ainda pode derretê-la.
 (function () {
@@ -7,7 +7,7 @@
   var CINCO = ['axe', 'sword', 'pickaxe', 'shovel', 'hoe']
   poe('minecraft:', ['golden'], '_', CINCO)
   poe('mekanismtools:', ['steel', 'bronze', 'osmium', 'lapis_lazuli', 'refined_glowstone', 'refined_obsidian'], '_', CINCO.concat(['paxel']))
-  poe('mekanismtools:', ['wood', 'stone', 'gold', 'diamond', 'netherite'], '_', ['paxel'])
+  poe('mekanismtools:', ['wood', 'gold'], '_', ['paxel'])   // os de pedra, ferro, diamante e netherita ficam: são as pás dobráveis
   poe('tfmg:', ['steel', 'aluminum', 'lead'], '_', CINCO)
   poe('voidlessframework:', ['brass'], '_tool_', CINCO)
   poe('ae2:', ['certus_quartz', 'nether_quartz', 'fluix'], '_', CINCO)
