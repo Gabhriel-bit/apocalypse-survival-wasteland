@@ -41,7 +41,7 @@ intSuite('paxels', c => {
     var LC = Java.loadClass('dev.shadowsoffire.apotheosis.adventure.loot.LootCategory'), EH = Java.loadClass('net.minecraft.world.item.enchantment.Enchantments')
     var cat = id => String(LC.forItem(Item.of(id)).getName())
     PAX.N.forEach(n => { var s = Item.of(paxId(n))
-      c.igual(n + ': categoria do Apotheosis igual à do machado', cat(paxId(n)), cat('minecraft:' + n + '_axe'))
+      c.igual(n + ': categoria do Apotheosis igual à da picareta do nível', cat(paxId(n)), cat('minecraft:' + n + '_pickaxe'))
       c.igual(n + ': aceita os encantamentos de ferramenta', ['BLOCK_EFFICIENCY', 'BLOCK_FORTUNE', 'SILK_TOUCH', 'UNBREAKING', 'MENDING'].filter(e => !EH[e].canEnchant(s)).join(), '')
     })
   }]]

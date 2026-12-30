@@ -656,8 +656,8 @@
    "durabilidad": 375
   },
   "mekanismtools:diamond_paxel": {
-   "dano": 10,
-   "golpes_por_segundo": 1.6,
+   "dano": 8,
+   "golpes_por_segundo": 1,
    "durabilidad": 3122
   },
   "mekanismtools:gold_paxel": {
@@ -666,8 +666,8 @@
    "durabilidad": 64
   },
   "mekanismtools:iron_paxel": {
-   "dano": 10,
-   "golpes_por_segundo": 1.6,
+   "dano": 8,
+   "golpes_por_segundo": 0.9,
    "durabilidad": 500
   },
   "mekanismtools:lapis_lazuli_axe": {
@@ -728,8 +728,8 @@
    "durabilidad": 128
   },
   "mekanismtools:netherite_paxel": {
-   "dano": 11,
-   "golpes_por_segundo": 1.6,
+   "dano": 9,
+   "golpes_por_segundo": 1,
    "durabilidad": 4062
   },
   "mekanismtools:osmium_axe": {
@@ -961,8 +961,8 @@
    "durabilidad": 500
   },
   "mekanismtools:stone_paxel": {
-   "dano": 10,
-   "golpes_por_segundo": 1.6,
+   "dano": 8,
+   "golpes_por_segundo": 0.8,
    "durabilidad": 262
   },
   "mekanismtools:wood_paxel": {
