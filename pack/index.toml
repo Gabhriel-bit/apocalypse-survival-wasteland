@@ -33749,6 +33749,10 @@ file = "kubejs/client_scripts/blocos_escondidos_jei.js"
 hash = "ce23fa1b09ccd2ce08fbbbd459a516b9cab84b09fcbe68e2262b7efa3b10f6df"
 
 [[files]]
+file = "kubejs/client_scripts/chamas_fornos.js"
+hash = "22fe181f6500f05a75333c96d1e477814e0d04d5e59e35174b9316488452b256"
+
+[[files]]
 file = "kubejs/client_scripts/cine_abertura.js"
 hash = "220c55ecf265621d0b024327c9a82f60c9e7cab74b206f2af4285dd115dc2511"
 
