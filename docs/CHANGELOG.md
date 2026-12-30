@@ -418,6 +418,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   segundos. Era uma falha do Minecraft com o Forge, e não do servidor nem da sua internet (#382).
 - Num servidor, quem começa não vê mais o minimapa nem o radar do Xaero antes de ganhá-los na história, como já era no mundo
   de um jogador só. Quem já jogava continua com o dele (#381).
+- Num servidor, ficar parado na tela de morte não derruba mais você depois de 30 segundos (#386).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
