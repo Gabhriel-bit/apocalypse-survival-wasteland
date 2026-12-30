@@ -366,6 +366,23 @@
 			x: 3.0d
 			y: 4.5d
 		}
+		{
+			description: ["{apocalypse.quest.dia_zero.infeccao.desc}", "", "{apocalypse.quest.dia_zero.infeccao.desc2}", "", "{apocalypse.quest.dia_zero.infeccao.desc3}", "", "{apocalypse.quest.dia_zero.infeccao.desc4}"]
+			icon: "minecraft:golden_apple"
+			id: "031B7001D6FAB336"
+			optional: true
+			rewards: [
+				{ id: "59E93B5D2F84246D", item: { Count: 1b, id: "minecraft:golden_apple" }, type: "item" }
+			]
+			tasks: [{
+				id: "0BF8AA2987056574"
+				title: "{apocalypse.quest.dia_zero.infeccao.task1}"
+				type: "checkmark"
+			}]
+			title: "{apocalypse.quest.dia_zero.infeccao.title}"
+			x: 7.5d
+			y: 3.0d
+		}
 	]
 	subtitle: ["{apocalypse.quest.dia_zero.subtitle}"]
 	title: "{apocalypse.quest.dia_zero.title}"
