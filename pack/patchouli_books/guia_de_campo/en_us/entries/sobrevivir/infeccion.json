@@ -40,7 +40,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Each cure makes the next infection a little faster: 5%% less time per stage. Not getting hit is still the best cure.$()"
+      "text": "$(4)Each cure with a plain Golden Apple makes the next infection 5%% shorter. Not getting hit is still the best cure.$()"
     },
     {
       "type": "patchouli:text",

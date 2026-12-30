@@ -68,6 +68,17 @@ class MissaoInfeccao(unittest.TestCase):
             for a, b in (fases, [wiki['wiki.infeccion.sientes.' + f][n] for f in ('uno', 'dos')]):
                 self.assertEqual([fome in a, lento in a, fome in b, lento in b], [True, False, False, True], idioma)
 
+    def test_so_a_maca_comum_encurta_a_proxima_no_guia_e_na_wiki(self):
+        """a encantada, a vacina e a cura definitiva não encurtam (medido na suíte missao_infeccao)"""
+        menos = '%d' % round(100 * (1 - tomllib.loads(le('config/hordes-common.toml'))['Infection']['effectStageTickReduction']))
+        wiki = {l[0]: l[2:5] for l in csv.reader(open(os.path.join(RAIZ, 'wiki', 'textos', 'infeccion.csv'), encoding='utf-8')) if len(l) > 4}
+        for n, (idioma, cura, comum) in enumerate((('en_us', 'Each cure', 'with a plain Golden Apple'), ('es_es', 'Cada cura', 'con una Manzana dorada común'), ('pt_br', 'Cada cura', 'com uma Maçã Dourada comum'))):
+            guia = re.findall(r'%s [^.]*' % cura, le('patchouli_books/guia_de_campo/%s/entries/sobrevivir/infeccion.json' % idioma))
+            self.assertEqual(len(guia), 1, idioma)
+            self.assertRegex(guia[0], r'%s .*\b%s\s?%%%%' % (comum, menos))
+            nome = re.search('Golden Apple|Manzana dorada|Maçã Dourada', comum).group(0)
+            self.assertIn(cura + ' ' + comum.replace(nome, '{item:minecraft:golden_apple}') + ' ', wiki['wiki.infeccion.cura.otra'][n])
+
 
 if __name__ == '__main__':
     unittest.main()
