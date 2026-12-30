@@ -186,9 +186,13 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   sete cores. Quem já tem um carro continua com ele (#92).
 - O carro atropela infectados e protege quem está dentro (#312).
 - Os helicópteros ficam no tamanho certo ao lado do personagem (#339).
-- Saem 90 ferramentas de fantasia ou repetidas: de ouro, bronze, ósmio, obsidiana e outras. As que você já tem continuam
+- Saem 87 ferramentas de fantasia ou repetidas: de ouro, bronze, ósmio, obsidiana e outras. As que você já tem continuam
   funcionando (#326).
 - As ferramentas têm nomes de hoje, e as de diamante passam a ser de aço (#325).
+- **Quatro pás dobráveis que servem de pá, picareta e machado**: Pá de Camping (pedra), Pá Dobrável (ferro, no lugar do Machado
+  Pulaski), Pá Dobrável com Serra (diamante, feita com aço) e Pá Dobrável Tática (netherita, na mesa de ferraria). As três
+  primeiras se fazem com o machado, a picareta e a pá do mesmo nível e dois gravetos. Modelo 3D próprio, uma família só. Também
+  desmontam móveis, como o machado. Como arma ficam abaixo da espada e do machado do nível; os infectados não as usam.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação

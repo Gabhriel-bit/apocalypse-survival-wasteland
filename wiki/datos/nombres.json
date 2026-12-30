@@ -8504,9 +8504,9 @@
    "pt_br": "Espada de Bronze"
   },
   "mekanismtools:diamond_paxel": {
-   "en_us": "Diamond Paxel",
-   "es_es": "Paxel de Diamante",
-   "pt_br": "Pacachado de Diamante"
+   "en_us": "Sawback Folding Shovel",
+   "es_es": "Pala plegable con sierra",
+   "pt_br": "Pá Dobrável com Serra"
   },
   "mekanismtools:gold_paxel": {
    "en_us": "Gold Paxel",
@@ -8514,9 +8514,9 @@
    "pt_br": "Pacachado de Ouro"
   },
   "mekanismtools:iron_paxel": {
-   "en_us": "Pulaski Axe",
-   "es_es": "Hacha Pulaski",
-   "pt_br": "Machado Pulaski"
+   "en_us": "Folding Shovel",
+   "es_es": "Pala plegable",
+   "pt_br": "Pá Dobrável"
   },
   "mekanismtools:lapis_lazuli_axe": {
    "en_us": "Lapis Lazuli Axe",
@@ -8559,9 +8559,9 @@
    "pt_br": "Espada de Lápis-Lazúli"
   },
   "mekanismtools:netherite_paxel": {
-   "en_us": "Netherite Paxel",
-   "es_es": "Paxel de Netherita",
-   "pt_br": "Pacachado de Netherita"
+   "en_us": "Tactical Folding Shovel",
+   "es_es": "Pala plegable táctica",
+   "pt_br": "Pá Dobrável Tática"
   },
   "mekanismtools:osmium_axe": {
    "en_us": "Osmium Axe",
@@ -8759,9 +8759,9 @@
    "pt_br": "Espada de Aço"
   },
   "mekanismtools:stone_paxel": {
-   "en_us": "Stone Paxel",
-   "es_es": "Paxel de Acero",
-   "pt_br": "Pacachado de Pedra"
+   "en_us": "Camping Shovel",
+   "es_es": "Pala de camping",
+   "pt_br": "Pá de Camping"
   },
   "mekanismtools:wood_paxel": {
    "en_us": "Wood Paxel",

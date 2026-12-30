@@ -1,4 +1,4 @@
-// Apocalypse Survival - tira as 90 ferramentas retiradas (lista em startup_scripts/a_ferramentas_retiradas.js) das receitas,
+// Apocalypse Survival - tira as 87 ferramentas retiradas (lista em startup_scripts/a_ferramentas_retiradas.js) das receitas,
 // do saque e da mão dos mobs. As receitas que as derretem continuam: servem a quem já tem uma.
 const FERR_FORA = {}
 global.APOC_FERRAMENTAS_RETIRADAS.forEach(id => { FERR_FORA[id] = 1 })

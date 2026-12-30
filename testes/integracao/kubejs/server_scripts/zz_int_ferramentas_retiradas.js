@@ -1,4 +1,4 @@
-// SÓ NO SERVIDOR DE TESTE. As 90 ferramentas retiradas como o jogo carregou tudo: nenhuma receita as dá, nenhum baú as sorteia,
+// SÓ NO SERVIDOR DE TESTE. As 87 ferramentas retiradas como o jogo carregou tudo: nenhuma receita as dá, nenhum baú as sorteia,
 // nenhum mob nasce com elas, e a que já existe num mundo antigo continua inteira.
 intSuite('ferramentas_retiradas', ctx => [
   [0, () => {
@@ -12,7 +12,7 @@ intSuite('ferramentas_retiradas', ctx => [
     })
     ctx.ok('leu as receitas', n > 5000, n)
     ctx.igual('nenhuma receita dá uma retirada', dao.join(' '), '')
-    ctx.igual('os 90 ids continuam existindo', global.APOC_FERRAMENTAS_RETIRADAS.filter(i => Item.of(i).isEmpty()).join(' '), '')
+    ctx.igual('os 87 ids continuam existindo', global.APOC_FERRAMENTAS_RETIRADAS.filter(i => Item.of(i).isEmpty()).join(' '), '')
   }],
   [1, () => {
     var ruim = {}, total = 0
@@ -41,6 +41,7 @@ intSuite('ferramentas_retiradas', ctx => [
     }
     ctx.igual('piglin troca a espada de ouro', mao('minecraft:zombified_piglin', 'minecraft:golden_sword'), 'minecraft:wooden_sword')
     ctx.igual('zumbi troca o paxel de aço', mao('minecraft:zombie', 'mekanismtools:steel_paxel'), 'minecraft:iron_axe')
+    ;['stone', 'iron', 'diamond', 'netherite'].forEach(m => ctx.igual('a pá dobrável de ' + m + ' não vira outra coisa', mao('minecraft:zombie', 'mekanismtools:' + m + '_paxel'), 'mekanismtools:' + m + '_paxel'))
     ctx.igual('quem pegou do chão fica com ela', mao('minecraft:zombie', 'minecraft:golden_sword', true), 'minecraft:golden_sword')
     ctx.igual('a que não saiu não muda', mao('minecraft:zombie', 'immersiveengineering:axe_steel'), 'immersiveengineering:axe_steel')
   }],
@@ -53,7 +54,7 @@ intSuite('ferramentas_retiradas', ctx => [
     ctx.ok('a ferramenta guardada volta igual', String(volta.id) == 'mekanismtools:bronze_sword' && String(volta.nbt) == String(antes.nbt), volta.nbt)
     b.set('minecraft:air')
     var L = JsonIO.read('config/improvedmobs/equipment.json'), ruins = []
-    Object.keys(L.MAINHAND).forEach(i => { if (global.APOC_FERRAMENTAS_RETIRADAS.indexOf(String(i)) >= 0) ruins.push(i) })
+    Object.keys(L.MAINHAND).forEach(i => { if (global.APOC_FERRAMENTAS_RETIRADAS.indexOf(String(i)) >= 0 || String(i).endsWith('_paxel')) ruins.push(i) })
     ctx.igual('a lista dos infectados continua sem elas depois de ligar', ruins.join(' '), '')
   }]
 ])

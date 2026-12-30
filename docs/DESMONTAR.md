@@ -24,7 +24,7 @@
 
 | Móvel | Ferramenta | Tempo | Desmontar | Quebrar |
 |---|---|---|---|---|
-| Armário, cômoda, mesa, caixote | Pé de cabra, machado ou martelo | 3 a 6 s | Tábuas e pregos | Gravetos |
+| Armário, cômoda, mesa, caixote | Pé de cabra, machado, pá dobrável ou martelo | 3 a 6 s | Tábuas e pregos | Gravetos |
 | Sofá, cama | Tesoura | 7 a 9 s | Tecido, molas, tábua | Gravetos |
 | Maca, arquivo, estante de metal, carteira | Chave de fenda ou pé de cabra | 5 a 7 s | Pregos; às vezes uma chapa | Pregos |
 | Geladeira, fogão, lavadora, servidor | Chave de fenda ou chave inglesa | 8 a 10 s | Chapa e fio; às vezes uma peça | Pregos |
