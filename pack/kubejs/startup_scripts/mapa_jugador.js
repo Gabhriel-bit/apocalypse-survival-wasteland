@@ -6,6 +6,8 @@ StartupEvents.registry('item', event => {
   event.create('apocalypse:army_gps').displayName('Army GPS').maxDamage(1800).tooltip(Text.translate('apocalypse.avisos.runs_on_one_radio_battery_an'))   // gasta solo con el mapa abierto: un punto cada 2 s
   // el último paso: el GPS arreglado con la placa del último dron. Encendido gasta un punto cada 4 s: dos horas por pila
   event.create('apocalypse:drone_navigator').displayName('Drone Navigator').maxDamage(1800).tooltip(Text.translate('apocalypse.avisos.tully_took_the_targets_out_the'))
+  // la terminal: minimapa y mapa grande propios, con la misma pila y el mismo gasto que el navegador (server_scripts/mapa_tatico.js)
+  event.create('apocalypse:tactical_terminal').displayName('Tactical Terminal').maxDamage(1800).tooltip(Text.translate('apocalypse.tac.tip')).tooltip(Text.translate('apocalypse.tac.tip_battery')).tooltip(Text.translate('apocalypse.tac.tip_craft').gray())
   event.create('apocalypse:drone_board').displayName('Drone Flight Board').maxStackSize(1).tooltip(Text.translate('apocalypse.avisos.it_remembers_every_road_it_ever'))
   event.create('apocalypse:radio_battery').displayName('Radio Battery').maxStackSize(16)
 })
@@ -43,5 +45,5 @@ if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$CharacterTyped$Pre', e => { if (global.mapaAbierto && global.mapaLetra(String.fromCharCode(e.getCodePoint()))) e.setCanceled(true) })
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Opening', e => { try { if (global.mapaAlAbrir) global.mapaAlAbrir(e) } catch (x) { console.error('Mapa: opening: ' + x) } })
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Closing', e => { global.mapaAbierto = false })
-  ForgeEvents.onEvent('net.minecraftforge.client.event.InputEvent$Key', e => { if (global.mapaPapel && e.getAction() == 1 && global.mapaPorTecla && e.getKey() == global.mapaTeclaAbrir() && Client.screen == null && Client.player != null) global.mapaPorTecla() })
+  ForgeEvents.onEvent('net.minecraftforge.client.event.InputEvent$Key', e => { if ((global.mapaPapel || global.mapaTactico && global.mapaTactico()) && e.getAction() == 1 && global.mapaPorTecla && e.getKey() == global.mapaTeclaAbrir() && Client.screen == null && Client.player != null) global.mapaPorTecla() })
 }

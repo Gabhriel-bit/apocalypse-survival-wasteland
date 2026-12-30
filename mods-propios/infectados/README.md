@@ -17,9 +17,20 @@ Mod próprio do pack, para Minecraft 1.20.1 com Forge. Troca o desenho e a anima
 
 Precisa estar no cliente e no servidor.
 
+## Mapa da Terminal tática
+
+O pacote `mapa` desenha o minimapa e o mapa grande da Terminal tática, item registrado pelos scripts do pack. Fica neste mod porque ler o terreno e desenhar por script pesaria demais.
+
+- Só roda no cliente. O item, a pilha, as marcas e a receita ficam em `pack/kubejs/server_scripts/mapa_tatico.js`.
+- Lê a superfície dos chunks que o jogo já carregou, no máximo 0,6 ms por tick. Não mostra criaturas, jogadores nem cavernas.
+- As marcas aparecem só nos dois mapas, nunca no mundo.
+- O explorado fica em `saves/<mundo>/tactical_map/` ou, num servidor, em `tactical_map/` na pasta do jogo. Apagar a pasta só apaga o mapa.
+- Com a terminal ligada, o minimapa do Xaero some só na tela de quem a usa, pelo efeito que o próprio Xaero traz. Nada do Xaero é alterado.
+- As imagens saem de `scripts/gen_mapa_tatico.py`.
+
 ## Opções do jogador
 
-Ficam em `config/infectados-client.toml`: `enabled`, `detail` (HIGH, MEDIUM, LOW), `blood` (FULL, LOW, OFF), `glow` e os limites de membros e manchas no chão.
+Ficam em `config/infectados-client.toml`: `enabled`, `detail` (HIGH, MEDIUM, LOW), `blood` (FULL, LOW, OFF), `glow`, os limites de membros e manchas no chão, `mapGrid` (quadrícula do mapa) e `minimapRange` (alcance do minimapa: 0, 1 ou 2).
 
 ## Regras do servidor
 

@@ -18,7 +18,7 @@ function mjsEfecto(p, id) { p.server.runCommandSilent('effect give ' + p.usernam
 function mjsApaga(p) { if (!mjsDecide(p)) return; MJ_SIEMPRE.forEach(id => { mjsEfecto(p, id) }); MJ_EST[p.username] = null; mjsMini(p) }
 // decide si este jugador tiene minimapa ahora y lo cambia solo si hace falta
 function mjsMini(p) {
-  var n = mjsBusca(p, MJ_NAV), on = n != null && !!(n.nbt && n.nbt.getBoolean('on')) && n.getMaxDamage() - n.getDamageValue() > 1 && String(p.level.dimension) == 'minecraft:overworld'
+  var n = mjsBusca(p, MJ_NAV), on = n != null && !!(n.nbt && n.nbt.getBoolean('on')) && n.getMaxDamage() - n.getDamageValue() > 1 && String(p.level.dimension) == 'minecraft:overworld' && !mtActiva(p)   // con la terminal encendida manda ella (mapa_tatico.js)
   if (!mjsPapel(p) || MJ_EST[p.username] === on) return n
   MJ_EST[p.username] = on; if (!on) mjsEfecto(p, MJ_MINI); else { global.mapaSuelta1 = true; try { p.server.runCommandSilent('effect clear ' + p.username + ' ' + MJ_MINI) } finally { global.mapaSuelta1 = false } }
   return n
@@ -33,7 +33,7 @@ ServerEvents.tick(event => {
 })
 ItemEvents.rightClicked(MJ_NAV, event => {
   var p = event.player, s = event.item, on; if (s.getMaxDamage() - s.getDamageValue() <= 1) { p.sendData('apoc_nav', { k: 'empty' }); return }
-  on = !(s.nbt && s.nbt.getBoolean('on')); s.getOrCreateTag().putBoolean('on', on); mjsMini(p); p.sendData('apoc_nav', { k: on ? 'on' : 'off' })
+  on = !(s.nbt && s.nbt.getBoolean('on')); s.getOrCreateTag().putBoolean('on', on); if (on) mtApaga(p); mjsMini(p); p.sendData('apoc_nav', { k: on ? 'on' : 'off' })
 })
 
 // ---------- posición ----------
