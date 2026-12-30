@@ -12,7 +12,7 @@ function jogo() {
   const ctx = vm.createContext({ JSON, Math, String, Number, global: {}, console, VD: {}, vdApura: () => 0, vlHay: () => false,
     Platform: { isLoaded: () => true }, Java: { loadClass: () => ({ getCuriosInventory: p => ({ resolve: () => ({ isPresent: () => true, get: () => ({ getEquippedCurios: () => ({ getSlots: () => p.curios.length, getStackInSlot: i => p.curios[i] }) }) }) }) }) },
     ServerEvents: { tick: f => ev.tick.push(f), recipes: f => f({ shaped: (...a) => rec('shaped', a), shapeless: (...a) => rec('shapeless', a) }) }, PlayerEvents: { loggedIn: f => ev.entra.push(f), respawned: f => ev.volta.push(f), loggedOut: f => ev.sai.push(f) },
-    ItemEvents: { rightClicked: (id, f) => { if (f) ev.clique[id] = f } }, NetworkEvents: { dataReceived: (c, f) => { ev.rede[c] = f } }, Item: { of: id => ({ id, ignoreNBT() { return this } }) } })
+    ItemEvents: { rightClicked: (id, f) => { if (f) ev.clique[id] = f } }, NetworkEvents: { dataReceived: (c, f) => { ev.rede[c] = f } }, Item: { of: id => ({ id, ignoreNBT() { return this }, strongNBT() { this.exato = true; return this } }) } })
   function rec(tipo, a) { const r = { tipo, sai: a[0], a, volta: null, keepIngredient(q) { r.volta = q; return r }, id(i) { r.nome = i; return r } }; receitas.push(r); return r }
   for (const f of ['mapa_jugador', 'mapa_tatico']) vm.runInContext(le('kubejs/server_scripts/' + f + '.js'), ctx)
   const novo = (nome, itens = [], curios = []) => { const p = { username: nome, server, itens, curios, inventory: { getContainerSize: () => p.itens.length, getItem: i => p.itens[i] }, level: { dimension: 'minecraft:overworld' }, stats: { getPlayTime: () => 0 }, persistentData: dados(), x: 0, z: 0, msgs: [], sendData: (c, d) => { if (c == 'apoc_tac') p.msgs.push(d.j ? JSON.parse(d.j) : d.k) } }; jogadores.push(p); return p }
@@ -54,12 +54,18 @@ test('marcas: põe, muda, apaga; pedido estranho não entra e sem terminal ligad
   q.manda(p, { op: 'cambia', i: 1, s: 3, c: 4, x: 900, z: 900, t: 'poço' }); as.deepEqual(d()[0], { i: 1, x: 5, z: 6, s: 3, c: 4, t: 'poço' }, 'mudar não move'); q.manda(p, { op: 'cambia', i: 7, s: 1 }); q.manda(p, { op: 'pon', x: 'a', z: 1 }); q.manda(p, { op: 'pon', x: 4e7, z: 1 }); q.manda(p, null); as.equal(d().length, 1)
   for (let i = 0; i < 80; i++) q.manda(p, { op: 'pon', x: i, z: i, t: 'ç'.repeat(24) }); as.equal(d().length, 64); as.ok(Buffer.byteLength(p.persistentData.m.apoc_tatico) < 20000); q.manda(p, { op: 'borra', i: 1 }); as.equal(d().length, 63); q.manda(p, { op: 'apaga' }); as.ok(!ligada(s))
 })
-test('a receita pede o GPS ou o navegador da história e os devolve; recarrega com uma pilha', () => {
-  const q = jogo(), r = q.receitas.filter(x => x.sai == TER), [faz, carga] = r; as.equal(r.length, 2); as.equal(faz.a[2].G, '#apocalypse:tactical_receiver'); as.equal(faz.volta, '#apocalypse:tactical_receiver'); as.equal(faz.a[1].join('').split('G').length, 2)
-  as.deepEqual(JSON.parse(le('kubejs/data/apocalypse/tags/items/tactical_receiver.json')).values, [GPS, NAV]); as.deepEqual([...carga.a[1]].map(q.de), [TER, 'apocalypse:radio_battery'])
+test('a receita não pede nada da história: bússola comum no centro, e gasta a pilha; recarrega com uma pilha', () => {
+  const q = jogo(), r = q.receitas.filter(x => x.sai == TER), [faz, carga] = r; as.equal(r.length, 2); as.deepEqual([...faz.a[1]], ['PMP', 'ECE', 'PBP'])
+  as.deepEqual(Object.fromEntries(Object.entries(faz.a[2]).map(([k, v]) => [k, q.de(v)])), { P: '#forge:plates/steel', M: 'securitycraft:camera_monitor', E: 'immersiveengineering:component_electronic', C: 'minecraft:compass', B: 'apocalypse:radio_battery' })
+  as.equal(faz.a[2].C.exato, true, 'a bússola do Laboratório Zero não entra'); as.equal(faz.volta, null, 'nada volta: a pilha se gasta'); as.deepEqual([...carga.a[1]].map(q.de), [TER, 'apocalypse:radio_battery'])
+  const usam = q.receitas.filter(x => x.sai != TER && JSON.stringify(x.a.slice(1)).includes(TER)); as.equal(usam.length, 0, 'nenhuma receita a desfaz'); as.ok(!/tip_craft|tactical_receiver/.test(le('kubejs/startup_scripts/mapa_jugador.js') + le('kubejs/server_scripts/mapa_tatico.js')))
+})
+test('o GPS e o navegador continuam com as receitas de sempre', () => {
+  const q = jogo(), r = Object.fromEntries(q.receitas.map(x => [x.nome, [x.sai, [...x.a[1]].map(q.de)]])), P = 'apocalypse:radio_battery'
+  as.deepEqual(r['apocalypse:gps_nueva_pila'], [GPS, [GPS, P]]); as.deepEqual(r['apocalypse:drone_navigator'], [NAV, [GPS, 'apocalypse:drone_board', P]]); as.deepEqual(r['apocalypse:navigator_nueva_pila'], [NAV, [NAV, P]])
 })
 test('textos nas três línguas, com todas as chaves que o mapa usa', () => {
-  const J = '../mods-propios/infectados/src/main/java/apocalypse/infectados/mapa/', tela = le(J + 'Pantalla.java'), usa = new Set(['on', 'off', 'empty', 'no_signal', 'tip', 'tip_battery', 'tip_craft', 'full']); for (const m of tela.matchAll(/Pluma\.t\("([\w.]+)"/g)) usa.add(m[1]); for (const m of tela.match(/NOMBRES = \{(.*?)\}/)[1].matchAll(/"(\w+)"/g)) usa.add(m[1]); for (const m of tela.matchAll(/"(mark\.\w+)"/g)) usa.add(m[1])
+  const J = '../mods-propios/infectados/src/main/java/apocalypse/infectados/mapa/', tela = le(J + 'Pantalla.java'), usa = new Set(['on', 'off', 'empty', 'no_signal', 'tip', 'tip_battery', 'full']); for (const m of tela.matchAll(/Pluma\.t\("([\w.]+)"/g)) usa.add(m[1]); for (const m of tela.match(/NOMBRES = \{(.*?)\}/)[1].matchAll(/"(\w+)"/g)) usa.add(m[1]); for (const m of tela.matchAll(/"(mark\.\w+)"/g)) usa.add(m[1])
   const letras = le('kubejs/assets/apocalypse/font/tatico.json'), tem = new Set(JSON.parse(letras).providers.filter(x => x.chars).flatMap(x => x.chars.join('').split('')))
   for (const f of fs.readdirSync(path.join(PACK, 'kubejs/assets/apocalypse_mapa/lang'))) { const l = JSON.parse(le('kubejs/assets/apocalypse_mapa/lang/' + f)); as.ok(l['item.apocalypse.tactical_terminal'], f); for (const k of usa) { const v = l['apocalypse.tac.' + k]; as.ok(v, f + ' ' + k); for (const c of v.toUpperCase().replace('%S', '')) as.ok(c == ' ' || tem.has(c), `${f} ${k}: falta a letra ${c}`) } }
 })

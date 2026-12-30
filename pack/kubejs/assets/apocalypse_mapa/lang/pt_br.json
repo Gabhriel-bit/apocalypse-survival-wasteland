@@ -89,6 +89,5 @@
  "apocalypse.tac.on": "Terminal ligado.",
  "apocalypse.tac.empty": "Terminal: sem pilha.",
  "apocalypse.tac.tip": "Mapeia o chão por onde você anda. O botão direito liga.",
- "apocalypse.tac.tip_battery": "Funciona com uma pilha de rádio. Duas horas.",
- "apocalypse.tac.tip_craft": "Precisa de um GPS do exército ou de um navegador de drone na bancada. Ele volta para você."
+ "apocalypse.tac.tip_battery": "Funciona com uma pilha de rádio. Duas horas."
 }

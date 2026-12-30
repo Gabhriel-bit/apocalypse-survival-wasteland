@@ -75,8 +75,9 @@ ServerEvents.tick(event => {
   })
 })
 
-// La pieza del medio es el GPS del ejército o el navegador, que solo salen de la historia: vuelven enteros a la mesa, con su pila
+// Todo se fabrica desde cero, sin la historia. La brújula va sin datos propios: la que lleva al Laboratorio Zero no se gasta acá.
+// Sale con la carga de la pila que se pone, y ninguna receta la deshace: no hay carga gratis
 ServerEvents.recipes(event => {
-  event.shaped(MT.ID, ['PMP', 'EGE', 'PBP'], { P: '#forge:plates/steel', M: 'securitycraft:camera_monitor', E: 'immersiveengineering:component_electronic', G: '#apocalypse:tactical_receiver', B: 'apocalypse:radio_battery' }).keepIngredient('#apocalypse:tactical_receiver').id('apocalypse:tactical_terminal')
+  event.shaped(MT.ID, ['PMP', 'ECE', 'PBP'], { P: '#forge:plates/steel', M: 'securitycraft:camera_monitor', E: 'immersiveengineering:component_electronic', C: Item.of('minecraft:compass').strongNBT(), B: 'apocalypse:radio_battery' }).id('apocalypse:tactical_terminal')
   event.shapeless(MT.ID, [Item.of(MT.ID).ignoreNBT(), 'apocalypse:radio_battery']).id('apocalypse:terminal_nueva_pila')
 })

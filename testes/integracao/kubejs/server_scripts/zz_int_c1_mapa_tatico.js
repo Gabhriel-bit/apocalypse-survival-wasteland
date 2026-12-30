@@ -35,7 +35,15 @@ intSuite('mapa_tatico', c => {
     [40, () => {
       c.ok('ao morrer perde o mapa e fica com as marcas', !mtActiva(J('TacUm')) && mtLee(J('TacUm')).m.length == 1, intConta(J('TacUm'), T))
       var r = s.getRecipeManager().byKey(new (Java.loadClass('net.minecraft.resources.ResourceLocation'))('apocalypse:tactical_terminal')); c.ok('a receita existe', r.isPresent()); c.igual('dá uma terminal', String(r.get().getResultItem(L.registryAccess()).id), T); c.igual('três por três, com nove peças', r.get().getIngredients().size(), 9)
-      c.ok('aceita o GPS e o navegador, gastos ou não', [MJS.GPS, MJ_NAV].every(i => { var q = Item.of(i); q.setDamageValue(900); return r.get().getIngredients().get(4).test(q) })); c.ok('a recarga existe', s.getRecipeManager().byKey(new (Java.loadClass('net.minecraft.resources.ResourceLocation'))('apocalypse:terminal_nueva_pila')).isPresent())
+      // a mesa de verdade: nove peças na grade, sem passar pela receita guardada em `r`
+      var P = 'immersiveengineering:plate_steel', E = 'immersiveengineering:component_electronic', PILHA = 'apocalypse:radio_battery', MESA = Java.loadClass('net.minecraft.world.item.crafting.RecipeType').CRAFTING, Grade = Java.loadClass('net.minecraft.world.inventory.TransientCraftingContainer')
+      var poeNaMesa = l => { var g = new Grade(J('TacUm').inventoryMenu, 3, 3), i; for (i = 0; i < l.length; i++) g.setItem(i, Item.of(l[i])); var o = s.getRecipeManager().getRecipeFor(MESA, g, L); return { g: g, r: o.isPresent() ? o.get() : null } }
+      var pecas = centro => [P, 'securitycraft:camera_monitor', P, E, centro, E, P, PILHA, P], m = poeNaMesa(pecas('minecraft:compass')), q = m.r == null ? null : m.r.assemble(m.g, L.registryAccess()), volta = 0, i
+      c.ok('sai com uma bússola comum', q != null && String(q.id) == T, q); if (m.r != null) { var resto = m.r.getRemainingItems(m.g); for (i = 0; i < resto.size(); i++) if (!resto.get(i).isEmpty()) volta++ }
+      c.igual('com a carga de uma pilha inteira, desligada, e sem devolver nada', q == null ? '' : mtPila(q) + '/' + mtEnc(q) + '/' + volta, '1799/false/0')
+      c.ok('o GPS e o navegador já não entram, nem a bússola do Laboratório Zero', [MJS.GPS, MJ_NAV, lzBussola(s)].every(x => { var o = poeNaMesa(pecas(x)); return o.r == null || String(o.r.getId()) != 'apocalypse:tactical_terminal' }))
+      var usada = Item.of(T); usada.setDamageValue(1700); m = poeNaMesa([usada, PILHA]); q = m.r == null ? null : m.r.assemble(m.g, L.registryAccess()); c.igual('a recarga com uma pilha enche', q == null ? '' : String(q.id) + '/' + mtPila(q), T + '/1799')
+      var usam = []; s.getRecipeManager().getRecipes().forEach(x => { var l = x.getIngredients(), k; for (k = 0; k < l.size(); k++) if (!l.get(k).isEmpty() && l.get(k).test(usada)) { usam.push(String(x.getId())); break } }); c.igual('nenhuma outra receita a consome', usam.join(' '), 'apocalypse:terminal_nueva_pila')
       intSai(s, 'TacUm'); intSai(s, 'TacDois')
     }]
   ]

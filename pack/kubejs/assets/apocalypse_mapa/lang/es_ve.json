@@ -89,6 +89,5 @@
  "apocalypse.tac.on": "Terminal encendida.",
  "apocalypse.tac.empty": "Terminal: sin pila.",
  "apocalypse.tac.tip": "Dibuja el terreno que recorres. El clic derecho la enciende.",
- "apocalypse.tac.tip_battery": "Funciona con una pila de radio. Dos horas.",
- "apocalypse.tac.tip_craft": "Necesita un GPS del ejército o un navegador de dron en la mesa. Lo recuperas."
+ "apocalypse.tac.tip_battery": "Funciona con una pila de radio. Dos horas."
 }

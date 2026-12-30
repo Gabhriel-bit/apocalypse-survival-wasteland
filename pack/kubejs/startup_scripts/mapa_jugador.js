@@ -7,7 +7,7 @@ StartupEvents.registry('item', event => {
   // el último paso: el GPS arreglado con la placa del último dron. Encendido gasta un punto cada 4 s: dos horas por pila
   event.create('apocalypse:drone_navigator').displayName('Drone Navigator').maxDamage(1800).tooltip(Text.translate('apocalypse.avisos.tully_took_the_targets_out_the'))
   // la terminal: minimapa y mapa grande propios, con la misma pila y el mismo gasto que el navegador (server_scripts/mapa_tatico.js)
-  event.create('apocalypse:tactical_terminal').displayName('Tactical Terminal').maxDamage(1800).tooltip(Text.translate('apocalypse.tac.tip')).tooltip(Text.translate('apocalypse.tac.tip_battery')).tooltip(Text.translate('apocalypse.tac.tip_craft').gray())
+  event.create('apocalypse:tactical_terminal').displayName('Tactical Terminal').maxDamage(1800).tooltip(Text.translate('apocalypse.tac.tip')).tooltip(Text.translate('apocalypse.tac.tip_battery'))
   event.create('apocalypse:drone_board').displayName('Drone Flight Board').maxStackSize(1).tooltip(Text.translate('apocalypse.avisos.it_remembers_every_road_it_ever'))
   event.create('apocalypse:radio_battery').displayName('Radio Battery').maxStackSize(16)
 })

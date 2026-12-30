@@ -89,6 +89,5 @@
  "apocalypse.tac.on": "Terminal on.",
  "apocalypse.tac.empty": "Terminal: no battery.",
  "apocalypse.tac.tip": "Maps the ground you walk. Right click turns it on.",
- "apocalypse.tac.tip_battery": "Runs on one radio battery. Two hours.",
- "apocalypse.tac.tip_craft": "Needs an Army GPS or a Drone Navigator on the bench. You get it back."
+ "apocalypse.tac.tip_battery": "Runs on one radio battery. Two hours."
 }
