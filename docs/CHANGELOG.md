@@ -65,9 +65,13 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 ### Mundo e mapa
 - Mundo novo: o vale Harrow Basin, com estradas, a cidade de Larkin, placas e som por lugar. Explosões e meteoritos ao acaso
   não caem em Larkin. O que já foi gerado num mundo antigo não muda (#76).
-- Mapa de papel em três folhas e um GPS. O minimapa agora se conquista na história: GPS do exército no ato 6 e a placa de um drone
-  no ato 8. Quem já jogava continua com o dele. A pilha de rádio do GPS se faz
-  na bancada (#76, #101, #117).
+- Mapa de papel em três folhas e um GPS. O minimapa não vem mais de graça: dá para fabricar o Terminal tático ou seguir a história,
+  que dá o GPS do exército no ato 6 e a placa de um drone no ato 8. Quem já jogava continua com o dele. A pilha de rádio se faz
+  na bancada (#76, #101, #117, #379).
+- **Terminal tático**, um item novo com minimapa e mapa grande próprios, que não depende da história. Na bancada: 4 chapas de aço, um
+  monitor de câmeras, 2 componentes eletrônicos, uma bússola e uma pilha de rádio. O botão direito liga e o M abre o mapa grande.
+  Mostra só o terreno por onde você andou, sem inimigos nem jogadores, e guarda até 64 marcas suas. Uma pilha dura duas horas;
+  para recarregar, junte o terminal e outra pilha na bancada (#379).
 - Prédios em ruínas com paredes gastas, entulho, fios soltos e veículos queimados (#66).
 - Objetos de rua no tamanho real: contêineres, carretas, árvores secas, postes, placas, folhas e poças (#83).
 - Ruas das cidades com barricadas, contêineres, bloqueios do exército, postes com fio de verdade, placas, folhas e lixo. Um carro

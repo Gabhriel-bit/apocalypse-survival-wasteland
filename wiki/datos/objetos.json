@@ -1410,6 +1410,13 @@
    ],
    "nombre": "Drone Navigator"
   },
+  "apocalypse:tactical_terminal": {
+   "ayuda": [
+    "Maps the ground you walk. Right click turns it on.",
+    "Runs on one radio battery. Two hours."
+   ],
+   "nombre": "Tactical Terminal"
+  },
   "apocalypse:drone_board": {
    "ayuda": [
     "It remembers every road it ever followed."

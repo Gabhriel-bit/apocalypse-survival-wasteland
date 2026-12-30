@@ -4783,6 +4783,61 @@
    }
   },
   {
+   "id": "apocalypse:tactical_terminal",
+   "archivo": "mapa_tatico.js",
+   "tipo": "mesa",
+   "sale": {
+    "item": "apocalypse:tactical_terminal",
+    "n": 1
+   },
+   "patron": [
+    "PMP",
+    "ECE",
+    "PBP"
+   ],
+   "clave": {
+    "P": {
+     "tag": "forge:plates/steel",
+     "n": 1
+    },
+    "M": {
+     "item": "securitycraft:camera_monitor",
+     "n": 1
+    },
+    "E": {
+     "item": "immersiveengineering:component_electronic",
+     "n": 1
+    },
+    "C": {
+     "item": "minecraft:compass",
+     "n": 1
+    },
+    "B": {
+     "item": "apocalypse:radio_battery",
+     "n": 1
+    }
+   }
+  },
+  {
+   "id": "apocalypse:terminal_nueva_pila",
+   "archivo": "mapa_tatico.js",
+   "tipo": "mesa_sin_forma",
+   "sale": {
+    "item": "apocalypse:tactical_terminal",
+    "n": 1
+   },
+   "entra": [
+    {
+     "item": "apocalypse:tactical_terminal",
+     "n": 1
+    },
+    {
+     "item": "apocalypse:radio_battery",
+     "n": 1
+    }
+   ]
+  },
+  {
    "id": "apocalypse:createtaczauto/large_gunpowder_pile_compressing",
    "archivo": "polvora.js",
    "tipo": "mekanism:compressing",

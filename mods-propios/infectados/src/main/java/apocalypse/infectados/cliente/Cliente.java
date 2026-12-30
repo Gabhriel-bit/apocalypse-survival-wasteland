@@ -50,7 +50,7 @@ public final class Cliente {
     private Cliente() {}
 
     public static void inicia() {
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, Opciones.SPEC); Especiales.inicia();
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, Opciones.SPEC); Especiales.inicia(); apocalypse.infectados.mapa.Terminal.inicia();
         MinecraftForge.EVENT_BUS.addListener(Cliente::tick); MinecraftForge.EVENT_BUS.addListener(Cliente::dibuja); MinecraftForge.EVENT_BUS.addListener(Vida::sonido); MinecraftForge.EVENT_BUS.addListener(Agarre::tick);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.LevelEvent.Unload e) -> { if (e.getLevel().isClientSide()) { Miembros.CLIENTE.clear(); Quien.CLIENTE.clear(); GOLPES.clear(); Agarre.olvida(); Vida.olvida(); } });
     }

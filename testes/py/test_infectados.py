@@ -73,7 +73,7 @@ class Infectados(unittest.TestCase):
 
     def test_opcoes_do_jogador_em_ingles(self):
         chaves = re.findall(r'\.(?:define|defineEnum|defineInRange)\("(\w+)"', le(JAVA, 'cliente', 'Opciones.java') + le(JAVA, 'Reglas.java'))
-        self.assertEqual(set(chaves), {'enabled', 'detail', 'glow', 'blood', 'maxLimbs', 'limbSeconds', 'maxStains', 'limbLoss', 'headDamage'})
+        self.assertEqual(set(chaves), {'enabled', 'detail', 'glow', 'blood', 'maxLimbs', 'limbSeconds', 'maxStains', 'mapGrid', 'minimapRange', 'limbLoss', 'headDamage'})
 
 
 if __name__ == '__main__':

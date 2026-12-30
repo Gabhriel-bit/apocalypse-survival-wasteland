@@ -5333,6 +5333,11 @@
    "es_es": "Palanca de desvío",
    "pt_br": "Alavanca de desvio"
   },
+  "apocalypse:tactical_terminal": {
+   "en_us": "Tactical Terminal",
+   "es_es": "Terminal táctica",
+   "pt_br": "Terminal tático"
+  },
   "apocalypse:tape_red": {
    "en_us": "Red Floor Tape",
    "es_es": "Cinta roja de suelo",
