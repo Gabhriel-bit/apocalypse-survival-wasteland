@@ -539,6 +539,33 @@
        "xp": 20
       }
      ]
+    },
+    {
+     "id": "031B7001D6FAB336",
+     "titulo": {
+      "en_us": "The infection",
+      "es_es": "La infección",
+      "pt_br": "A infecção"
+     },
+     "requiere": [],
+     "opcional": true,
+     "tareas": [
+      {
+       "tipo": "checkmark",
+       "titulo": {
+        "en_us": "Got it",
+        "es_es": "Entendido",
+        "pt_br": "Entendi"
+       }
+      }
+     ],
+     "premios": [
+      {
+       "tipo": "item",
+       "item": "minecraft:golden_apple",
+       "n": 1
+      }
+     ]
     }
    ]
   },

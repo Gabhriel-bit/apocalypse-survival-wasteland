@@ -5,12 +5,13 @@
 
 const SQ_Livro = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
 // capítulo/quest: o título do livro é uma chave de tradução, {apocalypse.quest.<capítulo>.<quest>.title}
-const SQ_ABERTAS = ['dia_zero/inicio', 'referencia/dias']
-// ids que o mod trocava antes da correção
+const SQ_ABERTAS = ['dia_zero/infeccao', 'dia_zero/inicio', 'referencia/dias']
+// ids que o mod trocava antes da correção, e o da quest da infecção, que veio depois
 const SQ_IDS = {
   'dia_zero/inicio': '318D206C1814C39B',
   'dia_zero/bancada': '6CE5B2F58C6EC107',
-  'dia_zero/pedra': '48B0265CD9C17D13'
+  'dia_zero/pedra': '48B0265CD9C17D13',
+  'dia_zero/infeccao': '031B7001D6FAB336'
 }
 
 ServerEvents.customCommand('apoc_selftest_quests', event => {
@@ -25,7 +26,7 @@ ServerEvents.customCommand('apoc_selftest_quests', event => {
     })
     stCheck('quests: livro carregado', n > 250, n + ' quests')
     Object.keys(SQ_IDS).forEach(k => stCheck('quests: id de ' + k + ' é o do arquivo', ids[k] == SQ_IDS[k], ids[k]))
-    stCheck('quests: só as duas do começo não dependem de outra', abertas.sort().join() == SQ_ABERTAS.join(), abertas.length + ': ' + abertas.slice(0, 6).join(', '))
+    stCheck('quests: só as três do começo não dependem de outra', abertas.sort().join() == SQ_ABERTAS.join(), abertas.length + ': ' + abertas.slice(0, 6).join(', '))
   })
   stResumo('quests')
 })

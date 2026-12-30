@@ -8,7 +8,7 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{pack.minecraft}` | 1.20.1 | texto | Versión de Minecraft |
 | `{pack.forge}` | 47.4.32 | texto | Versión de Forge |
 | `{pack.mods}` | 132 | número | Cantidad de mods |
-| `{pack.misiones}` | 482 | número | Misiones del libro |
+| `{pack.misiones}` | 483 | número | Misiones del libro |
 | `{pack.capitulos}` | 15 | número | Capítulos del libro |
 | `{dia.minutos}` | 20 | minutos | Minutos reales que dura un día del juego |
 | `{horda.cada_dias}` | 7 | número | Días entre hordas |
