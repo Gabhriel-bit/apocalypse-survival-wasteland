@@ -431,7 +431,7 @@
   "infeccion.menos_por_cura": {
    "valor": 0.05,
    "formato": "pct",
-   "que": "Cuánto se acorta la próxima infección por cada cura"
+   "que": "Cuánto se acorta la próxima infección por cada cura con manzana dorada común"
   },
   "inmunidad.minecraft:enchanted_golden_apple": {
    "valor": 150,

@@ -89,7 +89,7 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{infeccion.chance.hordes:zombie_player}` | 75 % | porcentaje, ya con su signo | Chance de contagio de hordes:zombie_player |
 | `{infeccion.chance.hordes:husk_player}` | 80 % | porcentaje, ya con su signo | Chance de contagio de hordes:husk_player |
 | `{infeccion.chance.hordes:drowned_player}` | 70 % | porcentaje, ya con su signo | Chance de contagio de hordes:drowned_player |
-| `{infeccion.menos_por_cura}` | 5 % | porcentaje, ya con su signo | Cuánto se acorta la próxima infección por cada cura |
+| `{infeccion.menos_por_cura}` | 5 % | porcentaje, ya con su signo | Cuánto se acorta la próxima infección por cada cura con manzana dorada común |
 | `{inmunidad.minecraft:enchanted_golden_apple}` | 2,5 | minutos | Minutos de inmunidad de minecraft:enchanted_golden_apple |
 | `{inmunidad.kubejs:vacina_prototipo}` | 20 | minutos | Minutos de inmunidad de kubejs:vacina_prototipo |
 | `{inmunidad.kubejs:cura_definitiva}` | 40 | minutos | Minutos de inmunidad de kubejs:cura_definitiva |

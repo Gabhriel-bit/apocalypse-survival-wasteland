@@ -41,7 +41,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Cada cura hace que la próxima infección sea un poco más rápida: 5 %% menos de tiempo por etapa. La mejor cura sigue siendo que no te peguen.$()"
+      "text": "$(4)Cada cura con una Manzana dorada común acorta un 5 %% la próxima infección. La mejor cura sigue siendo que no te peguen.$()"
     },
     {
       "type": "patchouli:text",
