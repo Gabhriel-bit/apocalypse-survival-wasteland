@@ -65631,10 +65631,6 @@ hash = "3e86e55a406d5c233458ff0a7defcaad90761f51c35a79f868863dca4656232e"
 metafile = true
 
 [[files]]
-file = "mods/infectados-0.1.0.jar"
-hash = "186a83bdce0a240095ec1516d48f85f8f6335cec5dae312d66ffeff0937c6738"
-
-[[files]]
 file = "mods/inventory-sorter.pw.toml"
 hash = "58170607da6517dc43eeb5a664dea9dec7d96a8ad9e99d2623c2a5a9099c91be"
 metafile = true
