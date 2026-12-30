@@ -138,7 +138,7 @@ hash = "1f0a56b0ae8a7844dce6626b1a5c90a278fb8fbd73f62c43a991258ee851363b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/dia_zero.snbt"
-hash = "78a5d38193ccbdfaf61be6f7e9f71522e199d76a1a2e2b719e45f90fe0cdcbdf"
+hash = "41112a1b9cd5a14bdfaf6eff4ecca93984a2e3e3f2c0ddee2028d6372336950a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engenharia_guerra.snbt"
@@ -5246,15 +5246,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "1bec30dfcc65ac16f8e327b17ba8fba2c935f0a3dccb57456b110a5e22da49a6"
+hash = "8020ac39e4ff302c739603eb4860d9b6d56702c952446dba7e65327672b1b59c"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "40bdfe64d2ea4cc995ef61a688d869b3fda0d34ee66114401619e5c7939784fc"
+hash = "b85080060dc73b508d18ebed67183cf394b7d63caf125afd9e458659de95b73e"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "c26033293866d210b0361c46fd0add1e3c439f82c618e7dc204fba63bb1d8539"
+hash = "9c58fe88b6da98e35809ad4a55c749e188e018c5b4d6340b3f712795de9f1ec6"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -32299,6 +32299,14 @@ hash = "f4ccb829680360ea2586468ffc145da491a3a714b56e5bd5ad98620733d60eaa"
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/horno_brasa.png.mcmeta"
 hash = "f0d98ebfed035433fc39f659dac3545d598e357c7bbe05dee7742a21588a773e"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/horno_plasma.png"
+hash = "2dd3523cada07fc6d0097efb3be84d9002cb457b19817090e0f5ef939cf12a1f"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/horno_plasma.png.mcmeta"
+hash = "3abed9ed53c0812b3fb70ecb7bd3562be4a6ee9634987f5a4a63c3ce209a8644"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/torre_baixo.png"
@@ -65930,7 +65938,7 @@ hash = "0c9309bf19f3d955b3ccea8378371eea1d469604d3d7bdf83f48641feb38908c"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/infeccion.json"
-hash = "f3ba985d06f434691f2dc3613cb04d2345119e3ca130026fa928cc2b1f000fbf"
+hash = "77b1a82e205a7522029b5f50af17bd4c5b12e5d2b85dab2e189c81292f96c1f4"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/muerte_y_radios.json"
@@ -65974,7 +65982,7 @@ hash = "801326f219272ab8025a54d22cbbfd3ad7b3290488b3e3cd93f3007937c0038b"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/infeccion.json"
-hash = "d31ec4a35845991a44db998668bc7318886b99bd78aacba5e9a0ddac33e06e4b"
+hash = "6f3369ca1af5e35378b7c5a24dfa3405a41ed7de21fb9bd048bdd1bf1f994dc8"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/muerte_y_radios.json"
@@ -66018,7 +66026,7 @@ hash = "ab0a2f3100e4b15b27ca423e43ac3174acf40d8cf16c729b0304b04d83c4f229"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/infeccion.json"
-hash = "cae42fc8216b09d3159a44803a7afd9ed62eb10f3cdb5e0714273927aae343be"
+hash = "4857cdff7aca5d431f7a4f8e27d907a28007fe8e1af86cc92f0a8edd9d7ada13"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/muerte_y_radios.json"
@@ -70417,212 +70425,504 @@ file = "resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/te
 hash = "4f6178d0f12850344a534528c896f7971cd357e349c3c3a34eb9151f3f4b616f"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/copper_furnace.json"
+hash = "bde9be9ce81b4ac40e58650e64edab984699eb1a6a8b47785d177141c0cf46d9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/crystal_furnace.json"
+hash = "4ac835a6790232dc422ee723c53ab1cd3c85da31e12ec6129017fd2ae80c8af0"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/diamond_furnace.json"
 hash = "3537c046540a03d4a3a37d6627f6db1ec3e171a78123e8e052bdb814e94bcb16"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/emerald_furnace.json"
+hash = "73c5e594d63b8f199166889d0e5c590822b89118e24e727ec08c2fb9c6780d5c"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/gold_furnace.json"
 hash = "0a4ac1e430c91f2384a1a972ba3fa7281676b619d2afc7a12b922b6d21bd355b"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/heater.json"
+hash = "a36b7f83a8c73d998b69ad40e6ec5e59ab38d49ad5cc5acf5434c72c2d942268"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/iron_furnace.json"
 hash = "20754f41eb9c536684939ff44630f7737ffa5590aaecda7d4d0a2b1429bd3fca"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/netherite_furnace.json"
+hash = "4bb08b80715cdf40842d13e5ed739c7ad7c4496b7c9cad9586ec55c1d14628e5"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/obsidian_furnace.json"
 hash = "a652d2f809a22266525a2450c7896157d1987e753f1ce200a0e35cae1bb24cef"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/blockstates/silver_furnace.json"
+hash = "7546208df3475f2054fe01592bcfede7eda6aa7cac9ddba9e4e985180c8fd4b0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/copper_furnace.json"
+hash = "3dc4f6b550340108aba529231042d8ccbcbf52cd4a55627bc5cdf2800cac3fab"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/copper_furnace_b.json"
+hash = "2c0919ba477cadc5f74c0088d96d7bce5551d87fc0dcb4ea5b00be578387401d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/copper_furnace_b_on.json"
+hash = "649e19471effde20a3f977232683138580c4b188988a81324e6f92a736dffe74"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/copper_furnace_c.json"
+hash = "11ba4d782ac216b85fb793befc9fa5af9b8b9ffcb2e99024d330a8753ed04771"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/copper_furnace_c_on.json"
+hash = "bf81a634fd0d76d931bd29c6feca73a3ce1d09d435466a1ccfb36b2666d86146"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/copper_furnace_on.json"
+hash = "8bc83c2e6ab109735fa627454b8aa6c21c15cee0d5a55153e76a99ae85ee5fbf"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/crystal_furnace.json"
+hash = "34856816607f80df0c172a67841befc8bcb724d3b2a25d863922acbe6e333b12"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/crystal_furnace_b.json"
+hash = "721ffc1820feb2af8e65aaa1104398e63515b67c0e879f761fc3139d8c57d747"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/crystal_furnace_b_on.json"
+hash = "7375de7d4b0629b843d676a5094dfb552356bab192dab870ae22fe620ea50872"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/crystal_furnace_c.json"
+hash = "747fa7e02b676c270b142c02d76130df81c9b96d0903abadc054787f175c7075"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/crystal_furnace_c_on.json"
+hash = "44dc033ee69870b49839fb27f2d978d2d6d05df18c0dbd016edab4fff18761e3"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/crystal_furnace_on.json"
+hash = "8b6acbf508b9bac14e1fdcec6fe9ba2cc33970c94e67d5f6748b78f43fd91b04"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/diamond_furnace.json"
-hash = "a9ab8d0f1503fe554ec11146601c4619131c8692452c824031c6301b2c69301d"
+hash = "644d0049c2f1e00acd42949f23be26674e298e0f5146f0b5d0a197a91d4faab4"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/diamond_furnace_b.json"
-hash = "fed54ee335494866b9403184ebb8b4638bf4abfa3f771e5dd55c3c507ab8b590"
+hash = "13c0db797a6c8232d852aab9dffaf65b0489f7729c6cd282e02301331cc5afd3"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/diamond_furnace_b_on.json"
-hash = "f6883be09d9f576154b063fbba0662ef89509abbbb1a5bb4963ec7b0be1e9af9"
+hash = "244b4b7ec48c49ed7fb4b44fdd8a05ef2b262ea1c0dcb44d6c8ba2c838f1f375"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/diamond_furnace_c.json"
-hash = "d980e1d669a77519d60a5702f6053dcbc64040488cddaf1a52318ae608c1e104"
+hash = "7e124baa1aa1dc76cb4ea35ebdbc33cd58250b22462daffe70f955aabe273891"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/diamond_furnace_c_on.json"
-hash = "5df1df81f2cdaf14cf398a278052e3f8aa36f401bb5da02c6c3abb1bb56ce0eb"
+hash = "b218e866af4c7385eaacf1a1ebb97be6ab1e843db0ac8897304b57fa5d588697"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/diamond_furnace_on.json"
-hash = "74a1b1a90ce2dcce6674999b1aadb82aed0fb4697bcbc7d1201619ea70fa3127"
+hash = "10a269a4ee4c312769124957d2937b54e7bca4322a2dfb5739851612f4573c88"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/emerald_furnace.json"
+hash = "79c3953c0bb380013ac5ab6d67db30daa27df8162bde152650365499978cbc8b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/emerald_furnace_b.json"
+hash = "6b39ca6b3f54536aacd835836d24ea83a6de115453bf1a5d589617521cd792e9"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/emerald_furnace_b_on.json"
+hash = "f211bed637f7d2d0917662d0b349d4867343ee9a4c2810cb9f41b3accad83d39"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/emerald_furnace_c.json"
+hash = "046c23f0e9db9972612ab8621e51bc9e4008291e8b4d23b12cde5d34399bd941"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/emerald_furnace_c_on.json"
+hash = "94dc48166b0e7f7a408e2991a54ac18301b92df630457aa46bf54fbb6ef573d5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/emerald_furnace_on.json"
+hash = "f6015af11a4d6e707c7ba564c2f1955269ebf6b1dd695c50bf2f85659895d7d2"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/gold_furnace.json"
-hash = "eeaf4f5f87f53429ab6876bf90914d0c6aacb172eb5fdc76b4685fdfec2037c5"
+hash = "cc3349af1b83c52f5578a51d47ead68c98e551fd9edef4944f5af2cfad5db54b"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/gold_furnace_b.json"
-hash = "68215fbf75b497d6c90479ec3a9b63495214aa8399fd5cd7cc1d94058a266695"
+hash = "5c8b2e8eac5c9a874a3d04be27ba766fdbebe0ba28df611b8b85aa63382ca829"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/gold_furnace_b_on.json"
-hash = "103b975e56e3f6ba205c6abe638ccba410f2fd075427010928234cb17b87f187"
+hash = "a497306d8ec4ec5074b213d9024ea2e39061ce6ffa0baffdcc7917c0125baa34"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/gold_furnace_c.json"
-hash = "ddb48233f247a3f65d6e0510e5a96cf8a1722dfa3b4fc8da3e41139931a5ee57"
+hash = "5bec17c77d607942216203e238428baace0624b2d981f116c1f612b5833589f4"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/gold_furnace_c_on.json"
-hash = "e8fe96afee4698201337038e83b38674150478750a26ab95dff444d1710dc420"
+hash = "fc08cfbc6822953da6a6a2222000ef17887aa51994186b768187acd84b24a7e7"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/gold_furnace_on.json"
-hash = "d8c36b2b353afdce310c9b5cc14622f50725c8498dfb64813de8e8bc099e601b"
+hash = "61f57a8a5695a6246da45775108a2e139c7c355804c728cb345a096730648b8b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/heater.json"
+hash = "51cc3f8ccd7e78774eaf9622ff478145ce4ff285f6a5c651d06136df2358d5df"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/heater_b.json"
+hash = "56ad93a2e81ccba43f9c93332e3ec8dec81bb7bcc0ada65c3ffeabf035334553"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/heater_c.json"
+hash = "f86f882bfbb75a8e433af250303887d145b074d8be9f3e8de888c6b03e710930"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/iron_furnace.json"
-hash = "a967007e05fd2507ed05d21cfe4adff244b011a49c0efc90a93d54b40d2010fe"
+hash = "bcea3e99e04b1adbe9ee84c3d9c2ab4868eae113fe14812d91652bba95bb1573"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/iron_furnace_b.json"
-hash = "39ffc0302b9a21fd9ec8f817a3e0d63cbb8d8d886bbb64384da53a30608c5dc7"
+hash = "2f03b20fad351c3b28bcec2a316cf4acfac7dcd43bee39cdcd4aa8f2a8d8cf6e"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/iron_furnace_b_on.json"
-hash = "bb7a66a998b8a7060781ead8187f1a63d68b8c4ba260fd5ba89a0ef3e6aa8053"
+hash = "4d246b9e14c480aa0f45daa88aaf7d8510c13d6a13ef0562e109560d76ef0fa1"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/iron_furnace_c.json"
-hash = "fe1c1567902190f4057f30e9f8407e35b2baff4877c2bfc828a2daa56f16f8a6"
+hash = "53bc53ecf36ec6213ac7a760b77af193a0221e50b603ac30fe8a24650e6e5359"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/iron_furnace_c_on.json"
-hash = "c1da356dd0822a602fd73da1bf5da8d52ac63f0e513609e0e9e1ba2f454482d3"
+hash = "3b024537517ca482bc0d77a0d8adf851fe7b019c7bd89d6941db0618564b5700"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/iron_furnace_on.json"
-hash = "ce588cd1f38716cba264a7b2b7feb550506547e2947aa34f7cf0dbec28c88abd"
+hash = "bd48a92556b57039e85bd5ce747428ddeaf50b7854d972c42ca3dc4f0e09265e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/netherite_furnace.json"
+hash = "f7ef058d6871a7aa4bac1d8969ff974fb17455565b3735d01cb80cdbbb2acbbe"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/netherite_furnace_b.json"
+hash = "0666d1470c6ee4e1ea4e2bcf831fd589ed0f43f320f821a058cceab734a2410b"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/netherite_furnace_b_on.json"
+hash = "2d71c40cd37079d520d8cc91d642c0ac87688e98961b7d3ee962c8c88add7093"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/netherite_furnace_c.json"
+hash = "a5575e613ff7f42ea51aca0ebd35d7630e10d4b31b1d7d0129a14f576aa8e9eb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/netherite_furnace_c_on.json"
+hash = "94e110f4935468cde6be5dedf92a2f164eddd8626363e432e96f1e050be193c5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/netherite_furnace_on.json"
+hash = "890e4dafe67c162f99cdfaa7ab909649c8e50808c064f52e3a56fdc6c6449378"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/obsidian_furnace.json"
-hash = "e03ecdff5d905895386eb9de5ff3ce814f64c57cc13df4703a60fc0454c65d7e"
+hash = "3e474e6f10ab5b5886bf7359112579d8aa03910d6862b4dc8b87b1543784dad6"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/obsidian_furnace_b.json"
-hash = "cc0af68555589d34f0552353d9eb0527f1c6fc59d238c768d010e6c502afd9fb"
+hash = "3fc856af6e7779d5e7932590ffdf27c37df52800426bec7663294b8d6ae784a0"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/obsidian_furnace_b_on.json"
-hash = "30dc4b6fe550c084e7c659dbc24b5d14f445c648176649bbcefd347fa20f381b"
+hash = "231734b4acb6311db81228e868f258317927d633c9be5e1c83d129766e2771e8"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/obsidian_furnace_c.json"
-hash = "237f8f116dba61c93c2402cf2cbd03e788a21c91e0eba53d17fc1e6657633ab3"
+hash = "a25184261ad055cac0488cde8d30f4fa93d62647e5ed8d4cb53f4e145bdae3f6"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/obsidian_furnace_c_on.json"
-hash = "bb832f0f14b50f4ad761435c9bff5cdba0db9a707ab8023077339a9150c04034"
+hash = "4a72852e84b6e8bcc6dba406ca7efddd2c35f43fec186644cae068b5bc1763a4"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/obsidian_furnace_on.json"
-hash = "fb6560f83715de42976484ee977f96933bc9fc3717ceb948a980e5573df20419"
+hash = "e099faae9d50e88ebe54c8f50dfa8b2d30c4ddaf1dc01cbf816396227ca789bb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace.json"
+hash = "0a8b417d89de204f382f7937c815434448c2375c2362c3ee67e79f32546db450"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_b.json"
+hash = "a5674f947244a1b5f16dea9e451b6601088db7e8715af65b40251f6384c8cb7a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_b_on.json"
+hash = "fbbe48f9080743a30cf03ee9c4fd2ae3068830a84d9111948ccebbc37092ee9a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_c.json"
+hash = "7b60c5c1b53f8a1c83814a3cb38d4839929e92d39693019a8da3ad4be01a701d"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_c_on.json"
+hash = "2f5528394f8544e9874726c4c203a7a0a9c1aaeb595a5f77f96ec3b10bf0a113"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_on.json"
+hash = "e8044589473934334e882bfd5858b3c4a0ef5060e2def9ea1fd611289c36bd72"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/item/crystal_furnace.json"
+hash = "60f42a9045a7ccfa305bd8e43258b87d330bac673acf85c2b68bc33d82bf510e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial.png"
+hash = "c9f8f93e5fa485e7b4e2484269ce706a92b33fb8ecd0d55f7971eb7917b91524"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial_b.png"
+hash = "288e62efac695aa8a2b14f2903449a99c8d7e38a741d038000866588400efb0a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial_b_on.png"
+hash = "e2bed65005f3a4828ccc511bac2afe13e4486e296912ecf66947a6df4b32db02"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial_c.png"
+hash = "02ef550a85216a078ccec026e60767e744ff30872a99b79df8d42e9edcac894c"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial_c_on.png"
+hash = "301d21cc1bb515bf0e31abcf48edca3ee4c36c186ee6e3e5fb55529d5993c610"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial_on.png"
+hash = "bac4b01c28333df8cd3fbb5e914c4804634945883933e212b3613978740588bb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/crystal_furnace_industrial.png"
+hash = "e8a2fb93dfe1c9c884e4656a1345e85a7efe55fa25fc0a705ab8f912b5118172"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/crystal_furnace_industrial_b.png"
+hash = "3228e5719a5fe64db7b50df6bdfa9a1a07beb12df3cf71bf88d3a17e1a5e34d0"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/crystal_furnace_industrial_b_on.png"
+hash = "4ecd88c6d2b33beb918ad60842f1ce59cf1e8e69bfb8f85b91780ebf3020b566"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/crystal_furnace_industrial_c.png"
+hash = "b43c5a4e73fe690dcb716f6ab8f702172fae08ce78c06b36c2a28aa0f32ab5a5"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/crystal_furnace_industrial_c_on.png"
+hash = "9d271fa653d457a4ad493197dfbaeb5ce1e2f489f6f7dd9cbb3992bff15420a8"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/crystal_furnace_industrial_on.png"
+hash = "ca66a50c182c2f87efefd82da57fd426247ce00f25195ddf39e95517faa195aa"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/diamond_furnace_industrial.png"
-hash = "a5d6388243beccfbf1ed8cc61bd93c224f58b99c682fb5828258377a8826e87d"
+hash = "279a8e6adf40704679c41bfac4df7cf9c527f6bc3aee9d8937acc599cef87e03"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/diamond_furnace_industrial_b.png"
-hash = "a8a3e89a7bc221dc6ffef67bc214e7a6437594e1e59d3713a59dd9e22404f9fb"
+hash = "c0ce272d97f2d6b70d68f2c30910766d22edec64f9d88839e015cdb25e254d32"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/diamond_furnace_industrial_b_on.png"
-hash = "6c281109a76ad644226817797bfd4a499e2a5dd73f0f457797a8a1e44e199920"
+hash = "26d82bc34a3c118dae9ca8e2bce27743aa38a87b4c40b5f6952c2c85a1bd659a"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/diamond_furnace_industrial_c.png"
-hash = "00feb8825978eff1f8b8122603330a67a0643f7a25b7cd9c6514dae0a2474969"
+hash = "d5011f3be05f088c190e6e30b92247b5a0e32a95bd9a4c261219447a539f9a3a"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/diamond_furnace_industrial_c_on.png"
-hash = "b1e4a4ed708e0cc24e050ed33690453fd1c595e56b071f92f9b874e45aabbee0"
+hash = "c047f0723d595ab5f9887e8a2075e36bcf2cfdcec3751e67659a4a2ddaa4061d"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/diamond_furnace_industrial_on.png"
-hash = "fdde56d5bd1c7993c67ed79a4137edc98f863312a92797c2b887fc7391290fee"
+hash = "3708c3f8df17c0c74e29a61dd018377d357c5eb353d0fbe800f972d53b8c89d1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/emerald_furnace_industrial.png"
+hash = "b6a89e667c88a3eb6744fdf75ca18b5f46241d5770bee93a3b3c78057487b58e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/emerald_furnace_industrial_b.png"
+hash = "83047e3ef5df1b7440ecd0cddfb20e7a3823c5621e155c1703b54e3af0bda5eb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/emerald_furnace_industrial_b_on.png"
+hash = "ea74e8c59093e23d372ed79b4a204fb755cf9c363e0d73800860e0eed01b73bf"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/emerald_furnace_industrial_c.png"
+hash = "7cdaf8be27652aba89ab4796f6872c2a75cb11e7871721f4dd8c02c8a117a538"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/emerald_furnace_industrial_c_on.png"
+hash = "bfe26180440e4a7ce42dc28d0deddbf641a9c311b2f1e2ea2d8bfc4fb70ed29f"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/emerald_furnace_industrial_on.png"
+hash = "49fe278ddce7254ce541fafe24449c8b0d4225538bf24e9220ecfbaba10c8b9c"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/gold_furnace_industrial.png"
-hash = "656402f6823828c8b4289cc55719adb89b5b0bd41d606ffb56e7e8f994332ed9"
+hash = "db153b2cc7fc9199ba1c9f51b5454cb5e988182ae63bd41104273787fa0dfcc4"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/gold_furnace_industrial_b.png"
-hash = "0caf4305e2152ace590f55f1f7d50fe73ce5e872019e24d1d8f805f405304ec5"
+hash = "659d9b67e90e9299f974084b1f6933adad25efc28ff517db8e674686aae3574e"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/gold_furnace_industrial_b_on.png"
-hash = "36a0b1978d0c3f9345ff99c05b92625de886fba2f8def793ba1d14b542069120"
+hash = "ad94df720c551357ee221ece6cbf0c048fc04a9f0ca18f9ff1e4a339610a291a"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/gold_furnace_industrial_c.png"
-hash = "de03269f9004e6e12780331e92af7e158ac66e883447558d941e4e4c889aff13"
+hash = "ad0c07c452b68de62fc6cdf058a95da909ff589f2d82a462da05ec604c4c915b"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/gold_furnace_industrial_c_on.png"
-hash = "6ac78fee1144cf12e566383708f11192a5b50764f4b36ee2cfc68120ffa66c49"
+hash = "81bd379160b701fdeb194b7c040b1bfb86f9d3d6bf640d36751c7abcaadd35f1"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/gold_furnace_industrial_on.png"
-hash = "0655b09223aa46092c7bb535ab668b52dc64b48161adc5b7d870c092e0164d1c"
+hash = "8190395ec76b07b095c4c77dbd11bc2c7965e9b2c6492cde3286a330aa150a8a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/heater_industrial.png"
+hash = "20b8639f98e222bcb61e84b59d51385252daa8499f96715f62fc790b5aa7f961"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/heater_industrial_b.png"
+hash = "2201d13456944c897338043f88f07c157dbbb951429228917b8b5c4322a74b51"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/heater_industrial_c.png"
+hash = "a4242ce807080288168bee83432f15b9fb43d8e063e49440d3404422cd92f470"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/iron_furnace_industrial.png"
-hash = "3f0cfc32c6f686925a36daf2acac6127c6cf674555236d6d6355e78e2dafa84c"
+hash = "746470bb5755a7945c0b311631153917d803f3fe48ab166867a1f842cd789361"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/iron_furnace_industrial_b.png"
-hash = "ee63c055a15aaf6930c8089d39314809f85c7d827ce4c040fc8d8083da32dc4e"
+hash = "5dd3753e1f112a1de97830d2e6fd62195666bae53c22378f54bac4d4937ab8d2"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/iron_furnace_industrial_b_on.png"
-hash = "a6f36a49556bcd02da5a8049b979b84246c5f5deca7b36b75bed137667632cd5"
+hash = "c95a610679ab39efed20f46dd93f296957ca78e8741401a8f282ea22c780010a"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/iron_furnace_industrial_c.png"
-hash = "97613fcf12e1c47aad0b05d57cd8c05e6e2aae3a961d083344a36b9f992f3755"
+hash = "ee13c6444c5c5a3edc1a9d93706877c815d3b859f8240de5ac02a80b71ca258b"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/iron_furnace_industrial_c_on.png"
-hash = "45ab0c3ad95584c2dcdff545ea1543f2da14565fee0c7cb77d56c81e4d275072"
+hash = "d4b46e7628433f7b031958710c83c148edef1b3da89b520e2bca5d59a8f0325f"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/iron_furnace_industrial_on.png"
-hash = "acbcb725a75ea6ca994496364874b454c929eb5efdb5a5c74ba2d3c92aff578b"
+hash = "bb45d60649b10e0184a3136eb479d351e65e8f0b7fb7198aa425913f613b7444"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/netherite_furnace_industrial.png"
+hash = "dfe9c722373cb4cc2c58b10549609152807de1c8921bac0bc93e219c6fd0be01"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/netherite_furnace_industrial_b.png"
+hash = "310e1ca05904c2000fd531f88bb431a79744ab937638365f4b3fc7b9fcd13bfb"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/netherite_furnace_industrial_b_on.png"
+hash = "1e12ac443a6ea393850f9a7eccf3cfe024ac0be38bd23d5db838d09d8d707596"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/netherite_furnace_industrial_c.png"
+hash = "247cafaf8594ced49e3a589f1d0100e4011b5d80f33c60f012a53e5cf467d6d2"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/netherite_furnace_industrial_c_on.png"
+hash = "f0106be0eb13df6b7bd888836a8ff52a7372b036c268c262a7019f512eb95812"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/netherite_furnace_industrial_on.png"
+hash = "6cb8d6a37f2f9ba26ba00a0f917fcb4c63ed5c5cd6295f96ff5a617bec92cceb"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/obsidian_furnace_industrial.png"
-hash = "03dcda9727909befe175cc4f0b36dbd6e88fe05a73defc6ba3f1c5fc46316c22"
+hash = "4977a58a2d6b2b9aecf8cef156c0f730df052a7bee3ffc12d39c984cd295548c"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/obsidian_furnace_industrial_b.png"
-hash = "89f91e4b0d2932fc8995ef9785fea702f5a56815fb64e9725c588c84472a0b75"
+hash = "d8dcf71e08b85f47394db8a9984d44be907302f14b687c1cf9529472b3bd6bb5"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/obsidian_furnace_industrial_b_on.png"
-hash = "9fd9889442fabb984e814544dda31c87f3b27399c58ad93e36416ede49f32f6a"
+hash = "50776b5155bdf71ec7fa3a49837af865af3682c00050212343544c0a4dce9129"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/obsidian_furnace_industrial_c.png"
-hash = "a838cb431edc480d411bda812a43c11556533dce9506c1543ab3b4160a370b1c"
+hash = "c69f759141464bac9d49c7127ff424658c7e5949031742dc664812c2972d063f"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/obsidian_furnace_industrial_c_on.png"
-hash = "af39979ea28c92eb3318f2cb8caf22bffb2bf60c56e9da4bed23829ca06d83cc"
+hash = "ae2897a7e8fc3ca76157b12192e8bc5855482f883448f6e979d4d0a8d3633e0e"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/obsidian_furnace_industrial_on.png"
-hash = "b15b94e0ad59d7e0f14fe6edab61104d38a46f2b43d1a8a2da926b3d3ccdef7f"
+hash = "191748aee93f0d155bcd41c02d4ba81c2001ecf86014addd9d299c3cf848073a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/silver_furnace_industrial.png"
+hash = "e847b83f014e8f135c5473a395cc80047e7e1b664f44f3bc3eb0c07734a0859e"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/silver_furnace_industrial_b.png"
+hash = "f359a5518d31563c1fa04f1e563c92c0f8f3c704c10f8bb12639eb7cb8ef447a"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/silver_furnace_industrial_b_on.png"
+hash = "2c0fa440fc70a954401960a8f63c44ecfeaccba3ac7fbb274d04906750e67774"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/silver_furnace_industrial_c.png"
+hash = "6259b2cdc92e7cea3b177f6e455dfdd62bbea7bb5982252ece53cfaacc6e3629"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/silver_furnace_industrial_c_on.png"
+hash = "0d6c5fd843d5cda6b92aeaae38e41216e834463fe0d3607bc752562af9be5c24"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/silver_furnace_industrial_on.png"
+hash = "298dc7070a3c342a7e7abafdaef2071464da8498b3691e3a1495090250a73d18"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/legendarysurvivaloverhaul/models/item/apple_juice.json"
@@ -74786,27 +75086,27 @@ hash = "17f0fe64ec6e79815ca6ea6a5af8966f75f4bdb83f9ce25583deeadd770c7480"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/blast_furnace.json"
-hash = "956c4c4f90c6432d33cf0a7ff6a3ab379b31f854416a1580e8203d84fc947c56"
+hash = "f72d949a30ec54aba28543613d24d03f60bf22ed12f02fbd41a61db9976d3e89"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/blast_furnace_b.json"
-hash = "6112c71401f0ed064a639ff95accac79d1f0e390f41286185650cb2704f75d70"
+hash = "736cef99e87b7975ad1f3e43dc3602db7e32123d15ad9064cc7aff2343ce2510"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/blast_furnace_b_on.json"
-hash = "81e719acf46e9e29f55f7316555ce88881596a6f17b996ab6bb977c5b89f4ec4"
+hash = "7229314597f65f376046a1bc7231bd96de607ad9bbf4c22962b234463775e275"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/blast_furnace_c.json"
-hash = "0a8d61a9fc95141a63ded7e8d4f1bc9681ea922336d956d96035b159ba51ea51"
+hash = "389a72a8c583b3f7aff9a926a16a75009b0f53642daf84edc08d5516fae54e99"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/blast_furnace_c_on.json"
-hash = "023ff1d0cf28dc2e54852de5ff26c82f94a99db6506c7c8afd76c88aa4be4da7"
+hash = "78877f0fa93a0598a44c32172bdf4c75070173af63a50cd9395f056f6b2bae7d"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/blast_furnace_on.json"
-hash = "bd754ad344068ea302ce11d0f10c6e66c0da10cfcd7f8e80a827d2d5630c1293"
+hash = "57d6417065f31509bc08634ec070d033daa377567379510bdbe7759c9b2ffafe"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/models/block/blue_concrete_1.json"
@@ -76962,27 +77262,27 @@ hash = "a1d4171d971c3a7b3202d9aa67062f643f579443a71cc92efe38f1acd8990f03"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/blast_furnace_industrial.png"
-hash = "0cbeac15583743ccdeb01e3fc6aa6e4aa95a89617904fd4f68c064fe6745734e"
+hash = "999c30dbf77367e75e5cb0f17639161247a7932e74ed6f355448dd0704af9778"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/blast_furnace_industrial_b.png"
-hash = "0acc0e1890b23ccbd726266d3a28c99e7595ba7ccb5663cde63105d274b37991"
+hash = "7baa31e5e20bfe0639905008447c3bd13eeac6e819bbac4c4dea6c456068b6c6"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/blast_furnace_industrial_b_on.png"
-hash = "879bdd9a572a3a40ce4ed1d313504535af595fd067798aa9ab33481b8b6d990c"
+hash = "130f77f326d85c21f49107a0b68b738eeb06a80bd931a5312ccd9974f6eaed2a"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/blast_furnace_industrial_c.png"
-hash = "ddfb6481717dd391e8b4460b698debe84b4e3d3cc6d13f507177b8f574e0b66f"
+hash = "040659a8f1a0bd1f62f28f87892c4ab508dc76c8c321397a981842dea1bbb56b"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/blast_furnace_industrial_c_on.png"
-hash = "7f84764776d2a04ef1ac86c2ceba3b8fb05b7847a183e19d336345f05b9a45f6"
+hash = "d1766387fef1f9f7639d4c0c772eb592bfa760b37173450619412bfbe6473fd9"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/blast_furnace_industrial_on.png"
-hash = "6ab109777232135d652299ed0a27f758fda49ae3f5f2dab036f0740642d15c7b"
+hash = "215e27059363b74abff0b0a7c0e6ac20f12d530788776ce033ec5444a16c487e"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - World/assets/minecraft/textures/block/blast_furnace_side.png"
