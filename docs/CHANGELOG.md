@@ -241,6 +241,9 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 ### Aparência
 - Armaduras com volume em sete níveis, de roupa remendada a traje antibomba, e nove escudos (#70).
 - Fornos, bancada, lampião, tocha e prensa de munição com modelo novo; cada Blueprint tem o próprio desenho (#71).
+- **Todos os fornos do Iron Furnaces com modelo 3D próprio**: Copper, Silver, Emerald, Crystal, Netherite e o Wireless Heat
+  Transmitter se juntam a Iron, Gold, Diamond e Obsidian. Gold e Diamond ganharam uma parte de cima mais alta. O augment não muda
+  o desenho, e nada muda em velocidade ou receita.
 - Comidas, bebidas, remédios, materiais, metais e ferramentas com modelo 3D próprio, no tamanho real (#63, #69, #72).
 - Em terceira pessoa dá para ver recarga, golpes, comida e mapa na mão, curativo, portas e móveis (#64, #78).
 - HUD no clima do pack: vida, água e comida são um coração, um cantil e um pedaço de carne. `/heartbeat off` tira o
