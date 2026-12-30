@@ -5246,15 +5246,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "34df4a6ff721ee958f0e32f770e3e590e9558f0ba6b16852217664b4f40afb50"
+hash = "8020ac39e4ff302c739603eb4860d9b6d56702c952446dba7e65327672b1b59c"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "5bad720cad3af9c64ce0be8e38c8be282ad6463c04f26aecebd93c75074678f6"
+hash = "b85080060dc73b508d18ebed67183cf394b7d63caf125afd9e458659de95b73e"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "82d25c0315e69cb31763e06678ff0adde7be01e860770d96b2632677ca9c1575"
+hash = "9c58fe88b6da98e35809ad4a55c749e188e018c5b4d6340b3f712795de9f1ec6"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -65938,7 +65938,7 @@ hash = "0c9309bf19f3d955b3ccea8378371eea1d469604d3d7bdf83f48641feb38908c"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/infeccion.json"
-hash = "f3ba985d06f434691f2dc3613cb04d2345119e3ca130026fa928cc2b1f000fbf"
+hash = "77b1a82e205a7522029b5f50af17bd4c5b12e5d2b85dab2e189c81292f96c1f4"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/muerte_y_radios.json"
@@ -65982,7 +65982,7 @@ hash = "801326f219272ab8025a54d22cbbfd3ad7b3290488b3e3cd93f3007937c0038b"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/infeccion.json"
-hash = "d31ec4a35845991a44db998668bc7318886b99bd78aacba5e9a0ddac33e06e4b"
+hash = "6f3369ca1af5e35378b7c5a24dfa3405a41ed7de21fb9bd048bdd1bf1f994dc8"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/muerte_y_radios.json"
@@ -66026,7 +66026,7 @@ hash = "ab0a2f3100e4b15b27ca423e43ac3174acf40d8cf16c729b0304b04d83c4f229"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/infeccion.json"
-hash = "cae42fc8216b09d3159a44803a7afd9ed62eb10f3cdb5e0714273927aae343be"
+hash = "4857cdff7aca5d431f7a4f8e27d907a28007fe8e1af86cc92f0a8edd9d7ada13"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/muerte_y_radios.json"
