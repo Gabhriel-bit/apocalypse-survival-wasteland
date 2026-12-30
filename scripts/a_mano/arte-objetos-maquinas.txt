@@ -66,6 +66,7 @@ pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/
 pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_c.json
 pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_c_on.json
 pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/block/silver_furnace_on.json
+pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/models/item/crystal_furnace.json
 pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial.png
 pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial_b.png
 pack/resourcepacks/Apocalypse Survival - World/assets/ironfurnaces/textures/block/copper_furnace_industrial_b_on.png

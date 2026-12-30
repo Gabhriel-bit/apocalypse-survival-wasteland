@@ -25,6 +25,7 @@ test('todo forno que se monta ou se melhora no pack tem modelo próprio, e o aug
 test('o transmissor de calor sem fio tem modelo próprio, em três desgastes', () => {
   const q = le(acha('ironfurnaces:heater', 'blockstates', '.json')).variants['']; assert.equal(new Set(q.map(x => x.model)).size, 3); q.forEach(x => textura(x.model))
 })
+test('o ícone do Crystal cabe no quadro: o modelo de item do mod traz tamanho próprio e fica de fora', () => assert.deepEqual(le(acha('ironfurnaces:item/crystal_furnace', 'models', '.json')), { parent: 'ironfurnaces:block/crystal_furnace' }))
 // face de duas caixas no mesmo plano, uma sobre a outra, pisca; peça que sai do bloco não pode aparecer na boca do forno ao lado
 test('fornos lado a lado não têm faixas no mesmo plano', () => {
   const base = FORNOS.concat('ironfurnaces:heater').filter(f => f.startsWith('iron')).map(f => le(acha(f.replace(':', ':block/'), 'models', '.json')).elements.filter(e => !e.rotation))
