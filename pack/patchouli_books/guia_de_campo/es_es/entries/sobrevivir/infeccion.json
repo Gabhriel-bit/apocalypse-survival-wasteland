@@ -20,11 +20,11 @@
     {
       "type": "patchouli:text",
       "title": "Qué vas a notar",
-      "text": "Avanza en 4 etapas de 5 minutos. Tu cuerpo muestra en cuál estás, y los demás jugadores también lo ven.$(li)$(l)Primera:$() una mordida y venas hinchadas en un brazo. Por ahora, nada más."
+      "text": "Avanza en 4 etapas de 5 minutos. Tu cuerpo muestra en cuál estás, y los demás jugadores también lo ven.$(li)$(l)Primera:$() una mordida y venas hinchadas en un brazo. Ya tienes más hambre."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Segunda:$() las venas llegan a los dos brazos y al cuello, y la piel se pone verdosa. Desde aquí te mueves más lento y tienes más hambre.$(li)$(l)Tercera:$() cortes abiertos, costillas a la vista y un borde verdoso en la pantalla."
+      "text": "$(li)$(l)Segunda:$() las venas llegan a los dos brazos y al cuello, y la piel se pone verdosa. Desde aquí también te mueves más lento.$(li)$(l)Tercera:$() cortes abiertos, costillas a la vista y un borde verdoso en la pantalla."
     },
     {
       "type": "patchouli:text",
@@ -41,7 +41,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Cada cura hace que la próxima infección sea un poco más rápida: 5 %% menos de tiempo por etapa. La mejor cura sigue siendo que no te peguen.$()"
+      "text": "$(4)Cada cura con una Manzana dorada común acorta un 5 %% la próxima infección. La mejor cura sigue siendo que no te peguen.$()"
     },
     {
       "type": "patchouli:text",

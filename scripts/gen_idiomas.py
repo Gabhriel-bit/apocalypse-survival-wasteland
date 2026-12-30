@@ -6,7 +6,7 @@ Roda DEPOIS do gen_quests.py e não muda nada nele: as tabelas de lá continuam 
 2001.4.22 resolve "{chave}" no cliente (ClientTextComponentUtils -> I18n), então cada jogador lê no idioma dele, também em
 servidor. O texto passa por String.format: "%" vira "%%" no arquivo de idioma, senão a quest mostra "Format error".
 
-Chaves: apocalypse.quest.<capítulo>.<chave da quest>.title | .desc | .task<n>, e apocalypse.quest.<capítulo>.title | .subtitle.
+Chaves: apocalypse.quest.<capítulo>.<chave da quest>.title | .desc (e .desc2, .desc3 dos outros parágrafos) | .task<n>, e apocalypse.quest.<capítulo>.title | .subtitle.
 Com --todos, também as caixas de recompensa (apocalypse.quest.reward.<tabela>.title) e os grupos de capítulos (apocalypse.quest.group.<grupo>.title).
 As chaves não dependem do ID da quest. --so-ingles não mexe nos SNBT (para o conferidor saber o que falta traduzir).
 """
@@ -43,6 +43,14 @@ def troca(snbt, cap, chaves):
             return s                                   # já convertido
         en[k] = solta(s)
         return '{%s}' % k
+
+    def paragrafos(k, s):
+        """.desc, .desc2, .desc3...; a linha em branco entre dois parágrafos não é texto e fica como está"""
+        r, n = [], 0
+        for q in re.findall(STR, s):
+            n += 1 if q else 0
+            r.append('"%s"' % (poe(k + '.desc' + (str(n) if n > 1 else ''), q) if q else ''))
+        return ', '.join(r)
     cabeca, *blocos = re.split(r'(?m)(?=^\t\t\{\n\t\t\t)', snbt)
     if len(blocos) != len(chaves):
         sys.exit('gen_idiomas: %s tem %d quests no SNBT e %d no gerador' % (cap, len(blocos), len(chaves)))
@@ -50,7 +58,7 @@ def troca(snbt, cap, chaves):
     blocos[-1], cauda = blocos[-1][:fim], blocos[-1][fim:]
     for i, q in enumerate(chaves):
         k, b = '%s.%s' % (base, q), blocos[i]
-        b = re.sub(r'(?m)^(\t\t\tdescription: \[)' + STR + r'\]$', lambda m: '%s"%s"]' % (m[1], poe(k + '.desc', m[2])), b)
+        b = re.sub(r'(?m)^(\t\t\tdescription: \[)(' + STR + '(?:, ' + STR + r')*)\]$', lambda m: '%s%s]' % (m[1], paragrafos(k, m[2])), b)
         b = re.sub(r'(?m)^(\t\t\ttitle: )' + STR + '$', lambda m: '%s"%s"' % (m[1], poe(k + '.title', m[2])), b)
         n = [0]
 

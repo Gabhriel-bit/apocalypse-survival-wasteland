@@ -19,11 +19,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)O que você vai ver e sentir$()$(br2)Ela avança em 4 etapas de 5 minutos. O seu corpo mostra em qual você está, e os outros jogadores também veem.$(li)$(l)Primeira:$() uma mordida e veias inchadas num braço. Por enquanto, mais nada."
+      "text": "$(l)O que você vai ver e sentir$()$(br2)Ela avança em 4 etapas de 5 minutos. O seu corpo mostra em qual você está, e os outros jogadores também veem.$(li)$(l)Primeira:$() uma mordida e veias inchadas num braço. Você já sente mais fome."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Segunda:$() as veias chegam aos dois braços e ao pescoço, e a pele fica esverdeada. A partir daqui você anda mais devagar e sente mais fome.$(li)$(l)Terceira:$() cortes abertos, costelas à mostra e uma borda esverdeada na tela."
+      "text": "$(li)$(l)Segunda:$() as veias chegam aos dois braços e ao pescoço, e a pele fica esverdeada. A partir daqui você também anda mais devagar.$(li)$(l)Terceira:$() cortes abertos, costelas à mostra e uma borda esverdeada na tela."
     },
     {
       "type": "patchouli:text",
@@ -40,7 +40,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Cada cura deixa a próxima infecção um pouco mais rápida: 5%% menos tempo por etapa. A melhor cura ainda é não apanhar.$()"
+      "text": "$(4)Cada cura com uma Maçã Dourada comum encurta a próxima infecção em 5%%. A melhor cura ainda é não apanhar.$()"
     },
     {
       "type": "patchouli:text",

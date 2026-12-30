@@ -166,7 +166,8 @@ TABELAS = {
 # Cada capítulo: (arquivo, título, ícone, grupo, subtítulo, trilhas). Cada trilha: (dependência da 1ª quest | None,
 # [quests]). Quest: (chave, título, descrição, [tarefas], [recompensas], {opções}). As quests de uma trilha
 # dependem da anterior; "dep" nas opções acrescenta dependências ("cap/chave" para outro capítulo).
-# Opções: dep, opcional, forma, tamanho, qualquer (dependency_requirement one_completed).
+# Opções: dep, opcional, forma, tamanho, qualquer (dependency_requirement one_completed), icone (id do item) e pos ((x, y) no
+# lugar do calculado). A descrição pode ser uma lista: cada texto vira um parágrafo, e '' pula uma linha.
 
 CAPITULOS = []
 
@@ -209,6 +210,19 @@ cap('dia_zero', '0 · Day Zero', 'minecraft:crafting_table', 'campanha', 'Surviv
         ('abrigo', 'Locked shelter', 'An iron door and iron bars: zombies break through wood. Many buildings already have iron bars. Any pickaxe takes them down.', [I('minecraft:iron_door'), I('minecraft:iron_bars', 16)], [XP(40)], {}),
         ('mochila', 'Backpack', 'A Sophisticated Backpack is a must for looting runs.', [I('sophisticatedbackpacks:backpack')], [XP(40), TAB('sobrevivencia')], {}),
         ('cama', 'Respawn point', 'Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done.', [C('I slept here')], [XP(20)], {}),
+    ]),
+    # aberta desde o começo, só para ler e marcar. Os números vêm de config/hordes-common.toml e config/hordes/data (testes/py/test_missao_infeccao.py confere).
+    # O prêmio não pode ser a vacina: usá-la dá o stage vacina_usada e pula a quest do capítulo 9.
+    (None, [
+        ('infeccao', 'The infection', [
+            'Infected carry a disease, and a hit that hurts you can pass it on. The chance depends on the type. You already resist 25%, and armor adds a little more. A hit stopped by your shield does not infect you.',
+            '',
+            'It has 4 stages of 5 minutes: 20 minutes in all. You get hungry much faster from the start, and from the second stage on you also move slower. When the fourth one ends, you die.',
+            '',
+            'A Golden Apple, which looks like an injector here, cures it at any stage: craft one with an apple and 8 gold ingots around it. An Enchanted Golden Apple cures it too, and keeps you immune for 2.5 minutes. In chapters 9 and 10 you make the Prototype Vaccine and the Definitive Cure. Milk and bandages do not cure it.',
+            '',
+            'Each infection cured with a Golden Apple makes the next one 5% shorter, until you die. Check this quest off, take your Golden Apple and save it for when you need it.',
+        ], [C('Got it')], [IT('minecraft:golden_apple')], {'opcional': True, 'icone': 'minecraft:golden_apple', 'pos': (7.5, 3.0)}),
     ]),
 ])
 
@@ -757,7 +771,10 @@ def main():
                     linhas.append('dependencies: [%s]' % ', '.join('"%s"' % d for d in dict.fromkeys(deps)))
                 if op.get('qualquer'):
                     linhas.append('dependency_requirement: "one_completed"')
-                linhas.append('description: ["%s"]' % esc(desc))
+                linhas.append('description: [%s]' % ', '.join('"%s"' % esc(d) for d in ([desc] if isinstance(desc, str) else desc)))
+                if op.get('icone'):
+                    USADOS.add(op['icone'])
+                    linhas.append('icon: "%s"' % op['icone'])
                 linhas.append('id: "%s"' % chave_id[key])
                 if op.get('opcional'):
                     linhas.append('optional: true')
@@ -769,8 +786,9 @@ def main():
                     linhas.append('size: %.1fd' % op['tamanho'])
                 linhas.append('tasks: [%s]' % ts)
                 linhas.append('title: "%s"' % esc(qt))
-                linhas.append('x: %.1fd' % (j * 1.5))
-                linhas.append('y: %.1fd' % (li * 1.5))
+                x, y = op.get('pos', (j * 1.5, li * 1.5))
+                linhas.append('x: %.1fd' % x)
+                linhas.append('y: %.1fd' % y)
                 blocos.append('\t\t{\n\t\t\t' + '\n\t\t\t'.join(linhas) + '\n\t\t}')
                 ant = chave_id[key]
                 if not op.get('opcional'):
