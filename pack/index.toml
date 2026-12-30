@@ -5205,6 +5205,10 @@ file = "kubejs/assets/apocalypse/font/patrickhand.ttf"
 hash = "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc"
 
 [[files]]
+file = "kubejs/assets/apocalypse/font/tatico.json"
+hash = "1f143650ecbbb2449e663398af6f54488ec67d14158a0d4b689ba94f4d23fef7"
+
+[[files]]
 file = "kubejs/assets/apocalypse/fusion/model_modifiers/blocks/arbusto_nevado.json"
 hash = "96ee7d55e16a9faeb961454432cfd813806165c83c44346daf1c08fe6c33872c"
 
@@ -26649,6 +26653,10 @@ file = "kubejs/assets/apocalypse/models/item/stripped_car_2.json"
 hash = "2e55c94fa3e9e738e17500ac9ae3801d6971e2f078c0d06ab741ce37a9552f36"
 
 [[files]]
+file = "kubejs/assets/apocalypse/models/item/tactical_terminal.json"
+hash = "c4d94c4becc3e7803eb24ace1904951aa7b83ecbeeb9339e4d9d67e06f378136"
+
+[[files]]
 file = "kubejs/assets/apocalypse/models/item/tape_red.json"
 hash = "a49ae1892bc7d84a04a296172af3845cb6f8728378c363632e8eaf46ce0528cf"
 
@@ -29269,6 +29277,10 @@ file = "kubejs/assets/apocalypse/textures/item/road_map.png"
 hash = "5adebf3090957b7113d2286f75a0bdbc222623e5ababdf63f9ac30e425a4f019"
 
 [[files]]
+file = "kubejs/assets/apocalypse/textures/item/tactical_terminal.png"
+hash = "d8f213a194dd450a31815d93b7d1f6934215faeda1018b5cb9713a7153500f62"
+
+[[files]]
 file = "kubejs/assets/apocalypse/textures/item/tool/crowbar.png"
 hash = "5ec60de0f621dacae720ae586fb76cb38fe802fb5647bfdf42e81ba6623d7ab2"
 
@@ -29613,6 +29625,14 @@ file = "kubejs/assets/apocalypse/textures/mapa/visto.png.mcmeta"
 hash = "272995a11ec2aa23d61dc158149000eb2c953a40382a0d49752fe789e1060f31"
 
 [[files]]
+file = "kubejs/assets/apocalypse/textures/tatico/hoja.png"
+hash = "d951699cc7d283fa1e818e38574361b310c1cb18e08fb4a5e51c831116cf3d3f"
+
+[[files]]
+file = "kubejs/assets/apocalypse/textures/tatico/letras.png"
+hash = "1699aab28335d1fcbc87e779bda6c5823a58566772ab111d0abbf343dbf4629a"
+
+[[files]]
 file = "kubejs/assets/apocalypse_agarre/lang/en_us.json"
 hash = "eefae9eb6accb22cafc9f710ad6a572394ff0974b33ae1beda47a5755764db15"
 
@@ -29742,47 +29762,47 @@ hash = "57c41e41ca356906f1ee0e9473b532f54f5e8304c0efcbcc507b0068dac180fa"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/en_gb.json"
-hash = "a56a1e9b0dc46097f8bfa4d2d1a6c50b1b2d907e3cd136ad163cdfc59f9d3ff0"
+hash = "b73c5168e11bb40cd9fffeb99e19d25f0d763fda250d91272fb7bb2b9f620ac3"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/en_us.json"
-hash = "a56a1e9b0dc46097f8bfa4d2d1a6c50b1b2d907e3cd136ad163cdfc59f9d3ff0"
+hash = "b73c5168e11bb40cd9fffeb99e19d25f0d763fda250d91272fb7bb2b9f620ac3"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_ar.json"
-hash = "76fd3e5de35e0af188360582e68924491e394a8a0e9ab9677ac438a2b1564183"
+hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_cl.json"
-hash = "76fd3e5de35e0af188360582e68924491e394a8a0e9ab9677ac438a2b1564183"
+hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_ec.json"
-hash = "76fd3e5de35e0af188360582e68924491e394a8a0e9ab9677ac438a2b1564183"
+hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_es.json"
-hash = "76fd3e5de35e0af188360582e68924491e394a8a0e9ab9677ac438a2b1564183"
+hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_mx.json"
-hash = "76fd3e5de35e0af188360582e68924491e394a8a0e9ab9677ac438a2b1564183"
+hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_uy.json"
-hash = "76fd3e5de35e0af188360582e68924491e394a8a0e9ab9677ac438a2b1564183"
+hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_ve.json"
-hash = "76fd3e5de35e0af188360582e68924491e394a8a0e9ab9677ac438a2b1564183"
+hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/pt_br.json"
-hash = "6510e4bb838454b9c1ac452ae1cd83427aad56323cf2832f99c509c589f98f4e"
+hash = "7bc6a0b15c37612e220095bfb8c89bde09270f4580564d61e1a5b1f65acb9665"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/pt_pt.json"
-hash = "6510e4bb838454b9c1ac452ae1cd83427aad56323cf2832f99c509c589f98f4e"
+hash = "1b82a57959704487d0ca15ac599406c2610b02dbf0d2212da7120d7db6d81bff"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mochila/lang/en_us.json"
@@ -33870,7 +33890,11 @@ hash = "db0889b997bd8d253d03a59c5a026cb3854148a9a789e45a952c611b4f2aa718"
 
 [[files]]
 file = "kubejs/client_scripts/mapa_jugador.js"
-hash = "65eab202d1cf6527b0d29d3168e1fca09820139b4e3c61603a1644f2a4ca9ec3"
+hash = "c5d568bd27d22961348dbb4175361b4671d4c58525bf709f555cc2af9d4798ce"
+
+[[files]]
+file = "kubejs/client_scripts/mapa_tatico.js"
+hash = "b318e78d9481179f61895a3d503cb4a8ee354307d3cfb1a7760cb212904985fc"
 
 [[files]]
 file = "kubejs/client_scripts/nombres_originales.js"
@@ -33911,6 +33935,10 @@ hash = "55bd6c076c169d3bebc41381f4704c7a8eafe2b54f3423bc2b15d9c53425f05b"
 [[files]]
 file = "kubejs/client_scripts/torre_monitoramento.js"
 hash = "a155566e703aff5fd908bd27c3e6feeefc49cadf7dfaf1674d005e91b957b05b"
+
+[[files]]
+file = "kubejs/client_scripts/xaero_dedicado.js"
+hash = "dafbf987b0a0cd940b4ed2edb149d94d26eb9ba0da78f869a1deef777f0db0a8"
 
 [[files]]
 file = "kubejs/client_scripts/zonas_sonido.js"
@@ -62790,7 +62818,7 @@ hash = "34ed7a2720adaf4ba4b7e3f5dfe100a61f22c7ab19bf584fc534011af0ed5710"
 
 [[files]]
 file = "kubejs/data/curios/tags/items/tool_belt.json"
-hash = "bc82dffad4d4541ddf1ed436749d9f990b18f4b2e333374a733457079100da1a"
+hash = "38f24fe439f43d9d9460bb2ada20ee3a58b42d1fb6d3318085cde796fdf16fc4"
 
 [[files]]
 file = "kubejs/data/ftbultimine/tags/blocks/excluded_blocks.json"
@@ -64674,7 +64702,11 @@ hash = "bec8e0e27e486b5b9283a83a0f8762e6677cf7a9997550c5ba0b893e3a2b69ad"
 
 [[files]]
 file = "kubejs/server_scripts/mapa_jugador.js"
-hash = "520429a7014b2b7ed82ae0ddb4382f84d46a4529966910935109e66138f6f717"
+hash = "2b7efb02875c457582d5cee5d89ceeed2c98af58824fe5997eda5fa85e381c90"
+
+[[files]]
+file = "kubejs/server_scripts/mapa_tatico.js"
+hash = "05ff7bb4df04265298ddfe117377a383cafde42920014a7f211820f8ca29f8ce"
 
 [[files]]
 file = "kubejs/server_scripts/nota_maquinista.js"
@@ -65090,7 +65122,7 @@ hash = "6c5d37687427d9de093d11eafe110332851ceb5f6f9c36d80021a531a4736717"
 
 [[files]]
 file = "kubejs/startup_scripts/mapa_jugador.js"
-hash = "220e6549d8a3b324ee12273631728a6f134a58c670ed2237a99a2976296698de"
+hash = "ade04470b756a0c5a8819cbacd9f8fb44fa9daa1bd7fb0f3c1387056304de7ee"
 
 [[files]]
 file = "kubejs/startup_scripts/mob_senses_hud.js"
@@ -65235,6 +65267,10 @@ hash = "6cc0dd5b95186492ac45402b6b4168c0394e98d7f3c530a672ce4a598fd1540b"
 [[files]]
 file = "kubejs/startup_scripts/veiculos_itens.js"
 hash = "86547b525389fc61cc8d012efd4b76a386d795f96dcb8d0bc317682d20974cc5"
+
+[[files]]
+file = "kubejs/startup_scripts/xaero_dedicado.js"
+hash = "d8475e70fc3c631df0c86677b3914e409c57b7813df904b08c28a925097f7c8c"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"

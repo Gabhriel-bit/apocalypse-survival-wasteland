@@ -18,6 +18,11 @@ var MJ_APARTE = null
 global.mapaEsEfecto = e => e != null && /^effect\.xaero(world|mini)map\./.test(String(e.getDescriptionId()))
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobEffectEvent$Remove', e => { if (!global.mapaSuelta1 && global.mapaEsEfecto(e.getEffect()) && e.getEntity().isPlayer()) e.setCanceled(true) })
 
+// La carga de la terminal es su desgaste: Mending, o Life Mending de Apotheosis, la llenaría gratis. No se encanta en la mesa ni en el yunque. Dos terminales todavía se unen
+global.mapaEsTerminal = s => String(s.getId()) == 'apocalypse:tactical_terminal'
+ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', e => { if (global.mapaEsTerminal(e.getLeft()) && (e.getRight().isEnchanted() || String(e.getRight().getId()) == 'minecraft:enchanted_book')) e.setCanceled(true) })
+ForgeEvents.onEvent('net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent', e => { if (global.mapaEsTerminal(e.getItem())) e.setEnchantLevel(0) })
+
 if (Platform.isClientEnvironment()) {
   // y tampoco salen en la lista de efectos del inventario: se apartan mientras se dibuja la pantalla
   ForgeEvents.onEvent('net.minecraftforge.client.event.ScreenEvent$Render$Pre', e => {
