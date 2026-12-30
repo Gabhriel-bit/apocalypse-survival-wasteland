@@ -71,7 +71,7 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - **Terminal tático**, um item novo com minimapa e mapa grande próprios, que não depende da história. Na bancada: 4 chapas de aço, um
   monitor de câmeras, 2 componentes eletrônicos, uma bússola e uma pilha de rádio. O botão direito liga e o M abre o mapa grande.
   Mostra só o terreno por onde você andou, sem inimigos nem jogadores, e guarda até 64 marcas suas. Uma pilha dura duas horas;
-  para recarregar, junte o terminal e outra pilha na bancada (#379).
+  para recarregar, junte o terminal e outra pilha na bancada. Não aceita encantamento: Remendo o carregaria de graça (#379, #384).
 - Prédios em ruínas com paredes gastas, entulho, fios soltos e veículos queimados (#66).
 - Objetos de rua no tamanho real: contêineres, carretas, árvores secas, postes, placas, folhas e poças (#83).
 - Ruas das cidades com barricadas, contêineres, bloqueios do exército, postes com fio de verdade, placas, folhas e lixo. Um carro

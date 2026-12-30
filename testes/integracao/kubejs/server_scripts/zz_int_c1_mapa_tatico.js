@@ -48,3 +48,27 @@ intSuite('mapa_tatico', c => {
     }]
   ]
 })
+
+// Mending encheria a pilha de graça: nem a bigorna, nem a mesa, nem um encanto posto por comando
+intSuite('terminal_encantos', c => {
+  var s = c.server, v = c.v, L = c.level, T = MT.ID, J = n => Java.loadClass(n), P = () => INT.bots['TacEnc'], RL = J('net.minecraft.resources.ResourceLocation')
+  var enc = id => J('net.minecraftforge.registries.ForgeRegistries').ENCHANTMENTS.getValue(new RL(id)), usada = (id, d) => { var q = Item.of(id); q.setDamageValue(d); return q }
+  var livro = id => { var b = Item.of('minecraft:enchanted_book'); J('net.minecraft.world.item.EnchantedBookItem').addEnchantment(b, new (J('net.minecraft.world.item.enchantment.EnchantmentInstance'))(enc(id), 1)); return b }
+  var bigorna = (a, b) => { var m = new (J('net.minecraft.world.inventory.AnvilMenu'))(1, P().inventory, J('net.minecraft.world.inventory.ContainerLevelAccess').create(L, P().blockPosition())); m.getSlot(0).set(a); m.getSlot(1).set(b); m.createResult(); return m.getSlot(2).getItem() }
+  var mesa = q => { var pos = new INT_BlockPos(963, 200, 960), m; P().openMenu(L.getBlockState(pos).getMenuProvider(L, pos)); m = P().containerMenu; m.getSlot(0).set(q); m.getSlot(1).set(Item.of('minecraft:lapis_lazuli', 64)); m.slotsChanged(m.getSlot(0).container); var r = [m.costs[0], m.costs[1], m.costs[2]].join('/'); m.getSlot(0).set(Item.of('minecraft:air')); P().doCloseContainer(); return r }
+  var orbe = () => { L.addFreshEntity(new (J('net.minecraft.world.entity.ExperienceOrb'))(L, P().getX(), P().getY(), P().getZ(), 200)) }
+  return [
+    [0, () => { intPlataforma(s, 960, 200, 960, 12); intBot(s, 'TacEnc', 960, 200, 960); s.runCommandSilent('setblock 963 200 960 minecraft:enchanting_table') }],
+    [40, () => {
+      P().inventory.clearContent(); P().giveExperienceLevels(200)
+      ;['minecraft:mending', 'minecraft:unbreaking', 'apotheosis:life_mending'].forEach(id => { c.ok('a bigorna não põe ' + id, bigorna(usada(T, 1000), livro(id)).isEmpty()) })
+      c.ok('numa espada continua a pôr', !bigorna(Item.of('minecraft:iron_sword'), livro('minecraft:mending')).isEmpty())
+      var r = bigorna(usada(T, 1700), usada(T, 1700)); c.igual('duas gastas ainda viram uma', r.isEmpty() ? 'nada' : String(r.id), T)
+      c.igual('a mesa não oferece nada', mesa(Item.of(T)), '0/0/0'); var e = mesa(Item.of('minecraft:iron_sword')); c.ok('à espada, sim', e != '0/0/0', e)
+      c.igual('os afixos do Apotheosis não a aceitam', String(J('dev.shadowsoffire.apotheosis.adventure.loot.LootCategory').forItem(Item.of(T)).getName()), 'none')
+      var q = usada(T, 1000).enchant(enc('minecraft:mending'), 1); c.ok('com o encanto posto à força', q.isEnchanted()); P().inventory.selected = 0; P().inventory.setItem(0, q)
+    }],
+    [30, () => { var q = P().inventory.getItem(0); c.ok('ele sai sozinho', !q.isEnchanted(), q.nbt); v.d = q.getDamageValue(); c.igual('com a carga que tinha', v.d, 1000); orbe() }],
+    [60, () => { c.igual('e a experiência não dá carga', P().inventory.getItem(0).getDamageValue(), v.d); intSai(s, 'TacEnc') }]
+  ]
+})

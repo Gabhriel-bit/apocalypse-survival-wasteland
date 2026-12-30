@@ -3,7 +3,7 @@ const { test } = require('node:test'), as = require('node:assert/strict'), vm = 
 const PACK = path.join(__dirname, '../../pack'), le = p => fs.readFileSync(path.join(PACK, p), 'utf8')
 const TER = 'apocalypse:tactical_terminal', NAV = 'apocalypse:drone_navigator', GPS = 'apocalypse:army_gps'
 
-const tag = () => ({ on: false, getBoolean(k) { return !!this[k] }, putBoolean(k, v) { this[k] = v } })
+const tag = () => ({ on: false, getBoolean(k) { return !!this[k] }, putBoolean(k, v) { this[k] = v }, contains(k) { return k in this }, remove(k) { delete this[k] } })
 const item = (id, pontos = 1799) => ({ id, nbt: null, dano: 1799 - pontos, getMaxDamage: () => 1800, getDamageValue() { return this.dano }, setDamageValue(n) { this.dano = n }, getOrCreateTag() { return this.nbt = this.nbt || tag() } })
 const dados = () => { const m = {}; return { m, contains: k => k in m, getString: k => m[k] || '', putString: (k, v) => { m[k] = v }, getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v } } }
 function jogo() {
@@ -59,6 +59,14 @@ test('a receita não pede nada da história: bússola comum no centro, e gasta a
   as.deepEqual(Object.fromEntries(Object.entries(faz.a[2]).map(([k, v]) => [k, q.de(v)])), { P: '#forge:plates/steel', M: 'securitycraft:camera_monitor', E: 'immersiveengineering:component_electronic', C: 'minecraft:compass', B: 'apocalypse:radio_battery' })
   as.equal(faz.a[2].C.exato, true, 'a bússola do Laboratório Zero não entra'); as.equal(faz.volta, null, 'nada volta: a pilha se gasta'); as.deepEqual([...carga.a[1]].map(q.de), [TER, 'apocalypse:radio_battery'])
   const usam = q.receitas.filter(x => x.sai != TER && JSON.stringify(x.a.slice(1)).includes(TER)); as.equal(usam.length, 0, 'nenhuma receita a desfaz'); as.ok(!/tip_craft|tactical_receiver/.test(le('kubejs/startup_scripts/mapa_jugador.js') + le('kubejs/server_scripts/mapa_tatico.js')))
+})
+test('não se encanta: sem carga de graça pelo Mending. Na mesa, na bigorna, nem se chegar encantada', () => {
+  const q = jogo(), s = item(TER), p = q.novo('A', [s]); q.usa(p, s); s.nbt.Enchantments = [{ id: 'minecraft:mending', lvl: 1 }]; q.anda(20); as.ok(!('Enchantments' in s.nbt) && ligada(s), 'perde o encanto e continua ligada')
+  const ouve = {}, g = {}, cad = () => new Proxy(function () {}, { get: (_, k) => k == Symbol.toPrimitive ? () => '' : cad(), apply: () => cad() })
+  vm.runInNewContext(le('kubejs/startup_scripts/mapa_jugador.js'), { global: g, String, RegExp, Text: cad(), StartupEvents: { registry() {} }, Platform: { isClientEnvironment: () => false }, ForgeEvents: { onEvent: (n, f) => { ouve[n.split('.').pop()] = f } } })
+  const pilha = (id, enc = false) => ({ getId: () => id, isEnchanted: () => enc }), bigorna = (a, b) => { let fora = false; ouve.AnvilUpdateEvent({ getLeft: () => a, getRight: () => b, setCanceled(x) { fora = x } }); return fora }, mesa = a => { let n = 30; ouve.EnchantmentLevelSetEvent({ getItem: () => a, setEnchantLevel(x) { n = x } }); return n }
+  as.deepEqual([bigorna(pilha(TER), pilha('minecraft:enchanted_book')), bigorna(pilha(TER), pilha(TER, true)), bigorna(pilha(TER), pilha(TER)), bigorna(pilha('minecraft:iron_sword'), pilha('minecraft:enchanted_book'))], [true, true, false, false])
+  as.deepEqual([mesa(pilha(TER)), mesa(pilha('minecraft:iron_sword'))], [0, 30])
 })
 test('o GPS e o navegador continuam com as receitas de sempre', () => {
   const q = jogo(), r = Object.fromEntries(q.receitas.map(x => [x.nome, [x.sai, [...x.a[1]].map(q.de)]])), P = 'apocalypse:radio_battery'

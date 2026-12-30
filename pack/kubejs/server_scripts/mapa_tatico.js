@@ -14,6 +14,7 @@ function mtLleva(p, id) {
 // la que manda: la primera encendida y con pila. Si hay más de una encendida (llegó otra del suelo), las demás se apagan solas y no gastan
 function mtCual(p) {
   var l = mtLleva(p, MT.ID), i, r = null
+  for (i = 0; i < l.length; i++) if (l[i].nbt && l[i].nbt.contains('Enchantments')) l[i].nbt.remove('Enchantments')     // la mesa y el yunque ya no la encantan (startup_scripts/mapa_jugador.js); esto es para la que llegue encantada de otro lado
   for (i = 0; i < l.length; i++) if (mtEnc(l[i])) { if (r == null && mtPila(l[i]) > 0) r = l[i]; else l[i].getOrCreateTag().putBoolean('on', false) }
   return r
 }
