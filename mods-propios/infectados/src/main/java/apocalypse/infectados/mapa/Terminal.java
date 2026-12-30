@@ -27,6 +27,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.level.ChunkEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
@@ -41,11 +42,12 @@ public final class Terminal {
     static final int[] RADIOS = {64, 128, 256}; static final int LARGO = 24, MAX = 64;
 
     static boolean on, senal; static int pila, lleno = 1; static List<Marca> marcas = List.of(); static Atlas atlas; private static String mundo = "";
-    private static final ArrayDeque<String> SALE = new ArrayDeque<>(); private static final Lector LECTOR = new Lector(); private static boolean corrido, fallo; private static MobEffect sinXaero; private static MobEffectInstance tapa; private static boolean buscado;
+    private static final ArrayDeque<String> SALE = new ArrayDeque<>(); private static final Lector LECTOR = new Lector(); private static boolean corrido, fallo; private static MobEffect sinXaero; private static MobEffectInstance tapa;
 
     private Terminal() {}
 
     public static void inicia() {
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(Terminal::listo);
         FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterGuiOverlaysEvent e) -> e.registerAbove(VanillaGuiOverlay.POTION_ICONS.id(), "terminal", Terminal::minimapa));
         MinecraftForge.EVENT_BUS.addListener(Terminal::tic); MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, Terminal::antes); MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Terminal::despues);
         MinecraftForge.EVENT_BUS.addListener((ChunkEvent.Load e) -> { if (e.getLevel() instanceof ClientLevel l && l.dimension() == Level.OVERWORLD) { int x = e.getChunk().getPos().x, z = e.getChunk().getPos().z; Minecraft.getInstance().execute(() -> LECTOR.pide(x, z)); } });
@@ -89,12 +91,16 @@ public final class Terminal {
         try { atlas.tic(); if (mc.level.dimension() == Level.OVERWORLD && !mc.isPaused()) LECTOR.tic(mc.level, atlas, mc.player.chunkPosition().x, mc.player.chunkPosition().z); } catch (RuntimeException x) { falla(x); }
     }
 
+    /** al arrancar: conectado a un servidor sin Xaero, Forge ya sacó sus efectos del registro. Pedir el nombre lo deja guardado, y así el inventario lo reconoce y no lo lista */
+    private static void listo(FMLLoadCompleteEvent e) {
+        ResourceLocation id = new ResourceLocation("xaerominimap", "no_minimap"); if (ForgeRegistries.MOB_EFFECTS.containsKey(id)) { sinXaero = ForgeRegistries.MOB_EFFECTS.getValue(id); sinXaero.getDescriptionId(); }
+    }
+
     /**
      * Quien conserva el minimapa de Xaero (mundos viejos, servidores) no ve dos a la vez: mientras la terminal está encendida se lo tapa con el efecto que
      * Xaero trae para eso, puesto solo en este juego. El servidor no se entera, y al apagarla vuelve. Si el servidor puso el suyo, antes o después, ese no se toca.
      */
     private static void otro(LocalPlayer p) {
-        if (!buscado) { buscado = true; ResourceLocation id = new ResourceLocation("xaerominimap", "no_minimap"); if (ForgeRegistries.MOB_EFFECTS.containsKey(id)) sinXaero = ForgeRegistries.MOB_EFFECTS.getValue(id); }
         if (sinXaero == null) return; if (activa()) { if (!p.hasEffect(sinXaero)) p.forceAddEffect(tapa = new MobEffectInstance(sinXaero, MobEffectInstance.INFINITE_DURATION, 0, true, false, false), null); }
         else if (tapa != null) { if (p.getEffect(sinXaero) == tapa) p.removeEffectNoUpdate(sinXaero); tapa = null; }
     }
