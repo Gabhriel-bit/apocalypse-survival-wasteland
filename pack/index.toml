@@ -33913,6 +33913,10 @@ file = "kubejs/client_scripts/paso_jogador.js"
 hash = "ca7b6cbd0e57f39b4a43a97252a8c967f7c245522bebf58600342755cd5af7c4"
 
 [[files]]
+file = "kubejs/client_scripts/sinal_de_vida.js"
+hash = "c1d2faf031e0362196f976c7a9888ab4f93847b167204fa70e5f9afa29047936"
+
+[[files]]
 file = "kubejs/client_scripts/sons_fornos.js"
 hash = "6c9eccb96bdd8ce73541c1db1fc71741b2abc0c207b1bce36afc8b4fc3e60132"
 
@@ -65625,6 +65629,10 @@ metafile = true
 file = "mods/in-control.pw.toml"
 hash = "3e86e55a406d5c233458ff0a7defcaad90761f51c35a79f868863dca4656232e"
 metafile = true
+
+[[files]]
+file = "mods/infectados-0.1.0.jar"
+hash = "186a83bdce0a240095ec1516d48f85f8f6335cec5dae312d66ffeff0937c6738"
 
 [[files]]
 file = "mods/inventory-sorter.pw.toml"
