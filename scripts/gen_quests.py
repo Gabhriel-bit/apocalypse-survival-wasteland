@@ -219,7 +219,7 @@ cap('dia_zero', '0 · Day Zero', 'minecraft:crafting_table', 'campanha', 'Surviv
             '',
             'It has 4 stages of 5 minutes: 20 minutes in all. You get hungry much faster from the start, and from the second stage on you also move slower. When the fourth one ends, you die.',
             '',
-            'A Golden Apple cures it at any stage: craft one with an apple and 8 gold ingots around it. An Enchanted Golden Apple cures it too, and keeps you immune for 2.5 minutes. In chapters 9 and 10 you make the Prototype Vaccine and the Definitive Cure. Milk and bandages do not cure it.',
+            'A Golden Apple, which looks like an injector here, cures it at any stage: craft one with an apple and 8 gold ingots around it. An Enchanted Golden Apple cures it too, and keeps you immune for 2.5 minutes. In chapters 9 and 10 you make the Prototype Vaccine and the Definitive Cure. Milk and bandages do not cure it.',
             '',
             'Each infection cured with a Golden Apple makes the next one 5% shorter, until you die. Check this quest off, take your Golden Apple and save it for when you need it.',
         ], [C('Got it')], [IT('minecraft:golden_apple')], {'opcional': True, 'icone': 'minecraft:golden_apple', 'pos': (7.5, 3.0)}),

@@ -752,7 +752,7 @@
   "apocalypse.quest.dia_zero.horda1.title": "Survive the first horde",
   "apocalypse.quest.dia_zero.infeccao.desc": "Infected carry a disease, and a hit that hurts you can pass it on. The chance depends on the type. You already resist 25%%, and armor adds a little more. A hit stopped by your shield does not infect you.",
   "apocalypse.quest.dia_zero.infeccao.desc2": "It has 4 stages of 5 minutes: 20 minutes in all. You get hungry much faster from the start, and from the second stage on you also move slower. When the fourth one ends, you die.",
-  "apocalypse.quest.dia_zero.infeccao.desc3": "A Golden Apple cures it at any stage: craft one with an apple and 8 gold ingots around it. An Enchanted Golden Apple cures it too, and keeps you immune for 2.5 minutes. In chapters 9 and 10 you make the Prototype Vaccine and the Definitive Cure. Milk and bandages do not cure it.",
+  "apocalypse.quest.dia_zero.infeccao.desc3": "A Golden Apple, which looks like an injector here, cures it at any stage: craft one with an apple and 8 gold ingots around it. An Enchanted Golden Apple cures it too, and keeps you immune for 2.5 minutes. In chapters 9 and 10 you make the Prototype Vaccine and the Definitive Cure. Milk and bandages do not cure it.",
   "apocalypse.quest.dia_zero.infeccao.desc4": "Each infection cured with a Golden Apple makes the next one 5%% shorter, until you die. Check this quest off, take your Golden Apple and save it for when you need it.",
   "apocalypse.quest.dia_zero.infeccao.task1": "Got it",
   "apocalypse.quest.dia_zero.infeccao.title": "The infection",

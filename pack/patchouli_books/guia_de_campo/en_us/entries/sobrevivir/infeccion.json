@@ -19,11 +19,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)What you'll see and feel$()$(br2)It moves through 4 stages of 5 minutes. Your body shows which one you're in, and other players can see it too.$(li)$(l)First:$() a bite and swollen veins on one arm. Nothing else yet."
+      "text": "$(l)What you'll see and feel$()$(br2)It moves through 4 stages of 5 minutes. Your body shows which one you're in, and other players can see it too.$(li)$(l)First:$() a bite and swollen veins on one arm. You're already hungrier."
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Second:$() the veins reach both arms and your neck, and your skin turns green. From here on you're slower and hungrier.$(li)$(l)Third:$() open cuts, bare ribs, and a green edge around your screen."
+      "text": "$(li)$(l)Second:$() the veins reach both arms and your neck, and your skin turns green. From here on you're also slower.$(li)$(l)Third:$() open cuts, bare ribs, and a green edge around your screen."
     },
     {
       "type": "patchouli:text",
