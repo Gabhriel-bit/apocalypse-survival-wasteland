@@ -138,7 +138,7 @@ hash = "1f0a56b0ae8a7844dce6626b1a5c90a278fb8fbd73f62c43a991258ee851363b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/dia_zero.snbt"
-hash = "78a5d38193ccbdfaf61be6f7e9f71522e199d76a1a2e2b719e45f90fe0cdcbdf"
+hash = "41112a1b9cd5a14bdfaf6eff4ecca93984a2e3e3f2c0ddee2028d6372336950a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/engenharia_guerra.snbt"
@@ -5246,15 +5246,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "1bec30dfcc65ac16f8e327b17ba8fba2c935f0a3dccb57456b110a5e22da49a6"
+hash = "34df4a6ff721ee958f0e32f770e3e590e9558f0ba6b16852217664b4f40afb50"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "40bdfe64d2ea4cc995ef61a688d869b3fda0d34ee66114401619e5c7939784fc"
+hash = "5bad720cad3af9c64ce0be8e38c8be282ad6463c04f26aecebd93c75074678f6"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "c26033293866d210b0361c46fd0add1e3c439f82c618e7dc204fba63bb1d8539"
+hash = "82d25c0315e69cb31763e06678ff0adde7be01e860770d96b2632677ca9c1575"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
