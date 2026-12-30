@@ -405,6 +405,10 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
 - As pessoas do vale não esquecem mais quem ajudou e quem bateu nelas: com umas vinte pessoas conhecidas, o jogo guardava um texto
   vazio no lugar da memória delas (#368).
 - Rampas de rua e trechos de estrada não ficam mais pela metade para sempre quando se sai do mundo logo depois de chegar (#368).
+- **Voltar a um servidor não trava mais em "conectando".** Às vezes o jogo parava de escutar o servidor ao entrar e caía aos 30
+  segundos. Era uma falha do Minecraft com o Forge, e não do servidor nem da sua internet (#382).
+- Num servidor, quem começa não vê mais o minimapa nem o radar do Xaero antes de ganhá-los na história, como já era no mundo
+  de um jogador só. Quem já jogava continua com o dele (#381).
 
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
