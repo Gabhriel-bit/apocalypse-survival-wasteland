@@ -3,11 +3,13 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
-## 26.12.8.0 — beta (em desenvolvimento)
+## 26.12.8.0 — beta (31/12/2026)
 
 Branch `release/26.12.8.0`, aberta a partir da 26.12.7.0. Dois mods novos: playerAnimator e Not Enough
 Animations. Mais um feito para o pack: `infectados`.
-Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jogo nem em servidor está em cada PR.
+Leva junto a 26.12.7.0, que não saiu sozinha.
+O zip final foi provado em instalação limpa, mundo novo, mundo antigo e servidor dedicado, sempre com roteiros automáticos. Ninguém
+jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num servidor.
 
 ### Ferro e pedra
 - Uma chapa de ferro no forno volta a ser um lingote.
@@ -420,13 +422,24 @@ Boa parte passou só pelas provas automáticas: o que ainda não foi visto no jo
   de um jogador só. Quem já jogava continua com o dele (#381).
 - Num servidor, ficar parado na tela de morte não derruba mais você depois de 30 segundos (#386).
 
+### Problemas conhecidos
+- Com 4 GB de memória, trocar o idioma com um mundo aberto pode fechar o jogo. Com 6 GB não aconteceu; o recomendado é 8 GB.
+- Entrar e sair de vários mundos sem fechar o jogo enche a memória. Com 4 GB, enche na quinta ou sexta entrada. Já era assim na 26.12.6.2.
+- Em algumas ruas estreitas de Larkin, parte da horda fica presa em sacos de areia, carros ou móveis, ou nasce num telhado.
+- Os infectados perdem o reforço do dia quando você sai do mundo e volta. Já era assim na 26.12.6.2.
+- O GPS, o navegador e o drone de reconhecimento aceitam Remendo na bigorna, e a experiência pode recarregá-los.
+- Num prédio infestado, o aviso diz que alguém acordou, mas às vezes ninguém aparece.
+- Caleb pode aparecer em cima de um armário na casa da rua Alder.
+- A missão *The Last Trip* só existe nos mundos em que o rio do porto tem espaço para a ilha de barcaças.
+- Num mundo de versão anterior, uma rampa de rua ou um trecho de estrada que já ficou pela metade continua assim.
+
 ### Para quem desenvolve
 - `python scripts/testar.py` roda todas as provas que não precisam do jogo (#81). Os geradores respeitam o que foi feito à mão (#55).
 - Provas de servidor do clima, dos infectados, das cidades, das máquinas e das missões medem o que dizem, e `testar.py` usa
   metade da memória (#266).
 - Cena de acordar junto ao rádio, pronta para a morte com resgate. Ainda não se dispara sozinha (#252).
 
-## 26.12.7.0 — beta (em desenvolvimento)
+## 26.12.7.0 — beta (não saiu sozinha; está na 26.12.8.0)
 
 Branch `release/26.12.7.0`, aberta a partir da 26.12.6.0.
 
