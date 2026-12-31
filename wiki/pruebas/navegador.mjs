@@ -97,6 +97,11 @@ try {
     const r = await js(`(() => { const w = document.documentElement.clientWidth; const fuera = [...document.querySelectorAll('body *')].filter(e => !e.closest('.tabla, svg, .oculto, .saltar') && e.getBoundingClientRect().right > w + 1).slice(0, 3).map(e => e.tagName + '.' + e.className); const chico = [...document.querySelectorAll('.barra-alta a, .menu summary, .vecinos a, .atajos a, .toc a, .filtro input')].filter(e => e.offsetHeight && e.offsetHeight < 24).map(e => e.textContent.trim()); return { ancho: document.documentElement.scrollWidth - w, fuera, chico } })()`)
     mal(r.ancho <= 0 && !r.fuera.length, `${f} se sale del celular: ${r.ancho} px ${r.fuera}`); mal(!r.chico.length, `${f} toque chico: ${r.chico}`)
   }
+  // Los retratos no se estiran: al lado de los datos, en la computadora, conservan la proporción de la foto
+  await cdp('Emulation.setDeviceMetricsOverride', TAM.pc)
+  for (const f of [...archivos].filter(([f, t]) => f.endsWith('.html') && t.includes('/img/mob/')).map(([f]) => f)) {
+    await abre(f); await quieto(); const estira = await js(`[...document.querySelectorAll('img[src*="/img/mob/"]')].filter(i => Math.abs(i.clientWidth / i.clientHeight / (i.naturalWidth / i.naturalHeight) - 1) > 0.02).map(i => i.src.split('/').pop())`); mal(!estira.length, `${f} deforma el retrato: ${estira}`)
+  }
   // Los números sobre una captura no se pisan, y la tabla que no entra lo dice
   await cdp('Emulation.setDeviceMetricsOverride', { ...TAM.celular, width: 360 }); await abre('es/primeros-10-minutos.html'); await quieto()
   const pisa = await js('(() => { const r = [...document.querySelectorAll(".punto")].map(e => e.getBoundingClientRect()); return r.flatMap((a, i) => r.slice(i + 1).map((b, k) => [i + 1, i + k + 2, Math.hypot(a.x - b.x, a.y - b.y) - a.width])).filter(x => x[2] < -1).map(x => x.join("/")) })()'); mal(!pisa.length, 'números encimados: ' + pisa)
