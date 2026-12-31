@@ -118,7 +118,7 @@ tbody th { font-weight: 600 }
 td small, th small { color: var(--suave); font-weight: 400 }
 
 .ficha { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.4rem 0; max-width: 60rem }
-.ficha img { width: 17rem; border: 6px solid var(--hundido); outline: 1px solid var(--costura) }
+.ficha img { width: 17rem; align-self: flex-start; border: 6px solid var(--hundido); outline: 1px solid var(--costura) }
 .ficha dl { flex: 1 1 18rem; margin: 0 }
 .ficha dl div { padding: .7rem 0; border-top: 1px solid #ffffff1c } .ficha dl div:first-child { border: 0 }
 dt { font-size: .92rem; color: var(--suave) } dd { margin: 0; font-weight: 600 }
