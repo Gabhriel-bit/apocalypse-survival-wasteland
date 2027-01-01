@@ -204,6 +204,11 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   estão feitas.** Usos e encantamentos não mudam.
 - Metallurgic Infuser, Steel Casing e as fábricas e instaladores Elite e Ultimate do Mekanism só saem pela receita do pack. Uma
   segunda receita pulava o Blueprint e o Mutant Core.
+- **CAR First Aid Kit, CMS Surgical Kit, Surv12 e Ibuprofen já não curam a infecção.** Continuam a dar a mesma vida e a tirar veneno,
+  fraqueza, lentidão, cegueira e náusea. Outros males, como wither e fome, também ficam. A Golden Apple e a vacina curam como
+  antes. Vale também para os que já estão num baú.
+- O Baseball Bat passa de 12 para 9 de dano, também os que já existem.
+- M67 e RGN pedem uma chapa de ferro a mais para cada três granadas.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação

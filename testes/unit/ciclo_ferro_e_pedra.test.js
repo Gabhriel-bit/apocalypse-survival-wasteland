@@ -20,7 +20,7 @@ test('as receitas novas não criam ferro nem experiência, e o entulho perde met
 test('nada no pack fabrica entulho nem chapa de ferro: a chapa só sai de um lingote, do saque ou de um móvel', () => {
   assert.deepEqual(saidas().filter(x => ENTULHO.test(x[0]) || CHAPA.test(x[0])), [])
   const { D } = desmonte(); assert.ok(!ENTULHO.test(JSON.stringify([D.DA, D.PROPIO])))
-  for (const f of fs.globSync('data/**/{recipes,loot_tables}/**/*.json', { cwd: K })) { const t = le(path.join(K, f)); assert.ok(!ENTULHO.test(t), f); if (f.includes('recipes')) assert.ok(!/iron_sheet|plate_iron|plates\/iron/.test(t), f) }
+  for (const f of fs.globSync('data/**/{recipes,loot_tables}/**/*.json', { cwd: K })) { const t = le(path.join(K, f)); assert.ok(!ENTULHO.test(t), f); if (f.includes('recipes')) assert.ok(!/iron_sheet|plate_iron|plates\/iron/.test(JSON.stringify({ ...JSON.parse(t), materials: 0 })), f) }          // gastar uma chapa pode (M67, RGN); dar, não
 })
 
 test('nos mods, toda chapa de ferro custa pelo menos um lingote, e nenhum fabrica entulho', semJars, () => {
