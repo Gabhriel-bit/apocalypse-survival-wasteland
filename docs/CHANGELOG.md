@@ -321,6 +321,11 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Quem dirige põe as mãos no volante (#181).
 - Uma cerca sozinha aparece como poste, e uma grade sozinha, como cano (#260).
 - Os lampiões do porto de Cutler's Landing têm uma meia por cima (#182).
+- **Round Assembler com visual de alta tecnologia**, no bloco, na tela e no JEI: painel escuro no lugar do metal enferrujado. As luzes
+  do bloco ficam azuis com a máquina parada e verdes trabalhando, com as balas andando na esteira e a prensa batendo nelas. A tela ganhou um visor: diz se a máquina está parada, trabalhando, sem
+  energia ou com a saída cheia, quanto já fez, quanto tempo falta, a energia guardada e o consumo por tick. Shift-clique num upgrade
+  o põe no slot dele, e não mais no meio dos materiais. Receitas, velocidade, consumo, efeito dos upgrades e automação não mudam, e as
+  máquinas que já estão no mundo continuam com o que têm dentro.
 
 ### Textos
 - Descrições, etiquetas, telas e avisos que ainda saíam em inglês agora têm texto em português e espanhol: remédios, granadas e
