@@ -7668,6 +7668,11 @@
    "es_es": "Tower part torre_peca_cupula",
    "pt_br": "Tower part torre_peca_cupula"
   },
+  "kubejs:torre_peca_haste": {
+   "en_us": "Tower part torre_peca_haste",
+   "es_es": "Tower part torre_peca_haste",
+   "pt_br": "Tower part torre_peca_haste"
+  },
   "kubejs:torre_peca_led_amarelo": {
    "en_us": "Tower part torre_peca_led_amarelo",
    "es_es": "Tower part torre_peca_led_amarelo",
