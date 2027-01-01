@@ -64702,7 +64702,7 @@ hash = "ceb785f7945a979bcd782cd135463eae687bd415141835995d7ef1dabf208d19"
 
 [[files]]
 file = "kubejs/server_scripts/hud_dias.js"
-hash = "f783fb886fda9429f12df3a0b38ebd640a820bcb4855236b0e672112cb805b35"
+hash = "e3cd5749531c8ae69c4b4ecf281ab8d5eee475b087b18a7dfe9cc4f9d4e619bc"
 
 [[files]]
 file = "kubejs/server_scripts/infeccao.js"
@@ -64995,6 +64995,10 @@ hash = "eb61e796738efc89284a222272ce585073473c3b37c32581f7703d4501990476"
 [[files]]
 file = "kubejs/startup_scripts/agarre_inicio.js"
 hash = "6f7557250c259f10dcb2b0ac9feb95411d9be20ff0e4dbbad40f7b9d45f10611"
+
+[[files]]
+file = "kubejs/startup_scripts/aldeanos_sin_tratos.js"
+hash = "d6755b885e11347d351f14b0852a769a3a930640e2bf608e49fc8d71b9b85e8a"
 
 [[files]]
 file = "kubejs/startup_scripts/altura_do_chao.js"
