@@ -31590,11 +31590,11 @@ hash = "d53586bdf0bb176e85500b22f6c2159a17ddd78d45d0860f94658554eb6edcd9"
 
 [[files]]
 file = "kubejs/assets/immersive_aircraft/lang/es_es.json"
-hash = "aad74f7004e8a7ec5347578838c1fe187383a78e2b4155c53c83112ddd064801"
+hash = "f135c3a380fde716872b1acdf79c30740a3a61779ed5da5323bf5399b9c351ff"
 
 [[files]]
 file = "kubejs/assets/immersive_aircraft/lang/pt_br.json"
-hash = "c5fcfb85f9b7c9aa707281d3669425139f862e52e7ef4e1f75b5eb76d5bbd00e"
+hash = "21dce00bb43cee8da2d7c58e3013770ed109f60d88b7834d30a2b39183ad88bf"
 
 [[files]]
 file = "kubejs/assets/immersiveengineering/lang/en_us.json"
@@ -31607,6 +31607,14 @@ hash = "f92075f33ab8653d3721fdfd093833a74c120deb4fa700b6caf39af21e7aa9ba"
 [[files]]
 file = "kubejs/assets/immersiveengineering/lang/pt_br.json"
 hash = "4e6288d148404ef5ee8e20ef61101350d59b2e4fc58293d8a89cd67fddc3bec6"
+
+[[files]]
+file = "kubejs/assets/improvedmobs/lang/es_es.json"
+hash = "e771e2b289a9851731a1d7abc5c64b8e52aaaf1fdf97c0341caf43e1a07d37c4"
+
+[[files]]
+file = "kubejs/assets/improvedmobs/lang/pt_br.json"
+hash = "7bca2b4de268ef4545a3f9f09f04a2b8298609b47e4450410b951bfd96625d8d"
 
 [[files]]
 file = "kubejs/assets/ironfurnaces/lang/es_es.json"
@@ -33418,15 +33426,15 @@ hash = "3a220b841a03a4cc0ef3598af806f9069833fee1a71f9c46882aafd549225d85"
 
 [[files]]
 file = "kubejs/assets/lrtactical/lang/en_us.json"
-hash = "7b270b53d5702a02fafbbcc62fd1f3ece4f119f409ca42c7f8dd51481fcb558a"
+hash = "ed2453aa207bbc1157f7d1402c62f13952e5752ad57832d42962442a762d3024"
 
 [[files]]
 file = "kubejs/assets/lrtactical/lang/es_es.json"
-hash = "0e11e35b6cae335fd7f3ee69d1d24d956540ebaa88b9d031e3af6ea67ff3844b"
+hash = "0ed72c921ed50d21cdb3c6661943cd1d0f5826444189d1ea9c98b74b25a92f7a"
 
 [[files]]
 file = "kubejs/assets/lrtactical/lang/pt_br.json"
-hash = "50c40ca668a54bcd6ceaee209dd7542ea58c1b0253a3878727b25e330e2d5435"
+hash = "6aa4dd0a3786f678097591487735c3e0255d1667f0e61d5921af826e693d7a9a"
 
 [[files]]
 file = "kubejs/assets/manure/lang/es_es.json"
@@ -33442,11 +33450,11 @@ hash = "add7b0d18541b4d5426c14f338a184595d95b2c8ef90594fd2de3ce73a637ce4"
 
 [[files]]
 file = "kubejs/assets/mekanism/lang/es_es.json"
-hash = "7ed436f22282544fa95f8c1487262f37b247a60c6f6b04e7af5ce02f71d41b6b"
+hash = "9716e29fa91d61d9d85a4232cee06259da2e47bf7fb7d995b8a30a06d0d4c9a8"
 
 [[files]]
 file = "kubejs/assets/mekanism/lang/pt_br.json"
-hash = "79111887504afcb69d036c1a1e9d716ae9f8cf84215bb6690d56edf1339d2c0c"
+hash = "ee880c0648b2111b42364265fd18ffd0a2f559674b699e70a367afc90db4149c"
 
 [[files]]
 file = "kubejs/assets/mekanismtools/lang/en_us.json"
@@ -33550,11 +33558,11 @@ hash = "e93bae6cec8e6ea5e8c1ab5243f04552b66521ec096cca700d32056b7c91f6c2"
 
 [[files]]
 file = "kubejs/assets/securitycraft/lang/es_es.json"
-hash = "379677cde3955f1555436823e9a20056e8a36ed6064c1c3f2ed248935bcd2f13"
+hash = "501c1047c1c0b656dbbbd41e274c9e59df3302ec122d5626ef4f05dcdc63e748"
 
 [[files]]
 file = "kubejs/assets/securitycraft/lang/pt_br.json"
-hash = "cf1f753b995a86184d6c58b68acda4ea10c7e9ec2f62ee003a3cba00e7f51c49"
+hash = "a81777dd05b8916111efa7dfdfb82069d3a5cb3504ae443b4dd3ddf92a350e70"
 
 [[files]]
 file = "kubejs/assets/shadowmounts/lang/es_es.json"
@@ -33566,11 +33574,11 @@ hash = "aa7f58920581e3a3f2f5a083f305d486690f08c70b3e081b1e390612e5f73847"
 
 [[files]]
 file = "kubejs/assets/simple_hearts/lang/es_es.json"
-hash = "984320b432dd2977ec84c6db610bcee84bf9b1552c79faa25babd36f891bd968"
+hash = "cce7199786756132fa5b6787b5b06223df3034ac627cf0265cd0c005483ce427"
 
 [[files]]
 file = "kubejs/assets/simple_hearts/lang/pt_br.json"
-hash = "826e215d523d22cde1d7766b1eef0cc8f69ae75f5b914d442d7f5bc223bc0131"
+hash = "25718d4cf6ea6474db3e4cd299034c67a12083bd5087c866a91b0cb8f4cee179"
 
 [[files]]
 file = "kubejs/assets/snad/lang/en_us.json"
@@ -33650,11 +33658,11 @@ hash = "dfcccc889b543fe3b10676426f36566281627240aaa05ddf70c71a986fcccd19"
 
 [[files]]
 file = "kubejs/assets/tfmg/lang/es_es.json"
-hash = "febd5ebcad7412f89ec6f59f46b59c799591886b8a46f6585882e49a382c1ff9"
+hash = "4ee1a0c29876917309d563216c996b61acf8964bdaec7997217e754d33005355"
 
 [[files]]
 file = "kubejs/assets/tfmg/lang/pt_br.json"
-hash = "29a6200359ef105bbb0e14a37860d57207652677775583dc73ac0177cabcbd12"
+hash = "3e9ccef26f412fe84aeafcc627717799e658db94f497dcc35dffc777922d65d2"
 
 [[files]]
 file = "kubejs/assets/tfmg/textures/block/palettes/stone_types/brick/galena_cut_brick.png"
@@ -33886,7 +33894,7 @@ hash = "c19af5e3b10623628221179f933cb727697295ed3a1ef18ef863730673b09fd9"
 
 [[files]]
 file = "kubejs/client_scripts/idiomas.js"
-hash = "a57b5022cc3b0d9d5b0871b80510ed03c9c98b46e9b27b986d1260712f5a8ccc"
+hash = "d00e27ec3d56cb6eacacbab77929ae57433806d7b71e46af9e3bdcbb7f0ba8a8"
 
 [[files]]
 file = "kubejs/client_scripts/infeccao.js"
