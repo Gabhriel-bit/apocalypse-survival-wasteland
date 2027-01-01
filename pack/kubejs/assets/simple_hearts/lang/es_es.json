@@ -17,5 +17,22 @@
  "item.simple_hearts.rotten_soup": "Sopa podrida",
  "item_group.simple_hearts.simple_hearts_tab": "Simple Hearts",
  "jei.simple_hearts.eternal_heart_info": "Hallazgo raro en cabañas abandonadas bajo tierra.",
- "jei.simple_hearts.rotten_heart_info": "Estos objetos muy malolientes los sueltan\nlos zombis, pero es raro."
+ "jei.simple_hearts.rotten_heart_info": "Estos objetos muy malolientes los sueltan\nlos zombis, pero es raro.",
+ "simple_hearts.apoc.eternal_heart.1": "§1Un poder inmenso sale de este hermoso corazón azul.",
+ "simple_hearts.apoc.eternal_heart.2": "§7Da 5 corazones que siguen después de morir.",
+ "simple_hearts.apoc.heart_container": "§7Da un corazón. §aSigue incluso después de morir.",
+ "simple_hearts.apoc.heart_piece": "§7Da un corazón. Se pierde al morir.",
+ "simple_hearts.apoc.rotten_heart.1": "§7Un corazón roto y destrozado. Quizás algo de",
+ "simple_hearts.apoc.rotten_heart.2": "§7piedra luminosa lo arregle.",
+ "simple_hearts.apoc.rotten_soup.1": "§7Quita un contenedor de corazón, o corazones",
+ "simple_hearts.apoc.rotten_soup.2": "§7eternos, a quien la toma.",
+ "simple_hearts.apoc.max.eternal_heart": "¡Ya tienes el máximo de corazones eternos!",
+ "simple_hearts.apoc.max.heart_container": "¡Ya tienes el máximo de contenedores de corazón!",
+ "simple_hearts.apoc.max.heart_piece": "¡Ya tienes el máximo de trozos de corazón!",
+ "simple_hearts.apoc.drain.heart_container": "Sacrificaste un contenedor de corazón.",
+ "simple_hearts.apoc.drain.eternal_heart": "Sacrificaste un corazón eterno.",
+ "simple_hearts.apoc.drain.none": "No te quedan corazones para dar.",
+ "simple_hearts.apoc.clear": "Usa /kill para que la vida extra desaparezca.",
+ "simple_hearts.apoc.limit.heart_container": "Tienes menos vida porque cambió el límite de contenedores de corazón.",
+ "simple_hearts.apoc.limit.eternal_heart": "Tienes menos vida porque cambió el límite de corazones eternos."
 }

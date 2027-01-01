@@ -169,6 +169,10 @@ class Arquivos(unittest.TestCase):
                 t = ler(ns, i)
                 with self.subTest(ns + ' parâmetros ' + i):
                     self.assertEqual([k for k, v in t.items() if params(v) != com.get(k, [])], [])
+        # os atributos das armas: em português o próprio mod traz quase tudo
+        for ns, chaves in ficha['espanhol'].items():
+            t, com = ler(ns, 'es_es'), ficha['parametros_espanhol'][ns]
+            self.assertEqual([k for k in chaves if not t.get(k, '').strip() or params(t[k]) != com.get(k, [])], [])
         # o que se viu em inglês no jogo: as três etiquetas e as fichas do CAR e do taco
         r = 'tooltip.lrtactical.consumable.'
         for i, (cura, usos, tira) in {'es_es': ('Cura: %s', 'Usos: %s', 'Quita: %s'), 'pt_br': ('Cura: %s', 'Usos: %s', 'Remove: %s')}.items():

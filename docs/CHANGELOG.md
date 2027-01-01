@@ -324,6 +324,9 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   armas corpo a corpo da LRTactical (com "Cura", "Usos" e "Remove"), SecurityCraft, TFMG, Simple Hearts e alguns do Mekanism,
   das aeronaves e do Improved Mobs. A ficha da Amoxicilina avisa que ela não detém a infecção, e a da Vaselina diz o que ela
   dá: absorção, não resistência.
+- As fichas dos corações e da Sopa Podre, os avisos ao usá-los e os combustíveis dos cilindros de motor vinham em inglês de dentro do
+  próprio mod, sem tradução possível. Agora saem no idioma do jogador. Em espanhol, também os atributos das armas (golpe crítico,
+  roubo de vida e outros) e a explicação de cada um.
 - Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
   Monitoramento continua em inglês (#59, #93).
 - Itens do pack com nome em português e espanhol, e armaduras também nos outros países (#58, #61).

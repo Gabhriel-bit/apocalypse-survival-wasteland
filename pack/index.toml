@@ -31054,7 +31054,11 @@ hash = "acbd31f7b25f29163aa7c5245d8e0c8d83701c2b7dd9d54d0e51dce3a3a21433"
 
 [[files]]
 file = "kubejs/assets/attributeslib/lang/es_es.json"
-hash = "e918987b5766cfff221f9769c60e804980499073bd51a10062558fe64db17679"
+hash = "a20e28d2d814408c87c977b9a047be06072b62ae903fe173731b8f10e61cea18"
+
+[[files]]
+file = "kubejs/assets/attributeslib/lang/pt_br.json"
+hash = "6c058f885e888195917914786bbc67a5a131466fd0015b5153b0d661c641d508"
 
 [[files]]
 file = "kubejs/assets/car/lang/en_us.json"
@@ -33573,12 +33577,16 @@ file = "kubejs/assets/shadowmounts/lang/pt_br.json"
 hash = "aa7f58920581e3a3f2f5a083f305d486690f08c70b3e081b1e390612e5f73847"
 
 [[files]]
+file = "kubejs/assets/simple_hearts/lang/en_us.json"
+hash = "ccde0fa0b75e17663700b7f706bd53e7ff0bc1721ff572973355fb0d53dfd074"
+
+[[files]]
 file = "kubejs/assets/simple_hearts/lang/es_es.json"
-hash = "cce7199786756132fa5b6787b5b06223df3034ac627cf0265cd0c005483ce427"
+hash = "402d8ce94cd57542770aa07356d74947eeefed954be74a6db531917b0390367a"
 
 [[files]]
 file = "kubejs/assets/simple_hearts/lang/pt_br.json"
-hash = "25718d4cf6ea6474db3e4cd299034c67a12083bd5087c866a91b0cb8f4cee179"
+hash = "d8cb140e450274318976369b46cd9142098f873fbc3cdf04308f428ba700f316"
 
 [[files]]
 file = "kubejs/assets/snad/lang/en_us.json"
@@ -65319,6 +65327,10 @@ hash = "84b5ed3a317928f6a6c5c0752b88693ff25a7e2c2db00c85c6028f77aaf7b282"
 [[files]]
 file = "kubejs/startup_scripts/textos_claves.js"
 hash = "707d87733bd04b92a7c35b9c124676a36319b42a95b41bcd33995a614d9e2c93"
+
+[[files]]
+file = "kubejs/startup_scripts/textos_fijos.js"
+hash = "dd4843d0cf9aac679b0eabaa9ac83190e9b31ed3ef0c635d9b87e0cbb55c5fd3"
 
 [[files]]
 file = "kubejs/startup_scripts/torre_monitoramento.js"

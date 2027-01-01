@@ -135,7 +135,24 @@
 "item.simple_hearts.rotten_soup",
 "item_group.simple_hearts.simple_hearts_tab",
 "jei.simple_hearts.eternal_heart_info",
-"jei.simple_hearts.rotten_heart_info"
+"jei.simple_hearts.rotten_heart_info",
+"simple_hearts.apoc.clear",
+"simple_hearts.apoc.drain.eternal_heart",
+"simple_hearts.apoc.drain.heart_container",
+"simple_hearts.apoc.drain.none",
+"simple_hearts.apoc.eternal_heart.1",
+"simple_hearts.apoc.eternal_heart.2",
+"simple_hearts.apoc.heart_container",
+"simple_hearts.apoc.heart_piece",
+"simple_hearts.apoc.limit.eternal_heart",
+"simple_hearts.apoc.limit.heart_container",
+"simple_hearts.apoc.max.eternal_heart",
+"simple_hearts.apoc.max.heart_container",
+"simple_hearts.apoc.max.heart_piece",
+"simple_hearts.apoc.rotten_heart.1",
+"simple_hearts.apoc.rotten_heart.2",
+"simple_hearts.apoc.rotten_soup.1",
+"simple_hearts.apoc.rotten_soup.2"
 ],
 "improvedmobs": [
 "config.title.improvedmobs",
@@ -1682,6 +1699,241 @@
 "%1$s"
 ],
 "waste_barrel.mekanism.decay_rate.actual": [
+"%1$s",
+"%2$s"
+]
+}
+},
+"espanhol": {
+"attributeslib": [
+"attribute.name.generic.armor.desc",
+"attribute.name.generic.armor_toughness.desc",
+"attribute.name.generic.attack_damage.desc",
+"attribute.name.generic.attack_knockback.desc",
+"attribute.name.generic.attack_speed.desc",
+"attribute.name.generic.knockback_resistance.desc",
+"attribute.name.generic.luck.desc",
+"attribute.name.generic.max_health.desc",
+"attribute.name.generic.movement_speed.desc",
+"attributeslib.adv.base",
+"attributeslib.adv.sharpness_bonus",
+"attributeslib.gui.addition",
+"attributeslib.gui.attributes",
+"attributeslib.gui.base",
+"attributeslib.gui.current",
+"attributeslib.gui.formula.base",
+"attributeslib.gui.formula.value",
+"attributeslib.gui.max",
+"attributeslib.gui.min",
+"attributeslib.gui.modifiers",
+"attributeslib.gui.multiply_base",
+"attributeslib.gui.multiply_total",
+"attributeslib.gui.no_modifiers",
+"attributeslib.gui.press_shift",
+"attributeslib.gui.show_attributes",
+"attributeslib.modifier.bool",
+"attributeslib.modifier.plus",
+"attributeslib.modifier.take",
+"attributeslib.value.flat",
+"attributeslib.value.percent",
+"attributeslib:armor_pierce",
+"attributeslib:armor_pierce.desc",
+"attributeslib:armor_shred",
+"attributeslib:armor_shred.desc",
+"attributeslib:arrow_damage",
+"attributeslib:arrow_damage.desc",
+"attributeslib:arrow_velocity",
+"attributeslib:arrow_velocity.desc",
+"attributeslib:cold_damage",
+"attributeslib:cold_damage.desc",
+"attributeslib:creative_flight",
+"attributeslib:creative_flight.desc",
+"attributeslib:crit_chance",
+"attributeslib:crit_chance.desc",
+"attributeslib:crit_damage",
+"attributeslib:crit_damage.desc",
+"attributeslib:current_hp_damage",
+"attributeslib:current_hp_damage.desc",
+"attributeslib:dodge_chance",
+"attributeslib:dodge_chance.desc",
+"attributeslib:draw_speed",
+"attributeslib:draw_speed.desc",
+"attributeslib:elytra_flight.desc",
+"attributeslib:experience_gained",
+"attributeslib:experience_gained.desc",
+"attributeslib:fire_damage",
+"attributeslib:fire_damage.desc",
+"attributeslib:ghost_health",
+"attributeslib:ghost_health.desc",
+"attributeslib:healing_received",
+"attributeslib:healing_received.desc",
+"attributeslib:life_steal",
+"attributeslib:life_steal.desc",
+"attributeslib:mining_speed",
+"attributeslib:mining_speed.desc",
+"attributeslib:overheal",
+"attributeslib:overheal.desc",
+"attributeslib:prot_pierce",
+"attributeslib:prot_pierce.desc",
+"attributeslib:prot_shred",
+"attributeslib:prot_shred.desc",
+"death.attack.attributeslib:bleeding",
+"death.attack.attributeslib:bleeding.item",
+"death.attack.attributeslib:bleeding.player",
+"death.attack.attributeslib:cold_damage",
+"death.attack.attributeslib:cold_damage.item",
+"death.attack.attributeslib:cold_damage.player",
+"death.attack.attributeslib:current_hp_damage",
+"death.attack.attributeslib:current_hp_damage.item",
+"death.attack.attributeslib:current_hp_damage.player",
+"death.attack.attributeslib:detonation",
+"death.attack.attributeslib:detonation.item",
+"death.attack.attributeslib:detonation.player",
+"death.attack.attributeslib:fire_damage",
+"death.attack.attributeslib:fire_damage.item",
+"death.attack.attributeslib:fire_damage.player",
+"effect.attributeslib.bleeding",
+"effect.attributeslib.bleeding.desc",
+"effect.attributeslib.bleeding.description",
+"effect.attributeslib.detonation",
+"effect.attributeslib.detonation.desc",
+"effect.attributeslib.detonation.description",
+"effect.attributeslib.flying",
+"effect.attributeslib.flying.desc",
+"effect.attributeslib.flying.description",
+"effect.attributeslib.grievous",
+"effect.attributeslib.grievous.desc",
+"effect.attributeslib.grievous.description",
+"effect.attributeslib.knowledge",
+"effect.attributeslib.knowledge.desc",
+"effect.attributeslib.knowledge.description",
+"effect.attributeslib.sundering",
+"effect.attributeslib.sundering.desc",
+"effect.attributeslib.sundering.description",
+"effect.attributeslib.vitality",
+"effect.attributeslib.vitality.desc",
+"effect.attributeslib.vitality.description",
+"effect.minecraft.fire_resistance.desc",
+"effect.minecraft.instant_damage.desc",
+"effect.minecraft.instant_health.desc",
+"effect.minecraft.invisibility.desc",
+"effect.minecraft.jump_boost.desc",
+"effect.minecraft.night_vision.desc",
+"effect.minecraft.poison.desc",
+"effect.minecraft.regeneration.desc",
+"effect.minecraft.water_breathing.desc",
+"forge.block_reach.desc",
+"forge.entity_gravity.desc",
+"forge.entity_reach.desc",
+"forge.name_tag_distance.desc",
+"forge.step_height.desc",
+"forge.swim_speed.desc",
+"attributeslib:elytra_flight",
+"attributeslib.value.boolean.enable"
+]
+},
+"parametros_espanhol": {
+"attributeslib": {
+"attributeslib.adv.base": [
+"%s",
+"%s"
+],
+"attributeslib.adv.sharpness_bonus": [
+"%s"
+],
+"attributeslib.gui.addition": [
+"%s"
+],
+"attributeslib.gui.base": [
+"%s"
+],
+"attributeslib.gui.current": [
+"%s"
+],
+"attributeslib.gui.max": [
+"%s"
+],
+"attributeslib.gui.min": [
+"%s"
+],
+"attributeslib.gui.multiply_base": [
+"%s"
+],
+"attributeslib.gui.multiply_total": [
+"%s"
+],
+"attributeslib.modifier.bool": [
+"%s",
+"%s"
+],
+"attributeslib.modifier.plus": [
+"%s",
+"%s"
+],
+"attributeslib.modifier.take": [
+"%s",
+"%s"
+],
+"attributeslib.value.flat": [
+"%s"
+],
+"attributeslib.value.percent": [
+"%s"
+],
+"death.attack.attributeslib:bleeding": [
+"%1$s"
+],
+"death.attack.attributeslib:bleeding.item": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"death.attack.attributeslib:bleeding.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.attributeslib:cold_damage": [
+"%1$s"
+],
+"death.attack.attributeslib:cold_damage.item": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"death.attack.attributeslib:cold_damage.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.attributeslib:current_hp_damage": [
+"%1$s"
+],
+"death.attack.attributeslib:current_hp_damage.item": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"death.attack.attributeslib:current_hp_damage.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.attributeslib:detonation": [
+"%1$s"
+],
+"death.attack.attributeslib:detonation.item": [
+"%1$s"
+],
+"death.attack.attributeslib:detonation.player": [
+"%1$s"
+],
+"death.attack.attributeslib:fire_damage": [
+"%1$s"
+],
+"death.attack.attributeslib:fire_damage.item": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"death.attack.attributeslib:fire_damage.player": [
 "%1$s",
 "%2$s"
 ]

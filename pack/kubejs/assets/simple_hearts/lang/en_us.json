@@ -1,0 +1,19 @@
+{
+ "simple_hearts.apoc.eternal_heart.1": "§1Immense power radiates from this beautifully blue heart.",
+ "simple_hearts.apoc.eternal_heart.2": "§7Gives 5 hearts that persist after death.",
+ "simple_hearts.apoc.heart_container": "§7Gives one heart. §aPersists even after death.",
+ "simple_hearts.apoc.heart_piece": "§7Gives one heart. Fades away upon death.",
+ "simple_hearts.apoc.rotten_heart.1": "§7A mangled and broken heart. Maybe some glowstone",
+ "simple_hearts.apoc.rotten_heart.2": "§7could do the trick.",
+ "simple_hearts.apoc.rotten_soup.1": "§7Takes away a Heart Container upon",
+ "simple_hearts.apoc.rotten_soup.2": "§7consumption, or Eternal Hearts.",
+ "simple_hearts.apoc.max.eternal_heart": "You have the maximum amount of Eternal Hearts!",
+ "simple_hearts.apoc.max.heart_container": "You have the maximum amount of Heart Containers!",
+ "simple_hearts.apoc.max.heart_piece": "You have the maximum amount of Heart Pieces!",
+ "simple_hearts.apoc.drain.heart_container": "Sacrificing a Heart Container.",
+ "simple_hearts.apoc.drain.eternal_heart": "Sacrificing an Eternal Heart.",
+ "simple_hearts.apoc.drain.none": "You have no hearts left to give.",
+ "simple_hearts.apoc.clear": "Do /kill for the health to go away.",
+ "simple_hearts.apoc.limit.heart_container": "Your health is lower due to the Heart Container limit being changed.",
+ "simple_hearts.apoc.limit.eternal_heart": "Your health is lower due to the Eternal Heart limit being changed."
+}
