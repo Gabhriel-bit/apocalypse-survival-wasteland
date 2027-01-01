@@ -1,4 +1,7 @@
 {
  "entity.immersive_aircraft.bullet": "Bala",
- "entity.immersive_aircraft.tiny_tnt": "Bomba Pequena"
+ "entity.immersive_aircraft.tiny_tnt": "Bomba Pequena",
+ "key.immersive_aircraft.fallback_control_push": "Controlador de empuxo",
+ "key.immersive_aircraft.multi_control_push": "Controlador de empuxo",
+ "option.immersive_aircraft.defaultCanEnter": "Deixar criaturas subirem sozinhas nas aeronaves por padrão."
 }

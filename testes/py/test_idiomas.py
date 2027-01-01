@@ -123,12 +123,14 @@ class Arquivos(unittest.TestCase):
         """concreto, canos, fornalhas e blocos reforçados: sem inglês pela metade e com o adjetivo combinando com o objeto"""
         ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
         ingles = re.compile(r'\b(block|slab|stairs|wall|bricks?|concrete|steel|reinforced|furnace|ore|cannon|arrow|line|storage)\b', re.I)
-        quantos = {('tfmg', 'es_es'): 170, ('tfmg', 'pt_br'): 280, ('securitycraft', 'pt_br'): 560, ('createbigcannons', 'pt_br'): 130, ('car', 'pt_br'): 98, ('immersiveengineering', 'es_es'): 36,
+        quantos = {('tfmg', 'es_es'): 800, ('tfmg', 'pt_br'): 1080, ('securitycraft', 'pt_br'): 1480, ('createbigcannons', 'pt_br'): 130, ('car', 'pt_br'): 98, ('immersiveengineering', 'es_es'): 36,
                    ('immersiveengineering', 'pt_br'): 39, ('ironfurnaces', 'es_es'): 9, ('ironfurnaces', 'pt_br'): 9, ('tacz', 'es_es'): 6, ('tacz', 'pt_br'): 6}
         for (ns, i), n in quantos.items():
             t = ler(ns, i)
             with self.subTest(ns + ' ' + i):
                 self.assertGreaterEqual(len(t), n)
+                # só nomes: descrição, aviso e rótulo têm parâmetros, espaços de alinhamento e começam como a frase pedir
+                t = {k: v for k, v in t.items() if re.fullmatch(r'(block|item|fluid|entity)\.\w+\.\w+', k)}
                 self.assertEqual([k for k, v in t.items() if not v.strip() or v != v.strip() or '  ' in v or ('%' in v and not k.startswith('item.')) or ingles.search(v) or not v[0].isupper()], [])
         fem = ('Laje', 'Cerca', 'Placa', 'Madeira', 'Terracota', 'Pedra', 'Areia', 'Terra', 'Obsidiana', 'Ardosiabissal')
         fim = {**{p: 'Reforçada' for p in fem}, 'Escadas': 'Reforçadas', 'Tábuas': 'Reforçadas', 'Tijolos': 'Reforçados', 'Bloco': 'Reforçado', 'Muro': 'Reforçado', 'Tronco': 'Reforçado', 'Concreto': 'Reforçado'}
@@ -153,6 +155,34 @@ class Arquivos(unittest.TestCase):
                     self.assertEqual([k for k, v in ler(ns, i).items() if k.startswith('item.') and (not v.strip() or v != v.strip() or ingles.search(v))], [])
         # o nome do líquido e o do material entram no lugar do parâmetro
         self.assertEqual(ler('expatternprovider', 'pt_br')['item.expatternprovider.infinity_cell_name'].count('%s'), 1)
+
+    def test_fichas_rotulos_e_avisos_dos_mods(self):
+        """descrições, rótulos, telas e avisos: todos os textos da LRTactical nos dois idiomas, e os parâmetros iguais aos do inglês em todos os mods da lista"""
+        ler = lambda ns, i: json.loads(le(os.path.join(RAIZ, 'pack', 'kubejs', 'assets', ns, 'lang', i + '.json')))
+        ficha = json.loads(le(os.path.join(RAIZ, 'testes', 'py', 'textos_dos_mods.json')))
+        params = lambda v: sorted(re.findall(r'%(?:\d\$)?s|#location', v))
+        for i in ('es_es', 'pt_br'):
+            for ns, chaves in ficha['todas'].items():
+                with self.subTest(ns + ' completo ' + i):
+                    self.assertEqual([k for k in chaves if not ler(ns, i).get(k, '').strip()], [])
+            for ns, com in ficha['parametros'].items():
+                t = ler(ns, i)
+                with self.subTest(ns + ' parâmetros ' + i):
+                    self.assertEqual([k for k, v in t.items() if params(v) != com.get(k, [])], [])
+        # os atributos das armas: em português o próprio mod traz quase tudo
+        for ns, chaves in ficha['espanhol'].items():
+            t, com = ler(ns, 'es_es'), ficha['parametros_espanhol'][ns]
+            self.assertEqual([k for k in chaves if not t.get(k, '').strip() or params(t[k]) != com.get(k, [])], [])
+        # o que se viu em inglês no jogo: as três etiquetas e as fichas do CAR e do taco
+        r = 'tooltip.lrtactical.consumable.'
+        for i, (cura, usos, tira) in {'es_es': ('Cura: %s', 'Usos: %s', 'Quita: %s'), 'pt_br': ('Cura: %s', 'Usos: %s', 'Remove: %s')}.items():
+            t = ler('lrtactical', i)
+            self.assertEqual([t[r + 'heal'], t[r + 'uses'], t[r + 'remove_effect']], [cura, usos, tira])
+            ingles = re.compile(r'\b(the|and|with|for|your|kit for|damage|baseball|grenade)\b', re.I)
+            self.assertEqual([k for k, v in t.items() if k.endswith('.desc') and ingles.search(v)], [])
+        # o antibiótico não cura a infecção, e a ficha diz isso nas três línguas
+        for i in ('en_us', 'es_es', 'pt_br'):
+            self.assertRegex(ler('lrtactical', i)['item.lrtactical.amoxycillin.desc'], r'infecti|infecci|infecç')
 
     def test_entidades_e_aeronaves(self):
         """o que aparece na mira e nos avisos de morte: sem o código da entidade, e a aeronave com o mesmo nome do objeto que a coloca"""
