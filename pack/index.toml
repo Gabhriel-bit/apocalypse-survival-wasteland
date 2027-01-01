@@ -5254,15 +5254,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "c021378bbeb2eaede38404fb4fdb2dd2d461eab9bb46f1fd07a5fde146fb06c1"
+hash = "46d410342c16544e6f567aac7bb23c4e92508dc0092ca7aded132758552ac751"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "7d57b5c07594d8894f5e99c993634ee8530fd1a19befb3c81eb19329fd624f75"
+hash = "a706b51ea673d823b291f448e03079b815f4ba84df9a10f0a03cd93bd5dd4eeb"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "ea668b696a246d439b5aca8765bd8819126230fcb543d34737869e606ae71cca"
+hash = "143b72b6dd1683af6323584ba9d83d02e0b556be7ee3c993570d140af355527c"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -36986,7 +36986,7 @@ hash = "7ec8c0cb916cbf7f94d7102565b88339c9281f59ef9f9946349bd103f5cbc430"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/raro.json"
-hash = "58f10af546828e746bf5f293a9a4c911995222a7675e1a8fdfb9760c51508823"
+hash = "0814ae9beeaeb7a43f43cb2c80bfefd7990d029348a01e68cb7db166b6e6ad0b"
 
 [[files]]
 file = "kubejs/data/apocalypse/loot_tables/pools/rotor.json"
@@ -63625,6 +63625,22 @@ file = "kubejs/data/lcmt/lostcities/variants/small_street_bricks_slab.json"
 hash = "fe17fb37b06912078bcccbd0dd8de6e8db6f64fa483eba84309b040bc3e44755"
 
 [[files]]
+file = "kubejs/data/legendarysurvivaloverhaul/loot_tables/inject/chests/abandoned_mineshaft.json"
+hash = "2ca66dad65b1163cd193a2e461a526441f588a83ec1633879a953029eb254cae"
+
+[[files]]
+file = "kubejs/data/legendarysurvivaloverhaul/loot_tables/inject/chests/bastion_treasure.json"
+hash = "49ae67b12b0c4d26248785da84d732931e93289df3a2a2b74acaadbf81f4b83c"
+
+[[files]]
+file = "kubejs/data/legendarysurvivaloverhaul/loot_tables/inject/chests/buried_treasure.json"
+hash = "b295caffaa8fe519ae47525330f1811022f7ce3b234d1e38a11a04b7b4ce9497"
+
+[[files]]
+file = "kubejs/data/legendarysurvivaloverhaul/loot_tables/inject/chests/jungle_temple.json"
+hash = "e3c43ed986de97224959845fae8c6aa53ac225cf236c54cb0ad16c6540159475"
+
+[[files]]
 file = "kubejs/data/lostcities/license_mit.txt"
 hash = "afb11426e09da40a1ae4f8fa17ddcc6b6a52d14df04c29bc5bcd06eb8730624d"
 
@@ -65271,6 +65287,10 @@ hash = "919f26f5e3de84c0e91e983c819847be545fc5b5dae4035d3acf0dd9e54f5ac6"
 [[files]]
 file = "kubejs/startup_scripts/tablet_campo.js"
 hash = "05c250d7749233959c8937d5c5d0c19bdf248f6f82c9fd1cebaba32a3d0d566e"
+
+[[files]]
+file = "kubejs/startup_scripts/teto_de_coracoes.js"
+hash = "dc867f852aa060bd78b1a0fa19a339f7c632588fc9bf546b556afb1c0edc7c50"
 
 [[files]]
 file = "kubejs/startup_scripts/textos.js"

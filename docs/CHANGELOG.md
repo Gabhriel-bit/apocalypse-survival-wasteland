@@ -174,6 +174,9 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - No mapa de papel, o prédio infestado que já ficou limpo ganha um visto (#253).
 - Quatro entulhos dão dois pedregulhos, e uma chapa de ferro no forno dá um lingote (#297).
 - Fabricar um palé custa o mesmo que ele devolve ao desmontar (#296).
+- **Corações extras têm um teto menor**: 5 com Heart Piece, que continuam caindo quando você morre, e um Eternal Heart por pessoa, que
+  fica. Quem já tinha mais não perde nada; só não pode somar outro.
+- O Crystal Heart Fragment, que não servia para nada, saiu dos baús. Onde o pack o punha agora pode sair um Rotten Heart.
 
 ### Armas e ferramentas
 - **26 armas repetidas ou fora de lugar saíram das receitas e do JEI.** Quem já tem uma fica com ela. A AK SOPMOD agora é feita a

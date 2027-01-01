@@ -29,6 +29,7 @@
   "apocalypse.avisos.first_flight": "First flight",
   "apocalypse.avisos.first_helicopter_flight": "First helicopter flight",
   "apocalypse.avisos.found_in_the_cleared_building": "Found in the cleared building",
+  "apocalypse.avisos.heart_at_its_limit": "This heart has nothing left to give you. Limit: %1$s.",
   "apocalypse.avisos.horde": "HORDE-%1$s",
   "apocalypse.avisos.it_explodes_on_startup_and_breaks": "§cIt explodes on startup and breaks blocks. Launch it away from your base.",
   "apocalypse.avisos.it_remembers_every_road_it_ever": "It remembers every road it ever followed.",
