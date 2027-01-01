@@ -1,6 +1,6 @@
 // Datos que salen solo de los archivos del repositorio (pack/). Cada función devuelve un JSON con su lista de fuentes.
 import { lee, lista, recorre, existe, json, toml, snbt, redondea, IDIOMAS } from './lib.mjs'
-import { corre, todos } from './kubejs.mjs'
+import { corre, todos, deJson } from './kubejs.mjs'
 
 let cache
 export const guiones = () => (cache ??= corre([...todos('startup_scripts'), ...todos('server_scripts')], { recetas: true }))
@@ -228,8 +228,10 @@ export function jefes () {
 // ---------------------------------------------------------------- recetas, armas por nivel, objetos propios
 export function recetas () {
   const g = guiones()
-  const limpia = p => { if (p?.nbt) { const s = typeof p.nbt === 'string' ? p.nbt : JSON.stringify(p.nbt); const m = /(?:GunId|AmmoId|AttachmentId)"?:\\?"([^"\\]+)/.exec(s); if (m) return { ...p, id: m[1] } } return p }
-  const lst = g.recetas.map(r => {
+  const limpia = p => { if (p?.nbt) { const s = typeof p.nbt === 'string' ? p.nbt : JSON.stringify(p.nbt); const m = /(?:GunId|AmmoId|AttachmentId|ThrowableId)"?:\\?"([^"\\]+)/.exec(s); if (m) return { ...p, id: m[1] } } return p }
+  // Además de los scripts, el pack trae recetas sueltas que pisan las de un mod.
+  const sueltas = recorre('kubejs/data').filter(f => /^[^/]+\/recipes\/.+\.json$/.test(f)).map(f => ({ id: f.replace('/recipes/', ':').replace('.json', ''), ...deJson(f, json(lee('kubejs/data', f))) }))
+  const lst = [...g.recetas, ...sueltas].map(r => {
     if (r.llamadas) { // máquina del pack: se rearma desde las llamadas
       const de = k => r.llamadas.filter(l => l[0] === k)
       const ent = de('inputItems').flatMap(l => [].concat(l[1])).map(s => { const m = /^(?:(\d+)x\s*)?(#?)(.+)$/.exec(s); return { [m[2] ? 'tag' : 'item']: m[3], n: Number(m[1] ?? 1) } })
@@ -237,10 +239,10 @@ export function recetas () {
     }
     const { id, archivo, tipo, ...x } = r; x.sale = limpia(x.sale); if (Array.isArray(x.entra)) x.entra = x.entra.map(limpia); return { id, archivo, tipo, ...x }
   }).sort((a, b) => a.archivo.localeCompare(b.archivo))
-  return { fuentes: ['pack/kubejs/server_scripts/*.js'], recetas: lst, quitadas: g.quitadas, cambios: g.cambios }
+  return { fuentes: ['pack/kubejs/server_scripts/*.js', 'pack/kubejs/data/*/recipes'], recetas: lst, quitadas: g.quitadas, cambios: g.cambios }
 }
 /** retiradas: herramientas y armas de mano que el pack sacó de las recetas, del botín y del JEI. Existen, pero la wiki no las ofrece. */
-export function objetos () { const g = guiones(); return { fuentes: ['pack/kubejs/startup_scripts/*.js'], retiradas: g.json('global.APOC_FERRAMENTAS_RETIRADAS') ?? [], objetos: g.items } }
+export function objetos () { const g = guiones(); return { fuentes: ['pack/kubejs/startup_scripts/*.js'], retiradas: g.json('global.APOC_FERRAMENTAS_RETIRADAS') ?? [], armaduras_retiradas: g.json('global.APOC_ARMADURAS_RETIRADAS') ?? [], objetos: g.items } }
 
 /** Armas que el pack sacó de las recetas y del JEI. Quien ya tiene una la conserva. */
 export const armasRetiradas = () => guiones().json('global.APOC_ARMAS_RETIRADAS') ?? []
@@ -318,10 +320,11 @@ export function reglas () {
   const prop = k => Number(new RegExp(`^${k}=(.+)$`, 'm').exec(lee('config/mobsenses-server.properties'))[1])
   const g = guiones(); const T = g.json('({ base: global.TORRE.ALCANCE_BASE, up: global.TORRE.UPGRADES, grupos: global.TORRE.MUNICAO.grupos })')
   return {
-    fuentes: ['pack/kubejs/startup_scripts/torre_monitoramento.js', 'pack/kubejs/server_scripts/progressao.js', 'pack/kubejs/server_scripts/receitas.js', 'pack/defaultconfigs/ftbultimine/ftbultimine-server.snbt', 'pack/config/sereneseasons/seasons.toml', 'pack/config/mobsenses-server.properties', 'pack/kubejs/server_scripts/projetos.js', 'pack/kubejs/server_scripts/herramientas_nuevas.js', 'pack/kubejs/server_scripts/desarme_datos.js', 'pack/kubejs/startup_scripts/cinturon.js', 'pack/kubejs/startup_scripts/drone_recon.js', 'scripts/cf_manifest.py'],
+    fuentes: ['pack/kubejs/startup_scripts/torre_monitoramento.js', 'pack/kubejs/startup_scripts/teto_de_coracoes.js', 'pack/kubejs/server_scripts/progressao.js', 'pack/kubejs/server_scripts/receitas.js', 'pack/defaultconfigs/ftbultimine/ftbultimine-server.snbt', 'pack/config/sereneseasons/seasons.toml', 'pack/config/mobsenses-server.properties', 'pack/kubejs/server_scripts/projetos.js', 'pack/kubejs/server_scripts/herramientas_nuevas.js', 'pack/kubejs/server_scripts/desarme_datos.js', 'pack/kubejs/startup_scripts/cinturon.js', 'pack/kubejs/startup_scripts/drone_recon.js', 'scripts/cf_manifest.py'],
     torre: { armas: T.grupos, alcance: T.base, alcance_maximo: T.base + Math.max(...Object.values(T.up).map(u => u.alcance ?? 0)) },
     plano: { edificio: g.v('PROG_PREDIO_CHANCE_PROJETO'), minijefe: g.v('PROG_MINIBOSS_CHANCE_PROJETO') },
     pocion_balas: g.v('COATING_SHOTS'),
+    corazones: { pieza: g.json("global.CORACOES_TETO['simple_hearts:heart_piece'][1]"), eterno: g.json("global.CORACOES_TETO['simple_hearts:eternal_heart'][1]"), cabana: entradas(json(lee('kubejs/data/simple_hearts/loot_tables/blocks/abandoned_shack_loot.json')))[0].filas.find(x => x.item === 'simple_hearts:eternal_heart').prob },
     minado_bloques: snbt(lee('defaultconfigs/ftbultimine/ftbultimine-server.snbt').replace(/^\s*#.*$/gm, '')).max_blocks,
     estacion_dias: 3 * toml(lee('config/sereneseasons/seasons.toml')).time_settings.sub_season_duration, // principio, medio y fin
     lluvia: { apaga: prop('rain_muffling'), tormenta: prop('thunder_muffling') },
@@ -353,11 +356,11 @@ export function lugares () {
     conjuntos.push({ id: m[1] + ':' + m[2], bloques: j.placement.spacing * 16, minimo: j.placement.separation * 16, estructuras: j.structures.map(s => ({ id: s.structure, parte: redondea(s.weight / tot) })) })
   }
   const p = json(lee('config/lostcities/profiles/apocalipse.json'))
-  const r = toml(lee('config/radiotowers-common.toml')).airdrop
+  const { airdrop: r, waves: o } = toml(lee('config/radiotowers-common.toml'))
   return {
     fuentes: ['pack/kubejs/data/*/worldgen/structure_set', 'pack/config/lostcities/profiles/apocalipse.json', 'pack/config/radiotowers-common.toml'], conjuntos,
     ciudades: { chance: p.cities.cityChance, radio: [p.cities.cityMinRadius, p.cities.cityMaxRadius] },
-    airdrop: { espera_min: r.standardAirdropCooldownMinutes, espera_catalogo_min: r.waveDeliveryCooldownMinutes, puntos_maximos: r.maxTotalDifficulty }
+    airdrop: { espera_min: r.standardAirdropCooldownMinutes, espera_catalogo_min: r.waveDeliveryCooldownMinutes, puntos_minimos: r.minimumCatalogPoints, puntos_maximos: r.maxTotalDifficulty, oleadas: o.maxWaves, por_oleada: o.baseZombiesPerWave, mas_por_nivel: o.zombiesPerTierStep } // un nivel cada 10 puntos
   }
 }
 

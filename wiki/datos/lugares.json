@@ -168,6 +168,10 @@
  "airdrop": {
   "espera_min": 40,
   "espera_catalogo_min": 60,
-  "puntos_maximos": 100
+  "puntos_minimos": 10,
+  "puntos_maximos": 100,
+  "oleadas": 5,
+  "por_oleada": 10,
+  "mas_por_nivel": 5
  }
 }

@@ -853,6 +853,51 @@
    "formato": "pct",
    "que": "Chance de élite en NG+"
   },
+  "radio.puntos_maximos": {
+   "valor": 100,
+   "formato": "n",
+   "que": "Puntos que puede costar un pedido de la torre de radio"
+  },
+  "radio.puntos_minimos": {
+   "valor": 10,
+   "formato": "n",
+   "que": "Puntos que tiene que costar por lo menos un pedido de la torre de radio"
+  },
+  "radio.pedido.10": {
+   "valor": 50,
+   "formato": "n",
+   "que": "Zombis que trae un pedido de 10 puntos"
+  },
+  "radio.pedido.50": {
+   "valor": 150,
+   "formato": "n",
+   "que": "Zombis que trae un pedido de 50 puntos"
+  },
+  "radio.pedido.100": {
+   "valor": 275,
+   "formato": "n",
+   "que": "Zombis que trae un pedido de 100 puntos"
+  },
+  "corazon.pieza.tope": {
+   "valor": 5,
+   "formato": "n",
+   "que": "Corazones que se pueden sumar con Heart Piece"
+  },
+  "corazon.eterno.da": {
+   "valor": 5,
+   "formato": "n",
+   "que": "Corazones que da un Eternal Heart"
+  },
+  "corazon.eterno.chance": {
+   "valor": 0.1,
+   "formato": "pct",
+   "que": "Chance de Eternal Heart en el cofre de una cabaña abandonada"
+  },
+  "corazon.contenedor.tope": {
+   "valor": 10,
+   "formato": "n",
+   "que": "Corazones que se pueden sumar con Heart Container"
+  },
   "radio.torres": {
    "valor": 3,
    "formato": "n",
