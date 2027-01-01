@@ -11,8 +11,9 @@ import { NIVELES_HORNO } from './jars.mjs'
 import { valores, llavesMd } from './valores.mjs'
 
 const DATOS = path.join(WIKI, 'datos')
+const biomasGuardados = () => { const f = path.join(DATOS, 'biomas.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).mobs : {} }
 export const dePack = () => ({
-  horda: P.horda(), dificultad: P.dificultad(), infeccion: P.infeccion(), criaturas: P.criaturas(), jefes: P.jefes(), botin: P.botin(),
+  horda: P.horda(), dificultad: P.dificultad(), infeccion: P.infeccion(), criaturas: P.criaturas(biomasGuardados()), jefes: P.jefes(), botin: P.botin(),
   recetas: P.recetas(), objetos: P.objetos(), supervivencia: P.supervivencia(), reglas: P.reglas(), vehiculos: P.vehiculos(), lugares: P.lugares(),
   clases: P.clases(), hechos: P.hechos(), teclas: P.teclas(), misiones: P.misiones(), version: P.version()
 })
@@ -48,6 +49,7 @@ export function deJars (d) {
   const { armas, nombres: indices } = J.armas(jars, P.nivelesArmas()); const retiradas = P.armasRetiradas().filter(k => delete armas[k]) // sin receta ni lugar en el JEI: no se listan
   const r = { armas: { fuentes: ['índices y datos de armas dentro de los jars de TaCZ y sus complementos', 'pack/kubejs/server_scripts/tiers_armas.js'], retiradas, armas } }
   r.sueltan = { fuentes: ['data/*/loot_tables/entities dentro de los jars y de Minecraft 1.20.1'], mobs: J.sueltan(jars, mc, Object.keys(d.criaturas.mobs)) }
+  r.biomas = { fuentes: ['biomas de Minecraft 1.20.1 y, dentro de los jars, data/*/forge/biome_modifier y las etiquetas de bioma de Rotten Creatures'], mobs: J.biomas(jars, mc, Object.keys(d.criaturas.mobs)) }
   r.agua = { fuentes: ['data/*/legendarysurvivaloverhaul dentro del jar de Legendary Survival Overhaul'], ...J.agua(jars) }
   r.mods = { fuentes: ['pack/mods/*.pw.toml', 'META-INF/mods.toml de cada jar'], minecraft: d.version.minecraft, forge: d.version.forge, mods: J.mods(d.version, jars) }
   r.hornos = { fuentes: ['pack/config/ironfurnaces-client.toml', 'valores propios de Iron Furnaces para los que el pack no cambia'], ...J.hornos(jars) }
@@ -69,9 +71,10 @@ export const difieren = (lista, dir = DATOS) => lista.filter(([k, x]) => { const
 
 async function principal () {
   const modo = process.argv[2]
-  const d = dePack(); if (modo !== '--pack') Object.assign(d, deJars(d))
+  const d = dePack(); if (modo !== '--pack') { Object.assign(d, deJars(d)); d.criaturas = P.criaturas(d.biomas.mobs) } // el lugar sale de los biomas recién leídos
+  for (const [id, m] of Object.entries(d.criaturas.mobs)) if (!m.lugares.length) throw Error(`${id}: no se sabe dónde aparece`)
   const lista = Object.entries(d)
-  if (modo === '--pack') for (const k of ['armas', 'sueltan', 'agua', 'mods', 'hornos', 'propios', 'nombres']) d[k] = JSON.parse(fs.readFileSync(path.join(DATOS, k + '.json'), 'utf8'))
+  if (modo === '--pack') for (const k of ['armas', 'sueltan', 'biomas', 'agua', 'mods', 'hornos', 'propios', 'nombres']) d[k] = JSON.parse(fs.readFileSync(path.join(DATOS, k + '.json'), 'utf8'))
   const v = valores(d); lista.push(['valores', v])
   if (modo === '--revisa') {
     const mal = difieren(lista)

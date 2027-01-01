@@ -7,7 +7,11 @@
   "pack/config/incontrol/spawn.json",
   "pack/config/incontrol/spawner.json",
   "pack/config/hordes/",
-  "pack/defaultconfigs/lostsouls-server.toml"
+  "pack/config/hordes-common.toml",
+  "pack/config/mutantmonsters-common.toml",
+  "pack/defaultconfigs/lostsouls-server.toml",
+  "pack/defaultconfigs/mutantszombies-server.toml",
+  "biomas de los mods y de Minecraft (biomas.json)"
  ],
  "mobs": {
   "minecraft:zombie": {
@@ -17,6 +21,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -158,6 +169,13 @@
     "contagio"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -202,6 +220,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "desierto",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -245,6 +270,12 @@
     "horda"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "agua"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": true,
    "horda": [],
    "noche": [],
    "contagio": 0.7,
@@ -260,6 +291,12 @@
     "contagio"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "nether"
+   ],
+   "horda_dia": null,
+   "horda_solo_mar": false,
    "horda": [],
    "noche": [],
    "contagio": 0.7,
@@ -271,6 +308,12 @@
     "contagio"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "hoglin"
+   ],
+   "horda_dia": null,
+   "horda_solo_mar": false,
    "horda": [],
    "noche": [],
    "contagio": 0.5,
@@ -282,7 +325,14 @@
     "horda",
     "noche"
    ],
-   "desde_dia": 0,
+   "desde_dia": 21,
+   "cualquier_dia": null,
+   "lugares": [
+    "horda",
+    "noche"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -321,7 +371,13 @@
    "nace_de": [
     "horda"
    ],
-   "desde_dia": 0,
+   "desde_dia": 21,
+   "cualquier_dia": null,
+   "lugares": [
+    "horda_mar"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": true,
    "horda": [],
    "noche": [],
    "contagio": 0.7,
@@ -338,6 +394,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "nether",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -379,6 +442,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "nieve",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -421,6 +491,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "pantano",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -464,6 +541,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "bajo_tierra",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -501,6 +585,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "desierto",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -542,6 +633,12 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 0,
@@ -581,7 +678,13 @@
    "nace_de": [
     "horda"
    ],
-   "desde_dia": 0,
+   "desde_dia": 21,
+   "cualquier_dia": "toque",
+   "lugares": [
+    "horda"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -618,7 +721,14 @@
     "horda",
     "noche"
    ],
-   "desde_dia": 20,
+   "desde_dia": 70,
+   "cualquier_dia": "tormenta",
+   "lugares": [
+    "horda",
+    "noche"
+   ],
+   "horda_dia": 70,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 70,
@@ -648,6 +758,12 @@
     "horda"
    ],
    "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "playa"
+   ],
+   "horda_dia": 70,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 70,
@@ -677,6 +793,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -722,6 +845,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -766,6 +896,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -810,6 +947,13 @@
     "edificios"
    ],
    "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -854,6 +998,12 @@
     "noche"
    ],
    "desde_dia": 21,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 21,
@@ -897,6 +1047,12 @@
     "noche"
    ],
    "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 42,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 42,
@@ -935,6 +1091,12 @@
     "noche"
    ],
    "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 70,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 70,
@@ -969,6 +1131,12 @@
     "noche"
    ],
    "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 42,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 42,
@@ -1007,6 +1175,12 @@
     "noche"
    ],
    "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 42,
+   "horda_solo_mar": false,
    "horda": [
     {
      "desde": 42,

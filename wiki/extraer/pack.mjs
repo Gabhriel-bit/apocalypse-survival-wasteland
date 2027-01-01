@@ -157,7 +157,36 @@ export function origenes () {
   const negada = (id, dim) => siempre.find(x => (!x.dimension || [x.dimension].flat().includes(dim)) && (x.hostile || [x.mob].flat().includes(id)))?.result === 'deny'
   return Object.fromEntries(Object.entries(r).filter(([id, de]) => !negada(id, 'minecraft:overworld') || (de.includes('contagio') && !negada(id, 'minecraft:the_nether'))))
 }
-export function criaturas () {
+// Grupos de biomas que la ficha nombra. Un bioma que no esté acá hace fallar la extracción: hay que decidir cómo se llama ese lugar.
+const LUGARES = { desierto: /^desert$/, nieve: /^(snowy_(taiga|plains|slopes)|ice_spikes)$/, pantano: /swamp$/, playa: /beach$/, agua: /(ocean|river)$|^dripstone_caves$/, nether: /^(nether_wastes|crimson_forest)$/ }
+const BAJO_TIERRA = ['rottencreatures:undead_miner'] // su mod solo lo deja nacer sin cielo encima y a la altura del mar o más abajo
+function lugarDe (id, biomas) {
+  if (BAJO_TIERRA.includes(id)) return ['bajo_tierra']
+  if (biomas.length > 40) return ['todos'] // los biomas de la superficie son 53
+  return [...new Set(biomas.map(b => { const l = Object.keys(LUGARES).find(k => LUGARES[k].test(b.split(':')[1])); if (!l) throw Error(`${id}: bioma sin lugar: ${b}`); return l }))]
+}
+function naceSola (id) { // el pack puede apagar las apariciones propias de cada mod
+  const [ns, n] = id.split(':')
+  if (ns === 'mutantmonsters') return toml(lee('config/mutantmonsters-common.toml'))[n + '_spawn_weight'] > 0
+  if (ns !== 'mutantszombies') return true
+  const c = Object.entries(toml(lee('defaultconfigs/mutantszombies-server.toml'))).filter(([k]) => k.toLowerCase().startsWith(n.replaceAll('_', ''))); const de = fin => c.find(([k]) => k.endsWith(fin))?.[1]
+  return de('SpawnNaturally') === true && de('SpawnWeight') > 0
+}
+/** Desde qué día, dónde y con qué horda aparece. Lo que solo pasa por un suceso (una tormenta, una muerte) va aparte, en cualquier_dia. */
+function apariciones (id, { de, biomas, tope, mezcla, noche }) {
+  const cada = toml(lee('config/hordes-common.toml'))['Horde Event'].hordeSpawnDays; const enHorda = n => Math.max(n, cada) // antes de la primera horda no hay ninguna
+  const mar = json(lee('config/hordes/data/hordes/horde_data/tables/drowned.json')).map(e => /^([a-z]+:[a-z_]+).*-\d+-(\d+)-\d+$/.exec(e)).filter(m => m[1] === id).map(m => Number(m[2]))
+  const sitios = [] // [lugar, desde]
+  if (biomas?.length && naceSola(id)) lugarDe(id, biomas).forEach(l => sitios.push([l, tope]))
+  if (de.includes('edificios')) sitios.push(['edificios', tope])
+  if (!sitios.length && json(lee('config/hordes/data/hordes/infection/infection_conversions.json')).some(c => c.converts_to === id && c.entity === 'minecraft:hoglin')) sitios.push(['hoglin', 0])
+  const horda = mezcla.length ? enHorda(mezcla[0].desde) : null; const horda_mar = mar.length ? enHorda(Math.min(...mar)) : null
+  if (!sitios.length) { if (horda !== null) sitios.push(['horda', horda]); if (noche.length) sitios.push(['noche', Math.max(tope, noche[0])]); if (horda_mar !== null) sitios.push(['horda_mar', horda_mar]) }
+  // Un rayo de tormenta puede traer al Inmortal, y el Inmortal convierte en Zap a los zombis que toca (Rotten Creatures). In Control no los frena: su tope de días solo mira dónde nace una criatura, no lo que otro mod agrega al mundo.
+  const suceso = { 'rottencreatures:immortal': 'tormenta', 'rottencreatures:zap': 'toque' }[id] ?? (de.includes('muerte') ? 'muerte' : null)
+  return { desde_dia: Math.min(...sitios.map(s => s[1])), cualquier_dia: suceso, lugares: sitios.map(s => s[0]), horda_dia: horda ?? horda_mar, horda_solo_mar: horda === null && horda_mar !== null }
+}
+export function criaturas (biomas) {
   const g = guiones(); const h = horda(); const inf = infeccion(); const dif = dificultad()
   const inc = json(lee('config/incontrol/spawn.json')); const desde = id => Math.max(0, ...inc.filter(r => r.maxdaycount && r.result === 'deny' && [r.mob].flat().includes(id)).map(r => r.maxdaycount)) // In Control lo niega mientras el día es menor que maxdaycount
   const nucleo = g.json('NUCLEO_DROPS'); const clase = g.json('LOOT_CLASSE_POR_MOB'); const enHorda = g.json('NUCLEO_ZUMBIS')
@@ -166,11 +195,13 @@ export function criaturas () {
   const mobs = {}; const nacen = origenes()
   for (const id of Object.keys(g.json('DIF_ZUMBIS')).filter(id => nacen[id])) { // la dificultad nombra también criaturas que nunca aparecen
     const [ns, n] = id.split(':'); const prop = `kubejs/data/${ns}/loot_tables/entities/${n}.json`
+    const mezcla = h.mezcla.map(e => ({ desde: e.desde, parte: e.mobs.find(m => m.mob === id)?.parte ?? 0 })).filter((e, i, a) => e.parte || a.slice(0, i).some(x => x.parte))
+    const noche = dif.nocturnos.filter(x => x.mobs.includes(id)).map(x => x.desde)
     mobs[id] = {
       nace_de: nacen[id],
-      desde_dia: desde(id),
-      horda: h.mezcla.map(e => ({ desde: e.desde, parte: e.mobs.find(m => m.mob === id)?.parte ?? 0 })).filter((e, i, a) => e.parte || a.slice(0, i).some(x => x.parte)),
-      noche: dif.nocturnos.filter(x => x.mobs.includes(id)).map(x => x.desde),
+      ...apariciones(id, { de: nacen[id], biomas: biomas[id], tope: desde(id), mezcla, noche }),
+      horda: mezcla,
+      noche,
       contagio: inf.contagian.find(c => c.mob === id)?.chance ?? 0,
       nucleo: nucleo[id] ? { chance: nucleo[id][0], n: nucleo[id][1] } : enHorda.includes(id) ? { chance: g.v('NUCLEO_HORDA_CHANCE'), n: 1, solo_noche_de_horda: true } : null,
       clase_botin: clase[id] ?? 1,
@@ -178,7 +209,7 @@ export function criaturas () {
       ...(existe(prop) ? { suelta: entradas(json(lee(prop))), suelta_de: 'pack' } : {})
     }
   }
-  return { fuentes: ['pack/kubejs/server_scripts/dificuldade.js', 'pack/kubejs/server_scripts/drops.js', 'pack/kubejs/server_scripts/loot_armas.js', 'pack/kubejs/server_scripts/lazaro.js', 'pack/config/incontrol/spawn.json', 'pack/config/incontrol/spawner.json', 'pack/config/hordes/', 'pack/defaultconfigs/lostsouls-server.toml'], mobs }
+  return { fuentes: ['pack/kubejs/server_scripts/dificuldade.js', 'pack/kubejs/server_scripts/drops.js', 'pack/kubejs/server_scripts/loot_armas.js', 'pack/kubejs/server_scripts/lazaro.js', 'pack/config/incontrol/spawn.json', 'pack/config/incontrol/spawner.json', 'pack/config/hordes/', 'pack/config/hordes-common.toml', 'pack/config/mutantmonsters-common.toml', 'pack/defaultconfigs/lostsouls-server.toml', 'pack/defaultconfigs/mutantszombies-server.toml', 'biomas de los mods y de Minecraft (biomas.json)'], mobs }
 }
 
 export function jefes () {

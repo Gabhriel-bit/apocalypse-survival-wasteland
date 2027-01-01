@@ -353,6 +353,36 @@
    "formato": "n",
    "que": "Día desde el que aparecen los mutantes grandes"
   },
+  "bruto.desde_dia": {
+   "valor": 21,
+   "formato": "n",
+   "que": "Día desde el que aparece el Zombie Brute"
+  },
+  "barba.desde_dia": {
+   "valor": 20,
+   "formato": "n",
+   "que": "Día desde el que Dead Beard puede estar en una playa"
+  },
+  "mutados.horda_dia": {
+   "valor": 21,
+   "formato": "n",
+   "que": "Primera horda en que viene los mutados"
+  },
+  "infectado.horda_dia": {
+   "valor": 21,
+   "formato": "n",
+   "que": "Primera horda en que viene el jugador infectado"
+  },
+  "zap.horda_dia": {
+   "valor": 21,
+   "formato": "n",
+   "que": "Primera horda en que viene el Zap"
+  },
+  "minero.horda_dia": {
+   "valor": 21,
+   "formato": "n",
+   "que": "Primera horda en que viene el minero"
+  },
   "nucleo.horda": {
    "valor": 0.03,
    "formato": "pct",
