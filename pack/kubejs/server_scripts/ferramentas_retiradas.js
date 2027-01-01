@@ -3,7 +3,7 @@
 const FERR_FORA = {}
 global.APOC_FERRAMENTAS_RETIRADAS.forEach(id => { FERR_FORA[id] = 1 })
 
-ServerEvents.recipes(event => { global.APOC_FERRAMENTAS_RETIRADAS.forEach(id => event.remove({ output: id })) })
+ServerEvents.recipes(event => { global.APOC_FERRAMENTAS_RETIRADAS.concat(global.APOC_ARMADURAS_RETIRADAS).forEach(id => event.remove({ output: id })) })
 
 // baús e presentes do próprio Minecraft: some só a linha da ferramenta, o resto da tabela fica igual.
 // Apotheosis: as quatro entradas de saque e o conjunto de ouro dos chefes estão em data/apotheosis

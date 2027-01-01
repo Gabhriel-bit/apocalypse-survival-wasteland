@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const R = path.join(__dirname, '../..'), le = p => fs.readFileSync(path.join(R, p), 'utf8')
 const LISTA = 'pack/kubejs/startup_scripts/a_ferramentas_retiradas.js', SCRIPT = 'pack/kubejs/server_scripts/ferramentas_retiradas.js', JEI = 'pack/kubejs/client_scripts/ferramentas_retiradas_jei.js'
 const g = {}; vm.runInNewContext(le(LISTA), { global: g })
-const F = [...g.APOC_FERRAMENTAS_RETIRADAS], troca = g.APOC_FERRAMENTA_NO_LUGAR
+const F = [...g.APOC_FERRAMENTAS_RETIRADAS], ARM = [...g.APOC_ARMADURAS_RETIRADAS], troca = g.APOC_FERRAMENTA_NO_LUGAR
 
 class Mob { constructor(id, fixo) { this.mao = { id }; this.fixo = fixo } getMainHandItem() { return this.mao } setMainHandItem(i) { this.mao = i } isPersistenceRequired() { return this.fixo } }
 // Gson de mentira, só com o que o script usa
@@ -18,7 +18,7 @@ test('a lista tem 87, sem repetir', () => { assert.equal(F.length, 87); assert.e
 test('as que ficam não estão na lista', () => ['minecraft:wooden_axe', 'minecraft:iron_sword', 'minecraft:diamond_axe', 'mekanismtools:stone_paxel', 'mekanismtools:iron_paxel', 'mekanismtools:diamond_paxel', 'mekanismtools:netherite_paxel', 'immersiveengineering:axe_steel', 'mekanism:atomic_disassembler'].forEach(i => assert.ok(!F.includes(i), i)))
 test('nenhuma receita que dá uma delas fica, e o JEI esconde todas', () => {
   const some = []; vm.runInNewContext(le(JEI), { global: g, JEIEvents: { hideItems: f => f({ hide: i => some.push(i) }) } })
-  assert.deepEqual(tiradas.slice().sort(), F.slice().sort()); assert.deepEqual(some.sort(), F.slice().sort())
+  assert.deepEqual(tiradas.slice().sort(), F.concat(ARM).sort()); assert.deepEqual(some.sort(), F.concat(ARM).sort())
 })
 test('do saque sai só a linha da ferramenta', () => {
   assert.equal(Object.keys(tabelas).length, 5)

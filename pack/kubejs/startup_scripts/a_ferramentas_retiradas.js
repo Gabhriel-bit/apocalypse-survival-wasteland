@@ -15,6 +15,9 @@
     'tfmg:lithium_blade', 'tfmg:lit_lithium_blade', 'create:cardboard_sword', 'mekanism:electric_bow', 'create:wand_of_symmetry',
     'ae2:nether_quartz_cutting_knife', 'ae2:nether_quartz_wrench', 'ae2:charged_staff', 'ae2:entropy_manipulator'
   ])
+  // a armadura de ósmio sai do mesmo jeito: 24 lingotes do primeiro dia protegiam mais que netherita. O escudo de ósmio fica.
+  // Os infectados não a trazem para o jogador: a chance de nascerem com ela é 0 em config/Mekanism/tools.toml, e o Improved Mobs não solta o que veste
+  global.APOC_ARMADURAS_RETIRADAS = ['helmet', 'chestplate', 'leggings', 'boots'].map(t => 'mekanismtools:osmium_' + t)
   // o que um mob leva no lugar: o ouro vira a peça de madeira, que tem o mesmo dano; o resto, a de ferro
   global.APOC_FERRAMENTA_NO_LUGAR = id => {
     var q = String(id).split(':')[1], m = q.indexOf('golden_') == 0 ? 'wooden_' : 'iron_'

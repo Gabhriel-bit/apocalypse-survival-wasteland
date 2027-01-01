@@ -86,16 +86,16 @@
 			swordWeight = 0.33
 			#The chance that mobs can spawn with Osmium Helmets.
 			#Range: 0.0 ~ 1.0
-			helmetChance = 1.0
+			helmetChance = 0.0
 			#The chance that mobs can spawn with Osmium Chestplates.
 			#Range: 0.0 ~ 1.0
-			chestplateChance = 1.0
+			chestplateChance = 0.0
 			#The chance that mobs can spawn with Osmium Leggings.
 			#Range: 0.0 ~ 1.0
-			leggingsChance = 1.0
+			leggingsChance = 0.0
 			#The chance that mobs can spawn with Osmium Boots.
 			#Range: 0.0 ~ 1.0
-			bootsChance = 1.0
+			bootsChance = 0.0
 			#The chance that after each piece of Osmium Armor a mob spawns with that no more pieces will be added. Order of pieces tried is boots, leggings, chestplate, helmet.
 			#Range: 0.0 ~ 1.0
 			multiplePieceChance = 0.25
@@ -661,7 +661,7 @@
 		refined_obsidianEnchantability = 18
 		#Base armor toughness value of Refined Obsidian armor.
 		#Range: 0.0 ~ 3.4028234663852886E38
-		refined_obsidianToughness = 5.0
+		refined_obsidianToughness = 3.0
 		#Base armor knockback resistance value of Refined Obsidian armor.
 		#Range: 0.0 ~ 3.4028234663852886E38
 		refined_obsidianKnockbackResistance = 0.20000000298023224
@@ -679,16 +679,16 @@
 		refined_obsidianHelmetDurability = 825
 		#Protection value of Refined Obsidian boots.
 		#Range: > 0
-		refined_obsidianBootArmor = 5
+		refined_obsidianBootArmor = 3
 		#Protection value of Refined Obsidian leggings.
 		#Range: > 0
-		refined_obsidianLeggingArmor = 8
+		refined_obsidianLeggingArmor = 6
 		#Protection value of Refined Obsidian chestplates.
 		#Range: > 0
-		refined_obsidianChestplateArmor = 12
+		refined_obsidianChestplateArmor = 9
 		#Protection value of Refined Obsidian helmets.
 		#Range: > 0
-		refined_obsidianHelmetArmor = 6
+		refined_obsidianHelmetArmor = 4
 
 	#Material Settings for Steel
 	[tools.steel]

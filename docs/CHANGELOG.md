@@ -196,6 +196,14 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   primeiras se fazem com o machado, a picareta e a pá do mesmo nível e dois gravetos. Modelo 3D próprio, uma família só. Também
   desmontam móveis, como o machado. Como arma, dão menos
   dano por segundo que a espada e o machado do nível. Os infectados não as usam (#385).
+- **A armadura de ósmio deixa de ser fabricada** e some do JEI. Protegia quase como a de netherita já nos primeiros dias. Os
+  infectados também não nascem mais com ela. Quem já tem uma fica com ela, usa e conserta.
+- **O Jetpack pede uma Pastilha de Polônio**, feita com o resíduo do reator de fissão. O Armored Jetpack parte dele. Quem já tem um
+  não perde nada, nem o gás.
+- A armadura de Refined Obsidian passa de 31 para 22 de armadura e de 20 para 12 de resistência. **Vale também para as que já
+  estão feitas.** Usos e encantamentos não mudam.
+- Metallurgic Infuser, Steel Casing e as fábricas e instaladores Elite e Ultimate do Mekanism só saem pela receita do pack. Uma
+  segunda receita pulava o Blueprint e o Mutant Core.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
