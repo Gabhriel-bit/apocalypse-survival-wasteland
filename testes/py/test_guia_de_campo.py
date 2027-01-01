@@ -258,6 +258,16 @@ class GuiaDizOMesmoQueOPack(unittest.TestCase):
             self.assertTrue(t and all(re.search(r'\bN\b', x) for x in t), i)
             self.assertFalse([x for _, x in paginas(i) if re.search(r'Caution / Noise|Alerta / (Ruido|Barulho)', x)], i)
 
+    def test_coracoes_que_se_perdem_ao_morrer(self):
+        """Só caem os do Heart Piece; os do Eternal Heart e do Heart Container ficam (no servidor: suíte eq_coracoes)."""
+        perde = {'en_us': r'You lose the hearts from Heart Pieces\. +You keep those from Eternal Hearts and Heart Containers\.',
+                 'es_es': r'Pierdes los corazones de %s\. +Los de %s y %s, no\.', 'pt_br': r'Você perde os corações de %s\. +Os de %s e %s, não\.'}
+        for i in IDIOMAS:
+            n = {} if i == 'en_us' else le(PACK, 'kubejs', 'assets', 'simple_hearts', 'lang', i + '.json')
+            molde = perde[i] % tuple(n['item.simple_hearts.' + k] for k in ('heart_piece', 'eternal_heart', 'heart_container')) if n else perde[i]
+            self.assertTrue(any(re.search(molde, t) for nome, t in paginas(i) if nome == 'sobrevivir/muerte_y_radios'), i)
+            self.assertFalse([t for _, t in paginas(i) if re.search(r'(?i)all your hearts|todos tus corazones|todos os corações', t)], i)
+
     def test_presente_da_primeira_quest(self):
         with open(os.path.join(PACK, 'config', 'ftbquests', 'quests', 'chapters', 'dia_zero.snbt'), encoding='utf-8') as f:
             t = f.read()

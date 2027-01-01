@@ -178,10 +178,6 @@
       4469,
       0.47611615
     ],
-    "mekanismtools:osmium_boots": [
-      2864,
-      3.5156102
-    ],
     "mekanismtools:refined_glowstone_boots": [
       3204,
       2.1445646
@@ -207,8 +203,8 @@
       0.4136078
     ],
     "minecraft:iron_boots": [
-      13797,
-      8.2736405
+      16661,
+      11.7892507
     ],
     "minecraft:leather_boots": [
       4779,
@@ -260,10 +256,6 @@
       4469,
       0.47611615
     ],
-    "mekanismtools:osmium_leggings": [
-      2864,
-      3.5156102
-    ],
     "mekanismtools:refined_glowstone_leggings": [
       3204,
       2.1445646
@@ -289,8 +281,8 @@
       0.4136078
     ],
     "minecraft:iron_leggings": [
-      10409,
-      6.3705728
+      13273,
+      9.886183
     ],
     "minecraft:leather_leggings": [
       4779,
@@ -358,10 +350,6 @@
       4469,
       0.47611615
     ],
-    "mekanismtools:osmium_chestplate": [
-      2864,
-      3.5156102
-    ],
     "mekanismtools:refined_glowstone_chestplate": [
       3204,
       2.1445646
@@ -387,8 +375,8 @@
       0.4136078
     ],
     "minecraft:iron_chestplate": [
-      13797,
-      8.2736405
+      16661,
+      11.7892507
     ],
     "minecraft:leather_chestplate": [
       4779,
@@ -448,10 +436,6 @@
       4469,
       0.47611615
     ],
-    "mekanismtools:osmium_helmet": [
-      2864,
-      3.5156102
-    ],
     "mekanismtools:refined_glowstone_helmet": [
       3204,
       2.1445646
@@ -477,8 +461,8 @@
       0.4136078
     ],
     "minecraft:iron_helmet": [
-      13797,
-      8.2736405
+      16661,
+      11.7892507
     ],
     "minecraft:leather_helmet": [
       4779,
