@@ -335,6 +335,7 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   desenho por nível. Na bancada, o metal do nível entra no lugar do papel e das lixas: ferro (nível 1, rende 4), bronze (nível 2, rende
   3), latão (nível 3) e Chapa Pesada (nível 4). Botões, corante, processadores e circuito continuam iguais. Cada lote gasta 1, como
   antes, e a munição sai de 2% a 7% mais cara, conforme o nível. Os que já estão no mundo viram o item novo e seguem valendo.
+- A barra, a pepita e a chapa de latão do Create ficam amarelas, como o Jogo de estojos de nível 3. Antes apareciam cinza, parecidas com aço.
 
 ### Textos
 - Descrições, etiquetas, telas e avisos que ainda saíam em inglês agora têm texto em português e espanhol: remédios, granadas e
