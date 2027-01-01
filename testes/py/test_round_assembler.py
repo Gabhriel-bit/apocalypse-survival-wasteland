@@ -115,16 +115,19 @@ class RoundAssembler(unittest.TestCase):
             self.assertEqual((len(nomes), [n for n in nomes if not n.startswith(nome + ': ')]), (32, []))
 
     def test_barra_de_latao(self):
-        """a barra do Create tem os amarelos do jogo de estojos de nível 3 e fica no pacote que carrega depois do CMGPP, que a pinta de cinza"""
+        """a barra, a pepita e a chapa do Create têm os amarelos do jogo de estojos de nível 3 e ficam no pacote que carrega depois do CMGPP, que as pinta de cinza"""
         m = importlib.import_module('gen_barra_latao')
         with tempfile.TemporaryDirectory() as d:
-            f = os.path.join(d, 'a.png')
-            m.main(f)
-            self.assertEqual(pixels(f), pixels(m.SAIDA))
+            m.main(d)
+            for p in m.PECAS:
+                self.assertEqual(pixels(os.path.join(d, p + '.png')), pixels(os.path.join(m.SAIDA, p + '.png')), p)
         cores = lambda b: {b[y * 65 + 1 + 4 * x:y * 65 + 5 + 4 * x] for y in range(16) for x in range(16)}      # 16 pixels de 4 bytes e o do filtro
-        barra, estojo = cores(pixels(m.SAIDA)[1]), cores(pixels(os.path.join(TEX, 'item', 'ammo_matrix_recipe_3.png'))[1])
-        for h in ('fbcc68', 'ffeb94', 'fff9c7'):
-            self.assertTrue(bytes.fromhex(h + 'ff') in barra & estojo, h)
+        estojo = cores(pixels(os.path.join(TEX, 'item', 'ammo_matrix_recipe_3.png'))[1])
+        self.assertEqual(sorted(m.PECAS), ['brass_ingot', 'brass_nugget', 'brass_sheet'])
+        for p in m.PECAS:
+            peca = cores(pixels(os.path.join(m.SAIDA, p + '.png'))[1])
+            for h in ('fbcc68', 'ffeb94', 'fff9c7'):
+                self.assertTrue(bytes.fromhex(h + 'ff') in peca & estojo, (p, h))
         with open(os.path.join(RAIZ, 'pack', 'config', 'defaultoptions', 'options.txt'), encoding='utf-8') as f:
             ordem = json.loads(next(l for l in f if l.startswith('resourcePacks:')).split(':', 1)[1])
         onde = lambda t: next(i for i, n in enumerate(ordem) if t in n)
