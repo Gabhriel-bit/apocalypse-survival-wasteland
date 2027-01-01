@@ -382,13 +382,16 @@ Máquina do pack (Multiblocked2) que fabrica munição com energia. Substitui a 
 
 - **Receita da máquina**: placa de aço ×4, processador de engenharia (AE2), Gun Smith Table, revestimento de aço
   (Mekanism), mecanismo de precisão (Create) e circuito básico (Mekanism).
-- **GUI** (metal enferrujado e brasa, as mesmas peças do pack Interface): grid 3x3 de materiais no centro, slot da Round Assembler
-  Recipe à esquerda, seta de progresso e saída à direita, barra de FE e, na aba da esquerda, os slots de Speed
-  Upgrade (símbolo ">>" no fundo) e Energy Upgrade (símbolo de raio), que somem quando há upgrade no slot.
+- **GUI** (painel escuro de alta tecnologia, com filetes azuis): barra de FE na ponta esquerda, slot da Round Assembler
+  Recipe em cima do grid 3x3 de materiais, visor e progresso grande no centro e, à direita, a saída em cima dos slots de
+  Speed Upgrade (símbolo ">>" no fundo) e Energy Upgrade (símbolo de raio), que somem quando há upgrade no slot. O visor
+  diz o estado (parada, trabalhando, sem energia, saída cheia), o progresso, o tempo que falta, a energia guardada e o
+  consumo por tick, no idioma do jogador; a luz do título tem a cor do estado.
+- **Bloco**: luzes azuis parado, verdes trabalhando.
 - **Como usar**: Round Assembler Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em
   qualquer slot = lote de munição. **A Round Assembler Recipe é consumida a cada lote** (a máquina é reutilizável; a
   receita é um componente do craft). O slot de receita aceita até 16.
-- **JEI**: categoria própria "Round Assembler" (ícone e catalisador = a máquina), no mesmo layout da GUI: slot da
+- **JEI**: categoria própria "Round Assembler" (ícone e catalisador = a máquina), com o mesmo visual da GUI: slot da
   receita (consumida), grid com os materiais, seta, saída com a quantidade, barra de energia e tempo/FE por lote.
 - **Automação**: funis, pipes e o Pattern Provider do AE2 (padrão de processamento com 1 Round Assembler Recipe + os
   materiais) inserem por qualquer lado: a Round Assembler Recipe vai sozinha para o slot de receita (o grid recusa) e
