@@ -10496,7 +10496,7 @@
   "securitycraft:reinforced_diamond_block": {
    "en_us": "Reinforced Block of Diamond",
    "es_es": "Bloque de diamante reforzado",
-   "pt_br": "Reinforced Block of Diamond"
+   "pt_br": "Bloco de Diamante Reforçado"
   },
   "securitycraft:reinforced_dispenser": {
    "en_us": "Reinforced Dispenser",
@@ -10506,7 +10506,7 @@
   "securitycraft:reinforced_emerald_block": {
    "en_us": "Reinforced Block of Emerald",
    "es_es": "Bloque de esmeralda reforzado",
-   "pt_br": "Reinforced Block of Emerald"
+   "pt_br": "Bloco de Esmeralda Reforçado"
   },
   "securitycraft:reinforced_glass": {
    "en_us": "Reinforced Glass",
@@ -11899,18 +11899,18 @@
   },
   "tfmg.keyinfo.transmission_shift_up": {
    "en_us": "Transmission Shift Up",
-   "es_es": "Transmission Shift Up",
-   "pt_br": "Transmission Shift Up"
+   "es_es": "Subir la marcha",
+   "pt_br": "Subir a marcha"
   },
   "tfmg.keyinfo.transmission_shift_down": {
    "en_us": "Transmission Shift Down",
-   "es_es": "Transmission Shift Down",
-   "pt_br": "Transmission Shift Down"
+   "es_es": "Bajar la marcha",
+   "pt_br": "Reduzir a marcha"
   },
   "tfmg.keyinfo.custom_button": {
    "en_us": "Engine Controller Custom Button",
-   "es_es": "Engine Controller Custom Button",
-   "pt_br": "Engine Controller Custom Button"
+   "es_es": "Botón libre del controlador de motor",
+   "pt_br": "Botão livre do controlador de motor"
   },
   "key.mekanism.head_mode": {
    "en_us": "Head Mode Switch",

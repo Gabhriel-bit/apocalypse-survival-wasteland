@@ -8,7 +8,7 @@ import { WIKI, PACK, RAIZ, Zip } from '../extraer/lib.mjs'
 import { dePack, deJars, difieren } from '../extraer/extraer.mjs'
 import { CARPETA, MINECRAFT } from '../extraer/jars.mjs'
 import { valores } from '../extraer/valores.mjs'
-import { leeDatos } from '../textos.mjs'
+import { leeDatos, leeTextos } from '../textos.mjs'
 import { ESTACION, TABLAS } from '../tablas.mjs'
 import { PAGINAS } from '../paginas.mjs'
 
@@ -94,6 +94,15 @@ test('equilibrio de la 26.12.8.0: corazones, torre de radio, armaduras, Jetpack,
   assert.doesNotMatch(crudo('config/improvedmobs/equipment.json'), /(osmium|refined_obsidian)_(helmet|chestplate|leggings|boots)/); for (const m of ['osmium', 'refined_obsidian']) for (const p of ['helmet', 'chestplate', 'leggings', 'boots']) assert.match(crudo('config/Mekanism/tools.toml').split(`[tools.mobArmorSpawnRate.${m}]`)[1].split('[tools.')[0], new RegExp(`${p}Chance = 0\\.0`), m + p)
   assert.equal(v('airdrop.espera_pedido'), 60 * Number(/waveDeliveryCooldownMinutes = (\d+)/.exec(crudo('config/radiotowers-common.toml'))[1]))
   for (const c of ['carfak', 'cms', 'surv12', 'ibuprofen']) assert.ok(!g.infeccion.curas.includes('lrtactical:' + c), c)
+})
+test('infección: la página nombra todas las curas y ninguna medicina que no cura pasa por cura', () => {
+  const l = leeTextos({ crudo: true }).infeccion.filter(x => x.clave.startsWith('wiki.infeccion.cura.')); const no = l.find(x => x.clave.endsWith('.botiquin')); const si = l.filter(x => x.tipo === 'lista')
+  const kit = n => JSON.parse(crudo(`kubejs/data/lrtactical/index/consumable/${n}.json`))
+  for (const i of ['en_us', 'es_es', 'pt_br']) {
+    assert.deepEqual(si.map(x => /^\*\*\{item:([^}]+)\}/.exec(x[i])[1]).sort(), [...g.infeccion.curas].sort()); for (const x of si) assert.match(x[i], /\b(cures|cura)\b/i, x.clave)
+    for (const n of ['carfak', 'ibuprofen', 'cms', 'surv12', 'blood_pack', 'amoxycillin']) { assert.ok(no[i].includes(`{item:lrtactical:${n}}`), n); assert.ok(!g.infeccion.curas.includes('lrtactical:' + n), n) }
+  }
+  for (const n of ['carfak', 'ibuprofen', 'cms', 'surv12', 'blood_pack']) assert.doesNotMatch(JSON.stringify(kit(n)), /@harmful|@all|hordes:/, n)
 })
 test('muerte: los textos dicen qué corazones se pierden, y nadie dice que se quedan todos', () => {
   const t = fs.readFileSync(path.join(WIKI, 'textos/muerte-y-radios.csv'), 'utf8'); const l = t.split(/\r?\n/).find(x => x.startsWith('wiki.muerte-y-radios.pasa.vida,')); assert.equal(l.match(/\*\*[^*]*\{item:simple_hearts:heart_piece\}[^*]*\*\*/g).length, 3)
