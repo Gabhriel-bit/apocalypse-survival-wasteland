@@ -53,6 +53,7 @@
  "apocalypse.map.nav.on": "Navigator on. Ground only.",
  "apocalypse.map.nav.off": "Navigator off.",
  "apocalypse.map.nav.empty": "Navigator: no battery.",
+ "apocalypse.map.nav.book": "Can't be enchanted. You got the book back.",
  "item.apocalypse.drone_navigator": "Drone Navigator",
  "item.apocalypse.drone_board": "Drone Flight Board",
  "subtitles.apocalypse.zona.barrio.chapa": "Sheet metal bangs",

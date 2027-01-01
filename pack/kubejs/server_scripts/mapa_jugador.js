@@ -23,9 +23,21 @@ function mjsMini(p) {
   MJ_EST[p.username] = on; if (!on) mjsEfecto(p, MJ_MINI); else { global.mapaSuelta1 = true; try { p.server.runCommandSilent('effect clear ' + p.username + ' ' + MJ_MINI) } finally { global.mapaSuelta1 = false } }
   return n
 }
+// La carga es el desgaste, así que un encanto que repara la llenaría gratis (startup_scripts/mapa_jugador.js). El que ya venía encantado lo suelta entero en un libro; si no hay lugar, el libro cae al lado.
+// Primero se quita y después se entrega: el libro sale una sola vez
+function mjsDesencanta(p, s) {
+  if (s.isEmpty() || !s.nbt || !s.nbt.contains('Enchantments') || !global.mapaEsAPila(s)) return
+  var l = s.nbt.get('Enchantments').copy(), b; s.nbt.remove('Enchantments'); if (l.size() == 0) return
+  b = Item.of('minecraft:enchanted_book'); b.getOrCreateTag().put('StoredEnchantments', l); p.give(b); p.sendData('apoc_nav', { k: 'book' })
+}
+function mjsSinEncantos(p) {
+  var i, o, e, inv = p.inventory; for (i = 0; i < inv.getContainerSize(); i++) mjsDesencanta(p, inv.getItem(i))
+  if (MJ_Curios) try { o = MJ_Curios.getCuriosInventory(p).resolve(); if (o.isPresent()) { e = o.get().getEquippedCurios(); for (i = 0; i < e.getSlots(); i++) mjsDesencanta(p, e.getStackInSlot(i)) } } catch (x) {}
+}
 ServerEvents.tick(event => {
   var t = event.server.getTickCount(); if (t % 20 != 11) return
   event.server.players.forEach(p => {
+    mjsSinEncantos(p)
     if (t % 200 == 11 && mjsPapel(p)) { MJ_SIEMPRE.forEach(id => { mjsEfecto(p, id) }); if (MJ_EST[p.username] === false) mjsEfecto(p, MJ_MINI) }   // la leche no los borra (startup_scripts/mapa_jugador.js); esto cubre lo que los quite por otro camino
     var n = mjsMini(p); if (!MJ_EST[p.username] || t % 80 != 11) return
     n.setDamageValue(n.getDamageValue() + 1); if (n.getMaxDamage() - n.getDamageValue() <= 1) p.sendData('apoc_nav', { k: 'empty' })

@@ -204,6 +204,8 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   estão feitas.** Usos e encantamentos não mudam.
 - Metallurgic Infuser, Steel Casing e as fábricas e instaladores Elite e Ultimate do Mekanism só saem pela receita do pack. Uma
   segunda receita pulava o Blueprint e o Mutant Core.
+- **O Army GPS, o Drone Navigator e o Recon Drone não aceitam encantamento**, como o terminal: Remendo os recarregava de graça.
+  Quem já tem um encantado recebe um livro com os mesmos encantamentos, e o objeto fica com a carga que tinha.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
@@ -435,7 +437,6 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Entrar e sair de vários mundos sem fechar o jogo enche a memória. Com 4 GB, enche na quinta ou sexta entrada. Já era assim na 26.12.6.2.
 - Em algumas ruas estreitas de Larkin, parte da horda fica presa em sacos de areia, carros ou móveis, ou nasce num telhado.
 - Os infectados perdem o reforço do dia quando você sai do mundo e volta. Já era assim na 26.12.6.2.
-- O GPS, o navegador e o drone de reconhecimento aceitam Remendo na bigorna, e a experiência pode recarregá-los.
 - Num prédio infestado, o aviso diz que alguém acordou, mas às vezes ninguém aparece.
 - Caleb pode aparecer em cima de um armário na casa da rua Alder.
 - A missão *The Last Trip* só existe nos mundos em que o rio do porto tem espaço para a ilha de barcaças.
