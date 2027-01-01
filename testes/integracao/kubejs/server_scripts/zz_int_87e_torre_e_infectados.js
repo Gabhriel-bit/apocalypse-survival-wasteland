@@ -96,8 +96,8 @@ intSuite('ger_depois', c => {
     [40, () => {
       var n = 0; c.v.p.getInventory().items.forEach(s => { if (String(s.getId()) == 'minecraft:spawner') n += Number(s.getCount()) })
       c.igual('o gerador colocado segue ali', String(L.getBlock(X, Y, Z).id), 'minecraft:spawner'); c.igual('e o que estava na mochila também', n, 1)
-      intLimpa(L, IEQ.x, Y, IEQ.z, 24); c.server.runCommandSilent('gamerule doMobSpawning true'); intDia(c.server, 3, 18000); intLeva(c.v.p, IEQ.x + 3, Y, Z + 3)
+      intLimpa(L, IEQ.x, Y, IEQ.z, 24); c.server.runCommandSilent('gamerule doMobSpawning true'); intDia(c.server, 3, 18000); intLeva(c.v.p, IEQ.x + 3, Y, Z + 3); c.v.p.setInvulnerable(true)      // se o primeiro infectado o mata, o gerador para: só trabalha com um jogador vivo perto
     }],
-    [400, () => { var n = intPerto(L, X, Y, Z, 12).filter(e => String(e.type) != 'minecraft:player' && e.isLiving()).length; c.ok('e continua soltando infectados', n > 0, n); intLimpa(L, IEQ.x, Y, IEQ.z, 24); intSai(c.server, GER_BOT) }]
+    [900, () => { var n = intPerto(L, X, Y, Z, 12).filter(e => String(e.type) != 'minecraft:player' && e.isLiving()).length; c.ok('e continua soltando infectados', n > 0, n); c.v.p.setInvulnerable(false); intLimpa(L, IEQ.x, Y, IEQ.z, 24); intSai(c.server, GER_BOT) }]
   ]
 })
