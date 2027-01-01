@@ -1,4 +1,4 @@
-// Dos textos no se pisan: el cuadro de la historia contra los avisos del juego, las notas del estado, el aviso del cuerpo y los títulos.
+// Dos textos no se pisan: el cuadro de la historia y las notas del estado contra los avisos del juego, el aviso del cuerpo y los títulos.
 // Corre los guiones de verdad con un dibujante de mentira que anota dónde cae cada letra.   node --test testes/unit/historia_textos.test.js
 const { test, describe } = require('node:test'), assert = require('node:assert/strict'), vm = require('node:vm'), fs = require('node:fs'), path = require('node:path')
 const P = path.join(__dirname, '../../pack/kubejs/'), le = f => fs.readFileSync(P + f, 'utf8'), LARG = JSON.parse(fs.readFileSync(path.join(__dirname, 'dados/larguras_fonte.json'), 'utf8'))
@@ -23,17 +23,35 @@ function juego(lingua) {
   return J
 }
 const pisa = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+// las notas del estado ("Cold / Find heat"), con su dibujo de verdad. Todas las que existen, de a una; devuelve la caja y las letras de la más ancha
+const FRASES = [['horde', 'horde.sub'], ['horde1', 'horde1.sub'], ['cold', 'cold.sub'], ['cold3', 'cold.sub'], ['hot', 'hot.sub'], ['hot3', 'hot.sub'], ['wound', 'wound.sub'], ['wound3', 'wound.sub'], ['air', 'air.sub']]
+function notas(lingua, W, H) {
+  const src = le('startup_scripts/mochila_apoc.js'), saca = n => { const i = src.indexOf('\nfunction ' + n + '(') + 1, una = src.slice(i, src.indexOf('\n', i)); assert.ok(i > 0, n); return una.split('{').length == una.split('}').length ? una : src.slice(i, src.indexOf('\n}', i) + 2) }, mide = { width: x => larg(x) }, todas = []
+  for (const q of FRASES) {
+    const T = q.map(k => TXT[lingua]['hud.apocalypse.' + k]), r = { cajas: [], letras: [], iconos: [] }; T.forEach((x, i) => assert.ok(x, q[i]))
+    const c = { global: {}, Math, Date, MOC_TEXTO: 6000, MOC_CLARO: 0, MOC_COR: [0, 0, 0, 0], mocTex: () => 0, MOC: { desde: { x: Date.now() }, est: [0, 1, 2, 3].map(i => ({ n: i ? 'otra' : 'x', i, v: 3, t: { getString: () => T[0] }, s: { getString: () => T[1] } })) } }
+    const g = { blit: (a, x, y) => r.iconos.push([x, y, x + 23, y + 23]), fill: (x0, y0, x1, y1) => r.cajas.push([x0, y0, x1, y1]), renderOutline() {}, drawWordWrap: (_, x, px, py) => r.letras.push({ t: x.getString(), r: [px, py, px + larg(x.getString()), py + 8] }) }
+    vm.createContext(c); vm.runInContext(['mocLarg', 'mocTxt', 'mocCaixa', 'mocNotas'].map(saca).join('\n'), c); c.mocNotas(g, { mc: { font: mide } }, W, H)
+    assert.equal(r.letras.length, 2); assert.ok(c.global.notaVista > 0, 'avisa que se ve'); todas.push(r)
+  }
+  return todas
+}
 // dónde escriben los demás. Las medidas de los nuestros salen de sus guiones: si se mudan, esto lo ve
-const notaBase = Number(/y = H - (\d+), agora/.exec(le('startup_scripts/mochila_apoc.js'))[1]) + Number(/mocCaixa\(g, x0, y - (\d+), w, 25/.exec(le('startup_scripts/mochila_apoc.js'))[1])
 const cuerpoEn = Number(/y = Math\.floor\(H \/ (\d+)\)/.exec(le('startup_scripts/cuerpo_aviso.js'))[1])
 const OTROS = {
   aviso: (W, H) => [0, H - 72, W, H - 63],                                            // barra de avisos del juego (ForgeGui: alto 68, letra 4 más arriba)
-  notas: (W, H) => [Math.floor(W / 2) - 155, H - notaBase, W, H - notaBase + 25],     // notas del estado
   mira: (W, H) => [W / 2 - 5, H / 2 - 5, W / 2 + 5, H / 2 + 5],
   titulo: (W, H) => [0, H / 2 - 40, W, H / 2 - 4],
   cuerpo: (W, H) => [0, Math.floor(H / cuerpoEn), W, Math.floor(H / cuerpoEn) + 5 + 11 * 3]
 }
 const limpio = (J, quienes, que) => J.pinta().letras.forEach(l => quienes.forEach(q => assert.ok(!pisa(l.r, OTROS[q](...J.tela)), `${que} en ${J.tela}: "${l.t}" ${l.r} pisa ${q}`)))
+// lo mismo mientras se lee una nota del estado: nada toca su caja, ni los avisos, ni la mira
+const NOTA = {}, notaDe = (l, t) => NOTA[l + t] || (NOTA[l + t] = notas(l, ...t))
+function conNota(J, lingua, que) {
+  J.c.global.notaVista = J.reloj.t; limpio(J, ['aviso', 'mira'], que + ' con nota')
+  const c = J.pinta().cajas, n = Math.max(...notaDe(lingua, J.tela).map(r => r.cajas[0][2])), a = notaDe(lingua, J.tela)[0].cajas[0]
+  c.forEach((x, i) => { assert.ok(!pisa(x, [a[0], a[1], n, a[3]]), que + ' en ' + J.tela + ': ' + x + ' toca la nota ' + [a[0], a[1], n, a[3]]); c.slice(0, i).forEach(y => assert.ok(!pisa(x, y), que + ': dos cuadros se tocan con la nota')) }); J.c.global.notaVista = 0
+}
 const pone = (J, tipo, t) => { J.c.__t = t; J.c.__k = tipo; J.v('HC.fila = []; HC.ahora = null; HC.preg = null; hcPone(__k, __t)'); J.tic(); J.reloj.t += 400 }
 const claves = Object.keys(TXT.en_us), corto = k => TXT.en_us[k].length < 200 && !/\n/.test(TXT.en_us[k])
 const dialogos = claves.filter(k => /^apocalypse\.(story|side|chat)\./.test(k) && corto(k)).concat('cine.seventh_night.five_thirty.waiting')
@@ -43,7 +61,7 @@ describe('los textos de la historia no se pisan con otros', () => {
   for (const lingua of LINGUAS) {
     test(lingua + ': los diálogos dejan libres los avisos, las notas y la mira', () => {
       const J = juego(lingua); assert.ok(dialogos.length > 1500, dialogos.length)
-      for (const k of dialogos) { pone(J, 'dice', J.c.hcVoz(k, 'Tester')); for (const t of TELAS) { J.tela = t; assert.ok(J.pinta().letras.length, k); limpio(J, ['aviso', 'notas', 'mira'], k) } }
+      for (const k of dialogos) { pone(J, 'dice', J.c.hcVoz(k, 'Tester')); for (const t of TELAS) { J.tela = t; assert.ok(J.pinta().letras.length, k); limpio(J, ['aviso', 'mira'], k); conNota(J, lingua, k) } }
     })
     test(lingua + ': las preguntas también, y sus tres cuadros no se tocan', () => {
       const J = juego(lingua); let n = 0
@@ -54,12 +72,15 @@ describe('los textos de la historia no se pisan con otros', () => {
           const [q, o1, o2] = [val(m[1]), val(m[2]), val(m[3])]; [q, o1, o2].forEach(k => assert.ok(TXT[lingua][k], f + ' ' + m[0].slice(0, 60) + ' -> ' + k)); n++
           J.v('HC.fila = []; HC.ahora = null'); J.llega({ a: 'pregunta', l: '[]', q, o1, o2 }); J.tic()
           for (const t of TELAS) {
-            J.tela = t; limpio(J, ['aviso', 'notas', 'mira'], q); const c = J.pinta().cajas; assert.equal(c.length, 3)
+            J.tela = t; limpio(J, ['aviso', 'mira'], q); conNota(J, lingua, q); const c = J.pinta().cajas; assert.equal(c.length, 3)
             for (let i = 0; i < 3; i++) for (let j = 0; j < i; j++) assert.ok(!pisa(c[i], c[j]), q + ' ' + t + ' ' + c[i] + ' | ' + c[j])
           }
         }
       }
       assert.ok(n >= 16, n)
+    })
+    test(lingua + ': las notas del estado no pisan los avisos del juego (la cama, el baúl, el vehículo), la mira ni sus propios dibujos', () => {
+      for (const t of TELAS) for (const r of notas(lingua, ...t)) r.cajas.concat(r.letras.map(l => l.r)).forEach(x => { for (const q of ['aviso', 'mira']) assert.ok(!pisa(x, OTROS[q](...t)), r.letras[0].t + ' en ' + t + ': ' + x + ' pisa ' + q); r.iconos.forEach(i => assert.ok(!pisa(x, i), 'pisa el dibujo')) })
     })
     test(lingua + ': los carteles dejan libres los títulos, y bajan si se ve el aviso del cuerpo', () => {
       const J = juego(lingua), ks = new Set()

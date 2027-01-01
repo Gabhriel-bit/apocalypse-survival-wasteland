@@ -129,6 +129,8 @@ function mocNotas(g, J, W, H) {
   }
   if (aberto == null) return
   w = Math.max(mocLarg(J.mc.font, aberto.t), mocLarg(J.mc.font, aberto.s)) + 12
+  global.notaVista = agora          // o diálogo da história sobe enquanto isto se vê (historia_cliente.js)
+  y -= 18                           // entre o texto e os remendos fica livre a linha dos avisos do jogo (H - 72): cama, baú, veículo
   mocCaixa(g, x0, y - 28, w, 25, MOC_COR[aberto.v])
   mocTxt(g, J.mc.font, aberto.t, x0 + 6, y - 25, [0, 0xFFE2DCCE, 0xFFFFBE5A, 0xFFFFA08A][aberto.v])
   mocTxt(g, J.mc.font, aberto.s, x0 + 6, y - 14, 0xFFE2DCCE)
