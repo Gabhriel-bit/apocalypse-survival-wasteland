@@ -85,7 +85,7 @@ intSuite('estojos_lotes', ctx => [
     ctx.igual('nível ' + (i + 1) + ': e os materiais de um lote', n[4].map((q, k) => iraTem(m, 'input', k).split(' ')[1]).join(' '), n[4].map(q => q[1]).join(' '))
   })],
   [325, () => {
-    IES_N.forEach((n, i) => ctx.igual('nível ' + (i + 1) + ': a munição do lote', iesDentro(ctx.level, IES.X + 16 + 2 * i, 149, IES.Z) || iesSaida(ctx.v.m[i]), n[0].replace('_', ':') + ' ' + n[5]))
+    IES_N.forEach((n, i) => ctx.igual('nível ' + (i + 1) + ': a munição do lote', iesSaida(ctx.v.m[i]), n[0].replace('_', ':') + ' ' + n[5]))
   }],
   [5, () => {
     // pelas seis faces e sem face, nada do que entra pode sair
