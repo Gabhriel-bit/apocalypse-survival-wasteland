@@ -64674,7 +64674,7 @@ hash = "a788c17efd7b4a78ef160c4b1d64e49d865b001569402a20a27c4b0d2b23a9b7"
 
 [[files]]
 file = "kubejs/server_scripts/historia_mundo.js"
-hash = "e9cbb5f37d86d5de3703d95a98b87f552d3205996c3fc02b27534650c2d90111"
+hash = "3eba4eeac5b727c7d7bdaabd268329bcf0d7d075fcd6d9196daf042ce60ff476"
 
 [[files]]
 file = "kubejs/server_scripts/historia_sec_drones.js"
