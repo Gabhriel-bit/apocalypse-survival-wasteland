@@ -763,6 +763,16 @@
    "formato": "n",
    "que": "Alcance de la torre con la mejor mejora"
   },
+  "torre.arriba": {
+   "valor": 60,
+   "formato": "n",
+   "que": "Grados que la torre se inclina hacia arriba"
+  },
+  "torre.cerca": {
+   "valor": 5,
+   "formato": "n",
+   "que": "Distancia hacia el costado, en bloques, a la que la torre apunta derecho hacia arriba"
+  },
   "proyecto.edificio": {
    "valor": 0.3,
    "formato": "pct",

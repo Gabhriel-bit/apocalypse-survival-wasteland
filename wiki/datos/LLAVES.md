@@ -156,6 +156,8 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{torre.armas}` | 4 | número | Armas que lleva la Monitoring Tower |
 | `{torre.radio}` | 16 | número | Alcance de la torre, en bloques |
 | `{torre.radio_max}` | 40 | número | Alcance de la torre con la mejor mejora |
+| `{torre.arriba}` | 60 | número | Grados que la torre se inclina hacia arriba |
+| `{torre.cerca}` | 5 | número | Distancia hacia el costado, en bloques, a la que la torre apunta derecho hacia arriba |
 | `{proyecto.edificio}` | 30 % | porcentaje, ya con su signo | Chance de Blueprint al limpiar un edificio |
 | `{proyecto.minijefe}` | 35 % | porcentaje, ya con su signo | Chance de Blueprint de un minijefe |
 | `{elite.nivel_2}` | 30 | número | Día en que empiezan los élites de nivel 2 |

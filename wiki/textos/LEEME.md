@@ -23,7 +23,7 @@ Columnas (UTF-8, coma, comillas dobles):
 | `aviso` | Recuadro de peligro |
 | `consejo` | Recuadro de consejo |
 | `pregunta`, `respuesta` | Problemas comunes; van en pareja |
-| `img:<archivo>` | Imagen de `wiki/img/`; el texto es la descripción (para quien no la ve) |
+| `img:<archivo>` | Imagen de `wiki/img/`; el texto es la descripción (para quien no la ve). Si se leen palabras del juego, una por idioma: `<archivo>.en.jpg`, `.es.jpg` y `.pt.jpg` |
 | `punto:<x>,<y>` | Va después de una `img:`: número sobre la imagen (en % de ancho y alto) y su explicación debajo |
 | `datos:<tabla>` | Tabla generada desde el pack. Sin texto, o con el título de la tabla |
 | `tapado` / `fin_tapado` | Empieza / termina un bloque cerrado que el lector abre. El texto de `tapado` es lo que se lee antes de abrir: no debe contar nada, tampoco el `h2` de arriba. El nombre de cada acto va adentro, como `h3` |

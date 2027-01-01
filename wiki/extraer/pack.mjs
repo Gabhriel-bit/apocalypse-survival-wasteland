@@ -318,10 +318,10 @@ export function supervivencia () {
 // ---------------------------------------------------------------- torre, planos, minería en cadena y otras reglas propias
 export function reglas () {
   const prop = k => Number(new RegExp(`^${k}=(.+)$`, 'm').exec(lee('config/mobsenses-server.properties'))[1])
-  const g = guiones(); const T = g.json('({ base: global.TORRE.ALCANCE_BASE, up: global.TORRE.UPGRADES, grupos: global.TORRE.MUNICAO.grupos })')
+  const g = guiones(); const T = g.json('({ inclina: [global.TORRE.PITCH_MIN, global.TORRE.PITCH_MAX], cerca: [global.TORRE.PERTO.RAIO, global.TORRE.PERTO.PITCH_MIN], base: global.TORRE.ALCANCE_BASE, up: global.TORRE.UPGRADES, grupos: global.TORRE.MUNICAO.grupos })')
   return {
     fuentes: ['pack/kubejs/startup_scripts/torre_monitoramento.js', 'pack/kubejs/startup_scripts/teto_de_coracoes.js', 'pack/kubejs/server_scripts/progressao.js', 'pack/kubejs/server_scripts/receitas.js', 'pack/defaultconfigs/ftbultimine/ftbultimine-server.snbt', 'pack/config/sereneseasons/seasons.toml', 'pack/config/mobsenses-server.properties', 'pack/kubejs/server_scripts/projetos.js', 'pack/kubejs/server_scripts/herramientas_nuevas.js', 'pack/kubejs/server_scripts/desarme_datos.js', 'pack/kubejs/startup_scripts/cinturon.js', 'pack/kubejs/startup_scripts/drone_recon.js', 'scripts/cf_manifest.py'],
-    torre: { armas: T.grupos, alcance: T.base, alcance_maximo: T.base + Math.max(...Object.values(T.up).map(u => u.alcance ?? 0)) },
+    torre: { armas: T.grupos, alcance: T.base, alcance_maximo: T.base + Math.max(...Object.values(T.up).map(u => u.alcance ?? 0)), arriba: -T.inclina[0], abajo: T.inclina[1], cerca: T.cerca[0], arriba_cerca: -T.cerca[1] },
     plano: { edificio: g.v('PROG_PREDIO_CHANCE_PROJETO'), minijefe: g.v('PROG_MINIBOSS_CHANCE_PROJETO') },
     pocion_balas: g.v('COATING_SHOTS'),
     corazones: { pieza: g.json("global.CORACOES_TETO['simple_hearts:heart_piece'][1]"), eterno: g.json("global.CORACOES_TETO['simple_hearts:eternal_heart'][1]"), cabana: entradas(json(lee('kubejs/data/simple_hearts/loot_tables/blocks/abandoned_shack_loot.json')))[0].filas.find(x => x.item === 'simple_hearts:eternal_heart').prob },
