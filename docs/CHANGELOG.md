@@ -236,6 +236,9 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - A Mummy não chama mais Scarabs (#349).
 - Os infectados não montam mais Phantoms nem Guardians (#319).
 - Os infectados aterrissam e rastejam sem atravessar o chão nem o próprio corpo (#254).
+- Nenhum infectado nasce mais com armadura de netherite nem MekaSuit. A chance de vir com armadura é a mesma.
+- Os pedidos do catálogo da torre de rádio trazem a metade dos infectados: 150 por 50 pontos e 275 por 100.
+- Os geradores de monstros não podem mais ser levados com Silk Touch. Os que já estão colocados continuam funcionando.
 
 ### Tablet, livro e grupo
 - As primeiras missões dizem com o que se faz cada coisa e onde achar: pedra, ferro, couro sem animais, bandagens e barras.
@@ -267,6 +270,8 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Drone de reconhecimento com câmera, bateria e barulho (#87).
 - Torre de Monitoramento: o filtro Mutant reconhece todos os mobs do Mutants & Zombies, e a mira não passa de um mundo para
   outro (#68, #80).
+- O que a Torre de Monitoramento mata não dá mais Rotten Heart nem Mutant Core. O resto cai igual, e o que você mata ao lado dela
+  continua dando tudo.
 
 ### Aparência
 - Armaduras com volume em sete níveis, de roupa remendada a traje antibomba, e nove escudos (#70).

@@ -211,6 +211,7 @@ describe('hud_dias.js', () => {
 
 describe('drops.js', () => {
   const s = carrega(['server_scripts/drops.js'])
+  s.global.torreEhFake = j => j === 'torre'
   const nivel = (dia, hora) => ({ getDayTime: () => dia * 24000 + hora, isClientSide: () => false })
 
   test('noiteDeHorda: dia múltiplo de 7, da tarde em diante', () => {
@@ -234,6 +235,8 @@ describe('drops.js', () => {
     assert.equal(caiu.length, 3)
     mata('mutantmonsters:mutant_zombie', 0, null)
     assert.equal(caiu.length, 3)
+    mata('mutantmonsters:mutant_zombie', 0, 'torre')
+    assert.equal(caiu.length, 3, 'o que a torre mata não dá Núcleo')
   })
 })
 

@@ -102,6 +102,16 @@ global.torreEhFake = function (e) {
   return e instanceof TM_FakePlayer && String(e.getGameProfile().getName()) == global.TORRE.FAKE_NOME
 }
 
+// O que a torre mata não dá coração nem Núcleo Mutante (nem Blueprint ou etapas, que já não dava); o resto cai igual. Quatro
+// Rotten Heart Piece fazem um Rotten Heart, por isso saem também. O Núcleo não vem de tabela: drops.js e loot_armas.js perguntam por torreEhFake.
+global.TORRE_NAO_DA = ['simple_hearts:rotten_heart', 'simple_hearts:rotten_heart_piece', 'kubejs:nucleo_mutante']
+global.torreTiraDrops = function (event) {
+  if (!global.torreEhFake(event.getSource().getActual())) return
+  var it = event.getDrops().iterator()
+  while (it.hasNext()) if (global.TORRE_NAO_DA.indexOf(String(it.next().getItem().getId())) >= 0) it.remove()
+}
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingDropsEvent', event => global.torreTiraDrops(event))
+
 // Categoria do hostil: 1 zumbi, 2 mutante, 4 outro; 0 = nunca é alvo (jogador, pet, passivo, aldeão, golem...)
 global.torreCategoria = function (e) {
   if (!(e instanceof TM_LivingEntity) || !e.isAlive() || e instanceof TM_Player) return 0
