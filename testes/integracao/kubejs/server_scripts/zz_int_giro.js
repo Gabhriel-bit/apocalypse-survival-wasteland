@@ -23,9 +23,9 @@ intSuite('giro', c => [[0, () => {
   c.igual('sem o Projeto não sai', giroMesa(c, [0, GIRO_S, 0, GIRO_H, GIRO_P, GIRO_H, GIRO_M, GIRO_S, 0]).da, 'nada'); c.igual('sem o mecanismo não sai', giroMesa(c, [0, GIRO_S, 0, GIRO_H, GIRO_P, GIRO_H, 0, GIRO_S, GIRO.proj]).da, 'nada')
 }], [1, () => {
   // todas as tabelas de saque carregadas, escritas de volta em JSON
-  var D = Java.loadClass('net.minecraft.world.level.storage.loot.LootDataType').TABLE, L = c.server.getLootData(), G = D.parser(), n = 0, mal = 0, quem = [], ve = 0
-  L.getKeys(D).forEach(k => { n++; try { var j = String(G.toJson(L.getLootTable(k))); if (j.indexOf('gyrodyne') >= 0) quem.push(String(k)); if (j.indexOf(GIRO.proj) >= 0) ve++ } catch (e) { mal++ } })
-  console.info('[GIRO] tabelas ' + n + ', sem ler ' + mal + ', com o Projeto ' + ve); c.ok('leu as tabelas de saque (enxerga as do Projeto)', n > 1000 && ve > 0 && mal < n / 20, n + ' / ' + mal + ' / ' + ve); c.igual('nenhuma dá o Gyrodyne', quem.join(), '')
+  var D = Java.loadClass('net.minecraft.world.level.storage.loot.LootDataType').TABLE, L = c.server.getLootData(), G = D.parser(), n = 0, mal = 0, quem = [], ve = 0, am = ''
+  L.getKeys(D).forEach(k => { n++; try { var j = String(G['toJson(java.lang.Object)'](L.getLootTable(k))); if (!am && /pools\/projetos$/.test(String(k))) am = String(k) + ' ' + j.substring(0, 300); if (j.indexOf('gyrodyne') >= 0) quem.push(String(k)); if (j.indexOf(GIRO.proj) >= 0) ve++ } catch (e) { mal++ } })
+  console.info('[GIRO] tabelas ' + n + ', sem ler ' + mal + ', com o Projeto ' + ve + '; amostra: ' + am); c.ok('leu as tabelas de saque (enxerga as do Projeto)', n > 1000 && ve > 0 && mal < n / 20, n + ' / ' + mal + ' / ' + ve); c.igual('nenhuma dá o Gyrodyne', quem.join(), '')
 }], [1, () => {
   var q = giroQuest(), d = giroDados(c.v.p); c.ok('a missão existe', q != null, q); giroAbre(d, q, {}); c.ok('abre com o que vem antes dela e ainda não está feita', d.canStartTasks(q) && !d.isCompleted(q), '')
   c.v.p.give(Item.of(GIRO.id))
