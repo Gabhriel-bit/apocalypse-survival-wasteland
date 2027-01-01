@@ -127,6 +127,7 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{armas.nivel_3}` | 32 | número | Armas de nivel 3 |
 | `{armas.nivel_4}` | 11 | número | Armas de nivel 4 |
 | `{airdrop.espera}` | 40 | minutos | Minutos entre airdrops pedidos por radio |
+| `{airdrop.espera_pedido}` | 60 | minutos | Minutos entre pedidos del catálogo de la torre de radio |
 | `{inicio.premio.minecraft:bread}` | 6 | número | Cuántos da la primera misión del libro: minecraft:bread |
 | `{inicio.premio.minecraft:torch}` | 16 | número | Cuántos da la primera misión del libro: minecraft:torch |
 | `{inicio.premio.patchouli:guide_book}` | 1 | número | Cuántos da la primera misión del libro: patchouli:guide_book |
@@ -176,7 +177,7 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{ngplus.elite}` | 40 % | porcentaje, ya con su signo | Chance de élite en NG+ |
 | `{radio.puntos_maximos}` | 100 | número | Puntos que puede costar un pedido de la torre de radio |
 | `{radio.puntos_minimos}` | 10 | número | Puntos que tiene que costar por lo menos un pedido de la torre de radio |
-| `{radio.pedido.10}` | 50 | número | Zombis que trae un pedido de 10 puntos |
+| `{radio.pedido.10}` | 10 | número | Zombis que trae un pedido de 10 puntos |
 | `{radio.pedido.50}` | 150 | número | Zombis que trae un pedido de 50 puntos |
 | `{radio.pedido.100}` | 275 | número | Zombis que trae un pedido de 100 puntos |
 | `{corazon.pieza.tope}` | 5 | número | Corazones que se pueden sumar con Heart Piece |

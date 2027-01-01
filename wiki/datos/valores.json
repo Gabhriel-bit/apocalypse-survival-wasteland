@@ -618,6 +618,11 @@
    "formato": "min",
    "que": "Minutos entre airdrops pedidos por radio"
   },
+  "airdrop.espera_pedido": {
+   "valor": 3600,
+   "formato": "min",
+   "que": "Minutos entre pedidos del catálogo de la torre de radio"
+  },
   "inicio.premio.minecraft:bread": {
    "valor": 6,
    "formato": "n",
@@ -864,7 +869,7 @@
    "que": "Puntos que tiene que costar por lo menos un pedido de la torre de radio"
   },
   "radio.pedido.10": {
-   "valor": 50,
+   "valor": 10,
    "formato": "n",
    "que": "Zombis que trae un pedido de 10 puntos"
   },

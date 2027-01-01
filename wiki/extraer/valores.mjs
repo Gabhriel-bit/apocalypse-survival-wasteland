@@ -40,6 +40,7 @@ export function valores (d) {
   pon('armas.total', Object.keys(d.armas.armas).length, 'n', 'Armas de fuego del pack')
   for (const n of [1, 2, 3, 4]) pon(`armas.nivel_${n}`, Object.values(d.armas.armas).filter(a => a.nivel === n).length, 'n', `Armas de nivel ${n}`)
   pon('airdrop.espera', d.lugares.airdrop.espera_min * 60, 'min', 'Minutos entre airdrops pedidos por radio')
+  pon('airdrop.espera_pedido', d.lugares.airdrop.espera_catalogo_min * 60, 'min', 'Minutos entre pedidos del catálogo de la torre de radio')
   // premios de la primera misión del libro, que se cobran al empezar
   d.misiones.capitulos[0].misiones[0].premios.filter(p => p.item).forEach(p => pon(`inicio.premio.${p.item}`, p.n, 'n', 'Cuántos da la primera misión del libro: ' + p.item))
   for (const t of d.misiones.capitulos[0].misiones.flatMap(m => m.tareas).filter(t => t.item && t.n > 1)) pon(`inicio.pide.${t.item}`, t.n, 'n', 'Cuántos pide el capítulo 0: ' + t.item)
@@ -57,7 +58,8 @@ export function valores (d) {
   const am = j.ultimo_amanecer; pon('amanecer.noches', am.noches, 'n', 'Noches del Last Dawn'); pon('amanecer.radio', am.radio, 'n', 'Bloques de la base de los que no hay que salir'); pon('amanecer.oleadas', am.oleadas, 'n', 'Oleadas por noche'); pon('amanecer.por_oleada', am.por_oleada, 'n', 'Zombis por oleada'); pon('paciente.pustulas', j.paciente_cero.pustulas, 'n', 'Pústulas de Patient Zero')
   pon('ngplus.vida', f.ng_plus.vida, 'pct', 'Vida extra en NG+'); pon('ngplus.dano', f.ng_plus.dano, 'pct', 'Daño extra en NG+'); pon('ngplus.elite', f.ng_plus.elite, 'pct', 'Chance de élite en NG+')
   const pedido = d.lugares.airdrop; pon('radio.puntos_maximos', pedido.puntos_maximos, 'n', 'Puntos que puede costar un pedido de la torre de radio'); pon('radio.puntos_minimos', pedido.puntos_minimos, 'n', 'Puntos que tiene que costar por lo menos un pedido de la torre de radio')
-  for (const p of [10, 50, 100]) pon(`radio.pedido.${p}`, pedido.oleadas * (pedido.por_oleada + pedido.mas_por_nivel * (p / 10 - 1)), 'n', `Zombis que trae un pedido de ${p} puntos`)
+  for (const p of [10, 50, 100]) pon(`radio.pedido.${p}`, Math.min(pedido.oleadas, p / 10) * (pedido.por_oleada + pedido.mas_por_nivel * (p / 10 - 1)), // el mod manda una oleada por nivel, hasta el tope
+    'n', `Zombis que trae un pedido de ${p} puntos`)
   pon('corazon.pieza.tope', r.corazones.pieza, 'n', 'Corazones que se pueden sumar con Heart Piece'); pon('corazon.eterno.da', pr.corazones.eterno_da, 'n', 'Corazones que da un Eternal Heart'); pon('corazon.eterno.chance', r.corazones.cabana, 'pct', 'Chance de Eternal Heart en el cofre de una cabaña abandonada'); pon('corazon.contenedor.tope', pr.corazones.contenedor_tope, 'n', 'Corazones que se pueden sumar con Heart Container')
   pon('radio.torres', Math.max(...d.misiones.capitulos.flatMap(c => c.misiones).flatMap(m => m.tareas).map(t => Number(/^torre_(\d+)$/.exec(t.etapa ?? '')?.[1] ?? 0))), 'n', 'Torres de radio que pide la triangulación')
   pon('estacion.hordas', r.estacion_dias / h.cada_dias, 'n', 'Hordas que caben en una estación'); pon('anio.dias', r.estacion_dias * 4, 'n', 'Días que dura un año')
