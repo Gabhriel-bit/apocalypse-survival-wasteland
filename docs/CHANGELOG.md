@@ -177,6 +177,8 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - **Corações extras têm um teto menor**: 5 com Heart Piece, que continuam caindo quando você morre, e um Eternal Heart por pessoa, que
   fica. Quem já tinha mais não perde nada; só não pode somar outro.
 - O Crystal Heart Fragment, que não servia para nada, saiu dos baús. Onde o pack o punha agora pode sair um Rotten Heart.
+- **Os aldeões não negociam mais**, seja qual for o ofício, do Minecraft ou dos mods: no clique só balançam a cabeça. Em mundo antigo,
+  quem já tinha trocas continua com elas. O vendedor ambulante deixa de aparecer. As pessoas da história não mudam.
 
 ### Armas e ferramentas
 - **26 armas repetidas ou fora de lugar saíram das receitas e do JEI.** Quem já tem uma fica com ela. A AK SOPMOD agora é feita a
