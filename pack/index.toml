@@ -34,7 +34,7 @@ hash = "4a5b92059f41cbc9729c696c13468ef17276e5788f636bde83a604ae6b4dc103"
 
 [[files]]
 file = "config/Mekanism/tools.toml"
-hash = "7b358f65318f4c69077bb1b84a53427bff23d9a3ae72cb21889b549c889e9b8f"
+hash = "0b9bbffb0908e91f0275e6269e73dd09f280e292d0f0df1b76abc3e16241e526"
 
 [[files]]
 file = "config/Mekanism/world.toml"
@@ -5254,15 +5254,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "8020ac39e4ff302c739603eb4860d9b6d56702c952446dba7e65327672b1b59c"
+hash = "c021378bbeb2eaede38404fb4fdb2dd2d461eab9bb46f1fd07a5fde146fb06c1"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "b85080060dc73b508d18ebed67183cf394b7d63caf125afd9e458659de95b73e"
+hash = "7d57b5c07594d8894f5e99c993634ee8530fd1a19befb3c81eb19329fd624f75"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "9c58fe88b6da98e35809ad4a55c749e188e018c5b4d6340b3f712795de9f1ec6"
+hash = "ea668b696a246d439b5aca8765bd8819126230fcb543d34737869e606ae71cca"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -33858,7 +33858,7 @@ hash = "7ccacb3c42f46a0c85a4916aa8f7d0fc3d3fbe0c94bd034e2c64561bcd7a8505"
 
 [[files]]
 file = "kubejs/client_scripts/ferramentas_retiradas_jei.js"
-hash = "417ea29856a33ee3a27ceca186921a4c890025db0266d49316593ec524a44f20"
+hash = "c8cf1c793a5611746de1a69aab104fe4fb74e398f8c63619d549ca8fad5cd6d0"
 
 [[files]]
 file = "kubejs/client_scripts/gestos_jogador.js"
@@ -64590,7 +64590,7 @@ hash = "6bf76eba9845f7dc8b76e5ba01016dad2f794593ddb9a1ec21715a97bfdecf01"
 
 [[files]]
 file = "kubejs/server_scripts/ferramentas_retiradas.js"
-hash = "484e563621a80580e3b4c6825bd721007aa75d1a6b1dc09f8022943c9dfae48d"
+hash = "ad6a79a877bbb9aaefca819282403a54f43986620fe4aeca16ef368cdb92c97d"
 
 [[files]]
 file = "kubejs/server_scripts/ferro_fundido.js"
@@ -64822,7 +64822,7 @@ hash = "b221cfa8ef84d3d47e26474296ed15a7aeb3b849c8679c90fb05246cba8d81b9"
 
 [[files]]
 file = "kubejs/server_scripts/projetos.js"
-hash = "366464f9b84bfac02eb179d3268c83ccf6a544a4ad6131b85446b6e6467bb306"
+hash = "f7f584950ef6b497770b5c06f1aefd2d71178ca710cc35f65ddc3b4436ec8a3d"
 
 [[files]]
 file = "kubejs/server_scripts/quests_equivalentes.js"
@@ -64962,7 +64962,7 @@ hash = "50f24b2dcaf0108afd0189f2cbb5351538d1e76ff03007f1f8ad1403c6b1040e"
 
 [[files]]
 file = "kubejs/startup_scripts/a_ferramentas_retiradas.js"
-hash = "34b64daaf3e52532047b1d2fd1ea02c899298cd9e3ac190c4675e46209965d60"
+hash = "e0aa27be377d9977262715281d68f4073aecb01b13de748d02cea551b87a78c2"
 
 [[files]]
 file = "kubejs/startup_scripts/achados_de_estrada.js"
