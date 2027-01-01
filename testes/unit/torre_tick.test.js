@@ -85,6 +85,7 @@ function mundo(o) {
   w.m = { cd: new Tag({ cfg: Object.assign({}, o.cfg) }), getPos: () => p0, getLevel: () => lvl, getTraitByName: n => (tr[n] ? { storage: tr[n] } : null), getCustomData: () => w.m.cd, setCustomData: c => { w.m.cd = c; w.gravou++ } }
   w.balas = () => tr.municao.total() + tr.municao_extra.total() + w.arma.pente + (w.arma.cano ? 1 : 0)
   w.poe = (C, dx, z, o2) => { const e = new C(C === Zumbi ? 'minecraft:zombie' : C === Jogador ? 'minecraft:player' : 'minecraft:villager', X + 0.5 + dx, z, o2); w.ents.push(e); return e }
+  w.alcance = n => { tr.upgrade_alcance.s[0] = new Pilha('kubejs:upgrade_torre_alcance_' + n / 8, 1) }
   w.parede = (z, h) => { for (let y = 64; y < 64 + (h || 4); y++) for (let x = -3; x <= 3; x++) w.blocos.add([X + x, y, z].join()) }
   w.roda = n => { for (let i = 0; i < n; i++) { w.t++; s.tmsTick(w.m) } }
   w.estado = () => s.tmsRt(w.m).faces[SUL].estado
@@ -128,6 +129,29 @@ describe('alvo e segurança', () => {
     const w = mundo({ pente: 500 }), z = w.poe(Zumbi, 0, 5.3, { y: 76 }); w.roda(30)      // pente grande: ao recarregar ela sempre solta o alvo
     const f = s.tmsRt(w.m).faces[SUL]; assert.ok(f.alvo)
     for (let i = 0; i < 100; i++) { z.z = 0.5 + 5.05 + 0.3 * Math.sin(i / 4); w.roda(1); assert.ok(f.alvo, 'soltou no tick ' + i) }
+  })
+  test('torre no alto, zumbi no chão a 7, 13 e 20 blocos: atira, e a bala passa a menos de meio corpo dele', () => {
+    ;[[7, 54], [13, 54], [20, 49]].forEach(([d, y]) => {
+      const w = mundo(); w.alcance(24); const z = w.poe(Zumbi, 0, 0.5 + d, { y }); w.roda(60)
+      assert.ok(tiros.length > 5, 'a ' + d)
+      const piv = s.tmsPivo(w.m, SUL), alvo = s.tmsPontoAlvo(z), v = alvo.c.map((n, i) => n - piv.c[i]), L = Math.hypot(...v)
+      tiros.slice(1).forEach(r => { const p = piv.add(s.tmsDir(r[0], r[1]).scale(L)); assert.ok(Math.hypot(...p.c.map((n, i) => n - alvo.c[i])) < 0.3, r.join()) })
+    })
+  })
+  test('zumbi que anda do pé da torre até 15 blocos e volta: nunca é solto', () => {
+    const w = mundo({ pente: 900 }); w.alcance(8); const z = w.poe(Zumbi, 0, 1.35, { y: 54 }); w.roda(30)
+    const f = s.tmsRt(w.m).faces[SUL]; assert.ok(f.alvo)
+    for (let i = 0; i <= 240; i++) { z.z = 1.35 + 14.15 * (1 - Math.abs(1 - i / 120)); w.roda(1); assert.ok(f.alvo, 'soltou a ' + z.z) }
+  })
+  test('para baixo longe da torre, peito tapado e olhos à vista: nenhum tiro', () => {
+    const w = mundo(), z = w.poe(Zumbi, 0, 7.5, { y: 54 }); z.getEyePosition = () => new Vec3(z.x, 64.5, z.z)
+    for (const x of [-1, 0, 1]) for (const d of [4, 5, 6, 7, 8]) w.blocos.add([w.X + x, 57, d].join())
+    w.roda(60); assert.equal(tiros.length, 0)
+  })
+  test('uma horda escondida mais perto não impede de atirar em quem está à vista', () => {
+    const w = mundo(); for (let i = 0; i < 20; i++) w.poe(Zumbi, 0, 2 + i / 10, { y: 54 })
+    for (let x = -3; x <= 3; x++) for (let d = 0; d <= 3; d++) w.blocos.add([w.X + x, 60, d].join())
+    w.poe(Zumbi, 0, 11, { y: 56 }); w.roda(80); assert.ok(tiros.length > 5)
   })
   test('a 7 blocos, acima dos 60 graus: nenhum tiro; bloco no caminho reto: nenhum tiro', () => {
     const w = mundo(); w.poe(Zumbi, 0, 7.5, { y: 76 }); w.roda(60); assert.equal(tiros.length, 0)

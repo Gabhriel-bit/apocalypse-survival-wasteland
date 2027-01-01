@@ -33974,7 +33974,7 @@ hash = "55bd6c076c169d3bebc41381f4704c7a8eafe2b54f3423bc2b15d9c53425f05b"
 
 [[files]]
 file = "kubejs/client_scripts/torre_monitoramento.js"
-hash = "5f61b4a173de7c23745f2a009709d78907b9e09ddfbc31c2d342f36226c73295"
+hash = "7b7e7ff90bbd737dd9ebe62307b781f292b5461a026321ac4f401d779cea3d72"
 
 [[files]]
 file = "kubejs/client_scripts/xaero_dedicado.js"
@@ -65006,7 +65006,7 @@ hash = "df6f4a4b6b31904438d4eb1bd725d1cdd2a075ef0db0cc479710faa68633dfc8"
 
 [[files]]
 file = "kubejs/server_scripts/torre_monitoramento.js"
-hash = "32c102e5c5145a9381e5f6ea4c01d2b2fbbbbab68fb3f9ca07f19525ed3c2c62"
+hash = "213a01e4d254628bf52d9c7bc9c4c2291373e1b701fe8b938e67d48540d9afab"
 
 [[files]]
 file = "kubejs/server_scripts/valle_carteles.js"
@@ -65346,7 +65346,7 @@ hash = "dd4843d0cf9aac679b0eabaa9ac83190e9b31ed3ef0c635d9b87e0cbb55c5fd3"
 
 [[files]]
 file = "kubejs/startup_scripts/torre_monitoramento.js"
-hash = "c3efef94c1bcfb03f5ff99b299557d8a8612f554b44f65a2192b8042f5f7a090"
+hash = "7b548dc7754aa993e503621936cf55abe994ee839aa3d0fcb75677db5baa7487"
 
 [[files]]
 file = "kubejs/startup_scripts/trem_de_carga.js"
