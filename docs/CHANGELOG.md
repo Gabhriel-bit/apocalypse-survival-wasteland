@@ -245,6 +245,7 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Os pedidos do catálogo da torre de rádio trazem a metade dos infectados: 150 por 50 pontos e 275 por 100.
 - O avião e a caixa da torre de rádio voltam a chegar. Uma regra do pack contra monstros os apagava ao entrarem no mundo, e quem
   vencia as ondas ficava sem a entrega.
+- Em espanhol, 41 textos do Apotheosis que já estavam traduzidos apareciam em inglês ou com a tradução antiga. Outro mod os trocava.
 - Os geradores de monstros não podem mais ser levados com Silk Touch. Os que já estão colocados continuam funcionando.
 
 ### Tablet, livro e grupo

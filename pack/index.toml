@@ -31053,6 +31053,10 @@ file = "kubejs/assets/appmek/lang/es_es.json"
 hash = "acbd31f7b25f29163aa7c5245d8e0c8d83701c2b7dd9d54d0e51dce3a3a21433"
 
 [[files]]
+file = "kubejs/assets/attributeslib/lang/es_es.json"
+hash = "e918987b5766cfff221f9769c60e804980499073bd51a10062558fe64db17679"
+
+[[files]]
 file = "kubejs/assets/car/lang/en_us.json"
 hash = "a8d22163bf2fa73bf0c4c653d3cb869671c7f0ffc9b9605cc5efc28202a6f011"
 
