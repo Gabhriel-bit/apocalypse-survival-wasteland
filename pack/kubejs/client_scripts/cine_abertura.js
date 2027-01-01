@@ -10,7 +10,7 @@ const CINEA = {
   CARGA: 30000,                     // ms que espera a cena carregar antes de passar à versão parada
   RITMO: 1,                         // duração da saída dos olhos: 1 = 4 segundos, 1.5 = 6 segundos
   t0: 0, entrou: 0, sai: 0, tecla: 0, som: null, otros: [], seg: -1, min: false, listo: false, debug: null, txt: {}, falla: {}, pend: null, quem: null, prepara: 0, parejo: 0,
-  cam: null, livre: 1, k: 0, m: 0, ojo: null, textos: null, aberto: false, cierra: false, luego: null,
+  cam: null, livre: 1, k: 0, m: 0, ojo: null, textos: null, aberto: false, cierra: false,
   PASO0: 1.03, anda: null, ta: 0,       // PASO0: segundos que já leva andando quando amanhece; assim as pisadas caem com o som
   // Larkin, montado com os blocos do pack (cinePideLote). LAMPARA: o refletor preso à torre. PIES: as 48 marcas do chão, as mesmas que o mundo usa (cine_larkin.js)
   LAMPARA: [2.0, 10.7, -10.8],
@@ -295,7 +295,7 @@ function cPideTodo() { if (CINEA.c.carga) CINEA.c.carga(); CINEA.c.SETS.forEach(
 function cAbre(t, nome) {
   var C = global.CINE
   if (C.activa || Client.player == null) return
-  CINEA.c = cCena(nome); CINEA.textos = null; CINEA.aberto = false; CINEA.cierra = false; CINEA.luego = null
+  CINEA.c = cCena(nome); CINEA.textos = null; CINEA.aberto = false; CINEA.cierra = false
   CINEA.min = CINEA.c.solo === true || (CINEA.c.pinta ? C.cabina : C.sh) == null || C.post == null || CINEA.falla[CINEA.c.nome] === true; CINEA.mx = -1; CINEA.my = -1
   CINEA.t0 = Date.now() - t * 1000; CINEA.entrou = Date.now(); CINEA.sai = 0; CINEA.tecla = 0; CINEA.listo = false; CINEA.debug = null; CINEA.seg = -1; CINEA.k = 0; CINEA.quem = Client.player; CINEA.txt = {}; CINEA.desvio = 0; CINEA.pulsos = []
   if (CINEA.min && CINEA.c.carga) CINEA.c.carga()
@@ -320,7 +320,7 @@ function cFecha(modo) {
   var nossa = Client.screen == C.tela, luego = CINEA.c.luego, ya = CINEA.aberto
   cLimpa()
   if (Client.player != null && !ya && !CINEA.c.local) Client.player.sendData(C.CANAL, { a: 'fim', modo: modo })
-  if (luego && modo != 'sale') CINEA.luego = { k: luego, t: Date.now() + 1000, n: 2 }
+  if (luego && modo != 'sale') hcPone('dice', hcT(luego), true)          // va a la cola de la historia (historia_cliente.js), delante de lo que llegó durante la escena
   if (nossa) Client.setScreen(null)
   if (Client.player != null) Client.player.input.jumping = false
   console.info('[Cine] fin: ' + modo)
@@ -390,7 +390,6 @@ ClientEvents.tick(event => {
   if (!C.activa) {
     cAvisos()
     if (CINEA.prepara > 0 && Client.player != null) cPrepara()
-    if (CINEA.luego != null && Client.player != null && Date.now() > CINEA.luego.t) { Client.player.displayClientMessage(Text.translate(CINEA.luego.k), true); CINEA.luego.t += 2000; if (--CINEA.luego.n <= 0) CINEA.luego = null }
     if (CINEA.pend == null || Client.player == null) return
     // espera fechar o baú, o chat ou a tela que estiver aberta; as do LDLib se fecham
     if (Client.screen != null && !/ModularUIGuiContainer/.test(String(Client.screen.getClass().getName()))) return

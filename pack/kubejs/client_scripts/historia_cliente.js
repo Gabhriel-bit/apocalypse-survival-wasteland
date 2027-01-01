@@ -1,6 +1,7 @@
 // La historia del lado del jugador: diálogos en subtítulo, mensajes de máquina, papeles, casetes, decisiones y créditos.
 // El servidor manda claves de texto (canal apoc_historia); acá se traducen al idioma de cada uno.
-// Una línea a la vez, abajo, sin tapar la mira ni la barra. Con una cinemática o una pantalla abierta, espera.
+// Una línea a la vez, abajo, sin tapar la mira ni la barra. Con una cinemática, El Tono o una pantalla abierta, espera.
+// Debajo de H - 77 escriben otros: los avisos del juego (H - 72) y las notas del estado (H - 81, mochila_apoc.js). Lo cuida testes/unit/historia_textos.test.js
 // Dentro de funciones es var (Rhino). drawString es ambiguo: se usa drawWordWrap, que tiene una sola versión.
 var HC = { fila: [], ahora: null, hasta: 0, desde: 0, preg: null, abre: null, cred: null, resto: 0, ult: 0, ANCHO: 260 }
 // Language y no I18n.get, que formatea sin valores y devuelve "Format error" si el texto tiene %s
@@ -16,7 +17,11 @@ function hcCorta(t, w) {
   String(t).split('\n').forEach(r => { var l = ''; r.split(' ').forEach(p => { var q = l == '' ? p : l + ' ' + p; if (l != '' && hcAncho(q) > w) { o.push(l); l = p } else l = q }); o.push(l) })
   return o
 }
-function hcPone(tipo, t) { if (t.trim() != '' && HC.fila.length < 60) HC.fila.push({ tipo: tipo, t: t, dura: Math.min(9000, 1500 + t.length * 58) }) }
+function hcPone(tipo, t, antes) {
+  if (t.trim() == '' || HC.fila.length >= 60) return
+  var o = { tipo: tipo, t: t, dura: Math.min(9000, 1500 + t.length * 58) }
+  if (antes) HC.fila.unshift(o); else HC.fila.push(o)
+}
 
 NetworkEvents.dataReceived('apoc_historia', event => {
   var d = event.data, a = String(d.getString('a')), n = String(d.getString('n')), k = String(d.getString('k'))
@@ -39,10 +44,10 @@ function hcPapel(k) {
   var it = Item.of('minecraft:written_book').withNBT({ title: 'x', author: 'x', resolved: true, pages: pag.map(t => JSON.stringify({ text: t })) })
   Client.setScreen(new HC_Libro(new HC_Acceso(it)))
 }
-function hcOcupado() { return (global.CINE && global.CINE.activa) || Client.player == null }
+function hcOcupado() { var C = global.CINE; return Boolean(C && (C.activa || C.tapa || C.tono)) || Client.player == null }
 ClientEvents.tick(event => {
   var t = Date.now()
-  if (hcOcupado()) { if (HC.ahora != null) HC.hasta += 50; return }
+  if (hcOcupado()) { if (HC.ahora != null) HC.hasta += 50; if (HC.cred != null && HC.cred.t0 > 0) HC.cred.t0 += 50; return }
   if (HC.abre != null && Client.screen == null) { var k = HC.abre; HC.abre = null; try { hcPapel(k) } catch (e) { console.error('[Historia] papel ' + k + ': ' + e) } }
   if (HC.preg != null && t > HC.preg.hasta) HC.preg = null
   if (HC.ahora != null && t > HC.hasta) HC.ahora = null
@@ -60,21 +65,24 @@ function hcCaja(g, l, y, a, color, quien) {
     if (i == 0 && quien) g.drawWordWrap(Client.font, Text.of(quien), x, y, 9999, hcAlfa(a, 0xE8A33D))        // el nombre, en ámbar, encima de sí mismo
   }
 }
+// un cuadro que caería sobre la mira sube entero por encima de ella (ventanas bajas)
+function hcSube(H, y, n) { return y - 4 < H / 2 + 7 && y + n * 10 + 3 > H / 2 - 7 ? Math.floor(H / 2) - 10 - n * 10 : y }
 global.histDibuja = g => {
   if (hcOcupado() || Client.options.hideGui) return
-  var W = Number(g.guiWidth()), H = Number(g.guiHeight()), t = Date.now(), o = HC.ahora, a, m, q = HC.preg, y, w = Math.min(HC.ANCHO, W - 40)
+  var W = Number(g.guiWidth()), H = Number(g.guiHeight()), t = Date.now(), o = HC.ahora, a, m, q = HC.preg, y, alto, w = Math.min(HC.ANCHO, W - 40)
+  alto = t - (global.cuerpoVisto || 0) < 250 ? Math.floor(H / 5) + 45 : 0        // debajo del aviso de dónde quedó el cuerpo (cuerpo_aviso.js)
   if (o != null) {
     if (o.l == null || o.w != w) { o.l = hcCorta(o.t, w); o.w = w; m = /^([^:]{2,18}):/.exec(o.t); o.quien = o.tipo == 'dice' && m && m[1] == m[1].toUpperCase() ? m[0] : '' }
     a = Math.max(0, Math.min(1, (t - HC.desde) / 180, (HC.hasta - t) / 220))
-    if (o.tipo == 'cartel') hcCaja(g, o.l, Math.round(H * 0.24), a, 0x9FE8A8, '')
-    else hcCaja(g, o.l, H - 66 - o.l.length * 10, a, o.tipo == 'cinta' ? 0xD9C79A : 0xF2F0E8, o.quien)
+    if (o.tipo == 'cartel') hcCaja(g, o.l, Math.max(alto, Math.round(H * 0.24)), a, 0x9FE8A8, '')
+    else hcCaja(g, o.l, hcSube(H, H - 86 - o.l.length * 10, o.l.length), a, o.tipo == 'cinta' ? 0xD9C79A : 0xF2F0E8, o.quien)
   } else if (q != null && !HC.fila.length) {
     var l1 = hcCorta(q.q, w), l2 = hcCorta(hcT('apocalypse.historia.opt_1', q.a), w), l3 = hcCorta(hcT('apocalypse.historia.opt_2', q.b), w)
-    y = H - 78 - (l1.length + l2.length + l3.length) * 10
-    hcCaja(g, l1, y, 1, 0xE8A33D, ''); y += l1.length * 10 + 8; hcCaja(g, l2, y, 1, 0xF2F0E8, ''); y += l2.length * 10 + 8; hcCaja(g, l3, y, 1, 0xF2F0E8, '')
+    y = H - 77;
+    [l3, l2, l1].forEach((l, i) => { y = hcSube(H, y - l.length * 10 - 3, l.length); hcCaja(g, l, y, 1, i == 2 ? 0xE8A33D : 0xF2F0E8, ''); y -= 4 })        // de abajo hacia arriba
   } else if (HC.cred != null && HC.cred.t0 > 0) {
     var i = Math.floor((t - HC.cred.t0) / 4200), f = (t - HC.cred.t0) % 4200
-    if (i < HC.cred.l.length) hcCaja(g, hcCorta(HC.cred.l[i], w), Math.round(H * 0.3), Math.max(0, Math.min(1, f / 500, (4200 - f) / 500)), i == HC.cred.l.length - 2 ? 0xE8A33D : 0xF2F0E8, '')
+    if (i < HC.cred.l.length) hcCaja(g, hcCorta(HC.cred.l[i], w), Math.max(alto, Math.round(H * 0.3)), Math.max(0, Math.min(1, f / 500, (4200 - f) / 500)), i == HC.cred.l.length - 2 ? 0xE8A33D : 0xF2F0E8, '')
   }
 }
 ClientEvents.loggedOut(event => { HC.fila = []; HC.ahora = null; HC.preg = null; HC.abre = null; HC.cred = null })
