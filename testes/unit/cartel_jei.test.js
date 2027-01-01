@@ -47,7 +47,7 @@ function mundo(idioma) {
 }
 const item = (id, mod, linhas, n = 1, o = {}) => ({ id, mod, linhas, getCount: () => n, getTooltipImage: () => ({ isPresent: () => !!o.imagem }), ...o })
 const receita = (o = {}) => ({ id: 'kubejs:12g', duration: 333, inputs: new Map([['fe', [{ perTick: true, content: 100 }]]]), itens: {
-  '@item_import_0': item('kubejs:recipe_12g', 'KubeJS', ['Round Assembler Recipe (12 GA)', 'Makes 18 per batch']), '@item_import_1': item('minecraft:copper_ingot', 'Minecraft', ['Copper Ingot']),
+  '@item_import_0': item('kubejs:recipe_12g', 'KubeJS', ['Casing Set: 12 Gauge', 'Makes 18 per batch']), '@item_import_1': item('minecraft:copper_ingot', 'Minecraft', ['Copper Ingot']),
   '@item_import_2': item('minecraft:gunpowder', 'Minecraft', ['Gunpowder'], 1, { jei: ['Accepts any:', 'gunpowders'] }), '@item_import_3': item('tacz:ammo_box', 'TaCZ', ['Caixa de munição com um nome bem comprido que não cabe', 'linha 2', 'linha 3'], 1, { imagem: true }),
   '@item_export_0': item('tacz:ammo', 'TaCZ', ['12 GA'], o.n || 18, { jei: ['Recipe By: KubeJS'] }) } })
 
@@ -55,7 +55,7 @@ test('um cartel por slot: nome do item em cima, nome do mod sozinho na última l
   const m = mundo('en_us'), r = receita()
   assert.deepEqual(m.quadro(r, 55, 10), [['Copper Ingot', 'Minecraft']])
   assert.deepEqual(m.quadro(r, 73, 10), [['Gunpowder', 'Accepts any:', 'gunpowders', 'Minecraft']])
-  assert.deepEqual(m.quadro(r, 30, 30), [['Round Assembler Recipe (12 GA)', 'Makes 18 per batch', 'Recipe slot: one is used per batch', 'KubeJS']])
+  assert.deepEqual(m.quadro(r, 30, 30), [['Casing Set: 12 Gauge', 'Makes 18 per batch', 'Casing Set slot: one is used per batch', 'KubeJS']])
   assert.deepEqual(m.quadro(r, 150, 30), [['12 GA', 'Makes 18 rounds per batch', 'Recipe By: KubeJS', 'TaCZ']]); assert.deepEqual(m.erros, [])
 })
 test('nome longo, várias linhas e imagem do item: o nome continua em cima e a imagem logo abaixo', () => {

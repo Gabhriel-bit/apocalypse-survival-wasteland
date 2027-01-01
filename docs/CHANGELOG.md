@@ -324,8 +324,12 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - **Round Assembler com visual de alta tecnologia**, no bloco, na tela e no JEI: painel escuro no lugar do metal enferrujado. As luzes
   do bloco ficam azuis com a máquina parada e verdes trabalhando, com as balas andando na esteira e a prensa batendo nelas. A tela ganhou um visor: diz se a máquina está parada, trabalhando, sem
   energia ou com a saída cheia, quanto já fez, quanto tempo falta, a energia guardada e o consumo por tick. Shift-clique num upgrade
-  o põe no slot dele, e não mais no meio dos materiais. Receitas, velocidade, consumo, efeito dos upgrades e automação não mudam, e as
+  o põe no slot dele, e não mais no meio dos materiais. Velocidade, consumo, efeito dos upgrades e automação não mudam, e as
   máquinas que já estão no mundo continuam com o que têm dentro.
+- **A Round Assembler Recipe agora é o Jogo de estojos** (Casing Set): uma bandeja de estojos no lugar do papel e das lixas, com um
+  desenho por nível. Na bancada, o metal do nível entra no lugar do papel e das lixas: ferro (nível 1, rende 4), bronze (nível 2, rende
+  3), latão (nível 3) e Chapa Pesada (nível 4). Botões, corante, processadores e circuito continuam iguais. Cada lote gasta 1, como
+  antes, e a munição sai de 2% a 7% mais cara, conforme o nível. Os que já estão no mundo viram o item novo e seguem valendo.
 
 ### Textos
 - Descrições, etiquetas, telas e avisos que ainda saíam em inglês agora têm texto em português e espanhol: remédios, granadas e
