@@ -76,7 +76,7 @@ intSuite('eq_listas', c => [
     console.info('[EQUIL] 3000 infectados nascidos: ' + c.v.w.z + ' com armadura, ' + c.v.w.n + ' peças; das que saíram da lista: ' + JSON.stringify(c.v.w.fora))
     c.ok('3.000 infectados nascidos: há armaduras', c.v.w.n > 300, c.v.w.n); c.igual('e nenhuma de netherite, MekaSuit, ósmio nem obsidiana refinada', Object.keys(c.v.w.fora).join(), '')
   }],
-  [5, () => { var T = Java.loadClass('net.mcreator.radiotowers.integration.AirdropDifficultyTier'), C = Java.loadClass('net.mcreator.radiotowers.config.AirdropConfig'), w = n => Number(T.getZombiesPerWaveForTier(n)) * Number(C.MAX_WAVES.get()); c.igual('infectados por pedido de 10, 50 e 100 pontos', [w(1), w(5), w(10)].join(), '50,150,275') }]
+  [5, () => { var T = Java.loadClass('net.mcreator.radiotowers.integration.AirdropDifficultyTier'), w = p => { var t = T.getTier(p); return Number(t.numWaves) * Number(T.getZombiesPerWaveForTier(t.apiDifficulty)) }; c.igual('infectados por pedido de 10, 50 e 100 pontos: uma onda a cada 10 pontos, até cinco', [w(10), w(50), w(100)].join(), '10,150,275') }]
 ]))
 
 // ---------- mundo antigo: o gerador que alguém já levou para a base ----------
@@ -96,8 +96,8 @@ intSuite('ger_depois', c => {
     [40, () => {
       var n = 0; c.v.p.getInventory().items.forEach(s => { if (String(s.getId()) == 'minecraft:spawner') n += Number(s.getCount()) })
       c.igual('o gerador colocado segue ali', String(L.getBlock(X, Y, Z).id), 'minecraft:spawner'); c.igual('e o que estava na mochila também', n, 1)
-      intLimpa(L, IEQ.x, Y, IEQ.z, 24); c.server.runCommandSilent('gamerule doMobSpawning true'); intDia(c.server, 3, 18000); intLeva(c.v.p, IEQ.x + 3, Y, Z + 3)
+      intLimpa(L, IEQ.x, Y, IEQ.z, 24); c.server.runCommandSilent('gamerule doMobSpawning true'); intDia(c.server, 3, 18000); intLeva(c.v.p, IEQ.x + 3, Y, Z + 3); c.v.p.setInvulnerable(true)      // se o primeiro infectado o mata, o gerador para: só trabalha com um jogador vivo perto
     }],
-    [400, () => { var n = intPerto(L, X, Y, Z, 12).filter(e => String(e.type) != 'minecraft:player' && e.isLiving()).length; c.ok('e continua soltando infectados', n > 0, n); intLimpa(L, IEQ.x, Y, IEQ.z, 24); intSai(c.server, GER_BOT) }]
+    [900, () => { var n = intPerto(L, X, Y, Z, 12).filter(e => String(e.type) != 'minecraft:player' && e.isLiving()).length; c.ok('e continua soltando infectados', n > 0, n); c.v.p.setInvulnerable(false); intLimpa(L, IEQ.x, Y, IEQ.z, 24); intSai(c.server, GER_BOT) }]
   ]
 })

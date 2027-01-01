@@ -31053,6 +31053,10 @@ file = "kubejs/assets/appmek/lang/es_es.json"
 hash = "acbd31f7b25f29163aa7c5245d8e0c8d83701c2b7dd9d54d0e51dce3a3a21433"
 
 [[files]]
+file = "kubejs/assets/attributeslib/lang/es_es.json"
+hash = "e918987b5766cfff221f9769c60e804980499073bd51a10062558fe64db17679"
+
+[[files]]
 file = "kubejs/assets/car/lang/en_us.json"
 hash = "a8d22163bf2fa73bf0c4c653d3cb869671c7f0ffc9b9605cc5efc28202a6f011"
 
@@ -33882,7 +33886,7 @@ hash = "c19af5e3b10623628221179f933cb727697295ed3a1ef18ef863730673b09fd9"
 
 [[files]]
 file = "kubejs/client_scripts/idiomas.js"
-hash = "f4c0c32f4a11d2343864ffe88c5eff6c5f1b2d0f30d91f5b9aef7cb2053a72d4"
+hash = "a57b5022cc3b0d9d5b0871b80510ed03c9c98b46e9b27b986d1260712f5a8ccc"
 
 [[files]]
 file = "kubejs/client_scripts/infeccao.js"
