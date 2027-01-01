@@ -6238,16 +6238,6 @@
    "es_es": "Mecanismo de precisión",
    "pt_br": "Mecanismo de Precisão"
   },
-  "create:red_sand_paper": {
-   "en_us": "Red Sand Paper",
-   "es_es": "Papel de lija rojo",
-   "pt_br": "Lixa Vermelha"
-  },
-  "create:sand_paper": {
-   "en_us": "Sand Paper",
-   "es_es": "Papel de lija",
-   "pt_br": "Lixa"
-  },
   "create:shaft": {
    "en_us": "Shaft",
    "es_es": "Eje",
@@ -7119,164 +7109,164 @@
    "pt_br": "Round Assembler"
   },
   "kubejs:ammo_matrix_recipe_daffas_500": {
-   "en_us": "Round Assembler Recipe: GUNTUR .500 Magnum",
-   "es_es": "Round Assembler Recipe: GUNTUR .500 Magnum",
-   "pt_br": "Round Assembler Recipe: GUNTUR .500 Magnum"
+   "en_us": "Casing Set: GUNTUR .500 Magnum",
+   "es_es": "Juego de casquillos: GUNTUR .500 Magnum",
+   "pt_br": "Jogo de estojos: GUNTUR .500 Magnum"
   },
   "kubejs:ammo_matrix_recipe_daffas_939": {
-   "en_us": "Round Assembler Recipe: BADAG 9x39mm",
-   "es_es": "Round Assembler Recipe: BADAG 9x39mm",
-   "pt_br": "Round Assembler Recipe: BADAG 9x39mm"
+   "en_us": "Casing Set: BADAG 9x39mm",
+   "es_es": "Juego de casquillos: BADAG 9x39mm",
+   "pt_br": "Jogo de estojos: BADAG 9x39mm"
   },
   "kubejs:ammo_matrix_recipe_daffas_acp45": {
-   "en_us": "Round Assembler Recipe: GUNTUR .45 ACP",
-   "es_es": "Round Assembler Recipe: GUNTUR .45 ACP",
-   "pt_br": "Round Assembler Recipe: GUNTUR .45 ACP"
+   "en_us": "Casing Set: GUNTUR .45 ACP",
+   "es_es": "Juego de casquillos: GUNTUR .45 ACP",
+   "pt_br": "Jogo de estojos: GUNTUR .45 ACP"
   },
   "kubejs:ammo_matrix_recipe_daffas_daffas_40mm": {
-   "en_us": "Round Assembler Recipe: GUNTUR 40mm",
-   "es_es": "Round Assembler Recipe: GUNTUR 40mm",
-   "pt_br": "Round Assembler Recipe: GUNTUR 40mm"
+   "en_us": "Casing Set: GUNTUR 40mm",
+   "es_es": "Juego de casquillos: GUNTUR 40mm",
+   "pt_br": "Jogo de estojos: GUNTUR 40mm"
   },
   "kubejs:ammo_matrix_recipe_daffas_daffas_flechette": {
-   "en_us": "Round Assembler Recipe: GUNTUR Flechette",
-   "es_es": "Round Assembler Recipe: GUNTUR Flechette",
-   "pt_br": "Round Assembler Recipe: GUNTUR Flechette"
+   "en_us": "Casing Set: GUNTUR Flechette",
+   "es_es": "Juego de casquillos: GUNTUR Flechette",
+   "pt_br": "Jogo de estojos: GUNTUR Flechette"
   },
   "kubejs:ammo_matrix_recipe_daffas_elektrikal": {
-   "en_us": "Round Assembler Recipe: Daffa's Phone Battery",
-   "es_es": "Round Assembler Recipe: Daffa's Phone Battery",
-   "pt_br": "Round Assembler Recipe: Daffa's Phone Battery"
+   "en_us": "Casing Set: Daffa's Phone Battery",
+   "es_es": "Juego de casquillos: Daffa's Phone Battery",
+   "pt_br": "Jogo de estojos: Daffa's Phone Battery"
   },
   "kubejs:ammo_matrix_recipe_daffas_water": {
-   "en_us": "Round Assembler Recipe: Daffa's Water",
-   "es_es": "Round Assembler Recipe: Daffa's Water",
-   "pt_br": "Round Assembler Recipe: Daffa's Water"
+   "en_us": "Casing Set: Daffa's Water",
+   "es_es": "Juego de casquillos: Daffa's Water",
+   "pt_br": "Jogo de estojos: Daffa's Water"
   },
   "kubejs:ammo_matrix_recipe_tacz_12g": {
-   "en_us": "Round Assembler Recipe: 12 Gauge",
-   "es_es": "Round Assembler Recipe: 12 Gauge",
-   "pt_br": "Round Assembler Recipe: 12 Gauge"
+   "en_us": "Casing Set: 12 Gauge",
+   "es_es": "Juego de casquillos: 12 Gauge",
+   "pt_br": "Jogo de estojos: 12 Gauge"
   },
   "kubejs:ammo_matrix_recipe_tacz_22wmr": {
-   "en_us": "Round Assembler Recipe: .22 Winchester Magnum",
-   "es_es": "Round Assembler Recipe: .22 Winchester Magnum",
-   "pt_br": "Round Assembler Recipe: .22 Winchester Magnum"
+   "en_us": "Casing Set: .22 Winchester Magnum",
+   "es_es": "Juego de casquillos: .22 Winchester Magnum",
+   "pt_br": "Jogo de estojos: .22 Winchester Magnum"
   },
   "kubejs:ammo_matrix_recipe_tacz_300blk": {
-   "en_us": "Round Assembler Recipe: .300BLK",
-   "es_es": "Round Assembler Recipe: .300BLK",
-   "pt_br": "Round Assembler Recipe: .300BLK"
+   "en_us": "Casing Set: .300BLK",
+   "es_es": "Juego de casquillos: .300BLK",
+   "pt_br": "Jogo de estojos: .300BLK"
   },
   "kubejs:ammo_matrix_recipe_tacz_308": {
-   "en_us": "Round Assembler Recipe: .308 Winchester",
-   "es_es": "Round Assembler Recipe: .308 Winchester",
-   "pt_br": "Round Assembler Recipe: .308 Winchester"
+   "en_us": "Casing Set: .308 Winchester",
+   "es_es": "Juego de casquillos: .308 Winchester",
+   "pt_br": "Jogo de estojos: .308 Winchester"
   },
   "kubejs:ammo_matrix_recipe_tacz_30_06": {
-   "en_us": "Round Assembler Recipe: .30-06 Springfield",
-   "es_es": "Round Assembler Recipe: .30-06 Springfield",
-   "pt_br": "Round Assembler Recipe: .30-06 Springfield"
+   "en_us": "Casing Set: .30-06 Springfield",
+   "es_es": "Juego de casquillos: .30-06 Springfield",
+   "pt_br": "Jogo de estojos: .30-06 Springfield"
   },
   "kubejs:ammo_matrix_recipe_tacz_338": {
-   "en_us": "Round Assembler Recipe: .338 Lapua",
-   "es_es": "Round Assembler Recipe: .338 Lapua",
-   "pt_br": "Round Assembler Recipe: .338 Lapua"
+   "en_us": "Casing Set: .338 Lapua",
+   "es_es": "Juego de casquillos: .338 Lapua",
+   "pt_br": "Jogo de estojos: .338 Lapua"
   },
   "kubejs:ammo_matrix_recipe_tacz_357mag": {
-   "en_us": "Round Assembler Recipe: .357 Magnum",
-   "es_es": "Round Assembler Recipe: .357 Magnum",
-   "pt_br": "Round Assembler Recipe: .357 Magnum"
+   "en_us": "Casing Set: .357 Magnum",
+   "es_es": "Juego de casquillos: .357 Magnum",
+   "pt_br": "Jogo de estojos: .357 Magnum"
   },
   "kubejs:ammo_matrix_recipe_tacz_40mm": {
-   "en_us": "Round Assembler Recipe: 40mm Grenade",
-   "es_es": "Round Assembler Recipe: 40mm Grenade",
-   "pt_br": "Round Assembler Recipe: 40mm Grenade"
+   "en_us": "Casing Set: 40mm Grenade",
+   "es_es": "Juego de casquillos: 40mm Grenade",
+   "pt_br": "Jogo de estojos: 40mm Grenade"
   },
   "kubejs:ammo_matrix_recipe_tacz_45_70": {
-   "en_us": "Round Assembler Recipe: .45-70",
-   "es_es": "Round Assembler Recipe: .45-70",
-   "pt_br": "Round Assembler Recipe: .45-70"
+   "en_us": "Casing Set: .45-70",
+   "es_es": "Juego de casquillos: .45-70",
+   "pt_br": "Jogo de estojos: .45-70"
   },
   "kubejs:ammo_matrix_recipe_tacz_45acp": {
-   "en_us": "Round Assembler Recipe: .45 ACP",
-   "es_es": "Round Assembler Recipe: .45 ACP",
-   "pt_br": "Round Assembler Recipe: .45 ACP"
+   "en_us": "Casing Set: .45 ACP",
+   "es_es": "Juego de casquillos: .45 ACP",
+   "pt_br": "Jogo de estojos: .45 ACP"
   },
   "kubejs:ammo_matrix_recipe_tacz_46x30": {
-   "en_us": "Round Assembler Recipe: 4.6mm AP",
-   "es_es": "Round Assembler Recipe: 4.6mm AP",
-   "pt_br": "Round Assembler Recipe: 4.6mm AP"
+   "en_us": "Casing Set: 4.6mm AP",
+   "es_es": "Juego de casquillos: 4.6mm AP",
+   "pt_br": "Jogo de estojos: 4.6mm AP"
   },
   "kubejs:ammo_matrix_recipe_tacz_500mag": {
-   "en_us": "Round Assembler Recipe: .500 Magnum",
-   "es_es": "Round Assembler Recipe: .500 Magnum",
-   "pt_br": "Round Assembler Recipe: .500 Magnum"
+   "en_us": "Casing Set: .500 Magnum",
+   "es_es": "Juego de casquillos: .500 Magnum",
+   "pt_br": "Jogo de estojos: .500 Magnum"
   },
   "kubejs:ammo_matrix_recipe_tacz_50ae": {
-   "en_us": "Round Assembler Recipe: .50 AE",
-   "es_es": "Round Assembler Recipe: .50 AE",
-   "pt_br": "Round Assembler Recipe: .50 AE"
+   "en_us": "Casing Set: .50 AE",
+   "es_es": "Juego de casquillos: .50 AE",
+   "pt_br": "Jogo de estojos: .50 AE"
   },
   "kubejs:ammo_matrix_recipe_tacz_50bmg": {
-   "en_us": "Round Assembler Recipe: .50 BMG",
-   "es_es": "Round Assembler Recipe: .50 BMG",
-   "pt_br": "Round Assembler Recipe: .50 BMG"
+   "en_us": "Casing Set: .50 BMG",
+   "es_es": "Juego de casquillos: .50 BMG",
+   "pt_br": "Jogo de estojos: .50 BMG"
   },
   "kubejs:ammo_matrix_recipe_tacz_545x39": {
-   "en_us": "Round Assembler Recipe: 5.45x39mm",
-   "es_es": "Round Assembler Recipe: 5.45x39mm",
-   "pt_br": "Round Assembler Recipe: 5.45x39mm"
+   "en_us": "Casing Set: 5.45x39mm",
+   "es_es": "Juego de casquillos: 5.45x39mm",
+   "pt_br": "Jogo de estojos: 5.45x39mm"
   },
   "kubejs:ammo_matrix_recipe_tacz_556x45": {
-   "en_us": "Round Assembler Recipe: 5.56x45mm",
-   "es_es": "Round Assembler Recipe: 5.56x45mm",
-   "pt_br": "Round Assembler Recipe: 5.56x45mm"
+   "en_us": "Casing Set: 5.56x45mm",
+   "es_es": "Juego de casquillos: 5.56x45mm",
+   "pt_br": "Jogo de estojos: 5.56x45mm"
   },
   "kubejs:ammo_matrix_recipe_tacz_57x28": {
-   "en_us": "Round Assembler Recipe: 5.7x28mm AP",
-   "es_es": "Round Assembler Recipe: 5.7x28mm AP",
-   "pt_br": "Round Assembler Recipe: 5.7x28mm AP"
+   "en_us": "Casing Set: 5.7x28mm AP",
+   "es_es": "Juego de casquillos: 5.7x28mm AP",
+   "pt_br": "Jogo de estojos: 5.7x28mm AP"
   },
   "kubejs:ammo_matrix_recipe_tacz_58x42": {
-   "en_us": "Round Assembler Recipe: 5.8mm DBP87",
-   "es_es": "Round Assembler Recipe: 5.8mm DBP87",
-   "pt_br": "Round Assembler Recipe: 5.8mm DBP87"
+   "en_us": "Casing Set: 5.8mm DBP87",
+   "es_es": "Juego de casquillos: 5.8mm DBP87",
+   "pt_br": "Jogo de estojos: 5.8mm DBP87"
   },
   "kubejs:ammo_matrix_recipe_tacz_68x51fury": {
-   "en_us": "Round Assembler Recipe: 6.8×51mm Fury",
-   "es_es": "Round Assembler Recipe: 6.8×51mm Fury",
-   "pt_br": "Round Assembler Recipe: 6.8×51mm Fury"
+   "en_us": "Casing Set: 6.8×51mm Fury",
+   "es_es": "Juego de casquillos: 6.8×51mm Fury",
+   "pt_br": "Jogo de estojos: 6.8×51mm Fury"
   },
   "kubejs:ammo_matrix_recipe_tacz_762x25": {
-   "en_us": "Round Assembler Recipe: 7.62x25mm Tokarev",
-   "es_es": "Round Assembler Recipe: 7.62x25mm Tokarev",
-   "pt_br": "Round Assembler Recipe: 7.62x25mm Tokarev"
+   "en_us": "Casing Set: 7.62x25mm Tokarev",
+   "es_es": "Juego de casquillos: 7.62x25mm Tokarev",
+   "pt_br": "Jogo de estojos: 7.62x25mm Tokarev"
   },
   "kubejs:ammo_matrix_recipe_tacz_762x39": {
-   "en_us": "Round Assembler Recipe: 7.62x39mm",
-   "es_es": "Round Assembler Recipe: 7.62x39mm",
-   "pt_br": "Round Assembler Recipe: 7.62x39mm"
+   "en_us": "Casing Set: 7.62x39mm",
+   "es_es": "Juego de casquillos: 7.62x39mm",
+   "pt_br": "Jogo de estojos: 7.62x39mm"
   },
   "kubejs:ammo_matrix_recipe_tacz_762x54": {
-   "en_us": "Round Assembler Recipe: 7.62x54mm",
-   "es_es": "Round Assembler Recipe: 7.62x54mm",
-   "pt_br": "Round Assembler Recipe: 7.62x54mm"
+   "en_us": "Casing Set: 7.62x54mm",
+   "es_es": "Juego de casquillos: 7.62x54mm",
+   "pt_br": "Jogo de estojos: 7.62x54mm"
   },
   "kubejs:ammo_matrix_recipe_tacz_792x57": {
-   "en_us": "Round Assembler Recipe: 8mm Mauser",
-   "es_es": "Round Assembler Recipe: 8mm Mauser",
-   "pt_br": "Round Assembler Recipe: 8mm Mauser"
+   "en_us": "Casing Set: 8mm Mauser",
+   "es_es": "Juego de casquillos: 8mm Mauser",
+   "pt_br": "Jogo de estojos: 8mm Mauser"
   },
   "kubejs:ammo_matrix_recipe_tacz_9mm": {
-   "en_us": "Round Assembler Recipe: 9mm",
-   "es_es": "Round Assembler Recipe: 9mm",
-   "pt_br": "Round Assembler Recipe: 9mm"
+   "en_us": "Casing Set: 9mm",
+   "es_es": "Juego de casquillos: 9mm",
+   "pt_br": "Jogo de estojos: 9mm"
   },
   "kubejs:ammo_matrix_recipe_tacz_rpg_rocket": {
-   "en_us": "Round Assembler Recipe: RPG-7 Rocket",
-   "es_es": "Round Assembler Recipe: RPG-7 Rocket",
-   "pt_br": "Round Assembler Recipe: RPG-7 Rocket"
+   "en_us": "Casing Set: RPG-7 Rocket",
+   "es_es": "Juego de casquillos: RPG-7 Rocket",
+   "pt_br": "Jogo de estojos: RPG-7 Rocket"
   },
   "kubejs:ammo_refill_card": {
    "en_us": "Ammo Refill Card",
@@ -8252,6 +8242,11 @@
    "en_us": "Induction Port",
    "es_es": "Puerto de Inducción",
    "pt_br": "Porta de Indução"
+  },
+  "mekanism:ingot_bronze": {
+   "en_us": "Bronze Ingot",
+   "es_es": "Lingote de Bronce",
+   "pt_br": "Barra de Bronze"
   },
   "mekanism:ingot_osmium": {
    "en_us": "Osmium Ingot",
@@ -11984,6 +11979,8 @@
   "forge:glass/colorless": "minecraft:glass",
   "forge:glass/silica": "minecraft:glass",
   "forge:gunpowder": "minecraft:gunpowder",
+  "forge:ingots/brass": "create:brass_ingot",
+  "forge:ingots/bronze": "mekanism:ingot_bronze",
   "forge:ingots/copper": "minecraft:copper_ingot",
   "forge:ingots/gold": "minecraft:gold_ingot",
   "forge:ingots/iron": "minecraft:iron_ingot",
