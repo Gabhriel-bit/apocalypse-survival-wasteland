@@ -398,7 +398,7 @@ hash = "6efb95f87c695d57861b3a6cf72c0e7e8ef852ddaf4a97fd45fd947c9ea9e6ad"
 
 [[files]]
 file = "config/improvedmobs/equipment.json"
-hash = "3825deee5edf5cdf12ed9f8296caee5c9c555836122513df6dca5d41779cd6c6"
+hash = "b840ca675977a1ddfd57881b6271958e270dcf21c5f5c3b78d95e8e1c21a296c"
 
 [[files]]
 file = "config/incontrol/areas.json"
@@ -66058,7 +66058,7 @@ hash = "77b1a82e205a7522029b5f50af17bd4c5b12e5d2b85dab2e189c81292f96c1f4"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/muerte_y_radios.json"
-hash = "31cc20457454d3605b873cf717aa9f5b772cf9960f57ae4a5fba7c274282aa84"
+hash = "904d05d4bbf23b51fcca00854a31e532ef6ab23489aeb50d961f5c0e052b4a63"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/ruido_y_luz.json"
@@ -66102,7 +66102,7 @@ hash = "6f3369ca1af5e35378b7c5a24dfa3405a41ed7de21fb9bd048bdd1bf1f994dc8"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/muerte_y_radios.json"
-hash = "8fd0f73f88d8ecb3103da7be3dd74d7a7c19c6d3b00fb4018d0c4eeadc2467b0"
+hash = "037c948d980e7d8f715ecbdf7a0b14baf5b1bd2c677d523f887989d36f2f1ad3"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/ruido_y_luz.json"
@@ -66146,7 +66146,7 @@ hash = "4857cdff7aca5d431f7a4f8e27d907a28007fe8e1af86cc92f0a8edd9d7ada13"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/muerte_y_radios.json"
-hash = "23f567b92a76ccf7f613441da456d6979bdc349a4ec6913c63a778b9d0c5337d"
+hash = "f1a8612da484ba7d45c35b1fd8eb7d220db17db476997713cc76a7dce72ce732"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/ruido_y_luz.json"
