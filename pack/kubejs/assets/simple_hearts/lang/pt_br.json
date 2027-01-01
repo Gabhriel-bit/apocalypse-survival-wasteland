@@ -1,8 +1,21 @@
 {
+ "advancements.eternal_power.descr": "Ganhe 5 corações com um Coração Eterno",
+ "advancements.eternal_power.title": "Poder Eterno",
+ "advancements.simple_hearts.descr": "Imagine só ter 10 corações. Eu, nunca.",
+ "advancements.simple_hearts.title": "Simple Hearts",
+ "advancements.temporary_happiness.descr": "Ganhe um coração com um Pedaço de Coração",
+ "advancements.temporary_happiness.title": "Felicidade Passageira",
+ "advancements.that_was_disgusting.descr": "Tome a Sopa Podre e perca um dos seus corações",
+ "advancements.that_was_disgusting.title": "Que Nojo",
+ "advancements.togetherforever.descr": "Ganhe um coração com um Recipiente de Coração",
+ "advancements.togetherforever.title": "Juntos para Sempre",
  "item.simple_hearts.eternal_heart": "Coração Eterno",
  "item.simple_hearts.heart_container": "Recipiente de Coração",
  "item.simple_hearts.heart_piece": "Pedaço de Coração",
  "item.simple_hearts.rotten_heart": "Coração Podre",
  "item.simple_hearts.rotten_heart_piece": "Pedaço de Coração Podre",
- "item.simple_hearts.rotten_soup": "Sopa Podre"
+ "item.simple_hearts.rotten_soup": "Sopa Podre",
+ "item_group.simple_hearts.simple_hearts_tab": "Simple Hearts",
+ "jei.simple_hearts.eternal_heart_info": "Achado raro em cabanas abandonadas no subsolo.",
+ "jei.simple_hearts.rotten_heart_info": "Estes itens muito fedorentos caem\nde zumbis, mas é raro."
 }

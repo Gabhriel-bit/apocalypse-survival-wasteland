@@ -320,6 +320,10 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Os lampiões do porto de Cutler's Landing têm uma meia por cima (#182).
 
 ### Textos
+- Descrições, etiquetas, telas e avisos que ainda saíam em inglês agora têm texto em português e espanhol: remédios, granadas e
+  armas corpo a corpo da LRTactical (com "Cura", "Usos" e "Remove"), SecurityCraft, TFMG, Simple Hearts e alguns do Mekanism,
+  das aeronaves e do Improved Mobs. A ficha da Amoxicilina avisa que ela não detém a infecção, e a da Vaselina diz o que ela
+  dá: absorção, não resistência.
 - Os textos das quests, dos avisos e das telas próprias estão em português e espanhol, com o inglês como base. A Torre de
   Monitoramento continua em inglês (#59, #93).
 - Itens do pack com nome em português e espanhol, e armaduras também nos outros países (#58, #61).

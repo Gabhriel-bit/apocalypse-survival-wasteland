@@ -5,6 +5,9 @@
  "entity.lrtactical.sp_effect_cloud": "Gas Cloud",
  "entity.lrtactical.sticky_grenade_entity": "Sticky Grenade",
  "entity.lrtactical.stun_grenade": "Stun Grenade",
+ "item.lrtactical.amoxycillin.desc": "Antibiotic. It does not stop the infection.",
  "item.lrtactical.cms.desc": "Surgical kit for the field. It does not stop the infection.",
- "item.lrtactical.ibuprofen.desc": "Relieves pain. It does not stop the infection."
+ "item.lrtactical.detonator": "Detonator",
+ "item.lrtactical.ibuprofen.desc": "Relieves pain. It does not stop the infection.",
+ "item.lrtactical.vaseline.desc": "Grants absorption when applied."
 }

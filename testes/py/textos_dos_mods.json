@@ -1,0 +1,1690 @@
+{
+"todas": {
+"lrtactical": [
+"config.lrtactical.effect",
+"config.lrtactical.effect.blackflash",
+"config.lrtactical.effect.blackflash.desc",
+"config.lrtactical.grenade",
+"config.lrtactical.grenade.explode",
+"config.lrtactical.grenade.explode.desc",
+"config.lrtactical.grenade.screen_shake",
+"config.lrtactical.grenade.screen_shake.desc",
+"config.lrtactical.melee",
+"config.lrtactical.melee.durability",
+"config.lrtactical.melee.durability.desc",
+"config.lrtactical.melee.max_target",
+"config.lrtactical.melee.max_target.desc",
+"effect.lrtactical.blinded",
+"effect.lrtactical.deafened",
+"effect.lrtactical.flammable",
+"enchantment.lrtactical.backstab",
+"entity.lrtactical.effect_grenade",
+"entity.lrtactical.explode_grenade",
+"entity.lrtactical.smoke_grenade",
+"entity.lrtactical.sp_effect_cloud",
+"entity.lrtactical.sticky_grenade_entity",
+"entity.lrtactical.stun_grenade",
+"item.lrtactical.ai2",
+"item.lrtactical.ai2.desc",
+"item.lrtactical.amoxycillin",
+"item.lrtactical.amoxycillin.desc",
+"item.lrtactical.baseball_bat",
+"item.lrtactical.baseball_bat.desc",
+"item.lrtactical.blood_pack",
+"item.lrtactical.blood_pack.desc",
+"item.lrtactical.c4",
+"item.lrtactical.c4.desc",
+"item.lrtactical.carfak",
+"item.lrtactical.carfak.desc",
+"item.lrtactical.cms",
+"item.lrtactical.cms.desc",
+"item.lrtactical.condensed_milk",
+"item.lrtactical.condensed_milk.desc",
+"item.lrtactical.dagger",
+"item.lrtactical.dagger.desc",
+"item.lrtactical.detonator",
+"item.lrtactical.flash_grenade",
+"item.lrtactical.flash_grenade.desc",
+"item.lrtactical.flash_shield",
+"item.lrtactical.goldenstar",
+"item.lrtactical.goldenstar.desc",
+"item.lrtactical.ibuprofen",
+"item.lrtactical.ibuprofen.desc",
+"item.lrtactical.karambit",
+"item.lrtactical.karambit.desc",
+"item.lrtactical.m67",
+"item.lrtactical.m67.desc",
+"item.lrtactical.molotov",
+"item.lrtactical.molotov.desc",
+"item.lrtactical.rgn",
+"item.lrtactical.rgn.desc",
+"item.lrtactical.smoke_grenade",
+"item.lrtactical.smoke_grenade.desc",
+"item.lrtactical.surv12",
+"item.lrtactical.surv12.desc",
+"item.lrtactical.vaseline",
+"item.lrtactical.vaseline.desc",
+"item_group.lrtactical.consumable",
+"item_group.lrtactical.melee",
+"item_group.lrtactical.throwable",
+"key.category.lrtactical",
+"key.lrtactical.normal_attack.desc",
+"key.lrtactical.sp_attack.desc",
+"lrtactical.block.smith_table.desc",
+"lrtactical.block.smith_table.name",
+"lrtactical.type.consumable.name",
+"lrtactical.type.melee.name",
+"lrtactical.type.misc.name",
+"lrtactical.type.throwable.name",
+"overlay.lrtactical.consumable.toggle_hint",
+"pack.lrtactical.default_pack.desc",
+"pack.lrtactical.default_pack.name",
+"subtitle.lrtactical.entity.grenade.bounce",
+"subtitle.lrtactical.entity.grenade.flash.explode",
+"subtitle.lrtactical.entity.grenade.m67.explode",
+"subtitle.lrtactical.entity.grenade.rgn.explode",
+"subtitle.lrtactical.entity.grenade.smoke.end",
+"subtitle.lrtactical.entity.grenade.smoke.loop",
+"subtitle.lrtactical.entity.grenade.smoke.start",
+"subtitle.lrtactical.player.ring",
+"tooltip.lrtactical.consumable.cooldown",
+"tooltip.lrtactical.consumable.effect.with_chance",
+"tooltip.lrtactical.consumable.effect.with_duration_and_chance",
+"tooltip.lrtactical.consumable.effect_category.beneficial",
+"tooltip.lrtactical.consumable.effect_category.harmful",
+"tooltip.lrtactical.consumable.effect_category.neutral",
+"tooltip.lrtactical.consumable.food",
+"tooltip.lrtactical.consumable.heal",
+"tooltip.lrtactical.consumable.remove_effect",
+"tooltip.lrtactical.consumable.remove_effects_by_category",
+"tooltip.lrtactical.consumable.use_duration",
+"tooltip.lrtactical.consumable.uses",
+"tooltip.lrtactical.melee.action_line",
+"tooltip.lrtactical.melee.attack_left",
+"tooltip.lrtactical.melee.attack_right",
+"tooltip.lrtactical.more_lines",
+"tooltip.lrtactical.shift_hint",
+"tooltip.lrtactical.throwable.cloud.ignite",
+"tooltip.lrtactical.throwable.cloud.line",
+"tooltip.lrtactical.throwable.cookable",
+"tooltip.lrtactical.throwable.cooldown",
+"tooltip.lrtactical.throwable.explode.destroy_blocks",
+"tooltip.lrtactical.throwable.explode.line",
+"tooltip.lrtactical.throwable.explode.remote_detonation",
+"tooltip.lrtactical.throwable.explode.traits",
+"tooltip.lrtactical.throwable.life_time",
+"tooltip.lrtactical.throwable.stun.blind_deafened",
+"tooltip.lrtactical.throwable.stun.radius"
+],
+"simple_hearts": [
+"advancements.eternal_power.descr",
+"advancements.eternal_power.title",
+"advancements.simple_hearts.descr",
+"advancements.simple_hearts.title",
+"advancements.temporary_happiness.descr",
+"advancements.temporary_happiness.title",
+"advancements.that_was_disgusting.descr",
+"advancements.that_was_disgusting.title",
+"advancements.togetherforever.descr",
+"advancements.togetherforever.title",
+"item.simple_hearts.eternal_heart",
+"item.simple_hearts.heart_container",
+"item.simple_hearts.heart_piece",
+"item.simple_hearts.rotten_heart",
+"item.simple_hearts.rotten_heart_piece",
+"item.simple_hearts.rotten_soup",
+"item_group.simple_hearts.simple_hearts_tab",
+"jei.simple_hearts.eternal_heart_info",
+"jei.simple_hearts.rotten_heart_info"
+],
+"improvedmobs": [
+"config.title.improvedmobs",
+"improvedmobs.overlay.difficulty"
+]
+},
+"parametros": {
+"lrtactical": {
+"tooltip.lrtactical.consumable.cooldown": [
+"%s"
+],
+"tooltip.lrtactical.consumable.effect.with_chance": [
+"%s",
+"%s"
+],
+"tooltip.lrtactical.consumable.effect.with_duration_and_chance": [
+"%s",
+"%s",
+"%s"
+],
+"tooltip.lrtactical.consumable.food": [
+"%s",
+"%s"
+],
+"tooltip.lrtactical.consumable.heal": [
+"%s"
+],
+"tooltip.lrtactical.consumable.remove_effect": [
+"%s"
+],
+"tooltip.lrtactical.consumable.remove_effects_by_category": [
+"%s"
+],
+"tooltip.lrtactical.consumable.use_duration": [
+"%s"
+],
+"tooltip.lrtactical.consumable.uses": [
+"%s"
+],
+"tooltip.lrtactical.melee.action_line": [
+"%s",
+"%s",
+"%s"
+],
+"tooltip.lrtactical.more_lines": [
+"%s"
+],
+"tooltip.lrtactical.throwable.cloud.ignite": [
+"%s"
+],
+"tooltip.lrtactical.throwable.cloud.line": [
+"%s",
+"%s"
+],
+"tooltip.lrtactical.throwable.cooldown": [
+"%s"
+],
+"tooltip.lrtactical.throwable.explode.line": [
+"%s",
+"%s"
+],
+"tooltip.lrtactical.throwable.explode.traits": [
+"%s"
+],
+"tooltip.lrtactical.throwable.life_time": [
+"%s"
+],
+"tooltip.lrtactical.throwable.stun.blind_deafened": [
+"%s",
+"%s"
+],
+"tooltip.lrtactical.throwable.stun.radius": [
+"%s"
+]
+},
+"simple_hearts": {},
+"improvedmobs": {
+"improvedmobs.overlay.difficulty": [
+"%s"
+]
+},
+"immersive_aircraft": {
+"immersive_aircraft.repair": [
+"%s"
+],
+"immersive_aircraft.tooltip.inventory": [
+"%s"
+],
+"immersive_aircraft.upgrade.acceleration": [
+"%s"
+],
+"immersive_aircraft.upgrade.durability": [
+"%s"
+],
+"immersive_aircraft.upgrade.enginespeed": [
+"%s"
+],
+"immersive_aircraft.upgrade.friction": [
+"%s"
+],
+"immersive_aircraft.upgrade.fuel": [
+"%s"
+],
+"immersive_aircraft.upgrade.stabilizer": [
+"%s"
+],
+"immersive_aircraft.upgrade.wind": [
+"%s"
+]
+},
+"securitycraft": {
+"commands.securitycraft.convert.fill.success": [
+"%s"
+],
+"commands.securitycraft.convert.set.success": [
+"%s",
+"%s",
+"%s"
+],
+"commands.securitycraft.dump.notFound": [
+"%s"
+],
+"commands.securitycraft.dump.result": [
+"%s"
+],
+"commands.securitycraft.help": [
+"%s",
+"%s",
+"%s"
+],
+"commands.securitycraft.owner.fill.success": [
+"%s"
+],
+"commands.securitycraft.owner.set.success": [
+"%s",
+"%s",
+"%s"
+],
+"death.attack.securitycraft.electricity": [
+"%s"
+],
+"death.attack.securitycraft.electricity.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.securitycraft.fakeWater": [
+"%s"
+],
+"death.attack.securitycraft.fakeWater.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.securitycraft.inReinforcedWall": [
+"%s"
+],
+"death.attack.securitycraft.inReinforcedWall.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.securitycraft.incorrectPasscode": [
+"%s"
+],
+"death.attack.securitycraft.incorrectPasscode.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.securitycraft.laser": [
+"%s"
+],
+"death.attack.securitycraft.laser.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.securitycraft.taser": [
+"%1$s",
+"%2$s"
+],
+"death.attack.securitycraft.taser.item": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"gui.securitycraft:alarm.nextSound": [
+"%s"
+],
+"gui.securitycraft:alarm.pitch": [
+"%s"
+],
+"gui.securitycraft:blockPocketManager.size": [
+"%s",
+"%s",
+"%s"
+],
+"gui.securitycraft:camera.activateNightVision": [
+"%s"
+],
+"gui.securitycraft:camera.exit": [
+"%s"
+],
+"gui.securitycraft:camera.lookAround": [
+"%1$s",
+"%2$s",
+"%3$s",
+"%4$s"
+],
+"gui.securitycraft:camera.setDefaultViewingDirection": [
+"%s"
+],
+"gui.securitycraft:camera.toggleRedstone": [
+"%s"
+],
+"gui.securitycraft:camera.zoom": [
+"%1$s",
+"%2$s"
+],
+"gui.securitycraft:customize.currentSetting": [
+"%s"
+],
+"gui.securitycraft:customize.tooltip": [
+"%s",
+"%s"
+],
+"gui.securitycraft:invScan.check_inv": [
+"%s"
+],
+"gui.securitycraft:invScan.emit_redstone": [
+"%s"
+],
+"gui.securitycraft:invScan.notInstalled": [
+"%s"
+],
+"gui.securitycraft:logger.date": [
+"%s"
+],
+"gui.securitycraft:monitor.cameraName": [
+"%s"
+],
+"gui.securitycraft:mrat.mineLocations": [
+"%s"
+],
+"gui.securitycraft:passcode.cooldown2": [
+"%s"
+],
+"gui.securitycraft:projector.height": [
+"%s"
+],
+"gui.securitycraft:projector.offset": [
+"%s"
+],
+"gui.securitycraft:projector.range": [
+"%s"
+],
+"gui.securitycraft:projector.width": [
+"%s"
+],
+"gui.securitycraft:scManual.designedBy": [
+"%s"
+],
+"gui.securitycraft:scManual.option_text": [
+"%s",
+"%s"
+],
+"gui.securitycraft:secure_trading_station.confirm_multiple": [
+"%s"
+],
+"gui.securitycraft:secure_trading_station.not_enough_reward": [
+"%s"
+],
+"gui.securitycraft:sonic_security_system.recording.notes": [
+"%s"
+],
+"gui.securitycraft:srat.sentryLocations": [
+"#location"
+],
+"gui.securitycraft:toggleList.comparatorOutput": [
+"%s"
+],
+"messages.securitycraft:adminTool.owner.name": [
+"%s"
+],
+"messages.securitycraft:adminTool.owner.uuid": [
+"%s"
+],
+"messages.securitycraft:blockpocket.assemblyFailed": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:blockpocket.blockInWay": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:blockpocket.invalidBlock": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"messages.securitycraft:blockpocket.invalidBlock.rotation": [
+"%1$s"
+],
+"messages.securitycraft:blockpocket.position.1": [
+"%s"
+],
+"messages.securitycraft:blockpocket.position.2": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:blockpocket.position.3": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"messages.securitycraft:blockpocket.position.blocksAbove": [
+"%s"
+],
+"messages.securitycraft:blockpocket.position.blocksBehind": [
+"%s"
+],
+"messages.securitycraft:blockpocket.position.blocksLeft": [
+"%s"
+],
+"messages.securitycraft:blockpocket.position.blocksRight": [
+"%s"
+],
+"messages.securitycraft:blockpocket.unowned": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:cageTrap.captured": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:cameraMonitor.bound": [
+"%s"
+],
+"messages.securitycraft:cameraMonitor.cameraNotAvailable": [
+"%s"
+],
+"messages.securitycraft:cameraMonitor.unbound": [
+"%s"
+],
+"messages.securitycraft:formattedCoordinates": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"messages.securitycraft:keycard_acceptor.wrong_level": [
+"%s"
+],
+"messages.securitycraft:keycard_lock.setup_successful.above": [
+"%s"
+],
+"messages.securitycraft:keycard_lock.setup_successful.exact": [
+"%s"
+],
+"messages.securitycraft:laser.sync_failed": [
+"%s",
+"%s"
+],
+"messages.securitycraft:mrat.bound": [
+"%s"
+],
+"messages.securitycraft:mrat.unbound": [
+"%s"
+],
+"messages.securitycraft:naming.alreadyMatches": [
+"%s"
+],
+"messages.securitycraft:naming.named": [
+"%s"
+],
+"messages.securitycraft:notEnoughKeyPanels": [
+"%s"
+],
+"messages.securitycraft:notOwned": [
+"%s"
+],
+"messages.securitycraft:portableRadar.withName": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"messages.securitycraft:portableRadar.withoutName": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:retinalScanner.hello": [
+"%s"
+],
+"messages.securitycraft:retinalScanner.notOwner": [
+"%s"
+],
+"messages.securitycraft:security_camera.camera_reset_detected": [
+"%s"
+],
+"messages.securitycraft:security_sea_boat.cant_enter": [
+"%s"
+],
+"messages.securitycraft:sonic_security_system.blockLinked": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:sonic_security_system.blockUnlinked": [
+"%1$s",
+"%2$s"
+],
+"messages.securitycraft:sonic_security_system.linkMaxReached": [
+"%s"
+],
+"messages.securitycraft:sonic_security_system.locked": [
+"%s"
+],
+"messages.securitycraft:srat.bound": [
+"%s"
+],
+"messages.securitycraft:srat.unbound": [
+"%s"
+],
+"messages.securitycraft:teamOwner": [
+"%s"
+],
+"messages.securitycraft:thanks": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"messages.securitycraft:universalOwnerChanger.changed": [
+"%s"
+],
+"option.generic.disabled": [
+"%s"
+],
+"option.generic.ignoreOwner": [
+"%s"
+],
+"option.generic.respectInvisibility": [
+"%s"
+],
+"option.generic.secret_sign.isBackSecret": [
+"%s"
+],
+"option.generic.secret_sign.isFrontSecret": [
+"%s"
+],
+"option.generic.sendAllowlistMessage": [
+"%s"
+],
+"option.generic.sendDenylistMessage": [
+"%s"
+],
+"option.generic.signalLength": [
+"%s"
+],
+"option.generic.smartModuleCooldown": [
+"%s"
+],
+"option.generic.targetingMode": [
+"%s"
+],
+"option.generic.viewActivated.maximumDistance": [
+"%s"
+],
+"option.securitycraft.alarm.range": [
+"%s"
+],
+"option.securitycraft.alarm.resetCooldown": [
+"%s"
+],
+"option.securitycraft.block_change_detector.range": [
+"%s"
+],
+"option.securitycraft.block_change_detector.signalLength": [
+"%s"
+],
+"option.securitycraft.cage_trap.captureMobs": [
+"%s"
+],
+"option.securitycraft.claymore.range": [
+"%s"
+],
+"option.securitycraft.floor_trap.disappearDelay": [
+"%s"
+],
+"option.securitycraft.floor_trap.disappearInstantlyInChains": [
+"%s"
+],
+"option.securitycraft.floor_trap.reappearDelay": [
+"%s"
+],
+"option.securitycraft.ims.range": [
+"%s"
+],
+"option.securitycraft.inventory_scanner.horizontal": [
+"%s"
+],
+"option.securitycraft.inventory_scanner.solidifyField": [
+"%s"
+],
+"option.securitycraft.keycard_lock.exactLevel": [
+"%s"
+],
+"option.securitycraft.keypad_door.signalLength": [
+"%s"
+],
+"option.securitycraft.keypad_frame.chunkLoadingDistance": [
+"%s"
+],
+"option.securitycraft.keypad_trapdoor.signalLength": [
+"%s"
+],
+"option.securitycraft.motion_activated_light.searchRadius": [
+"%s"
+],
+"option.securitycraft.portable_radar.repeatMessage": [
+"%s"
+],
+"option.securitycraft.portable_radar.searchDelay": [
+"%s"
+],
+"option.securitycraft.portable_radar.searchRadius": [
+"%s"
+],
+"option.securitycraft.portable_radar.sendMessage": [
+"%s"
+],
+"option.securitycraft.portable_radar.sendToTeamMembers": [
+"%s"
+],
+"option.securitycraft.reinforced_cauldron.isPublic": [
+"%s"
+],
+"option.securitycraft.reinforced_lava_cauldron.isPublic": [
+"%s"
+],
+"option.securitycraft.reinforced_lectern.lockPage": [
+"%s"
+],
+"option.securitycraft.reinforced_powder_snow_cauldron.isPublic": [
+"%s"
+],
+"option.securitycraft.reinforced_water_cauldron.isPublic": [
+"%s"
+],
+"option.securitycraft.retinal_scanner.activatedByEntities": [
+"%s"
+],
+"option.securitycraft.retinal_scanner.sendMessage": [
+"%s"
+],
+"option.securitycraft.rift_stabilizer.range": [
+"%s"
+],
+"option.securitycraft.rift_stabilizer.signalLength": [
+"%s"
+],
+"option.securitycraft.scanner_door.sendMessage": [
+"%s"
+],
+"option.securitycraft.scanner_door.signalLength": [
+"%s"
+],
+"option.securitycraft.scanner_trapdoor.sendMessage": [
+"%s"
+],
+"option.securitycraft.scanner_trapdoor.signalLength": [
+"%s"
+],
+"option.securitycraft.security_camera.customRotation": [
+"%s"
+],
+"option.securitycraft.security_camera.movementSpeed": [
+"%s"
+],
+"option.securitycraft.security_camera.opacity": [
+"%s"
+],
+"option.securitycraft.security_camera.rotationSpeed": [
+"%s"
+],
+"option.securitycraft.security_camera.shouldRotate": [
+"%s"
+],
+"option.securitycraft.sonic_security_system.signalLength": [
+"%s"
+],
+"option.securitycraft.username_logger.repeatedLogInterval": [
+"%s"
+],
+"option.securitycraft.username_logger.searchRadius": [
+"%s"
+],
+"securitycraft.option.default": [
+"%s"
+],
+"securitycraft.option.default_with_range": [
+"%s",
+"%s",
+"%s"
+],
+"tooltip.securitycraft.component.list_module_data.added_players": [
+"%s"
+],
+"tooltip.securitycraft.component.list_module_data.added_teams": [
+"%s"
+],
+"tooltip.securitycraft.component.notes": [
+"%s"
+],
+"tooltip.securitycraft.component.owner": [
+"%s"
+],
+"tooltip.securitycraft:cameraMonitor": [
+"%s"
+],
+"tooltip.securitycraft:keycard.reader_owner": [
+"%s"
+],
+"tooltip.securitycraft:keycard.signature": [
+"%s"
+],
+"tooltip.securitycraft:keycard.usable_by": [
+"%s"
+],
+"tooltip.securitycraft:keycard.uses": [
+"%s"
+],
+"tooltip.securitycraft:mine": [
+"%s",
+"%s"
+],
+"tooltip.securitycraft:module.itemAddons.added": [
+"%s"
+],
+"tooltip.securitycraft:sentry": [
+"%s"
+],
+"tooltip.securitycraft:sonicSecuritySystem.linkedTo": [
+"%s"
+],
+"waila.securitycraft:customName": [
+"%s"
+],
+"waila.securitycraft:owner": [
+"%s"
+]
+},
+"tfmg": {
+"create.fe": [
+"%1$s"
+],
+"create.goggles.ammeter.amps": [
+"%1$s"
+],
+"create.goggles.blast_furnace.batch_ratio": [
+"%s",
+"%s",
+"%s"
+],
+"create.goggles.blast_furnace.fuel_amount": [
+"%1$s"
+],
+"create.goggles.blast_furnace.height": [
+"%1$s"
+],
+"create.goggles.blast_furnace.modifier": [
+"%1$s"
+],
+"create.goggles.blast_furnace.timer": [
+"%1$s"
+],
+"create.goggles.coke_oven.progress": [
+"%1$s"
+],
+"create.goggles.distillation_tower.found_outputs": [
+"%1$s"
+],
+"create.goggles.distillation_tower.level": [
+"%1$s"
+],
+"create.goggles.generator.production": [
+"%1$s"
+],
+"create.goggles.motor.usage": [
+"%1$s"
+],
+"create.goggles.voltmeter.range": [
+"%1$s"
+],
+"create.network": [
+"%1$s"
+],
+"create.oil_hammer.reserves": [
+"%1$s"
+],
+"create.pumpjack_deposit_amount": [
+"%1$s"
+],
+"create.tooltip.coils": [
+"%1$s"
+],
+"create.tooltip.fluid_item": [
+"%1$s"
+],
+"create.tooltip.fuse": [
+"%1$s"
+],
+"create.tooltip.resistor": [
+"%1$s"
+],
+"create.voltage": [
+"%1$s"
+],
+"death.attack.tfmg.acid": [
+"%1$s"
+],
+"death.attack.tfmg.acid.player": [
+"%1$s"
+],
+"death.attack.tfmg.blast_furnace": [
+"%1$s"
+],
+"death.attack.tfmg.blast_furnace.player": [
+"%1$s"
+],
+"death.attack.tfmg.concrete": [
+"%1$s"
+],
+"death.attack.tfmg.concrete.player": [
+"%1$s"
+]
+},
+"mekanism": {
+"assemblicator.mekanism.auto_mode_toggle": [
+"%1$s"
+],
+"assemblicator.mekanism.stock_control": [
+"%1$s"
+],
+"boiler.mekanism.boil_rate": [
+"%1$s"
+],
+"boiler.mekanism.capacity": [
+"%1$s"
+],
+"boiler.mekanism.heaters": [
+"%1$s"
+],
+"boiler.mekanism.invalid_missing_disperser": [
+"%1$s"
+],
+"boiler.mekanism.max_boil": [
+"%1$s"
+],
+"boiler.mekanism.max_steam": [
+"%1$s"
+],
+"boiler.mekanism.max_water": [
+"%1$s"
+],
+"boiler.mekanism.valve_mode_change": [
+"%1$s"
+],
+"capacity.mekanism.generic": [
+"%1$s"
+],
+"capacity.mekanism.items": [
+"%1$s"
+],
+"capacity.mekanism.mb": [
+"%1$s"
+],
+"capacity.mekanism.mb.per_tick": [
+"%1$s"
+],
+"capacity.mekanism.per_tick": [
+"%1$s"
+],
+"cardboard_box.mekanism.block": [
+"%1$s"
+],
+"cardboard_box.mekanism.block_data": [
+"%1$s"
+],
+"cardboard_box.mekanism.block_entity": [
+"%1$s"
+],
+"chemical.mekanism.attribute.coolant.efficiency": [
+"%1$s"
+],
+"chemical.mekanism.attribute.coolant.heat_capacity": [
+"%1$s"
+],
+"chemical.mekanism.attribute.fuel.burn_ticks": [
+"%1$s"
+],
+"chemical.mekanism.attribute.fuel.energy_density": [
+"%1$s"
+],
+"chemical.mekanism.attribute.radiation": [
+"%1$s"
+],
+"command.mekanism.build.built": [
+"%1$s"
+],
+"command.mekanism.build.built.empty": [
+"%1$s"
+],
+"command.mekanism.chunk.clear": [
+"%1$s"
+],
+"command.mekanism.chunk.flush": [
+"%1$s"
+],
+"command.mekanism.chunk.loaded": [
+"%1$s"
+],
+"command.mekanism.chunk.unloaded": [
+"%1$s"
+],
+"command.mekanism.chunk.unwatch": [
+"%1$s"
+],
+"command.mekanism.chunk.watch": [
+"%1$s"
+],
+"command.mekanism.debug": [
+"%1$s"
+],
+"command.mekanism.radiation.add": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"command.mekanism.radiation.add_entity": [
+"%1$s"
+],
+"command.mekanism.radiation.add_entity.target": [
+"%1$s",
+"%2$s"
+],
+"command.mekanism.radiation.clear.entity": [
+"%1$s"
+],
+"command.mekanism.radiation.get": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"command.mekanism.radiation.reduce": [
+"%1$s"
+],
+"command.mekanism.radiation.reduce.target": [
+"%1$s",
+"%2$s"
+],
+"command.mekanism.retrogen.chunk_queued": [
+"%1$s",
+"%2$s"
+],
+"command.mekanism.tp": [
+"%1$s"
+],
+"command.mekanism.tpop": [
+"%1$s",
+"%2$s"
+],
+"configuration.mekanism.config_type": [
+"%1$s"
+],
+"configuration.mekanism.strict_input.enabled": [
+"%1$s"
+],
+"configuration_card.mekanism.got": [
+"%1$s"
+],
+"configuration_card.mekanism.has_data": [
+"%1$s"
+],
+"configuration_card.mekanism.set": [
+"%1$s"
+],
+"configurator.mekanism.configurate": [
+"%1$s"
+],
+"configurator.mekanism.configure_state": [
+"%1$s"
+],
+"configurator.mekanism.mode_change": [
+"%1$s"
+],
+"configurator.mekanism.redstone_sensitivity": [
+"%1$s"
+],
+"configurator.mekanism.state": [
+"%1$s"
+],
+"configurator.mekanism.toggle_color": [
+"%1$s"
+],
+"configurator.mekanism.toggle_mode": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"configurator.mekanism.view_color": [
+"%1$s"
+],
+"configurator.mekanism.view_mode": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"constants.mekanism.alpha_warning": [
+"%1$s"
+],
+"constants.mekanism.log_format": [
+"%1$s",
+"%2$s"
+],
+"death.attack.mekanism.laser": [
+"%1$s"
+],
+"death.attack.mekanism.laser.player": [
+"%1$s",
+"%2$s"
+],
+"death.attack.mekanism.radiation": [
+"%1$s"
+],
+"death.attack.mekanism.radiation.player": [
+"%1$s",
+"%2$s"
+],
+"dictionary.mekanism.key": [
+"%1$s"
+],
+"disassembler.mekanism.efficiency": [
+"%1$s"
+],
+"disassembler.mekanism.mode_change": [
+"%1$s",
+"%2$s"
+],
+"evaporation.mekanism.fluid_production": [
+"%1$s"
+],
+"evaporation.mekanism.height": [
+"%1$s"
+],
+"factory.mekanism.type": [
+"%1$s"
+],
+"filter.mekanism.edit": [
+"%1$s"
+],
+"filter.mekanism.filter.count": [
+"%1$s"
+],
+"filter.mekanism.modid.id": [
+"%1$s"
+],
+"filter.mekanism.new": [
+"%1$s"
+],
+"filter.mekanism.sorter.size_mode.on": [
+"%1$s"
+],
+"filter.mekanism.state": [
+"%1$s"
+],
+"filter.mekanism.tag.key": [
+"%1$s"
+],
+"flamethrower.mekanism.mode_change": [
+"%1$s"
+],
+"free_runner.mekanism.mode_change": [
+"%1$s"
+],
+"frequency.mekanism.format": [
+"%1$s"
+],
+"generic.mekanism.block_pos": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"generic.mekanism.fraction": [
+"%1$s",
+"%2$s"
+],
+"generic.mekanism.hex": [
+"%1$s"
+],
+"generic.mekanism.hours_minutes": [
+"%1$s",
+"%2$s"
+],
+"generic.mekanism.list": [
+"%1$s"
+],
+"generic.mekanism.mb": [
+"%1$s"
+],
+"generic.mekanism.minutes": [
+"%1$s"
+],
+"generic.mekanism.parenthesis": [
+"%1$s"
+],
+"generic.mekanism.per_mb": [
+"%1$s"
+],
+"generic.mekanism.per_tick": [
+"%1$s"
+],
+"generic.mekanism.percent": [
+"%1$s"
+],
+"generic.mekanism.pre_colon": [
+"%1$s"
+],
+"generic.mekanism.pre_pre_colon": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"generic.mekanism.square_bracket": [
+"%1$s"
+],
+"generic.mekanism.stored": [
+"%1$s",
+"%2$s"
+],
+"generic.mekanism.stored.mb": [
+"%1$s",
+"%2$s"
+],
+"generic.mekanism.transfer": [
+"%1$s",
+"%2$s"
+],
+"generic.mekanism.with_comma": [
+"%1$s",
+"%2$s"
+],
+"generic.mekanism.with_parenthesis": [
+"%1$s",
+"%2$s"
+],
+"gui.mekanism.chemical": [
+"%1$s"
+],
+"gui.mekanism.crafting.tab": [
+"%1$s",
+"%2$s"
+],
+"gui.mekanism.crafting.window": [
+"%1$s"
+],
+"gui.mekanism.delay": [
+"%1$s"
+],
+"gui.mekanism.dissipated": [
+"%1$s"
+],
+"gui.mekanism.eject": [
+"%1$s"
+],
+"gui.mekanism.energy": [
+"%1$s"
+],
+"gui.mekanism.finished": [
+"%1$s"
+],
+"gui.mekanism.fuel": [
+"%1$s"
+],
+"gui.mekanism.gas": [
+"%1$s"
+],
+"gui.mekanism.infuse_type": [
+"%1$s"
+],
+"gui.mekanism.liquid": [
+"%1$s"
+],
+"gui.mekanism.max": [
+"%1$s"
+],
+"gui.mekanism.max_output": [
+"%1$s"
+],
+"gui.mekanism.min": [
+"%1$s"
+],
+"gui.mekanism.needed": [
+"%1$s"
+],
+"gui.mekanism.needed_per_tick": [
+"%1$s"
+],
+"gui.mekanism.pigment": [
+"%1$s"
+],
+"gui.mekanism.process_rate": [
+"%1$s"
+],
+"gui.mekanism.process_rate_mb": [
+"%1$s"
+],
+"gui.mekanism.progress": [
+"%1$s"
+],
+"gui.mekanism.radiation_decay_time": [
+"%1$s"
+],
+"gui.mekanism.radiation_dose": [
+"%1$s"
+],
+"gui.mekanism.radiation_exposure": [
+"%1$s"
+],
+"gui.mekanism.radiation_exposure.entity": [
+"%1$s"
+],
+"gui.mekanism.slurry": [
+"%1$s"
+],
+"gui.mekanism.stabilizer.center": [
+"%1$s",
+"%2$s"
+],
+"gui.mekanism.stabilizer.radius.disable": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"gui.mekanism.stabilizer.radius.enable": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"gui.mekanism.stabilizer.toggle_loading": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"gui.mekanism.storing": [
+"%1$s"
+],
+"gui.mekanism.ticks_required": [
+"%1$s"
+],
+"gui.mekanism.transferred_rate": [
+"%1$s"
+],
+"gui.mekanism.unit": [
+"%1$s"
+],
+"gui.mekanism.upgrade": [
+"%1$s"
+],
+"gui.mekanism.upgrade.not_supported": [
+"%1$s"
+],
+"gui.mekanism.upgrades.amount": [
+"%1$s",
+"%2$s"
+],
+"gui.mekanism.upgrades.effect": [
+"%1$s"
+],
+"gui.mekanism.usage": [
+"%1$s"
+],
+"gui.mekanism.using": [
+"%1$s"
+],
+"gui.mekanism.visuals": [
+"%1$s"
+],
+"gui.mekanism.volume": [
+"%1$s"
+],
+"holiday.mekanism.border": [
+"%1$s",
+"%1$s",
+"%2$s"
+],
+"holiday.mekanism.christmas.1": [
+"%1$s"
+],
+"holiday.mekanism.may_4.1": [
+"%1$s"
+],
+"holiday.mekanism.new_year.1": [
+"%1$s"
+],
+"holiday.mekanism.new_year.3": [
+"%1$s"
+],
+"info.mekanism.jei.heavy_water": [
+"%1$s"
+],
+"jetpack.mekanism.mode_change": [
+"%1$s"
+],
+"laser_amplifier.mekanism.redstone_output": [
+"%1$s"
+],
+"matrix.mekanism.cells": [
+"%1$s"
+],
+"matrix.mekanism.dimensions.representation": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"matrix.mekanism.induction_port.configurator_mode": [
+"%1$s"
+],
+"matrix.mekanism.induction_port.output_rate": [
+"%1$s"
+],
+"matrix.mekanism.input_amount": [
+"%1$s"
+],
+"matrix.mekanism.input_rate": [
+"%1$s"
+],
+"matrix.mekanism.output_amount": [
+"%1$s"
+],
+"matrix.mekanism.output_rate": [
+"%1$s"
+],
+"matrix.mekanism.outputting_rate": [
+"%1$s"
+],
+"matrix.mekanism.providers": [
+"%1$s"
+],
+"matrix.mekanism.receiving_rate": [
+"%1$s"
+],
+"miner.mekanism.auto_pull": [
+"%1$s"
+],
+"miner.mekanism.buffer_free": [
+"%1$s"
+],
+"miner.mekanism.energy_capacity": [
+"%1$s"
+],
+"miner.mekanism.radius": [
+"%1$s"
+],
+"miner.mekanism.require_replace": [
+"%1$s"
+],
+"miner.mekanism.require_replace.inverse": [
+"%1$s"
+],
+"miner.mekanism.silk_enabled": [
+"%1$s"
+],
+"miner.mekanism.to_mine": [
+"%1$s"
+],
+"module.mekanism.blast_area": [
+"%1$s",
+"%1$s"
+],
+"module.mekanism.blasting_enabled": [
+"%1$s"
+],
+"module.mekanism.damage": [
+"%1$s"
+],
+"module.mekanism.extended_enabled": [
+"%1$s"
+],
+"module.mekanism.installed": [
+"%1$s"
+],
+"module.mekanism.mode_change": [
+"%1$s",
+"%2$s"
+],
+"module.mekanism.stackable": [
+"%1$s"
+],
+"multiblock.mekanism.invalid_controller_conflict": [
+"%1$s"
+],
+"multiblock.mekanism.invalid_frame": [
+"%1$s"
+],
+"multiblock.mekanism.invalid_inner": [
+"%1$s"
+],
+"network.mekanism.description": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"network.mekanism.fluid_needed": [
+"%1$s"
+],
+"network.mekanism.heat_flow": [
+"%1$s",
+"%2$s"
+],
+"network.mekanism.heat_flow.efficiency": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"network.mekanism.heat_stored": [
+"%1$s"
+],
+"network.mekanism.mb_per_tick": [
+"%1$s"
+],
+"network.mekanism.mb_stored": [
+"%1$s",
+"%2$s"
+],
+"network_reader.mekanism.acceptors": [
+"%1$s"
+],
+"network_reader.mekanism.border": [
+"%1$s",
+"%1$s",
+"%2$s"
+],
+"network_reader.mekanism.buffer": [
+"%1$s"
+],
+"network_reader.mekanism.capacity": [
+"%1$s"
+],
+"network_reader.mekanism.connected": [
+"%1$s"
+],
+"network_reader.mekanism.needed": [
+"%1$s"
+],
+"network_reader.mekanism.temperature": [
+"%1$s"
+],
+"network_reader.mekanism.throughput": [
+"%1$s"
+],
+"network_reader.mekanism.transmitters": [
+"%1$s"
+],
+"owner.mekanism.format": [
+"%1$s"
+],
+"qio.mekanism.fuzzy_mode": [
+"%1$s"
+],
+"qio.mekanism.items_detail": [
+"%1$s",
+"%2$s"
+],
+"qio.mekanism.stored_count": [
+"%1$s"
+],
+"qio.mekanism.trigger_count": [
+"%1$s"
+],
+"qio.mekanism.types_detail": [
+"%1$s",
+"%2$s"
+],
+"robit.mekanism.drop_pickup": [
+"%1$s"
+],
+"robit.mekanism.following": [
+"%1$s"
+],
+"robit.mekanism.greeting": [
+"%1$s"
+],
+"robit.mekanism.name": [
+"%1$s"
+],
+"robit.mekanism.owner": [
+"%1$s"
+],
+"robit.mekanism.skin": [
+"%1$s"
+],
+"security.mekanism.override": [
+"%1$s"
+],
+"seismic_reader.mekanism.abundancy": [
+"%1$s"
+],
+"seismic_vibrator.mekanism.chunk": [
+"%1$s",
+"%2$s"
+],
+"sps.mekanism.energy_input": [
+"%1$s"
+],
+"sps.mekanism.port_mode": [
+"%1$s"
+],
+"status.mekanism.format": [
+"%1$s"
+],
+"temperature.mekanism.long": [
+"%1$s"
+],
+"temperature.mekanism.short": [
+"%1$s"
+],
+"tooltip.mekanism.bucket_mode": [
+"%1$s"
+],
+"tooltip.mekanism.fire_mode": [
+"%1$s"
+],
+"tooltip.mekanism.flowing": [
+"%1$s"
+],
+"tooltip.mekanism.hold_for_description": [
+"%1$s"
+],
+"tooltip.mekanism.hold_for_details": [
+"%1$s"
+],
+"tooltip.mekanism.hold_for_modules": [
+"%1$s"
+],
+"tooltip.mekanism.hold_for_supported_items": [
+"%1$s"
+],
+"tooltip.mekanism.inventory": [
+"%1$s"
+],
+"tooltip.mekanism.item_amount": [
+"%1$s"
+],
+"tooltip.mekanism.jei.amount.with.capacity": [
+"%1$s",
+"%2$s"
+],
+"tooltip.mekanism.locked": [
+"%1$s"
+],
+"tooltip.mekanism.mode": [
+"%1$s"
+],
+"tooltip.mekanism.mode.free_runners": [
+"%1$s"
+],
+"tooltip.mekanism.mode.jetpack": [
+"%1$s"
+],
+"tooltip.mekanism.mode.scuba_tank": [
+"%1$s"
+],
+"tooltip.mekanism.security": [
+"%1$s"
+],
+"tooltip.mekanism.stored": [
+"%1$s",
+"%2$s"
+],
+"tooltip.mekanism.stored.flamethrower": [
+"%1$s"
+],
+"tooltip.mekanism.stored.free_runners": [
+"%1$s"
+],
+"tooltip.mekanism.stored.jetpack": [
+"%1$s"
+],
+"tooltip.mekanism.stored_energy": [
+"%1$s"
+],
+"tooltip.mekanism.stored_mb_percentage": [
+"%1$s",
+"%2$s",
+"%3$s"
+],
+"transmitter.mekanism.blocks": [
+"%1$s"
+],
+"transmitter.mekanism.conduction": [
+"%1$s"
+],
+"transmitter.mekanism.configurator.toggle_diverter": [
+"%1$s"
+],
+"transmitter.mekanism.fluids": [
+"%1$s"
+],
+"transmitter.mekanism.gases": [
+"%1$s"
+],
+"transmitter.mekanism.heat": [
+"%1$s"
+],
+"transmitter.mekanism.heat_capacity": [
+"%1$s"
+],
+"transmitter.mekanism.infuse_types": [
+"%1$s"
+],
+"transmitter.mekanism.insulation": [
+"%1$s"
+],
+"transmitter.mekanism.items": [
+"%1$s"
+],
+"transmitter.mekanism.pigments": [
+"%1$s"
+],
+"transmitter.mekanism.pump_rate": [
+"%1$s"
+],
+"transmitter.mekanism.pump_rate.mb": [
+"%1$s"
+],
+"transmitter.mekanism.slurries": [
+"%1$s"
+],
+"transmitter.mekanism.speed": [
+"%1$s"
+],
+"upgrade.mekanism.display.level": [
+"%1$s",
+"%2$s"
+],
+"upgrade.mekanism.max_installed": [
+"%1$s"
+],
+"waste_barrel.mekanism.decay_rate": [
+"%1$s"
+],
+"waste_barrel.mekanism.decay_rate.actual": [
+"%1$s",
+"%2$s"
+]
+}
+}
+}
