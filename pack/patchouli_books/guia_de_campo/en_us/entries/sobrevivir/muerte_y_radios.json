@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)What happens when you die$()$(li)$(l)You wake up in your bed.$() If you never slept in one, you go back to where you started: in a new world, the square in Larkin.$(li)$(l)You keep all your hearts.$() Dying doesn't take any away."
+      "text": "$(l)What happens when you die$()$(li)$(l)You wake up in your bed.$() If you never slept in one, you go back to where you started: in a new world, the square in Larkin.$(li)$(l)You lose the hearts from Heart Pieces.$() You keep those from Eternal Hearts and Heart Containers."
     },
     {
       "type": "patchouli:text",

@@ -248,6 +248,8 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - O guia de campo explica como ver uma receita, onde achar pedra e pra que serve o entulho. Cada tamanho de entulho tem o seu nome.
 - Guia de campo: livro dentro do jogo com o básico para sobreviver, entregue pela primeira quest (#104).
 - O guia de campo já não diz que a fogueira não ferve água nem que a classe se escolhe numa tela ao entrar no mundo.
+- O guia de campo já não diz que você mantém todos os corações ao morrer: os de Heart Piece se perdem; os de Eternal Heart e Heart
+  Container ficam. A regra é a de sempre, só o texto estava errado.
 - O guia de campo ganhou três entradas: armas de fogo (teclas, acessórios, arma emperrada e conserto), defender a base e guardar as coisas.
 - Field Tablet: cada jogador começa com um, com o próximo objetivo, a história e a posição do grupo (#75).
 - Livro de quests com a tela do tablet, avanço do capítulo e legenda. O progresso não muda (#77).

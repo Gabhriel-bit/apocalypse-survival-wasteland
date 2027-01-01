@@ -9,7 +9,7 @@ function ieqUsa(p, L, id, n) { for (var i = 0; i < n; i++) { if (i == 0) p.setIt
 function ieqPalco(c) { intDia(c.server, 3, 6000); c.server.runCommandSilent('gamerule doMobSpawning false'); intPlataforma(c.server, IEQ.x, IEQ.y, IEQ.z, 16) }
 function ieqBot(c, nome) { var p = intBot(c.server, nome || IEQ.nome, IEQ.x, IEQ.y, IEQ.z + 8); c.level.getChunkSource().move(p); return p }
 function ieqCaidos(L, x, z, r) { var o = {}; intPerto(L, x, IEQ.y, z, r).filter(e => String(e.type) == 'minecraft:item').forEach(e => { var s = e.getItem(), k = String(s.getId()); o[k] = (o[k] || 0) + Number(s.getCount()); e.discard() }); return o }
-const IEQ_P = 'simple_hearts:heart_piece', IEQ_E = 'simple_hearts:eternal_heart', IEQ_R = 'simple_hearts:rotten_heart', IEQ_T = 'simple_hearts:rotten_heart_piece', IEQ_N = 'kubejs:nucleo_mutante'
+const IEQ_P = 'simple_hearts:heart_piece', IEQ_E = 'simple_hearts:eternal_heart', IEQ_C = 'simple_hearts:heart_container', IEQ_R = 'simple_hearts:rotten_heart', IEQ_T = 'simple_hearts:rotten_heart_piece', IEQ_N = 'kubejs:nucleo_mutante'
 
 intSuite('eq_coracoes', c => {
   var L = c.level
@@ -19,11 +19,12 @@ intSuite('eq_coracoes', c => {
       var p = c.v.p, b = c.v.b = Number(p.getMaxHealth())
       c.igual('de 8 Heart Piece sobram 3', ieqUsa(p, L, IEQ_P, 8), 3); c.igual('cinco corações a mais', ieqTem(p), '5/0/' + (b + 10))
       c.igual('de 3 Eternal Heart sobram 2', ieqUsa(p, L, IEQ_E, 3), 2); c.igual('e soma um só', ieqTem(p), '5/1/' + (b + 20))
+      c.igual('dois Heart Container entram', ieqUsa(p, L, IEQ_C, 2), 0); c.igual('e somam dois', ieqTem(p), '5/1/' + (b + 24))
       c.v.p = intRenasce(c.server, IEQ.nome)
     }],
     [10, () => {
-      var p = c.v.p; c.igual('ao morrer caem os cinco e fica o Eternal', ieqTem(p), '0/1/' + (c.v.b + 10))
-      c.igual('depois de morrer valem outra vez cinco', ieqUsa(p, L, IEQ_P, 7), 2); c.igual('e o Eternal segue sendo um', ieqUsa(p, L, IEQ_E, 1), 1); c.igual('total', ieqTem(p), '5/1/' + (c.v.b + 20)); intSai(c.server, IEQ.nome)
+      var p = c.v.p; c.igual('ao morrer caem os cinco; ficam o Eternal e os dois Container, como diz o guia', ieqTem(p), '0/1/' + (c.v.b + 14))
+      c.igual('depois de morrer valem outra vez cinco', ieqUsa(p, L, IEQ_P, 7), 2); c.igual('e o Eternal segue sendo um', ieqUsa(p, L, IEQ_E, 1), 1); c.igual('total', ieqTem(p), '5/1/' + (c.v.b + 24)); intSai(c.server, IEQ.nome)
     }]
   ]
 })

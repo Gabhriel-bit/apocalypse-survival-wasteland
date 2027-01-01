@@ -11,10 +11,10 @@ vm.runInNewContext(le('pack/kubejs/server_scripts/projetos.js'), { Item: { of: (
 const toml = le('pack/config/Mekanism/tools.toml').replace(/\r/g, ''), num = k => { const m = toml.match(new RegExp('^\\s*' + k + ' = (\\S+)$', 'm')); return m && Number(m[1]) }
 
 test('só as quatro peças de ósmio saem; o escudo fica', () => assert.deepEqual([...g.APOC_ARMADURAS_RETIRADAS], T.map(t => 'mekanismtools:osmium_' + t)))
-test('nenhum infectado nasce com ela, e os outros materiais continuam', () => {
+test('o Mekanism Tools não a dá a nenhum infectado, e os outros materiais continuam (a lista do Improved Mobs: torre_e_infectados.test.js)', () => {
   const bloco = m => toml.split('[tools.mobArmorSpawnRate.' + m + ']')[1].split('\n\t\t[')[0]
   for (const t of T) { assert.match(bloco('osmium'), new RegExp('\\b' + t + 'Chance = 0\\.0\\n')); assert.match(bloco('bronze'), new RegExp('\\b' + t + 'Chance = 1\\.0\\n')) }
-  assert.match(le('pack/config/improvedmobs/common.toml'), /"Should drop equipment" = false/)   // ainda a veste por aqui, mas não a solta
+  assert.match(le('pack/config/improvedmobs/common.toml'), /"Should drop equipment" = false/)
 })
 test('obsidiana refinada: 22 de armadura, 12 de resistência, e nenhuma peça passa da soma', () => {
   const p = ['Helmet', 'Chestplate', 'Legging', 'Boot'].map(t => num('refined_obsidian' + t + 'Armor'))
