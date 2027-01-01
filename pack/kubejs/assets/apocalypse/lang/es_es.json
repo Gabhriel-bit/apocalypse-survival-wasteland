@@ -29,6 +29,7 @@
   "apocalypse.avisos.first_flight": "Primer vuelo",
   "apocalypse.avisos.first_helicopter_flight": "Primer vuelo en helicóptero",
   "apocalypse.avisos.found_in_the_cleared_building": "Encontrado en el edificio limpio",
+  "apocalypse.avisos.heart_at_its_limit": "Este corazón ya no te da nada más. Límite: %1$s.",
   "apocalypse.avisos.horde": "HORDA-%1$s",
   "apocalypse.avisos.it_explodes_on_startup_and_breaks": "§cExplota al arrancar y rompe bloques. Lánzalo lejos de tu base.",
   "apocalypse.avisos.it_remembers_every_road_it_ever": "Recuerda cada camino que alguna vez siguió.",

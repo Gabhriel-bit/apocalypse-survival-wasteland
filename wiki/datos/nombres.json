@@ -7838,11 +7838,6 @@
    "es_es": "Hierbas curativas",
    "pt_br": "Ervas curativas"
   },
-  "legendarysurvivaloverhaul:heart_fragment": {
-   "en_us": "Crystal Heart Fragment",
-   "es_es": "Fragmento de corazón de cristal",
-   "pt_br": "Fragmento de coração de cristal"
-  },
   "legendarysurvivaloverhaul:large_canteen": {
    "en_us": "Large Canteen",
    "es_es": "Cantimplora grande",
@@ -8073,6 +8068,11 @@
    "es_es": "Cortadora hidráulica de rescate",
    "pt_br": "Cortador hidráulico de resgate"
   },
+  "mekanism:basic_chemical_tank": {
+   "en_us": "Basic Chemical Tank",
+   "es_es": "Tanque Químico Básico",
+   "pt_br": "Tanque Químico Básico"
+  },
   "mekanism:basic_control_circuit": {
    "en_us": "Basic Control Circuit",
    "es_es": "Circuito de Control Básico",
@@ -8258,6 +8258,11 @@
    "es_es": "Lingote de Osmio",
    "pt_br": "Barra de Ósmio"
   },
+  "mekanism:ingot_tin": {
+   "en_us": "Tin Ingot",
+   "es_es": "Lingote de Estaño",
+   "pt_br": "Barra de Estanho"
+  },
   "mekanism:jetpack": {
    "en_us": "Jetpack",
    "es_es": "Jetpack",
@@ -8302,6 +8307,11 @@
    "en_us": "Osmium Compressor",
    "es_es": "Compresor de Osmio",
    "pt_br": "Compressor de Ósmio"
+  },
+  "mekanism:pellet_polonium": {
+   "en_us": "Polonium Pellet",
+   "es_es": "Trozo de polonio",
+   "pt_br": "Pastilha de Polônio"
   },
   "mekanism:pressurized_reaction_chamber": {
    "en_us": "Pressurized Reaction Chamber",
@@ -11953,6 +11963,7 @@
   "forge:ingots/iron": "minecraft:iron_ingot",
   "forge:ingots/osmium": "mekanism:ingot_osmium",
   "forge:ingots/steel": "tfmg:steel_ingot",
+  "forge:ingots/tin": "mekanism:ingot_tin",
   "forge:ingots/zinc": "create:zinc_ingot",
   "forge:leather": "minecraft:leather",
   "forge:obsidian": "minecraft:obsidian",
