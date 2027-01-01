@@ -66194,7 +66194,7 @@ hash = "ac113ffe28065f0c35217f1d6eac79387e560be9dbaa33f54554b09599143e85"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/LICENCA-CMGPP.txt"
-hash = "ff4a92e7fbb84db104f25935ca272a60db82efac66212798b9e1b82017aa477d"
+hash = "1a75e9ad5b546ef39e92415f2fd177de9afa2ef3c3c2c352180875bfe93d0fd5"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/ambientsounds/basic/blockgroups/cidade_morta.json"
@@ -66211,6 +66211,14 @@ hash = "2572ee014bde8db4e93bdc592389bb7bb3ae4f954d930166ab0f8ec2dc9c55ae"
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/create/textures/item/brass_ingot.png"
 hash = "d8e8565dd25bb4f7eff65e45474240a25678a65e7557aea6f769069ce884cc52"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/create/textures/item/brass_nugget.png"
+hash = "60ef69572557d5c3ebae03a4e9ff82c940939e5617ec61e8e5ac093304913af1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/create/textures/item/brass_sheet.png"
+hash = "746160b9b9bfa2e971edc9ac2166950d0cff793d182835498f83012796982900"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/createbigcannons/models/item/worm.json"

@@ -1,4 +1,4 @@
-assets/create/textures/item/brass_ingot.png is a recolor of the one in CMG: Parade Protocol 2.0.2 (https://www.curseforge.com/minecraft/texture-packs/create-military-grade-parade-protocol).
+brass_ingot.png, brass_nugget.png and brass_sheet.png in assets/create/textures/item are recolors of the ones in CMG: Parade Protocol 2.0.2 (https://www.curseforge.com/minecraft/texture-packs/create-military-grade-parade-protocol).
 
 MIT License
 
