@@ -452,7 +452,7 @@
   "apocalypse.jei.the_dye_in_the_center_is": "The dye in the center is the color code of the ammo within its tier (see the item tooltip).",
   "apocalypse.jei.the_stones_become_sediment_in_the": "The stones become sediment in the crushing wheels; washed sediment (Bulk Washing) gives nuggets, dusts and crushed ore. The generators show up in the CobbleGen category of JEI.",
   "apocalypse.jei.with_the_terminal_in_your_inventory": "With the terminal in your inventory and in range of the Wireless Access Point, it refills the Ammo Boxes in your inventory with ammo from the ME network, every 2 s.",
-  "apocalypse.jei.without_upgrades_16_65_s_per": "Without upgrades: 16.65 s per batch at 100 FE/t (33,300 FE). The left tab holds up to 8 Speed Upgrades (faster, uses more power) and 8 Energy Upgrades (uses less power) from Mekanism.",
+  "apocalypse.jei.without_upgrades_16_65_s_per": "Without upgrades: 16.65 s per batch at 100 FE/t (33,300 FE). The slots under the output hold up to 8 Speed Upgrades (faster, uses more power) and 8 Energy Upgrades (uses less power) from Mekanism.",
   "apocalypse.jei.you_can_also_right_click_a": "You can also right-click a stack of ammo in your inventory with the box (from TaCZ itself), or use the TaCZ Ammo Storage.",
   "apocalypse.objetos.22_winchester_magnum": ".22 Winchester Magnum",
   "apocalypse.objetos.a_microphone_a_photocell_and_a": "§7A microphone, a photocell and a tube: it senses what zombies sense.",

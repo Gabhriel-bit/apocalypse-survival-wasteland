@@ -5258,15 +5258,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "70402ae6a7527582adf195206dcf13828a897a1c09395033d318efe756098407"
+hash = "30754c113c6c6feac785bc94e087448d6595932eb2bc8f02b33e0173f14130ec"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "2f988d87ad12fc18246658126b8ce87c57c1d44625c305de6d5dfc0bf1070da1"
+hash = "de5e3cdb92132691a9cf65a3752e549cc0b96dbcea4e2d16ead7ea93a7c786d0"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "3db58469559b9eb1e6584b1bfcf868de470ad3d428d32460490d35692bd8167d"
+hash = "128225c5845d6074f9a3ca02f585571fbf5f5350984eda51405f1141cb0af375"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"

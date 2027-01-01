@@ -452,7 +452,7 @@
   "apocalypse.jei.the_dye_in_the_center_is": "El tinte del centro es el código de color de la munición dentro de su nivel (mira la descripción del objeto).",
   "apocalypse.jei.the_stones_become_sediment_in_the": "Las piedras se vuelven sedimento en las ruedas trituradoras; el sedimento lavado (lavado a granel) da pepitas, polvos y mineral triturado. Los generadores aparecen en la categoría CobbleGen de JEI.",
   "apocalypse.jei.with_the_terminal_in_your_inventory": "Con la terminal en tu inventario y dentro del alcance del punto de acceso inalámbrico, llena las Ammo Boxes de tu inventario con munición de la red ME, cada 2 s.",
-  "apocalypse.jei.without_upgrades_16_65_s_per": "Sin mejoras: 16.65 s por tanda a 100 FE/t (33.300 FE). La pestaña izquierda acepta hasta 8 mejoras de velocidad (más rápido, gasta más energía) y 8 mejoras de energía (gasta menos energía) de Mekanism.",
+  "apocalypse.jei.without_upgrades_16_65_s_per": "Sin mejoras: 16.65 s por tanda a 100 FE/t (33.300 FE). Los espacios debajo de la salida aceptan hasta 8 mejoras de velocidad (más rápido, gasta más energía) y 8 mejoras de energía (gasta menos energía) de Mekanism.",
   "apocalypse.jei.you_can_also_right_click_a": "También puedes hacer clic derecho con la caja sobre una pila de munición de tu inventario (es del propio TaCZ), o usar el Ammo Storage de TaCZ.",
   "apocalypse.objetos.22_winchester_magnum": ".22 Winchester Magnum",
   "apocalypse.objetos.a_microphone_a_photocell_and_a": "§7Un micrófono, una fotocelda y un tubo: siente lo que sienten los zombis.",
