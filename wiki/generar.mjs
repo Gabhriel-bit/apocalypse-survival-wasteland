@@ -148,7 +148,7 @@ ${interno && lf.length ? `<details><summary>${u('ui.fuentes')}</summary><ul>${lf
             b = `<details class="duda" id="${id}"><summary>${p}</summary>${r}</details>`
           } else if (tipo === 'img') {
             if (pag.id === 'inicio' && arg === 'portada') continue
-            const f = arg + '.jpg'; const puntos = []; while (ls[n + 1]?.tipo.startsWith('punto:')) puntos.push(ls[++n])
+            const f = fotos[`${arg}.${CARPETAS[i]}.jpg`] ? `${arg}.${CARPETAS[i]}.jpg` : arg + '.jpg'; const puntos = []; while (ls[n + 1]?.tipo.startsWith('punto:')) puntos.push(ls[++n])
             const alt = plano(l[i], i, datos)
             b = `<figure class="${arg.startsWith('mob/') ? 'mob' : 'ancha'}"><div class="marco">${img(f, alt, ' loading="lazy"')}${puntos.map((p, k) => { const [x, y] = p.tipo.slice(6).split(','); return `<span class="punto" style="left:${x}%;top:${y}%" aria-hidden="true">${k + 1}</span>` }).join('')}</div><figcaption>${esc(alt)}. <small>${u(fotos[f]?.clase === 'arte' ? 'ui.arte' : 'ui.captura')}</small></figcaption>${puntos.length ? `<ol class="leyenda">${puntos.map(p => `<li>${texto(p)}</li>`).join('')}</ol>` : ''}</figure>`
           } else if (tipo === 'datos') {

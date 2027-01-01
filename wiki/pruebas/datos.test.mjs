@@ -10,7 +10,7 @@ import { CARPETA, MINECRAFT } from '../extraer/jars.mjs'
 import { valores } from '../extraer/valores.mjs'
 import { leeDatos, leeTextos } from '../textos.mjs'
 import { ESTACION, TABLAS } from '../tablas.mjs'
-import { PAGINAS } from '../paginas.mjs'
+import { PAGINAS, AGREGA } from '../paginas.mjs'
 
 const d = dePack(); const g = leeDatos(); const crudo = (...f) => fs.readFileSync(path.join(PACK, ...f), 'utf8')
 // De dónde nace una criatura, leído por otro camino que el extractor, sobre el texto de los archivos: tablas de la horda, apariciones de noche, edificios infestados y en qué se convierte quien muere infectado.
@@ -177,12 +177,37 @@ test('la ficha y la lista muestran el día, el lugar y la horda en los tres idio
 test('toda criatura de la wiki tiene retrato', () => {
   assert.deepEqual(Object.keys(g.criaturas.mobs).filter(id => !fs.existsSync(path.join(WIKI, 'img/mob', id.replace(':', '_') + '.jpg'))), [])
 })
+test('torre: cuánto se inclina, leído del guion, y los textos que dicen derecho hacia abajo', () => {
+  const s = crudo('kubejs/startup_scripts/torre_monitoramento.js'); const n = k => Number(new RegExp(`^ *${k}: (-?\\d+),`, 'm').exec(s)[1]); const p = /PERTO: \{ RAIO: (\d+), PITCH_MIN: (-?\d+)/.exec(s)
+  const t = g.reglas.torre; assert.deepEqual([t.arriba, t.abajo, t.cerca, t.arriba_cerca], [-n('PITCH_MIN'), n('PITCH_MAX'), Number(p[1]), -Number(p[2])])
+  // La página dice "derecho" en vez de dar el número: si deja de ser 90, hay que escribirla de nuevo.
+  assert.deepEqual([t.abajo, t.arriba_cerca], [90, 90]); const l = leeTextos({ crudo: true }).armas.find(x => x.clave === 'wiki.armas.torre.apunta')
+  for (const [i, r] of [['en_us', /straight down/], ['es_es', /derecho hacia abajo/], ['pt_br', /reto pra baixo/]]) assert.match(l[i], r)
+})
+test('una sección que agrega el sitio va al final de otra: nunca se queda con los puntos de la de arriba', () => {
+  const T = leeTextos({ crudo: true }); let vistas = 0
+  for (const [p, xs] of Object.entries(AGREGA)) for (const [tras, ...nuevas] of xs) {
+    if (!nuevas.some(x => x[0] === 'h2')) continue
+    let n = T[p].findIndex(l => l.clave === `wiki.${p}.${tras}`); assert.ok(n >= 0, p + ' ' + tras); vistas++
+    if (/^(lista|paso)$/.test(T[p][n].tipo)) while (T[p][n + 1]?.tipo === T[p][n].tipo) n++ // el generador la pone después de la lista entera
+    assert.ok(!T[p][n + 1] || T[p][n + 1].tipo === 'h2', `${p}: ${T[p][n + 1]?.clave} queda debajo de la sección agregada`)
+  }
+  assert.ok(vistas >= 3)
+})
+test('Round Assembler: el visor y los nombres de la pantalla son los del juego, y hay una captura por idioma', () => {
+  const l = leeTextos({ crudo: true }).armas; const de = k => l.find(x => x.clave === 'wiki.armas.maquina.' + k)
+  for (const [i, c] of [['en_us', 'en'], ['es_es', 'es'], ['pt_br', 'pt']]) {
+    const j = JSON.parse(crudo(`kubejs/assets/kubejs/lang/${i}.json`)); const k = x => j['gui.kubejs.ammo_matrix.' + x]
+    for (const [f, e] of [['espera', 'state.idle'], ['sin_energia', 'state.no_power'], ['llena', 'state.output_full'], ['p1', 'recipe'], ['p5', 'output']]) assert.ok(de(f)[i].startsWith(`**${k(e)}.**`), `${i} ${f}: ${k(e)}`)
+    assert.ok(de('p6')[i].startsWith(`**${k('upgrades')}:**`), i); assert.ok(fs.existsSync(path.join(WIKI, `img/round-assembler-pantalla.${c}.jpg`)))
+  }
+})
 test('nada de licencia cerrada en las imágenes ni correos en los datos: el repositorio es público', () => {
   const abierta = /\bMIT\b|GPL|GNU|Apache|MPL|\bCC0\b|Unlicense|BSD/i; const lic = Object.fromEntries(g.mods.mods.map(m => [m.id, m.licencia])); const dir = path.join(WIKI, 'img')
   // De un mod cerrado solo entra la criatura que dibuja el mod propio: su modelo y su textura son del proyecto.
   const propias = new Set([...fs.readFileSync(path.join(RAIZ, 'mods-propios/infectados/src/main/java/apocalypse/infectados/Tipos.java'), 'utf8').matchAll(/\b(?:pon|como)\("([a-z]+:[a-z_]+)"/g)].map(m => m[1].replace(':', '_') + '.jpg')); assert.ok(propias.size > 15)
   const malas = fs.readdirSync(path.join(dir, 'mob')).filter(f => !f.startsWith('minecraft_') && !propias.has(f) && !abierta.test(lic[f.split('_')[0]] ?? '')); assert.deepEqual(malas, [])
   // Una imagen nueva que no sea de una criatura se revisa a mano y se agrega acá.
-  assert.deepEqual(fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/.test(f)).sort(), ['ciudad.jpg', 'portada.jpg'])
+  assert.deepEqual(fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/.test(f)).sort(), ['ciudad.jpg', 'portada.jpg', ...['en', 'es', 'pt'].map(c => `round-assembler-pantalla.${c}.jpg`), 'round-assembler.jpg'])
   for (const f of fs.readdirSync(path.join(WIKI, 'datos'))) assert.ok(!/[\w.+-]+@[\w-]+\.\w/.test(fs.readFileSync(path.join(WIKI, 'datos', f), 'utf8')), 'correo en ' + f)
 })

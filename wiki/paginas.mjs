@@ -51,7 +51,7 @@ export const AGREGA = {
   'mob-zombi-comun': [['crece.p', ['datos:dificultad_por_dia', 't.tit_dificultad']], ['resumen.sol', ['datos:mob_base', 't.tit_base'], ['datos:mob_en_horda', 't.tit_en_horda']]],
   'mapa-y-lugares': [['bajada', ['img:ciudad', 'ui.foto_ciudad']]],
   'armaduras-y-escudos': [['escudo.p', ['datos:escudos', 't.tit_escudos']], ['extra.mochila', ['h2', 't.tit_armaduras'], ['datos:armaduras']]],
-  armas: [['torre.p', ['h2', 't.tit_mano'], ['datos:armas_de_mano']]],
+  armas: [['torre.aviso', ['h2', 't.tit_mano'], ['datos:armas_de_mano']]],
   'comida-y-agua': [['tabla', ['h2', 't.tit_comidas'], ['datos:comidas']]],
   'primeros-10-minutos': [
     ['antes.escucha', ['datos:misiones_dia_cero', 't.tit_dia_cero']],

@@ -17,7 +17,11 @@
  "torre": {
   "armas": 4,
   "alcance": 16,
-  "alcance_maximo": 40
+  "alcance_maximo": 40,
+  "arriba": 60,
+  "abajo": 90,
+  "cerca": 5,
+  "arriba_cerca": 90
  },
  "plano": {
   "edificio": 0.3,
