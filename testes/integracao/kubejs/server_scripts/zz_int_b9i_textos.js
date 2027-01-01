@@ -21,14 +21,14 @@ intSuite('textos', c => {
     [20, () => {
       if (!(PS.vivos.toby && PS.vivos.odell && CU.y.toby && CU.y.odell) && ++v.w < 120) { c.i--; return }
       c.ok('Toby e Odell estão no mundo', !!(PS.vivos.toby && PS.vivos.odell)); if (!PS.vivos.toby || !PS.vivos.odell) return
-      var t = CU.y.toby, o = CU.y.odell, e = PS.vivos.toby.e, q = PS.vivos.odell.e, x = global.MENTE.charlas.filter(k => k.id == 'count')[0]
+      var t = CU.y.toby, o = CU.y.odell, x = global.MENTE.charlas.filter(k => k.id == 'count')[0]
       v.ouve = {}; N.forEach(n => { v.ouve[n] = [] }); v.frases = x.t.map(cuClave)
       v.hw = hwManda; hwManda = (p, d) => { if (d.a == 'dice' && v.ouve[String(p.username)]) JSON.parse(String(d.l)).forEach(k => { if (v.frases.indexOf(k) >= 0) v.ouve[String(p.username)].push(k) }); return v.hw(p, d) }
-      // os dois à vista um do outro, e os jogadores ao lado, como quem acaba de descer do ônibus
-      q.setPos(Number(e.x) + 2, Number(e.y), Number(e.z)); N.forEach((n, i) => { chega(INT.bots[n], Math.floor(e.x) + i, Number(e.y), Math.floor(e.z) + 2) })
-      CU.charlas = CU.charlas.filter(k => { if (k.a !== t && k.b !== t && k.a !== o && k.b !== o) return true; cuFinCharla(k); return false }); [t, o].forEach(y => { if (y.plan) global.MENTE.suelta(y, W); y.habla = W.t + x.t.length * 76 + 20 }); CU.charlas.push({ c: x, i: 0, n: CU.n, a: t, b: o }); v.w = 0
+      // cada um fica no seu lugar: levado para longe dele, volta andando. Os lugares ficam a 26 blocos e uma frase se ouve até 12: os jogadores vão para o lado de quem vai falar
+      v.lado = () => { var f = v.x.c.t[v.x.i], a; [t, o].forEach(y => { y.habla = CU.T + 400 }); a = f && PS.vivos[f.indexOf('_odell_') > 0 ? 'odell' : 'toby']; if (a) N.forEach((n, i) => { chega(INT.bots[n], Math.floor(a.e.x) + i, Number(a.e.y), Math.floor(a.e.z) + 2) }) }
+      CU.charlas = CU.charlas.filter(k => { if (k.a !== t && k.b !== t && k.a !== o && k.b !== o) return true; cuFinCharla(k); return false }); [t, o].forEach(y => { if (y.plan) { cuPon(S, CU.T); global.MENTE.suelta(y, W) } }); v.x = { c: x, i: 0, n: CU.n + 20, a: t, b: o }; v.lado(); CU.charlas.push(v.x); v.w = 0
     }],
-    [20, () => { if (v.ouve && N.some(n => v.ouve[n].length < v.frases.length) && ++v.w < 60) { N.forEach((n, i) => { var a = PS.vivos.toby && PS.vivos.toby.e, b = PS.vivos.odell && PS.vivos.odell.e; if (a && b) chega(INT.bots[n], Math.floor((Number(a.x) + Number(b.x)) / 2) + i, Number(a.y), Math.floor((Number(a.z) + Number(b.z)) / 2) + 1) }); c.i-- } }],
+    [20, () => { if (v.ouve && N.some(n => v.ouve[n].length < v.frases.length) && ++v.w < 60) { v.lado(); c.i-- } }],
     [20, () => { if (!v.ouve) return; hwManda = v.hw; console.info('[PAR] conversa: ' + ['toby', 'odell'].map(k => { var y = CU.y[k]; return k + ' ' + [y.x, y.y, y.z].map(q => Number(q).toFixed(1)).join(' ') + (y.alerta ? ' assustado' : '') + (y.plan ? ' ' + y.plan.a.id : '') }).join(', ')); N.forEach(n => c.igual(n + ' recebe as quatro frases, uma vez e em ordem', v.ouve[n].join(' '), v.frases.join(' '))) }]
   ]
   // um dia inteiro aos saltos, como quem adianta o tempo por comando

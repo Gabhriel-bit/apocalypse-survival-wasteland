@@ -33874,7 +33874,7 @@ hash = "a4661725542b38688487ed078cf7277e12430ff325c6cbaa3afa0265fb8e8bc9"
 
 [[files]]
 file = "kubejs/client_scripts/historia_cliente.js"
-hash = "7fb40381b19603ea718b6eecf6c5cc3754247b2e9a50453c0e66aabe19ae81e0"
+hash = "c67468656f543760f5f99487e1c6c536be68ee8c6924047d2789ddfb9cdb0eb9"
 
 [[files]]
 file = "kubejs/client_scripts/hud_dias_cliente.js"
@@ -65202,7 +65202,7 @@ hash = "6621ca1910b0ce11ddde5307ceb895e89f874504958db94d328e807ddb398317"
 
 [[files]]
 file = "kubejs/startup_scripts/mochila_apoc.js"
-hash = "f0d0a2b18f50c0a02fd6513c57d4955a00d0a3baf920822f4c282ae171579e8c"
+hash = "082f2e94570288989571802c75c4b796e1538196907206e83f805022b07de9c7"
 
 [[files]]
 file = "kubejs/startup_scripts/moveis_medida.js"
