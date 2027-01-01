@@ -137,7 +137,8 @@ describe('geometria', () => {
   })
   test('tmsNoSetor respeita o limite vertical', () => {
     assert.equal(s.tmsNoSetor(2, [0, 35]), true)
-    assert.equal(s.tmsNoSetor(2, [0, 36]), false)
+    assert.equal(s.tmsNoSetor(2, [0, 90]), true)       // para baixo não há limite
+    assert.equal(s.tmsNoSetor(2, [61, 50]), false)     // mas os 120 graus da face valem
     assert.equal(s.tmsNoSetor(2, [0, -61]), false)
     assert.equal(s.tmsNoSetor(0, [-150, 0]), true)
     assert.equal(s.tmsNoSetor(0, [100, 0]), false)
@@ -149,11 +150,22 @@ describe('geometria', () => {
       const e = new Zumbi('minecraft:zombie', C[0] + dx, 64 + dy, C[1] + dz)
       return [0, 1, 2, 3].filter(i => s.tmsNoSetor(i, s.tmsAngulos(s.tmsPivo(m, i), s.tmsPontoAlvo(e)), s.tmsDoCentro(m, e), preso))
     }
-    test('5 blocos exatos é dentro; passou disso, 60 para cima e 35 para baixo', () => {
-      ;[12, -10].forEach(dy => {
-        assert.deepEqual([faces(5, dy, 0), faces(3, dy, 4).length > 0, faces(5.01, dy, 0), faces(7, dy, 0)], [[1], true, [], []], 'altura ' + dy)
-      })
-      assert.deepEqual([faces(7, 8, 0), faces(7, -4, 0)], [[1], [1]])      // dentro dos 60 e dos 35 segue como era
+    test('para cima, 5 blocos exatos é dentro; passou disso, 60 graus', () => {
+      assert.deepEqual([faces(5, 12, 0), faces(3, 12, 4).length > 0, faces(5.01, 12, 0), faces(7, 12, 0), faces(7, 8, 0)], [[1], true, [], [], [1]])
+    })
+    test('para baixo, todo o chão em volta tem face, do pé da torre até 40 blocos, e as diagonais têm duas', () => {
+      for (const dy of [-3, -5, -10, -15, -30]) for (let d = 0; d <= 40; d += 0.5) for (let g = 0; g < 360; g += 5) {
+        const f = faces(d * Math.cos(g * Math.PI / 180), dy, d * Math.sin(g * Math.PI / 180))
+        if (dy < -4 || d > 2) assert.ok(f.length > 0, [d, g, dy].join(' '))
+        if (g % 90 === 45 && d >= 5) assert.equal(f.length, 2, [d, g, dy].join(' '))
+      }
+      assert.deepEqual([faces(7, -10, 0), faces(0, -10, 13), faces(-20, -15, 0)], [[1], [2], [3]])
+    })
+    test('alvo travado que vai e volta nos 35 graus, na beira do setor da face, não é solto', () => {
+      const g = 58 * Math.PI / 180, x = 4.5 * Math.cos(g), z = 4.5 * Math.sin(g), tem = (dy, preso) => faces(x, dy, z, preso).includes(1)
+      assert.deepEqual([tem(-4, false), tem(-3.3, false)], [true, false])      // trava com 37 graus; com 31 ela não o pegaria
+      for (let dy = -4; dy <= -3.3; dy += 0.05) assert.ok(tem(dy, true), 'soltou a ' + dy)
+      assert.equal(tem(-2, true), false)
     })
     test('o alvo já travado sai da regra só a 5,5', () => {
       assert.deepEqual([faces(5.4, 12, 0, true), faces(5.6, 12, 0, true)], [[1], []])

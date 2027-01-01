@@ -72,7 +72,7 @@ function tmsRt(m) {
       rt.faces[i] = { estado: TMS_E.SEM_ARMA, alvo: null, yaw: TMS.FACES[i].yaw, pitch: 0, recargaAte: 0,
         prontoEm: 0, ultimoTiro: -100, boltAte: 0, seguraAte: 0, segura: true, reserva: 0, info: null, fp: null,
         mods: null, sujo: false, obstruida: false, resultado: '', bloqueado: 0, destravaAte: 0, esperaAte: 0,
-        danoVisto: -1 }
+        danoVisto: -1, pula: 0 }
     }
     TMS_RT[k] = rt
   }
@@ -543,9 +543,10 @@ function tmsAngulos(origem, ponto) {
   return [yaw, pitch]
 }
 
-// Inclinação fora do limite normal: só vale para alvo perto da torre (TORRE.PERTO)
-function tmsInclinado(pitch) {
-  return pitch < TMS.PITCH_MIN || pitch > TMS.PITCH_MAX
+// Arma muito inclinada: mais de 60° para cima (só para alvo perto da torre, TORRE.PERTO) ou de 35° para baixo.
+// folga: graus a menos que já contam
+function tmsInclinado(pitch, folga) {
+  return pitch < TMS.PITCH_MIN + (folga || 0) || pitch > TMS.BAIXO - (folga || 0)
 }
 
 // Distância na horizontal e lado do alvo, medidos do centro da torre
@@ -556,13 +557,13 @@ function tmsDoCentro(m, e) {
   return { d: Math.sqrt(dx * dx + dz * dz), yaw: -Math.atan2(dx, dz) * 180 / TORRE_PI }
 }
 
-// centro: o que tmsDoCentro devolve; sem ele valem só os limites normais. preso: o alvo já travado tem a folga
+// centro: o que tmsDoCentro devolve; sem ele a regra de perto não vale. preso: o alvo já travado tem a folga
 function tmsNoSetor(i, ang, centro, preso) {
   var face = TMS.FACES[i].yaw
-  if (!tmsInclinado(ang[1])) return Math.abs(tmsWrap(ang[0] - face)) <= TMS.ARCO
+  if (ang[1] >= TMS.PITCH_MIN && Math.abs(tmsWrap(ang[0] - face)) <= TMS.ARCO) return true      // para baixo não há limite
   var P = TMS.PERTO
   var folga = (preso ? P.FOLGA : 0) + 1e-6      // exatamente 5 (e 1) conta como dentro
-  if (!centro || centro.d > P.RAIO + folga || ang[1] < P.PITCH_MIN || ang[1] > P.PITCH_MAX) return false
+  if (!centro || centro.d > P.RAIO + folga || !tmsInclinado(ang[1], preso ? P.GRAUS : 0)) return false
   // o lado é medido do centro, não do pivô: assim as 4 faces juntas dão a volta toda, mesmo colado na torre
   return centro.d <= P.TOPO + folga || Math.abs(tmsWrap(centro.yaw - face)) <= TMS.ARCO
 }
@@ -574,7 +575,7 @@ function tmsMira(f, piv, ponto) {
   var dx = tmsV(ponto, 'x') - tmsV(piv, 'x')
   var dz = tmsV(ponto, 'z') - tmsV(piv, 'z')
   if (dx * dx + dz * dz >= TMS.PERTO.PRUMO * TMS.PERTO.PRUMO) return ang
-  return [f.yaw, ang[1] < 0 ? TMS.PERTO.PITCH_MIN : TMS.PERTO.PITCH_MAX]
+  return [f.yaw, ang[1] < 0 ? TMS.PERTO.PITCH_MIN : TMS.PITCH_MAX]
 }
 
 // Face obstruída: qualquer bloco com colisão encostado naquela lateral (inclusive cabo)
@@ -651,10 +652,14 @@ function tmsEscolhe(m, rt, i, fp, cfg) {
     if (tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(c.e)), tmsDoCentro(m, c.e), false)) setor.push({ e: c.e, nota: tmsNota(c.e, prio, c.d2) })
   })
   setor.sort((a, b) => b.nota - a.nota)
-  for (var k = 0; k < setor.length && k < TMS.RAYCASTS; k++) {
+  // nenhum dos primeiros serve (uma horda escondida embaixo do teto em que a torre está): a varredura seguinte olha os outros
+  var pula = f.pula < setor.length ? f.pula : 0
+  f.pula = 0
+  for (var k = pula; k < setor.length && k < pula + TMS.RAYCASTS; k++) {
     // visível e sem ninguém protegido no caminho (senão a torre travaria mirando num zumbi atrás de um aldeão)
     if (tmsVisivel(m, fp, piv, setor[k].e) && tmsLinhaSegura(m, fp, piv, setor[k].e)) return setor[k].e
   }
+  f.pula = pula + TMS.RAYCASTS
   return null
 }
 

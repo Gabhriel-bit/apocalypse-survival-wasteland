@@ -23,8 +23,8 @@ This guide uses the English texts.
 
 **Monitoring Tower.** Defends your base on its own against zombies and mutants. Put up to **4 TaCZ guns** in it
 (one per face: **N, E, S, W**), ammo for those guns in the **Ammo** slots and power (**FE**) from the top or the
-bottom. Each face covers 120° horizontally, so neighbor faces overlap and both fire on the diagonals. Guns tilt 60° up and
-35° down, and all the way up or down (90°) for mobs within 5 blocks of the tower horizontally; a block
+bottom. Each face covers 120° horizontally, so neighbor faces overlap and both fire on the diagonals. Guns tilt up to
+90° down at any distance, and 60° up, or 90° up for mobs within 5 blocks of the tower horizontally; a block
 placed against a face obstructs it, and the tower never shoots through blocks. It never aims at players, pets or animals. Only the owner (whoever placed it) and their
 FTB team can open or break it.
 
@@ -59,22 +59,34 @@ and airdrops; it is not consumed by the recipe.
 
 ## Como funciona
 
-- **Faces e setor.** Cada face cobre ±60° na horizontal (`TORRE.ARCO`), de 60° para cima a 35° para baixo, a
+- **Faces e setor.** Cada face cobre ±60° na horizontal (`TORRE.ARCO`), de 60° para cima a 90° para baixo, a
   partir do pivô do suporte. Alvo a até 5 blocos do centro na horizontal tem regra própria: ver *Perto da torre*. Os setores vizinhos se sobrepõem em 30°: a diagonal exata entre duas faces é coberta
   pelas duas. Com ±45° ela ficava de fora (ponto cego do teste-2): o pivô fica 0,56 bloco fora do centro, então um
   mob na diagonal do bloco está a mais de 45° das duas faces. O bloco do canto (diagonal) não obstrui face nenhuma;
   ele só tira a linha de visão do que estiver atrás dele. O suporte gira 180°/s; a face só atira com a mira a até 3° do alvo.
-- **Perto da torre** (`TORRE.PERTO`, 26.12.8.0). Alvo a até 5 blocos do centro na horizontal, 5 inclusive: a arma inclina até
-  90° para cima e 90° para baixo. O alvo já travado só sai dessa regra a 5,5 blocos, para quem anda na linha não travar e
-  soltar. Além dos limites normais o lado do alvo é medido do centro do bloco, não do pivô, e a até 1 bloco do centro
-  qualquer face com arma o pega. Alvo a menos de 0,15 bloco da vertical da arma: ela aponta reto e não gira.
-  - **Linha de visão:** a mesma. Fora dos limites normais conta só a linha até o peito, que é onde a bala vai.
+- **Perto da torre** (`TORRE.PERTO`, 26.12.8.0). Alvo a até 5 blocos do centro na horizontal, 5 inclusive: a arma inclina
+  até 90° também para cima. Com mais de 60° para cima ou de 35° para baixo, o lado do alvo é medido do centro do bloco, não do
+  pivô, e a até 1 bloco do centro qualquer face com arma o pega. O alvo já travado só sai dessa regra a 5,5 blocos, ou 5° aquém
+  dessas inclinações, para quem anda em cima da linha não travar e soltar. Alvo a menos de 0,15 bloco da vertical da arma: ela
+  aponta reto e não gira.
+- **Torre no alto** (26.12.8.0). Para baixo a inclinação vai até 90° em qualquer distância, com o lado do alvo medido do pivô, como no
+  mesmo nível. Não sobra faixa sem tiro no chão: o limite passa a ser só o alcance. Zumbi no chão, em blocos do centro:
+
+  | Base da torre | Sem Range | Range I | Range II | Range III |
+  |---|---|---|---|---|
+  | a 5 blocos do chão | 15,0 | 23,4 | 31,5 | 39,6 |
+  | a 10 | 12,1 | 21,6 | 30,2 | 38,6 |
+  | a 15 | 4,0 | 18,3 | 28,0 | 36,9 |
+  | a 20 | não alcança | 12,5 | 24,6 | 34,3 |
+
+  - **Linha de visão (`TORRE.BAIXO`):** com mais de 35° para baixo ou de 60° para cima conta só a linha até o peito, que é onde a bala
+    vai. Com menos, vale peito ou olhos, como sempre foi.
   - **O que a própria torre tapa:** mob bem em cima do centro com os pés a menos de 3,8 blocos da base da torre, e o mesmo para
     baixo sem coluna (pés a menos de 5,2 abaixo). Uma base larga embaixo da torre também tapa o pé dela:
     no teto de uma sala de 7 x 7, no meio ou num poste de três blocos, ela não vê quem está encostado na parede; na borda do teto,
     acerta quem está logo abaixo dela.
-  - **Faixa sem cobertura com a torre no alto**, para zumbi no chão em frente a uma face: de 5 blocos até 6,7 (base da torre a 5
-    blocos do chão), 13,9 (10 blocos) e 21,0 (15 blocos). Ali valem os 35° para baixo.
+    Direto no meio desse teto, a 4 blocos do chão, a borda só deixa ver o peito de quem está a mais de 20 blocos; no poste de três, a
+    mais de 6 (contas, para zumbi em frente a uma face).
 - **Face obstruída.** Bloco com colisão encostado na lateral (inclusive cabo, cano, vidro) desliga a face:
   não detecta nem atira ("Obstructed", LED vermelho). Energia e itens entram **só por cima e por baixo**.
 - **Linha de visão.** Raycast de bloco (colisão) do pivô até o peito e até os olhos do alvo; vidro e folhas
@@ -82,7 +94,8 @@ and airdrops; it is not consumed by the recipe.
   depois de 2 s sem linha de fogo ela troca de alvo.
 - **Alvos.** Só `Enemy` (hostil). Nunca: jogador, mob com dono (lobo, gato...), aldeão, passivo, mob com nome
   (opcional na GUI). Filtro na GUI: zumbis, mutantes, outros hostis, com nome.
-- **Varredura** a cada 10 ticks (fase diferente por torre) e até 8 raycasts por face; o alvo travado é revalidado a
+- **Varredura** a cada 10 ticks (fase diferente por torre) e até 8 raycasts por face, do alvo de maior prioridade para o de menor; se nenhum dos 8
+  está à vista, a varredura seguinte olha os 8 seguintes (uma horda embaixo do teto não esconde os outros). O alvo travado é revalidado a
   cada 5 ticks. Torre ociosa (sem alvo, sem recarga, armas em repouso) não faz nada fora da varredura.
 - **Disparo de verdade do TaCZ.** Cada face tem um `FakePlayer` ("[Torre]", nome interno, não aparece) que segura a **mesma pilha** do slot.
   A torre o posiciona na boca do cano, aponta e chama `IGunOperator.shoot`: a bala é a da arma (dano, dispersão
@@ -247,12 +260,24 @@ Roteiro em `tools/teste_server/kubejs/server_scripts/zz_teste_torre.js` (fora do
 - **Não testado em jogo:** migrar uma torre do teste-2 com 9 slots de munição (o código move os slots 4 a 8 para os
   grupos ou derruba em cima da torre, mas o mundo de teste não tinha uma torre antiga).
 
-### Teste 4 (inclinação até 90° perto da torre; servidor dedicado, 01/01/2027)
+### Teste 4 (inclinação até 90°; servidor dedicado, 01/01/2027)
 
-Suíte `torre_angulo` (`testes/integracao/kubejs/server_scripts/zz_int_87f_torre_angulo.js`), 26 de 26, uma Glock por face, 10 s por
-caso: acertou zumbis em cima e embaixo, no centro, a 1 e a 4 blocos (35 acertos em 35 tiros com uma face); a 7 blocos na
-horizontal, a 63° para cima e a 49° para baixo, nenhum tiro, e os mesmos zumbis a 5 exatos foram acertados; com pedra no
-caminho vertical, nenhum tiro. Alvo indo e voltando entre 4,75 e 5,35 blocos: não foi solto. O desenho da arma a 90° no cliente não foi visto em jogo.
+Suíte `torre_angulo` (`testes/integracao/kubejs/server_scripts/zz_int_87f_torre_angulo.js`), 53 de 53, uma Glock por face, 10 s por
+caso, zumbis com 1000 de vida. Tiros e acertos:
+
+| Caso | Tiros | Acertos |
+|---|---|---|
+| coluna de 10, em frente, a 6 / 9 / 13 blocos (13 com Range I: já passa dos 16) | 33 / 32 / 34 | 33 / 32 / 34 |
+| coluna de 10, na diagonal, a 6 / 9 / 13 blocos (a 13, só uma face armada) | 68 / 70 / 32 | 68 / 68 / 32 |
+| coluna de 15, Range III, a 12 / 20 blocos | 32 / 35 | 31 / 35 |
+| a 7 blocos, 49° para baixo | 32 | 32 |
+| a 7 blocos, 63° para cima | 0 | 0 |
+| em cima e embaixo, no centro e a 4 blocos | 306 | 306 |
+| pedra ou vaca no caminho, torre no alto, zumbi a 9 blocos | 0 | 0 |
+| anda do pé da coluna até 15 blocos e volta, a 2,4 blocos/s | 38 | 37 |
+
+O alvo que anda até 15 blocos, o que vai e volta nos 5 blocos e o que vai e volta nos 35° na beira do setor não foram soltos nenhuma vez.
+Retirada a pedra ou a vaca, ela passa a acertar. O desenho da arma a 90° no cliente não foi visto em jogo.
 
 ### Achados do teste (Rhino/KubeJS deste pack)
 
