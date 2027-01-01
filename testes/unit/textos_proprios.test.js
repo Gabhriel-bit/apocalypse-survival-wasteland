@@ -22,8 +22,8 @@ const IGUAIS = new Set([
   // pessoas, lugares e indicativos da história; placas pintadas no cenário
   'LARKIN RELAY', 'HARROW BASIN', '1st Cordon', '2nd Cordon', 'Ashe & Son', 'Tamarack Field', 'C Block', 'Camp Ellery', 'Dennis Ashe', 'Carol Dunn', 'Neil Osborne', 'Paul Dunn', 'Pearl, Duchess, Gravy', 'The Seventh Night', 'THE SEVENTH NIGHT',
   '- ODELL', 'DOYLE', 'PINE', 'LABORATORY', 'ZERO', '10:00 VANCE', 'KOVALIK', '- LUND', 'SITE BELOW', 'BASIN GARRISON', 'BASIN RADIO', 'LARKIN', 'C BLOCK', 'WEEMS', 'BASIN STONE', 'BIRCH', 'HOLLOW', 'MEDEVAC 2', 'TAMARACK FIELD', 'HANGAR 1', 'HANGAR 2', 'CINDER GAP',
-  'The Second Shift', 'Medevac 2', 'Highfield', 'Site Below', '- D. Boyle, C Block', 'SGT. AMOS TILLERY'])
-const podeIgual = t => IGUAIS.has(t) || /^Round Assembler Recipe: /.test(t)
+  'Bronze', 'The Second Shift', 'Medevac 2', 'Highfield', 'Site Below', '- D. Boyle, C Block', 'SGT. AMOS TILLERY'])
+const podeIgual = t => IGUAIS.has(t) || /^Casing Set: /.test(t)
 // objetos que o jogador não vê como objeto: ícones da tela do Ammo Refill e peças do modelo da torre (sem item, invisíveis)
 const SEM_NOME = /^item\.kubejs\.ar_|^block\.kubejs\.torre_peca_/
 

@@ -1,12 +1,14 @@
 // SÓ NO SERVIDOR DE TESTE. Round Assembler com um jogador na tela: shift-clique, arrastar, o que o visor mostra em cada estado e, no par
 // prensa_antes/prensa_depois (--antes-com), a máquina de um mundo de outra versão com tudo o que tinha dentro.
 // Receita usada: .22 WMR, 5 lingotes de cobre + 1 pólvora = 50 balas em 333 ticks a 100 FE/t
-const IRA = { rec: 'kubejs:ammo_matrix_recipe_tacz_22wmr', Click: Java.loadClass('net.minecraft.world.inventory.ClickType'), Int: Java.loadClass('net.minecraft.nbt.IntTag'), IM: Java.loadClass('com.lowdragmc.mbd2.api.machine.IMachine') }
+const IRA = { rec: 'kubejs:ammo_matrix_recipe_tacz_22wmr', GUARDA: ['9mm', '556x45', '308', '50bmg'].map(n => 'kubejs:ammo_matrix_recipe_tacz_' + n), Click: Java.loadClass('net.minecraft.world.inventory.ClickType'), Int: Java.loadClass('net.minecraft.nbt.IntTag'), IM: Java.loadClass('com.lowdragmc.mbd2.api.machine.IMachine') }
 
 function iraMaquina(ctx, x, z) { return IRA.IM.ofMachine(ctx.level, new INT_BlockPos(x, 150, z)).get() }
 function iraEnergia(m, n) { m.getTraitByName('energy').storage.deserializeNBT(IRA.Int.valueOf(n)) }
 function iraFe(m) { return Number(m.getTraitByName('energy').storage.getEnergyStored()) }
 function iraTem(m, trait, i) { var s = m.getTraitByName(trait).storage.getStackInSlot(i || 0); return s.isEmpty() ? '' : String(s.getId()) + ' ' + Number(s.getCount()) }
+// o que foi guardado no baú (um de cada nível)
+function iraBau(ctx) { var inv = ctx.level.getBlock(3282, 150, 3000).getInventory('up'); return IRA.GUARDA.map((n, i) => { var s = inv.getStackInSlot(i); return s.getId() + ' ' + Number(s.getCount()) }).join(', ') }
 // o visor: cinco medidores invisíveis, na ordem estado, %, ticks que faltam, FE, FE/t
 function iraVisor(p) {
   var l = [], ws = p.containerMenu.getModularUI().mainGroup.widgets
@@ -100,9 +102,10 @@ intSuite('prensa_tela', ctx => [
 
 // mundo de outra versão: monta a máquina com o pack antigo e a confere com o novo
 intSuite('prensa_antes', ctx => [
-  [0, () => { intPlataforma(ctx.server, 3280, 150, 3000, 4); ctx.server.runCommandSilent('setblock 3280 150 3000 kubejs:ammo_matrix') }],
+  [0, () => { intPlataforma(ctx.server, 3280, 150, 3000, 4); ctx.server.runCommandSilent('setblock 3280 150 3000 kubejs:ammo_matrix'); ctx.server.runCommandSilent('setblock 3282 150 3000 minecraft:barrel') }],
   [20, () => {
-    var m = iraMaquina(ctx, 3280, 3000), poe = (t, i, s) => m.getTraitByName(t).storage.setStackInSlot(i, s)
+    var m = iraMaquina(ctx, 3280, 3000), poe = (t, i, s) => m.getTraitByName(t).storage.setStackInSlot(i, s), bau = ctx.level.getBlock(3282, 150, 3000).getInventory('up')
+    IRA.GUARDA.forEach((n, i) => bau.setStackInSlot(i, Item.of(n, 3 + i)))
     poe('upgrade_speed', 0, Item.of('mekanism:upgrade_speed', 3)); poe('upgrade_energy', 0, Item.of('mekanism:upgrade_energy', 5))
     poe('input', 0, Item.of('minecraft:copper_ingot', 40)); poe('input', 8, Item.of('minecraft:gunpowder', 9)); poe('pattern', 0, Item.of(IRA.rec, 7)); iraEnergia(m, 123456)
   }],
@@ -111,7 +114,7 @@ intSuite('prensa_antes', ctx => [
     ctx.ok('trabalha na versão antiga', m.getRecipeLogic().isWorking())
     iraEnergia(m, 0)      // para no meio do lote: o que se guarda não muda até fechar
   }],
-  [20, () => ctx.igual('guardado', iraTem(iraMaquina(ctx, 3280, 3000), 'pattern'), IRA.rec + ' 6')]
+  [20, () => { ctx.igual('guardado', iraTem(iraMaquina(ctx, 3280, 3000), 'pattern'), IRA.rec + ' 6'); ctx.igual('no baú', iraBau(ctx), IRA.GUARDA.map((n, i) => n + ' ' + (3 + i)).join(', ')) }]
 ])
 intSuite('prensa_depois', ctx => [
   [0, () => { ctx.server.runCommandSilent('forceload add 3276 2996 3284 3004'); ctx.v.p = intBot(ctx.server, 'BotPrensa', 3280, 150, 3002); ctx.v.p.setInvulnerable(true) }],
@@ -120,9 +123,18 @@ intSuite('prensa_depois', ctx => [
     ctx.igual('o bloco continua', ctx.level.getBlock(3280, 150, 3000).id, 'kubejs:ammo_matrix')
     ctx.igual('com tudo dentro', ['pattern', 'upgrade_speed', 'upgrade_energy'].map(t => iraTem(m, t)).concat([iraTem(m, 'input', 0), iraTem(m, 'input', 8)]).join(', '),
       IRA.rec + ' 6, mekanism:upgrade_speed 3, mekanism:upgrade_energy 5, minecraft:copper_ingot 35, minecraft:gunpowder 8')
+    ctx.igual('o baú também', iraBau(ctx), IRA.GUARDA.map((n, i) => n + ' ' + (3 + i)).join(', '))
     m.openUI(ctx.v.p)
   }],
   [10, () => { ctx.igual('a tela nova abre, sem energia', iraVisor(ctx.v.p)[0], 2); iraEnergia(iraMaquina(ctx, 3280, 3000), 400000) }],
   [30, () => { ctx.ok('e volta a trabalhar', iraMaquina(ctx, 3280, 3000).getRecipeLogic().isWorking()); ctx.igual('visor', iraVisor(ctx.v.p)[0], 1) }],
-  [260, () => { ctx.ok('termina o lote', iraTem(iraMaquina(ctx, 3280, 3000), 'output').indexOf('tacz:ammo') == 0, iraTem(iraMaquina(ctx, 3280, 3000), 'output')); ctx.v.p.closeMenu(); intSai(ctx.server, 'BotPrensa') }]
+  [260, () => { ctx.ok('termina o lote', iraTem(iraMaquina(ctx, 3280, 3000), 'output').indexOf('tacz:ammo') == 0, iraTem(iraMaquina(ctx, 3280, 3000), 'output'))
+    ctx.igual('o lote que estava no meio não gasta outro', iraTem(iraMaquina(ctx, 3280, 3000), 'pattern'), IRA.rec + ' 6')
+    // um dos guardados no baú faz munição como os novos
+    var m = iraMaquina(ctx, 3280, 3000), st = (t, i, s) => m.getTraitByName(t).storage.setStackInSlot(i, s)
+    st('output', 0, Item.empty); for (var i = 0; i < 9; i++) st('input', i, Item.empty)
+    st('pattern', 0, ctx.level.getBlock(3282, 150, 3000).getInventory('up').extractItem(0, 1, false)); st('input', 0, Item.of('minecraft:copper_block')); st('input', 1, Item.of('minecraft:copper_ingot')); st('input', 2, Item.of('minecraft:gunpowder', 2)); iraEnergia(m, 400000)
+  }],
+  [300, () => {
+    ctx.igual('o do baú faz a munição dele', iraTem(iraMaquina(ctx, 3280, 3000), 'output') + iraTem(iraMaquina(ctx, 3280, 3000), 'pattern'), 'tacz:ammo 50'); ctx.v.p.closeMenu(); intSai(ctx.server, 'BotPrensa') }]
 ])

@@ -2,7 +2,7 @@
 // Generado por scripts/gen_textos.js: no editar. Texto en ingles -> clave
 global.TXT_CLAVES = {
  "%1$s FE per batch, without upgrades": "apocalypse.objetos.fe_per_batch_without_upgrades",
- "Recipe slot: one is used per batch": "apocalypse.objetos.recipe_slot_one_is_used_per",
+ "Casing Set slot: one is used per batch": "apocalypse.objetos.casing_set_slot_one_is_used",
  "Time: %1$s s (%2$s ticks)": "apocalypse.objetos.time_s_ticks",
  "without upgrades; Speed Upgrades make it shorter": "apocalypse.objetos.without_upgrades_speed_upgrades_make_it",
  "Makes %1$s%2$s per batch": "apocalypse.objetos.makes_per_batch",

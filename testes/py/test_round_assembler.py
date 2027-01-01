@@ -94,6 +94,26 @@ class RoundAssembler(unittest.TestCase):
         self.assertEqual(ids, ['ui:energy', 'ui:upgrade_speed_0', 'ui:upgrade_energy_0', 'ui:pattern_0']
                          + ['ui:input_%d' % i for i in range(9)] + ['ui:output_0', 'ui:progress_bar'])
 
+    def test_jogos_de_estojos(self):
+        """a fabricação de cada nível: o metal dele, o custo sobe do 1 ao 4, e o nome e os textos do jogo são os do arquivo único"""
+        m, t = importlib.import_module('gen_ammo_matrix'), importlib.import_module('round_assembler_textos')
+        with open(m.OUT_REC, encoding='utf-8') as f:
+            js = f.read()
+        padroes = {int(k): v for k, v in json.loads(js.split('const PADROES = ')[1].split('\n')[0]).items()}
+        rende = {int(k): v for k, v in json.loads(js.split('const RENDE = ')[1].split('\n')[0]).items()}
+        self.assertEqual({n: p[1]['M'] for n, p in padroes.items()},
+                         {1: '#forge:ingots/iron', 2: '#forge:ingots/bronze', 3: '#forge:ingots/brass', 4: 'tfmg:heavy_plate'})
+        self.assertEqual((padroes, rende), ({n: [s, k] for n, (s, k) in m.PADROES.items()}, m.RENDE))
+        self.assertNotRegex(js, 'sand_paper|minecraft:paper')
+        self.assertEqual((padroes[3][1]['L'], padroes[4][1]['C'], padroes[4][1]['E']), ('ae2:logic_processor', '#forge:circuits/advanced', 'ae2:engineering_processor'))
+        custos = [m.custo_do_jogo(n) for n in (1, 2, 3, 4)]
+        self.assertEqual(custos, sorted(custos))
+        for lingua, (nome, *_) in t.NOMES.items():
+            with open(os.path.join(os.path.dirname(TEX), 'lang', lingua + '.json'), encoding='utf-8') as f:
+                d = json.load(f)
+            nomes = [v for k, v in d.items() if k.startswith('item.kubejs.ammo_matrix_recipe_')]
+            self.assertEqual((len(nomes), [n for n in nomes if not n.startswith(nome + ': ')]), (32, []))
+
     # o que se mexe com a máquina ligada: (face do modelo, textura, quadros, em quantas trocas de quadro a face tem de mudar)
     MEXE = [(4, 'north', 'cinta', 8, 8), (5, 'up', 'cinta', 8, 8), (18, 'north', 'batida', 14, 5), (18, 'east', 'batida', 14, 5), (18, 'down', 'batida', 14, 2),
             (19, 'north', 'batida', 14, 2), (20, 'north', 'batida', 14, 3), (22, 'up', 'batida', 14, 3), (33, 'north', 'batida', 14, 2), (34, 'north', 'batida', 14, 2)]

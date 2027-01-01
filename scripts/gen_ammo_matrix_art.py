@@ -1,4 +1,4 @@
-"""Desenha as texturas do Round Assembler (bloco, GUI, JEI e itens Round Assembler Recipe) em PNG.
+"""Desenha as texturas do Round Assembler (bloco, GUI, JEI e jogos de estojos) em PNG.
 
 Uso:  python -I scripts/gen_ammo_matrix_art.py
 
@@ -9,7 +9,7 @@ Saídas em pack/kubejs/assets/kubejs/textures/:
   block/ammo_matrix_{top,top_on,bottom,press,press_on}.png  o cubo antigo: só o ícone provisório do JEI e as prévias usam
   gui/ammo_matrix.png                                       GUI 256x256 em 2x (painel, visor, barras, símbolos)
   gui/ammo_matrix_jei.png                                   fundo da categoria Round Assembler no JEI (JEI abaixo)
-  item/ammo_matrix_recipe_{1..4}.png                        papel (nível 1) e 3 lixas (níveis 2-4) com ponto vermelho
+  item/ammo_matrix_recipe_{1..4}.png                        jogo de estojos: ferro, bronze, latão e Heavy Plate
 
 A posição de cada elemento da GUI (GUI abaixo) é a mesma usada por scripts/gen_ammo_matrix_sm.py e por AM_GUI em
 pack/kubejs/startup_scripts/ammo_matrix.js; a do JEI (JEI abaixo) é a mesma de AM_JEI no mesmo script
@@ -32,7 +32,7 @@ GUI = {
     'title': (12, 7),
     'status': (223, 8, 5, 5),            # luz de estado, no canto do título
     'energy_bar': (10, 26, 10, 84),      # x, y, w, h (barra vertical de FE)
-    'pattern_slot': (28, 27),            # slot da Round Assembler Recipe
+    'pattern_slot': (28, 27),            # slot do jogo de estojos
     'grid': (28, 54),                    # canto do grid 3x3 (slots de 18)
     'screen': (90, 24, 84, 48),          # visor: estado, progresso, tempo, energia e consumo
     'progress': (90, 76, 84, 32),        # progresso grande
@@ -312,122 +312,98 @@ def block_textures():
         fh.write('{\n  "animation": {\n    "frametime": %d,\n    "interpolate": false\n  }\n}\n' % PRESS_FRAMETIME)
 
 
-# ---------------------------------------------------------------- itens (Round Assembler Recipe)
-# Folha vista de cima com volume: luz de cima/esquerda (borda clara), sombra e espessura embaixo/direita, o canto de
-# cima à direita dobrado para dentro mostrando o verso (com sombra na folha), contorno escuro e um selo vermelho com
-# brilho no meio. Nível 1 = papel com linhas de texto; 2-4 = lixas com grão crescente (2 e 3 nas cores das lixas do
-# Create, 4 azul) e verso de papel kraft claro na dobra.
-SHEET_X0, SHEET_X1, SHEET_Y0, SHEET_Y1 = 2, 14, 3, 12   # face (inclusive); espessura na linha SHEET_Y1 + 1
-DOG = 4                                                # tamanho do canto dobrado
-SEAL = {  # selo vermelho (R vermelho, H brilho, W reflexo, D sombra)
-    (7, 6): 'R', (8, 6): 'R',
-    (6, 7): 'R', (7, 7): 'W', (8, 7): 'H', (9, 7): 'R',
-    (6, 8): 'R', (7, 8): 'H', (8, 8): 'R', (9, 8): 'D',
-    (7, 9): 'D', (8, 9): 'D',
+# ---------------------------------------------------------------- itens (jogo de estojos)
+# Bandeja de estojos vista de frente, 16x16: contorno escuro na cor do metal, luz de cima e da esquerda. Muda com o nível: 3, 4, 5
+# e 8 estojos; visor apagado, aceso e, no 4, faixa de perigo. As cores da bandeja são as dos materiais no pack: lingotes de ferro e de
+# bronze (pack World), barra de latão do Create e Heavy Plate. No latão os estojos são niquelados, para não sumirem.
+ESTOJO = {'L': 'ead5b3', 'M': 'd7a33e', 'N': 'ac782d', 'X': '7e441f'}     # brilho, latão, sombra, boca
+ESTOJOS_COR = {
+    1: {**ESTOJO, 'o': '282624', 'K': '0c0c0d', 'a': 'f6e5d9', 'b': 'd3c4b9', 'c': 'b5a79d', 'd': '867b74', 'e': '564f4a', 'r': '80401e'},
+    2: {**ESTOJO, 'o': '452416', 'a': 'f8d2a5', 'b': 'de906b', 'c': 'c67a54', 'd': '9d653e', 'e': '7a4833'},
+    3: {'L': 'a9abb4', 'M': '787a84', 'N': '565860', 'X': '3a3c42', 'o': '602f24', 'a': 'fff9c7', 'b': 'ffeb94', 'c': 'fbcc68', 'd': 'b57849',
+        'e': '995a3d', 'v': '4696ff'},
+    4: {**ESTOJO, 'o': '18181a', 'a': 'b4b8ba', 'b': '888b8c', 'c': '66696b', 'd': '4f5255', 'e': '383a3d', 'v': '4696ff', 'y': 'e3b21c', 'K': '0c0c0d'},
 }
-SEAL_SHADOW = ((9, 9),)   # só a quina: mais que isso emendava com a sombra da dobra num vinco até o selo
-RECIPE_PAL = {
-    # face, verso da dobra, contorno
-    1: ((236, 233, 222), (253, 252, 248), (70, 64, 56)),   # verso mais claro que a face: a aba parece levantada
-    2: ((224, 202, 150), (251, 246, 234), (84, 66, 36)),
-    3: ((212, 110, 64), (238, 224, 198), (80, 34, 18)),
-    4: ((56, 146, 204), (234, 228, 212), (14, 38, 70)),
+ESTOJOS = {
+    1: """
+................
+................
+..ooooooooooooo.
+..oLMNoLMNoLMNo.
+..oXKXoXKXoXKXo.
+..oLMNoLMNoLMNo.
+..oLMNoLMNoLMNo.
+..oLMNoLMNoLMNo.
+.ooooooooooooooo
+.oaaaaaaaaaaaaao
+.obcccccccccccdo
+.obccceeeeecccdo
+.obcccccccccrrdo
+.oeeeeeeeeeeeeeo
+.odododododododo
+................""",
+    2: """
+................
+..ooooooooooooo.
+..oLMoLMoLMoLMo.
+..oXXoXXoXXoXXo.
+..oLMoLMoLMoLMo.
+..oLMoLMoLMoLMo.
+..oLMoLMoLMoLMo.
+..oLMoLMoLMoLMo.
+.ooooooooooooooo
+.oaaaaaaaaaaaaao
+.obccoooooooccdo
+.obccobbbbboccdo
+.obccoooooooccdo
+.oeeeeeeeeeeeeeo
+.odododododododo
+................""",
+    3: """
+................
+oooooooooooooooo
+oLMoLMoLMoLMoLMo
+oXXoXXoXXoXXoXXo
+oLNoLNoLNoLNoLNo
+oLNoLNoLNoLNoLNo
+oLNoLNoLNoLNoLNo
+oLNoLNoLNoLNoLNo
+oooooooooooooooo
+oaaaaaaaaaaaaaao
+obcccoooooocccdo
+obeecovvvvoceedo
+obcccoooooocccdo
+oeeeeeeeeeeeeeeo
+odododododododoo
+................""",
+    4: """
+...oooooooooo...
+...oLMoLMoLMo...
+oooooooooooooooo
+oLMoLMoLMoLMoLMo
+oXXoXXoXXoXXoXXo
+oLMoLMoLMoLMoLMo
+oLMoLMoLMoLMoLMo
+oLMoLMoLMoLMoLMo
+oooooooooooooooo
+oaaaaaaaaaaaaaao
+obcccovvvvocccdo
+obcccoooooocccdo
+oyyKKyyKKyyKKyyo
+oeeeeeeeeeeeeeeo
+odododododododoo
+................""",
 }
-GRIT = {1: 0.0, 2: 0.30, 3: 0.40, 4: 0.55}
-GRIT_CLARO = {2: 0.5, 3: 0.4, 4: 0.6}
-GRIT_SEM = {4: ((9, 5), (9, 10))}   # sem grão aqui: alinhava com as sombras da dobra e do selo numa "rachadura"   # fração de pontos claros no grão (o resto é escuro)
-FOLD_SHADOW = {1: 0.74, 2: 0.66, 3: 0.68, 4: 0.56}   # sombra da aba: mais escura que o grão escuro
-FLAP_EDGE = {1: (222, 219, 208)}   # borda da aba junto ao vinco (nível 1; nos outros: verso escurecido)
-INK = (138, 142, 154)              # tinta das linhas de texto do nível 1
-SEAL_HALO = {3: ((7, 5), (8, 5), (6, 6), (5, 7))}   # aro claro no lado iluminado do selo: separa o vermelho da folha laranja
 
 
-def recipe_mask():
-    """Classifica cada pixel: face, borda clara, sombra, espessura, dobra (verso), vinco, contorno."""
-    x0, x1, y0, y1 = SHEET_X0, SHEET_X1, SHEET_Y0, SHEET_Y1
-    cx, cy = x1 - DOG + 1, y0           # canto da dobra: diagonal de (cx, cy) a (x1, y0 + DOG - 1)
-    m = {}
-    for y in range(y0, y1 + 2):
-        for x in range(x0, x1 + 1):
-            if y == y1 + 1:
-                m[(x, y)] = 't'
-                continue
-            dx, dy = x - cx, y - cy
-            if 0 <= dx < DOG and 0 <= dy < DOG and dx > dy:
-                continue                    # canto cortado (foi dobrado)
-            if 0 <= dx < DOG and 0 <= dy < DOG and dx == dy:
-                m[(x, y)] = 'v'             # vinco
-            elif x == x0 or y == y0:
-                m[(x, y)] = 'L'
-            elif x == x1 or y == y1:
-                m[(x, y)] = 'd'
-            else:
-                m[(x, y)] = '#'
-    # aba dobrada = canto cortado espelhado na diagonal
-    for dy in range(DOG):
-        for dx in range(DOG):
-            if dx > dy:
-                fx, fy = cx + dy, cy + dx
-                m[(fx, fy)] = 'f' if dx - dy > 1 else 'F'
-    # sombra da aba na folha (à esquerda e embaixo da aba)
-    for (x, y), ch in list(m.items()):
-        if ch in 'fF':
-            for sx, sy in ((x - 1, y), (x, y + 1)):
-                if m.get((sx, sy)) in ('#', 'L', 'd'):
-                    m[(sx, sy)] = 's'
-    # contorno em volta de tudo
-    for (x, y) in [(x, y) for y in range(16) for x in range(16)]:
-        if (x, y) in m:
-            continue
-        if any((x + ax, y + ay) in m and m[(x + ax, y + ay)] != 'o' for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-            m[(x, y)] = 'o'
-    return m
-
-
-def recipe_item(level):
-    rnd = random.Random(20 + level)
-    face, back, edge = RECIPE_PAL[level]
-    col = {
-        'o': edge, 'L': shade(face, 1.13), '#': face, 'd': shade(face, 0.86), 't': shade(face, 0.6),
-        'f': back, 'F': FLAP_EDGE.get(level, shade(back, 0.8)), 's': shade(face, FOLD_SHADOW[level]), 'v': shade(back, 0.62),
-    }
-    m = recipe_mask()
+def jogo_de_estojos(nivel):
     cv = Canvas(16, 16)
-    for (x, y), ch in m.items():
-        cv.set(x, y, col[ch])
-    if level == 1:
-        for y, xa, xb in ((5, 4, 6), (10, 3, 5), (11, 7, 11)):   # linhas de texto da receita (sem encostar no selo)
-            for x in range(xa, xb + 1):
-                if m.get((x, y)) == '#':
-                    cv.set(x, y, INK)
-    else:
-        # grão: pontos soltos claros (pegam luz) e escuros (sombra); mais denso e mais contrastado a cada nível
-        k = {2: (1.1, 0.79), 3: (1.14, 0.8), 4: (1.2, 0.74)}[level]
-        for (x, y), ch in sorted(m.items()):
-            if ch != '#' or (x, y) in SEAL or (x, y) in SEAL_SHADOW or rnd.random() >= GRIT[level]:
-                continue
-            claro = rnd.random() < GRIT_CLARO[level]
-            if (x, y) in GRIT_SEM.get(level, ()):
-                continue
-            if x == SHEET_X0 + 1 or y == SHEET_Y0 + 1:
-                continue                             # ponto colado na borda clara vira listra/serrilhado
-            if any((x + ax, y + ay) in SEAL for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                continue                             # ponto encostado no selo parece parte dele
-            cv.set(x, y, shade(face, k[0] if claro else k[1]))
-    for (x, y) in SEAL_SHADOW:
-        cv.set(x, y, shade(cv.get(x, y), 0.74))
-    seal = {'R': RED, 'H': RED_L, 'W': (255, 214, 200), 'D': RED_D}
-    for (x, y), ch in SEAL.items():
-        cv.set(x, y, seal[ch])
-    for (x, y) in SEAL_HALO.get(level, ()):
-        cv.set(x, y, (242, 184, 140))
-    # sobe uma linha: a folha ocupava y 2-14 com as linhas 0-1 vazias; centrada fica y 1-13
-    out = Canvas(16, 16)
-    for y in range(1, 16):
-        for x in range(16):
-            out.set(x, y - 1, cv.get(x, y))
-    cv = out
-    cv.save(os.path.join(TEX, 'item', 'ammo_matrix_recipe_%d.png' % level))
+    for y, linha in enumerate(ESTOJOS[nivel].split()):
+        for x, c in enumerate(linha):
+            if c != '.':
+                h = ESTOJOS_COR[nivel][c]
+                cv.set(x, y, tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)))
+    cv.save(os.path.join(TEX, 'item', 'ammo_matrix_recipe_%d.png' % nivel))
 
 
 # ---------------------------------------------------------------- o bloco (modelo 3D): painel de alta tecnologia
@@ -961,7 +937,7 @@ def main():
     esteira()
     batida()
     for lv in (1, 2, 3, 4):
-        recipe_item(lv)
+        jogo_de_estojos(lv)
     gui_texture()
     jei_texture()
     print('texturas em', TEX)

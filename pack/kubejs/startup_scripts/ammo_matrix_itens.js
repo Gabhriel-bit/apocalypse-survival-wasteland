@@ -1,10 +1,10 @@
 // GERADO por scripts/gen_ammo_matrix.py — não edite à mão; ajuste o gerador e rode de novo.
-// Round Assembler Recipe: um item por munição (pattern da máquina Round Assembler). Nível 1 = papel; 2-4 = lixas.
+// Casing Set: um item por munição (pattern da máquina Round Assembler). O desenho muda com o nível (gen_ammo_matrix_art.py).
 // Todos levam a tag kubejs:ammo_matrix_recipes (filtro do slot de receita da máquina) e a do nível
 // (kubejs:ammo_matrix_recipes/nivel_N); os nomes das tags no JEI estão em assets/kubejs/lang.
 
 StartupEvents.registry('item', event => {
-  // Nome e tooltip traduzíveis (assets/kubejs/lang/pt_br.json e en_us.json, chaves geradas por este script):
+  // Nome e tooltip traduzíveis (assets/kubejs/lang, textos de scripts/round_assembler_textos.py):
   // nível e material na cor do nível, munição e quantidade por lote, código de cor (corante, na cor dele) e uso.
   const DyeColor = Java.loadClass('net.minecraft.world.item.DyeColor')
   const T = 'tooltip.kubejs.ammo_matrix_recipe.'

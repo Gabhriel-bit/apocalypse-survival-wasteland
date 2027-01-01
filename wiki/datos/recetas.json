@@ -346,20 +346,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_12g",
-    "n": 1
+    "n": 4
    },
    "patron": [
-    "BPB",
-    "PDP",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
+    "M": {
+     "tag": "forge:ingots/iron",
      "n": 1
     },
     "D": {
@@ -374,20 +374,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_22wmr",
-    "n": 1
+    "n": 4
    },
    "patron": [
-    "BPB",
-    "PDP",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
+    "M": {
+     "tag": "forge:ingots/iron",
      "n": 1
     },
     "D": {
@@ -402,20 +402,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_45acp",
-    "n": 1
+    "n": 4
    },
    "patron": [
-    "BPB",
-    "PDP",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
+    "M": {
+     "tag": "forge:ingots/iron",
      "n": 1
     },
     "D": {
@@ -430,20 +430,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_762x25",
-    "n": 1
+    "n": 4
    },
    "patron": [
-    "BPB",
-    "PDP",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
+    "M": {
+     "tag": "forge:ingots/iron",
      "n": 1
     },
     "D": {
@@ -458,20 +458,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_9mm",
-    "n": 1
+    "n": 4
    },
    "patron": [
-    "BPB",
-    "PDP",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
+    "M": {
+     "tag": "forge:ingots/iron",
      "n": 1
     },
     "D": {
@@ -486,24 +486,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_daffas_939",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -518,24 +514,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_daffas_acp45",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -550,24 +542,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_daffas_daffas_flechette",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -582,24 +570,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_daffas_water",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -614,24 +598,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_300blk",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -646,24 +626,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_46x30",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -678,24 +654,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_545x39",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -710,24 +682,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_556x45",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -742,24 +710,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_57x28",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -774,24 +738,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_58x42",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -806,24 +766,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_68x51fury",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -838,24 +794,20 @@
    "tipo": "mesa",
    "sale": {
     "item": "kubejs:ammo_matrix_recipe_tacz_762x39",
-    "n": 1
+    "n": 3
    },
    "patron": [
-    "BPB",
-    "SDS",
-    "BPB"
+    "BMB",
+    "MDM",
+    "BMB"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "S": {
-     "item": "create:sand_paper",
+    "M": {
+     "tag": "forge:ingots/bronze",
      "n": 1
     },
     "D": {
@@ -874,20 +826,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -910,20 +858,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -946,20 +890,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -982,20 +922,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1018,20 +954,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1054,20 +986,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1090,20 +1018,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1126,20 +1050,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1162,20 +1082,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1198,20 +1114,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1234,20 +1146,16 @@
    },
    "patron": [
     "BLB",
-    "RDR",
-    "BPB"
+    "MDM",
+    "B B"
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "tag": "forge:ingots/brass",
      "n": 1
     },
     "L": {
@@ -1270,20 +1178,16 @@
    },
    "patron": [
     "BCB",
-    "RDR",
-    "PEP"
+    "MDM",
+    " E "
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "item": "tfmg:heavy_plate",
      "n": 1
     },
     "C": {
@@ -1310,20 +1214,16 @@
    },
    "patron": [
     "BCB",
-    "RDR",
-    "PEP"
+    "MDM",
+    " E "
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "item": "tfmg:heavy_plate",
      "n": 1
     },
     "C": {
@@ -1350,20 +1250,16 @@
    },
    "patron": [
     "BCB",
-    "RDR",
-    "PEP"
+    "MDM",
+    " E "
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "item": "tfmg:heavy_plate",
      "n": 1
     },
     "C": {
@@ -1390,20 +1286,16 @@
    },
    "patron": [
     "BCB",
-    "RDR",
-    "PEP"
+    "MDM",
+    " E "
    ],
    "clave": {
     "B": {
      "tag": "minecraft:wooden_buttons",
      "n": 1
     },
-    "P": {
-     "item": "minecraft:paper",
-     "n": 1
-    },
-    "R": {
-     "item": "create:red_sand_paper",
+    "M": {
+     "item": "tfmg:heavy_plate",
      "n": 1
     },
     "C": {

@@ -264,10 +264,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_12g": {
    "ayuda": [
-    "Tier 1 · Paper",
+    "Tier 1 · Iron",
     "Makes 18× 12 Gauge per batch",
     "Color code: color.minecraft.red",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "common",
@@ -278,10 +278,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_22wmr": {
    "ayuda": [
-    "Tier 1 · Paper",
+    "Tier 1 · Iron",
     "Makes 50× .22 Winchester Magnum per batch",
     "Color code: color.minecraft.orange",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "common",
@@ -292,10 +292,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_45acp": {
    "ayuda": [
-    "Tier 1 · Paper",
+    "Tier 1 · Iron",
     "Makes 30× .45 ACP per batch",
     "Color code: color.minecraft.yellow",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "common",
@@ -306,10 +306,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_762x25": {
    "ayuda": [
-    "Tier 1 · Paper",
+    "Tier 1 · Iron",
     "Makes 45× 7.62x25mm Tokarev per batch",
     "Color code: color.minecraft.lime",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "common",
@@ -320,10 +320,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_9mm": {
    "ayuda": [
-    "Tier 1 · Paper",
+    "Tier 1 · Iron",
     "Makes 50× 9mm per batch",
     "Color code: color.minecraft.green",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "common",
@@ -334,10 +334,10 @@
   },
   "kubejs:ammo_matrix_recipe_daffas_939": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 20× BADAG 9x39mm per batch",
     "Color code: color.minecraft.red",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -348,10 +348,10 @@
   },
   "kubejs:ammo_matrix_recipe_daffas_acp45": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 50× GUNTUR .45 ACP per batch",
     "Color code: color.minecraft.orange",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -362,10 +362,10 @@
   },
   "kubejs:ammo_matrix_recipe_daffas_daffas_flechette": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 52× GUNTUR Flechette per batch",
     "Color code: color.minecraft.yellow",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -376,10 +376,10 @@
   },
   "kubejs:ammo_matrix_recipe_daffas_water": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 12× Daffa's Water per batch",
     "Color code: color.minecraft.lime",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -390,10 +390,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_300blk": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 45× .300BLK per batch",
     "Color code: color.minecraft.green",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -404,10 +404,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_46x30": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 48× 4.6mm AP per batch",
     "Color code: color.minecraft.cyan",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -418,10 +418,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_545x39": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 45× 5.45x39mm per batch",
     "Color code: color.minecraft.light_blue",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -432,10 +432,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_556x45": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 45× 5.56x45mm per batch",
     "Color code: color.minecraft.blue",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -446,10 +446,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_57x28": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 24× 5.7x28mm AP per batch",
     "Color code: color.minecraft.purple",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -460,10 +460,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_58x42": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 40× 5.8mm DBP87 per batch",
     "Color code: color.minecraft.magenta",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -474,10 +474,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_68x51fury": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 40× 6.8×51mm Fury per batch",
     "Color code: color.minecraft.pink",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -488,10 +488,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_762x39": {
    "ayuda": [
-    "Tier 2 · Sandpaper",
+    "Tier 2 · Bronze",
     "Makes 35× 7.62x39mm per batch",
     "Color code: color.minecraft.brown",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "uncommon",
@@ -502,10 +502,10 @@
   },
   "kubejs:ammo_matrix_recipe_daffas_daffas_40mm": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 3× GUNTUR 40mm per batch",
     "Color code: color.minecraft.red",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -516,10 +516,10 @@
   },
   "kubejs:ammo_matrix_recipe_daffas_elektrikal": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 50× Daffa's Phone Battery per batch",
     "Color code: color.minecraft.orange",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -530,10 +530,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_308": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 48× .308 Winchester per batch",
     "Color code: color.minecraft.yellow",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -544,10 +544,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_30_06": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 32× .30-06 Springfield per batch",
     "Color code: color.minecraft.lime",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -558,10 +558,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_357mag": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 48× .357 Magnum per batch",
     "Color code: color.minecraft.green",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -572,10 +572,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_40mm": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 6× 40mm Grenade per batch",
     "Color code: color.minecraft.cyan",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -586,10 +586,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_45_70": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 28× .45-70 per batch",
     "Color code: color.minecraft.light_blue",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -600,10 +600,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_500mag": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 19× .500 Magnum per batch",
     "Color code: color.minecraft.blue",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -614,10 +614,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_50ae": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 28× .50 AE per batch",
     "Color code: color.minecraft.purple",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -628,10 +628,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_762x54": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 60× 7.62x54mm per batch",
     "Color code: color.minecraft.magenta",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -642,10 +642,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_792x57": {
    "ayuda": [
-    "Tier 3 · Red sandpaper",
+    "Tier 3 · Brass",
     "Makes 36× 8mm Mauser per batch",
     "Color code: color.minecraft.pink",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "rare",
@@ -656,10 +656,10 @@
   },
   "kubejs:ammo_matrix_recipe_daffas_500": {
    "ayuda": [
-    "Tier 4 · Blue sandpaper",
+    "Tier 4 · Heavy Plate",
     "Makes 20× GUNTUR .500 Magnum per batch",
     "Color code: color.minecraft.red",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "epic",
@@ -670,10 +670,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_338": {
    "ayuda": [
-    "Tier 4 · Blue sandpaper",
+    "Tier 4 · Heavy Plate",
     "Makes 15× .338 Lapua per batch",
     "Color code: color.minecraft.orange",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "epic",
@@ -684,10 +684,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_50bmg": {
    "ayuda": [
-    "Tier 4 · Blue sandpaper",
+    "Tier 4 · Heavy Plate",
     "Makes 7× .50 BMG per batch",
     "Color code: color.minecraft.yellow",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "epic",
@@ -698,10 +698,10 @@
   },
   "kubejs:ammo_matrix_recipe_tacz_rpg_rocket": {
    "ayuda": [
-    "Tier 4 · Blue sandpaper",
+    "Tier 4 · Heavy Plate",
     "Makes 1× RPG-7 Rocket per batch",
     "Color code: color.minecraft.lime",
-    "Goes in the Round Assembler recipe slot; used up each batch."
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
    ],
    "pila": 16,
    "rareza": "epic",
