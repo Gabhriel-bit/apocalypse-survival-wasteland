@@ -206,6 +206,7 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   segunda receita pulava o Blueprint e o Mutant Core.
 - **O Army GPS, o Drone Navigator e o Recon Drone não aceitam encantamento**, como o terminal: Remendo os recarregava de graça.
   Quem já tem um encantado recebe um livro com os mesmos encantamentos, e o objeto fica com a carga que tinha.
+- **O Keycard Reader agora se fabrica**, com pedra comum. Antes os cartões de segurança não serviam para nada.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
