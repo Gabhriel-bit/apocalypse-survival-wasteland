@@ -268,6 +268,29 @@ class GuiaDizOMesmoQueOPack(unittest.TestCase):
             self.assertTrue(any(re.search(molde, t) for nome, t in paginas(i) if nome == 'sobrevivir/muerte_y_radios'), i)
             self.assertFalse([t for _, t in paginas(i) if re.search(r'(?i)all your hearts|todos tus corazones|todos os corações', t)], i)
 
+    def test_curas_da_infeccao(self):
+        """As quatro curas do pack estão no guia, com o nome do jogo, e nenhum kit médico passa por cura."""
+        tag = le(PACK, 'config', 'hordes', 'data', 'hordes', 'tags', 'items', 'infection_cures.json')['values']
+        vacinas = dict(re.findall(r"rightClicked\('kubejs:(\w+)', event => lzVacina\(event, (\w+)", script('server_scripts', 'lazaro.js')))
+        self.assertEqual((sorted(tag), sorted(vacinas)), (['minecraft:enchanted_golden_apple', 'minecraft:golden_apple'], ['cura_definitiva', 'vacina_prototipo']))
+        minutos = int(re.search(r'const %s = (\d+)' % vacinas['vacina_prototipo'], script('server_scripts', 'lazaro.js')).group(1)) // 1200
+        for kit in ('blood_pack', 'carfak', 'cms', 'surv12', 'ibuprofen'):
+            tira = le(PACK, 'kubejs', 'data', 'lrtactical', 'index', 'consumable', kit + '.json')
+            self.assertNotRegex(json.dumps(tira), r'@harmful|@all|hordes:', kit)
+        macas = {'en_us': ('Golden Apple', 'Enchanted Golden Apple'), 'es_es': ('Manzana dorada', 'Manzana dorada encantada'), 'pt_br': ('Maçã Dourada', 'Maçã Dourada Encantada')}
+        frase = {'en_us': (r'%s\. +[^•]*Cures you and protects you for %d minutes', r"Medical kits don't cure it, and neither does the %s\."),
+                 'es_es': (r'%s\. +[^•]*Te cura y te protege %d minutos', r'Los kits médicos no la curan, y la %s tampoco\.'),
+                 'pt_br': (r'%s\. +[^•]*Cura e te protege por %d minutos', r'Os kits médicos não curam, e a %s também não\.')}
+        for i in IDIOMAS:
+            n = lambda mod, k, en: en if i == 'en_us' else le(PACK, 'kubejs', 'assets', mod, 'lang', i + '.json')['item.%s.%s' % (mod, k)]
+            vacina, cura = n('kubejs', 'vacina_prototipo', 'Prototype Vaccine'), n('kubejs', 'cura_definitiva', 'Definitive Cure')
+            crus = ''.join(p.get('text', '') for p in arquivos(i, 'entries')['sobrevivir/infeccion']['pages'])
+            for nome in (*macas[i], vacina, cura):
+                self.assertIn('$(li)$(l)%s.$()' % nome, crus, i)
+            t = ' '.join(x for nome, x in paginas(i) if nome == 'sobrevivir/infeccion')
+            self.assertRegex(t, frase[i][0] % (vacina, minutos))
+            self.assertRegex(t, frase[i][1] % n('lrtactical', 'blood_pack', 'Blood Pack'))
+
     def test_presente_da_primeira_quest(self):
         with open(os.path.join(PACK, 'config', 'ftbquests', 'quests', 'chapters', 'dia_zero.snbt'), encoding='utf-8') as f:
             t = f.read()

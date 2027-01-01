@@ -36,11 +36,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Vacina Protótipo.$() Mais pro fim do jogo. Te protege por 20 minutos.$(br2)$(2)Na dúvida sobre um item? Se ao passar o cursor aparecer $(l)Cura a infecção$()$(2), ele serve.$()"
+      "text": "$(li)$(l)Vacina Protótipo.$() Mais pro fim do jogo. Cura e te protege por 20 minutos.$(li)$(l)Cura Definitiva.$() Também cura. Chega com a história.$(br2)$(4)Os kits médicos não curam, e a Bolsa de Sangue também não.$()"
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Cada cura com uma Maçã Dourada comum encurta a próxima infecção em 5%%. A melhor cura ainda é não apanhar.$()"
+      "text": "$(2)Na dúvida sobre um item? Se ao passar o cursor aparecer $(l)Cura a infecção$()$(2), ele serve.$()$(br2)$(4)Cada cura com uma Maçã Dourada comum encurta a próxima infecção em 5%%. A melhor cura ainda é não apanhar.$()"
     },
     {
       "type": "patchouli:text",

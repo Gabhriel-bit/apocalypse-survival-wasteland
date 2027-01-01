@@ -66082,7 +66082,7 @@ hash = "0c9309bf19f3d955b3ccea8378371eea1d469604d3d7bdf83f48641feb38908c"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/infeccion.json"
-hash = "77b1a82e205a7522029b5f50af17bd4c5b12e5d2b85dab2e189c81292f96c1f4"
+hash = "273db84e3837dcad62c08fe20329594c94b2eafbcc6c97b78d6a4e66d562c45e"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/en_us/entries/sobrevivir/muerte_y_radios.json"
@@ -66126,7 +66126,7 @@ hash = "801326f219272ab8025a54d22cbbfd3ad7b3290488b3e3cd93f3007937c0038b"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/infeccion.json"
-hash = "6f3369ca1af5e35378b7c5a24dfa3405a41ed7de21fb9bd048bdd1bf1f994dc8"
+hash = "1344bfe45ad64341e3165440ae20b3faaca2b014005ca958a0cbd2d3e09581a2"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/es_es/entries/sobrevivir/muerte_y_radios.json"
@@ -66170,7 +66170,7 @@ hash = "ab0a2f3100e4b15b27ca423e43ac3174acf40d8cf16c729b0304b04d83c4f229"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/infeccion.json"
-hash = "4857cdff7aca5d431f7a4f8e27d907a28007fe8e1af86cc92f0a8edd9d7ada13"
+hash = "73a3f8862aa4a5e3b08e3c7d12a652b11c15ef9b442a05ab696f08639e452c24"
 
 [[files]]
 file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/muerte_y_radios.json"
