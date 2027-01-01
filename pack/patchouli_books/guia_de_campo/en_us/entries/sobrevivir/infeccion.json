@@ -36,11 +36,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Prototype Vaccine.$() Late in the game. Protects you for 20 minutes.$(br2)$(2)Not sure about an item? If it says $(l)Cures infection$()$(2) when you hover over it, it works.$()"
+      "text": "$(li)$(l)Prototype Vaccine.$() Late in the game. Cures you and protects you for 20 minutes.$(li)$(l)Definitive Cure.$() Cures you too. It comes with the story.$(br2)$(4)Medical kits don't cure it, and neither does the Blood Pack.$()"
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Each cure with a plain Golden Apple makes the next infection 5%% shorter. Not getting hit is still the best cure.$()"
+      "text": "$(2)Not sure about an item? If it says $(l)Cures infection$()$(2) when you hover over it, it works.$()$(br2)$(4)Each cure with a plain Golden Apple makes the next infection 5%% shorter. Not getting hit is still the best cure.$()"
     },
     {
       "type": "patchouli:text",

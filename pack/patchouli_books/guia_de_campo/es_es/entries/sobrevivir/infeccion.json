@@ -37,11 +37,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Vacuna prototipo.$() Ya avanzado el juego. Te protege 20 minutos.$(br2)$(2)¿Dudas de un objeto? Si al pasar el cursor dice $(l)Cura la infección$()$(2), sirve.$()"
+      "text": "$(li)$(l)Vacuna prototipo.$() Ya avanzado el juego. Te cura y te protege 20 minutos.$(li)$(l)Cura definitiva.$() También te cura. Llega con la historia.$(br2)$(4)Los kits médicos no la curan, y la Bolsa de sangre tampoco.$()"
     },
     {
       "type": "patchouli:text",
-      "text": "$(4)Cada cura con una Manzana dorada común acorta un 5 %% la próxima infección. La mejor cura sigue siendo que no te peguen.$()"
+      "text": "$(2)¿Dudas de un objeto? Si al pasar el cursor dice $(l)Cura la infección$()$(2), sirve.$()$(br2)$(4)Cada cura con una Manzana dorada común acorta un 5 %% la próxima infección. La mejor cura sigue siendo que no te peguen.$()"
     },
     {
       "type": "patchouli:text",
