@@ -232,11 +232,11 @@ GRUPOS = {
         *(it('kubejs:projeto_' + n, 1, portao=('cap3', [cap('cap3_ok')])) for n in ('mekanism', 'escavadeira', 'oficina', 'reforcador')),
         *(it('kubejs:projeto_' + n, 1, portao=('cap5', [cap('cap5_ok')])) for n in ('armas_t4', 'rede_me')),
     ],
-    # raro: fragmento de coração do LSO (a troca do chestloot tirou as fontes vanilla dele) e Projetos com a regra do
+    # raro: Rotten Heart (no lugar do fragmento de coração do LSO, que não serve para nada no pack) e Projetos com a regra do
     # progressao.js (PROG_PROJETOS: armas_t2 e refinaria livres; alto_forno cap2; armas_t3, mekanism e escavadeira cap3;
     # armas_t4 e rede_me cap5; fase B: oficina e reforcador cap3)
     'raro': [
-        it('legendarysurvivaloverhaul:heart_fragment', 6),
+        it('simple_hearts:rotten_heart', 6),
         it('kubejs:projeto_armas_t2', 2), it('kubejs:projeto_refinaria', 2),
         it('kubejs:projeto_alto_forno', 2, portao=('cap2', [cap('cap2_ok')])),
         it('kubejs:projeto_armas_t3', 1, portao=('cap3', [cap('cap3_ok')])),
