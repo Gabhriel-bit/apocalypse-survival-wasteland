@@ -114,6 +114,22 @@ class RoundAssembler(unittest.TestCase):
             nomes = [v for k, v in d.items() if k.startswith('item.kubejs.ammo_matrix_recipe_')]
             self.assertEqual((len(nomes), [n for n in nomes if not n.startswith(nome + ': ')]), (32, []))
 
+    def test_barra_de_latao(self):
+        """a barra do Create tem os amarelos do jogo de estojos de nível 3 e fica no pacote que carrega depois do CMGPP, que a pinta de cinza"""
+        m = importlib.import_module('gen_barra_latao')
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, 'a.png')
+            m.main(f)
+            self.assertEqual(pixels(f), pixels(m.SAIDA))
+        cores = lambda b: {b[y * 65 + 1 + 4 * x:y * 65 + 5 + 4 * x] for y in range(16) for x in range(16)}      # 16 pixels de 4 bytes e o do filtro
+        barra, estojo = cores(pixels(m.SAIDA)[1]), cores(pixels(os.path.join(TEX, 'item', 'ammo_matrix_recipe_3.png'))[1])
+        for h in ('fbcc68', 'ffeb94', 'fff9c7'):
+            self.assertTrue(bytes.fromhex(h + 'ff') in barra & estojo, h)
+        with open(os.path.join(RAIZ, 'pack', 'config', 'defaultoptions', 'options.txt'), encoding='utf-8') as f:
+            ordem = json.loads(next(l for l in f if l.startswith('resourcePacks:')).split(':', 1)[1])
+        onde = lambda t: next(i for i, n in enumerate(ordem) if t in n)
+        self.assertGreater(onde('Survival - Ambiente'), onde('CMGPP'))
+
     # o que se mexe com a máquina ligada: (face do modelo, textura, quadros, em quantas trocas de quadro a face tem de mudar)
     MEXE = [(4, 'north', 'cinta', 8, 8), (5, 'up', 'cinta', 8, 8), (18, 'north', 'batida', 14, 5), (18, 'east', 'batida', 14, 5), (18, 'down', 'batida', 14, 2),
             (19, 'north', 'batida', 14, 2), (20, 'north', 'batida', 14, 3), (22, 'up', 'batida', 14, 3), (33, 'north', 'batida', 14, 2), (34, 'north', 'batida', 14, 2)]
