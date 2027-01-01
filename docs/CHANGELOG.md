@@ -282,6 +282,11 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   outro (#68, #80).
 - A Torre de Monitoramento mira para baixo até 90° em qualquer distância do alcance: no alto, ela acerta do pé dela até longe.
   Para cima, até 90° em mobs a até 5 blocos dela na horizontal; mais longe continua em 60°.
+- **Arma da Torre de Monitoramento inclinada:** o carregador, a caixa de munição e a mira não entram mais no bloco. O suporte avança
+  numa haste o que cada arma precisa.
+- A arma da Torre de Monitoramento não some mais quando o bloco da torre sai da tela e ela continua à vista.
+- O clarão da Torre de Monitoramento sai da ponta do cano, com silenciador ou sem, e o fogo e a fumaça não saem mais voando.
+- Cada luz de estado da Torre de Monitoramento tem uma cor só: antes os lados mostravam a cor de outra luz.
 - Mobs escondidos perto da Torre de Monitoramento não a impedem mais de atirar nos que estão à vista mais longe.
 - O que a Torre de Monitoramento mata não dá mais Rotten Heart nem Mutant Core. O resto cai igual, e o que você mata ao lado dela
   continua dando tudo.

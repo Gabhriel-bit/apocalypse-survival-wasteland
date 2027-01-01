@@ -4598,6 +4598,10 @@
    "ayuda": [],
    "nombre": "Tower part torre_peca_suporte"
   },
+  "kubejs:torre_peca_haste": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_haste"
+  },
   "kubejs:torre_peca_led_verde": {
    "ayuda": [],
    "nombre": "Tower part torre_peca_led_verde"

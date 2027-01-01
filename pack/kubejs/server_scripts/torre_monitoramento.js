@@ -37,7 +37,6 @@ const $TVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 const $TLiving = Java.loadClass('net.minecraft.world.entity.LivingEntity')
 const $TAttributes = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
 const $TIMachine = Java.loadClass('com.lowdragmc.mbd2.api.machine.IMachine')
-const $TParticles = Java.loadClass('net.minecraft.core.particles.ParticleTypes')
 const $TCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const $TItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 const $TBlock = Java.loadClass('net.minecraft.world.level.block.Block')
@@ -787,9 +786,7 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     f.sujo = true
     if (info.bolt == 'MANUAL_ACTION') f.boltAte = t + info.ferrolho
     f.estado = TMS_E.ATIRANDO
-    var lvl = m.getLevel()
-    lvl.sendParticles($TParticles.SMOKE, tmsV(boca, "x"), tmsV(boca, "y"), tmsV(boca, "z"), 2, 0.03, 0.03, 0.03, 0.01)
-    lvl.sendParticles($TParticles.FLAME, tmsV(boca, "x") + tmsV(dir, "x") * 0.1, tmsV(boca, "y") + tmsV(dir, "y") * 0.1, tmsV(boca, "z") + tmsV(dir, "z") * 0.1, 1, 0, 0, 0, 0)
+    tmsAvisaTiro(m, i)
   } else if (r == 'COOL_DOWN' || r == 'IS_BOLTING') {
     f.estado = TMS_E.ATIRANDO
   } else if (r == 'IS_DRAWING') {
@@ -817,6 +814,18 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     f.esperaAte = t + 20
     tmsLog('shoot_' + r, 'disparo recusado pelo TaCZ: ' + r + ' (' + info.id + ')')
   }
+}
+
+// O clarão é desenhado no cliente, na ponta do cano da arma: avisa quem está a até 48 blocos (o alcance do som do tiro)
+function tmsAvisaTiro(m, i) {
+  var p = m.getPos()
+  var x = p.getX(), y = p.getY(), z = p.getZ()
+  var lvl = m.getLevel()
+  lvl.getServer().players.forEach(j => {
+    if (j.getLevel() != lvl) return
+    var dx = j.getX() - x, dy = j.getY() - y, dz = j.getZ() - z
+    if (dx * dx + dy * dy + dz * dz <= 2304) j.sendData(TMS.CANAL_TIRO, { x: NBT.i(x), y: NBT.i(y), z: NBT.i(z), f: NBT.i(i) })
+  })
 }
 
 // Superaquecimento: montada na torre a arma não acumula calor nem trava por ele (fora da torre volta ao normal,

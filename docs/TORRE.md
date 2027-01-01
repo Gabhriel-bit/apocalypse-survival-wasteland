@@ -12,7 +12,7 @@ Feita como as outras máquinas do pack (sem jar novo): **Multiblocked2 + KubeJS 
 | `ldlib/assets/mbd2/machine/torre_monitoramento.sm` | máquina do MBD2: slots, FE, GUI fixa (gerado por `scripts/gen_torre_sm.py`) |
 | `kubejs/startup_scripts/torre_monitoramento.js` | constantes (`global.TORRE`), itens de upgrade, peças do modelo, parte dinâmica da GUI, travas de segurança |
 | `kubejs/server_scripts/torre_monitoramento.js` | varredura, mira, disparo, munição, energia, dono, receitas, `/torre_info` |
-| `kubejs/client_scripts/torre_monitoramento.js` | desenho (base, cúpula, garfos, LEDs e a arma de cada face), animação de mira, recuo e som |
+| `kubejs/client_scripts/torre_monitoramento.js` | desenho (base, cúpula, garfos, hastes, LEDs e a arma de cada face), medida da arma, animação de mira, recuo, som e clarão |
 | `scripts/gen_torre_art.py` | texturas, modelos das peças, chips de upgrade (32x32), textura da GUI e ícones dos botões (`gui/torre_icones.png`, em 2x) |
 
 ## Player guide (English)
@@ -106,6 +106,16 @@ and airdrops; it is not consumed by the recipe.
   recarga da arma (mín. 1 s), tira a marca (o mesmo que o `UnjamPacket` do mod) e, se o pente estiver em 1/4 ou
   menos, recarrega. Antes a face ficava "Gun jammed" para sempre (teste-2, MG338 em 1/75). Arma quebrada (dano no
   máximo): *Broken*, tenta a cada 1 s; com Auto Repair e desgaste da torre, *Repairing*.
+- **Desenho da arma** (26.12.8.0, só no cliente; mira, linha de visão e origem da bala não mudam).
+  - **Afastar da torre:** nivelada, a arma fica onde sempre ficou. Inclinada, o garfo avança da placa o que aquela arma precisa para o
+    carregador, a caixa de munição ou a mira não entrarem no bloco, no máximo 0,6 bloco, com uma haste (`torre_peca_haste`) até a
+    placa. A conta vem da própria arma (`tmcPontos`): o modelo do TaCZ é desenhado uma vez para uma lista de pontos, com os acessórios
+    que tem, e `tmcTabela` tira dali o avanço a cada 5°. Leva uns 30 ms por combinação de arma e acessórios, uma vez só.
+  - **Clarão:** sai do ponto mais à frente da arma desenhada, com silenciador se houver. O servidor avisa cada tiro que saiu
+    (`TORRE.CANAL_TIRO`, a até 48 blocos) e o cliente cria o fogo e a fumaça, que duram 4 e 6 ticks. O Weather2 empurra toda partícula a
+    céu aberto, e mais forte no alto: as de antes viviam até 2 s e saíam voando.
+  - **Borda da tela:** o MBD2 só desenha a máquina quando a caixa `renderingBox` do `.sm` está na tela, e sem ela vale o bloco. A da
+    torre tem 3,5 blocos para cada lado do centro (`DESENHO` em `scripts/gen_torre_sm.py`).
 - **Recarga tática:** sem alvo e com o pente incompleto, a face recarrega (antes só recarregava no pente vazio).
 - **Superaquecimento** (MG338, Migraine 3, RPD, Minigun...): o calor e a trava ficam na pilha da arma; a torre zera
   os dois antes e depois de cada tiro (`IGun.setHeatAmount`/`setOverheatLocked`). Fora da torre a arma volta ao
@@ -277,7 +287,7 @@ caso, zumbis com 1000 de vida. Tiros e acertos:
 | anda do pé da coluna até 15 blocos e volta, a 2,4 blocos/s | 38 | 37 |
 
 O alvo que anda até 15 blocos, o que vai e volta nos 5 blocos e o que vai e volta nos 35° na beira do setor não foram soltos nenhuma vez.
-Retirada a pedra ou a vaca, ela passa a acertar. O desenho da arma a 90° no cliente não foi visto em jogo.
+Retirada a pedra ou a vaca, ela passa a acertar.
 
 ### Achados do teste (Rhino/KubeJS deste pack)
 

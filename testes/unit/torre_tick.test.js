@@ -70,11 +70,12 @@ let lugar = 0
 function mundo(o) {
   o = Object.assign({ fe: 100000, balas: 64, pente: 10, cfg: {} }, o)
   tiros = []; acaso = null; Object.assign(INFO, { bolt: 'OPEN_BOLT', explode: false }, o.info)
-  const X = 100 * ++lugar, w = { ents: [], blocos: new Set(), t: 0, sinal: false, fe: o.fe, buscas: 0, gravou: 0, X }
-  const lvl = { getServer: () => ({ getTickCount: () => w.t }), getDimension: () => 'minecraft:overworld', hasNeighborSignal: () => w.sinal, sendParticles() {},
+  const X = 100 * ++lugar, w = { ents: [], blocos: new Set(), t: 0, sinal: false, fe: o.fe, buscas: 0, gravou: 0, jogadores: [], lvl: null, X }
+  const lvl = { getServer: () => ({ getTickCount: () => w.t, players: w.jogadores }), getDimension: () => 'minecraft:overworld', hasNeighborSignal: () => w.sinal,
     getBlockState: p => ({ isAir: () => !w.blocos.has(p.k), getCollisionShape: () => ({ isEmpty: () => false }) }),
     clip: c => { const bate = passos(c.a, c.b).some(p => w.blocos.has(p.map(Math.floor).join())); return { getType: () => (bate ? 1 : 0) } },
     getEntitiesOfClass: (c, caixa, f) => { w.buscas++; const l = w.ents.filter(e => caixa.tem([e.x, e.y, e.z]) || caixa.tem([e.x, e.y + 1, e.z])).filter(f); return { size: () => l.length, get: i => l[i] } } }
+  w.lvl = lvl
   const pos = (x, y, z) => ({ k: [x, y, z].join(), getX: () => x, getY: () => y, getZ: () => z, above: () => 0, offset: (a, b, c) => pos(x + a, y + b, z + c) })
   w.arma = Object.assign(new Pilha('tacz:modern_kinetic_gun', 1, { a: 1 }), { arma: true, getAttributeModifiers: () => ({ keySet: () => [] }), equals(x) { return x === this }, pente: o.pente, cano: false, maxDano: 1000, max: 1 }, o.gun)
   const cx = n => new Caixa(n), tr = { municao: cx(4), municao_extra: cx(8), arma: cx(4), upgrade_ia: cx(1), upgrade_alcance: cx(1), upgrade_eficiencia: cx(1), upgrade_reparo: cx(1),
@@ -101,6 +102,15 @@ describe('alvo e segurança', () => {
     tiros.forEach(r => assert.ok(Math.abs(r[0] - certo[0]) <= 3 && Math.abs(r[1] - certo[1]) <= 3))
     z.vivo = false; const n = tiros.length; w.roda(40)
     assert.equal(tiros.length, n)
+  })
+  test('cada tiro que sai vira um aviso de clarão para quem está por perto, no mesmo mundo', () => {
+    const w = mundo(), jogador = (dist, lvl) => ({ recebeu: [], getLevel: () => lvl, getX: () => w.X + dist, getY: () => 64, getZ: () => 0, sendData(canal, d) { this.recebeu.push([canal, d]) } })
+    const perto = jogador(40, w.lvl), longe = jogador(60, w.lvl), outro = jogador(5, {})
+    w.jogadores.push(perto, longe, outro); w.poe(Zumbi, 2, 10); w.roda(60)
+    assert.ok(tiros.length > 5)
+    assert.equal(perto.recebeu.length, tiros.length)
+    assert.equal(JSON.stringify(perto.recebeu[0]), JSON.stringify([T.CANAL_TIRO, { x: w.X, y: 64, z: 0, f: SUL }]))
+    assert.equal(longe.recebeu.length + outro.recebeu.length, 0)
   })
   test('jogador, aldeão, zumbi fora do alcance, atrás da torre ou atrás da parede: nenhum tiro', () => {
     ;[w => w.poe(Jogador, 0, 8), w => w.poe(Viva, 0, 8), w => w.poe(Zumbi, 0, 18), w => w.poe(Zumbi, 0, -8), w => { w.poe(Zumbi, 0, 10); w.parede(5) }].forEach((f, i) => {
