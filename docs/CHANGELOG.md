@@ -206,7 +206,10 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - **O Jetpack pede uma Pastilha de Polônio**, feita com o resíduo do reator de fissão. O Armored Jetpack parte dele. Quem já tem um
   não perde nada, nem o gás.
 - A armadura de Refined Obsidian passa de 31 para 22 de armadura e de 20 para 12 de resistência. **Vale também para as que já
-  estão feitas.** Usos e encantamentos não mudam.
+  estão feitas.** Usos e encantamentos não mudam. Os infectados não nascem mais com ela; nascem com armadura tantas vezes quanto
+  antes.
+- **O Gyrodyne pede um Mecanismo de Aço e o Blueprint: Oficina de Carros**, que não é gasto. Antes saía no primeiro dia, só com
+  casco, hélice e velas. Os já feitos não mudam.
 - Metallurgic Infuser, Steel Casing e as fábricas e instaladores Elite e Ultimate do Mekanism só saem pela receita do pack. Uma
   segunda receita pulava o Blueprint e o Mutant Core.
 - **CAR First Aid Kit, CMS Surgical Kit, Surv12 e Ibuprofen já não curam a infecção.** Continuam a dar a mesma vida e a tirar veneno,

@@ -85,7 +85,7 @@
   "expatternprovider:ex_pattern_provider": "expatternprovider:epp",
   "immersive_aircraft:biplane": "immersive_aircraft:biplane",
   "immersive_aircraft:engine": "apocalypse:gates/aircraft_engine",
-  "immersive_aircraft:gyrodyne": "immersive_aircraft:gyrodyne",
+  "immersive_aircraft:gyrodyne": "apocalypse:veiculos/gyrodyne",
   "immersive_aircraft:hull": "immersive_aircraft:hull",
   "immersive_aircraft:propeller": "immersive_aircraft:propeller",
   "immersive_aircraft:sail": "immersive_aircraft:sail",
