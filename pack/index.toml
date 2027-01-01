@@ -32017,20 +32017,24 @@ file = "kubejs/assets/kubejs/models/block/torre_cupula.json"
 hash = "78852c760fa43dcefeece362673aa9e1962f31778ee375bad0d38c766d2037a8"
 
 [[files]]
+file = "kubejs/assets/kubejs/models/block/torre_haste.json"
+hash = "34db96d391f005cbf18284760a624586a30bcc992d72bb859a98dea8fe00385c"
+
+[[files]]
 file = "kubejs/assets/kubejs/models/block/torre_led_amarelo.json"
-hash = "6fc27136a17d1a849b876542b10fda3d187fc6252484e5f161e4493fe4378b70"
+hash = "afac674b7b12aaa841ccdfde3ca2f60a35325dd66af173e2534bdcf7e890fec7"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/torre_led_azul.json"
-hash = "bc7ba6ae20ca749bb2c8525e5c8755289bae146862dfddd7537b9ceaf94eb5b5"
+hash = "326fced0bf1d422ae5389d3681a7e4673312a15f9dfcbcd5fa325e46af473fdd"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/torre_led_verde.json"
-hash = "ee0b67de60054e6a90e65f6ee879d63962d3b85af4700145f5b76578f4bfadb2"
+hash = "e16ee32e6804d254767ff2f5a938f9b3d6d35719e9bb2891f9cda171ff9a34f1"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/torre_led_vermelho.json"
-hash = "4f708117bb168d5ddc521851b72e30711b4255ac253431b9e02cbce0bd642209"
+hash = "c7b9f07e366893f628db09115df5b719ad462eacc33df28a8f358a796c997125"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/torre_suporte.json"
@@ -33974,7 +33978,7 @@ hash = "55bd6c076c169d3bebc41381f4704c7a8eafe2b54f3423bc2b15d9c53425f05b"
 
 [[files]]
 file = "kubejs/client_scripts/torre_monitoramento.js"
-hash = "7b7e7ff90bbd737dd9ebe62307b781f292b5461a026321ac4f401d779cea3d72"
+hash = "20d1faeed8d1ae7d1484fa2d4cc65ca69fa47b87e80464a02162da7057418de3"
 
 [[files]]
 file = "kubejs/client_scripts/xaero_dedicado.js"
@@ -65006,7 +65010,7 @@ hash = "df6f4a4b6b31904438d4eb1bd725d1cdd2a075ef0db0cc479710faa68633dfc8"
 
 [[files]]
 file = "kubejs/server_scripts/torre_monitoramento.js"
-hash = "213a01e4d254628bf52d9c7bc9c4c2291373e1b701fe8b938e67d48540d9afab"
+hash = "95eb0f92d0e693d444634e78f374461c2819c6e959bd73352bf29ade4fa93cbb"
 
 [[files]]
 file = "kubejs/server_scripts/valle_carteles.js"
@@ -65346,7 +65350,7 @@ hash = "dd4843d0cf9aac679b0eabaa9ac83190e9b31ed3ef0c635d9b87e0cbb55c5fd3"
 
 [[files]]
 file = "kubejs/startup_scripts/torre_monitoramento.js"
-hash = "7b548dc7754aa993e503621936cf55abe994ee839aa3d0fcb75677db5baa7487"
+hash = "237baf354e20cc92aea035cf04da2d67829ebdf0ee6a1b11488ebe42c7cb3b04"
 
 [[files]]
 file = "kubejs/startup_scripts/trem_de_carga.js"
@@ -65390,7 +65394,7 @@ hash = "ce1559809ec41d0c0e4127e6004ecca666a7f7b1ffdff92a0f5c9e133bb68a52"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/torre_monitoramento.sm"
-hash = "8c3b2805d1988895d6fddd14d91b6b89498a2e69414622e45758ee86dbc553fb"
+hash = "72e2d2669f795c1fd1e108c1c364bdfa0df071b8c3bc22a94308ec9d96570810"
 
 [[files]]
 file = "mods/advanced-wall-climber-api.pw.toml"

@@ -24,7 +24,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_ammo_matrix_sm import (Byte, Float, Int, PAYLOAD_STRING, color, component, item_filter,  # noqa: E402
+from gen_ammo_matrix_sm import (Byte, Double, Float, Int, PAYLOAD_STRING, color, component, item_filter,  # noqa: E402
                                 payload_list, widget, write_nbt, auto_io)
 from gen_torre_art import GUI, ICONES_TEX  # noqa: E402
 
@@ -36,6 +36,7 @@ GUI_TEX = 'kubejs:textures/gui/torre_monitoramento.png'
 ICONES = 'kubejs:textures/gui/torre_icones.png'   # barra de energia e símbolos dos slots vazios (2x)
 ENERGY_CAPACITY = 100000
 ENERGY_MAX_IN = 5000
+DESENHO = 3.5          # blocos do centro da torre até onde o desenho pode chegar: a arma mais longa, afastada da torre
 UPGRADES = {
     'upgrade_ia': ['kubejs:upgrade_torre_ia'],
     'upgrade_alcance': ['kubejs:upgrade_torre_alcance_%d' % i for i in (1, 2, 3)],
@@ -78,13 +79,17 @@ def item_trait(name, slots, limit, cap, flt, priority):
 
 def definition():
     # O renderizador customizado desenha tudo (inclusive a base parada, com as peças escondidas do KubeJS);
-    # renderOffScreen: as armas passam da caixa do bloco e não podem sumir quando só o cano está na tela.
     renderer = {'enable': Byte(1), 'value': {
         '_type': 'custom', 'rendererName': MACHINE_ID, 'data': {}, 'renderOffScreen': Byte(1),
         'maxRenderDistance': Int(64)}}
+    # renderingBox: a caixa que o jogo compara com a tela. As armas passam do bloco, e com a caixa padrão (1 bloco em volta)
+    # tudo sumia quando só o cano estava na tela; renderOffScreen não muda isso. Os outros estados herdam a deste.
+    caixa = {'enable': Byte(1), 'value': dict(
+        [('min' + e, Double(0.5 - DESENHO)) for e in 'XYZ'] + [('max' + e, Double(0.5 + DESENHO)) for e in 'XYZ'])}
     root_state = {
         'name': 'base',
         'renderer': renderer,
+        'renderingBox': caixa,
         'lightLevel': {'enable': Byte(1), 'value': Int(0)},
         'children': [{'name': 'working', 'children': [{'name': 'waiting', 'children': []}]},
                      {'name': 'suspend', 'children': []}],

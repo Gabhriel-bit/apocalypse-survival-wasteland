@@ -19,7 +19,7 @@ global.TORRE = {
   ],
   PIVO: 0.5625,        // distância do centro do bloco até o pivô do garfo (blocos)
   PIVO_Y: 0.5,         // altura do pivô
-  CANO: 0.55,          // do pivô até a boca do cano
+  CANO: 0.55,          // do pivô até onde a bala nasce (o clarão sai da ponta do cano, medida no cliente)
   // ± graus na horizontal a partir da face. Mais que 45: os setores vizinhos se sobrepõem e a diagonal exata
   // entre duas faces fica coberta pelas duas (com 45 ela ficava de fora: os pivôs ficam fora do centro do bloco).
   ARCO: 60,
@@ -92,6 +92,7 @@ global.TORRE = {
     SEM_ENERGIA: 7, NAO_ACEITA: 8, TORRE_OFF: 9, PREPARANDO: 10, MIRANDO: 11, TRAVADA: 12, DESTRAVANDO: 13,
     QUEBRADA: 14, REPARANDO: 15
   },
+  CANAL_TIRO: 'apoc_torre_tiro',   // servidor -> cliente, um por tiro: bloco (x, y, z) e face (f)
   FAKE_NOME: '[Torre]'
 }
 
@@ -182,6 +183,7 @@ StartupEvents.registry('block', event => {
   peca('torre_peca_base', 'torre_base')
   peca('torre_peca_cupula', 'torre_cupula')
   peca('torre_peca_suporte', 'torre_suporte')
+  peca('torre_peca_haste', 'torre_haste')
   ;['verde', 'vermelho', 'amarelo', 'azul'].forEach(c => peca('torre_peca_led_' + c, 'torre_led_' + c))
 })
 
