@@ -86,6 +86,28 @@ describe('veiculos.js', () => {
   })
 })
 
+describe('Gyrodyne', () => {
+  const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..'), v = fs.readFileSync(path.join(R, 'pack/kubejs/server_scripts/veiculos.js'), 'utf8')
+  test('pede mecanismo de aço e o Projeto, que volta, e a receita do mod sai', () => {
+    const r = v.slice(v.indexOf("event.remove({ id: 'immersive_aircraft:gyrodyne' })"), v.indexOf("apocalypse:veiculos/gyrodyne')"))
+    assert.match(r, /M: 'tfmg:steel_mechanism', X: keepP\('oficina'\)/); assert.match(r, /\.keepIngredient\(keepP\('oficina'\)\)/)
+  })
+  test('o Projeto só cai com o capítulo 3 feito, e o último passo desse capítulo o entrega', () => {
+    const d = path.join(R, 'pack/kubejs/data'), ruim = []; let n = 0
+    for (const f of fs.readdirSync(d, { recursive: true }).map(String).filter(f => /loot_tables/.test(f) && f.endsWith('.json'))) {
+      const s = fs.readFileSync(path.join(d, f), 'utf8'); assert.ok(!s.includes('gyrodyne'), f); if (!s.includes('kubejs:projeto_oficina')) continue
+      const anda = (o, c) => { if (!o || typeof o !== 'object') return; const k = c + JSON.stringify(o.conditions || ''); if (o.name === 'kubejs:projeto_oficina') { n++; if (!/cap3_ok/.test(k)) ruim.push(f) } Object.values(o).forEach(x => anda(x, k)) }
+      anda(JSON.parse(s), '')
+    }
+    assert.ok(n > 0); assert.deepEqual(ruim, [])
+    assert.match(fs.readFileSync(path.join(R, 'pack/config/ftbquests/quests/chapters/aco_petroleo.snbt'), 'utf8'), /item: \{ Count: 1b, id: "kubejs:projeto_oficina" \}/)
+  })
+  test('a missão diz o que falta nos três idiomas', () => {
+    const t = l => JSON.parse(fs.readFileSync(path.join(R, `pack/kubejs/assets/apocalypse/lang/${l}.json`), 'utf8'))['apocalypse.quest.estradas_mortas.girocoptero.desc']
+    assert.match(t('en_us'), /Steel Mechanism and the Blueprint: Car Workshop/); assert.match(t('es_es'), /mecanismo de acero y el Blueprint: Taller de autos/); assert.match(t('pt_br'), /Mecanismo de Aço e o Blueprint: Oficina de Carros/)
+  })
+})
+
 describe('progressao.js', () => {
   test('sorteio de Projeto: só os liberados, peso 3 para os que faltam', () => {
     const p = jogador()

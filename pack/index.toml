@@ -34,7 +34,7 @@ hash = "4a5b92059f41cbc9729c696c13468ef17276e5788f636bde83a604ae6b4dc103"
 
 [[files]]
 file = "config/Mekanism/tools.toml"
-hash = "0b9bbffb0908e91f0275e6269e73dd09f280e292d0f0df1b76abc3e16241e526"
+hash = "13abf3625bed63c6d4659df6cb64d19013ab8947c1afd5d710c26770beb7aee5"
 
 [[files]]
 file = "config/Mekanism/world.toml"
@@ -398,7 +398,7 @@ hash = "6efb95f87c695d57861b3a6cf72c0e7e8ef852ddaf4a97fd45fd947c9ea9e6ad"
 
 [[files]]
 file = "config/improvedmobs/equipment.json"
-hash = "b840ca675977a1ddfd57881b6271958e270dcf21c5f5c3b78d95e8e1c21a296c"
+hash = "49587cb4e23a681fb4abcc7d680f6dbb0f0f2d806668f94df68f441291530036"
 
 [[files]]
 file = "config/incontrol/areas.json"
@@ -5258,15 +5258,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "46d410342c16544e6f567aac7bb23c4e92508dc0092ca7aded132758552ac751"
+hash = "70402ae6a7527582adf195206dcf13828a897a1c09395033d318efe756098407"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "a706b51ea673d823b291f448e03079b815f4ba84df9a10f0a03cd93bd5dd4eeb"
+hash = "2f988d87ad12fc18246658126b8ce87c57c1d44625c305de6d5dfc0bf1070da1"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "143b72b6dd1683af6323584ba9d83d02e0b556be7ee3c993570d140af355527c"
+hash = "3db58469559b9eb1e6584b1bfcf868de470ad3d428d32460490d35692bd8167d"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -64998,7 +64998,7 @@ hash = "afe15cf738158dff9519508f813ce3efab0e00cd27eb74db56bb8064b9d0a5b3"
 
 [[files]]
 file = "kubejs/server_scripts/veiculos.js"
-hash = "e3599d261cba52339590bfaaed8266e3117a32dabc88e9ab1f0a2134d6f77685"
+hash = "73769f9e51d006b3ba0eec5e2e7f8f18889c8aeecce4732036ec831be932cfcc"
 
 [[files]]
 file = "kubejs/server_scripts/veiculos_moto.js"

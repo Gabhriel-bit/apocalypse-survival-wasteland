@@ -123,6 +123,18 @@ ServerEvents.recipes(event => {
     A: 'tfmg:aluminum_sheet', C: 'immersiveengineering:component_steel', P: 'immersive_aircraft:propeller'
   }).id('apocalypse:veiculos/enhanced_propeller')
 
+  // Gyrodyne: o da missão do capítulo 4. Casco, hélice e vela saem no primeiro dia, e o motor aparece em baú; o que o segura é o Projeto:
+  // Oficina Mecânica (baú só com o capítulo 3 feito; refazê-lo pede 2 mecanismos de aço). Volta inteiro, como na oficina
+  event.remove({ id: 'immersive_aircraft:gyrodyne' })
+  event.shaped('immersive_aircraft:gyrodyne', [
+    ' S ',
+    'HPH',
+    'MSX'
+  ], {
+    S: 'immersive_aircraft:sail', H: 'immersive_aircraft:hull', P: 'immersive_aircraft:propeller',
+    M: 'tfmg:steel_mechanism', X: keepP('oficina')
+  }).keepIngredient(keepP('oficina')).id('apocalypse:veiculos/gyrodyne')
+
   // ---------- helicópteros ----------
   event.remove({ id: /^civilian_aviation:bell47g/ })
   event.remove({ id: /^civilian_aviation:bell206_/ })
