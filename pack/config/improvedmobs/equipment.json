@@ -142,10 +142,6 @@
       4449,
       0.5113901
     ],
-    "create:netherite_diving_boots": [
-      3388,
-      1.9030677
-    ],
     "immersiveengineering:armor_faraday_boots": [
       4820,
       0.020299999
@@ -173,10 +169,6 @@
     "mekanism:hazmat_boots": [
       4393,
       0.59678036
-    ],
-    "mekanism:mekasuit_boots": [
-      2838,
-      3.5910394
     ],
     "mekanismtools:bronze_boots": [
       3551,
@@ -215,16 +207,12 @@
       0.4136078
     ],
     "minecraft:iron_boots": [
-      4183,
-      0.8764657
+      13797,
+      8.2736405
     ],
     "minecraft:leather_boots": [
       4779,
       0.0244
-    ],
-    "minecraft:netherite_boots": [
-      3388,
-      1.9030677
     ],
     "mutantmonsters:mutant_skeleton_boots": [
       4078,
@@ -264,10 +252,6 @@
       4393,
       0.59678036
     ],
-    "mekanism:mekasuit_pants": [
-      2838,
-      3.5910394
-    ],
     "mekanismtools:bronze_leggings": [
       3551,
       1.6905221
@@ -305,16 +289,12 @@
       0.4136078
     ],
     "minecraft:iron_leggings": [
-      4183,
-      0.8764657
+      10409,
+      6.3705728
     ],
     "minecraft:leather_leggings": [
       4779,
       0.0244
-    ],
-    "minecraft:netherite_leggings": [
-      3388,
-      1.9030677
     ],
     "mutantmonsters:mutant_skeleton_leggings": [
       4078,
@@ -337,10 +317,6 @@
     "create:copper_backtank": [
       4449,
       0.5113901
-    ],
-    "create:netherite_backtank": [
-      3388,
-      1.9030677
     ],
     "immersiveengineering:armor_faraday_chestplate": [
       4820,
@@ -369,10 +345,6 @@
     "mekanism:jetpack_armored": [
       4159,
       0.9074007
-    ],
-    "mekanism:mekasuit_bodyarmor": [
-      2838,
-      3.5910394
     ],
     "mekanism:scuba_tank": [
       4393,
@@ -415,16 +387,12 @@
       0.4136078
     ],
     "minecraft:iron_chestplate": [
-      4183,
-      0.8764657
+      13797,
+      8.2736405
     ],
     "minecraft:leather_chestplate": [
       4779,
       0.0244
-    ],
-    "minecraft:netherite_chestplate": [
-      3388,
-      1.9030677
     ],
     "mutantmonsters:mutant_skeleton_chestplate": [
       4078,
@@ -448,10 +416,6 @@
       4449,
       0.5113901
     ],
-    "create:netherite_diving_helmet": [
-      3388,
-      1.9030677
-    ],
     "immersiveengineering:armor_faraday_helmet": [
       4820,
       0.020299999
@@ -471,10 +435,6 @@
     "mekanism:hazmat_mask": [
       4393,
       0.59678036
-    ],
-    "mekanism:mekasuit_helmet": [
-      2838,
-      3.5910394
     ],
     "mekanism:scuba_mask": [
       4393,
@@ -517,16 +477,12 @@
       0.4136078
     ],
     "minecraft:iron_helmet": [
-      4183,
-      0.8764657
+      13797,
+      8.2736405
     ],
     "minecraft:leather_helmet": [
       4779,
       0.0244
-    ],
-    "minecraft:netherite_helmet": [
-      3388,
-      1.9030677
     ],
     "minecraft:turtle_helmet": [
       4127,

@@ -185,7 +185,7 @@ function lootAoMorrer(entity, player) {
   let c = lootClasse(entity)
   if (c[0] == 0) return
   let livre = player && player.stages.has('cap2_ok') || Number(entity.server.overworld().getDayTime()) >= 40 * 24000
-  let drops = lootRola(c[0], c[1], lootMultDia(entity.server)).filter(d => livre || !LOOT_MECANISMOS[d[0]])
+  let drops = lootRola(c[0], c[1], lootMultDia(entity.server)).filter(d => (livre || !LOOT_MECANISMOS[d[0]]) && !(d[0] == 'kubejs:nucleo_mutante' && global.torreEhFake(player)))
   if (lootDebug) console.info('[Apocalypse] loot: ' + entity.type + ' classe ' + c[0] + (c[1] ? ' (boss raro)' : '') + ' -> ' + JSON.stringify(drops))
   // Scavenger: 10% de chance de dobrar os drops do zumbi (classes.js); o Núcleo Mutante nunca dobra
   let vezes = d => clsDobra(entity) && d[0] != 'kubejs:nucleo_mutante' ? 2 : 1
