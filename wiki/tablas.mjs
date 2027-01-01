@@ -12,6 +12,11 @@ export const rango = ([a, b], i) => a === b ? f(a, 'n', i) : f(a, 'n', i) + '–
 const pon = (t, ...a) => a.reduce((s, x, n) => s.replace(`%${n + 1}$s`, x).replace('%s', x), t)
 export const nombre = (d, i, id, clase = 'items') => d.nombres[clase][id]?.[i] ?? id
 
+// Día y lugar de una criatura, igual en la ficha y en la lista.
+const apareceDesde = (m, d, i, u) => (m.desde_dia ? `${u('t.desde_dia')} ${f(m.desde_dia, 'n', i)}` : u('t.primer_dia')) + (m.cualquier_dia ? ', ' + pon(u('t.suceso_' + m.cualquier_dia), esc(nombre(d, i, 'rottencreatures:immortal', 'mobs'))) : '')
+const lugaresDe = (m, i, u) => { const t = junta((m.lugares.join() === 'todos,edificios' ? ['todos_edificios'] : m.lugares).map(l => u('t.lugar_' + l)), i); return t[0].toUpperCase() + t.slice(1) }
+const junta = (l, i) => new Intl.ListFormat(i.replace('_', '-'), { type: 'conjunction' }).format(l)
+
 export function tabla (titulo, cab, filas, { num = [], ids, filtra } = {}) {
   const c = n => num.includes(n) ? ' class="n"' : ''
   return `<div class="tabla"${filtra ? ` data-filtra="${filtra}"` : ''} role="region" tabindex="0" aria-label="${esc(titulo || cab.join(', '))}"><table>${titulo ? `<caption>${titulo}</caption>` : ''}<thead><tr>${cab.map((x, n) => `<th scope="col"${c(n)}>${x}</th>`).join('')}</tr></thead><tbody>` +
@@ -46,12 +51,12 @@ export const TABLAS = {
   },
   ficha_mob ({ d, i, u, pag, img, hayFoto }) {
     const m = d.criaturas.mobs[pag.mob]; const filas = []
-    filas.push([u('t.aparece'), m.desde_dia ? `${u('t.desde_dia')} ${f(m.desde_dia, 'n', i)}` : u('t.primer_dia')])
+    filas.push([u('t.aparece'), apareceDesde(m, d, i, u)], [u('t.aparece_en'), lugaresDe(m, i, u)])
     const b = d.juego?.mobs[pag.mob]
     if (b?.vida) filas.push([u('t.vida_base'), f(b.vida, 'n', i)]); if (b?.dano) filas.push([u('t.dano_base'), f(b.dano, 'n', i)]); if (b?.armadura) filas.push([u('t.armadura_base'), f(b.armadura, 'n', i)])
     filas.push([u('t.contagia'), m.contagio ? pon(u('t.contagia_golpe'), pct(m.contagio, i)) : u('t.no_contagia')])
-    if (m.horda.length) filas.push([u('t.en_horda'), `${u('t.desde_dia')} ${f(Math.max(m.horda[0].desde, d.horda.cada_dias), 'n', i)}`]); else filas.push([u('t.en_horda'), u('t.no_horda')])
-    if (m.noche.length) filas.push([u('t.noche'), pon(u('t.noche_desde'), new Intl.ListFormat(i.replace('_', '-'), { type: 'conjunction' }).format(m.noche.map(x => f(x, 'n', i))))])
+    filas.push([u('t.en_horda'), m.horda_dia === null ? u('t.no_horda') : m.horda_solo_mar ? pon(u('t.horda_mar'), f(m.horda_dia, 'n', i)) : `${u('t.desde_dia')} ${f(m.horda_dia, 'n', i)}`])
+    if (m.noche.length) filas.push([u('t.noche'), pon(u('t.noche_desde'), junta(m.noche.map(x => f(x, 'n', i)), i))])
     const foto = !hayFoto(`mob/${pag.mob.replace(':', '_')}.jpg`) ? '' : img(`mob/${pag.mob.replace(':', '_')}.jpg`, nombre(d, i, pag.mob, 'mobs'))
     return { html: `<aside class="ficha">${foto}<dl>${filas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></aside>`, fuentes: [...d.criaturas.fuentes, ...(b ? d.juego.fuentes : [])] }
   },
@@ -161,11 +166,11 @@ Object.assign(TABLAS, {
     return { html: tabla(titulo, [u('t.zona'), u('t.vida_zona'), u('t.dano_zona'), u('t.elite_zona')], d.dificultad.zonas.map(z => [z.hasta ? rango([z.desde, z.hasta], i) : pon(u('t.o_mas'), f(z.desde, 'n', i)), s(z.vida), s(z.dano), z.elite ? '+' + pct(z.elite, i) : '0']), { num: [1, 2, 3] }), fuentes: d.dificultad.fuentes }
   },
   criaturas ({ d, i, u, img, hayFoto, enlaceMob }) {
-    const l = Object.entries(d.criaturas.mobs).sort((a, b) => a[1].desde_dia - b[1].desde_dia || !!b[1].horda.length - !!a[1].horda.length)
+    const l = Object.entries(d.criaturas.mobs).sort((a, b) => a[1].desde_dia - b[1].desde_dia || !!b[1].horda_dia - !!a[1].horda_dia)
     const li = l.map(([id, m]) => {
       const n = nombre(d, i, id, 'mobs'); const h = enlaceMob(id)
       const a = `mob/${id.replace(':', '_')}.jpg`
-      return `<li>${hayFoto(a) ? img(a, '', ' loading="lazy"') : SIN_FOTO}<div>${h ? `<a href="${h}">${esc(n)}</a>` : `<b>${esc(n)}</b>`}<span>${m.desde_dia ? pon(u('t.desde_dia_n'), f(m.desde_dia, 'n', i)) : u('t.primer_dia')}</span><span>${u('t.contagia')}: ${m.contagio ? pct(m.contagio, i) : u('t.no_contagia')}</span></div></li>`
+      return `<li>${hayFoto(a) ? img(a, '', ' loading="lazy"') : SIN_FOTO}<div>${h ? `<a href="${h}">${esc(n)}</a>` : `<b>${esc(n)}</b>`}<span>${apareceDesde(m, d, i, u)}</span><span>${lugaresDe(m, i, u)}</span><span>${u('t.contagia')}: ${m.contagio ? pct(m.contagio, i) : u('t.no_contagia')}</span></div></li>`
     })
     return { html: `<ul class="criaturas">${li.join('')}</ul>`, fuentes: d.criaturas.fuentes }
   },

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { WIKI, PACK, RAIZ } from '../extraer/lib.mjs'
+import { WIKI, PACK, RAIZ, Zip } from '../extraer/lib.mjs'
 import { dePack, deJars, difieren } from '../extraer/extraer.mjs'
 import { CARPETA, MINECRAFT } from '../extraer/jars.mjs'
 import { valores } from '../extraer/valores.mjs'
@@ -97,6 +97,55 @@ test('toda criatura de la wiki nace en el pack: ninguna que solo esté nombrada 
   // Para un id que ningún mod registra, el juego da los valores de un cerdo, que no tiene daño.
   assert.deepEqual(Object.entries(g.juego?.mobs ?? {}).filter(([, m]) => !m.dano).map(([id]) => id).filter(id => id !== 'minecraft:wither'), [], 'criaturas que no existen en ningún mod')
   for (const id of lista.criaturas) assert.ok(g.criaturas.mobs[id].nace_de.length, id)
+})
+// Día, lugar y horda de cada criatura, leídos otra vez sobre el texto de los archivos, sin pasar por el extractor.
+const reglas = JSON.parse(crudo('config/incontrol/spawn.json')); const tope = id => Math.max(0, ...reglas.filter(r => r.maxdaycount && JSON.stringify(r.mob).includes(`"${id}"`)).map(r => r.maxdaycount))
+const cadaHorda = Number(/hordeSpawnDays = (\d+)/.exec(crudo('config/hordes-common.toml'))[1])
+const primeraHorda = id => { const de = [...crudo(h + 'horde_data/tables/default.json').matchAll(/\{[^{}]*\}/g)].map(m => JSON.parse(m[0])).filter(e => e.entity === id).map(e => e.first_day); return de.length ? Math.max(cadaHorda, Math.min(...de)) : null }
+const hordaDelMar = id => { const de = [...crudo(h + 'horde_data/tables/drowned.json').matchAll(new RegExp(`"${id}(?:\\{.*\\})?-\\d+-(\\d+)-\\d+"`, 'g'))].map(m => Number(m[1])); return de.length ? Math.max(cadaHorda, Math.min(...de)) : null }
+const deNoche = id => { const de = JSON.parse(crudo('config/incontrol/spawner.json')).filter(s => JSON.stringify(s.mob).includes(`"${id}"`)).map(s => Number(/dia(\d+)/.exec(JSON.stringify(s))[1])); return de.length ? Math.min(...de) : null }
+const enEdificios = id => new RegExp(`=${id}["']`).test(/^\s*mobs = .*$/m.exec(crudo('defaultconfigs/lostsouls-server.toml'))[0])
+const LUGAR = { // dónde tiene que decir la wiki que nace sola cada una, y un bioma que lo demuestra
+  'minecraft:zombie': ['todos', 'plains'], 'minecraft:zombie_villager': ['todos', 'plains'], 'minecraft:husk': ['desierto', 'desert'], 'minecraft:drowned': ['agua', 'river'], 'minecraft:zombified_piglin': ['nether', 'nether_wastes'],
+  'rottencreatures:burned': ['nether', 'nether_wastes'], 'rottencreatures:frostbitten': ['nieve', 'snowy_plains'], 'rottencreatures:swampy': ['pantano', 'swamp'], 'rottencreatures:mummy': ['desierto', 'desert'], 'rottencreatures:undead_miner': ['bajo_tierra', 'plains'], 'rottencreatures:dead_beard': ['playa', 'beach'],
+  ...Object.fromEntries(['crawler', 'blister_zombie', 'split_head_zombie', 'spitter', 'zombie_brute', 'mutant_zombie', 'mutant_brute', 'rotten_mutant'].map(n => ['mutantszombies:' + n, ['todos', 'plains']])), 'mutantmonsters:mutant_zombie': ['todos', 'plains']
+}
+const SUCESO = { 'rottencreatures:immortal': 'tormenta', 'rottencreatures:zap': 'toque' }
+test('día en que aparece, lugar y horda de todas las criaturas: lo que dice la wiki es lo que hace el pack', () => {
+  const malas = []; const ids = Object.keys(g.criaturas.mobs); assert.equal(ids.length, 26)
+  for (const id of ids) {
+    const m = g.criaturas.mobs[id]; const horda = primeraHorda(id); const mar = hordaDelMar(id); const noche = deNoche(id); const sitios = []
+    if (LUGAR[id]) sitios.push([LUGAR[id][0], tope(id)]); if (enEdificios(id)) sitios.push(['edificios', tope(id)]); if (id === 'minecraft:zoglin') sitios.push(['hoglin', 0])
+    if (!sitios.length) { if (horda) sitios.push(['horda', horda]); if (noche) sitios.push(['noche', noche]); if (mar) sitios.push(['horda_mar', mar]) }
+    const pack = { dia: Math.min(...sitios.map(s => s[1])), suceso: SUCESO[id] ?? (revive && /^hordes:/.test(id) ? 'muerte' : null), lugares: sitios.map(s => s[0]).join(), horda: horda ?? mar, mar: !horda && !!mar }
+    const wiki = { dia: m.desde_dia, suceso: m.cualquier_dia, lugares: m.lugares.join(), horda: m.horda_dia, mar: m.horda_solo_mar }
+    if (JSON.stringify(pack) !== JSON.stringify(wiki)) malas.push(`${id}: pack ${JSON.stringify(pack)}, wiki ${JSON.stringify(wiki)}`)
+    assert.equal(!!LUGAR[id], !!g.biomas.mobs[id], `${id}: nace sola en ${g.biomas.mobs[id]}`); if (LUGAR[id]) assert.ok(g.biomas.mobs[id].includes('minecraft:' + LUGAR[id][1]), id)
+  }
+  assert.deepEqual(malas, [])
+  // El jugador infectado: desde el día 21 con la horda, y cualquier día solo si el pack deja que un muerto se levante.
+  assert.deepEqual([primeraHorda('hordes:zombie_player'), g.criaturas.mobs['hordes:zombie_player'].desde_dia, g.criaturas.mobs['hordes:zombie_player'].cualquier_dia], [21, 21, revive ? 'muerte' : null])
+  // La tormenta: ninguna regla que mire a quien entra al mundo frena al Inmortal, y el pack no apaga las tormentas.
+  assert.ok(reglas.filter(r => r.when === 'onjoin' && r.maxdaycount).length === 0); assert.match(crudo('config/Weather2/Storm.toml'), /preventServerThunderstorms = false/)
+  // El mar: la tabla de ahogados solo se usa en biomas de océano que no estén helados.
+  assert.match(guion, /"hordes:drowned"[\s\S]*#minecraft:is_ocean[\s\S]*hordes:not[\s\S]*minecraft:frozen_ocean/)
+  for (const k of ['crawlers', 'blisterZombies', 'splitHeadZombie', 'spitterZombies', 'zombieBrutes', 'mutantZombie', 'mutantBrutes', 'rottenMutants']) assert.match(crudo('defaultconfigs/mutantszombies-server.toml'), new RegExp(`^${k}SpawnNaturally = true`, 'm'), k)
+  assert.ok(Number(/^\s*mutant_zombie_spawn_weight = ([\d.]+)/m.exec(crudo('config/mutantmonsters-common.toml'))[1]) > 0)
+})
+test('lugar de las criaturas: los archivos de cada mod dicen lo mismo', { skip: !jars && 'faltan los jars de los mods' }, () => {
+  const abre = re => new Zip(path.join(CARPETA, fs.readdirSync(CARPETA).filter(f => re.test(f) && d.version.mods.some(m => m.jar === f))[0])); const rc = abre(/^rottencreatures/); const mz = abre(/^MutantsZombies/)
+  const etiqueta = { burned: 'nether_wastes', frostbitten: 'structure/igloo', swampy: 'ruined_portal_swamp', mummy: 'desert_pyramid', undead_miner: 'is_overworld', dead_beard: 'shipwreck_beached' }; const t = 'data/rottencreatures/tags/worldgen/biome/'
+  for (const [n, b] of Object.entries(etiqueta)) assert.ok(rc.texto(`${t}can_${n}_spawn_on.json`).includes(b), n)
+  for (const n of ['zap', 'immortal', 'zombie_lackey']) assert.equal(rc.texto(`${t}can_${n}_spawn_on.json`), null, n)
+  for (const id of Object.keys(LUGAR).filter(i => i.startsWith('mutantszombies:'))) assert.match(mz.texto(`data/mutantszombies/forge/biome_modifier/${id.split(':')[1]}_biome_modifier.json`), /#minecraft:is_overworld/, id)
+  const clase = fin => rc.bytes(rc.nombres().find(n => n.endsWith(fin))).toString('latin1'); assert.match(clase('/common/ServerLevelMixin.class'), /immortalChance/); assert.match(clase('/immortal/Immortal.class'), /convertToZap/)
+})
+test('la ficha y la lista muestran el día, el lugar y la horda en los tres idiomas', () => {
+  const ui = Object.fromEntries(fs.readFileSync(path.join(WIKI, 'textos/_interfaz.csv'), 'utf8').split(/\r?\n/).map(l => [l.split(',')[0].replace('wiki.', ''), l]))
+  const claves = Object.values(g.criaturas.mobs).flatMap(m => [...m.lugares.map(l => 't.lugar_' + l), ...(m.cualquier_dia ? ['t.suceso_' + m.cualquier_dia] : [])]); assert.deepEqual([...new Set([...claves, 't.suceso_muerte', 't.horda_mar', 't.aparece_en'])].filter(k => !ui[k]), [])
+  const dato = (id, otro = {}) => TABLAS.ficha_mob({ d: { ...g, criaturas: { ...g.criaturas, mobs: { ...g.criaturas.mobs, [id]: { ...g.criaturas.mobs[id], ...otro } } } }, i: 'es_es', u: k => k, pag: { mob: id }, img: () => '', hayFoto: () => false }).html
+  assert.match(dato('minecraft:drowned'), /<dt>t\.en_horda<\/dt><dd>t\.horda_mar/); assert.match(dato('minecraft:zombified_piglin'), /<dd>t\.no_horda/)
+  assert.match(dato('hordes:zombie_player', { cualquier_dia: 'muerte' }), /<dd>t\.desde_dia 21, t\.suceso_muerte<\/dd>/) // si se prende la opción, dice las dos cosas
 })
 test('toda criatura de la wiki tiene retrato', () => {
   assert.deepEqual(Object.keys(g.criaturas.mobs).filter(id => !fs.existsSync(path.join(WIKI, 'img/mob', id.replace(':', '_') + '.jpg'))), [])

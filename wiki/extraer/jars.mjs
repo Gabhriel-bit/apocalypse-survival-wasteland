@@ -79,6 +79,21 @@ export function armas (jars, niveles) {
 }
 
 // ---------------------------------------------------------------- botín propio de cada criatura
+// Biomas en que cada criatura nace sola, según los archivos de los mods y de Minecraft. Si el pack lo apaga, lo mira pack.mjs.
+export function biomas (jars, mc, mobs) {
+  const r = {}; const pon = (id, bs) => { if (mobs.includes(id)) r[id] = [...new Set([...(r[id] ?? []), ...bs])].sort() }
+  const abre = x => [x].flat().flatMap(b => b.startsWith('#') ? abre(json(mc.v.texto(`data/minecraft/tags/worldgen/biome/${b.split(':')[1]}.json`)).values) : [b])
+  for (const n of mc.v.nombres()) { const m = /^data\/minecraft\/worldgen\/biome\/(\w+)\.json$/.exec(n); if (m) Object.values(json(mc.v.texto(n)).spawners).flat().forEach(s => pon(s.type, ['minecraft:' + m[1]])) }
+  for (const { z } of jars) {
+    for (const n of z.nombres()) {
+      if (/^data\/[^/]+\/forge\/biome_modifier\/.+\.json$/.test(n)) { const j = json(z.texto(n)); const ids = [j.entity, ...[j.spawners ?? []].flat().map(s => s.type)].filter(id => mobs.includes(id)); ids.forEach(id => pon(id, abre(j.biomes))) }
+      const m = /^data\/rottencreatures\/tags\/worldgen\/biome\/can_(\w+)_spawn_on\.json$/.exec(n); if (m) pon('rottencreatures:' + m[1], abre(json(z.texto(n)).values)) // Rotten Creatures nombra sus biomas con etiquetas propias
+    }
+  }
+  pon('mutantmonsters:mutant_zombie', r['minecraft:zombie']) // lo dice su configuración: nace en todo bioma donde nace el común
+  return r
+}
+
 export function sueltan (jars, mc, mobs) {
   const r = {}
   for (const id of mobs) {

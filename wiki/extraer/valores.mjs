@@ -25,6 +25,8 @@ export function valores (d) {
   pon('zona.z0.aparicion_negada', f.zonas[0].aparicion_negada, 'pct', 'Zona z0: parte de los zombis que no llega a aparecer')
   f.nocturnos.forEach((n, k) => pon(`noche.refuerzo_${k + 1}`, n.desde, 'n', `Día desde el que aparecen más zombis de noche (${k + 1})`))
   pon('mutantes.desde_dia', d.criaturas.mobs['mutantmonsters:mutant_zombie'].desde_dia, 'n', 'Día desde el que aparecen los mutantes grandes')
+  const C = d.criaturas.mobs; pon('bruto.desde_dia', C['mutantszombies:zombie_brute'].desde_dia, 'n', 'Día desde el que aparece el Zombie Brute'); pon('barba.desde_dia', C['rottencreatures:dead_beard'].desde_dia, 'n', 'Día desde el que Dead Beard puede estar en una playa')
+  for (const [k, id, que] of [['mutados', 'mutantszombies:crawler', 'los mutados'], ['infectado', 'hordes:zombie_player', 'el jugador infectado'], ['zap', 'rottencreatures:zap', 'el Zap'], ['minero', 'rottencreatures:undead_miner', 'el minero']]) pon(k + '.horda_dia', C[id].horda_dia, 'n', `Primera horda en que viene ${que}`)
   pon('nucleo.horda', d.criaturas.mobs['minecraft:zombie'].nucleo.chance, 'pct', 'Chance de Mutant Core de un zombi común en noche de horda')
   pon('infeccion.etapas', i.etapas, 'n', 'Etapas de la infección'); pon('infeccion.etapa', i.etapa_s, 'min', 'Minutos por etapa'); pon('infeccion.total', i.etapa_s * i.etapas, 'min', 'Minutos desde el contagio hasta el final'); pon('infeccion.resistencia', i.resistencia_jugador, 'pct', 'Resistencia base del jugador al contagio')
   i.contagian.forEach(c => pon(`infeccion.chance.${c.mob}`, c.chance, 'pct', 'Chance de contagio de ' + c.mob)); pon('infeccion.menos_por_cura', i.menos_tiempo_por_cura, 'pct', 'Cuánto se acorta la próxima infección por cada cura con manzana dorada común')

@@ -74,6 +74,12 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{noche.refuerzo_3}` | 120 | número | Día desde el que aparecen más zombis de noche (3) |
 | `{noche.refuerzo_4}` | 200 | número | Día desde el que aparecen más zombis de noche (4) |
 | `{mutantes.desde_dia}` | 20 | número | Día desde el que aparecen los mutantes grandes |
+| `{bruto.desde_dia}` | 21 | número | Día desde el que aparece el Zombie Brute |
+| `{barba.desde_dia}` | 20 | número | Día desde el que Dead Beard puede estar en una playa |
+| `{mutados.horda_dia}` | 21 | número | Primera horda en que viene los mutados |
+| `{infectado.horda_dia}` | 21 | número | Primera horda en que viene el jugador infectado |
+| `{zap.horda_dia}` | 21 | número | Primera horda en que viene el Zap |
+| `{minero.horda_dia}` | 21 | número | Primera horda en que viene el minero |
 | `{nucleo.horda}` | 3 % | porcentaje, ya con su signo | Chance de Mutant Core de un zombi común en noche de horda |
 | `{infeccion.etapas}` | 4 | número | Etapas de la infección |
 | `{infeccion.etapa}` | 5 | minutos | Minutos por etapa |
