@@ -180,7 +180,7 @@
   "mekanism:induction_casing": "mekanism:induction/casing",
   "mekanism:induction_port": "mekanism:induction/port",
   "mekanism:ingot_osmium": "mekanism:processing/osmium/ingot/from_raw_blasting",
-  "mekanism:jetpack": "mekanism:jetpack",
+  "mekanism:jetpack": "apocalypse:gates/jetpack",
   "mekanism:metallurgic_infuser": "apocalypse:projetos/metallurgic_infuser",
   "mekanism:pressurized_reaction_chamber": "mekanism:pressurized_reaction_chamber",
   "mekanism:purification_chamber": "mekanism:purification_chamber",

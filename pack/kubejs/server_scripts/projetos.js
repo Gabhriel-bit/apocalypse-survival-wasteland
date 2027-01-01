@@ -13,6 +13,8 @@
 //   Carcaça de Aço do Mekanism pede componente de aço do IE
 //   Inscriber do AE2 pede liga reforçada do Mekanism
 //   Fábricas e instaladores Elite/Ultimate do Mekanism pedem 2 Núcleos Mutantes (no lugar do ouro/diamante)
+//   Jetpack do Mekanism pede uma pastilha de polônio, que só sai do reator de fissão (o Armored Jetpack e o módulo do MekaSuit partem dele)
+//   O mod de compatibilidade entre Mekanism e TFMG trazia outra receita para 22 destes itens, sem Projeto nem Núcleo: saem (semAtalho)
 // Custos de automação e veículos (26.12.5.0, feature/boss-final; Immersive Vehicles removido na 26.12.5.1):
 //   Motor do Immersive Aircraft: vela de ignição e ferro fundido do TFMG
 //   Mechanical Crafter: + mecanismo de precisão (2 por receita, eram 3); Brass Casing: chapa de latão (era lingote)
@@ -25,6 +27,9 @@ ServerEvents.recipes(event => {
   // Ingredient, não string: 'a' + b vira ConsString no Rhino (não é java.lang.String) e o filtro do
   // keepIngredient sai vazio, o que devolvia TODOS os ingredientes da grade (e no Molecular Assembler).
   const keepP = id => Ingredient.of('kubejs:projeto_' + id)
+
+  // só estas 22: com extra_recipes = false voltariam as receitas originais do Mekanism, mais baratas, e quase 90 itens sairiam antes
+  const semAtalho = id => event.remove({ id: 'mekanism_tfmg_compat:mekanism/recipes/' + id })
 
   // ---------- Kits de Armeiro ----------
   event.shaped(Item.of('kubejs:kit_armeiro_t2', 2), [
@@ -83,6 +88,7 @@ ServerEvents.recipes(event => {
   }).keepIngredient(keepP('alto_forno')).id('apocalypse:projetos/blastbrick_reinforced')
 
   event.remove({ id: 'mekanism:metallurgic_infuser' })
+  semAtalho('metallurgic_infuser')
   event.shaped('mekanism:metallurgic_infuser', [
     'IFI',
     'RPR',
@@ -110,6 +116,7 @@ ServerEvents.recipes(event => {
 
   // ---------- Dependências cruzadas ----------
   event.remove({ id: 'mekanism:steel_casing' })
+  semAtalho('steel_casing')
   event.shaped('mekanism:steel_casing', [
     'SCS',
     'GOG',
@@ -142,6 +149,7 @@ ServerEvents.recipes(event => {
   NIVEIS.forEach(n => {
     FABRICAS.forEach(f => {
       event.remove({ id: 'mekanism:factory/' + n[0] + '/' + f })
+      semAtalho('factory/' + n[0] + '/' + f)
       event.custom({
         type: 'mekanism:mek_data',
         key: {
@@ -155,6 +163,7 @@ ServerEvents.recipes(event => {
       }).id('apocalypse:gates/factory_' + n[0] + '_' + f)
     })
     event.remove({ id: 'mekanism:tier_installer/' + n[0] })
+    semAtalho('tier_installer/' + n[0])
     event.shaped('mekanism:' + n[0] + '_tier_installer', [
       'ACA',
       'INI',
@@ -166,6 +175,21 @@ ServerEvents.recipes(event => {
       N: '#minecraft:planks'
     }).id('apocalypse:gates/tier_installer_' + n[0])
   })
+
+  // Jetpack: a grade do Mekanism (mek_data: o gás do tanque passa para ele), com a pastilha no lugar do estanho de baixo
+  event.remove({ id: 'mekanism:jetpack' })
+  event.custom({
+    type: 'mekanism:mek_data',
+    key: {
+      C: { tag: 'forge:circuits/basic' },
+      I: { tag: 'forge:ingots/tin' },
+      P: { item: 'mekanism:pellet_polonium' },
+      S: { tag: 'forge:ingots/steel' },
+      T: { item: 'mekanism:basic_chemical_tank' }
+    },
+    pattern: ['SCS', 'ITI', ' P '],
+    result: { item: 'mekanism:jetpack' }
+  }).id('apocalypse:gates/jetpack')
 
   // ---------- Aviões: peças do TFMG ----------
   event.remove({ id: 'immersive_aircraft:engine' })
