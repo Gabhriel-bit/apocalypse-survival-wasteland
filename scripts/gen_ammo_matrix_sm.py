@@ -287,6 +287,16 @@ def ui():
         'type': 'progress_texture', 'data': {
             'fillDirection': 'DOWN_TO_UP', 'emptyBarArea': {'type': 'empty', 'data': {}},
             'filledBarArea': tex(fx, fy, fw, fh), 'smoothProgress': Byte(1), 'progressSteps': Int(eh)}}))
+    # upgrades embaixo da saída: dica no próprio slot e símbolo no fundo (só com o slot vazio). Antes do grid na lista: o
+    # shift-clique enche os slots nesta ordem, e o grid também os aceitaria
+    px_, py_, pw_, ph_ = g['tex_ph_speed']
+    ch.append(slot(*g['speed_slot'], 'ui:upgrade_speed_0', [
+        component(key='gui.kubejs.ammo_matrix.speed', col='yellow'),
+        component(key='gui.kubejs.ammo_matrix.speed.tip', col='gray')], bg=tex(px_ - 1, py_ - 1, 18, 18)))
+    px_, py_, pw_, ph_ = g['tex_ph_energy']
+    ch.append(slot(*g['energy_slot'], 'ui:upgrade_energy_0', [
+        component(key='gui.kubejs.ammo_matrix.energy', col='yellow'),
+        component(key='gui.kubejs.ammo_matrix.energy.tip', col='gray')], bg=tex(px_ - 1, py_ - 1, 18, 18)))
     # receita, grid, saída
     ch.append(slot(*g['pattern_slot'], 'ui:pattern_0', [component(key='gui.kubejs.ammo_matrix.pattern', col='gold')]))
     gx, gy = g['grid']
@@ -301,15 +311,6 @@ def ui():
         'type': 'progress_texture', 'data': {
             'fillDirection': 'LEFT_TO_RIGHT', 'emptyBarArea': {'type': 'empty', 'data': {}},
             'filledBarArea': tex(tx, ty, tw, th), 'smoothProgress': Byte(1), 'progressSteps': Int(aw)}}))
-    # upgrades embaixo da saída: dica no próprio slot e símbolo no fundo (só com o slot vazio)
-    px_, py_, pw_, ph_ = g['tex_ph_speed']
-    ch.append(slot(*g['speed_slot'], 'ui:upgrade_speed_0', [
-        component(key='gui.kubejs.ammo_matrix.speed', col='yellow'),
-        component(key='gui.kubejs.ammo_matrix.speed.tip', col='gray')], bg=tex(px_ - 1, py_ - 1, 18, 18)))
-    px_, py_, pw_, ph_ = g['tex_ph_energy']
-    ch.append(slot(*g['energy_slot'], 'ui:upgrade_energy_0', [
-        component(key='gui.kubejs.ammo_matrix.energy', col='yellow'),
-        component(key='gui.kubejs.ammo_matrix.energy.tip', col='gray')], bg=tex(px_ - 1, py_ - 1, 18, 18)))
     # inventário do jogador (o widget recria os 36 slots a partir dos filhos salvos)
     ix, iy = g['inv']
     hx, hy = g['hotbar']

@@ -65058,7 +65058,7 @@ hash = "cc0ccb3b14fd60d3ae04f4eccce121c3f9fedd3874fba4ce48be3b1a5540bb22"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "7dea0c520eaeb3a5c740249a761e18b49e2ab68cd6fc906050f4cfa6a7f74488"
+hash = "20bf3f36181e8607efe9f1f08ee85b820d7c85d5bdda187158b2410d520a1664"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
@@ -65378,7 +65378,7 @@ hash = "d8475e70fc3c631df0c86677b3914e409c57b7813df904b08c28a925097f7c8c"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/ammo_matrix.sm"
-hash = "8487e1174422bbb5b7f3025b3cdb4640be02b11b50c421967c5224faf296281e"
+hash = "ce1559809ec41d0c0e4127e6004ecca666a7f7b1ffdff92a0f5c9e133bb68a52"
 
 [[files]]
 file = "ldlib/assets/mbd2/machine/torre_monitoramento.sm"

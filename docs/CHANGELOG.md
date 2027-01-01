@@ -3,15 +3,6 @@
 > **Versão beta.** Todas as versões da série 26.12.* (26.12.0.0 em diante) são **beta**: o pack ainda está em
 > desenvolvimento, e conteúdo, receitas e balanceamento podem mudar entre versões. Faça backup dos mundos antes de atualizar.
 
-## 27.1.0.0 — em desenvolvimento
-
-### Máquinas
-- **Round Assembler com visual de alta tecnologia**, no bloco, na tela e no JEI: painel escuro no lugar do metal enferrujado. As luzes
-  do bloco ficam azuis com a máquina parada e verdes trabalhando.
-- A tela tem uma organização nova e um visor que diz se a máquina está parada, trabalhando, sem energia ou com a saída cheia, quanto já
-  fez, quanto tempo falta, a energia guardada e o consumo por tick, em inglês, português e espanhol.
-- A máquina é a mesma: receitas, velocidade, consumo, upgrades e automação não mudam, e as que já estão no mundo continuam com o que têm dentro.
-
 ## 26.12.8.0 — beta (31/12/2026)
 
 Branch `release/26.12.8.0`, aberta a partir da 26.12.7.0. Dois mods novos: playerAnimator e Not Enough
@@ -327,6 +318,11 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Quem dirige põe as mãos no volante (#181).
 - Uma cerca sozinha aparece como poste, e uma grade sozinha, como cano (#260).
 - Os lampiões do porto de Cutler's Landing têm uma meia por cima (#182).
+- **Round Assembler com visual de alta tecnologia**, no bloco, na tela e no JEI: painel escuro no lugar do metal enferrujado. As luzes
+  do bloco ficam azuis com a máquina parada e verdes trabalhando. A tela ganhou um visor: diz se a máquina está parada, trabalhando, sem
+  energia ou com a saída cheia, quanto já fez, quanto tempo falta, a energia guardada e o consumo por tick. Shift-clique num upgrade
+  o põe no slot dele, e não mais no meio dos materiais. Receitas, velocidade, consumo, efeito dos upgrades e automação não mudam, e as
+  máquinas que já estão no mundo continuam com o que têm dentro.
 
 ### Textos
 - Descrições, etiquetas, telas e avisos que ainda saíam em inglês agora têm texto em português e espanhol: remédios, granadas e

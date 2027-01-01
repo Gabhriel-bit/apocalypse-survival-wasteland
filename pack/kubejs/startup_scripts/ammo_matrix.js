@@ -245,9 +245,6 @@ function amVisor(root, m) {
   var anda = () => n[0]() == 1 || (n[0]() == 2 && n[2]() > 0)        // há um lote no meio
   var maximo = m.getTraitByName('energy').storage.getMaxEnergyStored()
   var luzes = AM_ESTADOS.map((e, i) => new AM_ResourceTexture(AM_GUI_TEX, (G.texStatus[0] + 8 * i) / 256, G.texStatus[1] / 256, 5 / 256, 5 / 256))
-  var luz = new AM_ImageWidget(G.status[0], G.status[1], G.status[2], G.status[3], AM_IGuiTexture.EMPTY)
-  luz.setBackgroundTexture((graphics, mouseX, mouseY, x, y, width, height) => (luzes[n[0]()] || luzes[0]).draw(graphics, mouseX, mouseY, x, y, width, height))
-  root.addWidget(luz)
   ;[['recipe', AM_ACO], ['output', AM_AMBAR], ['upgrades', AM_ACO]].forEach(t =>
     amLinha(root, G[t[0]], AM_TextType.NORMAL, t[1], () => 'gui.kubejs.ammo_matrix.' + t[0]))
   amLinha(root, G.state, AM_TextType.NORMAL, AM_BRANCO, tx => { tx.setColor(estado()[1]); return 'gui.kubejs.ammo_matrix.state.' + estado()[0] })
@@ -256,6 +253,10 @@ function amVisor(root, m) {
   amLinha(root, G.energy, AM_TextType.NORMAL, AM_ACO, () => amCurto(n[3]()) + '/' + amCurto(maximo) + ' FE')
   // sem energia: o que falta por tick, em vermelho
   amLinha(root, G.use, AM_TextType.NORMAL, AM_ACO, tx => { tx.setColor(n[0]() == 2 ? estado()[1] : AM_ACO); return (n[0]() == 1 ? '-' : '') + amNum(n[4]()) + ' FE/t' })
+  var luz = new AM_ImageWidget(G.status[0], G.status[1], G.status[2], G.status[3], AM_IGuiTexture.EMPTY)
+  root.addWidget(luz)
+  // sobrecarga explícita: a função também serviria de Supplier
+  luz['setImage(com.lowdragmc.lowdraglib.gui.texture.IGuiTexture)']((graphics, mouseX, mouseY, x, y, width, height) => (luzes[n[0]()] || luzes[0]).draw(graphics, mouseX, mouseY, x, y, width, height))
 }
 
 // Slots de upgrade: o símbolo (">>" no Speed, raio no Energy) é o fundo do slot no .sm; aqui ele passa a ser

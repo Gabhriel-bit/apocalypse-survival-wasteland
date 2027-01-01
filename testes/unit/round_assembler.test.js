@@ -11,13 +11,15 @@ function mundo(cliente) {
   const erros = [], ouve = [], M = { t: 100 }
   class W {
     constructor(x, y, w, h, im) { Object.assign(this, { p: [x, y, w, h], im, ve: true }) }
-    setVisible(v) { this.ve = v; return this } setBackgroundTexture(f) { this.im = { draw: f } } getBackgroundTexture() { return this.im }
+    setVisible(v) { this.ve = v; return this }
   }
+  // como no LDLib: ImageWidget não tem setBackgroundTexture (só o SlotWidget), e chamá-la deixava o visor vazio
+  class Figura extends W { ['setImage(com.lowdragmc.lowdraglib.gui.texture.IGuiTexture)'](f) { this.im = { draw: f }; return this } }
   class Medidor extends W { constructor(f, ...a) { super(...a); this.f = f; this.v = 0 } getLastProgressValue() { return this.v } }
   class Texto { constructor(s, c) { this.cor = c } setDropShadow() { return this } setType(t) { this.tipo = t } setSupplier(f) { this.f = f } setColor(c) { this.cor = c } }
   class Imagem { constructor(rl, x, y, w, h) { this.r = [x, y, w, h].map(v => v * 256) } draw() { M.luz = this.r } }
   class Nada { register() {} setIcon() {} setUiSize() {} setUiCreator() {} }
-  const g = 'com.lowdragmc.lowdraglib.gui.', cls = { [g + 'widget.ProgressWidget']: Medidor, [g + 'widget.ImageWidget']: W, [g + 'texture.TextTexture']: Texto, [g + 'texture.ResourceTexture']: Imagem,
+  const g = 'com.lowdragmc.lowdraglib.gui.', cls = { [g + 'widget.ProgressWidget']: Medidor, [g + 'widget.ImageWidget']: Figura, [g + 'texture.TextTexture']: Texto, [g + 'texture.ResourceTexture']: Imagem,
     [g + 'texture.TextTexture$TextType']: { NORMAL: 'meio', LEFT: 'esq', RIGHT: 'dir' }, [g + 'texture.IGuiTexture']: { EMPTY: null }, 'com.lowdragmc.mbd2.api.capability.recipe.IO': { IN: 'IN', OUT: 'OUT' },
     'com.lowdragmc.mbd2.common.capability.recipe.ForgeEnergyRecipeCapability': { CAP: 'fe' } }
   const c = vm.createContext({ Object, Math, String, Number, Date, global: {}, console: { error: e => erros.push(String(e)) }, Platform: { isClientEnvironment: () => cliente }, Java: { loadClass: k => cls[k] || Nada },

@@ -70,8 +70,9 @@ class RoundAssembler(unittest.TestCase):
         self.assertEqual([(t['name'], t.get('slotSize'), t.get('slotLimit')) for t in d['machineSettings']['traitDefinitions']],
                          [('input', 9, 64), ('pattern', 1, 16), ('output', 1, 64), ('upgrade_speed', 1, 8), ('upgrade_energy', 1, 8), ('energy', None, None)])
         ids = [w['data']['id'] for w in m.ui()['children'] if w['data']['id']]
-        self.assertEqual(ids, ['ui:energy', 'ui:pattern_0'] + ['ui:input_%d' % i for i in range(9)]
-                         + ['ui:output_0', 'ui:progress_bar', 'ui:upgrade_speed_0', 'ui:upgrade_energy_0'])
+        # os upgrades antes do grid: o shift-clique segue esta ordem
+        self.assertEqual(ids, ['ui:energy', 'ui:upgrade_speed_0', 'ui:upgrade_energy_0', 'ui:pattern_0']
+                         + ['ui:input_%d' % i for i in range(9)] + ['ui:output_0', 'ui:progress_bar'])
 
 
 if __name__ == '__main__':
