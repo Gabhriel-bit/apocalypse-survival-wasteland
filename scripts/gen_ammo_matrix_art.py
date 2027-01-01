@@ -5,6 +5,7 @@ Uso:  python -I scripts/gen_ammo_matrix_art.py
 Saídas em pack/kubejs/assets/kubejs/textures/:
   block/ammo_matrix_prensa.png, ammo_matrix_prensa_on.png   o bloco parado (luzes azuis) e trabalhando (luzes verdes)
   block/ammo_matrix_balas.png, ammo_matrix_cinta.png        a bandeja de balas e a esteira andando (.mcmeta)
+  block/ammo_matrix_batida.png                              a prensa batendo e as balas debaixo dela (.mcmeta)
   block/ammo_matrix_{top,top_on,bottom,press,press_on}.png  o cubo antigo: só o ícone provisório do JEI e as prévias usam
   gui/ammo_matrix.png                                       GUI 256x256 em 2x (painel, visor, barras, símbolos)
   gui/ammo_matrix_jei.png                                   fundo da categoria Round Assembler no JEI (JEI abaixo)
@@ -694,25 +695,93 @@ ESTEIRA_TOPO = ':::::..:::.:::.:::.:::::...:..:.'      # desgaste da borda de ci
 ESTEIRA_LADO = '::::.:::.:::.:::.:::.:::.:::.::.'
 
 
+# cantos de ammo_matrix_cinta.png: o tapete (bandeja vista de cima) e, embaixo, a canaleta da frente com as balas em pé
+TAPETE, CANALETA = (0, 0, 20, 8), (0, 8, 20, 3)
+
+
 def esteira():
-    """A bandeja parada e a esteira: 8 quadros, cada um com as balas 1 px mais à direita (a 2 ticks por quadro)."""
+    """A bandeja parada e a esteira: 8 quadros, cada um com as balas 1 px mais à direita de quem olha de frente (a 2 ticks
+    por quadro). No tapete, visto de cima, a direita de quem olha é a esquerda da textura."""
     anim = Canvas(32, 256, (*K0, 255))
     for q in range(8):
         for i in range(32):
             if ESTEIRA_TOPO[i] == ':':
                 anim.set(i, 32 * q, K1)
-            if ESTEIRA_LADO[i] == ':':
-                anim.set(0, 32 * q + i, K1)
-        for c in range(16):
+        for j in range(8):
+            if ESTEIRA_LADO[j] == ':':
+                anim.set(0, 32 * q + j, K1)
+        for c in range(4):
             for j, linha in enumerate(BALA):
                 for i, ch in enumerate(linha):
                     if ch != '.':
-                        anim.set((1 + 8 * (c % 4) + i + q) % 32, 32 * q + 8 * (c // 4) + 1 + j, BALA_COR[ch])
+                        anim.set((1 + 8 * c + i - q) % 32, 32 * q + 1 + j, BALA_COR[ch])
+        x, y, w, h = CANALETA
+        for k in range(0, 32, 4):
+            i = (k + q) % 32
+            for dx, tons in ((0, (CU_L, B2, B2)), (1, (CU_D, B1, B0))):
+                for j, c in enumerate(tons):
+                    if (i + dx) % 32 < w:
+                        anim.set(x + (i + dx) % 32, 32 * q + y + j, c)
     parada = Canvas(32, 32)
     parada.px = anim.px[:32 * 32]
     parada.save(os.path.join(TEX, 'block', 'ammo_matrix_balas.png'))
     anim.save(os.path.join(TEX, 'block', 'ammo_matrix_cinta.png'))
     with open(os.path.join(TEX, 'block', 'ammo_matrix_cinta.png.mcmeta'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('{"animation": {"frametime": 2}}\n')
+
+
+# A prensa do modelo ligado. As peças não mudam de lugar: as faces do martelo são recortadas (pixels transparentes) na
+# altura de cada quadro, e assim ele sobe e desce. O colar e o punção são peças de verdade só com o martelo embaixo; no
+# resto do tempo estão desenhados no martelo. Cada bala é uma peça que aparece ou some.
+# Recortes de cada quadro de 32x32 (2 px por pixel do modelo). Os uv de ammo_matrix_on.json são estes, divididos por 2.
+BATIDA = {
+    'martelo_n': (0, 0, 8, 10), 'martelo_l': (8, 0, 8, 10), 'martelo_s': (16, 0, 8, 10), 'martelo_o': (24, 0, 8, 10),
+    'colar': (0, 10, 10, 2), 'puncao': (10, 10, 3, 2), 'puncao_base': (13, 10, 3, 3), 'brilho_lado': (16, 10, 4, 1), 'brilho': (20, 10, 4, 4),
+    'estojo_e': (24, 10, 2, 2), 'estojo_c': (26, 10, 2, 2), 'estojo_d': (28, 10, 2, 2),
+    'ponta_e': (24, 12, 1, 1), 'ponta_c': (26, 12, 1, 1), 'ponta_d': (28, 12, 1, 1),
+    'colar_chapa': (0, 12, 10, 10), 'martelo_base': (10, 13, 8, 8),
+}
+# (altura do martelo em px, força da faísca, bala da esquerda, do centro e da direita): 0 = nada, 1 = estojo, 2 = bala pronta.
+# 14 quadros de 2 ticks, o ritmo do som: bate, a bala do centro ganha a ponta, sai pela direita e entra outro estojo
+BATIDA_QUADROS = [
+    (5, 0, 1, 1, 2), (3, 0, 1, 1, 2), (0, 2, 1, 1, 2), (0, 1, 1, 1, 2), (2, 0, 1, 2, 2), (3, 0, 1, 2, 2), (5, 0, 1, 2, 2),
+    (5, 0, 1, 2, 0), (5, 0, 1, 0, 2), (5, 0, 0, 1, 2), (5, 0, 1, 1, 2), (5, 0, 1, 1, 2), (5, 0, 1, 1, 2), (5, 0, 1, 1, 2)]
+
+
+def batida():
+    n = len(BATIDA_QUADROS)
+    anim = Canvas(32, 32 * n)
+    for q, (alto, faisca, *balas) in enumerate(BATIDA_QUADROS):
+        def caixa(nome, cor, dx=0, dy=0, w=None, h=None):
+            x, y, rw, rh = BATIDA[nome]
+            anim.rect(x + dx, 32 * q + y + dy, w or rw, h or rh, cor)
+        for lado, luz in (('n', 1), ('l', .9), ('s', .8), ('o', .9)):
+            peca, fim = 'martelo_' + lado, 10 - alto                # fim: primeira linha sem martelo
+            caixa(peca, shade(ST, luz), h=fim)
+            caixa(peca, shade(ST_L, luz), dx=1, w=2, h=fim)
+            caixa(peca, shade(ST_D, luz), dx=7, w=1, h=fim)
+            caixa(peca, K0, dy=fim - 1, h=1)
+            if alto:
+                caixa(peca, shade(Y2, luz), dy=fim - 4, h=2)        # colar
+                caixa(peca, shade(Y3, luz), dx=1, dy=fim - 4, w=2, h=1)
+                caixa(peca, shade(Y1, luz), dx=3, dy=fim, w=2, h=min(2, alto))      # punção
+        if not alto:
+            for nome in ('colar', 'colar_chapa'):
+                caixa(nome, Y2)
+            caixa('colar', Y3, h=1)
+            caixa('martelo_base', ST_D)
+            for nome in ('puncao', 'puncao_base'):
+                caixa(nome, SPARK if faisca == 2 else Y2)
+        for nome in ('brilho', 'brilho_lado'):
+            caixa(nome, (K3, Y3, SPARK)[faisca])
+        for lugar, bala in zip('ecd', balas):
+            if bala:
+                caixa('estojo_' + lugar, B1)
+                caixa('estojo_' + lugar, B2, w=1)
+            if bala == 2:
+                caixa('ponta_' + lugar, CU_L)
+    anim.save(os.path.join(TEX, 'block', 'ammo_matrix_batida.png'))
+    with open(os.path.join(TEX, 'block', 'ammo_matrix_batida.png.mcmeta'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write('{"animation": {"frametime": 2}}\n')
 
 
@@ -890,6 +959,7 @@ def main():
     prensa('ammo_matrix', False)
     prensa('ammo_matrix_on', True)
     esteira()
+    batida()
     for lv in (1, 2, 3, 4):
         recipe_item(lv)
     gui_texture()

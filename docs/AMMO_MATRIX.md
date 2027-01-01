@@ -9,7 +9,10 @@ Máquina do pack (Multiblocked2) que fabrica munição com energia. Substitui a 
   Speed Upgrade (símbolo ">>" no fundo) e Energy Upgrade (símbolo de raio), que somem quando há upgrade no slot. O visor
   diz o estado (parada, trabalhando, sem energia, saída cheia), o progresso, o tempo que falta, a energia guardada e o
   consumo por tick, no idioma do jogador; a luz do título tem a cor do estado.
-- **Bloco**: luzes azuis parado, verdes trabalhando.
+- **Bloco**: luzes azuis parado, verdes trabalhando. Trabalhando, as balas andam na esteira, também na canaleta da frente, e a
+  prensa bate nelas a cada 1,4 s, no ritmo do som. Tudo é textura animada (`ammo_matrix_cinta` com 8 quadros e
+  `ammo_matrix_batida` com 14, feitas por `scripts/gen_ammo_matrix_art.py`): a prensa do modelo ligado já está embaixo, e os
+  quadros apagam o que ainda não desceu, por isso o modelo usa `cutout_mipped`. Parado ou sem energia, nada se mexe.
 - **Como usar**: Round Assembler Recipe da munição no slot de receita + materiais no grid, em qualquer ordem e em
   qualquer slot = lote de munição. **A Round Assembler Recipe é consumida a cada lote** (a máquina é reutilizável; a
   receita é um componente do craft). O slot de receita aceita até 16.

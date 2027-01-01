@@ -31998,11 +31998,11 @@ hash = "05dcb86e0baf730f313ed36800ec1c9bb826b3012de0d51b8b0856a8c83720d5"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
-hash = "4d08060032bf4f81941e1ae9d50fd36ab979e28ece2378c7625f27a58e215890"
+hash = "67bd70167d8d0d80be4b939771d43fa866ba0c3670d6723079c0fa416c4cfd51"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix_on.json"
-hash = "6f8ca075bfea69ac3884ff4ef62f4ef382247e7c7423f657690f9fcce851ceaa"
+hash = "81e81cf7592ef646e54526bda7ed12c138038e4bc5bb50662572cee739fd6bc8"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/torre_base.json"
@@ -32294,7 +32294,15 @@ hash = "e841a3834b9807b5a93181335b1dc1a7e23a289c88b99b765be8fd66826f46e2"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_balas.png"
-hash = "cb97d1828f687fce7ada4f6ddb17387a07156e5a48313195133d38a0bbafa689"
+hash = "1ced856b57dc910a9c1a8fb4f190dfc360b94c22e25bf5c4919853a9d74323a6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_batida.png"
+hash = "9281351174313379df216b2a3ac34f382f2e5a40a94a7ddd4dabc985e233d34b"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/block/ammo_matrix_batida.png.mcmeta"
+hash = "4e4dc7d973bb284c1558d6d2bca26a36699b9b11954e12085c632cc3e4ae97f1"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_bottom.png"
@@ -32302,7 +32310,7 @@ hash = "952f5716f2d4d6aaa36f1193da517f380d491046e3c62b104ce1bba28df15404"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_cinta.png"
-hash = "37bbdc252c0e9c86412f741ecccc97a6dd3eb0e5fa9b707dfd72c007451b4cf5"
+hash = "d13fc79ad921582bd4624e203174641550314fee349f79fa8efc8e15dc06961b"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_cinta.png.mcmeta"
@@ -32314,7 +32322,7 @@ hash = "7cbea5f2b2902a0b40f551b4978f3615860289318a16a2122a339792b5d01f9d"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_prensa_on.png"
-hash = "1fdfcf0e8efff4a5762fb87cd11fedeb839d6869419ca123de2e4bbaa55016a6"
+hash = "68bade3670c26d19949b3ce143af23cae2de330acd5991f5e9a3462f070b49a6"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/block/ammo_matrix_press.png"
