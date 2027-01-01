@@ -41,6 +41,9 @@ ServerEvents.recipes(event => {
     event.replaceInput({ mod: 'securitycraft', not: { output: /^securitycraft:reinforced_/ } }, rid, alvo)
   })
 
+  // o leitor de cartões pedia pedra reforçada, que não dá mais para fazer, e os cartões não serviam para nada. Só ele muda
+  event.replaceInput({ id: 'securitycraft:keycard_reader' }, '#securitycraft:reinforced/stone_crafting_materials', '#minecraft:stone_crafting_materials')
+
   event.remove({ id: 'securitycraft:universal_block_reinforcer_lvl1' })
   event.shaped('securitycraft:universal_block_reinforcer_lvl1', [
     'CSG',
