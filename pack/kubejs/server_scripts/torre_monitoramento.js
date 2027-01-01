@@ -543,9 +543,38 @@ function tmsAngulos(origem, ponto) {
   return [yaw, pitch]
 }
 
-function tmsNoSetor(i, ang) {
-  var rel = tmsWrap(ang[0] - TMS.FACES[i].yaw)
-  return Math.abs(rel) <= TMS.ARCO && ang[1] >= TMS.PITCH_MIN && ang[1] <= TMS.PITCH_MAX
+// Inclinação fora do limite normal: só vale para alvo perto da torre (TORRE.PERTO)
+function tmsInclinado(pitch) {
+  return pitch < TMS.PITCH_MIN || pitch > TMS.PITCH_MAX
+}
+
+// Distância na horizontal e lado do alvo, medidos do centro da torre
+function tmsDoCentro(m, e) {
+  var p = m.getPos()
+  var dx = e.getX() - p.getX() - 0.5
+  var dz = e.getZ() - p.getZ() - 0.5
+  return { d: Math.sqrt(dx * dx + dz * dz), yaw: -Math.atan2(dx, dz) * 180 / TORRE_PI }
+}
+
+// centro: o que tmsDoCentro devolve; sem ele valem só os limites normais. preso: o alvo já travado tem a folga
+function tmsNoSetor(i, ang, centro, preso) {
+  var face = TMS.FACES[i].yaw
+  if (!tmsInclinado(ang[1])) return Math.abs(tmsWrap(ang[0] - face)) <= TMS.ARCO
+  var P = TMS.PERTO
+  var folga = (preso ? P.FOLGA : 0) + 1e-6      // exatamente 5 (e 1) conta como dentro
+  if (!centro || centro.d > P.RAIO + folga || ang[1] < P.PITCH_MIN || ang[1] > P.PITCH_MAX) return false
+  // o lado é medido do centro, não do pivô: assim as 4 faces juntas dão a volta toda, mesmo colado na torre
+  return centro.d <= P.TOPO + folga || Math.abs(tmsWrap(centro.yaw - face)) <= TMS.ARCO
+}
+
+// Para onde girar: [yaw, pitch]. Com o alvo quase na vertical da arma ela aponta reto e fica no giro em que está
+function tmsMira(f, piv, ponto) {
+  var ang = tmsAngulos(piv, ponto)
+  if (!tmsInclinado(ang[1])) return ang
+  var dx = tmsV(ponto, 'x') - tmsV(piv, 'x')
+  var dz = tmsV(ponto, 'z') - tmsV(piv, 'z')
+  if (dx * dx + dz * dz >= TMS.PERTO.PRUMO * TMS.PERTO.PRUMO) return ang
+  return [f.yaw, ang[1] < 0 ? TMS.PERTO.PITCH_MIN : TMS.PERTO.PITCH_MAX]
 }
 
 // Face obstruída: qualquer bloco com colisão encostado naquela lateral (inclusive cabo)
@@ -557,10 +586,12 @@ function tmsObstruida(m, i) {
   return !bs.isAir() && !bs.getCollisionShape(lvl, bp).isEmpty()
 }
 
-// Linha de visão sem blocos (vidro e folhas bloqueiam)
+// Linha de visão sem blocos (vidro e folhas bloqueiam). Inclinado conta só o peito, que é onde a bala vai: a borda da
+// própria torre pode deixar ver os olhos e tapar o tiro
 function tmsVisivel(m, fp, de, e) {
   var lvl = m.getLevel()
-  var pts = [tmsPontoAlvo(e), e.getEyePosition()]
+  var pts = [tmsPontoAlvo(e)]
+  if (!tmsInclinado(tmsAngulos(de, pts[0])[1])) pts.push(e.getEyePosition())
   for (var k = 0; k < pts.length; k++) {
     var r = lvl.clip(new $TClip(de, pts[k], $TClipBlock.COLLIDER, $TClipFluid.NONE, fp))
     if (r.getType() == $THitType.MISS) return true
@@ -606,7 +637,7 @@ function tmsAlvoOk(m, rt, i, fp, e, cfg) {
   if (!e || !e.isAlive() || e.isRemoved() || !global.torreAlvoValido(e, cfg.filtro)) return false
   var piv = tmsPivo(m, i)
   if (e.distanceToSqr(piv) > (rt.alcance + 1) * (rt.alcance + 1)) return false
-  if (!tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(e)))) return false
+  if (!tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(e)), tmsDoCentro(m, e), true)) return false
   return tmsVisivel(m, fp, piv, e)
 }
 
@@ -617,7 +648,7 @@ function tmsEscolhe(m, rt, i, fp, cfg) {
   var prio = rt.upg && rt.upg.ia ? cfg.prio : 0
   var setor = []
   rt.alvos.forEach(c => {
-    if (tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(c.e)))) setor.push({ e: c.e, nota: tmsNota(c.e, prio, c.d2) })
+    if (tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(c.e)), tmsDoCentro(m, c.e), false)) setor.push({ e: c.e, nota: tmsNota(c.e, prio, c.d2) })
   })
   setor.sort((a, b) => b.nota - a.nota)
   for (var k = 0; k < setor.length && k < TMS.RAYCASTS; k++) {
@@ -703,11 +734,13 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     return
   }
   rt.combate = true
-  var ang = tmsAngulos(piv, tmsPontoAlvo(f.alvo))
+  var ang = tmsMira(f, piv, tmsPontoAlvo(f.alvo))
   f.yaw = tmsGira(f.yaw, ang[0], TMS.GIRO)
   f.pitch = tmsGira(f.pitch, ang[1], TMS.GIRO)
   var atirando = t - f.ultimoTiro < 10
-  if (Math.abs(tmsWrap(f.yaw - ang[0])) > TMS.ALINHADO || Math.abs(f.pitch - ang[1]) > TMS.ALINHADO) {
+  // com mais de 60° de inclinação o mesmo giro desvia cada vez menos o tiro: a tolerância do giro cresce junto
+  var desvio = Math.abs(tmsWrap(f.yaw - ang[0])) * Math.min(1, 2 * Math.cos(ang[1] * TORRE_PI / 180))
+  if (desvio > TMS.ALINHADO || Math.abs(f.pitch - ang[1]) > TMS.ALINHADO) {
     f.estado = atirando ? TMS_E.ATIRANDO : TMS_E.MIRANDO
     return
   }

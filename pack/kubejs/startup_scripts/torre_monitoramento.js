@@ -25,6 +25,11 @@ global.TORRE = {
   ARCO: 60,
   PITCH_MIN: -60,      // até 60° para cima
   PITCH_MAX: 35,       // até 35° para baixo
+  // Alvo perto da torre: até RAIO blocos na horizontal, do centro do bloco até o mob, a arma inclina até a vertical.
+  // FOLGA: o alvo já travado só sai da regra a RAIO + FOLGA, para quem anda na linha dos 5 blocos não travar e soltar.
+  // TOPO: a até TOPO blocos do centro o lado não conta e qualquer face pega o alvo (em cima do centro ele fica atrás das quatro).
+  // PRUMO: alvo a menos disto da vertical da arma: ela aponta reto e não gira (o giro mudaria a cada passo do mob).
+  PERTO: { RAIO: 5, PITCH_MIN: -90, PITCH_MAX: 90, FOLGA: 0.5, TOPO: 1, PRUMO: 0.15 },
   GIRO: 9,             // graus por tick (180°/s)
   ALINHADO: 3,         // só atira com a mira a até 3° do alvo
   ALCANCE_BASE: 16,

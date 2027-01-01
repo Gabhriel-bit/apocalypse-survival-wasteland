@@ -117,6 +117,22 @@ describe('alvo e segurança', () => {
     const j = w.poe(Jogador, 0, 6); w.roda(5); const n = tiros.length; w.roda(30); assert.equal(tiros.length, n)
     j.x += 20; w.roda(60); assert.ok(tiros.length > n)
   })
+  test('zumbi em cima do centro: atira quase reto, não fica girando, e a bala passa a menos de meio corpo dele', () => {
+    const w = mundo(), z = w.poe(Zumbi, 0, 0.5, { y: 74 }); w.roda(60)
+    assert.ok(tiros.length > 5)
+    const piv = s.tmsPivo(w.m, SUL), alvo = s.tmsPontoAlvo(z), d = alvo.c[1] - piv.c[1]
+    tiros.forEach(r => { const p = piv.add(s.tmsDir(r[0], r[1]).scale(d / -Math.sin(r[1] * Math.PI / 180))); assert.ok(Math.hypot(p.c[0] - alvo.c[0], p.c[2] - alvo.c[2]) < 0.3, r.join()) })
+    const giro = s.tmsRt(w.m).faces[SUL].yaw; w.roda(30); assert.equal(s.tmsRt(w.m).faces[SUL].yaw, giro)
+  })
+  test('zumbi que vai e volta na linha dos 5 blocos: a torre não solta o alvo', () => {
+    const w = mundo({ pente: 500 }), z = w.poe(Zumbi, 0, 5.3, { y: 76 }); w.roda(30)      // pente grande: ao recarregar ela sempre solta o alvo
+    const f = s.tmsRt(w.m).faces[SUL]; assert.ok(f.alvo)
+    for (let i = 0; i < 100; i++) { z.z = 0.5 + 5.05 + 0.3 * Math.sin(i / 4); w.roda(1); assert.ok(f.alvo, 'soltou no tick ' + i) }
+  })
+  test('a 7 blocos, acima dos 60 graus: nenhum tiro; bloco no caminho reto: nenhum tiro', () => {
+    const w = mundo(); w.poe(Zumbi, 0, 7.5, { y: 76 }); w.roda(60); assert.equal(tiros.length, 0)
+    const b = mundo(); b.poe(Zumbi, 0, 0.5, { y: 74 }); for (const x of [-1, 0, 1]) for (const z of [-1, 0, 1]) b.blocos.add([b.X + x, 69, z].join()); b.roda(60); assert.equal(tiros.length, 0)
+  })
   test('perdeu a linha de visão: para em até 5 ticks', () => {
     const w = mundo(); w.poe(Zumbi, 0, 12); w.roda(50); w.parede(5); w.roda(5); const n = tiros.length; w.roda(30); assert.equal(tiros.length, n)
   })

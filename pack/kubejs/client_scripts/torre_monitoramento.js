@@ -132,14 +132,20 @@ MBDMachineEvents.onClientTick(TMC.ID, e => {
       else if (alvo) {
         var px = p.getX() + 0.5 + fc.dx * TMC.PIVO, py = p.getY() + TMC.PIVO_Y, pz = p.getZ() + 0.5 + fc.dz * TMC.PIVO
         var dx = alvo.getX() - px, dy = alvo.getY() + alvo.getBbHeight() * 0.6 - py, dz = alvo.getZ() - pz
+        var hz = Math.sqrt(dx * dx + dz * dz)
         dYaw = -Math.atan2(dx, dz) * 180 / TORRE_PI
-        dPitch = -Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * 180 / TORRE_PI
+        dPitch = -Math.atan2(dy, hz) * 180 / TORRE_PI
+        // quase na vertical da arma: aponta reto e não gira (tmsMira, no servidor)
+        if (hz < TMC.PERTO.PRUMO && (dPitch < TMC.PITCH_MIN || dPitch > TMC.PITCH_MAX)) {
+          dYaw = t.yaw[i]
+          dPitch = dPitch < 0 ? TMC.PERTO.PITCH_MIN : TMC.PERTO.PITCH_MAX
+        }
       } else if (estado == TMC.E.LIVRE) {                                 // patrulha lenta de ±20°
         dYaw = fc.yaw + 20 * Math.sin((tk + i * 37) / 40)
         vel = TMC.GIRO / 3
       }
       t.yaw[i] = tmcGira(t.yaw[i], dYaw, vel)
-      t.pitch[i] = tmcGira(t.pitch[i], Math.max(TMC.PITCH_MIN, Math.min(TMC.PITCH_MAX, dPitch)), vel)
+      t.pitch[i] = tmcGira(t.pitch[i], Math.max(TMC.PERTO.PITCH_MIN, Math.min(TMC.PERTO.PITCH_MAX, dPitch)), vel)
       if (estado == TMC.E.ATIRANDO && alvo) {
         var rpm = st.getInt('r' + i)
         if (rpm > 0 && tk >= t.prox[i]) {

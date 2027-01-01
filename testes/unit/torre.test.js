@@ -142,6 +142,38 @@ describe('geometria', () => {
     assert.equal(s.tmsNoSetor(0, [-150, 0]), true)
     assert.equal(s.tmsNoSetor(0, [100, 0]), false)
   })
+  describe('perto da torre a arma vai até a vertical', () => {
+    const m = torre(), C = [0.5, 0.5]
+    // pés do zumbi a (dx, dz) do centro e dy da base da torre; devolve as faces que o pegam
+    const faces = (dx, dy, dz, preso) => {
+      const e = new Zumbi('minecraft:zombie', C[0] + dx, 64 + dy, C[1] + dz)
+      return [0, 1, 2, 3].filter(i => s.tmsNoSetor(i, s.tmsAngulos(s.tmsPivo(m, i), s.tmsPontoAlvo(e)), s.tmsDoCentro(m, e), preso))
+    }
+    test('5 blocos exatos é dentro; passou disso, 60 para cima e 35 para baixo', () => {
+      ;[12, -10].forEach(dy => {
+        assert.deepEqual([faces(5, dy, 0), faces(3, dy, 4).length > 0, faces(5.01, dy, 0), faces(7, dy, 0)], [[1], true, [], []], 'altura ' + dy)
+      })
+      assert.deepEqual([faces(7, 8, 0), faces(7, -4, 0)], [[1], [1]])      // dentro dos 60 e dos 35 segue como era
+    })
+    test('o alvo já travado sai da regra só a 5,5', () => {
+      assert.deepEqual([faces(5.4, 12, 0, true), faces(5.6, 12, 0, true)], [[1], []])
+    })
+    test('em volta de todo o bloco, em cima e embaixo, alguma face pega; a até 1 do centro, as quatro', () => {
+      for (let d = 0; d <= 5; d += 0.25) for (let g = 0; g < 360; g += 5) for (const dy of [12, 9, 4, -6, -10]) {
+        const f = faces(d * Math.cos(g * Math.PI / 180), dy, d * Math.sin(g * Math.PI / 180))
+        assert.ok(f.length > 0, [d, g, dy].join(' '))
+        if (d <= 1 && Math.abs(dy) >= 6) assert.equal(f.length, 4, [d, g, dy].join(' '))
+      }
+    })
+    test('no mesmo nível os lados não mudaram: a quina colada continua sem face', () => {
+      assert.deepEqual([faces(1, 0, 1), faces(4, 0, 0), faces(4, 0, 4)], [[], [1], [1, 2]])
+    })
+    test('quase na vertical da arma ela aponta reto e não muda de giro', () => {
+      const piv = new Vec3(0, 0, 0), f = { yaw: 77 }
+      assert.deepEqual([s.tmsMira(f, piv, new Vec3(0.1, 9, 0)).join(), s.tmsMira(f, piv, new Vec3(0, -9, -0.1)).join()], ['77,-90', '77,90'])
+      perto(s.tmsMira(f, piv, new Vec3(0.2, 9, 0))[0], -90)
+    })
+  })
   test('tmsNota: perto, vida, velocidade e armadura', () => {
     const forte = zumbi(0, 0, { vida: 100 }), rapido = zumbi(0, 0, { vel: 0.5 }), blindado = zumbi(0, 0, { arm: 20 })
     assert.ok(s.tmsNota(forte, 0, 4) > s.tmsNota(rapido, 0, 9))

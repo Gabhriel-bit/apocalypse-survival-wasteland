@@ -280,6 +280,8 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Drone de reconhecimento com câmera, bateria e barulho (#87).
 - Torre de Monitoramento: o filtro Mutant reconhece todos os mobs do Mutants & Zombies, e a mira não passa de um mundo para
   outro (#68, #80).
+- A Torre de Monitoramento mira reto para cima e para baixo: em mobs a até 5 blocos dela na horizontal a arma inclina até 90°.
+  Mais longe continua em 60° para cima e 35° para baixo.
 - O que a Torre de Monitoramento mata não dá mais Rotten Heart nem Mutant Core. O resto cai igual, e o que você mata ao lado dela
   continua dando tudo.
 
