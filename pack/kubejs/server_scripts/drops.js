@@ -32,7 +32,7 @@ EntityEvents.death(event => {
   const entity = event.entity
   if (entity.level.isClientSide()) return
   const killer = event.source.player
-  if (killer == null) return
+  if (killer == null || global.torreEhFake(killer)) return
   const id = String(entity.type)
   let chance = 0
   let count = 1
