@@ -243,6 +243,8 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Os infectados aterrissam e rastejam sem atravessar o chão nem o próprio corpo (#254).
 - Nenhum infectado nasce mais com armadura de netherite nem MekaSuit. A chance de vir com armadura é a mesma.
 - Os pedidos do catálogo da torre de rádio trazem a metade dos infectados: 150 por 50 pontos e 275 por 100.
+- O avião e a caixa da torre de rádio voltam a chegar. Uma regra do pack contra monstros os apagava ao entrarem no mundo, e quem
+  vencia as ondas ficava sem a entrega.
 - Os geradores de monstros não podem mais ser levados com Silk Touch. Os que já estão colocados continuam funcionando.
 
 ### Tablet, livro e grupo
