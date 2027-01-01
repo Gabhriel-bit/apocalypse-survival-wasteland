@@ -54,6 +54,7 @@ if (Platform.isClientEnvironment()) ForgeEvents.onEvent('net.minecraftforge.clie
       if (CAV.visto > 0) CAV.falta -= Math.min(250, agora - CAV.visto)
       CAV.visto = agora
     } else if (!segura) return
+    global.cuerpoVisto = agora          // los carteles de la historia bajan mientras esto se ve (historia_cliente.js)
     J.RS.enableBlend(); J.RS.defaultBlendFunc()
     cavDesenha(event.getGuiGraphics(), J, Number(w.getGuiScaledWidth()), Number(w.getGuiScaledHeight()), segura || CIN.tecla == null ? null : CIN.tecla.getTranslatedKeyMessage())
   } catch (e) { cavErro(e) }
