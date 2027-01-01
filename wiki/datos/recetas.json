@@ -1,6 +1,7 @@
 {
  "fuentes": [
-  "pack/kubejs/server_scripts/*.js"
+  "pack/kubejs/server_scripts/*.js",
+  "pack/kubejs/data/*/recipes"
  ],
  "recetas": [
   {
@@ -4687,6 +4688,68 @@
      "item": "minecraft:lightning_rod",
      "n": 1
     }
+   }
+  },
+  {
+   "id": "lrtactical:throwable/m67",
+   "archivo": "lrtactical/recipes/throwable/m67.json",
+   "tipo": "tacz:gun_smith_table_crafting",
+   "entra": [
+    {
+     "tag": "forge:ingots/iron",
+     "n": 3
+    },
+    {
+     "tag": "forge:plates/iron",
+     "n": 1
+    },
+    {
+     "tag": "forge:gunpowder",
+     "n": 6
+    },
+    {
+     "tag": "forge:gems/quartz",
+     "n": 1
+    }
+   ],
+   "sale": {
+    "item": "lrtactical:throwable",
+    "n": 3,
+    "nbt": {
+     "ThrowableId": "lrtactical:m67"
+    },
+    "id": "lrtactical:m67"
+   }
+  },
+  {
+   "id": "lrtactical:throwable/rgn",
+   "archivo": "lrtactical/recipes/throwable/rgn.json",
+   "tipo": "tacz:gun_smith_table_crafting",
+   "entra": [
+    {
+     "tag": "forge:ingots/iron",
+     "n": 3
+    },
+    {
+     "tag": "forge:plates/iron",
+     "n": 1
+    },
+    {
+     "tag": "forge:gunpowder",
+     "n": 6
+    },
+    {
+     "item": "minecraft:tripwire_hook",
+     "n": 2
+    }
+   ],
+   "sale": {
+    "item": "lrtactical:throwable",
+    "n": 3,
+    "nbt": {
+     "ThrowableId": "lrtactical:rgn"
+    },
+    "id": "lrtactical:rgn"
    }
   },
   {

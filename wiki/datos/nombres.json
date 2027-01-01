@@ -9808,6 +9808,11 @@
    "es_es": "Fisga de pesca",
    "pt_br": "Fisga de pesca"
   },
+  "minecraft:tripwire_hook": {
+   "en_us": "Tripwire Hook",
+   "es_es": "Gancho de cuerda",
+   "pt_br": "Gancho de Armadilha"
+  },
   "minecraft:tropical_fish": {
    "en_us": "Tropical Fish",
    "es_es": "Pez tropical",
@@ -10398,6 +10403,11 @@
    "es_es": "Tarjeta de acceso de nivel 1",
    "pt_br": "Cartão de Acesso de Nível 1"
   },
+  "securitycraft:keycard_reader": {
+   "en_us": "Keycard Reader",
+   "es_es": "Lector de tarjetas de acceso",
+   "pt_br": "Leitor de Cartão de Acesso"
+  },
   "securitycraft:keypad_door_item": {
    "en_us": "Keypad Door",
    "es_es": "Puerta con código",
@@ -10672,6 +10682,21 @@
    "en_us": "Universal Block Reinforcer (LvL3)",
    "es_es": "Reforzador de bloques universal (Nvl. 3)",
    "pt_br": "Reforçador Universal de Blocos (Nível 3)"
+  },
+  "simple_hearts:eternal_heart": {
+   "en_us": "Eternal Heart",
+   "es_es": "Corazón eterno",
+   "pt_br": "Coração Eterno"
+  },
+  "simple_hearts:heart_container": {
+   "en_us": "Heart Container",
+   "es_es": "Contenedor de corazón",
+   "pt_br": "Recipiente de Coração"
+  },
+  "simple_hearts:heart_piece": {
+   "en_us": "Heart Piece",
+   "es_es": "Trozo de corazón",
+   "pt_br": "Pedaço de Coração"
   },
   "simple_hearts:rotten_heart": {
    "en_us": "Rotten Heart",
@@ -11954,6 +11979,7 @@
   "forge:gems/diamond": "minecraft:diamond",
   "forge:gems/emerald": "minecraft:emerald",
   "forge:gems/lapis": "minecraft:lapis_lazuli",
+  "forge:gems/quartz": "minecraft:quartz",
   "forge:glass": "minecraft:glass",
   "forge:glass/colorless": "minecraft:glass",
   "forge:glass/silica": "minecraft:glass",

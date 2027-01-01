@@ -1,6 +1,7 @@
 {
  "fuentes": [
   "pack/kubejs/startup_scripts/torre_monitoramento.js",
+  "pack/kubejs/startup_scripts/teto_de_coracoes.js",
   "pack/kubejs/server_scripts/progressao.js",
   "pack/kubejs/server_scripts/receitas.js",
   "pack/defaultconfigs/ftbultimine/ftbultimine-server.snbt",
@@ -23,6 +24,11 @@
   "minijefe": 0.35
  },
  "pocion_balas": 12,
+ "corazones": {
+  "pieza": 5,
+  "eterno": 1,
+  "cabana": 0.1
+ },
  "minado_bloques": 64,
  "estacion_dias": 21,
  "lluvia": {

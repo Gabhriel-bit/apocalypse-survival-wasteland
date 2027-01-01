@@ -1,6 +1,7 @@
 {
  "fuentes": [
-  "medido en un servidor de prueba con wiki/extraer/volcar_atributos.js"
+  "medido en un servidor de prueba con wiki/extraer/volcar_atributos.js",
+  "pack/config/Mekanism/tools.toml"
  ],
  "version": "26.12.8.0",
  "huella": "fa9f9fbe1ed8",
@@ -838,29 +839,29 @@
   },
   "mekanismtools:refined_obsidian_boots": {
    "parte": "pies",
-   "armadura": 5,
-   "dureza": 5,
+   "armadura": 3,
+   "dureza": 3,
    "empuje": 0.2,
    "durabilidad": 975
   },
   "mekanismtools:refined_obsidian_chestplate": {
    "parte": "pecho",
-   "armadura": 12,
-   "dureza": 5,
+   "armadura": 9,
+   "dureza": 3,
    "empuje": 0.2,
    "durabilidad": 1200
   },
   "mekanismtools:refined_obsidian_helmet": {
    "parte": "cabeza",
-   "armadura": 6,
-   "dureza": 5,
+   "armadura": 4,
+   "dureza": 3,
    "empuje": 0.2,
    "durabilidad": 825
   },
   "mekanismtools:refined_obsidian_leggings": {
    "parte": "piernas",
-   "armadura": 8,
-   "dureza": 5,
+   "armadura": 6,
+   "dureza": 3,
    "empuje": 0.2,
    "durabilidad": 1125
   },

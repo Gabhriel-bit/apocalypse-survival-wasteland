@@ -123,7 +123,8 @@ export function propios (jars) {
   const pilas = trasCadena(de('tacz-forge').bytes('com/tacz/guns/config/sync/SyncConfig.class'), 'AmmoBoxStackSize')
   return {
     caja_municion_pilas: { hierro: pilas, oro: pilas * 2, diamante: pilas * 3 }, // AmmoBoxItem: pila × AmmoBoxStackSize × (nivel + 1)
-    barricada_capas: Math.max(...salud)
+    barricada_capas: Math.max(...salud),
+    corazones: { contenedor_tope: trasCadena(de('simple_hearts').bytes('net/yrit/simplehearts/procedures/ConfigInitProcedure.class'), 'HeartContainerLimit'), eterno_da: Number(/Gain (\d+) hearts/.exec(json(de('simple_hearts').texto('assets/simple_hearts/lang/en_us.json'))['advancements.eternal_power.descr'])[1]) }
   }
 }
 

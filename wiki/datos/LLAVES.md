@@ -174,6 +174,15 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{ngplus.vida}` | 40 % | porcentaje, ya con su signo | Vida extra en NG+ |
 | `{ngplus.dano}` | 20 % | porcentaje, ya con su signo | Daño extra en NG+ |
 | `{ngplus.elite}` | 40 % | porcentaje, ya con su signo | Chance de élite en NG+ |
+| `{radio.puntos_maximos}` | 100 | número | Puntos que puede costar un pedido de la torre de radio |
+| `{radio.puntos_minimos}` | 10 | número | Puntos que tiene que costar por lo menos un pedido de la torre de radio |
+| `{radio.pedido.10}` | 50 | número | Zombis que trae un pedido de 10 puntos |
+| `{radio.pedido.50}` | 150 | número | Zombis que trae un pedido de 50 puntos |
+| `{radio.pedido.100}` | 275 | número | Zombis que trae un pedido de 100 puntos |
+| `{corazon.pieza.tope}` | 5 | número | Corazones que se pueden sumar con Heart Piece |
+| `{corazon.eterno.da}` | 5 | número | Corazones que da un Eternal Heart |
+| `{corazon.eterno.chance}` | 10 % | porcentaje, ya con su signo | Chance de Eternal Heart en el cofre de una cabaña abandonada |
+| `{corazon.contenedor.tope}` | 10 | número | Corazones que se pueden sumar con Heart Container |
 | `{radio.torres}` | 3 | número | Torres de radio que pide la triangulación |
 | `{estacion.hordas}` | 3 | número | Hordas que caben en una estación |
 | `{anio.dias}` | 84 | número | Días que dura un año |

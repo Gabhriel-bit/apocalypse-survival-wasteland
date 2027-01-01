@@ -53,7 +53,7 @@ export function deJars (d) {
   r.agua = { fuentes: ['data/*/legendarysurvivaloverhaul dentro del jar de Legendary Survival Overhaul'], ...J.agua(jars) }
   r.mods = { fuentes: ['pack/mods/*.pw.toml', 'META-INF/mods.toml de cada jar'], minecraft: d.version.minecraft, forge: d.version.forge, mods: J.mods(d.version, jars) }
   r.hornos = { fuentes: ['pack/config/ironfurnaces-client.toml', 'valores propios de Iron Furnaces para los que el pack no cambia'], ...J.hornos(jars) }
-  r.propios = { fuentes: ['valor propio del mod, leído del jar porque el pack no lo cambia (TaCZ, Just Barricades)'], ...J.propios(jars) }
+  r.propios = { fuentes: ['valor propio del mod, leído del jar porque el pack no lo cambia (TaCZ, Just Barricades, Simple Hearts)'], ...J.propios(jars) }
   const etiquetas = J.etiquetas(jars, mc, etiquetasDe([d.recetas.recetas, d.botin]))
   const ids = idsUsados({ ...d, ...r, etiquetas }); const nom = J.nombra(L, d.objetos.objetos, indices); const sin = []
   const tabla = (clase, lst) => Object.fromEntries(lst.map(id => { const n = nom(clase, id); if (!n) sin.push(`${clase}:${id}`); return [id, n] }).filter(x => x[1]))
