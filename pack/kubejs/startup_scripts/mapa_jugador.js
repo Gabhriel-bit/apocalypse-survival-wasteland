@@ -18,10 +18,12 @@ var MJ_APARTE = null
 global.mapaEsEfecto = e => e != null && /^effect\.xaero(world|mini)map\./.test(String(e.getDescriptionId()))
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobEffectEvent$Remove', e => { if (!global.mapaSuelta1 && global.mapaEsEfecto(e.getEffect()) && e.getEntity().isPlayer()) e.setCanceled(true) })
 
-// La carga de la terminal es su desgaste: Mending, o Life Mending de Apotheosis, la llenaría gratis. No se encanta en la mesa ni en el yunque. Dos terminales todavía se unen
-global.mapaEsTerminal = s => String(s.getId()) == 'apocalypse:tactical_terminal'
-ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', e => { if (global.mapaEsTerminal(e.getLeft()) && (e.getRight().isEnchanted() || String(e.getRight().getId()) == 'minecraft:enchanted_book')) e.setCanceled(true) })
-ForgeEvents.onEvent('net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent', e => { if (global.mapaEsTerminal(e.getItem())) e.setEnchantLevel(0) })
+// La carga de estos cuatro es su desgaste: Mending, o Life Mending de Apotheosis, la llenaría gratis. No se encantan en la mesa ni en el yunque. Dos iguales todavía se unen.
+// A los que ya estaban encantados, server_scripts/mapa_jugador.js les devuelve el libro
+const MJ_A_PILA = ['apocalypse:tactical_terminal', 'apocalypse:army_gps', 'apocalypse:drone_navigator', 'apocalypse:recon_drone']
+global.mapaEsAPila = s => MJ_A_PILA.indexOf(String(s.getId())) >= 0
+ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', e => { if (global.mapaEsAPila(e.getLeft()) && (e.getRight().isEnchanted() || String(e.getRight().getId()) == 'minecraft:enchanted_book')) e.setCanceled(true) })
+ForgeEvents.onEvent('net.minecraftforge.event.enchanting.EnchantmentLevelSetEvent', e => { if (global.mapaEsAPila(e.getItem())) e.setEnchantLevel(0) })
 
 if (Platform.isClientEnvironment()) {
   // y tampoco salen en la lista de efectos del inventario: se apartan mientras se dibuja la pantalla

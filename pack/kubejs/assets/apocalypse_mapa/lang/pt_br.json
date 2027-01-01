@@ -53,6 +53,7 @@
  "apocalypse.map.nav.on": "Navegador ligado. Só o terreno.",
  "apocalypse.map.nav.off": "Navegador desligado.",
  "apocalypse.map.nav.empty": "Navegador: sem pilha.",
+ "apocalypse.map.nav.book": "Não aceita encantamento. O livro voltou para você.",
  "item.apocalypse.drone_navigator": "Navegador de drone",
  "item.apocalypse.drone_board": "Placa de voo de drone",
  "subtitles.apocalypse.zona.barrio.chapa": "Uma chapa bate",

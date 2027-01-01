@@ -29770,7 +29770,7 @@ hash = "b73c5168e11bb40cd9fffeb99e19d25f0d763fda250d91272fb7bb2b9f620ac3"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/en_us.json"
-hash = "b73c5168e11bb40cd9fffeb99e19d25f0d763fda250d91272fb7bb2b9f620ac3"
+hash = "c4409c71501b4caa0e8d55734bb189842435a98268593962758133b3e23c81b9"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_ar.json"
@@ -29786,7 +29786,7 @@ hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_es.json"
-hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
+hash = "e4614f296347597e4aac69540b1532b9d26148d7cb345250dd789163bc94a6ed"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/es_mx.json"
@@ -29802,7 +29802,7 @@ hash = "488946fa4e36ab9790f91e46c606a459f67543ab189f2c9cee6dad6fbacb6147"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/pt_br.json"
-hash = "7bc6a0b15c37612e220095bfb8c89bde09270f4580564d61e1a5b1f65acb9665"
+hash = "da0e90a376b290abc363239bcf9d3a92dcd0e8ac0280c65ac31bb286b99a15a3"
 
 [[files]]
 file = "kubejs/assets/apocalypse_mapa/lang/pt_pt.json"
@@ -64722,11 +64722,11 @@ hash = "bec8e0e27e486b5b9283a83a0f8762e6677cf7a9997550c5ba0b893e3a2b69ad"
 
 [[files]]
 file = "kubejs/server_scripts/mapa_jugador.js"
-hash = "2b7efb02875c457582d5cee5d89ceeed2c98af58824fe5997eda5fa85e381c90"
+hash = "c5553ffbb7889eb4422b53ce9ce5821f4a55b5eee7e89cbfe0bf9e0449685871"
 
 [[files]]
 file = "kubejs/server_scripts/mapa_tatico.js"
-hash = "05ff7bb4df04265298ddfe117377a383cafde42920014a7f211820f8ca29f8ce"
+hash = "21294715d2b9a8c6fd275a221851d1e80905db6c3f1bfad1e2a5e96a1ede1caf"
 
 [[files]]
 file = "kubejs/server_scripts/nota_maquinista.js"
@@ -65142,7 +65142,7 @@ hash = "6c5d37687427d9de093d11eafe110332851ceb5f6f9c36d80021a531a4736717"
 
 [[files]]
 file = "kubejs/startup_scripts/mapa_jugador.js"
-hash = "ade04470b756a0c5a8819cbacd9f8fb44fa9daa1bd7fb0f3c1387056304de7ee"
+hash = "56d4aa68dc0d9298c2dacd4c8485a74cc26ea10fadf8e508b140e10303b887e8"
 
 [[files]]
 file = "kubejs/startup_scripts/mob_senses_hud.js"
