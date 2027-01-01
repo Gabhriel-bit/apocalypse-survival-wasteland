@@ -31986,7 +31986,7 @@ hash = "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "38c4013ea73ac54da4fab46f6c1a61a026d2e5fe9b11445a817403c3fe7e5c7e"
+hash = "88f58082d350240b94707ffb67d5a46ca8337c245b0528cc02c3eb2e2659fd25"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/es_es.json"
@@ -31994,7 +31994,7 @@ hash = "0d6926f813c28734c616d70f75da8394ce5f11e3e5e8710a8c590fa999b46652"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "f8cf7b9325bfc962f701027b43d91436cb6b1c2295200db9aafc06ec882f0386"
+hash = "05dcb86e0baf730f313ed36800ec1c9bb826b3012de0d51b8b0856a8c83720d5"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
