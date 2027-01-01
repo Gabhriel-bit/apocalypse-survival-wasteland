@@ -232,9 +232,9 @@ Solo las que el pack cambia. `{tecla:key...}`
 | `{tecla:key.legendarysurvivaloverhaul.body_health}` | Alt + H | Show Body Health |
 | `{tecla:key.sophisticatedbackpacks.inventory_interaction}` | Alt + C | Ejecutar mejoras de interacción de inventario |
 | `{tecla:key.createbigcannons.pitch_mode}` | Alt + V | Cambiar el modo de transporte |
-| `{tecla:tfmg.keyinfo.transmission_shift_up}` | Up | Transmission Shift Up |
-| `{tecla:tfmg.keyinfo.transmission_shift_down}` | Down | Transmission Shift Down |
-| `{tecla:tfmg.keyinfo.custom_button}` | Right | Engine Controller Custom Button |
+| `{tecla:tfmg.keyinfo.transmission_shift_up}` | Up | Subir la marcha |
+| `{tecla:tfmg.keyinfo.transmission_shift_down}` | Down | Bajar la marcha |
+| `{tecla:tfmg.keyinfo.custom_button}` | Right | Botón libre del controlador de motor |
 | `{tecla:key.mekanism.head_mode}` | Ctrl + V | Interruptor de Modo de Cabeza |
 | `{tecla:key.mekanism.chest_mode}` | Ctrl + G | Interruptor de Modo Cofre |
 | `{tecla:key.mekanism.legs_mode}` | Ctrl + J | Interruptor de Modo Piernas |
