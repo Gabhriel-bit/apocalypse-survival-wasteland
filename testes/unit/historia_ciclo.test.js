@@ -10,6 +10,11 @@ function mira(r) {
   assert.ok(r.dia.includes('a1_june'), 'por el paso de los días'); assert.ok(r.recibe > 0, 'y le llega el premio')
   assert.ok(r.llega.includes('a2_llega'), 'por llegar a la escuela'); assert.ok(r.evento.includes('smoke_see'), 'por un evento de otro script'); assert.deepEqual(r.caro, [], 'un espectador no avanza')
 }
+// Pasó en una prueba: la búsqueda ya se había dado por terminada, el aviso le pedía el nombre a la que ya no estaba y fallaba también
+function avisa(r) {
+  assert.deepEqual(r.cae, [], 'el error no sale del tic'); assert.deepEqual(r.toca, [1, 1], 'a quien le tocaba en ese tic le toca igual')
+  assert.equal(r.aviso.length, 1, 'se avisa una sola vez: ' + r.aviso); assert.match(r.aviso[0], /^\[Historia\] search at smoke_casa: /); assert.equal(r.busca, false, 'y la búsqueda queda libre')
+}
 // lo mismo que Ciclo.java, para cuando no hay Java: la lista se porta como la de Java en lo que importa
 function finge() {
   class Lista { constructor(l) { this.l = l } forEach(f) { for (const p of this.l) f(p) } some(f) { return this.l.some(p => f(p)) } size() { return this.l.length } get(i) { return this.l[i] } }
@@ -21,10 +26,10 @@ function finge() {
 }
 describe('la historia avanza sola', () => {
   test('con una lista que se porta como la de Java', () => {
-    const c = vm.createContext({ SERVIDOR: finge() }); let r; ARCHIVOS.forEach(f => { r = vm.runInContext(fs.readFileSync(f, 'utf8'), c, { filename: f }) }); mira(JSON.parse(r))
+    const c = vm.createContext({ SERVIDOR: finge() }); let r; ARCHIVOS.forEach(f => { r = vm.runInContext(fs.readFileSync(f, 'utf8'), c, { filename: f }) }); r = JSON.parse(r); mira(r); avisa(r)
   })
   test('en el Rhino del pack, con servidor y jugadores de Java', t => {
-    const r = require('./apoio_historia/rhino').corre(ARCHIVOS); if (!r) return t.skip('falta Java o el Rhino del pack (APOC_FERRAMENTAS)'); mira(r)
+    const r = require('./apoio_historia/rhino').corre(ARCHIVOS); if (!r) return t.skip('falta Java o el Rhino del pack (APOC_FERRAMENTAS)'); mira(r); avisa(r)
   })
   test('ningún script pide el índice al recorrer una lista del juego', () => {
     const mal = [], d = path.join(RAIZ, 'pack/kubejs')
