@@ -154,6 +154,13 @@
     "result": "default"
   },
   {
+    "mob": [
+      "radiotowers:planeentity",
+      "radiotowers:airdropentity"
+    ],
+    "result": "default"
+  },
+  {
     "dimension": [
       "minecraft:overworld",
       "lostcities:lostcity"
@@ -198,6 +205,14 @@
       "mutantmonsters:mutant_zombie",
       "mutantmonsters:mutant_zombie_villager",
       "minecraft:wither"
+    ],
+    "result": "default"
+  },
+  {
+    "when": "onjoin",
+    "mob": [
+      "radiotowers:planeentity",
+      "radiotowers:airdropentity"
     ],
     "result": "default"
   },
