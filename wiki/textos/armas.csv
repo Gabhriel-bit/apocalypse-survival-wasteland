@@ -31,7 +31,7 @@ wiki.armas.maquina.energia,paso,**Give it power** from any side and it starts on
 wiki.armas.maquina.cofre,paso,**Put a chest under it.** The ammo drops in by itself. A hopper on top can feed it Casing Sets and materials.,**Ponle un cofre debajo.** La munición cae ahí sin ayuda. Una tolva encima le puede dar juegos de casquillos y materiales.,**Coloque um baú embaixo.** A munição cai nele sem ajuda. Um funil em cima pode levar jogos de estojos e materiais.,,,
 wiki.armas.maquina.pantalla,img:round-assembler-pantalla,The Round Assembler screen in the middle of a batch,La pantalla del Round Assembler a mitad de una tanda,A tela do Round Assembler no meio de um lote,,,
 wiki.armas.maquina.p1,"punto:28,41",**Casings.** Only Casing Sets go here.,**Juego.** Aquí solo entran los Juegos de casquillos.,**Estojos.** Aqui só entram os Jogos de estojos.,,,
-wiki.armas.maquina.p2,"punto:22.8,76",**Materials** for the batch.,**Materiales** de la tanda.,**Materiais** do lote.,,,
+wiki.armas.maquina.p2,"punto:22.8,84",**Materials** for the batch.,**Materiales** de la tanda.,**Materiais** do lote.,,,
 wiki.armas.maquina.p3,"punto:5.9,82",**Stored power.**,**Energía guardada.**,**Energia guardada.**,,,
 wiki.armas.maquina.p4,"punto:71.5,27.5","**Display.** What the machine is doing, how far along the batch is, the time left, the stored power and how much it uses.","**Visor.** Qué hace la máquina, cuánto lleva la tanda, el tiempo que falta, la energía guardada y cuánta gasta.","**Visor.** O que a máquina está fazendo, quanto do lote já foi, o tempo que falta, a energia guardada e quanto ela gasta.",,,
 wiki.armas.maquina.p5,"punto:88.5,43.5",**Output.** The finished ammo.,**Salida.** La munición terminada.,**Saída.** A munição pronta.,,,
