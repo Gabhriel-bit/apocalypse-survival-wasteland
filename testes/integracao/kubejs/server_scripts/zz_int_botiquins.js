@@ -1,4 +1,4 @@
-// SÓ NO SERVIDOR DE TESTE. Os quatro botiquins da LRTactical já não curam a infecção (uso de verdade, até o fim da barra), o Baseball Bat bate 9
+// SÓ NO SERVIDOR DE TESTE. Os quatro botiquins e a Blood Pack da LRTactical já não curam a infecção (uso de verdade, até o fim da barra), o Baseball Bat bate 9
 // e as granadas M67 e RGN pedem também uma chapa de ferro, feitas na bancada da LRTactical.
 const BTQ = {
   x: 2640, y: 200, z: 0, S: Java.loadClass('net.minecraft.world.entity.EquipmentSlot'), At: Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes'), Ac: Java.loadClass('me.xjqsh.lrtactical.api.melee.MeleeAction'), Lista: Java.loadClass('java.util.ArrayList'),
@@ -19,7 +19,7 @@ intSuite('botiquins', c => {
   var P = () => INT.bots[N], S = c.server, v = c.v, p = [], cmd = t => S.runCommandSilent(t), N = 'BotKit'
   p.push([0, () => { intPlataforma(S, BTQ.x, BTQ.y, BTQ.z, 8); intBot(S, N, BTQ.x, BTQ.y, BTQ.z) }])
   // [nome, objeto, tics de uso, vida que dá, a infecção fica?]
-  ;[['CAR First Aid Kit', btqKit('carfak'), 121, 12, true], ['CMS Surgical Kit', btqKit('cms'), 259, 4, true], ['Surv12', btqKit('surv12'), 160, 6, true], ['Ibuprofen', btqKit('ibuprofen'), 50, 2, true], ['Golden Apple', Item.of('minecraft:golden_apple'), 32, 0, false]].forEach(q => {
+  ;[['CAR First Aid Kit', btqKit('carfak'), 121, 12, true], ['CMS Surgical Kit', btqKit('cms'), 259, 4, true], ['Surv12', btqKit('surv12'), 160, 6, true], ['Ibuprofen', btqKit('ibuprofen'), 50, 2, true], ['Blood Pack', btqKit('blood_pack'), 93, 6, true], ['Golden Apple', Item.of('minecraft:golden_apple'), 32, 0, false]].forEach(q => {
     p.push([2, () => { cmd('effect clear ' + N); btqSara(P()) }])
     p.push([40, () => { btqSara(P()) }])
     p.push([2, () => {
@@ -60,6 +60,11 @@ intSuite('botiquins', c => {
       var faz = chapa => { t.inventory.clearContent(); t.give(Item.of('minecraft:iron_ingot', 3)); t.give(Item.of('minecraft:gunpowder', 6)); t.give(Item.of(q[1], q[2])); if (chapa) t.give(Item.of(chapa)); M.doCraft(id, t); c.level.getEntitiesWithin(t.getBoundingBox().inflate(3)).forEach(e => { if (String(e.type) == 'minecraft:item') { t.give(e.item); e.discard() } }); return conta() }
       c.igual(q[0] + ': sem a chapa não sai', faz(null), 0); c.igual(q[0] + ': com uma chapa da Create saem três', faz('create:iron_sheet'), 3); c.igual(q[0] + ': a chapa foi gasta', t.inventory.countItem('create:iron_sheet'), 0)
     })
+    // Blood Pack: o que custa, feita de verdade na mesma bancada
+    var bp = new BTQ.RL('lrtactical:consumable/blood_pack'), t = P(); t.inventory.clearContent(); t.give(Item.of('minecraft:nether_wart', 2)); t.give(Item.of('minecraft:sugar')); t.give(Item.of('minecraft:glass_bottle')); M.doCraft(bp, t)
+    var feita = []; for (var k = 0; k < 41; k++) { var w = t.inventory.getItem(k); if (!w.isEmpty()) feita.push(String(w.id) + ' ' + Number(w.count) + ' ' + String(w.nbt)) }
+    c.level.getEntitiesWithin(t.getBoundingBox().inflate(3)).forEach(e => { if (String(e.type) == 'minecraft:item') { feita.push(String(e.item.id) + ' ' + Number(e.item.count) + ' ' + String(e.item.nbt)); e.discard() } })
+    console.info('[BOTIQUIM] Blood Pack na bancada: ' + feita.join(' | ')); c.ok('Blood Pack: 2 Nether Wart, 1 açúcar e 1 garrafa dão uma', feita.length == 1 && /blood_pack/.test(feita[0]) && / 1 /.test(feita[0]), feita.join(' | '))
     c.igual('a chapa sai das mesmas receitas', (R['create:iron_sheet'] || []).length > 0, true); intSai(S, N)
   }])
   return p

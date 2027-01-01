@@ -63721,6 +63721,10 @@ file = "kubejs/data/lostcities/lostcities/worldstyles/standard.json"
 hash = "f9de48d7c806ad89bc27ae697a7dc2999397b47c6bebff760eac114f75c36cb6"
 
 [[files]]
+file = "kubejs/data/lrtactical/index/consumable/blood_pack.json"
+hash = "532e56aa7414fd23be9a55e3bad6afc51847dbfbc83901b658323fed70c568ba"
+
+[[files]]
 file = "kubejs/data/lrtactical/index/consumable/carfak.json"
 hash = "37d52faf40f2ecc41e35a5cb93523a73fb18901a0c2f58ea98c95d6abb464263"
 

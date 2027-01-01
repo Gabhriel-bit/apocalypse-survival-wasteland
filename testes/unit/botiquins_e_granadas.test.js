@@ -3,8 +3,8 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path')
 const R = path.join(__dirname, '../../pack/kubejs'), le = p => fs.readFileSync(path.join(R, p), 'utf8'), lr = p => JSON.parse(le('data/lrtactical/' + p + '.json'))
 
-test('os quatro botiquins tiram cinco males, nunca todos os nocivos: a infecção fica', () => {
-  const vida = { carfak: [12, 0], cms: [4, 5], surv12: [6, 15], ibuprofen: [2, 4] }
+test('os quatro botiquins e a Blood Pack tiram cinco males, nunca todos os nocivos: a infecção fica', () => {
+  const vida = { carfak: [12, 0], cms: [4, 5], surv12: [6, 15], ibuprofen: [2, 4], blood_pack: [6, 0] }
   for (const k in vida) {
     const d = lr('index/consumable/' + k).data; assert.deepEqual(d.remove_effects, ['poison', 'weakness', 'slowness', 'blindness', 'nausea'].map(e => 'minecraft:' + e), k)
     assert.deepEqual([d.heal, d.max_durability], vida[k], k)          // cura de vida e usos, como no mod
