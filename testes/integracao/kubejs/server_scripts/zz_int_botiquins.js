@@ -5,25 +5,34 @@ const BTQ = {
   RL: Java.loadClass('net.minecraft.resources.ResourceLocation'), MALES: ['poison', 'weakness', 'slowness', 'blindness', 'nausea'],
   GOLPE: 'attack(net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack,me.xjqsh.lrtactical.api.melee.MeleeAction,java.util.List,int)'
 }
+// feridas da Legendary Survival dão fraqueza e lentidão sem fim, que tapam as da prova: sara tudo e espera que elas saiam antes de começar
+const BTQ_Corpo = Java.loadClass('sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyDamageUtil'), BTQ_Partes = Java.loadClass('sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum')
+function btqSara(t) { var l = BTQ_Partes.values(), i; for (i = 0; i < l.length; i++) BTQ_Corpo.healBodyPart(t, l[i], 1000) }
 function btqKit(k) { return Item.of('lrtactical:consumable', '{ConsumableId:"lrtactical:' + k + '"}') }
-// só o que a prova deu, que dura 600 s: o veneno fere braços e pernas, e a Legendary Survival põe fraqueza e lentidão próprias, curtas, enquanto doem
-function btqTem(p) { var l = []; p.getActiveEffects().forEach(e => { if (Number(e.getDuration()) > 6000) l.push(String(e.getEffect().getDescriptionId()).split('.').pop()) }); return l }
+// só o que a prova deu, que dura 600 s. A Legendary Survival põe fraqueza e lentidão próprias, curtas, enquanto um membro dói: se for mais forte,
+// o jogo guarda a comprida por baixo (HiddenEffect), e é preciso olhar as duas
+const BTQ_Nbt = Java.loadClass('net.minecraft.nbt.CompoundTag')
+function btqDura(e) { var t = String(e.save(new BTQ_Nbt())), m, r = [], x = /Duration:(-?\d+)/g; while ((m = x.exec(t)) != null) r.push(Number(m[1])); return r }
+function btqTem(p) { var l = []; p.getActiveEffects().forEach(e => { if (btqDura(e).some(d => d > 6000)) l.push(String(e.getEffect().getDescriptionId()).split('.').pop()) }); return l }
+function btqTudo(p) { var l = []; p.getActiveEffects().forEach(e => { l.push(String(e.getEffect().getDescriptionId()).split('.').pop() + ' ' + Number(e.getAmplifier()) + ' ' + btqDura(e).join('+')) }); return l.join(', ') }
 intSuite('botiquins', c => {
   var P = () => INT.bots[N], S = c.server, v = c.v, p = [], cmd = t => S.runCommandSilent(t), N = 'BotKit'
   p.push([0, () => { intPlataforma(S, BTQ.x, BTQ.y, BTQ.z, 8); intBot(S, N, BTQ.x, BTQ.y, BTQ.z) }])
   // [nome, objeto, tics de uso, vida que dá, a infecção fica?]
   ;[['CAR First Aid Kit', btqKit('carfak'), 121, 12, true], ['CMS Surgical Kit', btqKit('cms'), 259, 4, true], ['Surv12', btqKit('surv12'), 160, 6, true], ['Ibuprofen', btqKit('ibuprofen'), 50, 2, true], ['Golden Apple', Item.of('minecraft:golden_apple'), 32, 0, false]].forEach(q => {
-    p.push([5, () => {
-      var t = P(); cmd('effect clear ' + N); t.getAttribute(BTQ.At.MAX_HEALTH).setBaseValue(200); t.setHealth(100)
+    p.push([2, () => { cmd('effect clear ' + N); btqSara(P()) }])
+    p.push([40, () => { btqSara(P()) }])
+    p.push([2, () => {
+      var t = P(); btqSara(t); cmd('effect clear ' + N); t.getAttribute(BTQ.At.MAX_HEALTH).setBaseValue(200); t.setHealth(100)
       cmd('effect give ' + N + ' hordes:infected 600 1 true'); BTQ.MALES.forEach(m => cmd('effect give ' + N + ' minecraft:' + m + ' 600 0 true')); cmd('effect give ' + N + ' minecraft:speed 600 0 true')
       t.setItemSlot(BTQ.S.MAINHAND, q[1].copy()); t.getCooldowns().removeCooldown(t.getMainHandItem().getItem())
     }])
     p.push([3, () => {
-      var t = P(), l = btqTem(t); c.igual(q[0] + ': antes, infectado e com os cinco males', ['infected'].concat(BTQ.MALES).filter(m => l.indexOf(m) < 0).join(), '')
+      var t = P(), l = btqTem(t); console.info('[BOTIQUIM] antes ' + q[0] + ': ' + btqTudo(t)); c.igual(q[0] + ': antes, infectado e com os cinco males', ['infected'].concat(BTQ.MALES).filter(m => l.indexOf(m) < 0).join(), '')
       t.startUsingItem('main_hand'); c.ok(q[0] + ': começa a usar', t.isUsingItem())
     }])
     p.push([q[2] + 15, () => {
-      var t = P(), l = btqTem(t), m = BTQ.MALES.filter(x => l.indexOf(x) >= 0).join(); c.ok(q[0] + ': terminou de usar', !t.isUsingItem())
+      var t = P(), l = btqTem(t), m = BTQ.MALES.filter(x => l.indexOf(x) >= 0).join(); console.info('[BOTIQUIM] depois ' + q[0] + ': ' + btqTudo(t)); c.ok(q[0] + ': terminou de usar', !t.isUsingItem())
       c.igual(q[0] + ': a infecção ' + (q[4] ? 'fica' : 'sai'), l.indexOf('infected') >= 0, q[4]); if (q[4]) c.igual(q[0] + ': os cinco males saem', m, '')
       c.ok(q[0] + ': o efeito bom fica', l.indexOf('speed') >= 0, l.join()); cmd('effect clear ' + N); cmd('effect give ' + N + ' hordes:infected 600 1 true'); t.setHealth(100)
       if (q[3]) { var h = Number(t.getHealth()); btqAcaba(t, q[1].copy()); c.igual(q[0] + ': vida que dá', Math.round(Number(t.getHealth()) - h), q[3]) }
