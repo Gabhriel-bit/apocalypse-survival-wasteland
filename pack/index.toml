@@ -33778,7 +33778,7 @@ hash = "22fe181f6500f05a75333c96d1e477814e0d04d5e59e35174b9316488452b256"
 
 [[files]]
 file = "kubejs/client_scripts/cine_abertura.js"
-hash = "220c55ecf265621d0b024327c9a82f60c9e7cab74b206f2af4285dd115dc2511"
+hash = "e4f4037d843fde78d59126e6324c0dd2e8366a75c8dc8679205596a9820e3dce"
 
 [[files]]
 file = "kubejs/client_scripts/cine_despertar.js"
@@ -33870,7 +33870,7 @@ hash = "a4661725542b38688487ed078cf7277e12430ff325c6cbaa3afa0265fb8e8bc9"
 
 [[files]]
 file = "kubejs/client_scripts/historia_cliente.js"
-hash = "98d0129cf6f7c3521951fa15d6e8439f7eb321e58a1c039ba1463de0931aa3fd"
+hash = "7fb40381b19603ea718b6eecf6c5cc3754247b2e9a50453c0e66aabe19ae81e0"
 
 [[files]]
 file = "kubejs/client_scripts/hud_dias_cliente.js"
@@ -65058,7 +65058,7 @@ hash = "ed49d31a28dadd7efde78a8ef51f59f92deacf7c55c2887071e95bd2e592574f"
 
 [[files]]
 file = "kubejs/startup_scripts/cuerpo_aviso.js"
-hash = "25263374dc524353f850cc8a81534c266bb706ac1461765ae869c065b49bac67"
+hash = "45f27d0ef3efc6ed502d2e7db58132deb482a61b69cd47426cbff1712ebcaa68"
 
 [[files]]
 file = "kubejs/startup_scripts/defensa.js"
