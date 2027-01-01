@@ -182,10 +182,6 @@
       3204,
       2.1445646
     ],
-    "mekanismtools:refined_obsidian_boots": [
-      50,
-      9.554095
-    ],
     "mekanismtools:steel_boots": [
       3199,
       2.1511495
@@ -203,8 +199,8 @@
       0.4136078
     ],
     "minecraft:iron_boots": [
-      16661,
-      11.7892507
+      16711,
+      21.3433457
     ],
     "minecraft:leather_boots": [
       4779,
@@ -260,10 +256,6 @@
       3204,
       2.1445646
     ],
-    "mekanismtools:refined_obsidian_leggings": [
-      50,
-      9.554095
-    ],
     "mekanismtools:steel_leggings": [
       3199,
       2.1511495
@@ -281,8 +273,8 @@
       0.4136078
     ],
     "minecraft:iron_leggings": [
-      13273,
-      9.886183
+      13323,
+      19.440278
     ],
     "minecraft:leather_leggings": [
       4779,
@@ -354,10 +346,6 @@
       3204,
       2.1445646
     ],
-    "mekanismtools:refined_obsidian_chestplate": [
-      50,
-      9.554095
-    ],
     "mekanismtools:steel_chestplate": [
       3199,
       2.1511495
@@ -375,8 +363,8 @@
       0.4136078
     ],
     "minecraft:iron_chestplate": [
-      16661,
-      11.7892507
+      16711,
+      21.3433457
     ],
     "minecraft:leather_chestplate": [
       4779,
@@ -440,10 +428,6 @@
       3204,
       2.1445646
     ],
-    "mekanismtools:refined_obsidian_helmet": [
-      50,
-      9.554095
-    ],
     "mekanismtools:steel_helmet": [
       3199,
       2.1511495
@@ -461,8 +445,8 @@
       0.4136078
     ],
     "minecraft:iron_helmet": [
-      16661,
-      11.7892507
+      16711,
+      21.3433457
     ],
     "minecraft:leather_helmet": [
       4779,

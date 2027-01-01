@@ -54,8 +54,8 @@ intSuite('eq_gerador', c => {
   ]
 })
 
-// armaduras que nenhum infectado usa (o escudo de ósmio fica)
-const EQL_FORA = /netherite|mekasuit|mekanismtools:osmium_(helmet|chestplate|leggings|boots)/, EQL_S = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
+// armaduras que nenhum infectado usa (os escudos de ósmio e de obsidiana refinada ficam)
+const EQL_FORA = /netherite|mekasuit|mekanismtools:(osmium|refined_obsidian)_(helmet|chestplate|leggings|boots)/, EQL_S = Java.loadClass('net.minecraft.world.entity.EquipmentSlot')
 intSuite('eq_listas', c => [
   [0, () => { ieqPalco(c) }],
   [5, () => {
@@ -63,7 +63,7 @@ intSuite('eq_listas', c => [
     ;[0, 50, 250].forEach(d => ['HEAD', 'CHEST', 'LEGS', 'FEET'].forEach(q => { for (i = 0; i < 2500; i++) { s = E.getEquip(z, S[q], d); if (s.isEmpty()) continue; n++; s = String(s.getId()); o[s] = (o[s] || 0) + 1; if (EQL_FORA.test(s)) ruim[s] = (ruim[s] || 0) + 1 } }))
     console.info('[EQUIL] armaduras sorteadas ' + n + ': ferro ' + Object.keys(o).filter(k => k.indexOf('minecraft:iron_') == 0).reduce((a, k) => a + o[k], 0) + ', diamante ' + Object.keys(o).filter(k => k.indexOf('minecraft:diamond_') == 0).reduce((a, k) => a + o[k], 0))
     console.info('[EQUIL] das que saíram da lista: ' + JSON.stringify(ruim))
-    c.ok('30.000 sorteios de armadura, nenhuma de netherite, MekaSuit nem ósmio', n > 20000 && !Object.keys(ruim).length, n + ' ' + JSON.stringify(ruim)); z.discard()
+    c.ok('30.000 sorteios de armadura, nenhuma de netherite, MekaSuit, ósmio nem obsidiana refinada', n > 20000 && !Object.keys(ruim).length, n + ' ' + JSON.stringify(ruim)); z.discard()
     var A = JsonIO.read('config/improvedmobs/equipment.json'); c.igual('a lista continua sem elas depois de ligar', ['HEAD', 'CHEST', 'LEGS', 'FEET'].map(q => Object.keys(A[q]).filter(k => EQL_FORA.test(String(k))).length).join(), '0,0,0,0'); c.v.w = { z: 0, n: 0, fora: {} }
   }]].concat([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(() => [1, () => {
     // e nascendo de verdade no mundo, com tudo o que o pack faz ao nascer: 300 por vez
@@ -74,7 +74,7 @@ intSuite('eq_listas', c => [
     }
   }]), [[1, () => {
     console.info('[EQUIL] 3000 infectados nascidos: ' + c.v.w.z + ' com armadura, ' + c.v.w.n + ' peças; das que saíram da lista: ' + JSON.stringify(c.v.w.fora))
-    c.ok('3.000 infectados nascidos: há armaduras', c.v.w.n > 300, c.v.w.n); c.igual('e nenhuma de netherite, MekaSuit nem ósmio', Object.keys(c.v.w.fora).join(), '')
+    c.ok('3.000 infectados nascidos: há armaduras', c.v.w.n > 300, c.v.w.n); c.igual('e nenhuma de netherite, MekaSuit, ósmio nem obsidiana refinada', Object.keys(c.v.w.fora).join(), '')
   }],
   [5, () => { var T = Java.loadClass('net.mcreator.radiotowers.integration.AirdropDifficultyTier'), C = Java.loadClass('net.mcreator.radiotowers.config.AirdropConfig'), w = n => Number(T.getZombiesPerWaveForTier(n)) * Number(C.MAX_WAVES.get()); c.igual('infectados por pedido de 10, 50 e 100 pontos', [w(1), w(5), w(10)].join(), '50,150,275') }]
 ]))

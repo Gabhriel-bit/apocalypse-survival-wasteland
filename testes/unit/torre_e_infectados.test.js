@@ -8,9 +8,9 @@ test('torre: tira só corações e núcleo, e só das mortes dela', () => {
   assert.deepEqual(mata('torre'), ['minecraft:rotten_flesh', 'minecraft:iron_ingot']); assert.equal(mata('pessoa').length, 5)
   assert.match(le(K + 'server_scripts/drops.js'), /killer == null \|\| global\.torreEhFake\(killer\)/); assert.match(le(K + 'server_scripts/loot_armas.js'), /nucleo_mutante' && global\.torreEhFake\(player\)/)
 })
-test('infectados: sem netherite, MekaSuit nem ósmio, e a chance de cada outra peça é a de antes', () => {
+test('infectados: sem netherite, MekaSuit, ósmio nem obsidiana refinada, e a chance de cada outra peça é a de antes', () => {
   const e = JSON.parse(le('pack/config/improvedmobs/equipment.json')), antes = { FEET: 100258, LEGS: 83669, CHEST: 104451, HEAD: 100341 }, sobe = { FEET: 38.5832, LEGS: 34.925, CHEST: 39.4404, HEAD: 38.4701 }
-  for (const s in antes) { assert.deepEqual(Object.keys(e[s]).filter(k => /netherite|mekasuit|osmium_(?!shield)/.test(k)), [], s); assert.equal(Object.values(e[s]).reduce((n, v) => n + v[0], 0), antes[s], s + ': o peso das que saíram foi para a de ferro') ; assert.ok(Math.abs(Object.values(e[s]).reduce((n, v) => n + v[1], 0) - sobe[s]) < 0.001, s + ': e o que sobe com a dificuldade também') }
+  for (const s in antes) { assert.deepEqual(Object.keys(e[s]).filter(k => /netherite|mekasuit|(osmium|refined_obsidian)_(?!shield)/.test(k)), [], s); assert.equal(Object.values(e[s]).reduce((n, v) => n + v[0], 0), antes[s], s + ': o peso das que saíram foi para a de ferro') ; assert.ok(Math.abs(Object.values(e[s]).reduce((n, v) => n + v[1], 0) - sobe[s]) < 0.001, s + ': e o que sobe com a dificuldade também') }
 })
 test('rádio pela metade e gerador preso ao lugar', () => {
   const r = le('pack/config/radiotowers-common.toml'); assert.match(r, /^\s*baseZombiesPerWave = 10$/m); assert.match(r, /^\s*zombiesPerTierStep = 5$/m)

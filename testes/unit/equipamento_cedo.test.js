@@ -13,7 +13,10 @@ const toml = le('pack/config/Mekanism/tools.toml').replace(/\r/g, ''), num = k =
 test('só as quatro peças de ósmio saem; o escudo fica', () => assert.deepEqual([...g.APOC_ARMADURAS_RETIRADAS], T.map(t => 'mekanismtools:osmium_' + t)))
 test('o Mekanism Tools não a dá a nenhum infectado, e os outros materiais continuam (a lista do Improved Mobs: torre_e_infectados.test.js)', () => {
   const bloco = m => toml.split('[tools.mobArmorSpawnRate.' + m + ']')[1].split('\n\t\t[')[0]
+  for (const m of ['osmium', 'refined_obsidian']) for (const t of T) assert.match(bloco(m), new RegExp('\\b' + t + 'Chance = 0\\.0\\n'), m)
   for (const t of T) { assert.match(bloco('osmium'), new RegExp('\\b' + t + 'Chance = 0\\.0\\n')); assert.match(bloco('bronze'), new RegExp('\\b' + t + 'Chance = 1\\.0\\n')) }
+  // o mod sorteia um de 6 materiais por igual e 2 deles não dão nada: 0,15 x 4/6 = a chance de 0,1 de sempre
+  assert.equal(num('general'), 0.15); assert.equal(['bronze', 'lapis_lazuli', 'osmium', 'refined_glowstone', 'refined_obsidian', 'steel'].filter(m => T.some(t => new RegExp('\\b' + t + 'Chance = 1\\.0').test(bloco(m)))).length, 4)
   assert.match(le('pack/config/improvedmobs/common.toml'), /"Should drop equipment" = false/)
 })
 test('obsidiana refinada: 22 de armadura, 12 de resistência, e nenhuma peça passa da soma', () => {

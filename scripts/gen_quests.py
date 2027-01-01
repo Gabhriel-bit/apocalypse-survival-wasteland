@@ -361,7 +361,7 @@ cap('estradas_mortas', '4 · Dead Roads', 'immersive_aircraft:biplane', 'campanh
         ('helice', 'Propeller', 'A propeller and a sail.', [I('immersive_aircraft:propeller'), I('immersive_aircraft:sail', 2)], [XP(60)], {}),
         ('biplano', 'Biplane', 'A biplane to cross the map.', [I('immersive_aircraft:biplane')], [XP(150), TAB('industria')], {}),
         ('voar', 'First flight', 'Take off.', [S('aviao', 'Fly an aircraft')], [XP(200), TAB('apotheosis')], {}),
-        ('girocoptero', 'Gyrodyne', 'The gyrodyne lands on any rooftop.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
+        ('girocoptero', 'Gyrodyne', 'The gyrodyne lands on any rooftop. It takes a Steel Mechanism and the Blueprint: Car Workshop, which you get back.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
     ]),
     ('voar', [
         ('rotor', 'Rotary wings', 'Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house.', [I('tfmg:heavy_plate', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),

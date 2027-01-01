@@ -67,9 +67,10 @@ intSuite('equipamento_cedo', c => [[0, () => {
 }], [5, () => {
   c.igual('obsidiana refinada: 22 de armadura e 12 de resistência', eqcLe(c.v.p), '22/12'); var u = EQC.T.map(t => Item.of('mekanismtools:refined_obsidian_' + t).getMaxDamage()).join()
   c.igual('e os usos não mudaram', u, '825,1200,1125,975'); eqcVeste(c.v.p, 'minecraft:netherite_')
-}], [5, () => { console.info('[CEDO] netherita ' + eqcLe(c.v.p)); eqcVeste(c.v.p, null); c.v.n = {} }]].concat([1, 2, 3, 4, 5, 6].map(() => [2, () => { var o = eqcNascem(c, 500); for (var k in o) c.v.n[k] = (c.v.n[k] || 0) + o[k] }]), [[1, () => {
-  console.info('[CEDO] nascem com armadura do Mekanism, de 3000: ' + JSON.stringify(c.v.n))
-  c.ok('os infectados ainda nascem com as outras', (c.v.n.bronze || 0) > 5, JSON.stringify(c.v.n)); c.igual('nenhum nasce com a de ósmio', c.v.n.osmium || 0, 0)
+}], [5, () => { console.info('[CEDO] netherita ' + eqcLe(c.v.p)); eqcVeste(c.v.p, null); c.v.n = {} }]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(() => [2, () => { var o = eqcNascem(c, 500); for (var k in o) c.v.n[k] = (c.v.n[k] || 0) + o[k] }]), [[1, () => {
+  var t = 0; for (var k in c.v.n) t += c.v.n[k]; console.info('[CEDO] nascem com armadura do Mekanism, de 6000: ' + t + ' ' + JSON.stringify(c.v.n))
+  c.ok('na pior dificuldade, 1 de cada 10 continua nascendo com uma (600 de 6000, três desvios)', t > 530 && t < 670, t)
+  c.ok('os infectados ainda nascem com as outras', (c.v.n.bronze || 0) > 5, JSON.stringify(c.v.n)); c.igual('nenhum nasce com a de ósmio nem a de obsidiana refinada', (c.v.n.osmium || 0) + (c.v.n.refined_obsidian || 0), 0)
   c.igual('o Improved Mobs não solta o que veste', /"Should drop equipment" = false/.test(String(Java.loadClass('java.lang.String').valueOf(eqcConfigImproved()))), true); intSai(c.server, 'BotCedo')
 }]]))
 function eqcConfigImproved() { try { return '"Should drop equipment" = ' + Java.loadClass('io.github.flemmli97.improvedmobs.config.Config$CommonConfig').shouldDropEquip } catch (e) { return String(e) } }
