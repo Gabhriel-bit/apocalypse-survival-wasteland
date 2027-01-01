@@ -10,8 +10,13 @@ import { CARPETA, MINECRAFT } from '../extraer/jars.mjs'
 import { valores } from '../extraer/valores.mjs'
 import { leeDatos } from '../textos.mjs'
 import { ESTACION, TABLAS } from '../tablas.mjs'
+import { PAGINAS } from '../paginas.mjs'
 
 const d = dePack(); const g = leeDatos(); const crudo = (...f) => fs.readFileSync(path.join(PACK, ...f), 'utf8')
+// De dónde nace una criatura, leído por otro camino que el extractor, sobre el texto de los archivos: tablas de la horda, apariciones de noche, edificios infestados y en qué se convierte quien muere infectado.
+const h = 'config/hordes/data/hordes/'; const guion = crudo(h + 'horde_data/scripts/default.json'); const tablas = [...guion.matchAll(/"hordes:(\w+)"/g)].map(m => m[1]).filter(n => fs.existsSync(path.join(PACK, h, `horde_data/tables/${n}.json`)))
+const nacen = [...tablas.map(n => crudo(h + `horde_data/tables/${n}.json`)), crudo('config/incontrol/spawner.json'), /^\s*mobs = .*$/m.exec(crudo('defaultconfigs/lostsouls-server.toml'))[0], ...crudo(h + 'infection/infection_conversions.json').match(/"converts_to": "[^"]+"/g)].join('\n')
+const revive = /(infectionSpawnsZombiePlayers|zombieGraves) = true/.test(crudo('config/hordes-common.toml')); const nace = id => new RegExp(`["=]${id}(?![a-z_])`).test(nacen) || (revive && /^hordes:\w+_player$/.test(id))
 const jars = fs.existsSync(CARPETA) && fs.existsSync(MINECRAFT)
 test('lo que sale del repositorio coincide con lo guardado', () => { assert.deepEqual(difieren(Object.entries(d)), []) })
 test('lo que sale de los jars y los valores coinciden con lo guardado', { skip: !jars && 'faltan los jars o Minecraft 1.20.1 en esta PC' }, () => {
@@ -27,7 +32,7 @@ test('horda: días y tamaños leídos con otra lectura, y los que promete el REA
   const en = n => g.horda.dias.find(x => x.dia === n).por_oleada; assert.deepEqual([7, 70, 196, 371].map(en), [28, 100, 200, 300])
 })
 test('contagio, élites y vida del jefe leídos con otra lectura', () => {
-  for (const e of JSON.parse(crudo('config/hordes/data/hordes/infection/infection_entities.json'))) assert.equal(g.infeccion.contagian.find(c => c.mob === e.entity).chance, e.chance)
+  for (const e of JSON.parse(crudo('config/hordes/data/hordes/infection/infection_entities.json'))) assert.equal(g.infeccion.contagian.find(c => c.mob === e.entity)?.chance, nace(e.entity) ? e.chance : undefined, e.entity)
   assert.equal(g.jefes.paciente_cero.vida, Number(/const PZ_VIDA = (\d+)/.exec(crudo('kubejs/server_scripts/lazaro.js'))[1]))
   assert.equal(g.valores.valores['elite.maxima'].valor, 0.3)
 })
@@ -84,11 +89,17 @@ test('lo medido en el juego es de los mods de hoy', { skip: !g.juego && 'todaví
   const { huella } = await import('../extraer/juego.mjs'); assert.equal(g.juego.huella, huella(d.version), 'cambiaron los mods: hay que volver a medir con volcar_atributos.js')
   assert.equal(g.juego.mobs['minecraft:zombie'].vida, 20); assert.equal(g.juego.items['minecraft:diamond_chestplate'].armadura, 8); assert.equal(g.juego.items['minecraft:bread'].hambre, 5)
 })
-test('toda criatura que aparece en el pack tiene retrato', () => {
-  // Nunca aparecen: el jugador disecado nace solo con dos opciones de The Hordes que el pack apaga, y el aldeano mutante no existe en Mutant Monsters 8.0.8, que solo trae su nombre.
-  const nunca = ['hordes:husk_player', 'mutantmonsters:mutant_zombie_villager']; const toml = fs.readFileSync(path.join(RAIZ, 'pack/config/hordes-common.toml'), 'utf8')
-  for (const k of ['infectionSpawnsZombiePlayers', 'zombieGraves']) assert.match(toml, new RegExp(`${k} = false`), 'el jugador disecado ahora puede aparecer: falta su retrato')
-  assert.deepEqual(Object.keys(g.criaturas.mobs).filter(id => !fs.existsSync(path.join(WIKI, 'img/mob', id.replace(':', '_') + '.jpg'))).sort(), nunca)
+test('toda criatura de la wiki nace en el pack: ninguna que solo esté nombrada en un script', () => {
+  assert.deepEqual(tablas.sort(), ['default', 'drowned'])
+  assert.ok(nace('minecraft:zombie') && nace('hordes:drowned_player')); assert.ok(!nace('mutantmonsters:mutant_zombie_villager') && (revive || !nace('hordes:husk_player')), 'la prueba dejó de distinguir las que no aparecen')
+  const lista = { criaturas: Object.keys(g.criaturas.mobs), contagio: g.infeccion.contagian.map(c => c.mob), nombres: Object.keys(g.nombres.mobs), medidas: Object.keys(g.juego?.mobs ?? {}).filter(id => id !== 'minecraft:wither'), botin: Object.keys(g.sueltan.mobs), minijefes: g.jefes.minijefes.flatMap(m => m.mobs), paginas: PAGINAS.map(p => p.mob).filter(Boolean) }
+  for (const [de, ids] of Object.entries(lista)) { assert.ok(ids.length, de); assert.deepEqual(ids.filter(id => !nace(id)), [], `${de}: el pack nunca genera estas criaturas`) }
+  // Para un id que ningún mod registra, el juego da los valores de un cerdo, que no tiene daño.
+  assert.deepEqual(Object.entries(g.juego?.mobs ?? {}).filter(([, m]) => !m.dano).map(([id]) => id).filter(id => id !== 'minecraft:wither'), [], 'criaturas que no existen en ningún mod')
+  for (const id of lista.criaturas) assert.ok(g.criaturas.mobs[id].nace_de.length, id)
+})
+test('toda criatura de la wiki tiene retrato', () => {
+  assert.deepEqual(Object.keys(g.criaturas.mobs).filter(id => !fs.existsSync(path.join(WIKI, 'img/mob', id.replace(':', '_') + '.jpg'))), [])
 })
 test('nada de licencia cerrada en las imágenes ni correos en los datos: el repositorio es público', () => {
   const abierta = /\bMIT\b|GPL|GNU|Apache|MPL|\bCC0\b|Unlicense|BSD/i; const lic = Object.fromEntries(g.mods.mods.map(m => [m.id, m.licencia])); const dir = path.join(WIKI, 'img')

@@ -418,11 +418,6 @@
    "formato": "pct",
    "que": "Chance de contagio de hordes:zombie_player"
   },
-  "infeccion.chance.hordes:husk_player": {
-   "valor": 0.8,
-   "formato": "pct",
-   "que": "Chance de contagio de hordes:husk_player"
-  },
   "infeccion.chance.hordes:drowned_player": {
    "valor": 0.7,
    "formato": "pct",

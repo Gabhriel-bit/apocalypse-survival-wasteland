@@ -304,7 +304,6 @@
   ],
   "hordes:zombie_player": null,
   "hordes:drowned_player": null,
-  "hordes:husk_player": null,
   "rottencreatures:burned": [
    {
     "tiradas": [
@@ -1417,7 +1416,6 @@
      }
     ]
    }
-  ],
-  "mutantmonsters:mutant_zombie_villager": null
+  ]
  }
 }

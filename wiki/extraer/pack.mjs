@@ -124,12 +124,12 @@ export function botin () {
 // ---------------------------------------------------------------- infección
 export function infeccion () {
   const t = toml(lee('config/hordes-common.toml')).Infection; const d = 'config/hordes/data/hordes/infection/'
-  const g = guiones()
+  const g = guiones(); const nacen = origenes()
   return {
     fuentes: ['pack/config/hordes-common.toml', 'pack/' + d + '*.json', 'pack/kubejs/server_scripts/lazaro.js'],
     resistencia_jugador: t.playerInfectionResistance, etapas: 4, etapa_s: seg(t.ticksForEffectStage), menos_tiempo_por_cura: redondea(1 - t.effectStageTickReduction),
     frena: t.infectSlowness, da_hambre: t.infectHunger, deja_zombi: t.infectionSpawnsZombiePlayers,
-    contagian: json(lee(d + 'infection_entities.json')).map(e => ({ mob: e.entity, chance: e.chance })),
+    contagian: json(lee(d + 'infection_entities.json')).filter(e => nacen[e.entity]).map(e => ({ mob: e.entity, chance: e.chance })),
     curas: json(lee('config/hordes/data/hordes/tags/items/infection_cures.json')).values.concat(['kubejs:vacina_prototipo', 'kubejs:cura_definitiva']),
     inmunidad: [...json(lee(d + 'immunity_items.json')).map(i => ({ item: i.item, segundos: i.duration })),
       { item: 'kubejs:vacina_prototipo', segundos: seg(g.v('VAC_IMUNIDADE')) }, { item: 'kubejs:cura_definitiva', segundos: seg(g.v('CURA_IMUNIDADE')) }],
@@ -138,16 +138,36 @@ export function infeccion () {
 }
 
 // ---------------------------------------------------------------- criaturas
+/**
+ * De dónde nace cada criatura, según los archivos del pack: {id: ['horda', 'noche', 'edificios', 'contagio', 'muerte']}. La que no está acá no aparece nunca, aunque un script la nombre.
+ * `horda`: tablas que usa el guion de The Hordes; `noche`: spawner.json de In Control; `edificios`: Lost Souls; `contagio`: en qué se convierte quien muere infectado; `muerte`: el jugador que se levanta.
+ */
+export function origenes () {
+  const r = {}; const pon = (id, de) => { if (!(r[id] ??= []).includes(de)) r[id].push(de) }; const h = 'config/hordes/data/hordes/'
+  const t = toml(lee('config/hordes-common.toml')); const tablas = new Set()
+  const ve = x => { if (Array.isArray(x)) return x.forEach(ve); if (x?.function === 'hordes:set_spawntable') [x.value].flat().forEach(v => tablas.add(v.split(':')[1])); else if (x?.value && typeof x.value === 'object') ve(x.value) }
+  lista(h + 'horde_data/scripts', '.json').forEach(f => ve(json(lee(h + 'horde_data/scripts', f))))
+  for (const n of tablas) for (const e of json(lee(h + `horde_data/tables/${n}.json`))) pon(typeof e === 'string' ? /^[a-z0-9_.-]+?:[a-z0-9_]+/.exec(e)[0] : e.entity, 'horda') // "mod:mob{nbt}-peso-desde-hasta" o {entity}
+  json(lee('config/incontrol/spawner.json')).forEach(s => [s.mob].flat().forEach(m => pon(m, 'noche')))
+  toml(lee('defaultconfigs/lostsouls-server.toml')).general.mobs.forEach(m => pon(m.split('=')[1], 'edificios'))
+  if (t.Infection.enableMobInfection) json(lee(h + 'infection/infection_conversions.json')).forEach(c => pon(c.converts_to, 'contagio'))
+  const z = t['Zombie Players']; if (t.Infection.infectionSpawnsZombiePlayers || z.zombieGraves) ['zombie', ...(z.drownedPlayers ? ['drowned'] : []), ...(z.huskPlayers ? ['husk'] : [])].forEach(n => pon(`hordes:${n}_player`, 'muerte'))
+  // In Control: al entrar al mundo gana la primera regla que la alcanza. Solo cuentan las que valen siempre: sin día, hora, lugar ni azar.
+  const siempre = json(lee('config/incontrol/spawn.json')).filter(x => x.when === 'onjoin' && Object.keys(x).every(k => ['when', 'mob', 'hostile', 'dimension', 'result'].includes(k)))
+  const negada = (id, dim) => siempre.find(x => (!x.dimension || [x.dimension].flat().includes(dim)) && (x.hostile || [x.mob].flat().includes(id)))?.result === 'deny'
+  return Object.fromEntries(Object.entries(r).filter(([id, de]) => !negada(id, 'minecraft:overworld') || (de.includes('contagio') && !negada(id, 'minecraft:the_nether'))))
+}
 export function criaturas () {
   const g = guiones(); const h = horda(); const inf = infeccion(); const dif = dificultad()
   const inc = json(lee('config/incontrol/spawn.json')); const desde = id => Math.max(0, ...inc.filter(r => r.maxdaycount && r.result === 'deny' && [r.mob].flat().includes(id)).map(r => r.maxdaycount)) // In Control lo niega mientras el día es menor que maxdaycount
   const nucleo = g.json('NUCLEO_DROPS'); const clase = g.json('LOOT_CLASSE_POR_MOB'); const enHorda = g.json('NUCLEO_ZUMBIS')
   const muestras = {}
   for (const [m, c] of Object.entries(g.json('LZ_CLASSES'))) muestras[m] = { item: 'kubejs:amostra_' + c[0], chance: c[1] }
-  const mobs = {}
-  for (const id of Object.keys(g.json('DIF_ZUMBIS'))) {
+  const mobs = {}; const nacen = origenes()
+  for (const id of Object.keys(g.json('DIF_ZUMBIS')).filter(id => nacen[id])) { // la dificultad nombra también criaturas que nunca aparecen
     const [ns, n] = id.split(':'); const prop = `kubejs/data/${ns}/loot_tables/entities/${n}.json`
     mobs[id] = {
+      nace_de: nacen[id],
       desde_dia: desde(id),
       horda: h.mezcla.map(e => ({ desde: e.desde, parte: e.mobs.find(m => m.mob === id)?.parte ?? 0 })).filter((e, i, a) => e.parte || a.slice(0, i).some(x => x.parte)),
       noche: dif.nocturnos.filter(x => x.mobs.includes(id)).map(x => x.desde),
@@ -158,7 +178,7 @@ export function criaturas () {
       ...(existe(prop) ? { suelta: entradas(json(lee(prop))), suelta_de: 'pack' } : {})
     }
   }
-  return { fuentes: ['pack/kubejs/server_scripts/dificuldade.js', 'pack/kubejs/server_scripts/drops.js', 'pack/kubejs/server_scripts/loot_armas.js', 'pack/kubejs/server_scripts/lazaro.js', 'pack/config/incontrol/spawn.json', 'pack/config/hordes/'], mobs }
+  return { fuentes: ['pack/kubejs/server_scripts/dificuldade.js', 'pack/kubejs/server_scripts/drops.js', 'pack/kubejs/server_scripts/loot_armas.js', 'pack/kubejs/server_scripts/lazaro.js', 'pack/config/incontrol/spawn.json', 'pack/config/incontrol/spawner.json', 'pack/config/hordes/', 'pack/defaultconfigs/lostsouls-server.toml'], mobs }
 }
 
 export function jefes () {

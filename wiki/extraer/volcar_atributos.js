@@ -17,6 +17,7 @@ ServerEvents.loaded(function (event) {
   var sale = { mobs: {}, items: {}, errores: [] }
   Object.keys(DIF_ZUMBIS).concat(['minecraft:zombie_horse', 'minecraft:wither']).forEach(function (id) {
     try {
+      if (!WV_FR.ENTITY_TYPES.containsKey(new WV_RL(id))) { sale.errores.push(id + ': no existe'); return } // sin esto el juego devuelve un cerdo
       var s = WV_DA.getSupplier(WV_FR.ENTITY_TYPES.getValue(new WV_RL(id)))
       var v = {}
       ;[['vida', WV_AT.MAX_HEALTH], ['dano', WV_AT.ATTACK_DAMAGE], ['armadura', WV_AT.ARMOR], ['velocidad', WV_AT.MOVEMENT_SPEED], ['vista', WV_AT.FOLLOW_RANGE], ['empuje', WV_AT.KNOCKBACK_RESISTANCE]].forEach(function (p) {
