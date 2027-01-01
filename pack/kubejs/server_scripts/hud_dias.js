@@ -192,6 +192,8 @@ ServerEvents.loaded(event => {
   // Só zumbis: sem phantoms (insônia) e sem patrulhas de pillagers
   event.server.runCommandSilent('gamerule doInsomnia false')
   event.server.runCommandSilent('gamerule doPatrolSpawning false')
+  // Sem vendedor ambulante. A gente da história usa o mesmo corpo, mas é personas.js quem a cria: não depende desta regra
+  event.server.runCommandSilent('gamerule doTraderSpawning false')
   hudRemoveSidebar(event.server)
   updateHud(event.server)
 })
