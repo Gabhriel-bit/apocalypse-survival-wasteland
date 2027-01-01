@@ -23,7 +23,8 @@ This guide uses the English texts.
 
 **Monitoring Tower.** Defends your base on its own against zombies and mutants. Put up to **4 TaCZ guns** in it
 (one per face: **N, E, S, W**), ammo for those guns in the **Ammo** slots and power (**FE**) from the top or the
-bottom. Each face covers 120° horizontally, so neighbor faces overlap and both fire on the diagonals; a block
+bottom. Each face covers 120° horizontally, so neighbor faces overlap and both fire on the diagonals. Guns tilt 60° up and
+35° down, and all the way up or down (90°) for mobs within 5 blocks of the tower horizontally; a block
 placed against a face obstructs it, and the tower never shoots through blocks. It never aims at players, pets or animals. Only the owner (whoever placed it) and their
 FTB team can open or break it.
 
@@ -59,10 +60,21 @@ and airdrops; it is not consumed by the recipe.
 ## Como funciona
 
 - **Faces e setor.** Cada face cobre ±60° na horizontal (`TORRE.ARCO`), de 60° para cima a 35° para baixo, a
-  partir do pivô do suporte. Os setores vizinhos se sobrepõem em 30°: a diagonal exata entre duas faces é coberta
+  partir do pivô do suporte. Alvo a até 5 blocos do centro na horizontal tem regra própria: ver *Perto da torre*. Os setores vizinhos se sobrepõem em 30°: a diagonal exata entre duas faces é coberta
   pelas duas. Com ±45° ela ficava de fora (ponto cego do teste-2): o pivô fica 0,56 bloco fora do centro, então um
   mob na diagonal do bloco está a mais de 45° das duas faces. O bloco do canto (diagonal) não obstrui face nenhuma;
   ele só tira a linha de visão do que estiver atrás dele. O suporte gira 180°/s; a face só atira com a mira a até 3° do alvo.
+- **Perto da torre** (`TORRE.PERTO`, 26.12.8.0). Alvo a até 5 blocos do centro na horizontal, 5 inclusive: a arma inclina até
+  90° para cima e 90° para baixo. O alvo já travado só sai dessa regra a 5,5 blocos, para quem anda na linha não travar e
+  soltar. Além dos limites normais o lado do alvo é medido do centro do bloco, não do pivô, e a até 1 bloco do centro
+  qualquer face com arma o pega. Alvo a menos de 0,15 bloco da vertical da arma: ela aponta reto e não gira.
+  - **Linha de visão:** a mesma. Fora dos limites normais conta só a linha até o peito, que é onde a bala vai.
+  - **O que a própria torre tapa:** mob bem em cima do centro com os pés a menos de 3,8 blocos da base da torre, e o mesmo para
+    baixo sem coluna (pés a menos de 5,2 abaixo). Uma base larga embaixo da torre também tapa o pé dela:
+    no teto de uma sala de 7 x 7, no meio ou num poste de três blocos, ela não vê quem está encostado na parede; na borda do teto,
+    acerta quem está logo abaixo dela.
+  - **Faixa sem cobertura com a torre no alto**, para zumbi no chão em frente a uma face: de 5 blocos até 6,7 (base da torre a 5
+    blocos do chão), 13,9 (10 blocos) e 21,0 (15 blocos). Ali valem os 35° para baixo.
 - **Face obstruída.** Bloco com colisão encostado na lateral (inclusive cabo, cano, vidro) desliga a face:
   não detecta nem atira ("Obstructed", LED vermelho). Energia e itens entram **só por cima e por baixo**.
 - **Linha de visão.** Raycast de bloco (colisão) do pivô até o peito e até os olhos do alvo; vidro e folhas
@@ -234,6 +246,13 @@ Roteiro em `tools/teste_server/kubejs/server_scripts/zz_teste_torre.js` (fora do
   accepted"): agora cada face marca `f.eq`.
 - **Não testado em jogo:** migrar uma torre do teste-2 com 9 slots de munição (o código move os slots 4 a 8 para os
   grupos ou derruba em cima da torre, mas o mundo de teste não tinha uma torre antiga).
+
+### Teste 4 (inclinação até 90° perto da torre; servidor dedicado, 01/01/2027)
+
+Suíte `torre_angulo` (`testes/integracao/kubejs/server_scripts/zz_int_87f_torre_angulo.js`), 26 de 26, uma Glock por face, 10 s por
+caso: acertou zumbis em cima e embaixo, no centro, a 1 e a 4 blocos (35 acertos em 35 tiros com uma face); a 7 blocos na
+horizontal, a 63° para cima e a 49° para baixo, nenhum tiro, e os mesmos zumbis a 5 exatos foram acertados; com pedra no
+caminho vertical, nenhum tiro. Alvo indo e voltando entre 4,75 e 5,35 blocos: não foi solto. O desenho da arma a 90° no cliente não foi visto em jogo.
 
 ### Achados do teste (Rhino/KubeJS deste pack)
 
