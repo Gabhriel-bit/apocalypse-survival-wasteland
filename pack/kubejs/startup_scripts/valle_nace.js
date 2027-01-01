@@ -15,7 +15,7 @@ function vnEstilos(mapa) { VN_Campos.writeField(VN_Campos.readStaticField(Java.l
 function vnCierra() { try { vnEstilos(new (Java.loadClass('com.google.common.collect.MapMaker'))().weakValues().makeMap()) } catch (e) { console.error('[Apocalypse] Lost Cities: no se pudo preparar el cierre del mundo. ' + e) } }
 function vnAbre() { try { vnEstilos(new (Java.loadClass('java.util.concurrent.ConcurrentHashMap'))()) } catch (e) { console.error('[Apocalypse] Lost Cities: la memoria de estilos sigue en modo de cierre. ' + e) } }
 ForgeEvents.eventBus().addListener(VN_Prioridad.HIGHEST, false, Java.loadClass('net.minecraftforge.event.server.ServerStoppingEvent'), event => { vnCierra() })
-if (Platform.isClientEnvironment()) ForgeEvents.eventBus().addListener(VN_Prioridad.HIGHEST, false, Java.loadClass('net.minecraftforge.event.entity.player.PlayerEvent$PlayerLoggedOutEvent'), event => { vnCierra() })
+ForgeEvents.eventBus().addListener(VN_Prioridad.HIGHEST, false, Java.loadClass('net.minecraftforge.event.entity.player.PlayerEvent$PlayerLoggedOutEvent'), event => { if (Platform.isClientEnvironment()) vnCierra() })
 ForgeEvents.eventBus().addListener(VN_Prioridad.LOWEST, false, Java.loadClass('net.minecraftforge.event.server.ServerAboutToStartEvent'), event => { vnAbre() })
 ForgeEvents.onEvent('net.minecraftforge.event.level.LevelEvent$CreateSpawnPosition', event => {
   global.mundoNace = true                                         // server_scripts/inicio_seguro.js corrige el punto cuando ya hay terreno
