@@ -204,6 +204,7 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   estão feitas.** Usos e encantamentos não mudam.
 - Metallurgic Infuser, Steel Casing e as fábricas e instaladores Elite e Ultimate do Mekanism só saem pela receita do pack. Uma
   segunda receita pulava o Blueprint e o Mutant Core.
+- **O Keycard Reader agora se fabrica**, com pedra comum. Antes os cartões de segurança não serviam para nada.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
