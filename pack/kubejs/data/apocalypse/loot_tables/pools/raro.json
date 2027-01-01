@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "legendarysurvivaloverhaul:heart_fragment",
+          "name": "simple_hearts:rotten_heart",
           "weight": 6
         },
         {

@@ -64,7 +64,7 @@ Portões: `dN` = dia N do mundo; `capN` = capítulo N concluído (tag `capN_ok`)
 | `papelada` | minecraft:paper (4, 2–8), minecraft:book (2, 1–3), minecraft:writable_book (1, 1), minecraft:map (1, 1), minecraft:compass (1, 1), minecraft:clock (1, 1), securitycraft:keycard_lv1 (1, 1) |
 | `eletronica` | minecraft:redstone (3, 2–8), create:electron_tube (2, 1–2), mekanism:basic_control_circuit (1, 1, d30|cap2), immersiveengineering:component_electronic (1, 1, cap5) |
 | `projetos` | kubejs:projeto_armas_t2 (3, 1), kubejs:projeto_refinaria (2, 1), kubejs:projeto_alto_forno (2, 1, cap2), kubejs:projeto_torre (2, 1, cap2), kubejs:projeto_armas_t3 (2, 1, cap3), kubejs:projeto_mekanism (1, 1, cap3), kubejs:projeto_escavadeira (1, 1, cap3), kubejs:projeto_oficina (1, 1, cap3), kubejs:projeto_reforcador (1, 1, cap3), kubejs:projeto_armas_t4 (1, 1, cap5), kubejs:projeto_rede_me (1, 1, cap5) |
-| `raro` | legendarysurvivaloverhaul:heart_fragment (6, 1), kubejs:projeto_armas_t2 (2, 1), kubejs:projeto_refinaria (2, 1), kubejs:projeto_alto_forno (2, 1, cap2), kubejs:projeto_armas_t3 (1, 1, cap3), kubejs:projeto_mekanism (1, 1, cap3), kubejs:projeto_escavadeira (1, 1, cap3), kubejs:projeto_oficina (1, 1, cap3), kubejs:projeto_reforcador (1, 1, cap3), kubejs:projeto_armas_t4 (1, 1, cap5), kubejs:projeto_rede_me (1, 1, cap5) |
+| `raro` | simple_hearts:rotten_heart (6, 1), kubejs:projeto_armas_t2 (2, 1), kubejs:projeto_refinaria (2, 1), kubejs:projeto_alto_forno (2, 1, cap2), kubejs:projeto_armas_t3 (1, 1, cap3), kubejs:projeto_mekanism (1, 1, cap3), kubejs:projeto_escavadeira (1, 1, cap3), kubejs:projeto_oficina (1, 1, cap3), kubejs:projeto_reforcador (1, 1, cap3), kubejs:projeto_armas_t4 (1, 1, cap5), kubejs:projeto_rede_me (1, 1, cap5) |
 
 ## De onde vem cada tipo
 

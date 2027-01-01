@@ -91,6 +91,12 @@
   "ae2:charged_staff",
   "ae2:entropy_manipulator"
  ],
+ "armaduras_retiradas": [
+  "mekanismtools:osmium_helmet",
+  "mekanismtools:osmium_chestplate",
+  "mekanismtools:osmium_leggings",
+  "mekanismtools:osmium_boots"
+ ],
  "objetos": {
   "apocalypse:relief_tent_1": {
    "ayuda": [],

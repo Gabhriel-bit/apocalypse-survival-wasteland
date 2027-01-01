@@ -81,6 +81,21 @@ test('recetas: cada tipo tiene su mesa, y cada fluido y objeto que sale tiene no
   assert.deepEqual([...JSON.stringify(r).matchAll(/"fluido":"#?([^"]+)"/g)].map(m => m[1]).filter(x => !g.nombres.fluidos[x]?.es_es), []); assert.deepEqual(r.filter(x => !x.sale || x.sale.otro).map(x => x.id), [])
   assert.ok(r.length > 400)
 })
+test('equilibrio de la 26.12.8.0: corazones, torre de radio, armaduras, Jetpack, granadas y botiquines, con otra lectura', () => {
+  const v = k => g.valores.valores[k].valor; const s = crudo('kubejs/startup_scripts/teto_de_coracoes.js'); const tope = n => Number(new RegExp(`'simple_hearts:${n}'[^\\]]*?(\\d+)\\s*\\]`).exec(s)[1])
+  assert.deepEqual([tope('heart_piece'), tope('eternal_heart')], [5, 1]); assert.equal(v('corazon.pieza.tope'), tope('heart_piece')); assert.equal(g.reglas.corazones.eterno, tope('eternal_heart')); assert.deepEqual([v('corazon.contenedor.tope'), v('corazon.eterno.da'), v('corazon.eterno.chance')], [10, 5, 0.1])
+  assert.deepEqual([10, 50, 100].map(p => v(`radio.pedido.${p}`)), [50, 150, 275]); assert.deepEqual([v('radio.puntos_minimos'), v('radio.puntos_maximos')], [10, 100])
+  const cfg = (c, e = '') => Number(new RegExp(`refined_obsidian${c}${e} = ([\\d.]+)`).exec(crudo('config/Mekanism/tools.toml'))[1]); const ob = ['helmet', 'chestplate', 'leggings', 'boots'].map(p => g.juego.items['mekanismtools:refined_obsidian_' + p])
+  assert.deepEqual(ob.map(o => o.armadura), ['Helmet', 'Chestplate', 'Legging', 'Boot'].map(c => cfg(c, 'Armor'))); assert.deepEqual(ob.map(o => o.armadura), [4, 9, 6, 3]); assert.deepEqual(ob.map(o => o.dureza), Array(4).fill(cfg('Toughness'))); assert.equal(cfg('Toughness'), 3)
+  const sale = id => g.recetas.recetas.filter(r => r.sale?.item === id || r.sale?.id === id); assert.match(crudo('kubejs/startup_scripts/a_ferramentas_retiradas.js'), /ARMADURAS_RETIRADAS = .*'mekanismtools:osmium_'/)
+  for (const p of ['helmet', 'chestplate', 'leggings', 'boots']) { const id = 'mekanismtools:osmium_' + p; assert.ok(g.objetos.armaduras_retiradas.includes(id), id); assert.deepEqual(sale(id), [], id) }
+  assert.match(JSON.stringify(sale('mekanism:jetpack')), /pellet_polonium|pellets\/polonium/); for (const x of ['m67', 'rgn']) { const r = sale('lrtactical:' + x); assert.equal(r.length, 1, x); assert.ok(r[0].entra.some(e => e.tag === 'forge:plates/iron' && e.n === 1), x); assert.equal(r[0].sale.n, 3) }
+  for (const c of ['carfak', 'cms', 'surv12', 'ibuprofen']) assert.ok(!g.infeccion.curas.includes('lrtactical:' + c), c)
+})
+test('muerte: los textos dicen qué corazones se pierden, y nadie dice que se quedan todos', () => {
+  const t = fs.readFileSync(path.join(WIKI, 'textos/muerte-y-radios.csv'), 'utf8'); const l = t.split(/\r?\n/).find(x => x.startsWith('wiki.muerte-y-radios.pasa.vida,')); assert.equal(l.match(/\*\*[^*]*\{item:simple_hearts:heart_piece\}[^*]*\*\*/g).length, 3)
+  assert.doesNotMatch(t, /keep all your hearts|todos tus corazones|todos os (seus )?corações/i)
+})
 test('ningún valor quedó vacío y las fuentes nombradas existen', () => {
   for (const [k, v] of Object.entries(g.valores.valores)) assert.ok(v.valor !== null && v.valor !== '' && !Number.isNaN(v.valor), k)
   const malas = Object.values(g).flatMap(x => x.fuentes ?? []).filter(f => /^(pack|scripts)\//.test(f)).filter(f => !fs.existsSync(path.join(RAIZ, f.split('*')[0].replace(/\/[^/]*$/, m => f.includes('*') ? '' : m)))); assert.deepEqual(malas, [])

@@ -517,7 +517,7 @@ cap('laboratorio', '7 · Laboratory', 'mekanism:metallurgic_infuser', 'campanha'
     ('reforcada', [
         ('fissao', 'Fission reactor', 'Casing, ports, control rods and fuel of the fission reactor. The biggest power milestone of the pack.', [I('mekanismgenerators:fission_reactor_casing', 32), I('mekanismgenerators:fission_reactor_port', 2), I('mekanismgenerators:control_rod_assembly', 2), I('mekanismgenerators:fission_fuel_assembly', 2)], [XP(800), TAB('laboratorio')], {'opcional': True, 'forma': 'hexagon'}),
         ('turbina', 'Industrial turbine', 'Casing, rotor, blades and coil of the turbine.', [I('mekanismgenerators:turbine_casing', 16), I('mekanismgenerators:turbine_rotor', 2), I('mekanismgenerators:turbine_blade', 4), I('mekanismgenerators:electromagnetic_coil')], [XP(500)], {'opcional': True}),
-        ('jetpack', 'Jetpack', 'Fly over the horde.', [I('mekanism:jetpack')], [XP(200)], {'opcional': True}),
+        ('jetpack', 'Jetpack', 'Fly over the horde. It takes a Polonium Pellet, made from the nuclear waste of the fission reactor.', [I('mekanism:jetpack')], [XP(200)], {'opcional': True}),
         ('teleporte', 'Teleporter', 'A teleporter and its frame.', [I('mekanism:teleporter'), I('mekanism:teleporter_frame', 9)], [XP(300)], {'opcional': True}),
     ]),
     # W.I.T.H.E.R. War Drone

@@ -174,6 +174,11 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - No mapa de papel, o prédio infestado que já ficou limpo ganha um visto (#253).
 - Quatro entulhos dão dois pedregulhos, e uma chapa de ferro no forno dá um lingote (#297).
 - Fabricar um palé custa o mesmo que ele devolve ao desmontar (#296).
+- **Corações extras têm um teto menor**: 5 com Heart Piece, que continuam caindo quando você morre, e um Eternal Heart por pessoa, que
+  fica. Quem já tinha mais não perde nada; só não pode somar outro.
+- O Crystal Heart Fragment, que não servia para nada, saiu dos baús. Onde o pack o punha agora pode sair um Rotten Heart.
+- **Os aldeões não negociam mais**, seja qual for o ofício, do Minecraft ou dos mods: no clique só balançam a cabeça. Em mundo antigo,
+  quem já tinha trocas continua com elas. O vendedor ambulante deixa de aparecer. As pessoas da história não mudam.
 
 ### Armas e ferramentas
 - **26 armas repetidas ou fora de lugar saíram das receitas e do JEI.** Quem já tem uma fica com ela. A AK SOPMOD agora é feita a
@@ -196,6 +201,22 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   primeiras se fazem com o machado, a picareta e a pá do mesmo nível e dois gravetos. Modelo 3D próprio, uma família só. Também
   desmontam móveis, como o machado. Como arma, dão menos
   dano por segundo que a espada e o machado do nível. Os infectados não as usam (#385).
+- **A armadura de ósmio deixa de ser fabricada** e some do JEI. Protegia quase como a de netherita já nos primeiros dias. Os
+  infectados também não nascem mais com ela. Quem já tem uma fica com ela, usa e conserta.
+- **O Jetpack pede uma Pastilha de Polônio**, feita com o resíduo do reator de fissão. O Armored Jetpack parte dele. Quem já tem um
+  não perde nada, nem o gás.
+- A armadura de Refined Obsidian passa de 31 para 22 de armadura e de 20 para 12 de resistência. **Vale também para as que já
+  estão feitas.** Usos e encantamentos não mudam.
+- Metallurgic Infuser, Steel Casing e as fábricas e instaladores Elite e Ultimate do Mekanism só saem pela receita do pack. Uma
+  segunda receita pulava o Blueprint e o Mutant Core.
+- **CAR First Aid Kit, CMS Surgical Kit, Surv12 e Ibuprofen já não curam a infecção.** Continuam a dar a mesma vida e a tirar veneno,
+  fraqueza, lentidão, cegueira e náusea. Outros males, como wither e fome, também ficam. A Golden Apple e a vacina curam como
+  antes. Vale também para os que já estão num baú.
+- O Baseball Bat passa de 12 para 9 de dano, também os que já existem.
+- M67 e RGN pedem uma chapa de ferro a mais para cada três granadas.
+- **O Army GPS, o Drone Navigator e o Recon Drone não aceitam encantamento**, como o terminal: Remendo os recarregava de graça.
+  Quem já tem um encantado recebe um livro com os mesmos encantamentos, e o objeto fica com a carga que tinha.
+- **O Keycard Reader agora se fabrica**, com pedra comum. Antes os cartões de segurança não serviam para nada.
 
 ### Zumbis
 - Mod próprio, `infectados`: cada zumbi comum tem corpo, roupa e profissão, e os especiais e gigantes têm desenho e animação
@@ -217,6 +238,9 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - A Mummy não chama mais Scarabs (#349).
 - Os infectados não montam mais Phantoms nem Guardians (#319).
 - Os infectados aterrissam e rastejam sem atravessar o chão nem o próprio corpo (#254).
+- Nenhum infectado nasce mais com armadura de netherite nem MekaSuit. A chance de vir com armadura é a mesma.
+- Os pedidos do catálogo da torre de rádio trazem a metade dos infectados: 150 por 50 pontos e 275 por 100.
+- Os geradores de monstros não podem mais ser levados com Silk Touch. Os que já estão colocados continuam funcionando.
 
 ### Tablet, livro e grupo
 - As primeiras missões dizem com o que se faz cada coisa e onde achar: pedra, ferro, couro sem animais, bandagens e barras.
@@ -248,6 +272,8 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Drone de reconhecimento com câmera, bateria e barulho (#87).
 - Torre de Monitoramento: o filtro Mutant reconhece todos os mobs do Mutants & Zombies, e a mira não passa de um mundo para
   outro (#68, #80).
+- O que a Torre de Monitoramento mata não dá mais Rotten Heart nem Mutant Core. O resto cai igual, e o que você mata ao lado dela
+  continua dando tudo.
 
 ### Aparência
 - Armaduras com volume em sete níveis, de roupa remendada a traje antibomba, e nove escudos (#70).
@@ -427,7 +453,6 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - Entrar e sair de vários mundos sem fechar o jogo enche a memória. Com 4 GB, enche na quinta ou sexta entrada. Já era assim na 26.12.6.2.
 - Em algumas ruas estreitas de Larkin, parte da horda fica presa em sacos de areia, carros ou móveis, ou nasce num telhado.
 - Os infectados perdem o reforço do dia quando você sai do mundo e volta. Já era assim na 26.12.6.2.
-- O GPS, o navegador e o drone de reconhecimento aceitam Remendo na bigorna, e a experiência pode recarregá-los.
 - Num prédio infestado, o aviso diz que alguém acordou, mas às vezes ninguém aparece.
 - Caleb pode aparecer em cima de um armário na casa da rua Alder.
 - A missão *The Last Trip* só existe nos mundos em que o rio do porto tem espaço para a ilha de barcaças.

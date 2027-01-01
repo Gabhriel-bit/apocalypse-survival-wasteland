@@ -108,6 +108,7 @@ const ESTACION = {
 }
 const GRUPO_RECETA = {
   'tiers_armas.js': 'armas', 'receitas.js': 'armas', 'ammo_matrix_maquina.js': 'municion', 'ammo_matrix_receitas.js': 'municion', 'ammo_refill.js': 'municion', 'ammo_box_receita.js': 'municion', 'polvora.js': 'municion',
+  'lrtactical/recipes/throwable/m67.json': 'armas', 'lrtactical/recipes/throwable/rgn.json': 'armas',
   'projetos.js': 'planos', 'veiculos.js': 'vehiculos', 'torre_monitoramento.js': 'torre', 'lazaro_receitas.js': 'lazaro', 'iron_furnaces.js': 'hornos', 'cobblegen.js': 'piedra', 'carne_podre.js': 'carne',
   'defensa.js': 'defensa', 'drone_recon.js': 'defensa', 'securitycraft_receitas.js': 'defensa', 'drone_wither.js': 'defensa'
 }
@@ -271,7 +272,7 @@ Object.assign(TABLAS, {
   }
 })
 // Lo que solo se puede medir con el juego abierto. Sin esa medida, la tabla dice que falta en vez de inventar.
-const medida = (d, u, hace) => d.juego ? hace(Object.entries(d.juego.items).filter(([id]) => d.nombres.items[id] && !d.objetos.retiradas.includes(id))) : { html: `<p><mark>${u('t.sin_medir')}</mark></p>`, fuentes: [] }
+const medida = (d, u, hace) => d.juego ? hace(Object.entries(d.juego.items).filter(([id]) => d.nombres.items[id] && !d.objetos.retiradas.includes(id) && !d.objetos.armaduras_retiradas.includes(id))) : { html: `<p><mark>${u('t.sin_medir')}</mark></p>`, fuentes: [] }
 Object.assign(TABLAS, {
   armaduras: ({ d, i, u, titulo }) => medida(d, u, l => {
     const P = ['cabeza', 'pecho', 'piernas', 'pies']; const c = l.filter(([, x]) => x.parte).sort((a, b) => P.indexOf(a[1].parte) - P.indexOf(b[1].parte) || b[1].armadura - a[1].armadura || (b[1].dureza ?? 0) - (a[1].dureza ?? 0))

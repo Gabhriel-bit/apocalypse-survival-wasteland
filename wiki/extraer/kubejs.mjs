@@ -30,7 +30,7 @@ export function pila (v) {
   if (typeof v !== 'object') return { otro: String(v) }
   const n = v.count ?? v.amount ?? 1
   if (v.ingredient ?? v.base_ingredient) return { ...pila(v.ingredient ?? v.base_ingredient), n }
-  if (typeof v.item === 'object') return { ...pila(v.item), n }
+  if (typeof v.item === 'object') return v.item.count ? pila(v.item) : { ...pila(v.item), n }
   if (v.item) return { item: v.item, n, ...(v.nbt ? { nbt: v.nbt } : {}), ...(v.chance ? { chance: v.chance } : {}) }
   if (v.tag && v.fluid === undefined) return { tag: v.tag, n }
   if (v.gas) return { gas: v.gas, n }
@@ -89,7 +89,7 @@ export function eventoRecetas (archivo, sale) {
 
 const COCINA = { smelting: 'minecraft:smelting', blasting: 'minecraft:blasting', smoking: 'minecraft:smoking', campfireCooking: 'minecraft:campfire_cooking', stonecutting: 'minecraft:stonecutting' }
 
-function deJson (archivo, j) {
+export function deJson (archivo, j) {
   const r = { archivo, tipo: j.type }
   if (j.pattern) { r.patron = j.pattern; r.clave = Object.fromEntries(Object.entries(j.key).map(([k, v]) => [k, pila(v)])) }
   const ent = j.materials ?? j.ingredients ?? j.inputs ?? [j.itemInput, j.mainInput, j.extraInput, j.ingredient, j.input, j.fluidInput && { ...fl(j.fluidInput) }, j.gasInput, j.chemicalInput && gas(j.chemicalInput)]

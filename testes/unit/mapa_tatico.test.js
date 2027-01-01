@@ -3,19 +3,20 @@ const { test } = require('node:test'), as = require('node:assert/strict'), vm = 
 const PACK = path.join(__dirname, '../../pack'), le = p => fs.readFileSync(path.join(PACK, p), 'utf8')
 const TER = 'apocalypse:tactical_terminal', NAV = 'apocalypse:drone_navigator', GPS = 'apocalypse:army_gps'
 
-const tag = () => ({ on: false, getBoolean(k) { return !!this[k] }, putBoolean(k, v) { this[k] = v }, contains(k) { return k in this }, remove(k) { delete this[k] } })
-const item = (id, pontos = 1799) => ({ id, nbt: null, dano: 1799 - pontos, getMaxDamage: () => 1800, getDamageValue() { return this.dano }, setDamageValue(n) { this.dano = n }, getOrCreateTag() { return this.nbt = this.nbt || tag() } })
+const A_PILHA = [TER, GPS, NAV, 'apocalypse:recon_drone']
+const tag = () => ({ on: false, get(k) { return this[k] }, put(k, v) { this[k] = v }, getBoolean(k) { return !!this[k] }, putBoolean(k, v) { this[k] = v }, contains(k) { return k in this }, remove(k) { delete this[k] } })
+const item = (id, pontos = 1799) => ({ id, nbt: null, getId() { return id }, isEmpty: () => false, dano: 1799 - pontos, getMaxDamage: () => 1800, getDamageValue() { return this.dano }, setDamageValue(n) { this.dano = n }, getOrCreateTag() { return this.nbt = this.nbt || tag() } })
 const dados = () => { const m = {}; return { m, contains: k => k in m, getString: k => m[k] || '', putString: (k, v) => { m[k] = v }, getBoolean: k => !!m[k], putBoolean: (k, v) => { m[k] = v } } }
 function jogo() {
   const ev = { tick: [], entra: [], volta: [], sai: [], clique: {}, rede: {} }, jogadores = [], server = { t: 0, getTickCount: () => server.t, players: jogadores, persistentData: dados(), runCommandSilent() {} }
   const de = id => (typeof id == 'string' ? id : id.id), receitas = []
-  const ctx = vm.createContext({ JSON, Math, String, Number, global: {}, console, VD: {}, vdApura: () => 0, vlHay: () => false,
+  const ctx = vm.createContext({ JSON, Math, String, Number, global: { mapaEsAPila: s => A_PILHA.includes(s.getId()) }, console, VD: {}, vdApura: () => 0, vlHay: () => false,
     Platform: { isLoaded: () => true }, Java: { loadClass: () => ({ getCuriosInventory: p => ({ resolve: () => ({ isPresent: () => true, get: () => ({ getEquippedCurios: () => ({ getSlots: () => p.curios.length, getStackInSlot: i => p.curios[i] }) }) }) }) }) },
     ServerEvents: { tick: f => ev.tick.push(f), recipes: f => f({ shaped: (...a) => rec('shaped', a), shapeless: (...a) => rec('shapeless', a) }) }, PlayerEvents: { loggedIn: f => ev.entra.push(f), respawned: f => ev.volta.push(f), loggedOut: f => ev.sai.push(f) },
-    ItemEvents: { rightClicked: (id, f) => { if (f) ev.clique[id] = f } }, NetworkEvents: { dataReceived: (c, f) => { ev.rede[c] = f } }, Item: { of: id => ({ id, ignoreNBT() { return this }, strongNBT() { this.exato = true; return this } }) } })
+    ItemEvents: { rightClicked: (id, f) => { if (f) ev.clique[id] = f } }, NetworkEvents: { dataReceived: (c, f) => { ev.rede[c] = f } }, Item: { of: id => ({ id, nbt: null, isEmpty: () => false, getId() { return id }, getOrCreateTag() { return this.nbt = this.nbt || tag() }, ignoreNBT() { return this }, strongNBT() { this.exato = true; return this } }) } })
   function rec(tipo, a) { const r = { tipo, sai: a[0], a, volta: null, keepIngredient(q) { r.volta = q; return r }, id(i) { r.nome = i; return r } }; receitas.push(r); return r }
   for (const f of ['mapa_jugador', 'mapa_tatico']) vm.runInContext(le('kubejs/server_scripts/' + f + '.js'), ctx)
-  const novo = (nome, itens = [], curios = []) => { const p = { username: nome, server, itens, curios, inventory: { getContainerSize: () => p.itens.length, getItem: i => p.itens[i] }, level: { dimension: 'minecraft:overworld' }, stats: { getPlayTime: () => 0 }, persistentData: dados(), x: 0, z: 0, msgs: [], sendData: (c, d) => { if (c == 'apoc_tac') p.msgs.push(d.j ? JSON.parse(d.j) : d.k) } }; jogadores.push(p); return p }
+  const novo = (nome, itens = [], curios = []) => { const p = { username: nome, server, itens, curios, inventory: { getContainerSize: () => p.itens.length, getItem: i => p.itens[i] }, level: { dimension: 'minecraft:overworld' }, stats: { getPlayTime: () => 0 }, persistentData: dados(), x: 0, z: 0, msgs: [], ganha: [], give(s) { this.ganha.push(s) }, sendData: (c, d) => { if (c == 'apoc_tac') p.msgs.push(d.j ? JSON.parse(d.j) : d.k) } }; jogadores.push(p); return p }
   const q = { ctx, ev, server, receitas, de, novo, anda(n) { for (let i = 0; i < n; i++) { server.t++; ev.tick.forEach(f => f({ server })) } }, usa(p, s) { server.t += 10; ev.clique[s.id]({ player: p, item: s }) }, manda(p, o) { ev.rede.apoc_tac({ player: p, data: { getString: () => JSON.stringify(o) } }) }, entra(p) { ev.entra.forEach(f => f({ player: p })) }, estado: p => p.msgs.filter(m => m.on !== undefined).pop(), ditos: p => p.msgs.filter(m => typeof m == 'string') }
   return q
 }
@@ -61,12 +62,16 @@ test('a receita não pede nada da história: bússola comum no centro, e gasta a
   const usam = q.receitas.filter(x => x.sai != TER && JSON.stringify(x.a.slice(1)).includes(TER)); as.equal(usam.length, 0, 'nenhuma receita a desfaz'); as.ok(!/tip_craft|tactical_receiver/.test(le('kubejs/startup_scripts/mapa_jugador.js') + le('kubejs/server_scripts/mapa_tatico.js')))
 })
 test('não se encanta: sem carga de graça pelo Mending. Na mesa, na bigorna, nem se chegar encantada', () => {
-  const q = jogo(), s = item(TER), p = q.novo('A', [s]); q.usa(p, s); s.nbt.Enchantments = [{ id: 'minecraft:mending', lvl: 1 }]; q.anda(20); as.ok(!('Enchantments' in s.nbt) && ligada(s), 'perde o encanto e continua ligada')
+  for (const id of A_PILHA) for (const onde of ['itens', 'curios']) {
+    const q = jogo(), s = item(id), p = q.novo('A', onde == 'itens' ? [s] : [], onde == 'curios' ? [s] : []), l = [{ id: 'minecraft:mending', lvl: 1 }, { id: 'minecraft:unbreaking', lvl: 3 }]; l.size = () => 2; l.copy = () => Object.assign(l.slice(), { size: () => 2 }); s.getOrCreateTag().Enchantments = l; s.dano = 900; q.anda(60)
+    as.ok(!('Enchantments' in s.nbt), id + ': perde o encanto'); as.equal(s.dano, 900); as.deepEqual(p.ganha.map(b => [b.id, [...b.nbt.StoredEnchantments]]), [['minecraft:enchanted_book', [...l]]], id + ': um livro só, com os dois')
+  }
+  { const q = jogo(), s = item(TER), p = q.novo('A', [s]), e = item('minecraft:iron_sword'); p.itens.push(e); e.getOrCreateTag().Enchantments = [1]; q.usa(p, s); q.anda(60); as.ok(ligada(s)); as.ok('Enchantments' in e.nbt, 'a espada não perde nada'); as.equal(p.ganha.length, 0) }
   const ouve = {}, g = {}, cad = () => new Proxy(function () {}, { get: (_, k) => k == Symbol.toPrimitive ? () => '' : cad(), apply: () => cad() })
   vm.runInNewContext(le('kubejs/startup_scripts/mapa_jugador.js'), { global: g, String, RegExp, Text: cad(), StartupEvents: { registry() {} }, Platform: { isClientEnvironment: () => false }, ForgeEvents: { onEvent: (n, f) => { ouve[n.split('.').pop()] = f } } })
   const pilha = (id, enc = false) => ({ getId: () => id, isEnchanted: () => enc }), bigorna = (a, b) => { let fora = false; ouve.AnvilUpdateEvent({ getLeft: () => a, getRight: () => b, setCanceled(x) { fora = x } }); return fora }, mesa = a => { let n = 30; ouve.EnchantmentLevelSetEvent({ getItem: () => a, setEnchantLevel(x) { n = x } }); return n }
-  as.deepEqual([bigorna(pilha(TER), pilha('minecraft:enchanted_book')), bigorna(pilha(TER), pilha(TER, true)), bigorna(pilha(TER), pilha(TER)), bigorna(pilha('minecraft:iron_sword'), pilha('minecraft:enchanted_book'))], [true, true, false, false])
-  as.deepEqual([mesa(pilha(TER)), mesa(pilha('minecraft:iron_sword'))], [0, 30])
+  for (const id of A_PILHA) as.deepEqual([bigorna(pilha(id), pilha('minecraft:enchanted_book')), bigorna(pilha(id), pilha(id, true)), bigorna(pilha(id), pilha(id)), mesa(pilha(id))], [true, true, false, 0], id)
+  as.deepEqual([bigorna(pilha('minecraft:iron_sword'), pilha('minecraft:enchanted_book')), mesa(pilha('minecraft:iron_sword'))], [false, 30])
 })
 test('o GPS e o navegador continuam com as receitas de sempre', () => {
   const q = jogo(), r = Object.fromEntries(q.receitas.map(x => [x.nome, [x.sai, [...x.a[1]].map(q.de)]])), P = 'apocalypse:radio_battery'
