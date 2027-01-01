@@ -13,14 +13,6 @@
    "vista": 35,
    "empuje": 0
   },
-  "hordes:husk_player": {
-   "vida": 20,
-   "dano": 3,
-   "armadura": 2,
-   "velocidad": 0.23,
-   "vista": 35,
-   "empuje": 0
-  },
   "hordes:zombie_player": {
    "vida": 20,
    "dano": 3,
@@ -100,13 +92,6 @@
    "velocidad": 0.26,
    "vista": 35,
    "empuje": 1
-  },
-  "mutantmonsters:mutant_zombie_villager": {
-   "vida": 10,
-   "armadura": 0,
-   "velocidad": 0.25,
-   "vista": 16,
-   "empuje": 0
   },
   "mutantszombies:blister_zombie": {
    "vida": 24,

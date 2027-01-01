@@ -87,7 +87,6 @@ Generado por `wiki/extraer/extraer.mjs`; no editar. Se escribe `{llave}` y sale 
 | `{infeccion.chance.minecraft:zombified_piglin}` | 70 % | porcentaje, ya con su signo | Chance de contagio de minecraft:zombified_piglin |
 | `{infeccion.chance.minecraft:zoglin}` | 50 % | porcentaje, ya con su signo | Chance de contagio de minecraft:zoglin |
 | `{infeccion.chance.hordes:zombie_player}` | 75 % | porcentaje, ya con su signo | Chance de contagio de hordes:zombie_player |
-| `{infeccion.chance.hordes:husk_player}` | 80 % | porcentaje, ya con su signo | Chance de contagio de hordes:husk_player |
 | `{infeccion.chance.hordes:drowned_player}` | 70 % | porcentaje, ya con su signo | Chance de contagio de hordes:drowned_player |
 | `{infeccion.menos_por_cura}` | 5 % | porcentaje, ya con su signo | Cuánto se acorta la próxima infección por cada cura con manzana dorada común |
 | `{inmunidad.minecraft:enchanted_golden_apple}` | 2,5 | minutos | Minutos de inmunidad de minecraft:enchanted_golden_apple |
@@ -236,7 +235,6 @@ Solo las que el pack cambia. `{tecla:key...}`
 | Id | Inglés | Español | Portugués |
 |---|---|---|---|
 | `hordes:drowned_player` | Drowned Infected Player | Jugador infectado ahogado | Jogador Infectado Afogado |
-| `hordes:husk_player` | Withered Infected Player | Jugador infectado reseco | Jogador Infectado Ressecado |
 | `hordes:zombie_player` | Infected Player | Jugador infectado | Jogador Infectado |
 | `minecraft:drowned` | Drowned | Ahogado | Afogado |
 | `minecraft:husk` | Husk | Disecado | Cascoso |
@@ -246,7 +244,6 @@ Solo las que el pack cambia. `{tecla:key...}`
 | `minecraft:zombie_villager` | Zombie Villager | Aldeano zombi | Aldeão Zumbi |
 | `minecraft:zombified_piglin` | Zombified Piglin | Piglin zombificado | Piglin-Zumbificado |
 | `mutantmonsters:mutant_zombie` | Mutant Zombie | Zombi Mutante | Zumbi Mutante |
-| `mutantmonsters:mutant_zombie_villager` | Mutant Zombie Villager | Aldeano Zombi Mutante | Aldeão Zumbi Mutante |
 | `mutantszombies:blister_zombie` | Blister Zombie | Ampollado | Bolhoso |
 | `mutantszombies:crawler` | Crawler | Reptador | Rastejante |
 | `mutantszombies:mutant_brute` | Mutant Brute | Bruto Mutante | Brutamontes Mutante |

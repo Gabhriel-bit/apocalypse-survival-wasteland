@@ -11665,11 +11665,6 @@
    "es_es": "Jugador infectado ahogado",
    "pt_br": "Jogador Infectado Afogado"
   },
-  "hordes:husk_player": {
-   "en_us": "Withered Infected Player",
-   "es_es": "Jugador infectado reseco",
-   "pt_br": "Jogador Infectado Ressecado"
-  },
   "hordes:zombie_player": {
    "en_us": "Infected Player",
    "es_es": "Jugador infectado",
@@ -11714,11 +11709,6 @@
    "en_us": "Mutant Zombie",
    "es_es": "Zombi Mutante",
    "pt_br": "Zumbi Mutante"
-  },
-  "mutantmonsters:mutant_zombie_villager": {
-   "en_us": "Mutant Zombie Villager",
-   "es_es": "Aldeano Zombi Mutante",
-   "pt_br": "Aldeão Zumbi Mutante"
   },
   "mutantszombies:blister_zombie": {
    "en_us": "Blister Zombie",

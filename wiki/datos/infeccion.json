@@ -45,10 +45,6 @@
    "chance": 0.75
   },
   {
-   "mob": "hordes:husk_player",
-   "chance": 0.8
-  },
-  {
    "mob": "hordes:drowned_player",
    "chance": 0.7
   }

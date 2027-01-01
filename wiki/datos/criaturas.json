@@ -5,10 +5,17 @@
   "pack/kubejs/server_scripts/loot_armas.js",
   "pack/kubejs/server_scripts/lazaro.js",
   "pack/config/incontrol/spawn.json",
-  "pack/config/hordes/"
+  "pack/config/incontrol/spawner.json",
+  "pack/config/hordes/",
+  "pack/defaultconfigs/lostsouls-server.toml"
  ],
  "mobs": {
   "minecraft:zombie": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -144,6 +151,12 @@
    "suelta_de": "pack"
   },
   "minecraft:zombie_villager": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios",
+    "contagio"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -183,6 +196,11 @@
    "clase_botin": 1
   },
   "minecraft:husk": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -223,6 +241,9 @@
    "clase_botin": 1
   },
   "minecraft:drowned": {
+   "nace_de": [
+    "horda"
+   ],
    "desde_dia": 0,
    "horda": [],
    "noche": [],
@@ -235,6 +256,9 @@
    "clase_botin": 1
   },
   "minecraft:zombified_piglin": {
+   "nace_de": [
+    "contagio"
+   ],
    "desde_dia": 0,
    "horda": [],
    "noche": [],
@@ -243,6 +267,9 @@
    "clase_botin": 1
   },
   "minecraft:zoglin": {
+   "nace_de": [
+    "contagio"
+   ],
    "desde_dia": 0,
    "horda": [],
    "noche": [],
@@ -251,6 +278,10 @@
    "clase_botin": 1
   },
   "hordes:zombie_player": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -287,6 +318,9 @@
    "clase_botin": 1
   },
   "hordes:drowned_player": {
+   "nace_de": [
+    "horda"
+   ],
    "desde_dia": 0,
    "horda": [],
    "noche": [],
@@ -298,19 +332,11 @@
    },
    "clase_botin": 1
   },
-  "hordes:husk_player": {
-   "desde_dia": 0,
-   "horda": [],
-   "noche": [],
-   "contagio": 0.8,
-   "nucleo": {
-    "chance": 0.03,
-    "n": 1,
-    "solo_noche_de_horda": true
-   },
-   "clase_botin": 1
-  },
   "rottencreatures:burned": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -348,6 +374,10 @@
    "clase_botin": 1
   },
   "rottencreatures:frostbitten": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -385,6 +415,11 @@
    "clase_botin": 1
   },
   "rottencreatures:swampy": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -424,6 +459,10 @@
    "clase_botin": 1
   },
   "rottencreatures:undead_miner": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -457,6 +496,10 @@
    "clase_botin": 1
   },
   "rottencreatures:mummy": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -494,6 +537,10 @@
    "clase_botin": 1
   },
   "rottencreatures:zombie_lackey": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -531,6 +578,9 @@
    "clase_botin": 1
   },
   "rottencreatures:zap": {
+   "nace_de": [
+    "horda"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -564,6 +614,10 @@
    "clase_botin": 1
   },
   "rottencreatures:immortal": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
    "desde_dia": 20,
    "horda": [
     {
@@ -590,6 +644,9 @@
    "clase_botin": 3
   },
   "rottencreatures:dead_beard": {
+   "nace_de": [
+    "horda"
+   ],
    "desde_dia": 20,
    "horda": [
     {
@@ -614,6 +671,11 @@
    "clase_botin": 3
   },
   "mutantszombies:crawler": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -654,6 +716,11 @@
    }
   },
   "mutantszombies:blister_zombie": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -693,6 +760,11 @@
    }
   },
   "mutantszombies:split_head_zombie": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -732,6 +804,11 @@
    }
   },
   "mutantszombies:spitter": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
    "desde_dia": 0,
    "horda": [
     {
@@ -772,6 +849,10 @@
    }
   },
   "mutantszombies:zombie_brute": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
    "desde_dia": 21,
    "horda": [
     {
@@ -811,6 +892,10 @@
    }
   },
   "mutantszombies:mutant_zombie": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
    "desde_dia": 20,
    "horda": [
     {
@@ -845,6 +930,10 @@
    }
   },
   "mutantszombies:mutant_brute": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
    "desde_dia": 20,
    "horda": [
     {
@@ -875,6 +964,10 @@
    }
   },
   "mutantszombies:rotten_mutant": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
    "desde_dia": 20,
    "horda": [
     {
@@ -909,6 +1002,10 @@
    }
   },
   "mutantmonsters:mutant_zombie": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
    "desde_dia": 20,
    "horda": [
     {
@@ -941,17 +1038,6 @@
     "item": "kubejs:amostra_gigante",
     "chance": 1
    }
-  },
-  "mutantmonsters:mutant_zombie_villager": {
-   "desde_dia": 20,
-   "horda": [],
-   "noche": [],
-   "contagio": 0,
-   "nucleo": {
-    "chance": 1,
-    "n": 1
-   },
-   "clase_botin": 3
   }
  }
 }

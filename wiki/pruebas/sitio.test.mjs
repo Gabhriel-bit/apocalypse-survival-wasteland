@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import path from 'node:path'
+import { PACK, IDIOMAS } from '../extraer/lib.mjs'
+import { origenes } from '../extraer/pack.mjs'
 import { genera } from '../generar.mjs'
 import { leeTextos, leeDatos, publicables, plano, esc } from '../textos.mjs'
 import { conPropuestas } from './propuestas.mjs'
@@ -15,6 +18,13 @@ for (const modo of ['publico', 'interno']) {
   const tapados = Object.fromEntries(['en', 'es', 'pt'].map(c => [c, JSON.parse(archivos.get(`r/tapado-${c}.js`).replace('window.TAPADO=', ''))])); const llano = t => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
   test(modo + ': las mismas páginas en los tres idiomas', () => { const n = c => html.filter(([f]) => f.startsWith(c + '/')).length; assert.ok(n('es') > 20); assert.equal(n('en'), n('es')); assert.equal(n('pt'), n('es')) })
   test(modo + ': sin enlaces rotos: páginas, secciones, imágenes, estilos y scripts', () => falla(html.flatMap(([f, t]) => [...t.matchAll(/(?:href|src|data-indice|script src="[^"]*" data-tapado)="([^"]+)"/g)].map(m => m[1]).filter(u => !Object.values(EXTERNOS).includes(u) && !existe(f, u)).map(u => `${f} -> ${u}`))))
+  test(modo + ': no nombra criaturas que el pack nunca genera: ni en las páginas ni en el buscador', () => {
+    const nacen = origenes(); const script = fs.readFileSync(path.join(PACK, 'kubejs/server_scripts/dificuldade.js'), 'utf8'); const bloque = /let DIF_ZUMBIS = [\s\S]*?DIF_ZUMBIS\[id\] = true/.exec(script)[0]
+    const todas = [...new Set([...bloque.matchAll(/'([a-z]+:[a-z_]+)'/g)].map(x => x[1]))]; assert.ok(todas.length > 25); const faltan = todas.filter(id => !nacen[id])
+    const lang = (ns, i) => { const f = path.join(PACK, `kubejs/assets/${ns}/lang/${i}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {} }
+    const nombres = faltan.flatMap(id => { const [ns, n] = id.split(':'); return [id, n.split('_').map(x => x[0].toUpperCase() + x.slice(1)).join(' '), ...IDIOMAS.map(i => lang(ns, i)[`entity.${ns}.${n}`]).filter(Boolean)] }); assert.ok(!faltan.length || nombres.length > faltan.length * 2)
+    falla([...archivos].filter(([f]) => /\.(html|js|json)$/.test(f)).flatMap(([f, t]) => nombres.filter(n => String(t).toLowerCase().includes(n.toLowerCase())).map(n => `${f}: ${n}`)))
+  })
   test(modo + ': no pide nada a internet; el único enlace que sale es el de avisar errores', () => {
     const sin = t => Object.values(EXTERNOS).reduce((s, u) => s.replaceAll(`<a href="${u}">`, '<a>'), t)
     falla([...archivos].filter(([f, t]) => /\.(html|css|js|svg)$/.test(f) && /(?:(?:src|href)="|url\(["']?|fetch\(["'])\s*(?:https?:)?\/\//.test(sin(t))).map(x => x[0]))
