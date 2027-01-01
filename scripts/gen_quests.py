@@ -542,7 +542,7 @@ cap('a_rede', '8 · The Network', 'ae2:controller', 'campanha', 'Applied Energis
         ('padrao', 'Patterns', 'Pattern encoding terminal and blank patterns.', [I('ae2:pattern_encoding_terminal'), I('ae2:blank_pattern', 8)], [XP(100)], {}),
         ('montadora', 'Autocrafting', 'Pattern provider + molecular assembler: recipes that craft themselves. Patterns with a Blueprint work: the assembler returns the Blueprint to the network.', [I('ae2:pattern_provider'), I('ae2:molecular_assembler')], [XP(200)], {}),
         ('cpu', 'Crafting CPU', 'Crafting unit, storage and accelerator.', [I('ae2:crafting_unit', 2), I('ae2:1k_crafting_storage'), I('ae2:crafting_accelerator')], [XP(200), TAB('laboratorio')], {}),
-        ('ammo', 'Round Assembler', 'The Round Assembler makes ammo with power. Feed it from the pattern provider (a processing pattern with 1 Round Assembler Recipe + materials).', [I('kubejs:ammo_matrix'), I('kubejs:ammo_matrix_recipe_tacz_9mm', 4)], [XP(300), TAB('municao_leve')], {}),
+        ('ammo', 'Round Assembler', 'The Round Assembler makes ammo with power. Feed it from the pattern provider (a processing pattern with 1 Casing Set + materials).', [I('kubejs:ammo_matrix'), I('kubejs:ammo_matrix_recipe_tacz_9mm', 4)], [XP(300), TAB('municao_leve')], {}),
         ('final', 'The Network', 'Infinity Booster Card: a network with unlimited range. Your base is ready for Project Lazarus.', [I('aeinfinitybooster:infinity_card')], [XP(1000), TAB('apotheosis'), STG('cap8_ok')], {'forma': 'hexagon', 'tamanho': 1.5}),
     ]),
     ('controlador', [

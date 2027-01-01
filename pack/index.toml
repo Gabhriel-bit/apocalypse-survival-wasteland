@@ -5258,15 +5258,15 @@ hash = "1ccfbcc0a0bb80b142523a468e739a64798b57bac277b72cec46d2658c4fd543"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/en_us.json"
-hash = "30754c113c6c6feac785bc94e087448d6595932eb2bc8f02b33e0173f14130ec"
+hash = "5385511001d9fda2d065de0ffd78aad2262752c51a6b59f364a9a1842c2cb36a"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/es_es.json"
-hash = "de5e3cdb92132691a9cf65a3752e549cc0b96dbcea4e2d16ead7ea93a7c786d0"
+hash = "f5ab671466ab1bf2704d819cbe36555afd099863a43c272e76bf1823fd2c7082"
 
 [[files]]
 file = "kubejs/assets/apocalypse/lang/pt_br.json"
-hash = "128225c5845d6074f9a3ca02f585571fbf5f5350984eda51405f1141cb0af375"
+hash = "99af275792a263cbf6eabba96341351d809203a6753f2230a7353ec5f0b266a5"
 
 [[files]]
 file = "kubejs/assets/apocalypse/models/block/board_checkpoint_1.json"
@@ -31986,15 +31986,15 @@ hash = "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "88f58082d350240b94707ffb67d5a46ca8337c245b0528cc02c3eb2e2659fd25"
+hash = "735e8a5e7516d95c0966fffe4fc8e2df7b59eb1f13f525c6b69ef4b1dea307ef"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/es_es.json"
-hash = "0d6926f813c28734c616d70f75da8394ce5f11e3e5e8710a8c590fa999b46652"
+hash = "90058e7dd2a8fad3b9a7f7979f7a2eb14b73fa738e517275ddc06e52009fd4fa"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/pt_br.json"
-hash = "05dcb86e0baf730f313ed36800ec1c9bb826b3012de0d51b8b0856a8c83720d5"
+hash = "15f8df46caf9e3a19aa2b5c7320236fa184755b6b6de6ce5716110dca6193a60"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/block/ammo_matrix.json"
@@ -33010,19 +33010,19 @@ hash = "2452520a9c83aa953b19544c1acaf80bde364cf23f1a51a82b6a8349004c04a0"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_1.png"
-hash = "5f814c50b5207b0ca424ad87293dc1be6661811761e91324e94a1ae0f48f2d67"
+hash = "39664a795e0de730921c0dd393e9f012c6a8e8ed0b140e0f50e7bc02ca9a70b6"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_2.png"
-hash = "2a9bf00fe6a98c594701ce9011a4bf18d70fcc94d588230ccf0eef4d53b22f9c"
+hash = "d44f8622abbd54cc6a2248e5bf8572199ea7e3a76a5c7b2c9c2bc3dfdaa0a872"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_3.png"
-hash = "3fb307f5ec806da907c60d0fac5c96b98bf19d9c57557c2c2091d3328e03b08b"
+hash = "9b348b2784f3f009ef771a6b0fcdb528e8f13961e0c00e0e60ac58fd9883758b"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_matrix_recipe_4.png"
-hash = "278b6d50f6a5b40ded5aa9c929ad95e2d7489cf6b5eadded1007a43d453eb024"
+hash = "4f64b64a8de92c0ddc9d7acef06069e173ea0a987ef3cdd356410469e5d0df66"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/ammo_refill_card.png"
@@ -64502,11 +64502,11 @@ hash = "c8c8d51b9602cd06fe0f8ba8c4d4125726f03111f1a1f06ed920d7383a66229b"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_maquina.js"
-hash = "ad2d2d96cb54c63c0e8f4d7139e7fa0c78e3a6353ae0cf7f7d814beae0b1840b"
+hash = "428b53cf31ba29b9f17e475d4f2d96e9b13d52d5815d60a62dd9b0b96b66a387"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_matrix_receitas.js"
-hash = "93c552465d551b9ba3f4c2fadcb8e750e5220ccaaada98c7fc1f0745c208618c"
+hash = "93d7ef7e5190e6f2b7088e597a9ed794f37873442952e369fc551b3e0d67991a"
 
 [[files]]
 file = "kubejs/server_scripts/ammo_refill.js"
@@ -65070,11 +65070,11 @@ hash = "cc0ccb3b14fd60d3ae04f4eccce121c3f9fedd3874fba4ce48be3b1a5540bb22"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix.js"
-hash = "20bf3f36181e8607efe9f1f08ee85b820d7c85d5bdda187158b2410d520a1664"
+hash = "ea950b0b234e59d9536d8945c8094ee7e2973da4962238653e74fcd2d97ea990"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_matrix_itens.js"
-hash = "9b993e107116ca36f04b41bf01ed7ed6fe6e61aab730f8903713907d9a00b6bc"
+hash = "eb3bc3190986bbe50cc25a8b783e62e4993f15370cf6245a027347d1c00d3eea"
 
 [[files]]
 file = "kubejs/startup_scripts/ammo_refill.js"
@@ -65342,7 +65342,7 @@ hash = "84b5ed3a317928f6a6c5c0752b88693ff25a7e2c2db00c85c6028f77aaf7b282"
 
 [[files]]
 file = "kubejs/startup_scripts/textos_claves.js"
-hash = "707d87733bd04b92a7c35b9c124676a36319b42a95b41bcd33995a614d9e2c93"
+hash = "65cdb53203ecc23f4e45b4898098b0c985004fab12626fe07b2990f9b7f945aa"
 
 [[files]]
 file = "kubejs/startup_scripts/textos_fijos.js"

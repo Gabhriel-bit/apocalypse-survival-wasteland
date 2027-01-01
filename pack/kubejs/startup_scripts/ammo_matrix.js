@@ -2,7 +2,7 @@
 // A máquina em si (bloco, traits de itens/energia, GUI) está no projeto do MBD2 ldlib/assets/mbd2/machine/ammo_matrix.sm,
 // gerado por scripts/gen_ammo_matrix_sm.py. Aqui: o tipo de receita, a categoria do JEI, os textos do visor da máquina e
 // os símbolos dos slots de upgrade. As receitas ficam em server_scripts/ammo_matrix_receitas.js (geradas) e os upgrades em
-// server_scripts/ammo_matrix_maquina.js. Os itens Round Assembler Recipe estão em ammo_matrix_itens.js (gerado por
+// server_scripts/ammo_matrix_maquina.js. Os jogos de estojos (Casing Set), gastos um por lote, estão em ammo_matrix_itens.js (gerado por
 // scripts/gen_ammo_matrix.py). Texturas: scripts/gen_ammo_matrix_art.py (AM_JEI e AM_GUI abaixo são o layout de lá).
 const AM_RecipeType = Java.loadClass('com.lowdragmc.mbd2.api.recipe.MBDRecipeType')
 const AM_TypeRegistrar = Java.loadClass('com.lowdragmc.mbd2.common.event.MBDRegistryEvent$MBDRecipeType')
@@ -90,7 +90,7 @@ function amText(box, str) {
 }
 
 // Uma receita no JEI, com o visual da máquina produzindo. Os slots com id @item_import_<i> / @item_export_<i> são
-// preenchidos pelo MBD2 (bindXEIRecipeUI) na ordem das entradas da receita: 0 = Round Assembler Recipe, 1.. = materiais.
+// preenchidos pelo MBD2 (bindXEIRecipeUI) na ordem das entradas da receita: 0 = o jogo de estojos, 1.. = materiais.
 // (var, não const/let: o Rhino do KubeJS acusa "redeclaration" de const dentro de try numa função chamada várias vezes)
 function amJeiUI(recipe) {
   var j = AM_JEI
@@ -107,7 +107,7 @@ function amJeiUI(recipe) {
     bar.setHoverTooltips(amTips([Text.translate('apocalypse.matrix.energy', amNum(feT)).yellow(), '§7' + amNum(feT * ticks) + ' FE per batch, without upgrades']))
     ui.addWidget(bar)
     var pat = amSlot(j.pattern[0], j.pattern[1], '@item_import_0')
-    pat.setHoverTooltips(amTips(['§6Recipe slot: one is used per batch']))
+    pat.setHoverTooltips(amTips(['§6Casing Set slot: one is used per batch']))
     ui.addWidget(pat)
     for (var i = 0; i < 9; i++) {
       ui.addWidget(amSlot(j.grid[0] + 18 * (i % 3), j.grid[1] + 18 * Math.floor(i / 3), '@item_import_' + (i + 1)))

@@ -12,7 +12,7 @@ de estado mudam com a máquina: kubejs/startup_scripts/ammo_matrix.js os acresce
 Traits (nomes usados em kubejs/server_scripts/ammo_matrix_maquina.js):
   input           9 slots (grid 3x3), entrada de receita; funis/pipes/Pattern Provider inserem por qualquer lado;
                   recusa Round Assembler Recipes
-  pattern         1 slot (até 16), só Round Assembler Recipes (tag kubejs:ammo_matrix_recipes); a receita é consumida a
+  pattern         1 slot (até 16), só os jogos de estojos (tag kubejs:ammo_matrix_recipes); um é gasto a
                   cada lote, então também entra por funil/pipe/Pattern Provider
   output          1 slot de saída; ejeta sozinho para o inventário de baixo (auto-output) e aceita extração por
                   qualquer lado
@@ -209,10 +209,10 @@ def definition():
         'children': [working, {'name': 'suspend', 'children': []}],
     }
     traits = [
-        # grid: tudo menos Round Assembler Recipe (que vai só no slot de receita, também por funil/AE2)
+        # grid: tudo menos o jogo de estojos (que vai só no slot próprio, também por funil/AE2)
         item_trait('input', 9, 64, 'IN', 'BOTH', sides('IN'),
                    item_filter(tags=['kubejs:ammo_matrix_recipes'], whitelist=False), priority=0),
-        # receita: é consumida a cada lote, então aceita uma pilha (16) e entra por automação
+        # jogo de estojos: um é gasto por lote, então aceita uma pilha (16) e entra por automação
         item_trait('pattern', 1, 16, 'IN', 'BOTH', sides('IN'),
                    item_filter(tags=['kubejs:ammo_matrix_recipes']), priority=1),
         item_trait('output', 1, 64, 'OUT', 'OUT', sides('OUT'), auto=auto_io(True, 'OUT', 20), priority=2),

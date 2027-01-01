@@ -1,8 +1,8 @@
-# Prévias das texturas Ammo Matrix Recipe (só para revisão; usa Pillow, não entra no pack).
+# Prévias dos jogos de estojos do Round Assembler (só para revisão; usa Pillow, não entra no pack).
 # Uso: python scripts/preview_receitas.py <pasta-de-saida>
 # Gera: niveis_lado_a_lado.png (ícone grande dos 4 níveis), inventario.png (slots 16x16 em escala de GUI 1-4, fundo
 # claro do inventário e fundo escuro da máquina), na_mao.png (item extrudado como o item/generated do vanilla, visto
-# em 3D) e contexto.png (slot de receita da Ammo Matrix e hotbar).
+# em 3D) e contexto.png (slot do jogo de estojos da máquina e hotbar).
 import math
 import os
 import sys
@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = os.path.join(ROOT, 'pack', 'kubejs', 'assets', 'kubejs', 'textures', 'item')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'dist', 'preview-recipes')
 os.makedirs(OUT, exist_ok=True)
-NOMES = ['Nível 1 (papel)', 'Nível 2 (lixa)', 'Nível 3 (lixa vermelha)', 'Nível 4 (lixa azul)']
+NOMES = ['Nível 1 (ferro)', 'Nível 2 (bronze)', 'Nível 3 (latão)', 'Nível 4 (chapa pesada)']
 items = [Image.open(os.path.join(TEX, 'ammo_matrix_recipe_%d.png' % i)).convert('RGBA') for i in range(1, 5)]
 
 MC_BG = (198, 198, 198, 255)
