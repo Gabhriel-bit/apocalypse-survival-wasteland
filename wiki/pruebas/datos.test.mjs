@@ -84,9 +84,17 @@ test('lo medido en el juego es de los mods de hoy', { skip: !g.juego && 'todaví
   const { huella } = await import('../extraer/juego.mjs'); assert.equal(g.juego.huella, huella(d.version), 'cambiaron los mods: hay que volver a medir con volcar_atributos.js')
   assert.equal(g.juego.mobs['minecraft:zombie'].vida, 20); assert.equal(g.juego.items['minecraft:diamond_chestplate'].armadura, 8); assert.equal(g.juego.items['minecraft:bread'].hambre, 5)
 })
+test('toda criatura que aparece en el pack tiene retrato', () => {
+  // Nunca aparecen: el jugador disecado nace solo con dos opciones de The Hordes que el pack apaga, y el aldeano mutante no existe en Mutant Monsters 8.0.8, que solo trae su nombre.
+  const nunca = ['hordes:husk_player', 'mutantmonsters:mutant_zombie_villager']; const toml = fs.readFileSync(path.join(RAIZ, 'pack/config/hordes-common.toml'), 'utf8')
+  for (const k of ['infectionSpawnsZombiePlayers', 'zombieGraves']) assert.match(toml, new RegExp(`${k} = false`), 'el jugador disecado ahora puede aparecer: falta su retrato')
+  assert.deepEqual(Object.keys(g.criaturas.mobs).filter(id => !fs.existsSync(path.join(WIKI, 'img/mob', id.replace(':', '_') + '.jpg'))).sort(), nunca)
+})
 test('nada de licencia cerrada en las imágenes ni correos en los datos: el repositorio es público', () => {
   const abierta = /\bMIT\b|GPL|GNU|Apache|MPL|\bCC0\b|Unlicense|BSD/i; const lic = Object.fromEntries(g.mods.mods.map(m => [m.id, m.licencia])); const dir = path.join(WIKI, 'img')
-  const malas = fs.readdirSync(path.join(dir, 'mob')).map(f => f.split('_')[0]).filter(ns => ns !== 'minecraft' && !abierta.test(lic[ns] ?? '')); assert.deepEqual([...new Set(malas)], [])
+  // De un mod cerrado solo entra la criatura que dibuja el mod propio: su modelo y su textura son del proyecto.
+  const propias = new Set([...fs.readFileSync(path.join(RAIZ, 'mods-propios/infectados/src/main/java/apocalypse/infectados/Tipos.java'), 'utf8').matchAll(/\b(?:pon|como)\("([a-z]+:[a-z_]+)"/g)].map(m => m[1].replace(':', '_') + '.jpg')); assert.ok(propias.size > 15)
+  const malas = fs.readdirSync(path.join(dir, 'mob')).filter(f => !f.startsWith('minecraft_') && !propias.has(f) && !abierta.test(lic[f.split('_')[0]] ?? '')); assert.deepEqual(malas, [])
   // Una imagen nueva que no sea de una criatura se revisa a mano y se agrega acá.
   assert.deepEqual(fs.readdirSync(dir).filter(f => /\.(jpe?g|png|webp)$/.test(f)).sort(), ['ciudad.jpg', 'portada.jpg'])
   for (const f of fs.readdirSync(path.join(WIKI, 'datos'))) assert.ok(!/[\w.+-]+@[\w-]+\.\w/.test(fs.readFileSync(path.join(WIKI, 'datos', f), 'utf8')), 'correo en ' + f)

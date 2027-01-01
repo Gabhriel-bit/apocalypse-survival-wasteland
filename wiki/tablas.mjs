@@ -3,7 +3,7 @@
 import { esc } from './textos.mjs'
 import { formatea, teclaTexto } from './extraer/valores.mjs'
 
-// Cabeza dibujada para la criatura sin foto: los modelos de mods de licencia cerrada no se muestran en un repositorio público.
+// Cabeza dibujada para la criatura sin foto: la que nunca aparece en el pack. El arte de mods de licencia cerrada no se muestra en un repositorio público; el del mod propio, sí.
 const SIN_FOTO = '<span class="sinfoto" aria-hidden="true"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M0 0h8v8H0z"/><path class="ojo" d="M1 3h2v1H1zM5 3h2v1H5zM3 5h2v2H3z"/></svg></span>'
 export const f = (valor, formato, i) => formatea({ valor, formato }, i)
 const pct = (x, i) => f(x > 0 && x < 0.0995 ? Math.round(x * 1000) / 1000 : Math.round(x * 100) / 100, 'pct', i)
