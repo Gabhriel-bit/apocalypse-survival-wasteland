@@ -33414,15 +33414,15 @@ hash = "3a220b841a03a4cc0ef3598af806f9069833fee1a71f9c46882aafd549225d85"
 
 [[files]]
 file = "kubejs/assets/lrtactical/lang/en_us.json"
-hash = "168ea118a68e773ddda5c1ef7d8ef9e3599f30c0f16fb41bc4447e1de4c49215"
+hash = "7b270b53d5702a02fafbbcc62fd1f3ece4f119f409ca42c7f8dd51481fcb558a"
 
 [[files]]
 file = "kubejs/assets/lrtactical/lang/es_es.json"
-hash = "44740118ee62f2ae6f89d2087a7ecbdf94408b641f2f5065402417f575a91c8b"
+hash = "0e11e35b6cae335fd7f3ee69d1d24d956540ebaa88b9d031e3af6ea67ff3844b"
 
 [[files]]
 file = "kubejs/assets/lrtactical/lang/pt_br.json"
-hash = "64d9f8573ac6b0a088636641c203ab264b8f69c1999e3ff19055614503c8044f"
+hash = "50c40ca668a54bcd6ceaee209dd7542ea58c1b0253a3878727b25e330e2d5435"
 
 [[files]]
 file = "kubejs/assets/manure/lang/es_es.json"
@@ -63699,6 +63699,34 @@ hash = "8de8f501bed403a355fa893963bc3a05c816fd8e0d56bc3cda78a3f23edc7570"
 [[files]]
 file = "kubejs/data/lostcities/lostcities/worldstyles/standard.json"
 hash = "f9de48d7c806ad89bc27ae697a7dc2999397b47c6bebff760eac114f75c36cb6"
+
+[[files]]
+file = "kubejs/data/lrtactical/index/consumable/carfak.json"
+hash = "37d52faf40f2ecc41e35a5cb93523a73fb18901a0c2f58ea98c95d6abb464263"
+
+[[files]]
+file = "kubejs/data/lrtactical/index/consumable/cms.json"
+hash = "30e4ac775425b6f77c01d6f1a9a8268ca5f1f0b38378070e61799502fa1e3c91"
+
+[[files]]
+file = "kubejs/data/lrtactical/index/consumable/ibuprofen.json"
+hash = "0caaab38a6d344217ca205c0abed29b93d5201140ca8fb881754aba955040aba"
+
+[[files]]
+file = "kubejs/data/lrtactical/index/consumable/surv12.json"
+hash = "4d9495057c70caf132fbbac2a152406b003dc0b102dcc00d95f377314f79f804"
+
+[[files]]
+file = "kubejs/data/lrtactical/index/melee/baseball_bat.json"
+hash = "4ce410104edaee8a1bc7717de705566bcec0b97f92d35902d1558f1287e12bdb"
+
+[[files]]
+file = "kubejs/data/lrtactical/recipes/throwable/m67.json"
+hash = "a3d1b99614d79967156a0fdd952f67eba259c5a2ad4142686787ce8c93383ace"
+
+[[files]]
+file = "kubejs/data/lrtactical/recipes/throwable/rgn.json"
+hash = "93631b92ab160a1c2ef545bf94ef4fb7b8d7d78fe604405ddef5d192965a2935"
 
 [[files]]
 file = "kubejs/data/minecraft/loot_tables/archaeology/desert_pyramid.json"
