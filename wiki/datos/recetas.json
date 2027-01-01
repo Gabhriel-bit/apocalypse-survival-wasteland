@@ -13882,6 +13882,48 @@
    }
   },
   {
+   "id": "apocalypse:veiculos/gyrodyne",
+   "archivo": "veiculos.js",
+   "tipo": "mesa",
+   "sale": {
+    "item": "immersive_aircraft:gyrodyne",
+    "n": 1
+   },
+   "patron": [
+    " S ",
+    "HPH",
+    "MSX"
+   ],
+   "clave": {
+    "S": {
+     "item": "immersive_aircraft:sail",
+     "n": 1
+    },
+    "H": {
+     "item": "immersive_aircraft:hull",
+     "n": 1
+    },
+    "P": {
+     "item": "immersive_aircraft:propeller",
+     "n": 1
+    },
+    "M": {
+     "item": "tfmg:steel_mechanism",
+     "n": 1
+    },
+    "X": {
+     "item": "kubejs:projeto_oficina",
+     "n": 1
+    }
+   },
+   "vuelve": [
+    {
+     "item": "kubejs:projeto_oficina",
+     "n": 1
+    }
+   ]
+  },
+  {
    "id": "apocalypse:veiculos/bell47g",
    "archivo": "veiculos.js",
    "tipo": "mesa",
@@ -16437,6 +16479,10 @@
   {
    "archivo": "veiculos.js",
    "id": "immersive_aircraft:enhanced_propeller"
+  },
+  {
+   "archivo": "veiculos.js",
+   "id": "immersive_aircraft:gyrodyne"
   },
   {
    "archivo": "veiculos.js",
