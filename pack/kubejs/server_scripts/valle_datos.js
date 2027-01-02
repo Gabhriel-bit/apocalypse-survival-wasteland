@@ -847,7 +847,32 @@ function vdSinVias(lv, k, lista) {
   } catch (e) { console.error('[Apocalypse] Larkin: could not clear the Lost Cities railways. ' + e) }
 }
 function vdQuitaVias(lv) { VD.viasP = vdPerfil(lv); (VD.vias || []).forEach(c => { VD_Vias.removeRailChunkType(c) }) }
-function vdOlvida() { VD_City.cleanCache(); VD_Bloques.cleanCache(); VD_Info.cleanCache() }
+// Lost Cities olvida lo calculado, y las ciudades, los edificios y las calles fijas pasan a ser las de ahora.
+// Nunca con City.cleanCache(): toma la clase City, deja esas listas en null y espera la memoria de estilos. El hilo que genera terreno y tiene una parte de esa memoria pide la clase para volver a llenar las listas, y se esperan para siempre: el mundo se congela.
+// Acá las listas nuevas se arman enteras y se cambian de una vez, sin pasar por null y sin tomar la clase. Así ningún hilo tiene que volver a llenarlas, y lo que queda es vaciar memorias sin retener nada que otro espere.
+var VD_Campos = Java.loadClass('org.apache.commons.lang3.reflect.FieldUtils'), VD_Mapa = Java.loadClass('java.util.HashMap'), VD_Gson = Java.loadClass('com.google.gson.Gson'), VD_Parte = Java.loadClass('mcjty.lostcities.worldgen.lost.City$PreDefBuildingOffset')
+function vdOlvida(lv) { vdPonFijas(lv); VD_Campos.readStaticField(VD_City, 'CITY_STYLE_CACHE', true).clear(); VD_Bloques.cleanCache(); VD_Info.cleanCache() }
+// las mismas cuentas que City.getPredefinedCity, calculateMap y calculateOccupied
+function vdFijas(lv) {
+  var f = { predefinedCityMap: new VD_Mapa(), predefinedBuildingMap: new VD_Mapa(), predefinedStreetMap: new VD_Mapa(), OCCUPIED_CHUNKS_BUILDING: new VD_Mapa() }, parte = new VD_Gson().getAdapter(VD_Parte), it = VD_Reg.PREDEFINED_CITIES.getIterable().iterator(), c, k
+  var chunk = (d, x, z) => new VD_CC(d, x | 0, z | 0)
+  while (it.hasNext()) {
+    c = it.next(); k = { d: c.getDimension(), x: Number(c.getChunkX()), z: Number(c.getChunkZ()) }; f.predefinedCityMap.put(chunk(k.d, k.x, k.z), c)
+    c.getPredefinedStreets().forEach(q => { f.predefinedStreetMap.put(chunk(k.d, k.x + Number(q.relChunkX()), k.z + Number(q.relChunkZ())), q) })
+    c.getPredefinedBuildings().forEach(q => { f.predefinedBuildingMap.put(chunk(k.d, k.x + Number(q.relChunkX()), k.z + Number(q.relChunkZ())), q) })
+  }
+  f.predefinedBuildingMap.forEach((donde, q) => {
+    var m = q.multi() ? vdMulti(lv, String(q.building())) : null, w = m ? Number(m.getDimX()) : 1, d = m ? Number(m.getDimZ()) : 1, a, b, e = { building: String(q.building()), relChunkX: Number(q.relChunkX()), relChunkZ: Number(q.relChunkZ()), multi: q.multi() == true, preventRuins: q.preventRuins() == true }
+    for (a = 0; a < w; a++) for (b = 0; b < d; b++) f.OCCUPIED_CHUNKS_BUILDING.put(donde.offset(a, b), parte.fromJson(JSON.stringify({ building: e, offsetX: a, offsetZ: b })))      // el registro PreDefBuildingOffset es privado: se arma desde su texto
+  })
+  f.OCCUPIED_CHUNKS_STREET = f.predefinedStreetMap; return f
+}
+function vdPonFijas(lv) {
+  var pv = vdPerfil(lv), c = new VD_CC(pv.getType(), 0, 0), f, k
+  // si otro hilo está llenando una lista por primera vez, que termine antes: si no, escribiría la suya, vieja, encima de la nueva. Con todas llenas ya no escribe nadie
+  VD_Reg.loadPredefinedStuff(lv); VD_City.getPredefinedCity(lv, c); VD_City.getPredefinedBuildingAtTopLeft(lv, c); VD_City.getPredefinedStreet(lv, c); VD_City.isChunkOccupied(pv, c)
+  f = vdFijas(lv); for (k in f) VD_Campos.writeStaticField(VD_City, k, f[k], true)
+}
 // por dónde sale la vía del pueblo, al norte y al sur: sin edificios al azar en el camino
 function vdCorredor() { var o = [], x, z; for (x = -11; x <= -9; x++) for (z = 13; z <= 16; z++) { o.push([x, z]); o.push([x, -z]) } return o }
 // el trazado hasta Vandermark: por la punta que mira hacia allá y, si de ese lado no hay paso, por la otra
@@ -919,7 +944,7 @@ function vdAplica(lv, lista, larkin) {                           // lista: [id, 
   if (k && k.f) pon(vdFunda(lv, 'apocalypse:larkin', k.c[0], k.c[1], global.CIUDAD_RADIO || 289, 'apocalypse:larkin_center', k.v ? vdCorredor().concat(vdViaCalles().map(q => [q[0] - k.c[0], q[1] - k.c[1]])) : null), k.c[0], k.c[1], vdFijosLarkin(k)); else if (k) todo = vdFijosLarkin(k).concat(lista)
   ;(VD.r && VD.r.fijas || []).forEach(q => { vdFunda(lv, q[0], q[1], q[2], q[3], q[4]) })
   pon(vdFunda(lv, 'apocalypse:valle_fijos', VD_LEJOS, VD_LEJOS, 1, 'lcmt:citystyle_standard', vdPasoCalles(VD_LEJOS, VD_LEJOS)), VD_LEJOS, VD_LEJOS, todo)
-  VD_Reg.loadPredefinedStuff(lv); VD_Reg.PREDEFINED_CITIES.reset(); VD_Reg.PREDEFINED_CITIES.loadAll(lv); vdOlvida()
+  VD_Reg.loadPredefinedStuff(lv); VD_Reg.PREDEFINED_CITIES.reset(); VD_Reg.PREDEFINED_CITIES.loadAll(lv); vdOlvida(lv)
   VD.fijos = todo.length + (k && k.f ? k.m.length : 0); vdCalma(lv, k); vdCalla(lv, true); vdRevisa(lv)
 }
 // Las piezas de Larkin tienen que estar en la lista que Lost Cities usa de verdad. Si falta una, se dice en el registro
@@ -1066,14 +1091,14 @@ function vdVigila(server) {
   var n = server.getTickCount(), lv = server.overworld()
   if (VD.falta && (VD.falta == 1 || n % 20 == 0) && VD.r) { if (!vdPorNacer(server, VD.falta < 30 ? 2 : 1) || VD.falta > 300) { VD.falta = 0; vdAplicaTodo(server) } else VD.falta++ }
   if (n % 20 == 0 && vdRenivela(lv)) VD.limpia = 1
-  if (VD.limpia && n % 20 == 0) { if (!vdPorNacer(server, 2) || VD.limpia > 30) { VD.limpia = 0; vdOlvida(); vdCalla(lv, true) } else VD.limpia++ }
+  if (VD.limpia && n % 20 == 0) { if (!vdPorNacer(server, 2) || VD.limpia > 30) { VD.limpia = 0; vdOlvida(lv); vdCalla(lv, true) } else VD.limpia++ }
   if (VD.nivel && (VD.nivelI > 0 || Date.now() - VD.nivelT > VD_CADA)) vdNivela(Date.now() - VD.nivelT > 2.5 * VD_CADA)
   if (!VD.calma || !VD.calma.length) return
   if (Date.now() - VD.calmaT > 2.5 * VD_CADA) vdCalla(lv, true)       // el juego estuvo en pausa: lo calculado ya venció
   else if (VD.calmaI > 0 || Date.now() - VD.calmaT > VD_CADA) vdCalla(lv, false)
 }
 // Al nacer, Lost Cities puede limpiar su memoria después de nuestro turno. Las otras dimensiones se cargan enseguida, antes del primer chunk: es el momento de emparejar las alturas y vaciar las explosiones otra vez. Lo llama startup_scripts/valle_nace.js
-global.valleOtra = () => { if (VD.naciendo && VD.antes && VD.mundo) { if (vdRenivela(VD.mundo)) vdOlvida(); vdCalla(VD.mundo, true); vdRevisa(VD.mundo) } }
+global.valleOtra = () => { if (VD.naciendo && VD.antes && VD.mundo) { if (vdRenivela(VD.mundo)) vdOlvida(VD.mundo); vdCalla(VD.mundo, true); vdRevisa(VD.mundo) } }
 ServerEvents.tick(event => {
   try { vdVigila(event.server) } catch (e) { if (!VD.queja) { VD.queja = 1; console.error('valle, Larkin en calma: ' + e + ' ' + (e.stack || '')) } }
   if (!VD.C) return
@@ -1084,7 +1109,7 @@ ServerEvents.tick(event => {
   if (!VD.C) vrPrepara()
 })
 function vdEnEscena(server) { var n = 0, si = 0; server.players.forEach(p => { n++; if (global.cineOcupado && global.cineOcupado(p)) si++ }); return n > 0 && n == si }
-function vdOtra(server, viejo) { VD.C = null; VD.r = null; VD.usados = {}; VD.viejo = viejo; vdRecuerda(server); VD_City.cleanCache(); VD_Info.cleanCache(); VD.calmaT = 0; vdEmpieza(server); return 1 }
+function vdOtra(server, viejo) { VD.C = null; VD.r = null; VD.usados = {}; VD.viejo = viejo; vdRecuerda(server); vdOlvida(server.overworld()); VD.calmaT = 0; vdEmpieza(server); return 1 }
 ServerEvents.commandRegistry(event => {
   var C = event.commands, A = event.arguments
   event.register(C.literal('valle').requires(s => s.hasPermission(2))
