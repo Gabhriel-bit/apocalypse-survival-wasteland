@@ -53,7 +53,7 @@ intSuite('torre_presa', c => {
     TPR.liga = false
     TPR.q.forEach(b => {
       var t = tprTiros(b) - b.t0, g = b.golpes - b.g0
-      console.error('[PRESA] ' + b.n + ': ' + t + ' tiros, ' + g + ' acertos em 10 s')
+      console.info('[PRESA] ' + b.n + ': ' + t + ' tiros, ' + g + ' acertos em 10 s')
       c.ok(b.n + ': atira e fere', t >= 10 && g >= t * 0.8, t + ' tiros, ' + g + ' acertos')
       b.alvo.discard(); c.level.getBlock(b.x, b.y, b.z).set('minecraft:air')
     })

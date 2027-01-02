@@ -125,7 +125,7 @@ intSuite('torre_gasta', c => {
       tgCaso('posta ja gasta', { armas: { 1: AK({ dano: 1000 }) }, balas: b })
       tgCaso('posta gasta e vazia', { armas: { 1: AK({ dano: 1000, pente: 0 }) }, balas: b })
       tgCaso('pistola no limite dela', { armas: { 1: { id: 'tacz:glock_17', modo: 'SEMI', dano: 797, pente: 17 } }, balas: [['9mm', 60]] })
-      tgCaso('reparo, chega ao fim', { armas: { 1: AK({ dano: 992, antes: 300 }) }, balas: b, reparo: true })
+      tgCaso('reparo, gasta na torre', { armas: { 1: AK({ dano: 1000, antes: 300 }) }, balas: b, reparo: true })
       tgCaso('reparo, desgaste de fora', { armas: { 1: AK({ dano: 1000 }) }, balas: b, reparo: true })
       tgCaso('quatro faces, a leste gasta', { armas: { 0: AK(), 1: AK({ dano: 1000 }), 2: AK(), 3: AK() }, balas: b.concat(b) })
       tgCaso('emperrada', { armas: { 1: AK({ emperrada: true }) }, balas: b })
@@ -145,7 +145,8 @@ intSuite('torre_gasta', c => {
       TG.casos.forEach(q => {
         intPerto(c.level, q.x, q.y, q.z, 16).forEach(e => { if (!e.isPlayer()) e.discard() })
         q.tinha = tgBalas(c, q); tgZumbis(c, q)
-        Object.keys(q.faces).forEach(f => { var g = tgArma(c, q, Number(f)); q.faces[f].rpm = Number(TG_IGun.getIGunOrNull(g).getRPM(g)) })
+        // enquanto os chunks ficavam prontos a torre já destravou e reparou: a cena recomeça aqui
+        Object.keys(q.faces).forEach(f => { var g = tgArma(c, q, Number(f)), a = q.o.armas[f]; if (a.emperrada) g.getNbt().putBoolean('Jammed', true); if (a.antes) g.setDamageValue(a.dano); q.faces[f].rpm = Number(TG_IGun.getIGunOrNull(g).getRPM(g)) })
       })
       TG.liga = true
     }],
@@ -158,8 +159,8 @@ intSuite('torre_gasta', c => {
       acabou('pistola no limite dela', 1, 3)
       acabou('reparo, desgaste de fora', 1, 0)
       acabou('emperrada e gasta', 1, 0)
-      var q = tgAcha('reparo, chega ao fim'), x = q.faces[1], p
-      c.ok(q.nome + ': para, conserta e volta a atirar', x.estados.indexOf('Repairing') > 0 && x.estados.lastIndexOf('Firing') > x.estados.indexOf('Repairing') && x.balas > x.desde.balas, x.balas + ' balas, ' + x.desde.balas + ' antes de parar; ' + x.estados.slice(0, 20).join(' > '))
+      var q = tgAcha('reparo, gasta na torre'), x = q.faces[1], p
+      c.ok(q.nome + ': para, conserta e volta a atirar', x.estados.indexOf('Repairing') >= 0 && x.estados.lastIndexOf('Firing') > x.estados.indexOf('Repairing') && x.balas > x.desde.balas, x.balas + ' balas, ' + x.desde.balas + ' antes de parar; ' + x.estados.slice(0, 20).join(' > '))
       c.ok(q.nome + ': não pisca entre um estado e outro', x.estados.filter(e => e == 'Repairing').length <= 10, x.estados.filter(e => e == 'Repairing').length + ' paradas em 50 s')
       c.igual(q.nome + ': sem alvo enquanto conserta', x.alvoFora, 0)
       q = tgAcha('quatro faces, a leste gasta')
@@ -176,6 +177,9 @@ intSuite('torre_gasta', c => {
         c.ok(q.nome + ' ' + 'NESW'[f] + ': um aviso por bala', x.avisos == x.balas, x.avisos + ' avisos, ' + x.balas + ' balas (som de antes: ' + x.antigo + ')')
       }))
       Object.keys(som).concat(['rajada']).forEach(n => { q = tgAcha(n); c.ok(n + ': atirou', q.faces[1].balas > 5, q.faces[1].balas); c.igual(n + ': uma bala da munição por tiro', q.tinha - tgBalas(c, q), q.faces[1].balas) })
+    }],
+    // passo próprio: uma exceção no de cima não deixa zumbis para a suíte seguinte, que usa o mesmo lugar
+    [0, () => {
       TG.casos.forEach(q => { q.mobs.forEach(e => e.discard()); tgBloco(c, q, 'minecraft:air') })
       c.server.runCommandSilent('forceload remove all')
     }]

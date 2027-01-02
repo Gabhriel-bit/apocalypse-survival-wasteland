@@ -306,6 +306,31 @@ caso, zumbis com 1000 de vida. Tiros e acertos:
 O alvo que anda até 15 blocos, o que vai e volta nos 5 blocos e o que vai e volta nos 35° na beira do setor não foram soltos nenhuma vez.
 Retirada a pedra ou a vaca, ela passa a acertar.
 
+### Teste 5 (arma gasta, um som por tiro, bala que não feria; servidor dedicado e um cliente, 01/01/2027)
+
+Suíte `torre_gasta` (`zz_int_87g_torre_gasta.js`): 16 torres ao mesmo tempo, 50 s. "Antes" é a versão de antes desta correção.
+
+| Caso | Antes | Agora |
+|---|---|---|
+| AK-47 com 990 de 1000, atira até o fim | 10 balas, 240 avisos de tiro, *Firing* até o fim | 10 balas, 10 avisos, *Broken* |
+| AK-47 posta já gasta | 0 balas, 245 avisos, 53.900 FE a mais que a espera | 0 balas, 0 avisos, só a energia de espera, *Broken* |
+| Glock com 797 de 800 | 3 balas, 249 avisos | 3 balas, 3 avisos, *Broken* |
+| rajada (M16A4), avisos por bala | 36 de 106 | 151 de 151 |
+
+No cliente, em 10 s, tiros / sons / recuos / clarões: Glock 34, AKM 39, MG338 49 e AWP 9, os quatro números iguais em cada arma.
+
+Suíte `torre_presa` (`zz_int_87h_torre_presa.js`), tiros e acertos em 10 s:
+
+| Caso | Antes do PR #417 | Antes desta correção | Agora |
+|---|---|---|---|
+| alvo a 6 blocos | 34 / 34 | 34 / 34 | 33 / 33 |
+| o mesmo, depois do empurrão do *Knocking* | 34 / 0 | 35 / 0 | 33 / 33 |
+| torre a 3 blocos do chão, alvo a 9, depois do empurrão | 34 / 0 | 34 / 0 | 34 / 34 |
+| zumbi colado | 0 / 0 | 34 / 0 | 34 / 33 |
+| zumbi a meio bloco | 34 / 34 | 34 / 34 | 33 / 33 |
+
+Horda natural no cliente, 180 torres postas: antes, 185 faces presas atirando sem ferir e 52% das balas no alvo; agora, nenhuma e 96%.
+
 ### Achados do teste (Rhino/KubeJS deste pack)
 
 - O The Hordes (`pauseEventServer = true`) congela o mundo sem jogador online: a torre também para (não é bug).
