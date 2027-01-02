@@ -66193,6 +66193,10 @@ file = "patchouli_books/guia_de_campo/pt_br/entries/sobrevivir/ruido_y_luz.json"
 hash = "ac113ffe28065f0c35217f1d6eac79387e560be9dbaa33f54554b09599143e85"
 
 [[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/LICENCA-CMGPP.txt"
+hash = "1a75e9ad5b546ef39e92415f2fd177de9afa2ef3c3c2c352180875bfe93d0fd5"
+
+[[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/ambientsounds/basic/blockgroups/cidade_morta.json"
 hash = "94c928af3d5d7ef7132d16f9d497042c4f6e9feb1980eae8cd4205298c527d0d"
 
@@ -66203,6 +66207,18 @@ hash = "616a6466d4877ec21ff95f763a589621dd34fb0bcc36b1e18e1ce2677a6b86ce"
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/ambientsounds/basic/regions/cidade_morta.json"
 hash = "2572ee014bde8db4e93bdc592389bb7bb3ae4f954d930166ab0f8ec2dc9c55ae"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/create/textures/item/brass_ingot.png"
+hash = "d8e8565dd25bb4f7eff65e45474240a25678a65e7557aea6f769069ce884cc52"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/create/textures/item/brass_nugget.png"
+hash = "60ef69572557d5c3ebae03a4e9ff82c940939e5617ec61e8e5ac093304913af1"
+
+[[files]]
+file = "resourcepacks/Apocalypse Survival - Ambiente/assets/create/textures/item/brass_sheet.png"
+hash = "746160b9b9bfa2e971edc9ac2166950d0cff793d182835498f83012796982900"
 
 [[files]]
 file = "resourcepacks/Apocalypse Survival - Ambiente/assets/createbigcannons/models/item/worm.json"
