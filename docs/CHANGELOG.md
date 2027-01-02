@@ -390,6 +390,9 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
   continuam rendendo o mesmo.
 - Dez títulos do guia de campo eram mais largos que a página ou encostavam na borda; em espanhol, dois se pisavam. Ficaram mais curtos.
 - Criar um mundo novo não trava mais o jogo quando um spawner nasce na borda de um chunk (#118).
+- Um mundo novo não congela mais no primeiro minuto, quando o vale termina de ser calculado e ainda nasce terreno: o jogo e a linha que
+  gera o terreno podiam ficar esperando um pelo outro para sempre. Era raro; foi visto uma vez, num servidor. Sair do mundo, ou parar
+  o servidor, enquanto as cidades ainda são calculadas também não trava mais, pelo mesmo motivo.
 - Quem morre infectado não vira mais um zumbi que leva os itens: tudo fica no corpo (#54).
 - Laboratório Zero: a arena não se perde mais quando o jogador chega antes do terreno; mundos com a arena perdida se consertam
   sozinhos. Sair e voltar no meio da luta não cria um segundo Patient Zero (#79).
