@@ -54,10 +54,11 @@ test('a ponta é o ponto mais à frente, com silenciador ou sem', () => {
   perto(s.tmcPonta(RIFLE.concat([[0.03, 0.05, 1.3], [-0.03, 0.05, 1.3]]))[2], 1.3)
   perto(s.tmcPonta(RIFLE.concat([[0.03, 0.05, 1.3], [-0.03, 0.05, 1.3]]))[0], 0)
 })
-test('o aviso do servidor acende fogo e fumaça na ponta do cano, por poucos ticks', () => {
+test('cada aviso do servidor é um som, um recuo e um clarão na ponta do cano, e sem aviso não há nenhum', () => {
   const feitas = []
   const Client = { particleEngine: { createParticle: (tipo, x, y, z, vx, vy, vz) => { const p = { x, y, z, v: [vx, vy, vz], setLifetime(n) { this.vida = n } }; feitas.push(p); return p } } }
-  const s = cliente({ Client }), t = s.tmcTorre({ getPos: () => ({ getX: () => 10, getY: () => 64, getZ: () => 20 }) })
+  const s = cliente({ Client }), sons = []; s.global.som = (...a) => sons.push(a); s.roda('tmcSom = (...a) => global.som(...a)')
+  const t = s.tmcTorre({ getPos: () => ({ getX: () => 10, getY: () => 64, getZ: () => 20 }) })
   const avisa = (x, f) => s.dispara('NetworkEvents.dataReceived', { data: { getInt: k => ({ x, y: 64, z: 20, f })[k] } }, s.TMC.CANAL_TIRO)
   avisa(10, 1)
   assert.equal(feitas.length, 0, 'sem arma não há clarão')
@@ -65,7 +66,8 @@ test('o aviso do servidor acende fogo e fumaça na ponta do cano, por poucos tic
   avisa(11, 1)
   assert.equal(feitas.length, 0, 'torre que este cliente não conhece')
   avisa(10, 1)
-  assert.equal(feitas.length, 2)
+  assert.equal(feitas.length, 2); assert.equal(sons.length, 2); assert.deepEqual(sons[1].slice(1), [1, 10, 64, 20])      // o primeiro foi o da face sem arma
+  assert.deepEqual([...t.recuo], [0, 1, 0, 0])
   for (const p of feitas) { perto(p.x, 10.5 + s.TMC.PIVO + 1); perto(p.z, 20.5); assert.ok(p.vida >= 3 && p.vida <= 6); assert.deepEqual(p.v, [0, 0, 0]) }
   assert.deepEqual(s.log.error, [])
   assert.doesNotMatch(fs.readFileSync(path.join(PACK, 'kubejs/server_scripts/torre_monitoramento.js'), 'utf8'), /sendParticles/)

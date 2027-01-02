@@ -287,6 +287,12 @@ jogou ainda uma partida inteira, nem duas pessoas de verdade ao mesmo tempo num 
 - A arma da Torre de Monitoramento não some mais quando o bloco da torre sai da tela e ela continua à vista.
 - O clarão da Torre de Monitoramento sai da ponta do cano, com silenciador ou sem, e o fogo e a fumaça não saem mais voando.
 - Cada luz de estado da Torre de Monitoramento tem uma cor só: antes os lados mostravam a cor de outra luz.
+- Arma gasta até o fim na Torre de Monitoramento para de mirar e de atirar e mostra *Broken*. Com Auto Repair, ela se repara e volta a
+  atirar sozinha. Antes a face ficava em *Firing* sem acertar nada.
+- Uma face da Torre de Monitoramento não fica mais atirando sem ferir ninguém depois de acertar um infectado de elite que empurra
+  (*Knocking*), e as armas agora acertam o infectado colado na torre.
+- Som, recuo e clarão da Torre de Monitoramento saem um por tiro: antes se ouviam mais tiros do que ela dava.
+- Quebrar a Torre de Monitoramento, bater nela ou correr em cima solta partículas da cor dela, não mais roxas e pretas.
 - Mobs escondidos perto da Torre de Monitoramento não a impedem mais de atirar nos que estão à vista mais longe.
 - O que a Torre de Monitoramento mata não dá mais Rotten Heart nem Mutant Core. O resto cai igual, e o que você mata ao lado dela
   continua dando tudo.

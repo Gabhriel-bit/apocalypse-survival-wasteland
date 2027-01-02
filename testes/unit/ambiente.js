@@ -201,7 +201,7 @@ function carrega(arquivos, opcoes) {
   ;['Ingredient', 'Block', 'Client', 'Fluid', 'Utils'].forEach(n => { contexto[n] = curinga(n) })
   ;['ServerEvents', 'EntityEvents', 'PlayerEvents', 'BlockEvents', 'ItemEvents', 'LevelEvents', 'StartupEvents', 'ClientEvents',
     'NetworkEvents', 'ForgeEvents', 'ForgeModEvents', 'MBDMachineEvents', 'JEIEvents', 'LDLibUI', 'WorldgenEvents', 'CommonAddedEvents',
-    'MBDRecipeTypeEvents', 'MBDRegistryEvents', 'LootJS', 'MoreJSEvents'].forEach(g => { contexto[g] = grupo(g) })
+    'MBDRecipeTypeEvents', 'MBDRegistryEvents', 'LootJS', 'MoreJSEvents', 'TimelessGunEvents'].forEach(g => { contexto[g] = grupo(g) })
   contexto.global = {}
   Object.assign(contexto, opcoes.globais)
   // textos.js: em inglês o texto passa igual
