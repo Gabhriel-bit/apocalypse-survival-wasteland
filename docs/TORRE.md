@@ -12,7 +12,7 @@ Feita como as outras máquinas do pack (sem jar novo): **Multiblocked2 + KubeJS 
 | `ldlib/assets/mbd2/machine/torre_monitoramento.sm` | máquina do MBD2: slots, FE, GUI fixa (gerado por `scripts/gen_torre_sm.py`) |
 | `kubejs/startup_scripts/torre_monitoramento.js` | constantes (`global.TORRE`), itens de upgrade, peças do modelo, parte dinâmica da GUI, travas de segurança |
 | `kubejs/server_scripts/torre_monitoramento.js` | varredura, mira, disparo, munição, energia, dono, receitas, `/torre_info` |
-| `kubejs/client_scripts/torre_monitoramento.js` | desenho (base, cúpula, garfos, hastes, LEDs e a arma de cada face), medida da arma, animação de mira, recuo, som e clarão |
+| `kubejs/client_scripts/torre_monitoramento.js` | desenho (base, cúpula, garfos, hastes, LEDs e a arma de cada face), medida da arma, animação de mira, recuo, som e clarão, e a textura das partículas do bloco |
 | `scripts/gen_torre_art.py` | texturas, modelos das peças, chips de upgrade (32x32), textura da GUI e ícones dos botões (`gui/torre_icones.png`, em 2x) |
 
 ## Player guide (English)
@@ -49,7 +49,7 @@ FTB team can open or break it.
 | Tower Upgrade: Range I / II / III | radius 24 / 32 / 40 blocks (base 16); +5 FE/t idle per level |
 | Tower Upgrade: Efficiency I / II / III | saves 15% / 30% / 45% of the bullets when reloading (stacks with Bullet Saver, 75% cap) |
 | Tower Upgrade: AI Targeting | unlocks the target priority (chapter 7, Mekanism) |
-| Tower Upgrade: Auto Repair | repairs the mounted guns with FE, only the durability lost in the tower: 100 FE per point, 4 points/s per gun, keeps 2,000 FE for firing (chapter 5, Immersive Engineering) |
+| Tower Upgrade: Auto Repair | repairs the mounted guns with FE, only the durability lost in the tower: 100 FE per point, 4 points/s per gun, keeps 2,000 FE for firing. A worn-out gun fires again by itself after 20 points, about 5 s (chapter 5, Immersive Engineering) |
 
 The upgrade column shows, next to each slot, what it does now: AI *On*, the range (`40 m`), the bullets saved
 (`-45%`) and the repair state (*Fixing*, *Idle*, *No FE*).
@@ -102,20 +102,37 @@ and airdrops; it is not consumed by the recipe.
   de mira, penetração, efeitos), passa pelos eventos do TaCZ e do Apotheosis Modern Ragnarok e gasta durabilidade
   (TACZ: Durability) como na mão do jogador. Recarga e ferrolho seguem os tempos da arma (o FakePlayer não
   "tica", então a torre conta o tempo). Os atributos da arma (afixos, gemas) valem no atirador.
+- **O atirador é posto parado antes de cada tiro.** A bala do TaCZ soma a velocidade de quem atira. O infectado de elite com o afixo
+  *Knocking* (Champions) empurra quem o fere, e o `FakePlayer` não tem tick que gaste o empurrão: guardava uns 10 blocos/tick para
+  sempre, e toda bala saía até uns 20° fora. A face gastava munição e arma sem ferir mais ninguém, mesmo com outro alvo ou com a torre
+  recolocada, até o servidor fechar. O coice de algumas armas (`recoil_push`) somava do mesmo jeito. `setDeltaMovement(0)` resolve.
+- **Alvo colado na torre.** A boca do cano ficava dentro dele, e a bala que nasce dentro de um corpo nunca o acerta. `tmsSaida` vê se o
+  corpo do alvo cobre o pivô ou a linha até a boca; nesse caso a bala sai da beira de cima do bloco, se dali até o peito não houver
+  nada no caminho. Nos outros casos nada muda.
 - **Arma emperrada** (TACZ: Durability marca `Jammed` na arma e cancela o tiro): a face fica *Clearing jam* por meia
   recarga da arma (mín. 1 s), tira a marca (o mesmo que o `UnjamPacket` do mod) e, se o pente estiver em 1/4 ou
-  menos, recarrega. Antes a face ficava "Gun jammed" para sempre (teste-2, MG338 em 1/75). Arma quebrada (dano no
-  máximo): *Broken*, tenta a cada 1 s; com Auto Repair e desgaste da torre, *Repairing*.
+  menos, recarrega. Antes a face ficava "Gun jammed" para sempre (teste-2, MG338 em 1/75).
+- **Arma gasta até o fim.** O TaCZ responde que o tiro saiu, e só depois o TACZ: Durability cancela a bala. Ele cancela com o dano da
+  arma **igual** ao máximo dela (1000 no fuzil e na metralhadora, 800 na pistola, 1200 na submetralhadora...) e a opção `FireOnZero`
+  desligada nos dados da arma; com um ponto a menos ela ainda atira, e a munição no pente não conta. `tmsGasta` faz essa mesma
+  pergunta ao mod antes de tudo: a face larga o alvo, volta ao repouso, não recarrega nem gasta nada e mostra *Broken*. Com Auto
+  Repair e desgaste ganho na torre, mostra *Repairing* e volta a atirar sozinha depois de 20 pontos reparados (`TORRE.REPARO.volta`,
+  uns 5 s), ou antes, se não houver mais o que reparar: sem essa folga ela daria um tiro por ponto. As outras faces não mudam.
 - **Desenho da arma** (26.12.8.0, só no cliente; mira, linha de visão e origem da bala não mudam).
   - **Afastar da torre:** nivelada, a arma fica onde sempre ficou. Inclinada, o garfo avança da placa o que aquela arma precisa para o
     carregador, a caixa de munição ou a mira não entrarem no bloco, no máximo 0,6 bloco, com uma haste (`torre_peca_haste`) até a
     placa. A conta vem da própria arma (`tmcPontos`): o modelo do TaCZ é desenhado uma vez para uma lista de pontos, com os acessórios
     que tem, e `tmcTabela` tira dali o avanço a cada 5°. Leva uns 30 ms por combinação de arma e acessórios, uma vez só.
-  - **Clarão:** sai do ponto mais à frente da arma desenhada, com silenciador se houver. O servidor avisa cada tiro que saiu
-    (`TORRE.CANAL_TIRO`, a até 48 blocos) e o cliente cria o fogo e a fumaça, que duram 4 e 6 ticks. O Weather2 empurra toda partícula a
-    céu aberto, e mais forte no alto: as de antes viviam até 2 s e saíam voando.
+  - **Som, recuo e clarão:** um de cada por bala que saiu. O servidor avisa cada uma (`gunFirePost` do TaCZ, que só vem depois de
+    a bala nascer) pelo `TORRE.CANAL_TIRO`, a até 48 blocos. Antes o som e o recuo seguiam a cadência de fábrica enquanto a face
+    dizia *Firing*, e passavam do número de tiros.
+  - **Clarão:** sai do ponto mais à frente da arma desenhada, com silenciador se houver. O cliente cria o fogo e a fumaça, que
+    duram 4 e 6 ticks. O Weather2 empurra toda partícula a céu aberto, e mais forte no alto: as de antes viviam até 2 s e saíam
+    voando.
   - **Borda da tela:** o MBD2 só desenha a máquina quando a caixa `renderingBox` do `.sm` está na tela, e sem ela vale o bloco. A da
     torre tem 3,5 blocos para cada lado do centro (`DESENHO` em `scripts/gen_torre_sm.py`).
+- **Partículas do bloco** (quebrar, bater, correr, cair): o renderizador customizado do MBD2 não diz qual é a textura delas, e saía a
+  roxa e preta. `tmcParticulas` põe no lugar uma cópia dele que responde com a textura do corpo da torre.
 - **Recarga tática:** sem alvo e com o pente incompleto, a face recarrega (antes só recarregava no pente vazio).
 - **Superaquecimento** (MG338, Migraine 3, RPD, Minigun...): o calor e a trava ficam na pilha da arma; a torre zera
   os dois antes e depois de cada tiro (`IGun.setHeatAmount`/`setOverheatLocked`). Fora da torre a arma volta ao
@@ -288,6 +305,31 @@ caso, zumbis com 1000 de vida. Tiros e acertos:
 
 O alvo que anda até 15 blocos, o que vai e volta nos 5 blocos e o que vai e volta nos 35° na beira do setor não foram soltos nenhuma vez.
 Retirada a pedra ou a vaca, ela passa a acertar.
+
+### Teste 5 (arma gasta, um som por tiro, bala que não feria; servidor dedicado e um cliente, 01/01/2027)
+
+Suíte `torre_gasta` (`zz_int_87g_torre_gasta.js`): 16 torres ao mesmo tempo, 50 s. "Antes" é a versão de antes desta correção.
+
+| Caso | Antes | Agora |
+|---|---|---|
+| AK-47 com 990 de 1000, atira até o fim | 10 balas, 240 avisos de tiro, *Firing* até o fim | 10 balas, 10 avisos, *Broken* |
+| AK-47 posta já gasta | 0 balas, 245 avisos, 53.900 FE a mais que a espera | 0 balas, 0 avisos, só a energia de espera, *Broken* |
+| Glock com 797 de 800 | 3 balas, 249 avisos | 3 balas, 3 avisos, *Broken* |
+| rajada (M16A4), avisos por bala | 36 de 106 | 151 de 151 |
+
+No cliente, em 10 s, tiros / sons / recuos / clarões: Glock 34, AKM 39, MG338 49 e AWP 9, os quatro números iguais em cada arma.
+
+Suíte `torre_presa` (`zz_int_87h_torre_presa.js`), tiros e acertos em 10 s:
+
+| Caso | Antes do PR #417 | Antes desta correção | Agora |
+|---|---|---|---|
+| alvo a 6 blocos | 34 / 34 | 34 / 34 | 33 / 33 |
+| o mesmo, depois do empurrão do *Knocking* | 34 / 0 | 35 / 0 | 33 / 33 |
+| torre a 3 blocos do chão, alvo a 9, depois do empurrão | 34 / 0 | 34 / 0 | 34 / 34 |
+| zumbi colado | 0 / 0 | 34 / 0 | 34 / 33 |
+| zumbi a meio bloco | 34 / 34 | 34 / 34 | 33 / 33 |
+
+Horda natural no cliente, 180 torres postas: antes, 185 faces presas atirando sem ferir e 52% das balas no alvo; agora, nenhuma e 96%.
 
 ### Achados do teste (Rhino/KubeJS deste pack)
 

@@ -19,6 +19,7 @@ class AABB {
   }
   inflate(r) { return new AABB(...this.a.map(v => v - r), ...this.b.map(v => v + r)) }
   tem(p) { return p.every((v, i) => v >= this.a[i] && v <= this.b[i]) }
+  contains(v) { return this.tem(v.c) }
   clip(de, para) { const t = passos(de, para).some(p => this.tem(p)); return { isPresent: () => t } }
 }
 let ids = 0
@@ -32,8 +33,9 @@ class Viva {
 class Jogador extends Viva {}
 class Zumbi extends Viva {}
 class Falso extends Jogador {
-  constructor(lvl) { super('minecraft:player', 0, 0); this.lvl = lvl; this.mao = Pilha.EMPTY }
-  getLevel() { return this.lvl } getMainHandItem() { return this.mao } setItemInHand(h, i) { this.mao = i } getEyeHeight() { return 1.62 } getAttributes() { return { getInstance: () => null, addTransientAttributeModifiers() {} } }
+  constructor(lvl, uuid) { super('minecraft:player', 0, 0); this.lvl = lvl; this.uuid = uuid; this.mao = Pilha.EMPTY; this.mov = new Vec3(0, 0, 0); falso = this }
+  setDeltaMovement(v) { this.mov = v }
+  getLevel() { return this.lvl } getUuid() { return this.uuid } getMainHandItem() { return this.mao } setItemInHand(h, i) { this.mao = i } getEyeHeight() { return 1.62 } getAttributes() { return { getInstance: () => null, addTransientAttributeModifiers() {} } }
   setPos(x, y, z) { Object.assign(this, { x, y, z }) } setRotation(y, p) { this.rot = [y, p] } setYHeadRot() {} setOnGround() {} getGameProfile() { return { getName: () => '[Torre]' } }
 }
 class Bala { isAmmoOfGun() { return true } getAmmoId() { return 'tacz:9mm' } }
@@ -42,15 +44,18 @@ const ig = {
   getCurrentAmmoCount: g => g.pente, setCurrentAmmoCount: (g, n) => { g.pente = n }, reduceCurrentAmmoCount: g => { g.pente-- },
   hasHeatData: g => g.calor !== undefined, getHeatAmount: g => g.calor, setHeatAmount: (g, v) => { g.calor = v }, isOverheatLocked: g => !!g.presa, setOverheatLocked: (g, v) => { g.presa = v }
 }
-const INFO = { bolt: 'OPEN_BOLT', explode: false }
-let tiros, acaso
+const INFO = { bolt: 'OPEN_BOLT', explode: false, fireOnZero: false }
+let tiros, acaso, chamadas, falso, balas
 const s = carrega(['startup_scripts/torre_monitoramento.js', 'server_scripts/torre_monitoramento.js'], { java: {
   'net.minecraft.world.phys.Vec3': Vec3, 'net.minecraft.world.phys.AABB': AABB, 'net.minecraft.core.Direction$Axis': EIXO,
   'net.minecraft.world.entity.LivingEntity': Viva, 'net.minecraft.world.entity.player.Player': Jogador, 'net.minecraftforge.common.util.FakePlayer': Falso,
   'net.minecraft.world.entity.OwnableEntity': class {}, 'net.minecraft.world.entity.monster.Enemy': Zumbi, 'net.minecraft.world.entity.monster.Zombie': Zumbi,
   // como no jogo: e.getType() do KubeJS é texto, e o registro não acha nada com ele
   'net.minecraftforge.registries.ForgeRegistries': { ENTITY_TYPES: { getKey: () => null } },
-  'net.minecraftforge.common.util.FakePlayerFactory': { get: l => new Falso(l) },
+  'net.minecraftforge.common.util.FakePlayerFactory': { get: (l, perfil) => new Falso(l, perfil.id) },
+  'com.mojang.authlib.GameProfile': class { constructor(id) { this.id = id } },
+  // tacz-durability: o limite é o dano máximo da arma, e FireOnZero libera
+  'mod.cdv.gdb.DataLookup': { getModifiers: g => (g.maxDano ? { preventFiring: () => INFO.fireOnZero } : null) },
   'java.util.UUID': { fromString: t => t }, 'dev.ftb.mods.ftbteams.api.FTBTeamsAPI': { api: () => ({ isManagerLoaded: () => true, getManager: () => ({ arePlayersInSameTeam: (a, b) => a === 'amiga' && b === 'dona' }) }) },
   'com.tacz.guns.api.item.IAmmo': Bala, 'com.tacz.guns.api.item.IAmmoBox': class {}, 'com.tacz.guns.api.item.IGun': { getIGunOrNull: g => (g.arma ? ig : null) },
   'com.tacz.guns.api.TimelessAPI': { getCommonGunIndex: () => ({ isPresent: () => true, get: () => ({ getBulletData: () => ({ getExplosionData: () => ({ isExplode: () => INFO.explode }) }),
@@ -58,7 +63,13 @@ const s = carrega(['startup_scripts/torre_monitoramento.js', 'server_scripts/tor
   'com.tacz.guns.util.AttachmentDataUtils': { getAmmoCountWithAttachment: () => 10 },
   'com.tacz.guns.api.entity.IGunOperator': { fromLivingEntity: fp => ({ initialData() {}, draw() {}, shoot: () => {
     const g = fp.mao, r = acaso ? acaso(g) : 'SUCCESS'
-    if (r === 'SUCCESS') { if (g.cano) g.cano = false; else g.pente--; tiros.push(fp.rot) }
+    chamadas++
+    // como no TaCZ: SUCCESS sai antes, e o tacz-durability cancela a bala da arma gasta sem mudar a resposta
+    if (r === 'SUCCESS' && (INFO.fireOnZero || !g.maxDano || g.dano !== g.maxDano)) {
+      if (g.cano) g.cano = false; else g.pente--
+      if (INFO.desgasta) g.dano += INFO.desgasta
+      tiros.push(fp.rot); balas.push({ de: new Vec3(fp.x, fp.y + 1.62 - 0.1, fp.z), rot: fp.rot, mov: fp.mov }); s.dispara('TimelessGunEvents.gunFirePost', { getShooter: () => fp })
+    }
     return r } }) },
   'net.minecraft.world.level.ClipContext': class { constructor(a, b) { this.a = a; this.b = b } },
   'net.minecraft.world.phys.HitResult$Type': { MISS: 0 },
@@ -69,7 +80,7 @@ let lugar = 0
 
 function mundo(o) {
   o = Object.assign({ fe: 100000, balas: 64, pente: 10, cfg: {} }, o)
-  tiros = []; acaso = null; Object.assign(INFO, { bolt: 'OPEN_BOLT', explode: false }, o.info)
+  tiros = []; balas = []; acaso = null; chamadas = 0; INFO.desgasta = 0; Object.assign(INFO, { bolt: 'OPEN_BOLT', explode: false, fireOnZero: false }, o.info)
   const X = 100 * ++lugar, w = { ents: [], blocos: new Set(), t: 0, sinal: false, fe: o.fe, buscas: 0, gravou: 0, jogadores: [], lvl: null, X }
   const lvl = { getServer: () => ({ getTickCount: () => w.t, players: w.jogadores }), getDimension: () => 'minecraft:overworld', hasNeighborSignal: () => w.sinal,
     getBlockState: p => ({ isAir: () => !w.blocos.has(p.k), getCollisionShape: () => ({ isEmpty: () => false }) }),
@@ -86,6 +97,7 @@ function mundo(o) {
   w.m = { cd: new Tag({ cfg: Object.assign({}, o.cfg) }), getPos: () => p0, getLevel: () => lvl, getTraitByName: n => (tr[n] ? { storage: tr[n] } : null), getCustomData: () => w.m.cd, setCustomData: c => { w.m.cd = c; w.gravou++ } }
   w.balas = () => tr.municao.total() + tr.municao_extra.total() + w.arma.pente + (w.arma.cano ? 1 : 0)
   w.poe = (C, dx, z, o2) => { const e = new C(C === Zumbi ? 'minecraft:zombie' : C === Jogador ? 'minecraft:player' : 'minecraft:villager', X + 0.5 + dx, z, o2); w.ents.push(e); return e }
+  w.reparo = () => { tr.upgrade_reparo.s[0] = new Pilha('kubejs:upgrade_torre_reparo', 1) }
   w.alcance = n => { tr.upgrade_alcance.s[0] = new Pilha('kubejs:upgrade_torre_alcance_' + n / 8, 1) }
   w.parede = (z, h) => { for (let y = 64; y < 64 + (h || 4); y++) for (let x = -3; x <= 3; x++) w.blocos.add([X + x, y, z].join()) }
   w.roda = n => { for (let i = 0; i < n; i++) { w.t++; s.tmsTick(w.m) } }
@@ -111,6 +123,28 @@ describe('alvo e segurança', () => {
     assert.equal(perto.recebeu.length, tiros.length)
     assert.equal(JSON.stringify(perto.recebeu[0]), JSON.stringify([T.CANAL_TIRO, { x: w.X, y: 64, z: 0, f: SUL }]))
     assert.equal(longe.recebeu.length + outro.recebeu.length, 0)
+  })
+  test('infectado de elite com Knocking empurra o atirador falso: as balas seguintes saem sem herdar o empurrão', () => {
+    const w = mundo(); w.poe(Zumbi, 0, 10); w.roda(50); assert.ok(balas.length > 0)
+    falso.mov = new Vec3(-7.44, 0.4, 6.69)
+    const n = balas.length; w.roda(30)
+    assert.ok(balas.length > n)
+    balas.slice(n).forEach(b => assert.equal(Math.hypot(...b.mov.c), 0))
+  })
+  test('zumbi colado na torre: a bala nasce fora do corpo dele e vai para dentro', () => {
+    ;[1.3, 1.45, 1.6].forEach(z => {
+      const w = mundo(), e = w.poe(Zumbi, 0, z), cx = e.getBoundingBox(); w.roda(60)
+      assert.ok(balas.length > 5, 'colado a ' + z)
+      balas.forEach(b => {
+        assert.ok(!cx.contains(b.de), 'nasceu dentro, a ' + z)
+        assert.ok(cx.clip(b.de, b.de.add(s.tmsDir(...b.rot).scale(4))).isPresent(), 'passou ao lado, a ' + z)
+      })
+    })
+  })
+  test('zumbi colado e bloco em cima da torre: sem saída por cima, atira do cano como antes', () => {
+    const w = mundo(); w.poe(Zumbi, 0, 1.3); w.blocos.add([w.X, 65, 0].join()); w.roda(60)
+    assert.ok(balas.length > 5)
+    balas.forEach(b => assert.ok(b.de.c[1] < 65.02 || b.de.c[2] > 1))
   })
   test('jogador, aldeão, zumbi fora do alcance, atrás da torre ou atrás da parede: nenhum tiro', () => {
     ;[w => w.poe(Jogador, 0, 8), w => w.poe(Viva, 0, 8), w => w.poe(Zumbi, 0, 18), w => w.poe(Zumbi, 0, -8), w => { w.poe(Zumbi, 0, 10); w.parede(5) }].forEach((f, i) => {
@@ -196,9 +230,53 @@ describe('munição, energia e arma', () => {
     w.roda(5); assert.deepEqual([w.estado(), tiros.length], [E.DESTRAVANDO, 3]); w.roda(60)
     assert.ok(tiros.length > 3 && !w.arma.tag.getBoolean('Jammed'))
   })
-  test('arma quebrada ou recusada: tenta uma vez por segundo, não em todo tick', () => {
-    let n = 0; const w = mundo({ gun: { dano: 1000 } }); w.poe(Zumbi, 0, 8); acaso = () => { n++; return 'FORGE_EVENT_CANCEL' }
-    w.roda(230); assert.ok(n >= 8 && n <= 12, n + ' tentativas'); assert.equal(w.estado(), E.QUEBRADA)
+  test('tiro recusado por outro mod: tenta uma vez por segundo, não em todo tick', () => {
+    const w = mundo(); w.poe(Zumbi, 0, 8); acaso = () => 'FORGE_EVENT_CANCEL'
+    w.roda(230); assert.ok(chamadas >= 8 && chamadas <= 12, chamadas + ' tentativas'); assert.equal(w.estado(), E.TRAVADA)
+    assert.match(s.log.error.splice(0).join(), /cancelado por outro mod/)
+  })
+  const perto = w => { const j = { recebeu: 0, getLevel: () => w.lvl, getX: () => w.X, getY: () => 64, getZ: () => 0, sendData() { this.recebeu++ } }; w.jogadores.push(j); return j }
+  test('arma que chega ao fim atirando: o último tiro sai, e depois nem mira, nem tenta, nem gasta', () => {
+    const w = mundo({ gun: { dano: 995 }, info: { desgasta: 1 } }), j = perto(w); w.poe(Zumbi, 3, 8); w.roda(60)
+    const f = s.tmsRt(w.m).faces[SUL], balas = w.balas()
+    assert.deepEqual([tiros.length, chamadas, j.recebeu, w.estado(), f.alvo, w.arma.dano], [5, 5, 5, E.QUEBRADA, null, 1000])
+    w.roda(20); const fe = w.fe; w.roda(200)
+    assert.deepEqual([tiros.length, chamadas, w.balas(), fe - w.fe, f.yaw], [5, 5, balas, 200 * T.FE.espera, T.FACES[SUL].yaw])
+    assert.match(s.global.torreTexto(w.m, 'f' + SUL + 'a'), /Broken/)
+  })
+  test('arma gasta com o pente vazio também é Broken: não recarrega nem pede munição', () => {
+    for (const balas of [64, 0]) { const w = mundo({ gun: { dano: 1000 }, pente: 0, balas }); w.poe(Zumbi, 0, 8); w.roda(100); assert.deepEqual([w.estado(), w.balas(), chamadas], [E.QUEBRADA, balas, 0]) }
+  })
+  test('um ponto antes do fim ela atira, e com FireOnZero atira mesmo no fim', () => {
+    for (const o of [{ gun: { dano: 999 } }, { gun: { dano: 1000 }, info: { fireOnZero: true } }, { gun: { dano: 0, maxDano: 0 } }]) { const w = mundo(o); w.poe(Zumbi, 0, 8); w.roda(50); assert.ok(tiros.length > 5) }
+  })
+  test('Auto Repair: conserta, só volta com o que promete e atira de novo sozinha, sem ligar e desligar a cada ponto', () => {
+    const w = mundo({ gun: { dano: 995 }, info: { desgasta: 1 } }); w.arma.tag.putInt(T.DESGASTE, 300); w.reparo(); w.poe(Zumbi, 0, 8)
+    let mudou = 0, antes = null, volta = null
+    for (let i = 0; i < 600; i++) {
+      w.roda(1); const e = w.estado(), fora = e === E.REPARANDO || e === E.QUEBRADA
+      if (antes !== null && fora !== antes) { mudou++; if (!fora) { volta = volta || w.arma.dano } }
+      antes = fora
+    }
+    assert.ok(volta <= 1000 - T.REPARO.volta && volta > 1000 - T.REPARO.volta - 3, 'voltou com ' + volta)
+    assert.ok(mudou >= 2 && mudou <= 12, mudou + ' mudanças em 30 s')
+    assert.ok(tiros.length > 30 && tiros.length < 600 / T.REPARO.intervalo + 10, tiros.length + ' tiros')
+  })
+  test('Auto Repair sem nada para consertar (o desgaste veio de fora) ou sem FE de folga: Broken', () => {
+    const fora = mundo({ gun: { dano: 1000 } }); fora.reparo(); fora.poe(Zumbi, 0, 8); fora.roda(200)
+    assert.deepEqual([fora.estado(), fora.arma.dano, chamadas], [E.QUEBRADA, 1000, 0])
+    const seca = mundo({ gun: { dano: 1000 }, fe: 2050 }); seca.arma.tag.putInt(T.DESGASTE, 50); seca.reparo(); seca.poe(Zumbi, 0, 8); seca.roda(50)
+    assert.deepEqual([seca.estado(), seca.arma.dano], [E.QUEBRADA, 1000])
+    seca.fe = 50000; seca.roda(10); assert.equal(seca.estado(), E.REPARANDO); seca.roda(120); assert.ok(tiros.length > 0)
+  })
+  test('pouco desgaste da torre: volta assim que não há mais o que consertar', () => {
+    const w = mundo({ gun: { dano: 1000 } }); w.arma.tag.putInt(T.DESGASTE, 3); w.reparo(); w.poe(Zumbi, 0, 8); w.roda(60)
+    assert.equal(w.arma.dano, 997); assert.ok(tiros.length > 0)
+  })
+  test('trocar a arma gasta por uma boa: atira logo', () => {
+    const w = mundo({ gun: { dano: 1000 } }); w.poe(Zumbi, 0, 8); w.roda(40); assert.equal(w.estado(), E.QUEBRADA)
+    const boa = Object.assign(new Pilha('tacz:modern_kinetic_gun', 1, { a: 1 }), { arma: true, getAttributeModifiers: () => ({ keySet: () => [] }), equals(x) { return x === this }, pente: 10, cano: false, maxDano: 1000, max: 1 })
+    w.m.getTraitByName('arma').storage.s[SUL] = boa; w.roda(40); assert.ok(tiros.length > 0)
   })
   test('calor não trava a arma na torre; arma explosiva não é aceita', () => {
     const w = mundo({ gun: { calor: 50, presa: true } }); w.poe(Zumbi, 0, 8); w.roda(50)

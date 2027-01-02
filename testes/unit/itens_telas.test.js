@@ -158,7 +158,7 @@ describe('torre_monitoramento.js (cliente)', () => {
     const s = carrega(['startup_scripts/torre_monitoramento.js', 'client_scripts/torre_monitoramento.js'], { cliente: true, globais: { Client },
       java: { 'net.minecraft.world.entity.decoration.ArmorStand': Ouvinte } })
     const m = { getPos: () => ({ getX: () => 5, getY: () => 64, getZ: () => 5 }) }
-    const atira = () => s.tmcSom(m, s.tmcTorre(m), 0, {})
+    const atira = () => { const t = s.tmcTorre(m); t.pilha[0] = { isEmpty: () => false }; s.tmcSom(t, 0, 5, 64, 5) }
     atira(); atira()
     assert.equal(ouvintes.length, 1)
     Client.level = { nome: 'nether' }

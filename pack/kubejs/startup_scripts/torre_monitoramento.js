@@ -55,7 +55,8 @@ global.TORRE = {
   SLOTS_UPGRADE: ['upgrade_ia', 'upgrade_alcance', 'upgrade_eficiencia', 'upgrade_reparo'],
   // Auto Repair: 1 ponto de durabilidade a cada `intervalo` ticks por arma (4 pontos/s), `fe` FE por ponto, e só
   // enquanto sobra `reserva` FE para atirar. Repara só o desgaste ganho na torre (NBT da arma: DESGASTE).
-  REPARO: { fe: 100, intervalo: 5, reserva: 2000 },
+  // volta: pontos que uma arma gasta recupera antes de atirar de novo (5 s).
+  REPARO: { fe: 100, intervalo: 5, reserva: 2000, volta: 20 },
   DESGASTE: 'TorreDesgaste',
   // Munição: 4 slots visíveis (trait municao) e 8 escondidos (municao_extra), 3 pilhas por slot visível
   // (ex.: 192 balas soltas). O slot visível guarda até `manter` e o resto vai para os escondidos do mesmo grupo,
@@ -92,7 +93,7 @@ global.TORRE = {
     SEM_ENERGIA: 7, NAO_ACEITA: 8, TORRE_OFF: 9, PREPARANDO: 10, MIRANDO: 11, TRAVADA: 12, DESTRAVANDO: 13,
     QUEBRADA: 14, REPARANDO: 15
   },
-  CANAL_TIRO: 'apoc_torre_tiro',   // servidor -> cliente, um por tiro: bloco (x, y, z) e face (f)
+  CANAL_TIRO: 'apoc_torre_tiro',   // servidor -> cliente, um por bala que saiu: bloco (x, y, z) e face (f)
   FAKE_NOME: '[Torre]'
 }
 

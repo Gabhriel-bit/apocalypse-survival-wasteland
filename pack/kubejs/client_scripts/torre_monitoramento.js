@@ -2,9 +2,8 @@
 // O MBD2 chama o renderizador customizado "kubejs:torre_monitoramento" (estado "base" do .sm) a cada quadro.
 // Ele desenha a base, a cúpula, os 4 garfos e as armas (o modelo 3D do TaCZ da própria arma do slot) com as peças
 // escondidas registradas em startup_scripts/torre_monitoramento.js. O servidor manda só o estado (customData.st:
-// ligada, estado, alvo e cadência de cada face); a mira acompanha o alvo aqui, com a mesma velocidade de giro do
-// servidor, e o recuo e o som do tiro seguem a cadência da arma enquanto a face está "Atirando". O clarão sai só nos tiros
-// de verdade, que o servidor avisa um a um.
+// ligada, estado e alvo de cada face); a mira acompanha o alvo aqui, com a mesma velocidade de giro do servidor. Som, recuo
+// e clarão saem só nos tiros de verdade, que o servidor avisa um a um.
 // Regras do Rhino no cliente: var nas funções, estado num objeto do topo, sem getGameTime() (contador próprio).
 
 const TORRE_PI = 3.141592653589793   // Math.PI é undefined no Rhino deste KubeJS
@@ -19,6 +18,8 @@ const $CTimeless = Java.loadClass('com.tacz.guns.api.TimelessAPI')
 const $CSound = Java.loadClass('com.tacz.guns.client.sound.SoundPlayManager')
 const $CPreview = Java.loadClass('com.tacz.guns.client.renderer.item.ItemPreviewRenderContext')
 const $CPoseStack = Java.loadClass('com.mojang.blaze3d.vertex.PoseStack')
+const $CCustom = Java.loadClass('com.lowdragmc.mbd2.client.renderer.CustomRenderer')
+const $CMaquinas = Java.loadClass('com.lowdragmc.mbd2.api.registry.MBDRegistries')
 const $CParticles = Java.loadClass('net.minecraft.core.particles.ParticleTypes')
 
 // Ajuste do modelo da arma no contexto FIXED do TaCZ (moldura): girar para o cano apontar para +Z (frente do garfo)
@@ -76,7 +77,7 @@ function tmcTorre(m) {
   var k = tmcChave(m)
   var t = TMC_EST.torres[k]
   if (!t) {
-    t = { yaw: [], pitch: [], pyaw: [], ppitch: [], recuo: [0, 0, 0, 0], precuo: [0, 0, 0, 0], prox: [0, 0, 0, 0],
+    t = { yaw: [], pitch: [], pyaw: [], ppitch: [], recuo: [0, 0, 0, 0], precuo: [0, 0, 0, 0],
       cupula: 0, pcupula: 0, ouvinte: null, tk: 0, pilha: [null, null, null, null], medida: [null, null, null, null] }
     for (var i = 0; i < 4; i++) {
       t.yaw.push(TMC.FACES[i].yaw)
@@ -95,17 +96,18 @@ function tmcSt(m) {
 }
 
 // Som de tiro da própria arma (o TaCZ toca pela entidade que atira; o atirador da torre não existe no cliente,
-// então o som sai de uma entidade "ouvinte" parada no pivô da face).
-function tmcSom(m, t, i, gun) {
+// então o som sai de uma entidade "ouvinte" parada no pivô da face). bx, by, bz: canto do bloco da torre
+function tmcSom(t, i, bx, by, bz) {
+  var gun = t.pilha[i]
+  if (!gun || gun.isEmpty()) return
   try {
     var lvl = Client.level
     if (TMC_EST.nivel != lvl) {      // trocou de dimensão: os ouvintes são do mundo anterior
       TMC_EST.nivel = lvl
       Object.keys(TMC_EST.torres).forEach(k => { TMC_EST.torres[k].ouvinte = null })
     }
-    var p = m.getPos()
     var fc = TMC.FACES[i]
-    var x = p.getX() + 0.5 + fc.dx * TMC.PIVO, y = p.getY() + TMC.PIVO_Y, z = p.getZ() + 0.5 + fc.dz * TMC.PIVO
+    var x = bx + 0.5 + fc.dx * TMC.PIVO, y = by + TMC.PIVO_Y, z = bz + 0.5 + fc.dz * TMC.PIVO
     if (!t.ouvinte) t.ouvinte = new $CArmorStand(lvl, x, y, z)
     t.ouvinte.setPos(x, y, z)
     var disp = $CTimeless.getGunDisplay(gun)
@@ -257,19 +259,23 @@ function tmcClarao(t, i, x, y, z) {
   if (fumaca) fumaca.setLifetime(TMC_CLARAO.fumaca)
 }
 
-// O servidor avisa cada tiro que saiu (tmsAvisaTiro); só o cliente sabe onde está a ponta do cano desenhado
+// O servidor avisa cada bala que saiu (tmsAvisaTiro): um som, um recuo e um clarão por tiro
 NetworkEvents.dataReceived(TMC.CANAL_TIRO, event => {
   var d = event.data
   var x = d.getInt('x'), y = d.getInt('y'), z = d.getInt('z')
   var t = TMC_EST.torres[x + ',' + y + ',' + z]
   try {
-    if (t) tmcClarao(t, d.getInt('f'), x, y, z)
+    if (!t) return
+    var i = d.getInt('f')
+    t.recuo[i] = 1
+    tmcSom(t, i, x, y, z)
+    tmcClarao(t, i, x, y, z)
   } catch (err) {
-    if (!TMC_EST.erroTiro) { TMC_EST.erroTiro = true; console.error('[Torre] clarão: ' + err) }
+    if (!TMC_EST.erroTiro) { TMC_EST.erroTiro = true; console.error('[Torre] tiro: ' + err) }
   }
 })
 
-// Tick do cliente: atualiza a mira (girando no máximo TORRE.GIRO por tick), a patrulha, o recuo e o som
+// Tick do cliente: atualiza a mira (girando no máximo TORRE.GIRO por tick), a patrulha e o recuo
 MBDMachineEvents.onClientTick(TMC.ID, e => {
   var m = e.getEvent().machine
   try {
@@ -316,14 +322,6 @@ MBDMachineEvents.onClientTick(TMC.ID, e => {
       }
       t.yaw[i] = tmcGira(t.yaw[i], dYaw, vel)
       t.pitch[i] = tmcGira(t.pitch[i], Math.max(TMC.PERTO.PITCH_MIN, Math.min(TMC.PITCH_MAX, dPitch)), vel)
-      if (estado == TMC.E.ATIRANDO && alvo) {
-        var rpm = st.getInt('r' + i)
-        if (rpm > 0 && tk >= t.prox[i]) {
-          t.prox[i] = tk + Math.max(1, Math.round(1200 / rpm))
-          t.recuo[i] = 1
-          if (!gun.isEmpty()) tmcSom(m, t, i, gun)
-        }
-      }
     }
   } catch (err) {
     if (!TMC_EST.erroTick) { TMC_EST.erroTick = true; console.error('[Torre] tick do cliente: ' + err) }
@@ -397,7 +395,23 @@ function tmcDesenha(be, pt, pose, buf, luz, overlay) {
   }
 }
 
+// Partículas de quebrar, bater, correr e cair: o jogo pergunta a textura ao renderizador da máquina, e o customizado do MBD2 não
+// tem nenhuma (sai a roxa e preta). Troca o da torre por uma cópia que responde com a textura do corpo da torre
+function tmcParticulas(id) {
+  var lugar = $CMaquinas.MACHINE_DEFINITIONS.get(id).stateMachine().getRootState().renderer()
+  var velho = lugar.getValue()
+  var novo = new JavaAdapter($CCustom, {
+    getParticleTexture: function () { return Client.getBlockRenderer().getBlockModelShaper().getParticleIcon(tmcPecas().base) }
+  })
+  novo.setRendererName(velho.getRendererName())
+  novo.setData(velho.getData())
+  novo.setRenderOffScreen(velho.isRenderOffScreen())
+  novo.setMaxRenderDistance(velho.getMaxRenderDistance())
+  lugar.setValue(novo)
+}
+
 MBDMachineEvents.onRegisterCustomRenderers(event => {
+  try { tmcParticulas(new $CRL('kubejs', 'torre_monitoramento')) } catch (err) { console.error('[Torre] partículas: ' + err) }
   event.addRenderer(new $CRL('kubejs', 'torre_monitoramento'), (be, pt, pose, buf, luz, overlay, data) => {
     try {
       tmcDesenha(be, pt, pose, buf, luz, overlay)
