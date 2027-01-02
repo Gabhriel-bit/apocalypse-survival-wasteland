@@ -1,0 +1,69 @@
+{
+  "name": "Infecção e ferimentos",
+  "icon": "minecraft:golden_apple",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Um golpe pode disparar um relógio. Aprenda o que faz ele parar antes de precisar.$()$(br2)$(4)Desde a hora em que você pega, tem 20 minutos. Quando o tempo acaba, você morre.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Como você pega",
+      "text": "Cada golpe que te machuca pode te infectar. Se o golpe não tira vida, não infecta. Por isso armadura e escudo importam tanto."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Só os mortos comuns carregam: zumbis, cascosos, afogados e os que parecem jogadores. Os mutantes grandes batem muito mais forte, mas não infectam."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)O que você vai ver e sentir$()$(br2)Ela avança em 4 etapas de 5 minutos. O seu corpo mostra em qual você está, e os outros jogadores também veem.$(li)$(l)Primeira:$() uma mordida e veias inchadas num braço. Você já sente mais fome."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Segunda:$() as veias chegam aos dois braços e ao pescoço, e a pele fica esverdeada. A partir daqui você também anda mais devagar.$(li)$(l)Terceira:$() cortes abertos, costelas à mostra e uma borda esverdeada na tela."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Quarta:$() pele podre e olhos que brilham no escuro. Quando termina, você morre."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "O que cura",
+      "text": "$(li)$(l)Maçã Dourada.$() A que dá pra fazer desde o primeiro dia. Leve sempre com você.$(li)$(l)Maçã Dourada Encantada.$() Cura e te protege por 2,5 minutos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Vacina Protótipo.$() Mais pro fim do jogo. Cura e te protege por 20 minutos.$(li)$(l)Cura Definitiva.$() Também cura. Chega com a história.$(br2)$(4)Os kits médicos não curam, e a Bolsa de Sangue também não.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Na dúvida sobre um item? Se ao passar o cursor aparecer $(l)Cura a infecção$()$(2), ele serve.$()$(br2)$(4)Cada cura com uma Maçã Dourada comum encurta a próxima infecção em 5%%. A melhor cura ainda é não apanhar.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Se você morrer com a infecção$()$(br2)Você não perde as suas coisas. Elas ficam no seu corpo, onde você caiu, como em qualquer outra morte. Veja como recuperar em $(l:patchouli:sobrevivir/muerte_y_radios)Morte e rádios$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Diminua as chances",
+      "text": "Você já resiste 25%% sem nada. A armadura soma, e quanto melhor ela for, mais soma."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ferimentos",
+      "text": "Cada parte do corpo tem a sua própria vida. Aperte Alt + H pra ver.$(li)$(l)Cabeça:$() de vez em quando você fica sem enxergar.$(li)$(l)Braços:$() você trabalha mais devagar. Com os dois feridos, bate mais fraco."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Peito:$() tudo te machuca mais.$(li)$(l)Pernas:$() as quedas doem mais. $(l)Pés:$() você anda mais devagar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "O que usar",
+      "text": "$(2)Com a vida cheia, o corpo se cura sozinho, devagar. Um curativo só adianta o processo.$()"
+    }
+  ]
+}

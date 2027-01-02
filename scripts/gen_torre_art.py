@@ -22,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_ammo_matrix_art import (Canvas, K0, K1, K2, K3, K4, Y0, Y1, Y2, Y3, RED, RED_D, RED_L,  # noqa: E402
-                                 energy_full, hazard, noisy, panel, shade, slot)
+                                 noisy, shade)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'pack', 'kubejs', 'assets', 'kubejs')
@@ -55,6 +55,48 @@ GLASS = (26, 34, 44)
 GLASS_L = (60, 84, 104)
 GREEN = (60, 230, 90)
 BLUE = (70, 150, 255)
+
+
+# Peças do visual antigo do Round Assembler, que a torre continua usando. Saíram de gen_ammo_matrix_art.py quando ele mudou
+# de visual; aqui estão iguais, para as texturas da torre não mudarem.
+def slot(cv, x, y):
+    """Slot 18x18: escuro com bisel."""
+    cv.rect(x, y, 18, 18, K1)
+    for i in range(18):
+        cv.set(x + i, y, K0)
+        cv.set(x, y + i, K0)
+        cv.set(x + i, y + 17, K4)
+        cv.set(x + 17, y + i, K4)
+
+
+def panel(cv, x, y, w, h, rnd):
+    cv.rect(x, y, w, h, K0)
+    for j in range(y + 2, y + h - 2):
+        for i in range(x + 2, x + w - 2):
+            cv.set(i, j, noisy(K2, rnd, 0.04))
+    for i in range(x + 1, x + w - 1):
+        cv.set(i, y + 1, K4)
+        cv.set(i, y + h - 2, K1)
+    for j in range(y + 1, y + h - 1):
+        cv.set(x + 1, j, K4)
+        cv.set(x + w - 2, j, K1)
+
+
+def hazard(cv, x, y, w, h):
+    for j in range(y, y + h):
+        for i in range(x, x + w):
+            cv.set(i, j, Y2 if ((i + j) // 3) % 2 == 0 else K0)
+
+
+def energy_full(cv, fx, fy, fw, fh):
+    for j in range(fh):
+        t = j / (fh - 1)
+        base = Y3 if t < 0.15 else (Y2 if t < 0.7 else Y1)
+        for i in range(fw):
+            c = base if 0 < i < fw - 1 else shade(base, 0.7)
+            if (j % 6) == 3 and i == fw - 2:
+                c = Y0
+            cv.set(fx + i, fy + j, c)
 
 
 def opaco(cv):
@@ -236,8 +278,16 @@ def suporte_elements(dz=0.0):
     ]
 
 
+def haste_elements():
+    """Haste entre a placa da torre e o garfo afastado: ao longo de Z, com 1 bloco; o desenho a estica (tmcDesenha)."""
+    return [box((7, 7, 0), (9, 9, 16), 'suporte', faces=('east', 'west', 'up', 'down'))]
+
+
 def led_elements():
-    return [box((7, 2.5, -0.5), (9, 3.5, 0.0), 'led', faces=('north', 'east', 'west', 'up', 'down'))]
+    """A luz sai meio pixel do bloco: pela posição, os lados leriam a textura de -0,5 a 0, que no jogo é a imagem vizinha."""
+    lado, topo = [7, 12.5, 7.5, 13.5], [7, 12.5, 9, 13]
+    return [box((7, 2.5, -0.5), (9, 3.5, 0.0), 'led', {'east': lado, 'west': lado, 'up': topo, 'down': topo},
+                faces=('north', 'east', 'west', 'up', 'down'))]
 
 
 TEXTS = {'lado': 'kubejs:block/torre_lado', 'topo': 'kubejs:block/torre_topo', 'baixo': 'kubejs:block/torre_baixo',
@@ -250,7 +300,7 @@ def model(name, elements, textures, particle='kubejs:block/torre_lado', extra=No
     if extra:
         m.update(extra)
     os.makedirs(MODELS, exist_ok=True)
-    with open(os.path.join(MODELS, name + '.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(MODELS, name + '.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump(m, f, indent=1)
         f.write('\n')
 
@@ -276,6 +326,7 @@ def models():
     model('torre_base', base_elements(), {k: TEXTS[k] for k in ('lado', 'topo', 'baixo', 'pe', 'placa')})
     model('torre_cupula', cupula_elements(), {k: TEXTS[k] for k in ('cupula', 'lente')})
     model('torre_suporte', suporte_elements(), {'suporte': TEXTS['suporte']})
+    model('torre_haste', haste_elements(), {'suporte': TEXTS['suporte']})
     for cor in ('verde', 'vermelho', 'amarelo', 'azul'):
         model('torre_led_' + cor, led_elements(), {'led': 'kubejs:block/torre_led_' + cor},
               particle='kubejs:block/torre_led_' + cor)

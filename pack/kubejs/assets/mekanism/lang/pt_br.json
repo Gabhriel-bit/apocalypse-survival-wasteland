@@ -1,0 +1,11 @@
+{
+ "item.mekanism.configurator": "Torquímetro digital",
+ "item.mekanism.atomic_disassembler": "Cortador hidráulico de resgate",
+ "item.mekanism.meka_tool": "Martelete demolidor a bateria",
+ "item.mekanism.network_reader": "Medidor de rede portátil",
+ "item.mekanism.gauge_dropper": "Pipeta de laboratório",
+ "constants.mekanism.recipe_warning": "Há tags quebradas nas receitas do Mekanism; veja o registro do servidor. Algumas receitas vão faltar, e as máquinas podem recusar itens esperados.",
+ "advancements.mekanism.logistical_sorter.title": "Pegar e Colocar",
+ "advancements.mekanism.pump.title": "Glub Glub!",
+ "advancements.mekanism.running_free.title": "Estou em Queda Livreeee"
+}

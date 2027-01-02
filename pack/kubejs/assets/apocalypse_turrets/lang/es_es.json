@@ -1,0 +1,9 @@
+{
+ "apocalypse.defense.sentry_empty": "El centinela no tiene balas. Pon debajo un contenedor con munición",
+ "apocalypse.defense.post_ready": "Cinta de munición conectada",
+ "apocalypse.defense.post_empty": "No hay munición de ese calibre junto a la ametralladora",
+ "apocalypse.defense.turret_empty": "Torreta sin munición en %s, %s",
+ "apocalypse.defense.turret_power": "Torreta sin energía en %s, %s",
+ "apocalypse.defense.tip.sentry": "Dispara las balas del contenedor que tiene debajo",
+ "apocalypse.defense.tip.browning": "Con una ametralladora en la mano, las balas salen del contenedor de al lado"
+}

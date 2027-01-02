@@ -1,0 +1,8 @@
+{
+ "blocks": [
+  {
+   "random": 1000,
+   "block": "tfmg:asphalt_slab[type=bottom,waterlogged=false]"
+  }
+ ]
+}

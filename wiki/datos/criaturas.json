@@ -1,0 +1,1217 @@
+{
+ "fuentes": [
+  "pack/kubejs/server_scripts/dificuldade.js",
+  "pack/kubejs/server_scripts/drops.js",
+  "pack/kubejs/server_scripts/loot_armas.js",
+  "pack/kubejs/server_scripts/lazaro.js",
+  "pack/config/incontrol/spawn.json",
+  "pack/config/incontrol/spawner.json",
+  "pack/config/hordes/",
+  "pack/config/hordes-common.toml",
+  "pack/config/mutantmonsters-common.toml",
+  "pack/defaultconfigs/lostsouls-server.toml",
+  "pack/defaultconfigs/mutantszombies-server.toml",
+  "biomas de los mods y de Minecraft (biomas.json)"
+ ],
+ "mobs": {
+  "minecraft:zombie": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.4938
+    },
+    {
+     "desde": 21,
+     "parte": 0.3008
+    },
+    {
+     "desde": 42,
+     "parte": 0.209
+    },
+    {
+     "desde": 70,
+     "parte": 0.1972
+    },
+    {
+     "desde": 200,
+     "parte": 0.1854
+    },
+    {
+     "desde": 300,
+     "parte": 0.1772
+    }
+   ],
+   "noche": [
+    30,
+    60
+   ],
+   "contagio": 0.75,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1,
+   "suelta": [
+    {
+     "tiradas": [
+      1,
+      1
+     ],
+     "condiciones": [],
+     "filas": [
+      {
+       "item": "minecraft:rotten_flesh",
+       "prob": 0.8929,
+       "n": [
+        1,
+        2
+       ]
+      },
+      {
+       "item": "minecraft:iron_ingot",
+       "prob": 0.0089,
+       "n": [
+        1,
+        1
+       ]
+      },
+      {
+       "item": "simple_hearts:rotten_heart",
+       "prob": 0.0179,
+       "n": [
+        1,
+        1
+       ],
+       "condiciones": [
+        {
+         "por_jugador": true
+        }
+       ]
+      },
+      {
+       "item": "simple_hearts:rotten_heart_piece",
+       "prob": 0.0357,
+       "n": [
+        1,
+        1
+       ],
+       "condiciones": [
+        {
+         "por_jugador": true
+        }
+       ]
+      },
+      {
+       "item": "minecraft:poisonous_potato",
+       "prob": 0.0357,
+       "n": [
+        1,
+        1
+       ]
+      },
+      {
+       "item": "minecraft:feather",
+       "prob": 0.0089,
+       "n": [
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "tiradas": [
+      1,
+      1
+     ],
+     "condiciones": [],
+     "filas": [
+      {
+       "item": "minecraft:rotten_flesh",
+       "prob": 0.9901,
+       "n": [
+        1,
+        1
+       ]
+      },
+      {
+       "item": "minecraft:carrot",
+       "prob": 0.0099,
+       "n": [
+        1,
+        1
+       ]
+      }
+     ]
+    }
+   ],
+   "suelta_de": "pack"
+  },
+  "minecraft:zombie_villager": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios",
+    "contagio"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.0741
+    },
+    {
+     "desde": 21,
+     "parte": 0.0451
+    },
+    {
+     "desde": 42,
+     "parte": 0.0448
+    },
+    {
+     "desde": 70,
+     "parte": 0.0423
+    },
+    {
+     "desde": 200,
+     "parte": 0.0397
+    },
+    {
+     "desde": 300,
+     "parte": 0.038
+    }
+   ],
+   "noche": [
+    30
+   ],
+   "contagio": 0.75,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "minecraft:husk": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "desierto",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.1481
+    },
+    {
+     "desde": 21,
+     "parte": 0.0902
+    },
+    {
+     "desde": 42,
+     "parte": 0.0896
+    },
+    {
+     "desde": 70,
+     "parte": 0.0845
+    },
+    {
+     "desde": 200,
+     "parte": 0.0795
+    },
+    {
+     "desde": 300,
+     "parte": 0.0759
+    }
+   ],
+   "noche": [
+    30,
+    60
+   ],
+   "contagio": 0.8,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "minecraft:drowned": {
+   "nace_de": [
+    "horda"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "agua"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": true,
+   "horda": [],
+   "noche": [],
+   "contagio": 0.7,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "minecraft:zombified_piglin": {
+   "nace_de": [
+    "contagio"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "nether"
+   ],
+   "horda_dia": null,
+   "horda_solo_mar": false,
+   "horda": [],
+   "noche": [],
+   "contagio": 0.7,
+   "nucleo": null,
+   "clase_botin": 1
+  },
+  "minecraft:zoglin": {
+   "nace_de": [
+    "contagio"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "hoglin"
+   ],
+   "horda_dia": null,
+   "horda_solo_mar": false,
+   "horda": [],
+   "noche": [],
+   "contagio": 0.5,
+   "nucleo": null,
+   "clase_botin": 1
+  },
+  "hordes:zombie_player": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
+   "desde_dia": 21,
+   "cualquier_dia": null,
+   "lugares": [
+    "horda",
+    "noche"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0451
+    },
+    {
+     "desde": 42,
+     "parte": 0.0448
+    },
+    {
+     "desde": 70,
+     "parte": 0.0423
+    },
+    {
+     "desde": 200,
+     "parte": 0.0397
+    },
+    {
+     "desde": 300,
+     "parte": 0.038
+    }
+   ],
+   "noche": [
+    60,
+    120
+   ],
+   "contagio": 0.75,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "hordes:drowned_player": {
+   "nace_de": [
+    "horda"
+   ],
+   "desde_dia": 21,
+   "cualquier_dia": null,
+   "lugares": [
+    "horda_mar"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": true,
+   "horda": [],
+   "noche": [],
+   "contagio": 0.7,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:burned": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "nether",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.0617
+    },
+    {
+     "desde": 21,
+     "parte": 0.0376
+    },
+    {
+     "desde": 42,
+     "parte": 0.0373
+    },
+    {
+     "desde": 70,
+     "parte": 0.0352
+    },
+    {
+     "desde": 200,
+     "parte": 0.0331
+    },
+    {
+     "desde": 300,
+     "parte": 0.0316
+    }
+   ],
+   "noche": [],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:frostbitten": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "nieve",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.0617
+    },
+    {
+     "desde": 21,
+     "parte": 0.0376
+    },
+    {
+     "desde": 42,
+     "parte": 0.0373
+    },
+    {
+     "desde": 70,
+     "parte": 0.0352
+    },
+    {
+     "desde": 200,
+     "parte": 0.0331
+    },
+    {
+     "desde": 300,
+     "parte": 0.0316
+    }
+   ],
+   "noche": [],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:swampy": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "pantano",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.0617
+    },
+    {
+     "desde": 21,
+     "parte": 0.0376
+    },
+    {
+     "desde": 42,
+     "parte": 0.0373
+    },
+    {
+     "desde": 70,
+     "parte": 0.0352
+    },
+    {
+     "desde": 200,
+     "parte": 0.0331
+    },
+    {
+     "desde": 300,
+     "parte": 0.0316
+    }
+   ],
+   "noche": [
+    30
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:undead_miner": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "bajo_tierra",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0451
+    },
+    {
+     "desde": 42,
+     "parte": 0.0448
+    },
+    {
+     "desde": 70,
+     "parte": 0.0423
+    },
+    {
+     "desde": 200,
+     "parte": 0.0397
+    },
+    {
+     "desde": 300,
+     "parte": 0.038
+    }
+   ],
+   "noche": [],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:mummy": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "desierto",
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.0494
+    },
+    {
+     "desde": 21,
+     "parte": 0.0301
+    },
+    {
+     "desde": 42,
+     "parte": 0.0299
+    },
+    {
+     "desde": 70,
+     "parte": 0.0282
+    },
+    {
+     "desde": 200,
+     "parte": 0.0265
+    },
+    {
+     "desde": 300,
+     "parte": 0.0253
+    }
+   ],
+   "noche": [],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:zombie_lackey": {
+   "nace_de": [
+    "horda",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "edificios"
+   ],
+   "horda_dia": 7,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 0,
+     "parte": 0.0494
+    },
+    {
+     "desde": 21,
+     "parte": 0.0301
+    },
+    {
+     "desde": 42,
+     "parte": 0.0299
+    },
+    {
+     "desde": 70,
+     "parte": 0.0282
+    },
+    {
+     "desde": 200,
+     "parte": 0.0265
+    },
+    {
+     "desde": 300,
+     "parte": 0.0253
+    }
+   ],
+   "noche": [],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:zap": {
+   "nace_de": [
+    "horda"
+   ],
+   "desde_dia": 21,
+   "cualquier_dia": "toque",
+   "lugares": [
+    "horda"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0301
+    },
+    {
+     "desde": 42,
+     "parte": 0.0299
+    },
+    {
+     "desde": 70,
+     "parte": 0.0282
+    },
+    {
+     "desde": 200,
+     "parte": 0.0265
+    },
+    {
+     "desde": 300,
+     "parte": 0.0253
+    }
+   ],
+   "noche": [],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1
+  },
+  "rottencreatures:immortal": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
+   "desde_dia": 70,
+   "cualquier_dia": "tormenta",
+   "lugares": [
+    "horda",
+    "noche"
+   ],
+   "horda_dia": 70,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 70,
+     "parte": 0.0141
+    },
+    {
+     "desde": 200,
+     "parte": 0.0199
+    },
+    {
+     "desde": 300,
+     "parte": 0.019
+    }
+   ],
+   "noche": [
+    200
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 1,
+    "n": 1
+   },
+   "clase_botin": 3
+  },
+  "rottencreatures:dead_beard": {
+   "nace_de": [
+    "horda"
+   ],
+   "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "playa"
+   ],
+   "horda_dia": 70,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 70,
+     "parte": 0.007
+    },
+    {
+     "desde": 200,
+     "parte": 0.0066
+    },
+    {
+     "desde": 300,
+     "parte": 0.0127
+    }
+   ],
+   "noche": [],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 1,
+    "n": 2
+   },
+   "clase_botin": 3
+  },
+  "mutantszombies:crawler": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0752
+    },
+    {
+     "desde": 42,
+     "parte": 0.0746
+    },
+    {
+     "desde": 70,
+     "parte": 0.0704
+    },
+    {
+     "desde": 200,
+     "parte": 0.0662
+    },
+    {
+     "desde": 300,
+     "parte": 0.0633
+    }
+   ],
+   "noche": [
+    30,
+    60
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1,
+   "muestra": {
+    "item": "kubejs:amostra_rastejante",
+    "chance": 0.25
+   }
+  },
+  "mutantszombies:blister_zombie": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0602
+    },
+    {
+     "desde": 42,
+     "parte": 0.0597
+    },
+    {
+     "desde": 70,
+     "parte": 0.0563
+    },
+    {
+     "desde": 200,
+     "parte": 0.053
+    },
+    {
+     "desde": 300,
+     "parte": 0.0506
+    }
+   ],
+   "noche": [
+    120
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1,
+   "muestra": {
+    "item": "kubejs:amostra_bolhoso",
+    "chance": 0.25
+   }
+  },
+  "mutantszombies:split_head_zombie": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0602
+    },
+    {
+     "desde": 42,
+     "parte": 0.0597
+    },
+    {
+     "desde": 70,
+     "parte": 0.0563
+    },
+    {
+     "desde": 200,
+     "parte": 0.053
+    },
+    {
+     "desde": 300,
+     "parte": 0.0506
+    }
+   ],
+   "noche": [
+    60
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1,
+   "muestra": {
+    "item": "kubejs:amostra_cabeca_partida",
+    "chance": 0.25
+   }
+  },
+  "mutantszombies:spitter": {
+   "nace_de": [
+    "horda",
+    "noche",
+    "edificios"
+   ],
+   "desde_dia": 0,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos",
+    "edificios"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0451
+    },
+    {
+     "desde": 42,
+     "parte": 0.0448
+    },
+    {
+     "desde": 70,
+     "parte": 0.0423
+    },
+    {
+     "desde": 200,
+     "parte": 0.0397
+    },
+    {
+     "desde": 300,
+     "parte": 0.038
+    }
+   ],
+   "noche": [
+    60,
+    120
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.03,
+    "n": 1,
+    "solo_noche_de_horda": true
+   },
+   "clase_botin": 1,
+   "muestra": {
+    "item": "kubejs:amostra_cuspidor",
+    "chance": 0.25
+   }
+  },
+  "mutantszombies:zombie_brute": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
+   "desde_dia": 21,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 21,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 21,
+     "parte": 0.0301
+    },
+    {
+     "desde": 42,
+     "parte": 0.0597
+    },
+    {
+     "desde": 70,
+     "parte": 0.0563
+    },
+    {
+     "desde": 200,
+     "parte": 0.053
+    },
+    {
+     "desde": 300,
+     "parte": 0.0506
+    }
+   ],
+   "noche": [
+    60,
+    120
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.25,
+    "n": 1
+   },
+   "clase_botin": 2,
+   "muestra": {
+    "item": "kubejs:amostra_brutamontes",
+    "chance": 0.35
+   }
+  },
+  "mutantszombies:mutant_zombie": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
+   "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 42,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 42,
+     "parte": 0.0224
+    },
+    {
+     "desde": 70,
+     "parte": 0.0211
+    },
+    {
+     "desde": 200,
+     "parte": 0.0199
+    },
+    {
+     "desde": 300,
+     "parte": 0.038
+    }
+   ],
+   "noche": [
+    200
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 1,
+    "n": 1
+   },
+   "clase_botin": 2,
+   "muestra": {
+    "item": "kubejs:amostra_gigante",
+    "chance": 1
+   }
+  },
+  "mutantszombies:mutant_brute": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
+   "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 70,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 70,
+     "parte": 0.0211
+    },
+    {
+     "desde": 200,
+     "parte": 0.0397
+    },
+    {
+     "desde": 300,
+     "parte": 0.057
+    }
+   ],
+   "noche": [
+    200
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 1,
+    "n": 2
+   },
+   "clase_botin": 3,
+   "muestra": {
+    "item": "kubejs:amostra_brutamontes",
+    "chance": 0.6
+   }
+  },
+  "mutantszombies:rotten_mutant": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
+   "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 42,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 42,
+     "parte": 0.0299
+    },
+    {
+     "desde": 70,
+     "parte": 0.0282
+    },
+    {
+     "desde": 200,
+     "parte": 0.0464
+    },
+    {
+     "desde": 300,
+     "parte": 0.0443
+    }
+   ],
+   "noche": [
+    120
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 0.6,
+    "n": 1
+   },
+   "clase_botin": 2,
+   "muestra": {
+    "item": "kubejs:amostra_gigante",
+    "chance": 0.6
+   }
+  },
+  "mutantmonsters:mutant_zombie": {
+   "nace_de": [
+    "horda",
+    "noche"
+   ],
+   "desde_dia": 20,
+   "cualquier_dia": null,
+   "lugares": [
+    "todos"
+   ],
+   "horda_dia": 42,
+   "horda_solo_mar": false,
+   "horda": [
+    {
+     "desde": 42,
+     "parte": 0.0149
+    },
+    {
+     "desde": 70,
+     "parte": 0.0282
+    },
+    {
+     "desde": 200,
+     "parte": 0.0397
+    },
+    {
+     "desde": 300,
+     "parte": 0.038
+    }
+   ],
+   "noche": [
+    200
+   ],
+   "contagio": 0,
+   "nucleo": {
+    "chance": 1,
+    "n": 1
+   },
+   "clase_botin": 3,
+   "muestra": {
+    "item": "kubejs:amostra_gigante",
+    "chance": 1
+   }
+  }
+ }
+}

@@ -10,13 +10,27 @@ Arquivos:
 Todo o texto das quests está em inglês desde a 26.12.6.1 (`scripts/confere_ingles.py` confere). Os stages são do KubeJS (tags de entidade) e o FTB Quests lê os mesmos
 (o provedor padrão do FTB Library também usa tags de entidade), então as tarefas "gamestage" funcionam sem mod extra.
 
+## Atualizar um mundo para a 26.12.7.0 sem perder quests
+
+Até a 26.12.6.1 o FTB Quests sorteava 544 ids do livro, e os sorteados só existem no `config/ftbquests/quests` daquela
+instalação. Sem uma cópia dessa pasta, feita **antes** de atualizar, não dá para saber de que quest era cada id do mundo.
+
+1. Feche o jogo ou o servidor e faça backup do mundo.
+2. Copie `config/ftbquests/quests` da instalação (no servidor, a do servidor; num mundo local, a da instância) para fora dela.
+3. Atualize o pack **sem abrir o mundo**.
+4. Confira a conta, na pasta do repositório: `python -I scripts/migra_quests.py --livro-velho CÓPIA --livro-novo pack/config/ftbquests/quests --mundo PASTA_DO_MUNDO`
+5. Repita com `--grava`. O progresso original fica em `<mundo>/ftbquests-antes`; para desfazer, ponha essa pasta de volta como `ftbquests`.
+
+Uma vez por mundo: a segunda vez é recusada. Sem a migração o mundo abre normalmente, mas parte das quests concluídas volta
+ao começo e algumas recompensas podem ser pegas de novo.
+
 ## Capítulos
 
 | # | Capítulo | Quests (opcionais) | Horas estimadas | Conclusão |
 |---|---|---|---|---|
 | 0 | Dia Zero | 19 (2) | 4–6 | `cap0_ok` (sobreviver à 1ª horda) |
 | 1 | Catadores (paralelo) | 17 (3) | 8–12 | — |
-| 2 | Engrenagens (Create) | 31 (3) | 17–22 | `cap2_ok` (armas T1) |
+| 2 | Engrenagens (Create) | 32 (4) | 17–22 | `cap2_ok` (armas T1) |
 | 3 | Aço e Petróleo (TFMG) | 23 (4) | 16–20 | `cap3_ok` (armas T2) |
 | 4 | Estradas Mortas (paralelo) | 6 (1) | 3–5 | — |
 | 5 | Engenharia de Guerra (IE) | 24 (3) | 15–19 | `cap5_ok` (armas T3) |
@@ -26,7 +40,7 @@ Todo o texto das quests está em inglês desde a 26.12.6.1 (`scripts/confere_ing
 | 9 | Projeto Lázaro | 18 (3) | 11–19 | `cap9_ok` (coordenadas do Laboratório Zero) |
 | 10 | Paciente Zero | 11 (1) | 13–21 | `cap10_ok` (O Último Amanhecer) |
 | — | Manual de sobrevivência (Referência) | 8 | — | — |
-| | **Total** | **254** | **133–185 h** | |
+| | **Total** | **255** | **133–185 h** | |
 
 As horas assumem um jogador (ou dupla) que automatiza de verdade. O capítulo 6 tem marcos de dia (14 … 400) que
 só fecham com o tempo: com dia de 20 min, o dia 400 é ~133 h de mundo, que bate com o fim do capítulo 8.
@@ -42,6 +56,41 @@ Capítulos 9 e 10, chefe, Último Amanhecer e NG+: `docs/LAZARO.md`.
 
 Mudar de 26.12.4 para 26.12.5 **zera o progresso das quests** (os capítulos antigos manual/create/tfmg/
 immersive_engineering/mekanism_ae2 foram trocados por estes).
+
+## Progresso em grupo (`equipe_progresso.js`)
+
+O FTB Quests guarda o livro por equipe. O script cobre o que ele não faz sozinho:
+
+| Situação | O que acontece |
+|---|---|
+| Criar um grupo | O grupo começa com o livro de quem criou |
+| Entrar num grupo | O grupo mantém o próprio ritmo: o livro de quem entra não é somado e fica guardado inteiro. Prêmio que a pessoa já pegou não pode ser pego de novo |
+| Entrar tarde | Vê tudo o que o grupo já fez, pode pegar os prêmios e recebe os stages `capN_ok`, que liberam os Projetos |
+| Sair, ser expulso (até desconectado) ou o grupo acabar | Fica com o próprio livro mais tudo o que o grupo fez |
+| Unir dois grupos | O FTB Teams recusa: cada pessoa sai antes, sem perder nada |
+
+Os stages `capN_ok` chegam sozinhos a cada membro, sem precisar clicar no prêmio.
+Testes: `testes/unit/equipe.test.js` e as suítes `equipes_hoje` e `equipes_regras` no servidor.
+
+## Field Tablet (`tablet_campo.js`, `apoc_tela.js`)
+
+Item `kubejs:field_tablet`: cada jogador ganha um ao entrar pela primeira vez (também em mundos existentes) e pode fabricar outro. Clique direito abre a tela.
+
+- **Now:** um objetivo só. É a quest fixada no livro ou, sem isso, a próxima que dá para fazer no caminho até a que fecha o capítulo.
+  O botão abre o livro inteiro.
+- **Story:** os onze capítulos, com as mesmas contas do livro e um texto curto para cada um já concluído.
+- **Crew:** quem está no grupo, com distância e direção. Só aparece quem também tem um tablet (tag `kubejs:radios`).
+- Quem entrou num grupo há menos de três dias vê primeiro um resumo do que já foi feito.
+
+O FTB Quests continua sendo o motor: o tablet só lê o livro e não guarda progresso. Textos em `assets/apocalypse_tablet/lang`.
+Se existir `global.mapaAbrir`, aparece a aba Map; se existir `global.suciedadDibuja`, a tela ganha a sujeira do jogador.
+Testes: `testes/unit/tablet.test.js` e a suíte `tablet` no servidor.
+
+## Disparos ao longe (`disparos_infectados.js`)
+
+Quando soa um disparo longe, até 6 infectados da rua, os mais próximos dele e a 96 blocos ou menos, caminham até lá por 60 segundos no máximo.
+Se veem um jogador no caminho, perseguem-no como sempre. Não nasce nenhum, e atrai no máximo um disparo a cada 20 minutos.
+Não vão os dos prédios infestados, os chefes nem os que têm nome, e em noite de horda não vai ninguém. Os números estão no alto do script.
 
 ## Stages automáticos (`progressao.js`)
 
@@ -76,6 +125,11 @@ stages KubeJS ↔ FTB Quests, prédios, dias, expedição, cidade, painéis de r
 | `ng_plus` | ligar o NG+ com o Protocolo Tier 6 |
 | `cap9_ok`, `cap10_ok` | quests finais dos capítulos 9 e 10 |
 
+### Chefes e cenas
+
+Nenhum chefe nem minichefe nasce enquanto alguém vê uma cena nem nos 3 minutos seguintes, no servidor inteiro (`chefes_apos_cena.js`).
+Contam todas as cenas: a chegada, The Last Watch, o despertar junto ao rádio depois de morrer, The Roster e The Tone.
+
 ### Apotheosis no Overworld
 
 A regra `onjoin` do In Control só deixa zumbis/mutantes no Overworld. Dos bosses do Apotheosis 7.4.8 no Overworld
@@ -86,6 +140,14 @@ undead_knight) nasciam e eram negados. Agora (`pack/kubejs/data/apotheosis/`):
   **Alfa Mutante** (brute, spitter, split head, undead miner; 2%, ≥24 de vida).
 
 As quests de boss/miniboss/elite pedem os stages, não um tipo de mob.
+
+Os nomes dos chefes saem de `pack/config/apotheosis/names.cfg`: gente de Larkin ("Coach Whitaker the Quiet"), sem as piadas de fábrica
+e sem repetir ninguém da história. Só muda o nome; quem já nasceu conserva o seu. O nome é o mesmo nos três idiomas, porque o servidor o guarda no mob.
+
+### Montarias do Improved Mobs
+
+Desligadas: `Phantom Chance` e `Guardian Chance` em 0 (`pack/config/improvedmobs/common.toml`). De fábrica, metade dos infectados
+que não chegavam ao jogador chamava um Phantom para voar ou um Guardian para nadar.
 
 ## Projetos (blueprints)
 
@@ -174,6 +236,36 @@ a partir do dia 300 mutant_zombie e mutant_brute do Mutants Zombies e Dead Beard
 Fases novas `apoc_dia120` e `apoc_dia200`:
 - dia 120+: brute, rotten mutant, spitter, blister e zombie_player à noite (0,12/s, até 24, 8 por jogador);
 - dia 200+: mutantes grandes e Immortal (0,04/s, até 6, 2 por jogador). Teto de hostis 190.
+
+O Zombie Brute só nasce fora da horda desde o dia 21, o mesmo dia em que entra nela (`spawn.json`; o In Control nega
+enquanto o dia é menor que `maxdaycount`).
+
+### Armas dos infectados (`armas_dos_infectados.js`)
+
+Quem sai armado continua sendo decidido pelo Improved Mobs (metade dos infectados) e, nos prédios infestados, também pelo
+Lost Souls. O script troca só o que eles levam, na rua e nos prédios, conforme o dia. Em % dos armados:
+
+| Desde o dia | Na mão | Dano que a arma soma, em média |
+|---|---|---|
+| 0 | nada (o Undead Miner conserva a picareta) | — |
+| 2 | pá de madeira 25, pá de pedra 30, pé de cabra 30, machado de madeira 15 | 3,2 |
+| 10 | pá de pedra 20, pé de cabra 30, machado de madeira 15, machado de pedra 10, pá de ferro 15, picareta de ferro 10 | 4,2 |
+| 21 | pé de cabra 25, machado de pedra 15, pá de ferro 20, picareta de ferro 10, faca 15, machado de ferro 15 | 5,3 |
+| 42 | pé de cabra 15, pá de ferro 15, picareta de ferro 5, faca 25, machado de ferro 35, pá de diamante 5 | 5,8 |
+| 70 | pé de cabra 10, pá de ferro 15, faca 25, machado de ferro 35, pá de diamante 8, machado de diamante 7 | 6,1 |
+| 120 | pé de cabra 8, pá de ferro 10, faca 25, machado de ferro 30, pá de diamante 9, machado de diamante 14, pá de netherite 4 | 6,3 |
+| 200 | pé de cabra 5, pá de ferro 10, faca 20, machado de ferro 25, pá de diamante 10, machado de diamante 20, pá de netherite 5, machado de netherite 5 | 6,5 |
+
+Antes, o Improved Mobs somava uns 6 em todos os dias, com espadas de diamante e machados de netherite desde o dia 0. Arco,
+besta, tridente, dinamite e poções também saíram: o infectado só bate de perto. Na outra mão pode levar escudo; o balde de lava
+e o isqueiro saíram. A tabela fica no alto do script (`ARM_DIAS`).
+Não se troca o que o infectado recolheu do chão, o que leva um jogador transformado nem, desde o dia 2, a arma dos minibosses
+do Apotheosis.
+
+### Primeiro encontro (`primeiro_encontro.js`)
+
+Uma vez por jogador em cada mundo: o primeiro infectado que o persegue a até 7 blocos rosna, e por um segundo nenhum infectado
+o fere. Um golpe que chegue antes do rosnado não conta. Fica guardado em `apoc_primeiro` (persistentData do servidor).
 
 ## Tier do mundo (`tier_mundo.js`)
 

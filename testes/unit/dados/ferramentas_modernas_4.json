@@ -1,0 +1,23 @@
+{
+ "securitycraft:universal_block_remover": 0.51,
+ "securitycraft:universal_block_modifier": 0.42,
+ "mekanism:atomic_disassembler": 0.9,
+ "mekanism:meka_tool": 0.9,
+ "immersiveengineering:voltmeter": 0.31,
+ "tfmg:multimeter": 0.31,
+ "createbigcannons:block_armor_inspection_tool": 0.34,
+ "ae2:color_applicator": 0.42,
+ "ae2:color_applicator_colored": 0.42,
+ "immersiveengineering:maintenance_kit": 0.59,
+ "mekanism:network_reader": 0.31,
+ "ae2:network_tool": 0.34,
+ "mekanism:gauge_dropper": 0.26,
+ "immersiveengineering:survey_tools": 0.59,
+ "securitycraft:codebreaker": 0.31,
+ "securitycraft:codebreaker_decoding": 0.31,
+ "securitycraft:codebreaker_failure": 0.31,
+ "securitycraft:codebreaker_success": 0.31,
+ "immersiveengineering:skyhook": 0.51,
+ "sophisticatedstorage:paintbrush": 0.42,
+ "sophisticatedstorage:packing_tape": 0.19
+}

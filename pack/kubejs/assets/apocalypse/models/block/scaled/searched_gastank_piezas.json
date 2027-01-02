@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"apocalypse:block/searched/goma"},"transform":{"origin":"corner","translation":[0.2545,0.0,0.2545],"scale":[0.491,0.491,0.491]},"children":{"a":{"parent":"apocalypse:block/searched/gastank"}}}

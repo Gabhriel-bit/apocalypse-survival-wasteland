@@ -99,11 +99,11 @@
 	maxWaves = 5
 	#Zombies in each round at difficulty tier 1 (10 airdrop points).
 	#Range: 1 ~ 200
-	baseZombiesPerWave = 20
+	baseZombiesPerWave = 10
 	#Extra zombies added per difficulty tier.
 	#Example with defaults: tier 1 = 20, tier 2 = 30, tier 3 = 40.
 	#Range: 0 ~ 100
-	zombiesPerTierStep = 10
+	zombiesPerTierStep = 5
 	#Minutes allowed for each defense round before it times out.
 	#Range: 1 ~ 60
 	waveDurationMinutes = 3

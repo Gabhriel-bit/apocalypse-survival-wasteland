@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/old_tv3"},"transform":{"origin":"corner","translation":[0.19,0.0,0.2195],"scale":[0.62,0.565,0.561]},"children":{"a":{"parent":"doomsday_decoration:block/oldtv_3"}}}

@@ -4,7 +4,7 @@
 
 > **⚠️ Beta:** todas as versões da série 26.12.x são versões beta. Podem ter bugs e mudanças de balanceamento; faça backup dos seus mundos antes de atualizar.
 
-**Minecraft 1.20.1 · Forge 47.4.32 · 130 mods**
+**Minecraft 1.20.1 · Forge 47.4.32 · 132 mods**
 
 The world ended. The cities are ruins, the dead walk, and every seventh night they come for you in a horde that is bigger than the last one. Scavenge the wasteland, rebuild industry from scrap, climb from a rusty pistol to a .50 BMG rifle forged with Mekanism alloys, and find out what happened in Laboratory Zero.
 
@@ -13,9 +13,15 @@ Apocalypse Survival - Wasteland is a hard post-apocalyptic survival pack built a
 ## Highlights
 
 ### 📖 A campaign with an ending
-- **279 quests in 13 chapters**, all in English: from your first night to Create, steel and oil, war engineering, Mekanism and AE2.
+- **483 quests in 15 chapters**, in English, Spanish and Portuguese: from your first night to Create, steel and oil, war engineering, Mekanism and AE2.
 - Key machines and gun tiers need **Blueprints**, earned from quests or found in cleared buildings, airdrops and bosses.
 - The last two chapters are **Project Lazarus**: collect mutant samples, find Laboratory Zero by radio, kill **Patient Zero**, make the Definitive Cure and survive The Last Dawn. Then turn on New Game+ if you dare.
+
+### 🚌 A story in Harrow Basin
+- You arrive on the Route 9 bus, choose who you are among nine passengers (nine classes, with 15 extras to pick from) and wake up in **Larkin**, a city with named streets and furnished buildings.
+- **The Seventh Night:** ten acts and six decisions, alone or with your group, plus side quests. The survivors you save can move into your base.
+- The valley is hand-planned: towns, roads, a railway, a mine, a port, a prison and an airfield. People have routines and hide on horde nights.
+- A **field guide** and a **Field Tablet** show the basics and your next goal.
 
 ### 🧟 Zombies only, and they keep getting stronger
 - Only zombies and mutants spawn in the Overworld. No skeletons, creepers, spiders, phantoms or patrols. The Nether and the End keep their own mobs.
@@ -30,11 +36,16 @@ Apocalypse Survival - Wasteland is a hard post-apocalyptic survival pack built a
 - New threats join over time: zombie players and light mutations on day 21, rotten mutants and mutant zombies on day 42, mutant brutes, Immortal and Dead Beard on day 70.
 - At most 250 horde zombies alive at once per player. In a group each wave shrinks by 25% per nearby player, so teams get a bigger horde without it multiplying out of control.
 
+### 🩸 Infected with a body
+- Every common zombie has its own body, clothes and former job, and the special ones have new models and animations.
+- Hits land where you aim. Heads, arms and legs can come off: a headshot kills sooner, a missing leg slows them down, a missing forearm weakens their hits. Blood and limb loss can be turned off.
+- **Their hits can infect you.** You have 20 minutes, in four stages that show on your body. A Golden Apple, which looks like an injector here, cures it.
+
 ### 🛸 The Wither is now a war drone
 The **W.I.T.H.E.R. War Drone** is a flying boss with its own model, sounds, summoning ritual and loot. It explodes when it powers on and breaks blocks, so fight it away from your base.
 
 ### 🔫 TaCZ guns in 4 tiers, tied to industry
-Every gun comes from the Gun Smith Table, which itself needs Create brass, gears and a precision mechanism. 128 guns are split into tiers:
+Every gun comes from the Gun Smith Table, which itself needs Create brass, gears and a precision mechanism. 102 guns are split into tiers:
 
 | Tier | Guns | What you need |
 |---|---|---|
@@ -75,7 +86,10 @@ Progression goes Create → Create: The Factory Must Grow → Immersive Engineer
 - **Sophisticated Backpacks and Storage**, Lootr chests, Corpse graves, Inventory Sorter.
 - **Tree Harvester:** chopping one log with an axe fells the whole tree and replants the sapling. Sneak to cut a single log.
 - **FTB Ultimine:** up to 64 blocks, costs hunger.
-- **HUD:** Xaero's minimap at the top right, the current day below it, and a compact panel with the next horde, the current zombie bonus, the difficulty and the world tier.
+- **Search furniture, cars and bodies,** then take them apart for materials.
+- **HUD and backpack:** a beating heart, a canteen and a piece of meat, warnings only when something is wrong, and an inventory that looks like the backpack you wear.
+- **Maps you earn:** paper maps, a GPS and the **Tactical Terminal**, which you can craft for a minimap and a big map. The minimap is not free.
+- **Device belt:** radio, Geiger counter, clock, compass, flashlight and alert amulet.
 - **Player Statistics:** an inventory button that opens 74 values about combat, defense, body and progress.
 
 ## Difficulty curve
@@ -100,7 +114,17 @@ Values for a single player, applied to every zombie and mutant at the moment it 
 - **RAM:** allocate **8 GB** (6 GB minimum; 10 GB with the heavy shader plus extra entity packs; more than 12 GB does not help). The pack suggests 8 GB to the CurseForge app. In the CurseForge app: Settings → Minecraft → Java Settings → Allocated Memory.
 - The CurseForge app installs Forge 47.4.32 and Java automatically.
 - **Shader on by default:** Complementary Unbound with a "polluted sky" profile (dense, close fog, washed-out colors, dusty yellow sky, orange sunrise and sunset, soot-colored clouds, puddles in the rain). It needs a dedicated GPU (GTX 1060 / RX 580 or better for ~60 FPS at 10 chunks). On a weaker PC press **F7** and pick **MakeUp Ultra Fast** (light) or turn shaders off.
-- Everything the pack adds (quests, items, HUD and messages) is in English.
+- **Languages:** quests, items, screens and messages of the pack are in English, Spanish and Portuguese. Story characters speak in text.
+
+## Known issues
+- Give the game 8 GB. With 4 GB, switching languages with a world open can close it.
+- Opening and closing several worlds in a row fills up the memory. Restart the game after a few.
+- In some narrow streets of Larkin, part of the horde gets stuck on sandbags, cars or furniture, or spawns on a roof.
+- Infected lose their bonus for the day when you leave the world and come back.
+- The GPS, the Drone Navigator and the recon drone can be recharged with Mending.
+- An infested building may say someone woke up when nobody comes, and Caleb may show up on top of a wardrobe.
+- *The Last Trip* only exists in worlds where the port's river has room for it.
+- In worlds from older versions, half-built street ramps and roads stay that way.
 
 ## Changed keybinds
 Vanilla, TaCZ and the other mods had many key conflicts. The pack ships conflict-free **default** keys through Default Options. "Reset" in the Controls menu goes back to the pack default, and keys you already changed are kept on updates.
@@ -111,6 +135,8 @@ Vanilla, TaCZ and the other mods had many key conflicts. The pack ships conflict
 | Shader pack selection (Oculus) | **F7** |
 | Aircraft dismount / boost (Immersive Aircraft) | X / Caps Lock |
 | Car engine / horn / car menu (Ultimate Car Mod) | Alt+R / Alt+B / Alt+I |
+| Belt and flashlight / big map | N / M |
+| Statistics / class and attributes | Alt+L / Alt+K |
 | New waypoint / enlarge minimap (Xaero) | J / Ctrl+Z |
 | Curios / body health (LSO) / death history (Corpse) | Alt+G / Alt+H / Alt+U |
 | Backpack interaction / cannon pitch mode (CBC) | Alt+C / Alt+V |
@@ -221,11 +247,13 @@ All mods, resource packs and shaders are downloaded from CurseForge and belong t
 | [Mutant Monsters](https://www.curseforge.com/minecraft/mc-mods/mutant-monsters) | Fuzs | both |
 | [Mutants and Zombies](https://www.curseforge.com/minecraft/mc-mods/mutants-and-zombies) | MCModsPete | both |
 | [Nolando Apocalypse](https://www.curseforge.com/minecraft/mc-mods/nolando-apocalypse) | nolandooo | both |
+| [Not Enough Animations](https://www.curseforge.com/minecraft/mc-mods/not-enough-animations) | tr7zw | client |
 | [Oculus](https://www.curseforge.com/minecraft/mc-mods/oculus) | Asek3 | client |
 | [Packet Fixer](https://www.curseforge.com/minecraft/mc-mods/packet-fixer) | TonimatasDEV | both |
 | [Patchouli](https://www.curseforge.com/minecraft/mc-mods/patchouli) | Vazkii | both |
 | [Placebo](https://www.curseforge.com/minecraft/mc-mods/placebo) | Shadows_of_Fire | both |
 | [Platform](https://www.curseforge.com/minecraft/mc-mods/platform) | BlackGear | both |
+| [playerAnimator](https://www.curseforge.com/minecraft/mc-mods/playeranimator) | KosmX | both |
 | [Presence Footsteps (Forge)](https://www.curseforge.com/minecraft/mc-mods/presence-footsteps-forge) | Paint_Ninja | client |
 | [Puzzles Lib](https://www.curseforge.com/minecraft/mc-mods/puzzles-lib) | Fuzs | both |
 | [Rationcraft](https://www.curseforge.com/minecraft/mc-mods/rationcraft) | Squeekblach | both |
@@ -273,22 +301,24 @@ All mods, resource packs and shaders are downloaded from CurseForge and belong t
 
 > **⚠️ Beta:** todas as versões da série 26.12.x são versões beta. Podem ter bugs e mudanças de balanceamento; faça backup dos seus mundos antes de atualizar.
 
-**Minecraft 1.20.1 · Forge 47.4.32 · 130 mods**
+**Minecraft 1.20.1 · Forge 47.4.32 · 132 mods**
 
 O mundo acabou. As cidades estão em ruínas, os mortos andam, e a cada sete noites eles vêm atrás de você numa horda maior que a anterior. Saqueie o que sobrou, reconstrua a indústria a partir da sucata, saia de uma pistola enferrujada até um fuzil .50 BMG feito com ligas do Mekanism e descubra o que aconteceu no Laboratory Zero.
 
 Apocalypse Survival - Wasteland é um modpack de sobrevivência pós-apocalíptica difícil, construído em torno de uma pergunta: **quanto tempo você aguenta?** A dificuldade segue o dia do mundo: quanto mais você sobrevive, mais difícil fica.
 
-**O jogo está em inglês:** quests, itens, painel e mensagens do pack. Os nomes abaixo são os que aparecem no jogo.
+**O jogo está em inglês, espanhol e português:** missões, itens, telas e mensagens do pack. Os nomes abaixo são os do inglês.
 
 ## Destaques
-- **Campanha com final:** 279 quests em 13 capítulos, com Blueprints que liberam máquinas e armas. No fim, o Project Lazarus: amostras de mutantes, o Laboratory Zero, o chefe Patient Zero, a Definitive Cure e o New Game+.
+- **Uma história em Harrow Basin:** você chega no ônibus da Route 9, escolhe quem é entre nove passageiros e acorda em Larkin. *The Seventh Night* tem dez atos e seis decisões, sozinho ou em grupo, e quem você salva pode morar na sua base.
+- **Campanha com final:** 483 quests em 15 capítulos, com Blueprints que liberam máquinas e armas. No fim, o Project Lazarus: amostras de mutantes, o Laboratory Zero, o chefe Patient Zero, a Definitive Cure e o New Game+.
 - **Só zumbis e mutantes** no Overworld, nada de esqueletos, creepers, aranhas, phantoms ou patrulhas. Nether e End mantêm os mobs deles.
+- **Infectados com corpo próprio:** cada zumbi comum tem roupa e profissão, reage onde é atingido e pode perder cabeça, braços e pernas. O golpe deles pode infectar: são 20 minutos, em quatro fases, e a Maçã Dourada, que aqui parece um injetor, cura.
 - **Dificuldade progressiva:** a cada 10 dias os zumbis nascem com +10% de vida, +5% de dano e +0,5 de armadura até o dia 150, e depois sobem mais devagar até o teto no dia 400 (+250% / +125% / +12). Elites do Champions vão de 1% a 30%, em 5 tiers.
 - **Zonas de risco:** os primeiros 400 blocos em volta do centro do mapa são um abrigo; depois de 1.200 os zumbis ficam mais fortes, e depois de 2.500 é a zona vermelha.
 - **Hordas que crescem com os dias** (The Hordes): a cada 7 dias, à meia-noite, sem dormir. São 6 ondas, de 28 zumbis cada no dia 7 a 300 a partir do dia 371, e no máximo 250 vivos por jogador. Em grupo, cada onda encolhe 25% por jogador próximo.
 - **W.I.T.H.E.R. War Drone:** o Wither virou um drone de guerra voador, com modelo, sons, invocação e saque próprios.
-- **128 armas TaCZ em 4 tiers ligados à indústria:**
+- **102 armas TaCZ em 4 tiers ligados à indústria:**
   - T1: ferro e latão do Create.
   - T2: aço e mecanismos do TFMG.
   - T3: componentes e canos do Immersive Engineering.
@@ -300,7 +330,8 @@ Apocalypse Survival - Wasteland é um modpack de sobrevivência pós-apocalípti
 - **Carros, aviões e helicópteros:** carros do Ultimate Car Mod montados peça por peça na oficina, a gasolina e diesel do TFMG; aviões do Immersive Aircraft; helicópteros do Civilian Aviation, com peças que só saem de torres de rádio, airdrops, laboratórios e base militar.
 - **Mundo morto para explorar:** cidades em ruínas, prédios assombrados, torres de rádio, airdrops, estações do ano, tempestades e tornados, com texturas de cidade morta feitas para este pack.
 - **Sobrevivência:** temperatura, sede e dano por parte do corpo (Legendary Survival Overhaul), zumbis atraídos por barulho e luz, comida enlatada (Rationcraft), mochilas, Lootr, Corpse, Tree Harvester e FTB Ultimine (até 64 blocos).
-- **HUD:** minimapa do Xaero no canto superior direito, o dia logo abaixo e um painel compacto com a próxima horda, o bônus atual dos zumbis, a dificuldade e o tier do mundo.
+- **HUD e mapas:** coração que bate, cantil e pedaço de carne, com avisos só quando algo vai mal. O minimapa não vem de graça: mapas de papel, GPS e o Terminal tático, que se fabrica.
+- **Vasculhe móveis, carros e corpos,** e depois desmonte para tirar material.
 
 A tabela completa da curva de dificuldade está na seção em inglês acima.
 
@@ -309,11 +340,22 @@ A tabela completa da curva de dificuldade está na seção em inglês acima.
 - O app instala o Forge 47.4.32 e o Java sozinho.
 - **Shader ligado por padrão:** Complementary Unbound com perfil "céu poluído" (neblina densa e perto, cores lavadas, céu amarelado de poeira, amanhecer e entardecer laranja, nuvens cor de fuligem, poças na chuva). Pede placa de vídeo dedicada (GTX 1060 / RX 580 ou melhor para ~60 FPS com 10 chunks). Em PC fraco aperte **F7** e escolha o **MakeUp Ultra Fast** (leve) ou desligue os shaders.
 
+## Problemas conhecidos
+- Reserve 8 GB. Com 4 GB, trocar o idioma com um mundo aberto pode fechar o jogo.
+- Abrir e fechar vários mundos seguidos enche a memória. Reinicie o jogo depois de alguns.
+- Em algumas ruas estreitas de Larkin, parte da horda fica presa em sacos de areia, carros ou móveis, ou nasce num telhado.
+- Os infectados perdem o reforço do dia quando você sai do mundo e volta.
+- O GPS, o Navegador de drone e o drone de reconhecimento podem ser recarregados com Remendo.
+- Um prédio infestado pode avisar que alguém acordou sem que ninguém venha, e Caleb pode aparecer em cima de um armário.
+- *The Last Trip* só existe nos mundos em que o rio do porto tem espaço para ela.
+- Em mundos de versões antigas, rampas e estradas que ficaram pela metade continuam assim.
+
 ## Atalhos alterados
 As teclas padrão vêm sem conflito pelo Default Options. Quem já mudou uma tecla não perde a mudança nas atualizações.
 - Recarregar shaders: **F6**. Seleção de shaders: **F7**.
 - Desmontar aeronave: X. Boost: Caps Lock.
 - Carro: liga o motor Alt+R, buzina Alt+B, menu do carro Alt+I.
+- Cinto e lanterna: N. Mapa grande: M. Estatísticas: Alt+L. Classe e atributos: Alt+K.
 - Waypoint do Xaero: J. Ampliar minimapa: Ctrl+Z.
 - Curios: Alt+G. Saúde do corpo (LSO): Alt+H. Histórico de mortes: Alt+U.
 - Interação da mochila: Alt+C. Modo da carreta (CBC): Alt+V.

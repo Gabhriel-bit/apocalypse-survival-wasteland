@@ -1,0 +1,472 @@
+{
+  "__comment": [
+    "Mobs will be able to equip items declared here",
+    "The first number is the weight while the second number is the quality",
+    "Weight is the weight of an item. Higher weight means that the item is more likely to get choosen",
+    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty"
+  ],
+  "MAINHAND": {
+    "immersiveengineering:axe_steel": [
+      40312,
+      12.4249
+    ],
+    "immersiveengineering:sword_steel": [
+      53492,
+      13.8142
+    ],
+    "kubejs:crowbar": [
+      7027,
+      0.026599998
+    ],
+    "minecraft:bow": [
+      10218,
+      6.6281
+    ],
+    "minecraft:crossbow": [
+      5019,
+      3.826627
+    ],
+    "minecraft:diamond_axe": [
+      8939,
+      10.124
+    ],
+    "minecraft:diamond_sword": [
+      4550,
+      4.889481
+    ],
+    "minecraft:enchanted_book": [
+      5693,
+      1.8573177
+    ],
+    "minecraft:iron_axe": [
+      59428,
+      6.0136604
+    ],
+    "minecraft:iron_sword": [
+      27263,
+      0.1909
+    ],
+    "minecraft:lingering_potion{Potion:\"minecraft:harming\"}": [
+      5793,
+      1.7269388
+    ],
+    "minecraft:netherite_axe": [
+      7317,
+      42.3924
+    ],
+    "minecraft:netherite_sword": [
+      3816,
+      20.8658
+    ],
+    "minecraft:snowball": [
+      6743,
+      0.46844563
+    ],
+    "minecraft:splash_potion{Potion:\"minecraft:harming\"}": [
+      5793,
+      1.7269388
+    ],
+    "minecraft:stone_axe": [
+      27722,
+      0.145
+    ],
+    "minecraft:stone_sword": [
+      21069,
+      0.081
+    ],
+    "minecraft:tnt": [
+      5593,
+      1.9881918
+    ],
+    "minecraft:trident": [
+      4793,
+      4.357304
+    ],
+    "minecraft:wooden_axe": [
+      42592,
+      0.1166
+    ],
+    "minecraft:wooden_sword": [
+      28810,
+      0.0362
+    ]
+  },
+  "OFFHAND": {
+    "mekanismtools:bronze_shield": [
+      2829,
+      1.7998894
+    ],
+    "mekanismtools:lapis_lazuli_shield": [
+      3187,
+      1.3361759
+    ],
+    "mekanismtools:osmium_shield": [
+      2291,
+      3.2997048
+    ],
+    "mekanismtools:refined_glowstone_shield": [
+      2873,
+      1.7425579
+    ],
+    "mekanismtools:refined_obsidian_shield": [
+      275,
+      7.75518
+    ],
+    "mekanismtools:steel_shield": [
+      2739,
+      1.9174588
+    ],
+    "minecraft:ender_pearl": [
+      3285,
+      1.2102311
+    ],
+    "minecraft:flint_and_steel": [
+      3257,
+      1.2461817
+    ],
+    "minecraft:lava_bucket": [
+      2885,
+      1.7269388
+    ],
+    "minecraft:shield": [
+      2963,
+      1.6255897
+    ]
+  },
+  "FEET": {
+    "create:cardboard_boots": [
+      4806,
+      0.021699999
+    ],
+    "create:copper_diving_boots": [
+      4449,
+      0.5113901
+    ],
+    "immersiveengineering:armor_faraday_boots": [
+      4820,
+      0.020299999
+    ],
+    "immersiveengineering:armor_steel_boots": [
+      3670,
+      1.5361866
+    ],
+    "legendarysurvivaloverhaul:desert_boots": [
+      4789,
+      0.0234
+    ],
+    "legendarysurvivaloverhaul:snow_boots": [
+      4799,
+      0.0224
+    ],
+    "mekanism:free_runners": [
+      4393,
+      0.59678036
+    ],
+    "mekanism:free_runners_armored": [
+      4357,
+      0.64716274
+    ],
+    "mekanism:hazmat_boots": [
+      4393,
+      0.59678036
+    ],
+    "mekanismtools:bronze_boots": [
+      3551,
+      1.6905221
+    ],
+    "mekanismtools:lapis_lazuli_boots": [
+      4469,
+      0.47611615
+    ],
+    "mekanismtools:refined_glowstone_boots": [
+      3204,
+      2.1445646
+    ],
+    "mekanismtools:steel_boots": [
+      3199,
+      2.1511495
+    ],
+    "minecraft:chainmail_boots": [
+      4431,
+      0.540316
+    ],
+    "minecraft:diamond_boots": [
+      3515,
+      1.7373508
+    ],
+    "minecraft:golden_boots": [
+      4497,
+      0.4136078
+    ],
+    "minecraft:iron_boots": [
+      16711,
+      21.3433457
+    ],
+    "minecraft:leather_boots": [
+      4779,
+      0.0244
+    ],
+    "mutantmonsters:mutant_skeleton_boots": [
+      4078,
+      1.0114565
+    ],
+    "tfmg:steel_boots": [
+      3024,
+      2.3823528
+    ],
+    "voidlessframework:brass_armor_armor_boots": [
+      4324,
+      0.69190335
+    ]
+  },
+  "LEGS": {
+    "create:cardboard_leggings": [
+      4806,
+      0.021699999
+    ],
+    "immersiveengineering:armor_faraday_leggings": [
+      4820,
+      0.020299999
+    ],
+    "immersiveengineering:armor_steel_leggings": [
+      3670,
+      1.5361866
+    ],
+    "legendarysurvivaloverhaul:desert_leggings": [
+      4788,
+      0.0235
+    ],
+    "legendarysurvivaloverhaul:snow_leggings": [
+      4798,
+      0.022499999
+    ],
+    "mekanism:hazmat_pants": [
+      4393,
+      0.59678036
+    ],
+    "mekanismtools:bronze_leggings": [
+      3551,
+      1.6905221
+    ],
+    "mekanismtools:lapis_lazuli_leggings": [
+      4469,
+      0.47611615
+    ],
+    "mekanismtools:refined_glowstone_leggings": [
+      3204,
+      2.1445646
+    ],
+    "mekanismtools:steel_leggings": [
+      3199,
+      2.1511495
+    ],
+    "minecraft:chainmail_leggings": [
+      4431,
+      0.540316
+    ],
+    "minecraft:diamond_leggings": [
+      3515,
+      1.7373508
+    ],
+    "minecraft:golden_leggings": [
+      4497,
+      0.4136078
+    ],
+    "minecraft:iron_leggings": [
+      13323,
+      19.440278
+    ],
+    "minecraft:leather_leggings": [
+      4779,
+      0.0244
+    ],
+    "mutantmonsters:mutant_skeleton_leggings": [
+      4078,
+      1.0114565
+    ],
+    "tfmg:steel_leggings": [
+      3024,
+      2.3823528
+    ],
+    "voidlessframework:brass_armor_armor_leggings": [
+      4324,
+      0.69190335
+    ]
+  },
+  "CHEST": {
+    "create:cardboard_chestplate": [
+      4806,
+      0.021699999
+    ],
+    "create:copper_backtank": [
+      4449,
+      0.5113901
+    ],
+    "immersiveengineering:armor_faraday_chestplate": [
+      4820,
+      0.020299999
+    ],
+    "immersiveengineering:armor_steel_chestplate": [
+      3670,
+      1.5361866
+    ],
+    "legendarysurvivaloverhaul:desert_chestplate": [
+      4788,
+      0.0235
+    ],
+    "legendarysurvivaloverhaul:snow_chestplate": [
+      4798,
+      0.022499999
+    ],
+    "mekanism:hazmat_gown": [
+      4393,
+      0.59678036
+    ],
+    "mekanism:jetpack": [
+      4393,
+      0.59678036
+    ],
+    "mekanism:jetpack_armored": [
+      4159,
+      0.9074007
+    ],
+    "mekanism:scuba_tank": [
+      4393,
+      0.59678036
+    ],
+    "mekanismtools:bronze_chestplate": [
+      3551,
+      1.6905221
+    ],
+    "mekanismtools:lapis_lazuli_chestplate": [
+      4469,
+      0.47611615
+    ],
+    "mekanismtools:refined_glowstone_chestplate": [
+      3204,
+      2.1445646
+    ],
+    "mekanismtools:steel_chestplate": [
+      3199,
+      2.1511495
+    ],
+    "minecraft:chainmail_chestplate": [
+      4431,
+      0.540316
+    ],
+    "minecraft:diamond_chestplate": [
+      3515,
+      1.7373508
+    ],
+    "minecraft:golden_chestplate": [
+      4497,
+      0.4136078
+    ],
+    "minecraft:iron_chestplate": [
+      16711,
+      21.3433457
+    ],
+    "minecraft:leather_chestplate": [
+      4779,
+      0.0244
+    ],
+    "mutantmonsters:mutant_skeleton_chestplate": [
+      4078,
+      1.0114565
+    ],
+    "tfmg:steel_chestplate": [
+      3024,
+      2.3823528
+    ],
+    "voidlessframework:brass_armor_armor_chestplate": [
+      4324,
+      0.69190335
+    ]
+  },
+  "HEAD": {
+    "create:cardboard_helmet": [
+      4806,
+      0.021699999
+    ],
+    "create:copper_diving_helmet": [
+      4449,
+      0.5113901
+    ],
+    "immersiveengineering:armor_faraday_helmet": [
+      4820,
+      0.020299999
+    ],
+    "immersiveengineering:armor_steel_helmet": [
+      3670,
+      1.5361866
+    ],
+    "legendarysurvivaloverhaul:desert_helmet": [
+      4788,
+      0.0235
+    ],
+    "legendarysurvivaloverhaul:snow_helmet": [
+      4798,
+      0.022499999
+    ],
+    "mekanism:hazmat_mask": [
+      4393,
+      0.59678036
+    ],
+    "mekanism:scuba_mask": [
+      4393,
+      0.59678036
+    ],
+    "mekanismtools:bronze_helmet": [
+      3551,
+      1.6905221
+    ],
+    "mekanismtools:lapis_lazuli_helmet": [
+      4469,
+      0.47611615
+    ],
+    "mekanismtools:refined_glowstone_helmet": [
+      3204,
+      2.1445646
+    ],
+    "mekanismtools:steel_helmet": [
+      3199,
+      2.1511495
+    ],
+    "minecraft:chainmail_helmet": [
+      4431,
+      0.540316
+    ],
+    "minecraft:diamond_helmet": [
+      3515,
+      1.7373508
+    ],
+    "minecraft:golden_helmet": [
+      4497,
+      0.4136078
+    ],
+    "minecraft:iron_helmet": [
+      16711,
+      21.3433457
+    ],
+    "minecraft:leather_helmet": [
+      4779,
+      0.0244
+    ],
+    "minecraft:turtle_helmet": [
+      4127,
+      0.948558
+    ],
+    "securitycraft:incognito_mask": [
+      4393,
+      0.59678036
+    ],
+    "tfmg:steel_helmet": [
+      3024,
+      2.3823528
+    ],
+    "voidlessframework:brass_armor_armor_helmet": [
+      4324,
+      0.69190335
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "item.kubejs.duct_tape": "Cinta adhesiva",
+ "item.kubejs.hand_extinguisher": "Matafuego",
+ "item.kubejs.watering_can": "Regadera",
+ "apocalypse_tools.duct_tape.tip": "Mantiene unido el fin del mundo.",
+ "apocalypse_tools.duct_tape.use": "Repara la herramienta de la otra mano, hasta tres veces cada una.",
+ "apocalypse_tools.hand_extinguisher.tip": "La última revisión fue antes de todo esto.",
+ "apocalypse_tools.hand_extinguisher.use": "Apaga el fuego y frena a los muertos. Mantené apretado para rociar.",
+ "apocalypse_tools.watering_can.tip": "Todavía guarda agua. Casi toda.",
+ "apocalypse_tools.watering_can.use": "Se llena en el agua. Riega 3x3 de tierra labrada.",
+ "apocalypse_tools.tape.empty": "Sostén lo que quieres arreglar en la otra mano.",
+ "apocalypse_tools.tape.useless": "La cinta no arregla eso.",
+ "apocalypse_tools.tape.whole": "No está roto.",
+ "apocalypse_tools.tape.limit": "Ya tiene demasiada cinta. Necesita un taller.",
+ "apocalypse_tools.extinguisher.empty": "Vacío. Se recarga con cuatro polvos de hueso.",
+ "apocalypse_tools.can.empty": "Vacía. Llénala con agua.",
+ "apocalypse_tools.can.rusted": "El fondo se pudrió de óxido.",
+ "subtitles.apocalypse_tools.tape": "Cinta que se corta",
+ "subtitles.apocalypse_tools.extinguisher": "Matafuego",
+ "subtitles.apocalypse_tools.watering_can": "Agua que cae"
+}

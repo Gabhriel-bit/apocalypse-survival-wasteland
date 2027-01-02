@@ -1,0 +1,1989 @@
+{
+ "fuentes": [
+  "medido en un servidor de prueba con wiki/extraer/volcar_atributos.js",
+  "pack/config/Mekanism/tools.toml"
+ ],
+ "version": "26.12.8.0",
+ "huella": "fa9f9fbe1ed8",
+ "mobs": {
+  "hordes:drowned_player": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "hordes:zombie_player": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "minecraft:drowned": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "minecraft:husk": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "minecraft:wither": {
+   "vida": 300,
+   "dano": 2,
+   "armadura": 4,
+   "velocidad": 0.6,
+   "vista": 40,
+   "empuje": 0
+  },
+  "minecraft:zoglin": {
+   "vida": 40,
+   "dano": 6,
+   "armadura": 0,
+   "velocidad": 0.3,
+   "vista": 16,
+   "empuje": 0.6
+  },
+  "minecraft:zombie": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "minecraft:zombie_horse": {
+   "vida": 15,
+   "dano": 3,
+   "armadura": 0,
+   "velocidad": 0.2,
+   "vista": 35,
+   "empuje": 0
+  },
+  "minecraft:zombie_villager": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "minecraft:zombified_piglin": {
+   "vida": 20,
+   "dano": 5,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "mutantmonsters:mutant_zombie": {
+   "vida": 150,
+   "dano": 12,
+   "armadura": 0,
+   "velocidad": 0.26,
+   "vista": 35,
+   "empuje": 1
+  },
+  "mutantszombies:blister_zombie": {
+   "vida": 24,
+   "dano": 5,
+   "armadura": 0.6,
+   "velocidad": 0.28,
+   "vista": 30,
+   "empuje": 0.1
+  },
+  "mutantszombies:crawler": {
+   "vida": 6,
+   "dano": 3,
+   "armadura": 0,
+   "velocidad": 0.3,
+   "vista": 35,
+   "empuje": 0
+  },
+  "mutantszombies:mutant_brute": {
+   "vida": 120,
+   "dano": 18,
+   "armadura": 18,
+   "velocidad": 0.2,
+   "vista": 25,
+   "empuje": 1
+  },
+  "mutantszombies:mutant_zombie": {
+   "vida": 24,
+   "dano": 5,
+   "armadura": 0.6,
+   "velocidad": 0.28,
+   "vista": 30,
+   "empuje": 0.1
+  },
+  "mutantszombies:rotten_mutant": {
+   "vida": 30,
+   "dano": 9,
+   "armadura": 0.6,
+   "velocidad": 0.18,
+   "vista": 30,
+   "empuje": 0.1
+  },
+  "mutantszombies:spitter": {
+   "vida": 75,
+   "dano": 4,
+   "armadura": 5,
+   "velocidad": 0.2,
+   "vista": 25,
+   "empuje": 1
+  },
+  "mutantszombies:split_head_zombie": {
+   "vida": 24,
+   "dano": 6,
+   "armadura": 0.5,
+   "velocidad": 0.2,
+   "vista": 30,
+   "empuje": 0.1
+  },
+  "mutantszombies:zombie_brute": {
+   "vida": 100,
+   "dano": 16,
+   "armadura": 16,
+   "velocidad": 0.21,
+   "vista": 25,
+   "empuje": 1
+  },
+  "rottencreatures:burned": {
+   "vida": 22,
+   "dano": 4,
+   "armadura": 4,
+   "velocidad": 0.2,
+   "vista": 35,
+   "empuje": 0
+  },
+  "rottencreatures:dead_beard": {
+   "vida": 70,
+   "dano": 5,
+   "armadura": 2,
+   "velocidad": 0.275,
+   "vista": 35,
+   "empuje": 1
+  },
+  "rottencreatures:frostbitten": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.2,
+   "vista": 35,
+   "empuje": 0
+  },
+  "rottencreatures:immortal": {
+   "vida": 25,
+   "dano": 10,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 50,
+   "empuje": 0
+  },
+  "rottencreatures:mummy": {
+   "vida": 26,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.18,
+   "vista": 35,
+   "empuje": 0
+  },
+  "rottencreatures:swampy": {
+   "vida": 16,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "rottencreatures:undead_miner": {
+   "vida": 24,
+   "dano": 4,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 35,
+   "empuje": 0
+  },
+  "rottencreatures:zap": {
+   "vida": 22,
+   "dano": 3,
+   "armadura": 2,
+   "velocidad": 0.23,
+   "vista": 50,
+   "empuje": 0
+  },
+  "rottencreatures:zombie_lackey": {
+   "vida": 20,
+   "dano": 3,
+   "armadura": 0,
+   "velocidad": 0.22,
+   "vista": 35,
+   "empuje": 0
+  }
+ },
+ "items": {
+  "ae2:certus_quartz_axe": {
+   "dano": 9,
+   "golpes_por_segundo": 0.9,
+   "durabilidad": 250
+  },
+  "ae2:certus_quartz_pickaxe": {
+   "dano": 4,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 250
+  },
+  "ae2:certus_quartz_shovel": {
+   "dano": 4.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 250
+  },
+  "ae2:certus_quartz_sword": {
+   "dano": 6,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 250
+  },
+  "ae2:fluix_axe": {
+   "dano": 9.4,
+   "golpes_por_segundo": 0.9,
+   "durabilidad": 750
+  },
+  "ae2:fluix_hoe": {
+   "dano": 1.4,
+   "golpes_por_segundo": 3,
+   "durabilidad": 750
+  },
+  "ae2:fluix_pickaxe": {
+   "dano": 4.4,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 750
+  },
+  "ae2:fluix_shovel": {
+   "dano": 4.9,
+   "golpes_por_segundo": 1,
+   "durabilidad": 750
+  },
+  "ae2:fluix_sword": {
+   "dano": 6.4,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 750
+  },
+  "ae2:nether_quartz_axe": {
+   "dano": 9,
+   "golpes_por_segundo": 0.9,
+   "durabilidad": 250
+  },
+  "ae2:nether_quartz_pickaxe": {
+   "dano": 4,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 250
+  },
+  "ae2:nether_quartz_shovel": {
+   "dano": 4.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 250
+  },
+  "ae2:nether_quartz_sword": {
+   "dano": 6,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 250
+  },
+  "create:bar_of_chocolate": {
+   "hambre": 6,
+   "saturacion": 0.3
+  },
+  "create:builders_tea": {
+   "hambre": 1,
+   "saturacion": 0.6
+  },
+  "create:cardboard_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 52
+  },
+  "create:cardboard_chestplate": {
+   "parte": "pecho",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 64
+  },
+  "create:cardboard_helmet": {
+   "parte": "cabeza",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 44
+  },
+  "create:cardboard_leggings": {
+   "parte": "piernas",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 60
+  },
+  "create:cardboard_sword": {
+   "dano": 6,
+   "golpes_por_segundo": 5
+  },
+  "create:chocolate_glazed_berries": {
+   "hambre": 7,
+   "saturacion": 0.8
+  },
+  "create:copper_backtank": {
+   "parte": "pecho",
+   "armadura": 4,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 112
+  },
+  "create:copper_diving_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 91
+  },
+  "create:copper_diving_helmet": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 77
+  },
+  "create:honeyed_apple": {
+   "hambre": 8,
+   "saturacion": 0.8
+  },
+  "create:netherite_backtank": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 592
+  },
+  "create:netherite_diving_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 481
+  },
+  "create:netherite_diving_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 407
+  },
+  "create:sweet_roll": {
+   "hambre": 6,
+   "saturacion": 0.8
+  },
+  "createbigcannons:ram_rod": {
+   "dano": 4,
+   "golpes_por_segundo": 0.5
+  },
+  "createbigcannons:worm": {
+   "dano": 3.5,
+   "golpes_por_segundo": 1
+  },
+  "immersiveengineering:armor_faraday_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 13
+  },
+  "immersiveengineering:armor_faraday_chestplate": {
+   "parte": "pecho",
+   "armadura": 3,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 16
+  },
+  "immersiveengineering:armor_faraday_helmet": {
+   "parte": "cabeza",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 11
+  },
+  "immersiveengineering:armor_faraday_leggings": {
+   "parte": "piernas",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 15
+  },
+  "immersiveengineering:armor_steel_boots": {
+   "parte": "pies",
+   "armadura": 2,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 273
+  },
+  "immersiveengineering:armor_steel_chestplate": {
+   "parte": "pecho",
+   "armadura": 7,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 336
+  },
+  "immersiveengineering:armor_steel_helmet": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 231
+  },
+  "immersiveengineering:armor_steel_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 315
+  },
+  "immersiveengineering:axe_steel": {
+   "dano": 9.5,
+   "golpes_por_segundo": 0.9,
+   "durabilidad": 641
+  },
+  "immersiveengineering:pickaxe_steel": {
+   "dano": 5,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 641
+  },
+  "immersiveengineering:shield": {
+   "escudo": true,
+   "durabilidad": 1024
+  },
+  "immersiveengineering:shovel_steel": {
+   "dano": 5.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 641
+  },
+  "immersiveengineering:sword_steel": {
+   "dano": 7,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 641
+  },
+  "kubejs:crowbar": {
+   "dano": 5,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 131
+  },
+  "legendarysurvivaloverhaul:desert_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 74
+  },
+  "legendarysurvivaloverhaul:desert_chestplate": {
+   "parte": "pecho",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 92
+  },
+  "legendarysurvivaloverhaul:desert_helmet": {
+   "parte": "cabeza",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 63
+  },
+  "legendarysurvivaloverhaul:desert_leggings": {
+   "parte": "piernas",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 86
+  },
+  "legendarysurvivaloverhaul:snow_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 74
+  },
+  "legendarysurvivaloverhaul:snow_chestplate": {
+   "parte": "pecho",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 92
+  },
+  "legendarysurvivaloverhaul:snow_helmet": {
+   "parte": "cabeza",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 63
+  },
+  "legendarysurvivaloverhaul:snow_leggings": {
+   "parte": "piernas",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 86
+  },
+  "mekanism:atomic_disassembler": {
+   "dano": 5,
+   "golpes_por_segundo": 1.6
+  },
+  "mekanism:free_runners_armored": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 2,
+   "empuje": 0
+  },
+  "mekanism:jetpack_armored": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 2,
+   "empuje": 0
+  },
+  "mekanism:meka_tool": {
+   "dano": 5,
+   "golpes_por_segundo": 1.6
+  },
+  "mekanism:mekasuit_bodyarmor": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 3,
+   "empuje": 0.1
+  },
+  "mekanism:mekasuit_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.1
+  },
+  "mekanism:mekasuit_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.1
+  },
+  "mekanism:mekasuit_pants": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 3,
+   "empuje": 0.1
+  },
+  "mekanismtools:bronze_axe": {
+   "dano": 10,
+   "golpes_por_segundo": 1,
+   "durabilidad": 375
+  },
+  "mekanismtools:bronze_boots": {
+   "parte": "pies",
+   "armadura": 2,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 234
+  },
+  "mekanismtools:bronze_chestplate": {
+   "parte": "pecho",
+   "armadura": 7,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 288
+  },
+  "mekanismtools:bronze_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 198
+  },
+  "mekanismtools:bronze_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 1,
+   "empuje": 0,
+   "durabilidad": 270
+  },
+  "mekanismtools:bronze_paxel": {
+   "dano": 11,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 750
+  },
+  "mekanismtools:bronze_pickaxe": {
+   "dano": 4,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 375
+  },
+  "mekanismtools:bronze_shield": {
+   "escudo": true,
+   "durabilidad": 403
+  },
+  "mekanismtools:bronze_shovel": {
+   "dano": 4.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 375
+  },
+  "mekanismtools:bronze_sword": {
+   "dano": 6,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 375
+  },
+  "mekanismtools:diamond_paxel": {
+   "dano": 8,
+   "golpes_por_segundo": 1,
+   "durabilidad": 3122
+  },
+  "mekanismtools:gold_paxel": {
+   "dano": 8,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 64
+  },
+  "mekanismtools:iron_paxel": {
+   "dano": 8,
+   "golpes_por_segundo": 0.9,
+   "durabilidad": 500
+  },
+  "mekanismtools:lapis_lazuli_axe": {
+   "dano": 6,
+   "golpes_por_segundo": 1.1,
+   "durabilidad": 128
+  },
+  "mekanismtools:lapis_lazuli_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 130
+  },
+  "mekanismtools:lapis_lazuli_chestplate": {
+   "parte": "pecho",
+   "armadura": 4,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 160
+  },
+  "mekanismtools:lapis_lazuli_helmet": {
+   "parte": "cabeza",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 110
+  },
+  "mekanismtools:lapis_lazuli_leggings": {
+   "parte": "piernas",
+   "armadura": 3,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 150
+  },
+  "mekanismtools:lapis_lazuli_paxel": {
+   "dano": 7,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 256
+  },
+  "mekanismtools:lapis_lazuli_pickaxe": {
+   "dano": 3,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 128
+  },
+  "mekanismtools:lapis_lazuli_shield": {
+   "escudo": true,
+   "durabilidad": 224
+  },
+  "mekanismtools:lapis_lazuli_shovel": {
+   "dano": 3.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 128
+  },
+  "mekanismtools:lapis_lazuli_sword": {
+   "dano": 5,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 128
+  },
+  "mekanismtools:netherite_paxel": {
+   "dano": 9,
+   "golpes_por_segundo": 1,
+   "durabilidad": 4062
+  },
+  "mekanismtools:osmium_axe": {
+   "dano": 13,
+   "golpes_por_segundo": 0.7,
+   "durabilidad": 1024
+  },
+  "mekanismtools:osmium_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 390
+  },
+  "mekanismtools:osmium_chestplate": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 480
+  },
+  "mekanismtools:osmium_helmet": {
+   "parte": "cabeza",
+   "armadura": 4,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 330
+  },
+  "mekanismtools:osmium_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 450
+  },
+  "mekanismtools:osmium_paxel": {
+   "dano": 14,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 2048
+  },
+  "mekanismtools:osmium_pickaxe": {
+   "dano": 6,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 1024
+  },
+  "mekanismtools:osmium_shield": {
+   "escudo": true,
+   "durabilidad": 672
+  },
+  "mekanismtools:osmium_shovel": {
+   "dano": 6.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 1024
+  },
+  "mekanismtools:osmium_sword": {
+   "dano": 8,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 1024
+  },
+  "mekanismtools:refined_glowstone_axe": {
+   "dano": 9,
+   "golpes_por_segundo": 1.1,
+   "durabilidad": 384
+  },
+  "mekanismtools:refined_glowstone_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 221
+  },
+  "mekanismtools:refined_glowstone_chestplate": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 272
+  },
+  "mekanismtools:refined_glowstone_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 187
+  },
+  "mekanismtools:refined_glowstone_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 255
+  },
+  "mekanismtools:refined_glowstone_paxel": {
+   "dano": 10,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 768
+  },
+  "mekanismtools:refined_glowstone_pickaxe": {
+   "dano": 4,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 384
+  },
+  "mekanismtools:refined_glowstone_shield": {
+   "escudo": true,
+   "durabilidad": 381
+  },
+  "mekanismtools:refined_glowstone_shovel": {
+   "dano": 4.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 384
+  },
+  "mekanismtools:refined_glowstone_sword": {
+   "dano": 6,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 384
+  },
+  "mekanismtools:refined_obsidian_axe": {
+   "dano": 16,
+   "golpes_por_segundo": 1.1,
+   "durabilidad": 4096
+  },
+  "mekanismtools:refined_obsidian_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.2,
+   "durabilidad": 975
+  },
+  "mekanismtools:refined_obsidian_chestplate": {
+   "parte": "pecho",
+   "armadura": 9,
+   "dureza": 3,
+   "empuje": 0.2,
+   "durabilidad": 1200
+  },
+  "mekanismtools:refined_obsidian_helmet": {
+   "parte": "cabeza",
+   "armadura": 4,
+   "dureza": 3,
+   "empuje": 0.2,
+   "durabilidad": 825
+  },
+  "mekanismtools:refined_obsidian_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 3,
+   "empuje": 0.2,
+   "durabilidad": 1125
+  },
+  "mekanismtools:refined_obsidian_paxel": {
+   "dano": 17,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 8192
+  },
+  "mekanismtools:refined_obsidian_pickaxe": {
+   "dano": 10,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 4096
+  },
+  "mekanismtools:refined_obsidian_shield": {
+   "escudo": true,
+   "durabilidad": 1680
+  },
+  "mekanismtools:refined_obsidian_shovel": {
+   "dano": 10.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 4096
+  },
+  "mekanismtools:refined_obsidian_sword": {
+   "dano": 12,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 4096
+  },
+  "mekanismtools:steel_axe": {
+   "dano": 11,
+   "golpes_por_segundo": 1,
+   "durabilidad": 500
+  },
+  "mekanismtools:steel_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 260
+  },
+  "mekanismtools:steel_chestplate": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 320
+  },
+  "mekanismtools:steel_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 220
+  },
+  "mekanismtools:steel_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 300
+  },
+  "mekanismtools:steel_paxel": {
+   "dano": 12,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 1000
+  },
+  "mekanismtools:steel_pickaxe": {
+   "dano": 5,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 500
+  },
+  "mekanismtools:steel_shield": {
+   "escudo": true,
+   "durabilidad": 448
+  },
+  "mekanismtools:steel_shovel": {
+   "dano": 5.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 500
+  },
+  "mekanismtools:steel_sword": {
+   "dano": 7,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 500
+  },
+  "mekanismtools:stone_paxel": {
+   "dano": 8,
+   "golpes_por_segundo": 0.8,
+   "durabilidad": 262
+  },
+  "mekanismtools:wood_paxel": {
+   "dano": 8,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 118
+  },
+  "minecraft:apple": {
+   "hambre": 4,
+   "saturacion": 0.3
+  },
+  "minecraft:baked_potato": {
+   "hambre": 5,
+   "saturacion": 0.6
+  },
+  "minecraft:beef": {
+   "hambre": 3,
+   "saturacion": 0.3
+  },
+  "minecraft:beetroot": {
+   "hambre": 1,
+   "saturacion": 0.6
+  },
+  "minecraft:beetroot_soup": {
+   "hambre": 6,
+   "saturacion": 0.6
+  },
+  "minecraft:bread": {
+   "hambre": 5,
+   "saturacion": 0.6
+  },
+  "minecraft:carrot": {
+   "hambre": 3,
+   "saturacion": 0.6
+  },
+  "minecraft:chainmail_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 195
+  },
+  "minecraft:chainmail_chestplate": {
+   "parte": "pecho",
+   "armadura": 5,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 240
+  },
+  "minecraft:chainmail_helmet": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 165
+  },
+  "minecraft:chainmail_leggings": {
+   "parte": "piernas",
+   "armadura": 4,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 225
+  },
+  "minecraft:chicken": {
+   "hambre": 2,
+   "saturacion": 0.3
+  },
+  "minecraft:chorus_fruit": {
+   "hambre": 4,
+   "saturacion": 0.3
+  },
+  "minecraft:cod": {
+   "hambre": 2,
+   "saturacion": 0.1
+  },
+  "minecraft:cooked_beef": {
+   "hambre": 8,
+   "saturacion": 0.8
+  },
+  "minecraft:cooked_chicken": {
+   "hambre": 6,
+   "saturacion": 0.6
+  },
+  "minecraft:cooked_cod": {
+   "hambre": 5,
+   "saturacion": 0.6
+  },
+  "minecraft:cooked_mutton": {
+   "hambre": 6,
+   "saturacion": 0.8
+  },
+  "minecraft:cooked_porkchop": {
+   "hambre": 8,
+   "saturacion": 0.8
+  },
+  "minecraft:cooked_rabbit": {
+   "hambre": 5,
+   "saturacion": 0.6
+  },
+  "minecraft:cooked_salmon": {
+   "hambre": 6,
+   "saturacion": 0.8
+  },
+  "minecraft:cookie": {
+   "hambre": 2,
+   "saturacion": 0.1
+  },
+  "minecraft:diamond_axe": {
+   "dano": 9,
+   "golpes_por_segundo": 1,
+   "durabilidad": 1561
+  },
+  "minecraft:diamond_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 429
+  },
+  "minecraft:diamond_chestplate": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 528
+  },
+  "minecraft:diamond_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 363
+  },
+  "minecraft:diamond_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 2,
+   "empuje": 0,
+   "durabilidad": 495
+  },
+  "minecraft:diamond_pickaxe": {
+   "dano": 5,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 1561
+  },
+  "minecraft:diamond_shovel": {
+   "dano": 5.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 1561
+  },
+  "minecraft:diamond_sword": {
+   "dano": 7,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 1561
+  },
+  "minecraft:dried_kelp": {
+   "hambre": 1,
+   "saturacion": 0.3
+  },
+  "minecraft:enchanted_golden_apple": {
+   "hambre": 4,
+   "saturacion": 1.2
+  },
+  "minecraft:glow_berries": {
+   "hambre": 2,
+   "saturacion": 0.1
+  },
+  "minecraft:golden_apple": {
+   "hambre": 4,
+   "saturacion": 1.2
+  },
+  "minecraft:golden_axe": {
+   "dano": 7,
+   "golpes_por_segundo": 1,
+   "durabilidad": 32
+  },
+  "minecraft:golden_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 91
+  },
+  "minecraft:golden_carrot": {
+   "hambre": 6,
+   "saturacion": 1.2
+  },
+  "minecraft:golden_chestplate": {
+   "parte": "pecho",
+   "armadura": 5,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 112
+  },
+  "minecraft:golden_helmet": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 77
+  },
+  "minecraft:golden_leggings": {
+   "parte": "piernas",
+   "armadura": 3,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 105
+  },
+  "minecraft:golden_pickaxe": {
+   "dano": 2,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 32
+  },
+  "minecraft:golden_shovel": {
+   "dano": 2.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 32
+  },
+  "minecraft:golden_sword": {
+   "dano": 4,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 32
+  },
+  "minecraft:honey_bottle": {
+   "hambre": 6,
+   "saturacion": 0.1
+  },
+  "minecraft:iron_axe": {
+   "dano": 9,
+   "golpes_por_segundo": 0.9,
+   "durabilidad": 250
+  },
+  "minecraft:iron_boots": {
+   "parte": "pies",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 195
+  },
+  "minecraft:iron_chestplate": {
+   "parte": "pecho",
+   "armadura": 6,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 240
+  },
+  "minecraft:iron_helmet": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 165
+  },
+  "minecraft:iron_leggings": {
+   "parte": "piernas",
+   "armadura": 5,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 225
+  },
+  "minecraft:iron_pickaxe": {
+   "dano": 4,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 250
+  },
+  "minecraft:iron_shovel": {
+   "dano": 4.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 250
+  },
+  "minecraft:iron_sword": {
+   "dano": 6,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 250
+  },
+  "minecraft:leather_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 65
+  },
+  "minecraft:leather_chestplate": {
+   "parte": "pecho",
+   "armadura": 3,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 80
+  },
+  "minecraft:leather_helmet": {
+   "parte": "cabeza",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 55
+  },
+  "minecraft:leather_leggings": {
+   "parte": "piernas",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 75
+  },
+  "minecraft:melon_slice": {
+   "hambre": 2,
+   "saturacion": 0.3
+  },
+  "minecraft:mushroom_stew": {
+   "hambre": 6,
+   "saturacion": 0.6
+  },
+  "minecraft:mutton": {
+   "hambre": 2,
+   "saturacion": 0.3
+  },
+  "minecraft:netherite_axe": {
+   "dano": 10,
+   "golpes_por_segundo": 1,
+   "durabilidad": 2031
+  },
+  "minecraft:netherite_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 481
+  },
+  "minecraft:netherite_chestplate": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 592
+  },
+  "minecraft:netherite_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 407
+  },
+  "minecraft:netherite_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 3,
+   "empuje": 0.1,
+   "durabilidad": 555
+  },
+  "minecraft:netherite_pickaxe": {
+   "dano": 6,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 2031
+  },
+  "minecraft:netherite_shovel": {
+   "dano": 6.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 2031
+  },
+  "minecraft:netherite_sword": {
+   "dano": 8,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 2031
+  },
+  "minecraft:poisonous_potato": {
+   "hambre": 2,
+   "saturacion": 0.3
+  },
+  "minecraft:porkchop": {
+   "hambre": 3,
+   "saturacion": 0.3
+  },
+  "minecraft:potato": {
+   "hambre": 1,
+   "saturacion": 0.3
+  },
+  "minecraft:pufferfish": {
+   "hambre": 1,
+   "saturacion": 0.1
+  },
+  "minecraft:pumpkin_pie": {
+   "hambre": 8,
+   "saturacion": 0.3
+  },
+  "minecraft:rabbit": {
+   "hambre": 3,
+   "saturacion": 0.3
+  },
+  "minecraft:rabbit_stew": {
+   "hambre": 10,
+   "saturacion": 0.6
+  },
+  "minecraft:rotten_flesh": {
+   "hambre": 4,
+   "saturacion": 0.1
+  },
+  "minecraft:salmon": {
+   "hambre": 2,
+   "saturacion": 0.1
+  },
+  "minecraft:shield": {
+   "escudo": true,
+   "durabilidad": 336
+  },
+  "minecraft:spider_eye": {
+   "hambre": 2,
+   "saturacion": 0.8
+  },
+  "minecraft:stone_axe": {
+   "dano": 9,
+   "golpes_por_segundo": 0.8,
+   "durabilidad": 131
+  },
+  "minecraft:stone_pickaxe": {
+   "dano": 3,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 131
+  },
+  "minecraft:stone_shovel": {
+   "dano": 3.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 131
+  },
+  "minecraft:stone_sword": {
+   "dano": 5,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 131
+  },
+  "minecraft:suspicious_stew": {
+   "hambre": 6,
+   "saturacion": 0.6
+  },
+  "minecraft:sweet_berries": {
+   "hambre": 2,
+   "saturacion": 0.1
+  },
+  "minecraft:trident": {
+   "dano": 9,
+   "golpes_por_segundo": 1.1,
+   "durabilidad": 250
+  },
+  "minecraft:tropical_fish": {
+   "hambre": 1,
+   "saturacion": 0.1
+  },
+  "minecraft:turtle_helmet": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 275
+  },
+  "minecraft:wooden_axe": {
+   "dano": 7,
+   "golpes_por_segundo": 0.8,
+   "durabilidad": 59
+  },
+  "minecraft:wooden_pickaxe": {
+   "dano": 2,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 59
+  },
+  "minecraft:wooden_shovel": {
+   "dano": 2.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 59
+  },
+  "minecraft:wooden_sword": {
+   "dano": 4,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 59
+  },
+  "mutantmonsters:creeper_shard": {
+   "dano": 3,
+   "golpes_por_segundo": 1.5,
+   "durabilidad": 32
+  },
+  "mutantmonsters:endersoul_hand": {
+   "dano": 6,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 240
+  },
+  "mutantmonsters:hulk_hammer": {
+   "dano": 9,
+   "golpes_por_segundo": 1,
+   "durabilidad": 64
+  },
+  "mutantmonsters:mutant_skeleton_boots": {
+   "parte": "pies",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 195
+  },
+  "mutantmonsters:mutant_skeleton_chestplate": {
+   "parte": "pecho",
+   "armadura": 6,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 240
+  },
+  "mutantmonsters:mutant_skeleton_leggings": {
+   "parte": "piernas",
+   "armadura": 5,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 225
+  },
+  "mutantmonsters:mutant_skeleton_skull": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 165
+  },
+  "rationcraft:can_of_condensed_milk": {
+   "hambre": 2,
+   "saturacion": 0.15
+  },
+  "rationcraft:canned_apple_slices": {
+   "hambre": 7,
+   "saturacion": 0.857
+  },
+  "rationcraft:canned_beef": {
+   "hambre": 10,
+   "saturacion": 1.5
+  },
+  "rationcraft:canned_beets": {
+   "hambre": 8,
+   "saturacion": 1.125
+  },
+  "rationcraft:canned_borscht": {
+   "hambre": 10,
+   "saturacion": 2
+  },
+  "rationcraft:canned_bread": {
+   "hambre": 4,
+   "saturacion": 2
+  },
+  "rationcraft:canned_breaded_fish": {
+   "hambre": 9,
+   "saturacion": 0.778
+  },
+  "rationcraft:canned_breaded_ham": {
+   "hambre": 11,
+   "saturacion": 1.364
+  },
+  "rationcraft:canned_cake": {
+   "hambre": 14,
+   "saturacion": 0.5
+  },
+  "rationcraft:canned_carrots": {
+   "hambre": 10,
+   "saturacion": 1
+  },
+  "rationcraft:canned_cookies": {
+   "hambre": 16,
+   "saturacion": 0.5
+  },
+  "rationcraft:canned_fish": {
+   "hambre": 10,
+   "saturacion": 1.2
+  },
+  "rationcraft:canned_melon": {
+   "hambre": 6,
+   "saturacion": 0.333
+  },
+  "rationcraft:canned_mushrooms": {
+   "hambre": 4,
+   "saturacion": 2.25
+  },
+  "rationcraft:canned_mutton": {
+   "hambre": 10,
+   "saturacion": 1.5
+  },
+  "rationcraft:canned_pork": {
+   "hambre": 10,
+   "saturacion": 1.5
+  },
+  "rationcraft:canned_potato": {
+   "hambre": 6,
+   "saturacion": 1.167
+  },
+  "rationcraft:canned_pumpkin_pie_mix": {
+   "hambre": 10,
+   "saturacion": 0.7
+  },
+  "rationcraft:canned_rabbit_stew": {
+   "hambre": 15,
+   "saturacion": 1.133
+  },
+  "rationcraft:canned_whole_chicken": {
+   "hambre": 8,
+   "saturacion": 1.125
+  },
+  "rationcraft:canned_whole_rabbit": {
+   "hambre": 8,
+   "saturacion": 1
+  },
+  "rationcraft:citrus_drink": {
+   "hambre": 1,
+   "saturacion": 12.8
+  },
+  "rationcraft:corned_beef": {
+   "hambre": 8,
+   "saturacion": 1.6
+  },
+  "rationcraft:covfefe": {
+   "hambre": 1,
+   "saturacion": 12.8
+  },
+  "rationcraft:dry_sausage": {
+   "hambre": 7,
+   "saturacion": 0.214
+  },
+  "rationcraft:glowberry_gum": {
+   "hambre": 1,
+   "saturacion": 8
+  },
+  "rationcraft:h_full_milk_scho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3
+  },
+  "rationcraft:h_open_borscht": {
+   "hambre": 5,
+   "saturacion": 2
+  },
+  "rationcraft:h_open_breaded_fish": {
+   "hambre": 5,
+   "saturacion": 0.7
+  },
+  "rationcraft:h_open_cake": {
+   "hambre": 7,
+   "saturacion": 0.5
+  },
+  "rationcraft:h_open_can_of_condensed_milk": {
+   "hambre": 1,
+   "saturacion": 0.15
+  },
+  "rationcraft:h_open_canned_apples": {
+   "hambre": 4,
+   "saturacion": 0.75
+  },
+  "rationcraft:h_open_canned_beets": {
+   "hambre": 4,
+   "saturacion": 1.063
+  },
+  "rationcraft:h_open_canned_bread": {
+   "hambre": 2,
+   "saturacion": 2
+  },
+  "rationcraft:h_open_canned_breaded_ham": {
+   "hambre": 6,
+   "saturacion": 1.417
+  },
+  "rationcraft:h_open_canned_chicken": {
+   "hambre": 4,
+   "saturacion": 1.125
+  },
+  "rationcraft:h_open_canned_melon": {
+   "hambre": 3,
+   "saturacion": 0.333
+  },
+  "rationcraft:h_open_canned_mushrooms": {
+   "hambre": 2,
+   "saturacion": 2.25
+  },
+  "rationcraft:h_open_canned_pork": {
+   "hambre": 5,
+   "saturacion": 1.5
+  },
+  "rationcraft:h_open_canned_pumpkin": {
+   "hambre": 5,
+   "saturacion": 0.7
+  },
+  "rationcraft:h_open_canned_rabbit": {
+   "hambre": 4,
+   "saturacion": 1
+  },
+  "rationcraft:h_open_cannedbeef": {
+   "hambre": 5,
+   "saturacion": 1.7
+  },
+  "rationcraft:h_open_carrots": {
+   "hambre": 5,
+   "saturacion": 1
+  },
+  "rationcraft:h_open_cookies": {
+   "hambre": 8,
+   "saturacion": 0.5
+  },
+  "rationcraft:h_open_fish": {
+   "hambre": 5,
+   "saturacion": 1.2
+  },
+  "rationcraft:h_open_mutton": {
+   "hambre": 5,
+   "saturacion": 1.7
+  },
+  "rationcraft:h_open_potato": {
+   "hambre": 3,
+   "saturacion": 1.667
+  },
+  "rationcraft:h_open_rabit_stew": {
+   "hambre": 8,
+   "saturacion": 1.063
+  },
+  "rationcraft:h_scho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3,
+   "durabilidad": 8
+  },
+  "rationcraft:hardtack": {
+   "hambre": 4,
+   "saturacion": 1.5
+  },
+  "rationcraft:hot_chocolate": {
+   "hambre": 1,
+   "saturacion": 12.8
+  },
+  "rationcraft:hot_tea": {
+   "hambre": 1,
+   "saturacion": 12.8
+  },
+  "rationcraft:hot_water_cup": {
+   "hambre": 0,
+   "saturacion": 0
+  },
+  "rationcraft:iced_tea": {
+   "hambre": 1,
+   "saturacion": 12.8
+  },
+  "rationcraft:milk_scho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3
+  },
+  "rationcraft:open_borscht": {
+   "hambre": 5,
+   "saturacion": 2
+  },
+  "rationcraft:open_breaded_fish": {
+   "hambre": 5,
+   "saturacion": 0.7
+  },
+  "rationcraft:open_cake": {
+   "hambre": 7,
+   "saturacion": 0.5
+  },
+  "rationcraft:open_can_of_condensed_milk": {
+   "hambre": 1,
+   "saturacion": 0.15
+  },
+  "rationcraft:open_canned_apples": {
+   "hambre": 4,
+   "saturacion": 0.75
+  },
+  "rationcraft:open_canned_beef": {
+   "hambre": 5,
+   "saturacion": 1.7
+  },
+  "rationcraft:open_canned_beets": {
+   "hambre": 4,
+   "saturacion": 1.063
+  },
+  "rationcraft:open_canned_bread": {
+   "hambre": 2,
+   "saturacion": 2
+  },
+  "rationcraft:open_canned_chicken": {
+   "hambre": 4,
+   "saturacion": 1.125
+  },
+  "rationcraft:open_canned_melon": {
+   "hambre": 3,
+   "saturacion": 0.333
+  },
+  "rationcraft:open_canned_mushrooms": {
+   "hambre": 2,
+   "saturacion": 2.25
+  },
+  "rationcraft:open_canned_pork": {
+   "hambre": 5,
+   "saturacion": 1.5
+  },
+  "rationcraft:open_canned_pumpkin_pie": {
+   "hambre": 5,
+   "saturacion": 0.7
+  },
+  "rationcraft:open_canned_rabbit": {
+   "hambre": 4,
+   "saturacion": 1
+  },
+  "rationcraft:open_cannedbreaded_ham": {
+   "hambre": 6,
+   "saturacion": 1.417
+  },
+  "rationcraft:open_carrots": {
+   "hambre": 5,
+   "saturacion": 1
+  },
+  "rationcraft:open_cookies": {
+   "hambre": 8,
+   "saturacion": 0.5
+  },
+  "rationcraft:open_fish": {
+   "hambre": 5,
+   "saturacion": 1.2
+  },
+  "rationcraft:open_mutton": {
+   "hambre": 5,
+   "saturacion": 1.7
+  },
+  "rationcraft:open_potato": {
+   "hambre": 3,
+   "saturacion": 1.667
+  },
+  "rationcraft:open_rabit_stew": {
+   "hambre": 8,
+   "saturacion": 1.063
+  },
+  "rationcraft:oq_full_milk_sccho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3
+  },
+  "rationcraft:oq_scho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3,
+   "durabilidad": 8
+  },
+  "rationcraft:roasted_sausage": {
+   "hambre": 9,
+   "saturacion": 1.444
+  },
+  "rationcraft:salted_pork": {
+   "hambre": 8,
+   "saturacion": 1.6
+  },
+  "rationcraft:scho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3,
+   "durabilidad": 8
+  },
+  "rationcraft:sugar_candy": {
+   "hambre": 1,
+   "saturacion": 2
+  },
+  "rationcraft:sweetberry_gum": {
+   "hambre": 1,
+   "saturacion": 8
+  },
+  "rationcraft:tq_full_milk_scho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3
+  },
+  "rationcraft:tq_scho_ka_kola": {
+   "hambre": 5,
+   "saturacion": 3,
+   "durabilidad": 8
+  },
+  "rationcraft:water_cup": {
+   "hambre": 0,
+   "saturacion": 0
+  },
+  "rottencreatures:frozen_rotten_flesh": {
+   "hambre": 4,
+   "saturacion": 1
+  },
+  "rottencreatures:magma_rotten_flesh": {
+   "hambre": 4,
+   "saturacion": 1
+  },
+  "simple_hearts:rotten_soup": {
+   "hambre": 2,
+   "saturacion": 0.2
+  },
+  "tfmg:aluminum_axe": {
+   "dano": 9,
+   "golpes_por_segundo": 0.8,
+   "durabilidad": 220
+  },
+  "tfmg:aluminum_hoe": {
+   "dano": 3,
+   "golpes_por_segundo": 1,
+   "durabilidad": 220
+  },
+  "tfmg:aluminum_pickaxe": {
+   "dano": 4,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 220
+  },
+  "tfmg:aluminum_shovel": {
+   "dano": 4.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 220
+  },
+  "tfmg:aluminum_sword": {
+   "dano": 6,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 220
+  },
+  "tfmg:lead_axe": {
+   "dano": 7.5,
+   "golpes_por_segundo": 0.8,
+   "durabilidad": 32
+  },
+  "tfmg:lead_hoe": {
+   "dano": 1.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 32
+  },
+  "tfmg:lead_pickaxe": {
+   "dano": 2.5,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 32
+  },
+  "tfmg:lead_shovel": {
+   "dano": 3,
+   "golpes_por_segundo": 1,
+   "durabilidad": 32
+  },
+  "tfmg:lead_sword": {
+   "dano": 4.5,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 32
+  },
+  "tfmg:lit_lithium_blade": {
+   "dano": 8,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 1000
+  },
+  "tfmg:lithium_blade": {
+   "dano": 7,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 1000
+  },
+  "tfmg:steel_axe": {
+   "dano": 10,
+   "golpes_por_segundo": 0.8,
+   "durabilidad": 1000
+  },
+  "tfmg:steel_boots": {
+   "parte": "pies",
+   "armadura": 3,
+   "dureza": 2,
+   "empuje": 0.1,
+   "durabilidad": 390
+  },
+  "tfmg:steel_chestplate": {
+   "parte": "pecho",
+   "armadura": 8,
+   "dureza": 2,
+   "empuje": 0.1,
+   "durabilidad": 480
+  },
+  "tfmg:steel_helmet": {
+   "parte": "cabeza",
+   "armadura": 3,
+   "dureza": 2,
+   "empuje": 0.1,
+   "durabilidad": 330
+  },
+  "tfmg:steel_hoe": {
+   "dano": 4,
+   "golpes_por_segundo": 1,
+   "durabilidad": 1000
+  },
+  "tfmg:steel_leggings": {
+   "parte": "piernas",
+   "armadura": 6,
+   "dureza": 2,
+   "empuje": 0.1,
+   "durabilidad": 450
+  },
+  "tfmg:steel_pickaxe": {
+   "dano": 5,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 1000
+  },
+  "tfmg:steel_shovel": {
+   "dano": 5.5,
+   "golpes_por_segundo": 1,
+   "durabilidad": 1000
+  },
+  "tfmg:steel_sword": {
+   "dano": 7,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 1000
+  },
+  "voidlessframework:brass_armor_armor_boots": {
+   "parte": "pies",
+   "armadura": 1,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 195
+  },
+  "voidlessframework:brass_armor_armor_chestplate": {
+   "parte": "pecho",
+   "armadura": 5,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 240
+  },
+  "voidlessframework:brass_armor_armor_helmet": {
+   "parte": "cabeza",
+   "armadura": 2,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 165
+  },
+  "voidlessframework:brass_armor_armor_leggings": {
+   "parte": "piernas",
+   "armadura": 3,
+   "dureza": 0,
+   "empuje": 0,
+   "durabilidad": 225
+  },
+  "voidlessframework:brass_tool_axe": {
+   "dano": 8,
+   "golpes_por_segundo": 1,
+   "durabilidad": 141
+  },
+  "voidlessframework:brass_tool_pickaxe": {
+   "dano": 3,
+   "golpes_por_segundo": 1.2,
+   "durabilidad": 141
+  },
+  "voidlessframework:brass_tool_shovel": {
+   "dano": 2,
+   "golpes_por_segundo": 1,
+   "durabilidad": 141
+  },
+  "voidlessframework:brass_tool_sword": {
+   "dano": 5,
+   "golpes_por_segundo": 1.6,
+   "durabilidad": 141
+  }
+ },
+ "errores": []
+}

@@ -1,0 +1,7 @@
+{
+  "values": [
+    { "id": "nolandoapocalypse:radio", "required": false }, "kubejs:flashlight", "apocalypse:tactical_terminal", "kubejs:amuleto_alerta", "minecraft:clock", "minecraft:compass",
+    { "id": "mekanism:geiger_counter", "required": false },
+    { "id": "legendarysurvivaloverhaul:thermometer", "required": false }
+  ]
+}

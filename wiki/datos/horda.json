@@ -1,0 +1,758 @@
+{
+ "fuentes": [
+  "pack/config/hordes-common.toml",
+  "pack/config/hordes/data/hordes/horde_data/scripts/tamanho_por_dia.json",
+  "pack/config/hordes/data/hordes/horde_data/tables/default.json"
+ ],
+ "cada_dias": 7,
+ "hora": 0,
+ "duracion_s": 300,
+ "entre_oleadas_s": 50,
+ "oleadas": 6,
+ "dormir": false,
+ "maximo_vivos": 250,
+ "distancia": 75,
+ "menos_por_companero": 0.25,
+ "dia_s": 1200,
+ "se_pausa_sin_jugadores": true,
+ "primera": 28,
+ "tope": {
+  "dia": 371,
+  "por_oleada": 300
+ },
+ "dias": [
+  {
+   "dia": 7,
+   "por_oleada": 28,
+   "total": 168
+  },
+  {
+   "dia": 14,
+   "por_oleada": 36,
+   "total": 216
+  },
+  {
+   "dia": 21,
+   "por_oleada": 44,
+   "total": 264
+  },
+  {
+   "dia": 28,
+   "por_oleada": 52,
+   "total": 312
+  },
+  {
+   "dia": 35,
+   "por_oleada": 60,
+   "total": 360
+  },
+  {
+   "dia": 42,
+   "por_oleada": 68,
+   "total": 408
+  },
+  {
+   "dia": 49,
+   "por_oleada": 76,
+   "total": 456
+  },
+  {
+   "dia": 56,
+   "por_oleada": 84,
+   "total": 504
+  },
+  {
+   "dia": 63,
+   "por_oleada": 92,
+   "total": 552
+  },
+  {
+   "dia": 70,
+   "por_oleada": 100,
+   "total": 600
+  },
+  {
+   "dia": 77,
+   "por_oleada": 108,
+   "total": 648
+  },
+  {
+   "dia": 84,
+   "por_oleada": 116,
+   "total": 696
+  },
+  {
+   "dia": 91,
+   "por_oleada": 124,
+   "total": 744
+  },
+  {
+   "dia": 98,
+   "por_oleada": 132,
+   "total": 792
+  },
+  {
+   "dia": 105,
+   "por_oleada": 140,
+   "total": 840
+  },
+  {
+   "dia": 112,
+   "por_oleada": 148,
+   "total": 888
+  },
+  {
+   "dia": 119,
+   "por_oleada": 156,
+   "total": 936
+  },
+  {
+   "dia": 126,
+   "por_oleada": 160,
+   "total": 960
+  },
+  {
+   "dia": 133,
+   "por_oleada": 164,
+   "total": 984
+  },
+  {
+   "dia": 140,
+   "por_oleada": 168,
+   "total": 1008
+  },
+  {
+   "dia": 147,
+   "por_oleada": 172,
+   "total": 1032
+  },
+  {
+   "dia": 154,
+   "por_oleada": 176,
+   "total": 1056
+  },
+  {
+   "dia": 161,
+   "por_oleada": 180,
+   "total": 1080
+  },
+  {
+   "dia": 168,
+   "por_oleada": 184,
+   "total": 1104
+  },
+  {
+   "dia": 175,
+   "por_oleada": 188,
+   "total": 1128
+  },
+  {
+   "dia": 182,
+   "por_oleada": 192,
+   "total": 1152
+  },
+  {
+   "dia": 189,
+   "por_oleada": 196,
+   "total": 1176
+  },
+  {
+   "dia": 196,
+   "por_oleada": 200,
+   "total": 1200
+  },
+  {
+   "dia": 203,
+   "por_oleada": 204,
+   "total": 1224
+  },
+  {
+   "dia": 210,
+   "por_oleada": 208,
+   "total": 1248
+  },
+  {
+   "dia": 217,
+   "por_oleada": 212,
+   "total": 1272
+  },
+  {
+   "dia": 224,
+   "por_oleada": 216,
+   "total": 1296
+  },
+  {
+   "dia": 231,
+   "por_oleada": 220,
+   "total": 1320
+  },
+  {
+   "dia": 238,
+   "por_oleada": 224,
+   "total": 1344
+  },
+  {
+   "dia": 245,
+   "por_oleada": 228,
+   "total": 1368
+  },
+  {
+   "dia": 252,
+   "por_oleada": 232,
+   "total": 1392
+  },
+  {
+   "dia": 259,
+   "por_oleada": 236,
+   "total": 1416
+  },
+  {
+   "dia": 266,
+   "por_oleada": 240,
+   "total": 1440
+  },
+  {
+   "dia": 273,
+   "por_oleada": 244,
+   "total": 1464
+  },
+  {
+   "dia": 280,
+   "por_oleada": 248,
+   "total": 1488
+  },
+  {
+   "dia": 287,
+   "por_oleada": 252,
+   "total": 1512
+  },
+  {
+   "dia": 294,
+   "por_oleada": 256,
+   "total": 1536
+  },
+  {
+   "dia": 301,
+   "por_oleada": 260,
+   "total": 1560
+  },
+  {
+   "dia": 308,
+   "por_oleada": 264,
+   "total": 1584
+  },
+  {
+   "dia": 315,
+   "por_oleada": 268,
+   "total": 1608
+  },
+  {
+   "dia": 322,
+   "por_oleada": 272,
+   "total": 1632
+  },
+  {
+   "dia": 329,
+   "por_oleada": 276,
+   "total": 1656
+  },
+  {
+   "dia": 336,
+   "por_oleada": 280,
+   "total": 1680
+  },
+  {
+   "dia": 343,
+   "por_oleada": 284,
+   "total": 1704
+  },
+  {
+   "dia": 350,
+   "por_oleada": 288,
+   "total": 1728
+  },
+  {
+   "dia": 357,
+   "por_oleada": 292,
+   "total": 1752
+  },
+  {
+   "dia": 364,
+   "por_oleada": 296,
+   "total": 1776
+  },
+  {
+   "dia": 371,
+   "por_oleada": 300,
+   "total": 1800
+  }
+ ],
+ "mezcla": [
+  {
+   "desde": 0,
+   "mobs": [
+    {
+     "mob": "minecraft:zombie",
+     "parte": 0.4938
+    },
+    {
+     "mob": "minecraft:husk",
+     "parte": 0.1481
+    },
+    {
+     "mob": "minecraft:zombie_villager",
+     "parte": 0.0741
+    },
+    {
+     "mob": "rottencreatures:swampy",
+     "parte": 0.0617
+    },
+    {
+     "mob": "rottencreatures:burned",
+     "parte": 0.0617
+    },
+    {
+     "mob": "rottencreatures:frostbitten",
+     "parte": 0.0617
+    },
+    {
+     "mob": "rottencreatures:mummy",
+     "parte": 0.0494
+    },
+    {
+     "mob": "rottencreatures:zombie_lackey",
+     "parte": 0.0494
+    }
+   ]
+  },
+  {
+   "desde": 21,
+   "mobs": [
+    {
+     "mob": "minecraft:zombie",
+     "parte": 0.3008
+    },
+    {
+     "mob": "minecraft:husk",
+     "parte": 0.0902
+    },
+    {
+     "mob": "mutantszombies:crawler",
+     "parte": 0.0752
+    },
+    {
+     "mob": "mutantszombies:blister_zombie",
+     "parte": 0.0602
+    },
+    {
+     "mob": "mutantszombies:split_head_zombie",
+     "parte": 0.0602
+    },
+    {
+     "mob": "minecraft:zombie_villager",
+     "parte": 0.0451
+    },
+    {
+     "mob": "hordes:zombie_player",
+     "parte": 0.0451
+    },
+    {
+     "mob": "rottencreatures:undead_miner",
+     "parte": 0.0451
+    },
+    {
+     "mob": "mutantszombies:spitter",
+     "parte": 0.0451
+    },
+    {
+     "mob": "rottencreatures:swampy",
+     "parte": 0.0376
+    },
+    {
+     "mob": "rottencreatures:burned",
+     "parte": 0.0376
+    },
+    {
+     "mob": "rottencreatures:frostbitten",
+     "parte": 0.0376
+    },
+    {
+     "mob": "rottencreatures:mummy",
+     "parte": 0.0301
+    },
+    {
+     "mob": "rottencreatures:zombie_lackey",
+     "parte": 0.0301
+    },
+    {
+     "mob": "rottencreatures:zap",
+     "parte": 0.0301
+    },
+    {
+     "mob": "mutantszombies:zombie_brute",
+     "parte": 0.0301
+    }
+   ]
+  },
+  {
+   "desde": 42,
+   "mobs": [
+    {
+     "mob": "minecraft:zombie",
+     "parte": 0.209
+    },
+    {
+     "mob": "minecraft:husk",
+     "parte": 0.0896
+    },
+    {
+     "mob": "mutantszombies:crawler",
+     "parte": 0.0746
+    },
+    {
+     "mob": "mutantszombies:blister_zombie",
+     "parte": 0.0597
+    },
+    {
+     "mob": "mutantszombies:split_head_zombie",
+     "parte": 0.0597
+    },
+    {
+     "mob": "mutantszombies:zombie_brute",
+     "parte": 0.0597
+    },
+    {
+     "mob": "minecraft:zombie_villager",
+     "parte": 0.0448
+    },
+    {
+     "mob": "hordes:zombie_player",
+     "parte": 0.0448
+    },
+    {
+     "mob": "rottencreatures:undead_miner",
+     "parte": 0.0448
+    },
+    {
+     "mob": "mutantszombies:spitter",
+     "parte": 0.0448
+    },
+    {
+     "mob": "rottencreatures:swampy",
+     "parte": 0.0373
+    },
+    {
+     "mob": "rottencreatures:burned",
+     "parte": 0.0373
+    },
+    {
+     "mob": "rottencreatures:frostbitten",
+     "parte": 0.0373
+    },
+    {
+     "mob": "rottencreatures:mummy",
+     "parte": 0.0299
+    },
+    {
+     "mob": "rottencreatures:zombie_lackey",
+     "parte": 0.0299
+    },
+    {
+     "mob": "rottencreatures:zap",
+     "parte": 0.0299
+    },
+    {
+     "mob": "mutantszombies:rotten_mutant",
+     "parte": 0.0299
+    },
+    {
+     "mob": "mutantszombies:mutant_zombie",
+     "parte": 0.0224
+    },
+    {
+     "mob": "mutantmonsters:mutant_zombie",
+     "parte": 0.0149
+    }
+   ]
+  },
+  {
+   "desde": 70,
+   "mobs": [
+    {
+     "mob": "minecraft:zombie",
+     "parte": 0.1972
+    },
+    {
+     "mob": "minecraft:husk",
+     "parte": 0.0845
+    },
+    {
+     "mob": "mutantszombies:crawler",
+     "parte": 0.0704
+    },
+    {
+     "mob": "mutantszombies:blister_zombie",
+     "parte": 0.0563
+    },
+    {
+     "mob": "mutantszombies:split_head_zombie",
+     "parte": 0.0563
+    },
+    {
+     "mob": "mutantszombies:zombie_brute",
+     "parte": 0.0563
+    },
+    {
+     "mob": "minecraft:zombie_villager",
+     "parte": 0.0423
+    },
+    {
+     "mob": "hordes:zombie_player",
+     "parte": 0.0423
+    },
+    {
+     "mob": "rottencreatures:undead_miner",
+     "parte": 0.0423
+    },
+    {
+     "mob": "mutantszombies:spitter",
+     "parte": 0.0423
+    },
+    {
+     "mob": "rottencreatures:swampy",
+     "parte": 0.0352
+    },
+    {
+     "mob": "rottencreatures:burned",
+     "parte": 0.0352
+    },
+    {
+     "mob": "rottencreatures:frostbitten",
+     "parte": 0.0352
+    },
+    {
+     "mob": "rottencreatures:mummy",
+     "parte": 0.0282
+    },
+    {
+     "mob": "rottencreatures:zombie_lackey",
+     "parte": 0.0282
+    },
+    {
+     "mob": "rottencreatures:zap",
+     "parte": 0.0282
+    },
+    {
+     "mob": "mutantszombies:rotten_mutant",
+     "parte": 0.0282
+    },
+    {
+     "mob": "mutantmonsters:mutant_zombie",
+     "parte": 0.0282
+    },
+    {
+     "mob": "mutantszombies:mutant_zombie",
+     "parte": 0.0211
+    },
+    {
+     "mob": "mutantszombies:mutant_brute",
+     "parte": 0.0211
+    },
+    {
+     "mob": "rottencreatures:immortal",
+     "parte": 0.0141
+    },
+    {
+     "mob": "rottencreatures:dead_beard",
+     "parte": 0.007
+    }
+   ]
+  },
+  {
+   "desde": 200,
+   "mobs": [
+    {
+     "mob": "minecraft:zombie",
+     "parte": 0.1854
+    },
+    {
+     "mob": "minecraft:husk",
+     "parte": 0.0795
+    },
+    {
+     "mob": "mutantszombies:crawler",
+     "parte": 0.0662
+    },
+    {
+     "mob": "mutantszombies:blister_zombie",
+     "parte": 0.053
+    },
+    {
+     "mob": "mutantszombies:split_head_zombie",
+     "parte": 0.053
+    },
+    {
+     "mob": "mutantszombies:zombie_brute",
+     "parte": 0.053
+    },
+    {
+     "mob": "mutantszombies:rotten_mutant",
+     "parte": 0.0464
+    },
+    {
+     "mob": "minecraft:zombie_villager",
+     "parte": 0.0397
+    },
+    {
+     "mob": "hordes:zombie_player",
+     "parte": 0.0397
+    },
+    {
+     "mob": "rottencreatures:undead_miner",
+     "parte": 0.0397
+    },
+    {
+     "mob": "mutantszombies:spitter",
+     "parte": 0.0397
+    },
+    {
+     "mob": "mutantmonsters:mutant_zombie",
+     "parte": 0.0397
+    },
+    {
+     "mob": "mutantszombies:mutant_brute",
+     "parte": 0.0397
+    },
+    {
+     "mob": "rottencreatures:swampy",
+     "parte": 0.0331
+    },
+    {
+     "mob": "rottencreatures:burned",
+     "parte": 0.0331
+    },
+    {
+     "mob": "rottencreatures:frostbitten",
+     "parte": 0.0331
+    },
+    {
+     "mob": "rottencreatures:mummy",
+     "parte": 0.0265
+    },
+    {
+     "mob": "rottencreatures:zombie_lackey",
+     "parte": 0.0265
+    },
+    {
+     "mob": "rottencreatures:zap",
+     "parte": 0.0265
+    },
+    {
+     "mob": "mutantszombies:mutant_zombie",
+     "parte": 0.0199
+    },
+    {
+     "mob": "rottencreatures:immortal",
+     "parte": 0.0199
+    },
+    {
+     "mob": "rottencreatures:dead_beard",
+     "parte": 0.0066
+    }
+   ]
+  },
+  {
+   "desde": 300,
+   "mobs": [
+    {
+     "mob": "minecraft:zombie",
+     "parte": 0.1772
+    },
+    {
+     "mob": "minecraft:husk",
+     "parte": 0.0759
+    },
+    {
+     "mob": "mutantszombies:crawler",
+     "parte": 0.0633
+    },
+    {
+     "mob": "mutantszombies:mutant_brute",
+     "parte": 0.057
+    },
+    {
+     "mob": "mutantszombies:blister_zombie",
+     "parte": 0.0506
+    },
+    {
+     "mob": "mutantszombies:split_head_zombie",
+     "parte": 0.0506
+    },
+    {
+     "mob": "mutantszombies:zombie_brute",
+     "parte": 0.0506
+    },
+    {
+     "mob": "mutantszombies:rotten_mutant",
+     "parte": 0.0443
+    },
+    {
+     "mob": "minecraft:zombie_villager",
+     "parte": 0.038
+    },
+    {
+     "mob": "hordes:zombie_player",
+     "parte": 0.038
+    },
+    {
+     "mob": "rottencreatures:undead_miner",
+     "parte": 0.038
+    },
+    {
+     "mob": "mutantszombies:spitter",
+     "parte": 0.038
+    },
+    {
+     "mob": "mutantszombies:mutant_zombie",
+     "parte": 0.038
+    },
+    {
+     "mob": "mutantmonsters:mutant_zombie",
+     "parte": 0.038
+    },
+    {
+     "mob": "rottencreatures:swampy",
+     "parte": 0.0316
+    },
+    {
+     "mob": "rottencreatures:burned",
+     "parte": 0.0316
+    },
+    {
+     "mob": "rottencreatures:frostbitten",
+     "parte": 0.0316
+    },
+    {
+     "mob": "rottencreatures:mummy",
+     "parte": 0.0253
+    },
+    {
+     "mob": "rottencreatures:zombie_lackey",
+     "parte": 0.0253
+    },
+    {
+     "mob": "rottencreatures:zap",
+     "parte": 0.0253
+    },
+    {
+     "mob": "rottencreatures:immortal",
+     "parte": 0.019
+    },
+    {
+     "mob": "rottencreatures:dead_beard",
+     "parte": 0.0127
+    }
+   ]
+  }
+ ]
+}

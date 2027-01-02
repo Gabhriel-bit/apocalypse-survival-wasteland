@@ -343,6 +343,7 @@ CATEGORIAS = [
     ('lostcities', r'\[lostcities\].*(ERROR|Error|error)|Lost Cities.*(error|Error)'),
     ('incontrol', r'\[incontrol\].*(ERROR|Error)|In Control.*(error|Error)|Error parsing .*(spawn|spawner|areas|phases)\.json'),
     ('receita', r'Error parsing recipe|Failed to parse recipe'),
+    ('guardado', r'Failed to write NBT String'),          # um texto de mais de 64 KB: o jogo grava um vazio no lugar
     ('desempenho', r"Can't keep up!"),
 ]
 # ruído próprio do servidor dedicado (o debug_instancia.py olha o cliente)

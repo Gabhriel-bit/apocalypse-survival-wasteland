@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/recording_machine"},"transform":{"origin":"corner","translation":[0.3125,-0.25,0.3115],"scale":[0.375,0.384,0.377]},"children":{"a":{"parent":"doomsday_decoration:block/recordingmachine"}}}

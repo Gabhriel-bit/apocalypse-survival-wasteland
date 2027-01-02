@@ -1,0 +1,85 @@
+{
+  "name": "Your First 10 Minutes",
+  "icon": "minecraft:torch",
+  "category": "patchouli:empezar",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)You woke up in what's left of a city. Here's what to do before it gets dark, in order.$()$(br2)$(4)The first horde comes on the night of day 7. A full day lasts 20 minutes. You have time, but not to waste.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before you move",
+      "text": "$(li)1. $(l)Look over your class.$() You picked it on the bus, extras and all. Press Alt + K to see it. Changing it later takes a Retraining Manual."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Open the quest book$() from your inventory. The first quest gives you 6 loaves of bread and 16 torches just for reading it.$(li)3. $(l)Crouch whenever you can.$() You make 75%% less noise, and they see you from 40%% less distance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)4. $(l)Stop and listen.$() You'll often hear them before you see them."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Get something in your hands$()$(li)1. $(l)Get wood$() and craft a crafting table.$(li)2. $(l)Make a Chipped Firewood Axe and a Rusty Pickaxe,$() with cobblestone. With an axe, cutting one log brings the whole tree down."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How to see a recipe",
+      "text": "There's no recipe book here. Open your inventory and type in the box at the bottom right. Click an item to see how it's made.$(br2)Or hover over anything: $(l)R$() shows its recipe, $(l)U$() what it's used for."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Where to get stone",
+      "text": "$(li)$(l)By hand:$() rubble piles. See the next page.$(li)$(l)With a Worn Brick Hammer,$() made of planks: the railway bed and the walls of many houses. Without one, stone breaks and drops nothing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What rubble is for",
+      "text": "Any four, of any size, make 2 cobblestone right in your inventory. It also plugs doors, windows and holes.$(li)Blocks need a pickaxe. Piles come up by hand.$(li)Each size stacks only with its own."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Iron from furniture",
+      "text": "Search it first, then right-click it with a tool to take it apart.$(li)$(l)Screwdriver:$() lockers, metal shelves, fridges.$(li)$(l)Crowbar or wrench:$() cars.$(br2)Smelt each iron sheet into an ingot. Breaking gives only nuggets."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Search one house, not five.$() Opening doors and breaking blocks makes noise: a broken block carries 18 blocks.$(br2)$(4)Found a gun? Don't fire it yet. A shot carries 64 blocks.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Water comes before food$()$(br2)Thirst kills faster than hunger, and raw water makes you sick.$(li)1. $(l)Boil it.$() Put water bottles in a furnace, or over a campfire, to purify them.$(li)2. $(l)Make a Canteen$() as soon as you can. It holds 10 drinks."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Leather from zombies",
+      "text": "The Canteen takes 1 iron ingot and 5 leather. Put Rotten Flesh in a furnace: each piece turns into leather in 10 seconds. Zombies drop it, and old fridges often have some."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Before dark",
+      "text": "$(li)1. $(l)Pick a small room$() with walls on every side. A small room you can close beats a big house you can't."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Cover the glass and the wooden door.$() Some zombies break glass, gates and wooden doors. They don't break walls.$(li)3. $(l)Place a bed and sleep in it once.$() It sets where you wake up if you die."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Don't wait for sunrise to save you: zombies here don't burn in the sun.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "If something bites you",
+      "text": "You may be infected. From that moment you have 20 minutes. A Golden Apple cures it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "What's next",
+      "text": "Get iron, armor and a shield, then read $(l:patchouli:empezar/primera_horda)Your First Horde$(/l). To know what you're up against, start with the common zombie."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "fuentes": [
+  "pack/config/ironfurnaces-client.toml",
+  "valores propios de Iron Furnaces para los que el pack no cambia"
+ ],
+ "comun": 200,
+ "niveles": [
+  {
+   "item": "ironfurnaces:copper_furnace",
+   "ticks": 180
+  },
+  {
+   "item": "ironfurnaces:iron_furnace",
+   "ticks": 160
+  },
+  {
+   "item": "ironfurnaces:silver_furnace",
+   "ticks": 140
+  },
+  {
+   "item": "ironfurnaces:gold_furnace",
+   "ticks": 120
+  },
+  {
+   "item": "ironfurnaces:diamond_furnace",
+   "ticks": 80
+  },
+  {
+   "item": "ironfurnaces:emerald_furnace",
+   "ticks": 40
+  },
+  {
+   "item": "ironfurnaces:crystal_furnace",
+   "ticks": 40
+  },
+  {
+   "item": "ironfurnaces:obsidian_furnace",
+   "ticks": 20
+  },
+  {
+   "item": "ironfurnaces:netherite_furnace",
+   "ticks": 5
+  }
+ ]
+}

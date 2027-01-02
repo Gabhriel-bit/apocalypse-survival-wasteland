@@ -1,0 +1,33 @@
+{
+ "autoEnable": true,
+ "opacity": 1.0,
+ "backgroundImage": [
+  "apocalypse:textures/gui/cartel.png",
+  7,
+  7,
+  7,
+  7,
+  48,
+  32,
+  0,
+  0
+ ],
+ "padding": [
+  6,
+  7,
+  5,
+  7
+ ],
+ "titleColor": "#E2DCCE",
+ "normalColor": "#BCB6A4",
+ "infoColor": "#D6CEB0",
+ "successColor": "#9CC47A",
+ "warningColor": "#FFBE5A",
+ "dangerColor": "#E2603E",
+ "failureColor": "#C44632",
+ "boxBorderColor": "#706A52",
+ "itemAmountColor": "#E2DCCE",
+ "bottomProgressNormalColor": "#FFBE5A",
+ "bottomProgressFailureColor": "#C44632",
+ "textShadow": true
+}

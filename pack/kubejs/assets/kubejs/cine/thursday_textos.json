@@ -1,0 +1,14 @@
+[
+ ["cine.seventh_night.thursday.odell", "voz", 0.2, 3.2],
+ ["cine.seventh_night.thursday.s_away", "sonido", 3.3, 5.0],
+ ["cine.seventh_night.thursday.time", "negro", 4.0, 6.2],
+ ["cine.seventh_night.thursday.sign_in", "negro", 6.4, 9.6],
+ ["cine.seventh_night.thursday.s_bell", "sonido", 8.2, 10.0],
+ ["cine.seventh_night.thursday.test_tone", "sonido", 10.2, 13.2],
+ ["cine.seventh_night.thursday.card", "luz", 13.4, 17.2],
+ ["cine.seventh_night.thursday.s_click", "sonido", 17.0, 18.4],
+ ["cine.seventh_night.thursday.relayed", "negro", 17.4, 20.4],
+ ["cine.seventh_night.thursday.s_door", "sonido", 19.6, 21.2],
+ ["cine.seventh_night.thursday.s_steps", "sonido", 21.3, 23.7],
+ ["cine.seventh_night.skip", "saltar", 2.0, 22.4]
+]

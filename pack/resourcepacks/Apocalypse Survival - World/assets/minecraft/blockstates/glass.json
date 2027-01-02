@@ -1,1 +1,7 @@
-{"variants": {"": [{"model": "minecraft:block/glass", "weight": 3}, {"model": "minecraft:block/glass_1", "weight": 1}]}}
+{
+ "variants": {
+  "": {
+   "model": "minecraft:block/glass"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Muerte y radios",
+  "icon": "minecraft:compass",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Vas a morir. Eso te cuesta tiempo, no el mundo. Así recuperas tus cosas.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Qué pasa cuando mueres$()$(li)$(l)Despiertas en tu cama.$() Si nunca dormiste en una, vuelves a donde empezaste: en un mundo nuevo, la plaza de Larkin.$(li)$(l)Pierdes los corazones de Trozo de corazón.$() Los de Corazón eterno y Contenedor de corazón, no."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Conservas tu clase y tus extras.$() También los puntos que compraste.$(li)$(l)Tienes 90 segundos$() sin frío ni calor, lo justo para buscar algo de ropa.$(li)$(l)El mundo sigue.$() El día no vuelve a empezar, y la horda tampoco."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Recupera tus cosas",
+      "text": "$(li)1. $(l)Tu cuerpo queda donde caíste,$() con todo lo que llevabas. No desaparece mientras tenga algo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)¿No recuerdas dónde?$() Al despertar, un aviso te dice a qué distancia y hacia dónde. Mantén pulsada la N para verlo otra vez. Alt + U abre la lista de tus muertes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Vuelve con lo necesario.$() Lo que te mató seguro sigue ahí. Lleva un arma, agua y una venda.$(br2)$(4)En un servidor, cualquiera puede abrir tu cuerpo, no solo tú.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Si tenías la infección",
+      "text": "Es igual: tus cosas te esperan en tu cuerpo, donde caíste. Más en $(l:patchouli:sobrevivir/infeccion)Infección y heridas$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Antes de un viaje peligroso$()$(li)$(l)Duerme en una cama cerca de donde vas.$() Te ahorra el camino de vuelta.$(li)$(l)Marca el lugar$() a lápiz en tu mapa de papel, si ya encontraste uno. Se abre con M."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Deja lo mejor en un cofre$() si no lo necesitas para ese viaje."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Para qué sirven hoy las radios$()$(br2)Las torres de radio sobresalen entre las ruinas, y siempre hay una cerca de donde empiezas. Sube y usa el Panel de radio."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Pide una caja por aire.$() Una cada 40 minutos. Los zombis también vienen por la caja: limpia la zona antes.$(li)$(l)Usa 3 paneles distintos$() y más adelante podrás rastrear una señal."
+    }
+  ]
+}

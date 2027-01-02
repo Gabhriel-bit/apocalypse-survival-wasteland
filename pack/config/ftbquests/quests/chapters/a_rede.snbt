@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "a_rede"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "ae2:controller"
 	id: "0E1351920B3F9B62"
 	order_index: 8
@@ -10,10 +10,10 @@
 	quests: [
 		{
 			dependencies: ["7C532949340846AB"]
-			description: ["Certus quartz crystals (meteorites and geodes)."]
+			description: ["{apocalypse.quest.a_rede.certus.desc}"]
 			id: "7294B271591D2E9C"
 			rewards: [
-				{ id: "852CFDD38A6A998F", type: "xp", xp: 50 }
+				{ id: "052CFDD38A6A998F", type: "xp", xp: 50 }
 			]
 			shape: "gear"
 			tasks: [{
@@ -22,73 +22,73 @@
 				item: { Count: 1b, id: "ae2:certus_quartz_crystal" }
 				type: "item"
 			}]
-			title: "Certus quartz"
+			title: "{apocalypse.quest.a_rede.certus.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7294B271591D2E9C"]
-			description: ["The AE2 charger charges the quartz."]
+			description: ["{apocalypse.quest.a_rede.carregador.desc}"]
 			id: "72314E7B44C04030"
 			rewards: [
-				{ id: "88F34E0D251DD7BE", type: "xp", xp: 60 }
+				{ id: "08F34E0D251DD7BE", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
-				id: "BC977734A28A2E21"
+				id: "3C977734A28A2E21"
 				item: { Count: 1b, id: "ae2:charger" }
 				type: "item"
 			},
 			{
 				count: 4L
-				id: "BC4C12D123A74FA2"
+				id: "3C4C12D123A74FA2"
 				item: { Count: 1b, id: "ae2:charged_certus_quartz_crystal" }
 				type: "item"
 			}]
-			title: "Charger"
+			title: "{apocalypse.quest.a_rede.carregador.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["72314E7B44C04030"]
-			description: ["Fluix crystals."]
-			id: "B80539A413F97812"
+			description: ["{apocalypse.quest.a_rede.fluix.desc}"]
+			id: "380539A413F97812"
 			rewards: [
-				{ id: "9543FA6AD5E1FE0D", type: "xp", xp: 60 }
+				{ id: "1543FA6AD5E1FE0D", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 16L
-				id: "B02CB016336AC2DB"
+				id: "302CB016336AC2DB"
 				item: { Count: 1b, id: "ae2:fluix_crystal" }
 				type: "item"
 			}]
-			title: "Fluix"
+			title: "{apocalypse.quest.a_rede.fluix.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["B80539A413F97812"]
-			description: ["The AE2 Inscriber needs Mekanism reinforced alloy."]
-			id: "F6C8D1E2344616BD"
+			dependencies: ["380539A413F97812"]
+			description: ["{apocalypse.quest.a_rede.inscriber.desc}"]
+			id: "76C8D1E2344616BD"
 			rewards: [
-				{ id: "DB24C1B7C36C4E92", type: "xp", xp: 100 }
+				{ id: "5B24C1B7C36C4E92", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
-				id: "A540FF802458B826"
+				id: "2540FF802458B826"
 				item: { Count: 1b, id: "ae2:inscriber" }
 				type: "item"
 			}]
-			title: "Inscriber"
+			title: "{apocalypse.quest.a_rede.inscriber.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["F6C8D1E2344616BD"]
-			description: ["The 4 Inscriber presses (meteorites)."]
+			dependencies: ["76C8D1E2344616BD"]
+			description: ["{apocalypse.quest.a_rede.prensas.desc}"]
 			id: "5AE7D436653134E9"
 			rewards: [
-				{ id: "F54CDE9F343F544E", type: "xp", xp: 200 }
+				{ id: "754CDE9F343F544E", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
@@ -104,7 +104,7 @@
 			},
 			{
 				count: 1L
-				id: "F85D486AD9CF7479"
+				id: "785D486AD9CF7479"
 				item: { Count: 1b, id: "ae2:calculation_processor_press" }
 				type: "item"
 			},
@@ -114,26 +114,26 @@
 				item: { Count: 1b, id: "ae2:engineering_processor_press" }
 				type: "item"
 			}]
-			title: "Presses"
+			title: "{apocalypse.quest.a_rede.prensas.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5AE7D436653134E9"]
-			description: ["Logic, calculation and engineering processors."]
-			id: "D45EC1756B29AB33"
+			description: ["{apocalypse.quest.a_rede.processadores.desc}"]
+			id: "545EC1756B29AB33"
 			rewards: [
-				{ id: "DCAF5F3E553B0D5C", type: "xp", xp: 200 }
+				{ id: "5CAF5F3E553B0D5C", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 4L
-				id: "F90E43720F6996DB"
+				id: "790E43720F6996DB"
 				item: { Count: 1b, id: "ae2:logic_processor" }
 				type: "item"
 			},
 			{
 				count: 4L
-				id: "BF602DAFCFD7CDDF"
+				id: "3F602DAFCFD7CDDF"
 				item: { Count: 1b, id: "ae2:calculation_processor" }
 				type: "item"
 			},
@@ -143,30 +143,30 @@
 				item: { Count: 1b, id: "ae2:engineering_processor" }
 				type: "item"
 			}]
-			title: "Processors"
+			title: "{apocalypse.quest.a_rede.processadores.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["D45EC1756B29AB33"]
-			description: ["The ME Controller needs the Blueprint: ME Network (not consumed) and a Mekanism advanced circuit."]
-			id: "C8F69C14DB1B24B8"
+			dependencies: ["545EC1756B29AB33"]
+			description: ["{apocalypse.quest.a_rede.controlador.desc}"]
+			id: "48F69C14DB1B24B8"
 			rewards: [
 				{ id: "37268603D5EC5352", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
-				id: "8600DF5D37686A39"
+				id: "0600DF5D37686A39"
 				item: { Count: 1b, id: "ae2:controller" }
 				type: "item"
 			}]
-			title: "ME Controller"
+			title: "{apocalypse.quest.a_rede.controlador.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["C8F69C14DB1B24B8"]
-			description: ["A drive, a terminal and a 1k cell."]
+			dependencies: ["48F69C14DB1B24B8"]
+			description: ["{apocalypse.quest.a_rede.drive.desc}"]
 			id: "1796C7ACEB54F55E"
 			rewards: [
 				{ id: "4DECDB8D3F3861E1", type: "xp", xp: 150 }
@@ -189,16 +189,16 @@
 				item: { Count: 1b, id: "ae2:item_storage_cell_1k" }
 				type: "item"
 			}]
-			title: "Storage"
+			title: "{apocalypse.quest.a_rede.drive.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1796C7ACEB54F55E"]
-			description: ["4k and 16k cells."]
+			description: ["{apocalypse.quest.a_rede.celulas.desc}"]
 			id: "5BE0B8C4DB2B17FC"
 			rewards: [
-				{ id: "E09398ACE17A0A02", type: "xp", xp: 150 }
+				{ id: "609398ACE17A0A02", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
@@ -212,20 +212,20 @@
 				item: { Count: 1b, id: "ae2:item_storage_cell_16k" }
 				type: "item"
 			}]
-			title: "More space"
+			title: "{apocalypse.quest.a_rede.celulas.title}"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5BE0B8C4DB2B17FC"]
-			description: ["Pattern encoding terminal and blank patterns."]
-			id: "DC380277839E1FCE"
+			description: ["{apocalypse.quest.a_rede.padrao.desc}"]
+			id: "5C380277839E1FCE"
 			rewards: [
-				{ id: "FC9BFBD649C7C019", type: "xp", xp: 100 }
+				{ id: "7C9BFBD649C7C019", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
-				id: "92277C4FA0021C76"
+				id: "12277C4FA0021C76"
 				item: { Count: 1b, id: "ae2:pattern_encoding_terminal" }
 				type: "item"
 			},
@@ -235,13 +235,13 @@
 				item: { Count: 1b, id: "ae2:blank_pattern" }
 				type: "item"
 			}]
-			title: "Patterns"
+			title: "{apocalypse.quest.a_rede.padrao.title}"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["DC380277839E1FCE"]
-			description: ["Pattern provider + molecular assembler: recipes that craft themselves. Patterns with a Blueprint work: the assembler returns the Blueprint to the network."]
+			dependencies: ["5C380277839E1FCE"]
+			description: ["{apocalypse.quest.a_rede.montadora.desc}"]
 			id: "35D7A04692C7C8B0"
 			rewards: [
 				{ id: "338F2D0902104480", type: "xp", xp: 200 }
@@ -254,25 +254,25 @@
 			},
 			{
 				count: 1L
-				id: "ECBCD2D4B559E83E"
+				id: "6CBCD2D4B559E83E"
 				item: { Count: 1b, id: "ae2:molecular_assembler" }
 				type: "item"
 			}]
-			title: "Autocrafting"
+			title: "{apocalypse.quest.a_rede.montadora.title}"
 			x: 15.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["35D7A04692C7C8B0"]
-			description: ["Crafting unit, storage and accelerator."]
-			id: "B85B5D5C5A8F7451"
+			description: ["{apocalypse.quest.a_rede.cpu.desc}"]
+			id: "385B5D5C5A8F7451"
 			rewards: [
-				{ id: "D141EF3739146002", type: "xp", xp: 200 }
+				{ id: "5141EF3739146002", type: "xp", xp: 200 }
 				{ id: "0B82EBEECE64B4B9", table_id: 737384752242868572L, type: "random" }
 			]
 			tasks: [{
 				count: 2L
-				id: "E3BBC73EA6FE30D0"
+				id: "63BBC73EA6FE30D0"
 				item: { Count: 1b, id: "ae2:crafting_unit" }
 				type: "item"
 			},
@@ -288,16 +288,16 @@
 				item: { Count: 1b, id: "ae2:crafting_accelerator" }
 				type: "item"
 			}]
-			title: "Crafting CPU"
+			title: "{apocalypse.quest.a_rede.cpu.title}"
 			x: 16.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["B85B5D5C5A8F7451"]
-			description: ["The Round Assembler makes ammo with power. Feed it from the pattern provider (a processing pattern with 1 Round Assembler Recipe + materials)."]
+			dependencies: ["385B5D5C5A8F7451"]
+			description: ["{apocalypse.quest.a_rede.ammo.desc}"]
 			id: "41BF2E8EC61E3665"
 			rewards: [
-				{ id: "E03E1D9BFDEF8E00", type: "xp", xp: 300 }
+				{ id: "603E1D9BFDEF8E00", type: "xp", xp: 300 }
 				{ id: "548FBD9D1ED93156", table_id: 258325145009736252L, type: "random" }
 			]
 			tasks: [{
@@ -312,17 +312,17 @@
 				item: { Count: 1b, id: "kubejs:ammo_matrix_recipe_tacz_9mm" }
 				type: "item"
 			}]
-			title: "Round Assembler"
+			title: "{apocalypse.quest.a_rede.ammo.title}"
 			x: 18.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["41BF2E8EC61E3665"]
-			description: ["Infinity Booster Card: a network with unlimited range. Your base is ready for Project Lazarus."]
+			description: ["{apocalypse.quest.a_rede.final.desc}"]
 			id: "0680C27200C825DD"
 			rewards: [
-				{ id: "B28B02B5F683CA3F", type: "xp", xp: 1000 }
-				{ id: "9C9EA687A66AD50A", table_id: 816122485026931955L, type: "random" }
+				{ id: "328B02B5F683CA3F", type: "xp", xp: 1000 }
+				{ id: "1C9EA687A66AD50A", table_id: 816122485026931955L, type: "random" }
 				{ id: "6F9E0CB11EFD0F65", stage: "cap8_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
@@ -333,14 +333,14 @@
 				item: { Count: 1b, id: "aeinfinitybooster:infinity_card" }
 				type: "item"
 			}]
-			title: "The Network"
+			title: "{apocalypse.quest.a_rede.final.title}"
 			x: 19.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["C8F69C14DB1B24B8"]
-			description: ["Energy acceptor and energy cells."]
-			id: "839E47E224082CF3"
+			dependencies: ["48F69C14DB1B24B8"]
+			description: ["{apocalypse.quest.a_rede.energia.desc}"]
+			id: "039E47E224082CF3"
 			rewards: [
 				{ id: "5C140BDBED671B51", type: "xp", xp: 100 }
 			]
@@ -358,53 +358,53 @@
 			},
 			{
 				count: 1L
-				id: "B61ECF657A256D08"
+				id: "361ECF657A256D08"
 				item: { Count: 1b, id: "ae2:dense_energy_cell" }
 				type: "item"
 			}]
-			title: "Network power"
+			title: "{apocalypse.quest.a_rede.energia.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["839E47E224082CF3"]
-			description: ["Fluix glass cables and smart cables."]
-			id: "89D61469FC962D45"
+			dependencies: ["039E47E224082CF3"]
+			description: ["{apocalypse.quest.a_rede.cabos.desc}"]
+			id: "09D61469FC962D45"
 			rewards: [
-				{ id: "AB82B5317DF849F5", type: "xp", xp: 60 }
+				{ id: "2B82B5317DF849F5", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 32L
-				id: "85155E94497946B4"
+				id: "05155E94497946B4"
 				item: { Count: 1b, id: "ae2:fluix_glass_cable" }
 				type: "item"
 			},
 			{
 				count: 16L
-				id: "F9F8A5F6D6838CDC"
+				id: "79F8A5F6D6838CDC"
 				item: { Count: 1b, id: "ae2:fluix_smart_cable" }
 				type: "item"
 			}]
-			title: "Cables"
+			title: "{apocalypse.quest.a_rede.cabos.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["89D61469FC962D45"]
-			description: ["Import, export and storage buses."]
+			dependencies: ["09D61469FC962D45"]
+			description: ["{apocalypse.quest.a_rede.barramentos.desc}"]
 			id: "77D1E6AFF337C01D"
 			rewards: [
 				{ id: "4ED5479522A4BC49", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
-				id: "C0D8BB97ADDA3F39"
+				id: "40D8BB97ADDA3F39"
 				item: { Count: 1b, id: "ae2:import_bus" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "B72F0603E445F9A5"
+				id: "372F0603E445F9A5"
 				item: { Count: 1b, id: "ae2:export_bus" }
 				type: "item"
 			},
@@ -414,76 +414,76 @@
 				item: { Count: 1b, id: "ae2:storage_bus" }
 				type: "item"
 			}]
-			title: "Buses"
+			title: "{apocalypse.quest.a_rede.barramentos.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["77D1E6AFF337C01D"]
-			description: ["ME interface and level emitter."]
+			description: ["{apocalypse.quest.a_rede.interface.desc}"]
 			id: "4FB44CFAA29A10DE"
 			rewards: [
 				{ id: "3E032D2C81B88D65", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 1L
-				id: "C30E0BCCD7FD33EC"
+				id: "430E0BCCD7FD33EC"
 				item: { Count: 1b, id: "ae2:interface" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "FE77CC94D16E65A9"
+				id: "7E77CC94D16E65A9"
 				item: { Count: 1b, id: "ae2:level_emitter" }
 				type: "item"
 			}]
-			title: "Interface"
+			title: "{apocalypse.quest.a_rede.interface.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["4FB44CFAA29A10DE"]
-			description: ["Wireless access point and wireless terminal."]
-			id: "9DBF882DBD5AE947"
+			description: ["{apocalypse.quest.a_rede.semfio.desc}"]
+			id: "1DBF882DBD5AE947"
 			rewards: [
-				{ id: "A458CF4548C89488", type: "xp", xp: 150 }
+				{ id: "2458CF4548C89488", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
-				id: "D44E2752F4A4DEC5"
+				id: "544E2752F4A4DEC5"
 				item: { Count: 1b, id: "ae2:wireless_access_point" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "D9075BE3F4335132"
+				id: "59075BE3F4335132"
 				item: { Count: 1b, id: "ae2:wireless_terminal" }
 				type: "item"
 			}]
-			title: "Wireless"
+			title: "{apocalypse.quest.a_rede.semfio.title}"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["9DBF882DBD5AE947", "5BE0B8C4DB2B17FC"]
-			description: ["A 64k cell. The 64k and 256k components take 2 engineering processors each."]
-			id: "C01221D21F710D9F"
+			dependencies: ["1DBF882DBD5AE947", "5BE0B8C4DB2B17FC"]
+			description: ["{apocalypse.quest.a_rede.celula64.desc}"]
+			id: "401221D21F710D9F"
 			rewards: [
-				{ id: "C3ED41A3A6DFF464", type: "xp", xp: 200 }
+				{ id: "43ED41A3A6DFF464", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
-				id: "A7BE23C1DEE7B5D4"
+				id: "27BE23C1DEE7B5D4"
 				item: { Count: 1b, id: "ae2:item_storage_cell_64k" }
 				type: "item"
 			}]
-			title: "64k cell"
+			title: "{apocalypse.quest.a_rede.celula64.title}"
 			x: 7.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["9DBF882DBD5AE947"]
-			description: ["Ammo Refill Card: an upgrade for the Wireless Terminal (and the Wireless Crafting Terminal). With the terminal in your inventory and in range of the access point, it refills the Ammo Boxes in your inventory with ammo from the ME network. Shift + right-click with the terminal opens the settings: which boxes, when to refill, up to how much, the network reserve, the calibers and the warning or autocrafting when ammo runs out."]
+			dependencies: ["1DBF882DBD5AE947"]
+			description: ["{apocalypse.quest.a_rede.refil.desc}"]
 			id: "399DBCC8AA954FF5"
 			optional: true
 			rewards: [
@@ -495,17 +495,17 @@
 				item: { Count: 1b, id: "kubejs:ammo_refill_card" }
 				type: "item"
 			}]
-			title: "Automatic refill"
+			title: "{apocalypse.quest.a_rede.refil.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["399DBCC8AA954FF5"]
-			description: ["AE2WTLib: combine the Wireless Crafting Terminal with a Wireless Pattern Encoding or Pattern Access Terminal at the crafting table and they become the Wireless Universal Terminal, every wireless terminal in one item (switch with the button on the screen). It takes the Ammo Refill Card and the Quantum Bridge Card (infinite range through a Quantum Network Bridge) and goes in the Curio slot of your inventory."]
+			description: ["{apocalypse.quest.a_rede.universal.desc}"]
 			id: "36D83046F499439B"
 			optional: true
 			rewards: [
-				{ id: "AB330E559AE915B2", type: "xp", xp: 250 }
+				{ id: "2B330E559AE915B2", type: "xp", xp: 250 }
 			]
 			tasks: [{
 				count: 1L
@@ -513,14 +513,14 @@
 				item: { Count: 1b, id: "ae2wtlib:wireless_universal_terminal" }
 				type: "item"
 			}]
-			title: "Universal terminal"
+			title: "{apocalypse.quest.a_rede.universal.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
-			dependencies: ["5AE7D436653134E9", "D45EC1756B29AB33"]
-			description: ["ExtendedAE: the Circuit Slicer cuts blocks straight into printed circuits, with 100 mB of water per cut (block of diamond = 9 engineering, gold = 9 logic, silicon = 9 silicon, certus = 4 calculation), much faster than the Inscriber. The recipe uses up the 4 presses: copy them first in the Inscriber (press + block of iron). Processors are still assembled in the Inscriber. Connect it to the ME network through the faces with a port."]
-			id: "BF3143F7E984EB44"
+			dependencies: ["5AE7D436653134E9", "545EC1756B29AB33"]
+			description: ["{apocalypse.quest.a_rede.slicer.desc}"]
+			id: "3F3143F7E984EB44"
 			optional: true
 			rewards: [
 				{ id: "721F80CCAA5750BC", type: "xp", xp: 250 }
@@ -531,16 +531,16 @@
 				item: { Count: 1b, id: "expatternprovider:circuit_cutter" }
 				type: "item"
 			}]
-			title: "Circuit Slicer"
+			title: "{apocalypse.quest.a_rede.slicer.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["35D7A04692C7C8B0"]
-			description: ["Extended pattern provider and interface."]
+			description: ["{apocalypse.quest.a_rede.expattern.desc}"]
 			id: "732B1BCCAC20D00D"
 			rewards: [
-				{ id: "FEBF54D657FEF5D7", type: "xp", xp: 200 }
+				{ id: "7EBF54D657FEF5D7", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
@@ -554,21 +554,21 @@
 				item: { Count: 1b, id: "expatternprovider:ex_interface" }
 				type: "item"
 			}]
-			title: "ExtendedAE"
+			title: "{apocalypse.quest.a_rede.expattern.title}"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["732B1BCCAC20D00D"]
-			description: ["Extended molecular assembler and drive."]
-			id: "925F03B84A0C8B48"
+			description: ["{apocalypse.quest.a_rede.exassembler.desc}"]
+			id: "125F03B84A0C8B48"
 			optional: true
 			rewards: [
-				{ id: "D5B59EA15EFEE01D", type: "xp", xp: 200 }
+				{ id: "55B59EA15EFEE01D", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
-				id: "C6DF015E20249838"
+				id: "46DF015E20249838"
 				item: { Count: 1b, id: "expatternprovider:ex_molecular_assembler" }
 				type: "item"
 			},
@@ -578,16 +578,16 @@
 				item: { Count: 1b, id: "expatternprovider:ex_drive" }
 				type: "item"
 			}]
-			title: "Extended assembler"
+			title: "{apocalypse.quest.a_rede.exassembler.title}"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
-			dependencies: ["925F03B84A0C8B48"]
-			description: ["Applied Mekanistics: a 1k chemical cell."]
+			dependencies: ["732B1BCCAC20D00D"]
+			description: ["{apocalypse.quest.a_rede.quimico.desc}"]
 			id: "119DA7F0679C0A8D"
 			rewards: [
-				{ id: "8B078AB0F2173B29", type: "xp", xp: 150 }
+				{ id: "0B078AB0F2173B29", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
@@ -595,18 +595,18 @@
 				item: { Count: 1b, id: "appmek:chemical_storage_cell_1k" }
 				type: "item"
 			}]
-			title: "Chemicals in the network"
+			title: "{apocalypse.quest.a_rede.quimico.title}"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["119DA7F0679C0A8D", "0680C27200C825DD"]
-			description: ["A network across dimensions."]
+			description: ["{apocalypse.quest.a_rede.dimensao.desc}"]
 			id: "40BBD9683F121DAE"
 			optional: true
 			rewards: [
 				{ id: "4C1AD7398AE877D1", type: "xp", xp: 600 }
-				{ id: "97B7751EF0F6E015", table_id: 816122485026931955L, type: "random" }
+				{ id: "17B7751EF0F6E015", table_id: 816122485026931955L, type: "random" }
 			]
 			tasks: [{
 				count: 1L
@@ -614,11 +614,11 @@
 				item: { Count: 1b, id: "aeinfinitybooster:dimension_card" }
 				type: "item"
 			}]
-			title: "Dimension card"
+			title: "{apocalypse.quest.a_rede.dimensao.title}"
 			x: 4.5d
 			y: 6.0d
 		}
 	]
-	subtitle: ["Applied Energistics 2: storage, autocrafting and the Round Assembler"]
-	title: "8 · The Network"
+	subtitle: ["{apocalypse.quest.a_rede.subtitle}"]
+	title: "{apocalypse.quest.a_rede.title}"
 }

@@ -1,0 +1,1 @@
+{"render_type":"minecraft:cutout","ambientocclusion":true,"textures":{"0":"apocalypse:block/city/goma","particle":"apocalypse:block/city/goma"},"elements":[{"from":[0.0,0.0,0.0],"to":[16.0,0.438,16.0],"faces":{"up":{"uv":[0,0,16,16],"texture":"#0"}}}]}

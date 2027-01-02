@@ -1,0 +1,335 @@
+// Apocalypse Survival - Classes do jogador (26.12.7.0): tela de atributos.
+//   A classe se escolhe na passagem do ônibus (cine_omnibus.js): a primeira vez na viagem, depois com o Retraining Manual.
+//   Atributos: o contêiner é montado em startup_scripts/classes_tela.js; aqui ficam o fundo, os textos e a lista de extras.
+// Regras do Rhino no cliente: var nas funções, estado num objeto do topo, relógio com Date.now().
+// Texto: o TextTexture passa por String.format, então % vira %% (ccTxt).
+
+const $CcGrupo = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.WidgetGroup')
+const $CcLista = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.DraggableScrollableWidgetGroup')
+const $CcWidget = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.Widget')
+const $CcBotao = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.ButtonWidget')
+const $CcEspaco = Java.loadClass('com.lowdragmc.lowdraglib.gui.widget.SlotWidget')
+const $CcTexto = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.TextTexture')
+const $CcTipo = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.TextTexture$TextType')
+const $CcRet = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ColorRectTexture')
+const $CcImagem = Java.loadClass('com.lowdragmc.lowdraglib.gui.texture.ResourceTexture')
+const $CcRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+const $CcInventario = Java.loadClass('net.minecraft.client.gui.screens.inventory.InventoryScreen')
+
+const CC_DICA = 180            // largura das linhas do tooltip, em pixels de GUI
+const CC_CONFIRMA = 3000       // ms para o segundo clique ao gastar um ponto
+const CC_COR = { texto: 0xFFE8DABE | 0, titulo: 0xFFFFC454 | 0, branco: 0xFFFFFFFF | 0, bom: 0xFF8FD468 | 0, ruim: 0xFFFF7A5C | 0,
+  fraco: 0xFFB4AC8C | 0, apagado: 0xFF747058 | 0, regua: 0xFF7A7652 | 0, zebra: 0x18D8D0A6 | 0, foco: 0x40E89430 | 0,
+  trilho: 0xFF12120D | 0, barra: 0xFFE89430 | 0, cheio: 0xFF8FD468 | 0, puxador: 0xFF9A9468 | 0, espaco: 0xFF14140F | 0, borda: 0xFF7A7652 | 0 }
+// posições na folha classes_icones.png (scripts/gen_classes_art.py): x, y, largura, altura, um estado embaixo do outro
+const CC_PLACA = { comprar: [288, 0, 158, 16], dep: [198, 64, 58, 14],
+  tir: [256, 64, 62, 14], enc: [318, 64, 36, 14], mais: [466, 0, 11, 11], volta: [477, 0, 11, 11] }
+const CC = { erro: {}, img: {}, txt: {}, nTxt: 0, ret: {}, itens: {}, gastar: null }
+
+function ccErro(onde, e) {
+  if (CC.erro[onde]) return
+  CC.erro[onde] = true
+  console.error('Classes: ' + onde + ': ' + e)
+}
+
+// ---------- desenho ----------
+function ccArquivo(nome) {
+  if (!CC.img[nome]) CC.img[nome] = new $CcImagem(new $CcRL('kubejs:textures/gui/' + nome + '.png'), 0, 0, 1, 1)
+  return CC.img[nome]
+}
+
+function ccIcone(x, y, w, h) {
+  var k = x + ',' + y + ',' + w
+  if (!CC.img[k]) CC.img[k] = new $CcImagem(new $CcRL('kubejs:textures/gui/classes_icones.png'), x / 512, y / 256, w / 512, h / 256)
+  return CC.img[k]
+}
+
+function ccPlaca(g, nome, estado, x, y) {
+  var p = CC_PLACA[nome]
+  ccIcone(p[0], p[1] + p[3] * estado, p[2], p[3]).draw(g, 0, 0, x, y, p[2], p[3])
+}
+
+function ccBrasao(g, i, aceso, x, y) { ccIcone(24 * i, aceso ? 164 : 140, 24, 24).draw(g, 0, 0, x, y, 24, 24) }
+function ccSelo(g, i, estado, x, y) { ccIcone(14 * i, 190 + 14 * estado, 14, 14).draw(g, 0, 0, x, y, 14, 14) }
+
+function ccRet(g, x, y, w, h, cor) {
+  if (!CC.ret[cor]) CC.ret[cor] = new $CcRet(cor)
+  if (w > 0 && h > 0) CC.ret[cor].draw(g, 0, 0, x, y, w, h)
+}
+
+// tipo: LEFT, RIGHT ou NORMAL (centro). larg: quebra em linhas dessa largura
+function ccTxt(g, texto, x, y, w, h, cor, tipo, larg) {
+  texto = global.TS(texto)
+  var k = (tipo || 'LEFT') + (larg || 0) + '|' + texto
+  var t = CC.txt[k]
+  if (!t) {
+    if (CC.nTxt > 400) { CC.txt = {}; CC.nTxt = 0 }
+    CC.nTxt++
+    t = CC.txt[k] = new $CcTexto(String(texto).replace(/%/g, '%%'))
+    t.setType($CcTipo[tipo || 'LEFT'])
+    t.setDropShadow(true)
+    if (larg) t.setWidth(larg)
+  }
+  t.setColor(cor)
+  t.draw(g, 0, 0, x, y, w, h)
+}
+
+function ccDentro(mx, my, x, y, w, h) { return mx >= x && my >= y && mx < x + w && my < y + h }
+
+function ccDesenho(x, y, w, h, fn) {
+  var wd = new $CcWidget(x, y, w, h)
+  wd.setBackground((g, mx, my, px, py, pw, ph) => { try { fn(g, mx, my, px, py, pw, ph) } catch (e) { ccErro('desenho', e) } })
+  return wd
+}
+
+function ccBotao(x, y, w, h, desenha, clica) {
+  return new $CcBotao(x, y, w, h, (g, mx, my, px, py, pw, ph) => {
+    try { desenha(g, ccDentro(mx, my, px, py, pw, ph), px, py, pw, ph) } catch (e) { ccErro('botão', e) }
+  }, cd => { try { clica(cd) } catch (e) { ccErro('clique', e) } })
+}
+
+function ccQuebra(texto) {
+  texto = global.TS(texto)
+  var linhas = [], atual = ''
+  String(texto).split(' ').forEach(p => {
+    var t = atual == '' ? p : atual + ' ' + p
+    if (atual != '' && Number(Client.font.width(t)) > CC_DICA) { linhas.push(atual); atual = p } else atual = t
+  })
+  if (atual != '') linhas.push(atual)
+  return linhas
+}
+
+// preenche a lista do próprio widget (setHoverTooltips cai na sobrecarga errada pelo Rhino)
+function ccDica(wd, linhas) {
+  var chave = linhas.join('\n')
+  if (wd.ccChave === chave) return
+  var l = wd.w.getTooltipTexts()
+  l.clear()
+  linhas.forEach(t => l.add(Text.of(global.TS(t))))
+  wd.ccChave = chave
+}
+
+function ccPoeDica(w, linhas) { ccDica({ w: w }, linhas); return w }
+
+function ccItem(k) {
+  var chave = k[0] + '|' + k[1]
+  if (!CC.itens[chave]) CC.itens[chave] = k.length > 2 ? Item.of(k[0], k[1]).withNBT(k[2]) : Item.of(k[0], k[1])
+  return CC.itens[chave]
+}
+
+function ccPontosTexto(n) { return n + (n == 1 ? ' point' : ' points') }
+
+function ccDicaExtra(x, mais) {
+  var l = ['§6' + x.nome]
+  ccQuebra(x.texto).forEach(t => l.push('§f' + t))
+  l.push('§7Cost: ' + ccPontosTexto(x.custo))
+  if (mais) l.push(mais)
+  return l
+}
+
+// ---------- estado ----------
+function ccIndice(id) { return global.CLASSES.CLASSES.findIndex(c => c.id == id) }
+function ccTotal() { return global.CLASSES.PONTOS + global.CLS_CLI.comprados }
+function ccLivres() { return ccTotal() - global.CLASSES.custo(global.CLS_CLI.extras) }
+
+ClientEvents.loggedIn(event => {
+  Client.player.sendData(global.CLASSES.CANAL, { a: 'pronto' })
+})
+
+NetworkEvents.dataReceived(global.CLASSES.CANAL, event => {
+  try {
+    var d = event.data, a = String(d.getString('a')), s = global.CLS_CLI
+    s.classe = String(d.getString('classe'))
+    s.extras = String(d.getString('extras')).split(',').filter(x => x != '')
+    s.comprados = Number(d.getInt('comprados'))
+    if (d.contains('dep_xp')) {
+      s.dep_xp = Number(d.getInt('dep_xp'))
+      s.xp = Number(d.getInt('xp'))
+      s.nivel = Number(d.getInt('nivel'))
+      s.n = [Number(d.getInt('n0')), Number(d.getInt('n1')), Number(d.getInt('n2'))]
+    }
+    // o Retraining Manual: só para quem já tem classe
+    if (a == 'escolher') cbAbreManual()
+    else if (a == 'feito') cbRespondeManual(null)
+    else if (a == 'erro') cbRespondeManual(String(d.getString('texto')))
+  } catch (e) { ccErro('resposta do servidor', e) }
+})
+
+// ---------- tela de atributos ----------
+global.clsPedeAtributos = () => { Client.player.sendData(global.CLASSES.CANAL, { a: 'atributos' }) }
+
+function ccNum(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }
+function ccPrecoAtual() { return global.CLS_CLI.comprados >= global.CLASSES.maxCompras ? null : global.CLASSES.preco(global.CLS_CLI.comprados + 1) }
+function ccProntoXp() { var p = ccPrecoAtual(); return p != null && global.CLS_CLI.dep_xp >= p.xp }
+function ccPronto() {
+  var p = ccPrecoAtual()
+  return ccProntoXp() && p.itens.every((n, i) => global.CLS_CLI.n[i] >= n)
+}
+
+// mesma fórmula do servidor, só para mostrar "level"
+function ccNivelDe(pontos) {
+  var n = 0, t = 0
+  while (n < 500) {
+    var c = n >= 30 ? 112 + (n - 30) * 9 : n >= 15 ? 37 + (n - 15) * 5 : 7 + n * 2
+    if (t + c > pontos) break
+    t += c
+    n++
+  }
+  return n
+}
+
+const CC_BOTOES = {
+  dep: ['Deposit', () => ccPrecoAtual() != null && !ccProntoXp() && global.CLS_CLI.xp > 0,
+    ['§6Deposit experience', '§fClick: 1 level', '§fShift + click: 10 levels', '§fCtrl + click: everything', '§7It never takes more than the price.']],
+  tir: ['Withdraw', () => global.CLS_CLI.dep_xp > 0,
+    ['§6Withdraw experience', '§fClick: 1 level', '§fShift + click: 10 levels', '§fCtrl + click: everything', '§7No fee: you get back exactly what you put in.']],
+  enc: ['Fill', () => ccPrecoAtual() != null && !ccPronto(),
+    ['§6Fill what is missing', '§fTakes only the experience and items still', '§fmissing from what you are carrying.']],
+  comprar: ['Buy point', () => ccPronto(),
+    ['§6Buy 1 attribute point', '§fNeeds the full price in the deposit.', '§7Bought points are never lost, not even on death.']]
+}
+
+function ccGastaPonto(e) {
+  if (e.custo > ccLivres()) return
+  if (CC.gastar != null && CC.gastar.id == e.id && Date.now() - CC.gastar.quando < CC_CONFIRMA) {
+    CC.gastar = null
+    Client.player.sendData(global.CLASSES.CANAL, { a: 'gastar', extra: e.id })
+  } else CC.gastar = { id: e.id, quando: Date.now() }
+}
+
+// Só linhas inteiras: a roda do LDLib anda 13 pixels, a altura de uma linha, e a janela mede 8 linhas. Arrastar a barra
+// anda pixel a pixel, então o fundo da lista (desenhado antes das linhas) soma o que foi arrastado e encaixa na linha.
+function ccListaExtras() {
+  var L = 131, H = 13, N = 8
+  var lista = new $CcLista(12, 106, L, H * N)
+  var rola = { y: 0, linha: 0, fim: H * Math.max(0, global.CLASSES.EXTRAS.length - N) }
+  lista.setBackground((g, mx, my, x, y, w, h) => {
+    try {
+      var agora = Number(lista.getScrollYOffset())
+      if (agora == rola.linha) return
+      rola.y = Math.max(0, Math.min(rola.fim, rola.y + agora - rola.linha))
+      rola.linha = H * Math.round(rola.y / H)
+      lista.setScrollYOffset(rola.linha)
+    } catch (e) { ccErro('rolagem dos extras', e) }
+  })
+  lista.setYScrollBarWidth(4)
+  lista.setYBarStyle(new $CcRet(CC_COR.trilho), new $CcRet(CC_COR.puxador))
+  global.CLASSES.EXTRAS.forEach((e, i) => {
+    var dica = { w: null }
+    dica.w = ccDesenho(0, H * i, L - 5, H, (g, mx, my, x, y, w, h) => {
+      var tem = global.CLS_CLI.extras.indexOf(e.id) >= 0
+      var pode = !tem && e.custo <= ccLivres()
+      var perto = CC.gastar != null && CC.gastar.id == e.id && Date.now() - CC.gastar.quando < CC_CONFIRMA
+      if (i % 2 == 1) ccRet(g, x, y, w, h, CC_COR.zebra)
+      if (ccDentro(mx, my, x, y, w, h)) ccRet(g, x, y, w, h, CC_COR.foco)
+      ccSelo(g, i, tem ? 1 : pode ? 0 : 2, x + 1, y)
+      ccTxt(g, perto ? 'Click again' : e.nome, x + 18, y + 1, 96, h, perto ? CC_COR.bom : tem ? CC_COR.titulo : pode ? CC_COR.texto : CC_COR.apagado)
+      ccDica(dica, ccDicaExtra(e, tem ? '§aYou have this extra.' : pode ? '§eClick + twice to spend ' + ccPontosTexto(e.custo) + '.' : '§8Not enough free points.'))
+    })
+    lista.addWidget(dica.w)
+    lista.addWidget(ccBotao(L - 17, H * i + 1, 11, 11, (g, sobre, x, y, w, h) => {
+      var tem = global.CLS_CLI.extras.indexOf(e.id) >= 0
+      ccPlaca(g, 'mais', tem ? 2 : e.custo > ccLivres() ? 3 : sobre ? 1 : 0, x, y)
+    }, cd => { if (global.CLS_CLI.extras.indexOf(e.id) < 0) ccGastaPonto(e) }))
+  })
+  return lista
+}
+
+// chamado por global.clsMonta, depois dos widgets que existem nos dois lados
+global.clsTelaDecora = (root, ref) => {
+  var G = global.CLASSES_GUI
+  CC.gastar = null
+  // os espaços já estão desenhados no fundo: tira o quadrado cinza padrão do LDLib
+  root.widgets.forEach(w => { if (w instanceof $CcEspaco) w.setBackgroundTexture(null) })
+  root.setBackground((g, mx, my, x, y, w, h) => {
+    try { ccFundoAtributos(g, mx, my, x, y, w, h) } catch (e) { ccErro('tela de atributos', e) }
+  })
+  Object.keys(CC_BOTOES).forEach(id => {
+    var b = CC_BOTOES[id]
+    ref.botoes[id].setBackground((g, mx, my, x, y, w, h) => {
+      try {
+        var l = b[1](), sobre = ccDentro(mx, my, x, y, w, h)
+        ccPlaca(g, id, l ? (sobre ? 1 : 0) : 3, x, y)
+        ccTxt(g, b[0], x, y + 1, w, h, l ? (sobre || id == 'comprar' ? CC_COR.titulo : CC_COR.texto) : CC_COR.apagado, 'NORMAL')
+      } catch (e) { ccErro('botão ' + id, e) }
+    })
+    ccPoeDica(ref.botoes[id], b[2])
+  })
+  root.addWidget(ccListaExtras().setClientSideWidget())
+  // dica da barra de XP
+  var dica = { w: null }
+  dica.w = ccDesenho(152, 34, 158, 19, (g, mx, my, x, y, w, h) => {
+    var p = ccPrecoAtual(), s = global.CLS_CLI
+    ccDica(dica, p == null ? [] : ['§6Experience', '§fIn the deposit: ' + ccNum(s.dep_xp) + ' §7(level ' + ccNivelDe(s.dep_xp) + ')',
+      '§fPrice: ' + ccNum(p.xp) + ' §7(level ' + ccNivelDe(p.xp) + ')', '§fYou have: ' + ccNum(s.xp) + ' §7(level ' + s.nivel + ')'])
+  })
+  dica.w.setClientSideWidget()
+  root.addWidget(dica.w)
+  global.CLASSES.PRECO_ITENS.forEach((it, i) => {
+    var d = { w: null }
+    d.w = ccDesenho(G.dep[i][0] - 14, G.dep[i][1] + 19, 46, 10, (g, mx, my, x, y, w, h) => {
+      var p = ccPrecoAtual(), n = p == null ? 0 : p.itens[i], t = global.CLS_CLI.n[i]
+      ccTxt(g, n == 0 ? '-' : t + ' / ' + n, x, y, w, h, n == 0 ? CC_COR.apagado : t >= n ? CC_COR.bom : CC_COR.texto, 'NORMAL')
+      ccDica(d, ['§6' + it[1], n == 0 ? '§7Not part of this price.' : '§fNeeded: ' + n])
+    })
+    d.w.setClientSideWidget()
+    root.addWidget(d.w)
+  })
+  var volta = ccBotao(300, 5, 11, 11, (g, sobre, x, y, w, h) => ccPlaca(g, 'volta', sobre ? 1 : 0, x, y), cd => {
+    Client.screen.onClose()   // fecha também no servidor, que devolve o depósito
+    Client.setScreen(new $CcInventario(Client.player))
+  })
+  ccPoeDica(volta, ['§fBack to inventory'])
+  volta.setClientSideWidget()
+  root.addWidget(volta)
+}
+
+function ccFundoAtributos(g, mx, my, x, y, w, h) {
+  var s = global.CLS_CLI, G = global.CLASSES_GUI, p = ccPrecoAtual()
+  var c = global.CLASSES.classe(s.classe)
+  ccArquivo('atributos_fundo').draw(g, mx, my, x, y, w, h)
+  ccTxt(g, 'Class and Attributes', x + 10, y + 6, 200, 10, CC_COR.titulo)
+  if (c != null) {
+    ccBrasao(g, ccIndice(c.id), true, x + 13, y + 24)
+    ccTxt(g, c.nome, x + 42, y + 31, 100, 10, CC_COR.titulo)
+    c.bonus.forEach((b, i) => ccTxt(g, b, x + 13, y + 51 + 11 * i, 130, 10, CC_COR.texto))
+  }
+  ccRet(g, x + 13, y + 87, 129, 1, CC_COR.regua)
+  ccTxt(g, 'Extras', x + 13, y + 91, 60, 10, CC_COR.titulo)
+  var livres = ccLivres()
+  ccTxt(g, livres + ' free', x + 60, y + 91, 80, 10, livres > 0 ? CC_COR.bom : CC_COR.fraco, 'RIGHT')
+
+  if (p == null) {
+    ccTxt(g, 'You bought every point.', x + 154, y + 24, 154, 10, CC_COR.bom)
+  } else {
+    ccTxt(g, 'Next point: #' + (s.comprados + 1), x + 154, y + 24, 154, 10, CC_COR.titulo)
+    ccTxt(g, 'XP', x + 154, y + 35, 30, 10, CC_COR.fraco)
+    ccTxt(g, ccNum(s.dep_xp) + ' / ' + ccNum(p.xp), x + 170, y + 35, 138, 10, ccProntoXp() ? CC_COR.bom : CC_COR.texto, 'RIGHT')
+    ccRet(g, x + 153, y + 46, 156, 6, CC_COR.borda)
+    ccRet(g, x + 154, y + 47, 154, 4, CC_COR.trilho)
+    ccRet(g, x + 154, y + 47, Math.round(154 * Math.min(1, s.dep_xp / p.xp)), 4, ccProntoXp() ? CC_COR.cheio : CC_COR.barra)
+  }
+  ccTxt(g, 'You: ' + ccNum(s.xp) + ' XP, level ' + s.nivel, x + 154, y + 105, 156, 10, CC_COR.fraco)
+  // item pedido, apagado, enquanto o espaço está vazio
+  global.CLASSES.PRECO_ITENS.forEach((it, i) => {
+    if (p == null || p.itens[i] == 0) { ccRet(g, x + G.dep[i][0] + 1, y + G.dep[i][1] + 1, 16, 16, 0x99000000 | 0); return }
+    if (s.n[i] > 0) return
+    g.renderItem(ccItem([it[0], 1]), x + G.dep[i][0] + 1, y + G.dep[i][1] + 1)
+    ccVeu(g, x + G.dep[i][0] + 1, y + G.dep[i][1] + 1)
+  })
+}
+
+// véu escuro por cima do item fantasma (os itens são desenhados mais perto da câmera)
+function ccVeu(g, x, y) {
+  var m = g.pose()
+  m.pushPose()
+  m.translate(0, 0, 180)
+  ccRet(g, x, y, 16, 16, 0xA014140F | 0)
+  m.popPose()
+}
+
+LDLibUI.block(global.CLASSES_GUI.UI, event => {
+  var root = null
+  try { root = global.clsMonta(event.getPlayer()) } catch (e) { ccErro('montagem da tela de atributos', e) }
+  if (root != null) event.success(root)
+})

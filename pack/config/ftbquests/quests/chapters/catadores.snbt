@@ -2,38 +2,38 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "catadores"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "minecraft:compass"
-	id: "A2760932989C4F67"
+	id: "22760932989C4F67"
 	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["Find a Lost Cities city. Cities have loot, but also a lot of zombies."]
+			description: ["{apocalypse.quest.catadores.cidade.desc}"]
 			id: "38E6AD55C29BE099"
 			rewards: [
-				{ id: "E224E3AA709803E8", type: "xp", xp: 50 }
-				{ id: "E6EC739E7FF9C074", table_id: 904136410080452530L, type: "random" }
+				{ id: "6224E3AA709803E8", type: "xp", xp: 50 }
+				{ id: "66EC739E7FF9C074", table_id: 904136410080452530L, type: "random" }
 			]
 			shape: "gear"
 			tasks: [{
-				id: "E57D5C0D32BA3744"
+				id: "657D5C0D32BA3744"
 				stage: "cidade"
-				title: "Enter a city"
+				title: "{apocalypse.quest.catadores.cidade.task1}"
 				type: "gamestage"
 			}]
-			title: "Ruined city"
+			title: "{apocalypse.quest.catadores.cidade.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Open 10 Lootr chests (every player gets their own loot from each chest)."]
+			description: ["{apocalypse.quest.catadores.saque.desc}"]
 			id: "076B31F6190D5558"
 			rewards: [
 				{ id: "200957FEF9A9A11F", type: "xp", xp: 60 }
-				{ id: "B245DB0F86E070E2", table_id: 204245393018436448L, type: "random" }
+				{ id: "3245DB0F86E070E2", table_id: 204245393018436448L, type: "random" }
 			]
 			tasks: [{
 				id: "617C378C4390B96E"
@@ -41,17 +41,17 @@
 				type: "stat"
 				value: 10
 			}]
-			title: "Looter"
+			title: "{apocalypse.quest.catadores.saque.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["076B31F6190D5558"]
-			description: ["Open 50 Lootr chests."]
+			description: ["{apocalypse.quest.catadores.saque2.desc}"]
 			id: "34F63130E28B6CAC"
 			rewards: [
 				{ id: "56C3547A939C2BD0", type: "xp", xp: 150 }
-				{ id: "9EECA728603672A6", table_id: 425786934263314130L, type: "random" }
+				{ id: "1EECA728603672A6", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				id: "753A43BE47EFD460"
@@ -59,142 +59,142 @@
 				type: "stat"
 				value: 50
 			}]
-			title: "Seasoned scavenger"
+			title: "{apocalypse.quest.catadores.saque2.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Some buildings are infested (Lost Souls). Go in and kill everything until the game says the building is safer. Each cleared building has a 30% chance to give you a Blueprint."]
+			description: ["{apocalypse.quest.catadores.predio1.desc}"]
 			id: "01CCC7AB58951C17"
 			rewards: [
-				{ id: "A310D4B3C81FB5CA", type: "xp", xp: 80 }
+				{ id: "2310D4B3C81FB5CA", type: "xp", xp: 80 }
 				{ id: "71D08BA3CA2B6D54", table_id: 258325145009736252L, type: "random" }
 			]
 			tasks: [{
 				id: "646F0499CF824FC6"
 				stage: "predios_1"
-				title: "Clear 1 building"
+				title: "{apocalypse.quest.catadores.predio1.task1}"
 				type: "gamestage"
 			}]
-			title: "Haunted building"
+			title: "{apocalypse.quest.catadores.predio1.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["01CCC7AB58951C17"]
-			description: ["Clear 5 haunted buildings."]
-			id: "C5A7106D4D94640F"
+			description: ["{apocalypse.quest.catadores.predio5.desc}"]
+			id: "45A7106D4D94640F"
 			rewards: [
-				{ id: "DAB36F422D522231", type: "xp", xp: 150 }
-				{ id: "70D6669ED5E05C63", table_id: 77074627911370346L, type: "random" }
+				{ id: "5AB36F422D522231", type: "xp", xp: 150 }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "70D6669ED5E05C63", silent: true, title: "Random blueprint", type: "command" }
 			]
 			tasks: [{
-				id: "A33A94059D5CCAAF"
+				id: "233A94059D5CCAAF"
 				stage: "predios_5"
-				title: "Clear 5 buildings"
+				title: "{apocalypse.quest.catadores.predio5.task1}"
 				type: "gamestage"
 			}]
-			title: "Clean-up"
+			title: "{apocalypse.quest.catadores.predio5.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["C5A7106D4D94640F"]
-			description: ["Clear 15 haunted buildings."]
-			id: "AB501F6FDB4F787F"
+			dependencies: ["45A7106D4D94640F"]
+			description: ["{apocalypse.quest.catadores.predio15.desc}"]
+			id: "2B501F6FDB4F787F"
 			rewards: [
 				{ id: "4D82011790411CD9", type: "xp", xp: 300 }
-				{ id: "B9E46CA9B49738CC", table_id: 816122485026931955L, type: "random" }
-				{ id: "EDDA63931570030E", table_id: 77074627911370346L, type: "random" }
+				{ id: "39E46CA9B49738CC", table_id: 816122485026931955L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "6DDA63931570030E", silent: true, title: "Random blueprint", type: "command" }
 			]
 			tasks: [{
-				id: "FB9878A0DF117274"
+				id: "7B9878A0DF117274"
 				stage: "predios_15"
-				title: "Clear 15 buildings"
+				title: "{apocalypse.quest.catadores.predio15.task1}"
 				type: "gamestage"
 			}]
-			title: "Clean neighborhood"
+			title: "{apocalypse.quest.catadores.predio15.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["AB501F6FDB4F787F"]
-			description: ["Clear 30 haunted buildings."]
-			id: "A5DDC68470A00900"
+			dependencies: ["2B501F6FDB4F787F"]
+			description: ["{apocalypse.quest.catadores.predio30.desc}"]
+			id: "25DDC68470A00900"
 			rewards: [
 				{ id: "052D59AF732D9BE2", type: "xp", xp: 600 }
 				{ id: "0E263D7D043C74BB", table_id: 816122485026931955L, type: "random" }
-				{ id: "91329552A3903652", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "11329552A3903652", silent: true, title: "Random blueprint", type: "command" }
 			]
 			shape: "hexagon"
 			tasks: [{
 				id: "5C06B2F6099BC3DF"
 				stage: "predios_30"
-				title: "Clear 30 buildings"
+				title: "{apocalypse.quest.catadores.predio30.task1}"
 				type: "gamestage"
 			}]
-			title: "City reclaimed"
+			title: "{apocalypse.quest.catadores.predio30.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Find a Big Lost City power plant."]
-			id: "CFA1722A457637A8"
+			description: ["{apocalypse.quest.catadores.usina.desc}"]
+			id: "4FA1722A457637A8"
 			rewards: [
 				{ id: "1F03F5E83EAAE43F", type: "xp", xp: 80 }
-				{ id: "85D82B86B96686FD", table_id: 425786934263314130L, type: "random" }
+				{ id: "05D82B86B96686FD", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
-				id: "ECF757B8B61E53D5"
+				id: "6CF757B8B61E53D5"
 				structure: "big_lost_city:powerplant"
 				type: "structure"
 			}]
-			title: "Abandoned power plant"
+			title: "{apocalypse.quest.catadores.usina.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
-			dependencies: ["CFA1722A457637A8"]
-			description: ["Enter a Big Lost City skyscraper."]
+			dependencies: ["4FA1722A457637A8"]
+			description: ["{apocalypse.quest.catadores.arranha.desc}"]
 			id: "1D02DA3675C6D602"
 			optional: true
 			rewards: [
-				{ id: "9611FEE47B34F592", type: "xp", xp: 80 }
+				{ id: "1611FEE47B34F592", type: "xp", xp: 80 }
 				{ id: "105E6CAB10F3DD80", table_id: 204245393018436448L, type: "random" }
 			]
 			tasks: [{
-				id: "C0EE2BF43FB2F091"
+				id: "40EE2BF43FB2F091"
 				structure: "big_lost_city:tallskyscraper"
 				type: "structure"
 			}]
-			title: "Skyscraper"
+			title: "{apocalypse.quest.catadores.arranha.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1D02DA3675C6D602"]
-			description: ["Find a Big Lost City warehouse."]
+			description: ["{apocalypse.quest.catadores.armazem.desc}"]
 			id: "7D4EA0799FA51400"
 			optional: true
 			rewards: [
-				{ id: "CCD7A0198B71F7BA", type: "xp", xp: 60 }
-				{ id: "9244D0407E0F3E2B", table_id: 904136410080452530L, type: "random" }
+				{ id: "4CD7A0198B71F7BA", type: "xp", xp: 60 }
+				{ id: "1244D0407E0F3E2B", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
 				id: "24403C74D95900BA"
 				structure: "big_lost_city:warehouse"
 				type: "structure"
 			}]
-			title: "Warehouse"
+			title: "{apocalypse.quest.catadores.armazem.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["7D4EA0799FA51400"]
-			description: ["Find a shipping container."]
-			id: "84997B3631E76968"
+			description: ["{apocalypse.quest.catadores.container.desc}"]
+			id: "04997B3631E76968"
 			optional: true
 			rewards: [
 				{ id: "2AA3D1149E76AAF1", type: "xp", xp: 60 }
@@ -205,14 +205,14 @@
 				structure: "big_lost_city:bigshippingcontainer"
 				type: "structure"
 			}]
-			title: "Shipping container"
+			title: "{apocalypse.quest.catadores.container.title}"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Find a radio tower (Radio Towers). There is always one near spawn."]
-			id: "94D7B900AD1E50D8"
+			description: ["{apocalypse.quest.catadores.torre.desc}"]
+			id: "14D7B900AD1E50D8"
 			rewards: [
 				{ id: "431700BF59CE7937", type: "xp", xp: 60 }
 			]
@@ -221,101 +221,102 @@
 				structure: "radiotowers:radiotower"
 				type: "structure"
 			}]
-			title: "Radio tower"
+			title: "{apocalypse.quest.catadores.torre.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
-			dependencies: ["94D7B900AD1E50D8"]
-			description: ["Climb the tower and use the Radio Panel."]
+			dependencies: ["14D7B900AD1E50D8"]
+			description: ["{apocalypse.quest.catadores.radio1.desc}"]
 			id: "7A856D33D05B979C"
 			rewards: [
-				{ id: "BE95BC6283EB571D", type: "xp", xp: 100 }
-				{ id: "9637245274991589", table_id: 904136410080452530L, type: "random" }
+				{ id: "3E95BC6283EB571D", type: "xp", xp: 100 }
+				{ id: "1637245274991589", table_id: 904136410080452530L, type: "random" }
+				{ id: "0CA91C8828247E84", item: { Count: 1b, id: "nolandoapocalypse:radio" }, type: "item" }
 			]
 			tasks: [{
-				id: "D186E9B82466CFCD"
+				id: "5186E9B82466CFCD"
 				stage: "torre_1"
-				title: "Use a radio panel"
+				title: "{apocalypse.quest.catadores.radio1.task1}"
 				type: "gamestage"
 			}]
-			title: "Listening in"
+			title: "{apocalypse.quest.catadores.radio1.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["7A856D33D05B979C"]
-			description: ["Call an airdrop on the radio and grab the crate. Airdrops can bring Blueprints."]
+			description: ["{apocalypse.quest.catadores.airdrop.desc}"]
 			id: "4C56CC73CE647349"
 			rewards: [
 				{ id: "3AA186B0B4314CB6", type: "xp", xp: 150 }
-				{ id: "E5C52BB826501E43", table_id: 425786934263314130L, type: "random" }
+				{ id: "65C52BB826501E43", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				id: "47B30A9BA05BBAF1"
 				stage: "airdrop_1"
-				title: "An airdrop near you"
+				title: "{apocalypse.quest.catadores.airdrop.task1}"
 				type: "gamestage"
 			}]
-			title: "Airdrop"
+			title: "{apocalypse.quest.catadores.airdrop.title}"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["4C56CC73CE647349"]
-			description: ["Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory."]
+			description: ["{apocalypse.quest.catadores.radio3.desc}"]
 			id: "0877F0DE8DC657F7"
 			rewards: [
 				{ id: "3B4A74B13214A7E7", type: "xp", xp: 400 }
-				{ id: "3E6809FE0DB0F20A", table_id: 77074627911370346L, type: "random" }
+				{ command: "/loot give {p} loot apocalypse:pools/projetos", elevate_perms: true, icon: "kubejs:projeto_armas_t2", id: "3E6809FE0DB0F20A", silent: true, title: "Random blueprint", type: "command" }
 			]
 			shape: "hexagon"
 			tasks: [{
-				id: "8D02DE7FD40CC6F1"
+				id: "0D02DE7FD40CC6F1"
 				stage: "torre_3"
-				title: "Use 3 radio panels"
+				title: "{apocalypse.quest.catadores.radio3.task1}"
 				type: "gamestage"
 			}]
-			title: "Triangulation"
+			title: "{apocalypse.quest.catadores.radio3.title}"
 			x: 4.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["38E6AD55C29BE099"]
-			description: ["Go 1,000 blocks away from spawn."]
+			description: ["{apocalypse.quest.catadores.exp1000.desc}"]
 			id: "6F28B9B47089057C"
 			rewards: [
 				{ id: "5D47C4E2420A3B79", type: "xp", xp: 100 }
-				{ id: "9AF0279DDC628B9E", table_id: 904136410080452530L, type: "random" }
+				{ id: "1AF0279DDC628B9E", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
-				id: "B07F84D8CED8A452"
+				id: "307F84D8CED8A452"
 				stage: "expedicao_1000"
-				title: "1,000 blocks from spawn"
+				title: "{apocalypse.quest.catadores.exp1000.task1}"
 				type: "gamestage"
 			}]
-			title: "Far from home"
+			title: "{apocalypse.quest.catadores.exp1000.title}"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["6F28B9B47089057C", "01CCC7AB58951C17"]
-			description: ["Blueprints unlock the machines and the guns of tiers 2-4. They come from quests, cleared buildings, airdrops and Apotheosis bosses, or you can redraw them at the crafting table. Have any Blueprint in your inventory."]
+			description: ["{apocalypse.quest.catadores.projeto.desc}"]
 			id: "3173B2C29973F27F"
 			rewards: [
 				{ id: "31AE10BCD00011AD", type: "xp", xp: 100 }
 			]
 			tasks: [{
-				id: "BD06EECD264AB989"
+				id: "3D06EECD264AB989"
 				stage: "projeto_1"
-				title: "Have a Blueprint in your inventory"
+				title: "{apocalypse.quest.catadores.projeto.task1}"
 				type: "gamestage"
 			}]
-			title: "Technical blueprint"
+			title: "{apocalypse.quest.catadores.projeto.title}"
 			x: 1.5d
 			y: 6.0d
 		}
 	]
-	subtitle: ["Exploration: cities, haunted buildings and radio"]
-	title: "1 · Scavengers"
+	subtitle: ["{apocalypse.quest.catadores.subtitle}"]
+	title: "{apocalypse.quest.catadores.title}"
 }

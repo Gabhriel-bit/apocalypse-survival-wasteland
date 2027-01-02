@@ -1,0 +1,272 @@
+{
+ "fuzil.perto1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:fuzil_perto1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "fuzil.perto2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:fuzil_perto2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "fuzil.perto3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:fuzil_perto3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "fuzil.longe1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:fuzil_longe1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "fuzil.longe2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:fuzil_longe2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "fuzil.longe3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:fuzil_longe3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "semi.perto1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:semi_perto1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "semi.perto2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:semi_perto2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "semi.perto3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:semi_perto3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "semi.longe1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:semi_longe1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "semi.longe2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:semi_longe2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "semi.longe3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:semi_longe3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "rajada.perto1": {
+  "subtitle": "subtitles.apocalypse_tiros.rajada",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:rajada_perto1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "rajada.perto2": {
+  "subtitle": "subtitles.apocalypse_tiros.rajada",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:rajada_perto2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "rajada.perto3": {
+  "subtitle": "subtitles.apocalypse_tiros.rajada",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:rajada_perto3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "rajada.longe1": {
+  "subtitle": "subtitles.apocalypse_tiros.rajada",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:rajada_longe1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "rajada.longe2": {
+  "subtitle": "subtitles.apocalypse_tiros.rajada",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:rajada_longe2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "rajada.longe3": {
+  "subtitle": "subtitles.apocalypse_tiros.rajada",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:rajada_longe3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "escopeta.perto1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:escopeta_perto1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "escopeta.perto2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:escopeta_perto2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "escopeta.perto3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:escopeta_perto3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "escopeta.longe1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:escopeta_longe1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "escopeta.longe2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:escopeta_longe2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "escopeta.longe3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:escopeta_longe3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pistola.perto1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:pistola_perto1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pistola.perto2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:pistola_perto2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pistola.perto3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:pistola_perto3",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pistola.longe1": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:pistola_longe1",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pistola.longe2": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:pistola_longe2",
+    "attenuation_distance": 48
+   }
+  ]
+ },
+ "pistola.longe3": {
+  "subtitle": "subtitles.apocalypse_tiros.tiro",
+  "sounds": [
+   {
+    "name": "apocalypse_tiros:pistola_longe3",
+    "attenuation_distance": 48
+   }
+  ]
+ }
+}

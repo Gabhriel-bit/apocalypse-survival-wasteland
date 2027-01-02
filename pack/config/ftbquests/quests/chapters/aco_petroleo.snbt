@@ -2,50 +2,50 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "aco_petroleo"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "tfmg:steel_ingot"
-	id: "BAB2103F3F6DB7D4"
+	id: "3AB2103F3F6DB7D4"
 	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["6C2B196C54D7CF02"]
-			description: ["TFMG coke oven: coal becomes coke."]
-			id: "F955735BC77E8BB1"
+			description: ["{apocalypse.quest.aco_petroleo.coque.desc}"]
+			id: "7955735BC77E8BB1"
 			rewards: [
-				{ id: "80504CF74E857F50", type: "xp", xp: 50 }
+				{ id: "00504CF74E857F50", type: "xp", xp: 50 }
 			]
 			shape: "gear"
 			tasks: [{
 				count: 16L
-				id: "E69A31BEF6B1BB18"
+				id: "669A31BEF6B1BB18"
 				item: { Count: 1b, id: "tfmg:coal_coke" }
 				type: "item"
 			}]
-			title: "Coke"
+			title: "{apocalypse.quest.aco_petroleo.coque.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["F955735BC77E8BB1"]
-			description: ["Fireproof bricks for the blast furnace."]
+			dependencies: ["7955735BC77E8BB1"]
+			description: ["{apocalypse.quest.aco_petroleo.tijolos.desc}"]
 			id: "2D7F77F02BF5BA82"
 			rewards: [
 				{ id: "080961B44382E861", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 32L
-				id: "D94FFEC5757E371C"
+				id: "594FFEC5757E371C"
 				item: { Count: 1b, id: "tfmg:fireproof_bricks" }
 				type: "item"
 			}]
-			title: "Fireproof bricks"
+			title: "{apocalypse.quest.aco_petroleo.tijolos.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2D7F77F02BF5BA82"]
-			description: ["Output and hatch of the TFMG blast furnace."]
+			description: ["{apocalypse.quest.aco_petroleo.altoforno.desc}"]
 			id: "0F008B8E59F1B01F"
 			rewards: [
 				{ id: "4573BEED87F84E58", type: "xp", xp: 80 }
@@ -62,34 +62,34 @@
 				item: { Count: 1b, id: "tfmg:blast_furnace_hatch" }
 				type: "item"
 			}]
-			title: "Blast furnace"
+			title: "{apocalypse.quest.aco_petroleo.altoforno.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0F008B8E59F1B01F"]
-			description: ["TFMG steel: heavy ammo, machines and guns from tier 2 up."]
+			description: ["{apocalypse.quest.aco_petroleo.aco.desc}"]
 			id: "36B89A8E1F62941E"
 			rewards: [
-				{ id: "9A7DD881C1ED2367", type: "xp", xp: 120 }
-				{ id: "9CDD4CE1F93164B0", table_id: 425786934263314130L, type: "random" }
+				{ id: "1A7DD881C1ED2367", type: "xp", xp: 120 }
+				{ id: "1CDD4CE1F93164B0", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				count: 16L
-				id: "E08BF7E5E11CCBFB"
+				id: "608BF7E5E11CCBFB"
 				item: { Count: 1b, id: "tfmg:steel_ingot" }
 				type: "item"
 			}]
-			title: "Steel"
+			title: "{apocalypse.quest.aco_petroleo.aco.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E"]
-			description: ["A casting basin to shape steel."]
-			id: "931F78DF90ED3621"
+			description: ["{apocalypse.quest.aco_petroleo.fundicao.desc}"]
+			id: "131F78DF90ED3621"
 			rewards: [
-				{ id: "A66877A8D3EF2B86", type: "xp", xp: 60 }
+				{ id: "266877A8D3EF2B86", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -97,13 +97,13 @@
 				item: { Count: 1b, id: "tfmg:casting_basin" }
 				type: "item"
 			}]
-			title: "Casting"
+			title: "{apocalypse.quest.aco_petroleo.fundicao.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["931F78DF90ED3621"]
-			description: ["Steel mechanism: a part of the heavy machines and of the tier 2 guns."]
+			dependencies: ["131F78DF90ED3621"]
+			description: ["{apocalypse.quest.aco_petroleo.mecanismo.desc}"]
 			id: "0A62710848F32148"
 			rewards: [
 				{ id: "3E2F87607A5CCF34", type: "xp", xp: 100 }
@@ -114,37 +114,37 @@
 				item: { Count: 1b, id: "tfmg:steel_mechanism" }
 				type: "item"
 			}]
-			title: "Steel mechanism"
+			title: "{apocalypse.quest.aco_petroleo.mecanismo.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0A62710848F32148"]
-			description: ["Blueprint: Tier 2 Guns + steel + brass sheets + andesite alloy at the crafting table = 2 kits. The Blueprint is not consumed. Each tier 2 gun uses 1 kit at the Gun Smith Table."]
+			description: ["{apocalypse.quest.aco_petroleo.kit2.desc}"]
 			id: "008D3E3411C36628"
 			rewards: [
-				{ id: "DE4DC5F4A1CB39D7", type: "xp", xp: 80 }
+				{ id: "5E4DC5F4A1CB39D7", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 1L
-				id: "CB47C4E15A3FC99D"
+				id: "4B47C4E15A3FC99D"
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t2" }
 				type: "item"
 			}]
-			title: "Tier 2 Gunsmith Kit"
+			title: "{apocalypse.quest.aco_petroleo.kit2.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["008D3E3411C36628"]
-			description: ["Tier 2 (submachine guns and light assault rifles): steel + steel mechanism + precision mechanism + brass sheet + Tier 2 Gunsmith Kit. The task accepts any gun (the icon is the AK-47)."]
+			description: ["{apocalypse.quest.aco_petroleo.arma2.desc}"]
 			id: "119FF9194B6915F7"
 			rewards: [
 				{ id: "24AC77F96DC9AF71", type: "xp", xp: 250 }
 				{ id: "226EB73522977504", table_id: 425786934263314130L, type: "random" }
-				{ id: "DD1E2F7A04B20642", item: { Count: 1b, id: "kubejs:projeto_alto_forno" }, type: "item" }
+				{ id: "5D1E2F7A04B20642", item: { Count: 1b, id: "kubejs:projeto_alto_forno" }, type: "item" }
 				{ id: "5AA3E5276725874E", item: { Count: 1b, id: "kubejs:projeto_armas_t3" }, type: "item" }
-				{ id: "D2D14FF2B31CA62F", stage: "cap3_ok", type: "gamestage" }
+				{ id: "52D14FF2B31CA62F", stage: "cap3_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
 			size: 1.5d
@@ -155,30 +155,30 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Tier 2 guns"
+			title: "{apocalypse.quest.aco_petroleo.arma2.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E"]
-			description: ["The surface scanner finds oil deposits."]
-			id: "B17495DE6F139A5F"
+			description: ["{apocalypse.quest.aco_petroleo.scanner.desc}"]
+			id: "317495DE6F139A5F"
 			rewards: [
-				{ id: "FC1F490EF179FFCC", type: "xp", xp: 60 }
+				{ id: "7C1F490EF179FFCC", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
-				id: "F38F651CB34D8B05"
+				id: "738F651CB34D8B05"
 				item: { Count: 1b, id: "tfmg:surface_scanner" }
 				type: "item"
 			}]
-			title: "Prospecting"
+			title: "{apocalypse.quest.aco_petroleo.scanner.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["B17495DE6F139A5F"]
-			description: ["Base, crank and hammer of the pumpjack."]
+			dependencies: ["317495DE6F139A5F"]
+			description: ["{apocalypse.quest.aco_petroleo.bomba.desc}"]
 			id: "442277A38B96ED18"
 			rewards: [
 				{ id: "0CB5FF00D17D9E52", type: "xp", xp: 120 }
@@ -191,23 +191,23 @@
 			},
 			{
 				count: 1L
-				id: "B7A2CA68AB14737B"
+				id: "37A2CA68AB14737B"
 				item: { Count: 1b, id: "tfmg:pumpjack_crank" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "AEF58596DF2CFD6E"
+				id: "2EF58596DF2CFD6E"
 				item: { Count: 1b, id: "tfmg:pumpjack_hammer" }
 				type: "item"
 			}]
-			title: "Pumpjack"
+			title: "{apocalypse.quest.aco_petroleo.bomba.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["442277A38B96ED18"]
-			description: ["A bucket of crude oil."]
+			description: ["{apocalypse.quest.aco_petroleo.cru.desc}"]
 			id: "179F08B3F62115CC"
 			rewards: [
 				{ id: "738886499EAA579C", type: "xp", xp: 80 }
@@ -215,18 +215,18 @@
 			]
 			tasks: [{
 				count: 1L
-				id: "C4058C78EFA4BDCE"
+				id: "44058C78EFA4BDCE"
 				item: { Count: 1b, id: "tfmg:crude_oil_bucket" }
 				type: "item"
 			}]
-			title: "Crude oil"
+			title: "{apocalypse.quest.aco_petroleo.cru.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["179F08B3F62115CC"]
-			description: ["The distillation tower controller needs the Blueprint: Refinery (not consumed)."]
-			id: "AAE90DC635241530"
+			description: ["{apocalypse.quest.aco_petroleo.torre.desc}"]
+			id: "2AE90DC635241530"
 			rewards: [
 				{ id: "6B5BC13A711D5812", type: "xp", xp: 200 }
 			]
@@ -238,21 +238,21 @@
 			},
 			{
 				count: 4L
-				id: "FE1296029DCAE2C6"
+				id: "7E1296029DCAE2C6"
 				item: { Count: 1b, id: "tfmg:steel_distillation_output" }
 				type: "item"
 			}]
-			title: "Refinery"
+			title: "{apocalypse.quest.aco_petroleo.torre.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["AAE90DC635241530"]
-			description: ["Gasoline, diesel and kerosene: cars, generators and planes."]
+			dependencies: ["2AE90DC635241530"]
+			description: ["{apocalypse.quest.aco_petroleo.combustiveis.desc}"]
 			id: "161A725A5DEA5128"
 			rewards: [
 				{ id: "73687A28875C3276", type: "xp", xp: 150 }
-				{ id: "9F7FADD1B8681171", table_id: 425786934263314130L, type: "random" }
+				{ id: "1F7FADD1B8681171", table_id: 425786934263314130L, type: "random" }
 				{ id: "41A427CF5AB6A75A", item: { Count: 1b, id: "kubejs:projeto_oficina" }, type: "item" }
 			]
 			tasks: [{
@@ -263,7 +263,7 @@
 			},
 			{
 				count: 1L
-				id: "AE877BD7BD557635"
+				id: "2E877BD7BD557635"
 				item: { Count: 1b, id: "tfmg:diesel_bucket" }
 				type: "item"
 			},
@@ -273,30 +273,30 @@
 				item: { Count: 1b, id: "tfmg:kerosene_bucket" }
 				type: "item"
 			}]
-			title: "Fuels"
+			title: "{apocalypse.quest.aco_petroleo.combustiveis.title}"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["161A725A5DEA5128"]
-			description: ["Plastic sheets (naphtha + LPG)."]
+			description: ["{apocalypse.quest.aco_petroleo.plastico.desc}"]
 			id: "47D3E54D47FE5AE4"
 			rewards: [
 				{ id: "4E0DC54D34666E85", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 8L
-				id: "A5F144480D870A33"
+				id: "25F144480D870A33"
 				item: { Count: 1b, id: "tfmg:plastic_sheet" }
 				type: "item"
 			}]
-			title: "Plastic"
+			title: "{apocalypse.quest.aco_petroleo.plastico.title}"
 			x: 7.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E", "161A725A5DEA5128"]
-			description: ["TFMG regular engine: rotational force out of fuel."]
+			description: ["{apocalypse.quest.aco_petroleo.motor.desc}"]
 			id: "07A309EC2739E02E"
 			rewards: [
 				{ id: "360FD31548F280DE", type: "xp", xp: 100 }
@@ -307,35 +307,35 @@
 				item: { Count: 1b, id: "tfmg:regular_engine" }
 				type: "item"
 			}]
-			title: "Gasoline engine"
+			title: "{apocalypse.quest.aco_petroleo.motor.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["07A309EC2739E02E"]
-			description: ["More power, more fuel."]
-			id: "EDC802DDADF2AF98"
+			description: ["{apocalypse.quest.aco_petroleo.radial.desc}"]
+			id: "6DC802DDADF2AF98"
 			optional: true
 			rewards: [
-				{ id: "CAA37B714E598AE5", type: "xp", xp: 100 }
+				{ id: "4AA37B714E598AE5", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
-				id: "937E73998A003670"
+				id: "137E73998A003670"
 				item: { Count: 1b, id: "tfmg:radial_engine" }
 				type: "item"
 			}]
-			title: "Radial engine"
+			title: "{apocalypse.quest.aco_petroleo.radial.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
-			dependencies: ["EDC802DDADF2AF98"]
-			description: ["A turbine engine that runs on kerosene."]
-			id: "932A8BD585D350D2"
+			dependencies: ["6DC802DDADF2AF98"]
+			description: ["{apocalypse.quest.aco_petroleo.turbina.desc}"]
+			id: "132A8BD585D350D2"
 			optional: true
 			rewards: [
-				{ id: "D1C086ED5BA31F8C", type: "xp", xp: 150 }
+				{ id: "51C086ED5BA31F8C", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
@@ -343,13 +343,13 @@
 				item: { Count: 1b, id: "tfmg:turbine_engine" }
 				type: "item"
 			}]
-			title: "Turbine"
+			title: "{apocalypse.quest.aco_petroleo.turbina.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
-			dependencies: ["932A8BD585D350D2"]
-			description: ["TFMG generator and electric motor."]
+			dependencies: ["07A309EC2739E02E"]
+			description: ["{apocalypse.quest.aco_petroleo.gerador.desc}"]
 			id: "1F1F22578D19CA4A"
 			rewards: [
 				{ id: "2DE436D06395392F", type: "xp", xp: 100 }
@@ -362,21 +362,21 @@
 			},
 			{
 				count: 1L
-				id: "DF260A20DBDD1780"
+				id: "5F260A20DBDD1780"
 				item: { Count: 1b, id: "tfmg:electric_motor" }
 				type: "item"
 			}]
-			title: "Electric generator"
+			title: "{apocalypse.quest.aco_petroleo.gerador.title}"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1F1F22578D19CA4A"]
-			description: ["Store the power of the generator."]
-			id: "906AB1ED9B0E2DA3"
+			description: ["{apocalypse.quest.aco_petroleo.acumulador.desc}"]
+			id: "106AB1ED9B0E2DA3"
 			optional: true
 			rewards: [
-				{ id: "C218BB20871F135D", type: "xp", xp: 60 }
+				{ id: "4218BB20871F135D", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -384,13 +384,13 @@
 				item: { Count: 1b, id: "tfmg:accumulator" }
 				type: "item"
 			}]
-			title: "Accumulator"
+			title: "{apocalypse.quest.aco_petroleo.acumulador.title}"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["36B89A8E1F62941E"]
-			description: ["TFMG lead and aluminum ingots."]
+			description: ["{apocalypse.quest.aco_petroleo.chumbo.desc}"]
 			id: "72EC36CD744C68DC"
 			rewards: [
 				{ id: "0C92C8A8EC5328D0", type: "xp", xp: 60 }
@@ -403,56 +403,56 @@
 			},
 			{
 				count: 8L
-				id: "8FED2262E965D82A"
+				id: "0FED2262E965D82A"
 				item: { Count: 1b, id: "tfmg:aluminum_ingot" }
 				type: "item"
 			}]
-			title: "Lead and aluminum"
+			title: "{apocalypse.quest.aco_petroleo.chumbo.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["72EC36CD744C68DC"]
-			description: ["Cast iron without a Blaze Burner: mixer (iron + 2 coal + sand) or metallurgic infuser."]
-			id: "C9778266E10F2058"
+			description: ["{apocalypse.quest.aco_petroleo.ferrofundido.desc}"]
+			id: "49778266E10F2058"
 			rewards: [
 				{ id: "20C25A733BC76310", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 8L
-				id: "82C62CECD6A77982"
+				id: "02C62CECD6A77982"
 				item: { Count: 1b, id: "tfmg:cast_iron_ingot" }
 				type: "item"
 			}]
-			title: "Cast iron"
+			title: "{apocalypse.quest.aco_petroleo.ferrofundido.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
-			dependencies: ["C9778266E10F2058"]
-			description: ["Concrete with rebar: the best wall against a horde."]
-			id: "85BD40AB8117D258"
+			dependencies: ["49778266E10F2058"]
+			description: ["{apocalypse.quest.aco_petroleo.concreto.desc}"]
+			id: "05BD40AB8117D258"
 			rewards: [
-				{ id: "93481DF23256D9A9", type: "xp", xp: 100 }
+				{ id: "13481DF23256D9A9", type: "xp", xp: 100 }
 				{ id: "48987AAF2221998A", table_id: 425786934263314130L, type: "random" }
 			]
 			tasks: [{
 				count: 64L
-				id: "83D78F4A5DBBC13C"
+				id: "03D78F4A5DBBC13C"
 				item: { Count: 1b, id: "tfmg:rebar_concrete" }
 				type: "item"
 			}]
-			title: "Reinforced concrete"
+			title: "{apocalypse.quest.aco_petroleo.concreto.title}"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
-			dependencies: ["85BD40AB8117D258"]
-			description: ["Lithium for batteries and charges."]
+			dependencies: ["05BD40AB8117D258"]
+			description: ["{apocalypse.quest.aco_petroleo.litio.desc}"]
 			id: "6CA33D00DCFE939E"
 			optional: true
 			rewards: [
-				{ id: "C619FC5BB6B92B9C", type: "xp", xp: 60 }
+				{ id: "4619FC5BB6B92B9C", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 4L
@@ -460,11 +460,11 @@
 				item: { Count: 1b, id: "tfmg:lithium_ingot" }
 				type: "item"
 			}]
-			title: "Lithium"
+			title: "{apocalypse.quest.aco_petroleo.litio.title}"
 			x: 4.5d
 			y: 4.5d
 		}
 	]
-	subtitle: ["The Factory Must Grow: steel, oil and engines"]
-	title: "3 · Steel and Oil"
+	subtitle: ["{apocalypse.quest.aco_petroleo.subtitle}"]
+	title: "{apocalypse.quest.aco_petroleo.title}"
 }

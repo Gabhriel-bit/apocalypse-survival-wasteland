@@ -1,0 +1,15 @@
+{
+ "fuentes": [
+  "valor propio del mod, leído del jar porque el pack no lo cambia (TaCZ, Just Barricades, Simple Hearts)"
+ ],
+ "caja_municion_pilas": {
+  "hierro": 3,
+  "oro": 6,
+  "diamante": 9
+ },
+ "barricada_capas": 3,
+ "corazones": {
+  "contenedor_tope": 10,
+  "eterno_da": 5
+ }
+}

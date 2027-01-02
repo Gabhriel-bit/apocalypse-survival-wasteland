@@ -8,9 +8,9 @@ StartupEvents.registry('item', event => {
     .texture('kubejs:item/kit_coleta')
     .maxDamage(48)
     .rarity('uncommon')
-    .tooltip('§7Scalpel, vials and preservative.')
-    .tooltip('§bIn your inventory: §fmutants you kill can leave a tissue sample.')
-    .tooltip('§8Uses 1 durability per sample.')
+    .tooltip(Text.translate('apocalypse.objetos.scalpel_vials_and_preservative'))
+    .tooltip(Text.translate('apocalypse.objetos.in_your_inventory_mutants_you_kill'))
+    .tooltip(Text.translate('apocalypse.objetos.uses_1_durability_per_sample'))
 
   const A = (id, nome, origem) => {
     event.create('amostra_' + id)
@@ -19,7 +19,7 @@ StartupEvents.registry('item', event => {
       .maxStackSize(16)
       .rarity('uncommon')
       .tag('kubejs:amostras_tecido')
-      .tooltip('§7' + origem)
+      .tooltip(global.TR('§7' + origem))
   }
   A('rastejante', 'Crawler', 'From Crawlers.')
   A('cuspidor', 'Spitter', 'From Spitters.')
@@ -30,7 +30,7 @@ StartupEvents.registry('item', event => {
 
   const S = (id, nome, raridade, linhas, stack) => {
     let b = event.create(id).displayName(nome).texture('kubejs:item/' + id).rarity(raridade).maxStackSize(stack || 64)
-    linhas.forEach(l => b.tooltip(l))
+    linhas.forEach(l => b.tooltip(global.TR(l)))
     return b
   }
   S('painel_amostras', 'Sample Panel', 'rare', ['§7The 6 mutant classes, catalogued (2 samples of each, in the Create Mixer).', '§8Chemical Injection Chamber + hydrogen chloride → Raw Serum.'], 16)

@@ -7,7 +7,7 @@
 # Capítulos 9-10 (Projeto Lázaro / Paciente Zero, feature/boss-final): presos ao stage "lazaro_liberado"
 # (progressao.js) e às torres (stage torre_3); a lógica do chefe e do Último Amanhecer fica em lazaro.js.
 #
-# Tarefas:   I(item, n)  K(entidade, n)  S(stage, rótulo)  C()  ST(estrutura)  STAT(stat, n)
+# Tarefas:   I(item, n)  K(entidade, n)  S(stage, rótulo)  C(rótulo)  ST(estrutura)  STAT(stat, n)
 # Recompensas: XP(n)  IT(item, n)  TAB(tabela)  STG(stage)
 # Todo texto que o jogador vê sai em inglês (26.12.6.1; conferido por scripts/confere_ingles.py). As chaves ficam em
 # português porque são elas que geram os IDs: mudar uma chave apaga o progresso daquela quest nos mundos existentes.
@@ -20,7 +20,9 @@ ids_json = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'tools', 'id
 
 
 def qid(s):
-    return hashlib.sha1(s.encode()).hexdigest()[:16].upper()
+    """O FTB Quests lê o id com Long.parseLong(id, 16): de 8000000000000000 em diante falha e ele sorteia outro, então o
+    bit mais alto sai. Os ids que já eram legíveis não mudam."""
+    return '%016X' % (int(hashlib.sha1(s.encode()).hexdigest()[:16], 16) & 0x7FFFFFFFFFFFFFFF)
 
 
 def lid(s):
@@ -64,18 +66,23 @@ def item_snbt(item, count=1):
 
 
 USADOS = set()
+# Guia de campo: o livro do Patchouli que fica em pack/patchouli_books/guia_de_campo.
+GUIA = {"id": "patchouli:guide_book", "tag": '{ "patchouli:book": "patchouli:guia_de_campo" }'}
 
 
 # ------------------------------------------------------------------ tarefas e recompensas
 def I(item, n=1): return ('item', item, n)
 def K(ent, n=1): return ('kill', ent, n)
 def S(stage, rotulo=None): return ('stage', stage, rotulo)
-def C(): return ('check',)
+def C(rotulo): return ('check', rotulo)      # o rótulo diz o que o jogador está marcando; sem ele o mod escreve "Checkmark"
 def ST(struct): return ('structure', struct)
 def STAT(stat, n): return ('stat', stat, n)
 def XP(n): return ('xp', n)
 def IT(item, n=1): return ('ritem', item, n)
 def TAB(nome): return ('table', nome)
+# rola uma tabela de saque em nome do jogador: é o que faz os portões de capítulo valerem (a tabela do FTB Quests não tem portão)
+def LOOT(titulo, tabela, icone): return ('loot', titulo, tabela, icone)
+def PROJETO(): return LOOT('Random blueprint', 'apocalypse:pools/projetos', 'kubejs:projeto_armas_t2')
 def STG(stage): return ('rstage', stage)
 
 
@@ -94,7 +101,7 @@ def task_snbt(t, tid):
         tit = f'\n\t\t\t\ttitle: "{esc(t[2])}"' if t[2] else ''
         return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\tstage: "{t[1]}"{tit}\n\t\t\t\ttype: "gamestage"\n\t\t\t}}'
     if k == 'check':
-        return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\ttype: "checkmark"\n\t\t\t}}'
+        return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\ttitle: "{esc(t[1])}"\n\t\t\t\ttype: "checkmark"\n\t\t\t}}'
     if k == 'structure':
         return f'{{\n\t\t\t\tid: "{tid}"\n\t\t\t\tstructure: "{t[1]}"\n\t\t\t\ttype: "structure"\n\t\t\t}}'
     if k == 'stat':
@@ -113,6 +120,9 @@ def reward_snbt(r, rid):
         if r[1] not in TABELAS:
             sys.exit('tabela de recompensa desconhecida: ' + r[1])
         return f'{{ id: "{rid}", table_id: {lid("tabela/" + r[1])}L, type: "random" }}'
+    if k == 'loot':
+        return (f'{{ command: "/loot give {{p}} loot {r[2]}", elevate_perms: true, icon: "{r[3]}", id: "{rid}", silent: true, '
+                f'title: "{esc(r[1])}", type: "command" }}')
     if k == 'rstage':
         return f'{{ id: "{rid}", stage: "{r[1]}", type: "gamestage" }}'
     sys.exit('recompensa desconhecida %r' % (r,))
@@ -132,10 +142,10 @@ TABELAS = {
         (AMMO('tacz:556x45'), 30, 1)]),
     'oficina': ('Workshop crate', [
         ('minecraft:iron_ingot', 16, 4), ('create:andesite_alloy', 12, 3), ('create:brass_ingot', 6, 3),
-        ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2), ('create:precision_mechanism', 1, 1),
+        ('create:zinc_ingot', 12, 2), ('minecraft:copper_ingot', 24, 2),
         ('create:electron_tube', 4, 2)]),
     'industria': ('Industrial crate', [
-        ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('immersiveengineering:plate_steel', 6, 3),
+        ('tfmg:steel_ingot', 8, 4), ('immersiveengineering:component_steel', 4, 3), ('tfmg:heavy_plate', 6, 3),
         ('immersiveengineering:component_electronic', 2, 2), ('tfmg:coal_coke', 16, 2), ('tfmg:steel_mechanism', 1, 2),
         (AMMO('tacz:308'), 20, 1), (AMMO('tacz:762x39'), 30, 1)]),
     'laboratorio': ('Laboratory crate', [
@@ -146,11 +156,6 @@ TABELAS = {
         ('apotheosis:common_material', 8, 4), ('apotheosis:uncommon_material', 4, 3), ('apotheosis:rare_material', 2, 2),
         ('apotheosis:gem_dust', 8, 3), ('apotheosis:sigil_of_socketing', 1, 2), ('apotheosis:sigil_of_enhancement', 1, 1),
         ('apotheosis:epic_material', 1, 1)]),
-    'projetos': ('Random blueprint', [
-        ('kubejs:projeto_armas_t2', 1, 3), ('kubejs:projeto_refinaria', 1, 2), ('kubejs:projeto_alto_forno', 1, 2),
-        ('kubejs:projeto_armas_t3', 1, 2), ('kubejs:projeto_mekanism', 1, 1), ('kubejs:projeto_rede_me', 1, 1),
-        ('kubejs:projeto_armas_t4', 1, 1), ('kubejs:projeto_escavadeira', 1, 1), ('kubejs:projeto_oficina', 1, 1),
-        ('kubejs:projeto_reforcador', 1, 1), ('kubejs:projeto_torre', 1, 2)]),
     'lazaro': ('Project Lazarus supplies', [
         ('kubejs:vacina_prototipo', 2, 3), ('kubejs:antigeno_lazaro', 4, 3), ('mekanism:hdpe_sheet', 8, 2),
         ('mekanism:elite_control_circuit', 2, 2), ('kubejs:nucleo_mutante', 2, 2), ('legendarysurvivaloverhaul:medkit', 2, 2),
@@ -161,7 +166,8 @@ TABELAS = {
 # Cada capítulo: (arquivo, título, ícone, grupo, subtítulo, trilhas). Cada trilha: (dependência da 1ª quest | None,
 # [quests]). Quest: (chave, título, descrição, [tarefas], [recompensas], {opções}). As quests de uma trilha
 # dependem da anterior; "dep" nas opções acrescenta dependências ("cap/chave" para outro capítulo).
-# Opções: dep, opcional, forma, tamanho, qualquer (dependency_requirement one_completed).
+# Opções: dep, opcional, forma, tamanho, qualquer (dependency_requirement one_completed), icone (id do item) e pos ((x, y) no
+# lugar do calculado). A descrição pode ser uma lista: cada texto vira um parágrafo, e '' pula uma linha.
 
 CAPITULOS = []
 
@@ -179,31 +185,44 @@ GUN_T4 = TACZ_GUN('tacz:m95', 'BOLT')
 # ---------------- 0. Dia Zero
 cap('dia_zero', '0 · Day Zero', 'minecraft:crafting_table', 'campanha', 'Survive the first week', [
     (None, [
-        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure.', [C()], [IT('minecraft:bread', 6), IT('minecraft:torch', 16)], {'forma': 'gear', 'tamanho': 1.5}),
-        ('bancada', 'First steps', 'Craft a crafting table.', [I('minecraft:crafting_table')], [XP(10)], {}),
-        ('pedra', 'Stone tools', 'A stone axe and a stone pickaxe.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
-        ('ferro', 'Iron', 'Iron is everything: tools, armor, the first machines and the tier 1 guns.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
-        ('ferramentas', 'Iron tools', 'An iron pickaxe and an iron sword.', [I('minecraft:iron_pickaxe'), I('minecraft:iron_sword')], [XP(30)], {}),
+        ('inicio', 'The end of the world', 'The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. Here is your survival plan and, in the end, the way to the cure.', [C('Got it')], [IT('minecraft:bread', 6), IT('minecraft:torch', 16), IT(GUIA)], {'forma': 'gear', 'tamanho': 1.5}),
+        ('bancada', 'First steps', 'Hit a tree or any wooden planks until they drop. Four planks make a crafting table. To see any recipe, type its name in the box at the bottom right of your inventory.', [I('minecraft:crafting_table')], [XP(10)], {}),
+        ('pedra', 'Stone tools', 'A Chipped Firewood Axe and a Rusty Pickaxe: six cobblestone. Rubble piles come up by hand, and any four make two cobblestone. With a Worn Brick Hammer, railways and old houses give stone too.', [I('minecraft:stone_pickaxe'), I('minecraft:stone_axe')], [XP(20)], {}),
+        ('ferro', 'Iron', 'Break wrecked cars by hand: nine nuggets make an ingot. Then craft a screwdriver and right-click lockers, metal shelves and fridges to take them apart. A furnace turns each iron sheet into an ingot.', [I('minecraft:iron_ingot', 12)], [XP(30), TAB('sobrevivencia')], {}),
+        ('ferramentas', 'Iron tools', 'A Construction Pickaxe and a Machete, both made of iron.', [I('minecraft:iron_pickaxe'), I('minecraft:iron_sword')], [XP(30)], {}),
         ('armadura', 'Iron armor', 'An iron chestplate and helmet: zombies hit harder and harder as the days go by.', [I('minecraft:iron_chestplate'), I('minecraft:iron_helmet')], [XP(40)], {}),
         ('escudo', 'Basic defense', 'A shield holds back the first horde. You can\'t sleep through the horde!', [I('minecraft:shield')], [XP(30)], {}),
         ('horda1', 'Survive the first horde', 'Hold out through the night of day 7. The task completes when day 8 dawns with you in the world.', [S('dia_8', 'Reach day 8')], [XP(150), TAB('municao_leve'), STG('cap0_ok')], {'forma': 'hexagon', 'tamanho': 1.5, 'dep': ['abrigo', 'bandagem', 'agua']}),
     ]),
     ('inicio', [
-        ('cantil', 'Canteen', 'Thirst kills faster than hunger. Craft a canteen (Legendary Survival Overhaul).', [I('legendarysurvivaloverhaul:canteen')], [XP(20)], {}),
+        ('cantil', 'Canteen', 'Thirst kills faster than hunger. A canteen takes one iron ingot and five leather. No animals around? Cook rotten flesh in a furnace: each piece turns into leather.', [I('legendarysurvivaloverhaul:canteen')], [XP(20)], {}),
         ('agua', 'Purified water', 'Raw water makes you sick. Boil water bottles in a furnace or on a campfire to purify them.', [I('legendarysurvivaloverhaul:purified_water_bottle', 4)], [XP(30), IT('legendarysurvivaloverhaul:purified_water_bottle', 4)], {}),
         ('comida', 'Real food', 'Bread: the backbone of a farm.', [I('minecraft:bread', 8)], [XP(20)], {}),
         ('purificador', 'Water purifier', 'The LSO purifier cleans water without a furnace.', [I('legendarysurvivaloverhaul:water_purifier')], [XP(50)], {'opcional': True}),
     ]),
     ('inicio', [
-        ('bandagem', 'Bandage', 'Damage is localized: each body part has its own health. Bandages stop the bleeding.', [I('legendarysurvivaloverhaul:bandage', 4)], [XP(20), IT('legendarysurvivaloverhaul:bandage', 2)], {}),
+        ('bandagem', 'Bandage', 'Damage is localized: each body part has its own health. Bandages stop the bleeding. Look in first aid boxes and bathroom mirrors, or craft them.', [I('legendarysurvivaloverhaul:bandage', 4)], [XP(20), IT('legendarysurvivaloverhaul:bandage', 2)], {}),
         ('tala', 'Splint', 'The plaster cast mends broken limbs.', [I('legendarysurvivaloverhaul:plaster', 2)], [XP(30)], {}),
         ('medkit', 'Medkit', 'The medkit heals a lot more at once.', [I('legendarysurvivaloverhaul:medkit')], [XP(60)], {}),
         ('costura', 'Sewing table', 'At the sewing table you can line your armor against cold and heat.', [I('legendarysurvivaloverhaul:sewing_table')], [XP(40)], {'opcional': True}),
     ]),
     ('ferro', [
-        ('abrigo', 'Locked shelter', 'An iron door and iron bars: zombies break through wood.', [I('minecraft:iron_door'), I('minecraft:iron_bars', 16)], [XP(40)], {}),
+        ('abrigo', 'Locked shelter', 'An iron door and iron bars: zombies break through wood. Many buildings already have iron bars. Any pickaxe takes them down.', [I('minecraft:iron_door'), I('minecraft:iron_bars', 16)], [XP(40)], {}),
         ('mochila', 'Backpack', 'A Sophisticated Backpack is a must for looting runs.', [I('sophisticatedbackpacks:backpack')], [XP(40), TAB('sobrevivencia')], {}),
-        ('cama', 'Respawn point', 'Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done.', [C()], [XP(20)], {}),
+        ('cama', 'Respawn point', 'Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done.', [C('I slept here')], [XP(20)], {}),
+    ]),
+    # aberta desde o começo, só para ler e marcar. Os números vêm de config/hordes-common.toml e config/hordes/data (testes/py/test_missao_infeccao.py confere).
+    # O prêmio não pode ser a vacina: usá-la dá o stage vacina_usada e pula a quest do capítulo 9.
+    (None, [
+        ('infeccao', 'The infection', [
+            'Infected carry a disease, and a hit that hurts you can pass it on. The chance depends on the type. You already resist 25%, and armor adds a little more. A hit stopped by your shield does not infect you.',
+            '',
+            'It has 4 stages of 5 minutes: 20 minutes in all. You get hungry much faster from the start, and from the second stage on you also move slower. When the fourth one ends, you die.',
+            '',
+            'A Golden Apple, which looks like an injector here, cures it at any stage: craft one with an apple and 8 gold ingots around it. An Enchanted Golden Apple cures it too, and keeps you immune for 2.5 minutes. In chapters 9 and 10 you make the Prototype Vaccine and the Definitive Cure. Milk and bandages do not cure it.',
+            '',
+            'Each infection cured with a Golden Apple makes the next one 5% shorter, until you die. Check this quest off, take your Golden Apple and save it for when you need it.',
+        ], [C('Got it')], [IT('minecraft:golden_apple')], {'opcional': True, 'icone': 'minecraft:golden_apple', 'pos': (7.5, 3.0)}),
     ]),
 ])
 
@@ -216,9 +235,9 @@ cap('catadores', '1 · Scavengers', 'minecraft:compass', 'campanha', 'Exploratio
     ]),
     ('cidade', [
         ('predio1', 'Haunted building', 'Some buildings are infested (Lost Souls). Go in and kill everything until the game says the building is safer. Each cleared building has a 30% chance to give you a Blueprint.', [S('predios_1', 'Clear 1 building')], [XP(80), TAB('municao_leve')], {}),
-        ('predio5', 'Clean-up', 'Clear 5 haunted buildings.', [S('predios_5', 'Clear 5 buildings')], [XP(150), TAB('projetos')], {}),
-        ('predio15', 'Clean neighborhood', 'Clear 15 haunted buildings.', [S('predios_15', 'Clear 15 buildings')], [XP(300), TAB('apotheosis'), TAB('projetos')], {}),
-        ('predio30', 'City reclaimed', 'Clear 30 haunted buildings.', [S('predios_30', 'Clear 30 buildings')], [XP(600), TAB('apotheosis'), TAB('projetos')], {'forma': 'hexagon'}),
+        ('predio5', 'Clean-up', 'Clear 5 haunted buildings.', [S('predios_5', 'Clear 5 buildings')], [XP(150), PROJETO()], {}),
+        ('predio15', 'Clean neighborhood', 'Clear 15 haunted buildings.', [S('predios_15', 'Clear 15 buildings')], [XP(300), TAB('apotheosis'), PROJETO()], {}),
+        ('predio30', 'City reclaimed', 'Clear 30 haunted buildings.', [S('predios_30', 'Clear 30 buildings')], [XP(600), TAB('apotheosis'), PROJETO()], {'forma': 'hexagon'}),
     ]),
     ('cidade', [
         ('usina', 'Abandoned power plant', 'Find a Big Lost City power plant.', [ST('big_lost_city:powerplant')], [XP(80), TAB('industria')], {}),
@@ -228,9 +247,9 @@ cap('catadores', '1 · Scavengers', 'minecraft:compass', 'campanha', 'Exploratio
     ]),
     ('cidade', [
         ('torre', 'Radio tower', 'Find a radio tower (Radio Towers). There is always one near spawn.', [ST('radiotowers:radiotower')], [XP(60)], {}),
-        ('radio1', 'Listening in', 'Climb the tower and use the Radio Panel.', [S('torre_1', 'Use a radio panel')], [XP(100), TAB('sobrevivencia')], {}),
+        ('radio1', 'Listening in', 'Climb the tower and use the Radio Panel.', [S('torre_1', 'Use a radio panel')], [XP(100), TAB('sobrevivencia'), IT('nolandoapocalypse:radio')], {}),
         ('airdrop', 'Airdrop', 'Call an airdrop on the radio and grab the crate. Airdrops can bring Blueprints.', [S('airdrop_1', 'An airdrop near you')], [XP(150), TAB('industria')], {}),
-        ('radio3', 'Triangulation', 'Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory.', [S('torre_3', 'Use 3 radio panels')], [XP(400), TAB('projetos')], {'forma': 'hexagon'}),
+        ('radio3', 'Triangulation', 'Activate 3 different radio towers. The signal you will triangulate later leads to the Project Lazarus laboratory.', [S('torre_3', 'Use 3 radio panels')], [XP(400), PROJETO()], {'forma': 'hexagon'}),
     ]),
     ('cidade', [
         ('exp1000', 'Far from home', 'Go 1,000 blocks away from spawn.', [S('expedicao_1000', '1,000 blocks from spawn')], [XP(100), TAB('sobrevivencia')], {}),
@@ -282,7 +301,11 @@ cap('engrenagens', '2 · Cogs', 'create:cogwheel', 'campanha', 'Create: the firs
         ('ammo_storage', 'Ammo Storage', 'Iron Ammo Storage (8 blocks of iron): holds 27 types of ammo and works with hoppers and pipes. Right-click it with the Ammo Box to fill the box with its caliber; Shift + right-click empties the box into the block.', [I('tacz:ammo_storage')], [XP(60)], {'opcional': True}),
     ]),
     ('tubo', [
-        ('amuleto', 'Caution Charm', 'Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution / Noise / Light panel shows how much attention you are drawing, but it is off by default: it only shows up with the Caution Charm in a Curios Charm slot (the pack has 2; only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems.', [I('kubejs:amuleto_alerta')], [XP(60)], {}),
+        ('amuleto', 'Caution Charm', 'Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution Charm shows how much attention you are drawing. Hold it, crouch and right-click to hang it on your belt. Then hold N: its bars show your noise and your light. It also works in a Curios Charm slot (only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems.', [I('kubejs:amuleto_alerta')], [XP(60)], {}),
+    ]),
+    # sem ninguém depender dela: o comparador da receita pede quartzo, como a válvula
+    ('tubo', [
+        ('controlador', 'Put it all away', 'Storage Controller (Sophisticated Storage): place it touching chests and barrels from that mod, set side by side. Right-click it with an item to put it away. Double right-click puts away everything you carry that is already stored in one of them, so watch out: with a gun in storage, the one you carry goes in too. Regular chests and barrels do not connect.', [I('sophisticatedstorage:controller')], [XP(60)], {'opcional': True}),
     ]),
 ])
 
@@ -338,14 +361,14 @@ cap('estradas_mortas', '4 · Dead Roads', 'immersive_aircraft:biplane', 'campanh
         ('helice', 'Propeller', 'A propeller and a sail.', [I('immersive_aircraft:propeller'), I('immersive_aircraft:sail', 2)], [XP(60)], {}),
         ('biplano', 'Biplane', 'A biplane to cross the map.', [I('immersive_aircraft:biplane')], [XP(150), TAB('industria')], {}),
         ('voar', 'First flight', 'Take off.', [S('aviao', 'Fly an aircraft')], [XP(200), TAB('apotheosis')], {}),
-        ('girocoptero', 'Gyrodyne', 'The gyrodyne lands on any rooftop.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
+        ('girocoptero', 'Gyrodyne', 'The gyrodyne lands on any rooftop. It takes a Steel Mechanism and the Blueprint: Car Workshop, which you get back.', [I('immersive_aircraft:gyrodyne')], [XP(150)], {'opcional': True}),
     ]),
     ('voar', [
-        ('rotor', 'Rotary wings', 'Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and IE steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house.', [I('immersiveengineering:plate_steel', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),
+        ('rotor', 'Rotary wings', 'Civilian Aviation has helicopters. The Dragonfly needs a Military Rotor Kit, an engine, 2 propellers, sturdy pipes, a hull and steel plates. The kit has no recipe (radio towers, airdrops, tier 3+ elites and minibosses): this one is on the house.', [I('tfmg:heavy_plate', 2), I('immersive_aircraft:sturdy_pipes')], [XP(100), IT('kubejs:kit_rotor_militar')], {'dep': ['engenharia_guerra/chapas']}),
         ('dragonfly', 'Dragonfly', 'Take off in a helicopter. It lands anywhere and carries 2.', [S('helicoptero', 'Fly a helicopter')], [XP(300), TAB('apotheosis')], {'forma': 'hexagon'}),
     ]),
     ('voar', [
-        ('exp2000', 'Expedition', 'Go 2,000 blocks away from spawn.', [S('expedicao_2000', '2,000 blocks from spawn')], [XP(250), TAB('projetos')], {'forma': 'hexagon'}),
+        ('exp2000', 'Expedition', 'Go 2,000 blocks away from spawn.', [S('expedicao_2000', '2,000 blocks from spawn')], [XP(250), PROJETO()], {'forma': 'hexagon'}),
     ]),
 ])
 
@@ -356,7 +379,7 @@ cap('engenharia_guerra', '5 · War Engineering', 'immersiveengineering:hammer', 
         ('coqueira', 'Coke oven', 'IE coke oven bricks (3x3x3).', [I('immersiveengineering:cokebrick', 27)], [XP(60)], {}),
         ('creosoto', 'Creosote and treated wood', 'The coke oven gives creosote; creosote treats wood.', [I('immersiveengineering:creosote_bucket'), I('immersiveengineering:treated_wood_horizontal', 16)], [XP(60)], {}),
         ('altoforno', 'Blast furnace', 'IE blast bricks (3x3x3).', [I('immersiveengineering:blastbrick', 27)], [XP(60)], {}),
-        ('chapas', 'Steel plates', 'Steel plates (hammer or press).', [I('immersiveengineering:plate_steel', 16)], [XP(60), IT('kubejs:projeto_reforcador')], {}),
+        ('chapas', 'Steel plates', 'Steel plates (hammer or press).', [I('tfmg:heavy_plate', 16)], [XP(60), IT('kubejs:projeto_reforcador')], {}),
         ('reforcado', 'Improved blast furnace', 'Reinforced blast bricks: 3 bricks + 2 steel plates + Blueprint: Reinforced Blast Furnace (not consumed) = 3. The improved blast furnace takes 27.', [I('immersiveengineering:blastbrick_reinforced', 27)], [XP(150)], {}),
         ('componentes', 'Components', 'Iron, steel and electronic components.', [I('immersiveengineering:component_iron', 4), I('immersiveengineering:component_steel', 8), I('immersiveengineering:component_electronic', 4)], [XP(100), TAB('industria')], {}),
         ('cano', 'Gun barrel', 'IE gun parts: barrel, hammer and drum.', [I('immersiveengineering:gunpart_barrel'), I('immersiveengineering:gunpart_hammer'), I('immersiveengineering:gunpart_drum')], [XP(120)], {}),
@@ -443,7 +466,7 @@ cap('fortaleza', '6 · Fortress', 'securitycraft:sentry', 'campanha', 'Base defe
         ('elite2', 'Tier 2 elite', 'Kill an elite of tier 2 or higher (from day 30).', [S('elite_t2', 'Tier 2+ elite')], [XP(150), TAB('apotheosis')], {}),
         ('elite3', 'Tier 3 elite', 'Kill an elite of tier 3 or higher (from day 60).', [S('elite_t3', 'Tier 3+ elite')], [XP(250), TAB('apotheosis')], {}),
         ('elite4', 'Tier 4 elite', 'Kill an elite of tier 4 or higher (from day 90).', [S('elite_t4', 'Tier 4+ elite')], [XP(400), TAB('laboratorio')], {}),
-        ('elite5', 'Tier 5 elite', 'Kill a tier 5 elite (from day 120; more common after day 200).', [S('elite_t5', 'Tier 5 elite')], [XP(600), TAB('apotheosis'), TAB('projetos')], {'opcional': True}),
+        ('elite5', 'Tier 5 elite', 'Kill a tier 5 elite (from day 120; more common after day 200).', [S('elite_t5', 'Tier 5 elite')], [XP(600), TAB('apotheosis'), PROJETO()], {'opcional': True}),
     ]),
     ('dia_zero/horda1', [
         ('afixado', 'Geared up', 'Kill a zombie carrying an Apotheosis affix item (the item glows and has a colored name).', [S('apoth_afixado', 'Mob with affix gear')], [XP(80), TAB('apotheosis')], {}),
@@ -494,7 +517,7 @@ cap('laboratorio', '7 · Laboratory', 'mekanism:metallurgic_infuser', 'campanha'
     ('reforcada', [
         ('fissao', 'Fission reactor', 'Casing, ports, control rods and fuel of the fission reactor. The biggest power milestone of the pack.', [I('mekanismgenerators:fission_reactor_casing', 32), I('mekanismgenerators:fission_reactor_port', 2), I('mekanismgenerators:control_rod_assembly', 2), I('mekanismgenerators:fission_fuel_assembly', 2)], [XP(800), TAB('laboratorio')], {'opcional': True, 'forma': 'hexagon'}),
         ('turbina', 'Industrial turbine', 'Casing, rotor, blades and coil of the turbine.', [I('mekanismgenerators:turbine_casing', 16), I('mekanismgenerators:turbine_rotor', 2), I('mekanismgenerators:turbine_blade', 4), I('mekanismgenerators:electromagnetic_coil')], [XP(500)], {'opcional': True}),
-        ('jetpack', 'Jetpack', 'Fly over the horde.', [I('mekanism:jetpack')], [XP(200)], {'opcional': True}),
+        ('jetpack', 'Jetpack', 'Fly over the horde. It takes a Polonium Pellet, made from the nuclear waste of the fission reactor.', [I('mekanism:jetpack')], [XP(200)], {'opcional': True}),
         ('teleporte', 'Teleporter', 'A teleporter and its frame.', [I('mekanism:teleporter'), I('mekanism:teleporter_frame', 9)], [XP(300)], {'opcional': True}),
     ]),
     # W.I.T.H.E.R. War Drone
@@ -519,7 +542,7 @@ cap('a_rede', '8 · The Network', 'ae2:controller', 'campanha', 'Applied Energis
         ('padrao', 'Patterns', 'Pattern encoding terminal and blank patterns.', [I('ae2:pattern_encoding_terminal'), I('ae2:blank_pattern', 8)], [XP(100)], {}),
         ('montadora', 'Autocrafting', 'Pattern provider + molecular assembler: recipes that craft themselves. Patterns with a Blueprint work: the assembler returns the Blueprint to the network.', [I('ae2:pattern_provider'), I('ae2:molecular_assembler')], [XP(200)], {}),
         ('cpu', 'Crafting CPU', 'Crafting unit, storage and accelerator.', [I('ae2:crafting_unit', 2), I('ae2:1k_crafting_storage'), I('ae2:crafting_accelerator')], [XP(200), TAB('laboratorio')], {}),
-        ('ammo', 'Round Assembler', 'The Round Assembler makes ammo with power. Feed it from the pattern provider (a processing pattern with 1 Round Assembler Recipe + materials).', [I('kubejs:ammo_matrix'), I('kubejs:ammo_matrix_recipe_tacz_9mm', 4)], [XP(300), TAB('municao_leve')], {}),
+        ('ammo', 'Round Assembler', 'The Round Assembler makes ammo with power. Feed it from the pattern provider (a processing pattern with 1 Casing Set + materials).', [I('kubejs:ammo_matrix'), I('kubejs:ammo_matrix_recipe_tacz_9mm', 4)], [XP(300), TAB('municao_leve')], {}),
         ('final', 'The Network', 'Infinity Booster Card: a network with unlimited range. Your base is ready for Project Lazarus.', [I('aeinfinitybooster:infinity_card')], [XP(1000), TAB('apotheosis'), STG('cap8_ok')], {'forma': 'hexagon', 'tamanho': 1.5}),
     ]),
     ('controlador', [
@@ -595,14 +618,14 @@ cap('paciente_zero', '10 · Patient Zero', 'kubejs:amostra_mae', 'campanha', 'La
 # ---------------- Referência
 cap('referencia', 'Survival Manual', 'minecraft:book', 'referencia', 'How the pack works (check them off for XP)', [
     (None, [
-        ('dias', 'Days and hordes', 'A game day lasts 20 minutes (13 if you sleep at night). The horde comes every 7 days at midnight, grows by 8 zombies a week until day 125 and then by 4 a week up to 300 on day 370; never more than 250 alive at once. The panel on the right shows the day, the next horde, the zombie bonus and the world tier.', [C()], [XP(20)], {}),
-        ('curva', 'Difficulty', 'Every zombie that spawns gains health, damage and armor from the day: until day 150, +10% health and +5% damage every 10 days; after that, +4% and +2% every 10 days until day 400 (+250% health, +125% damage, +12 armor). Champions elites get more common and stronger with the days (up to 30% on day 300). Floor per chapter: after chapter 2, zombies spawn at least as strong as on day 20; 3 = day 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.', [C()], [XP(20)], {}),
-        ('tier', 'World tier', 'The Apotheosis tier (luck for affixes, gems and bosses) is the higher of the tier from the days (30, 90, 180, 300) and the tier from this book (chapters 3, 5, 7 and 8 completed by any player). If you rush the tech, you face a high tier sooner.', [C()], [XP(20)], {}),
-        ('armas', 'Gun tiers', 'T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier.', [C()], [XP(20)], {}),
-        ('projetos', 'Blueprints', 'Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2).', [C()], [XP(20)], {}),
-        ('mobs', 'Zombies only', 'In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse.', [C()], [XP(20)], {}),
-        ('clima', 'Weather and seasons', 'Storms and tornadoes (Weather2) are rare and do not rip up blocks. Serene Seasons changes the LSO temperature and the winter harvest.', [C()], [XP(20)], {}),
-        ('furtividade', 'Noise and light', 'Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. The Caution / Noise / Light panel is off by default: it only shows up with the Caution Charm equipped in the Curios Charm slot (chapter 2).', [C()], [XP(20)], {}),
+        ('dias', 'Days and hordes', 'A game day lasts 20 minutes (13 if you sleep at night). The horde comes every 7 days at midnight, grows by 8 zombies a week until day 125 and then by 4 a week up to 300 on day 370; never more than 250 alive at once. The panel on the right shows the day, the next horde, the zombie bonus and the world tier.', [C('Read')], [XP(20)], {}),
+        ('curva', 'Difficulty', 'Every zombie that spawns gains health, damage and armor from the day: until day 150, +10% health and +5% damage every 10 days; after that, +4% and +2% every 10 days until day 400 (+250% health, +125% damage, +12 armor). Champions elites get more common and stronger with the days (up to 30% on day 300). Floor per chapter: after chapter 2, zombies spawn at least as strong as on day 20; 3 = day 40, 5 = 80, 7 = 130, 8 = 170, 9 = 200, 10 = 250.', [C('Read')], [XP(20)], {}),
+        ('tier', 'World tier', 'The Apotheosis tier (luck for affixes, gems and bosses) is the higher of the tier from the days (30, 90, 180, 300) and the tier from this book (chapters 3, 5, 7 and 8 completed by any player). If you rush the tech, you face a high tier sooner.', [C('Read')], [XP(20)], {}),
+        ('armas', 'Gun tiers', 'T1 Create (iron, brass) · T2 TFMG (steel, mechanisms) · T3 Immersive Engineering (plates, components, barrel) · T4 Mekanism (alloys, circuits) + Mutant Core. T2-T4 use a Gunsmith Kit, which needs the Blueprint of that tier.', [C('Read')], [XP(20)], {}),
+        ('projetos', 'Blueprints', 'Blueprints are catalysts: you always get them back, in AE2 autocrafting too. Sources: quests, cleared buildings (30%), airdrops, Apotheosis bosses (100%) and minibosses (35%). Out of luck? Redraw one at the crafting table (book and quill + materials of the tier) or copy it (Blueprint + paper + ink + pencil = 2).', [C('Read')], [XP(20)], {}),
+        ('mobs', 'Zombies only', 'In the Overworld there are only zombies and mutants. Any other hostile mob (from a structure, a spawner or another mod) is removed as it enters the world. Mutants start on day 20; big mutants on day 42; on days 120 and 200 the nights get worse.', [C('Read')], [XP(20)], {}),
+        ('clima', 'Weather and seasons', 'Each season lasts 21 days: three hordes. It changes the temperature and the harvest. Rain soaks and chills you, but zombies hear 25% less, and 45% less in a thunderstorm. In winter it snows. Tornadoes are rare and do not rip up blocks.', [C('Read')], [XP(20)], {}),
+        ('furtividade', 'Noise and light', 'Zombies hear and see (Mob Senses): a shot without a suppressor can be heard 64 blocks away, an explosion 48, breaking a block 18; a torch in your hand and bright places give you away from afar; crouching in the dark you almost vanish. With the Caution Charm on your belt (chapter 2), hold N to see your noise and your light.', [C('Read')], [XP(20)], {}),
     ]),
 ])
 
@@ -616,11 +639,11 @@ cap('mineracao_infinita', 'Infinite Mining', 'create:crushing_wheel', 'referenci
         ('t2', 'Modifier: block of brass', 'Block of brass underneath: + deepslate. Deepslate in the crushing wheels = Deep Gravel; washed, it gives redstone, coal, lapis and crushed iron, copper and zinc ore.', [I('kubejs:cascalho_profundo', 64)], [XP(150)], dict(OPC, dep=['engrenagens/latao'])),
         ('t3', 'Modifier: block of steel (TFMG)', 'TFMG block of steel underneath: + calcite. Calcite in the crushing wheels = Limestone Dust; washed, it gives crushed bauxite, lead, nickel, aluminum and lithium.', [I('kubejs:po_calcario', 64)], [XP(200)], dict(OPC, dep=['aco_petroleo/aco'])),
         ('t4', 'Modifier: block of steel (IE)', 'Immersive Engineering block of steel underneath: + blackstone. Blackstone in the crushing wheels = Black Sand; washed, it gives glowstone, certus, quartz and crushed tin, silver and gold.', [I('kubejs:areia_negra', 64)], [XP(250)], dict(OPC, dep=['engenharia_guerra/chapas'])),
-        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + end stone. End stone in the crushing wheels = End Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
+        ('t5', 'Modifier: block of osmium', 'Block of osmium underneath: + pale stone. Pale stone in the crushing wheels = Pale Stone Dust; washed, it gives crushed osmium and uranium, lapis, certus and, very rarely, diamond and emerald.', [I('kubejs:po_do_fim', 64)], [XP(300)], dict(OPC, dep=['laboratorio/osmio'])),
         ('sem_fim', 'Endless mine', 'A diamond out of the washing. From now on, your base never has to go out mining again.', [I('minecraft:diamond')], [XP(500), TAB('industria')], dict(OPC, forma='hexagon', tamanho=1.25)),
     ]),
     ('lavagem', [
-        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with soul soil underneath (or the modifier of the tier instead of the soul soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
+        ('basalto', 'Basaltic ash', 'Basalt generator: lava touching blue ice, with dark soil underneath (or the modifier of the tier instead of the dark soil). Basalt in the crushing wheels = Basaltic Ash; washed, it gives TFMG sulfur and nitrate (gunpowder) and coal.', [I('kubejs:cinza_basaltica', 64)], [XP(120)], OPC),
         ('lavagem2', 'Second washing', 'Crushed ore washed again becomes nuggets; it can also go in the furnace or in Mekanism.', [I('create:crushed_raw_iron', 16)], [XP(80)], OPC),
     ]),
 ])
@@ -659,7 +682,7 @@ def main():
     qdir = os.path.join(out, 'chapters')
     os.makedirs(qdir, exist_ok=True)
     for f in os.listdir(qdir):
-        if f.endswith('.snbt'):
+        if f.endswith('.snbt') and f not in ('historia.snbt', 'secundarias.snbt'):      # esse sai de scripts/historia/genera.js
             os.remove(os.path.join(qdir, f))
     rdir = os.path.join(out, 'reward_tables')
     os.makedirs(rdir, exist_ok=True)
@@ -691,7 +714,7 @@ def main():
 ''' % qid("file"))
     grupos = [('campanha', 'Campaign: Project Lazarus'), ('referencia', 'Reference')]
     open(os.path.join(out, 'chapter_groups.snbt'), 'w', encoding='utf-8', newline='\n').write(
-        '{\n\tchapter_groups: [\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
+        '{\n\tchapter_groups: [\n\t\t{ id: "5E7E57A9C41D2068", title: "Story" }\n' + ''.join('\t\t{ id: "%s", title: "%s" }\n' % (qid('grupo/' + g), esc(t)) for g, t in grupos) + '\t]\n}\n')
 
     # tabelas de recompensa
     for i, (nome, (titulo, itens)) in enumerate(TABELAS.items()):
@@ -729,14 +752,16 @@ def main():
         n_quests = 0
         n_opc = 0
         for li, (dep0, qs) in enumerate(trilhas):
-            ant = None
+            ant = ant_obr = None
             for j, (k, qt, desc, tasks, rewards, op) in enumerate(qs):
                 key = fn + '/' + k
                 deps = []
-                if j == 0 and dep0:
+                # cada quest depende da anterior da trilha; uma obrigatória pula as opcionais (opcional não trava a campanha)
+                anterior = ant if op.get('opcional') else ant_obr
+                if anterior:
+                    deps.append(anterior)
+                elif dep0:
                     deps.append(resolve(fn, dep0))
-                if ant:
-                    deps.append(ant)
                 for d in op.get('dep', []):
                     deps.append(resolve(fn, d))
                 ts = ',\n\t\t\t'.join(task_snbt(t, qid(key + '/t%d' % i)) for i, t in enumerate(tasks))
@@ -746,7 +771,10 @@ def main():
                     linhas.append('dependencies: [%s]' % ', '.join('"%s"' % d for d in dict.fromkeys(deps)))
                 if op.get('qualquer'):
                     linhas.append('dependency_requirement: "one_completed"')
-                linhas.append('description: ["%s"]' % esc(desc))
+                linhas.append('description: [%s]' % ', '.join('"%s"' % esc(d) for d in ([desc] if isinstance(desc, str) else desc)))
+                if op.get('icone'):
+                    USADOS.add(op['icone'])
+                    linhas.append('icon: "%s"' % op['icone'])
                 linhas.append('id: "%s"' % chave_id[key])
                 if op.get('opcional'):
                     linhas.append('optional: true')
@@ -758,10 +786,13 @@ def main():
                     linhas.append('size: %.1fd' % op['tamanho'])
                 linhas.append('tasks: [%s]' % ts)
                 linhas.append('title: "%s"' % esc(qt))
-                linhas.append('x: %.1fd' % (j * 1.5))
-                linhas.append('y: %.1fd' % (li * 1.5))
+                x, y = op.get('pos', (j * 1.5, li * 1.5))
+                linhas.append('x: %.1fd' % x)
+                linhas.append('y: %.1fd' % y)
                 blocos.append('\t\t{\n\t\t\t' + '\n\t\t\t'.join(linhas) + '\n\t\t}')
                 ant = chave_id[key]
+                if not op.get('opcional'):
+                    ant_obr = ant
                 n_quests += 1
                 n_opc += 1 if op.get('opcional') else 0
         open(os.path.join(qdir, fn + '.snbt'), 'w', encoding='utf-8', newline='\n').write(f'''{{

@@ -1,0 +1,1006 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	disable_toast: true
+	filename: "secundarias"
+	group: "5E7E57A9C41D2068"
+	icon: "minecraft:campfire"
+	id: "24E4BC23EB5D2D42"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["{apocalypse.quest.historia.joan_see.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "57903E6D8CF91781"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "24ED3981A5908C96"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.joan_see.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.joan_see.title}"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["57903E6D8CF91781"]
+			description: ["{apocalypse.quest.historia.joan_ask.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "6DA2807316DDE6F3"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "7D4E6EA04A70EBB4"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.joan_ask.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.joan_ask.title}"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DA2807316DDE6F3"]
+			description: ["{apocalypse.quest.historia.joan_harbor.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "634D2377B2C58642"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "5982857737D8EE7B"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.joan_harbor.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.joan_harbor.title}"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DA2807316DDE6F3"]
+			description: ["{apocalypse.quest.historia.joan_post.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "42A847021B487E77"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "693DBA1BB242A394"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.joan_post.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.joan_post.title}"
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DA2807316DDE6F3"]
+			description: ["{apocalypse.quest.historia.joan_camp.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "174BD4CCAFBE2955"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "6E6E169310E7D44F"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.joan_camp.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.joan_camp.title}"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["634D2377B2C58642", "42A847021B487E77", "174BD4CCAFBE2955"]
+			description: ["{apocalypse.quest.historia.joan_tell.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "242E22BA283A6438"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "11082A13C2E093A5"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.joan_tell.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.joan_tell.title}"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["242E22BA283A6438"]
+			description: ["{apocalypse.quest.historia.joan_after.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "1F3F3E1FADF40CB8"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "225570396F2350A1"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.joan_after.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.joan_after.title}"
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.lights_see.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "2FEBCE8E1F3A5EB7"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "5BAA65E88B163B40"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.lights_see.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.lights_see.title}"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2FEBCE8E1F3A5EB7"]
+			description: ["{apocalypse.quest.historia.lights_order.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "4BB9EF345B675FC4"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "59E43DD5A88BD644"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.lights_order.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.lights_order.title}"
+			x: 1.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2FEBCE8E1F3A5EB7"]
+			description: ["{apocalypse.quest.historia.lights_pick.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "79E33399AC6AC446"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "2F53C1EEEF257259"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.lights_pick.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.lights_pick.title}"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["79E33399AC6AC446"]
+			description: ["{apocalypse.quest.historia.lights_after.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "2FE4561F5BB773C4"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "76B72616C09F648D"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.lights_after.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.lights_after.title}"
+			x: 4.5d
+			y: 2.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.nine_see.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:bell"
+			id: "105F36C6AB89DDDE"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "115A350DC5B0F671"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.nine_see.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.nine_see.title}"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["105F36C6AB89DDDE"]
+			description: ["{apocalypse.quest.historia.nine_book.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "50E21EBE5DE24278"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "69BF3AC8199F09C5"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.nine_book.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.nine_book.title}"
+			x: 1.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["105F36C6AB89DDDE"]
+			description: ["{apocalypse.quest.historia.nine_read.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "491104D44B0CA872"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "7E19FE8D6A7A728F"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.nine_read.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.nine_read.title}"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["105F36C6AB89DDDE"]
+			description: ["{apocalypse.quest.historia.nine_ask.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "7653314EA135BA04"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "52F522B68C764F0C"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.nine_ask.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.nine_ask.title}"
+			x: 4.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["105F36C6AB89DDDE"]
+			description: ["{apocalypse.quest.historia.nine_lost.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "426E6006B76DE633"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "33609863EA46DFB8"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.nine_lost.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.nine_lost.title}"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["105F36C6AB89DDDE"]
+			description: ["{apocalypse.quest.historia.nine_truth.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "718810BD9E4DCA4F"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "7D9D0DBBE4AEA03D"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.nine_truth.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.nine_truth.title}"
+			x: 7.5d
+			y: 4.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.order_spill.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "4CAB5CFC6987A074"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "278E78D336798FCB"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.order_spill.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.order_spill.title}"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4CAB5CFC6987A074"]
+			description: ["{apocalypse.quest.historia.order_letter.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "572089F7DEC73846"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "199406C59E18307C"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.order_letter.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.order_letter.title}"
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4CAB5CFC6987A074"]
+			description: ["{apocalypse.quest.historia.order_gap.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "6E48F9C353A4F685"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "4EB72AAEBD9F0B2A"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.order_gap.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.order_gap.title}"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4CAB5CFC6987A074"]
+			description: ["{apocalypse.quest.historia.order_six.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "47656A95A19C885F"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "6B5747A48A4BB1F8"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.order_six.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.order_six.title}"
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["4CAB5CFC6987A074"]
+			description: ["{apocalypse.quest.historia.order_door.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "5FD668BFCE5B7CC7"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "107D7D81456CC947"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.order_door.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.order_door.title}"
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.polka_hole.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "5EE83A12105275F7"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "2DF1E072E947397A"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.polka_hole.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.polka_hole.title}"
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["5EE83A12105275F7"]
+			description: ["{apocalypse.quest.historia.polka_ask.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "1FA3E48D8CFD2C06"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "35715AEB1A097C67"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.polka_ask.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.polka_ask.title}"
+			x: 1.5d
+			y: 8.0d
+		}
+		{
+			dependencies: ["1FA3E48D8CFD2C06"]
+			description: ["{apocalypse.quest.historia.polka_clicks.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "75B1316BEBB069B4"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "4449A128756B15BA"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.polka_clicks.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.polka_clicks.title}"
+			x: 3.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["1FA3E48D8CFD2C06"]
+			description: ["{apocalypse.quest.historia.polka_whole.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "48CC7BF6B3E26739"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "4E60742FCF6B251B"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.polka_whole.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.polka_whole.title}"
+			x: 4.5d
+			y: 8.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.road_three.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "67DD443AD32BD958"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "510D35579020BEEB"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.road_three.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.road_three.title}"
+			x: 0.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["67DD443AD32BD958"]
+			description: ["{apocalypse.quest.historia.road_two.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "2F0FFFF4D7E183D8"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "4D19C2D825A37BEF"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.road_two.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.road_two.title}"
+			x: 1.5d
+			y: 10.0d
+		}
+		{
+			dependencies: ["67DD443AD32BD958"]
+			description: ["{apocalypse.quest.historia.road_letter.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "47EE4FB4ACAB0E0A"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "1D1043D7121C37CD"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.road_letter.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.road_letter.title}"
+			x: 3.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["47EE4FB4ACAB0E0A"]
+			description: ["{apocalypse.quest.historia.road_ana.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "442532A66DF2CB8E"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "479A80CD073EEC63"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.road_ana.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.road_ana.title}"
+			x: 4.5d
+			y: 10.0d
+		}
+		{
+			dependencies: ["47EE4FB4ACAB0E0A"]
+			description: ["{apocalypse.quest.historia.road_toby.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "7DD7D4B3BCFD3616"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "2CEA280E57A5A3BB"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.road_toby.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.road_toby.title}"
+			x: 6.0d
+			y: 10.0d
+		}
+		{
+			dependencies: ["47EE4FB4ACAB0E0A"]
+			description: ["{apocalypse.quest.historia.road_june.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "687C4D379E121327"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "5F4641977C6CD584"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.road_june.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.road_june.title}"
+			x: 7.5d
+			y: 10.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.smoke_see.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "25414355C37E752F"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "5F2561B41ECFB813"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.smoke_see.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.smoke_see.title}"
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["25414355C37E752F"]
+			description: ["{apocalypse.quest.historia.smoke_ruth.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "4E85E3D0284646C8"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "250E5FD395BF121C"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.smoke_ruth.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.smoke_ruth.title}"
+			x: 1.5d
+			y: 12.0d
+		}
+		{
+			dependencies: ["4E85E3D0284646C8"]
+			description: ["{apocalypse.quest.historia.smoke_splint.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "1FC1E99CDF362A9C"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "29EF92E7F69B0499"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.smoke_splint.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.smoke_splint.title}"
+			x: 3.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["1FC1E99CDF362A9C"]
+			description: ["{apocalypse.quest.historia.smoke_pick.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "501F7012AD490C4C"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "749F909E74527727"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.smoke_pick.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.smoke_pick.title}"
+			x: 4.5d
+			y: 12.0d
+		}
+		{
+			dependencies: ["501F7012AD490C4C"]
+			description: ["{apocalypse.quest.historia.smoke_walk.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "416EF265FF3CA154"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "760751C7FB623008"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.smoke_walk.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.smoke_walk.title}"
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["501F7012AD490C4C"]
+			description: ["{apocalypse.quest.historia.smoke_fix.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "347B9FB4175BF42D"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "3C6CA1D1D18CE598"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.smoke_fix.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.smoke_fix.title}"
+			x: 7.5d
+			y: 12.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.trip_see.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "70357A853E8FCA16"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "22659175D3FEE5A6"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.trip_see.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.trip_see.title}"
+			x: 0.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["70357A853E8FCA16"]
+			description: ["{apocalypse.quest.historia.trip_ask.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "641D58E6C4B206A0"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "2CF9A74CD4DFEF82"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.trip_ask.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.trip_ask.title}"
+			x: 1.5d
+			y: 14.0d
+		}
+		{
+			dependencies: ["641D58E6C4B206A0"]
+			description: ["{apocalypse.quest.historia.trip_meet.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "74E1775B4FFB5B77"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "2D84E9D1DCF372D3"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.trip_meet.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.trip_meet.title}"
+			x: 3.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["74E1775B4FFB5B77"]
+			description: ["{apocalypse.quest.historia.trip_row.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "7212587D77C17B71"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "55935A42A0DD30A4"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.trip_row.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.trip_row.title}"
+			x: 4.5d
+			y: 14.0d
+		}
+		{
+			dependencies: ["74E1775B4FFB5B77"]
+			description: ["{apocalypse.quest.historia.trip_planks.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "4BE9DB0FFD0676A0"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "3AC4CC707452B0F6"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.trip_planks.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.trip_planks.title}"
+			x: 6.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["74E1775B4FFB5B77"]
+			description: ["{apocalypse.quest.historia.trip_home.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "364F54D77DA3DFAE"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "1B0068CA6D5DBB69"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.trip_home.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.trip_home.title}"
+			x: 7.5d
+			y: 14.0d
+		}
+		{
+			dependencies: ["364F54D77DA3DFAE"]
+			description: ["{apocalypse.quest.historia.trip_show.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "7193BB8C2BBDFE77"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "20AC63CD09574C37"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.trip_show.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.trip_show.title}"
+			x: 9.0d
+			y: 14.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.twelve_see.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:spyglass"
+			id: "543B77E9CC263EB4"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "2D7278462B45C388"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.twelve_see.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.twelve_see.title}"
+			x: 0.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["543B77E9CC263EB4"]
+			description: ["{apocalypse.quest.historia.twelve_sheet.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "134ECC342C08FFB5"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "264F81625D47419B"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.twelve_sheet.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.twelve_sheet.title}"
+			x: 1.5d
+			y: 16.0d
+		}
+		{
+			dependencies: ["543B77E9CC263EB4"]
+			description: ["{apocalypse.quest.historia.twelve_tags.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "556CF77128CAAF80"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "63E4735F9AB55C12"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.twelve_tags.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.twelve_tags.title}"
+			x: 3.0d
+			y: 16.0d
+		}
+		{
+			dependencies: ["543B77E9CC263EB4"]
+			description: ["{apocalypse.quest.historia.twelve_say.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "4A84A3A8555EF383"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "7527085FED905AC3"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.twelve_say.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.twelve_say.title}"
+			x: 4.5d
+			y: 16.0d
+		}
+		{
+			dependencies: ["4A84A3A8555EF383"]
+			description: ["{apocalypse.quest.historia.twelve_board.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:paper"
+			id: "362DA6E82877E366"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "652100828CB0AEE7"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.twelve_board.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.twelve_board.title}"
+			x: 6.0d
+			y: 16.0d
+		}
+		{
+			description: ["{apocalypse.quest.historia.whit_paper.desc}"]
+			invisible: true
+			invisible_until_tasks: 1
+			icon: "minecraft:paper"
+			id: "5FE312B695BB9133"
+			optional: true
+			shape: "gear"
+			size: 1.4d
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "6CC899E6B85A1C06"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.whit_paper.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.whit_paper.title}"
+			x: 0.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["5FE312B695BB9133"]
+			description: ["{apocalypse.quest.historia.whit_list.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:spyglass"
+			id: "352341230EA1B8D7"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "5046484CB1E6AE69"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.whit_list.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.whit_list.title}"
+			x: 1.5d
+			y: 18.0d
+		}
+		{
+			dependencies: ["5FE312B695BB9133"]
+			description: ["{apocalypse.quest.historia.whit_witness.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:bell"
+			id: "73D30D2AF2BA2685"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "261BA2FBC38212A2"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.whit_witness.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.whit_witness.title}"
+			x: 3.0d
+			y: 18.0d
+		}
+		{
+			dependencies: ["5FE312B695BB9133"]
+			description: ["{apocalypse.quest.historia.whit_boyle.desc}"]
+			hide_until_deps_complete: true
+			icon: "minecraft:oak_sign"
+			id: "2FB45110D3CA71C8"
+			optional: true
+			tasks: [{
+				icon: "minecraft:writable_book"
+				id: "2B80DD68CAEE0858"
+				max_progress: 1L
+				title: "{apocalypse.quest.historia.whit_boyle.title}"
+				type: "custom"
+			}]
+			title: "{apocalypse.quest.historia.whit_boyle.title}"
+			x: 4.5d
+			y: 18.0d
+		}
+	]
+	title: "{apocalypse.act.side}"
+}

@@ -2,7 +2,7 @@
 
 Pedido do dono (25/12/2026): liberar a invocação do Wither e o Wither Skeleton, invocar com itens que combinam com o
 pack, dar drops de tier 3 e 4 do Mekanism e de fabricação de armas e munição, e fazer o Wither ser um robô voador.
-Sem mod novo. Todo texto que o jogador lê está em inglês.
+Sem mod novo. Todo texto que o jogador lê sai no idioma dele: inglês, espanhol ou português.
 
 | Parte | Arquivo |
 |---|---|
@@ -69,7 +69,7 @@ A **Nether Star** vem do código do jogo e continua garantida. A tabela soma, em
 | Kit de Armeiro T3 / T4 | 1–2 / 1 |
 | Peças de arma do Immersive Engineering (cano, percussor, tambor, componente de aço) | 2 sorteios |
 | Large Gunpowder Pile (Create TaCZ Automation) | 6–10 |
-| Receita do Round Assembler, `kubejs:ammo_matrix_recipe_*` (.50 BMG, .338, foguete RPG ou .500) | 2–4 de um tipo |
+| Casing Set (jogo de estojos) do Round Assembler, `kubejs:ammo_matrix_recipe_*` (.50 BMG, .338, foguete RPG ou .500) | 2–4 de um tipo |
 | Cápsulas (.50 BMG, .338 ou RPG) | 1 tipo |
 
 Bônus: mais 1 sorteio a partir do dia 100, outro no dia 200 e mais 2 no dia 300.
@@ -80,5 +80,7 @@ Bônus: mais 1 sorteio a partir do dia 100, outro no dia 200 e mais 2 no dia 300
   `JavaAdapter` do Rhino. Os métodos usam o nome SRG (`m_7392_` = render, `m_5478_` = getTextureLocation).
 - A cabeça mira o alvo principal e cada torreta mira o alvo da sua cabeça lateral do Wither. Os rotores aceleram na
   partida, as luzes falham com pouca vida e o robô cai girando ao morrer.
+- O casco se inclina para onde voa e a cabeça desconta essa inclinação. Os ângulos dos rotores e das luzes são somados quadro a
+  quadro (`wdVoo`): multiplicar o relógio pela velocidade faz o ângulo saltar quando a velocidade muda.
 - Se a criação falhar, volta o modelo vanilla com a textura de reserva de metal do pack Ambiente.
 - Modelo e texturas são próprios (gerados por script). Os sons só apontam para sons do jogo e de mods que o pack já tem.

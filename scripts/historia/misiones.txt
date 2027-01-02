@@ -1,0 +1,151 @@
+# paso | título en | es | pt | qué hacer en | es | pt
+apocalypse.quest.historia.title|The Seventh Night|La séptima noche|A sétima noite
+a1_turno|One More Shift|Un turno más|Mais um turno|Night 1, at the relay desk. You remember this part.|Noche 1, en el puesto de la caseta. Esta parte la recuerdas.|Noite 1, na mesa da cabine. Dessa parte você lembra.
+a1_june|Slow|Despacio|Devagar|Talk to June at the relay hut in Larkin, before midnight.|Habla con June en la caseta de Larkin, antes de la medianoche.|Fale com a June na cabine de Larkin, antes da meia-noite.
+a1_odell|The Man by the Bus|El del autobús|O homem do ônibus|Talk to Odell, next to the bus.|Habla con Odell, junto al autobús.|Fale com o Odell, perto do ônibus.
+a1_filas|Two Patches of Grass|Dos parches de pasto|Dois pedaços de grama|Look at the empty place in row 3.|Mira el lugar vacío de la fila 3.|Olhe o lugar vazio na fila 3.
+a1_planilla|The Duty Sheet|La planilla|A planilha|Read the duty sheet in the relay hut.|Lee la planilla de la caseta.|Leia a planilha da cabine.
+a1_telefono|No Dial Tone|Sin tono|Sem linha|Pick up the telephone in the hut.|Levanta el teléfono de la caseta.|Tire o telefone da cabine do gancho.
+a1_guardia|Midnight|Medianoche|Meia-noite|Stay awake until midnight.|Llega hasta la medianoche sin dormir.|Chegue até a meia-noite sem dormir.
+a1_nota|What June Left|Lo que dejó June|O que a June deixou|June is gone. Look by the mattress in the hut.|June se fue. Busca junto al colchón de la caseta.|A June foi embora. Procure perto do colchão da cabine.
+a1_folleto|Visit Harrow Basin|Visite Harrow Basin|Visite Harrow Basin|Take the last leaflet from the box outside the hut.|Toma el último folleto de la caja, frente a la caseta.|Pegue o último folheto da caixa, na frente da cabine.
+a1_cinta_1|Tape 1|Cinta 1|Fita 1|Play the tape in the radio at the hut.|Pon la cinta en la radio de la caseta.|Toque a fita no rádio da cabine.
+a1_cinta_2|Tape 2|Cinta 2|Fita 2|From day 2: play the next tape.|Desde el día 2: pon la cinta siguiente.|A partir do dia 2: toque a próxima fita.
+a1_cinta_3|Tape 3|Cinta 3|Fita 3|From day 3: play the next tape.|Desde el día 3: pon la cinta siguiente.|A partir do dia 3: toque a próxima fita.
+a1_cinta_4|Tape 4|Cinta 4|Fita 4|From day 4: play the next tape.|Desde el día 4: pon la cinta siguiente.|A partir do dia 4: toque a próxima fita.
+a1_cinta_5|Tape 5|Cinta 5|Fita 5|From day 5: play the next tape.|Desde el día 5: pon la cinta siguiente.|A partir do dia 5: toque a próxima fita.
+a1_cinta_6|Tape 6|Cinta 6|Fita 6|From day 6: play the last tape.|Desde el día 6: pon la última cinta.|A partir do dia 6: toque a última fita.
+a1_decide|Tomorrow's Thursday|Mañana es jueves|Amanhã é quinta|From day 6: ask Odell where he'll spend the night.|Desde el día 6: pregúntale a Odell dónde va a pasar la noche.|A partir do dia 6: pergunte ao Odell onde ele vai passar a noite.
+a1_tono|The Seventh Night|La séptima noche|A sétima noite|Day 7, midnight. Have a door that shuts.|Día 7, medianoche. Ten una puerta que cierre.|Dia 7, meia-noite. Tenha uma porta que feche.
+a1_puerta|They Don't Bang|No golpean fuerte|Eles não batem forte|Listen to the door.|Escucha la puerta.|Escute a porta.
+a1_manana|The Morning After|La mañana siguiente|A manhã seguinte|After the horde, go and see how Odell is.|Después de la horda, ve a ver cómo está Odell.|Depois da horda, vá ver como está o Odell.
+a1_cierre|Every Thursday|Cada jueves|Toda quinta|Read June's note, then talk to Odell again.|Lee la nota de June y habla otra vez con Odell.|Leia o bilhete da June e fale de novo com o Odell.
+a2_llega|Present|Presente|Presente|Go to the school at Cinder Gap.|Ve a la escuela de Cinder Gap.|Vá até a escola de Cinder Gap.
+a2_farrow|Before Spelling|Antes de la ortografía|Antes da ortografia|Talk to Ms. Farrow. Keep your voice down.|Habla con Farrow, la maestra. En voz baja.|Fale com a Farrow, a professora. Em voz baixa.
+a2_tazas|Fifteen Cups|Quince tazas|Quinze canecas|Look at the cups in the basement.|Mira las tazas del sótano.|Olhe as canecas do porão.
+a2_gimnasio|Fire Drill|Simulacro|Simulado|Go into the gym.|Entra en el gimnasio.|Entre no ginásio.
+a2_asistencia|Present: 14|Presentes: 14|Presentes: 14|Read the attendance sheet.|Lee la hoja de asistencia.|Leia a lista de presença.
+a2_nadine|Four for This One|Para esta persona, cuatro|Pra esta pessoa, quatro|Trade with Nadine Haddad at the school.|Comercia con Nadine Haddad en la escuela.|Negocie com a Nadine Haddad na escola.
+a2_cuidados|Three Hats|Tres gorros|Três gorros|Back at Larkin, read Odell's care list by row 3.|En Larkin, lee la lista de cuidados de Odell, junto a la fila 3.|Em Larkin, leia a lista de cuidados do Odell, perto da fila 3.
+a2_clics|Somebody Clicks|Alguien hace clic|Alguém dá um clique|Turn on three radio towers, or wait for day 28.|Enciende tres torres de radio, o espera al día 28.|Ligue três torres de rádio, ou espere o dia 28.
+a2_piano|One Note|Una nota|Uma nota|The Thursday after you met Ms. Farrow.|El jueves después de conocer a Farrow.|A quinta depois de conhecer a Farrow.
+a2_carta|Letter from the School|Carta de la escuela|Carta da escola|A letter comes the morning after.|A la mañana siguiente llega una carta.|Na manhã seguinte chega uma carta.
+a2_cierre|Nobody Knocks Here|Aquí nadie golpea|Aqui ninguém bate|Go back to Ms. Farrow about her chart.|Vuelve a ver a Farrow por el gráfico.|Volte a ver a Farrow por causa do gráfico.
+a3_llega|Hammers in Rags|Mazas en trapo|Marretas em pano|Go to the steel mill at Vandermark.|Ve a la acería de Vandermark.|Vá até a siderúrgica de Vandermark.
+a3_kovalik|Nine Men|Nueve hombres|Nove homens|Talk to Stan Kovalik, behind the cold furnace.|Habla con Stan Kovalik, detrás del horno frío.|Fale com o Stan Kovalik, atrás do forno frio.
+a3_fichero|340 In|340 entradas|340 entradas|Look at the time cards.|Mira las tarjetas de fichar.|Olhe os cartões de ponto.
+a3_oficio|The Rest Were Opinions|Los demás, opiniones|Os outros, opiniões|Bring Kovalik 8 iron ingots.|Llévale a Kovalik 8 lingotes de hierro.|Leve 8 barras de ferro para o Kovalik.
+a3_tren|Follow the Lights|Sigan las luces|Sigam as luzes|Go to the train station, next to the mill.|Ve a la estación de tren, al lado de la acería.|Vá até a estação de trem, ao lado da siderúrgica.
+a3_focos|Still On|Sigue encendido|Continua ligado|Find the switch for the floodlights.|Busca el interruptor de los focos.|Procure o interruptor dos holofotes.
+a3_aviso|Public Safety|Seguridad pública|Segurança pública|Read the notice at the station.|Lee el aviso de la estación.|Leia o aviso da estação.
+a3_cordon|1st Cordon|1st Cordon|1st Cordon|Put down 12 of the dead at the train station.|Derriba a 12 muertos en la estación de tren.|Derrube 12 mortos na estação de trem.
+a3_factura|Paid|Pagado|Pago|Search the mill office for the company's papers.|Busca los papeles de la empresa en la oficina de la acería.|Procure os papéis da empresa no escritório da siderúrgica.
+a3_decide_horno|Do We Light Her?|¿Lo encendemos?|A gente acende?|Decide about the furnace with Kovalik. There's no hurry.|Decide con Kovalik qué hacer con el horno. No hay prisa.|Decida com o Kovalik o que fazer com o forno. Sem pressa.
+a3_horno|Smoke|Humo|Fumaça|See what the next Thursday does to your answer.|Mira qué hace el jueves siguiente con tu respuesta.|Veja o que a próxima quinta faz com a sua resposta.
+a3_museo|Facing the Wall|Contra la pared|Contra a parede|Visit the Museum of Radio.|Visita el Museo de la Radio.|Visite o Museu do Rádio.
+a3_rayas|In Fives|De a cinco|De cinco em cinco|Read the pencil marks at the museum.|Lee las rayas de lápiz del museo.|Leia os riscos de lápis do museu.
+a3_pickering|A Good Voice|Una buena voz|Uma voz boa|Talk to Hal Pickering at the museum.|Habla con Hal Pickering en el museo.|Fale com o Hal Pickering no museu.
+a3_cierre|A Trade, Now|Ya es un oficio|Agora é um ofício|Finish chapter 2 of the book, then talk to Kovalik.|Termina el capítulo 2 del libro y habla con Kovalik.|Termine o capítulo 2 do livro e fale com o Kovalik.
+a4_llega|Ashe & Son|Ashe & Son|Ashe & Son|Find the gas station on the road to the river.|Busca la gasolinera, camino al río.|Procure o posto de gasolina, no caminho do rio.
+a4_autos|Nobody Took the Batteries|Nadie se llevó las baterías|Ninguém levou as baterias|Look at the price board in the shop.|Mira el tablero de precios de la tienda.|Olhe a placa de preços da loja.
+a4_quemaduras|Straight Lines|Líneas rectas|Linhas retas|Look at the burns on the road.|Mira las quemaduras del camino.|Olhe as queimaduras da estrada.
+a4_lista|Sixty-One|Sesenta y uno|Sessenta e um|Read the account book in the office.|Lee el libro de cuentas de la oficina.|Leia o livro de contas do escritório.
+a4_campanilla|The Bell Again|Otra vez la campanilla|A campainha de novo|Search the workshop.|Revisa el taller.|Reviste a oficina.
+a4_omnibus|The Five-Thirty|El de las cinco y media|O das cinco e meia|Bring 4 coal blocks to the bus at Larkin.|Lleva 4 bloques de carbón al autobús de Larkin.|Leve 4 blocos de carvão ao ônibus de Larkin.
+a4_puerto|Socks on the Lanterns|Calcetines en los faroles|Meias nos lampiões|Go to Cutler's Landing, on the river.|Ve a Cutler's Landing, en el río.|Vá até Cutler's Landing, no rio.
+a4_deegan|No Understudy|Sin suplente|Sem substituto|Talk to Walter Deegan on the showboat.|Habla con Walter Deegan en el barco del espectáculo.|Fale com o Walter Deegan no barco do espetáculo.
+a4_tully|What Machines Do|Lo que hacen las máquinas|O que as máquinas fazem|Talk to Joan, below deck. She doesn't give a last name.|Habla con Joan, bajo cubierta. No da su apellido.|Fale com a Joan, embaixo do convés. Ela não diz o sobrenome.
+a4_lancha|The Crossing|El cruce|A travessia|Cast off with Deegan.|Suelta amarras con Deegan.|Solte as amarras com o Deegan.
+a4_dron|Last Order|Última orden|Última ordem|Something is flying over the river.|Algo vuela sobre el río.|Alguma coisa voa sobre o rio.
+a4_carta|Give Me a Rig|Denme un equipo|Me deem um equipamento|Read the Colonel's letter at the landing.|Lee la carta de la coronel, en el puerto.|Leia a carta da coronel, no porto.
+a4_cierre|There's Still a Plane|Todavía pasa un avión|Ainda passa um avião|Finish chapter 3 of the book, then talk to Joan.|Termina el capítulo 3 del libro y habla con Joan.|Termine o capítulo 3 do livro e fale com a Joan.
+a5_cajon|Wave at Something|Saluda a algo|Acene|Open an airdrop.|Abre una caja por aire.|Abra uma caixa pelo ar.
+a5_vuelo|Crew: None|Tripulación: ninguna|Tripulação: nenhuma|Find the plane.|Encuentra el avión.|Encontre o avião.
+a5_llega|Tamarack Field|Tamarack Field|Tamarack Field|Go to the airfield.|Ve al aeródromo.|Vá até o aeródromo.
+a5_carita|Forty Feet Wide|Doce metros de ancho|Doze metros de largura|Look at the chalk on the runway.|Mira la tiza de la pista.|Olhe o giz da pista.
+a5_cabina|Those Aren't People Waiting|Esa gente no está esperando|Aquilo não é gente esperando|Read the transcript from the cockpit.|Lee la transcripción de la cabina.|Leia a transcrição da cabine.
+a5_arlo|Hi. I'm A.|Hola. Soy A.|Oi. Eu sou o A.|Talk to Arlo Kessinger in the hangar.|Habla con Arlo Kessinger en el hangar.|Fale com o Arlo Kessinger no hangar.
+a5_cajones|Packed by Hand|Hecho a mano|Feito à mão|Put 8 loaves of bread in the crates.|Pon 8 panes en los cajones.|Ponha 8 pães nas caixas.
+a5_ana|Nineteen|Diecinueve|Dezenove|Talk to Ana Reyes.|Habla con Ana Reyes.|Fale com a Ana Reyes.
+a5_cuaderno|Watch 40|Guardia 40|Vigília 40|Read June's notebook at the airfield.|Lee el cuaderno de June, en el aeródromo.|Leia o caderno da June, no aeródromo.
+a5_cierre|All the Way Through|Entera|Inteira|Hear Ana out.|Termina de escuchar a Ana.|Ouça a Ana até o fim.
+a6_llega|They Got Through|Pasaron|Passaram|Go to the army post at Cinder Gap.|Ve al puesto militar de Cinder Gap.|Vá até o posto militar de Cinder Gap.
+a6_orden|21:40|21:40|21:40|Read the order at the barrier.|Lee la orden, en la barrera.|Leia a ordem, na barreira.
+a6_lista|412|412|412|Look at the registration sheets.|Mira las planillas de registro.|Olhe as planilhas de registro.
+a6_zanja|Twelve Soldiers|Doce soldados|Doze soldados|Look into the trench.|Mira en la zanja.|Olhe dentro da vala.
+a6_antena|The Whole Message|El mensaje entero|A mensagem inteira|Take the field antenna from the radio tent.|Toma la antena de campaña de la carpa de radio.|Pegue a antena de campanha na barraca do rádio.
+a6_prision|C Block|C Block|C Block|Go to the prison.|Ve a la prisión.|Vá até a prisão.
+a6_llave|Today's Name|El nombre de hoy|O nome de hoje|Look at the key on the nail.|Mira la llave del clavo.|Olhe a chave no prego.
+a6_boyle|A Habit|Una costumbre|Um costume|Talk to Dot Boyle.|Habla con Dot Boyle.|Fale com a Dot Boyle.
+a6_reese|People Forget the Door|Se olvidan de la puerta|Esquecem a porta|Talk to Lonnie Reese about walls.|Habla con Lonnie Reese sobre muros.|Fale com o Lonnie Reese sobre muros.
+a6_puerta|From the Inside|Desde adentro|Por dentro|Try the door Reese made.|Prueba la puerta que hizo Reese.|Experimente a porta que o Reese fez.
+a6_decide|You Tell Me|Me lo cuentas tú|Você me conta|Decide what to tell Boyle. She can wait.|Decide qué contarle a Boyle. Ella espera.|Decida o que contar pra Boyle. Ela espera.
+a6_grabacion|Forty-One Seconds|Cuarenta y un segundos|Quarenta e um segundos|With the antenna, finish chapter 5 of the book.|Con la antena, termina el capítulo 5 del libro.|Com a antena, termine o capítulo 5 do livro.
+a6_reese_muere|The Door|La puerta|A porta|The Thursday after the recording.|El jueves después de la grabación.|A quinta depois da gravação.
+a6_carta|Never Sent|Sin enviar|Nunca enviada|Find what Reese left at the prison.|Busca lo que dejó Reese en la prisión.|Procure o que o Reese deixou na prisão.
+a6_cierre|Four People|Cuatro personas|Quatro pessoas|Go and see Boyle.|Ve a ver a Boyle.|Vá ver a Boyle.
+a7_llega|Stonebrook General|Hospital de Stonebrook|Hospital de Stonebrook|Go to the hospital at Stonebrook.|Ve al hospital de Stonebrook.|Vá até o hospital de Stonebrook.
+a7_triaje|Three Tapes|Tres cintas|Três fitas|Look at the triage hall.|Mira la sala de triaje.|Olhe a sala de triagem.
+a7_farmacia|Mended from the Inside|Reparada desde adentro|Consertada por dentro|Search the pharmacy.|Revisa la farmacia.|Reviste a farmácia.
+a7_ostrow|Enough|Basta|Chega|Read Dr. Ostrow's notebook.|Lee el cuaderno de Ostrow.|Leia o caderno da Ostrow.
+a7_carta|A Right to Know|Derecho a saber|Direito de saber|Find Ostrow's letter to the Colonel.|Busca la carta de Ostrow a la coronel.|Procure a carta da Ostrow para a coronel.
+a7_morgue|Opened from the Inside|Abiertos desde adentro|Abertas por dentro|Go down to the morgue.|Baja a la morgue.|Desça até o necrotério.
+a7_rosa|Thirty-One, Standing|Treinta y uno, de pie|Trinta e um, de pé|Talk to Rosa Vitale in Radiology.|Habla con Rosa Vitale en Radiología.|Fale com a Rosa Vitale na Radiologia.
+a7_cama|Bed Twelve|Cama doce|Leito doze|Answer the call light at bed twelve.|Atiende la luz de llamada de la cama doce.|Atenda a luz de chamada do leito doze.
+a7_notas|He'd Ask, I'd Answer|Preguntaba, y yo contestaba|Ele perguntava, eu respondia|Talk to Rosa about her nights.|Habla con Rosa de sus noches.|Fale com a Rosa sobre as noites dela.
+a7_muestra|Your Turn|Tu turno|Sua vez|Put your own sample under the microscope.|Pon tu propia muestra en el microscopio.|Ponha a sua amostra no microscópio.
+a7_fila|Row Three|Fila tres|Fila três|Finish chapter 7 of the book.|Termina el capítulo 7 del libro.|Termine o capítulo 7 do livro.
+a7_rosa_vuelve|You're Back|Volviste|Você voltou|Ask Rosa what it means.|Pregúntale a Rosa qué significa.|Pergunte à Rosa o que significa.
+a7_verdad|There's No Good Tuesday|No hay buen martes|Não tem terça boa|Go to Larkin and hear it from the one who knew.|Ve a Larkin y que te lo cuente quien lo sabía.|Vá até Larkin e ouça de quem sabia.
+a8_fila5|Row Five|Fila cinco|Fila cinco|Spend a Thursday night at Larkin, or near anyone you've met. It waits for you.|Pasa la noche de un jueves en Larkin, o cerca de alguien que ya conozcas. Te espera.|Passe a noite de uma quinta em Larkin, ou perto de alguém que você já conheça. Ela espera você.
+a8_defiende|The End of the Row|La punta de la fila|A ponta da fila|Be at Larkin before the night is over.|Llega a Larkin antes de que termine la noche.|Chegue a Larkin antes de a noite acabar.
+a8_no_fue|A Brick for the Pedal|Un ladrillo en el pedal|Um tijolo no pedal|You weren't at Larkin that night.|Esa noche no estabas en Larkin.|Naquela noite você não estava em Larkin.
+a8_manana|Three of Eight|Tres de ocho|Três de oito|See who's left in row 5.|Mira quién queda en la fila 5.|Veja quem ficou na fila 5.
+a8_mira|Number Sixteen|Número dieciséis|Número dezesseis|Go back to your place in row 3.|Vuelve a tu lugar de la fila 3.|Volte ao seu lugar na fila 3.
+a8_nadine|Toast|Tostadas|Torradas|Talk to Nadine at Larkin.|Habla con Nadine en Larkin.|Fale com a Nadine em Larkin.
+a8_pickering|Eleven Seconds|Once segundos|Onze segundos|Play the recording for Pickering.|Pásale la grabación a Pickering.|Toque a gravação para o Pickering.
+a8_tully|Every Road It Followed|Cada camino que siguió|Cada estrada que seguiu|Talk to Joan again at Cutler's Landing. What she has goes with the Army GPS.|Habla otra vez con Joan en Cutler's Landing. Lo que tiene va con el GPS del ejército.|Fale de novo com a Joan em Cutler's Landing. O que ela tem vai com o GPS do exército.
+a8_llega|Camp Ellery|Camp Ellery|Camp Ellery|Go to the army base.|Ve a la base del ejército.|Vá até a base do exército.
+a8_comedor|Places for a Hundred|Mesa para cien|Mesa para cem|Look at the mess hall.|Mira el comedor.|Olhe o refeitório.
+a8_sayre|No Visitors from Larkin|Sin visitas de Larkin|Sem visitas de Larkin|Talk to Colonel Sayre.|Habla con la coronel Sayre.|Fale com a coronel Sayre.
+a8_terminal|Still Logged In|Sigue conectado|Continua conectado|Use the terminal at the base.|Usa la terminal de la base.|Use o terminal da base.
+a8_directiva|Operators Will Not Reply|No contestarán|Não responderão|Find the order at the base.|Busca la orden en la base.|Procure a ordem na base.
+a8_nomina|The Roster|La planilla|A planilha|Finish chapter 8 of the book.|Termina el capítulo 8 del libro.|Termine o capítulo 8 do livro.
+a8_cierre|Acknowledgment|Acuse de recibo|Confirmação|Answer the call from the microphone at Larkin.|Contesta la llamada desde el micrófono de Larkin.|Responda à chamada pelo microfone de Larkin.
+a9_lista|Six Names|Seis nombres|Seis nomes|Talk to Rosa. The people standing are fading.|Habla con Rosa. La gente de pie se debilita.|Fale com a Rosa. As pessoas de pé estão enfraquecendo.
+a9_ashe|Dennis Ashe|Dennis Ashe|Dennis Ashe|Get the Crawler's sample.|Consigue la muestra del Crawler.|Consiga a amostra do Crawler.
+a9_dunn_c|Carol Dunn|Carol Dunn|Carol Dunn|Get the Spitter's sample.|Consigue la muestra del Spitter.|Consiga a amostra do Spitter.
+a9_osborne|Neil Osborne|Neil Osborne|Neil Osborne|Get the Blister's sample.|Consigue la muestra del Blister.|Consiga a amostra do Blister.
+a9_dunn_p|Paul Dunn|Paul Dunn|Paul Dunn|Get the Split Head's sample.|Consigue la muestra del Split Head.|Consiga a amostra do Split Head.
+a9_cordon|2nd Cordon|2nd Cordon|2nd Cordon|Get the Brute's sample.|Consigue la muestra del Brute.|Consiga a amostra do Brute.
+a9_omnibus|Bus 6|Autobús 6|Ônibus 6|Get the Mutant Zombie's sample.|Consigue la muestra del Zombie Mutante.|Consiga a amostra do Zumbi Mutante.
+a9_mina|Since 1951|Desde 1951|Desde 1951|Go to the No. 9 mine.|Ve a la mina n.º 9.|Vá até a mina nº 9.
+a9_casco|On His Way Out|Al salir|Ao sair|Look at the helmet by the entrance.|Mira el casco de la entrada.|Olhe o capacete da entrada.
+a9_lund|Black to the Bone|Negros hasta los huesos|Pretos até os ossos|Read Captain Lund's diary.|Lee el diario de la capitana Lund.|Leia o diário da capitã Lund.
+a9_telefono|A Cut Cord|Un cable cortado|Um fio cortado|Turn the crank on the gallery telephone.|Gira la manivela del teléfono de la galería.|Gire a manivela do telefone da galeria.
+a9_cajon|A Drawer|Un cajón|Uma gaveta|Finish chapter 9 of the book, then talk to Sayre.|Termina el capítulo 9 del libro y habla con Sayre.|Termine o capítulo 9 do livro e fale com a Sayre.
+a9_decide_sayre|What Do You Want from Me?|¿Qué quiere de mí?|O que quer de mim?|Decide what Sayre has to do. There's no hurry.|Decide qué tiene que hacer Sayre. No hay prisa.|Decida o que a Sayre tem que fazer. Sem pressa.
+a9_doce|You're Relieved|Quedan relevados|Estão dispensados|Go back to the mine and say the words.|Vuelve a la mina y di las palabras.|Volte à mina e diga as palavras.
+a9_cierre|One Point|Un punto|Um ponto|Use the three towers to find where the signals cross.|Usa las tres torres para hallar dónde se cruzan las señales.|Use as três torres para achar onde os sinais se cruzam.
+a10_llega|Small Footprints|Huellas chicas|Pegadas pequenas|Go to Laboratory Zero.|Ve a Laboratory Zero.|Vá até Laboratory Zero.
+a10_72|Seventy-Two Hours|Setenta y dos horas|Setenta e duas horas|Look at the reception.|Mira la recepción.|Olhe a recepção.
+a10_frio|Brine|Salmuera|Salmoura|Look at the cold room.|Mira la cámara fría.|Olhe a câmara fria.
+a10_cultivos|Past the Ruler|Más allá de la regla|Além da régua|Look at the cultures.|Mira los cultivos.|Olhe as culturas.
+a10_corrales|Pearl, Duchess, Gravy|Pearl, Duchess, Gravy|Pearl, Duchess, Gravy|Look at the pens.|Mira los corrales.|Olhe as baias.
+a10_catorce|Discharged|De alta|Alta|Look at the fourteen beds.|Mira las catorce camas.|Olhe os quatorze leitos.
+a10_cama|Bed 1|Cama 1|Leito 1|Read the log next to Bed 1.|Lee el registro junto a la cama 1.|Leia o registro ao lado do leito 1.
+a10_maquinas|Do Not Carry in Here|No entrar con esto|Não entrar com isto|Go through the machine room.|Cruza la sala de máquinas.|Atravesse a sala de máquinas.
+a10_tanque|He Never Pulled|Nunca tiró|Ele nunca puxou|Look at the tank.|Mira el tanque.|Olhe o tanque.
+a10_monitor|Forty Meters|Cuarenta metros|Quarenta metros|Find the work order in the monitor room.|Busca la orden de trabajo en el cuarto del monitor.|Procure a ordem de serviço na sala do monitor.
+a10_tillery|Visitors: None|Visitas: ninguna|Visitas: nenhuma|Go into the arena.|Entra en la arena.|Entre na arena.
+a10_relevo|Everybody Got Out|Salieron todos|Todo mundo saiu|Relieve Sergeant Tillery.|Releva al sargento Tillery.|Dispense o sargento Tillery.
+a10_silla|June's Chair|La silla de June|A cadeira da June|Look at the folding chair in the lab.|Mira la silla plegable del laboratorio.|Olhe a cadeira dobrável do laboratório.
+a10_noche_1|Hour 1 of 72|Hora 1 de 72|Hora 1 de 72|Start the broadcast and wait beside it for dark.|Inicia la transmisión y espera al lado a que anochezca.|Comece a transmissão e espere anoitecer ao lado dela.
+a10_noche_2|Move Over|Hazme lugar|Chega pra lá|Hold the first night, and wait for the second one to start.|Aguanta la primera noche y espera a que empiece la segunda.|Aguente a primeira noite e espere a segunda começar.
+a10_noche_3|We Hear You|Te oímos|A gente te ouve|Hold the second night, and then the third.|Aguanta la segunda noche, y después la tercera.|Aguente a segunda noite, e depois a terceira.
+a10_amanecer|Call Closed|Llamada cerrada|Chamada encerrada|Hold until 06:00. If row 5 hasn't had its night yet, that comes first.|Aguanta hasta las 06:00. Si la fila 5 todavía no tuvo su noche, eso va primero.|Aguente até as 06:00. Se a fila 5 ainda não teve a noite dela, isso vem primeiro.
+a10_firma|Signed Out|Salida|Saída|Sign out on the duty sheet at Larkin.|Firma la salida en la planilla de Larkin.|Assine a saída na planilha de Larkin.
+a10_dosis|A Hundred and Twenty-Eight|Ciento veintiocho|Cento e vinte e oito|Give the doses, starting with row 1.|Da las dosis, empezando por la fila 1.|Dê as doses, começando pela fila 1.
+a10_june|Morning|Buenos días|Bom dia|There's someone at row 3, No. 17.|Hay alguien en la fila 3, n.º 17.|Tem alguém na fila 3, nº 17.
+a10_creditos|The Seventh Night|The Seventh Night|The Seventh Night|Stay a bit.|Quédate un rato.|Fique um pouco.
+a10_jueves|Weekly Drill|Simulacro semanal|Simulado semanal|Decide about Thursdays at the panel in the hut.|Decide qué pasa con los jueves, en el panel de la caseta.|Decida o que acontece com as quintas, no painel da cabine.

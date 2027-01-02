@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "engrenagens"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "create:cogwheel"
 	id: "15B8FB26B6133A4F"
 	order_index: 2
@@ -10,32 +10,32 @@
 	quests: [
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["The base of all Create machinery."]
+			description: ["{apocalypse.quest.engrenagens.liga.desc}"]
 			id: "28B2F0A500FCD8C5"
 			rewards: [
-				{ id: "B8E245DB0CB376C1", type: "xp", xp: 30 }
+				{ id: "38E245DB0CB376C1", type: "xp", xp: 30 }
 			]
 			shape: "gear"
 			tasks: [{
 				count: 16L
-				id: "B47B4D69ABEFF3EE"
+				id: "347B4D69ABEFF3EE"
 				item: { Count: 1b, id: "create:andesite_alloy" }
 				type: "item"
 			}]
-			title: "Andesite alloy"
+			title: "{apocalypse.quest.engrenagens.liga.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["28B2F0A500FCD8C5"]
-			description: ["Transmission of rotational force."]
+			description: ["{apocalypse.quest.engrenagens.eixos.desc}"]
 			id: "588D8D036EA53F9C"
 			rewards: [
 				{ id: "0D3283D4FE8A6F41", type: "xp", xp: 30 }
 			]
 			tasks: [{
 				count: 8L
-				id: "92752B15E946CA24"
+				id: "12752B15E946CA24"
 				item: { Count: 1b, id: "create:shaft" }
 				type: "item"
 			},
@@ -45,67 +45,67 @@
 				item: { Count: 1b, id: "create:cogwheel" }
 				type: "item"
 			}]
-			title: "Shafts and cogwheels"
+			title: "{apocalypse.quest.engrenagens.eixos.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["588D8D036EA53F9C"]
-			description: ["Your first source of power."]
+			description: ["{apocalypse.quest.engrenagens.roda.desc}"]
 			id: "4C7C6554BC09E4C2"
 			rewards: [
-				{ id: "C46E33724390C132", type: "xp", xp: 40 }
+				{ id: "446E33724390C132", type: "xp", xp: 40 }
 			]
 			tasks: [{
 				count: 1L
-				id: "8CB843C72B2CCCB9"
+				id: "0CB843C72B2CCCB9"
 				item: { Count: 1b, id: "create:water_wheel" }
 				type: "item"
 			}]
-			title: "Water wheel"
+			title: "{apocalypse.quest.engrenagens.roda.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4C7C6554BC09E4C2"]
-			description: ["The millstone grinds ore and wheat."]
+			description: ["{apocalypse.quest.engrenagens.moinho.desc}"]
 			id: "0A029CE99594DF4B"
 			rewards: [
-				{ id: "E9CD64EB4C4EEC96", type: "xp", xp: 40 }
+				{ id: "69CD64EB4C4EEC96", type: "xp", xp: 40 }
 			]
 			tasks: [{
 				count: 1L
-				id: "8A94C97E607B5CF7"
+				id: "0A94C97E607B5CF7"
 				item: { Count: 1b, id: "create:millstone" }
 				type: "item"
 			}]
-			title: "Millstone"
+			title: "{apocalypse.quest.engrenagens.moinho.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0A029CE99594DF4B"]
-			description: ["Metal sheets and compacting."]
+			description: ["{apocalypse.quest.engrenagens.prensa.desc}"]
 			id: "301D504ED2A91B40"
 			rewards: [
-				{ id: "8AACB489827DB743", type: "xp", xp: 50 }
+				{ id: "0AACB489827DB743", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
-				id: "A53CF2BFAA1B43E4"
+				id: "253CF2BFAA1B43E4"
 				item: { Count: 1b, id: "create:mechanical_press" }
 				type: "item"
 			}]
-			title: "Mechanical press"
+			title: "{apocalypse.quest.engrenagens.prensa.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["301D504ED2A91B40"]
-			description: ["Basin + mechanical mixer: alloys and doughs."]
+			description: ["{apocalypse.quest.engrenagens.misturador.desc}"]
 			id: "06625E90D84E1BAF"
 			rewards: [
-				{ id: "94B18806A570C7C3", type: "xp", xp: 50 }
+				{ id: "14B18806A570C7C3", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
@@ -119,31 +119,31 @@
 				item: { Count: 1b, id: "create:mechanical_mixer" }
 				type: "item"
 			}]
-			title: "Mixer"
+			title: "{apocalypse.quest.engrenagens.misturador.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["06625E90D84E1BAF"]
-			description: ["Copper + zinc in a heated mixer."]
+			description: ["{apocalypse.quest.engrenagens.latao.desc}"]
 			id: "2480B36C1B6A5F97"
 			rewards: [
-				{ id: "DF44914C2FC5D769", type: "xp", xp: 60 }
+				{ id: "5F44914C2FC5D769", type: "xp", xp: 60 }
 				{ id: "52C940B97ACFD8AB", table_id: 204245393018436448L, type: "random" }
 			]
 			tasks: [{
 				count: 16L
-				id: "9E17488A81031FDD"
+				id: "1E17488A81031FDD"
 				item: { Count: 1b, id: "create:brass_ingot" }
 				type: "item"
 			}]
-			title: "Brass"
+			title: "{apocalypse.quest.engrenagens.latao.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2480B36C1B6A5F97"]
-			description: ["Electron tubes for the brass machines."]
+			description: ["{apocalypse.quest.engrenagens.tubo.desc}"]
 			id: "0E0667FFAC60B6C9"
 			rewards: [
 				{ id: "6AA3F5B7F82809D9", type: "xp", xp: 50 }
@@ -154,52 +154,52 @@
 				item: { Count: 1b, id: "create:electron_tube" }
 				type: "item"
 			}]
-			title: "Electron tube"
+			title: "{apocalypse.quest.engrenagens.tubo.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0E0667FFAC60B6C9"]
-			description: ["Sequenced assembly (deployer + press + saw)."]
+			description: ["{apocalypse.quest.engrenagens.precisao.desc}"]
 			id: "3FFDFC066D000020"
 			rewards: [
 				{ id: "6FB873C5646DE9DB", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 2L
-				id: "CA30979E97654C1E"
+				id: "4A30979E97654C1E"
 				item: { Count: 1b, id: "create:precision_mechanism" }
 				type: "item"
 			}]
-			title: "Precision mechanism"
+			title: "{apocalypse.quest.engrenagens.precisao.title}"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3FFDFC066D000020"]
-			description: ["The Gun Smith Table needs brass and a precision mechanism."]
+			description: ["{apocalypse.quest.engrenagens.mesa.desc}"]
 			id: "46685E99D30386F6"
 			rewards: [
-				{ id: "AD1B8754B6BE8C80", type: "xp", xp: 100 }
+				{ id: "2D1B8754B6BE8C80", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 1L
-				id: "E341E909D2513F67"
+				id: "6341E909D2513F67"
 				item: { Count: 1b, id: "tacz:gun_smith_table" }
 				type: "item"
 			}]
-			title: "Gun smith table"
+			title: "{apocalypse.quest.engrenagens.mesa.title}"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["46685E99D30386F6"]
-			description: ["Tier 1 (pistols, revolvers and simple shotguns): iron + brass sheet + andesite alloy. The task accepts any TaCZ gun (the icon is the Glock 17). Gun + potion at the crafting table = 12 rounds coated with the effect."]
+			description: ["{apocalypse.quest.engrenagens.arma1.desc}"]
 			id: "6C2B196C54D7CF02"
 			rewards: [
 				{ id: "63EE4977CD60E12E", type: "xp", xp: 150 }
-				{ id: "A0DBD3EDB2D414AA", table_id: 258325145009736252L, type: "random" }
-				{ id: "AC86869A589A8DBC", item: { Count: 1b, id: "kubejs:projeto_armas_t2" }, type: "item" }
+				{ id: "20DBD3EDB2D414AA", table_id: 258325145009736252L, type: "random" }
+				{ id: "2C86869A589A8DBC", item: { Count: 1b, id: "kubejs:projeto_armas_t2" }, type: "item" }
 				{ id: "21A595786EC68730", stage: "cap2_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
@@ -211,16 +211,16 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Tier 1 guns"
+			title: "{apocalypse.quest.engrenagens.arma1.title}"
 			x: 15.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["588D8D036EA53F9C"]
-			description: ["Belts and depots move items between machines."]
+			description: ["{apocalypse.quest.engrenagens.esteira.desc}"]
 			id: "311E0FBC79C2297D"
 			rewards: [
-				{ id: "B58F2F2E32C116AE", type: "xp", xp: 30 }
+				{ id: "358F2F2E32C116AE", type: "xp", xp: 30 }
 			]
 			tasks: [{
 				count: 8L
@@ -234,20 +234,20 @@
 				item: { Count: 1b, id: "create:depot" }
 				type: "item"
 			}]
-			title: "Belts"
+			title: "{apocalypse.quest.engrenagens.esteira.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["311E0FBC79C2297D"]
-			description: ["Funnels and chutes take items out and put them in."]
-			id: "B241F974980FCA36"
+			description: ["{apocalypse.quest.engrenagens.funil.desc}"]
+			id: "3241F974980FCA36"
 			rewards: [
-				{ id: "EC37D1257172BB88", type: "xp", xp: 30 }
+				{ id: "6C37D1257172BB88", type: "xp", xp: 30 }
 			]
 			tasks: [{
 				count: 4L
-				id: "C7D0C4BBBAE66A6D"
+				id: "47D0C4BBBAE66A6D"
 				item: { Count: 1b, id: "create:andesite_funnel" }
 				type: "item"
 			},
@@ -257,14 +257,14 @@
 				item: { Count: 1b, id: "create:chute" }
 				type: "item"
 			}]
-			title: "Funnels and chutes"
+			title: "{apocalypse.quest.engrenagens.funil.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["B241F974980FCA36", "3FFDFC066D000020"]
-			description: ["The mechanical arm hands out items on its own."]
-			id: "99EACB32E58BCA83"
+			dependencies: ["3241F974980FCA36", "3FFDFC066D000020"]
+			description: ["{apocalypse.quest.engrenagens.braco.desc}"]
+			id: "19EACB32E58BCA83"
 			rewards: [
 				{ id: "0295FA2536CF2613", type: "xp", xp: 80 }
 			]
@@ -274,13 +274,13 @@
 				item: { Count: 1b, id: "create:mechanical_arm" }
 				type: "item"
 			}]
-			title: "Mechanical arm"
+			title: "{apocalypse.quest.engrenagens.braco.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["99EACB32E58BCA83", "2480B36C1B6A5F97"]
-			description: ["Splits items between several belts."]
+			dependencies: ["19EACB32E58BCA83", "2480B36C1B6A5F97"]
+			description: ["{apocalypse.quest.engrenagens.tunel.desc}"]
 			id: "12A2E0593EA2C994"
 			rewards: [
 				{ id: "299B91692B657B0B", type: "xp", xp: 40 }
@@ -291,16 +291,16 @@
 				item: { Count: 1b, id: "create:brass_tunnel" }
 				type: "item"
 			}]
-			title: "Brass tunnel"
+			title: "{apocalypse.quest.engrenagens.tunel.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["4C7C6554BC09E4C2"]
-			description: ["A mechanical harvester on a contraption: the base of the automatic farm."]
-			id: "82CD25443429F278"
+			description: ["{apocalypse.quest.engrenagens.colheita.desc}"]
+			id: "02CD25443429F278"
 			rewards: [
-				{ id: "B48542B39930470C", type: "xp", xp: 60 }
+				{ id: "348542B39930470C", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 2L
@@ -308,16 +308,16 @@
 				item: { Count: 1b, id: "create:mechanical_harvester" }
 				type: "item"
 			}]
-			title: "Harvester"
+			title: "{apocalypse.quest.engrenagens.colheita.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
-			dependencies: ["82CD25443429F278"]
-			description: ["A mechanical plough and a deployer replant on their own."]
-			id: "8EEFCABAAA72EDD0"
+			dependencies: ["02CD25443429F278"]
+			description: ["{apocalypse.quest.engrenagens.arado.desc}"]
+			id: "0EEFCABAAA72EDD0"
 			rewards: [
-				{ id: "F89E0654E8D32D6E", type: "xp", xp: 60 }
+				{ id: "789E0654E8D32D6E", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -327,78 +327,78 @@
 			},
 			{
 				count: 1L
-				id: "F64FC57D5BC1A09E"
+				id: "764FC57D5BC1A09E"
 				item: { Count: 1b, id: "create:deployer" }
 				type: "item"
 			}]
-			title: "Plough"
+			title: "{apocalypse.quest.engrenagens.arado.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
-			dependencies: ["8EEFCABAAA72EDD0", "06625E90D84E1BAF"]
-			description: ["Create mixer: 250 mB of water + a glass bottle + charcoal = purified water (the charcoal filters it). Automate your base's water."]
+			dependencies: ["0EEFCABAAA72EDD0", "06625E90D84E1BAF"]
+			description: ["{apocalypse.quest.engrenagens.agua_auto.desc}"]
 			id: "2647F1E8A7FD0210"
 			rewards: [
-				{ id: "D023096789ADD897", type: "xp", xp: 120 }
-				{ id: "9105BE98AC9DC415", table_id: 904136410080452530L, type: "random" }
+				{ id: "5023096789ADD897", type: "xp", xp: 120 }
+				{ id: "1105BE98AC9DC415", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
 				count: 32L
-				id: "A74E1739528D27B3"
+				id: "274E1739528D27B3"
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
 				type: "item"
 			}]
-			title: "Automatic water"
+			title: "{apocalypse.quest.engrenagens.agua_auto.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["301D504ED2A91B40"]
-			description: ["Encased fan: washes ore with water, cooks with fire."]
-			id: "B21767B7AE9DDBAD"
+			description: ["{apocalypse.quest.engrenagens.ventilador.desc}"]
+			id: "321767B7AE9DDBAD"
 			rewards: [
-				{ id: "CE583CE6C37487B3", type: "xp", xp: 50 }
+				{ id: "4E583CE6C37487B3", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 2L
-				id: "E431CC9094EA061E"
+				id: "6431CC9094EA061E"
 				item: { Count: 1b, id: "create:encased_fan" }
 				type: "item"
 			}]
-			title: "Washing and smoking"
+			title: "{apocalypse.quest.engrenagens.ventilador.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
-			dependencies: ["B21767B7AE9DDBAD"]
-			description: ["Mechanical saw and drill for contraptions."]
+			dependencies: ["321767B7AE9DDBAD"]
+			description: ["{apocalypse.quest.engrenagens.serra.desc}"]
 			id: "7700927A6EDD692B"
 			rewards: [
-				{ id: "C2A2A57E77B202B5", type: "xp", xp: 50 }
+				{ id: "42A2A57E77B202B5", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
-				id: "8883B6A32B8FC172"
+				id: "0883B6A32B8FC172"
 				item: { Count: 1b, id: "create:mechanical_saw" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "D27E1A68374C5459"
+				id: "527E1A68374C5459"
 				item: { Count: 1b, id: "create:mechanical_drill" }
 				type: "item"
 			}]
-			title: "Saw and drill"
+			title: "{apocalypse.quest.engrenagens.serra.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["7700927A6EDD692B"]
-			description: ["Fill items with fluid and empty them."]
-			id: "E84988C1C9B57EF2"
+			description: ["{apocalypse.quest.engrenagens.bico.desc}"]
+			id: "684988C1C9B57EF2"
 			rewards: [
-				{ id: "D636EF3E06FAA318", type: "xp", xp: 50 }
+				{ id: "5636EF3E06FAA318", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
@@ -408,17 +408,17 @@
 			},
 			{
 				count: 1L
-				id: "FDD549BDDBAD71CA"
+				id: "7DD549BDDBAD71CA"
 				item: { Count: 1b, id: "create:item_drain" }
 				type: "item"
 			}]
-			title: "Spout and drain"
+			title: "{apocalypse.quest.engrenagens.bico.title}"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
-			dependencies: ["E84988C1C9B57EF2", "3FFDFC066D000020"]
-			description: ["Mechanical Crafters make big recipes on their own. The recipe is more expensive in this pack: electron tubes + a precision mechanism + a brass casing = 2. The brass casing takes a brass sheet (press), not an ingot."]
+			dependencies: ["684988C1C9B57EF2", "3FFDFC066D000020"]
+			description: ["{apocalypse.quest.engrenagens.montador.desc}"]
 			id: "2BD47D072D3628D5"
 			rewards: [
 				{ id: "35C5DF60C68D6E21", type: "xp", xp: 100 }
@@ -429,13 +429,13 @@
 				item: { Count: 1b, id: "create:mechanical_crafter" }
 				type: "item"
 			}]
-			title: "Mechanical crafter"
+			title: "{apocalypse.quest.engrenagens.montador.title}"
 			x: 4.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["2480B36C1B6A5F97"]
-			description: ["Create Crafts & Additions: the alternator turns rotation into FE."]
+			description: ["{apocalypse.quest.engrenagens.alternador.desc}"]
 			id: "2DB0EF9B91140DC5"
 			rewards: [
 				{ id: "4DEFF575429E978D", type: "xp", xp: 80 }
@@ -446,14 +446,14 @@
 				item: { Count: 1b, id: "createaddition:alternator" }
 				type: "item"
 			}]
-			title: "Electricity"
+			title: "{apocalypse.quest.engrenagens.alternador.title}"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["2DB0EF9B91140DC5"]
-			description: ["And the electric motor does the opposite."]
-			id: "F7C23897D09872D9"
+			description: ["{apocalypse.quest.engrenagens.motor.desc}"]
+			id: "77C23897D09872D9"
 			rewards: [
 				{ id: "74C2B71FA6AD44BC", type: "xp", xp: 80 }
 			]
@@ -463,17 +463,17 @@
 				item: { Count: 1b, id: "createaddition:electric_motor" }
 				type: "item"
 			}]
-			title: "Electric motor"
+			title: "{apocalypse.quest.engrenagens.motor.title}"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
-			dependencies: ["F7C23897D09872D9"]
-			description: ["A modular accumulator to store power."]
+			dependencies: ["77C23897D09872D9"]
+			description: ["{apocalypse.quest.engrenagens.acumulador.desc}"]
 			id: "33FD04B3E51A2220"
 			optional: true
 			rewards: [
-				{ id: "96F5B1FEBDB8CBD3", type: "xp", xp: 60 }
+				{ id: "16F5B1FEBDB8CBD3", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 2L
@@ -481,16 +481,16 @@
 				item: { Count: 1b, id: "createaddition:modular_accumulator" }
 				type: "item"
 			}]
-			title: "Battery"
+			title: "{apocalypse.quest.engrenagens.acumulador.title}"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
 			dependencies: ["46685E99D30386F6"]
-			description: ["Create: TaCZ Automation makes ammo casings in the Create machines."]
+			description: ["{apocalypse.quest.engrenagens.estojo.desc}"]
 			id: "29CAD1168472C0EA"
 			rewards: [
-				{ id: "9647B97F4E29ECFD", type: "xp", xp: 80 }
+				{ id: "1647B97F4E29ECFD", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 32L
@@ -498,16 +498,16 @@
 				item: { Count: 1b, id: "createtaczauto:casing_9mm" }
 				type: "item"
 			}]
-			title: "Automatic casings"
+			title: "{apocalypse.quest.engrenagens.estojo.title}"
 			x: 0.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["29CAD1168472C0EA"]
-			description: ["Gather 128 rounds of 9mm (Gun Smith Table or automation)."]
-			id: "C8EBAB1409F7FE3E"
+			description: ["{apocalypse.quest.engrenagens.municao.desc}"]
+			id: "48EBAB1409F7FE3E"
 			rewards: [
-				{ id: "9CA735CEAB5F20C8", type: "xp", xp: 100 }
+				{ id: "1CA735CEAB5F20C8", type: "xp", xp: 100 }
 				{ id: "79C40833DD60A953", table_id: 258325145009736252L, type: "random" }
 			]
 			tasks: [{
@@ -516,52 +516,52 @@
 				item: { Count: 1b, id: "tacz:ammo", tag: { AmmoId: "tacz:9mm" } }
 				type: "item"
 			}]
-			title: "Ammo at scale"
+			title: "{apocalypse.quest.engrenagens.municao.title}"
 			x: 1.5d
 			y: 7.5d
 		}
 		{
-			dependencies: ["C8EBAB1409F7FE3E"]
-			description: ["Ammo Box (crafting table: planks and iron; gold and diamond at the smithing table). To fill it: put the box and 1 or more stacks of ammo of the same caliber in the 2x2 inventory grid or in a crafting table and take the box. An empty box takes the caliber of the rounds; whatever does not fit stays in the slot. Iron holds 3 stacks, gold 6, diamond 9. Guns reload straight from the boxes in your inventory."]
+			dependencies: ["48EBAB1409F7FE3E"]
+			description: ["{apocalypse.quest.engrenagens.ammo_box.desc}"]
 			id: "7AA7B2F94784045F"
 			rewards: [
 				{ id: "64C157DC829A7692", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
-				id: "903DC0E7206E0987"
+				id: "103DC0E7206E0987"
 				item: { Count: 1b, id: "tacz:ammo_box", tag: { AmmoCount: 60, AmmoId: "tacz:9mm" } }
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Reloading at the table"
+			title: "{apocalypse.quest.engrenagens.ammo_box.title}"
 			x: 3.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["7AA7B2F94784045F"]
-			description: ["Iron Ammo Storage (8 blocks of iron): holds 27 types of ammo and works with hoppers and pipes. Right-click it with the Ammo Box to fill the box with its caliber; Shift + right-click empties the box into the block."]
+			description: ["{apocalypse.quest.engrenagens.ammo_storage.desc}"]
 			id: "4F931D8553FB41B0"
 			optional: true
 			rewards: [
-				{ id: "D8FA3C81ABD2D68D", type: "xp", xp: 60 }
+				{ id: "58FA3C81ABD2D68D", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
-				id: "EB22CC00DCB3EA59"
+				id: "6B22CC00DCB3EA59"
 				item: { Count: 1b, id: "tacz:ammo_storage" }
 				type: "item"
 			}]
-			title: "Ammo Storage"
+			title: "{apocalypse.quest.engrenagens.ammo_storage.title}"
 			x: 4.5d
 			y: 7.5d
 		}
 		{
 			dependencies: ["0E0667FFAC60B6C9"]
-			description: ["Zombies hear and see (Mob Senses): footsteps, shots, doors and broken blocks make noise; a torch in your hand and bright places give you away; crouch in the dark and you vanish. The Caution / Noise / Light panel shows how much attention you are drawing, but it is off by default: it only shows up with the Caution Charm in a Curios Charm slot (the pack has 2; only 1 Caution Charm per player). Recipe: 1 string, 2 copper sheets, 1 electron tube and 1 redstone. It is an Apotheosis item: at the Reforging Table it gains rarity and affixes (health, armor, speed, luck, damage reduction, effects when you take damage), and with a Sigil of Socketing it takes gems."]
-			id: "EC9FA67DD85FD040"
+			description: ["{apocalypse.quest.engrenagens.amuleto.desc}"]
+			id: "6C9FA67DD85FD040"
 			rewards: [
-				{ id: "D129C358CD6DBE68", type: "xp", xp: 60 }
+				{ id: "5129C358CD6DBE68", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
@@ -569,11 +569,29 @@
 				item: { Count: 1b, id: "kubejs:amuleto_alerta" }
 				type: "item"
 			}]
-			title: "Caution Charm"
+			title: "{apocalypse.quest.engrenagens.amuleto.title}"
 			x: 0.0d
 			y: 9.0d
 		}
+		{
+			dependencies: ["0E0667FFAC60B6C9"]
+			description: ["{apocalypse.quest.engrenagens.controlador.desc}"]
+			id: "33E5201E784F4D7B"
+			optional: true
+			rewards: [
+				{ id: "06CAE3F55419A956", type: "xp", xp: 60 }
+			]
+			tasks: [{
+				count: 1L
+				id: "23895E2407D6DC1B"
+				item: { Count: 1b, id: "sophisticatedstorage:controller" }
+				type: "item"
+			}]
+			title: "{apocalypse.quest.engrenagens.controlador.title}"
+			x: 0.0d
+			y: 10.5d
+		}
 	]
-	subtitle: ["Create: the first machines and the tier 1 guns"]
-	title: "2 · Cogs"
+	subtitle: ["{apocalypse.quest.engrenagens.subtitle}"]
+	title: "{apocalypse.quest.engrenagens.title}"
 }

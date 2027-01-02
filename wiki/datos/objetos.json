@@ -1,0 +1,5606 @@
+{
+ "fuentes": [
+  "pack/kubejs/startup_scripts/*.js"
+ ],
+ "retiradas": [
+  "minecraft:golden_axe",
+  "minecraft:golden_sword",
+  "minecraft:golden_pickaxe",
+  "minecraft:golden_shovel",
+  "minecraft:golden_hoe",
+  "mekanismtools:steel_axe",
+  "mekanismtools:steel_sword",
+  "mekanismtools:steel_pickaxe",
+  "mekanismtools:steel_shovel",
+  "mekanismtools:steel_hoe",
+  "mekanismtools:steel_paxel",
+  "mekanismtools:bronze_axe",
+  "mekanismtools:bronze_sword",
+  "mekanismtools:bronze_pickaxe",
+  "mekanismtools:bronze_shovel",
+  "mekanismtools:bronze_hoe",
+  "mekanismtools:bronze_paxel",
+  "mekanismtools:osmium_axe",
+  "mekanismtools:osmium_sword",
+  "mekanismtools:osmium_pickaxe",
+  "mekanismtools:osmium_shovel",
+  "mekanismtools:osmium_hoe",
+  "mekanismtools:osmium_paxel",
+  "mekanismtools:lapis_lazuli_axe",
+  "mekanismtools:lapis_lazuli_sword",
+  "mekanismtools:lapis_lazuli_pickaxe",
+  "mekanismtools:lapis_lazuli_shovel",
+  "mekanismtools:lapis_lazuli_hoe",
+  "mekanismtools:lapis_lazuli_paxel",
+  "mekanismtools:refined_glowstone_axe",
+  "mekanismtools:refined_glowstone_sword",
+  "mekanismtools:refined_glowstone_pickaxe",
+  "mekanismtools:refined_glowstone_shovel",
+  "mekanismtools:refined_glowstone_hoe",
+  "mekanismtools:refined_glowstone_paxel",
+  "mekanismtools:refined_obsidian_axe",
+  "mekanismtools:refined_obsidian_sword",
+  "mekanismtools:refined_obsidian_pickaxe",
+  "mekanismtools:refined_obsidian_shovel",
+  "mekanismtools:refined_obsidian_hoe",
+  "mekanismtools:refined_obsidian_paxel",
+  "mekanismtools:wood_paxel",
+  "mekanismtools:gold_paxel",
+  "tfmg:steel_axe",
+  "tfmg:steel_sword",
+  "tfmg:steel_pickaxe",
+  "tfmg:steel_shovel",
+  "tfmg:steel_hoe",
+  "tfmg:aluminum_axe",
+  "tfmg:aluminum_sword",
+  "tfmg:aluminum_pickaxe",
+  "tfmg:aluminum_shovel",
+  "tfmg:aluminum_hoe",
+  "tfmg:lead_axe",
+  "tfmg:lead_sword",
+  "tfmg:lead_pickaxe",
+  "tfmg:lead_shovel",
+  "tfmg:lead_hoe",
+  "voidlessframework:brass_tool_axe",
+  "voidlessframework:brass_tool_sword",
+  "voidlessframework:brass_tool_pickaxe",
+  "voidlessframework:brass_tool_shovel",
+  "voidlessframework:brass_tool_hoe",
+  "ae2:certus_quartz_axe",
+  "ae2:certus_quartz_sword",
+  "ae2:certus_quartz_pickaxe",
+  "ae2:certus_quartz_shovel",
+  "ae2:certus_quartz_hoe",
+  "ae2:nether_quartz_axe",
+  "ae2:nether_quartz_sword",
+  "ae2:nether_quartz_pickaxe",
+  "ae2:nether_quartz_shovel",
+  "ae2:nether_quartz_hoe",
+  "ae2:fluix_axe",
+  "ae2:fluix_sword",
+  "ae2:fluix_pickaxe",
+  "ae2:fluix_shovel",
+  "ae2:fluix_hoe",
+  "tfmg:lithium_blade",
+  "tfmg:lit_lithium_blade",
+  "create:cardboard_sword",
+  "mekanism:electric_bow",
+  "create:wand_of_symmetry",
+  "ae2:nether_quartz_cutting_knife",
+  "ae2:nether_quartz_wrench",
+  "ae2:charged_staff",
+  "ae2:entropy_manipulator"
+ ],
+ "armaduras_retiradas": [
+  "mekanismtools:osmium_helmet",
+  "mekanismtools:osmium_chestplate",
+  "mekanismtools:osmium_leggings",
+  "mekanismtools:osmium_boots"
+ ],
+ "objetos": {
+  "apocalypse:relief_tent_1": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_2": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_3": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_4": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_5": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_6": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_7": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_8": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_9": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_10": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_11": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_12": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_13": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_14": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_15": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_16": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_17": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_18": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_19": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_20": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_21": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_22": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_23": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_24": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_25": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_26": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_27": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_28": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_29": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_30": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_31": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_32": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_33": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_34": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_35": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_36": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_37": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_38": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_39": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_40": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "apocalypse:relief_tent_41": {
+   "ayuda": [],
+   "nombre": "Army Relief Tent"
+  },
+  "kubejs:ammo_matrix_recipe_tacz_12g": {
+   "ayuda": [
+    "Tier 1 · Iron",
+    "Makes 18× 12 Gauge per batch",
+    "Color code: color.minecraft.red",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_1"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_22wmr": {
+   "ayuda": [
+    "Tier 1 · Iron",
+    "Makes 50× .22 Winchester Magnum per batch",
+    "Color code: color.minecraft.orange",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_1"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_45acp": {
+   "ayuda": [
+    "Tier 1 · Iron",
+    "Makes 30× .45 ACP per batch",
+    "Color code: color.minecraft.yellow",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_1"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_762x25": {
+   "ayuda": [
+    "Tier 1 · Iron",
+    "Makes 45× 7.62x25mm Tokarev per batch",
+    "Color code: color.minecraft.lime",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_1"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_9mm": {
+   "ayuda": [
+    "Tier 1 · Iron",
+    "Makes 50× 9mm per batch",
+    "Color code: color.minecraft.green",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_1"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_daffas_939": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 20× BADAG 9x39mm per batch",
+    "Color code: color.minecraft.red",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_daffas_acp45": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 50× GUNTUR .45 ACP per batch",
+    "Color code: color.minecraft.orange",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_daffas_daffas_flechette": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 52× GUNTUR Flechette per batch",
+    "Color code: color.minecraft.yellow",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_daffas_water": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 12× Daffa's Water per batch",
+    "Color code: color.minecraft.lime",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_300blk": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 45× .300BLK per batch",
+    "Color code: color.minecraft.green",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_46x30": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 48× 4.6mm AP per batch",
+    "Color code: color.minecraft.cyan",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_545x39": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 45× 5.45x39mm per batch",
+    "Color code: color.minecraft.light_blue",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_556x45": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 45× 5.56x45mm per batch",
+    "Color code: color.minecraft.blue",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_57x28": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 24× 5.7x28mm AP per batch",
+    "Color code: color.minecraft.purple",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_58x42": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 40× 5.8mm DBP87 per batch",
+    "Color code: color.minecraft.magenta",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_68x51fury": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 40× 6.8×51mm Fury per batch",
+    "Color code: color.minecraft.pink",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_762x39": {
+   "ayuda": [
+    "Tier 2 · Bronze",
+    "Makes 35× 7.62x39mm per batch",
+    "Color code: color.minecraft.brown",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_2"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_daffas_daffas_40mm": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 3× GUNTUR 40mm per batch",
+    "Color code: color.minecraft.red",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_daffas_elektrikal": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 50× Daffa's Phone Battery per batch",
+    "Color code: color.minecraft.orange",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_308": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 48× .308 Winchester per batch",
+    "Color code: color.minecraft.yellow",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_30_06": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 32× .30-06 Springfield per batch",
+    "Color code: color.minecraft.lime",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_357mag": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 48× .357 Magnum per batch",
+    "Color code: color.minecraft.green",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_40mm": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 6× 40mm Grenade per batch",
+    "Color code: color.minecraft.cyan",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_45_70": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 28× .45-70 per batch",
+    "Color code: color.minecraft.light_blue",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_500mag": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 19× .500 Magnum per batch",
+    "Color code: color.minecraft.blue",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_50ae": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 28× .50 AE per batch",
+    "Color code: color.minecraft.purple",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_762x54": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 60× 7.62x54mm per batch",
+    "Color code: color.minecraft.magenta",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_792x57": {
+   "ayuda": [
+    "Tier 3 · Brass",
+    "Makes 36× 8mm Mauser per batch",
+    "Color code: color.minecraft.pink",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_3"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_daffas_500": {
+   "ayuda": [
+    "Tier 4 · Heavy Plate",
+    "Makes 20× GUNTUR .500 Magnum per batch",
+    "Color code: color.minecraft.red",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "epic",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_4"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_338": {
+   "ayuda": [
+    "Tier 4 · Heavy Plate",
+    "Makes 15× .338 Lapua per batch",
+    "Color code: color.minecraft.orange",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "epic",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_4"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_50bmg": {
+   "ayuda": [
+    "Tier 4 · Heavy Plate",
+    "Makes 7× .50 BMG per batch",
+    "Color code: color.minecraft.yellow",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "epic",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_4"
+   ]
+  },
+  "kubejs:ammo_matrix_recipe_tacz_rpg_rocket": {
+   "ayuda": [
+    "Tier 4 · Heavy Plate",
+    "Makes 1× RPG-7 Rocket per batch",
+    "Color code: color.minecraft.lime",
+    "Goes in its own slot of the Round Assembler; each batch uses 1."
+   ],
+   "pila": 16,
+   "rareza": "epic",
+   "tags": [
+    "kubejs:ammo_matrix_recipes",
+    "kubejs:ammo_matrix_recipes/nivel_4"
+   ]
+  },
+  "kubejs:ar_vazio": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_power_on": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_power_off": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_aviso_on": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_aviso_off": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_craft_on": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_craft_off": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_modo_tudo": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_modo_hotbar": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_modo_arma": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_nivel": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_livre": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_t10": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_t25": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_t50": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_t75": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_f50": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_f75": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_f100": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_r0": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_r64": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_r256": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:ar_sel_r1024": {
+   "ayuda": [],
+   "nombre": "Ammo Refill Card",
+   "pila": 64,
+   "tags": [
+    "kubejs:ammo_refill_ui"
+   ]
+  },
+  "kubejs:amuleto_alerta": {
+   "ayuda": [
+    "A microphone, a photocell and a tube: it senses what zombies sense.",
+    "Crouch + right-click: hangs it on your belt.",
+    "Hold N: its bars show your noise and your light. Only 1 per player.",
+    "Takes Apotheosis rarity, affixes, sockets and gems (Reforging Table)."
+   ],
+   "nombre": "Caution Charm",
+   "pila": 1,
+   "rareza": "uncommon",
+   "tags": [
+    "curios:charm"
+   ]
+  },
+  "kubejs:nucleo_mutante": {
+   "ayuda": [
+    "Mutant tissue, still pulsing.",
+    "Material for tier 4 guns and scopes."
+   ],
+   "nombre": "Mutant Core",
+   "rareza": "rare"
+  },
+  "apocalypse:hospital_floor": {
+   "ayuda": []
+  },
+  "apocalypse:hospital_wall": {
+   "ayuda": []
+  },
+  "apocalypse:hospital_tile": {
+   "ayuda": []
+  },
+  "apocalypse:station_forecourt": {
+   "ayuda": []
+  },
+  "apocalypse:station_checker": {
+   "ayuda": []
+  },
+  "apocalypse:roof_membrane": {
+   "ayuda": []
+  },
+  "apocalypse:enamel_white": {
+   "ayuda": []
+  },
+  "apocalypse:enamel_red": {
+   "ayuda": []
+  },
+  "apocalypse:painted_steel": {
+   "ayuda": []
+  },
+  "apocalypse:lab_concrete": {
+   "ayuda": []
+  },
+  "apocalypse:lab_floor": {
+   "ayuda": []
+  },
+  "apocalypse:hazard_band": {
+   "ayuda": []
+  },
+  "apocalypse:outpost_plaster": {
+   "ayuda": []
+  },
+  "apocalypse:sign_emergency": {
+   "ayuda": []
+  },
+  "apocalypse:sign_ward_b": {
+   "ayuda": []
+  },
+  "apocalypse:sign_no_smoking": {
+   "ayuda": []
+  },
+  "apocalypse:sign_price": {
+   "ayuda": []
+  },
+  "apocalypse:sign_evac": {
+   "ayuda": []
+  },
+  "apocalypse:sign_level": {
+   "ayuda": []
+  },
+  "apocalypse:sign_quiet": {
+   "ayuda": []
+  },
+  "apocalypse:tape_triage": {
+   "ayuda": []
+  },
+  "apocalypse:tape_red": {
+   "ayuda": []
+  },
+  "apocalypse:place_hospital": {
+   "ayuda": [],
+   "nombre": "Hospital Sign"
+  },
+  "apocalypse:place_police": {
+   "ayuda": [],
+   "nombre": "Police Sign"
+  },
+  "apocalypse:place_school": {
+   "ayuda": [],
+   "nombre": "School Sign"
+  },
+  "apocalypse:place_gas": {
+   "ayuda": [],
+   "nombre": "Gas Station Sign"
+  },
+  "apocalypse:place_store": {
+   "ayuda": [],
+   "nombre": "Store Sign"
+  },
+  "apocalypse:place_prison": {
+   "ayuda": [],
+   "nombre": "Prison Sign"
+  },
+  "apocalypse:place_army": {
+   "ayuda": [],
+   "nombre": "Army Post Sign"
+  },
+  "apocalypse:place_mill": {
+   "ayuda": [],
+   "nombre": "Steel Mill Sign"
+  },
+  "apocalypse:place_harbor": {
+   "ayuda": [],
+   "nombre": "Harbor Sign"
+  },
+  "apocalypse:place_mine": {
+   "ayuda": [],
+   "nombre": "Mine Sign"
+  },
+  "apocalypse:place_airfield": {
+   "ayuda": [],
+   "nombre": "Airfield Sign"
+  },
+  "apocalypse:place_radio": {
+   "ayuda": [],
+   "nombre": "Radio Tower Sign"
+  },
+  "apocalypse:place_bus": {
+   "ayuda": [],
+   "nombre": "Bus Stop Sign"
+  },
+  "apocalypse:place_fair": {
+   "ayuda": [],
+   "nombre": "Fairground Sign"
+  },
+  "apocalypse:way_bus_left": {
+   "ayuda": [],
+   "nombre": "Bus Stop Sign (Left)"
+  },
+  "apocalypse:way_bus_ahead": {
+   "ayuda": [],
+   "nombre": "Bus Stop Sign (Ahead)"
+  },
+  "apocalypse:way_bus_right": {
+   "ayuda": [],
+   "nombre": "Bus Stop Sign (Right)"
+  },
+  "apocalypse:board_checkpoint_1": {
+   "ayuda": [],
+   "nombre": "Checkpoint 1 Board"
+  },
+  "apocalypse:board_checkpoint_2": {
+   "ayuda": [],
+   "nombre": "Checkpoint 2 Board"
+  },
+  "apocalypse:board_checkpoint_3": {
+   "ayuda": [],
+   "nombre": "Checkpoint 3 Board"
+  },
+  "apocalypse:board_checkpoint_4": {
+   "ayuda": [],
+   "nombre": "Checkpoint 4 Board"
+  },
+  "apocalypse:board_checkpoint_5": {
+   "ayuda": [],
+   "nombre": "Checkpoint 5 Board"
+  },
+  "apocalypse:board_checkpoint_6": {
+   "ayuda": [],
+   "nombre": "Checkpoint 6 Board"
+  },
+  "apocalypse:board_evac_route": {
+   "ayuda": [],
+   "nombre": "Evacuation Route Board"
+  },
+  "kubejs:flashlight": {
+   "ayuda": [
+    "Light draws eyes. Choose when.",
+    "On your belt: tap N to switch it."
+   ],
+   "nombre": "Flashlight",
+   "pila": 1
+  },
+  "kubejs:work_belt": {
+   "ayuda": [
+    "In the Belt slot: +2 device slots."
+   ],
+   "nombre": "Work Belt",
+   "pila": 1
+  },
+  "kubejs:military_belt": {
+   "ayuda": [
+    "In the Belt slot: +4 device slots."
+   ],
+   "nombre": "Military Belt",
+   "pila": 1
+  },
+  "kubejs:crowbar": {
+   "ayuda": [
+    "Opens crates, doors and skulls."
+   ],
+   "como": "minecraft:stone_sword",
+   "nombre": "Crowbar"
+  },
+  "kubejs:retraining_manual": {
+   "ayuda": [
+    "Field manual for survivors starting over.",
+    "Use: pick your class and extras again. All your points come back.",
+    "No starter items. Used up when you confirm. 3 in-game days between uses."
+   ],
+   "nombre": "Retraining Manual",
+   "rareza": "rare",
+   "pila": 1
+  },
+  "kubejs:cinza_basaltica": {
+   "ayuda": [
+    "Basalt in the crushing wheels.",
+    "Washing (fan + water): sulfur, nitrate, coal, iron"
+   ],
+   "nombre": "Basaltic Ash",
+   "tags": [
+    "kubejs:sedimentos"
+   ]
+  },
+  "kubejs:cascalho_profundo": {
+   "ayuda": [
+    "Deepslate in the crushing wheels.",
+    "Washing (fan + water): redstone, coal, lapis, crushed iron/copper/zinc"
+   ],
+   "nombre": "Deep Gravel",
+   "tags": [
+    "kubejs:sedimentos"
+   ]
+  },
+  "kubejs:po_calcario": {
+   "ayuda": [
+    "Calcite in the crushing wheels.",
+    "Washing (fan + water): bone meal, bauxite, lead, nickel, aluminum, lithium"
+   ],
+   "nombre": "Limestone Dust",
+   "tags": [
+    "kubejs:sedimentos"
+   ]
+  },
+  "kubejs:areia_negra": {
+   "ayuda": [
+    "Blackstone in the crushing wheels.",
+    "Washing (fan + water): glowstone, certus, quartz, tin, silver, gold"
+   ],
+   "nombre": "Black Sand",
+   "tags": [
+    "kubejs:sedimentos"
+   ]
+  },
+  "kubejs:po_do_fim": {
+   "ayuda": [
+    "Pale stone in the crushing wheels.",
+    "Washing (fan + water): osmium, lapis, certus, uranium; rare: diamond and emerald"
+   ],
+   "nombre": "Pale Stone Dust",
+   "tags": [
+    "kubejs:sedimentos"
+   ]
+  },
+  "apocalypse:door_bar": {
+   "ayuda": []
+  },
+  "apocalypse:door_bar_open": {
+   "ayuda": []
+  },
+  "apocalypse:recon_drone": {
+   "ayuda": []
+  },
+  "kubejs:war_drone_core": {
+   "ayuda": [],
+   "nombre": "W.I.T.H.E.R. Drone Core"
+  },
+  "apocalypse:weight_bench": {
+   "ayuda": []
+  },
+  "apocalypse:squat_rack": {
+   "ayuda": []
+  },
+  "apocalypse:salon_dryer": {
+   "ayuda": []
+  },
+  "kubejs:duct_tape": {
+   "ayuda": [
+    "Holds the end of the world together.",
+    "Patches the tool in your other hand, up to three times each."
+   ],
+   "nombre": "Duct Tape"
+  },
+  "kubejs:hand_extinguisher": {
+   "ayuda": [
+    "Last inspected before all this.",
+    "Puts out fire and slows the dead. Hold to spray."
+   ],
+   "nombre": "Fire Extinguisher"
+  },
+  "kubejs:watering_can": {
+   "ayuda": [
+    "It still holds water. Mostly.",
+    "Fill it from water. Waters 3x3 of farmland."
+   ],
+   "nombre": "Watering Can"
+  },
+  "apocalypse:story_tape": {
+   "ayuda": [],
+   "pila": 1
+  },
+  "kubejs:kit_coleta": {
+   "ayuda": [
+    "Scalpel, vials and preservative.",
+    "In your inventory: mutants you kill can leave a tissue sample.",
+    "Uses 1 durability per sample."
+   ],
+   "nombre": "Sampling Kit",
+   "rareza": "uncommon"
+  },
+  "kubejs:amostra_rastejante": {
+   "ayuda": [
+    "From Crawlers."
+   ],
+   "nombre": "Tissue Sample: Crawler",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:amostras_tecido"
+   ]
+  },
+  "kubejs:amostra_cuspidor": {
+   "ayuda": [
+    "From Spitters."
+   ],
+   "nombre": "Tissue Sample: Spitter",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:amostras_tecido"
+   ]
+  },
+  "kubejs:amostra_bolhoso": {
+   "ayuda": [
+    "From Blister Zombies."
+   ],
+   "nombre": "Tissue Sample: Blister",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:amostras_tecido"
+   ]
+  },
+  "kubejs:amostra_cabeca_partida": {
+   "ayuda": [
+    "From Split Head Zombies."
+   ],
+   "nombre": "Tissue Sample: Split Head",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:amostras_tecido"
+   ]
+  },
+  "kubejs:amostra_brutamontes": {
+   "ayuda": [
+    "From Zombie Brutes and Mutant Brutes."
+   ],
+   "nombre": "Tissue Sample: Brute",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:amostras_tecido"
+   ]
+  },
+  "kubejs:amostra_gigante": {
+   "ayuda": [
+    "From Mutant Zombies (both mods) and Rotten Mutants."
+   ],
+   "nombre": "Tissue Sample: Giant Mutant",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:amostras_tecido"
+   ]
+  },
+  "kubejs:painel_amostras": {
+   "ayuda": [
+    "The 6 mutant classes, catalogued (2 samples of each, in the Create Mixer).",
+    "Chemical Injection Chamber + hydrogen chloride → Raw Serum."
+   ],
+   "nombre": "Sample Panel",
+   "rareza": "rare",
+   "pila": 16
+  },
+  "kubejs:soro_bruto": {
+   "ayuda": [
+    "Viral proteins in suspension.",
+    "Pressurized Reaction Chamber (water + oxygen) → Antigen."
+   ],
+   "nombre": "Raw Serum",
+   "rareza": "uncommon",
+   "pila": 64
+  },
+  "kubejs:antigeno_lazaro": {
+   "ayuda": [
+    "The virus, disarmed.",
+    "Combiner: antigen + 2 vials → 2 Prototype Vaccines."
+   ],
+   "nombre": "Lazarus Antigen",
+   "rareza": "rare",
+   "pila": 64
+  },
+  "kubejs:vacina_prototipo": {
+   "ayuda": [
+    "Right-click: cures the infection and gives 20 minutes of immunity."
+   ],
+   "nombre": "Prototype Vaccine",
+   "rareza": "rare",
+   "pila": 16
+  },
+  "kubejs:amostra_mae": {
+   "ayuda": [
+    "Tissue from Patient Zero. The original strain.",
+    "Catalyst: not consumed by the Viral Culture and Definitive Cure recipes."
+   ],
+   "nombre": "Mother Sample",
+   "rareza": "epic",
+   "pila": 1
+  },
+  "kubejs:cultura_viral": {
+   "ayuda": [
+    "The original strain, grown on rotten flesh.",
+    "Chemical Injection Chamber + hydrogen chloride → 2 Raw Serum."
+   ],
+   "nombre": "Viral Culture",
+   "rareza": "rare",
+   "pila": 64
+  },
+  "kubejs:cura_definitiva": {
+   "ayuda": [
+    "Right-click: cures the infection and gives 2 game days of immunity.",
+    "Synthesize 128 doses for the Last Dawn."
+   ],
+   "nombre": "Definitive Cure",
+   "rareza": "epic",
+   "pila": 64
+  },
+  "kubejs:sinalizador_amanhecer": {
+   "ayuda": [
+    "Broadcasts the formula of the Cure by radio. The whole horde will hear it.",
+    "Right-click at your base: starts the Last Dawn (3 nights in a row).",
+    "Do not use it far from home."
+   ],
+   "nombre": "Last Dawn Beacon",
+   "rareza": "epic",
+   "pila": 1
+  },
+  "kubejs:trofeu_lazaro": {
+   "ayuda": [
+    "Survived the Last Dawn.",
+    "The cure exists because you did not give up."
+   ],
+   "nombre": "Trophy: Project Lazarus",
+   "rareza": "epic",
+   "pila": 1
+  },
+  "kubejs:protocolo_tier6": {
+   "ayuda": [
+    "Crouch + right-click: turns on NG+ for the world (tier 6).",
+    "Stronger hordes and elites, more Apotheosis luck.",
+    "There is no going back."
+   ],
+   "nombre": "Tier 6 Protocol (NG+)",
+   "rareza": "epic",
+   "pila": 1
+  },
+  "apocalypse:valley_leaflet": {
+   "ayuda": [
+    "Last one. Odell burned the rest."
+   ],
+   "nombre": "Valley Leaflet",
+   "pila": 1
+  },
+  "apocalypse:road_map": {
+   "ayuda": [
+    "Compliments of Ashe & Son."
+   ],
+   "nombre": "Road Map",
+   "pila": 1
+  },
+  "apocalypse:army_sheet": {
+   "ayuda": [
+    "Valid until relieved."
+   ],
+   "nombre": "Army Map Sheet",
+   "pila": 1
+  },
+  "apocalypse:army_gps": {
+   "ayuda": [
+    "Runs on one radio battery. An hour of looking at the map."
+   ],
+   "nombre": "Army GPS"
+  },
+  "apocalypse:drone_navigator": {
+   "ayuda": [
+    "Tully took the targets out. The ground is still in there."
+   ],
+   "nombre": "Drone Navigator"
+  },
+  "apocalypse:tactical_terminal": {
+   "ayuda": [
+    "Maps the ground you walk. Right click turns it on.",
+    "Runs on one radio battery. Two hours."
+   ],
+   "nombre": "Tactical Terminal"
+  },
+  "apocalypse:drone_board": {
+   "ayuda": [
+    "It remembers every road it ever followed."
+   ],
+   "nombre": "Drone Flight Board",
+   "pila": 1
+  },
+  "apocalypse:radio_battery": {
+   "ayuda": [],
+   "nombre": "Radio Battery",
+   "pila": 16
+  },
+  "apocalypse:low_book": {
+   "ayuda": [],
+   "nombre": "Book"
+  },
+  "apocalypse:low_bookpile": {
+   "ayuda": [],
+   "nombre": "Books"
+  },
+  "apocalypse:low_bookpile_2": {
+   "ayuda": [],
+   "nombre": "Books"
+  },
+  "apocalypse:low_bottle": {
+   "ayuda": [],
+   "nombre": "Bottle"
+  },
+  "apocalypse:low_bottle_2": {
+   "ayuda": [],
+   "nombre": "Bottle"
+  },
+  "apocalypse:low_calendar_2": {
+   "ayuda": [],
+   "nombre": "Desk Calendar"
+  },
+  "apocalypse:low_carton_3": {
+   "ayuda": [],
+   "nombre": "Small Box"
+  },
+  "apocalypse:low_cashregister": {
+   "ayuda": [],
+   "nombre": "Cash Register"
+  },
+  "apocalypse:low_centrifuge": {
+   "ayuda": [],
+   "nombre": "Centrifuge"
+  },
+  "apocalypse:low_chalk": {
+   "ayuda": [],
+   "nombre": "Chalk"
+  },
+  "apocalypse:low_classroomchairs": {
+   "ayuda": [],
+   "nombre": "School Chair"
+  },
+  "apocalypse:low_classroomdesk": {
+   "ayuda": [],
+   "nombre": "School Desk"
+  },
+  "apocalypse:low_coffee": {
+   "ayuda": [],
+   "nombre": "Coffee"
+  },
+  "apocalypse:low_coffee_machine": {
+   "ayuda": [],
+   "nombre": "Coffee Machine"
+  },
+  "apocalypse:low_crt": {
+   "ayuda": [],
+   "nombre": "CRT Monitor"
+  },
+  "apocalypse:low_crt_3": {
+   "ayuda": [],
+   "nombre": "CRT Monitor"
+  },
+  "apocalypse:low_cup": {
+   "ayuda": [],
+   "nombre": "Cup"
+  },
+  "apocalypse:low_cup_2": {
+   "ayuda": [],
+   "nombre": "Cup"
+  },
+  "apocalypse:low_desk": {
+   "ayuda": [],
+   "nombre": "Desk"
+  },
+  "apocalypse:low_desk_2": {
+   "ayuda": [],
+   "nombre": "Desk"
+  },
+  "apocalypse:low_desk_3": {
+   "ayuda": [],
+   "nombre": "Desk"
+  },
+  "apocalypse:low_drug": {
+   "ayuda": [],
+   "nombre": "Pill Bottle"
+  },
+  "apocalypse:low_folder_1": {
+   "ayuda": [],
+   "nombre": "Folders"
+  },
+  "apocalypse:low_folder_2": {
+   "ayuda": [],
+   "nombre": "Folders"
+  },
+  "apocalypse:low_globe": {
+   "ayuda": [],
+   "nombre": "Globe"
+  },
+  "apocalypse:low_jar": {
+   "ayuda": [],
+   "nombre": "Jar"
+  },
+  "apocalypse:low_kettle": {
+   "ayuda": [],
+   "nombre": "Kettle"
+  },
+  "apocalypse:low_knapsack": {
+   "ayuda": [],
+   "nombre": "Backpack"
+  },
+  "apocalypse:low_laboratoryreport": {
+   "ayuda": [],
+   "nombre": "Report"
+  },
+  "apocalypse:low_measuringbottle": {
+   "ayuda": [],
+   "nombre": "Flask"
+  },
+  "apocalypse:low_microphone_2": {
+   "ayuda": [],
+   "nombre": "Microphone"
+  },
+  "apocalypse:low_microscope": {
+   "ayuda": [],
+   "nombre": "Microscope"
+  },
+  "apocalypse:low_microwaveoven": {
+   "ayuda": [],
+   "nombre": "Microwave"
+  },
+  "apocalypse:low_newspaper": {
+   "ayuda": [],
+   "nombre": "Newspaper"
+  },
+  "apocalypse:low_oldtv": {
+   "ayuda": [],
+   "nombre": "Old TV"
+  },
+  "apocalypse:low_oldtv_3": {
+   "ayuda": [],
+   "nombre": "Old TV"
+  },
+  "apocalypse:low_pan": {
+   "ayuda": [],
+   "nombre": "Pan"
+  },
+  "apocalypse:low_phone": {
+   "ayuda": [],
+   "nombre": "Phone"
+  },
+  "apocalypse:low_plate": {
+   "ayuda": [],
+   "nombre": "Plate"
+  },
+  "apocalypse:low_radio": {
+   "ayuda": [],
+   "nombre": "Radio"
+  },
+  "apocalypse:low_recordingmachine": {
+   "ayuda": [],
+   "nombre": "Tape Recorder"
+  },
+  "apocalypse:low_scale": {
+   "ayuda": [],
+   "nombre": "Scale"
+  },
+  "apocalypse:low_table": {
+   "ayuda": [],
+   "nombre": "Table"
+  },
+  "apocalypse:low_tablelamp": {
+   "ayuda": [],
+   "nombre": "Table Lamp"
+  },
+  "apocalypse:low_tablelamp_3": {
+   "ayuda": [],
+   "nombre": "Table Lamp"
+  },
+  "apocalypse:low_tablelamp_4": {
+   "ayuda": [],
+   "nombre": "Table Lamp"
+  },
+  "apocalypse:low_teddybear": {
+   "ayuda": [],
+   "nombre": "Teddy Bear"
+  },
+  "apocalypse:low_testtuberack": {
+   "ayuda": [],
+   "nombre": "Test Tubes"
+  },
+  "apocalypse:low_toolbox": {
+   "ayuda": [],
+   "nombre": "Toolbox"
+  },
+  "apocalypse:low_trophy": {
+   "ayuda": [],
+   "nombre": "Trophy"
+  },
+  "apocalypse:low_wireless": {
+   "ayuda": [],
+   "nombre": "Two-Way Radio"
+  },
+  "apocalypse:low_ziptopcan": {
+   "ayuda": [],
+   "nombre": "Can"
+  },
+  "apocalypse:power_pole_damaged_1": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_2": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_3": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_4": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_5": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_6": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_7": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_8": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_9": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_10": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_11": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_12": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_damaged_13": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_1": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_2": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_3": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_4": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_5": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_6": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_7": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_8": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_9": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_10": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_11": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_12": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_13": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_leaning_14": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_stump_1": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_stump_2": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_stump_3": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_1": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_2": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_3": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_4": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_5": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_6": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_7": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_8": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_9": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_10": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_11": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_pole_fallen_12": {
+   "ayuda": [],
+   "nombre": "Broken Power Pole"
+  },
+  "apocalypse:power_line_hanging": {
+   "ayuda": [],
+   "nombre": "Fallen Power Line"
+  },
+  "apocalypse:street_light_broken_1": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_2": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_3": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_4": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_5": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_6": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_7": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_8": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_broken_9": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_stump_1": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_stump_2": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_fallen_1": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_fallen_2": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_fallen_3": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_fallen_4": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_fallen_5": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:street_light_fallen_6": {
+   "ayuda": [],
+   "nombre": "Broken Street Light"
+  },
+  "apocalypse:sign_route_9_1": {
+   "ayuda": [],
+   "nombre": "Route 9 Sign"
+  },
+  "apocalypse:sign_route_9_2": {
+   "ayuda": [],
+   "nombre": "Route 9 Sign"
+  },
+  "apocalypse:sign_route_9_bent_1": {
+   "ayuda": [],
+   "nombre": "Route 9 Sign"
+  },
+  "apocalypse:sign_route_9_bent_2": {
+   "ayuda": [],
+   "nombre": "Route 9 Sign"
+  },
+  "apocalypse:sign_route_9_bent_3": {
+   "ayuda": [],
+   "nombre": "Route 9 Sign"
+  },
+  "apocalypse:sign_route_9_fallen": {
+   "ayuda": [],
+   "nombre": "Route 9 Sign"
+  },
+  "apocalypse:sign_evacuation_1": {
+   "ayuda": [],
+   "nombre": "Evacuation Route Sign"
+  },
+  "apocalypse:sign_evacuation_2": {
+   "ayuda": [],
+   "nombre": "Evacuation Route Sign"
+  },
+  "apocalypse:sign_evacuation_bent_1": {
+   "ayuda": [],
+   "nombre": "Evacuation Route Sign"
+  },
+  "apocalypse:sign_evacuation_bent_2": {
+   "ayuda": [],
+   "nombre": "Evacuation Route Sign"
+  },
+  "apocalypse:sign_evacuation_bent_3": {
+   "ayuda": [],
+   "nombre": "Evacuation Route Sign"
+  },
+  "apocalypse:sign_evacuation_fallen": {
+   "ayuda": [],
+   "nombre": "Evacuation Route Sign"
+  },
+  "apocalypse:parking_meter_1": {
+   "ayuda": [],
+   "nombre": "Parking Meter"
+  },
+  "apocalypse:parking_meter_2": {
+   "ayuda": [],
+   "nombre": "Parking Meter"
+  },
+  "apocalypse:parking_meter_bent_1": {
+   "ayuda": [],
+   "nombre": "Parking Meter"
+  },
+  "apocalypse:parking_meter_bent_2": {
+   "ayuda": [],
+   "nombre": "Parking Meter"
+  },
+  "apocalypse:parking_meter_bent_3": {
+   "ayuda": [],
+   "nombre": "Parking Meter"
+  },
+  "apocalypse:leaf_litter": {
+   "ayuda": [],
+   "nombre": "Dead Leaves"
+  },
+  "apocalypse:leaf_litter_thin": {
+   "ayuda": [],
+   "nombre": "Dead Leaves"
+  },
+  "apocalypse:leaf_litter_thick": {
+   "ayuda": [],
+   "nombre": "Dead Leaves"
+  },
+  "apocalypse:puddle": {
+   "ayuda": [],
+   "nombre": "Puddle"
+  },
+  "apocalypse:oil_stain": {
+   "ayuda": [],
+   "nombre": "Oil Stain"
+  },
+  "apocalypse:skid_marks": {
+   "ayuda": [],
+   "nombre": "Skid Marks"
+  },
+  "apocalypse:dead_tree_1_1": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_1_2": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_1_3": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_1_4": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_1_5": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_1_6": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_1_7": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_1": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_2": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_3": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_4": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_5": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_6": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_7": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_8": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_2_9": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_3_1": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_3_2": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_3_3": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_3_4": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_3_5": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:dead_tree_3_6": {
+   "ayuda": [],
+   "nombre": "Dead Tree"
+  },
+  "apocalypse:cargo_1": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_2": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_3": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_4": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_5": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_6": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_7": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_8": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_9": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_10": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_11": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_12": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_13": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_14": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_15": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_16": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_17": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_18": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_19": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_20": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_21": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_22": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_23": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_24": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_25": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_26": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_27": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_28": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_29": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_30": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_31": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_32": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_33": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_34": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_35": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_36": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_37": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_38": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:fallen_awning_1": {
+   "ayuda": [],
+   "nombre": "Fallen Awning"
+  },
+  "apocalypse:fallen_awning_2": {
+   "ayuda": [],
+   "nombre": "Fallen Awning"
+  },
+  "apocalypse:fallen_awning_3": {
+   "ayuda": [],
+   "nombre": "Fallen Awning"
+  },
+  "apocalypse:cargo_39": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_40": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_41": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_42": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_43": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_44": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_45": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_46": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_47": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_48": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_49": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_50": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_51": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_52": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_53": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_54": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_55": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_56": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_57": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_58": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_59": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_60": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_61": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_62": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_63": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_64": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_65": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_66": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_67": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_68": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_69": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_70": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_71": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_72": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_73": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_74": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_75": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_76": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_77": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_78": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_79": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_80": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_81": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_82": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_83": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_84": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_85": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_86": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_87": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_88": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_89": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_90": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_91": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_92": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_93": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_94": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_95": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_96": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_97": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_98": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_99": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_100": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_101": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_102": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_103": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_104": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_105": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_106": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_107": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_108": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_109": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_110": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_111": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_112": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_113": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_114": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_115": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_116": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_117": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_118": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_119": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_120": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_121": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_122": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_123": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_124": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_125": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_126": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_127": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:cargo_128": {
+   "ayuda": [],
+   "nombre": "Abandoned Cargo Container"
+  },
+  "apocalypse:rail_crossbuck_1": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_2": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_3": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_4": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_5": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_6": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_7": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_8": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_9": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_10": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_11": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_12": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_13": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_14": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_15": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:rail_crossbuck_16": {
+   "ayuda": [],
+   "nombre": "Railroad Crossing Sign"
+  },
+  "apocalypse:chain_link_torn": {
+   "ayuda": [],
+   "nombre": "Torn Chain-Link Fence"
+  },
+  "apocalypse:chain_link_leaning_1": {
+   "ayuda": [],
+   "nombre": "Torn Chain-Link Fence"
+  },
+  "apocalypse:chain_link_leaning_2": {
+   "ayuda": [],
+   "nombre": "Torn Chain-Link Fence"
+  },
+  "apocalypse:chain_link_leaning_3": {
+   "ayuda": [],
+   "nombre": "Torn Chain-Link Fence"
+  },
+  "apocalypse:chain_link_leaning_4": {
+   "ayuda": [],
+   "nombre": "Torn Chain-Link Fence"
+  },
+  "apocalypse:chain_link_fallen": {
+   "ayuda": [],
+   "nombre": "Torn Chain-Link Fence"
+  },
+  "apocalypse:rail_sleepers": {
+   "ayuda": [],
+   "nombre": "Railroad Ties"
+  },
+  "apocalypse:rail_bent_1": {
+   "ayuda": [],
+   "nombre": "Bent Rail"
+  },
+  "apocalypse:rail_bent_2": {
+   "ayuda": [],
+   "nombre": "Bent Rail"
+  },
+  "apocalypse:rail_bent_3": {
+   "ayuda": [],
+   "nombre": "Bent Rail"
+  },
+  "apocalypse:rail_bent_4": {
+   "ayuda": [],
+   "nombre": "Bent Rail"
+  },
+  "apocalypse:rail_bent_5": {
+   "ayuda": [],
+   "nombre": "Bent Rail"
+  },
+  "apocalypse:switch_stand_1": {
+   "ayuda": [],
+   "nombre": "Switch Stand"
+  },
+  "apocalypse:switch_stand_2": {
+   "ayuda": [],
+   "nombre": "Switch Stand"
+  },
+  "apocalypse:buffer_stop_1": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_2": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_3": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_4": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_5": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_6": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_7": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_8": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_9": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_10": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_11": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_12": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_13": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_14": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:buffer_stop_15": {
+   "ayuda": [],
+   "nombre": "Buffer Stop"
+  },
+  "apocalypse:rolling_stock_46": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_47": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_48": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_50": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_51": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_52": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_53": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_54": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_56": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_57": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_58": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_59": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_60": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_61": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_62": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_63": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_64": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_65": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_66": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_67": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_68": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_69": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_55": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_70": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_71": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_72": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_73": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_74": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_351": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_352": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_353": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_354": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_355": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_75": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_77": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_78": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_79": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_80": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_81": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_82": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_83": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_84": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_85": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_356": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_88": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_89": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_357": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_90": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_91": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_92": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_93": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_94": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_95": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_96": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_97": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_98": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_99": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_100": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_101": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_102": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_103": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_106": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_107": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_108": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_109": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_110": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_111": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_358": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_113": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_114": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_115": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_116": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_117": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_118": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_119": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_120": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_122": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_123": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_359": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_125": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_126": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_127": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_128": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_129": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_130": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_131": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_132": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_133": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_134": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_136": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_137": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_138": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_139": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_360": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_361": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_142": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_143": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_144": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_145": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_147": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_218": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_220": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_221": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_222": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_223": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_224": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_225": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_226": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_227": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_228": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_229": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_230": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_231": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_232": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_233": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_234": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_235": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_236": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_237": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_238": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_239": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_240": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_316": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_317": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_390": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_318": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_319": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_320": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_321": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_322": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_323": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_324": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_325": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_326": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_327": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_391": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_328": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_329": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_330": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_331": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_332": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_333": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_334": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_335": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_336": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_338": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_339": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_340": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_341": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_342": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:station_sign_1": {
+   "ayuda": [],
+   "nombre": "Station Sign"
+  },
+  "apocalypse:station_sign_2": {
+   "ayuda": [],
+   "nombre": "Station Sign"
+  },
+  "apocalypse:station_sign_3": {
+   "ayuda": [],
+   "nombre": "Station Sign"
+  },
+  "apocalypse:station_sign_4": {
+   "ayuda": [],
+   "nombre": "Station Sign"
+  },
+  "apocalypse:station_sign_5": {
+   "ayuda": [],
+   "nombre": "Station Sign"
+  },
+  "apocalypse:roof_antenna_1": {
+   "ayuda": [],
+   "nombre": "Bent Antenna"
+  },
+  "apocalypse:roof_antenna_2": {
+   "ayuda": [],
+   "nombre": "Bent Antenna"
+  },
+  "apocalypse:roof_antenna_3": {
+   "ayuda": [],
+   "nombre": "Bent Antenna"
+  },
+  "kubejs:projeto_armas_t2": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Tier 2 Gunsmith Kit (tier 2 guns)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Tier 2 Guns",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_armas_t3": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Tier 3 Gunsmith Kit (tier 3 guns)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Tier 3 Guns",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_armas_t4": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Tier 4 Gunsmith Kit (tier 4 guns)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Tier 4 Guns",
+   "pila": 16,
+   "rareza": "epic",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_refinaria": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Distillation Tower Controller (TFMG)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Refinery",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_alto_forno": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Reinforced Blast Bricks (Immersive Engineering)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Reinforced Blast Furnace",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_mekanism": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Metallurgic Infuser (Mekanism)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Mekanism Machinery",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_rede_me": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: ME Controller (Applied Energistics 2)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: ME Network",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_escavadeira": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: building the Immersive Engineering Excavator (in your inventory when you use the hammer)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Excavator",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_oficina": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Ultimate Car Mod workshop (workshop and frame)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Car Workshop",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_reforcador": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: SecurityCraft Universal Block Reinforcer (only doors, trapdoors, gates and bars)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Block Reinforcer",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:projeto_torre": {
+   "ayuda": [
+    "Technical blueprint recovered from the ruins.",
+    "Unlocks: Monitoring Tower (automatic base defense)",
+    "Not consumed by the recipe (also in AE2 autocrafting)."
+   ],
+   "nombre": "Blueprint: Monitoring Tower",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:projetos"
+   ]
+  },
+  "kubejs:kit_armeiro_t2": {
+   "ayuda": [
+    "Jigs, springs and precision tools.",
+    "Consumed: 1 per tier 2 gun at the Gun Smith Table."
+   ],
+   "nombre": "Tier 2 Gunsmith Kit",
+   "pila": 64,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:kits_armeiro"
+   ]
+  },
+  "kubejs:kit_armeiro_t3": {
+   "ayuda": [
+    "Jigs, springs and precision tools.",
+    "Consumed: 1 per tier 3 gun at the Gun Smith Table."
+   ],
+   "nombre": "Tier 3 Gunsmith Kit",
+   "pila": 64,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:kits_armeiro"
+   ]
+  },
+  "kubejs:kit_armeiro_t4": {
+   "ayuda": [
+    "Jigs, springs and precision tools.",
+    "Consumed: 1 per tier 4 gun at the Gun Smith Table."
+   ],
+   "nombre": "Tier 4 Gunsmith Kit",
+   "pila": 64,
+   "rareza": "epic",
+   "tags": [
+    "kubejs:kits_armeiro"
+   ]
+  },
+  "apocalypse:searched_accessorybox_1": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_accessorybox_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_acrate": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_acrate_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_acrate_3": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_ammunitionbox": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_arcadegame": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_arcadegame_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_arcadegame_3": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_arcadegame_4": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_arcadegame_5": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_atm": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_atm_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_bathtub": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_bed": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_blackluggage": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_blueluggage": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_book": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_bookpile": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_bookpile_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_bucket": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_cart_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_cashregister": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_centrifuge": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_chemicalprotectiveclothing": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_chemicalprotectiveclothing_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_classroomdesk": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_closestool": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_coffee_machine": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_constanttemperatureincubator": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_corkboard": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_desk": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_desk_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_desk_3": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_drug": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_dummymodel": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_electricbox": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_electricoven": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_firstaidkit": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_fixedgenerator": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_folder_1": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_folder_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_foodstand_1": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_foodstand_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_foodstand_3": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_freezer": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_gasstation": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_gastank": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_generator": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_greenluggage": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_greyluggage": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_grill": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_hangingclothes": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_host": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_host_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_indoorgarbagebin": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_insulationcabinet": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_khakiluggage": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_knapsack": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_laboratoryreport": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_book": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_bookpile": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_bookpile_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_cashregister": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_centrifuge": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_classroomdesk": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_coffee_machine": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_desk": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_desk_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_desk_3": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_drug": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_folder_1": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_folder_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_knapsack": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_laboratoryreport": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_microwaveoven": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_newspaper": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_recordingmachine": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_teddybear": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_toolbox": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_low_wireless": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_luggage": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_mailbox_1": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_mailbox_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_medical_bed": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_medicalbox": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_microwaveoven": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_mirror": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_mower": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_newspaper": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_newspaper_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_oildrum": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_oiltank": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_oiltank_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_plasticbox": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_plasticbox_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_plasticbox_3": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_plasticbox_4": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_popcornpopper": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_printer": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_publictelephone": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_recordingmachine": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_redluggage": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_safe": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_shopping_cart": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_sofa": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_sofa_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_stretcher": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_stroller": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_teddybear": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_theserver": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_toolbox": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_trailergenerator": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_trashcan": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_trashcan_4": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_vendingmachine": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_vendingmachine_2": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_vendingmachine_3": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_vendingmachine_4": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_washbasin": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_washingmachine": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_waterdispenser": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_weaponbox": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_wheelchair": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_wireless": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:searched_woodencrate": {
+   "ayuda": [],
+   "nombre": "Searched Furniture"
+  },
+  "apocalypse:packed_bag": {
+   "ayuda": [],
+   "nombre": "Packed Bag"
+  },
+  "apocalypse:hospital_plaster_1": {
+   "ayuda": [],
+   "nombre": "Hospital Wall"
+  },
+  "apocalypse:hospital_dado_1": {
+   "ayuda": [],
+   "nombre": "Painted Hospital Wall"
+  },
+  "apocalypse:hospital_vinyl_1": {
+   "ayuda": [],
+   "nombre": "Vinyl Floor"
+  },
+  "apocalypse:hospital_front_1": {
+   "ayuda": [],
+   "nombre": "Hospital Facade"
+  },
+  "apocalypse:hospital_deck_1": {
+   "ayuda": [],
+   "nombre": "Hospital Ceiling"
+  },
+  "apocalypse:hospital_plaster_2": {
+   "ayuda": [],
+   "nombre": "Hospital Wall"
+  },
+  "apocalypse:hospital_dado_2": {
+   "ayuda": [],
+   "nombre": "Painted Hospital Wall"
+  },
+  "apocalypse:hospital_vinyl_2": {
+   "ayuda": [],
+   "nombre": "Vinyl Floor"
+  },
+  "apocalypse:hospital_front_2": {
+   "ayuda": [],
+   "nombre": "Hospital Facade"
+  },
+  "apocalypse:hospital_deck_2": {
+   "ayuda": [],
+   "nombre": "Hospital Ceiling"
+  },
+  "apocalypse:hospital_plaster_3": {
+   "ayuda": [],
+   "nombre": "Hospital Wall"
+  },
+  "apocalypse:hospital_dado_3": {
+   "ayuda": [],
+   "nombre": "Painted Hospital Wall"
+  },
+  "apocalypse:hospital_vinyl_3": {
+   "ayuda": [],
+   "nombre": "Vinyl Floor"
+  },
+  "apocalypse:hospital_front_3": {
+   "ayuda": [],
+   "nombre": "Hospital Facade"
+  },
+  "apocalypse:hospital_deck_3": {
+   "ayuda": [],
+   "nombre": "Hospital Ceiling"
+  },
+  "apocalypse:ruin_brick_1": {
+   "ayuda": [],
+   "nombre": "Worn Bricks"
+  },
+  "apocalypse:ruin_stucco_1": {
+   "ayuda": [],
+   "nombre": "Worn Stucco"
+  },
+  "apocalypse:ruin_brick_2": {
+   "ayuda": [],
+   "nombre": "Worn Bricks"
+  },
+  "apocalypse:ruin_stucco_2": {
+   "ayuda": [],
+   "nombre": "Worn Stucco"
+  },
+  "apocalypse:ruin_brick_3": {
+   "ayuda": [],
+   "nombre": "Worn Bricks"
+  },
+  "apocalypse:ruin_stucco_3": {
+   "ayuda": [],
+   "nombre": "Worn Stucco"
+  },
+  "apocalypse:ruin_brick_soot": {
+   "ayuda": [],
+   "nombre": "Scorched Bricks"
+  },
+  "apocalypse:hospital_front_soot": {
+   "ayuda": [],
+   "nombre": "Scorched Facade"
+  },
+  "apocalypse:burnt_plaster": {
+   "ayuda": [],
+   "nombre": "Burnt Plaster"
+  },
+  "apocalypse:rubble_full": {
+   "ayuda": [],
+   "nombre": "Rubble Block"
+  },
+  "apocalypse:hospital_shell_1": {
+   "ayuda": [],
+   "nombre": "Hospital Outer Wall"
+  },
+  "apocalypse:hospital_shell_2": {
+   "ayuda": [],
+   "nombre": "Hospital Outer Wall"
+  },
+  "apocalypse:hospital_shell_3": {
+   "ayuda": [],
+   "nombre": "Hospital Outer Wall"
+  },
+  "apocalypse:hospital_shell_dado_1": {
+   "ayuda": [],
+   "nombre": "Hospital Outer Wall"
+  },
+  "apocalypse:hospital_shell_dado_2": {
+   "ayuda": [],
+   "nombre": "Hospital Outer Wall"
+  },
+  "apocalypse:hospital_shell_dado_3": {
+   "ayuda": [],
+   "nombre": "Hospital Outer Wall"
+  },
+  "apocalypse:rubble_low": {
+   "ayuda": [],
+   "nombre": "Scattered Rubble"
+  },
+  "apocalypse:rubble_mid": {
+   "ayuda": [],
+   "nombre": "Rubble Pile"
+  },
+  "apocalypse:rubble_high": {
+   "ayuda": [],
+   "nombre": "Tall Rubble Pile"
+  },
+  "apocalypse:broken_floor": {
+   "ayuda": [],
+   "nombre": "Broken Floor"
+  },
+  "apocalypse:broken_wall": {
+   "ayuda": [],
+   "nombre": "Broken Wall"
+  },
+  "apocalypse:hanging_cables": {
+   "ayuda": [],
+   "nombre": "Hanging Cables"
+  },
+  "apocalypse:hanging_panel": {
+   "ayuda": [],
+   "nombre": "Hanging Panel"
+  },
+  "apocalypse:paint_peel": {
+   "ayuda": [],
+   "nombre": "Peeling Paint"
+  },
+  "apocalypse:floor_grime": {
+   "ayuda": [],
+   "nombre": "Grime"
+  },
+  "apocalypse:triage_green": {
+   "ayuda": [],
+   "nombre": "Green Line"
+  },
+  "apocalypse:triage_green_turn": {
+   "ayuda": [],
+   "nombre": "Green Line"
+  },
+  "apocalypse:triage_yellow": {
+   "ayuda": [],
+   "nombre": "Yellow Line"
+  },
+  "apocalypse:triage_yellow_turn": {
+   "ayuda": [],
+   "nombre": "Yellow Line"
+  },
+  "apocalypse:triage_red": {
+   "ayuda": [],
+   "nombre": "Red Line"
+  },
+  "apocalypse:triage_red_turn": {
+   "ayuda": [],
+   "nombre": "Red Line"
+  },
+  "apocalypse:time_rack_full": {
+   "ayuda": [],
+   "nombre": "Time Card Rack"
+  },
+  "apocalypse:time_rack_empty": {
+   "ayuda": [],
+   "nombre": "Empty Time Card Rack"
+  },
+  "apocalypse:time_clock": {
+   "ayuda": [],
+   "nombre": "Punch Clock"
+  },
+  "apocalypse:tower_clock": {
+   "ayuda": [],
+   "nombre": "Tower Clock"
+  },
+  "apocalypse:burnt_car": {
+   "ayuda": [],
+   "nombre": "Burnt Car"
+  },
+  "apocalypse:burnt_car_rear": {
+   "ayuda": [],
+   "nombre": "Burnt Car"
+  },
+  "apocalypse:burnt_van": {
+   "ayuda": [],
+   "nombre": "Burnt Van"
+  },
+  "apocalypse:burnt_van_rear": {
+   "ayuda": [],
+   "nombre": "Burnt Van"
+  },
+  "apocalypse:wreck_part": {
+   "ayuda": [],
+   "nombre": "Wreck"
+  },
+  "apocalypse:wrecked_sofa": {
+   "ayuda": [],
+   "nombre": "Broken Sofa"
+  },
+  "apocalypse:wrecked_sofa_long": {
+   "ayuda": [],
+   "nombre": "Broken Sofa"
+  },
+  "apocalypse:wrecked_bed": {
+   "ayuda": [],
+   "nombre": "Broken Bed"
+  },
+  "apocalypse:wrecked_dresser": {
+   "ayuda": [],
+   "nombre": "Broken Dresser"
+  },
+  "apocalypse:wrecked_cabinet": {
+   "ayuda": [],
+   "nombre": "Broken Cabinet"
+  },
+  "apocalypse:wrecked_metal_cabinet": {
+   "ayuda": [],
+   "nombre": "Dented Cabinet"
+  },
+  "apocalypse:wrecked_fridge": {
+   "ayuda": [],
+   "nombre": "Broken Fridge"
+  },
+  "apocalypse:wrecked_stove": {
+   "ayuda": [],
+   "nombre": "Broken Stove"
+  },
+  "apocalypse:wrecked_washer": {
+   "ayuda": [],
+   "nombre": "Broken Washing Machine"
+  },
+  "apocalypse:wrecked_table": {
+   "ayuda": [],
+   "nombre": "Broken Table"
+  },
+  "apocalypse:wrecked_desk": {
+   "ayuda": [],
+   "nombre": "Broken Desk"
+  },
+  "apocalypse:wrecked_chair": {
+   "ayuda": [],
+   "nombre": "Broken Chair"
+  },
+  "apocalypse:wrecked_screen": {
+   "ayuda": [],
+   "nombre": "Broken Screen"
+  },
+  "apocalypse:wrecked_ceramic": {
+   "ayuda": [],
+   "nombre": "Broken Ceramic"
+  },
+  "apocalypse:wrecked_curtain": {
+   "ayuda": [],
+   "nombre": "Torn Curtain"
+  },
+  "apocalypse:wrecked_shelf": {
+   "ayuda": [],
+   "nombre": "Bent Shelf"
+  },
+  "apocalypse:wrecked_crate": {
+   "ayuda": [],
+   "nombre": "Broken Crate"
+  },
+  "apocalypse:flat_carton": {
+   "ayuda": [],
+   "nombre": "Flattened Box"
+  },
+  "apocalypse:wrecked_machine": {
+   "ayuda": [],
+   "nombre": "Broken Machine"
+  },
+  "apocalypse:stripped_car_1": {
+   "ayuda": [],
+   "nombre": "Stripped Car"
+  },
+  "apocalypse:stripped_car_2": {
+   "ayuda": [],
+   "nombre": "Stripped Car"
+  },
+  "apocalypse:broken_window": {
+   "ayuda": [],
+   "nombre": "Broken Window"
+  },
+  "apocalypse:wrecked_locker": {
+   "ayuda": [],
+   "nombre": "Broken Locker"
+  },
+  "apocalypse:wrecked_rack": {
+   "ayuda": [],
+   "nombre": "Broken Server Rack"
+  },
+  "apocalypse:wrecked_generator": {
+   "ayuda": [],
+   "nombre": "Broken Generator"
+  },
+  "apocalypse:wrecked_gurney": {
+   "ayuda": [],
+   "nombre": "Broken Gurney"
+  },
+  "apocalypse:bent_frame": {
+   "ayuda": [],
+   "nombre": "Bent Frame"
+  },
+  "apocalypse:debris_plank": {
+   "ayuda": [],
+   "nombre": "Debris"
+  },
+  "apocalypse:debris_rag": {
+   "ayuda": [],
+   "nombre": "Debris"
+  },
+  "apocalypse:debris_sheet": {
+   "ayuda": [],
+   "nombre": "Debris"
+  },
+  "apocalypse:debris_panel": {
+   "ayuda": [],
+   "nombre": "Debris"
+  },
+  "apocalypse:debris_tile": {
+   "ayuda": [],
+   "nombre": "Debris"
+  },
+  "apocalypse:debris_shard": {
+   "ayuda": [],
+   "nombre": "Debris"
+  },
+  "apocalypse:debris_card": {
+   "ayuda": [],
+   "nombre": "Debris"
+  },
+  "apocalypse:ground_rust": {
+   "ayuda": []
+  },
+  "apocalypse:ground_rust_thin": {
+   "ayuda": []
+  },
+  "apocalypse:ground_mud": {
+   "ayuda": []
+  },
+  "apocalypse:ground_mud_thin": {
+   "ayuda": []
+  },
+  "apocalypse:ground_coal": {
+   "ayuda": []
+  },
+  "apocalypse:ground_coal_thin": {
+   "ayuda": []
+  },
+  "apocalypse:ground_soil": {
+   "ayuda": []
+  },
+  "apocalypse:ground_soil_thin": {
+   "ayuda": []
+  },
+  "apocalypse:ground_moss": {
+   "ayuda": []
+  },
+  "apocalypse:ground_moss_thin": {
+   "ayuda": []
+  },
+  "kubejs:field_tablet": {
+   "ayuda": [
+    "It listens. It doesn't talk.",
+    "Use: your objective, the story so far and your crew."
+   ],
+   "nombre": "Field Tablet",
+   "pila": 1
+  },
+  "kubejs:placa_upgrade_torre": {
+   "ayuda": [
+    "Blank circuit board for Monitoring Tower upgrades."
+   ],
+   "nombre": "Tower Upgrade Board",
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_ia": {
+   "ayuda": [
+    "Unlocks the target priority in the tower screen:",
+    "nearest, strongest, fastest or armored."
+   ],
+   "nombre": "Tower Upgrade: AI Targeting",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_alcance_1": {
+   "ayuda": [
+    "Detection and firing radius: 24 blocks (base 16).",
+    "+5 FE/t while idle."
+   ],
+   "nombre": "Tower Upgrade: Range I",
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_eficiencia_1": {
+   "ayuda": [
+    "Saves 15% of the bullets when reloading.",
+    "Stacks with the Bullet Saver affix (75% cap)."
+   ],
+   "nombre": "Tower Upgrade: Efficiency I",
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_alcance_2": {
+   "ayuda": [
+    "Detection and firing radius: 32 blocks (base 16).",
+    "+10 FE/t while idle."
+   ],
+   "nombre": "Tower Upgrade: Range II",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_eficiencia_2": {
+   "ayuda": [
+    "Saves 30% of the bullets when reloading.",
+    "Stacks with the Bullet Saver affix (75% cap)."
+   ],
+   "nombre": "Tower Upgrade: Efficiency II",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_alcance_3": {
+   "ayuda": [
+    "Detection and firing radius: 40 blocks (base 16).",
+    "+15 FE/t while idle."
+   ],
+   "nombre": "Tower Upgrade: Range III",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_eficiencia_3": {
+   "ayuda": [
+    "Saves 45% of the bullets when reloading.",
+    "Stacks with the Bullet Saver affix (75% cap)."
+   ],
+   "nombre": "Tower Upgrade: Efficiency III",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:upgrade_torre_reparo": {
+   "ayuda": [
+    "Repairs the mounted guns with power (FE),",
+    "but only the durability they lost in this tower.",
+    "100 FE per point, 4 points/s per gun.",
+    "Keeps 2,000 FE in reserve for firing."
+   ],
+   "nombre": "Tower Upgrade: Auto Repair",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:upgrades_torre"
+   ]
+  },
+  "kubejs:torre_peca_base": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_base"
+  },
+  "kubejs:torre_peca_cupula": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_cupula"
+  },
+  "kubejs:torre_peca_suporte": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_suporte"
+  },
+  "kubejs:torre_peca_haste": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_haste"
+  },
+  "kubejs:torre_peca_led_verde": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_led_verde"
+  },
+  "kubejs:torre_peca_led_vermelho": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_led_vermelho"
+  },
+  "kubejs:torre_peca_led_amarelo": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_led_amarelo"
+  },
+  "kubejs:torre_peca_led_azul": {
+   "ayuda": [],
+   "nombre": "Tower part torre_peca_led_azul"
+  },
+  "apocalypse:rolling_stock_1": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_2": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_4": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_3": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_5": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_6": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_7": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_8": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_343": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_10": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_11": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_344": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_12": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_9": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_13": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_14": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_15": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_16": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_17": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_18": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_19": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_20": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_21": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_22": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_23": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_25": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_345": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_346": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_347": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_348": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_349": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_350": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_27": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_28": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_29": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_30": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_31": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_32": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_33": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_34": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_24": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_26": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_39": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_40": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_41": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_42": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_43": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_44": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_45": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_49": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_76": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_121": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_148": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_149": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_150": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_151": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_152": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_153": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_154": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_362": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_363": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_364": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_365": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_366": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_367": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_368": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_369": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_370": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_155": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_156": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_157": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_158": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_159": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_160": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_161": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_162": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_163": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_164": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_165": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_166": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_167": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_168": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_169": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_170": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_171": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_172": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_173": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_174": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_175": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_176": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_177": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_178": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_179": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_180": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_181": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_182": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_189": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_190": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_191": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_192": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_193": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_194": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_195": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_196": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_197": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_198": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_199": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_200": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_201": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_202": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_203": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_124": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_371": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_372": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_373": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_374": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_375": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_376": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_187": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_188": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_377": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_208": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_209": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_140": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_141": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_210": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_211": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_212": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_213": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_214": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_215": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_216": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_217": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_219": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_241": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_242": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_243": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_244": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_245": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_246": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_247": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_248": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_249": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_250": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_251": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_252": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_253": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_254": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_255": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_256": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_258": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_378": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_257": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_261": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_262": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_379": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_263": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_264": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_265": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_260": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_266": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_259": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_267": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_268": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_380": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_381": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_382": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_269": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_270": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_271": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_272": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_273": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_274": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_276": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_279": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_282": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_383": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_384": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_385": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_386": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_387": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_388": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_389": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_283": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_284": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_285": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_286": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_287": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_288": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_289": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_290": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_291": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_292": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_293": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_294": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_295": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_296": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_297": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_298": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_299": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_300": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_301": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_302": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_303": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_275": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_304": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_277": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_278": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_305": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_308": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_309": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_310": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_311": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_312": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_313": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_314": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:rolling_stock_315": {
+   "ayuda": [],
+   "nombre": "Abandoned Rail Car"
+  },
+  "apocalypse:car_number_1": {
+   "ayuda": [],
+   "nombre": "Painted Car Number"
+  },
+  "apocalypse:car_number_30": {
+   "ayuda": [],
+   "nombre": "Painted Car Number"
+  },
+  "apocalypse:car_number_31": {
+   "ayuda": [],
+   "nombre": "Painted Car Number"
+  },
+  "apocalypse:car_number_32": {
+   "ayuda": [],
+   "nombre": "Painted Car Number"
+  },
+  "apocalypse:car_number_80": {
+   "ayuda": [],
+   "nombre": "Painted Car Number"
+  },
+  "apocalypse:blanket_bale_1": {
+   "ayuda": [],
+   "nombre": "Bale of Blankets"
+  },
+  "apocalypse:blanket_bale_2": {
+   "ayuda": [],
+   "nombre": "Bale of Blankets"
+  },
+  "apocalypse:blanket_bale_single_2": {
+   "ayuda": [],
+   "nombre": "Bale of Blankets"
+  },
+  "apocalypse:blanket_loose": {
+   "ayuda": [],
+   "nombre": "Bale of Blankets"
+  },
+  "apocalypse:engineer_note": {
+   "ayuda": [],
+   "nombre": "Engineer's Note"
+  },
+  "kubejs:bloco_motor_sucateado": {
+   "ayuda": [
+    "Torn out of an abandoned car.",
+    "Builds: 3-cylinder engine and truck engine",
+    "Found only in: factories, gas stations, workshops."
+   ],
+   "nombre": "Scrapped Engine Block",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:pecas_veiculo"
+   ]
+  },
+  "kubejs:modulo_injecao": {
+   "ayuda": [
+    "The control unit that made the engine think.",
+    "Builds: 6-cylinder engine and truck engine",
+    "Found only in: laboratories, military base."
+   ],
+   "nombre": "Electronic Injection Module",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:pecas_veiculo"
+   ]
+  },
+  "kubejs:kit_rotor_militar": {
+   "ayuda": [
+    "Hub, blades and control linkage of a helicopter.",
+    "Builds: Dragonfly (light helicopter)",
+    "Found only in: radio towers, airdrops, elites and minibosses."
+   ],
+   "nombre": "Military Rotor Kit",
+   "pila": 16,
+   "rareza": "rare",
+   "tags": [
+    "kubejs:pecas_veiculo"
+   ]
+  },
+  "kubejs:painel_avionica": {
+   "ayuda": [
+    "Flight instruments, still working.",
+    "Builds: Ranger (heavy helicopter)",
+    "Airdrops, laboratories, military base, or repair a damaged one."
+   ],
+   "nombre": "Avionics Panel",
+   "pila": 16,
+   "rareza": "epic",
+   "tags": [
+    "kubejs:pecas_veiculo"
+   ]
+  },
+  "kubejs:painel_danificado": {
+   "ayuda": [
+    "Cracked screens and loose wires.",
+    "Repair: advanced circuit + 2 electronic components"
+   ],
+   "nombre": "Damaged Avionics Panel",
+   "pila": 16,
+   "rareza": "uncommon",
+   "tags": [
+    "kubejs:pecas_veiculo"
+   ]
+  },
+  "kubejs:pneu_usado": {
+   "ayuda": [
+    "Bald, but it still holds air.",
+    "Builds: car wheels (a shortcut for the rubber)"
+   ],
+   "nombre": "Used Tire",
+   "pila": 16,
+   "rareza": "common",
+   "tags": [
+    "kubejs:pecas_veiculo"
+   ]
+  }
+ }
+}

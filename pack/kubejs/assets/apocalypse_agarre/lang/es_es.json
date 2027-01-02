@@ -1,0 +1,8 @@
+{
+  "hud.apocalypse.grab_blood_on": "Sangre de la mordida: sí",
+  "hud.apocalypse.grab_blood_off": "Sangre de la mordida: no",
+  "hud.apocalypse.grab_camera_on": "Movimiento de cámara del agarre: sí",
+  "hud.apocalypse.grab_camera_off": "Movimiento de cámara del agarre: no",
+  "hud.apocalypse.grab_scene_on": "Animación del agarre: sí",
+  "hud.apocalypse.grab_scene_off": "Animación del agarre: no"
+}

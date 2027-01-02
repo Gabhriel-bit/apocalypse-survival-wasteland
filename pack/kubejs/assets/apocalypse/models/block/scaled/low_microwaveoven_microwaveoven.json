@@ -1,0 +1,1 @@
+{"loader":"forge:composite","textures":{"particle":"doomsday_decoration:block/microwave_oven"},"transform":{"origin":"corner","translation":[0.2145,-0.25,0.1535],"scale":[0.571,0.555,0.693]},"children":{"a":{"parent":"doomsday_decoration:block/microwaveoven"}}}

@@ -2,74 +2,74 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "paciente_zero"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "kubejs:amostra_mae"
-	id: "DC9F5C7747BCD87E"
+	id: "5C9F5C7747BCD87E"
 	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["87CE803280DF2DDE"]
-			description: ["Follow the signal compass. The laboratory appears when you get about 50 blocks from it."]
-			id: "95A0729673F2E966"
+			dependencies: ["07CE803280DF2DDE"]
+			description: ["{apocalypse.quest.paciente_zero.chegada.desc}"]
+			id: "15A0729673F2E966"
 			rewards: [
-				{ id: "EF7A001A0C38F943", type: "xp", xp: 500 }
+				{ id: "6F7A001A0C38F943", type: "xp", xp: 500 }
 				{ id: "76DC3C6A678566A4", table_id: 884712955648925091L, type: "random" }
 			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{
-				id: "81124B282EB89B95"
+				id: "01124B282EB89B95"
 				stage: "lab_chegou"
-				title: "Reach Laboratory Zero"
+				title: "{apocalypse.quest.paciente_zero.chegada.task1}"
 				type: "gamestage"
 			}]
-			title: "Laboratory Zero"
+			title: "{apocalypse.quest.paciente_zero.chegada.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["95A0729673F2E966"]
-			description: ["Enter the laboratory: Patient Zero wakes up when someone gets close to the containment tank in the center."]
+			dependencies: ["15A0729673F2E966"]
+			description: ["{apocalypse.quest.paciente_zero.arena.desc}"]
 			id: "52B50A564A97F609"
 			rewards: [
-				{ id: "E78518D5BD1FD561", type: "xp", xp: 200 }
+				{ id: "678518D5BD1FD561", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				id: "344B95ADE97F6D0E"
 				stage: "lab_arena"
-				title: "Enter the arena"
+				title: "{apocalypse.quest.paciente_zero.arena.task1}"
 				type: "gamestage"
 			}]
-			title: "The broken tank"
+			title: "{apocalypse.quest.paciente_zero.arena.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["52B50A564A97F609"]
-			description: ["Very high fixed health and a cap on damage per hit and per second: tier 4 guns and patience. Phase 1: calls crawlers and spitters. Phase 2 (2/3 of its health): it is immune until the 4 glowing pustules die, and it calls a wave. Phase 3 (1/3): rage, faster and stronger, and every hit infects you (bring vaccines!). If you run away, its health does not come back."]
+			description: ["{apocalypse.quest.paciente_zero.chefe.desc}"]
 			id: "45E8500B132AE931"
 			rewards: [
-				{ id: "CE23CB72734C5CBF", type: "xp", xp: 3000 }
+				{ id: "4E23CB72734C5CBF", type: "xp", xp: 3000 }
 				{ id: "33501038B7B97099", table_id: 816122485026931955L, type: "random" }
-				{ id: "B9BCB2F1ECC39FA3", table_id: 816122485026931955L, type: "random" }
-				{ id: "CA683038CD149C87", item: { Count: 1b, id: "apotheosis:mythic_material" }, type: "item" }
+				{ id: "39BCB2F1ECC39FA3", table_id: 816122485026931955L, type: "random" }
+				{ id: "4A683038CD149C87", item: { Count: 1b, id: "apotheosis:mythic_material" }, type: "item" }
 			]
 			shape: "hexagon"
 			size: 2.0d
 			tasks: [{
 				id: "493721E3036B2F45"
 				stage: "paciente_zero"
-				title: "Defeat Patient Zero"
+				title: "{apocalypse.quest.paciente_zero.chefe.task1}"
 				type: "gamestage"
 			}]
-			title: "Patient Zero"
+			title: "{apocalypse.quest.paciente_zero.chefe.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["45E8500B132AE931"]
-			description: ["The original strain. It is a catalyst: the Viral Culture and Definitive Cure recipes do not consume it. Lost it? Rematch: one day after its last death, crouch in the center of the arena."]
+			description: ["{apocalypse.quest.paciente_zero.mae.desc}"]
 			id: "1214670B9EBC24BA"
 			rewards: [
 				{ id: "73AAC07C24730B4A", type: "xp", xp: 300 }
@@ -80,13 +80,13 @@
 				item: { Count: 1b, id: "kubejs:amostra_mae" }
 				type: "item"
 			}]
-			title: "Mother Sample"
+			title: "{apocalypse.quest.paciente_zero.mae.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1214670B9EBC24BA"]
-			description: ["Mother Sample + 7 rotten flesh + Mutant Core = 4 cultures. Chemical Injection Chamber: culture + hydrogen chloride = 2 Raw Serum."]
+			description: ["{apocalypse.quest.paciente_zero.cultura.desc}"]
 			id: "5301C4C2A3A0DD5F"
 			rewards: [
 				{ id: "4376E7296B481B6C", type: "xp", xp: 400 }
@@ -97,32 +97,32 @@
 				item: { Count: 1b, id: "kubejs:cultura_viral" }
 				type: "item"
 			}]
-			title: "Viral Culture"
+			title: "{apocalypse.quest.paciente_zero.cultura.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["5301C4C2A3A0DD5F"]
-			description: ["Mother Sample + 4 Antigens + 2 HDPE sheets + 2 elite circuits = 4 doses. One dose cures you and gives 2 days of immunity."]
+			description: ["{apocalypse.quest.paciente_zero.cura.desc}"]
 			id: "4AF1B93B79FF7CC8"
 			rewards: [
-				{ id: "D46793F702BAA057", type: "xp", xp: 600 }
+				{ id: "546793F702BAA057", type: "xp", xp: 600 }
 				{ id: "6C62E9F00CE3CE66", table_id: 884712955648925091L, type: "random" }
 			]
 			tasks: [{
 				count: 4L
-				id: "DA5F280E126B0A4E"
+				id: "5A5F280E126B0A4E"
 				item: { Count: 1b, id: "kubejs:cura_definitiva" }
 				type: "item"
 			}]
-			title: "Definitive Cure"
+			title: "{apocalypse.quest.paciente_zero.cura.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4AF1B93B79FF7CC8"]
-			description: ["128 doses (32 crafts: 128 antigens and 64 elite circuits). Use AE2 autocrafting: a crafting pattern with the Mother Sample (the Molecular Assembler returns it to the network) and processing patterns for the serum and the antigen."]
-			id: "E39E3D16AA3D664E"
+			description: ["{apocalypse.quest.paciente_zero.sintese.desc}"]
+			id: "639E3D16AA3D664E"
 			rewards: [
 				{ id: "03EEA0C1719233E0", type: "xp", xp: 1500 }
 				{ id: "61D182402FF2B849", item: { Count: 1b, id: "kubejs:sinalizador_amanhecer" }, type: "item" }
@@ -131,34 +131,34 @@
 			shape: "hexagon"
 			tasks: [{
 				count: 128L
-				id: "E90FDEDBC8B6C289"
+				id: "690FDEDBC8B6C289"
 				item: { Count: 1b, id: "kubejs:cura_definitiva" }
 				type: "item"
 			}]
-			title: "Synthesis at scale"
+			title: "{apocalypse.quest.paciente_zero.sintese.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["E39E3D16AA3D664E"]
-			description: ["Use the Beacon at your base (right-click). For the next 3 nights in a row the broadcast draws the biggest horde (10 The Hordes waves of 30 zombies + giant mutants per night). Stay within 128 blocks of the base, online and alive all night long: if you fall, the count goes back to zero on the next night. You can't sleep."]
-			id: "CD1F1DE285EFBF60"
+			dependencies: ["639E3D16AA3D664E"]
+			description: ["{apocalypse.quest.paciente_zero.noite1.desc}"]
+			id: "4D1F1DE285EFBF60"
 			rewards: [
 				{ id: "0CA15B62E2FB8160", type: "xp", xp: 1000 }
 			]
 			tasks: [{
-				id: "FA144A1A0F564AE6"
+				id: "7A144A1A0F564AE6"
 				stage: "amanhecer_1"
-				title: "Survive the 1st night"
+				title: "{apocalypse.quest.paciente_zero.noite1.task1}"
 				type: "gamestage"
 			}]
-			title: "The Last Dawn: 1st night"
+			title: "{apocalypse.quest.paciente_zero.noite1.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["CD1F1DE285EFBF60"]
-			description: ["One more night."]
+			dependencies: ["4D1F1DE285EFBF60"]
+			description: ["{apocalypse.quest.paciente_zero.noite2.desc}"]
 			id: "2FACA86B46B76208"
 			rewards: [
 				{ id: "777706C9151199FA", type: "xp", xp: 1500 }
@@ -166,20 +166,20 @@
 			tasks: [{
 				id: "26EDC1AC655B5D44"
 				stage: "amanhecer_2"
-				title: "Survive the 2nd night"
+				title: "{apocalypse.quest.paciente_zero.noite2.task1}"
 				type: "gamestage"
 			}]
-			title: "The Last Dawn: 2nd night"
+			title: "{apocalypse.quest.paciente_zero.noite2.title}"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2FACA86B46B76208"]
-			description: ["The third morning. The formula is on the air: permanent immunity to the infection, the [Lazarus] title, the trophy and the Tier 6 Protocol."]
-			id: "FD9CD8E462570855"
+			description: ["{apocalypse.quest.paciente_zero.final.desc}"]
+			id: "7D9CD8E462570855"
 			rewards: [
-				{ id: "8096B5D3685A3BF3", type: "xp", xp: 5000 }
-				{ id: "D3116759C1C0DDDE", table_id: 816122485026931955L, type: "random" }
+				{ id: "0096B5D3685A3BF3", type: "xp", xp: 5000 }
+				{ id: "53116759C1C0DDDE", table_id: 816122485026931955L, type: "random" }
 				{ id: "54225851C060E372", stage: "cap10_ok", type: "gamestage" }
 			]
 			shape: "gear"
@@ -187,16 +187,16 @@
 			tasks: [{
 				id: "3FEAF43D2E426503"
 				stage: "amanhecer_ok"
-				title: "Survive the 3 nights"
+				title: "{apocalypse.quest.paciente_zero.final.task1}"
 				type: "gamestage"
 			}]
-			title: "The Last Dawn"
+			title: "{apocalypse.quest.paciente_zero.final.title}"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["FD9CD8E462570855"]
-			description: ["Optional: crouch and click with the Tier 6 Protocol to turn on NG+ for the world. Apotheosis tier 6 (luck +10), zombies with +40% health and +20% damage on top of the curve, elites at 40% (20% tier 5). There is no going back."]
+			dependencies: ["7D9CD8E462570855"]
+			description: ["{apocalypse.quest.paciente_zero.ngplus.desc}"]
 			id: "1617D77164F4281C"
 			optional: true
 			rewards: [
@@ -205,14 +205,14 @@
 			tasks: [{
 				id: "4F78FD478BBCDB07"
 				stage: "ng_plus"
-				title: "Turn on NG+"
+				title: "{apocalypse.quest.paciente_zero.ngplus.task1}"
 				type: "gamestage"
 			}]
-			title: "Tier 6 (NG+)"
+			title: "{apocalypse.quest.paciente_zero.ngplus.title}"
 			x: 15.0d
 			y: 0.0d
 		}
 	]
-	subtitle: ["Laboratory Zero, the boss, the Definitive Cure and the Last Dawn"]
-	title: "10 · Patient Zero"
+	subtitle: ["{apocalypse.quest.paciente_zero.subtitle}"]
+	title: "{apocalypse.quest.paciente_zero.title}"
 }

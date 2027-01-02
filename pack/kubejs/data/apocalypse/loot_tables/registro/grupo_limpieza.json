@@ -1,0 +1,35 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bucket",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "immersiveengineering:hemp_fiber",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:string",
+     "weight": 3
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:glass_bottle",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:brush",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

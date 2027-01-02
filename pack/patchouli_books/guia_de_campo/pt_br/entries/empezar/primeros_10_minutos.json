@@ -1,0 +1,89 @@
+{
+  "name": "Primeiros 10 minutos",
+  "icon": "minecraft:torch",
+  "category": "patchouli:empezar",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Você acordou no que sobrou de uma cidade. Veja o que fazer antes de escurecer, em ordem.$()$(br2)$(4)A primeira horda chega na noite do dia 7. Um dia completo dura 20 minutos. Dá tempo, mas não dá pra desperdiçar.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Antes de sair andando",
+      "text": "$(li)1. $(l)Confira a sua classe.$() Você escolheu no ônibus, junto com os extras. Aperte Alt + K pra ver. Pra trocar depois, você precisa de um Manual de Retreinamento."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Abra o livro de missões$() pelo seu inventário. A primeira te dá 6 pães e 16 tochas só por ler.$(li)3. $(l)Se agache sempre que der.$() Você faz 75%% menos barulho, e eles te veem a uma distância 40%% menor."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)4. $(l)Pare e escute.$() Muitas vezes você vai ouvi-los antes de ver."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Arrume algo pra se defender$()$(li)1. $(l)Junte madeira$() e faça uma bancada de trabalho.$(li)2. $(l)Faça um Machado de lenha lascado e uma Picareta enferrujada,$() com pedregulho. Com o machado, cortar um tronco derruba a árvore inteira."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Como ver uma receita",
+      "text": "Aqui não tem livro de receitas. Abra o inventário e digite na caixa de baixo, à direita. Clique num item pra ver como se faz.$(br2)Ou passe o cursor sobre algo: $(l)R$() mostra a receita e $(l)U$(), pra que serve."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Onde achar pedra",
+      "text": "$(li)$(l)Na mão:$() montes de entulho. Veja a próxima página.$(li)$(l)Com um Martelo de pedreiro gasto,$() de tábuas: o chão dos trilhos e as paredes de muitas casas. Sem ele, a pedra quebra e não solta nada."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Usos do entulho",
+      "text": "Quatro, de qualquer tamanho, fazem 2 pedregulhos no seu inventário. Também tampa portas, janelas e buracos.$(li)Os blocos pedem picareta. Os montes saem na mão.$(li)Cada tamanho só se junta com os iguais."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ferro dos móveis",
+      "text": "Vasculhe primeiro e depois clique com o direito, com a ferramenta, pra desmontar.$(li)$(l)Chave de fenda:$() armários, estantes, geladeiras.$(li)$(l)Pé de cabra ou chave:$() carros.$(br2)Funda cada chapa num lingote. Quebrar só dá pepitas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Vasculhe uma casa, não cinco.$() Abrir portas e quebrar blocos faz barulho: um bloco quebrado se ouve a 18 blocos.$(br2)$(4)Achou uma arma de fogo? Não atire ainda. Um tiro se ouve a 64 blocos.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Água vem antes da comida$()$(br2)A sede mata mais rápido que a fome, e água sem tratar te deixa doente.$(li)1. $(l)Ferva.$() Coloque garrafas de água numa fornalha, ou sobre uma fogueira, pra purificar."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Fabrique: Cantil.$() Faça assim que puder. Rende 10 goles."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Couro sem animais",
+      "text": "O cantil leva 1 lingote de ferro e 5 couros. Coloque carne podre na fornalha: cada uma vira couro em 10 segundos. Os zumbis soltam, e costuma ter nas geladeiras."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Antes de escurecer",
+      "text": "$(li)1. $(l)Escolha um cômodo pequeno$() com paredes de todos os lados. Vale mais um cômodo que você consegue fechar do que uma casa grande que não consegue."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Tampe os vidros e a porta de madeira.$() Alguns zumbis quebram vidro, porteiras e portas de madeira. Paredes, não.$(li)3. $(l)Coloque uma cama e durma nela uma vez.$() É lá que você acorda se morrer."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(2)Não espere o amanhecer te salvar: aqui os zumbis não queimam no sol.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Se algo te morder",
+      "text": "Pode ser que você tenha pegado a infecção. A partir daí, restam 20 minutos. Isto cura: Maçã Dourada."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "E agora?",
+      "text": "Arrume ferro, armadura e um escudo, e depois leia $(l:patchouli:empezar/primera_horda)Sua primeira horda$(/l). Pra saber o que você vai enfrentar, comece pelo zumbi comum."
+    }
+  ]
+}

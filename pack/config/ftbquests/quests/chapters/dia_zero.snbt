@@ -2,75 +2,77 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "dia_zero"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "minecraft:crafting_table"
-	id: "FA6EFE9A6C2B6EA2"
+	id: "7A6EFE9A6C2B6EA2"
 	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["The world is over and you are still standing. The days go by fast: the first horde comes on the night of day 7, and every 7 days another one follows, bigger than the last. This book is your survival plan and, in the end, the way to the cure."]
-			id: "B18D206C1814C39B"
+			description: ["{apocalypse.quest.dia_zero.inicio.desc}"]
+			id: "318D206C1814C39B"
 			rewards: [
 				{ id: "4605C95FBE8F9A73", count: 6, item: { Count: 1b, id: "minecraft:bread" }, type: "item" }
 				{ id: "6D9D29156B26622C", count: 16, item: { Count: 1b, id: "minecraft:torch" }, type: "item" }
+				{ id: "1AE312F465909DAB", item: { Count: 1b, id: "patchouli:guide_book", tag: { "patchouli:book": "patchouli:guia_de_campo" } }, type: "item" }
 			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [{
-				id: "ECC653617B6EB41C"
+				id: "6CC653617B6EB41C"
+				title: "{apocalypse.quest.dia_zero.inicio.task1}"
 				type: "checkmark"
 			}]
-			title: "The end of the world"
+			title: "{apocalypse.quest.dia_zero.inicio.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["B18D206C1814C39B"]
-			description: ["Craft a crafting table."]
-			id: "ECE5B2F58C6EC107"
+			dependencies: ["318D206C1814C39B"]
+			description: ["{apocalypse.quest.dia_zero.bancada.desc}"]
+			id: "6CE5B2F58C6EC107"
 			rewards: [
-				{ id: "ACC7D0733546EEA7", type: "xp", xp: 10 }
+				{ id: "2CC7D0733546EEA7", type: "xp", xp: 10 }
 			]
 			tasks: [{
 				count: 1L
-				id: "D7FC47C789E3223E"
+				id: "57FC47C789E3223E"
 				item: { Count: 1b, id: "minecraft:crafting_table" }
 				type: "item"
 			}]
-			title: "First steps"
+			title: "{apocalypse.quest.dia_zero.bancada.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["ECE5B2F58C6EC107"]
-			description: ["A stone axe and a stone pickaxe."]
-			id: "C8B0265CD9C17D13"
+			dependencies: ["6CE5B2F58C6EC107"]
+			description: ["{apocalypse.quest.dia_zero.pedra.desc}"]
+			id: "48B0265CD9C17D13"
 			rewards: [
 				{ id: "2153F3A53D1CA41F", type: "xp", xp: 20 }
 			]
 			tasks: [{
 				count: 1L
-				id: "DE9804CA5566BD36"
+				id: "5E9804CA5566BD36"
 				item: { Count: 1b, id: "minecraft:stone_pickaxe" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "E04D575788DC4F17"
+				id: "604D575788DC4F17"
 				item: { Count: 1b, id: "minecraft:stone_axe" }
 				type: "item"
 			}]
-			title: "Stone tools"
+			title: "{apocalypse.quest.dia_zero.pedra.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["C8B0265CD9C17D13"]
-			description: ["Iron is everything: tools, armor, the first machines and the tier 1 guns."]
+			dependencies: ["48B0265CD9C17D13"]
+			description: ["{apocalypse.quest.dia_zero.ferro.desc}"]
 			id: "3B704BF9A7E645FE"
 			rewards: [
-				{ id: "DA6F9A866EC337E4", type: "xp", xp: 30 }
+				{ id: "5A6F9A866EC337E4", type: "xp", xp: 30 }
 				{ id: "6E72D73978F2EA6C", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
@@ -79,14 +81,14 @@
 				item: { Count: 1b, id: "minecraft:iron_ingot" }
 				type: "item"
 			}]
-			title: "Iron"
+			title: "{apocalypse.quest.dia_zero.ferro.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["An iron pickaxe and an iron sword."]
-			id: "BDE09E03685D0248"
+			description: ["{apocalypse.quest.dia_zero.ferramentas.desc}"]
+			id: "3DE09E03685D0248"
 			rewards: [
 				{ id: "104ABADFCDE42920", type: "xp", xp: 30 }
 			]
@@ -98,18 +100,18 @@
 			},
 			{
 				count: 1L
-				id: "FDCF4D698C88D155"
+				id: "7DCF4D698C88D155"
 				item: { Count: 1b, id: "minecraft:iron_sword" }
 				type: "item"
 			}]
-			title: "Iron tools"
+			title: "{apocalypse.quest.dia_zero.ferramentas.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["BDE09E03685D0248"]
-			description: ["An iron chestplate and helmet: zombies hit harder and harder as the days go by."]
-			id: "D42805D14344E5F0"
+			dependencies: ["3DE09E03685D0248"]
+			description: ["{apocalypse.quest.dia_zero.armadura.desc}"]
+			id: "542805D14344E5F0"
 			rewards: [
 				{ id: "1A98EA29082DC8ED", type: "xp", xp: 40 }
 			]
@@ -125,14 +127,14 @@
 				item: { Count: 1b, id: "minecraft:iron_helmet" }
 				type: "item"
 			}]
-			title: "Iron armor"
+			title: "{apocalypse.quest.dia_zero.armadura.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["D42805D14344E5F0"]
-			description: ["A shield holds back the first horde. You can't sleep through the horde!"]
-			id: "B42D371B52FF5A47"
+			dependencies: ["542805D14344E5F0"]
+			description: ["{apocalypse.quest.dia_zero.escudo.desc}"]
+			id: "342D371B52FF5A47"
 			rewards: [
 				{ id: "2BB6EE82DAEB7591", type: "xp", xp: 30 }
 			]
@@ -142,17 +144,17 @@
 				item: { Count: 1b, id: "minecraft:shield" }
 				type: "item"
 			}]
-			title: "Basic defense"
+			title: "{apocalypse.quest.dia_zero.escudo.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["B42D371B52FF5A47", "EA107548DADB6FBE", "6962DF469451CCFA", "A6A5E098EECCA05A"]
-			description: ["Hold out through the night of day 7. The task completes when day 8 dawns with you in the world."]
+			dependencies: ["342D371B52FF5A47", "6A107548DADB6FBE", "6962DF469451CCFA", "26A5E098EECCA05A"]
+			description: ["{apocalypse.quest.dia_zero.horda1.desc}"]
 			id: "4FE3B7ECC91B0C99"
 			rewards: [
-				{ id: "8F391B8567848DAA", type: "xp", xp: 150 }
-				{ id: "845694E5F6C9B9B7", table_id: 258325145009736252L, type: "random" }
+				{ id: "0F391B8567848DAA", type: "xp", xp: 150 }
+				{ id: "045694E5F6C9B9B7", table_id: 258325145009736252L, type: "random" }
 				{ id: "77D76EE5BF8F6CB9", stage: "cap0_ok", type: "gamestage" }
 			]
 			shape: "hexagon"
@@ -160,19 +162,19 @@
 			tasks: [{
 				id: "7341DB475FA7045F"
 				stage: "dia_8"
-				title: "Reach day 8"
+				title: "{apocalypse.quest.dia_zero.horda1.task1}"
 				type: "gamestage"
 			}]
-			title: "Survive the first horde"
+			title: "{apocalypse.quest.dia_zero.horda1.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["B18D206C1814C39B"]
-			description: ["Thirst kills faster than hunger. Craft a canteen (Legendary Survival Overhaul)."]
+			dependencies: ["318D206C1814C39B"]
+			description: ["{apocalypse.quest.dia_zero.cantil.desc}"]
 			id: "5C4CBA90E4EECC9F"
 			rewards: [
-				{ id: "F4D0F3990778383D", type: "xp", xp: 20 }
+				{ id: "74D0F3990778383D", type: "xp", xp: 20 }
 			]
 			tasks: [{
 				count: 1L
@@ -180,14 +182,14 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:canteen" }
 				type: "item"
 			}]
-			title: "Canteen"
+			title: "{apocalypse.quest.dia_zero.cantil.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["5C4CBA90E4EECC9F"]
-			description: ["Raw water makes you sick. Boil water bottles in a furnace or on a campfire to purify them."]
-			id: "A6A5E098EECCA05A"
+			description: ["{apocalypse.quest.dia_zero.agua.desc}"]
+			id: "26A5E098EECCA05A"
 			rewards: [
 				{ id: "448B0AB4DF1B5CCF", type: "xp", xp: 30 }
 				{ id: "5EDB5EAED4080811", count: 4, item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }, type: "item" }
@@ -198,34 +200,34 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:purified_water_bottle" }
 				type: "item"
 			}]
-			title: "Purified water"
+			title: "{apocalypse.quest.dia_zero.agua.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["A6A5E098EECCA05A"]
-			description: ["Bread: the backbone of a farm."]
+			dependencies: ["26A5E098EECCA05A"]
+			description: ["{apocalypse.quest.dia_zero.comida.desc}"]
 			id: "68D15ADBFFB312A4"
 			rewards: [
-				{ id: "F6207218227E1783", type: "xp", xp: 20 }
+				{ id: "76207218227E1783", type: "xp", xp: 20 }
 			]
 			tasks: [{
 				count: 8L
-				id: "AA660F1E81621518"
+				id: "2A660F1E81621518"
 				item: { Count: 1b, id: "minecraft:bread" }
 				type: "item"
 			}]
-			title: "Real food"
+			title: "{apocalypse.quest.dia_zero.comida.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["68D15ADBFFB312A4"]
-			description: ["The LSO purifier cleans water without a furnace."]
+			description: ["{apocalypse.quest.dia_zero.purificador.desc}"]
 			id: "18951BAA4E832A38"
 			optional: true
 			rewards: [
-				{ id: "810389C92CC598CF", type: "xp", xp: 50 }
+				{ id: "010389C92CC598CF", type: "xp", xp: 50 }
 			]
 			tasks: [{
 				count: 1L
@@ -233,49 +235,49 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:water_purifier" }
 				type: "item"
 			}]
-			title: "Water purifier"
+			title: "{apocalypse.quest.dia_zero.purificador.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["B18D206C1814C39B"]
-			description: ["Damage is localized: each body part has its own health. Bandages stop the bleeding."]
+			dependencies: ["318D206C1814C39B"]
+			description: ["{apocalypse.quest.dia_zero.bandagem.desc}"]
 			id: "6962DF469451CCFA"
 			rewards: [
 				{ id: "343775FB6C648D94", type: "xp", xp: 20 }
-				{ id: "E5AC44194F061A43", count: 2, item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }, type: "item" }
+				{ id: "65AC44194F061A43", count: 2, item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }, type: "item" }
 			]
 			tasks: [{
 				count: 4L
-				id: "D7C5CCAED9D46AC2"
+				id: "57C5CCAED9D46AC2"
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:bandage" }
 				type: "item"
 			}]
-			title: "Bandage"
+			title: "{apocalypse.quest.dia_zero.bandagem.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["6962DF469451CCFA"]
-			description: ["The plaster cast mends broken limbs."]
-			id: "D9FED383D07F4D80"
+			description: ["{apocalypse.quest.dia_zero.tala.desc}"]
+			id: "59FED383D07F4D80"
 			rewards: [
 				{ id: "48EE22BB25F035C5", type: "xp", xp: 30 }
 			]
 			tasks: [{
 				count: 2L
-				id: "8BA7EBE550B45CC6"
+				id: "0BA7EBE550B45CC6"
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:plaster" }
 				type: "item"
 			}]
-			title: "Splint"
+			title: "{apocalypse.quest.dia_zero.tala.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
-			dependencies: ["D9FED383D07F4D80"]
-			description: ["The medkit heals a lot more at once."]
-			id: "9AB26E1A15CC2908"
+			dependencies: ["59FED383D07F4D80"]
+			description: ["{apocalypse.quest.dia_zero.medkit.desc}"]
+			id: "1AB26E1A15CC2908"
 			rewards: [
 				{ id: "7716603AC18F69B5", type: "xp", xp: 60 }
 			]
@@ -285,17 +287,17 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:medkit" }
 				type: "item"
 			}]
-			title: "Medkit"
+			title: "{apocalypse.quest.dia_zero.medkit.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
-			dependencies: ["9AB26E1A15CC2908"]
-			description: ["At the sewing table you can line your armor against cold and heat."]
-			id: "A893D36448ECCF88"
+			dependencies: ["1AB26E1A15CC2908"]
+			description: ["{apocalypse.quest.dia_zero.costura.desc}"]
+			id: "2893D36448ECCF88"
 			optional: true
 			rewards: [
-				{ id: "D9101A1255E0D306", type: "xp", xp: 40 }
+				{ id: "59101A1255E0D306", type: "xp", xp: 40 }
 			]
 			tasks: [{
 				count: 1L
@@ -303,16 +305,16 @@
 				item: { Count: 1b, id: "legendarysurvivaloverhaul:sewing_table" }
 				type: "item"
 			}]
-			title: "Sewing table"
+			title: "{apocalypse.quest.dia_zero.costura.title}"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
 			dependencies: ["3B704BF9A7E645FE"]
-			description: ["An iron door and iron bars: zombies break through wood."]
-			id: "EA107548DADB6FBE"
+			description: ["{apocalypse.quest.dia_zero.abrigo.desc}"]
+			id: "6A107548DADB6FBE"
 			rewards: [
-				{ id: "F00DCA7DD2D5D6D7", type: "xp", xp: 40 }
+				{ id: "700DCA7DD2D5D6D7", type: "xp", xp: 40 }
 			]
 			tasks: [{
 				count: 1L
@@ -322,48 +324,66 @@
 			},
 			{
 				count: 16L
-				id: "CC70743563F981DC"
+				id: "4C70743563F981DC"
 				item: { Count: 1b, id: "minecraft:iron_bars" }
 				type: "item"
 			}]
-			title: "Locked shelter"
+			title: "{apocalypse.quest.dia_zero.abrigo.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
-			dependencies: ["EA107548DADB6FBE"]
-			description: ["A Sophisticated Backpack is a must for looting runs."]
-			id: "CE82060C0AF44C06"
+			dependencies: ["6A107548DADB6FBE"]
+			description: ["{apocalypse.quest.dia_zero.mochila.desc}"]
+			id: "4E82060C0AF44C06"
 			rewards: [
-				{ id: "B9285FBEB072DCDB", type: "xp", xp: 40 }
-				{ id: "E0AEBDB773FD7F66", table_id: 904136410080452530L, type: "random" }
+				{ id: "39285FBEB072DCDB", type: "xp", xp: 40 }
+				{ id: "60AEBDB773FD7F66", table_id: 904136410080452530L, type: "random" }
 			]
 			tasks: [{
 				count: 1L
-				id: "CFD9DF0A571A5820"
+				id: "4FD9DF0A571A5820"
 				item: { Count: 1b, id: "sophisticatedbackpacks:backpack" }
 				type: "item"
 			}]
-			title: "Backpack"
+			title: "{apocalypse.quest.dia_zero.mochila.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
-			dependencies: ["CE82060C0AF44C06"]
-			description: ["Place a bed in your shelter and sleep in it once (not on a horde night). Check this off when you are done."]
+			dependencies: ["4E82060C0AF44C06"]
+			description: ["{apocalypse.quest.dia_zero.cama.desc}"]
 			id: "187F42BDCB2B4687"
 			rewards: [
 				{ id: "5BA21EEA3FB8596A", type: "xp", xp: 20 }
 			]
 			tasks: [{
-				id: "80BD383815D40417"
+				id: "00BD383815D40417"
+				title: "{apocalypse.quest.dia_zero.cama.task1}"
 				type: "checkmark"
 			}]
-			title: "Respawn point"
+			title: "{apocalypse.quest.dia_zero.cama.title}"
 			x: 3.0d
 			y: 4.5d
 		}
+		{
+			description: ["{apocalypse.quest.dia_zero.infeccao.desc}", "", "{apocalypse.quest.dia_zero.infeccao.desc2}", "", "{apocalypse.quest.dia_zero.infeccao.desc3}", "", "{apocalypse.quest.dia_zero.infeccao.desc4}"]
+			icon: "minecraft:golden_apple"
+			id: "031B7001D6FAB336"
+			optional: true
+			rewards: [
+				{ id: "59E93B5D2F84246D", item: { Count: 1b, id: "minecraft:golden_apple" }, type: "item" }
+			]
+			tasks: [{
+				id: "0BF8AA2987056574"
+				title: "{apocalypse.quest.dia_zero.infeccao.task1}"
+				type: "checkmark"
+			}]
+			title: "{apocalypse.quest.dia_zero.infeccao.title}"
+			x: 7.5d
+			y: 3.0d
+		}
 	]
-	subtitle: ["Survive the first week"]
-	title: "0 · Day Zero"
+	subtitle: ["{apocalypse.quest.dia_zero.subtitle}"]
+	title: "{apocalypse.quest.dia_zero.title}"
 }

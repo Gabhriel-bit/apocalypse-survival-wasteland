@@ -12,19 +12,27 @@ global.TORRE = {
   ID: 'kubejs:torre_monitoramento',
   // 0 = N, 1 = L, 2 = S, 3 = O. yaw do Minecraft para o cano apontar para fora da face.
   FACES: [
-    { letra: 'N', nome: 'North', dx: 0, dz: -1, yaw: 180 },
-    { letra: 'E', nome: 'East', dx: 1, dz: 0, yaw: -90 },
-    { letra: 'S', nome: 'South', dx: 0, dz: 1, yaw: 0 },
-    { letra: 'W', nome: 'West', dx: -1, dz: 0, yaw: 90 }
+    { letra: 'N', chave: 'apocalypse.torre.letter_north', nome: 'North', dx: 0, dz: -1, yaw: 180 },
+    { letra: 'E', chave: 'apocalypse.torre.letter_east', nome: 'East', dx: 1, dz: 0, yaw: -90 },
+    { letra: 'S', chave: 'apocalypse.torre.letter_south', nome: 'South', dx: 0, dz: 1, yaw: 0 },
+    { letra: 'W', chave: 'apocalypse.torre.letter_west', nome: 'West', dx: -1, dz: 0, yaw: 90 }
   ],
   PIVO: 0.5625,        // distância do centro do bloco até o pivô do garfo (blocos)
   PIVO_Y: 0.5,         // altura do pivô
-  CANO: 0.55,          // do pivô até a boca do cano
+  CANO: 0.55,          // do pivô até onde a bala nasce (o clarão sai da ponta do cano, medida no cliente)
   // ± graus na horizontal a partir da face. Mais que 45: os setores vizinhos se sobrepõem e a diagonal exata
   // entre duas faces fica coberta pelas duas (com 45 ela ficava de fora: os pivôs ficam fora do centro do bloco).
   ARCO: 60,
   PITCH_MIN: -60,      // até 60° para cima
-  PITCH_MAX: 35,       // até 35° para baixo
+  PITCH_MAX: 90,       // até reto para baixo, a qualquer distância
+  BAIXO: 35,           // mais inclinado que isto para baixo só conta a linha até o peito do alvo, que é onde a bala vai
+  // Alvo perto da torre: até RAIO blocos na horizontal, do centro do bloco até o mob, a arma inclina até a vertical também
+  // para cima, e o lado do alvo é medido do centro do bloco.
+  // FOLGA e GRAUS: o alvo já travado só sai da regra a RAIO + FOLGA blocos, ou GRAUS aquém da inclinação em que ela começa,
+  // para quem anda em cima de uma dessas linhas não travar e soltar.
+  // TOPO: a até TOPO blocos do centro o lado não conta e qualquer face pega o alvo (em cima do centro ele fica atrás das quatro).
+  // PRUMO: alvo a menos disto da vertical da arma: ela aponta reto e não gira (o giro mudaria a cada passo do mob).
+  PERTO: { RAIO: 5, PITCH_MIN: -90, FOLGA: 0.5, GRAUS: 5, TOPO: 1, PRUMO: 0.15 },
   GIRO: 9,             // graus por tick (180°/s)
   ALINHADO: 3,         // só atira com a mira a até 3° do alvo
   ALCANCE_BASE: 16,
@@ -47,13 +55,14 @@ global.TORRE = {
   SLOTS_UPGRADE: ['upgrade_ia', 'upgrade_alcance', 'upgrade_eficiencia', 'upgrade_reparo'],
   // Auto Repair: 1 ponto de durabilidade a cada `intervalo` ticks por arma (4 pontos/s), `fe` FE por ponto, e só
   // enquanto sobra `reserva` FE para atirar. Repara só o desgaste ganho na torre (NBT da arma: DESGASTE).
-  REPARO: { fe: 100, intervalo: 5, reserva: 2000 },
+  // volta: pontos que uma arma gasta recupera antes de atirar de novo (5 s).
+  REPARO: { fe: 100, intervalo: 5, reserva: 2000, volta: 20 },
   DESGASTE: 'TorreDesgaste',
   // Munição: 4 slots visíveis (trait municao) e 8 escondidos (municao_extra), 3 pilhas por slot visível
   // (ex.: 192 balas soltas). O slot visível guarda até `manter` e o resto vai para os escondidos do mesmo grupo,
   // assim funil/pipe/AE2 sempre acham espaço no slot visível até o grupo encher.
   MUNICAO: { grupos: 4, manter: 32 },
-  // Textos do jogo em inglês (pedido do dono: a torre aparece em inglês mesmo com o jogo em pt_br)
+  // Aqui fica o inglês, que é a base; a tela traduz com global.TS (cliente) e global.TL (etiquetas que o servidor escreve)
   PRIORIDADES: ['Nearest', 'Strongest', 'Fastest', 'Armored'],   // mais próximo / mais vida / mais rápido / mais armadura
   PRIORIDADES_DESC: ['closest target first', 'highest health first', 'fastest mob first', 'highest armor first'],
   REDSTONE: ['Any', 'High', 'Low'],   // liga sempre / só com sinal / só sem sinal
@@ -84,6 +93,7 @@ global.TORRE = {
     SEM_ENERGIA: 7, NAO_ACEITA: 8, TORRE_OFF: 9, PREPARANDO: 10, MIRANDO: 11, TRAVADA: 12, DESTRAVANDO: 13,
     QUEBRADA: 14, REPARANDO: 15
   },
+  CANAL_TIRO: 'apoc_torre_tiro',   // servidor -> cliente, um por bala que saiu: bloco (x, y, z) e face (f)
   FAKE_NOME: '[Torre]'
 }
 
@@ -94,23 +104,31 @@ const TM_LivingEntity = Java.loadClass('net.minecraft.world.entity.LivingEntity'
 const TM_OwnableEntity = Java.loadClass('net.minecraft.world.entity.OwnableEntity')
 const TM_Zombie = Java.loadClass('net.minecraft.world.entity.monster.Zombie')
 const TM_FakePlayer = Java.loadClass('net.minecraftforge.common.util.FakePlayer')
-const TM_ForgeRegistries = Java.loadClass('net.minecraftforge.registries.ForgeRegistries')
 
 // Mutantes do pack: Mutant Monsters, Mutants & Zombies e qualquer entidade com "mutant" no id
-const TM_MUTANTES = ['mutantmonsters', 'mutantsandzombies', 'mutants_zombies']
+const TM_MUTANTES = ['mutantmonsters', 'mutantszombies']   // namespaces dos dois mods
 
 global.torreEhFake = function (e) {
   return e instanceof TM_FakePlayer && String(e.getGameProfile().getName()) == global.TORRE.FAKE_NOME
 }
+
+// O que a torre mata não dá coração nem Núcleo Mutante (nem Blueprint ou etapas, que já não dava); o resto cai igual. Quatro
+// Rotten Heart Piece fazem um Rotten Heart, por isso saem também. O Núcleo não vem de tabela: drops.js e loot_armas.js perguntam por torreEhFake.
+global.TORRE_NAO_DA = ['simple_hearts:rotten_heart', 'simple_hearts:rotten_heart_piece', 'kubejs:nucleo_mutante']
+global.torreTiraDrops = function (event) {
+  if (!global.torreEhFake(event.getSource().getActual())) return
+  var it = event.getDrops().iterator()
+  while (it.hasNext()) if (global.TORRE_NAO_DA.indexOf(String(it.next().getItem().getId())) >= 0) it.remove()
+}
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingDropsEvent', event => global.torreTiraDrops(event))
 
 // Categoria do hostil: 1 zumbi, 2 mutante, 4 outro; 0 = nunca é alvo (jogador, pet, passivo, aldeão, golem...)
 global.torreCategoria = function (e) {
   if (!(e instanceof TM_LivingEntity) || !e.isAlive() || e instanceof TM_Player) return 0
   if (!(e instanceof TM_Enemy)) return 0
   if (e instanceof TM_OwnableEntity && e.getOwnerUUID() != null) return 0
-  var key = TM_ForgeRegistries.ENTITY_TYPES.getKey(e.getType())
-  var ns = key ? String(key.getNamespace()) : ''
-  var path = key ? String(key.getPath()) : ''
+  // no KubeJS getType() já devolve o id em texto; procurar no registro com ele dá vazio e nenhum mutante é reconhecido
+  var id = String(e.getType()).split(':'), ns = id[0], path = id[1] || ''
   if (TM_MUTANTES.indexOf(ns) >= 0 || path.indexOf('mutant') >= 0) return 2
   if (e instanceof TM_Zombie || path.indexOf('zombie') >= 0 || path.indexOf('husk') >= 0 || path.indexOf('drowned') >= 0) return 1
   return 4
@@ -135,22 +153,22 @@ StartupEvents.registry('item', event => {
     linhas.forEach(l => b.tooltip(l))
   }
   U('placa_upgrade_torre', 'Tower Upgrade Board', 'common',
-    ['§7Blank circuit board for Monitoring Tower upgrades.'])
+    [Text.translate('apocalypse.torre.blank_circuit_board_for_monitoring_tower').gray()])
   U('upgrade_torre_ia', 'Tower Upgrade: AI Targeting', 'rare',
-    ['§7Unlocks the target priority in the tower screen:', '§fnearest, strongest, fastest or armored.'])
+    [Text.translate('apocalypse.torre.unlocks_the_target_priority_in_the').gray(), Text.translate('apocalypse.torre.nearest_strongest_fastest_or_armored').white()])
   const ALC = { 1: 24, 2: 32, 3: 40 }
   const EFI = { 1: 15, 2: 30, 3: 45 }
   const MK = { 1: 'I', 2: 'II', 3: 'III' }
   const RAR = { 1: 'common', 2: 'uncommon', 3: 'rare' }
   ;[1, 2, 3].forEach(n => {
     U('upgrade_torre_alcance_' + n, 'Tower Upgrade: Range ' + MK[n], RAR[n],
-      ['§7Detection and firing radius: §f' + ALC[n] + ' blocks §7(base 16).', '§8+' + (5 * n) + ' FE/t while idle.'])
+      [Text.translate('apocalypse.torre.detection_and_firing_radius_blocks_base', String('§f' + ALC[n])).gray(), Text.translate('apocalypse.torre.fe_t_while_idle', String(5 * n)).darkGray()])
     U('upgrade_torre_eficiencia_' + n, 'Tower Upgrade: Efficiency ' + MK[n], RAR[n],
-      ['§7Saves §f' + EFI[n] + '% §7of the bullets when reloading.', '§8Stacks with the Bullet Saver affix (75% cap).'])
+      [Text.translate('apocalypse.torre.saves_of_the_bullets_when_reloading', String('§f' + EFI[n])).gray(), Text.translate('apocalypse.torre.stacks_with_the_bullet_saver_affix').darkGray()])
   })
   U('upgrade_torre_reparo', 'Tower Upgrade: Auto Repair', 'uncommon',
-    ['§7Repairs the mounted guns with power (FE),', '§7but only the durability they lost §fin this tower§7.',
-      '§f100 FE §7per point, §f4 §7points/s per gun.', '§8Keeps 2,000 FE in reserve for firing.'])
+    [Text.translate('apocalypse.torre.repairs_the_mounted_guns_with_power').gray(), Text.translate('apocalypse.torre.but_only_the_durability_they_lost').gray(),
+      Text.translate('apocalypse.torre.100_fe_per_point_4_points').gray(), Text.translate('apocalypse.torre.keeps_2_000_fe_in_reserve').darkGray()])
 })
 
 // ---------- Peças do modelo (blocos escondidos, sem item; o render da torre desenha cada uma) ----------
@@ -166,6 +184,7 @@ StartupEvents.registry('block', event => {
   peca('torre_peca_base', 'torre_base')
   peca('torre_peca_cupula', 'torre_cupula')
   peca('torre_peca_suporte', 'torre_suporte')
+  peca('torre_peca_haste', 'torre_haste')
   ;['verde', 'vermelho', 'amarelo', 'azul'].forEach(c => peca('torre_peca_led_' + c, 'torre_led_' + c))
 })
 
@@ -227,7 +246,7 @@ function tmFundo(g, x, y, w, h, hover) {
 function tmTexto(fn) {
   // setSupplier, não o construtor: o Rhino escolheria TextTexture(String) para uma função. String(): o texto
   // montado com + é ConsString no Rhino, e o LDLib espera java.lang.String.
-  return new TM_TextTexture('').setSupplier(() => String(fn())).setColor(0xFFF2C21B | 0).setDropShadow(false)
+  return new TM_TextTexture('').setSupplier(() => global.TS(fn())).setColor(0xFFF2C21B | 0).setDropShadow(false)
 }
 
 // Botão com desenho próprio e tooltip que muda com o estado. desenho(g, mx, my, x, y, w, h, hover);
@@ -247,7 +266,7 @@ function tmBotao(x, y, w, h, desenho, linhas, aoClicar) {
     // tudo numa linha só
     var lista = b.getTooltipTexts()
     lista.clear()
-    l.forEach(t => lista.add(Text.of(String(t))))
+    l.forEach(t => lista.add(Text.of(global.TS(t))))
   }
   b = new TM_ButtonWidget(x, y, w, h, tex, cd => {
     if (cd.isRemote) return
@@ -297,21 +316,30 @@ function tmBotaoOpcao(x, y, w, texto, linhas, aoClicar) {
     }, linhas, aoClicar)
 }
 
-function tmLabel(x, y, machine, chave) {
+// O LabelWidget manda o texto pronto do servidor para o cliente: tem de sair no idioma de quem abriu a tela
+function tmDoJogador(jogador, chave, texto) {
+  if (texto == '') return ''
+  if (chave == 'u0') { var on = global.TK(jogador, 'apocalypse.torre.ai_on'); if (on != null) return '§d' + on }      // coluna estreita: o "On" dos botões não cabe traduzido
+  var t = String(global.TL(jogador, texto))
+  if (chave == 'alvo') global.TORRE.FACES.forEach(f => { var l = global.TK(jogador, f.chave); if (l != null && t.endsWith(' §8· ' + f.letra)) t = t.substring(0, t.length - 1) + l })
+  return t
+}
+
+function tmLabel(x, y, machine, chave, jogador) {
   var l = new TM_LabelWidget()
   l.setSelfPosition(x, y)
   l.setTextSupplier(() => {
-    try { return global.torreTexto ? String(global.torreTexto(machine, chave)) : '' } catch (err) { return '§c?' }
+    // %% porque o LDLib passa o texto do LabelWidget por String.format ("Format error" com um % sozinho)
+    try { return global.torreTexto ? String(String(tmDoJogador(jogador, chave, global.torreTexto(machine, chave))).replace(/%/g, '%%')) : '' } catch (err) { return '§c?' }
   })
   l.setDropShadow(false)
   return l
 }
 
-function tmLabelFixo(x, y, texto) {
+function tmLabelLetra(x, y, face, jogador) {
   var l = new TM_LabelWidget()
   l.setSelfPosition(x, y)
-  var t = String(texto)
-  l.setTextSupplier(() => t)
+  l.setTextSupplier(() => String('§6' + (global.TK(jogador, face.chave) || face.letra)))      // String(): montado com + é ConsString no Rhino
   l.setDropShadow(false)
   return l
 }
@@ -322,13 +350,14 @@ function tmMudaCfg(machine, fn) {
 }
 
 function tmOpcoes(nomes, descs, atual) {
-  return nomes.map((n, i) => (i == atual ? '§e» §f' : '§8  ') + n + (i == atual ? '§7' : '§8') + ': ' + descs[i])
+  return nomes.map((n, i) => (i == atual ? '§e» §f' : '§8  ') + global.TS(n) + (i == atual ? '§7' : '§8') + ': ' + global.TS(descs[i]))
 }
 
 ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent', event => {
   if (String(event.machine.getDefinition().id()) != global.TORRE.ID || !event.root) return
   var m = event.machine
   var root = event.root
+  var quem = event.player
   var T = global.TORRE
   try {
     // símbolos dos slots vazios: somem quando há item (como os slots de armadura)
@@ -358,9 +387,9 @@ ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.M
       var y = P.rowsY + P.rowH * f
       var face = T.FACES[f]
       // LabelWidget(x, y, texto) é ambíguo no Rhino (String | Component): construtor vazio + texto fixo
-      root.addWidget(tmLabelFixo(P.letraX, y + 7, '§6' + face.letra))
-      root.addWidget(tmLabel(P.textoX, y + 2, m, 'f' + f + 'a'))
-      root.addWidget(tmLabel(P.textoX, y + 11, m, 'f' + f + 'b'))
+      root.addWidget(tmLabelLetra(P.letraX, y + 7, face, quem))
+      root.addWidget(tmLabel(P.textoX, y + 2, m, 'f' + f + 'a', quem))
+      root.addWidget(tmLabel(P.textoX, y + 11, m, 'f' + f + 'b', quem))
       ;(function (bit, nome) {
         root.addWidget(tmBotaoLiga(P.botao[0], y + P.botao[1], () => (tmCfgInt(m, 'faces', 15) & bit) != 0,
           nome + ' face: the gun in this row fires to the ' + nome.toLowerCase() + '.',
@@ -389,12 +418,12 @@ ForgeEvents.onEvent('com.lowdragmc.mbd2.common.machine.definition.config.event.M
         () => tmMudaCfg(m, c => c.putInt('filtro', c.getInt('filtro') ^ fl[0]))))
     })
     for (var c = 0; c < 4; c++) {
-      root.addWidget(tmLabel(P.municaoTxt, P.colY + P.colH * c + 5, m, 'm' + c))
-      root.addWidget(tmLabel(P.upgradeTxt, P.colY + P.colH * c + 5, m, 'u' + c))
+      root.addWidget(tmLabel(P.municaoTxt, P.colY + P.colH * c + 5, m, 'm' + c, quem))
+      root.addWidget(tmLabel(P.upgradeTxt, P.colY + P.colH * c + 5, m, 'u' + c, quem))
     }
-    root.addWidget(tmLabel(11, P.info + 3, m, 'estado'))
-    root.addWidget(tmLabel(11, P.info + 12, m, 'alvo'))
-    root.addWidget(tmLabel(11, P.info + 21, m, 'energia'))
+    root.addWidget(tmLabel(11, P.info + 3, m, 'estado', quem))
+    root.addWidget(tmLabel(11, P.info + 12, m, 'alvo', quem))
+    root.addWidget(tmLabel(11, P.info + 21, m, 'energia', quem))
   } catch (err) {
     console.error('[Torre] erro montando a GUI: ' + err)
   }

@@ -1,0 +1,4781 @@
+{
+ "fuentes": [
+  "pack/kubejs/data/apocalypse/loot_tables",
+  "pack/kubejs/server_scripts/loot_armas.js",
+  "pack/kubejs/server_scripts/drops.js"
+ ],
+ "lugares": {
+  "apartamento": [
+   {
+    "tiradas": [
+     2,
+     4
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/comida_lixo",
+      "prob": 0.2105,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/agua",
+      "prob": 0.1579,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/papelada",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2105,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.0857,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.0286,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/bloco_motor",
+      "prob": 0.0286,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.8571,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "casa": [
+   {
+    "tiradas": [
+     2,
+     4
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/comida_lixo",
+      "prob": 0.2105,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/agua",
+      "prob": 0.1579,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/papelada",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.1579,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.0976,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/armas_t1",
+      "prob": 0.0244,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.878,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.0244,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.9756,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "cofre": [
+   {
+    "tiradas": [
+     1,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/papelada",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/eletronica",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_avancado",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.1667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/armas_t1",
+      "prob": 0.1667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.6667,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "delegacia": [
+   {
+    "tiradas": [
+     2,
+     4
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/municao_t2",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/protecao",
+      "prob": 0.1875,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/explosivos",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/papelada",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.1875,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/armas_t1",
+      "prob": 0.12,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/armas_t2",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/radio",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.76,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "destroco": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/veiculo",
+      "prob": 0.2667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/combustivel",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/avionica",
+      "prob": 0.1154,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/rotor",
+      "prob": 0.0385,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/bloco_motor",
+      "prob": 0.0385,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.0385,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.7692,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "esconderijo": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.2727,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.1818,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.1818,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/racao",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/explosivos",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/armas_t1",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.8,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "escritorio": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/papelada",
+      "prob": 0.3571,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/eletronica",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_lixo",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/agua",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.9375,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "fabrica": [
+   {
+    "tiradas": [
+     2,
+     4
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/pecas_t2",
+      "prob": 0.1875,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/combustivel",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/eletronica",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/pecas_t3",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.1875,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/veiculo",
+      "prob": 0.0811,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/bloco_motor",
+      "prob": 0.0541,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/injecao",
+      "prob": 0.027,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.027,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.8108,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "hospital": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/insumos",
+      "prob": 0.3571,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_avancado",
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/hazmat",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.0488,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.9512,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "laboratorio": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/eletronica",
+      "prob": 0.2857,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_avancado",
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/hazmat",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/pecas_t2",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/pecas_t3",
+      "prob": 0.0488,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.0488,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/injecao",
+      "prob": 0.0732,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/avionica",
+      "prob": 0.0976,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.7317,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "loja": [
+   {
+    "tiradas": [
+     1,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.2222,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/protecao",
+      "prob": 0.2222,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/papelada",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/eletronica",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.0476,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.9524,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mercado": [
+   {
+    "tiradas": [
+     2,
+     5
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.2222,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_lixo",
+      "prob": 0.2222,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/agua",
+      "prob": 0.1667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_basico",
+      "prob": 0.0556,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "militar": [
+   {
+    "tiradas": [
+     3,
+     5
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.2222,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/municao_t2",
+      "prob": 0.1667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/explosivos",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/protecao",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/medico_avancado",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.0556,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/racao",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     2
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/armas_t1",
+      "prob": 0.12,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/armas_t2",
+      "prob": 0.08,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/municao_t3",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/armas_t3",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/veiculo",
+      "prob": 0.08,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/pecas_t3",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.08,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/rotor",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/injecao",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/avionica",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/radio",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.36,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "oficina": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.2308,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/pecas_t2",
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/veiculo",
+      "prob": 0.2308,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/combustivel",
+      "prob": 0.0769,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/bloco_motor",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.8571,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "porao": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.2857,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/pecas_t2",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/combustivel",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.12,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/explosivos",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/raro",
+      "prob": 0.04,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.8,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "posto": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/combustivel",
+      "prob": 0.2667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_lixo",
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/agua",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/veiculo",
+      "prob": 0.0857,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/bloco_motor",
+      "prob": 0.0286,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.0286,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/radio",
+      "prob": 0.0286,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.8286,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "restaurante": [
+   {
+    "tiradas": [
+     2,
+     4
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/comida_enlatada",
+      "prob": 0.3077,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_lixo",
+      "prob": 0.2308,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/agua",
+      "prob": 0.2308,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2308,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "tunel": [
+   {
+    "tiradas": [
+     2,
+     3
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/ferramentas",
+      "prob": 0.3,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/sucata_t1",
+      "prob": 0.3,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/comida_lixo",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/combustivel",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "tabla": "apocalypse:pools/municao_t1",
+      "prob": 0.2143,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "tabla": "apocalypse:pools/explosivos",
+      "prob": 0.0714,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "vacio": true,
+      "prob": 0.7143,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "chances": {
+  "apartamento": {
+   "comida_lixo": 0.4987,
+   "agua": 0.3969,
+   "comida_enlatada": 0.2808,
+   "papelada": 0.2808,
+   "sucata_t1": 0.2808,
+   "medico_basico": 0.1488,
+   "ferramentas": 0.1488,
+   "municao_t1": 0.0857,
+   "raro": 0.0286,
+   "bloco_motor": 0.0286
+  },
+  "casa": {
+   "comida_lixo": 0.4987,
+   "agua": 0.3969,
+   "comida_enlatada": 0.2808,
+   "medico_basico": 0.2808,
+   "ferramentas": 0.2808,
+   "sucata_t1": 0.2808,
+   "papelada": 0.1488,
+   "municao_t1": 0.0976,
+   "armas_t1": 0.0244,
+   "raro": 0.0244
+  },
+  "cofre": {
+   "papelada": 0.4219,
+   "eletronica": 0.4219,
+   "municao_t1": 0.4219,
+   "medico_avancado": 0.2298,
+   "raro": 0.1667,
+   "armas_t1": 0.1667
+  },
+  "delegacia": {
+   "municao_t1": 0.5664,
+   "protecao": 0.4559,
+   "medico_basico": 0.3261,
+   "municao_t2": 0.1749,
+   "explosivos": 0.1749,
+   "comida_enlatada": 0.1749,
+   "papelada": 0.1749,
+   "armas_t1": 0.12,
+   "armas_t2": 0.04,
+   "raro": 0.04,
+   "radio": 0.04
+  },
+  "destroco": {
+   "veiculo": 0.534,
+   "sucata_t1": 0.424,
+   "combustivel": 0.2989,
+   "comida_enlatada": 0.2989,
+   "medico_basico": 0.158,
+   "avionica": 0.1154,
+   "rotor": 0.0385,
+   "bloco_motor": 0.0385,
+   "raro": 0.0385
+  },
+  "esconderijo": {
+   "municao_t1": 0.5432,
+   "medico_basico": 0.3914,
+   "comida_enlatada": 0.3914,
+   "racao": 0.2111,
+   "ferramentas": 0.2111,
+   "explosivos": 0.2111,
+   "armas_t1": 0.1,
+   "raro": 0.1
+  },
+  "escritorio": {
+   "papelada": 0.6605,
+   "eletronica": 0.3179,
+   "comida_lixo": 0.3179,
+   "agua": 0.1685,
+   "medico_basico": 0.1685,
+   "raro": 0.0625
+  },
+  "fabrica": {
+   "sucata_t1": 0.5664,
+   "pecas_t2": 0.4559,
+   "ferramentas": 0.3261,
+   "combustivel": 0.3261,
+   "eletronica": 0.1749,
+   "pecas_t3": 0.1749,
+   "veiculo": 0.0811,
+   "bloco_motor": 0.0541,
+   "injecao": 0.027,
+   "raro": 0.027
+  },
+  "hospital": {
+   "insumos": 0.6605,
+   "medico_avancado": 0.4488,
+   "medico_basico": 0.3179,
+   "hazmat": 0.1685,
+   "raro": 0.0488
+  },
+  "laboratorio": {
+   "eletronica": 0.5627,
+   "medico_avancado": 0.4488,
+   "medico_basico": 0.3179,
+   "hazmat": 0.1685,
+   "pecas_t2": 0.1685,
+   "avionica": 0.0976,
+   "injecao": 0.0732,
+   "pecas_t3": 0.0488,
+   "raro": 0.0488
+  },
+  "loja": {
+   "ferramentas": 0.3822,
+   "protecao": 0.3822,
+   "papelada": 0.2062,
+   "eletronica": 0.2062,
+   "raro": 0.0476
+  },
+  "mercado": {
+   "comida_enlatada": 0.5685,
+   "comida_lixo": 0.5685,
+   "agua": 0.4608,
+   "medico_basico": 0.1798
+  },
+  "militar": {
+   "municao_t1": 0.6263,
+   "municao_t2": 0.5125,
+   "explosivos": 0.3728,
+   "protecao": 0.3728,
+   "medico_avancado": 0.3728,
+   "racao": 0.3728,
+   "comida_enlatada": 0.2037,
+   "armas_t1": 0.1728,
+   "armas_t2": 0.1168,
+   "veiculo": 0.1168,
+   "raro": 0.1168,
+   "municao_t3": 0.0592,
+   "armas_t3": 0.0592,
+   "pecas_t3": 0.0592,
+   "rotor": 0.0592,
+   "injecao": 0.0592,
+   "avionica": 0.0592,
+   "radio": 0.0592
+  },
+  "oficina": {
+   "ferramentas": 0.4766,
+   "veiculo": 0.4766,
+   "sucata_t1": 0.339,
+   "pecas_t2": 0.339,
+   "combustivel": 0.1807,
+   "bloco_motor": 0.1429
+  },
+  "porao": {
+   "sucata_t1": 0.5627,
+   "ferramentas": 0.4488,
+   "pecas_t2": 0.3179,
+   "combustivel": 0.1685,
+   "comida_enlatada": 0.1685,
+   "municao_t1": 0.12,
+   "explosivos": 0.04,
+   "raro": 0.04
+  },
+  "posto": {
+   "combustivel": 0.534,
+   "comida_lixo": 0.424,
+   "ferramentas": 0.2989,
+   "agua": 0.2989,
+   "sucata_t1": 0.158,
+   "veiculo": 0.0857,
+   "bloco_motor": 0.0286,
+   "municao_t1": 0.0286,
+   "radio": 0.0286
+  },
+  "restaurante": {
+   "comida_enlatada": 0.6531,
+   "comida_lixo": 0.5344,
+   "agua": 0.5344
+  },
+  "tunel": {
+   "ferramentas": 0.5835,
+   "sucata_t1": 0.5835,
+   "comida_lixo": 0.2305,
+   "combustivel": 0.2305,
+   "municao_t1": 0.2143,
+   "explosivos": 0.0714
+  }
+ },
+ "grupos": {
+  "agua": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle",
+      "prob": 0.5,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:canteen",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:apple_juice",
+      "prob": 0.2,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:carrot_juice",
+      "prob": 0.1,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:melon_juice",
+      "prob": 0.1,
+      "n": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "armas_t1": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:glock_17",
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:m1911",
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:cz75",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:m9a4",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:taurus943",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:db_short",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:m870",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:m1897",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "armas_t2": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:ak47",
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:m4a1",
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:m16a1",
+      "prob": 0.0769,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:hk_mp5a5",
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:ump45",
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:uzi",
+      "prob": 0.1538,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "daffas_arsenal:aks74u",
+      "prob": 0.0769,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "daffas_arsenal:mp5k",
+      "prob": 0.0769,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "armas_t3": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:mk14",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:scar_h",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:fn_fal",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:modern_kinetic_gun",
+      "id": "tacz:hk_g3",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "avionica": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "kubejs:painel_avionica",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "kubejs:painel_danificado",
+      "prob": 0.6667,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "bloco_motor": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "kubejs:bloco_motor_sucateado",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "combustivel": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tfmg:gasoline_bucket",
+      "prob": 0.2308,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tfmg:diesel_bucket",
+      "prob": 0.2308,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tfmg:kerosene_bucket",
+      "prob": 0.0769,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tfmg:lpg_bucket",
+      "prob": 0.0769,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:coal",
+      "prob": 0.2308,
+      "n": [
+       2,
+       6
+      ]
+     },
+     {
+      "item": "minecraft:charcoal",
+      "prob": 0.1538,
+      "n": [
+       2,
+       6
+      ]
+     }
+    ]
+   }
+  ],
+  "comida_enlatada": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:condensed_milk",
+      "prob": 0.0882,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "minecraft:baked_potato",
+      "prob": 0.0882,
+      "n": [
+       2,
+       5
+      ]
+     },
+     {
+      "item": "minecraft:cooked_beef",
+      "prob": 0.0588,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "minecraft:cooked_porkchop",
+      "prob": 0.0588,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "minecraft:cooked_chicken",
+      "prob": 0.0588,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "minecraft:honey_bottle",
+      "prob": 0.0294,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "minecraft:pumpkin_pie",
+      "prob": 0.0588,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "rationcraft:canned_beef",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_pork",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_fish",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_whole_chicken",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_potato",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_carrots",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_beets",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_mushrooms",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_bread",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_borscht",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_apple_slices",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:canned_melon",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:corned_beef",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:can_of_condensed_milk",
+      "prob": 0.0294,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "comida_lixo": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:bread",
+      "prob": 0.1667,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "minecraft:cookie",
+      "prob": 0.1667,
+      "n": [
+       2,
+       6
+      ]
+     },
+     {
+      "item": "create:bar_of_chocolate",
+      "prob": 0.1111,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "create:sweet_roll",
+      "prob": 0.0556,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "minecraft:dried_kelp",
+      "prob": 0.1111,
+      "n": [
+       3,
+       8
+      ]
+     },
+     {
+      "item": "minecraft:apple",
+      "prob": 0.1111,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "minecraft:potato",
+      "prob": 0.1111,
+      "n": [
+       1,
+       4
+      ]
+     },
+     {
+      "item": "minecraft:carrot",
+      "prob": 0.1111,
+      "n": [
+       1,
+       4
+      ]
+     },
+     {
+      "item": "minecraft:sugar",
+      "prob": 0.0556,
+      "n": [
+       1,
+       4
+      ]
+     }
+    ]
+   }
+  ],
+  "eletronica": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:redstone",
+      "prob": 0.4286,
+      "n": [
+       2,
+       8
+      ]
+     },
+     {
+      "item": "create:electron_tube",
+      "prob": 0.2857,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "mekanism:basic_control_circuit",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 30
+         },
+         {
+          "capitulo": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "immersiveengineering:component_electronic",
+      "prob": 0.1429,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "explosivos": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "lrtactical:throwable",
+      "id": "lrtactical:molotov",
+      "prob": 0.2727,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "lrtactical:throwable",
+      "id": "lrtactical:smoke_grenade",
+      "prob": 0.2727,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "lrtactical:throwable",
+      "id": "lrtactical:flash_grenade",
+      "prob": 0.1818,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "lrtactical:throwable",
+      "id": "lrtactical:m67",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "desde_dia": 30
+       }
+      ]
+     },
+     {
+      "item": "lrtactical:throwable",
+      "id": "lrtactical:rgn",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "desde_dia": 30
+       }
+      ]
+     },
+     {
+      "item": "tfmg:thermite_grenade",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "desde_dia": 90
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "ferramentas": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:iron_pickaxe",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:iron_axe",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:iron_shovel",
+      "prob": 0.1333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "create:wrench",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tfmg:screwdriver",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "immersiveengineering:hammer",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "immersiveengineering:wirecutter",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:shears",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:flint_and_steel",
+      "prob": 0.0667,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:torch",
+      "prob": 0.2,
+      "n": [
+       4,
+       12
+      ]
+     }
+    ]
+   }
+  ],
+  "hazmat": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "mekanism:hazmat_mask",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "mekanism:hazmat_gown",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "mekanism:hazmat_pants",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "mekanism:hazmat_boots",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "injecao": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "kubejs:modulo_injecao",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "insumos": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:glass_bottle",
+      "prob": 0.25,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "immersiveengineering:hemp_fiber",
+      "prob": 0.1875,
+      "n": [
+       1,
+       4
+      ]
+     },
+     {
+      "item": "tfmg:synthetic_string",
+      "prob": 0.125,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "minecraft:white_wool",
+      "prob": 0.125,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "create:clipboard",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:paper",
+      "prob": 0.125,
+      "n": [
+       2,
+       6
+      ]
+     },
+     {
+      "item": "rationcraft:iron_cup",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "medico_avancado": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "legendarysurvivaloverhaul:tonic",
+      "prob": 0.1765,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:amoxycillin",
+      "prob": 0.1765,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:carfak",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:potion",
+      "nbt": "{Potion:\"minecraft:healing\"}",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:morphine",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "desde_dia": 14
+       }
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:medkit",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "desde_dia": 14
+       }
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:blood_pack",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "desde_dia": 14
+       }
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:ai2",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 30
+         },
+         {
+          "capitulo": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:surv12",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 30
+         },
+         {
+          "capitulo": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:cms",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 30
+         },
+         {
+          "capitulo": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "medico_basico": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "legendarysurvivaloverhaul:bandage",
+      "prob": 0.2941,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:plaster",
+      "prob": 0.2353,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "legendarysurvivaloverhaul:healing_herbs",
+      "prob": 0.1765,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:ibuprofen",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:vaseline",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "lrtactical:consumable",
+      "id": "lrtactical:goldenstar",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "municao_t1": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:9mm",
+      "prob": 0.3077,
+      "n": [
+       10,
+       30
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:45acp",
+      "prob": 0.2308,
+      "n": [
+       8,
+       20
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:12g",
+      "prob": 0.2308,
+      "n": [
+       4,
+       12
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:22wmr",
+      "prob": 0.1538,
+      "n": [
+       10,
+       30
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:762x25",
+      "prob": 0.0769,
+      "n": [
+       8,
+       20
+      ]
+     }
+    ]
+   }
+  ],
+  "municao_t2": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:556x45",
+      "prob": 0.2143,
+      "n": [
+       10,
+       30
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:762x39",
+      "prob": 0.2143,
+      "n": [
+       10,
+       30
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:545x39",
+      "prob": 0.1429,
+      "n": [
+       10,
+       30
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:300blk",
+      "prob": 0.0714,
+      "n": [
+       10,
+       25
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:57x28",
+      "prob": 0.0714,
+      "n": [
+       10,
+       30
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:46x30",
+      "prob": 0.0714,
+      "n": [
+       10,
+       30
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:58x42",
+      "prob": 0.0714,
+      "n": [
+       10,
+       30
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "daffas_arsenal:939",
+      "prob": 0.0714,
+      "n": [
+       8,
+       20
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "daffas_arsenal:acp45",
+      "prob": 0.0714,
+      "n": [
+       8,
+       20
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "municao_t3": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:308",
+      "prob": 0.2,
+      "n": [
+       5,
+       15
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:30_06",
+      "prob": 0.1,
+      "n": [
+       5,
+       12
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:357mag",
+      "prob": 0.2,
+      "n": [
+       6,
+       14
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:50ae",
+      "prob": 0.1,
+      "n": [
+       4,
+       10
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:45_70",
+      "prob": 0.1,
+      "n": [
+       4,
+       10
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:762x54",
+      "prob": 0.1,
+      "n": [
+       5,
+       12
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:792x57",
+      "prob": 0.1,
+      "n": [
+       5,
+       12
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     },
+     {
+      "item": "tacz:ammo",
+      "id": "tacz:500mag",
+      "prob": 0.1,
+      "n": [
+       3,
+       6
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       },
+       {
+        "desde_dia": 180
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "papelada": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:paper",
+      "prob": 0.3636,
+      "n": [
+       2,
+       8
+      ]
+     },
+     {
+      "item": "minecraft:book",
+      "prob": 0.1818,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "minecraft:writable_book",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:map",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:compass",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:clock",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "securitycraft:keycard_lv1",
+      "prob": 0.0909,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "pecas_t2": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tfmg:steel_ingot",
+      "prob": 0.2222,
+      "n": [
+       1,
+       3
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 14
+         },
+         {
+          "capitulo": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "tfmg:steel_mechanism",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 40
+         },
+         {
+          "capitulo": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "create:precision_mechanism",
+      "prob": 0.1111,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 40
+         },
+         {
+          "capitulo": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "create:electron_tube",
+      "prob": 0.1111,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "immersiveengineering:component_iron",
+      "prob": 0.1667,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "tfmg:plastic_sheet",
+      "prob": 0.1111,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "tfmg:rubber_sheet",
+      "prob": 0.1111,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "tfmg:spark_plug",
+      "prob": 0.0556,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "pecas_t3": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "tfmg:heavy_plate",
+      "prob": 0.5,
+      "n": [
+       1,
+       2
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 40
+         },
+         {
+          "capitulo": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "immersiveengineering:component_steel",
+      "prob": 0.3,
+      "n": [
+       1,
+       2
+      ],
+      "condiciones": [
+       {
+        "alguna": [
+         {
+          "desde_dia": 40
+         },
+         {
+          "capitulo": 3
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "item": "immersiveengineering:gunpart_barrel",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       }
+      ]
+     },
+     {
+      "item": "immersiveengineering:component_electronic",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "projetos": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "kubejs:projeto_armas_t2",
+      "prob": 0.1765,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "kubejs:projeto_refinaria",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "kubejs:projeto_alto_forno",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 2
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_torre",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 2
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_armas_t3",
+      "prob": 0.1176,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_mekanism",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_escavadeira",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_oficina",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_reforcador",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_armas_t4",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_rede_me",
+      "prob": 0.0588,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "protecao": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:chainmail_helmet",
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:chainmail_chestplate",
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:iron_helmet",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:iron_chestplate",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:shield",
+      "prob": 0.2,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tfmg:steel_helmet",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "immersiveengineering:armor_steel_chestplate",
+      "prob": 0.1,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "desde_dia": 30
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "racao": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "rationcraft:ration_pack",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:hardtack",
+      "prob": 0.1875,
+      "n": [
+       2,
+       4
+      ]
+     },
+     {
+      "item": "rationcraft:package_of_hardtack",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:dry_sausage",
+      "prob": 0.125,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "rationcraft:salted_pork",
+      "prob": 0.125,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "rationcraft:scho_ka_kola",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:corned_beef",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "rationcraft:instant_coffee",
+      "prob": 0.0625,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "rationcraft:tea_bag",
+      "prob": 0.0625,
+      "n": [
+       1,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "radio": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "nolandoapocalypse:radio",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "raro": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "simple_hearts:rotten_heart",
+      "prob": 0.3158,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "kubejs:projeto_armas_t2",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "kubejs:projeto_refinaria",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "kubejs:projeto_alto_forno",
+      "prob": 0.1053,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 2
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_armas_t3",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_mekanism",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_escavadeira",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_oficina",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_reforcador",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 3
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_armas_t4",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       }
+      ]
+     },
+     {
+      "item": "kubejs:projeto_rede_me",
+      "prob": 0.0526,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "capitulo": 5
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "rotor": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "kubejs:kit_rotor_militar",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "sucata_t1": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 0.1818,
+      "n": [
+       1,
+       4
+      ]
+     },
+     {
+      "item": "minecraft:iron_nugget",
+      "prob": 0.1818,
+      "n": [
+       3,
+       9
+      ]
+     },
+     {
+      "item": "minecraft:copper_ingot",
+      "prob": 0.1364,
+      "n": [
+       2,
+       6
+      ]
+     },
+     {
+      "item": "create:andesite_alloy",
+      "prob": 0.1364,
+      "n": [
+       1,
+       4
+      ]
+     },
+     {
+      "item": "create:iron_sheet",
+      "prob": 0.0909,
+      "n": [
+       1,
+       3
+      ]
+     },
+     {
+      "item": "create:brass_sheet",
+      "prob": 0.0455,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "minecraft:gunpowder",
+      "prob": 0.0909,
+      "n": [
+       1,
+       4
+      ]
+     },
+     {
+      "item": "minecraft:string",
+      "prob": 0.0909,
+      "n": [
+       1,
+       4
+      ]
+     },
+     {
+      "item": "minecraft:leather",
+      "prob": 0.0455,
+      "n": [
+       1,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "veiculo": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "immersive_aircraft:propeller",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "immersive_aircraft:sail",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "immersive_aircraft:hull",
+      "prob": 0.125,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "immersive_aircraft:engine",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "immersive_aircraft:boiler",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "tfmg:spark_plug",
+      "prob": 0.125,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "tfmg:engine_cylinder",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "kubejs:pneu_usado",
+      "prob": 0.1875,
+      "n": [
+       1,
+       2
+      ]
+     },
+     {
+      "item": "car:repair_kit",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "car:canister",
+      "prob": 0.0625,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "usa": {
+  "casa": [
+   "big_lost_city:chests/tier_1",
+   "cinchsabandonedhouses:chests/abandoned_birch_forest_house",
+   "cinchsabandonedhouses:chests/abandoned_birch_forest_house_basement_2",
+   "cinchsabandonedhouses:chests/abandoned_brick_house",
+   "cinchsabandonedhouses:chests/abandoned_farm_house",
+   "cinchsabandonedhouses:chests/abandoned_furnace_house",
+   "cinchsabandonedhouses:chests/abandoned_house_basic",
+   "cinchsabandonedhouses:chests/abandoned_masons_house",
+   "cinchsabandonedhouses:chests/abandoned_taiga_house",
+   "nolandoapocalypse:chests/commondistrict_common",
+   "nolandoapocalypse:chests/mirazadcommon",
+   "nolandoapocalypse:chests/stonebrookcommon",
+   "nolandoapocalypse:chests/uncommonferriswheel",
+   "nolandoapocalypse:chests/westwoodcommon",
+   "structory:harvest/graveyard",
+   "structory:harvest/graveyard2",
+   "structory:harvest/manor2/loot",
+   "structory:harvest/old_manor/common",
+   "structory:mood/badlands",
+   "structory:mood/desert",
+   "structory:mood/farmer",
+   "structory:mood/fisherman",
+   "structory:mood/grassy",
+   "structory:mood/jungle",
+   "structory:mood/mangrove",
+   "structory:mood/mushroom",
+   "structory:mood/ocean",
+   "structory:mood/snowy",
+   "structory:mood/taiga",
+   "structory:outcast/boat/loot",
+   "structory:outcast/farm_ruin",
+   "structory:outcast/low",
+   "structory:outcast/ruin/ruin",
+   "structory:outcast/settlement",
+   "structory:ruin/ruin",
+   "structory:ruin/swamp/loot",
+   "structory:ruin/taiga/illager_low",
+   "structory:ruin/taiga/loot"
+  ],
+  "apartamento": [
+   "big_lost_city:chests/tier_2",
+   "lostcities:chests/lostcitychest",
+   "nolandoapocalypse:chests/mirazaduncommon",
+   "nolandoapocalypse:chests/stonebrookuncommon",
+   "nolandoapocalypse:chests/westwooduncommon"
+  ],
+  "fabrica": [
+   "big_lost_city:chests/tier_3",
+   "lcmt:chests/factory_barrel_metal",
+   "lcmt:chests/factory_barrel_raw_ores",
+   "lcmt:chests/factory_barrel_valuables"
+  ],
+  "militar": [
+   "big_lost_city:chests/tier_4",
+   "radiotowers:radio_tower_overrun_loot"
+  ],
+  "laboratorio": [
+   "lcmt:chests/center_advanced_components",
+   "lcmt:chests/center_basic_components",
+   "nolandoapocalypse:chests/epicschool"
+  ],
+  "posto": [
+   "lcmt:chests/factory_barrel_fuel",
+   "nolandoapocalypse:chests/generalbuildings_common"
+  ],
+  "oficina": [
+   "lcmt:chests/factory_maintenance_kit"
+  ],
+  "escritorio": [
+   "lcmt:chests/library_books",
+   "lcmt:chests/town_office_supplies",
+   "nolandoapocalypse:chests/commonschool",
+   "nolandoapocalypse:chests/uncommonschool",
+   "structory:library/high",
+   "structory:library/junk",
+   "structory:library/low"
+  ],
+  "mercado": [
+   "lcmt:chests/shopping_food_basic",
+   "lcmt:chests/shopping_vending_machine"
+  ],
+  "loja": [
+   "lcmt:chests/shopping_valuables",
+   "nolandoapocalypse:chests/commondistrict_uncommon"
+  ],
+  "cofre": [
+   "lcmt:chests/town_valuables",
+   "nolandoapocalypse:chests/commondistrict_rare",
+   "nolandoapocalypse:chests/legendaryschool",
+   "nolandoapocalypse:chests/mirazadrare",
+   "nolandoapocalypse:chests/stonebrookrare",
+   "nolandoapocalypse:chests/westwoodrare"
+  ],
+  "tunel": [
+   "lostcities:chests/raildungeonchest"
+  ],
+  "destroco": [
+   "nolandoapocalypse:chests/crashedairplanecommon",
+   "nolandoapocalypse:chests/crashedairplaneuncommon"
+  ],
+  "esconderijo": [
+   "nolandoapocalypse:chests/epicferriswheel",
+   "nolandoapocalypse:chests/stonebrooklegendary",
+   "structory:harvest/manor2/treasure",
+   "structory:harvest/old_manor/treasure",
+   "structory:outcast/bandit/desert",
+   "structory:outcast/bandit/desert_copper",
+   "structory:outcast/generic/bandit",
+   "structory:ruin/taiga/illager_high",
+   "structory:ruin/taiga/illager_treasure"
+  ],
+  "delegacia": [
+   "nolandoapocalypse:chests/prison_common",
+   "nolandoapocalypse:chests/prison_uncommon",
+   "nolandoapocalypse:chests/stonebrookgunstore"
+  ],
+  "hospital": [
+   "nolandoapocalypse:chests/stonebrookhospital"
+  ],
+  "porao": [
+   "structory:extra/copper",
+   "structory:mood/cave",
+   "structory:mood/miner",
+   "structory:outcast/generic/miner",
+   "structory:outcast/mine/loot"
+  ]
+ },
+ "por_matar": {
+  "clases": {
+   "1": [
+    [
+     1,
+     0.05
+    ]
+   ],
+   "2": [
+    [
+     1,
+     0.25
+    ],
+    [
+     2,
+     0.12
+    ]
+   ],
+   "3": [
+    [
+     2,
+     0.35
+    ],
+    [
+     3,
+     0.2
+    ]
+   ],
+   "4": [
+    [
+     3,
+     0.6
+    ],
+    [
+     4,
+     0.35
+    ]
+   ]
+  },
+  "materiales": {
+   "1": [
+    [
+     "minecraft:iron_ingot",
+     2,
+     4,
+     3
+    ],
+    [
+     "create:brass_sheet",
+     1,
+     2,
+     3
+    ],
+    [
+     "create:andesite_alloy",
+     1,
+     3,
+     3
+    ],
+    [
+     "minecraft:copper_ingot",
+     2,
+     5,
+     2
+    ],
+    [
+     "minecraft:gunpowder",
+     2,
+     4,
+     2
+    ]
+   ],
+   "2": [
+    [
+     "tfmg:steel_ingot",
+     1,
+     3,
+     4
+    ],
+    [
+     "tfmg:steel_mechanism",
+     1,
+     1,
+     3
+    ],
+    [
+     "create:precision_mechanism",
+     1,
+     1,
+     2
+    ],
+    [
+     "create:brass_sheet",
+     2,
+     3,
+     1
+    ]
+   ],
+   "3": [
+    [
+     "tfmg:heavy_plate",
+     1,
+     3,
+     3
+    ],
+    [
+     "immersiveengineering:component_steel",
+     1,
+     2,
+     3
+    ],
+    [
+     "immersiveengineering:component_electronic",
+     1,
+     1,
+     2
+    ],
+    [
+     "immersiveengineering:gunpart_barrel",
+     1,
+     1,
+     2
+    ],
+    [
+     "tfmg:steel_mechanism",
+     1,
+     2,
+     1
+    ]
+   ],
+   "4": [
+    [
+     "mekanism:alloy_reinforced",
+     1,
+     2,
+     3
+    ],
+    [
+     "mekanism:alloy_infused",
+     1,
+     2,
+     2
+    ],
+    [
+     "mekanism:advanced_control_circuit",
+     1,
+     1,
+     2
+    ],
+    [
+     "immersiveengineering:component_electronic_adv",
+     1,
+     1,
+     2
+    ],
+    [
+     "kubejs:nucleo_mutante",
+     1,
+     1,
+     2
+    ]
+   ]
+  },
+  "dia_maximo": 140,
+  "extra_por_dia": 0.5
+ }
+}

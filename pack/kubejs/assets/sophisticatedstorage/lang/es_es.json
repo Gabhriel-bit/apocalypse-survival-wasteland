@@ -1,0 +1,12 @@
+{
+ "block.sophisticatedstorage.copper_tank": "Tanque de cobre",
+ "block.sophisticatedstorage.diamond_tank": "Tanque de diamante",
+ "block.sophisticatedstorage.gold_tank": "Tanque de oro",
+ "block.sophisticatedstorage.iron_tank": "Tanque de hierro",
+ "block.sophisticatedstorage.netherite_tank": "Tanque de netherita",
+ "block.sophisticatedstorage.tank": "Tanque",
+ "wood_name.sophisticatedstorage.crimson": "bordó",
+ "wood_name.sophisticatedstorage.warped": "verde",
+ "item.sophisticatedstorage.storage_tool": "Llave de boca",
+ "item.sophisticatedstorage.paintbrush": "Brocha de pared"
+}

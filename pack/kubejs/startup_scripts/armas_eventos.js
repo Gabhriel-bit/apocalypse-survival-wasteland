@@ -8,8 +8,8 @@ StartupEvents.registry('item', event => {
     .displayName('Mutant Core')
     .rarity('rare')
     .glow(true)
-    .tooltip('§7Mutant tissue, still pulsing.')
-    .tooltip('§8Material for tier 4 guns and scopes.')
+    .tooltip(Text.translate('apocalypse.objetos.mutant_tissue_still_pulsing'))
+    .tooltip(Text.translate('apocalypse.objetos.material_for_tier_4_guns_and'))
 })
 
 // ---------- Eventos de acerto das armas TaCZ ----------
@@ -32,12 +32,18 @@ function projectileDamage() {
   return projectileDamageAttr
 }
 
+// linha do objeto em JSON; a poção usa o nome do próprio jogo, com "II" na forte e "+" na longa
+global.apocRevestida = (potionId, shots) => {
+  var p = String(potionId).split(':'), nome = p[p.length - 1], base = nome.replace(/^(strong|long)_/, ''), fim = nome.indexOf('strong_') == 0 ? ' II' : nome.indexOf('long_') == 0 ? ' +' : ''
+  return JSON.stringify({ translate: shots == 1 ? 'apocalypse.objetos.coated_round' : 'apocalypse.objetos.coated_rounds', color: 'dark_purple', italic: false,
+    with: [{ translate: 'item.minecraft.potion.effect.' + base, fallback: base.replace(/_/g, ' '), extra: fim == '' ? [''] : [fim] }, String(shots)] })
+}
+
 function coatingLore(stack, potionId, shots) {
   const display = stack.getOrCreateTagElement('display')
   const lore = new ListTag()
   if (shots > 0) {
-    const name = String(potionId).replace('minecraft:', '').replace(/_/g, ' ')
-    lore.add(StringTag.valueOf(JSON.stringify({ text: 'Coated: ' + name + ' (' + shots + (shots == 1 ? ' round)' : ' rounds)'), color: 'dark_purple', italic: false })))
+    lore.add(StringTag.valueOf(global.apocRevestida(potionId, shots)))
     display.put('Lore', lore)
   } else {
     display.remove('Lore')
@@ -53,6 +59,7 @@ ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Pre', e
     if (!event.getLogicalSide().isServer()) return
     var attacker = event.getAttacker()
     if (attacker == null || !attacker.isLiving()) return
+    if (global.clsBala) global.clsBala(event, attacker)   // antes da multiplicação daqui de baixo
     var attr = projectileDamage()
     if (attr == null) return
     var inst = attacker.getAttribute(attr)

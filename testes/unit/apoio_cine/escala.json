@@ -1,0 +1,31 @@
+{
+ "nota": "Medidas en cm. real = [mayor, medio, menor]; se comparan ordenadas. menos de 30 cm: hasta 1,3 veces; desde 30: 10 %. motivo = excepcion escrita, con su limite.",
+ "fuentes": {
+  "vaso": "Solo 412WN: 3 1/2 x 4 2/5 pulgadas, https://www.webstaurantstore.com/dart-solo-412wn-2050-12-oz-white-poly-paper-hot-cup-case/760412W.html",
+  "reloj": "Reloj de bolsillo talle 16, caja de 49 a 50 mm, https://kenrockwell.com/watches/pocket-watch-sizes.htm",
+  "martillo": "Martillo de herrero Stanley 56-003 de 2 lb: 14 pulgadas de largo, cabeza de 5 1/8 x 1 25/64, https://stanleytools.ca/product/56-003/stanley-fatmax-2-lb-anti-vibe-blacksmith-hammer",
+  "bolsa20": "Bolsa de papel de 20 lb: 8 1/4 x 5 1/4 x 16 1/8 pulgadas, https://www.packagingsource.com/bag-size-guide",
+  "bolsa6": "Bolsa de papel 1/6 barrel: 11 x 6 x 17 pulgadas, https://www.packagingsource.com/bag-size-guide",
+  "metro": "Metro plegable Lufkin X46, 5/8 de pulgada de ancho, https://www.homedepot.com/p/Crescent-Lufkin-6-ft-Folding-Rule-X46SL/100146765 (largo del tramo: 20 cm, estimado; la ficha no lo da)",
+  "lapiz": "Lapiz de carpintero Markal: 7 x 5/8 x 3/8 pulgadas, https://m.ferguson.com/product/markal-hard-lead-carpenter-pencil-in-black-l96927/_/R-328310",
+  "cantimplora": "Cantimplora de 1 cuarto: 5,25 x 8,25 pulgadas, https://www.rothco.com/search/item/605 (fondo: 8 cm, estimado)",
+  "etiqueta": "Etiqueta de envio No. 8: 6 1/4 x 3 1/8 pulgadas, https://www.smartsign.com/manila-tags",
+  "llave": "Llave de 12 pulgadas (30,5 cm de largo nominal; ancho de boca 7, estimado)",
+  "mano": "Estimado por comparacion, sin ficha"
+ },
+ "objetos": [
+  {"de": "marksman", "n": 1, "que": "vaso de cafe", "real": [11.2, 8.9, 8.9], "fuente": "vaso"},
+  {"de": "medic", "n": 0, "que": "reloj prendido", "real": [8, 5, 1.5], "fuente": "reloj"},
+  {"de": "miner", "n": 0, "que": "martillo", "real": [35.6, 13, 3.5], "fuente": "martillo"},
+  {"de": "ex_con", "n": 0, "que": "bolsa de pertenencias, doblada", "real": [30, 21, 13.3], "fuente": "bolsa20"},
+  {"de": "carpenter", "n": 0, "que": "tramo del metro", "real": [20, 1.6, 0.4], "fuente": "metro"},
+  {"de": "carpenter", "n": 4, "que": "lapiz", "real": [17.8, 1.6, 1.0], "fuente": "lapiz"},
+  {"de": "electrician", "n": 0, "que": "rollo de cable", "real": [23, 23, 6], "fuente": "mano"},
+  {"de": "diner_cook", "n": 0, "que": "sandwich con papel", "real": [13, 11, 6], "fuente": "mano"},
+  {"de": "diner_cook", "n": 1, "que": "papel", "real": [15, 15, 0.6], "fuente": "mano"},
+  {"de": "diner_cook", "n": 2, "que": "bolsa de comida, doblada", "real": [28, 25, 15.2], "fuente": "bolsa6"},
+  {"de": "june", "n": 0, "que": "cantimplora", "real": [21, 13.3, 8], "fuente": "cantimplora"},
+  {"de": "june", "n": 1, "que": "llave", "real": [30.5, 7, 2.5], "fuente": "llave"},
+  {"de": "abrigo", "n": 0, "que": "etiqueta", "real": [15.9, 7.9, 0.6], "fuente": "etiqueta"}
+ ]
+}

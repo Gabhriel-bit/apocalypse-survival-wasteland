@@ -37,15 +37,17 @@ const $TVec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 const $TLiving = Java.loadClass('net.minecraft.world.entity.LivingEntity')
 const $TAttributes = Java.loadClass('net.minecraft.world.entity.ai.attributes.Attributes')
 const $TIMachine = Java.loadClass('com.lowdragmc.mbd2.api.machine.IMachine')
-const $TParticles = Java.loadClass('net.minecraft.core.particles.ParticleTypes')
 const $TCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const $TItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 const $TBlock = Java.loadClass('net.minecraft.world.level.block.Block')
+const $TDurab = Platform.isLoaded('gundb') ? Java.loadClass('mod.cdv.gdb.DataLookup') : null
 const $TFTB = (() => { try { return Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI') } catch (e) { return null } })()
 
 // Estado de execução por torre (não persistido): atiradores falsos, alvos, recarga, ângulos.
 const TMS_RT = {}
 const TMS_ERROS = {}
+const TMS_PARADO = new $TVec3(0, 0, 0)
+const TMS_QUEM = {}      // uuid do atirador falso -> a face dele
 
 function tmsLog(chave, msg) {
   if (TMS_ERROS[chave]) return
@@ -72,7 +74,7 @@ function tmsRt(m) {
       rt.faces[i] = { estado: TMS_E.SEM_ARMA, alvo: null, yaw: TMS.FACES[i].yaw, pitch: 0, recargaAte: 0,
         prontoEm: 0, ultimoTiro: -100, boltAte: 0, seguraAte: 0, segura: true, reserva: 0, info: null, fp: null,
         mods: null, sujo: false, obstruida: false, resultado: '', bloqueado: 0, destravaAte: 0, esperaAte: 0,
-        danoVisto: -1 }
+        danoVisto: -1, parada: false, pula: 0 }
     }
     TMS_RT[k] = rt
   }
@@ -150,11 +152,12 @@ function tmsFake(m, rt, i) {
   if (f.fp && f.fp.getLevel() == lvl) return f.fp
   var p = m.getPos()
   var dim = String(lvl.getDimension())
-  var h = 0
-  for (var k = 0; k < dim.length; k++) h = (h * 31 + dim.charCodeAt(k)) & 0x3fff
+  var h = 0   // fica 0 na superfície: é a identidade que as torres já postas sempre tiveram
+  if (dim != 'minecraft:overworld') for (var k = 0; k < dim.length; k++) h = (h * 31 + dim.codePointAt(k)) & 0x3fff
   var uuid = $TUUID.fromString(tmsHex(p.getX(), 8) + '-' + tmsHex(p.getY(), 4) + '-4' + tmsHex(i, 3) + '-' +
     tmsHex(0x8000 | h, 4) + '-7e44' + tmsHex(p.getZ(), 8))
   f.fp = $TFakeFactory.get(lvl, new $TGameProfile(uuid, TMS.FAKE_NOME))
+  TMS_QUEM[String(uuid)] = { f: f, i: i, x: p.getX(), y: p.getY(), z: p.getZ() }
   return f.fp
 }
 
@@ -202,6 +205,7 @@ function tmsEquipa(m, rt, i, gun) {
   f.recargaAte = 0
   f.destravaAte = 0
   f.esperaAte = 0
+  f.parada = false
   f.alvo = null
   f.danoVisto = gun.getDamageValue()
   tmsDesgaste(gun, 0)   // limita o desgaste guardado ao dano atual (reparo feito fora da torre)
@@ -218,6 +222,23 @@ function tmsDesgaste(gun, soma) {
   if (novo == 0) tag.remove(TMS.DESGASTE)
   else gun.getOrCreateTag().putInt(TMS.DESGASTE, novo)
   return novo
+}
+
+// Arma gasta: o tacz-durability cancela a bala com o dano igual ao máximo da arma, tenha ou não munição (a menos que os dados
+// dela digam FireOnZero, que ele guarda em preventFiring). Ele só cancela depois de o TaCZ responder SUCCESS, então a torre faz a mesma conta
+function tmsGasta(gun) {
+  if (!$TDurab || gun.getMaxDamage() <= 0 || gun.getDamageValue() != gun.getMaxDamage()) return false
+  var d = $TDurab.getModifiers(gun)
+  return d != null && !d.preventFiring()
+}
+
+// A face com a arma gasta para. Com Auto Repair ela só volta depois de REPARO.volta pontos, ou quando não há mais o que
+// reparar ou falta FE para isso: voltar a cada ponto seria um tiro e outra quebra, 4 vezes por segundo
+function tmsParada(rt, f, gun) {
+  f.conserta = rt.upg.reparo && rt.reparo != 3 && tmsDesgaste(gun, 0) > 0
+  if (tmsGasta(gun)) f.parada = true
+  else if (!f.conserta || gun.getDamageValue() <= gun.getMaxDamage() - TMS.REPARO.volta) f.parada = false
+  return f.parada
 }
 
 function tmsAcompanhaDesgaste(f, gun) {
@@ -272,7 +293,6 @@ function tmsArmaInfo(gun) {
     recarga: Math.max(10, Math.ceil(gd.getReloadData().getFeed().getEmptyTime() * 20)),
     ferrolho: Math.max(1, Math.ceil(gd.getBoltActionTime() * 20)),
     saque: Math.ceil(gd.getDrawTime() * 20),
-    rpm: ig.getRPM(gun),
     explosiva: ex != null && ex.isExplode(),
     invAmmo: ig.useInventoryAmmo(gun) || ig.useDummyAmmo(gun)
   }
@@ -543,9 +563,39 @@ function tmsAngulos(origem, ponto) {
   return [yaw, pitch]
 }
 
-function tmsNoSetor(i, ang) {
-  var rel = tmsWrap(ang[0] - TMS.FACES[i].yaw)
-  return Math.abs(rel) <= TMS.ARCO && ang[1] >= TMS.PITCH_MIN && ang[1] <= TMS.PITCH_MAX
+// Arma muito inclinada: mais de 60° para cima (só para alvo perto da torre, TORRE.PERTO) ou de 35° para baixo.
+// folga: graus a menos que já contam
+function tmsInclinado(pitch, folga) {
+  return pitch < TMS.PITCH_MIN + (folga || 0) || pitch > TMS.BAIXO - (folga || 0)
+}
+
+// Distância na horizontal e lado do alvo, medidos do centro da torre
+function tmsDoCentro(m, e) {
+  var p = m.getPos()
+  var dx = e.getX() - p.getX() - 0.5
+  var dz = e.getZ() - p.getZ() - 0.5
+  return { d: Math.sqrt(dx * dx + dz * dz), yaw: -Math.atan2(dx, dz) * 180 / TORRE_PI }
+}
+
+// centro: o que tmsDoCentro devolve; sem ele a regra de perto não vale. preso: o alvo já travado tem a folga
+function tmsNoSetor(i, ang, centro, preso) {
+  var face = TMS.FACES[i].yaw
+  if (ang[1] >= TMS.PITCH_MIN && Math.abs(tmsWrap(ang[0] - face)) <= TMS.ARCO) return true      // para baixo não há limite
+  var P = TMS.PERTO
+  var folga = (preso ? P.FOLGA : 0) + 1e-6      // exatamente 5 (e 1) conta como dentro
+  if (!centro || centro.d > P.RAIO + folga || !tmsInclinado(ang[1], preso ? P.GRAUS : 0)) return false
+  // o lado é medido do centro, não do pivô: assim as 4 faces juntas dão a volta toda, mesmo colado na torre
+  return centro.d <= P.TOPO + folga || Math.abs(tmsWrap(centro.yaw - face)) <= TMS.ARCO
+}
+
+// Para onde girar: [yaw, pitch]. Com o alvo quase na vertical da arma ela aponta reto e fica no giro em que está
+function tmsMira(f, piv, ponto) {
+  var ang = tmsAngulos(piv, ponto)
+  if (!tmsInclinado(ang[1])) return ang
+  var dx = tmsV(ponto, 'x') - tmsV(piv, 'x')
+  var dz = tmsV(ponto, 'z') - tmsV(piv, 'z')
+  if (dx * dx + dz * dz >= TMS.PERTO.PRUMO * TMS.PERTO.PRUMO) return ang
+  return [f.yaw, ang[1] < 0 ? TMS.PERTO.PITCH_MIN : TMS.PITCH_MAX]
 }
 
 // Face obstruída: qualquer bloco com colisão encostado naquela lateral (inclusive cabo)
@@ -557,15 +607,30 @@ function tmsObstruida(m, i) {
   return !bs.isAir() && !bs.getCollisionShape(lvl, bp).isEmpty()
 }
 
-// Linha de visão sem blocos (vidro e folhas bloqueiam)
+// Linha de visão sem blocos (vidro e folhas bloqueiam). Inclinado conta só o peito, que é onde a bala vai: a borda da
+// própria torre pode deixar ver os olhos e tapar o tiro
 function tmsVisivel(m, fp, de, e) {
   var lvl = m.getLevel()
-  var pts = [tmsPontoAlvo(e), e.getEyePosition()]
+  var pts = [tmsPontoAlvo(e)]
+  if (!tmsInclinado(tmsAngulos(de, pts[0])[1])) pts.push(e.getEyePosition())
   for (var k = 0; k < pts.length; k++) {
     var r = lvl.clip(new $TClip(de, pts[k], $TClipBlock.COLLIDER, $TClipFluid.NONE, fp))
     if (r.getType() == $THitType.MISS) return true
   }
   return false
+}
+
+// Alvo colado na torre: a boca do cano fica dentro dele, e a bala que nasce dentro de um corpo não o acerta nunca. Ela sai então
+// da beira de cima do bloco, se dali até o peito não houver nada. null: sai da boca do cano, como sempre
+function tmsSaida(m, i, fp, piv, boca, e) {
+  var caixa = e.getBoundingBox()
+  if (!caixa.contains(piv) && !caixa.clip(piv, boca).isPresent()) return null
+  var p = m.getPos()
+  var fc = TMS.FACES[i]
+  var topo = new $TVec3(p.getX() + 0.5 + fc.dx * 0.49, p.getY() + 1.02, p.getZ() + 0.5 + fc.dz * 0.49)
+  if (caixa.contains(topo)) return null
+  var r = m.getLevel().clip(new $TClip(topo, tmsPontoAlvo(e), $TClipBlock.COLLIDER, $TClipFluid.NONE, fp))
+  return r.getType() == $THitType.MISS ? topo : null
 }
 
 // Ninguém protegido (jogador, pet, passivo, aldeão) na linha de fogo até o alvo
@@ -606,7 +671,7 @@ function tmsAlvoOk(m, rt, i, fp, e, cfg) {
   if (!e || !e.isAlive() || e.isRemoved() || !global.torreAlvoValido(e, cfg.filtro)) return false
   var piv = tmsPivo(m, i)
   if (e.distanceToSqr(piv) > (rt.alcance + 1) * (rt.alcance + 1)) return false
-  if (!tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(e)))) return false
+  if (!tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(e)), tmsDoCentro(m, e), true)) return false
   return tmsVisivel(m, fp, piv, e)
 }
 
@@ -617,13 +682,17 @@ function tmsEscolhe(m, rt, i, fp, cfg) {
   var prio = rt.upg && rt.upg.ia ? cfg.prio : 0
   var setor = []
   rt.alvos.forEach(c => {
-    if (tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(c.e)))) setor.push({ e: c.e, nota: tmsNota(c.e, prio, c.d2) })
+    if (tmsNoSetor(i, tmsAngulos(piv, tmsPontoAlvo(c.e)), tmsDoCentro(m, c.e), false)) setor.push({ e: c.e, nota: tmsNota(c.e, prio, c.d2) })
   })
   setor.sort((a, b) => b.nota - a.nota)
-  for (var k = 0; k < setor.length && k < TMS.RAYCASTS; k++) {
+  // nenhum dos primeiros serve (uma horda escondida embaixo do teto em que a torre está): a varredura seguinte olha os outros
+  var pula = f.pula < setor.length ? f.pula : 0
+  f.pula = 0
+  for (var k = pula; k < setor.length && k < pula + TMS.RAYCASTS; k++) {
     // visível e sem ninguém protegido no caminho (senão a torre travaria mirando num zumbi atrás de um aldeão)
     if (tmsVisivel(m, fp, piv, setor[k].e) && tmsLinhaSegura(m, fp, piv, setor[k].e)) return setor[k].e
   }
+  f.pula = pula + TMS.RAYCASTS
   return null
 }
 
@@ -632,6 +701,12 @@ function tmsGira(atual, alvo, max) {
   var d = tmsWrap(alvo - atual)
   if (Math.abs(d) <= max) return alvo
   return atual + (d > 0 ? max : -max)
+}
+
+// Sem alvo a arma volta devagar para a frente da face
+function tmsRepousa(f, i) {
+  f.yaw = tmsGira(f.yaw, TMS.FACES[i].yaw, TMS.GIRO / 3)
+  f.pitch = tmsGira(f.pitch, 0, TMS.GIRO / 3)
 }
 
 function tmsFace(m, rt, i, t, varre, cfg, energia) {
@@ -655,6 +730,15 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   tmsAcompanhaDesgaste(f, gun)
   tmsEsfria(ig, gun)
   if (varre) f.reserva = tmsContaBalas(m, gun)
+  // gasta vem antes de recarregar, destravar e mirar: nada disso adianta, e a recarga gastaria munição
+  if (tmsParada(rt, f, gun)) {
+    f.alvo = null
+    f.recargaAte = 0
+    f.destravaAte = 0
+    tmsRepousa(f, i)
+    f.estado = f.conserta ? TMS_E.REPARANDO : TMS_E.QUEBRADA
+    return
+  }
   // recarga (o carregador e o tempo de recarga da própria arma)
   if (f.recargaAte > 0) {
     if (t < f.recargaAte) { f.estado = TMS_E.RECARREGANDO; return }
@@ -691,8 +775,7 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   if (f.alvo && !f.alvo.isAlive()) f.alvo = null
   var piv = tmsPivo(m, i)
   if (!f.alvo) {
-    f.yaw = tmsGira(f.yaw, TMS.FACES[i].yaw, TMS.GIRO / 3)
-    f.pitch = tmsGira(f.pitch, 0, TMS.GIRO / 3)
+    tmsRepousa(f, i)
     // recarga tática: sem alvo e com o carregador incompleto, completa (a próxima onda começa de pente cheio)
     if (mag < info.cap && f.reserva > 0 && t >= f.prontoEm) {
       f.recargaAte = t + info.recarga
@@ -703,11 +786,13 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     return
   }
   rt.combate = true
-  var ang = tmsAngulos(piv, tmsPontoAlvo(f.alvo))
+  var ang = tmsMira(f, piv, tmsPontoAlvo(f.alvo))
   f.yaw = tmsGira(f.yaw, ang[0], TMS.GIRO)
   f.pitch = tmsGira(f.pitch, ang[1], TMS.GIRO)
   var atirando = t - f.ultimoTiro < 10
-  if (Math.abs(tmsWrap(f.yaw - ang[0])) > TMS.ALINHADO || Math.abs(f.pitch - ang[1]) > TMS.ALINHADO) {
+  // com mais de 60° de inclinação o mesmo giro desvia cada vez menos o tiro: a tolerância do giro cresce junto
+  var desvio = Math.abs(tmsWrap(f.yaw - ang[0])) * Math.min(1, 2 * Math.cos(ang[1] * TORRE_PI / 180))
+  if (desvio > TMS.ALINHADO || Math.abs(f.pitch - ang[1]) > TMS.ALINHADO) {
     f.estado = atirando ? TMS_E.ATIRANDO : TMS_E.MIRANDO
     return
   }
@@ -721,7 +806,7 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
     return
   }
   f.bloqueado = 0
-  // disparo recusado há pouco (arma quebrada, evento cancelado): tenta de novo a cada segundo
+  // disparo recusado há pouco (evento cancelado por outro mod): tenta de novo a cada segundo
   if (t < f.esperaAte) return
   // ferrolho manual: a torre arma a próxima bala depois do tempo de ferrolho da arma
   if (info.bolt == 'MANUAL_ACTION' && !ig.hasBulletInBarrel(gun)) {
@@ -733,10 +818,16 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   // posiciona o atirador na boca do cano (a bala nasce na altura dos olhos - 0,1) e dispara
   var dir = tmsDir(f.yaw, f.pitch)
   var boca = piv.add(dir.scale(TMS.CANO))
+  var topo = tmsSaida(m, i, fp, piv, boca, f.alvo)
+  var sai = topo || boca
+  var rumo = topo ? tmsAngulos(topo, tmsPontoAlvo(f.alvo)) : [f.yaw, f.pitch]
   // o Rhino não acha setYRot/setXRot nem o moveTo de 5 argumentos; setRotation (KubeJS) chama o moveTo em Java
-  fp.setPos(tmsV(boca, 'x'), tmsV(boca, 'y') - fp.getEyeHeight() + 0.1, tmsV(boca, 'z'))
-  fp.setRotation(f.yaw, f.pitch)
-  fp.setYHeadRot(f.yaw)
+  fp.setPos(tmsV(sai, 'x'), tmsV(sai, 'y') - fp.getEyeHeight() + 0.1, tmsV(sai, 'z'))
+  fp.setRotation(rumo[0], rumo[1])
+  fp.setYHeadRot(rumo[0])
+  // a bala herda a velocidade de quem atira. O infectado de elite com Knocking empurra quem o fere, e o atirador falso não tem tick
+  // que gaste o empurrão: a face erraria todos os tiros até o servidor fechar. O coice de algumas armas soma do mesmo jeito
+  fp.setDeltaMovement(TMS_PARADO)
   fp.setOnGround(true)
   var op = $TOperator.fromLivingEntity(fp)
   var r = String(op.shoot(null, null))
@@ -745,13 +836,9 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   if (r == 'SUCCESS') {
     energia.extractEnergy(TMS.FE.tiro, false)
     f.ultimoTiro = t
-    f.tiros = (f.tiros || 0) + 1   // diagnóstico
     f.sujo = true
     if (info.bolt == 'MANUAL_ACTION') f.boltAte = t + info.ferrolho
     f.estado = TMS_E.ATIRANDO
-    var lvl = m.getLevel()
-    lvl.sendParticles($TParticles.SMOKE, tmsV(boca, "x"), tmsV(boca, "y"), tmsV(boca, "z"), 2, 0.03, 0.03, 0.03, 0.01)
-    lvl.sendParticles($TParticles.FLAME, tmsV(boca, "x") + tmsV(dir, "x") * 0.1, tmsV(boca, "y") + tmsV(dir, "y") * 0.1, tmsV(boca, "z") + tmsV(dir, "z") * 0.1, 1, 0, 0, 0, 0)
   } else if (r == 'COOL_DOWN' || r == 'IS_BOLTING') {
     f.estado = TMS_E.ATIRANDO
   } else if (r == 'IS_DRAWING') {
@@ -761,14 +848,10 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   } else if (r == 'OVERHEATED') {
     f.estado = TMS_E.ATIRANDO       // não deveria acontecer (tmsEsfria): tenta no próximo tick
   } else if (r == 'FORGE_EVENT_CANCEL') {
-    // tacz-durability: emperrou (destrava no próximo tick) ou quebrou (o Auto Repair conserta o desgaste da torre)
     var tg2 = gun.getNbt()
     if (tg2 && tg2.getBoolean('Jammed')) {
       f.destravaAte = t + Math.max(20, Math.round(info.recarga / 2))
       f.estado = TMS_E.DESTRAVANDO
-    } else if (gun.getMaxDamage() > 0 && gun.getDamageValue() >= gun.getMaxDamage()) {
-      f.estado = rt.upg && rt.upg.reparo && tmsDesgaste(gun, 0) > 0 && rt.reparo != 3 ? TMS_E.REPARANDO : TMS_E.QUEBRADA
-      f.esperaAte = t + 20
     } else {
       f.estado = TMS_E.TRAVADA
       f.esperaAte = t + 20
@@ -781,6 +864,23 @@ function tmsFace(m, rt, i, t, varre, cfg, energia) {
   }
 }
 
+// A bala saiu de verdade (o SUCCESS do TaCZ não garante isso; numa rajada é uma vez por bala). Som, recuo e clarão são do
+// cliente: avisa quem está a até 48 blocos, o alcance do som do tiro
+TimelessGunEvents.gunFirePost(event => {
+  var q = TMS_QUEM[String(event.getShooter().getUuid())]
+  if (!q) return
+  q.f.tiros = (q.f.tiros || 0) + 1   // diagnóstico
+  tmsAvisaTiro(event.getShooter().getLevel(), q.x, q.y, q.z, q.i)
+})
+
+function tmsAvisaTiro(lvl, x, y, z, i) {
+  lvl.getServer().players.forEach(j => {
+    if (j.getLevel() != lvl) return
+    var dx = j.getX() - x, dy = j.getY() - y, dz = j.getZ() - z
+    if (dx * dx + dy * dy + dz * dz <= 2304) j.sendData(TMS.CANAL_TIRO, { x: NBT.i(x), y: NBT.i(y), z: NBT.i(z), f: NBT.i(i) })
+  })
+}
+
 // Superaquecimento: montada na torre a arma não acumula calor nem trava por ele (fora da torre volta ao normal,
 // o calor e a trava ficam na própria pilha da arma)
 function tmsEsfria(ig, gun) {
@@ -790,11 +890,11 @@ function tmsEsfria(ig, gun) {
 }
 
 function tmsPublica(m, rt) {
-  // só o que o cliente precisa para desenhar: ligada, estado e alvo de cada face, cadência
+  // só o que o cliente precisa para desenhar: ligada, estado e alvo de cada face
   var sig = String(rt.ativa)
   for (var i = 0; i < 4; i++) {
     var f = rt.faces[i]
-    sig += '|' + f.estado + ':' + (f.alvo ? f.alvo.getId() : -1) + ':' + (f.info ? f.info.rpm : 0)
+    sig += '|' + f.estado + ':' + (f.alvo ? f.alvo.getId() : -1)
   }
   if (sig == rt.pub) return
   rt.pub = sig
@@ -805,7 +905,6 @@ function tmsPublica(m, rt) {
     var fk = rt.faces[k]
     st.putInt('s' + k, fk.estado)
     st.putInt('t' + k, fk.alvo ? fk.alvo.getId() : -1)
-    st.putInt('r' + k, fk.info ? fk.info.rpm : 0)
   }
   cd.put('st', st)
   m.setCustomData(cd)
@@ -912,7 +1011,7 @@ MBDMachineEvents.onRemoved(TMS.ID, e => {
   var m = e.getEvent().machine
   var k = tmsChave(m)
   var rt = TMS_RT[k]
-  if (rt) rt.faces.forEach(f => tmsSolta(f))
+  if (rt) rt.faces.forEach(f => { if (f.fp) delete TMS_QUEM[String(f.fp.getUuid())]; tmsSolta(f) })
   delete TMS_RT[k]
 })
 
@@ -920,14 +1019,14 @@ MBDMachineEvents.onOpenUI(TMS.ID, e => {
   var ev = e.getEvent()
   if (tmsPode(ev.machine, ev.player)) return
   ev.setCanceled(true)
-  ev.player.tell(Text.of('§cThis tower belongs to ' + tmsDonoNome(ev.machine) + ' (only the owner and their team can open it).'))
+  ev.player.tell(Text.of(Text.translate('apocalypse.torre.this_tower_belongs_to_only_the', global.TR(tmsDonoNome(ev.machine)))))
 })
 
 BlockEvents.broken(TMS.ID, e => {
   var opt = $TIMachine.ofMachine(e.level, e.block.pos)
   if (!opt.isPresent()) return
   if (tmsPode(opt.get(), e.player)) return
-  e.player.tell(Text.of('§cThis tower belongs to ' + tmsDonoNome(opt.get()) + ' (only the owner and their team can break it).'))
+  e.player.tell(Text.of(Text.translate('apocalypse.torre.this_tower_belongs_to_only_the_2', global.TR(tmsDonoNome(opt.get())))))
   e.cancel()
 })
 
@@ -977,7 +1076,7 @@ global.torreTexto = function (m, chave) {
     if (!d) return ''
     if (d.tipo == 'ia') return '§dOn'
     if (d.tipo == 'alcance') return '§b' + (TMS.ALCANCE_BASE + d.alcance) + ' m'
-    if (d.tipo == 'eficiencia') return '§a-' + Math.round(d.economia * 100) + '%%'
+    if (d.tipo == 'eficiencia') return '§a-' + Math.round(d.economia * 100) + '%'
     if (d.tipo == 'reparo') return rt.reparo == 2 ? '§6Fixing' : rt.reparo == 3 ? '§cNo FE' : '§7Idle'
     return ''
   }
@@ -994,9 +1093,8 @@ global.torreTexto = function (m, chave) {
   }
   if (chave == 'energia') {
     var en = m.getTraitByName('energy').storage
-    // %% porque o LDLib passa o texto do LabelWidget por String.format ("Format error" com um % sozinho)
     return '§e⚡ §f' + tmsK(en.getEnergyStored()) + '§7/' + tmsK(en.getMaxEnergyStored()) + ' FE §8· §7-' + tmsNum(rt.feT) + ' FE/t' +
-      (rt.upg && rt.upg.economia > 0 ? ' §8· saves ' + Math.round(rt.upg.economia * 100) + '%%' : '')
+      (rt.upg && rt.upg.economia > 0 ? ' §8· saves ' + Math.round(rt.upg.economia * 100) + '%' : '')
   }
   var fi = Number(chave.charAt(1))
   var fc = rt.faces[fi]
@@ -1087,7 +1185,7 @@ ServerEvents.commandRegistry(event => {
         var src = ctx.source
         var pos = Arguments.BLOCK_POS.getResult(ctx, 'pos')
         var opt = $TIMachine.ofMachine(src.level, pos)
-        if (!opt.isPresent()) { src.sendFailure(Text.of('no tower at ' + pos)); return 0 }
+        if (!opt.isPresent()) { src.sendFailure(Text.of(Text.translate('apocalypse.torre.no_tower_at', global.TR(pos)))); return 0 }
         var m = opt.get()
         var rt = tmsRt(m)
         var cfg = tmsCfg(m)

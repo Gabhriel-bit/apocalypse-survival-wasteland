@@ -349,6 +349,10 @@ Recolored from MIT-licensed projects. The modified files keep the license of the
 - SecurityCraft: MIT, Copyright (c) The SecurityCraft development team
 - Lootr: MIT, Copyright (c) noobanidus and the Lootr contributors
 
+Adapted data files from MIT-licensed projects, in kubejs/data (Lost Cities city styles and world style):
+- The Lost Cities: MIT, Copyright (c) McJty
+- Lost Cities Modern Tweaks: MIT, Copyright (c) 2024 Mianzhi Wang (morriswmz)
+
 '''
 
 
@@ -376,4 +380,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    from a_mano import guarda
+    with guarda(RP):     # o que foi desenhado à mão na pasta não se perde
+        main()

@@ -1,0 +1,48 @@
+{
+  "name": "Ruido y luz",
+  "icon": "minecraft:bell",
+  "category": "patchouli:sobrevivir",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)Los zombis te oyen, te ven y huelen tu sangre. Casi siempre vienen por algo que hiciste.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué oyen",
+      "text": "Cada ruido tiene un alcance. El zombi que está dentro viene a mirar, y trae a los que tiene al lado.$(li)$(l)Las paredes lo amortiguan.$() Cierra la puerta antes de trabajar."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)La lluvia te tapa$(), y una tormenta eléctrica más todavía. Es el mejor momento para entrar a un edificio.$(li)$(l)Un silenciador$() baja un disparo de 64 bloques a 16."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué ven",
+      "text": "Te ven hasta a 16 bloques. La luz cambia eso.$(li)$(l)Una antorcha en la mano$() te delata desde mucho más lejos. Colócala o guárdala.$(li)$(l)Si te agachas a oscuras$(), casi te pierden de vista."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(4)Una base iluminada tiene dos caras: de noche aparecen más zombis en lo oscuro, pero una luz fuerte se ve desde afuera. Ilumina por dentro y tapa las ventanas.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué huelen",
+      "text": "Con menos de 50 %% de vida dejas un rastro de sangre, y lo huelen a 14 bloques. Primero cúrate y después muévete."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cómo aprovecharlo",
+      "text": "$(li)1. $(l)Agáchate.$() Haces 75 %% menos ruido, y te ven desde una distancia 40 %% menor.$(li)2. $(l)Tira algo.$() Lanza un objeto lejos de ti y van a mirar eso."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Espera.$() Si no te encuentran, dejan de buscar a los pocos segundos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Mira cuánta atención llamas$()$(br2)Amuleto de alerta: tómalo en la mano, agáchate y haz clic derecho para colgarlo del cinturón. Después mantén pulsada la N: sus barras muestran tu ruido y tu luz. Es de lo mejor que puedes fabricar al principio."
+    }
+  ]
+}

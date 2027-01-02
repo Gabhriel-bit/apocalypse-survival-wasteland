@@ -2,7 +2,7 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "laboratorio"
-	group: "F7AD94C5C7373E89"
+	group: "77AD94C5C7373E89"
 	icon: "mekanism:metallurgic_infuser"
 	id: "1FF35287231E1CF0"
 	order_index: 7
@@ -10,8 +10,8 @@
 	quests: [
 		{
 			dependencies: ["0F3C0D5E11E7DA17"]
-			description: ["The first Mekanism machine needs the Blueprint: Mekanism Machinery (not consumed)."]
-			id: "D7798A0BADF85B2E"
+			description: ["{apocalypse.quest.laboratorio.infusor.desc}"]
+			id: "57798A0BADF85B2E"
 			rewards: [
 				{ id: "3FE314859A436043", type: "xp", xp: 100 }
 			]
@@ -22,14 +22,14 @@
 				item: { Count: 1b, id: "mekanism:metallurgic_infuser" }
 				type: "item"
 			}]
-			title: "Metallurgic infuser"
+			title: "{apocalypse.quest.laboratorio.infusor.title}"
 			x: 0.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["D7798A0BADF85B2E"]
-			description: ["Osmium: the Mekanism metal."]
-			id: "F1E93FE1733EB7C0"
+			dependencies: ["57798A0BADF85B2E"]
+			description: ["{apocalypse.quest.laboratorio.osmio.desc}"]
+			id: "71E93FE1733EB7C0"
 			rewards: [
 				{ id: "3872268ED05CDA21", type: "xp", xp: 60 }
 			]
@@ -39,64 +39,64 @@
 				item: { Count: 1b, id: "mekanism:ingot_osmium" }
 				type: "item"
 			}]
-			title: "Osmium"
+			title: "{apocalypse.quest.laboratorio.osmio.title}"
 			x: 1.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["F1E93FE1733EB7C0"]
-			description: ["Doubles your ore."]
-			id: "BF52D93A9C9076BD"
+			dependencies: ["71E93FE1733EB7C0"]
+			description: ["{apocalypse.quest.laboratorio.enriquecimento.desc}"]
+			id: "3F52D93A9C9076BD"
 			rewards: [
-				{ id: "B148CD4AE1322935", type: "xp", xp: 80 }
+				{ id: "3148CD4AE1322935", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 1L
-				id: "BCD87BB2187C7AB2"
+				id: "3CD87BB2187C7AB2"
 				item: { Count: 1b, id: "mekanism:enrichment_chamber" }
 				type: "item"
 			}]
-			title: "Enrichment chamber"
+			title: "{apocalypse.quest.laboratorio.enriquecimento.title}"
 			x: 3.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["BF52D93A9C9076BD"]
-			description: ["Control circuits."]
-			id: "80F2D0C43F626888"
+			dependencies: ["3F52D93A9C9076BD"]
+			description: ["{apocalypse.quest.laboratorio.circuito.desc}"]
+			id: "00F2D0C43F626888"
 			rewards: [
-				{ id: "83F55674E9654EB7", type: "xp", xp: 60 }
+				{ id: "03F55674E9654EB7", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 4L
-				id: "EF480315AA14E4ED"
+				id: "6F480315AA14E4ED"
 				item: { Count: 1b, id: "mekanism:basic_control_circuit" }
 				type: "item"
 			}]
-			title: "Basic circuit"
+			title: "{apocalypse.quest.laboratorio.circuito.title}"
 			x: 4.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["80F2D0C43F626888"]
-			description: ["The Mekanism steel casing needs IE steel components."]
-			id: "FB6733C3D424C020"
+			dependencies: ["00F2D0C43F626888"]
+			description: ["{apocalypse.quest.laboratorio.carcaca.desc}"]
+			id: "7B6733C3D424C020"
 			rewards: [
-				{ id: "89A10978C319DF1C", type: "xp", xp: 80 }
+				{ id: "09A10978C319DF1C", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 2L
-				id: "F39C9FB7C93E19F1"
+				id: "739C9FB7C93E19F1"
 				item: { Count: 1b, id: "mekanism:steel_casing" }
 				type: "item"
 			}]
-			title: "Steel casing"
+			title: "{apocalypse.quest.laboratorio.carcaca.title}"
 			x: 6.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["FB6733C3D424C020"]
-			description: ["Infused alloy (redstone in the infuser)."]
+			dependencies: ["7B6733C3D424C020"]
+			description: ["{apocalypse.quest.laboratorio.infundida.desc}"]
 			id: "498F0DC9C409EC6D"
 			rewards: [
 				{ id: "727A1C6568927CDF", type: "xp", xp: 80 }
@@ -107,51 +107,51 @@
 				item: { Count: 1b, id: "mekanism:alloy_infused" }
 				type: "item"
 			}]
-			title: "Infused alloy"
+			title: "{apocalypse.quest.laboratorio.infundida.title}"
 			x: 7.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["498F0DC9C409EC6D"]
-			description: ["Purification chamber (3x)."]
-			id: "E3C48BA27EDEF70D"
+			description: ["{apocalypse.quest.laboratorio.purificacao.desc}"]
+			id: "63C48BA27EDEF70D"
 			rewards: [
-				{ id: "E60BFFE3235B114F", type: "xp", xp: 150 }
+				{ id: "660BFFE3235B114F", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
-				id: "C5934197868FF7E3"
+				id: "45934197868FF7E3"
 				item: { Count: 1b, id: "mekanism:purification_chamber" }
 				type: "item"
 			}]
-			title: "Triple your ore"
+			title: "{apocalypse.quest.laboratorio.purificacao.title}"
 			x: 9.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["E3C48BA27EDEF70D"]
-			description: ["Chemical injection chamber (4x)."]
-			id: "C6B0754C90860F3F"
+			dependencies: ["63C48BA27EDEF70D"]
+			description: ["{apocalypse.quest.laboratorio.injecao.desc}"]
+			id: "46B0754C90860F3F"
 			rewards: [
 				{ id: "7E79F6FA4537A6A3", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
-				id: "D729FEB90F9B6045"
+				id: "5729FEB90F9B6045"
 				item: { Count: 1b, id: "mekanism:chemical_injection_chamber" }
 				type: "item"
 			}]
-			title: "Quadruple your ore"
+			title: "{apocalypse.quest.laboratorio.injecao.title}"
 			x: 10.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["C6B0754C90860F3F"]
-			description: ["Chemical dissolution, washing and crystallizing (5x)."]
+			dependencies: ["46B0754C90860F3F"]
+			description: ["{apocalypse.quest.laboratorio.quintuplicar.desc}"]
 			id: "3A6D1EF04CBF4962"
 			rewards: [
-				{ id: "BCCC2CD40FACC3C6", type: "xp", xp: 300 }
-				{ id: "BB6DFD46FB06346E", table_id: 737384752242868572L, type: "random" }
+				{ id: "3CCC2CD40FACC3C6", type: "xp", xp: 300 }
+				{ id: "3B6DFD46FB06346E", table_id: 737384752242868572L, type: "random" }
 			]
 			tasks: [{
 				count: 1L
@@ -167,22 +167,22 @@
 			},
 			{
 				count: 1L
-				id: "CD393A19D063E6E0"
+				id: "4D393A19D063E6E0"
 				item: { Count: 1b, id: "mekanism:chemical_crystallizer" }
 				type: "item"
 			}]
-			title: "Quintuple your ore"
+			title: "{apocalypse.quest.laboratorio.quintuplicar.title}"
 			x: 12.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3A6D1EF04CBF4962"]
-			description: ["Reinforced alloy (diamond in the infuser): the base of tier 4 and of the AE2 Inscriber."]
+			description: ["{apocalypse.quest.laboratorio.reforcada.desc}"]
 			id: "7C532949340846AB"
 			rewards: [
 				{ id: "2081D3544CF1E215", type: "xp", xp: 150 }
-				{ id: "DE78C0A60D906532", item: { Count: 1b, id: "kubejs:projeto_armas_t4" }, type: "item" }
-				{ id: "D206A7AA20CDFEA3", item: { Count: 1b, id: "kubejs:projeto_rede_me" }, type: "item" }
+				{ id: "5E78C0A60D906532", item: { Count: 1b, id: "kubejs:projeto_armas_t4" }, type: "item" }
+				{ id: "5206A7AA20CDFEA3", item: { Count: 1b, id: "kubejs:projeto_rede_me" }, type: "item" }
 			]
 			tasks: [{
 				count: 8L
@@ -190,35 +190,35 @@
 				item: { Count: 1b, id: "mekanism:alloy_reinforced" }
 				type: "item"
 			}]
-			title: "Reinforced alloy"
+			title: "{apocalypse.quest.laboratorio.reforcada.title}"
 			x: 13.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7C532949340846AB"]
-			description: ["Advanced circuits (tier 4 and the ME Controller)."]
+			description: ["{apocalypse.quest.laboratorio.avancado.desc}"]
 			id: "1D2A95CD423FBDC9"
 			rewards: [
-				{ id: "DF35E554956885F7", type: "xp", xp: 120 }
+				{ id: "5F35E554956885F7", type: "xp", xp: 120 }
 			]
 			tasks: [{
 				count: 4L
-				id: "A3F84892ED712BC3"
+				id: "23F84892ED712BC3"
 				item: { Count: 1b, id: "mekanism:advanced_control_circuit" }
 				type: "item"
 			}]
-			title: "Advanced circuit"
+			title: "{apocalypse.quest.laboratorio.avancado.title}"
 			x: 15.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1D2A95CD423FBDC9"]
-			description: ["The heavy helicopter (with a chest): Dragonfly + Avionics Panel + enhanced propeller + 2 steel components + a steel plate. The panel comes from airdrops, laboratories and the military base, or repair a Damaged Avionics Panel at the crafting table with an advanced circuit + 2 IE electronic components."]
-			id: "B51407B6EC770127"
+			description: ["{apocalypse.quest.laboratorio.ranger.desc}"]
+			id: "351407B6EC770127"
 			optional: true
 			rewards: [
-				{ id: "B3F1DFB135237370", type: "xp", xp: 300 }
-				{ id: "FFEC4BE47387F250", table_id: 737384752242868572L, type: "random" }
+				{ id: "33F1DFB135237370", type: "xp", xp: 300 }
+				{ id: "7FEC4BE47387F250", table_id: 737384752242868572L, type: "random" }
 			]
 			tasks: [{
 				count: 1L
@@ -226,34 +226,34 @@
 				item: { Count: 1b, id: "kubejs:painel_avionica" }
 				type: "item"
 			}]
-			title: "Ranger"
+			title: "{apocalypse.quest.laboratorio.ranger.title}"
 			x: 16.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["B51407B6EC770127"]
-			description: ["Blueprint: Tier 4 Guns + steel plates + reinforced alloys + a steel component = 1 kit."]
-			id: "A634792C67EDCB3B"
+			dependencies: ["1D2A95CD423FBDC9"]
+			description: ["{apocalypse.quest.laboratorio.kit4.desc}"]
+			id: "2634792C67EDCB3B"
 			rewards: [
 				{ id: "47B3B82F1E3616D1", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
-				id: "F6B4CA8907C59694"
+				id: "76B4CA8907C59694"
 				item: { Count: 1b, id: "kubejs:kit_armeiro_t4" }
 				type: "item"
 			}]
-			title: "Tier 4 Gunsmith Kit"
+			title: "{apocalypse.quest.laboratorio.kit4.title}"
 			x: 18.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["A634792C67EDCB3B"]
-			description: ["Tier 4 (.338/.50 snipers, heavy machine guns, minigun, RPG): Mekanism alloys and circuits + Mutant Core + Tier 4 Gunsmith Kit. The icon is the M95."]
+			dependencies: ["2634792C67EDCB3B"]
+			description: ["{apocalypse.quest.laboratorio.arma4.desc}"]
 			id: "1CBE4305DEF1DF14"
 			rewards: [
-				{ id: "D9BE62E9DE7B364B", type: "xp", xp: 600 }
-				{ id: "87B4DB7D3DC0BA59", table_id: 737384752242868572L, type: "random" }
+				{ id: "59BE62E9DE7B364B", type: "xp", xp: 600 }
+				{ id: "07B4DB7D3DC0BA59", table_id: 737384752242868572L, type: "random" }
 				{ id: "2C907F2C7C4CA626", table_id: 816122485026931955L, type: "random" }
 			]
 			shape: "hexagon"
@@ -264,20 +264,20 @@
 				match_nbt: false
 				type: "item"
 			}]
-			title: "Tier 4 guns"
+			title: "{apocalypse.quest.laboratorio.arma4.title}"
 			x: 19.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1CBE4305DEF1DF14"]
-			description: ["Atomic alloy and an elite circuit."]
-			id: "EABDE58691280E1C"
+			description: ["{apocalypse.quest.laboratorio.atomica.desc}"]
+			id: "6ABDE58691280E1C"
 			rewards: [
 				{ id: "0004A0131A7429D9", type: "xp", xp: 300 }
 			]
 			tasks: [{
 				count: 4L
-				id: "D86FCF569225F587"
+				id: "586FCF569225F587"
 				item: { Count: 1b, id: "mekanism:alloy_atomic" }
 				type: "item"
 			},
@@ -287,14 +287,14 @@
 				item: { Count: 1b, id: "mekanism:elite_control_circuit" }
 				type: "item"
 			}]
-			title: "Atomic alloy"
+			title: "{apocalypse.quest.laboratorio.atomica.title}"
 			x: 21.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["EABDE58691280E1C", "1CBE4305DEF1DF14"]
-			description: ["An ultimate circuit and mutant cores: the laboratory is ready to research the cure."]
-			id: "D44D1215D3E97240"
+			dependencies: ["6ABDE58691280E1C", "1CBE4305DEF1DF14"]
+			description: ["{apocalypse.quest.laboratorio.final.desc}"]
+			id: "544D1215D3E97240"
 			rewards: [
 				{ id: "69E3906FDD280593", type: "xp", xp: 800 }
 				{ id: "021467765F24659F", table_id: 737384752242868572L, type: "random" }
@@ -304,41 +304,41 @@
 			size: 1.5d
 			tasks: [{
 				count: 1L
-				id: "946B5AF376CAD618"
+				id: "146B5AF376CAD618"
 				item: { Count: 1b, id: "mekanism:ultimate_control_circuit" }
 				type: "item"
 			},
 			{
 				count: 4L
-				id: "A803A53D4279F632"
+				id: "2803A53D4279F632"
 				item: { Count: 1b, id: "kubejs:nucleo_mutante" }
 				type: "item"
 			}]
-			title: "Complete laboratory"
+			title: "{apocalypse.quest.laboratorio.final.title}"
 			x: 22.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["F1E93FE1733EB7C0"]
-			description: ["The Mekanism Generators heat generator."]
-			id: "D145FED65DC94230"
+			dependencies: ["71E93FE1733EB7C0"]
+			description: ["{apocalypse.quest.laboratorio.calor.desc}"]
+			id: "5145FED65DC94230"
 			rewards: [
 				{ id: "6386D9C0739321D6", type: "xp", xp: 60 }
 			]
 			tasks: [{
 				count: 1L
-				id: "E53CDC28B34402D3"
+				id: "653CDC28B34402D3"
 				item: { Count: 1b, id: "mekanismgenerators:heat_generator" }
 				type: "item"
 			}]
-			title: "Heat generator"
+			title: "{apocalypse.quest.laboratorio.calor.title}"
 			x: 0.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["D145FED65DC94230"]
-			description: ["Solar and wind generators."]
-			id: "B4050248E24CF2EC"
+			dependencies: ["5145FED65DC94230"]
+			description: ["{apocalypse.quest.laboratorio.solar.desc}"]
+			id: "34050248E24CF2EC"
 			rewards: [
 				{ id: "6328767D4EEA0609", type: "xp", xp: 100 }
 			]
@@ -354,63 +354,63 @@
 				item: { Count: 1b, id: "mekanismgenerators:wind_generator" }
 				type: "item"
 			}]
-			title: "Sun and wind"
+			title: "{apocalypse.quest.laboratorio.solar.title}"
 			x: 1.5d
 			y: 1.5d
 		}
 		{
-			dependencies: ["B4050248E24CF2EC"]
-			description: ["Basic and advanced energy cubes."]
+			dependencies: ["34050248E24CF2EC"]
+			description: ["{apocalypse.quest.laboratorio.cubo.desc}"]
 			id: "5B2DE4DD8F834EA0"
 			rewards: [
 				{ id: "4AB71D5A9ED66FDF", type: "xp", xp: 80 }
 			]
 			tasks: [{
 				count: 1L
-				id: "EB0CA3012578325B"
+				id: "6B0CA3012578325B"
 				item: { Count: 1b, id: "mekanism:basic_energy_cube" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "C5F99CB92C391475"
+				id: "45F99CB92C391475"
 				item: { Count: 1b, id: "mekanism:advanced_energy_cube" }
 				type: "item"
 			}]
-			title: "Energy cube"
+			title: "{apocalypse.quest.laboratorio.cubo.title}"
 			x: 3.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["5B2DE4DD8F834EA0"]
-			description: ["Electrolytic separator and gas-burning generator."]
+			description: ["{apocalypse.quest.laboratorio.separador.desc}"]
 			id: "655588C3E23C49CE"
 			rewards: [
-				{ id: "DEA1242CD4BFA55F", type: "xp", xp: 150 }
+				{ id: "5EA1242CD4BFA55F", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
-				id: "C3B53545DE832459"
+				id: "43B53545DE832459"
 				item: { Count: 1b, id: "mekanism:electrolytic_separator" }
 				type: "item"
 			},
 			{
 				count: 1L
-				id: "973E1D5E52148DA0"
+				id: "173E1D5E52148DA0"
 				item: { Count: 1b, id: "mekanismgenerators:gas_burning_generator" }
 				type: "item"
 			}]
-			title: "Hydrogen"
+			title: "{apocalypse.quest.laboratorio.separador.title}"
 			x: 4.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["655588C3E23C49CE"]
-			description: ["Induction casing, port, cell and provider."]
-			id: "9B438DC477B5BE86"
+			description: ["{apocalypse.quest.laboratorio.inducao.desc}"]
+			id: "1B438DC477B5BE86"
 			optional: true
 			rewards: [
-				{ id: "D288E8154CCFE0A5", type: "xp", xp: 250 }
+				{ id: "5288E8154CCFE0A5", type: "xp", xp: 250 }
 			]
 			tasks: [{
 				count: 8L
@@ -420,7 +420,7 @@
 			},
 			{
 				count: 2L
-				id: "DDD26AFA97BE2A2D"
+				id: "5DD26AFA97BE2A2D"
 				item: { Count: 1b, id: "mekanism:induction_port" }
 				type: "item"
 			},
@@ -432,18 +432,18 @@
 			},
 			{
 				count: 1L
-				id: "ED147767296DA343"
+				id: "6D147767296DA343"
 				item: { Count: 1b, id: "mekanism:basic_induction_provider" }
 				type: "item"
 			}]
-			title: "Induction matrix"
+			title: "{apocalypse.quest.laboratorio.inducao.title}"
 			x: 6.0d
 			y: 1.5d
 		}
 		{
-			dependencies: ["FB6733C3D424C020"]
-			description: ["Chemical oxidizer and chemical infuser."]
-			id: "DF41A1B46B1060C8"
+			dependencies: ["7B6733C3D424C020"]
+			description: ["{apocalypse.quest.laboratorio.oxidante.desc}"]
+			id: "5F41A1B46B1060C8"
 			rewards: [
 				{ id: "5A3335FE91955531", type: "xp", xp: 100 }
 			]
@@ -455,18 +455,18 @@
 			},
 			{
 				count: 1L
-				id: "F982A30AF2D49A21"
+				id: "7982A30AF2D49A21"
 				item: { Count: 1b, id: "mekanism:chemical_infuser" }
 				type: "item"
 			}]
-			title: "Chemistry"
+			title: "{apocalypse.quest.laboratorio.oxidante.title}"
 			x: 0.0d
 			y: 3.0d
 		}
 		{
-			dependencies: ["DF41A1B46B1060C8"]
-			description: ["Pressurized reaction chamber (HDPE plastic, fuel)."]
-			id: "F0F7A40B6948E993"
+			dependencies: ["5F41A1B46B1060C8"]
+			description: ["{apocalypse.quest.laboratorio.prc.desc}"]
+			id: "70F7A40B6948E993"
 			rewards: [
 				{ id: "2ADD3C3CF712D809", type: "xp", xp: 150 }
 			]
@@ -476,48 +476,48 @@
 				item: { Count: 1b, id: "mekanism:pressurized_reaction_chamber" }
 				type: "item"
 			}]
-			title: "Reaction chamber"
+			title: "{apocalypse.quest.laboratorio.prc.title}"
 			x: 1.5d
 			y: 3.0d
 		}
 		{
-			dependencies: ["F0F7A40B6948E993"]
-			description: ["HDPE sheets."]
+			dependencies: ["70F7A40B6948E993"]
+			description: ["{apocalypse.quest.laboratorio.hdpe.desc}"]
 			id: "30A36044937F06E4"
 			rewards: [
 				{ id: "7CE982DD95381AD1", type: "xp", xp: 100 }
 			]
 			tasks: [{
 				count: 4L
-				id: "E8543771D485995A"
+				id: "68543771D485995A"
 				item: { Count: 1b, id: "mekanism:hdpe_sheet" }
 				type: "item"
 			}]
-			title: "HDPE plastic"
+			title: "{apocalypse.quest.laboratorio.hdpe.title}"
 			x: 3.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["30A36044937F06E4"]
-			description: ["Controller of the evaporation tower (brine and lithium)."]
-			id: "F2904BF17D5C6EAA"
+			description: ["{apocalypse.quest.laboratorio.evaporacao.desc}"]
+			id: "72904BF17D5C6EAA"
 			optional: true
 			rewards: [
-				{ id: "D0C0A3F33ADDA2C0", type: "xp", xp: 150 }
+				{ id: "50C0A3F33ADDA2C0", type: "xp", xp: 150 }
 			]
 			tasks: [{
 				count: 1L
-				id: "92986D1A7573B6B6"
+				id: "12986D1A7573B6B6"
 				item: { Count: 1b, id: "mekanism:thermal_evaporation_controller" }
 				type: "item"
 			}]
-			title: "Thermal evaporation"
+			title: "{apocalypse.quest.laboratorio.evaporacao.title}"
 			x: 4.5d
 			y: 3.0d
 		}
 		{
-			dependencies: ["F2904BF17D5C6EAA"]
-			description: ["The digital miner digs for you."]
+			dependencies: ["72904BF17D5C6EAA"]
+			description: ["{apocalypse.quest.laboratorio.minerador.desc}"]
 			id: "271CF8E39F957FA7"
 			optional: true
 			rewards: [
@@ -529,14 +529,14 @@
 				item: { Count: 1b, id: "mekanism:digital_miner" }
 				type: "item"
 			}]
-			title: "Digital miner"
+			title: "{apocalypse.quest.laboratorio.minerador.title}"
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["1D2A95CD423FBDC9"]
-			description: ["Speed and energy upgrades (they also work in the Round Assembler)."]
-			id: "9321754BBB303F0D"
+			description: ["{apocalypse.quest.laboratorio.upgrades.desc}"]
+			id: "1321754BBB303F0D"
 			rewards: [
 				{ id: "7B3D4572B101E2CA", type: "xp", xp: 150 }
 			]
@@ -552,13 +552,13 @@
 				item: { Count: 1b, id: "mekanism:upgrade_energy" }
 				type: "item"
 			}]
-			title: "Upgrades"
+			title: "{apocalypse.quest.laboratorio.upgrades.title}"
 			x: 0.0d
 			y: 4.5d
 		}
 		{
-			dependencies: ["9321754BBB303F0D"]
-			description: ["Basic smelting factory: processes 3 items at once."]
+			dependencies: ["1321754BBB303F0D"]
+			description: ["{apocalypse.quest.laboratorio.fabrica.desc}"]
 			id: "2E6F25926FDF8FF3"
 			rewards: [
 				{ id: "072BE06AC8627BF8", type: "xp", xp: 100 }
@@ -569,16 +569,16 @@
 				item: { Count: 1b, id: "mekanism:basic_smelting_factory" }
 				type: "item"
 			}]
-			title: "Factory"
+			title: "{apocalypse.quest.laboratorio.fabrica.title}"
 			x: 1.5d
 			y: 4.5d
 		}
 		{
 			dependencies: ["2E6F25926FDF8FF3"]
-			description: ["Elite and ultimate factories and tier installers take 2 Mutant Cores."]
-			id: "9197E4199FE2F2CF"
+			description: ["{apocalypse.quest.laboratorio.elite.desc}"]
+			id: "1197E4199FE2F2CF"
 			rewards: [
-				{ id: "A0CD437BA13E8A77", type: "xp", xp: 250 }
+				{ id: "20CD437BA13E8A77", type: "xp", xp: 250 }
 			]
 			tasks: [{
 				count: 1L
@@ -586,18 +586,18 @@
 				item: { Count: 1b, id: "mekanism:elite_tier_installer" }
 				type: "item"
 			}]
-			title: "Elite factory"
+			title: "{apocalypse.quest.laboratorio.elite.title}"
 			x: 3.0d
 			y: 4.5d
 		}
 		{
 			dependencies: ["7C532949340846AB"]
-			description: ["Casing, ports, control rods and fuel of the fission reactor. The biggest power milestone of the pack."]
-			id: "FE66B88CF3106605"
+			description: ["{apocalypse.quest.laboratorio.fissao.desc}"]
+			id: "7E66B88CF3106605"
 			optional: true
 			rewards: [
 				{ id: "634CB8851ACA73CB", type: "xp", xp: 800 }
-				{ id: "D77480D2B7381B69", table_id: 737384752242868572L, type: "random" }
+				{ id: "577480D2B7381B69", table_id: 737384752242868572L, type: "random" }
 			]
 			shape: "hexagon"
 			tasks: [{
@@ -608,43 +608,43 @@
 			},
 			{
 				count: 2L
-				id: "A81DF389F83CFA8A"
+				id: "281DF389F83CFA8A"
 				item: { Count: 1b, id: "mekanismgenerators:fission_reactor_port" }
 				type: "item"
 			},
 			{
 				count: 2L
-				id: "A36FD87F269991F2"
+				id: "236FD87F269991F2"
 				item: { Count: 1b, id: "mekanismgenerators:control_rod_assembly" }
 				type: "item"
 			},
 			{
 				count: 2L
-				id: "8DFC7B73E5F5EB49"
+				id: "0DFC7B73E5F5EB49"
 				item: { Count: 1b, id: "mekanismgenerators:fission_fuel_assembly" }
 				type: "item"
 			}]
-			title: "Fission reactor"
+			title: "{apocalypse.quest.laboratorio.fissao.title}"
 			x: 0.0d
 			y: 6.0d
 		}
 		{
-			dependencies: ["FE66B88CF3106605"]
-			description: ["Casing, rotor, blades and coil of the turbine."]
+			dependencies: ["7E66B88CF3106605"]
+			description: ["{apocalypse.quest.laboratorio.turbina.desc}"]
 			id: "0C07CFDBE8923439"
 			optional: true
 			rewards: [
-				{ id: "C30209419909434F", type: "xp", xp: 500 }
+				{ id: "430209419909434F", type: "xp", xp: 500 }
 			]
 			tasks: [{
 				count: 16L
-				id: "C9474DB0FD12A35D"
+				id: "49474DB0FD12A35D"
 				item: { Count: 1b, id: "mekanismgenerators:turbine_casing" }
 				type: "item"
 			},
 			{
 				count: 2L
-				id: "903862951FF85010"
+				id: "103862951FF85010"
 				item: { Count: 1b, id: "mekanismgenerators:turbine_rotor" }
 				type: "item"
 			},
@@ -656,43 +656,43 @@
 			},
 			{
 				count: 1L
-				id: "B06B67F3FCB3FA94"
+				id: "306B67F3FCB3FA94"
 				item: { Count: 1b, id: "mekanismgenerators:electromagnetic_coil" }
 				type: "item"
 			}]
-			title: "Industrial turbine"
+			title: "{apocalypse.quest.laboratorio.turbina.title}"
 			x: 1.5d
 			y: 6.0d
 		}
 		{
 			dependencies: ["0C07CFDBE8923439"]
-			description: ["Fly over the horde."]
-			id: "CEC5F7090FDA6A6E"
+			description: ["{apocalypse.quest.laboratorio.jetpack.desc}"]
+			id: "4EC5F7090FDA6A6E"
 			optional: true
 			rewards: [
-				{ id: "AD7696A87B5D50CD", type: "xp", xp: 200 }
+				{ id: "2D7696A87B5D50CD", type: "xp", xp: 200 }
 			]
 			tasks: [{
 				count: 1L
-				id: "ECEF49680E2C3D6B"
+				id: "6CEF49680E2C3D6B"
 				item: { Count: 1b, id: "mekanism:jetpack" }
 				type: "item"
 			}]
-			title: "Jetpack"
+			title: "{apocalypse.quest.laboratorio.jetpack.title}"
 			x: 3.0d
 			y: 6.0d
 		}
 		{
-			dependencies: ["CEC5F7090FDA6A6E"]
-			description: ["A teleporter and its frame."]
+			dependencies: ["4EC5F7090FDA6A6E"]
+			description: ["{apocalypse.quest.laboratorio.teleporte.desc}"]
 			id: "5FBEF1219127FB7F"
 			optional: true
 			rewards: [
-				{ id: "CFF2FE81925BBF8F", type: "xp", xp: 300 }
+				{ id: "4FF2FE81925BBF8F", type: "xp", xp: 300 }
 			]
 			tasks: [{
 				count: 1L
-				id: "FFAA7C1140740718"
+				id: "7FAA7C1140740718"
 				item: { Count: 1b, id: "mekanism:teleporter" }
 				type: "item"
 			},
@@ -702,13 +702,13 @@
 				item: { Count: 1b, id: "mekanism:teleporter_frame" }
 				type: "item"
 			}]
-			title: "Teleporter"
+			title: "{apocalypse.quest.laboratorio.teleporte.title}"
 			x: 4.5d
 			y: 6.0d
 		}
 		{
-			dependencies: ["EABDE58691280E1C", "A634792C67EDCB3B"]
-			description: ["The W.I.T.H.E.R. in this pack is a flying war machine. Its core takes an Elite Control Circuit, 2 Tier 4 Gunsmith Kits, 2 Mutant Cores, a TFMG Turbine Engine and a brain: an Ultimate Control Circuit or a Wither Skeleton Skull (Wither Skeletons spawn in Nether Fortresses)."]
+			dependencies: ["6ABDE58691280E1C", "2634792C67EDCB3B"]
+			description: ["{apocalypse.quest.laboratorio.drone_nucleo.desc}"]
 			id: "1978917B9536A284"
 			optional: true
 			rewards: [
@@ -717,22 +717,22 @@
 			]
 			tasks: [{
 				count: 1L
-				id: "E6DB34C56331AEFF"
+				id: "66DB34C56331AEFF"
 				item: { Count: 1b, id: "kubejs:war_drone_core" }
 				type: "item"
 			}]
-			title: "War Drone Core"
+			title: "{apocalypse.quest.laboratorio.drone_nucleo.title}"
 			x: 0.0d
 			y: 7.5d
 		}
 		{
 			dependencies: ["1978917B9536A284"]
-			description: ["Lay the airframe flat on the ground, 3x3: Steel Casing in the center, a Block of Steel on each side and an Encased Fan on each corner. Place the core on top and run: it takes 11 seconds to start and then explodes. Fight it far from your base. It drops a Nether Star, elite and ultimate Mekanism parts, gunsmith kits and heavy ammo supplies."]
-			id: "FEDE759EACC7D40B"
+			description: ["{apocalypse.quest.laboratorio.drone.desc}"]
+			id: "7EDE759EACC7D40B"
 			optional: true
 			rewards: [
-				{ id: "C587E286A65B791B", type: "xp", xp: 1000 }
-				{ id: "86CA5BBEF59C7E26", table_id: 737384752242868572L, type: "random" }
+				{ id: "4587E286A65B791B", type: "xp", xp: 1000 }
+				{ id: "06CA5BBEF59C7E26", table_id: 737384752242868572L, type: "random" }
 			]
 			shape: "hexagon"
 			tasks: [{
@@ -741,11 +741,11 @@
 				type: "kill"
 				value: 1L
 			}]
-			title: "Rotors Turning"
+			title: "{apocalypse.quest.laboratorio.drone.title}"
 			x: 1.5d
 			y: 7.5d
 		}
 	]
-	subtitle: ["Mekanism: processing, chemistry, power and tier 4 guns"]
-	title: "7 · Laboratory"
+	subtitle: ["{apocalypse.quest.laboratorio.subtitle}"]
+	title: "{apocalypse.quest.laboratorio.title}"
 }

@@ -1,0 +1,106 @@
+// Livro de quests como a tela do tablet de campo. Só aparência: não muda ids, tarefas, prêmios nem posições guardadas.
+[*]
+background: apocalypse:textures/gui/livro/vidrio.png; tile_size=112 + part:apocalypse:textures/gui/livro/marco.png; pos=0,0,336,246; corner=40; texture_w=336; texture_h=246
+selected_chapter_highlight_1: #B45A522C
+selected_chapter_highlight_2: #785A522C
+text_color: #E2DCCE
+hover_text_color: #FFBE5A
+disabled_text_color: #8C948A
+widget_border: #4A5C5A
+widget_background: #50000000
+symbol_in: #9CC47A
+symbol_out: #5E7A3A
+button: part:apocalypse:textures/gui/livro/boton.png; pos=0,0,18,18; corner=3; texture_w=18; texture_h=18
+hover_button: part:apocalypse:textures/gui/livro/boton_sobre.png; pos=0,0,18,18; corner=3; texture_w=18; texture_h=18
+disabled_button: part:apocalypse:textures/gui/livro/boton.png; pos=0,0,18,18; corner=3; texture_w=18; texture_h=18; color=#78FFFFFF
+container_slot: part:apocalypse:textures/gui/livro/casilla.png; pos=0,0,18,18; corner=2; texture_w=18; texture_h=18
+panel: {{container_slot}}
+context_menu: part:apocalypse:textures/gui/livro/lista.png; pos=0,0,64,64; corner=6; texture_w=64; texture_h=64
+text_box: {{container_slot}}
+scroll_bar_background: #78060808
+scroll_bar: {{button}}
+check_icon: apocalypse:textures/gui/livro/check.png
+alert_icon: apocalypse:textures/gui/livro/alert.png
+lock_icon: apocalypse:textures/gui/livro/lock.png
+pin_icon_on: apocalypse:textures/gui/livro/fijar1.png
+pin_icon_off: apocalypse:textures/gui/livro/fijar0.png
+close_icon: apocalypse:textures/gui/livro/cerrar.png
+prefs_icon: apocalypse:textures/gui/livro/ajustes.png
+collect_rewards_icon: apocalypse:textures/gui/livro/cobrar.png
+checkmark_task_active: apocalypse:textures/gui/livro/check.png
+checkmark_task_inactive: apocalypse:textures/gui/livro/check_no.png
+tasks_text_color: #8C948A
+rewards_text_color: #8C948A
+quest_view_background: part:apocalypse:textures/gui/livro/hoja.png; pos=0,0,96,96; corner=16; texture_w=96; texture_h=96; padding=-4
+quest_view_border: #4A5C5A
+quest_view_title: #FFBE5A
+quest_completed_color: #FF9CC47A
+quest_started_color: #FFFFBE5A
+quest_not_started_color: #FFE2DCCE
+quest_locked_color: #FF5C6A68
+dependency_line_texture: apocalypse:textures/gui/livro/senal.png
+dependency_line_completed_color: #EB7A9E64
+dependency_line_uncompleted_color: #6E4A5C5A
+dependency_line_requires_color: #FFFFBE5A
+dependency_line_required_for_color: #FFFFBE5A
+dependency_line_selected_speed: 1.0
+dependency_line_unselected_speed: 0.0
+dependency_line_thickness: 0.18
+
+// a_rede
+[0E1351920B3F9B62]
+quest_spacing: 1.0
+
+// aco_petroleo
+[3AB2103F3F6DB7D4]
+quest_spacing: 1.54
+
+// catadores
+[22760932989C4F67]
+quest_spacing: 1.24
+
+// dia_zero
+[7A6EFE9A6C2B6EA2]
+quest_spacing: 1.38
+
+// engenharia_guerra
+[01BBB0D99D7B655C]
+quest_spacing: 1.51
+
+// engrenagens
+[15B8FB26B6133A4F]
+quest_spacing: 0.82
+
+// estradas_mortas
+[29575715E76C09D1]
+quest_spacing: 1.9
+
+// fortaleza
+[7669BCF9559CACF4]
+quest_spacing: 1.0
+
+// laboratorio
+[1FF35287231E1CF0]
+quest_spacing: 1.0
+
+// mineracao_infinita
+[16750FA6E65CB3D7]
+quest_spacing: 1.57
+
+// paciente_zero
+[5C9F5C7747BCD87E]
+quest_spacing: 0.82
+
+// projeto_lazaro
+[42C9E093F8779AA3]
+quest_spacing: 0.56
+
+// referencia
+[606D2B154F68C13C]
+quest_spacing: 0.42
+
+// secundarias
+[24E4BC23EB5D2D42]
+// historia
+[6A5EE57074D5C5F3]
+quest_spacing: 1.0

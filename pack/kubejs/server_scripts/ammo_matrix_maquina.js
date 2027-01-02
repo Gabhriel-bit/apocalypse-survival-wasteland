@@ -1,6 +1,6 @@
 // Apocalypse Survival - Round Assembler: receita da máquina, upgrades do Mekanism e comando de teste.
-// Máquina: ldlib/assets/mbd2/machine/ammo_matrix.sm (scripts/gen_ammo_matrix_sm.py). Receitas por munição e das
-// Round Assembler Recipes: ammo_matrix_receitas.js (scripts/gen_ammo_matrix.py). Documentação: docs/AMMO_MATRIX.md.
+// Máquina: ldlib/assets/mbd2/machine/ammo_matrix.sm (scripts/gen_ammo_matrix_sm.py). Receitas por munição e dos
+// jogos de estojos (Casing Set): ammo_matrix_receitas.js (scripts/gen_ammo_matrix.py). Documentação: docs/AMMO_MATRIX.md.
 
 const AM_ID = 'kubejs:ammo_matrix'
 const AM_FE_CAP = Java.loadClass('com.lowdragmc.mbd2.common.capability.recipe.ForgeEnergyRecipeCapability').CAP
@@ -65,7 +65,7 @@ MBDMachineEvents.onBeforeRecipeModify(AM_ID, e => {
 })
 
 // ---------- Comandos de teste (console/op) ----------
-// /ammomatrix_teste receitas: para cada Round Assembler Recipe, monta a grade da bancada e confere que só a receita
+// /ammomatrix_teste receitas: para cada jogo de estojos, monta a grade da bancada e confere que só a receita
 //                             dela casa (nenhuma outra receita de crafting do pack, nem de outra munição).
 // /ammomatrix_maquina <x> <y> <z>: mostra estado, energia, upgrades e a receita modificada da máquina na posição.
 // Erros dentro do comando viram "An unexpected error" sem stack; aqui saem no log.
@@ -123,7 +123,7 @@ ServerEvents.commandRegistry(event => {
       const pos = Arguments.BLOCK_POS.getResult(ctx, 'pos')
       const opt = IMachine.ofMachine(src.level, pos)
       if (!opt.isPresent()) {
-        src.sendFailure(Text.of('no MBD2 machine at ' + pos))
+        src.sendFailure(Text.of(Text.translate('apocalypse.avisos.no_mbd2_machine_at', global.TR(pos))))
         return 0
       }
       const m = opt.get()

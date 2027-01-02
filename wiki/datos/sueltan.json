@@ -1,0 +1,1421 @@
+{
+ "fuentes": [
+  "data/*/loot_tables/entities dentro de los jars y de Minecraft 1.20.1"
+ ],
+ "mobs": {
+  "minecraft:zombie": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:carrot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:potato",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:zombie_villager": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:carrot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:potato",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:husk": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:carrot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:potato",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:drowned": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.11
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:copper_ingot",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:zombified_piglin": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:gold_nugget",
+      "prob": 1,
+      "n": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:gold_ingot",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "minecraft:zoglin": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       1,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "hordes:zombie_player": null,
+  "hordes:drowned_player": null,
+  "rottencreatures:burned": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "rottencreatures:magma_rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     0,
+     2
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:magma_block",
+      "prob": 0.5,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:magma_cream",
+      "prob": 0.5,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.25
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "rottencreatures:frostbitten": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "rottencreatures:frozen_rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:carrot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:potato",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:snowball",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "rottencreatures:swampy": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "chance": 0.5
+     },
+     {
+      "por_jugador": true
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:brown_dye",
+      "prob": 0.5,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:poisonous_potato",
+      "prob": 0.5,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "rottencreatures:undead_miner": null,
+  "rottencreatures:mummy": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     0,
+     2
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:paper",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.75
+       }
+      ]
+     },
+     {
+      "item": "minecraft:gold_nugget",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.75
+       }
+      ]
+     },
+     {
+      "item": "minecraft:raw_gold",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.25
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "rottencreatures:zombie_lackey": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.11
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:copper_ingot",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "rottencreatures:zap": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     0,
+     2
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:carrot",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:potato",
+      "prob": 0.3333,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "rottencreatures:immortal": [
+   {
+    "tiradas": [
+     0,
+     2
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 0.5,
+      "n": [
+       1,
+       1
+      ]
+     },
+     {
+      "item": "minecraft:bone",
+      "prob": 0.5,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "rottencreatures:dead_beard": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 0.25,
+      "n": [
+       1,
+       5
+      ],
+      "condiciones": [
+       {
+        "chance": 0.9
+       }
+      ]
+     },
+     {
+      "item": "minecraft:emerald",
+      "prob": 0.25,
+      "n": [
+       1,
+       5
+      ],
+      "condiciones": [
+       {
+        "chance": 0.15
+       }
+      ]
+     },
+     {
+      "item": "minecraft:diamond",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.05
+       }
+      ]
+     },
+     {
+      "item": "minecraft:experience_bottle",
+      "prob": 0.25,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     10
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_nugget",
+      "prob": 0.3333,
+      "n": [
+       1,
+       10
+      ],
+      "condiciones": [
+       {
+        "chance": 0.5
+       }
+      ]
+     },
+     {
+      "item": "minecraft:lapis_lazuli",
+      "prob": 0.3333,
+      "n": [
+       1,
+       10
+      ],
+      "condiciones": [
+       {
+        "chance": 0.2
+       }
+      ]
+     },
+     {
+      "item": "minecraft:gold_nugget",
+      "prob": 0.3333,
+      "n": [
+       1,
+       10
+      ],
+      "condiciones": [
+       {
+        "chance": 0.2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:paper",
+      "prob": 0.1667,
+      "n": [
+       1,
+       10
+      ],
+      "condiciones": [
+       {
+        "chance": 0.2
+       }
+      ]
+     },
+     {
+      "item": "minecraft:feather",
+      "prob": 0.1667,
+      "n": [
+       1,
+       5
+      ],
+      "condiciones": [
+       {
+        "chance": 0.1
+       }
+      ]
+     },
+     {
+      "item": "minecraft:book",
+      "prob": 0.1667,
+      "n": [
+       1,
+       5
+      ],
+      "condiciones": [
+       {
+        "chance": 0.05
+       }
+      ]
+     },
+     {
+      "item": "minecraft:clock",
+      "prob": 0.1667,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.01
+       }
+      ]
+     },
+     {
+      "item": "minecraft:compass",
+      "prob": 0.1667,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.01
+       }
+      ]
+     },
+     {
+      "item": "minecraft:map",
+      "prob": 0.1667,
+      "n": [
+       1,
+       1
+      ],
+      "condiciones": [
+       {
+        "chance": 0.01
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:crawler": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:string",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.05
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:spider_eye",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:blister_zombie": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:slime_ball",
+      "prob": 1,
+      "n": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.05
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:fermented_spider_eye",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:split_head_zombie": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:bone",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:zombie_head",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:spitter": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:slime_ball",
+      "prob": 1,
+      "n": [
+       2,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.1
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:poisonous_potato",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:zombie_brute": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       2,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:bone",
+      "prob": 1,
+      "n": [
+       0,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.25
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 1,
+      "n": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:mutant_zombie": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.025
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:mutant_brute": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       3,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:bone",
+      "prob": 1,
+      "n": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.35
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:iron_ingot",
+      "prob": 1,
+      "n": [
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.1
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:emerald",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantszombies:rotten_mutant": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:rotten_flesh",
+      "prob": 1,
+      "n": [
+       2,
+       4
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [],
+    "filas": [
+     {
+      "item": "minecraft:bone",
+      "prob": 1,
+      "n": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     },
+     {
+      "chance": 0.05
+     }
+    ],
+    "filas": [
+     {
+      "item": "minecraft:fermented_spider_eye",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "mutantmonsters:mutant_zombie": [
+   {
+    "tiradas": [
+     1,
+     1
+    ],
+    "condiciones": [
+     {
+      "por_jugador": true
+     }
+    ],
+    "filas": [
+     {
+      "item": "mutantmonsters:hulk_hammer",
+      "prob": 1,
+      "n": [
+       1,
+       1
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

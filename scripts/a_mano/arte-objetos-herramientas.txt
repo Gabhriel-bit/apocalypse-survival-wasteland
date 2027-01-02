@@ -1,0 +1,3 @@
+# desenhado à mão, gen_mundo.py não mexe
+pack/resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/models/item/hammer.json
+pack/resourcepacks/Apocalypse Survival - World/assets/immersiveengineering/models/item/screwdriver.json

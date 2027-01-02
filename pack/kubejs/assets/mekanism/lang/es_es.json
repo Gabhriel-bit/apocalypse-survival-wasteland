@@ -1,0 +1,14 @@
+{
+ "item.mekanism.configurator": "Llave de torque digital",
+ "item.mekanism.atomic_disassembler": "Cortadora hidráulica de rescate",
+ "item.mekanism.meka_tool": "Martillo demoledor a batería",
+ "item.mekanism.network_reader": "Medidor de red portátil",
+ "item.mekanism.gauge_dropper": "Pipeta de laboratorio",
+ "constants.mekanism.recipe_warning": "Hay etiquetas rotas en las recetas de Mekanism; mira el registro del servidor. Faltarán algunas recetas, y las máquinas pueden rechazar objetos esperados.",
+ "robit_skin.mekanism.agender": "Orgullo agénero",
+ "robit_skin.mekanism.aro": "Orgullo arromántico",
+ "robit_skin.mekanism.bi": "Orgullo bisexual",
+ "robit_skin.mekanism.enby": "Orgullo no binario",
+ "robit_skin.mekanism.genderfluid": "Orgullo de género fluido",
+ "robit_skin.mekanism.pan": "Orgullo pansexual"
+}

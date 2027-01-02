@@ -1,0 +1,37 @@
+# Publica la wiki en GitHub Pages. Solo corre a mano (Actions > Wiki > Run workflow): ningún push ni merge publica nada.
+# Antes de la primera vez hay que activar Pages en Settings > Pages > Source: GitHub Actions.
+name: Wiki
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+jobs:
+  arma:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Sin los jars de los mods, las pruebas que los necesitan se saltean solas.
+      - run: node wiki/pruebas/probar.mjs
+      - run: node wiki/generar.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: wiki/sitio
+  publica:
+    needs: arma
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.sube.outputs.page_url }}
+    steps:
+      - id: sube
+        uses: actions/deploy-pages@v4

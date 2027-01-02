@@ -1,0 +1,57 @@
+{
+  "name": "Tu primera horda",
+  "icon": "minecraft:shield",
+  "category": "patchouli:empezar",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(o)La noche del día 7 vienen por ti. No puedes pasarla durmiendo, y no hace falta que ganes: hay que aguantar.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Qué viene",
+      "text": "$(li)$(l)Cuándo:$() a las 00:00, hora del juego. Dura 5 minutos.$(li)$(l)Cuántos:$() 6 oleadas de 28, una cada 50 segundos. En total son 168 si juegas a solas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Desde dónde:$() aparecen a unos 75 bloques y caminan directo hacia ti.$(br2)$(4)La horda te busca a ti, no a tu base. Si te vas, te sigue.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ten esto listo",
+      "text": "$(li)1. $(l)Un cuarto cerrado de piedra o ladrillo.$() Las paredes aguantan. Los vidrios, los portones y las puertas de madera, no."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)2. $(l)Una puerta de hierro$() con un botón por dentro, y barrotes de hierro donde necesites mirar.$(li)3. $(l)Escudo$(), un Machete de hierro, y un peto y un casco de hierro."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)4. $(l)Barricadas$() en la entrada. Cada una tiene 3 capas. Repárala con palos antes de que caiga la última.$(li)5. $(l)Agua limpia, comida y vendas$() a mano. Y una Manzana dorada."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)6. $(l)Vuelve antes de que oscurezca.$() Los zombis que ya están afuera oyen lo mismo de siempre."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Durante la noche",
+      "text": "$(li)1. $(l)Deja una sola entrada,$() y ponte donde solo puedan llegar de a uno.$(li)2. $(l)Cúbrete, pega, retrocede.$() Si el golpe no te hace daño, no te contagia."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)3. $(l)Bebe entre oleadas.$() Pelear es lo que más sed da.$(br2)$(2)Un lugar alto ayuda, pero no confíes en que no llegan. Déjate una segunda salida.$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Si juegas con amigos",
+      "text": "Cada jugador atrae una horda, pero cada oleada se achica 25 %% por cada amigo que esté cerca. Es más seguro estar juntos. Más en Jugar con otros."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "La mañana siguiente",
+      "text": "Revisa tus heridas, repara las barricadas y recoge lo que soltaron. Algunos llevan piezas para armas, y unos pocos, un Núcleo mutante. La próxima llega el día 14 y es más grande: mira Hordas y días."
+    }
+  ]
+}

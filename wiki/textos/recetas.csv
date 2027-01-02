@@ -1,0 +1,6 @@
+clave,tipo,en_us,es_es,pt_br,antes,nota,estado
+wiki.recetas.titulo,titulo,Recipes,Recetas,Receitas,,,
+wiki.recetas.bajada,bajada,Only the recipes this pack adds or changes. Everything else works the way its mod says.,Solo las recetas que este pack agrega o cambia. Lo demás funciona como dice cada mod.,Só as receitas que este pack acrescenta ou muda. O resto funciona como cada mod diz.,,,
+wiki.recetas.dentro,consejo,"In the game, type a name in the search box beside your inventory: every recipe is there.","En el juego, escribe un nombre en el buscador que está junto a tu inventario: ahí están todas.","No jogo, escreva um nome na busca ao lado do seu inventário: estão todas lá.",,,
+wiki.recetas.plano,p,"If a recipe asks for a Blueprint, you get it back. It's a key, not an ingredient.","Si una receta pide un Blueprint, te lo devuelve. Es una llave, no un ingrediente.","Se uma receita pede um Blueprint, ela devolve. É uma chave, não um ingrediente.",,,
+wiki.recetas.tabla,datos:recetas,Recipes added or changed by the pack,Recetas que el pack agrega o cambia,Receitas que o pack acrescenta ou muda,,,

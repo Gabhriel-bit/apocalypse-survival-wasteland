@@ -1,0 +1,60 @@
+{
+ "fuentes": [
+  "pack/defaultconfigs/car-server.toml",
+  "pack/defaultconfigs/car/fuel.toml",
+  "pack/config/immersive_aircraft.json",
+  "pack/kubejs/server_scripts/veiculos.js"
+ ],
+ "motores": [
+  {
+   "item": "car:engine_6_cylinder",
+   "aceleracion": 0.04,
+   "velocidad": 15,
+   "eficiencia": 0.25
+  },
+  {
+   "item": "car:engine_3_cylinder",
+   "aceleracion": 0.035,
+   "velocidad": 13,
+   "eficiencia": 0.5
+  },
+  {
+   "item": "car:engine_truck",
+   "aceleracion": 0.032,
+   "velocidad": 12,
+   "eficiencia": 0.7
+  }
+ ],
+ "tanques": [
+  {
+   "item": "car:small_tank",
+   "capacidad": 500
+  },
+  {
+   "item": "car:medium_tank",
+   "capacidad": 1000
+  },
+  {
+   "item": "car:large_tank",
+   "capacidad": 1500
+  }
+ ],
+ "combustible_auto": {
+  "tfmg:gasoline": {
+   "efficiency": 100
+  },
+  "tfmg:diesel": {
+   "efficiency": 120
+  },
+  "car:bio_diesel": {
+   "efficiency": 100
+  }
+ },
+ "combustible_avion": {
+  "tfmg:kerosene_bucket": 24000,
+  "tfmg:gasoline_bucket": 16000,
+  "tfmg:diesel_bucket": 12000
+ },
+ "combustible_vanilla": false,
+ "caida_destruye_bloques": false
+}

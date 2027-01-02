@@ -174,7 +174,7 @@ function carrega(arquivos, opcoes) {
   const classes = {}
   const texto = t => {
     const o = { t: String(t), append: x => { o.t += String(x); return o }, toString: () => o.t }
-    ;['red', 'aqua', 'green', 'yellow', 'gray', 'gold', 'white', 'bold'].forEach(c => { o[c] = () => o })
+    ;['black', 'darkBlue', 'darkGreen', 'darkAqua', 'darkRed', 'darkPurple', 'gold', 'gray', 'darkGray', 'blue', 'green', 'aqua', 'red', 'lightPurple', 'yellow', 'white', 'bold', 'italic', 'underlined'].forEach(c => { o[c] = () => o })
     return o
   }
   const grupo = nome => new Proxy({}, {
@@ -201,7 +201,8 @@ function carrega(arquivos, opcoes) {
   ;['Ingredient', 'Block', 'Client', 'Fluid', 'Utils'].forEach(n => { contexto[n] = curinga(n) })
   ;['ServerEvents', 'EntityEvents', 'PlayerEvents', 'BlockEvents', 'ItemEvents', 'LevelEvents', 'StartupEvents', 'ClientEvents',
     'NetworkEvents', 'ForgeEvents', 'ForgeModEvents', 'MBDMachineEvents', 'JEIEvents', 'LDLibUI', 'WorldgenEvents', 'CommonAddedEvents',
-    'MBDRecipeTypeEvents', 'MBDRegistryEvents', 'LootJS', 'MoreJSEvents'].forEach(g => { contexto[g] = grupo(g) })
+    'MBDRecipeTypeEvents', 'MBDRegistryEvents', 'LootJS', 'MoreJSEvents', 'TimelessGunEvents'].forEach(g => { contexto[g] = grupo(g) })
+  const barramento = grupo('eventBus'), forge = contexto.ForgeEvents; contexto.ForgeEvents = new Proxy({}, { get: (_, k) => (k === 'eventBus' ? () => barramento : forge[k]) })      // ouvir com prioridade: ForgeEvents.eventBus().addListener
   contexto.global = {}
   Object.assign(contexto, opcoes.globais)
   // textos.js: em inglês o texto passa igual
@@ -241,4 +242,4 @@ function carrega(arquivos, opcoes) {
 // valores criados dentro do contexto têm outro Array/Object: compara pelo conteúdo
 const simples = v => JSON.parse(JSON.stringify(v))
 
-module.exports = { carrega, curinga, simples, Tag, Lista, Pilha, Caixa, Optional, stages, servidor, RAIZ }
+module.exports = { carrega, curinga, simples, Tag, Lista, Pilha, Caixa, Optional, stages, servidor, traduz, RAIZ }
